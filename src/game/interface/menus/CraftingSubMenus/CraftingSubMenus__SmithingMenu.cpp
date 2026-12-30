@@ -71,7 +71,7 @@ static_assert(sizeof(Struct_14091c630_vtbl) == 0x10, "Struct_14091c630_vtbl layo
 namespace {
 // Struct_14091b680_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14091b680_self {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     void* unk10;  // 10
     unsigned char _pad_18[0xE8];
@@ -527,7 +527,7 @@ CraftingSubMenus__SmithingMenu* CraftingSubMenus__SmithingMenu::SmithingMenu(lon
         CraftingSubMenus_CraftingSubMenu_ctor((char*)self, initArgs, benchObject, (long long)&val);  // src: GUESS (low)
     }
 
-    self->unk00 = vtbl_141973c40;
+    self->vtbl = vtbl_141973c40;
     self->unk10 = vtbl_141973c88;
 
     Struct_14091b680_subObj* subObj = (Struct_14091b680_subObj*)&self->recipes;  // src: GUESS (low) embedded sub-object at +0x100

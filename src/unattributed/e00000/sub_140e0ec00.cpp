@@ -5,7 +5,7 @@ namespace {
 // Struct_140e0ec00_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e0ec00_owner {
     unsigned char _pad_0[0x18];
-    char* unk18;  // 18
+    char* log;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e0ec00_owner) == 0x20, "Struct_140e0ec00_owner layout");
 }
@@ -19,7 +19,7 @@ extern "C" __int64 sub_140e0ec00(s64 ownerLink /* src: GUESS (low) */, const cha
     if (!ownerLink)
         ownerAddr = 0x18;  // null link falls back to the fixed +0x18 slot
     Struct_140e0ec00_owner* owner = (Struct_140e0ec00_owner*)*(__int64*)ownerAddr;  // src: GUESS (medium)
-    char* subObj = owner->unk18;  // src: GUESS (medium)
+    char* subObj = owner->log;  // src: GUESS (medium)
     if (subObj)
         return (*(__int64 (**)(char*, unsigned int, const char*, void*))(*(char**)subObj + 8))(subObj, 0x11, fmt, &vaList);
     return (__int64)owner;  // src: GUESS (low)

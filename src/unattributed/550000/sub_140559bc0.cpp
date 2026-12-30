@@ -11,7 +11,7 @@ namespace {
 // Struct_140559bc0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140559bc0_self {
     unsigned char _pad_0[0x30];
-    void* unk30;  // 30
+    void* soundDescriptor;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140559bc0_self) == 0x38, "Struct_140559bc0_self layout");
 }
@@ -24,7 +24,7 @@ extern "C" float DAT_1417ed6c0;
 extern "C" bool sub_140559bc0(Struct_140559bc0_self* self /* src: GUESS (medium) */, float* pos /* src: GUESS (medium) */) {
     if (!self)
         return false;
-    BGSSoundDescriptorForm* source = (BGSSoundDescriptorForm*)self->unk30;  // src: GUESS (medium) sub-object at +0x30
+    BGSSoundDescriptorForm* source = (BGSSoundDescriptorForm*)self->soundDescriptor;  // src: GUESS (medium) sub-object at +0x30
     if (!source)
         return false;
     float threshold = source->GetMaxAudibleDistance();  // src: GUESS (medium) tolerance from callee

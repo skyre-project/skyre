@@ -8,7 +8,7 @@ namespace {
 // Struct_1413071d0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413071d0_a2 {
     unsigned char _pad_0[0x30];
-    void* unk30;  // 30
+    void* controlBlock;  // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1413071d0_a2) == 0x38, "Struct_1413071d0_a2 layout");
 }
@@ -41,7 +41,7 @@ struct RcHold {
 extern "C" long long sub_1413071d0(void* unusedArg /* src: GUESS (low) */, Struct_1413071d0_a2* node /* src: GUESS (low) */) {
     (void)unusedArg;
     {
-        RcHold h((RcObj*)node->unk30);
+        RcHold h((RcObj*)node->controlBlock);
     }
     if (g_bnet_ModDetails_dtor_pItem) {
         void* fn = g_bnet_ModDetails_dtor_ptr;

@@ -8,11 +8,11 @@ struct Struct_140cc8230_self {
     unsigned char _pad_0[0x10];
     void* firstPos;  // 10  src: GUESS (low)
     unsigned char _pad_18[0x18];
-    void* unk30;  // 30
+    void* vertexPos;  // 30  src: GUESS (low)
     unsigned char _pad_38[0x18];
     void* refPos;  // 50  src: GUESS (low)
     unsigned char _pad_58[0x18];
-    float unk70;  // 70
+    float planeDistance;  // 70  src: GUESS (medium)
     unsigned char _pad_74[0x4];
 };
 static_assert(sizeof(Struct_140cc8230_self) == 0x78, "Struct_140cc8230_self layout");
@@ -20,7 +20,7 @@ static_assert(sizeof(Struct_140cc8230_self) == 0x78, "Struct_140cc8230_self layo
 
 extern "C" __m128* sub_140cc8230(Struct_140cc8230_self* self /* src: GUESS (low) */) {
     __m128* firstPos = (__m128*)self->firstPos;  // src: GUESS (medium)
-    __m128 origin = *(__m128*)self->unk30;  // src: GUESS (medium)
+    __m128 origin = *(__m128*)self->vertexPos;  // src: GUESS (medium)
     __m128* refPos = (__m128*)self->refPos;  // src: GUESS (medium)
     __m128 edge0 = _mm_sub_ps(*firstPos, origin);  // src: GUESS (medium)
     __m128 edge1 = _mm_sub_ps(origin, *refPos);  // src: GUESS (medium)
@@ -40,6 +40,6 @@ extern "C" __m128* sub_140cc8230(Struct_140cc8230_self* self /* src: GUESS (low)
     __m128 normalized = _mm_mul_ps(cross, _mm_shuffle_ps(normScale, normScale, 0));  // src: GUESS (medium)
     *(__m128*)self = normalized;
     __m128 dotTerm = _mm_mul_ps(*firstPos, normalized);  // src: GUESS (medium)
-    self->unk70 = _mm_cvtss_f32(_mm_shuffle_ps(dotTerm, dotTerm, 0xAA)) + (_mm_cvtss_f32(_mm_shuffle_ps(dotTerm, dotTerm, 0x55)) + _mm_cvtss_f32(dotTerm));
+    self->planeDistance = _mm_cvtss_f32(_mm_shuffle_ps(dotTerm, dotTerm, 0xAA)) + (_mm_cvtss_f32(_mm_shuffle_ps(dotTerm, dotTerm, 0x55)) + _mm_cvtss_f32(dotTerm));
     return refPos;  // src: GUESS (low)
 }

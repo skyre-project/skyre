@@ -22,7 +22,7 @@ namespace {
 // Struct_1406818a0_pkgDataPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406818a0_pkgDataPtr {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char packageDataList[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406818a0_pkgDataPtr) == 0x10, "Struct_1406818a0_pkgDataPtr layout");
 }
@@ -88,7 +88,7 @@ void* Actor::InitiateDeadReaction(Actor* target /* src: GUESS (medium) */) {
                     if (pkgDataPtr) {
                         unsigned outVal;  // src: GUESS (low)
                         unsigned* pathPoint = target->GetHandle(&outVal);  // src: GUESS (low)
-                        BGSPackageDataList_RemapInterruptData(&pkgDataPtr->unk08, 1, 1, pathPoint);
+                        BGSPackageDataList_RemapInterruptData(&pkgDataPtr->packageDataList, 1, 1, pathPoint);
                     }
                 }
             } else {

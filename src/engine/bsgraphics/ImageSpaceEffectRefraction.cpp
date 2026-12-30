@@ -37,7 +37,7 @@ namespace {
 // Struct_141565920_data: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141565920_data {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* texture;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141565920_data) == 0x10, "Struct_141565920_data layout");
 }
@@ -229,7 +229,7 @@ void ImageSpaceEffectRefraction::Render(BSTriShape* apGeometry /* name src: FO4_
     if (!effect)
         effect = (ImageSpaceEffect*)0x90;
     effect->SetEffectTexture(0, (char*)*(void**)this->effectTextures.data, 0);
-    effect->SetEffectTexture(1, (char*)((Struct_141565920_data*)this->effectTextures.data)->unk08, 1);
+    effect->SetEffectTexture(1, (char*)((Struct_141565920_data*)this->effectTextures.data)->texture, 1);
     effect->SetEffectTexture(2, (char*)&this->refractionNormalBuffer, 0);
     effect->Render(apGeometry, effectParam);
     effect->SetEffectTexture(0, 0, 0);

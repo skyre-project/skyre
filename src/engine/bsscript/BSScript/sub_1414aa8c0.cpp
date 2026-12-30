@@ -7,7 +7,7 @@
 namespace {
 // Struct_1414aa8c0_arr: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1414aa8c0_arr {
-    void* unk00;  // 00
+    void* heap;  // 00  src: GUESS (medium)
 };
 }
 extern "C" {
@@ -21,7 +21,7 @@ extern "C" void sub_1414aa8c0(CompiledScriptStringTable* strtab /* src: GUESS (m
     strtab->arena = 0;
     if (arr) {
         BSScrapArray_BSFixedString_dtor(arr);
-        ScrapHeap_Deallocate(((Struct_1414aa8c0_arr*)arr)[-1].unk00, arr - 8);
+        ScrapHeap_Deallocate(((Struct_1414aa8c0_arr*)arr)[-1].heap, arr - 8);
     }
     Struct_1414aae00* arena = (Struct_1414aae00*)strtab->data;  // src: GUESS (medium)
     strtab->data = 0;

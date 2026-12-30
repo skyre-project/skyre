@@ -5,7 +5,7 @@ namespace {
 // Struct_140f5ae60_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f5ae60_self {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int position;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     unsigned long long readFn;  // 10  src: GUESS (low)
 };
@@ -16,7 +16,7 @@ extern "C" unsigned sub_140f5ae60(Struct_140f5ae60_self* self, unsigned* out /* 
     int count = 4;  // src: GUESS (medium) in/out count passed by pointer to the callback
     unsigned value;  // src: GUESS (medium) output written by the callback
     Fn readFn = (Fn)self->readFn;  // src: GUESS (medium) callback stored at +0x10
-    self->unk08 += readFn(self, &value, 4, &count, 1);  // accumulates into the counter at +8
+    self->position += readFn(self, &value, 4, &count, 1);  // accumulates into the counter at +8
     *out = value;
     return value;  // src: GUESS (low)
 }

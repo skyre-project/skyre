@@ -51,8 +51,8 @@ namespace {
 // Struct_140ff2f50_sibling: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ff2f50_sibling {
     unsigned char _pad_0[0xE4];
-    unsigned char unkE4[0xC];           // E4  src: SHAPE (embedded object: address only)
-    int unkF0;                          // F0
+    unsigned char worldBound[0xC];           // E4  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of NiAVObject)
+    int boundRadius;                          // F0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ff2f50_sibling) == 0xF4, "Struct_140ff2f50_sibling layout");
 }
@@ -327,8 +327,8 @@ long long BSMultiBoundNode::UpdateWorldBound_140ff2f50() {
             do {
                 Struct_140ff2f50_sibling* sibling = (Struct_140ff2f50_sibling*)*(char**)((char*)this->children.data + byteOffset);  // src: GUESS (medium)
                 if (sibling) {
-                    if (sibling->unkF0)
-                        NiBound_Merge(&this->worldBound, &sibling->unkE4);
+                    if (sibling->boundRadius)
+                        NiBound_Merge(&this->worldBound, &sibling->worldBound);
                 }
                 byteOffset += 8;
                 --remaining;

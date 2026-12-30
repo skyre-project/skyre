@@ -12,7 +12,7 @@ namespace {
 struct Struct_1402d38c0_self {
     unsigned char _pad_0[0x8];
     void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* visibilityData;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402d38c0_self) == 0x18, "Struct_1402d38c0_self layout");
 }
@@ -20,7 +20,7 @@ extern "C" void BGSTerrainVisibilityData_dtor(void*);  // 14051cf40
 
 extern "C" void* sub_1402d38c0(Struct_1402d38c0_self* self /* src: GUESS (medium) */, unsigned flags /* src: GUESS (high) */) {
     MMFree21(self->unk08);
-    Opaque_1402d38c0_inner* inner = (Opaque_1402d38c0_inner*)self->unk10;  // src: GUESS (medium) -- 8-byte helper object at +0x10
+    Opaque_1402d38c0_inner* inner = (Opaque_1402d38c0_inner*)self->visibilityData;  // src: GUESS (medium) -- 8-byte helper object at +0x10
     if (inner) {
         BGSTerrainVisibilityData_dtor(inner);
         operator_delete_sized(inner, 8);

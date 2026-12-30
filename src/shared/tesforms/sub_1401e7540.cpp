@@ -8,7 +8,7 @@ namespace {
 // Struct_1401e7540_entries: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401e7540_entries {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401e7540_entries) == 0x18, "Struct_1401e7540_entries layout");
 }
@@ -24,9 +24,9 @@ extern "C" void sub_1401e7540(BSTHashMap* self /* src: GUESS (medium) */) {
         if (remaining) {
             do {
                 --remaining;
-                if (entries->unk10) {
+                if (entries->next) {
                     BSTScatterTableKernel_NoOpFunctor_c8150();
-                    entries->unk10 = 0;
+                    entries->next = 0;
                 }
                 ++entries;
             } while (remaining);

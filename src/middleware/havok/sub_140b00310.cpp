@@ -10,7 +10,7 @@ namespace {
 // Struct_140b00310_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b00310_a3 {
     unsigned char _pad_0[0x50];
-    unsigned long long unk50;  // 50
+    unsigned long long wrappedGenerator;  // 50  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b00310_a3) == 0x58, "Struct_140b00310_a3 layout");
 }
@@ -30,11 +30,11 @@ extern "C" bool sub_140b00310(void* self, Opaque_140b00310_a2* context, Struct_1
             generatorClass = vtableClassRegistry->getClassFromVirtualInstance(toGenerator);
             if (generatorClass != (void*)DAT_14325d1b0)
                 break;
-            toGenerator = (Struct_140b00310_a3*)toGenerator->unk50;
+            toGenerator = (Struct_140b00310_a3*)toGenerator->wrappedGenerator;
         }
         if (generatorClass != (void*)hkbBehaviorReferenceGeneratorClass)
             break;
-        toGenerator = (Struct_140b00310_a3*)toGenerator->unk50;
+        toGenerator = (Struct_140b00310_a3*)toGenerator->wrappedGenerator;
     }
     return hkbContext_IsNodeActive(context, (unsigned long long)toGenerator, 0);
 }

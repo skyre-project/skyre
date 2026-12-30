@@ -32,7 +32,7 @@ static_assert(sizeof(Struct_1409563b0_rec) == 0x20, "Struct_1409563b0_rec layout
 namespace {
 // Struct_1409563b0_power: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1409563b0_power {
-    Struct_1409563b0_unk00* unk00;  // 00
+    Struct_1409563b0_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0xA];
     unsigned char unlockFlags;  // 12  src: GUESS (medium)
     unsigned char _pad_13[0x5];
@@ -99,7 +99,7 @@ extern "C" long long sub_1409563b0(SpendSoulCallback* self /* src: GUESS (medium
                             Struct_1409563b0_power* power;  // src: GUESS (low)
                             for (;; entry += 0x18) {
                                 power = (Struct_1409563b0_power*)*(char**)entry;
-                                bool t = (*(bool (**)(void*))(power->unk00)->unkB8)(power);
+                                bool t = (*(bool (**)(void*))(power->vtbl)->unkB8)(power);
                                 result = t;
                                 if (t) {
                                     if ((power->unlockFlags & 1) == 0)

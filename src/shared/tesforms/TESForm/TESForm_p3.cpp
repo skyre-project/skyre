@@ -45,7 +45,7 @@ namespace {
 // Struct_1401e35d0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401e35d0_this {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char fullName[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401e35d0_this) == 0x28, "Struct_1401e35d0_this layout");
 }
@@ -353,8 +353,8 @@ namespace {
 // Struct_1401d93c0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401d93c0_self {
     unsigned char _pad_0[0x88];
-    unsigned char unk88[0x28];          // 88  src: SHAPE (embedded object: address only)
-    unsigned char unkB0[0x8];           // B0  src: SHAPE (embedded object: address only)
+    unsigned char openCloseForm[0x28];          // 88  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char containerOpenClose[0x8];           // B0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401d93c0_self) == 0xB8, "Struct_1401d93c0_self layout");
 }
@@ -370,7 +370,7 @@ namespace {
 // Struct_140640050_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140640050_entry {
     unsigned char _pad_0[0x10];
-    Struct_140640050_entry_unk10* unk10;  // 10
+    Struct_140640050_entry_unk10* baseEffect;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140640050_entry) == 0x18, "Struct_140640050_entry layout");
 }
@@ -512,7 +512,7 @@ void TESForm::InitializeDataAllComponents() {
         return;
     case FormType::kCell:
         // TESFullName::InitializeDataComponent on the embedded name component at +0x20
-        TESFullName_InitializeDataComponent(((Struct_1401e35d0_this*)this)->unk20);
+        TESFullName_InitializeDataComponent(((Struct_1401e35d0_this*)this)->fullName);
         break;
     default:
         G g;
@@ -531,7 +531,7 @@ void TESForm::ClearDataAllComponents() {
     SKD_FN(1401e36e0);
     switch ((unsigned char)formType) {
     case FormType::kCell:
-        ((void (*)(void*))&TESFullName_ClearDataComponent)(((Struct_1401e35d0_this*)this)->unk20);  // TESFullName::ClearDataComponent
+        ((void (*)(void*))&TESFullName_ClearDataComponent)(((Struct_1401e35d0_this*)this)->fullName);  // TESFullName::ClearDataComponent
         break;
     case FormType::kScript:
     case FormType::kReference:
@@ -645,9 +645,9 @@ char* TESForm::GetAsOpenCloseForm() {
         switch (this->formType) {
         case FormType::kActivator:
         case FormType::kDoor:
-            return (char*)((Struct_1401d93c0_self*)this)->unk88;
+            return (char*)((Struct_1401d93c0_self*)this)->openCloseForm;
         case FormType::kContainer:
-            return (char*)((Struct_1401d93c0_self*)this)->unkB0;
+            return (char*)((Struct_1401d93c0_self*)this)->containerOpenClose;
         }
     }
     return 0;
@@ -750,7 +750,7 @@ TESForm* TESForm::CreateNewEnchantment(bool useAlt /* src: GUESS (low) */) {
         if (*(uint32_t*)&static_cast<TESEnchantableForm&>(*obj) > 0) {
             Struct_140640050_entry* entry = (Struct_140640050_entry*)*(char**)obj->addons;  // src: GUESS (low) first entry of list at +0x58
             if (entry) {
-                char* innerObj = (char*)&entry->unk10->unk20;  // src: GUESS (low) inner object at entry+0x10
+                char* innerObj = (char*)&entry->baseEffect->unk20;  // src: GUESS (low) inner object at entry+0x10
                 const char* name = (*(const char* (**)(char*))(*(uintptr_t*)innerObj + 0x28))(innerObj);  // src: GUESS (medium) name getter result
                 subObj->SetFullName(name);
             }

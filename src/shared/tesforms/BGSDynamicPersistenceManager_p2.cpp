@@ -31,7 +31,7 @@ struct Struct_ReleaseRef_a0_11 {
 namespace {
 // Struct_1402044e0_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402044e0_data_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char formID[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_8[0x4];
 };
 static_assert(sizeof(Struct_1402044e0_data_el) == 0xC, "Struct_1402044e0_data_el layout");
@@ -42,7 +42,7 @@ struct Struct_1402044e0_node;
 namespace {
 // Struct_1402044e0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402044e0_node {
-    unsigned int unk00;  // 00
+    unsigned int formID;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
     Struct_1402044e0_node* next;  // 08  src: GUESS (medium)
 };
@@ -99,7 +99,7 @@ struct BGSDynamicPersistenceManager;
 namespace {
 // Struct_140205600_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140205600_slot {
-    void* unk00;  // 00
+    void* task;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140205600_slot) == 0x8, "Struct_140205600_slot layout");
 }
@@ -162,7 +162,7 @@ unsigned BGSDynamicPersistenceManager::PromoteReferences(clib::BSTArray<void>* a
     hashSet.data = 0;
 
     for (unsigned i = 0; i < apRefDataArray->size; ++i) {
-        unsigned* entry = (unsigned*)((Struct_1402044e0_data_el*)apRefDataArray->data)[i].unk00;  // src: GUESS (medium)
+        unsigned* entry = (unsigned*)((Struct_1402044e0_data_el*)apRefDataArray->data)[i].formID;  // src: GUESS (medium)
         TESForm* form = TESForm_GetFormByNumericID(*entry);
         if (form) {
             TESObjectREFR* ref = form->AsReference2();
@@ -186,7 +186,7 @@ unsigned BGSDynamicPersistenceManager::PromoteReferences(clib::BSTArray<void>* a
             }
             bool found = false;
             if (node) {
-                while (node->unk00 != *entry) {
+                while (node->formID != *entry) {
                     node = node->next;
                     if ((char*)node == (char*)hashSet.sentinel)
                         goto notfound;
@@ -310,7 +310,7 @@ void BGSDynamicPersistenceManager::RunQueuedTasks() {
 
     for (i = 0; i < arr.count; ++i) {
         Struct_140205600_slot* slot = (Struct_140205600_slot*)&arr.data[i];  // src: GUESS (medium) element slot
-        BSTask* obj = (BSTask*)slot->unk00;  // src: GUESS (medium) element object
+        BSTask* obj = (BSTask*)slot->task;  // src: GUESS (medium) element object
         if (obj->taskState != 6) {
             obj->Run();
             obj->Finish();

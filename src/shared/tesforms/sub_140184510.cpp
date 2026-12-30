@@ -16,7 +16,7 @@ static_assert(sizeof(Struct_140184510_cur) == 0x10, "Struct_140184510_cur layout
 namespace {
 // Struct_140184510_dst: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140184510_dst {
-    long long unk00;  // 00
+    long long vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];
     long long nxt;  // 18  src: GUESS (medium)
 };
@@ -29,7 +29,7 @@ extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 extern "C" void sub_140184510(Struct_140184510_dst* dst /* src: GUESS (medium) */, long long* src /* src: GUESS (medium) */) {
     TagScope tag(0x61);  // src: GUESS (low)
 
-    int dstType = (*(long long (**)(long long*))(dst->unk00 + 8))((long long*)dst);  // src: GUESS (low)
+    int dstType = (*(long long (**)(long long*))(dst->vtbl + 8))((long long*)dst);  // src: GUESS (low)
     int srcType = (*(long long (**)(long long*))(*src + 8))(src);  // src: GUESS (low)
     if (dstType == srcType) {
         Struct_140184510_cur* head = (Struct_140184510_cur*)((long long*)dst + 2);  // src: GUESS (medium)

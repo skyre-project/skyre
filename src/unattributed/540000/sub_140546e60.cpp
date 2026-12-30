@@ -7,7 +7,7 @@ namespace {
 // Struct_140546e60_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140546e60_entry {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int flags;  // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140546e60_entry) == 0x10, "Struct_140546e60_entry layout");
 }
@@ -23,7 +23,7 @@ extern "C" unsigned int sub_140546e60(BSQueuedResourceCollection* self /* src: G
         unsigned int isMatch = 0;  // src: GUESS (high)
         // type bits 28-30 equal 1 or 2
         if (entry)
-            isMatch = (((entry->unk0C & 0x70000000u) - 0x10000000u) & 0xEFFFFFFFu) == 0;
+            isMatch = (((entry->flags & 0x70000000u) - 0x10000000u) & 0xEFFFFFFFu) == 0;
         matches += isMatch;
         offset += 0x10;
     }

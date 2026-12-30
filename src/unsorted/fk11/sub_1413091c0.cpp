@@ -7,7 +7,7 @@ namespace {
 // Struct_1413091c0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413091c0_a1 {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x48];          // 18  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x48];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char unk60[0x8];           // 60  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1413091c0_a1) == 0x68, "Struct_1413091c0_a1 layout");
@@ -45,7 +45,7 @@ struct LockGuard {
 }  // namespace
 
 extern "C" void sub_1413091c0(Struct_1413091c0_a1* object /* src: GUESS (low) */, Buf* source /* src: GUESS (medium) */) {
-    LockGuard guard((char*)&object->unk18);
+    LockGuard guard((char*)&object->lock);
     Buf* dst = (Buf*)&object->unk60;
     dst->len = 0;
     dst->sso[0] = 0;

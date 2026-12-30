@@ -6,9 +6,9 @@
 namespace {
 // Struct_140e082e0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e082e0_self {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x40];
-    unsigned char unk48[0x8];  // 48  src: SHAPE (embedded object: address only)
+    unsigned char staticTextDef[0x8];  // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e082e0_self) == 0x50, "Struct_140e082e0_self layout");
 }
@@ -18,8 +18,8 @@ extern "C" char DAT_141a2b938[];
 extern "C" GMemoryHeap* DAT_143275ae0;
 
 extern "C" void* sub_140e082e0(Struct_140e082e0_self* self, char flags /* src: GUESS (medium) */) {
-    GFxStaticTextCharacterDef_dtor(&self->unk48);
-    self->unk00 = GFxResource_vftable;
+    GFxStaticTextCharacterDef_dtor(&self->staticTextDef);
+    self->vtbl = GFxResource_vftable;
     if ((flags & 1) != 0) {
         if ((flags & 4) == 0) {
             GMemoryHeap* mm = GMemory_pGlobalHeap;

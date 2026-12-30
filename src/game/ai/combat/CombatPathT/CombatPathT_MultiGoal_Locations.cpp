@@ -25,7 +25,7 @@ namespace {
 // Struct_1408ead50_ref: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408ead50_ref {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408ead50_ref) == 0x10, "Struct_1408ead50_ref layout");
 }
@@ -96,7 +96,7 @@ unsigned int CombatPathT_MultiGoal_Locations::TryRunWithHeldRef() {
     Struct_1408ead50_ref* ref = (Struct_1408ead50_ref*)this->request;  // src: GUESS (medium)
     guard.p = ref;
     if (ref)
-        _InterlockedIncrement((volatile long*)ref->unk08);
+        _InterlockedIncrement((volatile long*)ref->refCount);
     bool ok = ((bool (*)(void* g, void* self, void* ref))CombatPathManager_QueueRequest)(CombatPathManager_pInstance, this, &guard);  // src: GUESS (medium)
     return (unsigned int)(bool)(ok);
 }

@@ -6,7 +6,7 @@
 namespace {
 // Struct_1405b93c0_item: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405b93c0_item {
-    void* unk00;  // 00
+    void* element;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405b93c0_item) == 0x8, "Struct_1405b93c0_item layout");
 }
@@ -28,7 +28,7 @@ extern "C" unsigned sub_1405b93c0(clib::BSTArray<void>* array /* src: GUESS (med
         index = BSTArrayBase_AddUninitialized(&array->size, &f, array->capacity, 8);  // src: GUESS (low)
         // -1 means the grow failed; nothing is stored in that case
         if (index != 0xFFFFFFFFu)
-            ((void**)*(void***)&array->data)[index] = item->unk00;
+            ((void**)*(void***)&array->data)[index] = item->element;
     } catch (...) {
         throw;
     }

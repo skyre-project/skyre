@@ -6,7 +6,7 @@ namespace {
 // Struct_14012a7d0_dst: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14012a7d0_dst {
     unsigned char _pad_0[0x38];
-    void* unk38;                        // 38
+    void* target;                        // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14012a7d0_dst) == 0x40, "Struct_14012a7d0_dst layout");
 }
@@ -15,7 +15,7 @@ namespace {
 // Struct_14012a7d0_src: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14012a7d0_src {
     unsigned char _pad_0[0x38];
-    void* unk38;                        // 38
+    void* target;                        // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14012a7d0_src) == 0x40, "Struct_14012a7d0_src layout");
 }
@@ -45,9 +45,9 @@ static inline void msvc_free_block(char* p, size_t n) {
 }
 
 extern "C" void sub_14012a7d0(Struct_14012a7d0_dst* dst, Struct_14012a7d0_src* src) {
-    void** o = (void**)src->unk38;
+    void** o = (void**)src->target;
     if (o) {
         void* r = ((void* (*)(void*, void*))((*(void***)o)[0]))(o, dst);
-        dst->unk38 = r;
+        dst->target = r;
     }
 }

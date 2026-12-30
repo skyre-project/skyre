@@ -12,7 +12,7 @@ namespace {
 // Struct_140627b20_message_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140627b20_message_2 {
     unsigned char _pad_0[0x18];
-    char* unk18;  // 18
+    char* command;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140627b20_message_2) == 0x20, "Struct_140627b20_message_2 layout");
 }
@@ -58,7 +58,7 @@ extern "C" long long sub_140627b20() {
     // Allocated record is handed to the UI queue as the message payload.
     Struct_140627b20_message* message = (Struct_140627b20_message*)BSTCreateFactoryManager_BSFixedString_IUIMessageData_16_Create(&g_pInterfaceStrings->bsUIMessageData);  // src: GUESS (medium)
     message->unk20 = 1;
-    BSFixedString_assign_b11e0(&((Struct_140627b20_message_2*)message)->unk18, &g_pInterfaceStrings->refreshMenu);
+    BSFixedString_assign_b11e0(&((Struct_140627b20_message_2*)message)->command, &g_pInterfaceStrings->refreshMenu);
     g_pUIMessageQueue->AddMessage(&g_pInterfaceStrings->mainMenu, 0, (IUIMessageData*)message);
     return 0;
 }

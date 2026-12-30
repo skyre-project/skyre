@@ -8,7 +8,7 @@ namespace {
 // Struct_14123e340_result: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14123e340_result {
     unsigned char _pad_0[0x4];
-    float unk04;  // 04
+    float fitness;  // 04  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14123e340_result) == 0x8, "Struct_14123e340_result layout");
 }
@@ -31,7 +31,7 @@ extern "C" __int64 sub_14123e340(BSPathSmootherPOVSearch* self /* src: GUESS (me
         return 0;
     }
     __int64 found = (__int64)result;  // src: GUESS (medium) copy of lookup result
-    result->unk04 = value;
+    result->fitness = value;
     AStarQueue_BSPathSmootherPOVNode_BSPathSmootherPOVLink_AddNode(&self->searchQueueMaxFitness, result);
     return found;  // src: GUESS (low)
 }

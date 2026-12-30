@@ -7,7 +7,7 @@
 namespace {
 // Struct_1405ea720_musicTypeOut: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405ea720_musicTypeOut {
-    void* unk00;  // 00
+    void* musicType;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405ea720_musicTypeOut) == 0x8, "Struct_1405ea720_musicTypeOut layout");
 }
@@ -22,6 +22,6 @@ extern "C" bool sub_1405ea720(BGSLoadGameBuffer* editorId /* src: GUESS (medium)
     bool found = editorId->ReadTag3(&formKey);  // src: GUESS (low)
     TESForm* form = TESForm_GetFormByNumericID((unsigned)formKey);  // src: GUESS (medium)
     // RTTI cast of the looked-up form to the music type descriptor.
-    musicTypeOut->unk00 = RTDynamicCast_a97da(form, 0, desc_1420db9f8, desc_1420de250, 0);
+    musicTypeOut->musicType = RTDynamicCast_a97da(form, 0, desc_1420db9f8, desc_1420de250, 0);
     return found;  // src: GUESS (low)
 }

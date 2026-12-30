@@ -19,7 +19,7 @@ namespace {
 // Struct_140374630_pquest: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140374630_pquest {
     unsigned char _pad_0[0x1A];
-    unsigned char unk1A;  // 1A
+    unsigned char formType;  // 1A  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140374630_pquest) == 0x1B, "Struct_140374630_pquest layout");
 }
@@ -28,7 +28,7 @@ namespace {
 // Struct_140374630_functorPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140374630_functorPtr {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140374630_functorPtr) == 0xC, "Struct_140374630_functorPtr layout");
 }
@@ -100,7 +100,7 @@ extern "C" unsigned int sub_140374630(SCRIPT_PARAMETER* apParameters /* name src
         }
         void* handlePolicy = ((BSScript__IVirtualMachine*)vmIface)->GetObjectHandlePolicy1();  // src: GUESS (low) policy object from the interface
         // GetHandleForObject(typeId, object): retail passes the object in r8 (it was dropped: a garbage handle)
-        long long objHandle = (*(long long (**)(void*, unsigned int, void*))(*(char**)handlePolicy + 0x20))(handlePolicy, pquest->unk1A, pquest);  // src: GUESS (medium) handle for the parsed object
+        long long objHandle = (*(long long (**)(void*, unsigned int, void*))(*(char**)handlePolicy + 0x20))(handlePolicy, pquest->formType, pquest);  // src: GUESS (medium) handle for the parsed object
         fn.vt = SetPapyrusVarFunctor_vftable;
         fn.p = &(*(volatile long*)vmIface);
         _InterlockedIncrement((volatile long*)&*(volatile int*)&vmIface->_refCount);
@@ -119,7 +119,7 @@ extern "C" unsigned int sub_140374630(SCRIPT_PARAMETER* apParameters /* name src
         BSScript_Object_ReleaseHeld(recordPair);
         BSFixedString_Release((BSStringPool__Entry*)&fixedRef);
         volatile Struct_140374630_functorPtr* functorPtr = (Struct_140374630_functorPtr*)fn.p;  // src: GUESS (medium) functor's refcounted object
-        if (functorPtr && _InterlockedExchangeAdd((volatile long*)&functorPtr->unk08, -1) == 1)
+        if (functorPtr && _InterlockedExchangeAdd((volatile long*)&functorPtr->refCount, -1) == 1)
             ((PolymorphicObject*)functorPtr)->DeletingDtor(1);
         BSScript_IForEachScriptObjectFunctor_dtor((void**)&fn);
         if (_InterlockedExchangeAdd((volatile long*)&*(volatile int*)&vmIface->_refCount, -1) == 1)

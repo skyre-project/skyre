@@ -29,7 +29,7 @@ namespace {
 // Struct_1405272e0_cur: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405272e0_cur {
     unsigned char _pad_0[0x28];
-    char* unk28;  // 28
+    char* next;  // 28  src: GUESS (low) (field of BGSWaterCollisionManager__BGSWaterUpdateI)
 };
 static_assert(sizeof(Struct_1405272e0_cur) == 0x30, "Struct_1405272e0_cur layout");
 }
@@ -156,7 +156,7 @@ BGSWaterCollisionManager__bshkAutoWater* BGSWaterCollisionManager__bshkAutoWater
             if ((char*)cur == (char*)updateI)
                 found = true;
             else
-                cur = (Struct_1405272e0_cur*)cur->unk28;
+                cur = (Struct_1405272e0_cur*)cur->next;
             if (!cur) {
                 if (found)
                     goto done;

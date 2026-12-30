@@ -6,7 +6,7 @@ namespace {
 // Struct_1411f0c10_base: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411f0c10_base {
     unsigned char _pad_0[0x24];
-    unsigned int unk24;  // 24
+    unsigned int capacity;  // 24  src: GUESS (medium)
     unsigned char _pad_28[0x18];
     unsigned long long entryBase;  // 40  src: GUESS (low)
 };
@@ -21,7 +21,7 @@ extern "C" void sub_1411f0c10(Struct_1411f0c10_base* self /* src: GUESS (high) *
     unsigned long long entryBase = base->entryBase;  // src: GUESS (medium)
     if (entryBase) {
         entry = (unsigned long long*)entryBase;
-        entryEndBound = entryBase + 0x18ULL * base->unk24;
+        entryEndBound = entryBase + 0x18ULL * base->capacity;
         bool foundLive = false;  // src: GUESS (low)
         do {
             // skip leading entries whose +0x10 slot is empty
@@ -32,7 +32,7 @@ extern "C" void sub_1411f0c10(Struct_1411f0c10_base* self /* src: GUESS (high) *
                 entry += 3;
         } while (!foundLive);
         _ReadWriteBarrier();  // compiler-only barrier, no hardware fence
-        entryEnd = (unsigned long long*)(entryBase + 0x18ULL * base->unk24);
+        entryEnd = (unsigned long long*)(entryBase + 0x18ULL * base->capacity);
     }
     while (entry != entryEnd) {
         if (visitResult != 1) break;

@@ -21,7 +21,7 @@ static_assert(sizeof(Struct_140e04e00_v15) == 0xC, "Struct_140e04e00_v15 layout"
 namespace {
 // Struct_140e04e00_v18: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e04e00_v18 {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     long long unk10;                    // 10
@@ -115,9 +115,9 @@ extern "C" GFxImageResource* sub_140e04e00(char* self, GFxResourceWeakLib* plib,
         pres = (Struct_140e04e00_v18*)(*(void* (**)(void*, unsigned, unsigned long long))(*(char**)unk48 + 0x50))((void*)unk48, 0x38u, 0);
         if (pres) {
             pres->unk10 = 0;
-            pres->unk00 = vtbl_141a2b938;
+            pres->vtbl = vtbl_141a2b938;
             pres->refCount = 1;
-            pres->unk00 = vtbl_141a3be78;
+            pres->vtbl = vtbl_141a3be78;
             pres->creatorRecord = 0;
             GFxResourceKey_ctor_06980((char*)&pres->resourceKey);
             if (creatorRecord) {

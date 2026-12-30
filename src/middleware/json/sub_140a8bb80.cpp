@@ -8,7 +8,7 @@ namespace {
 // Struct_140a8bb80_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140a8bb80_a1 {
     unsigned char _pad_0[0xC0];
-    char unkC0;  // C0
+    char allowSingleQuotes;  // C0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a8bb80_a1) == 0xC1, "Struct_140a8bb80_a1 layout");
 }
@@ -18,7 +18,7 @@ namespace {
 struct Struct_140a8bb80_a2 {
     unsigned char _pad_0[0x8];
     void* tokenStart;                        // 08  src: GUESS (low)
-    void* unk10;                        // 10
+    void* tokenEnd;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a8bb80_a2) == 0x18, "Struct_140a8bb80_a2 layout");
 }
@@ -79,7 +79,7 @@ extern "C" char sub_140a8bb80(Struct_140a848d0* self /* src: GUESS (medium) */, 
         goto L33;
     }
     case 0x27: {
-        if (!((Struct_140a8bb80_a1*)self)->unkC0)
+        if (!((Struct_140a8bb80_a1*)self)->allowSingleQuotes)
             goto L32;
         *type = 5;
         char c = 0;
@@ -256,6 +256,6 @@ L33:
 L34:
     *type = 0xD;
 L35:
-    token->unk10 = cur;
+    token->tokenEnd = cur;
     return 1;
 }

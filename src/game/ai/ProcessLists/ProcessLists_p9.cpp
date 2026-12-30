@@ -105,7 +105,7 @@ namespace {
 // Struct_140783ae0_filterInfo: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140783ae0_filterInfo {
     unsigned char _pad_0[0x2];
-    unsigned short unk02;               // 02
+    unsigned short collisionGroup;               // 02  src: GUESS (medium)
 };
 }
 namespace {
@@ -433,7 +433,7 @@ namespace {
 // Struct_14077be80_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14077be80_entry {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
+    unsigned char handleRefObject[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14077be80_entry) == 0x10, "Struct_14077be80_entry layout");
 }
@@ -441,7 +441,7 @@ namespace {
 // Struct_14077be80_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14077be80_p {
     unsigned char _pad_0[0x28];
-    unsigned int unk28;                 // 28
+    unsigned int refCount;                 // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14077be80_p) == 0x2C, "Struct_14077be80_p layout");
 }
@@ -503,7 +503,7 @@ namespace {
 // Struct_14077cfd0_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14077cfd0_refObj {
     unsigned char _pad_0[0xF8];
-    char* unkF8;                        // F8
+    char* currentProcess;                        // F8  src: GUESS (low) (field of Actor)
 };
 static_assert(sizeof(Struct_14077cfd0_refObj) == 0x100, "Struct_14077cfd0_refObj layout");
 }
@@ -513,7 +513,7 @@ struct Struct_14077cfd0_self {
     unsigned char _pad_0[0x30];
     void* highActorHandles;                        // 30
     unsigned char _pad_38[0x8];
-    unsigned int unk40;                 // 40
+    unsigned int highActorCount;                 // 40  src: GUESS (medium)
     unsigned char _pad_44[0x4];
 };
 static_assert(sizeof(Struct_14077cfd0_self) == 0x48, "Struct_14077cfd0_self layout");
@@ -948,7 +948,7 @@ namespace {
 struct Struct_14077eb20_handleList {
     void* handleArray;                        // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
-    unsigned int unk10;                 // 10
+    unsigned int handleCount;                 // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_14077eb20_handleList) == 0x18, "Struct_14077eb20_handleList layout");
@@ -1023,7 +1023,7 @@ struct Struct_140781b40_owner {
     unsigned char _pad_0[0x30];
     void* highActorHandles;                        // 30
     unsigned char _pad_38[0x8];
-    unsigned int unk40;                 // 40
+    unsigned int highActorCount;                 // 40  src: GUESS (medium)
     unsigned char _pad_44[0x4];
 };
 static_assert(sizeof(Struct_140781b40_owner) == 0x48, "Struct_140781b40_owner layout");
@@ -1127,7 +1127,7 @@ namespace {
 // Struct_140782700_c: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140782700_c {
     unsigned char _pad_0[0x48];
-    int unk48;                          // 48
+    int crimeId;                          // 48  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140782700_c) == 0x4C, "Struct_140782700_c layout");
 }
@@ -1177,7 +1177,7 @@ namespace {
 struct Struct_140782b50_handleArray {
     void* handles;                        // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
-    unsigned int unk10;                 // 10
+    unsigned int handleCount;                 // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140782b50_handleArray) == 0x18, "Struct_140782b50_handleArray layout");
@@ -1238,7 +1238,7 @@ namespace {
 // Struct_1407833d0_DAT_14219e570: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407833d0_DAT_14219e570 {
     unsigned char _pad_0[0x1A0];
-    unsigned char unk1A0[0x8];          // 1A0  src: SHAPE (embedded object: address only)
+    unsigned char initAnimPositionQueue[0x8];          // 1A0  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of ProcessLists)
 };
 static_assert(sizeof(Struct_1407833d0_DAT_14219e570) == 0x1A8, "Struct_1407833d0_DAT_14219e570 layout");
 }
@@ -1385,7 +1385,7 @@ namespace {
 struct Struct_140784770_item {
     char active;                         // 00  src: GUESS (low)
     unsigned char _pad_1[0x37];
-    unsigned int unk38;                 // 38
+    unsigned int targetHandle;                 // 38  src: GUESS (medium)
     unsigned char _pad_3C[0x4];
 };
 static_assert(sizeof(Struct_140784770_item) == 0x40, "Struct_140784770_item layout");
@@ -1478,7 +1478,7 @@ struct Struct_1407858c0_self {
     unsigned char _pad_0[0x30];
     void* highActorHandles;                        // 30
     unsigned char _pad_38[0x8];
-    unsigned int unk40;                 // 40
+    unsigned int highActorCount;                 // 40  src: GUESS (medium)
     unsigned char _pad_44[0x4];
 };
 static_assert(sizeof(Struct_1407858c0_self) == 0x48, "Struct_1407858c0_self layout");
@@ -1543,8 +1543,8 @@ namespace {
 // Struct_140786780_hit: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140786780_hit {
     unsigned char _pad_0[0x20];
-    char* unk20;                        // 20
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
+    char* handleRefObject;                        // 20  src: GUESS (medium)
+    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140786780_hit) == 0x30, "Struct_140786780_hit layout");
 }
@@ -2117,7 +2117,7 @@ void ProcessLists::DoUpdateLowList(bool forceUpdate /* src: GUESS (medium) */) {
             unsigned index = h & 0xFFFFF;  // src: GUESS (medium)
             unsigned bits = h & 0x3F00000;  // src: GUESS (medium)
             Struct_14077be80_entry* entry = (Struct_14077be80_entry*)&BSPointerHandleManager_5_HandleEntries[index * 4];  // src: GUESS (medium)
-            uintptr_t rawPtr = *(uintptr_t*)entry->unk08;  // src: GUESS (medium)
+            uintptr_t rawPtr = *(uintptr_t*)entry->handleRefObject;  // src: GUESS (medium)
             char* obj = rawPtr ? (char*)(rawPtr - 0x20) : nullptr;  // src: GUESS (medium)
 
             ref.Set(obj);
@@ -2125,7 +2125,7 @@ void ProcessLists::DoUpdateLowList(bool forceUpdate /* src: GUESS (medium) */) {
             unsigned entryFlags = *(unsigned*)entry;  // src: GUESS (medium)
             if ((entryFlags & 0x4000000) != 0 &&
                 (entryFlags & 0x3F00000) == bits &&
-                (((Struct_14077be80_p*)ref.p)->unk28 >> 11) == index) {
+                (((Struct_14077be80_p*)ref.p)->refCount >> 11) == index) {
 
                 Actor* p = (Actor*)(ref.p);  // src: GUESS (medium)
                 unsigned actorBits = p->boolBits;  // src: GUESS (medium)
@@ -2182,14 +2182,14 @@ int ProcessLists::SkipHighListFadeIn() {
     Struct_14077cfd0_self* self = (Struct_14077cfd0_self*)this;
     unsigned idx;  // src: GUESS (high) loop index over handle array
     char lastResult = 0;  // src: GUESS (medium) result of last handle resolve
-    for (idx = 0; idx < self->unk40; ++idx) {
+    for (idx = 0; idx < self->highActorCount; ++idx) {
         unsigned* handle = (unsigned*)((char*)self->highActorHandles + 4 * idx);  // src: GUESS (high) array element address
         Struct_14077cfd0_refObj* refObj = 0;  // src: GUESS (medium) resolved object from handle
         lastResult = BSPointerHandleManagerInterface_GetSmartPointer_676c0(handle, &refObj);  // src: GUESS (low)
         RefRelease release;  // src: GUESS (medium) RAII guard releasing refObj
         release.obj = (char*)refObj;
         if (refObj)
-            AIProcess_SkipFadeIn((AIProcess*)refObj->unkF8, (Actor*)refObj);
+            AIProcess_SkipFadeIn((AIProcess*)refObj->currentProcess, (Actor*)refObj);
     }
     return lastResult;  // src: GUESS (low)
 }
@@ -2654,7 +2654,7 @@ long long ProcessLists::NullOutActorsPackage(TESPackage* packageType /* src: GUE
         Struct_14077eb20_handleList* handleList = (Struct_14077eb20_handleList*)*handleListSlot;  // src: GUESS (medium)
         if (handleList) {
             unsigned entryIndex = 0;  // src: GUESS (high)
-            if (handleList->unk10) {
+            if (handleList->handleCount) {
                 do {
                     char* handleArray = (char*)handleList->handleArray;  // src: GUESS (medium)
                     Actor* resolved = 0;  // src: GUESS (high)
@@ -2686,7 +2686,7 @@ long long ProcessLists::NullOutActorsPackage(TESPackage* packageType /* src: GUE
                             (&static_cast<BSHandleRefObject&>(*actor))->DeleteThis();
                     }
                     entryIndex = entryIndex + 1;
-                } while (entryIndex < handleList->unk10);
+                } while (entryIndex < handleList->handleCount);
                 remainingSlots = prevRemaining;
             }
         }
@@ -2775,7 +2775,7 @@ void ProcessLists::MoveFollowersOnToPlayer() {
     unsigned index;  // src: GUESS (high)
     Actor* resolved;  // src: GUESS (medium)
     Actor* refObj;    // src: GUESS (medium)
-    for (index = 0; index < owner->unk40; ++index) {
+    for (index = 0; index < owner->highActorCount; ++index) {
         char* handleArray = (char*)owner->highActorHandles;  // src: GUESS (medium)
         resolved = 0;
         ((bool (*)(void* handle /* src: GUESS (medium) */, void* out /* src: GUESS (medium) */))BSPointerHandleManagerInterface_GetSmartPointer_676c0)(handleArray + 4 * index, &resolved);
@@ -2962,7 +2962,7 @@ char* ProcessLists::GetCrimeinGlobalCrimeList(unsigned type /* src: GUESS (mediu
     Struct_140782700_c* c = (Struct_140782700_c*)n->item;  // src: GUESS (medium)
     if (!c || found) return found;
     Node* nx = n->next;  // src: GUESS (medium)
-    if (c->unk48 == id) found = (char*)c;
+    if (c->crimeId == id) found = (char*)c;
     n = nx;
     if (!n) return found;
   }
@@ -3013,7 +3013,7 @@ void ProcessLists::RemoveActorInCombatFollowerFleeTargetLists(TESObjectREFR* con
   do {
     Struct_140782b50_handleArray* handleArray = (Struct_140782b50_handleArray*)*slot;  // src: GUESS (medium)
     if (handleArray) {
-      for (unsigned i = 0; i < handleArray->unk10; ++i) {  // src: GUESS (medium)
+      for (unsigned i = 0; i < handleArray->handleCount; ++i) {  // src: GUESS (medium)
         char* handles = (char*)handleArray->handles;  // src: GUESS (medium)
         Actor* handleOut = 0;  // src: GUESS (medium)
         BSPointerHandleManagerInterface_GetSmartPointer_676c0(handles + 4 * (size_t)i, &handleOut);
@@ -3098,7 +3098,7 @@ void ProcessLists::RunActorUpdate(float deltaTime /* src: GUESS (medium) */, boo
         char** processSlot = (char**)&actor->currentProcess;  // src: GUESS (medium)
         if (*processSlot) {
             unsigned handleValue = *handle;  // src: GUESS (medium)
-            Arr_1407833d0* targetArr = (Arr_1407833d0*)((Struct_1407833d0_DAT_14219e570*)(*(ProcessLists**)&ProcessLists_pInstance))->unk1A0;  // src: GUESS (medium)
+            Arr_1407833d0* targetArr = (Arr_1407833d0*)((Struct_1407833d0_DAT_14219e570*)(*(ProcessLists**)&ProcessLists_pInstance))->initAnimPositionQueue;  // src: GUESS (medium)
             if (FindInArr(targetArr, &handleValue) == 0xFFFFFFFF) {
                 if (!Actor_GetCurrentProcessType(actor /* src: GUESS (low) */)) {
                     bool runTargetUpdate = true;  // src: GUESS (medium)
@@ -3182,7 +3182,7 @@ unsigned ProcessLists::RunActorRagdollAnimationUpdates() {
                 ((unsigned char (*)(char*, char**))&Actor_GetRagdollPenetrationUtil)((char*)handleRef, (char**)&roomRef)) {
                 if (roomRef->attemptToInitializeNextUpdate) {
                     unsigned filterInfo; // src: GUESS (low)
-                    unsigned filter = ((Struct_140783ae0_filterInfo*)(actor->GetCollisionFilter(&filterInfo)))->unk02; // src: GUESS (low)
+                    unsigned filter = ((Struct_140783ae0_filterInfo*)(actor->GetCollisionFilter(&filterInfo)))->collisionGroup; // src: GUESS (low)
                     bhkRagdollPenetrationUtil* roomCopy = roomRef; // src: GUESS (low)
                     BSFadeNode* roomAabb = (BSFadeNode*)((TESObjectREFR*)actor)->Get3D2(); // src: GUESS (low)
                     roomCopy->Initialize(roomAabb, filter);
@@ -3338,7 +3338,7 @@ void ProcessLists::UpdateReferenceMuzzleFlashes(float delta /* src: GUESS (mediu
         if (item) {
             char active = item->active;  // src: GUESS (low)
             removed = (active == 0);
-            unsigned handle = item->unk38;  // src: GUESS (medium)
+            unsigned handle = item->targetHandle;  // src: GUESS (medium)
             HandleGuard guard;  // src: GUESS (medium)
             char* resolved = nullptr;  // src: GUESS (medium)
             BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&handle, &resolved);
@@ -3447,7 +3447,7 @@ void ProcessLists::StopAllActorsInDialog() {
     unsigned pending = 0;            // src: GUESS (low) bit 0 = a resolved ref is held
     int scratch = 0;                 // src: GUESS (low) out-slot passed to sub_14067f470
     unsigned index;                  // src: GUESS (high) loop counter
-    for (index = 0; index < self->unk40; ++index) {
+    for (index = 0; index < self->highActorCount; ++index) {
         unsigned* handles = (unsigned int*)self->highActorHandles;   // src: GUESS (medium) handle array
         Actor* resolved = 0;                               // src: GUESS (medium) object from handle
         BSPointerHandleManagerInterface_GetSmartPointer_676c0(handles + index, &resolved);
@@ -3646,8 +3646,8 @@ void ProcessLists::AlertActorsToDoorOpen(TESObjectREFR* target /* src: GUESS (lo
                     }
                 }
                 if (hit) {
-                    if ((_InterlockedDecrement((volatile long*)&hit->unk28) & 0x3FF) == 0)
-                        ((NiRefObject*)&hit->unk20)->DeleteThis();
+                    if ((_InterlockedDecrement((volatile long*)&hit->refCount) & 0x3FF) == 0)
+                        ((NiRefObject*)&hit->handleRefObject)->DeleteThis();
                     refObj = handleRef;
                 }
                 BSPathingLocation_dtor_b6ab0(pos);

@@ -8,7 +8,7 @@ namespace {
 // Struct_140d16b30_v2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d16b30_v2 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140d16b30_v2) == 0x18, "Struct_140d16b30_v2 layout");
@@ -38,7 +38,7 @@ extern "C" long long GASObject_Finalize_GC(void* p);  // 140d125c0
 extern "C" long long sub_140d16b30(GASAsFunctionObject* asFunctionObject) {
     GASAsFunctionObject* self = asFunctionObject;
     Struct_140d16b30_v2* unkC0 = (Struct_140d16b30_v2*)self->functionName;
-    if (--unkC0->unk10 == 0)
+    if (--unkC0->refCount == 0)
         GASStringNode_ReleaseNode((Obj*)unkC0);
     GArrayDataBase_dtor_16340(&(*(unsigned char(*)[32])(&self->Args)));
     GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, self->WithStack);

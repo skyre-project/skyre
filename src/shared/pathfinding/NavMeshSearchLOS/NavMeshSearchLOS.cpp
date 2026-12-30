@@ -20,7 +20,7 @@ namespace {
 // Struct_1404eeb30_ownedRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404eeb30_ownedRef {
     unsigned char _pad_0[0x70];
-    int unk70;  // 70
+    int refCount;  // 70  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404eeb30_ownedRef) == 0x74, "Struct_1404eeb30_ownedRef layout");
 }
@@ -29,7 +29,7 @@ namespace {
 // Struct_1404eeb30_ownedVcallObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404eeb30_ownedVcallObj {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1404eeb30_ownedVcallObj) == 0x10, "Struct_1404eeb30_ownedVcallObj layout");
@@ -39,7 +39,7 @@ namespace {
 // Struct_1404f0050_refCountedObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404f0050_refCountedObj {
     unsigned char _pad_0[0x70];
-    int unk70;  // 70
+    int refCount;  // 70  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404f0050_refCountedObj) == 0x74, "Struct_1404f0050_refCountedObj layout");
 }
@@ -48,7 +48,7 @@ namespace {
 // Struct_1404f0050_refHolder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404f0050_refHolder {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1404f0050_refHolder) == 0x10, "Struct_1404f0050_refHolder layout");
@@ -454,12 +454,12 @@ long long NavMeshSearchLOS::Destruct() {
     SKD_FN(1404eeb30);
     Struct_1404eeb30_ownedRef* ownedRef = (Struct_1404eeb30_ownedRef*)this->LOSMap;  // src: GUESS (low)
     (*(void**)(this)) = NavMeshSearchLOS_vftable;
-    if (ownedRef && _InterlockedExchangeAdd((volatile long*)&ownedRef->unk70, -1) == 1) {
+    if (ownedRef && _InterlockedExchangeAdd((volatile long*)&ownedRef->refCount, -1) == 1) {
         BSPathingLOSMap_dtor(ownedRef);
         reinterpret_cast<void (*)(void*, int)>(operator_delete_sized)(ownedRef, 0x78);
     }
     Struct_1404eeb30_ownedVcallObj* ownedVcallObj = (Struct_1404eeb30_ownedVcallObj*)this->currentRequest;  // src: GUESS (low)
-    if (ownedVcallObj && _InterlockedExchangeAdd((volatile long*)&ownedVcallObj->unk08, -1) == 1) {
+    if (ownedVcallObj && _InterlockedExchangeAdd((volatile long*)&ownedVcallObj->refCount, -1) == 1) {
         ((PolymorphicObject*)ownedVcallObj)->DeletingDtor(1);
     }
     return this->Destruct_1404e91f0();
@@ -541,12 +541,12 @@ NavMeshSearchLOS* NavMeshSearchLOS::DeletingDtor(unsigned int freeFlags /* src: 
     // reset vtable to base before releasing members
     (*(void**)(this)) = NavMeshSearchLOS_vftable;
     Struct_1404f0050_refCountedObj* refCountedObj = (Struct_1404f0050_refCountedObj*)this->LOSMap;  // src: GUESS (low)
-    if (refCountedObj && _InterlockedExchangeAdd((volatile long*)&refCountedObj->unk70, -1) == 1) {
+    if (refCountedObj && _InterlockedExchangeAdd((volatile long*)&refCountedObj->refCount, -1) == 1) {
         BSPathingLOSMap_dtor(refCountedObj);
         operator_delete_sized(refCountedObj, 0x78);
     }
     Struct_1404f0050_refHolder* refHolder = (Struct_1404f0050_refHolder*)this->currentRequest;  // src: GUESS (low)
-    if (refHolder && _InterlockedExchangeAdd((volatile long*)&refHolder->unk08, -1) == 1)
+    if (refHolder && _InterlockedExchangeAdd((volatile long*)&refHolder->refCount, -1) == 1)
         ((PolymorphicObject*)refHolder)->DeletingDtor(1);
     this->Destruct_1404e91f0();
     if (freeFlags & 1)

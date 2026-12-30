@@ -7,7 +7,7 @@ namespace {
 // Struct_140aefb90_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140aefb90_a3 {
     unsigned char _pad_0[0x98];
-    void* unk98;  // 98
+    void* nodes;  // 98  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140aefb90_a3) == 0xA0, "Struct_140aefb90_a3 layout");
 }
@@ -27,7 +27,7 @@ struct Opaque_140aefb90_a2;  // src: SHAPE (opaque placeholder: the pointer is o
 struct Opaque_140aefb90_a5;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 extern "C" long long sub_140aefb90(Opaque_140aefb90_a1* linker /* src: GUESS (medium) */, Opaque_140aefb90_a2* object /* src: GUESS (low) */, Struct_140aefb90_a3* graph /* src: GUESS (medium) */, unsigned flags /* src: GUESS (medium) */, Opaque_140aefb90_a5* outNodes /* src: GUESS (medium) */) {
     if ((flags & 1) && graph)
-        return hkbUtils_getNodesByClass(linker, graph->unk98, outNodes);
+        return hkbUtils_getNodesByClass(linker, graph->nodes, outNodes);
     Out o;
     o.v9 = 0x80000000u;
     o.p = nullptr;

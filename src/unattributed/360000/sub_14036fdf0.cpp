@@ -29,7 +29,7 @@ extern "C" char sub_14036fdf0(SCRIPT_PARAMETER* self /* src: GUESS (high) */, SC
                 Console_SetTargetREFR(formIdPtr);  // src: GUESS (low)
                 ModuleTlsBlock** tls = (ModuleTlsBlock**)__readgsqword(0x58);
                 // debug logging only when the TLS debug flag is set
-                if (tls[g_tls_index]->unk600) {
+                if (tls[g_tls_index]->systemOutput) {
                     const char* refName;  // src: GUESS (medium)
                     if (ref) {
                         logId = ref->formID;

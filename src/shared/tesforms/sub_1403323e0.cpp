@@ -12,7 +12,7 @@ namespace {
 // Struct_1403323e0_factionListA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403323e0_factionListA {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+    unsigned char actorBaseData[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403323e0_factionListA) == 0x38, "Struct_1403323e0_factionListA layout");
 }
@@ -21,7 +21,7 @@ namespace {
 // Struct_1403323e0_factionListB: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403323e0_factionListB {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+    unsigned char actorBaseData[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403323e0_factionListB) == 0x38, "Struct_1403323e0_factionListB layout");
 }
@@ -49,8 +49,8 @@ extern "C" char sub_1403323e0(TESObjectREFR* self /* src: GUESS (medium) */, TES
                 validTarget = target;
             if (factionListA && factionListB && validTarget) {
                 // Each rank lookup is strict only when the ref equals the global DAT_143230778.
-                int rankA = (signed char)TESActorBaseData_GetFactionRank((TESActorBaseData*)&factionListA->unk30, validTarget, (long long)refA == g_pPlayer);  // src: GUESS (medium)
-                int rankB = (signed char)TESActorBaseData_GetFactionRank((TESActorBaseData*)&factionListB->unk30, validTarget, (long long)otherRef == g_pPlayer);  // src: GUESS (medium)
+                int rankA = (signed char)TESActorBaseData_GetFactionRank((TESActorBaseData*)&factionListA->actorBaseData, validTarget, (long long)refA == g_pPlayer);  // src: GUESS (medium)
+                int rankB = (signed char)TESActorBaseData_GetFactionRank((TESActorBaseData*)&factionListB->actorBaseData, validTarget, (long long)otherRef == g_pPlayer);  // src: GUESS (medium)
                 if (rankA != -1 && rankB != -1)
                     *(double*)rankDiff = rankA - rankB;
             }

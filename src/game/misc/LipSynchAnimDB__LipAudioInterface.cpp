@@ -19,7 +19,7 @@ namespace {
 // Struct_140242d90_dataPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140242d90_dataPtr {
     unsigned char _pad_0[0x28];
-    int unk28;  // 28
+    int refCount;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140242d90_dataPtr) == 0x2C, "Struct_140242d90_dataPtr layout");
 }
@@ -77,7 +77,7 @@ int LipSynchAnimDB__LipAudioInterface::sub_140242d90(unsigned* handleKey /* src:
             if (((entry->state & 0x70000000) - 0x30000000 & 0xEFFFFFFF) == 0) {
                 Struct_140242d90_dataPtr* dataPtr = (Struct_140242d90_dataPtr*)guard.entry->data;  // src: GUESS (medium)
                 if (dataPtr) {
-                    _InterlockedIncrement((volatile long*)&dataPtr->unk28);
+                    _InterlockedIncrement((volatile long*)&dataPtr->refCount);
                     *outPtr = guard.entry->data + 0x28;
                 }
             }

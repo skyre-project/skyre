@@ -109,7 +109,7 @@ namespace {
 // Struct_1407300e0_follow: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407300e0_follow {
     unsigned char _pad_0[0x58];
-    float unk58;                        // 58
+    float pathingLocation;                        // 58  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407300e0_follow) == 0x5C, "Struct_1407300e0_follow layout");
 }
@@ -168,7 +168,7 @@ namespace {
 // Struct_140726ce0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140726ce0_p {
     unsigned char _pad_0[0xF8];
-    char* unkF8;                        // F8
+    char* effectContainer;                        // F8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140726ce0_p) == 0x100, "Struct_140726ce0_p layout");
 }
@@ -177,7 +177,7 @@ namespace {
 // Struct_14072b070_altRef: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14072b070_altRef {
     unsigned char _pad_0[0x60];
-    void* unk60;                        // 60
+    void* parentCell;                        // 60  src: GUESS (low) (field of TESObjectREFR)
 };
 static_assert(sizeof(Struct_14072b070_altRef) == 0x68, "Struct_14072b070_altRef layout");
 }
@@ -1637,7 +1637,7 @@ void AIProcess::SetCommandingActor(unsigned* ownerHandle /* src: GUESS (high) */
     oldOwner.p = 0;
     BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&middleHighData->commandingActor, &oldOwner.p);
     if (oldOwner.p) {
-      MagicTargetEffectContainer* controller = (MagicTargetEffectContainer*)(((Struct_140726ce0_p*)oldOwner.p)->unkF8);  // src: GUESS (medium)
+      MagicTargetEffectContainer* controller = (MagicTargetEffectContainer*)(((Struct_140726ce0_p*)oldOwner.p)->effectContainer);  // src: GUESS (medium)
       if (controller)
         controller->RemoveEntryByKey16((unsigned*)&notifyId);
     }
@@ -1650,7 +1650,7 @@ void AIProcess::SetCommandingActor(unsigned* ownerHandle /* src: GUESS (high) */
     newOwner.p = 0;
     BSPointerHandleManagerInterface_GetSmartPointer_8ff80(ownerHandle, &newOwner.p);
     if (newOwner.p) {
-      MagicTargetEffectContainer* controller = (MagicTargetEffectContainer*)(((Struct_140726ce0_p*)newOwner.p)->unkF8);  // src: GUESS (medium)
+      MagicTargetEffectContainer* controller = (MagicTargetEffectContainer*)(((Struct_140726ce0_p*)newOwner.p)->effectContainer);  // src: GUESS (medium)
       if (controller)
         controller->AddTarget(&notifyId, (Character*)newOwner.p);
     }
@@ -1736,7 +1736,7 @@ void AIProcess::FindBedChairs(TESObjectREFR* origin /* src: GUESS (medium) */, c
     ctx.owner = (char*)origin;
     ctx.flag = flag;
     if (altRef) {
-        TESDataHandler_EnumReferencesCloseToPoint(g_pTESDataHandler, (TESObjectCELL*)(((Struct_14072b070_altRef*)altRef)->unk60), altRef + 0x54, radius, altRef + 0x54, radius, (void*)EvaluateReferenceforSitSleep, &ctx);
+        TESDataHandler_EnumReferencesCloseToPoint(g_pTESDataHandler, (TESObjectCELL*)(((Struct_14072b070_altRef*)altRef)->parentCell), altRef + 0x54, radius, altRef + 0x54, radius, (void*)EvaluateReferenceforSitSleep, &ctx);
     } else {
         struct alignas(8) tmp_frame {    // frame_fix: retail frame object v37 (tmp), class 20
             void * tmp;  // 00
@@ -2320,7 +2320,7 @@ void AIProcess::ProcessSandBox_MiddleHigh(Actor* actor) {
     ActorMover_GetCurrentRequest(actor->actorMover, &follow);
     needRepath = false;
     if (follow) {
-      float* fpos = &follow->unk58;
+      float* fpos = &follow->pathingLocation;
       PathingCell* space = (PathingCell*)(*(char**)BSPathingLocation_GetCell(fpos));
       TESForm* ws = PathingCell_GetWorldSpace(space);
       TESObjectCELL* fcell = space->GetCell();

@@ -24,7 +24,7 @@ namespace {
 // Struct_140dabb30_buf: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140dabb30_buf {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08
+    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
 };
 }
 
@@ -119,7 +119,7 @@ extern "C" void** sub_140dabb30(GASEnvironment* environment, long long* linkageI
         char* movieRoot = GASEnvironment_GetMovieRoot((char*)environment);
         bool failed = (GFxMovieRoot_FindExportedResource(movieRoot, localDef, &pdata, &symbol) == 0);
         uintptr_t buf = (uintptr_t)symbol & ~(uintptr_t)3;
-        if (_InterlockedExchangeAdd((volatile long*)&((Struct_140dabb30_buf*)buf)->unk08[0], -1) == 1) {
+        if (_InterlockedExchangeAdd((volatile long*)&((Struct_140dabb30_buf*)buf)->refCount[0], -1) == 1) {
             GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)buf);
         }
         if (!failed && (((*(unsigned int(__fastcall**)(void*))(*(uintptr_t*)pdata.p0 + 0x10))(pdata.p0) & 0xFF00) == 0x100)) {

@@ -8,7 +8,7 @@ namespace {
 // Struct_140d0dfc0_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d0dfc0_a1 {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int payload;  // 08  src: GUESS (low) (field of GASValue)
 };
 static_assert(sizeof(Struct_140d0dfc0_a1) == 0xC, "Struct_140d0dfc0_a1 layout");
 }
@@ -23,7 +23,7 @@ extern "C" double DAT_141a27d28;
 
 extern "C" unsigned int sub_140d0dfc0(Val* ref /* src: GUESS (low) */, char* env /* src: GUESS (medium) */) {
     if (*(char*)ref == 4)
-        return ((Struct_140d0dfc0_a1*)ref)->unk08;
+        return ((Struct_140d0dfc0_a1*)ref)->payload;
     double v = GASValue_ToNumber(ref, env);
     if (v == 0.0 || (*(unsigned long long*)&v & 0x7FF0000000000000ULL) == 0x7FF0000000000000ULL)
         return 0;

@@ -14,8 +14,8 @@ namespace {
 // Struct_1402e8660_base: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402e8660_base {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x58];          // 30  src: SHAPE (embedded object: address only)
-    unsigned char unk88[0x8];           // 88  src: SHAPE (embedded object: address only)
+    unsigned char containerForm[0x58];          // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char npcContainer[0x8];           // 88  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402e8660_base) == 0x90, "Struct_1402e8660_base layout");
 }
@@ -50,9 +50,9 @@ TESContainer* TESObjectREFR::GetContainer() {
         uint8_t formType = base->formType;
         // form type 0x1C = container, 0x2B = NPC; each has its TESContainer at a different offset
         if (formType == 0x1C)
-            return (TESContainer*)((Struct_1402e8660_base*)base)->unk30;
+            return (TESContainer*)((Struct_1402e8660_base*)base)->containerForm;
         if (formType == 0x2B)
-            return (TESContainer*)((Struct_1402e8660_base*)base)->unk88;
+            return (TESContainer*)((Struct_1402e8660_base*)base)->npcContainer;
     }
     return nullptr;
 }

@@ -8,7 +8,7 @@ namespace {
 // Struct_1411843b0_unk10: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1411843b0_unk10 {
     unsigned char _pad_0[0x20];
-    long long unk20;  // 20
+    long long pHeap;  // 20  src: GUESS (low) (field of GFxDrawTextManager)
 };
 static_assert(sizeof(Struct_1411843b0_unk10) == 0x28, "Struct_1411843b0_unk10 layout");
 }
@@ -20,7 +20,7 @@ extern "C" void GFxTextDocView_ParseHtml_4f730(char* owner /* src: GUESS (medium
 extern "C" long long sub_1411843b0(GFxDrawTextImpl* self, unsigned short* name /* src: GUESS (low) */, unsigned long long id /* src: GUESS (low) */) {
     long long dispatchCtx[4];  // src: GUESS (low) -- scratch block shared by Dispatch, ProcessImageTags and the final call
     ((void (*)(char* provider /* src: GUESS (low) */))GFxDrawTextManager_CheckFontStatesChange)((char*)self->drawTextManager);
-    dispatchCtx[3] = ((Struct_1411843b0_unk10*)self->drawTextManager)->unk20;
+    dispatchCtx[3] = ((Struct_1411843b0_unk10*)self->drawTextManager)->pHeap;
     dispatchCtx[0] = 0;
     dispatchCtx[1] = 0;
     dispatchCtx[2] = 0;

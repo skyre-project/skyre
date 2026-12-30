@@ -58,7 +58,7 @@ namespace {
 // Struct_140d9d530_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of GFxTextClipboard at the same offsets
 struct Struct_140d9d530_self {
-    Struct_140d9d530_unk00* unk00;  // 00
+    Struct_140d9d530_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];
     void* PlainText;                        // 18
     void* PlainText_Length;                        // 20
@@ -131,5 +131,5 @@ long long GFxTextClipboard::SetText_140d9d530(void* initArg2__p, void* initArg3_
     void* name = "";  // src: GUESS (medium) empty-string fallback
     if (self->PlainText)
         name = self->PlainText;
-    return (*(long long (**)(void*, void*, void*))(self->unk00)->unk08)(self, name, self->PlainText_Length);
+    return (*(long long (**)(void*, void*, void*))(self->vtbl)->unk08)(self, name, self->PlainText_Length);
 }

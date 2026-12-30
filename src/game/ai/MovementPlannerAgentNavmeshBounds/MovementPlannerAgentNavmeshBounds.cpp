@@ -38,7 +38,7 @@ namespace {
 // Struct_14122d8d0_aspRequest: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_14122d8d0_aspRequest {
     unsigned char _pad_0[0xF8];
-    char* unkF8;                        // F8
+    char* defaultParameters;                        // F8  src: GUESS (medium)
 };
 }
 
@@ -468,7 +468,7 @@ void MovementPlannerAgentNavmeshBounds::SetNewPath(void** aspRequest /* name src
     SKD_FN(14122d8d0);
     // `this` is the IMovementPathManagerAgent sub-object at +0x20 (retail: MovementPlannerAgentNavmeshBounds's vtable for IMovementPathManagerAgent, slot 0x2); the object is `outer`
     MovementPlannerAgentNavmeshBounds* outer = reinterpret_cast<MovementPlannerAgentNavmeshBounds*>(reinterpret_cast<char*>(this) - 0x20);
-    MovementParameters* obj = (MovementParameters*)((Struct_14122d8d0_aspRequest*)(*aspRequest))->unkF8;  // src: GUESS (medium) [retyped obj -> MovementParameters: GUESS (confidence: medium), read off the code]
+    MovementParameters* obj = (MovementParameters*)((Struct_14122d8d0_aspRequest*)(*aspRequest))->defaultParameters;  // src: GUESS (medium) [retyped obj -> MovementParameters: GUESS (confidence: medium), read off the code]
     outer->normalizedDeceleration = obj->GetDeceleration();
     (*(int32_t*)&outer->timeSinceLastRequest) = 0x7F7FFFFF;  // max-float sentinel
     volatile long* newRef = *aspSolution;  // src: GUESS (medium)
@@ -482,7 +482,7 @@ void MovementPlannerAgentNavmeshBounds::SetNewPath(void** aspRequest /* name src
             operator_delete_sized((void*)oldRef, 0xB0);
         }
     }
-    obj = (MovementParameters*)((Struct_14122d8d0_aspRequest*)(*aspRequest))->unkF8;
+    obj = (MovementParameters*)((Struct_14122d8d0_aspRequest*)(*aspRequest))->defaultParameters;
     *(float*)&outer->normalizedPathSpeed = obj->GetMaxSpeed();
 }
 

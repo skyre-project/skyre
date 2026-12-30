@@ -214,7 +214,7 @@ LightEffect* LightEffect::Instantiate(TESObjectREFR* apCaster /* name src: FO4_P
     SKD_FN(1405c92f0);
     unsigned idx = g_tls_index;
     ModuleTlsBlock* tls = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)idx * 8);
-    volatile int* tagSlot = (volatile int*)&tls->allocTag;  // src: GUESS (confidence: medium)
+    volatile int* tagSlot = (volatile int*)&tls->memContext;  // src: GUESS (confidence: medium)
     TagScope tag(tagSlot, 0x5F);
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);

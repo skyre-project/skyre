@@ -38,10 +38,10 @@ struct TagScope {
     TagScope() {
         unsigned long long idx = g_tls_index;  // src: GUESS (medium) (TLS slot index)
         base = ((char**)__readgsqword(0x58))[idx];
-        old = ((ModuleTls*)base)->allocTag;
-        ((ModuleTls*)base)->allocTag = 0x1e;
+        old = ((ModuleTls*)base)->memContext;
+        ((ModuleTls*)base)->memContext = 0x1e;
     }
-    ~TagScope() { ((ModuleTls*)base)->allocTag = old; }
+    ~TagScope() { ((ModuleTls*)base)->memContext = old; }
 };
 }
 extern "C" unsigned int BSCRC32_GenerateCRC_e2510(void* out, const char* buf, unsigned int n);  // 140ce2510

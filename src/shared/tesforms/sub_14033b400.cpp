@@ -18,7 +18,7 @@ namespace {
 // Struct_14033b400_threadBlk: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14033b400_threadBlk {
     unsigned char _pad_0[0x650];
-    void* unk650;  // 650
+    void* storyEvent;  // 650  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14033b400_threadBlk) == 0x658, "Struct_14033b400_threadBlk layout");
 }
@@ -38,7 +38,7 @@ extern "C" unsigned int sub_14033b400(TESObjectREFR* self /* src: GUESS (low) */
     TESParameters_SplitParameter(queryObj, &queryA, &queryB);
     Opaque_14033b400_tlsBase* tlsBase = (Opaque_14033b400_tlsBase*)__readgsqword(0x58);  // src: GUESS (medium)
     Struct_14033b400_threadBlk* threadBlk = (Struct_14033b400_threadBlk*)((char**)tlsBase)[g_tls_index];  // src: GUESS (medium)
-    Opaque_14033b400_obj* obj = (Opaque_14033b400_obj*)threadBlk->unk650;  // src: GUESS (low)
+    Opaque_14033b400_obj* obj = (Opaque_14033b400_obj*)threadBlk->storyEvent;  // src: GUESS (low)
     float result = (float)(unsigned int)BGSStoryEventScriptFunctions_GetEventData(obj, queryA, queryB, callbackData);  // src: GUESS (medium)
     *outValue = result;
     return 1;

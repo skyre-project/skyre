@@ -120,8 +120,8 @@ namespace { struct Struct_140533200_node; }
 namespace {
 // Struct_140533200_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140533200_node {
-    unsigned int unk00;                 // 00
-    unsigned int unk04;                 // 04
+    unsigned int eventID;                 // 00  src: GUESS (medium)
+    unsigned int eventIndex;                 // 04  src: GUESS (medium)
     Struct_140533200_node* next;       // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140533200_node) == 0x10, "Struct_140533200_node layout");
@@ -354,12 +354,12 @@ unsigned BGSStoryEventManager::GetEventIndex(unsigned long long key /* src: GUES
     if (!node->next)
         return 0xFFFFFFFFu;
     // Walk the chain; node+8 is the next link and this+0x30 is the end sentinel.
-    while (node->unk00 != key32) {
+    while (node->eventID != key32) {
         node = node->next;
         if ((char*)node == (char*)this->registeredEventIDs.sentinel)
             return 0xFFFFFFFFu;
     }
-    return node->unk04;
+    return node->eventIndex;
 }
 
 namespace {

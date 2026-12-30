@@ -53,7 +53,7 @@ namespace {
 // Struct_1405baa30_source: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405baa30_source {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* baseEffect;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
     void* unk20;  // 20
 };
@@ -92,7 +92,7 @@ namespace {
 // Struct_1405bd6b0_nextNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405bd6b0_nextNode {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405bd6b0_nextNode) == 0x10, "Struct_1405bd6b0_nextNode layout");
 }
@@ -303,7 +303,7 @@ static_assert(sizeof(Struct_1405bc2d0_itemList) == 0x10, "Struct_1405bc2d0_itemL
 namespace {
 // Struct_1405bc750_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405bc750_node {
-    ScriptEffect* unk00;                // 00; src: GUESS (confidence: medium) (read off the code: vcall ScriptEffect)
+    ScriptEffect* activeEffect;                // 00; src: GUESS (confidence: medium) (read off the code: vcall ScriptEffect); name src: GUESS (medium)
     void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405bc750_node) == 0x10, "Struct_1405bc750_node layout");
@@ -550,7 +550,7 @@ ActiveEffect* ActiveEffect::Construct(TESObjectREFR* apCaster /* name src: FO4_P
 
     this->magnitude = EffectItem_GetMagnitude(source);
 
-    EffectSetting* effData = (EffectSetting*)((Struct_1405baa30_source*)source)->unk10;  // src: GUESS (medium) (source's data block)
+    EffectSetting* effData = (EffectSetting*)((Struct_1405baa30_source*)source)->baseEffect;  // src: GUESS (medium) (source's data block)
     float taperValue = 0.0f;  // src: GUESS (low) (scratch float)
     float taperTime;  // src: GUESS (low) (base magnitude)
     if ((effData->data.flags & 0x600) == 0)
@@ -907,7 +907,7 @@ __int64 ActiveEffect::InRange() {
                     unsigned long long* nextLink;  // src: GUESS (low)
                     clib::BSSimpleList<ReferenceEffect*>* hitRef;  // src: GUESS (low)
                     for (nextNode = (Struct_1405bd6b0_nextNode*)hitList->next; nextNode; *(unsigned long long*)& hitList->next = (unsigned long long)nextNode) {
-                        nextLink = &nextNode->unk08;
+                        nextLink = &nextNode->next;
                         nextNode = (Struct_1405bd6b0_nextNode*)*nextLink;
                         *nextLink = 0;
                         hitRef = hitList->next;
@@ -1110,8 +1110,8 @@ long long ActiveEffect::FinishLoadActiveEffectList(BGSLoadGameBuffer* self /* sr
     if (list) {
         Struct_1405bc750_node* node = list;  // src: GUESS (high)
         do {
-            if (node->unk00)
-                ret = node->unk00->FinishLoadGame(self);
+            if (node->activeEffect)
+                ret = node->activeEffect->FinishLoadGame(self);
             node = (Struct_1405bc750_node*)node->next;
         } while (node);
     }

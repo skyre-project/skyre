@@ -17,7 +17,7 @@
 namespace {
 // Struct_140fec2d0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fec2d0_entry {
-    void* unk00;  // 00
+    void* name;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140fec2d0_entry) == 0x8, "Struct_140fec2d0_entry layout");
 }
@@ -436,7 +436,7 @@ void NiBSBoneLODController::ClearBoneLODEntries() {
             // each table slot points to a pointer to a 0x10-byte entry
             Struct_140fec2d0_entry* entry = (Struct_140fec2d0_entry*)*(char***)(((char*)this->lodBoneArrays.data) + 8 * entryIndex);  // src: GUESS (medium)
             if (entry) {
-                crt_NiFree((char*)entry->unk00);
+                crt_NiFree((char*)entry->name);
                 operator_delete_sized(entry, 0x10);
             }
             ++entryIndex;

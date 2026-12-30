@@ -8,7 +8,7 @@ namespace {
 // Struct_140e408e0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e408e0_self {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
+    unsigned char segments[0x8];           // 18  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned long long count;           // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e408e0_self) == 0x28, "Struct_140e408e0_self layout");
@@ -33,7 +33,7 @@ extern "C" Iter* sub_140e408e0(Struct_140e408e0_self* self, Iter* out /* src: GU
     int64_t lo = 0;  // src: GUESS (medium) binary search lower bound
     if (count) {
         int64_t n = self->count;  // src: GUESS (medium) remaining search width
-        Elem*** arrPtr = (Elem***)&self->unk18;  // src: GUESS (medium) pointer to segment array
+        Elem*** arrPtr = (Elem***)&self->segments;  // src: GUESS (medium) pointer to segment array
         if (n > 0) {
             Elem** data = *arrPtr;  // src: GUESS (medium) segment array base
             do {

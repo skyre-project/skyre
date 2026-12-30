@@ -36,7 +36,7 @@ struct Opaque_141223960_scrapData;
 namespace {
 // Struct_141223960_pa: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141223960_pa {
-    void* unk00;                        // 00
+    void* agent;                        // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141223960_pa) == 0x8, "Struct_141223960_pa layout");
 }
@@ -191,7 +191,7 @@ struct Struct_141223eb0_self {
     unsigned char _pad_0[0x48];
     void* children;                        // 48  src: GUESS (low)
     unsigned char _pad_50[0x8];
-    unsigned int unk58;                 // 58
+    unsigned int agentCount;                 // 58  src: GUESS (medium)
     unsigned char _pad_5C[0x4];
 };
 static_assert(sizeof(Struct_141223eb0_self) == 0x60, "Struct_141223eb0_self layout");
@@ -268,8 +268,8 @@ void MovementHandlerArbiter::Init(BSPathingStreamSimpleBufferRead* query /* src:
             {
                 void** base = (void**)(*(void**)&this->agentsA);  // src: GUESS (medium)
                 Struct_141223960_pa* pa = (Struct_141223960_pa*)(base + matchIdx);  // src: GUESS (medium)
-                Opaque_141223960_tmp* tmp = (Opaque_141223960_tmp*)pa->unk00;  // src: GUESS (medium)
-                pa->unk00 = base[i];
+                Opaque_141223960_tmp* tmp = (Opaque_141223960_tmp*)pa->agent;  // src: GUESS (medium)
+                pa->agent = base[i];
                 base[i] = tmp;
             }
         }
@@ -488,7 +488,7 @@ void* MovementHandlerArbiter::UpdateLargeDelta_141223eb0(void* arg__p) {
     void* lastResult = &localVec;  // src: GUESS (medium) returned when there are no children
     Opaque_141223eb0_localPtr* localPtr = (Opaque_141223eb0_localPtr*)&localVec;  // src: GUESS (medium) address passed to each child's callback
     unsigned index = 0;  // src: GUESS (high) loop counter
-    for (; index < self->unk58; index++) {
+    for (; index < self->agentCount; index++) {
         char** children = (char**)self->children;  // src: GUESS (medium) child pointer array
         char* child = children[index];  // src: GUESS (medium) current child object
         lastResult = (*(void* (**)(void*, void*))(*(char**)child + 0x18))(child, &localPtr);

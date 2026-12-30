@@ -7,7 +7,7 @@ namespace {
 // Struct_140d86a70_result: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d86a70_result {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char logBase[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d86a70_result) == 0x20, "Struct_140d86a70_result layout");
 }
@@ -26,7 +26,7 @@ extern "C" __int64 sub_140d86a70(GASLoadVarsProto* fnCall /* src: GUESS (medium)
         return sub_140d0dd80_r((char*)fnCall, str_LoadVars, nullptr, nullptr);
     Struct_140d86a70_result* result = (Struct_140d86a70_result*)sub_140d0cfd0_r((char*)fnCall);
     if (result)
-        return GFxLogBase_GFxLog_LogScriptError((char*)&result->unk18, str_LoadVarsAddRequestHeaderIsNotImplemented);
+        return GFxLogBase_GFxLog_LogScriptError((char*)&result->logBase, str_LoadVarsAddRequestHeaderIsNotImplemented);
     return (__int64)result;
 }
 

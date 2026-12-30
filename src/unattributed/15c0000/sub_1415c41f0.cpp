@@ -30,7 +30,7 @@ static_assert(sizeof(Struct_1415c41f0_curEntry) == 0x70, "Struct_1415c41f0_curEn
 namespace {
 // Struct_1415c41f0_imgObj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415c41f0_imgObj {
-    Struct_1415c41f0_unk00* unk00;  // 00
+    Struct_1415c41f0_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0xA8];
     long long texObj;  // B0  src: GUESS (low)
 };
@@ -61,7 +61,7 @@ static_assert(sizeof(Struct_1415c41f0_texRes) == 0x10, "Struct_1415c41f0_texRes 
 namespace {
 // Struct_1415c41f0_imgObjB: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415c41f0_imgObjB {
-    Struct_1415c41f0_unk00* unk00;  // 00
+    Struct_1415c41f0_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x4];
     unsigned char topLeft[0x8];           // 0C  src: GUESS (medium)
     float right;                        // 14  src: GUESS (medium)
@@ -220,16 +220,16 @@ extern "C" long long sub_1415c41f0(Struct_1415c41f0* self /* src: GUESS (high) *
                     *(uint64_t*)&outerRect.x1 = 0;
                     outerRect.x2 = imgW;
                     outerRect.y2 = imgH;
-                    (*(void (**)(void*, RectF*))(imgObj->unk00)->unk40)(imgObj, &outerRect);
+                    (*(void (**)(void*, RectF*))(imgObj->vtbl)->unk40)(imgObj, &outerRect);
 
                     Struct_1415c41f0_imgObjB* imgObjB = (Struct_1415c41f0_imgObjB*)*(char**)(((char**)self->imageEntries)[entIdx] + 0x58);  // src: GUESS (medium)
                     _mm_storeu_ps((float*)&sizeVec, kVec4_0_0_670_370);
-                    if (imgObjB->unk00 == (void*)vtbl_141b59880) {
+                    if (imgObjB->vtbl == (void*)vtbl_141b59880) {
                         (*(uint64_t*)&imgObjB->topLeft) = 0;
                         imgObjB->right = 670.0f;
                         imgObjB->bottom = 370.0f;
                     } else {
-                        (*(void (**)(void*, __m128*))(imgObjB->unk00)->unk40)(imgObjB, &sizeVec);
+                        (*(void (**)(void*, __m128*))(imgObjB->vtbl)->unk40)(imgObjB, &sizeVec);
                     }
 
                     sub_1415c4ed0(self, *(void**)(((char**)self->imageEntries)[entIdx] + 0x58));

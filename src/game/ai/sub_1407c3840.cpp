@@ -5,14 +5,14 @@ namespace {
 // Struct_1407c3840_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407c3840_self {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int count;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407c3840_self) == 0x14, "Struct_1407c3840_self layout");
 }
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 
 extern "C" void sub_1407c3840(Struct_1407c3840_self* self /* src: GUESS (medium) */, int index /* src: GUESS (medium) */, unsigned int removeCount /* src: GUESS (medium) */) {
-    int* countField = &self->unk10;  // src: GUESS (medium)
+    int* countField = &self->count;  // src: GUESS (medium)
     int count = *countField;  // src: GUESS (medium)
     unsigned int moveCount = removeCount;  // src: GUESS (medium)
     unsigned int tail = (unsigned int)count - (unsigned int)index - removeCount;  // src: GUESS (low)

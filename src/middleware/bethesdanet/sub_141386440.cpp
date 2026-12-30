@@ -8,7 +8,7 @@ namespace {
 // Struct_141386440_t: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141386440_t {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141386440_t) == 0xC, "Struct_141386440_t layout");
 }
@@ -28,7 +28,7 @@ extern "C" void* sub_141386440(void** source /* src: GUESS (medium) */) {
     v.b = 0;
     Struct_141386440_t* t = (Struct_141386440_t*)source[1];
     if (t) {
-        _InterlockedIncrement((volatile long*)&t->unk08);
+        _InterlockedIncrement((volatile long*)&t->refCount);
     }
     v.b = source[1];
     v.a = source[0];

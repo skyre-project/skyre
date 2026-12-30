@@ -9,15 +9,15 @@ namespace {
 // Struct_140f244f0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f244f0_a1 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int position;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0xC];
-    void* unk18;  // 18
+    void* writeFn;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140f244f0_a1) == 0x20, "Struct_140f244f0_a1 layout");
 }
 extern "C" int sub_140f244f0(Struct_140f244f0_a1* object /* src: GUESS (low) */, Opaque_140f244f0_a2* buffer /* src: GUESS (low) */) {
     int componentSize = 4;
-    int result = (((int (*)(char*, void*, int, int*, int))object->unk18))((char*)object, buffer, 4, &componentSize, 1);
-    object->unk08 += result;
+    int result = (((int (*)(char*, void*, int, int*, int))object->writeFn))((char*)object, buffer, 4, &componentSize, 1);
+    object->position += result;
     return result;
 }

@@ -31,7 +31,7 @@ namespace {
 // Struct_14080f590_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14080f590_self {
     unsigned char _pad_0[0x24];
-    unsigned int unk24;  // 24
+    unsigned int updateInterval;  // 24  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14080f590_self) == 0x28, "Struct_14080f590_self layout");
 }
@@ -49,7 +49,7 @@ namespace {
 // Struct_14080f730_result: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14080f730_result {
     unsigned char _pad_0[0x10];
-    Struct_14080f730_unk10* unk10;  // 10
+    Struct_14080f730_unk10* inventory;  // 10  src: GUESS (low) (field of CombatController)
 };
 static_assert(sizeof(Struct_14080f730_result) == 0x18, "Struct_14080f730_result layout");
 }
@@ -115,7 +115,7 @@ CombatAreaHoldPosition* CombatAreaHoldPosition::Construct_14080f590(char* owner 
     unsigned* srcPtr = src->GetHandle(&tmpVal);  // src: GUESS (medium)
     this->refHandle = *srcPtr;
     *(unsigned int*)&self->updateTimer = AITimer_fTimer;
-    ((Struct_14080f590_self*)self)->unk24 = 0x3e800000u;
+    ((Struct_14080f590_self*)self)->updateInterval = 0x3e800000u;
     // Final vtable for the HoldPosition class.
     *(void**)self = CombatAreaHoldPosition_vftable;
     this->priority = 3;
@@ -154,11 +154,11 @@ __int64 CombatAreaHoldPosition::Update_14080f730() {
     Struct_14080f730_result* result = (Struct_14080f730_result*)CombatController_IsFleeing((char*)this->combatController);  // src: GUESS (low) -- flag test on the cached ref
     if ((char)(__int64)result ||
         (result = (Struct_14080f730_result*)this->combatController,
-         fCombatRangedDistance > result->unk10->unk1B8)) {
+         fCombatRangedDistance > result->inventory->unk1B8)) {
         this->isEnabled = 0;
     }
     *(float*)&this->updateTimer = (*(float*)&AITimer_fTimer);
-    ((Struct_14080f590_self*)this)->unk24 = 0x3f800000u;
+    ((Struct_14080f590_self*)this)->updateInterval = 0x3f800000u;
     return (__int64)result;  // src: GUESS (low)
 }
 

@@ -54,7 +54,7 @@ struct TlsRestore {
 extern "C" unsigned int sub_141562f70(Struct_141562f70_list* list /* src: GUESS (low) */, Struct_141562f70_listHead* listHead /* src: GUESS (medium) */, int nodeTag /* src: GUESS (low) */, u64 payload /* src: GUESS (medium) */) {
     ModuleTlsBlock** tlsBlock = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium)
     unsigned int tlsSlot = g_tls_index;  // src: GUESS (medium)
-    unsigned int* tlsState = &tlsBlock[tlsSlot]->allocTag;  // src: GUESS (medium)
+    unsigned int* tlsState = &tlsBlock[tlsSlot]->memContext;  // src: GUESS (medium)
     unsigned int savedState = *tlsState;  // src: GUESS (medium)
     TlsRestore restore = {tlsState, savedState};  // src: GUESS (low)
     *tlsState = 0x1C;

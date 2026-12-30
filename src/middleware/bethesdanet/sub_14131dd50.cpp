@@ -7,7 +7,7 @@ namespace {
 // Struct_14131dd50_v10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14131dd50_v10 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14131dd50_v10) == 0xC, "Struct_14131dd50_v10 layout");
 }
@@ -23,7 +23,7 @@ extern "C" long long sub_14131dd50(void** sharedSession /* src: GUESS (medium) *
     copy[1] = 0;
     Struct_14131dd50_v10* controlBlock = (Struct_14131dd50_v10*)sharedSession[1];
     if (controlBlock) {
-        _InterlockedIncrement((volatile long*)&controlBlock->unk08);
+        _InterlockedIncrement((volatile long*)&controlBlock->refCount);
         controlBlock = (Struct_14131dd50_v10*)sharedSession[1];
     }
     long long service = *serviceRef;

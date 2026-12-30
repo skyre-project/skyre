@@ -7,8 +7,8 @@ namespace {
 // Struct_141454ec0_a2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141454ec0_a2 {
     unsigned char _pad_0[0x720];
-    unsigned long long unk720;          // 720
-    unsigned long long unk728;          // 728
+    unsigned long long catalogItemId;          // 720  src: GUESS (medium)
+    unsigned long long catalogId;          // 728  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141454ec0_a2) == 0x730, "Struct_141454ec0_a2 layout");
 }
@@ -100,12 +100,12 @@ extern "C" void sub_141454ec0(const char* jsonObject /* src: GUESS (low) */, uin
     tmp = 0;
     if (!ReadJsonUInt64((void**)&ctxNumbers, "catalog_item_id", &tmp, 0, 0))
         return;
-    ((Struct_141454ec0_a2*)item)->unk720 = tmp;
+    ((Struct_141454ec0_a2*)item)->catalogItemId = tmp;
 
     tmp = 0;
     if (!ReadJsonUInt64((void**)&ctxNumbers, "catalog_id", &tmp, 0, 0))
         return;
-    ((Struct_141454ec0_a2*)item)->unk728 = tmp;
+    ((Struct_141454ec0_a2*)item)->catalogId = tmp;
 
     if (!ReadJsonEnum_4e850((char*)&ctxEnums, "status", (long long (*)(char*, char*))&bnet_Catalog_ParseItemStatus, (int*)(item + 0x8C0), 0))
         return;

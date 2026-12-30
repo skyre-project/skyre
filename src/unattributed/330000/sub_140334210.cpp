@@ -36,7 +36,7 @@ extern "C" char sub_140334210(TESObjectREFR* self /* src: GUESS (medium) */, TES
             }
             ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (low)
             // debug log gated by a TLS flag
-            if (tlsBlock->unk600)
+            if (tlsBlock->systemOutput)
                 ConsoleLog_PrintLine(g_pConsoleLog, str_GetFactionRankF, rank);
         }
     }

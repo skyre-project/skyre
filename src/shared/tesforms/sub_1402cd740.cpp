@@ -28,7 +28,7 @@ struct Restore {
 extern "C" void sub_1402cd740() {
     unsigned tlsSlot = g_tls_index;  // src: GUESS (medium) index into the per-thread TLS table
     ModuleTlsBlock** tlsBlock = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium) TEB->ThreadLocalStoragePointer
-    unsigned* tlsFlag = &tlsBlock[tlsSlot]->allocTag;  // src: GUESS (medium) per-thread flag word
+    unsigned* tlsFlag = &tlsBlock[tlsSlot]->memContext;  // src: GUESS (medium) per-thread flag word
     Restore tagRestore = {tlsFlag, *tlsFlag};  // src: GUESS (high) restores the old flag on scope exit
     *tlsFlag = 0x42;
 

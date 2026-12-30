@@ -15,7 +15,7 @@ namespace {
 // Struct_14093a700_payload: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14093a700_payload {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int type;  // 10  src: GUESS (low) (field of HUDData)
 };
 static_assert(sizeof(Struct_14093a700_payload) == 0x14, "Struct_14093a700_payload layout");
 }
@@ -61,7 +61,7 @@ bool StealthMeter::ProcessMessage(UIMessage* message__p /* src: GUESS (high) */)
     if (!message)
         return 0;
     Struct_14093a700_payload* payload = (Struct_14093a700_payload*)message->data;  // src: GUESS (low)
-    if (!payload || payload->unk10 != 0x18)
+    if (!payload || payload->type != 0x18)
         return 0;
     int fadeState = ((HUDData*)payload)->typeData;  // src: GUESS (low)
     char stealthOn = *(char*)&((HUDData*)payload)->show;  // src: GUESS (medium)

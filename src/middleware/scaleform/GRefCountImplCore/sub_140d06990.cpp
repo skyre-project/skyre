@@ -23,7 +23,7 @@ static_assert(sizeof(Struct_140d06990_self) == 0x28, "Struct_140d06990_self layo
 namespace {
 // Struct_140d06990_v4: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d06990_v4 {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned int refCount;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     void* ownerLib;                        // 10  src: GUESS (medium)
@@ -51,9 +51,9 @@ extern "C" void* sub_140d06990(GFxResourceLib* self, bool debugFlag /* src: GUES
     GMemoryHeap* mm = GMemory_pGlobalHeap;
     Struct_140d06990_v4* weakLibNode = (Struct_140d06990_v4*)mm->vtbl->Alloc_A(mm, 0x50, 0);
     if (weakLibNode) {
-        weakLibNode->unk00 = GRefCountImplCore_vftable;
+        weakLibNode->vtbl = GRefCountImplCore_vftable;
         weakLibNode->refCount = 1;
-        weakLibNode->unk00 = GFxResourceWeakLib_vftable;
+        weakLibNode->vtbl = GFxResourceWeakLib_vftable;
         GLock_ctor(&weakLibNode->lock, 0);
         weakLibNode->unk40 = 0;
         weakLibNode->img = 0;

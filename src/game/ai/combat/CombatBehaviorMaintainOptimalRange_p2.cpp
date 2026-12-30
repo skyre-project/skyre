@@ -112,7 +112,7 @@ char CombatBehaviorMaintainOptimalRange::Update() {
         RelRef targetGuard;  // src: GUESS (low)
         targetGuard.p = 0;
         ModuleTlsBlock* threadState = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[*(unsigned*)g_tls_index];  // src: GUESS (medium)
-        Struct_1408c48e0_combat* combat = (Struct_1408c48e0_combat*)threadState->unk6A0;  // src: GUESS (low)
+        Struct_1408c48e0_combat* combat = (Struct_1408c48e0_combat*)threadState->currentThread;  // src: GUESS (low)
         Struct_1408c48e0_combatData* combatData = (Struct_1408c48e0_combatData*)combat->controller->unk20;  // src: GUESS (low)
         char* targetObj = 0;  // src: GUESS (medium)
         unsigned targetHandle;  // src: GUESS (low)
@@ -130,7 +130,7 @@ char CombatBehaviorMaintainOptimalRange::Update() {
             BSPointerHandleManagerInterface_GetSmartPointer_676c0(&handleKeyCopyA, &targetObj);
             targetGuard.p = targetObj;
             targetRoot = (Struct_1408c48e0_targetRoot*)targetObj;
-            combat = (Struct_1408c48e0_combat*)threadState->unk6A0;
+            combat = (Struct_1408c48e0_combat*)threadState->currentThread;
         }
         combatData = (Struct_1408c48e0_combatData*)combat->controller->unk20;
         RelRef otherGuard;  // src: GUESS (low)
@@ -157,7 +157,7 @@ char CombatBehaviorMaintainOptimalRange::Update() {
         // Reposition only if the target check passes and the placement test fails
         if (CombatPath_GetPathDestination((char*)refHandle->path, posBuf) && !CombatUtilities_CheckMovementAngle(&targetRoot->position, posBuf, &otherRoot->position, *(float*)fCombatMaintainOptimalDistanceMaxAngle * *(float*)kFloat_0p01745329)) {
             CombatPath_Stop((long long*)refHandle->path);
-            CombatBehaviorThread_Ascend((char*)threadState->unk6A0);
+            CombatBehaviorThread_Ascend((char*)threadState->currentThread);
         }
         // Stamp the throttle with the current time and reset the 0.1s interval
         *(unsigned int*)&throttle->checkPathTimer.startTime = *(unsigned*)AITimer_fTimer;

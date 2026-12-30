@@ -31,7 +31,7 @@ static_assert(sizeof(Struct_140b48b90_s_2) == 0x68, "Struct_140b48b90_s_2 layout
 namespace {
 // Struct_140b48b90_s: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b48b90_s {
-    Struct_140b48b90_unk00* unk00;  // 00
+    Struct_140b48b90_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x18];
     int xRes;                          // 20  src: GUESS (medium)
     int zRes;                          // 24  src: GUESS (medium)
@@ -62,7 +62,7 @@ extern "C" void* sub_140b48b90(hkpStorageSampledHeightFieldShape* p, Struct_140b
     self->xRes = s->xRes;
     self->zRes = s->zRes;
     unsigned char flag;
-    (*(void (**)(void*, unsigned char*))(s->unk00)->unk70)(s, &flag);
+    (*(void (**)(void*, unsigned char*))(s->vtbl)->unk70)(s, &flag);
     int cellCount = self->zRes * self->xRes;
     *(char*)&self->triangleFlip = flag;
     *(int*)&self->heightCenter = s->heightCenter;
@@ -80,7 +80,7 @@ extern "C" void* sub_140b48b90(hkpStorageSampledHeightFieldShape* p, Struct_140b
     self->storage.size = cellCount;
     for (int j = 0; j < self->zRes; ++j) {
         for (int i = 0; i < self->xRes; ++i) {
-            float v = (*(float (**)(void*, int, int))(s->unk00)->unk68)(s, i, j);
+            float v = (*(float (**)(void*, int, int))(s->vtbl)->unk68)(s, i, j);
             int idx = self->xRes * j + i;
             ((float*)self->storage.data)[idx] = v;
         }

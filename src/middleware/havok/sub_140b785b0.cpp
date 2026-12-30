@@ -7,7 +7,7 @@ namespace {
 // Struct_140b785b0_self_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140b785b0_self_h {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];  // 28
+    unsigned char entities[0x8];  // 28  src: GUESS (low) (field of hkpConstraintChainInstance)
 };
 }
 struct ArrData;
@@ -18,8 +18,8 @@ extern "C" void hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize)
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140b785b0(hkpConstraintChainInstance* self, char* obj) {
     long long count = self->chainedEntities.size;
-    if ((int)count < 2 && !((char**)((Struct_140b785b0_self_h*)self)->unk28)[count]) {
-        ((char**)((Struct_140b785b0_self_h*)self)->unk28)[count] = obj;
+    if ((int)count < 2 && !((char**)((Struct_140b785b0_self_h*)self)->entities)[count]) {
+        ((char**)((Struct_140b785b0_self_h*)self)->entities)[count] = obj;
         hkReferencedObject_AddReference(obj);
     }
     if (self->chainedEntities.size == (self->chainedEntities.capacityAndFlags & 0x3fffffff))

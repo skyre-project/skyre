@@ -30,7 +30,7 @@ extern "C" char sub_14036ff80(SCRIPT_PARAMETER* self /* src: GUESS (low) */, SCR
     Script_PutNumericIDInFloat(&formIdCopy, outBuf);
     // thread-local debug state; flag byte at +0x600 gates the log
     ModuleTlsBlock* tls = (ModuleTlsBlock*)*(char**)((char*)__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium)
-    if (tls->unk600) {
+    if (tls->systemOutput) {
         const char* formEditorId;  // src: GUESS (medium)
         if (refOrForm)
             formEditorId = refOrForm->GetFormEditorID();

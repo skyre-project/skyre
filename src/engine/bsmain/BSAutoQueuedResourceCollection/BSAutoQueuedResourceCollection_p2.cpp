@@ -10,7 +10,7 @@ namespace {
 // Struct_14019b980_old: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14019b980_old {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08
+    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
 };
 }
 
@@ -62,7 +62,7 @@ void* BSAutoQueuedResourceCollection::sub_14019b980() {
         this->queuedHandles = obj;
         // release the previous object; destroy it when the last reference drops
         if (old) {
-            if (_InterlockedExchangeAdd((volatile long*)&((Struct_14019b980_old*)old)->unk08[0], -1) == 1)
+            if (_InterlockedExchangeAdd((volatile long*)&((Struct_14019b980_old*)old)->refCount[0], -1) == 1)
                 ((PolymorphicObject*)old)->DeletingDtor(1);
         }
     }

@@ -5,16 +5,16 @@ namespace {
 // Struct_14012a610_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14012a610_p {
     unsigned char _pad_0[0x38];
-    void* unk38;                        // 38
+    void* target;                        // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14012a610_p) == 0x40, "Struct_14012a610_p layout");
 }
 extern "C" void* sub_14012a610(void* self) {
   Struct_14012a610_p* p = (Struct_14012a610_p*)self;
-  void* obj = p->unk38;
+  void* obj = p->target;
   if (obj) {
     (*(void (**)(void*, bool))(*(char**)obj + 0x20))(obj, obj != self);
-    p->unk38 = nullptr;
+    p->target = nullptr;
   }
   return self;
 }

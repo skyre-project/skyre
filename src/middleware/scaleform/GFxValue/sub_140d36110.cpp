@@ -7,12 +7,12 @@ namespace {
 // Struct_140d36110_o: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d36110_o {
     unsigned char _pad_0[0x25E0];
-    unsigned int unk25E0;  // 25E0
+    unsigned int flags;  // 25E0  src: GUESS (medium)
     unsigned char _pad_25E4[0x4];
 };
 static_assert(sizeof(Struct_140d36110_o) == 0x25E8, "Struct_140d36110_o layout");
 }
 extern "C" unsigned int sub_140d36110(void* character /* src: GUESS (high) */) {
     Struct_140d36110_o* o = (Struct_140d36110_o*)(*(char* (**)(void*))(*(char**)character + 0xA8))(character);
-    return (unsigned int)(bool)((o->unk25E0 >> 2) & 1);
+    return (unsigned int)(bool)((o->flags >> 2) & 1);
 }

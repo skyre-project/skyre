@@ -230,7 +230,7 @@ static_assert(sizeof(Struct_1409625f0_entry) == 0x10, "Struct_1409625f0_entry la
 namespace {
 // Struct_1409625f0_local_80: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1409625f0_local_80 {
-    long long unk00;                    // 00
+    long long vtbl;                    // 00  src: GUESS (medium)
     unsigned int refCount;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     long long callback;  // 10  src: GUESS (low)
@@ -323,7 +323,7 @@ unsigned char MessageBoxMenu::Create_1409625f0(s64 callback /* src: GUESS (mediu
     SKD_FN(1409625f0);
     long long boxMenu /* src: GUESS (low) */ = (long long)this;
     ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)(unsigned long)_tls_index * 8);  // src: GUESS (medium)
-    unsigned* tlsScopeSlot = &tlsBase->allocTag;  // src: GUESS (medium)
+    unsigned* tlsScopeSlot = &tlsBase->memContext;  // src: GUESS (medium)
     unsigned savedScopeTag = *tlsScopeSlot;  // src: GUESS (medium)
     *tlsScopeSlot = 0x46;
     unsigned char result = 0;  // src: GUESS (medium)
@@ -380,7 +380,7 @@ unsigned char MessageBoxMenu::Create_1409625f0(s64 callback /* src: GUESS (mediu
             callbackObject = (Struct_1409625f0_local_80*)((void* (*)(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x18, 0, false);
             if (callbackObject != 0) {
                 callbackObject->refCount = 0;
-                callbackObject->unk00 = (long long)vtbl_14197c7d8;
+                callbackObject->vtbl = (long long)vtbl_14197c7d8;
                 callbackObject->callback = callback;
                 _InterlockedExchangeAdd((long*)&callbackObject->refCount, 1);
                 callbackRef = callbackObject;

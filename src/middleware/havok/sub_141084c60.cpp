@@ -9,7 +9,7 @@
 namespace {
 // Struct_141084c60_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141084c60_a1 {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x18];
     void* unk20;  // 20
     unsigned char _pad_28[0x80];
@@ -33,7 +33,7 @@ extern "C" void operator_delete_array_sized();  // 1415a7f50
 extern "C" void NiPointer_dtor_f84d0(void*);  // 1402f84d0
 
 extern "C" void* sub_141084c60(Struct_141084c60_a1* result, unsigned char flags) {
-    result->unk00 = hkNiTriStripsShape_vftable;
+    result->vtbl = hkNiTriStripsShape_vftable;
     result->unk20 = hkNiTriStripsShape_vftable_hkpShapeContainer;
     result->unkA8 = NiTLargeArray_hkNiTriStripsData_NiTNewInterface_hkNiTriStripsData_vftable;
     char* unkB0 = (char*)result->stripsData;
@@ -43,7 +43,7 @@ extern "C" void* sub_141084c60(Struct_141084c60_a1* result, unsigned char flags)
         ((void (*)(void*, unsigned long long))operator_delete_array_sized)(arrayHeader, 0x10ULL * *(unsigned long long*)arrayHeader + 8);
     }
     result->unk20 = hkpShapeContainer_vftable;
-    result->unk00 = hkBaseObject_vftable;
+    result->vtbl = hkBaseObject_vftable;
     if ((flags & 1) == 0)
         return result;
     if ((flags & 4) != 0) {

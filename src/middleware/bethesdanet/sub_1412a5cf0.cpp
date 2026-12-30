@@ -11,7 +11,7 @@ namespace {
 // Struct_1412a5cf0_p0: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412a5cf0_p0 {
     unsigned char _pad_0[0xA];
-    unsigned char unk0A[0x6];  // 0A  src: SHAPE (embedded object: address only)
+    unsigned char isInitialized[0x6];  // 0A  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1412a5cf0_p0) == 0x10, "Struct_1412a5cf0_p0 layout");
 }
@@ -102,7 +102,7 @@ extern "C" unsigned long long sub_1412a5cf0(void* owner /* src: GUESS (medium) *
     unsigned long long result = ~0ull;
 
     Struct_1412a5cf0_p0* accountInfo = (Struct_1412a5cf0_p0*)*(void**)owner;
-    if (accountInfo && *(unsigned char*)&accountInfo->unk0A != 0 && bnet_Account_IsLoggedIn(g_BSPlatform_BNetUser)) {
+    if (accountInfo && *(unsigned char*)&accountInfo->isInitialized != 0 && bnet_Account_IsLoggedIn(g_BSPlatform_BNetUser)) {
         CallbackFrame cb;
         cb.callable_vft = vtbl_141ad8b80;
         cb.fn_ptr = &cb.callable_vft;

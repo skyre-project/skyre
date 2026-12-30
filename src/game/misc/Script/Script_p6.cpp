@@ -156,7 +156,7 @@ namespace {
 // Struct_14033a360_tlsThreadBase: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14033a360_tlsThreadBase {
     unsigned char _pad_0[0x600];
-    signed char unk600;  // 600
+    signed char systemOutput;  // 600  // src: LE_MAP (Script::m_bSystemOutput)
 };
 }
 
@@ -164,7 +164,7 @@ namespace {
 // Struct_14033a8d0_p: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14033a8d0_p {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];  // 28
+    unsigned char refCount[0x8];  // 28  src: GUESS (medium)
 };
 }
 
@@ -172,7 +172,7 @@ namespace {
 // Struct_140333580_blk: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140333580_blk {
     unsigned char _pad_0[0x600];
-    signed char unk600;  // 600
+    signed char systemOutput;  // 600  // src: LE_MAP (Script::m_bSystemOutput)
 };
 static_assert(sizeof(Struct_140333580_blk) == 0x601, "Struct_140333580_blk layout");
 }
@@ -207,7 +207,7 @@ namespace {
 // Struct_140333790_refTarget: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140333790_refTarget {
     unsigned char _pad_0[0x158];
-    char* unk158;  // 158
+    char* race;  // 158  src: GUESS (medium)
 };
 }
 extern "C" char DAT_1418373d8[];
@@ -224,7 +224,7 @@ namespace {
 // Struct_1403340e0_tls: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403340e0_tls {
     unsigned char _pad_0[0x600];
-    unsigned char unk600;  // 600
+    unsigned char systemOutput;  // 600  // src: LE_MAP (Script::m_bSystemOutput)
     unsigned char _pad_601[0x7];
 };
 }
@@ -234,7 +234,7 @@ namespace {
 // Struct_140337fe0_debugBlock: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140337fe0_debugBlock {
     unsigned char _pad_0[0x600];
-    char unk600;  // 600
+    char systemOutput;  // 600  // src: LE_MAP (Script::m_bSystemOutput)
 };
 }
 // Opaque_140337fe0_tlsBase: an object the code only passes on; src: SHAPE (class not known)
@@ -251,9 +251,9 @@ namespace {
 // Struct_14033a6f0_threadData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14033a6f0_threadData {
     unsigned char _pad_0[0x600];
-    char unk600;  // 600
+    char systemOutput;  // 600  // src: LE_MAP (Script::m_bSystemOutput)
     unsigned char _pad_601[0x1F];
-    void* quest;  // 620  src: GUESS (low)
+    void* scopeQuest;  // 620  // src: LE_MAP (Script::pScopeQuest)
 };
 }
 extern "C" char str_141838570[];
@@ -481,7 +481,7 @@ char Script::GetInCellConditionFunction(TESObjectREFR* self_1403334e0, TESObject
     }
     // Per-thread storage; the byte at +0x600 enables logging.
     ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium)
-    if (tlsBlock->unk600)
+    if (tlsBlock->systemOutput)
         ConsoleLog_PrintLine(g_pConsoleLog, "GetInCell >> %0.2f", found);
     return 1;
 }
@@ -515,7 +515,7 @@ LABEL_CHECK: {
     // Debug trace is gated by a per-thread flag block.
     char* tls = (char*)__readgsqword(0x58);  // src: GUESS (medium)
     Struct_140333580_blk* blk = (Struct_140333580_blk*)((char**)tls)[(unsigned long long)g_tls_index];  // src: GUESS (medium)
-    if (blk->unk600) {
+    if (blk->systemOutput) {
         double d = *(double*)result;  // src: GUESS (medium)
         ConsoleLog_PrintLine(g_pConsoleLog, "GetInWorldspace >> %0.2f", d);
     }
@@ -535,7 +535,7 @@ char Script::GetIsRaceConditionFunction(TESObjectREFR* self, TESRace* form /* sr
     if (form && form->formType == 0x0e)
         argForm = form;
     double outValue = 0.0;  // src: GUESS (low)
-    if (refTarget && argForm && ((Struct_140333790_refTarget*)refTarget)->unk158 == (char*)argForm) {
+    if (refTarget && argForm && ((Struct_140333790_refTarget*)refTarget)->race == (char*)argForm) {
         outValue = kDouble_1;
         *outFlag = 0x3FF0000000000000LL;
     }
@@ -587,7 +587,7 @@ char Script::GetIsIDConditionFunction(TESObjectREFR* self, TESObject* form /* sr
     }
     // TLS flag gates the debug log.
     ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (low)
-    if (tlsBlock->unk600)
+    if (tlsBlock->systemOutput)
         ConsoleLog_PrintLine(g_pConsoleLog, str_GetIsIDF, *(double*)resultBits);
     return 1;
 }
@@ -622,7 +622,7 @@ char Script::GetIsVoiceTypeConditionFunction(TESObjectREFR* self, TESForm* form 
 L12: {
     // TLS-gated debug logging; flag byte at +0x600 of the per-thread block
     ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium) per-thread block pointer
-    if (tls->unk600) {
+    if (tls->systemOutput) {
         double d = *(double*)outResult;  // src: GUESS (low) value to log
         ConsoleLog_PrintLine(g_pConsoleLog, str_GetIsVoiceTypeF, d);
     }
@@ -644,7 +644,7 @@ char Script::GetIsUsedItemTypeConditionFunction(TESObjectREFR* self, int expecte
     }
     // per-thread TLS block; the debug log is gated by a flag byte at +0x600
     Struct_1403340e0_tls* tls = (Struct_1403340e0_tls*)((void**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (low)
-    if (tls->unk600) {
+    if (tls->systemOutput) {
         double flagValue = *(double*)outBits;  // src: GUESS (low)
         ConsoleLog_PrintLine(g_pConsoleLog, str_GetIsUsedItemTypeF, flagValue);
     }
@@ -666,7 +666,7 @@ char Script::IsInInteriorConditionFunction(TESObjectREFR* self, void* arg2 /* sr
     }
     Opaque_140337fe0_tlsBase* tlsBase = (Opaque_140337fe0_tlsBase*)__readgsqword(0x58);  // src: GUESS (low) thread-local block base
     Struct_140337fe0_debugBlock* debugBlock = (Struct_140337fe0_debugBlock*)((void**)tlsBase)[g_tls_index];  // src: GUESS (low) per-thread block holding debug flag
-    if (debugBlock->unk600) {
+    if (debugBlock->systemOutput) {
         ConsoleLog* logSink = (ConsoleLog*)g_pConsoleLog;  // src: GUESS (low) log output handle
         const char* formName = self->GetFullName();  // src: GUESS (medium) name string for the form
         if (fabs(interiorValue) <= 0.0001)
@@ -689,7 +689,7 @@ char Script::GetPairedAnimationConditionFunction(TESObjectREFR* self_1403381b0, 
     ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (low) per-thread block
     *progress = value;
     // flag 0x600 in the thread block enables progress logging
-    if (tlsBlock->unk600)
+    if (tlsBlock->systemOutput)
         ConsoleLog_PrintLine(g_pConsoleLog, str_PairedAnimationF, value);
     return 1;
 }
@@ -709,7 +709,7 @@ char Script::GetIsObjectTypeConditionFunction(TESObjectREFR* self, int expectedT
     }
     // per-thread storage slot; debug flag byte at +0x600 gates the log line
     Struct_1403340e0_tls* tls = (Struct_1403340e0_tls*)*(char**)((char*)__readgsqword(0x58) + (unsigned long)(*(unsigned long*)&g_tls_index) * 8);  // src: GUESS (medium)
-    if (tls->unk600)
+    if (tls->systemOutput)
         ConsoleLog_PrintLine(g_pConsoleLog, str_GetIsObjectTypeIsF, *(double*)outValue);
     return 1;
 }
@@ -746,7 +746,7 @@ char Script::HasKeywordConditionFunction(TESObjectREFR* self, BGSKeyword* keywor
         *result = 0x3FF0000000000000ULL;
     // TLS block pointer; DAT_14369a278 is the per-module TLS index, +0x600 is the debug-log enable flag
     ModuleTlsBlock** tls = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium)
-    if (tls[g_tls_index]->unk600)
+    if (tls[g_tls_index]->systemOutput)
         ConsoleLog_PrintLine(g_pConsoleLog, "HasKeyword >> %0.2f", *(double*)result);
     return 1;
 }
@@ -788,7 +788,7 @@ char Script::LocationHasRefTypeConditionFunction(TESObjectREFR* self, BGSLocatio
     ModuleTlsBlock** tlsSlots = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (low)
     char* tlsThreadBase = (char*)tlsSlots[tlsIndex];  // src: GUESS (low)
     // Debug logging gated by a per-thread flag byte
-    if (((Struct_14033a360_tlsThreadBase*)tlsThreadBase)->unk600)
+    if (((Struct_14033a360_tlsThreadBase*)tlsThreadBase)->systemOutput)
         ConsoleLog_PrintLine(g_pConsoleLog, "HasRefType >> %0.2f", *(double*)outBits);
     return 1;
 }
@@ -805,7 +805,7 @@ char Script::GetIsAliasRefConditionFunction(TESObjectREFR* self, unsigned aliasI
     ModuleTlsBlock** tls = (ModuleTlsBlock**)__readgsqword(0x58);
     Struct_14033a6f0_threadData* threadData = (Struct_14033a6f0_threadData*)tls[tlsSlot];  // src: GUESS (medium)
     // Current quest lives at +0x620 in thread data.
-    TESQuest* quest = (TESQuest*)threadData->quest;  // src: GUESS (medium)
+    TESQuest* quest = (TESQuest*)threadData->scopeQuest;  // src: GUESS (medium)
     if (quest) {
         quest->GetAliasedRef(&aliasRefHandle, aliasId);
         if (self) {
@@ -815,7 +815,7 @@ char Script::GetIsAliasRefConditionFunction(TESObjectREFR* self, unsigned aliasI
         }
     }
     // Debug flag at +0x600 gates a log line with the result value.
-    if (threadData->unk600)
+    if (threadData->systemOutput)
         ConsoleLog_PrintLine(g_pConsoleLog, str_GetIsAliasF, *(double*)outResult);
     return 1;
 }
@@ -829,7 +829,7 @@ char Script::IsInSameLocAsRefAliasConditionFunction(TESObjectREFR* self, unsigne
     int handle = (BSUntypedPointerHandle_16_10_hNull);  // src: GUESS (medium) global handle key
     BSPointerHandleManagerInterface_GetSmartPointer_7ed00((unsigned*)&handle, (long long*)&curRef.p);
     Struct_14033a6f0_threadData* threadData = (Struct_14033a6f0_threadData*)((void**)__readgsqword(0x58))[(g_tls_index)];  // src: GUESS (medium) TLS block
-    TESQuest* quest = (TESQuest*)threadData->quest;  // src: GUESS (medium) per-thread quest
+    TESQuest* quest = (TESQuest*)threadData->scopeQuest;  // src: GUESS (medium) per-thread quest
     if (quest) {
         unsigned localHandle;  // src: GUESS (medium) handle out of CreateRefHandleByAliasID
         quest->GetAliasedRef(&localHandle, key);
@@ -837,7 +837,7 @@ char Script::IsInSameLocAsRefAliasConditionFunction(TESObjectREFR* self, unsigne
         BSPointerHandleManagerInterface_GetSmartPointer(&localHandle, (Struct_14017be10*)&newRef.p);
         if (curRef.p != newRef.p) {
             if (newRef.p)
-                _InterlockedIncrement((volatile long*)&((Struct_14033a8d0_p*)newRef.p)->unk28[0]);
+                _InterlockedIncrement((volatile long*)&((Struct_14033a8d0_p*)newRef.p)->refCount[0]);
             Opaque_14033a8d0_oldRef* oldRef = (Opaque_14033a8d0_oldRef*)curRef.p;  // src: GUESS (medium) ref being replaced
             curRef.p = newRef.p;
             RefRelease_14033a8d0((char*)oldRef);
@@ -845,7 +845,7 @@ char Script::IsInSameLocAsRefAliasConditionFunction(TESObjectREFR* self, unsigne
     }
     if (CompareRefFilteredEditorLocations(self, curRef.p, otherRef))
         *((long long*)result) = 0x3FF0000000000000LL;
-    if (threadData->unk600) {
+    if (threadData->systemOutput) {
         double value = *(double*)result;  // src: GUESS (medium) value logged
         ConsoleLog_PrintLine(g_pConsoleLog, "HasSameEditorLocAsRefAlias >> %0.2f", value);
     }

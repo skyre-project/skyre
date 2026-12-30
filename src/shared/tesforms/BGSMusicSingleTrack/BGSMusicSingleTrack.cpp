@@ -19,7 +19,7 @@ namespace {
 // Struct_1403264b0_loopData: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403264b0_loopData {
     unsigned char _pad_0[0x4];
-    float unk04;  // 04
+    float loopEnd;  // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403264b0_loopData) == 0x8, "Struct_1403264b0_loopData layout");
 }
@@ -28,7 +28,7 @@ namespace {
 // Struct_140326690_musicForm: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140326690_musicForm {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+    unsigned char soundCategory[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140326690_musicForm) == 0x38, "Struct_140326690_musicForm layout");
 }
@@ -45,7 +45,7 @@ static_assert(sizeof(Struct_140325f50_cuePoints) == 0x14, "Struct_140325f50_cueP
 namespace {
 // Struct_140326690_loopDataBytes: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140326690_loopDataBytes {
-    float unk00;                        // 00
+    float loopStart;                        // 00  src: GUESS (medium)
     float upperBound;                        // 04  src: GUESS (low)
     unsigned int loopsRemaining;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
@@ -391,7 +391,7 @@ long long BGSMusicSingleTrack::DoUpdate_1403264b0() {
                     if (this->loopData) {
                         returnValue = BSSoundHandle_GetPlaybackPosition(&this->trackHandle);  // src: GUESS (low)
                         if (this->lastKnownPlaybackPosition != (unsigned)returnValue) {
-                            loopEndTime = BSAudioUtil_SecondsToMilliseconds(((Struct_1403264b0_loopData*)this->loopData)->unk04);
+                            loopEndTime = BSAudioUtil_SecondsToMilliseconds(((Struct_1403264b0_loopData*)this->loopData)->loopEnd);
                             if (playbackPos >= loopEndTime || (returnValue = loopEndTime - playbackPos, (unsigned)returnValue < 0x32)) {
                                 loopStartTime = BSAudioUtil_SecondsToMilliseconds(*(float*)this->loopData);
                                 BSSoundHandle_Seek(&this->trackHandle, loopStartTime);
@@ -423,13 +423,13 @@ void BGSMusicSingleTrack::DoPlay() {
         audioManager->GetSoundHandleByFile((int*)&this->trackHandle, &this->trackID, 0xB2, 0x40);
         TESForm* musicForm = BGSDefaultObjectManager_GetDefaultObject(0x8E);  // src: GUESS (medium) (form lookup result)
         if (musicForm)
-            cueFile = (char*)((Struct_140326690_musicForm*)musicForm)->unk30;
+            cueFile = (char*)((Struct_140326690_musicForm*)musicForm)->soundCategory;
         BSSoundHandle_SetSoundCategory((int*)&this->trackHandle, (long long)cueFile, 0x3E8);
     }
     Struct_140326690_loopDataBytes* loopDataBytes = (Struct_140326690_loopDataBytes*)this->loopData;  // src: GUESS (medium) (LoopData record)
     if (loopDataBytes) {
         float upperBound = loopDataBytes->upperBound;  // src: GUESS (low) (float range max)
-        if (upperBound > loopDataBytes->unk00 && upperBound > 0.0f)
+        if (upperBound > loopDataBytes->loopStart && upperBound > 0.0f)
             this->loopsRemaining = loopDataBytes->loopsRemaining;
     }
     bool playResult = BSSoundHandle_Play((int*)&this->trackHandle);  // src: GUESS (high) (BSSoundHandle::Play result)
@@ -502,7 +502,7 @@ void BGSMusicSingleTrack::DoFinish(bool immediate /* src: GUESS (medium) */, flo
             TESForm* sound = BGSDefaultObjectManager_GetDefaultObject(0x8E);  // src: GUESS (medium)
             long long soundArg = 0;  // src: GUESS (medium)
             if (sound)
-                soundArg = (long long)((Struct_140326690_musicForm*)sound)->unk30;
+                soundArg = (long long)((Struct_140326690_musicForm*)sound)->soundCategory;
             BSSoundHandle_SetSoundCategory((int*)&this->finaleHandle, soundArg, 0x3E8);
             return;
         }

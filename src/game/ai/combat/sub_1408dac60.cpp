@@ -14,8 +14,8 @@ namespace {
 // Struct_1408dac60_table: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408dac60_table {
     unsigned char _pad_0[0x4];
-    unsigned char unk04[0x14];          // 04  src: SHAPE (embedded object: address only)
-    unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x14];          // 04  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of CombatPathManager)
+    unsigned char pathTable[0x8];           // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408dac60_table) == 0x20, "Struct_1408dac60_table layout");
 }
@@ -145,8 +145,8 @@ extern "C" char sub_1408dac60(RefObj** ownerRef /* src: GUESS (medium) */,
         Entry entry(ownerHolder.p, ctrl);  // src: GUESS (medium) table entry
         {
             // spinlock guards the table insert
-            LockGuard lock((char*)&table->unk04);
-            BSTScatterTable_Insert_dd390(&table->unk18, &key, &entry);
+            LockGuard lock((char*)&table->lock);
+            BSTScatterTable_Insert_dd390(&table->pathTable, &key, &entry);
         }
     }
 

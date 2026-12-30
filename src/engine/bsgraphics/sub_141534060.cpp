@@ -62,7 +62,7 @@ struct TagScope {
 extern "C" unsigned int sub_141534060(Struct_141534060_self* self /* src: GUESS (medium) */, Opaque_141534060_unusedA2* unusedA2 /* src: GUESS (low) */, Opaque_141534060_unusedA3* unusedA3 /* src: GUESS (low) */, Struct_141534060_outPtr* outPtr /* src: GUESS (medium) */) {
     // TLS block for the current thread; the tag slot lives at +0x768
     ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
-    TagScope tagScope((int*)&tlsBlock->allocTag, 0x26);  // src: GUESS (medium)
+    TagScope tagScope((int*)&tlsBlock->memContext, 0x26);  // src: GUESS (medium)
     unsigned int result = 0;  // src: GUESS (medium)
     Opaque_14100d7e0_context* lookupObj = (Opaque_14100d7e0_context*)self->geometryData->unk28;  // src: GUESS (low)
     if (lookupObj) {

@@ -17,7 +17,7 @@ static_assert(sizeof(Struct_1412d0c40_rsi) == 0x18, "Struct_1412d0c40_rsi layout
 namespace {
 // Struct_1412d0c40_v2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412d0c40_v2 {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned char callable[0x70];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned long long unk78;           // 78
     unsigned long long unk80;           // 80
@@ -61,7 +61,7 @@ struct TempPtr {
 extern "C" void* sub_1412d0c40(uint64_t* source /* src: GUESS (medium) */) {
     uint32_t state = 0;
     Struct_1412d0c40_v2* dest = (Struct_1412d0c40_v2*)g_bnet_ModDetails_dtor_pItem(0xCE0);
-    dest->unk00 = vtbl_141ae1758;
+    dest->vtbl = vtbl_141ae1758;
     Struct_1412d0c40_rsi* rsi = (Struct_1412d0c40_rsi*)&dest->callable;
 
     {
@@ -120,6 +120,6 @@ extern "C" void* sub_1412d0c40(uint64_t* source /* src: GUESS (medium) */) {
     _ReadWriteBarrier();
     dest->unk78 = source[0xF];
     dest->unkCD0 = source[0x19A];
-    dest->unk00 = vtbl_141ae1778;
+    dest->vtbl = vtbl_141ae1778;
     return dest;
 }

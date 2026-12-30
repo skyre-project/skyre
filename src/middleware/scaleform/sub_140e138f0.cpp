@@ -6,9 +6,9 @@
 namespace {
 // Struct_140e138f0_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e138f0_p {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];
-    void* unk18;                        // 18
+    void* gThreadVtbl;                        // 18  src: GUESS (medium)
     void* threadFunction;                        // 20  src: GUESS (medium)
     void* userHandle;                        // 28  src: GUESS (medium)
     int threadFlags;                          // 30  src: GUESS (medium)
@@ -30,8 +30,8 @@ extern "C" void* sub_140e138f0(GThread* self, void* startContext /* src: GUESS (
     void* unk38 = startContext;
     GWaitable_ctor((void**)self, 1);
     Struct_140e138f0_p* p = (Struct_140e138f0_p*)self;
-    p->unk00 = GThread_vftable;
-    p->unk18 = GThread_vftable_GAcquireInterface;
+    p->vtbl = GThread_vftable;
+    p->gThreadVtbl = GThread_vftable_GAcquireInterface;
     p->threadFlags = 0;
     p->threadHandle = 0;
     p->exitCode = 0;

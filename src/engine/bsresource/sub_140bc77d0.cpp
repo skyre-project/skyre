@@ -26,7 +26,7 @@ struct TagScope {
 
 extern "C" void sub_140bc77d0(Opaque_140bc77d0_mem* mem /* src: GUESS (medium) */) {
     ModuleTlsBlock** tls = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium) (TEB TLS array base)
-    unsigned int* slot = &tls[g_tls_index]->allocTag;  // src: GUESS (medium) (per-thread tag slot)
+    unsigned int* slot = &tls[g_tls_index]->memContext;  // src: GUESS (medium) (per-thread tag slot)
     TagScope tagGuard(slot, 0xC);  // src: GUESS (high) (RAII restore of previous tag on scope exit)
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);

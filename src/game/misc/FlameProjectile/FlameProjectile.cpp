@@ -36,7 +36,7 @@ namespace {
 // Struct_1407eb450_targetPtr: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1407eb450_targetPtr {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];  // 28
+    unsigned char refCount[0x8];  // 28  src: GUESS (medium)
 };
 }
 
@@ -52,7 +52,7 @@ static_assert(sizeof(Struct_1407ea200_InitOutput_o_v) == 0x1C, "Struct_1407ea200
 namespace {
 // Struct_1407ea200_CollectorScope_c: the fields this code uses; src: SHAPE (11 accesses, class not known)
 struct Struct_1407ea200_CollectorScope_c {
-    void** unk00;                       // 00
+    void** vtbl;                       // 00  src: GUESS (medium)
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
     char* unk10;                        // 10
@@ -214,7 +214,7 @@ __forceinline void InitOutput(char* o) {
 struct CollectorScope {
     char* c;
     __forceinline CollectorScope(char* coll) : c(coll) {
-        ((Struct_1407ea200_CollectorScope_c*)c)->unk00 = vtbl_1417fde48;
+        ((Struct_1407ea200_CollectorScope_c*)c)->vtbl = vtbl_1417fde48;
         *(char**)&((Struct_1407ea200_CollectorScope_c*)c)->unk10 = (char*)((Struct_1407ea200_CollectorScope_c*)c)->unk20;
         ((Struct_1407ea200_CollectorScope_c*)c)->unk1C = 0x80000008u;
         for (int i = 0; i < 8; ++i)
@@ -223,7 +223,7 @@ struct CollectorScope {
         ((Struct_1407ea200_CollectorScope_c*)c)->unk08 = 0x3f800000u;
     }
     __forceinline ~CollectorScope() {
-        ((Struct_1407ea200_CollectorScope_c*)c)->unk00 = vtbl_1417fde48;
+        ((Struct_1407ea200_CollectorScope_c*)c)->vtbl = vtbl_1417fde48;
         ((Struct_1407ea200_CollectorScope_c*)c)->unk18 = 0;
         int cap = ((Struct_1407ea200_CollectorScope_c*)c)->unk1C;
         if (cap >= 0) {
@@ -595,7 +595,7 @@ bool FlameProjectile::ShouldUseDesiredTarget() {
     if (targetPtr) {
         // release the smart pointer's reference count
         char* refObj = targetPtr + 0x20;  // src: GUESS (medium)
-        long prevRefCount = _InterlockedExchangeAdd((volatile long*)&((Struct_1407eb450_targetPtr*)targetPtr)->unk28[0], -1);  // src: GUESS (medium)
+        long prevRefCount = _InterlockedExchangeAdd((volatile long*)&((Struct_1407eb450_targetPtr*)targetPtr)->refCount[0], -1);  // src: GUESS (medium)
         if (((unsigned)(prevRefCount - 1) & 0x3FF) == 0)
             ((NiRefObject*)refObj)->DeleteThis();
     }

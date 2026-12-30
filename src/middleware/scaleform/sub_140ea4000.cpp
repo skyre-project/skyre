@@ -6,7 +6,7 @@ namespace {
 // Struct_140ea4000_p: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_140ea4000_p {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int handle;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x23AC];
 };
 static_assert(sizeof(Struct_140ea4000_p) == 0x23B8, "Struct_140ea4000_p layout");
@@ -21,14 +21,14 @@ extern "C" int sub_140ea4000(int handle /* src: GUESS (medium) */) {
     if (v)
         return v;
     Struct_140ea4000_p* p = (Struct_140ea4000_p*)g_scePad_StoreInputState_data;
-    while (!*(char*)p || p->unk08 != handle) {
+    while (!*(char*)p || p->handle != handle) {
         ++p;
         if ((char*)p >= g_scePad_CreateHandle_flag) {
             libpadGiantUnlock();
             return 0;
         }
     }
-    p->unk08 = 0;
+    p->handle = 0;
     *(char*)p = 0;
     libpadGiantUnlock();
     return 0;

@@ -20,7 +20,7 @@ struct TagScope {
 
 extern "C" void* sub_140915020() {
     ModuleTlsBlock** tlsTable = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium)
-    int* tagSlot = (int*)&tlsTable[_tls_index]->allocTag;  // src: GUESS (high)
+    int* tagSlot = (int*)&tlsTable[_tls_index]->memContext;  // src: GUESS (high)
     TagScope tagGuard(tagSlot, 0x46);  // src: GUESS (medium)
     GMemoryHeap* memoryManager = GMemory_pGlobalHeap;  // src: GUESS (medium)
     ContainerMenu* object = (ContainerMenu*)((void* (*)(void*, unsigned int, int))memoryManager->vtbl->Alloc_A)(memoryManager, 0xC0, 0);  // src: GUESS (medium)

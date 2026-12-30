@@ -83,7 +83,7 @@ static_assert(sizeof(Struct_1411ce290_refA) == 0x10, "Struct_1411ce290_refA layo
 namespace {
 // Struct_1411cf220_unk90_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1411cf220_unk90_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char location[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_8[0x40];
 };
 static_assert(sizeof(Struct_1411cf220_unk90_el) == 0x48, "Struct_1411cf220_unk90_el layout");
@@ -789,7 +789,7 @@ unsigned int MovementAgentPathFollowerStandard::GetNextAction(void** ctx /* src:
     unsigned recordIndex = outer->nextNodeWithAction;  // src: GUESS (medium)
     if (recordIndex >= recordCount)
         return 0;
-    Opaque_1411cf220_record* record = (Opaque_1411cf220_record*)((Struct_1411cf220_unk90_el*)pathData->pathNodes.data)[(unsigned long long)recordIndex].unk00;  // src: GUESS (medium)
+    Opaque_1411cf220_record* record = (Opaque_1411cf220_record*)((Struct_1411cf220_unk90_el*)pathData->pathNodes.data)[(unsigned long long)recordIndex].location;  // src: GUESS (medium)
     char ok = BSPathingNode_GetActionAtNode(record, ctx);  // src: GUESS (medium)
     if (ok) {
         // Publish the index only when the record was accepted.

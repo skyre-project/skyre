@@ -10,7 +10,7 @@ namespace {
 // Struct_1415c9cc0_unk70: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1415c9cc0_unk70 {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* secondButton;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415c9cc0_unk70) == 0x10, "Struct_1415c9cc0_unk70 layout");
 }
@@ -53,7 +53,7 @@ extern "C" void sub_1415c9cc0(Struct_1415c9cc0_self* self /* src: GUESS (medium)
         Struct_1415cad60* found = (Struct_1415cad60*)FindMarketplaceItem_e2cc0(&nameBuf);  // src: GUESS (medium)
         if (found) {
             UI_detailsPage_OnItemChanged(self, found);
-            UI_Button3_SetHighlighted((UI_Button3*)((Struct_1415c9cc0_unk70*)self->buttons)->unk08, 1);
+            UI_Button3_SetHighlighted((UI_Button3*)((Struct_1415c9cc0_unk70*)self->buttons)->secondButton, 1);
             Struct_1415c9cc0* cached = (Struct_1415c9cc0*)self->cached;  // src: GUESS (medium)
             ((char*)self)[0x20a] = 1;
             if (cached) {

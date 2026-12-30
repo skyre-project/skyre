@@ -7,7 +7,7 @@ namespace {
 // Struct_140bd9740_request: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bd9740_request {
     unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
+    unsigned short memSize;  // 08  src: GUESS (medium)
     unsigned char _pad_A[0x6];
 };
 static_assert(sizeof(Struct_140bd9740_request) == 0x10, "Struct_140bd9740_request layout");
@@ -20,7 +20,7 @@ extern "C" long long sub_140bd9740(Struct_140bd9740_request* request /* src: GUE
     unsigned int word8;  // src: GUESS (medium) (value at request+8, 0xFFFF means "unset")
     char* mgr;  // src: GUESS (medium) (TLS slot +0x58 holds the manager)
     try {
-        word8 = request->unk08;
+        word8 = request->memSize;
         mgr = *(char**)((char*)TlsGetValue(hkMemoryRouter_s_memoryRouter) + 0x58);
         // 0xFFFF in the request marks the id as unset, so keep the caller's id
         if ((unsigned short)word8 != 0xFFFF)

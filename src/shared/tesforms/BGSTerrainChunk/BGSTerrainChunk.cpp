@@ -65,7 +65,7 @@ namespace {
 // Struct_140511960_material: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140511960_material {
     unsigned char _pad_0[0xB0];
-    char* unkB0;  // B0
+    char* noiseTexture;  // B0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140511960_material) == 0xB8, "Struct_140511960_material layout");
 }
@@ -356,7 +356,7 @@ void BGSTerrainChunk::Attach() {
     SKD_FN(1405111e0);
     BGSTerrainChunk* const self = this;  // src: GUESS (high)
     ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)*(char**)((char*)__readgsqword(0x58) + (size_t)g_tls_index * 8);  // src: GUESS (medium)
-    TagScope_1405111e0 tag((unsigned*)&tlsBlock->allocTag, 0x56);  // src: GUESS (medium)
+    TagScope_1405111e0 tag((unsigned*)&tlsBlock->memContext, 0x56);  // src: GUESS (medium)
 
     if ((char)this->doneLoading && !(char)this->attached && self->chunk) {
         NiNode* lodRoot = BGSTerrainManager::GetLODLandRootForLevel((((BGSTerrainNode*)this->terrainNode)->nodeState >> 0x15) & 0x3FC);  // src: GUESS (medium)
@@ -464,11 +464,11 @@ unsigned int BGSTerrainChunk::Prepare() {
                 if (((((globalProp->unk0C) & 0x70000000u) - 0x30000000u) & 0xEFFFFFFFu) == 0) {
                     Struct_140511960_material* material = (Struct_140511960_material*)waterProp->material;  // src: GUESS (low) material of waterProp
                     char* newVal = (char*)globalProp->unk28;  // src: GUESS (low) replacement reference
-                    char* oldVal = material->unkB0;  // src: GUESS (low) reference being replaced
+                    char* oldVal = material->noiseTexture;  // src: GUESS (low) reference being replaced
                     if (oldVal != newVal) {
                         if (newVal)
                             addref(newVal);
-                        material->unkB0 = newVal;
+                        material->noiseTexture = newVal;
                         if (oldVal)
                             release(oldVal);
                     }

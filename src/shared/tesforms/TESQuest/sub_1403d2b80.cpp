@@ -10,7 +10,7 @@ namespace {
 struct Struct_1403d2b80_slot {
     unsigned char _pad_0[0x4];
     unsigned int entryData;                 // 04  src: GUESS (low)
-    long long unk08;                    // 08
+    long long next;                    // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403d2b80_slot) == 0x10, "Struct_1403d2b80_slot layout");
 }
@@ -38,7 +38,7 @@ extern "C" long long sub_1403d2b80(BGSSaveGameBuffer* self /* src: GUESS (high) 
         do {
             if ((char*)slot >= slotEnd)
                 break;
-            if (slot->unk08)
+            if (slot->next)
                 found = 1;
             else
                 ++slot;
@@ -58,7 +58,7 @@ extern "C" long long sub_1403d2b80(BGSSaveGameBuffer* self /* src: GUESS (high) 
         self->SaveDataEndian(&entryData, 4);
         do
             ++slot;
-        while ((char*)slot < slotEnd && !slot->unk08);
+        while ((char*)slot < slotEnd && !slot->next);
         table = g_TESQuest_pNode16_2;
     }
     return (long long)endSlot;

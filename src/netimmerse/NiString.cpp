@@ -38,7 +38,7 @@ extern "C" void* NiString_AllocateAndCopy(void* value /* src: GUESS (low) */);
 namespace {
 // Struct_14156b6c0_src: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14156b6c0_src {
-    void* unk00;  // 00
+    void* handle;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14156b6c0_src) == 0x8, "Struct_14156b6c0_src layout");
 }
@@ -141,7 +141,7 @@ extern "C" char DAT_1417f5da0[];
 namespace {
 // Struct_14156d9e0_out: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14156d9e0_out {
-    void* unk00;  // 00
+    void* handle;  // 00  src: GUESS (low) (field of NiString)
 };
 static_assert(sizeof(Struct_14156d9e0_out) == 0x8, "Struct_14156d9e0_out layout");
 }
@@ -149,7 +149,7 @@ extern "C" char DAT_141b58508[];
 namespace {
 // Struct_14156da90_outStr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14156da90_outStr {
-    void* unk00;  // 00
+    void* handle;  // 00  src: GUESS (low) (field of NiString)
 };
 static_assert(sizeof(Struct_14156da90_outStr) == 0x8, "Struct_14156da90_outStr layout");
 }
@@ -165,7 +165,7 @@ static_assert(sizeof(Struct_14156dc50_out) == 0x8, "Struct_14156dc50_out layout"
 namespace {
 // Struct_14156df50_srcArg: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14156df50_srcArg {
-    void* unk00;  // 00
+    void* handle;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14156df50_srcArg) == 0x8, "Struct_14156df50_srcArg layout");
 }
@@ -177,7 +177,7 @@ namespace {
 // Struct_14156e470_block: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14156e470_block {
     unsigned long long bucketSize;           // 00  src: GUESS (low)
-    unsigned long long unk08;           // 08
+    unsigned long long refCount;           // 08  src: GUESS (medium)
     unsigned long long unk10;           // 10
 };
 static_assert(sizeof(Struct_14156e470_block) == 0x18, "Struct_14156e470_block layout");
@@ -189,9 +189,9 @@ namespace {
 // Struct_14156e570_block: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14156e570_block {
     long long headerTag;                    // 00  src: GUESS (low)
-    long long unk08;                    // 08
+    long long refCount;                    // 08  src: GUESS (medium)
     long long payloadLength;                    // 10  src: GUESS (low)
-    unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
+    unsigned char chars[0x8];           // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14156e570_block) == 0x20, "Struct_14156e570_block layout");
 }
@@ -199,7 +199,7 @@ static_assert(sizeof(Struct_14156e570_block) == 0x20, "Struct_14156e570_block la
 namespace {
 // Struct_14156e5e0_kHandle: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14156e5e0_kHandle {
-    void* unk00;  // 00
+    void* handle;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14156e5e0_kHandle) == 0x8, "Struct_14156e5e0_kHandle layout");
 }
@@ -223,7 +223,7 @@ namespace {
 // Struct_14156eb10_header: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14156eb10_header {
     unsigned long long allocSize;           // 00  src: GUESS (low)
-    unsigned long long unk08;           // 08
+    unsigned long long refCount;           // 08  src: GUESS (medium)
     unsigned long long unk10;           // 10
 };
 static_assert(sizeof(Struct_14156eb10_header) == 0x18, "Struct_14156eb10_header layout");
@@ -360,7 +360,7 @@ long long* NiString::Construct_14156b6c0(void* src__p) {
     SKD_FN(14156b6c0);
     long long* dest /* src: GUESS (medium) */ = (long long*)this;
     Struct_14156b6c0_src* src /* src: GUESS (medium) */ = (Struct_14156b6c0_src*)src__p;
-    char* str = (char*)((void* (*)(void* p))NiString_AllocateAndCopy)(src->unk00);  // src: GUESS (medium)
+    char* str = (char*)((void* (*)(void* p))NiString_AllocateAndCopy)(src->handle);  // src: GUESS (medium)
     *dest = (long long)str;
     if (str) {
         u64 len = 0xFFFFFFFFFFFFFFFFULL;  // src: GUESS (medium)
@@ -892,14 +892,14 @@ void** NiString::FromInt(void* out__p, int value /* src: GUESS (medium) */) {
     if (str) {
         crt_memcpy(str, fmtBuf, len + 1);
         ((unsigned long long*)str)[-1] = len;
-        out->unk00 = str;
+        out->handle = str;
         u64 len2 = 0xFFFFFFFFFFFFFFFFULL;  // src: GUESS (medium) strlen of the heap copy
         do
             ++len2;
         while (*((char*)str + len2));
         ((unsigned long long*)str)[-1] = len2;
     } else {
-        out->unk00 = 0;
+        out->handle = 0;
     }
     return (void**)out;  // src: GUESS (low)
 }
@@ -923,14 +923,14 @@ void** NiString::FromPoint3(void* outStr__p, const float* vec /* src: GUESS (med
     if (out) {
         crt_memcpy(out, acString, len + 1);
         ((unsigned long long*)out)[-1] = len;
-        outStr->unk00 = out;
+        outStr->handle = out;
         u64 copyLen = -1;  // src: GUESS (low) length of copied string
         do {
             ++copyLen;
         } while (((char*)out)[copyLen]);
         ((unsigned long long*)out)[-1] = copyLen;
     } else {
-        outStr->unk00 = 0;
+        outStr->handle = 0;
     }
     return (void**)outStr;  // src: GUESS (low)
 }
@@ -1006,7 +1006,7 @@ long long* NiString::sub_14156df50(void* srcArg__p) {
         }
         *strSlot = 0;
     }
-    char* newStr = ((char* (*)(void* a))NiString_AllocateAndCopy)(srcArg->unk00);  // src: GUESS (medium) new string from source
+    char* newStr = ((char* (*)(void* a))NiString_AllocateAndCopy)(srcArg->handle);  // src: GUESS (medium) new string from source
     *strSlot = (long long)newStr;
     if (newStr) {
         u64 len = 0xFFFFFFFFFFFFFFFFull;  // src: GUESS (high) strlen loop starting at -1
@@ -1092,7 +1092,7 @@ void* NiString::Allocate(s64 requestSize /* src: GUESS (medium) */) {
     u64 bucketSize = bucket;  // src: GUESS (medium)
     Struct_14156e470_block* block = (Struct_14156e470_block*)crt_NiMalloc(bucket);  // src: GUESS (medium)
     block->bucketSize = bucketSize;  // size header
-    block->unk08 = 1;  // header word, meaning not known
+    block->refCount = 1;  // header word, meaning not known
     block->unk10 = 0;  // header word, cleared
     return (unsigned long long*)block + 3;  // payload starts after the 0x18-byte header
 }
@@ -1127,8 +1127,8 @@ void* NiString::AllocateAndCopyHandle(void* payload__p) {
     long long payloadLen = *(long long*)((char*)payload - 0x8);  // src: GUESS (medium)
     Struct_14156e570_block* block = (Struct_14156e570_block*)crt_NiMalloc(headerTag);  // src: GUESS (medium) // allocator, likely NotifyGlobalDispatcherWithId
     block->headerTag = headerTag;
-    char* newPayload = (char*)&block->unk18;  // src: GUESS (medium)
-    block->unk08 = 1;
+    char* newPayload = (char*)&block->chars;  // src: GUESS (medium)
+    block->refCount = 1;
     block->payloadLength = payloadLen;
     crt_memcpy(newPayload, payload, payloadLen + 1);  // src: GUESS (low)
     return newPayload;  // src: GUESS (low)
@@ -1140,10 +1140,10 @@ void* NiString::AllocateAndCopyHandle(void* payload__p) {
 void NiString::Deallocate(void* kHandle__p) {
     SKD_FN(14156e5e0);
     Struct_14156e5e0_kHandle* kHandle /* name src: FO4_PDB */ = (Struct_14156e5e0_kHandle*)kHandle__p;
-    char* obj = (char*)kHandle->unk00;  // src: GUESS (medium)
+    char* obj = (char*)kHandle->handle;  // src: GUESS (medium)
     if (obj) {
         ((void (*)(const char* obj /* src: GUESS (low) */))crt_NiFree)(obj - 0x18);  // object header sits 0x18 bytes before the pointer
-        kHandle->unk00 = 0;
+        kHandle->handle = 0;
     }
 }
 
@@ -1299,7 +1299,7 @@ char* NiString::vformat(const char* format /* src: GUESS (medium) */, void* args
         capacity = 0;
         buf = (char*)((uint64_t*)header + 3);
         header->allocSize = allocSize;
-        header->unk08 = 1;
+        header->refCount = 1;
         header->unk10 = 0;
         if (buf != nullptr)
             capacity = (uint64_t)allocSize - 24;

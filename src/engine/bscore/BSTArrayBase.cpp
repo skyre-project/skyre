@@ -42,7 +42,7 @@ namespace {
 // Struct_1404086e0_mem: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404086e0_mem {
     unsigned char _pad_0[0x10];
-    void* unk10;                        // 10
+    void* entries;                        // 10  src: GUESS (medium)
     int unk18;                          // 18
     int capFlags;                          // 1C  src: GUESS (low)
 };
@@ -162,7 +162,7 @@ struct Guard_1404086e0 {
         ((Struct_1404086e0_mem*)self)->unk18 = 0;
     }
     ~Guard_1404086e0() {
-        ((Struct_1404086e0_mem*)self)->unk10 = 0;
+        ((Struct_1404086e0_mem*)self)->entries = 0;
         // Capacity 0x80000000 marks the buffer as not owned, so it is not freed again.
         ((Struct_1404086e0_mem*)self)->capFlags = 0x80000000u;
         *(void**)self = hkpCdBodyPairCollector_vftable;
@@ -180,7 +180,7 @@ void BSTArrayBase::Destruct_1404086e0() noexcept {
     int capFlags = fields->capFlags;  // src: GUESS (medium) high bit set means not owned; low 30 bits are the element count
     if (capFlags >= 0) {
         int elementCount = capFlags & 0x3fffffff;  // src: GUESS (medium) count of 32-byte elements
-        ((hkMemoryAllocator*)hkContainerTempAllocator_s_alloc)->bufFree(fields->unk10, elementCount * 0x20);
+        ((hkMemoryAllocator*)hkContainerTempAllocator_s_alloc)->bufFree(fields->entries, elementCount * 0x20);
     }
 }
 

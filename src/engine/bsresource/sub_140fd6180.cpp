@@ -12,7 +12,7 @@ namespace {
 // Struct_140fd6180_tlsBase_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140fd6180_tlsBase_2 {
     unsigned char _pad_0[0x768];
-    unsigned int allocTag;  // 768  src: GUESS (medium)
+    unsigned int memContext;  // 768  // src: LE_MAP (etMemContextS)
 };
 static_assert(sizeof(Struct_140fd6180_tlsBase_2) == 0x76C, "Struct_140fd6180_tlsBase_2 layout");
 }
@@ -82,7 +82,7 @@ struct TagScope {
 
 extern "C" void sub_140fd6180() {
     Struct_140fd6180_tlsBase* tlsBase = (Struct_140fd6180_tlsBase*)*(void**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium)
-    TagScope tagGuard((unsigned*)&((Struct_140fd6180_tlsBase_2*)tlsBase)->allocTag, 0xE);  // src: GUESS (medium)
+    TagScope tagGuard((unsigned*)&((Struct_140fd6180_tlsBase_2*)tlsBase)->memContext, 0xE);  // src: GUESS (medium)
     s64 outVal;  // src: GUESS (low)
 
     Struct_140fd6180_mgr* mgr = (Struct_140fd6180_mgr*)BSTextureDB_GetExtensionIDs();  // src: GUESS (low)

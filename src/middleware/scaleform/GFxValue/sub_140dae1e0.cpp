@@ -13,7 +13,7 @@ namespace {
 // Struct_140dae1e0_v15: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dae1e0_v15 {
     unsigned char _pad_0[0x420];
-    unsigned char unk420[0x8];  // 420  src: SHAPE (embedded object: address only)
+    unsigned char yName[0x8];  // 420  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dae1e0_v15) == 0x428, "Struct_140dae1e0_v15 layout");
 }
@@ -88,7 +88,7 @@ extern "C" void sub_140dae1e0(GASFnCall* fnCall) {
         (((void (*)(char*, char*, char*, char*, char*))pointVtable->unk50))(
             (char*)&pointObject->objectInterface,
             (char*)&environment->stringContext,
-            (char*)&unkF0->unk420,
+            (char*)&unkF0->yName,
             g_StaticInit_CachedDoublePair_byte_2,
             &propertyFlags);
     }

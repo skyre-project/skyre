@@ -5,9 +5,9 @@
 namespace {
 // Struct_140fffbf0_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fffbf0_slot {
-    unsigned int unk00;  // 00
+    unsigned int key;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char name[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fffbf0_slot) == 0x10, "Struct_140fffbf0_slot layout");
 }
@@ -83,7 +83,7 @@ extern "C" void sub_140fffbf0(Array* arr /* src: GUESS (high) */, const ArrayEnt
     }
     if (ok) {
         Struct_140fffbf0_slot* slot = (Struct_140fffbf0_slot*)(arr->data + ((uintptr_t)idx << 4));  // src: GUESS (medium) (16-byte entry at idx)
-        slot->unk00 = entry->key;
-        BSFixedString_ctor_b1040(&slot->unk08, (void*)&entry->val);
+        slot->key = entry->key;
+        BSFixedString_ctor_b1040(&slot->name, (void*)&entry->val);
     }
 }

@@ -169,7 +169,7 @@ static_assert(sizeof(Struct_1403d28a0_entries2_2) == 0x10, "Struct_1403d28a0_ent
 namespace {
 // Struct_1403cdf70_sub: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403cdf70_sub {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
@@ -300,7 +300,7 @@ namespace {
 // Struct_1403db310_DAT_14219e5c0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403db310_DAT_14219e5c0 {
     unsigned char _pad_0[0x160];
-    unsigned int unk160;  // 160
+    unsigned int numPausesGame;  // 160  src: GUESS (low) (field of UI)
 };
 static_assert(sizeof(Struct_1403db310_DAT_14219e5c0) == 0x164, "Struct_1403db310_DAT_14219e5c0 layout");
 }
@@ -1081,10 +1081,10 @@ TESQuest* TESQuest::Construct() {
     *(void**)obj = BGSStoryManagerTreeForm_vftable;
     this->lastVisitorID = 0;
     Struct_1403cdf70_sub* sub = (Struct_1403cdf70_sub*)&static_cast<TESFullName&>(*obj);  // src: GUESS (low) (reused pointer to a sub-object)
-    sub->unk00 = TESFullName_vftable;
+    sub->vtbl = TESFullName_vftable;
     BGSLocalizedString_ctor(&obj->fullName);  // TESBoundObject ctor; src: GUESS (low)
     *(void**)obj = TESQuest_vftable;
-    sub->unk00 = TESQuest_vftable_TESFullName;
+    sub->vtbl = TESQuest_vftable_TESFullName;
     sub = (Struct_1403cdf70_sub*)&obj->instanceData;
     BSTArrayHeapAllocator_ctor((char*)sub);
     BSTArrayBase_ctor((char*)&sub->count);
@@ -2905,12 +2905,12 @@ void TESQuest::UpdateScenes() {
         for (; cursor != last; ++cursor) {
             BGSScene* scene = (BGSScene*)*cursor;  // src: GUESS (medium)
             // +0x160 of the global is the gate that stops further scene updates
-            if (scene && scene->isPlaying && ((Struct_1403db310_DAT_14219e5c0*)UI_pInstance)->unk160 == 0)
+            if (scene && scene->isPlaying && ((Struct_1403db310_DAT_14219e5c0*)UI_pInstance)->numPausesGame == 0)
                 scene->Update();
         }
     }
     // second pass only runs while the global gate is still clear
-    if (((Struct_1403db310_DAT_14219e5c0*)UI_pInstance)->unk160 == 0) {
+    if (((Struct_1403db310_DAT_14219e5c0*)UI_pInstance)->numPausesGame == 0) {
         unsigned count2 = this->scenes.size;  // src: GUESS (medium)
         if (count2) {
             char** cursor2 = (char**)this->scenes.data;  // src: GUESS (medium)

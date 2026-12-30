@@ -104,7 +104,7 @@ namespace {
 // Struct_1401eb7e0_oldObj: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1401eb7e0_oldObj {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08
+    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
 };
 }
 
@@ -152,7 +152,7 @@ namespace {
 // Struct_1401d1510_owner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401d1510_owner {
     unsigned char _pad_0[0x28];
-    Struct_1401d1510_unk28_el* unk28;   // 28
+    Struct_1401d1510_unk28_el* alternateTextures;   // 28  src: GUESS (low) (field of TESModelTextureSwap)
     unsigned int count;                 // 30  src: GUESS (low)
     unsigned char _pad_34[0x4];
 };
@@ -515,7 +515,7 @@ namespace {
 // Struct_1401eb370_found: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401eb370_found {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char model[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESModel)
 };
 }
 extern "C" char DAT_1420db9f8[];
@@ -541,7 +541,7 @@ namespace {
 // Struct_1401eb7e0_newObj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401eb7e0_newObj {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401eb7e0_newObj) == 0x10, "Struct_1401eb7e0_newObj layout");
 }
@@ -564,7 +564,7 @@ void TESModel::sub_1401d1510(QueuedFile* src /* src: GUESS (medium) */) {
     unsigned int count = owner->count;  // src: GUESS (medium) entry count
     if (count != 0) {
         do {
-            BGSTextureSet* entry = (BGSTextureSet*)(owner->unk28[(unsigned long long)index].unk00);  // src: GUESS (medium) entry array, stride 0x18
+            BGSTextureSet* entry = (BGSTextureSet*)(owner->alternateTextures[(unsigned long long)index].unk00);  // src: GUESS (medium) entry array, stride 0x18
             if (entry != 0) BGSTextureSet_QueueTextureSet(entry, flagByte, src, 0);
             index = index + 1;
             count = owner->count;
@@ -643,7 +643,7 @@ uint64_t* TESModel::SetModel(const char* apModel /* name src: FO4_PDB */) {
     SKD_FN(1401ead10);
     unsigned int tlsIndex = g_tls_index;  // src: GUESS (medium) (TLS slot index global)
     ModuleTlsBlock* tlsBlock = *(ModuleTlsBlock**)((char*)__readgsqword(0x58) + (uint64_t)tlsIndex * 8);  // src: GUESS (medium) (current thread's TLS block)
-    TagScope_1401ead10 tagScope(&tlsBlock->allocTag, 0x65);  // src: GUESS (medium)
+    TagScope_1401ead10 tagScope(&tlsBlock->memContext, 0x65);  // src: GUESS (medium)
     return BSFixedString_write((uint64_t*)&this->model, apModel);
 }
 
@@ -806,12 +806,12 @@ long long TESModel::GetModelLength(TESForm* self) {
     SKD_FN(1401eb370);
     Struct_1401eb370_found* found = (Struct_1401eb370_found*)RTDynamicCast_a97da(self, 0, (void*)TESForm_TypeDescriptor, (void*)TESModel_TypeDescriptor, 0);  // src: GUESS (medium)
     if (found)
-        return BSFixedString_length((char* const*)&found->unk08);
+        return BSFixedString_length((char* const*)&found->model);
     TESObjectREFR* castResult = (TESObjectREFR*)RTDynamicCast_a97da(self, 0, (void*)TESForm_TypeDescriptor, (void*)TESObjectREFR_TypeDescriptor, 0);  // src: GUESS (low)
     found = (Struct_1401eb370_found*)TESBipedModelForm_GetWorldTESModel_df810(self, castResult);
     if (!found)
         return (long long)found;
-    return BSFixedString_length((char* const*)&found->unk08);
+    return BSFixedString_length((char* const*)&found->model);
 }
 
 // sub_1401eb3f0  name: TESModel::GetModel  // src: FO4_PDB (TESModel::GetModel, Diaphora partial match (Same rare KOKA hash, ratio 0.837), agrees with candidate rank 1)
@@ -858,10 +858,10 @@ unsigned long long TESModel::QueueTextures(BSAutoQueuedResourceCollection* slot 
                 char* oldObj = (char*)((slot->queuedHandles));  // src: GUESS (medium)
                 if (newObj != oldObj) {
                     if (newObj)
-                        _InterlockedIncrement((volatile long*)((Struct_1401eb7e0_newObj*)newObj)->unk08);
+                        _InterlockedIncrement((volatile long*)((Struct_1401eb7e0_newObj*)newObj)->refCount);
                     (slot->queuedHandles) = newObj;
                     if (oldObj) {
-                        if (_InterlockedExchangeAdd((volatile long*)&((Struct_1401eb7e0_oldObj*)oldObj)->unk08[0], -1) == 1)
+                        if (_InterlockedExchangeAdd((volatile long*)&((Struct_1401eb7e0_oldObj*)oldObj)->refCount[0], -1) == 1)
                             ((PolymorphicObject*)oldObj)->DeletingDtor(1);
                     }
                 }

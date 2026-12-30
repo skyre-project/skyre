@@ -103,7 +103,7 @@ struct Opaque_1404961b0_manager;
 namespace {
 // Struct_140495060_nameObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140495060_nameObj {
-    void* unk00;  // 00
+    void* name;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140495060_nameObj) == 0x8, "Struct_140495060_nameObj layout");
 }
@@ -383,7 +383,7 @@ void BGSProcedureWanderExecState::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS 
     if (hasRadius) {
         IAIWorldLocation* radius = this->location;  // src: GUESS (medium)
         Struct_140495060_nameObj* nameObj = (Struct_140495060_nameObj*)((char* (*)(void*))(*(IAIWorldLocation_vtbl**)radius)->QType)(radius);  // src: GUESS (low)
-        buf->SaveString((const char*)nameObj->unk00);
+        buf->SaveString((const char*)nameObj->name);
         radius = this->location;
         ((void (*)(void*, void*))(*(IAIWorldLocation_vtbl**)radius)->SaveGame)(radius, buf);
     }

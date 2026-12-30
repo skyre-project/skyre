@@ -34,8 +34,8 @@ namespace {
 // Struct_1410b0aa0_initInfo: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410b0aa0_initInfo {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    unsigned int unk10;                 // 10
+    void* spheres;                        // 08  src: GUESS (medium)
+    unsigned int sphereCount;                 // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1410b0aa0_initInfo) == 0x18, "Struct_1410b0aa0_initInfo layout");
@@ -384,7 +384,7 @@ void bhkMultiSphereShape::Init_1410b0aa0(char* initInfo /* src: GUESS (low) (+0x
     hkMemoryAllocator* allocator = threadData->heap;  // src: GUESS (medium) (allocator slot in TLS block)
     hkpMultiSphereShape* shapeMem = (hkpMultiSphereShape*)allocator->blockAlloc(0xB0);  // src: GUESS (low)
     shapeMem->memSizeAndFlags = 0xB0;
-    RefObj* refObj = (RefObj*)hkpMultiSphereShape_ctor(shapeMem, ((Struct_1410b0aa0_initInfo*)initInfo)->unk08, ((Struct_1410b0aa0_initInfo*)initInfo)->unk10);  // src: GUESS (low)
+    RefObj* refObj = (RefObj*)hkpMultiSphereShape_ctor(shapeMem, ((Struct_1410b0aa0_initInfo*)initInfo)->spheres, ((Struct_1410b0aa0_initInfo*)initInfo)->sphereCount);  // src: GUESS (low)
     this->SetReferencedObject((hkReferencedObject*)refObj);
     hkReferencedObject_RemoveReference(refObj);
     this->PostInit(initInfo);

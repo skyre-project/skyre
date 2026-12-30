@@ -9,7 +9,7 @@ namespace {
 // Struct_140d651f0_v7: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d651f0_v7 {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* namePath;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d651f0_v7) == 0x20, "Struct_140d651f0_v7 layout");
 }
@@ -57,7 +57,7 @@ extern "C" long long sub_140d651f0(GFxSprite* self, GFxCharPosInfo* position, GA
             characterHandle = (Struct_140d651f0_v7*)GFxASCharacter_CreateCharacterHandle((long long*)self);
         return GFxLogBase_GFxCharacter_LogError(&self->unk18,
                                                 "%s, Sprite::ReplaceDisplayObject(): unknown cid = %d\n",
-                                                *(const char**)characterHandle->unk18,
+                                                *(const char**)characterHandle->namePath,
                                                 (int)characterId);
     }
 }

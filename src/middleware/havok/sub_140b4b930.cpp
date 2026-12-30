@@ -9,7 +9,7 @@
 namespace {
 // Struct_140b4b930_m: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b4b930_m {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x12A];
     short unk132;  // 132
     unsigned char _pad_134[0x4];
@@ -41,12 +41,12 @@ extern "C" hkpEntity* sub_140b4b930(hkpEntity* self, int flag /* src: GUESS (med
     self->constraintRuntime.size = 0;
     *(unsigned int*)&self->constraintRuntime.capacityAndFlags = 0x80000000;
     Struct_140b4b930_m* m = (Struct_140b4b930_m*)&self->motion;
-    m->unk00 = hkpMotion_vftable;
+    m->vtbl = hkpMotion_vftable;
     if (flag) {
         float f = kFloat_1_copy10;
         m->unk132 = *(int*)&f >> 16;
     }
-    m->unk00 = hkpMaxSizeMotion_vftable;
+    m->vtbl = hkpMaxSizeMotion_vftable;
     self->contactListeners.data = 0;
     *(unsigned int*)&self->contactListeners.size = 0x80000000;
     self->actions.data = 0;

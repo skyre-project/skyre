@@ -58,7 +58,7 @@ namespace {
 // Struct_1406a6a40_entries_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1406a6a40_entries_el {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int flags;  // 0C  src: GUESS (medium)
 };
 }
 extern "C" DetectionState* DetectionState_ctor(DetectionState* p);  // 1407c6510
@@ -251,7 +251,7 @@ static_assert(sizeof(Struct_1406a4c70_defaultObjMgr) == 0xC20, "Struct_1406a4c70
 namespace {
 // Struct_1406a4c70_o: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1406a4c70_o {
-    Struct_1406a4c70_unk00* unk00;  // 00
+    Struct_1406a4c70_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x100];
     void* unk108;  // 108
 };
@@ -265,7 +265,7 @@ namespace {
 // Struct_1406a5040_refObj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406a5040_refObj {
     unsigned char _pad_0[0x138];
-    int unk138;  // 138
+    int landingType;  // 138  src: GUESS (low) (field of PathingRequestFlyLand)
 };
 static_assert(sizeof(Struct_1406a5040_refObj) == 0x13C, "Struct_1406a5040_refObj layout");
 }
@@ -273,9 +273,9 @@ namespace {
 // Struct_1406a5040_held: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1406a5040_held {
     void* unk00;                        // 00
-    long unk08;                         // 08
+    long refCount;                         // 08  src: GUESS (medium)
     unsigned char _pad_C[0x12C];
-    int unk138;  // 138
+    int landingType;  // 138  src: GUESS (medium)
     unsigned char _pad_13C[0x4];
 };
 static_assert(sizeof(Struct_1406a5040_held) == 0x140, "Struct_1406a5040_held layout");
@@ -927,7 +927,7 @@ void Actor::StartHover() {
     ((bool (*)(ActorMover* self, void** out))ActorMover_GetCurrentRequest)(r, (void**)&currentRequest);
     if (currentRequest) {
         Struct_1406a4c70_o* o = (Struct_1406a4c70_o*)currentRequest;
-        int formTypeId = (*(int (**)(void*))(o->unk00)->unk08)(o);  // src: GUESS (low) type id compared against sub_1404f63c0
+        int formTypeId = (*(int (**)(void*))(o->vtbl)->unk08)(o);  // src: GUESS (low) type id compared against sub_1404f63c0
         if ((unsigned)formTypeId == PathingRequestFlyHover_GetClassType()) {
             Struct_1406a4c70_v8* flyRequest = (Struct_1406a4c70_v8*)currentRequest;  // src: GUESS (low) object whose +0x108 holds a list pointer
             Struct_1406a4c70_v7* flyGoal = (Struct_1406a4c70_v7*)currentRequest;
@@ -1003,11 +1003,11 @@ int Actor::GetFlightLandingRequestType() {
         // only read the field when the vfunc result matches the expected value
         if (vfuncResult == expected) {
             if (refObj)
-                result = refObj->unk138;
+                result = refObj->landingType;
         }
     }
     // release the held reference if we were the last owner
-    if (held && _InterlockedExchangeAdd(&held->unk08, -1) == 1)
+    if (held && _InterlockedExchangeAdd(&held->refCount, -1) == 1)
         ((PolymorphicObject*)held)->DeletingDtor(1);
     return result;
 }
@@ -1259,7 +1259,7 @@ unsigned int Actor::IsOnWaterTriangle() {
         if (BSPathingLocation_ResolveNavMeshInfo_b70d0(&locResult, &filter) && BSPathingLocation_GetFastNavMeshTriLocation((unsigned*)&locResult, &query.v6)) {  // BSPathingLocation::ResolveTarget, TryAcquireNavmeshRef
             Struct_1406a6a40_entry* entry = (Struct_1406a6a40_entry*)query.v6;  // src: GUESS (medium) matched entry
             char* entries = (char*)entry->entries;  // src: GUESS (low) flags table of the entry
-            matched = ((*(unsigned*)&((Struct_1406a6a40_entries_el*)entries)[(size_t)query.v7].unk0C) >> 9) & 1;
+            matched = ((*(unsigned*)&((Struct_1406a6a40_entries_el*)entries)[(size_t)query.v7].flags) >> 9) & 1;
         }
         filter.vt = FindTriangleForLocationFilter_vftable;
     }

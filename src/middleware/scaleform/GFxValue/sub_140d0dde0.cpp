@@ -12,9 +12,9 @@
 namespace {
 // Struct_140d0dde0_arr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d0dde0_arr {
-    void* unk00;  // 00
+    void* text;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];
-    int unk18;  // 18
+    int length;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_140d0dde0_arr) == 0x20, "Struct_140d0dde0_arr layout");
@@ -27,11 +27,11 @@ extern "C" bool sub_140d0dde0(GASValue* operand /* src: GUESS (high) */, GASEnvi
     char c = *(char*)operand;
     if (c == 5) {
         Struct_140d0dde0_arr* arr = (Struct_140d0dde0_arr*)operand->payload;
-        if (arr->unk18 != 0) {
+        if (arr->length != 0) {
             if ((unsigned char)environment->StringContext_SWFVersion > 6)
                 return true;
             double loc;
-            if (StringToNumber(&loc, arr->unk00) != 0) {
+            if (StringToNumber(&loc, arr->text) != 0) {
                 double v = loc;
                 if (Scaleform_GFx_NumberUtil_IsNaN(v) == 0 && v != 0.0)
                     return true;

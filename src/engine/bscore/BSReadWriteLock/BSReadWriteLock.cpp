@@ -19,7 +19,7 @@ namespace {
 // Struct_140ce3510_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ce3510_p {
     unsigned char _pad_0[0x4];
-    unsigned char unk04[0x4];  // 04  src: SHAPE (embedded object: address only)
+    unsigned char readerCount[0x4];  // 04  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ce3510_p) == 0x8, "Struct_140ce3510_p layout");
 }
@@ -207,5 +207,5 @@ bool BSReadWriteLock::IsWritingThread() {
 void BSReadWriteLock::UnlockForRead() {
     SKD_FN(140ce3510);
     Opaque_140ce3510_p* p = (Opaque_140ce3510_p*)this;
-    _InterlockedDecrement((volatile long*)((Struct_140ce3510_p*)p)->unk04);
+    _InterlockedDecrement((volatile long*)((Struct_140ce3510_p*)p)->readerCount);
 }

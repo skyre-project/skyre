@@ -9,7 +9,7 @@ namespace {
 // Struct_14138a3d0_v10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14138a3d0_v10 {
     unsigned char _pad_0[0x1A70];
-    char* unk1A70;  // 1A70
+    char* network;  // 1A70  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14138a3d0_v10) == 0x1A78, "Struct_14138a3d0_v10 layout");
 }
@@ -75,7 +75,7 @@ extern "C" void* sub_14138a3d0(void* out /* src: GUESS (medium) */, int64_t* ses
     arg3Obj.v19 = 0;
 
     Struct_14138a3d0_v10* globalContext = (Struct_14138a3d0_v10*)bnet_GetGlobalContext();
-    bnet_Network_StartRequest(globalContext->unk1A70, out, &requestPair);
+    bnet_Network_StartRequest(globalContext->network, out, &requestPair);
 
     return out;
 }

@@ -6,7 +6,7 @@ namespace {
 // Struct_140871210_unk_tls6a0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140871210_unk_tls6a0 {
     unsigned char _pad_0[0x150];
-    unsigned int unk150;  // 150
+    unsigned int flags;  // 150  src: GUESS (low) (field of CombatBehaviorThread)
 };
 static_assert(sizeof(Struct_140871210_unk_tls6a0) == 0x154, "Struct_140871210_unk_tls6a0 layout");
 }
@@ -17,5 +17,5 @@ extern "C" __declspec(thread) char* unk_tls6a0;
 // static
 void CombatBehaviorPause::Enter() {
     SKD_FN(140871210);
-    ((Struct_140871210_unk_tls6a0*)unk_tls6a0)->unk150 |= 1u;
+    ((Struct_140871210_unk_tls6a0*)unk_tls6a0)->flags |= 1u;
 }

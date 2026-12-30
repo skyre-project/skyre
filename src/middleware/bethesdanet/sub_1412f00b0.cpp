@@ -5,7 +5,7 @@
 namespace {
 // Struct_1412f00b0_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412f00b0_v4 {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     int refCount;                          // 08  src: GUESS (medium)
     int weakCount;                          // 0C  src: GUESS (medium)
 };
@@ -48,9 +48,9 @@ extern "C" long long sub_1412f00b0(Struct_1412f00b0_a1* self /* src: GUESS (medi
     if (unk10) {
         result = (unsigned int)_InterlockedExchangeAdd((volatile long*)&unk10->refCount, -1);
         if ((int)result == 1) {
-            result = (*(long long (**)(void*))(unk10->unk00))(unk10);
+            result = (*(long long (**)(void*))(unk10->vtbl))(unk10);
             if (_InterlockedExchangeAdd((volatile long*)&unk10->weakCount, -1) == 1)
-                return (*(long long (**)(void*))(((char*)unk10->unk00) + 8))(unk10);
+                return (*(long long (**)(void*))(((char*)unk10->vtbl) + 8))(unk10);
         }
     }
     return result;

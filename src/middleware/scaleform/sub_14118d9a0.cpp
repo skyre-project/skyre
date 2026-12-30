@@ -10,7 +10,7 @@ namespace {
 // Struct_14118d9a0_self_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14118d9a0_self_h {
     unsigned char _pad_0[0x3D8];
-    unsigned char unk3D8[0x8];  // 3D8
+    unsigned char blendStates[0x8];  // 3D8  src: GUESS (medium)
 };
 }
 
@@ -50,7 +50,7 @@ after_loop:
             if (foundVal < 0xFu)
                 lookupIdx = foundVal;
             int64_t slot = kBlendModeToBlendStateIndex[(int32_t)lookupIdx];
-            void* blendState = ((void**)((Struct_14118d9a0_self_h*)self)->unk3D8)[slot];
+            void* blendState = ((void**)((Struct_14118d9a0_self_h*)self)->blendStates)[slot];
             ((void (*)(void*, void*, __m128*, uint32_t))(*(ID3D11DeviceContext_vtbl**)ctrl)->OMSetBlendState)(ctrl, blendState, &tmp, 0xFFFFFFFFu);
         }
     }

@@ -25,7 +25,7 @@ namespace {
 // Struct_140613140_entries: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140613140_entries {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char next[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140613140_entries) == 0x20, "Struct_140613140_entries layout");
 }
@@ -33,7 +33,7 @@ namespace {
 // Struct_140613140_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140613140_self {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+    unsigned char rwLock[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BGSSaveLoadChangesMap)
 };
 static_assert(sizeof(Struct_140613140_self) == 0x38, "Struct_140613140_self layout");
 }
@@ -101,8 +101,8 @@ namespace {
 // Struct_1406136a0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406136a0_self {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x28];          // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk30[0x8];           // 30  src: SHAPE (embedded object: address only)
+    unsigned char changes[0x28];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char rwLock[0x8];           // 30  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BGSSaveLoadChangesMap)
 };
 static_assert(sizeof(Struct_1406136a0_self) == 0x38, "Struct_1406136a0_self layout");
 }
@@ -281,12 +281,12 @@ void* BGSSaveLoadChangesMap::Construct_140613000() {
 void BGSSaveLoadChangesMap::RemoveAllChanges() {
     SKD_FN(140613140);
     clib::BSTScatterTable* self /* src: GUESS (medium) */ = (clib::BSTScatterTable*)this;
-    LockGuard g((char*)((Struct_140613140_self*)self)->unk30);
+    LockGuard g((char*)((Struct_140613140_self*)self)->rwLock);
     Struct_140613140_entries* entries = (Struct_140613140_entries*)*(char**)&self->entries;  // src: GUESS (medium)
     if (entries) {
         int count = self->capacity;  // src: GUESS (medium)
         if (count) {
-            char* entry = (char*)&entries->unk18;  // src: GUESS (medium)
+            char* entry = (char*)&entries->next;  // src: GUESS (medium)
             do {
                 --count;
                 if (*(void**)entry) {
@@ -361,7 +361,7 @@ void BGSSaveLoadChangesMap::SetChangeFlags(unsigned key /* src: GUESS (medium) *
     SKD_FN(1406136a0);
     clib::BSTScatterTable* self = (clib::BSTScatterTable*)this;
     TagScope_1406136a0 tag(0x5B);  // TLS allocation tag for this scope; src: GUESS (medium)
-    LockScope lock((char*)((Struct_1406136a0_self*)self)->unk30);  // scope lock on the table; src: GUESS (medium)
+    LockScope lock((char*)((Struct_1406136a0_self*)self)->rwLock);  // scope lock on the table; src: GUESS (medium)
 
     Val entry;  // src: GUESS (medium)
     entry.c = 0;
@@ -385,7 +385,7 @@ void BGSSaveLoadChangesMap::SetChangeFlags(unsigned key /* src: GUESS (medium) *
     }
 
     entry.a = value;
-    ((bool (*)(Map* m /* src: GUESS (medium) */, const unsigned* key /* src: GUESS (medium) */, const Val* val /* src: GUESS (medium) */))BSTScatterTable_Insert_140613a40)((Map*)((Struct_1406136a0_self*)self)->unk08, &key, &entry);
+    ((bool (*)(Map* m /* src: GUESS (medium) */, const unsigned* key /* src: GUESS (medium) */, const Val* val /* src: GUESS (medium) */))BSTScatterTable_Insert_140613a40)((Map*)((Struct_1406136a0_self*)self)->changes, &key, &entry);
 }
 
 // sub_140613330  name: BGSSaveLoadChangesMap::GetChangeFlags  // src: FO4_PDB (order: between 1406132c0 and 140613400; position, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 190, here 191)

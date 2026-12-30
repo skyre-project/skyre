@@ -44,7 +44,7 @@ namespace {
 // Struct_141587ef0_sharedData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141587ef0_sharedData {
     unsigned char _pad_0[0x40];
-    void* unk40;  // 40
+    void* refCounted;  // 40  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141587ef0_sharedData) == 0x48, "Struct_141587ef0_sharedData layout");
 }
@@ -53,7 +53,7 @@ namespace {
 // Struct_1415879d0_shadowMapState: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415879d0_shadowMapState {
     unsigned char _pad_0[0x160];
-    unsigned int unk160;                // 160
+    unsigned int shadowLightIndex;                // 160  src: GUESS (medium)
     int shadowBit;                         // 164  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415879d0_shadowMapState) == 0x168, "Struct_1415879d0_shadowMapState layout");
@@ -275,7 +275,7 @@ void BSShadowFrustumLight::Accumulate(void* globalShadowLightCount__p /* src: GU
     Struct_1415879d0_shadowMapDataBase* shadowMapDataBase = (Struct_1415879d0_shadowMapDataBase*)this->shadowMapDataList.data;  // src: GUESS (medium)
     unsigned int shadowIndex = *globalShadowLightCount;  // src: GUESS (medium)
     Struct_1415879d0_shadowMapState* shadowMapState = shadowMapDataBase->shadowMapState;  // src: GUESS (low)
-    shadowMapState->unk160 = shadowIndex + 1;
+    shadowMapState->shadowLightIndex = shadowIndex + 1;
     int shadowBit;  // src: GUESS (medium)
     // one bit per shadow index; indices above 30 yield 0
     if (shadowIndex > 0x1e)
@@ -346,9 +346,9 @@ BSShadowFrustumLight* BSShadowFrustumLight::DeletingDtor(unsigned int deleteFlag
     // vptr reset to the BSShadowFrustumLight vtable before teardown
     *(void**)this = BSShadowFrustumLight_vftable;
     Struct_141587ef0_sharedData* sharedData = (Struct_141587ef0_sharedData*)this->shadowMapDataList.data;  // src: GUESS (low)
-    NiRefObject* refObj = (NiRefObject*)sharedData->unk40;  // src: GUESS (low)
+    NiRefObject* refObj = (NiRefObject*)sharedData->refCounted;  // src: GUESS (low)
     if (refObj) {
-        sharedData->unk40 = 0;
+        sharedData->refCounted = 0;
         volatile long* refCount = (volatile long*)&refObj->_refCount;  // src: GUESS (high)
         if (_InterlockedExchangeAdd(refCount, -1) == 1)
             refObj->DeleteThis();

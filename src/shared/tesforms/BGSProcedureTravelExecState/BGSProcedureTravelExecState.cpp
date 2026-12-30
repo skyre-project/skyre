@@ -113,7 +113,7 @@ struct Opaque_140489fe0_mgr;
 namespace {
 // Struct_1404885d0_valuePtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404885d0_valuePtr {
-    void* unk00;  // 00
+    void* name;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404885d0_valuePtr) == 0x8, "Struct_1404885d0_valuePtr layout");
 }
@@ -374,7 +374,7 @@ void BGSProcedureTravelExecState::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS 
     if (hasUnk08) {
         IAIWorldLocation* obj = this->destination;  // src: GUESS (medium)
         Struct_1404885d0_valuePtr* valuePtr = (Struct_1404885d0_valuePtr*)((char* (*)(char*))(*(IAIWorldLocation_vtbl**)obj)->QType)((char*)obj);  // src: GUESS (low)
-        ((Fw3)BGSSaveGameBuffer_SaveString)((char*)buf, (char*)valuePtr->unk00, 0);
+        ((Fw3)BGSSaveGameBuffer_SaveString)((char*)buf, (char*)valuePtr->name, 0);
         IAIWorldLocation* owner = this->destination;  // src: GUESS (low)
         owner->SaveGame(buf);
     }
@@ -788,8 +788,8 @@ void BGSProcedureTravelExecState::ProcessLow(char*** ctxRef /* src: GUESS (mediu
         return;
 
     ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[_tls_index];
-    unsigned int oldTag = tlsBase->allocTag;
-    tlsBase->allocTag = 0x4E;
+    unsigned int oldTag = tlsBase->memContext;
+    tlsBase->memContext = 0x4E;
 
     {
         LookupResult lookup(Pathing_pInstance, (char*)actor);  // src: GUESS (medium)
@@ -842,7 +842,7 @@ void BGSProcedureTravelExecState::ProcessLow(char*** ctxRef /* src: GUESS (mediu
                 ((PolymorphicObject*)ref2Rel)->DeletingDtor(1);
 
             if (mustReturn) {
-                tlsBase->allocTag = oldTag;
+                tlsBase->memContext = oldTag;
                 return;
             }
         } else {
@@ -850,7 +850,7 @@ void BGSProcedureTravelExecState::ProcessLow(char*** ctxRef /* src: GUESS (mediu
         }
     }
 
-    tlsBase->allocTag = oldTag;
+    tlsBase->memContext = oldTag;
 }
 
 // sub_140489d20  name: BGSProcedureTravelExecState::UpdateActorSpeed  // src: LE_MAP (?UpdateActorSpeed@BGSProcedureTravelExecState@@IAEXAAVBGSProcessContext@@M@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)

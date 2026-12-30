@@ -7,7 +7,7 @@ namespace {
 // Struct_1414ca640_node: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1414ca640_node {
     unsigned char _pad_0[0x68];
-    unsigned int unk68;  // 68
+    unsigned int count;  // 68  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414ca640_node) == 0x6C, "Struct_1414ca640_node layout");
 }
@@ -16,16 +16,16 @@ namespace {
 // Struct_1414ca640_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414ca640_self {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* root;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414ca640_self) == 0x18, "Struct_1414ca640_self layout");
 }
 
 extern "C" char sub_1414ca640(Struct_1414ca640_self* self /* src: GUESS (medium) */, u64* keyPtr /* src: GUESS (medium) */) {
-    char* node = (char*)self->unk10;  // src: GUESS (medium) first node in the chain
+    char* node = (char*)self->root;  // src: GUESS (medium) first node in the chain
     if (!node) return 0;
     for (;;) {
-        unsigned int cnt = ((Struct_1414ca640_node*)node)->unk68;  // src: GUESS (high) key count at +0x68
+        unsigned int cnt = ((Struct_1414ca640_node*)node)->count;  // src: GUESS (high) key count at +0x68
         unsigned int lo = 0;  // src: GUESS (medium) binary search low bound
         unsigned int hi = cnt;  // src: GUESS (medium) binary search high bound
         if (cnt) {

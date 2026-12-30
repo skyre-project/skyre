@@ -8,7 +8,7 @@ namespace {
 // Struct_141285470_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141285470_a1 {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* titleStorage;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141285470_a1) == 0x10, "Struct_141285470_a1 layout");
 }
@@ -43,5 +43,5 @@ extern "C" void sub_141285470(Struct_141285470_a1* self /* src: GUESS (medium) *
     g.c = s->c;
     s->p = 0;
     s->c = 0;
-    BSPlatform_BSTitleStorage_ParseStatus(self->unk08, *keyId, statusRecord);
+    BSPlatform_BSTitleStorage_ParseStatus(self->titleStorage, *keyId, statusRecord);
 }

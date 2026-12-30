@@ -99,7 +99,7 @@ namespace {
 // Struct_14157ba30_target: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14157ba30_target {
     unsigned char _pad_0[0x78];
-    char* unk78;  // 78
+    char* material;  // 78  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14157ba30_target) == 0x80, "Struct_14157ba30_target layout");
 }
@@ -278,7 +278,7 @@ BSLightingShaderPropertyColorController* BSLightingShaderPropertyColorController
     SKD_FN(14157b7b0);
     unsigned idx = g_tls_index;  // src: GUESS (medium)
     ModuleTlsBlock* base = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)idx * 8);  // src: GUESS (medium)
-    unsigned* tag = &base->allocTag;  // src: GUESS (medium)
+    unsigned* tag = &base->memContext;  // src: GUESS (medium)
     TagScope_14157b7b0 guard(tag, 0x3D);
     if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
@@ -303,6 +303,6 @@ void BSLightingShaderPropertyColorController::GetTargetPoint3Value_14157ba30(voi
     SKD_FN(14157ba30);
     Vec3* outPoint = (Vec3*)a2__p;
     unsigned int off = ((unsigned int*)BSLightingShaderPropertyColorController_uiOffsetTableA)[this->type];
-    char* base = ((Struct_14157ba30_target*)this->target)->unk78;
+    char* base = ((Struct_14157ba30_target*)this->target)->material;
     *outPoint = *(Vec3*)(base + off);
 }

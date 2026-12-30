@@ -16,7 +16,7 @@ static_assert(sizeof(Struct_14071dda0_unk00_el) == 0x10, "Struct_14071dda0_unk00
 namespace {
 // Struct_14071dda0_slotBase: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14071dda0_slotBase {
-    Struct_14071dda0_unk00_el* unk00;  // 00
+    Struct_14071dda0_unk00_el* entries;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14071dda0_slotBase) == 0x8, "Struct_14071dda0_slotBase layout");
 }
@@ -24,7 +24,7 @@ static_assert(sizeof(Struct_14071dda0_slotBase) == 0x8, "Struct_14071dda0_slotBa
 extern "C" void sub_14071dda0(Struct_14071dda0_slotBase* slotBase /* src: GUESS (medium) */, unsigned firstIndex /* src: GUESS (medium) */, unsigned count /* src: GUESS (medium) */) {
     if (count) {
         try {
-            char** slot = (char**)(slotBase->unk00)[(unsigned __int64)firstIndex].unk08;  // src: GUESS (medium)
+            char** slot = (char**)(slotBase->entries)[(unsigned __int64)firstIndex].unk08;  // src: GUESS (medium)
             size_t remaining = count;  // src: GUESS (medium)
             do {
                 NiRefObject* obj = (NiRefObject*)*slot;  // src: GUESS (medium)

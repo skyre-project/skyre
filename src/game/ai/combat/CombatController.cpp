@@ -129,7 +129,7 @@ namespace {
 // Struct_1408d0ed0_tls_6a0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408d0ed0_tls_6a0 {
     unsigned char _pad_0[0x158];
-    char* unk158;  // 158
+    char* controller;  // 158  src: GUESS (low) (field of CombatBehaviorThread)
 };
 static_assert(sizeof(Struct_1408d0ed0_tls_6a0) == 0x160, "Struct_1408d0ed0_tls_6a0 layout");
 }
@@ -234,7 +234,7 @@ namespace {
 // Struct_1405614a0_curTarget: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405614a0_curTarget {
     unsigned char _pad_0[0x104];
-    unsigned int unk104;  // 104
+    unsigned int currentCombatTarget;  // 104  src: GUESS (low) (field of Actor)
 };
 static_assert(sizeof(Struct_1405614a0_curTarget) == 0x108, "Struct_1405614a0_curTarget layout");
 }
@@ -449,7 +449,7 @@ void CombatController::ForceStance(unsigned char b) {
 // static
 bool CombatController::IsCurrentTargetInvalid() {
     SKD_FN(1408d0ed0);
-    Struct_140877130* ctx = (Struct_140877130*)*(char**)(((Struct_1408d0ed0_tls_6a0*)tls_6a0)->unk158 + 0x20);  // src: GUESS (medium)
+    Struct_140877130* ctx = (Struct_140877130*)*(char**)(((Struct_1408d0ed0_tls_6a0*)tls_6a0)->controller + 0x20);  // src: GUESS (medium)
     char* target;  // src: GUESS (medium)  // object the context currently points at
     unsigned int handle;  // src: GUESS (medium)  // cached handle to the target
     if (ctx->cacheCount != 0) {
@@ -609,7 +609,7 @@ void CombatController::SetCombatTarget(Actor* newRef /* src: GUESS (medium) */) 
 
     label_20:
         (this->targetHandle) = newHandle;
-        ((Struct_1405614a0_curTarget*)curTarget)->unk104 = newHandle;
+        ((Struct_1405614a0_curTarget*)curTarget)->currentCombatTarget = newHandle;
 
         if ((this->cacheCount) != 0) {
             Actor* oldRef = this->cachedTarget;  // src: GUESS (medium) previous ref being replaced

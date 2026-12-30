@@ -8,8 +8,8 @@ namespace {
 // Struct_140b57f00_v5: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b57f00_v5 {
     unsigned char _pad_0[0x8];
-    long long unk08;                    // 08
-    short unk10;                        // 10
+    long long entityBatch;                    // 08  src: GUESS (medium)
+    short entityCount;                        // 10  src: GUESS (medium)
     unsigned char _pad_12[0x6];
 };
 static_assert(sizeof(Struct_140b57f00_v5) == 0x18, "Struct_140b57f00_v5 layout");
@@ -32,8 +32,8 @@ extern "C" __int64 sub_140b57f00(hkpWorld* self, __int64 entityBatch, __int64 nu
     if (self->criticalOperationsLockCount != 0) {
         char buffer[0x18];
         buffer[0] = 0x18;
-        ((Struct_140b57f00_v5*)buffer)->unk08 = entityBatch;
-        ((Struct_140b57f00_v5*)buffer)->unk10 = numEntities;
+        ((Struct_140b57f00_v5*)buffer)->entityBatch = entityBatch;
+        ((Struct_140b57f00_v5*)buffer)->entityCount = numEntities;
         buffer[0x12] = mode;
         return ((__int64 (*)(char*, void*))hkpWorld_queueOperation)((char*)self, buffer);
     }

@@ -84,7 +84,7 @@ static_assert(sizeof(Struct_140e48710_unk00) == 0x10, "Struct_140e48710_unk00 la
 namespace {
 // Struct_140e48710_selfBytes: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e48710_selfBytes {
-    Struct_140e48710_unk00* unk00;  // 00
+    Struct_140e48710_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     void* styledText;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x1B0];
@@ -110,7 +110,7 @@ namespace {
 // Struct_140e487d0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of Scaleform::Render::Text::DocView at the same offsets
 struct Struct_140e487d0_self {
-    Struct_140e487d0_unk00* unk00;  // 00
+    Struct_140e487d0_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     void* document;  // 10
     unsigned char _pad_18[0x1B0];
@@ -953,7 +953,7 @@ namespace {
 // Struct_140e4dab0_linked: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e4dab0_linked {
     unsigned char _pad_0[0x88];
-    unsigned char unk88;  // 88
+    unsigned char flags;  // 88  src: GUESS (medium)
     unsigned char _pad_89[0x7];
 };
 static_assert(sizeof(Struct_140e4dab0_linked) == 0x90, "Struct_140e4dab0_linked layout");
@@ -1149,7 +1149,7 @@ void Scaleform__Render__Text__DocView::AppendText(const char* str /* src: GUESS 
         sub_140e3c3e0(selfBytes->styledText, str, len,
                       (~((unsigned)selfBytes->flags >> 3)) & 1);
     }
-    (*(void (**)(void*, int))(selfBytes->unk00)->unk08)(selfBytes, 6);
+    (*(void (**)(void*, int))(selfBytes->vtbl)->unk08)(selfBytes, 6);
 }
 
 // sub_140e487d0  name: Scaleform::Render::Text::DocView::AppendText  // src: FO4_PDB (Scaleform::Render::Text::DocView::AppendText, grow rv6 G1)
@@ -1165,7 +1165,7 @@ long long Scaleform__Render__Text__DocView::AppendText_140e487d0(long long text 
         GFxStyledText_AppendString_DefaultFormat(self->document, text, textLength, (self->rtFlags & 8) == 0);
     }
     // Slot 1 is called with an extra int argument, so it is not the header's Run(self); keep the raw call.
-    return (*(long long (**)(void*, int))(self->unk00)->unk08)(self, 6);
+    return (*(long long (**)(void*, int))(self->vtbl)->unk08)(self, 6);
 }
 
 // sub_140e48c80  name: Scaleform::Render::Text::DocView::CreateHighlighterManager  // src: FO4_PDB (?CreateHighlighterManager@DocView@Text@Render@Scaleform@@QEAAPEAVHighlighter@234@XZ, best candidate within its source file (tools: small pool), confidence: medium: score 8.6, 3.9 above the next one)
@@ -1862,7 +1862,7 @@ uint32_t Scaleform__Render__Text__DocView::GetMaxHScrollValue() {
         return 0;
 
     Struct_140e4dab0_linked* linked = (Struct_140e4dab0_linked*)self->unk180;  // src: GUESS (low)
-    bool skipCooldown = !linked || ((linked->unk88 & 1) != 0);  // src: GUESS (low)
+    bool skipCooldown = !linked || ((linked->flags & 1) != 0);  // src: GUESS (low)
 
     int32_t cooldownBonus = skipCooldown ? 0 : 1200;  // src: GUESS (low)
     uint32_t baseValue = self->unk168;  // src: GUESS (low)

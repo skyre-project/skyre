@@ -587,7 +587,7 @@ struct TagScope_1404cabe0 {
 namespace {
 // Struct_1404cb340_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404cb340_entry {
-    unsigned long long unk00;           // 00
+    unsigned long long collisionObject;           // 00  src: GUESS (medium)
     unsigned long long entryRef;           // 08  src: GUESS (low)
     unsigned long long next;           // 10  src: GUESS (medium)
 };
@@ -1984,7 +1984,7 @@ unsigned long NavMeshObstacleManager::FlushPendingEntries() {
                 unsigned long long bucket = hash & (unsigned long long)(this->colObjToObstacleMap.capacity - 1);  // src: GUESS (low) bucket index
                 Struct_1404cb340_entry* entry = &((Struct_1404cb340_entry*)table)[bucket];  // src: GUESS (low) bucket node
                 for (bool atEnd = entry->next == 0; !atEnd; atEnd = ((unsigned long long*)entry == (unsigned long long*)this->colObjToObstacleMap.sentinel)) {
-                    if (entry->unk00 == key) {
+                    if (entry->collisionObject == key) {
                         volatile long* entryRef = (volatile long*)entry->entryRef;  // src: GUESS (medium) ref stored in node
                         NiRefObject* prevRef = (NiRefObject*)heldRef;  // src: GUESS (medium) previously held ref
                         if (heldRef != entryRef) {

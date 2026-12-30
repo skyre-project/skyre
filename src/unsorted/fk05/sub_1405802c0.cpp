@@ -10,7 +10,7 @@ namespace {
 // Struct_1405802c0_ctx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405802c0_ctx {
     unsigned char _pad_0[0x50];
-    void* unk50;  // 50
+    void* dataProducer;  // 50  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405802c0_ctx) == 0x58, "Struct_1405802c0_ctx layout");
 }
@@ -170,7 +170,7 @@ extern "C" void sub_1405802c0(unsigned int command /* src: GUESS (medium) */, Pt
         sub_14057fe00();
         return;
     default:
-        if (!MarketplaceDataProducer_HandleCommand(ctx->unk50, command, inputs)) {
+        if (!MarketplaceDataProducer_HandleCommand(ctx->dataProducer, command, inputs)) {
             if (command == 0x16) {
                 if (!ControlMap_pInstance->byTextEntryCount)
                     ControlMap_SetTextEntryMode((char*)ControlMap_pInstance, true);

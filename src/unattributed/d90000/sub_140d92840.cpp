@@ -13,7 +13,7 @@ static_assert(sizeof(Struct_140d92840_container) == 0x10, "Struct_140d92840_cont
 namespace {
 // Struct_140d92840_out: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d92840_out {
-    void* unk00;                        // 00
+    void* array;                        // 00  src: GUESS (medium)
     long long index;                    // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d92840_out) == 0x10, "Struct_140d92840_out layout");
@@ -22,7 +22,7 @@ extern "C" long long GRangeDataArray_FindNearestRangeIndex(void* a, long long b)
 
 extern "C" void* sub_140d92840(Struct_140d92840_container* container /* src: GUESS (medium) */, Struct_140d92840_out* out /* src: GUESS (medium) */, long long key /* src: GUESS (low) */) {
     long long index = GRangeDataArray_FindNearestRangeIndex(container, key);  // src: GUESS (medium)
-    out->unk00 = container;
+    out->array = container;
     if (index >= 0) {
         unsigned long long count = container->count;  // src: GUESS (medium)
         if ((unsigned long long)index < count)

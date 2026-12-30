@@ -10,8 +10,8 @@ namespace {
 // Struct_1412eb060_v13: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412eb060_v13 {
     unsigned char _pad_0[0x38];
-    unsigned long long unk38;           // 38
-    unsigned long long unk40;           // 40
+    unsigned long long chunkSize;           // 38  src: GUESS (medium)
+    unsigned long long bytesRemaining;           // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412eb060_v13) == 0x48, "Struct_1412eb060_v13 layout");
 }
@@ -91,8 +91,8 @@ extern "C" void sub_1412eb060(long long** request /* src: GUESS (medium) */, __i
             }
         }
         Struct_1412eb060_v13* chunk = (Struct_1412eb060_v13*)completion[1];
-        unsigned long long unk40 = chunk->unk40;
-        bool done = (unk40 == kInt64_0xFFFFFFFFFFFFFFFF) ? (chunk->unk38 == 0) : (unk40 == 0);
+        unsigned long long unk40 = chunk->bytesRemaining;
+        bool done = (unk40 == kInt64_0xFFFFFFFFFFFFFFFF) ? (chunk->chunkSize == 0) : (unk40 == 0);
         if (!done) {
             long long* rdx = *request;
             bnet_FileChunk_GetNextChunk((__int64)chunk, rdx[6], rdx[7]);

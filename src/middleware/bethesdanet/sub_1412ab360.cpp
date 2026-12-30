@@ -36,7 +36,7 @@ static_assert(sizeof(Struct_1412ab360_a1) == 0x4C1, "Struct_1412ab360_a1 layout"
 namespace {
 // Struct_1412ab360_v2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412ab360_v2 {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned char callable[0x70];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char params[0x448];         // 78  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char unk4C0;               // 4C0
@@ -67,7 +67,7 @@ struct TempPtr {
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_1412ab360(Struct_1412ab360_a1* source /* src: GUESS (medium) */) {
     Struct_1412ab360_v2* result = (Struct_1412ab360_v2*)g_bnet_ModDetails_dtor_pItem(0x4C8);
-    result->unk00 = vtbl_141ad7f90;
+    result->vtbl = vtbl_141ad7f90;
     Struct_1412ab360_rsi* rsi = (Struct_1412ab360_rsi*)&result->callable;
     ((long long*)rsi)[0] = 0;
     ((long long*)rsi)[1] = 0;
@@ -99,6 +99,6 @@ extern "C" void* sub_1412ab360(Struct_1412ab360_a1* source /* src: GUESS (medium
     }
     bnet_CallbackParams_ctor_abaf0((char*)&result->params, (char*)&source->params);
     result->unk4C0 = source->unk4C0;
-    result->unk00 = vtbl_141ad7fb0;
+    result->vtbl = vtbl_141ad7fb0;
     return result;
 }

@@ -10,7 +10,7 @@ namespace {
 // Struct_140d78420_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d78420_a1 {
     unsigned char _pad_0[0x40];
-    unsigned char unk40[0x8];  // 40  src: SHAPE (embedded object: address only)
+    unsigned char tagEndPositions[0x8];  // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d78420_a1) == 0x48, "Struct_140d78420_a1 layout");
 }
@@ -57,7 +57,7 @@ extern "C" unsigned int sub_140d78420(Struct_140d271d0* self) {
         position = self->bufferPosition;
     }
     unsigned idx = self->openTagCount;
-    ((int*)(((Struct_140d78420_a1*)self)->unk40))[(size_t)idx] = tagLength + (int)position + self->filePosition - self->bufferedSize;
+    ((int*)(((Struct_140d78420_a1*)self)->tagEndPositions))[(size_t)idx] = tagLength + (int)position + self->filePosition - self->bufferedSize;
     self->openTagCount = idx + 1;
     return pfmt;
 }

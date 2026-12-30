@@ -11,7 +11,7 @@ struct Struct_1403f6600_owner;
 namespace {
 // Struct_1403f6600_holder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403f6600_holder {
-    Struct_1403f6600_owner* unk00;  // 00
+    Struct_1403f6600_owner* owner;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403f6600_holder) == 0x8, "Struct_1403f6600_holder layout");
 }
@@ -26,7 +26,7 @@ static_assert(sizeof(Struct_1403f6600_owner) == 0x68, "Struct_1403f6600_owner la
 }
 
 extern "C" BGSAcousticSpaceListener* sub_1403f6600(Struct_1403f6600_holder* holder /* src: GUESS (low) */) {
-    Struct_1403f6600_owner* owner = holder->unk00;  // src: GUESS (low) first deref of holder
+    Struct_1403f6600_owner* owner = holder->owner;  // src: GUESS (low) first deref of holder
     if (owner) {
         TESObjectCELL* cell = (TESObjectCELL*)owner->cell;  // src: GUESS (medium) TESObjectCELL passed to GetbhkWorld
         if (cell) {

@@ -12,8 +12,8 @@
 namespace {
 // Struct_14100bed0_ib_desc: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14100bed0_ib_desc {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long vertexBuffer;           // 00  src: GUESS (medium)
+    unsigned long long indexBuffer;           // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14100bed0_ib_desc) == 0x10, "Struct_14100bed0_ib_desc layout");
 }
@@ -43,7 +43,7 @@ extern "C" long long sub_14100bed0(Opaque_14100bed0_unused_ctx* unused_ctx /* sr
         g_BSGraphics_RenderLocalMap_pStateCache = mode_bits;
     }
     BSGraphics_State_FlushDeferredState(0);
-    ((void (*)(void*, unsigned long long, int, unsigned))(*(ID3D11DeviceContext_vtbl**)BSGraphics_pContext)->IASetIndexBuffer)(BSGraphics_pContext, ib_desc->unk08, 0x39, 0u);  // IASetIndexBuffer(ib, R16_UINT, offset 0)
+    ((void (*)(void*, unsigned long long, int, unsigned))(*(ID3D11DeviceContext_vtbl**)BSGraphics_pContext)->IASetIndexBuffer)(BSGraphics_pContext, ib_desc->indexBuffer, 0x39, 0u);  // IASetIndexBuffer(ib, R16_UINT, offset 0)
     // splitlocal_fix: retail stack record rsp+0x58..0x60 {firstOffset +0x0, secondOffset +0x4} as ONE object (were separate locals)
     alignas(16) unsigned char slf_v14[0x8 + 0x10];
     using slf_v14_t0 = int;
@@ -54,7 +54,7 @@ extern "C" long long sub_14100bed0(Opaque_14100bed0_unused_ctx* unused_ctx /* sr
     static_assert(sizeof(slf_v14_t1) <= 0x4, "splitlocal_fix: secondOffset overruns its retail slot");
     firstOffset = (unsigned int)(key_copy << 2) & 0x3cu;
     unsigned long long vb_desc[2];  // src: GUESS (low)
-    vb_desc[0] = ib_desc->unk00;
+    vb_desc[0] = ib_desc->vertexBuffer;
     secondOffset = (unsigned int)(key_copy >> 2) & 0x3cu;
     mode_key = 0;
     vb_desc[1] = (unsigned long long)state_ref->buffer;

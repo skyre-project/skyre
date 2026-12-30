@@ -8,7 +8,7 @@ namespace {
 // Struct_14146d770_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14146d770_self {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];  // 28  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x8];  // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14146d770_self) == 0x30, "Struct_14146d770_self layout");
 }
@@ -34,7 +34,7 @@ struct CsGuard {
 }
 
 extern "C" long long sub_14146d770(Struct_14146d770_self* self, long long out /* src: GUESS (low) */, __m128i* argument /* src: GUESS (medium) */, void* payload /* src: GUESS (medium) */, void* onDone /* src: GUESS (medium) */) {
-    CsGuard g((char*)&self->unk28);
+    CsGuard g((char*)&self->lock);
     __m128i frameCopy = *argument;
     bnet_WebSocketJobFull_StartWriting((char*)self - 0x178, out, &frameCopy, 2, payload, onDone);
     return out;

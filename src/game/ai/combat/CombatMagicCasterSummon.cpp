@@ -34,8 +34,8 @@ struct MagicItem;
 namespace {
 // Struct_1408358a0_hashEntry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408358a0_hashEntry {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* key;                        // 00  src: GUESS (medium)
+    unsigned int valueOffset;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     void* next;  // 10  src: GUESS (medium)
 };
@@ -126,8 +126,8 @@ unsigned int CombatMagicCasterSummon::CheckStartCast_1408358a0(CombatController*
         Struct_1408358a0_hashEntry* hashEntry = &((Struct_1408358a0_hashEntry*)hashBucket)[(size_t)(hashKey & (hashCache->capacity - 1))];  // src: GUESS (low)
         if (hashEntry->next != nullptr) {
             do {
-                if (hashEntry->unk00 == (void*)MagicSummonRestrictionTimerKey) {
-                    cacheValue = (float*)((char*)hashCache->valueStorage + hashEntry->unk08);
+                if (hashEntry->key == (void*)MagicSummonRestrictionTimerKey) {
+                    cacheValue = (float*)((char*)hashCache->valueStorage + hashEntry->valueOffset);
                     goto found;
                 }
                 hashEntry = (Struct_1408358a0_hashEntry*)hashEntry->next;

@@ -7,7 +7,7 @@ namespace {
 // Struct_1412c28d0_p2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1412c28d0_p2 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412c28d0_p2) == 0x10, "Struct_1412c28d0_p2 layout");
 }
@@ -33,7 +33,7 @@ extern "C" void* sub_1412c28d0(const FuncImpl* self, FuncImpl* dst) {
     _ReadWriteBarrier();
     Opaque_1412c28d0_p2* control = (Opaque_1412c28d0_p2*)self->p2;
     if (control)
-        _InterlockedIncrement((volatile long*)((Struct_1412c28d0_p2*)control)->unk08);
+        _InterlockedIncrement((volatile long*)((Struct_1412c28d0_p2*)control)->refCount);
     dst->p1 = self->p1;
     dst->p2 = self->p2;
     return dst;

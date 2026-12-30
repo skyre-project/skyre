@@ -10,7 +10,7 @@ namespace {
 // Struct_140154440_g_BGSDefaultObjectManager_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140154440_g_BGSDefaultObjectManager_h {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20
+    unsigned char objects[0x8];  // 20  src: GUESS (low) (field of BGSDefaultObjectManager)
 };
 }
 extern "C" {
@@ -40,6 +40,6 @@ extern "C" TESForm* sub_140154440(int index) {
         }
     }
     if (g_BGSDefaultObjectManager[0xbc0 + (long long)index] != 0)
-        return (TESForm*)(((void**)((Struct_140154440_g_BGSDefaultObjectManager_h*)g_BGSDefaultObjectManager)->unk20)[(long long)index]);
+        return (TESForm*)(((void**)((Struct_140154440_g_BGSDefaultObjectManager_h*)g_BGSDefaultObjectManager)->objects)[(long long)index]);
     return nullptr;
 }

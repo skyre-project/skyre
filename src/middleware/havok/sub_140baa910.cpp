@@ -9,7 +9,7 @@ namespace {
 // Struct_140baa910_src: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140baa910_src {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char buffer[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140baa910_src) == 0x18, "Struct_140baa910_src layout");
 }
@@ -72,8 +72,8 @@ extern "C" int sub_140baa910(ArrData* srcArr /* src: GUESS (medium) */, Opaque_1
     int step = 0;
     for (int64_t off = 0;; off += 8) {
         Block512* src = *(Block512**)((char*)srcArr->data + off);
-        char* end = (char*)((Struct_140baa910_src*)src)->unk10 + (uint32_t)src->size;
-        char* cur = (char*)((Struct_140baa910_src*)src)->unk10;
+        char* end = (char*)((Struct_140baa910_src*)src)->buffer + (uint32_t)src->size;
+        char* cur = (char*)((Struct_140baa910_src*)src)->buffer;
         while (cur < end) {
             char* matchPtr = nullptr;
             step = 0;

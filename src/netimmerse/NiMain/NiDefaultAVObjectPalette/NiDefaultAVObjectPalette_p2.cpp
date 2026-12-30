@@ -68,7 +68,7 @@ namespace {
 // Struct_140eff980_valObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140eff980_valObj {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long name;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140eff980_valObj) == 0x18, "Struct_140eff980_valObj layout");
 }
@@ -394,7 +394,7 @@ void NiDefaultAVObjectPalette::LinkObject() {
                 const Struct_140eff980_valObj* valObj = (Struct_140eff980_valObj*)cur->val;  // src: GUESS (medium)
                 const uint8_t* keyCursor = reinterpret_cast<const uint8_t*>(keyCopy.data);  // src: GUESS (low)
                 if (keyCursor && valObj) {
-                    const char* newName = (const char* const)valObj->unk10;  // src: GUESS (medium)
+                    const char* newName = (const char* const)valObj->name;  // src: GUESS (medium)
                     if (newName) {
                         ptrdiff_t diff = reinterpret_cast<const uint8_t*>(newName) - keyCursor;  // src: GUESS (low)
                         int cmp = 0;  // src: GUESS (low)

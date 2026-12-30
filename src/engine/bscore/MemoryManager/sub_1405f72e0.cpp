@@ -7,8 +7,8 @@ namespace {
 // Struct_1405f72e0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405f72e0_self {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x28];          // 10  src: SHAPE (embedded object: address only)
-    int unk38;                          // 38
+    unsigned char lock[0x28];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    int requestCount;                          // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405f72e0_self) == 0x3C, "Struct_1405f72e0_self layout");
 }
@@ -37,10 +37,10 @@ struct CSGuard {
 extern "C" void sub_1405f72e0(Struct_1405f72e0_self* self, unsigned flags /* src: GUESS (low) */, Opaque_1405f72e0_ctx* ctx /* src: GUESS (low) */, Opaque_1405f72e0_extra* extra /* src: GUESS (low) */, const char* src /* src: GUESS (medium) */) {
     Struct_1405f7250* result;  // src: GUESS (medium) -- object returned by sub_1405fcf60, +0x20 holds a string
     {
-        CSGuard g((CRITICAL_SECTION*)&self->unk10);
+        CSGuard g((CRITICAL_SECTION*)&self->lock);
         result = (Struct_1405f7250*)BNETRequestList_AppendRequest(flags, (const char*)ctx, extra, self);
         // +0x38 is a counter bumped while the lock is held
-        ++self->unk38;
+        ++self->requestCount;
     }
     if (result)
         BSString_Set_0d710(&result->unk20, src, 0);

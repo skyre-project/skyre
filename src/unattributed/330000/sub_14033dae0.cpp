@@ -25,7 +25,7 @@ extern "C" char sub_14033dae0(TESObjectREFR* form /* src: GUESS (medium) */, TES
             if (Actor_GetCrimeTrackingFaction((Actor*)faction) == (TESFaction*)target)
                 *(unsigned long long*)outValue = 0x3FF0000000000000ULL;
             ModuleTlsBlock* threadLocals = (ModuleTlsBlock*)*((char**)__readgsqword(0x58) + g_tls_index);  // src: GUESS (medium)
-            if (threadLocals->unk600)
+            if (threadLocals->systemOutput)
                 ConsoleLog_PrintLine(g_pConsoleLog, str_GetCrimeFactionResultsIsF, *outValue);
         }
     }

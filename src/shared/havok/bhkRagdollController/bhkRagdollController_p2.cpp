@@ -58,7 +58,7 @@ namespace {
 // Struct_141072ae0_unk40: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141072ae0_unk40 {
     unsigned char _pad_0[0x30];
-    int unk30;                          // 30
+    int boneCount;                          // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141072ae0_unk40) == 0x34, "Struct_141072ae0_unk40 layout");
 }
@@ -69,7 +69,7 @@ namespace {
 struct Struct_141073930_src {
     unsigned char _pad_0[0x10];
     unsigned char unk10[0x38];          // 10  src: SHAPE (embedded object: address only)
-    unsigned char unk48[0x8];           // 48  src: SHAPE (embedded object: address only)
+    unsigned char transform[0x8];           // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141073930_src) == 0x50, "Struct_141073930_src layout");
 }
@@ -189,7 +189,7 @@ namespace {
 // Struct_1410778d0_constraint: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410778d0_constraint {
     unsigned char _pad_0[0x18];
-    void* unk18;                        // 18
+    void* constraintData;                        // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410778d0_constraint) == 0x20, "Struct_1410778d0_constraint layout");
 }
@@ -851,7 +851,7 @@ namespace {
 // Struct_1410747e0_link2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410747e0_link2 {
     unsigned char _pad_0[0x28];
-    void* unk28;                        // 28
+    void* mapper;                        // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410747e0_link2) == 0x30, "Struct_1410747e0_link2 layout");
 }
@@ -1159,7 +1159,7 @@ void bhkRagdollController::ActivateBodies() {
     Struct_14106df60* ragdoll = this->ragdollInstance;  // src: GUESS (low)
     int boneCount;  // src: GUESS (medium)
     if (ragdoll)
-        boneCount = ((Struct_141072ae0_unk40*)ragdoll->unk40)->unk30;
+        boneCount = ((Struct_141072ae0_unk40*)ragdoll->unk40)->boneCount;
     else
         boneCount = 0;
     s64 count = boneCount;  // src: GUESS (medium)
@@ -1200,7 +1200,7 @@ bhkRagdollController* bhkRagdollController::Construct_141073930(void* src /* src
         BSFixedString_ctor_b1040(&this->unk30, (void* const*)((Struct_141073930_src*)src)->unk10);
         // 16-bit field at +0x38 of the object
         this->unk38 = value;
-        NI2HK((__m128*)this, (char*)((Struct_141073930_src*)src)->unk48);
+        NI2HK((__m128*)this, (char*)((Struct_141073930_src*)src)->transform);
     } catch (...) {
         throw;
     }
@@ -1220,7 +1220,7 @@ void bhkRagdollController::SetFullyDynamic(unsigned char mode /* src: GUESS (med
     bhkWorld::SetMotion(obj, motionMode, 1, 1, 1);
     Struct_14106df60* ragdollData = this->ragdollInstance;  // src: GUESS (medium) (node/slot table owner)
     int i = 0;  // src: GUESS (high) (loop counter)
-    if (((Struct_141072ae0_unk40*)ragdollData->unk40)->unk30 > 0) {
+    if (((Struct_141072ae0_unk40*)ragdollData->unk40)->boneCount > 0) {
         s64 offset = 0;  // src: GUESS (high) (byte offset into index array)
         do {
             long long index = *(int*)((char*)ragdollData->boneToBodyMap + offset);  // src: GUESS (medium) (node index)
@@ -1238,7 +1238,7 @@ void bhkRagdollController::SetFullyDynamic(unsigned char mode /* src: GUESS (med
             }
             ++i;
             offset += 4;
-        } while (i < ((Struct_141072ae0_unk40*)ragdollData->unk40)->unk30);
+        } while (i < ((Struct_141072ae0_unk40*)ragdollData->unk40)->boneCount);
     }
     if (*(unsigned char*)&this->isFullyDynamic) {
         Struct_141074bc0_src* src = (Struct_141074bc0_src*)*(char**)&this->rootNode;  // src: GUESS (medium) (source transform for copied values)
@@ -1698,7 +1698,7 @@ void bhkRagdollController::ResetConstraintMotors() {
             if ((int)constraintId - 1 >= 0) {
                 Struct_1410778d0_constraint* constraint = (Struct_1410778d0_constraint*)*(char**)(((char *)this->unk20) + 8 * constraintId - 8);  // src: GUESS (medium)
                 if (constraint) {
-                    char* motor = (char*)constraint->unk18;  // src: GUESS (medium)
+                    char* motor = (char*)constraint->constraintData;  // src: GUESS (medium)
                     if ((*(unsigned int (__fastcall **)(char*))(*(char**)motor + 0x58))(motor) == 13) {
                         // type 13 is a wrapper; resolve to the underlying motor
                         motor = (char*)hkpMalleableConstraintData_getWrappedConstraintData(motor);
@@ -2171,7 +2171,7 @@ bool bhkRagdollController::CheckMappersForWarnings() {
     if (!((bool (*)(void* a, Struct_14106df60* b))CheckMapperForWarnings)(link->unk20, this->ragdollInstance))
         return false;
     Struct_1410747e0_link2* link2 = (Struct_1410747e0_link2*)*(void**)&this->shareData;  // src: GUESS (low)
-    return ((bool (*)(void* a, Struct_14106df60* b))CheckMapperForWarnings)(link2->unk28, this->ragdollInstance);
+    return ((bool (*)(void* a, Struct_14106df60* b))CheckMapperForWarnings)(link2->mapper, this->ragdollInstance);
 }
 
 // sub_141074b40  name: bhkRagdollController::EnableRagdollConstraints  // src: LE_MAP (?EnableRagdollConstraints@bhkRagdollController@@QAEX_N@Z, matched within its source file (tools: small pool), confidence: medium: score 10.9, gap 6.7)

@@ -15,9 +15,9 @@ namespace {
 // Struct_140cd0ed0_obj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140cd0ed0_obj {
     unsigned char _pad_0[0x40];
-    unsigned int unk40;  // 40
+    unsigned int cacheKeyLow;  // 40  src: GUESS (medium)
     unsigned char _pad_44[0x4];
-    unsigned int unk48;  // 48
+    unsigned int cacheKeyHigh;  // 48  src: GUESS (medium)
     unsigned char _pad_4C[0x4];
 };
 static_assert(sizeof(Struct_140cd0ed0_obj) == 0x50, "Struct_140cd0ed0_obj layout");
@@ -58,7 +58,7 @@ void AudioLoadToCacheTask::Run() {
     TagScope allocTagScope(0x2c);  // src: GUESS (medium) (RAII restore of alloc tag)
     if (*(char*)&((BSAudioManager*)tManagerInstanceS)->flags & 1) {
         Struct_140cd0ed0_obj* obj = (Struct_140cd0ed0_obj*)this->xAudio2GameSound;  // src: GUESS (medium)
-        unsigned long long key = ((unsigned long long)obj->unk48 << 32) | obj->unk40;  // src: GUESS (medium)
+        unsigned long long key = ((unsigned long long)obj->cacheKeyHigh << 32) | obj->cacheKeyLow;  // src: GUESS (medium)
         if (!BSAudioManager_IsInCache((BSAudioManager*)tManagerInstanceS, key)) {
             Obj* vtObj = (Obj*)this->xAudio2GameSound;  // src: GUESS (medium)
             if (((char (*)(void*))(*(const BSGameSound_vtbl**)vtObj)->SyncOpen)(vtObj)) BSAudioManager_AddToCache(tManagerInstanceS, (BSGameSound*)this->xAudio2GameSound);  // class: RECORDED (receiver seen in the original game)

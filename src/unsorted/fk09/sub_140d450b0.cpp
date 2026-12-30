@@ -11,7 +11,7 @@ struct Opaque_140d450b0_a2;
 namespace {
 // Struct_140d450b0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d450b0_a1 {
-    Struct_140d450b0_p* unk00;  // 00
+    Struct_140d450b0_p* table;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d450b0_a1) == 0x8, "Struct_140d450b0_a1 layout");
 }
@@ -27,7 +27,7 @@ static_assert(sizeof(Struct_140d450b0_p) == 0x10, "Struct_140d450b0_p layout");
 extern "C" void* GHashSetBase_setRawCapacity_55800(void* tableSlot, void* pmemAddr, unsigned long long bucketCount);  // 140d55800
 
 extern "C" void* sub_140d450b0(Struct_140d450b0_a1* hashSet /* src: GUESS (medium) */, Opaque_140d450b0_a2* allocator /* src: GUESS (medium) */) {
-    Struct_140d450b0_p* p = hashSet->unk00;
+    Struct_140d450b0_p* p = hashSet->table;
     if (!p)
         return GHashSetBase_setRawCapacity_55800(hashSet, allocator, 8);
     unsigned long long mask = p->mask;

@@ -9,8 +9,8 @@
 namespace {
 // Struct_140f6dee0_block: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f6dee0_block {
-    unsigned long long unk00;           // 00
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
+    unsigned long long count;           // 00  src: GUESS (medium)
+    unsigned char elements[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f6dee0_block) == 0x10, "Struct_140f6dee0_block layout");
 }
@@ -39,8 +39,8 @@ void* NiEulerRotKey::CreateArray(unsigned int count /* src: GUESS (high) */) {
     Struct_140f6dee0_block* block = (Struct_140f6dee0_block*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, allocSize, 0, 0);  // src: GUESS (medium) raw allocation
     if (!block)
         return nullptr;
-    block->unk00 = count64;  // store element count at +0
-    char* body = (char*)&block->unk08;  // src: GUESS (medium) elements start after the count
+    block->count = count64;  // store element count at +0
+    char* body = (char*)&block->elements;  // src: GUESS (medium) elements start after the count
     try {
         EHVectorConstructorIterator(body, 0x58, count64, NiEulerRotKey_ctor, EmptyFunction_608c0);
     } catch (...) {

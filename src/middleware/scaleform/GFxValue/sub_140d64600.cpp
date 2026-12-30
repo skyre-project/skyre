@@ -23,7 +23,7 @@ static_assert(sizeof(Struct_140d64600_v7) == 0x97, "Struct_140d64600_v7 layout")
 namespace {
 // Struct_140d64600_v6: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d64600_v6 {
-    Struct_140d64600_unk00* unk00;  // 00
+    Struct_140d64600_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8E];
     unsigned char flags;  // 96  src: GUESS (medium)
     unsigned char _pad_97[0x57];
@@ -46,7 +46,7 @@ extern "C" __int64 sub_140d64600(GFxSprite* sprite /* src: GUESS (low) */, unsig
             eligibleChild = (Struct_140d64600_v6*)((s & 1) ? (char*)childEntry : 0);
             if (eligibleChild) {
                 eligibleChild->maskBits = maskBits;
-                result = (*(__int64 (**)(void*, unsigned int))(eligibleChild->unk00)->unk260)(eligibleChild, maskBits);
+                result = (*(__int64 (**)(void*, unsigned int))(eligibleChild->vtbl)->unk260)(eligibleChild, maskBits);
             }
             ++i;
         } while (i < n);

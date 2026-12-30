@@ -33,7 +33,7 @@ namespace {
 // Struct_1408b6c10_savedSlot: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1408b6c10_savedSlot {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int offset;  // 08  src: GUESS (medium)
 };
 }
 
@@ -41,7 +41,7 @@ namespace {
 // Struct_1408b6c10_slot: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1408b6c10_slot {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int offset;  // 08  src: GUESS (medium)
 };
 }
 
@@ -75,7 +75,7 @@ namespace {
 // Struct_14087c870_outRecord: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14087c870_outRecord {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int offset;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14087c870_outRecord) == 0xC, "Struct_14087c870_outRecord layout");
 }
@@ -84,7 +84,7 @@ namespace {
 // Struct_14087c870_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14087c870_this {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];  // 28  src: SHAPE (embedded object: address only)
+    unsigned char valueFunction[0x8];  // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14087c870_this) == 0x30, "Struct_14087c870_this layout");
 }
@@ -184,7 +184,7 @@ void CombatBehaviorTreeCreateContextNode1::ResolveAndSwapSlot(char* self /* src:
     unsigned int idx = g_tls_index;
     ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[idx];  // src: GUESS (medium)
     // 0x6a0 in the TLS block holds the per-thread state pointer
-    Struct_14055f2f0_threadState* threadState = (Struct_14055f2f0_threadState*)tlsBlock->unk6A0;  // src: GUESS (medium)
+    Struct_14055f2f0_threadState* threadState = (Struct_14055f2f0_threadState*)tlsBlock->currentThread;  // src: GUESS (medium)
     slot = *(OW*)threadState->currentContext;
 
     if (slot.q0)
@@ -223,10 +223,10 @@ void CombatBehaviorTreeCreateContextNode1::Enter_CombatBehaviorEquipContext(char
     unsigned char outRecord[0x18];  // src: GUESS (low)
     unsigned char slotBuf[0x10];  // src: GUESS (low)
     ByteBuffer_ReserveAdvance((void**)self, (void**)outRecord, 0x18);
-    char* dst = *(char**)self + ((Struct_14087c870_outRecord*)outRecord)->unk08;  // src: GUESS (low)
+    char* dst = *(char**)self + ((Struct_14087c870_outRecord*)outRecord)->offset;  // src: GUESS (low)
     ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
-    // query the value through the function pointer stored at (char*)((Struct_14087c870_this*)this)->unk28
-    unsigned int value = (*(FunctionPointer<unsigned int(void*)>*)((Struct_14087c870_this*)this)->unk28)(tlsBlock->unk6A0);  // src: GUESS (low)
+    // query the value through the function pointer stored at (char*)((Struct_14087c870_this*)this)->valueFunction
+    unsigned int value = (*(FunctionPointer<unsigned int(void*)>*)((Struct_14087c870_this*)this)->valueFunction)(tlsBlock->currentThread);  // src: GUESS (low)
     sub_14088cc40(dst, value);
     OW_14087c870 saved = *(OW_14087c870*)((Struct_14055f2f0_threadState*)self)->currentContext;  // src: GUESS (medium)
     Struct_14055f110* slotPtr = (Struct_14055f110*)ByteBuffer_ReserveAdvance((void**)self, (void**)slotBuf, 0x10);  // src: GUESS (low)
@@ -257,19 +257,19 @@ void CombatBehaviorTreeCreateContextNode1::Enter_CombatBehaviorContextMagic(char
     __m128i* dest = 0;  // src: GUESS (low) destination written with slot
 
     ByteBuffer_ReserveAdvance((void**)self, (void**)&savedSlot, 0x20);
-    Opaque_1408b6c10_arrBase* arrBase = (Opaque_1408b6c10_arrBase*)(*(char**)self + ((Struct_1408b6c10_savedSlot*)(&savedSlot))->unk08);  // src: GUESS (low) base pointer into self's array
+    Opaque_1408b6c10_arrBase* arrBase = (Opaque_1408b6c10_arrBase*)(*(char**)self + ((Struct_1408b6c10_savedSlot*)(&savedSlot))->offset);  // src: GUESS (low) base pointer into self's array
 
     ModuleTlsBlock* threadLocal = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[(g_tls_index)];  // src: GUESS (medium) per-thread data
-    Struct_14055f2f0_threadState* mgr = (Struct_14055f2f0_threadState*)threadLocal->unk6A0;  // src: GUESS (low) manager object in TLS block
+    Struct_14055f2f0_threadState* mgr = (Struct_14055f2f0_threadState*)threadLocal->currentThread;  // src: GUESS (low) manager object in TLS block
     slot = *(__m128i*)mgr->currentContext;
 
     Opaque_1408b6c10_slotPtr* slotPtr;  // src: GUESS (low) element pointed to by the manager's slot
     if (*(char**)&slot)
-        slotPtr = (Opaque_1408b6c10_slotPtr*)(**(char***)&slot + ((Struct_1408b6c10_slot*)(&slot))->unk08);
+        slotPtr = (Opaque_1408b6c10_slotPtr*)(**(char***)&slot + ((Struct_1408b6c10_slot*)(&slot))->offset);
     else
         slotPtr = 0;
 
-    Struct_14055f2f0_handle* fnResult = (Struct_14055f2f0_handle*)(*(FunctionPointer<char**(char*)>*)((Struct_14087c870_this*)this)->unk28)((char*)slotPtr);  // src: GUESS (low) result of callback at (char*)((Struct_14087c870_this*)this)->unk28
+    Struct_14055f2f0_handle* fnResult = (Struct_14055f2f0_handle*)(*(FunctionPointer<char**(char*)>*)((Struct_14087c870_this*)this)->valueFunction)((char*)slotPtr);  // src: GUESS (low) result of callback at (char*)((Struct_14087c870_this*)this)->valueFunction
     CombatBehaviorContextMagic_ctor((long long*)arrBase, (CombatInventoryItemMagicT*)fnResult->inventoryItem);  // likely CombatMagicCaster::Initialize (known name list)
 
     slot = *(__m128i*)((Struct_14055f2f0_threadState*)self)->currentContext;
@@ -298,7 +298,7 @@ void CombatBehaviorTreeCreateContextNode1::InitializeContextSlot(char* ctx /* sr
     __m128i saved;  // src: GUESS (medium)  // value read from ctx+0x128 before the swap
     __m128i incoming;  // src: GUESS (medium)  // filled by sub_1408d1b00, written into ctx+0x128
     char tmpBuf[24];  // src: GUESS (low)     // scratch passed to sub_14055f110
-    sub_1408d1b00(ctx, &incoming, ((Struct_14087c870_this*)this)->unk28);
+    sub_1408d1b00(ctx, &incoming, ((Struct_14087c870_this*)this)->valueFunction);
     saved = *(__m128i*)((Struct_14055f2f0_threadState*)ctx)->currentContext;
     Struct_14055f110* slotPtr = (Struct_14055f110*)ByteBuffer_ReserveAdvance((void**)ctx, (void**)tmpBuf, 0x10);  // src: GUESS (low)
     __m128i* dest;  // src: GUESS (low)     // target slot for the swap
@@ -337,15 +337,15 @@ void CombatBehaviorTreeCreateContextNode1::Enter_CombatBehaviorContextUsePotion(
 
     ByteBuffer_ReserveAdvance((void**)owner, (void**)tmp, 0x28);
     dstRec = 0;
-    dst = (Struct_1408d8620_dst*)(*(char**)owner + ((Struct_14087c870_outRecord*)tmp)->unk08);
+    dst = (Struct_1408d8620_dst*)(*(char**)owner + ((Struct_14087c870_outRecord*)tmp)->offset);
 
     ModuleTlsBlock* tlsbase = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (low)
-    char* tlsState = (char*)tlsbase->unk6A0;  // src: GUESS (low)
+    char* tlsState = (char*)tlsbase->currentThread;  // src: GUESS (low)
     memcpy(saved, (char*)&((Struct_ModuleTlsBlock_unk6A0*)tlsState)->unk128[0], 16);
 
     recordPtr = (Struct_1408d8620_recordPtr*)*(char**)saved;
     if (recordPtr) {
-        src = (char*)recordPtr->recordBase + ((Struct_14087c870_outRecord*)saved)->unk08;
+        src = (char*)recordPtr->recordBase + ((Struct_14087c870_outRecord*)saved)->offset;
     } else {
         src = 0;
     }

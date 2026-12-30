@@ -20,7 +20,7 @@ extern "C" char sub_14036a3a0(SCRIPT_PARAMETER* self /* src: GUESS (low) */, SCR
     // per-thread block indexed by a global TLS slot
     ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];
     // flag at +0x600 in the TLS block gates the log line
-    if (tlsBase->unk600) {
+    if (tlsBase->systemOutput) {
         ConsoleLog_PrintLine((*(char**)g_pConsoleLog), "IsProtected >> %0.2f", *value);
     }
     return 1;

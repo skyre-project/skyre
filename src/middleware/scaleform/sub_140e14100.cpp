@@ -8,7 +8,7 @@ namespace {
 // field names: those of GThread at the same offsets
 struct Struct_140e14100_a1 {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* waitHandlers;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x18];
     int ThreadFlags;  // 30
     unsigned char _pad_34[0x4];
@@ -23,7 +23,7 @@ extern "C" __int64 RefCountImpl_Release(char* self);  // 140cf3250
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" __int64 sub_140e14100(Struct_140e14100_a1* self) {
     volatile __int64 handlerArray = 0;
-    volatile long* unk10 = (volatile long*)self->unk10;
+    volatile long* unk10 = (volatile long*)self->waitHandlers;
     if (unk10) {
         _InterlockedExchangeAdd(unk10, 1);
         handlerArray = (__int64)unk10;

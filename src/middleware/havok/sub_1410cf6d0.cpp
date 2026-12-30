@@ -15,9 +15,9 @@ namespace {
 // Struct_1410cf6d0_stream: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410cf6d0_stream {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int position;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0xC];
-    void* unk18;  // 18
+    void* writeFunc;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410cf6d0_stream) == 0x20, "Struct_1410cf6d0_stream layout");
 }
@@ -48,7 +48,7 @@ extern "C" void sub_1410cf6d0(Struct_1410cf6d0_a1* saveCtx /* src: GUESS (medium
     hkConstraintCinfo_SetData(wrapper, newChild);
     Struct_1410cf6d0_stream* stream = (Struct_1410cf6d0_stream*)saveCtx->stream;
     int elemSize = 4;
-    stream->unk08 += (((int (*)(void*, int*, int, int*, int))stream->unk18))(stream, &id, 4, &elemSize, 1);
+    stream->position += (((int (*)(void*, int*, int, int*, int))stream->writeFunc))(stream, &id, 4, &elemSize, 1);
     (*(void (**)(void*, char*))(*(char**)wrapper + 0x18))(wrapper, (char*)saveCtx);
     (*(void (**)(void*, int))(*(char**)wrapper + 0x00))(wrapper, 1);
 }

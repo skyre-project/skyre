@@ -244,7 +244,7 @@ struct Struct_14109b320_helperResult {
     unsigned char _pad_0[0x10];
     ahkpWorld* chainBase;  // 10  src: GUESS (low)
     unsigned char _pad_18[0x34];
-    int unk4C;  // 4C
+    int collisionFilterInfo;  // 4C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14109b320_helperResult) == 0x50, "Struct_14109b320_helperResult layout");
 }
@@ -1227,7 +1227,7 @@ int bhkCharRigidBodyController::SetCollisionFilterImpl(int value /* src: GUESS (
             storeTarget = helperResult;
         }
         // stores the caller's value into the body's +0x4C slot
-        storeTarget->unk4C = value;
+        storeTarget->collisionFilterInfo = value;
         if (chainBase) {
             Opaque_14109b320_pendingObj* pendingObjAfter = (Opaque_14109b320_pendingObj*)chainBase->userData;  // src: GUESS (low)
             if (pendingObjAfter)

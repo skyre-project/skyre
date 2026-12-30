@@ -20,7 +20,7 @@ namespace {
 // Struct_14048a690_ctx: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14048a690_ctx {
     unsigned char _pad_0[0x28];
-    char* unk28;  // 28
+    char* visitor;  // 28  src: GUESS (medium)
 };
 }
 
@@ -184,7 +184,7 @@ void* BGSProcedureTreeProcedure::InitItem(TESPackage* apForm /* name src: FO4_PD
 long long BGSProcedureTreeProcedure::Process(void** ctx /* src: GUESS (low) */) {
     SKD_FN(14048a690);
     // Second-level object reached through ctx's first pointer; its slot 1 is the callee.
-    Struct_14048a690_obj* obj = (Struct_14048a690_obj*)((Struct_14048a690_ctx*)(*ctx))->unk28;  // src: GUESS (low)
+    Struct_14048a690_obj* obj = (Struct_14048a690_obj*)((Struct_14048a690_ctx*)(*ctx))->visitor;  // src: GUESS (low)
     typedef long long (*fn_t)(void*, void*, void*);
     return ((long long (*)(void*, void*, void*))(*(const IVisitProcedures_vtbl**)obj)->Visit)(obj, this->procedure, ctx);
 }

@@ -48,7 +48,7 @@ namespace {
 // Struct_140453db0_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140453db0_refObj {
     unsigned char _pad_0[0x28];
-    int unk28;  // 28
+    int refCount;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140453db0_refObj) == 0x2C, "Struct_140453db0_refObj layout");
 }
@@ -66,7 +66,7 @@ namespace {
 // Struct_1404539e0_ref0: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404539e0_ref0 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char handleRefObject[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404539e0_ref0) == 0x28, "Struct_1404539e0_ref0 layout");
 }
@@ -111,8 +111,8 @@ namespace {
 struct TlsTagGuard {
     char* base;
     unsigned saved;
-    TlsTagGuard(char* b) : base(b), saved(((ModuleTls*)b)->allocTag) { ((ModuleTls*)b)->allocTag = 0x73; }
-    ~TlsTagGuard() { ((ModuleTls*)base)->allocTag = saved; }
+    TlsTagGuard(char* b) : base(b), saved(((ModuleTls*)b)->memContext) { ((ModuleTls*)b)->memContext = 0x73; }
+    ~TlsTagGuard() { ((ModuleTls*)base)->memContext = saved; }
 };
 }
 namespace {
@@ -191,8 +191,8 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 namespace {
 // Struct_140454090_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140454090_node {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long key;           // 00  src: GUESS (medium)
+    unsigned long long handler;           // 08  src: GUESS (medium)
     unsigned long long next;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140454090_node) == 0x18, "Struct_140454090_node layout");
@@ -256,7 +256,7 @@ __int64 BGSPackageDataRef::AllocateLocation(Struct_1404539e0* refs /* src: GUESS
             ((BSHandleRefObject*)o)->DeleteThis();
     }
     if (ref0) {
-        char* o = (char*)&ref0->unk20;
+        char* o = (char*)&ref0->handleRefObject;
         if ((_InterlockedDecrement((volatile long*)&((TESObjectREFR*)ref0)->_refCount) & 0x3ff) == 0)
             ((BSHandleRefObject*)o)->DeleteThis();
     }
@@ -347,7 +347,7 @@ unsigned int BGSPackageDataRef::IsRefAtLocation(Struct_140453db0* args /* src: G
     Struct_140453db0_refObj* refObj = (Struct_140453db0_refObj*)args->unk00;  // src: GUESS (medium)
     RefGuard_140453db0 g1(((char*)refObj));  // src: GUESS (low) releases the extra ref on exit
     if (refObj) {
-        _InterlockedIncrement((volatile long*)&refObj->unk28);
+        _InterlockedIncrement((volatile long*)&refObj->refCount);
     }
 
     void* targContext[2] /* name src: FO4_PDB */;  // name was: ctx (GUESS medium) context passed to the handle lookup
@@ -445,13 +445,13 @@ void BGSPackageDataRef::AddTagEntry() {
         // 0x18-byte buckets; index is hash masked by (bucket count - 1)
         node = (Struct_140454090_node*)(buckets + 0x18ULL * (unsigned long long)(hash & (manager->bucketCount - 1)));
         if (node->next) {
-            while (node->unk00 != kPackageDataRef2TypeName) {
+            while (node->key != kPackageDataRef2TypeName) {
                 node = (Struct_140454090_node*)node->next;
                 if ((char*)node == (char*)manager->endMarker)
                     goto done;
             }
             {
-                char* entry = (char*)node->unk08;  // src: GUESS (medium) object whose virtual getter is called
+                char* entry = (char*)node->handler;  // src: GUESS (medium) object whose virtual getter is called
                 if (entry)
                     getterResult = (*(unsigned long long (**)(char*))(*(char**)entry + 8))(entry);
             }

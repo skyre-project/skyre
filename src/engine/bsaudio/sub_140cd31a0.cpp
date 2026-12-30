@@ -6,7 +6,7 @@
 namespace {
 // Struct_140cd31a0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140cd31a0_entry {
-    unsigned int unk00;  // 00
+    unsigned int key;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
     unsigned long long unk08;           // 08
     void* next;                        // 10  src: GUESS (medium)
@@ -27,7 +27,7 @@ extern "C" unsigned char sub_140cd31a0(clib::BSTScatterTable* self /* src: GUESS
         if (entry->next) {
             unsigned keyValue = *key;  // src: GUESS (medium) key being searched
             do {
-                if (entry->unk00 == keyValue) {
+                if (entry->key == keyValue) {
                     found = 1;
                     *out = entry->unk08;
                     return found;  // src: GUESS (low)

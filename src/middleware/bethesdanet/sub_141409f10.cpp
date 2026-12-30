@@ -5,7 +5,7 @@
 namespace {
 // Struct_141409f10_out: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141409f10_out {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
     unsigned int number;  // 10  src: GUESS (medium)
@@ -29,9 +29,9 @@ extern "C" char DAT_141b105e8[];
 
 extern "C" void* sub_141409f10(Struct_141409f10_self* self, Struct_141409f10_out* out) {
     (*(void (**)(void*))(*(char**)self + 0x28))(self);
-    out->unk00 = bnet_CustomData_Value_vftable;
+    out->vtbl = bnet_CustomData_Value_vftable;
     out->unk08 = self->unk08;
-    out->unk00 = bnet_CustomData_Int32Value_vftable;
+    out->vtbl = bnet_CustomData_Int32Value_vftable;
     out->number = self->number;
     return out;
 }

@@ -30,7 +30,7 @@ namespace {
 // Struct_140640180_subObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140640180_subObj {
     unsigned char _pad_0[0x10];
-    Struct_140640180_subObj_unk10* unk10;  // 10
+    Struct_140640180_subObj_unk10* baseEffect;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140640180_subObj) == 0x18, "Struct_140640180_subObj layout");
 }
@@ -79,10 +79,10 @@ TESNPC* MagicItemCreationHelpers::CreateNewPotion(TESForm* self_ /* src: GUESS (
             const char* prefix = sCreatedPotionNamePrefix;  // src: GUESS (medium) (prefix chosen by variant)
             if (variant)
                 prefix = sCreatedPoisonNamePrefix;
-            const char* name = ((TESFullName*)&subObj->unk10->unk20)->GetFullName();  // src: GUESS (medium) (object name string)
+            const char* name = ((TESFullName*)&subObj->baseEffect->unk20)->GetFullName();  // src: GUESS (medium) (object name string)
             crt_sprintf_s_18990(nameBuf, 0x104, "%s%s", prefix, name);
             ModuleTlsBlock** tls = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (high) (TLS block pointer)
-            int* threadFlag = (int*)&tls[g_tls_index]->allocTag;  // src: GUESS (medium) (per-thread flag slot)
+            int* threadFlag = (int*)&tls[g_tls_index]->memContext;  // src: GUESS (medium) (per-thread flag slot)
             int savedFlag = *threadFlag;  // src: GUESS (medium) (saved while string is set)
             *threadFlag = 0x65;
             UpdateTaggedString(&obj->actorData, nameBuf);  // src: GUESS (low)

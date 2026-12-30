@@ -10,7 +10,7 @@ namespace {
 // Struct_140dbb280_v3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dbb280_v3 {
     unsigned char _pad_0[0x50];
-    unsigned char unk50[0x8];  // 50  src: SHAPE (embedded object: address only)
+    unsigned char localTimeOfDay[0x8];  // 50  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140dbb280_v3) == 0x58, "Struct_140dbb280_v3 layout");
 }
@@ -18,7 +18,7 @@ static_assert(sizeof(Struct_140dbb280_v3) == 0x58, "Struct_140dbb280_v3 layout")
 namespace {
 // Struct_140dbb280_v5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dbb280_v5 {
-    int unk00;  // 00
+    int localTimeOfDay;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];
 };
 static_assert(sizeof(Struct_140dbb280_v5) == 0x8, "Struct_140dbb280_v5 layout");
@@ -34,10 +34,10 @@ extern "C" int sub_140dbb280(GASFnCall* fnCall) {
     if (GASFnCall_CheckThisPtr(fnCall, 0x23)) {
         Struct_140dbb280_v3* thisObject = (Struct_140dbb280_v3*)fnCall->ThisPtr;
         GASValue* resultValue = fnCall->Result;
-        Struct_140dbb280_v5* unk50 = (Struct_140dbb280_v5*)&thisObject->unk50;
+        Struct_140dbb280_v5* unk50 = (Struct_140dbb280_v5*)&thisObject->localTimeOfDay;
         if (!thisObject)
             unk50 = (Struct_140dbb280_v5*)0x70;
-        int x = unk50->unk00;
+        int x = unk50->localTimeOfDay;
         result = 1000 * (x / 1000);
         double milliseconds = x % 1000;
         if (resultValue->T >= 5u)

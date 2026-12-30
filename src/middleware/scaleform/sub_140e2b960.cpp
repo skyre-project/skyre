@@ -50,7 +50,7 @@ namespace {
 // Struct_140e2b960_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of GFxShapeWithStyles at the same offsets
 struct Struct_140e2b960_a1 {
-    Struct_140e2b960_unk00* unk00;      // 00
+    Struct_140e2b960_unk00* vtbl;      // 00  src: GUESS (medium)
     long long boundsOrigin;                    // 08  src: GUESS (medium)
     float boundsRight;                        // 10  src: GUESS (medium)
     float boundsBottom;                        // 14  src: GUESS (medium)
@@ -119,7 +119,7 @@ extern "C" long long sub_140e2b960(Struct_140e2b960_a1* self, GFxImageResource* 
     self->boundsRight = unk10;
     self->boundsBottom = unk14;
     self->boundsOrigin = 0;
-    (*(void (**)(void*, void*))(self->unk00)->unk10)(self, &self->boundsOrigin);  // retail: rdx = a1+8 (lea rdx,[rsi+8])
+    (*(void (**)(void*, void*))(self->vtbl)->unk10)(self, &self->boundsOrigin);  // retail: rdx = a1+8 (lea rdx,[rsi+8])
     self->Flags |= 0x10u;
     unsigned char unk38 = self->Flags;
     self->MaxStrokeExtent = 0;

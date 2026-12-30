@@ -6,7 +6,7 @@ namespace {
 // Struct_141298470_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141298470_self {
     unsigned char _pad_0[0x80];
-    unsigned char unk80[0x8];  // 80  src: SHAPE (embedded object: address only)
+    unsigned char elements[0x8];  // 80  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141298470_self) == 0x88, "Struct_141298470_self layout");
 }
@@ -51,7 +51,7 @@ struct ArrayU32 {
 }
 
 extern "C" void sub_141298470(Struct_141298470_self* self, const ArrayU32* src) {
-    ArrayU32* dst = reinterpret_cast<ArrayU32*>((char*)&self->unk80);
+    ArrayU32* dst = reinterpret_cast<ArrayU32*>((char*)&self->elements);
     uint32_t curSize;
     if (dst->data) {
         BSTArrayHeapAllocator_Deallocate(reinterpret_cast<void**>(dst));

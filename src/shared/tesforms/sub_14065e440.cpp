@@ -16,7 +16,7 @@ struct Struct_14065e440_ref {
     unsigned char _pad_0[0x40];
     unsigned char flags;  // 40  src: GUESS (low)
     unsigned char _pad_41[0xE7];
-    void* unk128;  // 128
+    void* worldSpace;  // 128  src: GUESS (low) (field of TESObjectCELL)
 };
 static_assert(sizeof(Struct_14065e440_ref) == 0x130, "Struct_14065e440_ref layout");
 }
@@ -123,7 +123,7 @@ extern "C" void sub_14065e440(char* target /* src: GUESS (medium) */) {
         data.f40 = 0x100;
         data.f42 = 1;
         bool isInterior = (flags & 1) != 0;  // src: GUESS (medium) flag bit 0 = interior cell
-        data.f00 = isInterior ? 0 : ref->unk128;
+        data.f00 = isInterior ? 0 : ref->worldSpace;
         data.f08 = isInterior ? (char*)ref : 0;
         PlayerCharacter_RequestPositionPlayer(g_pPlayer, &data);
         PlayerCharacter_HandlePositionPlayerRequest((PlayerCharacter*)g_pPlayer);

@@ -34,7 +34,7 @@ static_assert(sizeof(Struct_1411c9180_self_2) == 0x50, "Struct_1411c9180_self_2 
 namespace {
 // Struct_1411c9180_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411c9180_self {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned char nodeHeap[0x44];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of AStarSearch)
     unsigned char _pad_4C[0x2C];
     unsigned char openNodeBuckets[0x170];         // 78  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of AStarSearch)
@@ -278,7 +278,7 @@ AStarSearch* AStarSearch::Construct_1411c9180() {
     SKD_FN(1411c9180);
     Struct_1411c9180_self* self /* src: GUESS (high) */ = (Struct_1411c9180_self*)this;
     try {
-        self->unk00 = AStarSearch_BSPathingDoor_BSTSmartPointerIntrusiveRefCount_22_vftable;
+        self->vtbl = AStarSearch_BSPathingDoor_BSTSmartPointerIntrusiveRefCount_22_vftable;
         Struct_1411c9180_sentinel* sentinel = (Struct_1411c9180_sentinel*)&self->nodeHeap;  // src: GUESS (medium) self-linked list head at +8
         sentinel->unk00 = 0;
         sentinel->sentinel = sentinel;

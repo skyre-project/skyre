@@ -26,7 +26,7 @@ static_assert(sizeof(Struct_14118bef0_a1_unk68) == 0x498, "Struct_14118bef0_a1_u
 namespace {
 // Struct_14118bef0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14118bef0_a1 {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x30];
     unsigned char fullSizeDesc[0x30];          // 38  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     Struct_14118bef0_a1_unk68* context;   // 68  src: GUESS (low)
@@ -72,7 +72,7 @@ extern "C" bool sub_14118bef0(Struct_14118bef0_a1* textureSet /* src: GUESS (med
         return false;
     }
 
-    (*(void (**)(char*))((void**)textureSet->unk00 + 14))((char*)textureSet);
+    (*(void (**)(char*))((void**)textureSet->vtbl + 14))((char*)textureSet);
 
     TexDesc* d0 = (TexDesc*)&textureSet->fullSizeDesc;
     TexDesc* d1 = (TexDesc*)&textureSet->halfSizeDesc;
@@ -136,7 +136,7 @@ extern "C" bool sub_14118bef0(Struct_14118bef0_a1* textureSet /* src: GUESS (med
     alloc->vtbl->Free(alloc, buf);
 
     if (hr) {
-        (*(void (**)(char*))((void**)textureSet->unk00 + 14))((char*)textureSet);
+        (*(void (**)(char*))((void**)textureSet->vtbl + 14))((char*)textureSet);
         return false;
     }
     return true;

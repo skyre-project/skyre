@@ -5,7 +5,7 @@
 namespace {
 // Struct_141083e80_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141083e80_self {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x18];
     void* unk20;  // 20
     unsigned char _pad_28[0x80];
@@ -24,7 +24,7 @@ extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long siz
 extern "C" void operator_delete_array_sized(void* block, unsigned long long size);  // 1415a7f50
 
 extern "C" void** sub_141083e80(Struct_141083e80_self* self /* src: GUESS (high) */) {
-    self->unk00 = hkNiTriStripsShape_vftable;
+    self->vtbl = hkNiTriStripsShape_vftable;
     self->unk20 = hkNiTriStripsShape_vftable_hkpShapeContainer;
     self->unkA8 = NiTLargeArray_hkNiTriStripsData_NiTNewInterface_hkNiTriStripsData_vftable;
     void* data = self->stripsData;  // src: GUESS (medium) element buffer of the large array
@@ -35,6 +35,6 @@ extern "C" void** sub_141083e80(Struct_141083e80_self* self /* src: GUESS (high)
         operator_delete_array_sized(header, 0x10ULL * *header + 8);
     }
     self->unk20 = hkpShapeContainer_vftable;
-    self->unk00 = hkBaseObject_vftable;
+    self->vtbl = hkBaseObject_vftable;
     return (void**)hkBaseObject_vftable;
 }

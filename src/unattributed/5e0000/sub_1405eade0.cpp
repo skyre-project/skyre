@@ -8,7 +8,7 @@ namespace {
 // Struct_1405eade0_a0: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1405eade0_a0 {
     unsigned char _pad_0[0x8];
-    float unk08;  // 08
+    float radiusSquared;  // 08  src: GUESS (medium)
 };
 }
 struct Actor;
@@ -17,7 +17,7 @@ namespace {
 // Struct_1405eade0_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405eade0_p {
     unsigned char _pad_0[0x4];
-    unsigned char unk04[0x4];  // 04  src: SHAPE (embedded object: address only)
+    unsigned char soundHandle[0x4];  // 04  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405eade0_p) == 0x8, "Struct_1405eade0_p layout");
 }
@@ -42,7 +42,7 @@ extern "C" int sub_1405eade0(clib::BSTArray<void>* self, Struct_1405eade0_p* p /
             float dy = pos[1] - target->data.location.y;
             float dx = pos[0] - target->data.location.x;
             void* desc;  // src: GUESS (medium) callback record chosen by the distance test
-            if (((Struct_1405eade0_a0*)((void**)self))->unk08 <= dx * dx + dy * dy + dz * dz) {
+            if (((Struct_1405eade0_a0*)((void**)self))->radiusSquared <= dx * dx + dy * dy + dz * dz) {
                 desc = desc_1420b4c10;
             } else {
                 desc = desc_1420b4c00;
@@ -50,7 +50,7 @@ extern "C" int sub_1405eade0(clib::BSTArray<void>* self, Struct_1405eade0_p* p /
                 (*(int*)&self->pad0C)++;
             }
             unsigned short descIndex = BSAudioUtil_ClampFadeTimeSeconds(fHighlightSpeechOverlap_Audio);  // src: GUESS (medium) converted from the global float
-            BSSoundHandle_SetSoundCategory(&p->unk04, desc, descIndex);
+            BSSoundHandle_SetSoundCategory(&p->soundHandle, desc, descIndex);
         }
     }
     return true;

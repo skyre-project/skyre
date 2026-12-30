@@ -10,9 +10,9 @@ struct Struct_1414c9f60_entry;
 namespace {
 // Struct_1414c9f60_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414c9f60_entry {
-    int unk00;  // 00
+    int stackId;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    void* unk08;                        // 08
+    void* stack;                        // 08  src: GUESS (medium)
     Struct_1414c9f60_entry* next;      // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414c9f60_entry) == 0x18, "Struct_1414c9f60_entry layout");
@@ -31,12 +31,12 @@ extern "C" long long sub_1414c9f60(clib::BSTScatterTable* self /* src: GUESS (me
         unsigned long long bucketIndex = (unsigned long long)keyHash & (unsigned)(self->capacity - 1);  // src: GUESS (medium)
         Struct_1414c9f60_entry* entry = &((Struct_1414c9f60_entry*)buckets)[bucketIndex];  // src: GUESS (medium)
         if (entry->next != nullptr) {
-            while (entry->unk00 != *key) {
+            while (entry->stackId != *key) {
                 entry = entry->next;
                 if ((char*)entry == (char*)self->sentinel)
                     return 0;
             }
-            volatile long* newObj = (volatile long*)entry->unk08;  // src: GUESS (medium)
+            volatile long* newObj = (volatile long*)entry->stack;  // src: GUESS (medium)
             volatile long* oldObj = *out;  // src: GUESS (medium)
             if (newObj != oldObj) {
                 if (newObj)

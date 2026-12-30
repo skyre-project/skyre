@@ -21,9 +21,9 @@
 namespace {
 // Struct_1410df430_body: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410df430_body {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    void* unk10;                        // 10
+    void* ahkpCharacterRigidBodyVtbl;                        // 10  src: GUESS (medium)
     void* unk18;                        // 18
     unsigned char _pad_20[0x10];
     unsigned char upVector[0x60];          // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
@@ -36,7 +36,7 @@ namespace {
 // Struct_1410df090_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410df090_base {
     unsigned char _pad_0[0x430];
-    void* unk430;  // 430
+    void* userData;  // 430  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410df090_base) == 0x438, "Struct_1410df090_base layout");
 }
@@ -53,7 +53,7 @@ static_assert(sizeof(Struct_1410df430_tls) == 0x60, "Struct_1410df430_tls layout
 namespace {
 // Struct_1410df200_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410df200_p {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     int memSizeAndFlags;                          // 08  src: GUESS (low) (field of bhkCharacterRigidBodyCinfo)
     unsigned char _pad_C[0x4];
     int unk10;  // 10
@@ -183,14 +183,14 @@ void** bhkCharacterRigidBody::Destruct() {
     *((void**)this) = bhkCharacterRigidBody_vftable;
     Struct_1410df090_base* base = (Struct_1410df090_base*)((char* (*)(void**))bhkCharacterRigidBody_vftable_slot39)((void**)this);  // src: GUESS (low) (result of indirect call, base object)
     if (base) {
-        char* member430 = (char*)base->unk430;  // src: GUESS (low) (sub-object at +0x430)
+        char* member430 = (char*)base->userData;  // src: GUESS (low) (sub-object at +0x430)
         if (member430)
             bhkWorld_LockForWrite(member430);
     }
     this->bhkSerializable::Kill();
     --bhkCharacterRigidBody_uiCountS;
     if (base) {
-        char* member430 = (char*)base->unk430;  // src: GUESS (low) (sub-object at +0x430, released again)
+        char* member430 = (char*)base->userData;  // src: GUESS (low) (sub-object at +0x430, released again)
         if (member430)
             bhkWorld_UnlockForWrite(member430);
     }
@@ -243,7 +243,7 @@ long long bhkCharacterRigidBody::CreateCinfo(bool* out /* src: GUESS (medium) */
         if (block) {
             Struct_1410df200_p* p = (Struct_1410df200_p*)block;  // src: GUESS (low)
             p->memSizeAndFlags = 0x1FFFF;
-            p->unk00 = hkpCharacterRigidBodyCinfo_vftable;
+            p->vtbl = hkpCharacterRigidBodyCinfo_vftable;
             p->unk40 = 0x42C80000ULL;
             p->unk64 = 0x447A0000;
             p->unk60 = 0x3F860A92;
@@ -258,7 +258,7 @@ long long bhkCharacterRigidBody::CreateCinfo(bool* out /* src: GUESS (medium) */
             p->unk70 = 0x3DCCCCCDULL;
             p->unk78 = 0xA0FF0000;
             p->unk18 = 0;
-            p->unk00 = bhkCharacterRigidBodyCinfo_vftable;
+            p->vtbl = bhkCharacterRigidBodyCinfo_vftable;
             result = (bhkSerializable*)&p->unk80;
         } else {
             result = nullptr;
@@ -311,8 +311,8 @@ long long bhkCharacterRigidBody::Init(char* owner /* src: GUESS (low) */) {
         base = 0;
     hkpCharacterRigidBody_ctor(obj, base);
 
-    body->unk00 = ahkpCharacterRigidBody_vftable;
-    body->unk10 = ahkpCharacterRigidBody_vftable_hkpEntityListener;
+    body->vtbl = ahkpCharacterRigidBody_vftable;
+    body->ahkpCharacterRigidBodyVtbl = ahkpCharacterRigidBody_vftable_hkpEntityListener;
     body->unk18 = ahkpCharacterRigidBody_vftable_hkpWorldPostSimulationListener;
     body->unk90 = 0;
     *(__m128i*)&body->upVector = _mm_load_si128((const __m128i*)kVec4_0_0_1_0);
@@ -340,7 +340,7 @@ hkpWorld* bhkCharacterRigidBody::GetWorld1() {
 bhkCharacterRigidBody* bhkCharacterRigidBody::Create_1410defd0() {
     SKD_FN(1410defd0);
     ModuleTlsBlock** tls = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium)
-    int* slot = (int*)&tls[g_tls_index]->allocTag;  // src: GUESS (medium)
+    int* slot = (int*)&tls[g_tls_index]->memContext;  // src: GUESS (medium)
     TagScope_1410defd0 scope(slot);
     bhkCharacterRigidBody* obj;  // src: GUESS (medium)
     if (MemoryManager_Instance_uiinitFence != 2)

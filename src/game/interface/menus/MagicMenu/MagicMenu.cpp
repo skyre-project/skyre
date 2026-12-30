@@ -43,7 +43,7 @@ namespace {
 // Struct_140951fe0_DAT_1432309f8: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140951fe0_DAT_1432309f8 {
     unsigned char _pad_0[0x161];
-    unsigned char unk161[0x7];  // 161  src: SHAPE (embedded object: address only)
+    unsigned char fitModelToBound[0x7];  // 161  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of Inventory3DManager)
 };
 static_assert(sizeof(Struct_140951fe0_DAT_1432309f8) == 0x168, "Struct_140951fe0_DAT_1432309f8 layout");
 }
@@ -104,7 +104,7 @@ struct Opaque_140952080_v37;
 namespace {
 // Struct_140952080_cb: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140952080_cb {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned int refCount;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     void* menu;  // 10  src: GUESS (medium)
@@ -569,7 +569,7 @@ void MagicMenu::Destruct() {
     SKD_FN(140951fe0);
     // install MagicMenu vtable before any base-class teardown runs
     (*(const MagicMenu_vtbl**)this) = (const MagicMenu_vtbl*)MagicMenu_vftable;
-    *((char*)((Struct_140951fe0_DAT_1432309f8*)g_pInventory3DManager)->unk161) = 1;
+    *((char*)((Struct_140951fe0_DAT_1432309f8*)g_pInventory3DManager)->fitModelToBound) = 1;
     UIBlurManager_DecrementBlurCount(g_pUIBlurManager);
     SendHUDMessage_PopHUDMode(str_InventoryMode);
     ModelLoader_ClearUnusedModels(ModelLoader_pInstance, 1, 0, 0);
@@ -799,7 +799,7 @@ __int64 MagicMenu::ProcessMessage(UIMessage* message /* src: GUESS (high) */) {
                                 Struct_140952080_cb* cb = (Struct_140952080_cb*)MemoryManager_Allocate_0b9f0(0x18);
                                 if (cb) {
                                     cb->refCount = 0;
-                                    cb->unk00 = vtbl_14197a868;
+                                    cb->vtbl = vtbl_14197a868;
                                     cb->menu = this;
                                 } else {
                                     cb = nullptr;

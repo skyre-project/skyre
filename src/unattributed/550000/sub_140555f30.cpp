@@ -6,7 +6,7 @@
 namespace {
 // Struct_140555f30_objSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140555f30_objSlot {
-    void* unk00;  // 00
+    void* ragdollDriver;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140555f30_objSlot) == 0x8, "Struct_140555f30_objSlot layout");
 }
@@ -21,7 +21,7 @@ static_assert(sizeof(Struct_140555f30_stickyFlag) == 0x8, "Struct_140555f30_stic
 }
 extern "C" int sub_140555f30(Struct_140555f30_stickyFlag* stickyFlag /* src: GUESS (medium) latched "already queried" byte */, Struct_140555f30_objSlot* objSlot /* src: GUESS (medium) slot holding the object pointer */) {
     char stickyByte = stickyFlag->stickyByte;  // src: GUESS (high) latched "already queried" byte
-    long long* obj = (long long*)objSlot->unk00;  // src: GUESS (medium) object held in the slot
+    long long* obj = (long long*)objSlot->ragdollDriver;  // src: GUESS (medium) object held in the slot
     if (obj != 0) {
         if (stickyByte == 0) {
             stickyByte = ((BSIRagdollDriver*)obj)->HasRagdoll();  // vtable slot 1 (offset 0x08) queried once

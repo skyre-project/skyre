@@ -129,7 +129,7 @@ struct G {
 namespace {
 // Struct_1414923a0_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414923a0_target {
-    void* unk00;  // 00
+    void* name;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414923a0_target) == 0x8, "Struct_1414923a0_target layout");
 }
@@ -167,7 +167,7 @@ namespace {
 // Struct_1414928d0_prevRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414928d0_prevRef {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1414928d0_prevRef) == 0x10, "Struct_1414928d0_prevRef layout");
@@ -284,7 +284,7 @@ namespace {
 // Struct_141495210_listNode: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141495210_listNode {
     void* next;                        // 00  src: GUESS (medium)
-    void* unk08;                        // 08
+    void* function;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141495210_listNode) == 0x10, "Struct_141495210_listNode layout");
 }
@@ -293,9 +293,9 @@ namespace {
 // Struct_1414921a0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1414921a0_self {
     unsigned char _pad_0[0x20];
-    unsigned int unk20;  // 20
+    unsigned int linkedValid;  // 20  src: GUESS (low) (field of BSScript__ObjectTypeInfo)
     unsigned char _pad_24[0xC];
-    unsigned int unk30;  // 30
+    unsigned int data;  // 30  src: GUESS (low) (field of BSScript__ObjectTypeInfo)
     unsigned char _pad_34[0x4];
 };
 static_assert(sizeof(Struct_1414921a0_self) == 0x38, "Struct_1414921a0_self layout");
@@ -358,7 +358,7 @@ static_assert(sizeof(Struct_141495e20_release_p) == 0x10, "Struct_141495e20_rele
 namespace {
 // Struct_141495e20_mid: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141495e20_mid {
-    void* unk00;  // 00
+    void* entry;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141495e20_mid) == 0x8, "Struct_141495e20_mid layout");
 }
@@ -395,7 +395,7 @@ struct Struct_141496600_base_el {
 namespace {
 // Struct_141492230_handle: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141492230_handle {
-    void* unk00;  // 00
+    void* name;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141492230_handle) == 0x8, "Struct_141492230_handle layout");
 }
@@ -561,7 +561,7 @@ bool BSScript__ObjectTypeInfo::HasStaticFunction(void* target__p, bool noSearch 
     // low 2 bits of the flags word at +0x20 select the lookup mode
     unsigned flags = self->packedLinkState & 3;  // src: GUESS (medium)
     if (flags == 3 || (!noSearch && flags == 2))
-        return BSScript_ObjectTypeInfo_FindLinkedStaticFunction(self, (const char*)target->unk00) != 0;
+        return BSScript_ObjectTypeInfo_FindLinkedStaticFunction(self, (const char*)target->name) != 0;
     if (flags || noSearch)
         return 0;
     // walk the singly linked list headed at +0x30; each node holds its entry at +8
@@ -571,7 +571,7 @@ bool BSScript__ObjectTypeInfo::HasStaticFunction(void* target__p, bool noSearch 
         if (found)
             break;
         BSScript__IFunction* listEntry = listNode->value;  // src: GUESS (medium)
-        if (*(void**)listEntry->GetName() == target->unk00 && listEntry->GetIsStatic()) {
+        if (*(void**)listEntry->GetName() == target->name && listEntry->GetIsStatic()) {
             found = listEntry;
         } else {
             listNode = listNode->next;
@@ -698,7 +698,7 @@ __int64 BSScript__ObjectTypeInfo::GetStateFunction(void* key__p, void* handle__p
     if (prevRef) {
         // drop the old reference held in *outRef before storing a new one
         outRef->ref = 0;
-        if (_InterlockedExchangeAdd((volatile long*)&prevRef->unk08, -1) == 1)
+        if (_InterlockedExchangeAdd((volatile long*)&prevRef->refCount, -1) == 1)
             ((PolymorphicObject*)prevRef)->DeletingDtor(1);
     }
     int mode = self->packedLinkState & 3;  // src: GUESS (medium)
@@ -1027,7 +1027,7 @@ void* BSScript__ObjectTypeInfo::FindUnlinkedFunction(bool matchFlag /* src: GUES
     while (1) {
         if (match)
             return match;  // src: GUESS (low)
-        void** entry = (void**)listNode->unk08;  // src: GUESS (medium) payload of the node
+        void** entry = (void**)listNode->function;  // src: GUESS (medium) payload of the node
         if ((*(unsigned long long (**)(void*))((char*)*entry + 8))(entry) == *key1) {
             unsigned char flag = (*(unsigned char (**)(void*))((char*)*entry + 0x48))(entry);  // src: GUESS (low) boolean virtual query
             if (matchFlag) {
@@ -1051,11 +1051,11 @@ bool BSScript__ObjectTypeInfo::BSScript_IsKeyBitSet(void** ctx /* src: GUESS (lo
     SKD_FN(1414921a0);
     Struct_1414921a0_self* self /* src: GUESS (medium) */ = (Struct_1414921a0_self*)this;
     unsigned int bitMask = 0;  // src: GUESS (medium) accumulated bit to test
-    unsigned int mode = self->unk20 & 3;  // src: GUESS (low) low two bits of field at 0x20
+    unsigned int mode = self->linkedValid & 3;  // src: GUESS (low) low two bits of field at 0x20
     if (mode == 3 || (!flag && mode == 2)) {
         long long index = BSScript_ObjectTypeInfo_FindLinkedUserFlag(self, *key);  // src: GUESS (medium) bit index lookup result
         if (index) {
-            unsigned int delta = (unsigned int)index - self->unk30;  // src: GUESS (low) offset from base at 0x30
+            unsigned int delta = (unsigned int)index - self->data;  // src: GUESS (low) offset from base at 0x30
             bitMask = 1u << (unsigned char)((unsigned long long)delta >> 3);
         }
     }
@@ -1277,7 +1277,7 @@ int BSScript__ObjectTypeInfo::QuickSortByName(void** entries /* src: GUESS (medi
     if (count == 2) goto LABEL_12;
     for (;;) {
         Struct_141495e20_mid* mid = (Struct_141495e20_mid*)&entries[range >> 1];  // src: GUESS (medium)
-        const char* pivotName = *vname(mid->unk00);  // src: GUESS (medium)
+        const char* pivotName = *vname(mid->entry);  // src: GUESS (medium)
         SwapRefCountedPointers(entries, mid);
         void** lo = entries + 1;  // src: GUESS (medium)
         void** hi = &entries[range - 1];  // src: GUESS (medium)
@@ -1406,14 +1406,14 @@ bool BSScript__ObjectTypeInfo::HasResolvedHandle(void* handle__p, bool noPartial
     if ((self->packedLinkState & 3) != 3) {
         // a partial match counts only when the caller allows it
         if (!noPartial && (self->packedLinkState & 3) == 2) {
-            const char* entry = BSScript_ObjectTypeInfo_FindLinkedProperty(self, (const char*)handle->unk00);
+            const char* entry = BSScript_ObjectTypeInfo_FindLinkedProperty(self, (const char*)handle->name);
             if (entry != 0)
                 return true;
             return false;
         }
         return false;
     }
-    const char* entry = BSScript_ObjectTypeInfo_FindLinkedProperty(self, (const char*)handle->unk00);
+    const char* entry = BSScript_ObjectTypeInfo_FindLinkedProperty(self, (const char*)handle->name);
     if (entry != 0)
         return true;
     return false;

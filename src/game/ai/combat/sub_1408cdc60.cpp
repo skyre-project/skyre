@@ -11,7 +11,7 @@ namespace {
 // Struct_1408cdc60_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408cdc60_owner {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408cdc60_owner) == 0xC, "Struct_1408cdc60_owner layout");
 }
@@ -62,9 +62,9 @@ extern "C" CombatPathBuilderOpen* sub_1408cdc60(Struct_1408cdc60_owner* owner /*
     CombatPathBuilderOpen* result;  // src: GUESS (high) return value
     if (obj) {
         g.firstRef = (char*)owner;
-        if (owner) _InterlockedIncrement((volatile long*)&owner->unk08);
+        if (owner) _InterlockedIncrement((volatile long*)&owner->refCount);
         g.secondRef = (char*)owner;
-        if (owner) _InterlockedIncrement((volatile long*)&owner->unk08);
+        if (owner) _InterlockedIncrement((volatile long*)&owner->refCount);
         g.pending = 3;
         obj->Construct((void**)(&g.secondRef), (volatile long**)arg);
         *(void**)obj = CombatPathBuilderT_CombatPathBuilderOpen_CombatPathingGoalPolicySearchWander_CombatPa_vftable;  // vtable pointer of the new object

@@ -29,7 +29,7 @@ __int64 LEVELED_OBJECT::Destruct_1401e8790() {
     typedef __int64 (*Fn)(void*, int);
     unsigned tlsSlot = g_tls_index;  // src: GUESS (medium) TLS index for this thread's block
     ModuleTlsBlock* threadBlock = (ModuleTlsBlock*)*((char**)__readgsqword(0x58) + tlsSlot);  // src: GUESS (medium) per-thread storage block
-    unsigned* tagSlot = &threadBlock->allocTag;  // src: GUESS (medium) tag word inside the thread block
+    unsigned* tagSlot = &threadBlock->memContext;  // src: GUESS (medium) tag word inside the thread block
     unsigned savedTag = *tagSlot;  // src: GUESS (medium) previous tag, restored after the call
     *tagSlot = 0x65;
     s64 resultVal = ((Fn)operator_delete_sized)(self->unk10, 0x18);  // src: GUESS (low) call result

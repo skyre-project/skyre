@@ -9,7 +9,7 @@ namespace {
 // Struct_140d5af10_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d5af10_v6 {
     unsigned char _pad_0[0x1450];
-    void* unk1450;  // 1450
+    void* next;  // 1450  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d5af10_v6) == 0x1458, "Struct_140d5af10_v6 layout");
 }
@@ -35,7 +35,7 @@ extern "C" long long sub_140d5af10(GFxTimelineSnapshot* self) {
     if (unk00) {
         void* unk1450;
         do {
-            unk1450 = unk00->unk1450;
+            unk1450 = unk00->next;
             result = ((long long (*)(void*, void*))GMemory_pGlobalHeap->vtbl->Free)(GMemory_pGlobalHeap, unk00);
             unk00 = (Struct_140d5af10_v6*)unk1450;
         } while (unk1450);

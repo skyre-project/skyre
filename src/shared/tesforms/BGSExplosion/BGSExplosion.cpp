@@ -212,7 +212,7 @@ namespace {
 // Struct_140261450_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140261450_a1 {
     unsigned char _pad_0[0x48];
-    unsigned char unk48[0x8];  // 48  src: SHAPE (embedded object: address only)
+    unsigned char modelName[0x8];  // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140261450_a1) == 0x50, "Struct_140261450_a1 layout");
 }
@@ -584,7 +584,7 @@ void* BGSExplosion::GetDecalTextureSet(unsigned flags /* src: GUESS (low) */) {
 long long BGSExplosion::TestHavokLayer() {
     SKD_FN(140261450);
     Struct_140261450* explosionSelf = (Struct_140261450*)this;
-    long long result = ((long long (*)(char* const* self))BSFixedString_length)((char* const*)((Struct_140261450_a1*)explosionSelf)->unk48);
+    long long result = ((long long (*)(char* const* self))BSFixedString_length)((char* const*)((Struct_140261450_a1*)explosionSelf)->modelName);
     if ((int)result) {
         BGSDebris* debris = (BGSDebris*)((*(long long (**)(void*))((Struct_140261450_unk40*)explosionSelf->unk40)->unk20)(&explosionSelf->unk40));  // src: GUESS (confidence: high)
         return debris->Load3D();

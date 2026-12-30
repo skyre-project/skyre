@@ -281,7 +281,7 @@ bhkNiCollisionObject* bhkPCollisionObject::Create_1410855d0() {
     SKD_FN(1410855d0);
     // per-thread slot table lookup; tag value 0x45 is set for the scope
     ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (low)
-    TagScope_1410855d0 t((unsigned*)&tlsBase->allocTag);
+    TagScope_1410855d0 t((unsigned*)&tlsBase->memContext);
     if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
     bhkNiCollisionObject* raw = (bhkNiCollisionObject*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, 0);  // src: GUESS (medium)

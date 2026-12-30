@@ -6,9 +6,9 @@
 namespace {
 // Struct_1413750a0_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413750a0_p {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];
-    void* unk18;  // 18
+    void* streamRequestVtbl;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x100];
     void* unk120;  // 120
     unsigned char _pad_128[0x20];
@@ -28,8 +28,8 @@ extern "C" void BaseFileDownloader_dtor(void*);  // 14137a730
 extern "C" void operator_delete_sized();  // 1415a743c
 
 extern "C" void* sub_1413750a0(Struct_1413750a0_p* p, unsigned char flags /* src: GUESS (medium) */) {
-    p->unk00 = bnet_StreamRequest_vftable;
-    p->unk18 = bnet_StreamRequest_vftable_for_IJobCollection;
+    p->vtbl = bnet_StreamRequest_vftable;
+    p->streamRequestVtbl = bnet_StreamRequest_vftable_for_IJobCollection;
     p->unk120 = bnet_StreamRequest_vftable_for_Observable;
     p->unk148 = bnet_StreamRequest_vftable_for_ChunkWriter;
     bnet_Buffer_Close_434a0(&p->buffer);

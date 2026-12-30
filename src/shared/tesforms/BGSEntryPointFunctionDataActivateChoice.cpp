@@ -78,16 +78,16 @@ void BGSEntryPointFunctionDataActivateChoice::InitItem(TESForm* form /* src: GUE
     SKD_FN(14038e980);
     unsigned tlsIndex = g_tls_index;  // src: GUESS (medium)
     ModuleTlsBlock* tlsData = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[(unsigned long long)tlsIndex];  // src: GUESS (medium)
-    unsigned savedCounter = tlsData->unk774;  // src: GUESS (medium)
+    unsigned savedCounter = tlsData->currentWarningContext;  // src: GUESS (medium)
     _InterlockedIncrement(&g_TESDataHandler_CompileFiles_int);
     long counter = g_TESDataHandler_CompileFiles_int;  // src: GUESS (medium)
-    tlsData->unk774 = 0;
+    tlsData->currentWarningContext = 0;
     counter = counter < 0 ? 0 : counter;
     g_TESDataHandler_CompileFiles_int = counter;
     _InterlockedDecrement(&g_TESDataHandler_CompileFiles_int);
     long counterAfter = g_TESDataHandler_CompileFiles_int;  // src: GUESS (medium)
     counterAfter = counterAfter < 0 ? 0 : counterAfter;
-    tlsData->unk774 = savedCounter;
+    tlsData->currentWarningContext = savedCounter;
     g_TESDataHandler_CompileFiles_int = counterAfter;
 
     // +0x18 is the appliedSpell slot; it is read here as a 32-bit form handle

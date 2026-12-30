@@ -37,7 +37,7 @@ static_assert(sizeof(Struct_14105c370_blend) == 0x10, "Struct_14105c370_blend la
 namespace {
 // Struct_14105c370_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14105c370_self {
-    Struct_14105c370_unk00* unk00;  // 00
+    Struct_14105c370_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x38];
     void* collisionObject;  // 40  src: GUESS (medium)
 };
@@ -66,7 +66,7 @@ extern "C" char DAT_14183dd50[];
 extern "C" int sub_14105c370(Struct_14105c370_self* self, Struct_14105c370_blend* blend /* src: GUESS (medium) */) {
     int childHit = 0;  // src: GUESS (low)
     if (!self) return 0;
-    Struct_14105c370_childTree* childTree = (Struct_14105c370_childTree*)(*(char* (**)(char*))(self->unk00)->unk18)((char*)self);  // src: GUESS (medium)
+    Struct_14105c370_childTree* childTree = (Struct_14105c370_childTree*)(*(char* (**)(char*))(self->vtbl)->unk18)((char*)self);  // src: GUESS (medium)
     if (childTree) {
         unsigned childCount = childTree->childCount;  // src: GUESS (medium)
         if (childCount) {

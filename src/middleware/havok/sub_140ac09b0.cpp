@@ -8,7 +8,7 @@ namespace {
 // Struct_140ac09b0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ac09b0_a2 {
     unsigned char _pad_0[0x50];
-    unsigned char unk50[0x8];  // 50  src: SHAPE (embedded object: address only)
+    unsigned char callTree[0x8];  // 50  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ac09b0_a2) == 0x58, "Struct_140ac09b0_a2 layout");
 }
@@ -34,7 +34,7 @@ extern "C" long long sub_140ac09b0(Opaque_140ac09b0_a1* tracer /* src: GUESS (me
     b.v13 = 0;
     b.v14 = 0x80000000u;
     long long result;
-    int r = hkStackTracer_CallTree_getCallStackSize(&snapshot->unk50, idx);
+    int r = hkStackTracer_CallTree_getCallStackSize(&snapshot->callTree, idx);
     long long n = r;
     result = r;
     if (r > 0) {
@@ -45,7 +45,7 @@ extern "C" long long sub_140ac09b0(Opaque_140ac09b0_a1* tracer /* src: GUESS (me
             hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&b.p, cap, 8);
         }
         b.v13 = n;
-        result = hkStackTracer_CallTree_getCallStack_b29c0(&snapshot->unk50, idx, b.p, n);
+        result = hkStackTracer_CallTree_getCallStack_b29c0(&snapshot->callTree, idx, b.p, n);
         for (long long i = 0; i < n; ++i)
             result = hkScanReportUtil_writeTraceText(tracer, snapshot, ((void**)b.p)[i], stream);
     }

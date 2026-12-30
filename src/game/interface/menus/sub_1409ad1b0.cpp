@@ -6,8 +6,8 @@ namespace {
 // Struct_1409ad1b0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409ad1b0_self {
     unsigned char _pad_0[0xD8];
-    unsigned char unkD8[0x4];           // D8  src: SHAPE (embedded object: address only)
-    unsigned char unkDC[0x4];           // DC  src: SHAPE (embedded object: address only)
+    unsigned char storedKeyRepeatShort[0x4];           // D8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char storedKeyRepeatLong[0x4];           // DC  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409ad1b0_self) == 0xE0, "Struct_1409ad1b0_self layout");
 }
@@ -19,6 +19,6 @@ extern "C" void sub_14095f710(void* a, float b, float c);
 
 extern "C" void sub_1409ad1b0(Struct_1409ad1b0_self* self /* src: GUESS (high) */) {
     // self+0xd8 and self+0xdc are passed by address to sub_14095f6f0
-    sub_14095f6f0(g_pMenuControls, &self->unkD8, &self->unkDC);
+    sub_14095f6f0(g_pMenuControls, &self->storedKeyRepeatShort, &self->storedKeyRepeatLong);
     sub_14095f710(g_pMenuControls, fJournalShortRepeatRate_Interface, fJournalLongRepeatRate_Interface);
 }

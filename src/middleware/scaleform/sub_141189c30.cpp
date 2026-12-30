@@ -11,7 +11,7 @@ namespace {
 // Struct_141189c30_self_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_141189c30_self_h {
     unsigned char _pad_0[0x3D8];
-    unsigned char unk3D8[0x8];  // 3D8
+    unsigned char blendStates[0x8];  // 3D8  src: GUESS (medium)
 };
 }
 
@@ -30,7 +30,7 @@ extern "C" void sub_141189c30(GVClass_141ab7768* self /* src: GUESS (medium) */)
             __m128i blendFactor = *(const __m128i*)kVec4_1;
             if (unk720 < 0xF)
                 blendState = unk720;
-            ((void (*)(void*, void*, void*, unsigned))(*(ID3D11DeviceContext_vtbl**)obj)->OMSetBlendState)(obj, ((void**)((Struct_141189c30_self_h*)self)->unk3D8)[(long long)kBlendModeToBlendStateIndex[blendState]], &blendFactor, 0xFFFFFFFF);
+            ((void (*)(void*, void*, void*, unsigned))(*(ID3D11DeviceContext_vtbl**)obj)->OMSetBlendState)(obj, ((void**)((Struct_141189c30_self_h*)self)->blendStates)[(long long)kBlendModeToBlendStateIndex[blendState]], &blendFactor, 0xFFFFFFFF);
         }
         char* obj2 = (char*)self->deviceContext;
         void* unk468 = self->noMaskStencilState;

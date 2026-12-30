@@ -6,7 +6,7 @@ namespace {
 // Struct_14173bf80_DAT_14369ae50: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14173bf80_DAT_14369ae50 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char handler[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14173bf80_DAT_14369ae50) == 0x10, "Struct_14173bf80_DAT_14369ae50 layout");
 }
@@ -28,7 +28,7 @@ extern "C" void sub_14173bf80() {
             u64 remaining = g_MemoryManager_ShutdownGlobalRegistry_BSTArrayBase;  // src: GUESS (medium) entry count
             if (remaining) {
                 // Each table entry is 0x10 bytes; the handler pointer sits at offset 8.
-                char* entry = (char*)((Struct_14173bf80_DAT_14369ae50*)g_MarketplaceEventHandler_RegisterHandlers_BSTArrayHeapAllocator)->unk08;  // src: GUESS (medium) current table entry
+                char* entry = (char*)((Struct_14173bf80_DAT_14369ae50*)g_MarketplaceEventHandler_RegisterHandlers_BSTArrayHeapAllocator)->handler;  // src: GUESS (medium) current table entry
                 do {
                     Opaque_14173bf80_handler* handler = (Opaque_14173bf80_handler*)*(void**)entry;  // src: GUESS (medium) handler object
                     if (handler)

@@ -51,7 +51,7 @@ static_assert(sizeof(Struct_140a213a0_ctx) == 0x10, "Struct_140a213a0_ctx layout
 namespace {
 // Struct_140a213a0_item: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a213a0_item {
-    Struct_140a213a0_unk00* unk00;      // 00
+    Struct_140a213a0_unk00* vtbl;      // 00  src: GUESS (medium)
     void* name;                        // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     unsigned int aliasId;  // 18  src: GUESS (medium)
@@ -97,7 +97,7 @@ extern "C" long long sub_140a213a0(Struct_140a213a0_binding* binding /* src: GUE
             do {
                 Struct_140a213a0_item* item = (Struct_140a213a0_item*)*entry;  // src: GUESS (medium)
                 if (item) {
-                    u64* typeInfo = (u64*)(*(void* (**)(void*))(item->unk00)->unk18)(item);  // src: GUESS (low)
+                    u64* typeInfo = (u64*)(*(void* (**)(void*))(item->vtbl)->unk18)(item);  // src: GUESS (low)
                     if (*typeInfo == g_strRef) {
                         unsigned* refHandle = TESQuest_GetAliasedRef((TESQuest*)ctx->quest, &binding, item->aliasId);  // src: GUESS (medium)
                         unsigned* refPtr = nullptr;  // src: GUESS (medium)
@@ -113,7 +113,7 @@ extern "C" long long sub_140a213a0(Struct_140a213a0_binding* binding /* src: GUE
                             crt_sprintf_s_18990(Buffer, 0x400, str_REFSNONE, (char*)item->name);
                         }
                     } else {
-                        u64* typeInfo2 = (u64*)(*(void* (**)(void*))(item->unk00)->unk18)(item);  // src: GUESS (low)
+                        u64* typeInfo2 = (u64*)(*(void* (**)(void*))(item->vtbl)->unk18)(item);  // src: GUESS (low)
                         if (*typeInfo2 == BGSLocAlias_Type) {
                             BGSLocation* form = TESQuest_GetAliasedLoc((TESQuest*)ctx->quest, item->aliasId);  // src: GUESS (medium)
                             if (form) {

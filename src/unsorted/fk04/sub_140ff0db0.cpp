@@ -9,7 +9,7 @@ struct Opaque_140ff0db0_v1;
 namespace {
 // Struct_140ff0db0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ff0db0_a1 {
-    void* unk00;  // 00
+    void* name;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ff0db0_a1) == 0x8, "Struct_140ff0db0_a1 layout");
 }
@@ -22,7 +22,7 @@ extern "C" void* DAT_14332e390;
 
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" unsigned int sub_140ff0db0(Struct_140ff0db0_a1* entry /* src: GUESS (low) */) {
-    Opaque_140ff0db0_v1* candidate = (Opaque_140ff0db0_v1*)entry->unk00;
+    Opaque_140ff0db0_v1* candidate = (Opaque_140ff0db0_v1*)entry->name;
     if (candidate == g_strFront)
         return 0x10000;
     if (candidate == BSFurnitureMarker_EntryBehindFS)

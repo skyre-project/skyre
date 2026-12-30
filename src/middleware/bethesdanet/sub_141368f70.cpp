@@ -35,7 +35,7 @@ static_assert(sizeof(Struct_141368f70_cb2) == 0xC, "Struct_141368f70_cb2 layout"
 namespace {
 // Struct_141368f70_v13: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141368f70_v13 {
-    char* unk00;                        // 00
+    char* vtbl;                        // 00  src: GUESS (medium)
     int refCount;                          // 08  src: GUESS (medium)
     int weakCount;                          // 0C  src: GUESS (medium)
 };
@@ -112,9 +112,9 @@ extern "C" void** sub_141368f70(void** self, SP* object /* src: GUESS (low) */, 
     Struct_141368f70_v13* urlStorage = (Struct_141368f70_v13*)object->cb;
     if (urlStorage) {
         if (_InterlockedExchangeAdd((volatile long*)&urlStorage->refCount, -1) == 1) {
-            (*(void (**)(void*))(urlStorage->unk00))(urlStorage);
+            (*(void (**)(void*))(urlStorage->vtbl))(urlStorage);
             if (_InterlockedExchangeAdd((volatile long*)&urlStorage->weakCount, -1) == 1)
-                (*(void (**)(void*))((urlStorage->unk00) + 8))(urlStorage);
+                (*(void (**)(void*))((urlStorage->vtbl) + 8))(urlStorage);
         }
     }
     return self;

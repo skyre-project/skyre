@@ -31,7 +31,7 @@ static_assert(sizeof(Struct_14160b0e0_unk00_2) == 0x78, "Struct_14160b0e0_unk00_
 namespace {
 // Struct_14160b0e0_elem: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14160b0e0_elem {
-    Struct_14160b0e0_unk00* unk00;  // 00
+    Struct_14160b0e0_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x50];
     void* label;                        // 58  src: GUESS (medium)
     void* unk60;                        // 60
@@ -42,7 +42,7 @@ static_assert(sizeof(Struct_14160b0e0_elem) == 0x68, "Struct_14160b0e0_elem layo
 namespace {
 // Struct_14160b0e0_inner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14160b0e0_inner {
-    Struct_14160b0e0_unk00_2* unk00;    // 00
+    Struct_14160b0e0_unk00_2* vtbl;    // 00  src: GUESS (medium)
     unsigned char visible;                // 08  src: GUESS (low) (field of UI_Text3)
     unsigned char _pad_9[0x17];
     void* viewport;  // 20  src: GUESS (medium)
@@ -97,20 +97,20 @@ unsigned long long TagField::Update() {
     for (idx = 0; idx < outValue; ++idx) {
         // each entry is compared against a known vtable; matches take the inner-node path
         elem = (Struct_14160b0e0_elem*)*(char**)(listBegin + 8 * idx);
-        if (elem->unk00 != (void*)UI_tag_vftable) {
-            (*(void (**)(void*))(elem->unk00)->unk10)(elem);
+        if (elem->vtbl != (void*)UI_tag_vftable) {
+            (*(void (**)(void*))(elem->vtbl)->unk10)(elem);
             goto L11;
         }
         inner = (Struct_14160b0e0_inner*)elem->label;
-        updateFn = *(void (**)(void*))(inner->unk00)->unk10;
-        if (inner->unk00 != (void*)UI_Text3_vftable) {
+        updateFn = *(void (**)(void*))(inner->vtbl)->unk10;
+        if (inner->vtbl != (void*)UI_Text3_vftable) {
             updateFn(inner);
             goto L10;
         }
         if (inner->textLength) {
             if (inner->debugText)
                 goto L8;
-            (*(void (**)(void*))(inner->unk00)->unk70)(inner);
+            (*(void (**)(void*))(inner->vtbl)->unk70)(inner);
         }
         if (!inner->debugText)
             goto L10;

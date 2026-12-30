@@ -10,7 +10,7 @@ namespace {
 // Struct_140935710_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140935710_base {
     unsigned char _pad_0[0x768];
-    unsigned int unk768;  // 768
+    unsigned int memContext;  // 768  // src: LE_MAP (etMemContextS)
 };
 static_assert(sizeof(Struct_140935710_base) == 0x76C, "Struct_140935710_base layout");
 }
@@ -41,7 +41,7 @@ struct TagScope {
 
 extern "C" void sub_140935710() {
     Struct_140935710_base* base = (Struct_140935710_base*)*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium)
-    TagScope tag((unsigned*)&base->unk768, 0x46);  // src: GUESS (medium) (TLS slot scoped to this call)
+    TagScope tag((unsigned*)&base->memContext, 0x46);  // src: GUESS (medium) (TLS slot scoped to this call)
     if (g_UIMessageQueue_QueueLocationMessage_ptr == 0) {
         g_UIMessageQueue_QueueLocationMessage_ptr = &g_HelpMessageManager;
         g_HelpMessageManager = HelpMessageManager_vftable;

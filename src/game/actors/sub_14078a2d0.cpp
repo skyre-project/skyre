@@ -20,8 +20,8 @@ struct Struct_RefGuard_p {
 namespace {
 // Struct_14078a2d0_dispatch: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14078a2d0_dispatch {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* cellRefs;                        // 00  src: GUESS (low)
+    void* flaggedCellRefs;                        // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14078a2d0_dispatch) == 0x10, "Struct_14078a2d0_dispatch layout");
 }
@@ -100,9 +100,9 @@ extern "C" int sub_14078a2d0(clib::BSTArray<void>* container /* src: GUESS (medi
                                         if ((refFlags & 0x20) == 0 && (refFlags & 0x800) == 0) {
                                             if (baseForm) {
                                                 if (baseForm->cellState == 7) {
-                                                    sub_14078bb90(dispatch->unk00, &ref);
+                                                    sub_14078bb90(dispatch->cellRefs, &ref);
                                                     if ((baseForm->formFlags & 0x2000) != 0)
-                                                        sub_14078bb90(dispatch->unk08, &ref);
+                                                        sub_14078bb90(dispatch->flaggedCellRefs, &ref);
                                                 }
                                             }
                                         }

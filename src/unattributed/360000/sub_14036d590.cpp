@@ -8,7 +8,7 @@ namespace {
 // Struct_14036d590_cursor: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14036d590_cursor {
     long long blockBase;                    // 00  src: GUESS (low)
-    unsigned int unk08;                 // 08
+    unsigned int count;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_14036d590_cursor) == 0x10, "Struct_14036d590_cursor layout");
@@ -33,7 +33,7 @@ extern "C" void* hkLifoAllocator_slowBlockFree(void* blk, long long p, unsigned 
 extern "C" void* sub_14036d590(Struct_14036d590_cursor* cursor /* src: GUESS (medium) */) {
     try {
         long long blockBase = cursor->blockBase;  // src: GUESS (medium)
-        unsigned int reqSize = ((cursor->unk08 << 9) + 0x7F) & 0xFFFFFF80;  // src: GUESS (low)
+        unsigned int reqSize = ((cursor->count << 9) + 0x7F) & 0xFFFFFF80;  // src: GUESS (low)
         hkMemoryRouter* tlsBlock = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);  // src: GUESS (medium)
         unsigned int alignedSize = (reqSize + 0xF) & 0xFFFFFFF0;  // src: GUESS (medium)
         // Fall back to the slow path if the request does not fit or the block is not the current tail.

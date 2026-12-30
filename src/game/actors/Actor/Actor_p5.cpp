@@ -97,7 +97,7 @@ namespace {
 // Struct_1406a2830_cell: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406a2830_cell {
     unsigned char _pad_0[0x44];
-    unsigned char unk44;  // 44
+    unsigned char cellState;  // 44  src: GUESS (low) (field of TESObjectCELL)
 };
 static_assert(sizeof(Struct_1406a2830_cell) == 0x45, "Struct_1406a2830_cell layout");
 }
@@ -691,7 +691,7 @@ unsigned int Actor::CalculateLOS(Actor* target /* src: GUESS (high) */, float ma
     } cellU;
     cellU.cell = (char*)this->parentCell;
 
-    if (cellU.cell && ((Struct_1406a2830_cell*)cellU.cell)->unk44 == 7) {
+    if (cellU.cell && ((Struct_1406a2830_cell*)cellU.cell)->cellState == 7) {
         RaycastData rcData((char*)target);
 
         AIProcess* proc = this->currentProcess;

@@ -23,9 +23,9 @@ static_assert(sizeof(Struct_14116f630_tr_2) == 0x30, "Struct_14116f630_tr_2 layo
 namespace {
 // Struct_14116f630_parser: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14116f630_parser {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x30];
-    void* unk38;  // 38
+    void* bsResourceStreamParserVtbl;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14116f630_parser) == 0x40, "Struct_14116f630_parser layout");
 }
@@ -33,12 +33,12 @@ static_assert(sizeof(Struct_14116f630_parser) == 0x40, "Struct_14116f630_parser 
 namespace {
 // Struct_14116f630_logger: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14116f630_logger {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     int stateType;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    void* unk18;  // 18
+    void* dejaGFxLoggerVtbl;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14116f630_logger) == 0x20, "Struct_14116f630_logger layout");
 }
@@ -46,7 +46,7 @@ static_assert(sizeof(Struct_14116f630_logger) == 0x20, "Struct_14116f630_logger 
 namespace {
 // Struct_14116f630_tr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14116f630_tr {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     int stateType;  // 10  src: GUESS (medium)
@@ -64,7 +64,7 @@ static_assert(sizeof(Struct_14116f630_tr) == 0x50, "Struct_14116f630_tr layout")
 namespace {
 // Struct_14116f630_z: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14116f630_z {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     int stateType;  // 10  src: GUESS (medium)
@@ -203,10 +203,10 @@ extern "C" Struct_14116f630* sub_14116f630(Struct_14116f630* manager /* src: GUE
         stateA = 0;
         Struct_14116f630_z* z = (Struct_14116f630_z*)mmAlloc(0x18);
         if (z) {
-            z->unk00 = GRefCountImplCore_vftable;
+            z->vtbl = GRefCountImplCore_vftable;
             z->refCount = 1;
             z->stateType = 0x1e;
-            z->unk00 = GFxZlibSupport_vftable;
+            z->vtbl = GFxZlibSupport_vftable;
         } else {
             z = 0;
         }
@@ -245,11 +245,11 @@ extern "C" Struct_14116f630* sub_14116f630(Struct_14116f630* manager /* src: GUE
     // logger (state 4)
     Struct_14116f630_logger* logger = (Struct_14116f630_logger*)mmAlloc(0x20);
     if (logger) {
-        logger->unk00 = GRefCountImplCore_vftable;
+        logger->vtbl = GRefCountImplCore_vftable;
         logger->refCount = 1;
         logger->stateType = 4;
-        logger->unk00 = DejaGFxLogger_vftable;
-        logger->unk18 = DejaGFxLogger_vftable_18;
+        logger->vtbl = DejaGFxLogger_vftable;
+        logger->dejaGFxLoggerVtbl = DejaGFxLogger_vftable_18;
     } else {
         logger = 0;
     }
@@ -277,11 +277,11 @@ extern "C" Struct_14116f630* sub_14116f630(Struct_14116f630* manager /* src: GUE
     if (tr) {
         for (int off = 8; off <= 0x48; off += 8)
             *(u64*)((char*)tr + off) = 0;
-        tr->unk00 = GRefCountImplCore_vftable;
+        tr->vtbl = GRefCountImplCore_vftable;
         tr->refCount = 1;
         tr->stateType = 3;
         tr->unk18 = 0;
-        tr->unk00 = BSScaleformTranslator_vftable;
+        tr->vtbl = BSScaleformTranslator_vftable;
         *(u64*)((Struct_14116f630_tr_2*)tr)->unk2C = 0;
         tr->unk34 = 0;
         tr->unk38 = DAT_1420d3060;
@@ -295,14 +295,14 @@ extern "C" Struct_14116f630* sub_14116f630(Struct_14116f630* manager /* src: GUE
     Struct_14116f630_parser* parser = (Struct_14116f630_parser*)heapAlloc(0x40);
     if (parser) {
         BSResourceNiBinaryStream_ctor_011e0(parser, translationFile, 0, 0);
-        parser->unk00 = BSResourceStreamParser_vftable;
-        parser->unk38 = BSResourceStreamParser_vftable_BSStreamParserData;
+        parser->vtbl = BSResourceStreamParser_vftable;
+        parser->bsResourceStreamParserVtbl = BSResourceStreamParser_vftable_BSStreamParserData;
     } else {
         parser = 0;
     }
     TextBuf tb;
     tb.pad = 0;
-    void** stream = parser ? (void**)&parser->unk38 : 0;
+    void** stream = parser ? (void**)&parser->bsResourceStreamParserVtbl : 0;
     tb.stream = stream;
     tb.size = 0;
     tb.buf[0] = 0;

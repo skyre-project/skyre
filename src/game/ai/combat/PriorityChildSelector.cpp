@@ -9,8 +9,8 @@ namespace {
 // Struct_14086fb00_list: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14086fb00_list {
     unsigned char _pad_0[0x18];
-    void* unk18;                        // 18
-    unsigned int unk20;                 // 20
+    void* children;                        // 18  src: GUESS (medium)
+    unsigned int childCount;                 // 20  src: GUESS (medium)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_14086fb00_list) == 0x28, "Struct_14086fb00_list layout");
@@ -28,8 +28,8 @@ unsigned int PriorityChildSelector::SelectChild(void* list__p, unsigned int star
     unsigned int index = startIndex + 1;  // src: GUESS (medium)  // scan begins after startIndex
     unsigned int bestIndex = 0xFFFFFFFFu;  // src: GUESS (medium)
     // list: element pointer array at +0x18, element count at +0x20
-    for (; index < list->unk20; index = index + 1) {
-        char* entry = ((char**)list->unk18)[(uint64_t)index];  // src: GUESS (medium)
+    for (; index < list->childCount; index = index + 1) {
+        char* entry = ((char**)list->children)[(uint64_t)index];  // src: GUESS (medium)
         unsigned int score = (*(unsigned int (**)(void*))(*(char**)entry + 0x50))(entry);  // src: GUESS (medium)
         if (score > bestScore) {
             bestScore = score;

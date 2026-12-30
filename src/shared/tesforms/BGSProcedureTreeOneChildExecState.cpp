@@ -27,7 +27,7 @@ struct Opaque_14048b140_manager;
 namespace {
 // Struct_14048b1e0_childNameRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14048b1e0_childNameRef {
-    void* unk00;  // 00
+    void* typeName;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14048b1e0_childNameRef) == 0x8, "Struct_14048b1e0_childNameRef layout");
 }
@@ -36,9 +36,9 @@ namespace {
 // Struct_14048b260_owner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14048b260_owner {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int capacity;  // 0C  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    void* unk18;  // 18
+    void* sentinel;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x1800];
     void* entries;  // 1820  src: GUESS (low)
 };
@@ -165,7 +165,7 @@ void BGSProcedureTreeOneChildExecState::SaveGame(BGSSaveGameBuffer* apSaveGameBu
     if (child) {
         // slot 5 returns a pointer to the child's name string slot
         Struct_14048b1e0_childNameRef* childNameRef = (Struct_14048b1e0_childNameRef*)((char* (*)(void*))(*(IProcedureTreeExecState_vtbl**)child)->QType)(child);  // src: GUESS (low)
-        BGSSaveGameBuffer_SaveString(apSaveGameBuffer, (char*)childNameRef->unk00, 0);
+        BGSSaveGameBuffer_SaveString(apSaveGameBuffer, (char*)childNameRef->typeName, 0);
         IProcedureTreeExecState* child2 = this->childState;  // src: GUESS (medium)
         ((void (*)(void*, char*, char*))(*(IProcedureTreeExecState_vtbl**)child2)->SaveGame)(child2, (char*)apSaveGameBuffer, (char*)apCustomData);
         return;
@@ -187,7 +187,7 @@ void BGSProcedureTreeOneChildExecState::LoadGame(BGSLoadGameBuffer* buf /* src: 
     BSCRC32_CRC_8Bytes(&hash, typeName.k);
     HNode* entries = (HNode*)map->entries;
     if (entries) {
-        const HNode* entry = &entries[hash & (map->unk0C - 1)];
+        const HNode* entry = &entries[hash & (map->capacity - 1)];
         if (entry->next) {
             BSTDerivedCreator* factory = nullptr;
             bool found = false;
@@ -198,7 +198,7 @@ void BGSProcedureTreeOneChildExecState::LoadGame(BGSLoadGameBuffer* buf /* src: 
                 } else {
                     entry = entry->next;
                 }
-            } while (!found && entry != map->unk18);
+            } while (!found && entry != map->sentinel);
             if (factory)
                 created = (BSTDerivedCreator*)factory->CreateImpl();
         }

@@ -14,7 +14,7 @@ namespace {
 // Struct_140b7d9f0_v16: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b7d9f0_v16 {
     unsigned char _pad_0[0x298];
-    short unk298;  // 298
+    short contactListenerCount;  // 298  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b7d9f0_v16) == 0x29A, "Struct_140b7d9f0_v16 layout");
 }
@@ -58,7 +58,7 @@ extern "C" unsigned sub_140b7d9f0(hkpSimpleConstraintContactMgr* self, hkpCdBody
     hkpWorldCallbackUtil_fireContactPointAdded((void*)self->world, &f);
     if (*(short*)&r15->contactListeners.size)
         hkpEntityCallbackUtil_fireContactPointAddedInternal((char*)r15, &f);
-    if (entity->unk298)
+    if (entity->contactListenerCount)
         hkpEntityCallbackUtil_fireContactPointAddedInternal((void*)entity, &f);
     unsigned r = f.v25;
     if (r == 1) {

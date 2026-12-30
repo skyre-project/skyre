@@ -15,7 +15,7 @@ namespace {
 // Struct_1403c4cc0_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403c4cc0_ref {
     unsigned char _pad_0[0x40];
-    void* unk40;  // 40
+    void* baseForm;  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403c4cc0_ref) == 0x48, "Struct_1403c4cc0_ref layout");
 }
@@ -44,7 +44,7 @@ extern "C" void sub_1403c4cc0(Opaque_1403c4cc0_owner* owner /* src: GUESS (mediu
         if (ref) {
             if (*rcHolder) {
                 InventoryChanges* visitList = (InventoryChanges*)TESObjectREFR_GetInventoryChanges((char*)ref);  // src: GUESS (medium)
-                TESRace* ownerData = TESRaceForm_GetFormRace(ref->unk40);  // src: GUESS (medium)
+                TESRace* ownerData = TESRaceForm_GetFormRace(ref->baseForm);  // src: GUESS (medium)
                 if (visitList) {
                     InitWornVis visitor;  // src: GUESS (medium)
                     visitor.vt = InitWornVisitor_vftable;

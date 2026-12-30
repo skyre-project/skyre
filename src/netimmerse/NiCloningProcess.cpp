@@ -6,7 +6,7 @@ namespace {
 // Struct_14020b230_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14020b230_self {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x30];          // 08  src: SHAPE (embedded object: address only)
+    unsigned char cloneMap[0x30];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char unk38[0x8];           // 38  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_14020b230_self) == 0x40, "Struct_14020b230_self layout");
@@ -21,5 +21,5 @@ void NiCloningProcess::Destruct_14020b230() {
     Struct_14020b230_self* self /* src: GUESS (medium) */ = (Struct_14020b230_self*)this;
     // tail-calls into two subobject cleanups at fixed offsets
     BSTArrayBase_ClearAndDeallocate(&self->unk38);
-    NiCloningProcess_TableType_NiObject_NiObject_dtor(&self->unk08);
+    NiCloningProcess_TableType_NiObject_NiObject_dtor(&self->cloneMap);
 }

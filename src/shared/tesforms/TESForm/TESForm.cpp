@@ -247,7 +247,7 @@ namespace {
 // Struct_1402c3b80_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402c3b80_this {
     unsigned char _pad_0[0x128];
-    unsigned int unk128;  // 128
+    unsigned int tempDataOffset;  // 128  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402c3b80_this) == 0x12C, "Struct_1402c3b80_this layout");
 }
@@ -372,7 +372,7 @@ namespace {
 // Struct_140559d00_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140559d00_this {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x10];          // 20  src: SHAPE (embedded object: address only)
+    unsigned char soundDescriptor[0x10];          // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     char* unk30;                        // 30
 };
 static_assert(sizeof(Struct_140559d00_this) == 0x38, "Struct_140559d00_this layout");
@@ -449,8 +449,8 @@ namespace {
 // Struct_1402ff520_resolved: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402ff520_resolved {
     unsigned char _pad_0[0x20];
-    long long unk20;                    // 20
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
+    long long handleRef;                    // 20  src: GUESS (medium)
+    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402ff520_resolved) == 0x30, "Struct_1402ff520_resolved layout");
 }
@@ -846,7 +846,7 @@ namespace {
 // Struct_140330ad0_tlsData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140330ad0_tlsData {
     unsigned char _pad_0[0x600];
-    unsigned char unk600;  // 600
+    unsigned char systemOutput;  // 600  // src: LE_MAP (Script::m_bSystemOutput)
     unsigned char _pad_601[0x7];
 };
 static_assert(sizeof(Struct_140330ad0_tlsData) == 0x608, "Struct_140330ad0_tlsData layout");
@@ -1862,7 +1862,7 @@ unsigned long long TESForm::ResolveFormIDValue(TESFile* ctx /* src: GUESS (low) 
     TESFile* current = TESForm_GetFile(this, 0);  // src: GUESS (medium)
     char* target = resolved ? resolved : ((char*)ctx);  // src: GUESS (medium)
     if (target == (char*)current)
-        return ((Struct_1402c3b80_this*)this)->unk128;  // cached dword
+        return ((Struct_1402c3b80_this*)this)->tempDataOffset;  // cached dword
     return TESFile_GetTempOffsetForCell(ctx, this);  // LookupFormIDValue
 }
 
@@ -1974,9 +1974,9 @@ bool TESForm::SetLinkedRef(unsigned int slotIndex /* src: GUESS (low) */, Actor*
             accepted = (resolved == 0 || (long long)resolved == ((long long)targetRef) || allowMismatch != 0);
             if (resolved != 0) {
                 // release the handle ref; the object is freed when the low 10 bits drop to zero
-                int prevCount = _InterlockedExchangeAdd((long*)&resolved->unk28, -1);  // src: GUESS (medium)
+                int prevCount = _InterlockedExchangeAdd((long*)&resolved->refCount, -1);  // src: GUESS (medium)
                 if (((prevCount - 1) & 0x3ff) == 0)
-                    ((NiRefObject*)&resolved->unk20)->DeleteThis();  // retail: rcx = the object
+                    ((NiRefObject*)&resolved->handleRef)->DeleteThis();  // retail: rcx = the object
             }
             if (!accepted) goto done;
         }
@@ -2138,7 +2138,7 @@ char TESForm::IsCurrentFurnitureObj_Condition(TESForm* target /* src: GUESS (med
         }
     }
     ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)*((char**)__readgsqword(0x58) + (g_tls_index));  // src: GUESS (medium)
-    if (tlsBlock->unk600)
+    if (tlsBlock->systemOutput)
         ((ConsoleLog*)g_pConsoleLog)->PrintLine(str_IsCurrentFurnitureObjF, *result);
     return 1;
 }
@@ -2204,7 +2204,7 @@ char TESForm::IsTorchOut_Condition(Opaque_140334a80_reserved1* reserved1 /* src:
     // per-thread flag block: logging only when the TLS flag at 0x600 is set
     unsigned int tlsSlot = (g_tls_index);  // src: GUESS (medium)
     ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[tlsSlot];  // src: GUESS (medium)
-    if (tlsBlock->unk600)
+    if (tlsBlock->systemOutput)
         ((ConsoleLog*)g_pConsoleLog)->PrintLine("IsTorchOut >> %0.2f", *(double*)outValue);
     return 1;
 }
@@ -2237,7 +2237,7 @@ char TESForm::IsShieldOut_Condition(Opaque_140334b80_ctx2* ctx2 /* src: GUESS (l
         }
     }
     ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)(g_tls_index) * 8);  // src: GUESS (medium)
-    if (tlsBlock->unk600)
+    if (tlsBlock->systemOutput)
         ((ConsoleLog*)g_pConsoleLog)->PrintLine(str_IsShieldOutF, *outShielded);
     return 1;
 }
@@ -2402,8 +2402,8 @@ bool TESForm::FormToSoundDescriptor(Struct_140559d00* outPtr /* src: GUESS (medi
             result = subPtr;
             outPtr->soundDescriptor = subPtr;
         } else if (kind == (char)0x80) {
-            result = (char*)((Struct_140559d00_this*)this)->unk20;
-            outPtr->soundDescriptor = ((Struct_140559d00_this*)this)->unk20;
+            result = (char*)((Struct_140559d00_this*)this)->soundDescriptor;
+            outPtr->soundDescriptor = ((Struct_140559d00_this*)this)->soundDescriptor;
         }
     }
     return result != 0;

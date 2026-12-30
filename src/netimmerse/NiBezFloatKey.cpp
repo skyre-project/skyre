@@ -42,7 +42,7 @@ namespace {
 // Struct_140f8dd00_records: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f8dd00_records {
     unsigned char _pad_0[0xC];
-    unsigned char unk0C[0x4];  // 0C  src: SHAPE (embedded object: address only)
+    unsigned char outTangent[0x4];  // 0C  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140f8dd00_records) == 0x10, "Struct_140f8dd00_records layout");
 }
@@ -146,7 +146,7 @@ void NiBezFloatKey::SaveToStream(Struct_140f60230* self /* src: GUESS (medium) *
     SKD_FN(140f8dd00);
     Opaque_140f8dd00_records* records /* src: GUESS (medium) */ = (Opaque_140f8dd00_records*)records__p;
     if (count) {
-        char* cursor = (char*)((Struct_140f8dd00_records*)records)->unk0C;  // src: GUESS (medium) first 4-byte field of record 0
+        char* cursor = (char*)((Struct_140f8dd00_records*)records)->outTangent;  // src: GUESS (medium) first 4-byte field of record 0
         unsigned int remaining = count;  // src: GUESS (high) loop counter
         do {
             NiFloatKey_SaveBinary(self, cursor - 0xC);

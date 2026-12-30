@@ -5,9 +5,9 @@
 namespace {
 // Struct_140216100_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140216100_self {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    char* unk10;  // 10
+    char* hashTable;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140216100_self) == 0x18, "Struct_140216100_self layout");
 }
@@ -17,9 +17,9 @@ extern "C" void crt_NiFree(const char* child /* src: GUESS (low) */);  // 140eac
 
 extern "C" void sub_140216100(Struct_140216100_self* self) {
     try {
-        self->unk00 = NiTMapBase_DFALL_NiTMapItem_NiTexture_Ptr_bool_NiTexture_Ptr_bool_vftable;
+        self->vtbl = NiTMapBase_DFALL_NiTMapItem_NiTexture_Ptr_bool_NiTexture_Ptr_bool_vftable;
         NiTMap_RemoveAll_168f0(self);
-        crt_NiFree(self->unk10);
+        crt_NiFree(self->hashTable);
     } catch (...) {
         throw;
     }

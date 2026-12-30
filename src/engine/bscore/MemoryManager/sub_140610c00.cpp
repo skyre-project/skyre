@@ -8,9 +8,9 @@ namespace {
 // Struct_140610c00_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140610c00_self {
     unsigned char _pad_0[0x20];
-    void* unk20;  // 20
+    void* name;  // 20  src: GUESS (low)
     unsigned char _pad_28[0x40];
-    void* unk68;  // 68
+    void* callback;  // 68  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140610c00_self) == 0x70, "Struct_140610c00_self layout");
 }
@@ -66,9 +66,9 @@ struct FuncGuard {
 
 extern "C" void sub_140610c00(Struct_140610c00_self* self /* src: GUESS (low) */, bool flag /* src: GUESS (low) */) {
     const char* fallback = str_Empty_19;  // src: GUESS (medium)
-    const char* srcStr = (const char*)self->unk20;  // src: GUESS (medium)
+    const char* srcStr = (const char*)self->name;  // src: GUESS (medium)
     BSStrGuard strGuard(srcStr ? srcStr : fallback);  // src: GUESS (low)
-    FuncGuard callback(self->unk68);  // src: GUESS (low)
+    FuncGuard callback(self->callback);  // src: GUESS (low)
 
     ClearPendingEntitlement(self, 0);
 

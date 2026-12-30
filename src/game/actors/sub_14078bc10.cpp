@@ -8,8 +8,8 @@ namespace {
 // Struct_14078bc10_q: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14078bc10_q {
     unsigned char _pad_0[0x4004];
-    unsigned int unk4004;  // +4004
-    unsigned int unk4008;               // 4008
+    unsigned int queueReadCompleted;  // +4004  src: GUESS (medium)
+    unsigned int queueWriteCompleted;               // 4008  src: GUESS (medium)
     unsigned int queueAlloced;          // 400C  // src: FO4_PDB (confidence: medium) (BSTLocklessQueue::PtrMultiProdCons<BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >,2048,0>::uiQueueAlloced)
 };
 static_assert(sizeof(Struct_14078bc10_q) == 0x4010, "Struct_14078bc10_q layout");
@@ -22,11 +22,11 @@ extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
 extern "C" void sub_14078bc10(Struct_14078bc10_q* q, Opaque_14078bc10_item* item) {
     // the slot array starts at offset 0; the counters follow it (+0x4000 read claim, +0x4004 read done, +0x4008 write done, +0x400c write claim)
     volatile long* writeClaim = (volatile long*)&q->queueAlloced;  // src: GUESS (high) tail index at +0x400c
-    volatile long* writeComplete = (volatile long*)&q->unk4008;  // src: GUESS (high) head index at +0x4008
+    volatile long* writeComplete = (volatile long*)&q->queueWriteCompleted;  // src: GUESS (high) head index at +0x4008
     Opaque_14078bc10_item** slots = (Opaque_14078bc10_item**)q;
     long write = *writeClaim;  // src: GUESS (medium) claimed tail sequence number
     for (;;) {
-        if (((write + 1) & 0x7ff) == ((long)q->unk4004 & 0x7ff)) {
+        if (((write + 1) & 0x7ff) == ((long)q->queueReadCompleted & 0x7ff)) {
             Sleep(0);
             write = *writeClaim;
         } else if (_InterlockedCompareExchange(writeClaim, write + 1, write) == write) {

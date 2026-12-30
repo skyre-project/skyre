@@ -5,7 +5,7 @@
 namespace {
 // Struct_140ce3560_guard: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ce3560_guard {
-    void* unk00;  // 00
+    void* lock;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ce3560_guard) == 0x8, "Struct_140ce3560_guard layout");
 }
@@ -18,8 +18,8 @@ extern "C" __declspec(dllimport) void Sleep(unsigned long ms);
 void* BSAutoLock::Construct_140ce3560(unsigned int* lock /* src: GUESS (medium) */) {
     SKD_FN(140ce3560);
     Struct_140ce3560_guard* guard /* src: GUESS (medium) */ = (Struct_140ce3560_guard*)this;
-    guard->unk00 = lock;
-    unsigned int* lockBase = (unsigned int*)guard->unk00;  // src: GUESS (medium) -- same pointer as lock
+    guard->lock = lock;
+    unsigned int* lockBase = (unsigned int*)guard->lock;  // src: GUESS (medium) -- same pointer as lock
     unsigned long threadId = GetCurrentThreadId();  // src: GUESS (medium)
     if (threadId == *lock) {
         // Owner is the current thread: recursive path, or spin if the owner field is someone else's.

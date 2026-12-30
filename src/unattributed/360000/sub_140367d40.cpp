@@ -42,7 +42,7 @@ extern "C" char sub_140367d40(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, 
     }
     g_pPlayer->SetCrimeGoldValue(pfaction, 0, iamount);
     ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
-    if (!tls->unk600)  // logging enabled flag
+    if (!tls->systemOutput)  // logging enabled flag
         return 1;
     ConsoleLog* logSink = (ConsoleLog*)g_pConsoleLog;  // src: GUESS (low)
     int crimeGold = ((int (*)(void*, TESFaction*))(*(PlayerCharacter_vtbl**)g_pPlayer)->GetCrimeGoldValue)(g_pPlayer, pfaction);  // src: GUESS (low)

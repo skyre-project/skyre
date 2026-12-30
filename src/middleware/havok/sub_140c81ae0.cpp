@@ -9,7 +9,7 @@
 namespace {
 // Struct_140c81ae0_r: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c81ae0_r {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned int memSizeAndRefCount;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     void* contactMgr;                        // 10  src: GUESS (low)
@@ -28,7 +28,7 @@ extern "C" void* sub_140c81ae0(void* a1, void* a2, void* a3, hkpSimpleConstraint
     Struct_140c81ae0_r* r = (Struct_140c81ae0_r*)alloc->blockAlloc(0x20);
     r->memSizeAndRefCount = 0x1ffff;
     r->contactMgr = contactMgr;
-    r->unk00 = hkpSphereSphereAgent_vftable;
+    r->vtbl = hkpSphereSphereAgent_vftable;
     r->contactPointId = 0xffff;
     return r;
 }

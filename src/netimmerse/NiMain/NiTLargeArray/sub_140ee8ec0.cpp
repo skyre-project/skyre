@@ -9,8 +9,8 @@ struct Opaque_140ee8ec0_arr;
 namespace {
 // Struct_140ee8ec0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ee8ec0_self {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* vtbl;                        // 00  src: GUESS (medium)
+    void* elements;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ee8ec0_self) == 0x10, "Struct_140ee8ec0_self layout");
 }
@@ -19,8 +19,8 @@ extern "C" char vtbl_141a470a8[];
 extern "C" void NiPointer_Release_9aef0(void** smartPtr);  // 14019aef0
 
 extern "C" void* sub_140ee8ec0(Struct_140ee8ec0_self* self, int flags) {
-    self->unk00 = vtbl_141a470a8;
-    Opaque_140ee8ec0_arr* arr = (Opaque_140ee8ec0_arr*)self->unk08;  // src: GUESS (medium) (element array pointer stored at +8)
+    self->vtbl = vtbl_141a470a8;
+    Opaque_140ee8ec0_arr* arr = (Opaque_140ee8ec0_arr*)self->elements;  // src: GUESS (medium) (element array pointer stored at +8)
     if (arr) {
         unsigned long long* blk = (unsigned long long*)arr - 1;  // src: GUESS (medium) (counted block header precedes elements)
         TC(CRT_EHVectorDestructorIterator(arr, 8, *blk, (void*)NiPointer_Release_9aef0));

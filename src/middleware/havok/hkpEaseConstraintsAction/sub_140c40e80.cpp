@@ -8,7 +8,7 @@ namespace {
 // Struct_140c40e80_140c40e80: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140c40e80_140c40e80 {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* world;  // 10  src: GUESS (medium)
 };
 }
 
@@ -39,7 +39,7 @@ extern "C" void sub_140c40e80(hkpEaseConstraintsAction* self /* src: GUESS (medi
         } else {
             hkpEaseConstraintsAction_restoreConstraints((char*)self, 0.0f);
             char* o = (char*)self->entities.data;
-            hkpWorld_removeAction(((Struct_140c40e80_140c40e80*)(*(char**)o))->unk10, self);
+            hkpWorld_removeAction(((Struct_140c40e80_140c40e80*)(*(char**)o))->world, self);
         }
     } else if (v2 == 0.0f) {
         hkpWorld_removeAction((char*)self->world, self);

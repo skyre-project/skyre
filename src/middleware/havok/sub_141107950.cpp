@@ -9,7 +9,7 @@ namespace {
 // Struct_141107950_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141107950_a1 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char blocks[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141107950_a1) == 0x28, "Struct_141107950_a1 layout");
 }
@@ -19,7 +19,7 @@ extern "C" unsigned long DAT_14325a844;
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_141107950(Struct_141107950_a1* blockRec /* src: GUESS (medium) */) {
     int elemIdx = 0;
-    char* i = (char*)blockRec->unk20;
+    char* i = (char*)blockRec->blocks;
     for (; elemIdx < *(int*)blockRec; ++elemIdx, i += 8) {
         hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         hkMemoryAllocator* obj = tls->temp;

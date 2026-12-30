@@ -6,7 +6,7 @@ namespace {
 // Struct_140e58130_ret: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e58130_ret {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long sizeMask;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e58130_ret) == 0x10, "Struct_140e58130_ret layout");
 }
@@ -23,7 +23,7 @@ extern "C" long long sub_140e58130(s64* slotTableRef /* src: GUESS (medium) */) 
     Struct_140e58130_ret* ret = (Struct_140e58130_ret*)*slotTableRef;  // src: GUESS (medium) holds table pointer, later reused as vtbl call result
     if (ret) {
         s64 offset = 0;  // src: GUESS (medium) byte offset into slot table, step 0x20
-        long long remaining = ret->unk08 + 1;  // src: GUESS (low) element count is stored at +8 (count + 1 iterations)
+        long long remaining = ret->sizeMask + 1;  // src: GUESS (low) element count is stored at +8 (count + 1 iterations)
         do {
             char* slots = (char*)(*slotTableRef);  // src: GUESS (medium) slot table base, reloaded each iteration
             if (*(long long*)(slots + offset + 0x10) != -2) {

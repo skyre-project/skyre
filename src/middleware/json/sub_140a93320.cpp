@@ -8,7 +8,7 @@ namespace {
 // Struct_140a93320_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a93320_a2 {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* comments;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a93320_a2) == 0x18, "Struct_140a93320_a2 layout");
 }
@@ -22,7 +22,7 @@ struct Writer {
 extern "C" void Json_StyledWriter_writeIndent(Writer* self);  // 140a93630: writeIndent
 
 extern "C" void sub_140a93320(Writer* self /* src: GUESS (medium) */, Struct_140a93320_a2* comment /* src: GUESS (medium) */) {
-    const char** holder = (const char**)comment->unk10;
+    const char** holder = (const char**)comment->comments;
     if (holder && *holder) {
         self->doc += "\n";
         Json_StyledWriter_writeIndent(self);

@@ -6,7 +6,7 @@
 namespace {
 // Struct_140ed7610_out1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ed7610_out1 {
-    void* unk00;  // 00
+    void* block;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ed7610_out1) == 0x8, "Struct_140ed7610_out1 layout");
 }
@@ -39,7 +39,7 @@ extern "C" bool sub_140ed7610(void* self, Struct_140ed7610_out1* out1, Struct_14
     TagScope ts(8);
     if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     Opaque_140ed7610_node* node = (Opaque_140ed7610_node*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x400, 0x80, true);  // src: GUESS (medium) B+tree index node returned by MemoryManager
-    out1->unk00 = node;
-    out2->unk00 = node;
+    out1->block = node;
+    out2->block = node;
     return node != nullptr;
 }

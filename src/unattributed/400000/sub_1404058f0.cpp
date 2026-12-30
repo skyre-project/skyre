@@ -10,7 +10,7 @@ namespace {
 // Struct_1404058f0_rigidBody: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404058f0_rigidBody {
     unsigned char _pad_0[0x150];
-    unsigned char unk150[0x8];  // 150  src: SHAPE (embedded object: address only)
+    unsigned char motion[0x8];  // 150  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404058f0_rigidBody) == 0x158, "Struct_1404058f0_rigidBody layout");
 }
@@ -42,7 +42,7 @@ extern "C" float sub_1404058f0(NiObject* self /* src: GUESS (high) */) {
         if (refObj) {
             Struct_1404058f0_rigidBody* rigidBody = (Struct_1404058f0_rigidBody*)refObj->referencedObject;  // src: GUESS (medium)
             if (rigidBody)
-                mass = bhkRigidBody_GetInverseMass(&rigidBody->unk150);  // src: GUESS (low)
+                mass = bhkRigidBody_GetInverseMass(&rigidBody->motion);  // src: GUESS (low)
         }
     }
     NiNode* node = self->AsNode();  // src: GUESS (medium)

@@ -7,7 +7,7 @@
 namespace {
 // Struct_140ec2810_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ec2810_slot {
-    void* unk00;  // 00
+    void* buffer;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ec2810_slot) == 0x8, "Struct_140ec2810_slot layout");
 }
@@ -19,7 +19,7 @@ extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 
 extern "C" void sub_140ec2810(Struct_140ec2810_slot* slot /* src: GUESS (medium) */) {
-    Opaque_140ec2810_ptr* ptr = (Opaque_140ec2810_ptr*)slot->unk00;  // src: GUESS (medium) (pointer loaded from the slot)
+    Opaque_140ec2810_ptr* ptr = (Opaque_140ec2810_ptr*)slot->buffer;  // src: GUESS (medium) (pointer loaded from the slot)
     try {
         if (ptr) {
             if (MemoryManager_Instance_uiinitFence != 2)

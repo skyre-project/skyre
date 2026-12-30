@@ -81,9 +81,9 @@ struct QuadVertexBlock {
 namespace {
 // Struct_141609e00_out: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141609e00_out {
-    void* unk00;  // 00
+    void* hitElement;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0xC];
-    unsigned int unk14;  // 14
+    unsigned int hitId;  // 14  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141609e00_out) == 0x18, "Struct_141609e00_out layout");
 }
@@ -191,7 +191,7 @@ bool UI_image2::BoundsRect2D_TestPoint(const float* pt, void* out__p) {
     if (y > this->bottom || y < this->top)
         return false;
 
-    out->unk00 = this;
-    out->unk14 = this->unk50;
+    out->hitElement = this;
+    out->hitId = this->unk50;
     return true;
 }

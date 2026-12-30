@@ -28,7 +28,7 @@ struct Struct_1410bc630_constraint {
 namespace {
 // Struct_1410bc340_cinfo: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410bc340_cinfo {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned long long unk08;           // 08
     int unk10;                          // 10
     unsigned char _pad_14[0x4];
@@ -169,7 +169,7 @@ __int64 bhkBreakableConstraint::GetOrCreatePrismaticCinfo(bool* isNull /* src: G
         cinfo->unk10 = 1;
         cinfo->unk18 = 0;
         cinfo->unk20 = 0;
-        cinfo->unk00 = hkBreakableConstraintCinfo_vftable;
+        cinfo->vtbl = hkBreakableConstraintCinfo_vftable;
         *(char**)&this->serializable = (char*)&cinfo->unk08;
         if (this->referencedObject) {
             u64 r = (u64)&cinfo->unk08;  // src: GUESS (low) intermediate pointer value
@@ -266,7 +266,7 @@ bhkBreakableConstraint* bhkBreakableConstraint::Create_1410bc4f0() {
 bhkBreakableConstraint* bhkBreakableConstraint::Create_1410bc630() {
     SKD_FN(1410bc630);
     ModuleTlsBlock* tlsData = (ModuleTlsBlock*)*(char**)((char*)__readgsqword(0x58) + (unsigned long long)(unsigned)(*(int*)&g_tls_index) * 8);  // src: GUESS (medium)
-    TagScope_1410bc630 tagGuard((int*)&tlsData->allocTag, 0x32);  // src: GUESS (medium)
+    TagScope_1410bc630 tagGuard((int*)&tlsData->memContext, 0x32);  // src: GUESS (medium)
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     void** constraint = (void**)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x20ull, 0u, false);  // src: GUESS (high)

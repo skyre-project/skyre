@@ -8,7 +8,7 @@ namespace {
 // Struct_1415c3930_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415c3930_self {
     unsigned char _pad_0[0x78];
-    unsigned char unk78[0x8];  // 78  src: SHAPE (embedded object: address only)
+    unsigned char text[0x8];  // 78  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415c3930_self) == 0x80, "Struct_1415c3930_self layout");
 }
@@ -33,7 +33,7 @@ extern "C" int DAT_14369ac98;
 extern "C" void sub_1415c3930(Struct_1415c3930_self* self /* src: GUESS (medium) */, Struct_1415c3930_strPtr* strPtr /* src: GUESS (medium) */) {
     char* str = (char*)strPtr->heap;  // src: GUESS (medium)
     char* text = str ? str : str_Empty_19;  // src: GUESS (medium)
-    BSString_Set_0d710(&self->unk78, text, 0);
+    BSString_Set_0d710(&self->text, text, 0);
     char* heap = (char*)strPtr->heap;  // src: GUESS (medium)
     if (heap) {
         // Lazily initialise the allocator once before freeing the pointer.

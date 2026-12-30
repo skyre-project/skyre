@@ -7,7 +7,7 @@ namespace {
 // Struct_140442f60_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140442f60_self {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char actorValues[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140442f60_self) == 0x10, "Struct_140442f60_self layout");
 }
@@ -17,7 +17,7 @@ extern "C" unsigned char DAT_1431e7760;
 extern "C" void* DAT_14219dec8;
 
 extern "C" void sub_140442f60(Struct_140442f60_self* self /* src: GUESS (high) */) {
-    void** entry = (void**)&self->unk08;  // src: GUESS (medium) walks the table at this+8
+    void** entry = (void**)&self->actorValues;  // src: GUESS (medium) walks the table at this+8
     unsigned int remaining = 0xA4;  // src: GUESS (high) table entry count
     do {
         if (*entry) {

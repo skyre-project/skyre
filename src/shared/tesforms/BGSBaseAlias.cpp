@@ -40,8 +40,8 @@ static_assert(sizeof(Struct_140399800_next) == 0x1B, "Struct_140399800_next layo
 namespace {
 // Struct_1402fb870_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402fb870_entry {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long alias;                    // 00  src: GUESS (medium)
+    long long displayName;                    // 08  src: GUESS (medium)
     long long next;                    // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402fb870_entry) == 0x18, "Struct_1402fb870_entry layout");
@@ -87,8 +87,8 @@ long long BGSBaseAlias::sub_1402fb870() {
             char* endOfChain = PTR_DAT_14209a4b0;  // src: GUESS (low) end-of-chain marker
             bool found = false;
             do {
-                if ((char*)entry->unk00 == (char*)this) {
-                    result = entry->unk08;
+                if ((char*)entry->alias == (char*)this) {
+                    result = entry->displayName;
                     found = true;
                 } else {
                     entry = (Struct_1402fb870_entry*)entry->next;

@@ -6,7 +6,7 @@ namespace {
 // Struct_1412c2a50_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412c2a50_ref {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412c2a50_ref) == 0xC, "Struct_1412c2a50_ref layout");
 }
@@ -19,7 +19,7 @@ extern "C" void** sub_1412c2a50(void* const* src, void** dst) {
     dst[2] = 0;
     Struct_1412c2a50_ref* ref = (Struct_1412c2a50_ref*)src[2];
     if (ref)
-        _InterlockedIncrement((volatile long*)&ref->unk08);
+        _InterlockedIncrement((volatile long*)&ref->refCount);
     dst[1] = src[1];
     dst[2] = src[2];
     return dst;

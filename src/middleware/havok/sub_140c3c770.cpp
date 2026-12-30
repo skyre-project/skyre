@@ -19,7 +19,7 @@ static_assert(sizeof(Struct_140c3c770_data) == 0x30, "Struct_140c3c770_data layo
 namespace {
 // Struct_140c3c770_res: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c3c770_res {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned short memSize;               // 08  src: GUESS (medium)
     unsigned char _pad_A[0x6];
     unsigned long long buffer;           // 10  src: GUESS (medium)
@@ -73,7 +73,7 @@ extern "C" void* sub_140c3c770(Opaque_140c3c770_a1* a1, int sectionFlags /* src:
     res->memSize = 0x30;
     void* typeName = *(void**)((Struct_140c3c770_data*)arr.data)->className;
     *(uint32_t*)&res->memSize = 0x1FFFF;
-    res->unk00 = vtbl_141a12088;
+    res->vtbl = vtbl_141a12088;
     res->buffer = 0;
     res->bufferSize = 0;
     res->capacityAndFlags = 0x80000000;

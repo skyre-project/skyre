@@ -10,7 +10,7 @@ namespace {
 // Struct_14112b330_dirs: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14112b330_dirs {
     unsigned char _pad_0[0x14];
-    int unk14;  // 14
+    int index;  // 14  src: GUESS (medium)
 };
 }
 
@@ -142,7 +142,7 @@ extern "C" void* sub_14112b330(Assembler* self, Opaque_14112b330_a2* state /* sr
         __m128 nr = _mm_mul_ss(_mm_mul_ss(half, rsqrt), step);
         __m128 masked = _mm_andnot_ps(isZero, nr);
         *(__m128*)(base + offset) = _mm_mul_ps(_mm_shuffle_ps(masked, masked, 0), v);
-        *(int32_t*)&((Struct_14112b330_dirs*)((char*)self->dirs + offset))->unk14 = idx++;
+        *(int32_t*)&((Struct_14112b330_dirs*)((char*)self->dirs + offset))->index = idx++;
         offset += 0x20;
     } while (idx < 13);
 

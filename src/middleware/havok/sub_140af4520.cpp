@@ -8,7 +8,7 @@ namespace {
 // Struct_140af4520_a1: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140af4520_a1 {
     unsigned char _pad_0[0x68];
-    int unk68;  // 68
+    int stateId;  // 68  src: GUESS (medium)
 };
 }
 struct RefObj;
@@ -43,7 +43,7 @@ extern "C" long long sub_140af4520(hkbStateMachine* self, unsigned int stateId /
         }
         if ((int)stateIndex < self->states.size) {
             char* arr = (char*)self->states.data;
-            int k = ((Struct_140af4520_a1*)(((char**)arr)[stateIndex]))->unk68;
+            int k = ((Struct_140af4520_a1*)(((char**)arr)[stateIndex]))->stateId;
             return hkMapBase_insert_a6a60((Map*)self->stateIdToIndexMap, hkContainerHeapAllocator_s_alloc,
                                           (unsigned long long)(long long)k, stateIndex);
         }

@@ -55,8 +55,8 @@ struct Obj15 {
 extern "C" void sub_140681af0(Actor* actor /* src: GUESS (medium) */, TESObjectREFR* target /* src: GUESS (medium) */) {
     unsigned tlsIndex = g_tls_index;  // src: GUESS (low)
     ModuleTlsBlock* tlsData = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)tlsIndex * 8);  // src: GUESS (low)
-    unsigned savedFlags = tlsData->allocTag;  // src: GUESS (low)
-    tlsData->allocTag = 0x70;
+    unsigned savedFlags = tlsData->memContext;  // src: GUESS (low)
+    tlsData->memContext = 0x70;
     {
         TESPackage* package = (TESPackage*)TESPackage::CreatePackage(6, 0, 0, 0);  // src: GUESS (medium)
         package->packData.packFlags &= 0xfffffff9;
@@ -98,12 +98,12 @@ extern "C" void sub_140681af0(Actor* actor /* src: GUESS (medium) */, TESObjectR
         sub_1406f5160(actor->currentProcess, package);
         AIProcess_ProcessGreet_f45c0(actor->currentProcess, actor, 4, 0x10, g_pPlayer, 0, 0, 0, 1, 0);
         AIProcess_StopCurrentIdle(actor->currentProcess, actor, 0);
-        unsigned prevFlags = tlsData->allocTag;  // src: GUESS (low)
+        unsigned prevFlags = tlsData->memContext;  // src: GUESS (low)
         unsigned innerSaved = prevFlags;  // src: GUESS (low)
-        tlsData->allocTag = 0x4e;
+        tlsData->memContext = 0x4e;
         ActorMover* handle = actor->GetCurrentActorMover();  // src: GUESS (low)
         ActorMover_ClearPath(handle);
-        tlsData->allocTag = innerSaved;
+        tlsData->memContext = innerSaved;
     }
-    tlsData->allocTag = savedFlags;
+    tlsData->memContext = savedFlags;
 }

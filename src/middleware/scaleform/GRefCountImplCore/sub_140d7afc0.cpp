@@ -24,7 +24,7 @@ static_assert(sizeof(Struct_140d7afc0_a1) == 0xA0, "Struct_140d7afc0_a1 layout")
 namespace {
 // Struct_140d7afc0_v12: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d7afc0_v12 {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned int refCount;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     long long mutex;  // 10  src: GUESS (medium)
@@ -77,9 +77,9 @@ extern "C" GFxMovieDefImpl__BindTaskData* sub_140d7afc0(GFxMovieDefImpl__BindTas
     GMemoryHeap* obj = GMemory_pGlobalHeap;
     Struct_140d7afc0_v12* frameUpdate = (Struct_140d7afc0_v12*)((void* (*)(void*, unsigned long long, void*))GMemory_pGlobalHeap->vtbl->Alloc_A)(obj, 0x48, 0);
     if (frameUpdate) {
-        frameUpdate->unk00 = GRefCountImplCore_vftable;
+        frameUpdate->vtbl = GRefCountImplCore_vftable;
         frameUpdate->refCount = 1;
-        frameUpdate->unk00 = DAT_141a2dd80;
+        frameUpdate->vtbl = DAT_141a2dd80;
         GMutex_ctor(&frameUpdate->mutex, 1, 0);
         GWaitCondition_ctor(&frameUpdate->waitCondition);
         frameUpdate->unk40 = 0;

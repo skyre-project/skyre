@@ -29,7 +29,7 @@ namespace {
 // Struct_1407d8080_data_ptr10: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1407d8080_data_ptr10 {
     unsigned char _pad_0[0xF4];
-    unsigned int unkF4;  // F4
+    unsigned int flags;  // F4  src: GUESS (medium)
 };
 }
 namespace {
@@ -402,7 +402,7 @@ struct Struct_1407d84f0_self {
     unsigned char _pad_10[0x8];
     unsigned int count;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407d84f0_self) == 0x28, "Struct_1407d84f0_self layout");
 }
@@ -543,7 +543,7 @@ void AnimationObjects::DrawAnimationObject(unsigned int* handleKey /* src: GUESS
                 Entry* e = &objectList->data[idx];
                 if (e->ptr10) {
                     ReleaseRefObj(&e->ref18);
-                    ((Struct_1407d8080_data_ptr10*)objectList->data[idx].ptr10)->unkF4 &= ~1u;
+                    ((Struct_1407d8080_data_ptr10*)objectList->data[idx].ptr10)->flags &= ~1u;
                 } else {
                     e->flag20 = 1;
                 }
@@ -743,7 +743,7 @@ bool AnimationObjects::GetUsingAnimationObject(unsigned int* key /* src: GUESS (
     SKD_FN(1407d84f0);
     Struct_1407d84f0_self* self /* src: GUESS (medium) */ = (Struct_1407d84f0_self*)this;
     bool found = 0;  // src: GUESS (medium)
-    volatile long* lock = (volatile long*)&self->unk20;  // src: GUESS (medium) spinlock word at +0x20
+    volatile long* lock = (volatile long*)&self->lock;  // src: GUESS (medium) spinlock word at +0x20
     while (_InterlockedCompareExchange(lock, 1, 0))
         Sleep(0);
     _mm_mfence();

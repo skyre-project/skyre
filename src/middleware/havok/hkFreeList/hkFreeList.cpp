@@ -36,7 +36,7 @@ namespace {
 // Struct_140abc2a0_cur: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140abc2a0_cur {
     void* next;                        // 00  src: GUESS (medium)
-    void* unk08;                        // 08
+    void* element;                        // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140abc2a0_cur) == 0x10, "Struct_140abc2a0_cur layout");
 }
@@ -111,7 +111,7 @@ int64_t hkFreeList::_calculateBlockAllocatedSize(void* a2__p) {
                 hkMemoryAllocator* blockAlloc = this->blockAllocator;
                 total += ((int (*)(void*, void*, uint32_t))(*(hkMemoryAllocator_vtbl**)blockAlloc)->getAllocatedSize)(blockAlloc, cur, 0x20u);
                 hkMemoryAllocator* elementAlloc = this->elementAllocator;
-                total += ((int (*)(void*, void*, uint32_t))(*(hkMemoryAllocator_vtbl**)elementAlloc)->getAllocatedSize)(elementAlloc, cur->unk08, *(unsigned int*)&this->blockSize);
+                total += ((int (*)(void*, void*, uint32_t))(*(hkMemoryAllocator_vtbl**)elementAlloc)->getAllocatedSize)(elementAlloc, cur->element, *(unsigned int*)&this->blockSize);
                 cur = (Struct_140abc2a0_cur*)cur->next;
             } while (cur);
             return total;

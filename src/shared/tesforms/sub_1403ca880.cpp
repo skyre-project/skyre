@@ -6,7 +6,7 @@
 namespace {
 // Struct_1403ca880_colorForm: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403ca880_colorForm {
-    void* unk00;  // 00
+    void* colorForm;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403ca880_colorForm) == 0x8, "Struct_1403ca880_colorForm layout");
 }
@@ -20,6 +20,6 @@ extern "C" bool sub_1403ca880(BGSLoadGameBuffer* key /* src: GUESS (medium) */, 
     bool found = key->ReadTag3(&formKey);  // src: GUESS (medium)
     TESForm* form = TESForm_GetFormByNumericID((unsigned)formKey);  // src: GUESS (medium)
     // RTDynamicCast to the BGSColorForm type descriptor pair
-    colorForm->unk00 = RTDynamicCast_a97da(form, 0, desc_1420db9f8, desc_1420e6a98, 0);
+    colorForm->colorForm = RTDynamicCast_a97da(form, 0, desc_1420db9f8, desc_1420e6a98, 0);
     return found;  // src: GUESS (low)
 }

@@ -28,7 +28,7 @@ namespace {
 // Struct_1407f6c80_refObj_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407f6c80_refObj_2 {
     unsigned char _pad_0[0x20];
-    void* unk20;  // 20
+    void* handleRef;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407f6c80_refObj_2) == 0x28, "Struct_1407f6c80_refObj_2 layout");
 }
@@ -72,7 +72,7 @@ struct Opaque_1407f6f80_child;
 namespace {
 // Struct_1407f6f80_worldObj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1407f6f80_worldObj {
-    Struct_1407f6f80_unk00* unk00;  // 00
+    Struct_1407f6f80_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0xC];
     unsigned int count;  // 14  src: GUESS (low)
 };
@@ -143,7 +143,7 @@ void Projectile__ImpactData::SaveGame(BGSSaveGameBuffer* stream /* src: GUESS (m
         // release reference; destroy when the low 10 bits of the new count are zero
         unsigned refCountAfter = _InterlockedExchangeAdd(&*(long*)&refObj->_refCount, -1) - 1;  // src: GUESS (medium)
         if ((refCountAfter & 0x3FF) == 0)
-            ((BSHandleRefObject*)&(((Struct_1407f6c80_refObj_2*)refObj)->unk20))->DeleteThis();
+            ((BSHandleRefObject*)&(((Struct_1407f6c80_refObj_2*)refObj)->handleRef))->DeleteThis();
     }
 }
 
@@ -183,13 +183,13 @@ void Projectile__ImpactData::FinishLoadGame() {
         RefGuard resolvedRef = {resolved};  // src: GUESS (high) guard owning resolved, released at scope end
         Struct_1407f6f80_worldObj* worldObj = (Struct_1407f6f80_worldObj*)resolved;  // src: GUESS (medium) same object as resolved
         if (worldObj) {
-            short curId = GetHavokWorldObjectCountInSceneGraph((NiNode*)(*(char* (**)(void*))(worldObj->unk00)->unk380)(worldObj));  // src: GUESS (low) id from vslot 0x380
+            short curId = GetHavokWorldObjectCountInSceneGraph((NiNode*)(*(char* (**)(void*))(worldObj->vtbl)->unk380)(worldObj));  // src: GUESS (low) id from vslot 0x380
             unsigned short storedId = self->targetWorldObjectCount;  // src: GUESS (medium) id stored on self
             if (storedId == (unsigned short)curId) {
                 unsigned short slotIdx = self->targetWorldObjectIndex;  // src: GUESS (medium) child index stored on self
                 if (slotIdx != 0xFFFF) {
                     int childIdx = (short)slotIdx;  // src: GUESS (medium) child index as signed
-                    NiNode* root = (NiNode*)(*(char* (**)(void*))(worldObj->unk00)->unk380)(worldObj);  // src: GUESS (low) root of worldObj
+                    NiNode* root = (NiNode*)(*(char* (**)(void*))(worldObj->vtbl)->unk380)(worldObj);  // src: GUESS (low) root of worldObj
                     Opaque_1407f6f80_child* child = (Opaque_1407f6f80_child*)GetHavokWorldObjectByIndexInSceneGraph(root, childIdx);  // src: GUESS (medium) child looked up by index
                     self->colObj = (hkpWorldObject*)child;
                     if (child)
@@ -199,7 +199,7 @@ void Projectile__ImpactData::FinishLoadGame() {
                 unsigned prevCount = worldObj->count;  // src: GUESS (medium) count logged on mismatch
                 int curIdArg = curId;  // src: GUESS (medium) current id passed to log
                 int storedIdArg = (short)storedId;  // src: GUESS (medium) stored id passed to log
-                const char* name = (*(char* (**)(void*))(worldObj->unk00)->unk190)(worldObj);  // src: GUESS (low) name from vslot 0x190
+                const char* name = (*(char* (**)(void*))(worldObj->vtbl)->unk190)(worldObj);  // src: GUESS (low) name from vslot 0x190
                 SaveGameWarning(str_WorldObjectCountHasChangedOnObjectS08FromITo, name, prevCount, storedIdArg, curIdArg);
             }
         }

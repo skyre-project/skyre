@@ -7,7 +7,7 @@ namespace {
 // Struct_1413960d0_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413960d0_v4 {
     unsigned char _pad_0[0x11];
-    unsigned char unk11[0x7];  // 11  src: SHAPE (embedded object: address only)
+    unsigned char isCancelled[0x7];  // 11  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1413960d0_v4) == 0x18, "Struct_1413960d0_v4 layout");
 }
@@ -16,7 +16,7 @@ namespace {
 // Struct_1413960d0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413960d0_a1 {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* user;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413960d0_a1) == 0x10, "Struct_1413960d0_a1 layout");
 }
@@ -45,7 +45,7 @@ extern "C" void sub_1413960d0(Struct_1413960d0_a1* self /* src: GUESS (medium) *
     FixedString_FixedString_Move_86720((long long)local.buf, (long long)(disconnectInfo + 3));
     local.f238 = disconnectInfo[0x47];
 
-    Struct_1413960d0_v4* unk08 = (Struct_1413960d0_v4*)self->unk08;
+    Struct_1413960d0_v4* unk08 = (Struct_1413960d0_v4*)self->user;
     if (local.f10) {
         void* textPointer = &local.buf[4];
         if (local.buf[2] != local.buf[0]) {
@@ -53,7 +53,7 @@ extern "C" void sub_1413960d0(Struct_1413960d0_a1* self /* src: GUESS (medium) *
         }
         bnet_NotificationUser_OnConnectFailed(unk08, local.f10, textPointer);
     } else {
-        if (_InterlockedExchange8((volatile char*)&unk08->unk11, 1) == 0) {
+        if (_InterlockedExchange8((volatile char*)&unk08->isCancelled, 1) == 0) {
             (*(void (**)(void*))(*(uint64_t*)unk08 + 0x20))(unk08);
         }
     }

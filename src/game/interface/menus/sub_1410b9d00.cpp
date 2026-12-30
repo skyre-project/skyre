@@ -8,7 +8,7 @@ namespace {
 // Struct_1410b9d00_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410b9d00_self {
     unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
+    unsigned short memSize;  // 08  src: GUESS (medium)
     unsigned char _pad_A[0x6];
 };
 static_assert(sizeof(Struct_1410b9d00_self) == 0x10, "Struct_1410b9d00_self layout");
@@ -26,7 +26,7 @@ static_assert(sizeof(Struct_1410b9d00_tls) == 0x60, "Struct_1410b9d00_tls layout
 extern "C" unsigned int DAT_14325a844;
 
 extern "C" long long sub_1410b9d00(Struct_1410b9d00_self* self /* src: GUESS (medium) */, unsigned int blockId /* src: GUESS (low) */) {
-    unsigned short id = self->unk08;  // src: GUESS (medium) (u16 at +8, 0xFFFF = unset)
+    unsigned short id = self->memSize;  // src: GUESS (medium) (u16 at +8, 0xFFFF = unset)
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);  // src: GUESS (medium) (thread-local context slot)
     hkMemoryAllocator* obj = tls->heap;  // src: GUESS (low) (dispatch object from TLS context)
     if (id != 0xFFFF)

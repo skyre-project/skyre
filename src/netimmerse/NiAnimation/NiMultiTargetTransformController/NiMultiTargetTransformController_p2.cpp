@@ -20,7 +20,7 @@ namespace {
 // Struct_140f5e010_block: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f5e010_block {
     unsigned long long count;           // 00  src: GUESS (low)
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
+    unsigned char entries[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f5e010_block) == 0x10, "Struct_140f5e010_block layout");
 }
@@ -81,7 +81,7 @@ void NiMultiTargetTransformController::ClearInterpolators(long long unusedArg /*
             char* entries;  // src: GUESS (medium)
             if (block) {
                 block->count = count;
-                entries = (char*)&block->unk08;
+                entries = (char*)&block->entries;
                 EHVectorConstructorIterator(entries, 0x48, count, (void(__cdecl*)(void*))NiBlendTransformInterpolator_ctor_67ea0, (void(__cdecl*)(void*))NiBlendInterpolator_dtor_5e730);
             } else {
                 entries = nullptr;

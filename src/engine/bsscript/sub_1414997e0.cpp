@@ -9,7 +9,7 @@ namespace {
 // Struct_1414997e0_table_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1414997e0_table_h {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x8];  // 30
+    unsigned char elements[0x8];  // 30  src: GUESS (low)
 };
 }
 
@@ -42,7 +42,7 @@ extern "C" __int64 sub_1414997e0(ScriptBTreeEntry* dst /* src: GUESS (medium) */
     }
     *(double*)dst = *entry;
 LABEL_6:
-    value = *ARRAY_ELEMENT(__int64, ((Struct_1414997e0_table_h*)table)->unk30, (unsigned int)(index64 + 1));
+    value = *ARRAY_ELEMENT(__int64, ((Struct_1414997e0_table_h*)table)->elements, (unsigned int)(index64 + 1));
     dst->value = value;
     return value;  // src: GUESS (low)
 }

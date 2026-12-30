@@ -11,7 +11,7 @@ struct Struct_1415a6570_unk00_el {
 namespace {
 // Struct_1415a6570_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415a6570_arr {
-    void* unk00;  // 00
+    void* entries;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415a6570_arr) == 0x8, "Struct_1415a6570_arr layout");
 }
@@ -59,7 +59,7 @@ struct Elem : Base {
 extern "C" void sub_1415a6570(Struct_1415a6570_arr* arr /* src: GUESS (medium) */, unsigned start /* src: GUESS (medium) */, unsigned count /* src: GUESS (medium) */) {
     if (count == 0) return;
     // 0x30 is the element stride
-    char* cur = (char*)&((Struct_1415a6570_unk00_el*)arr->unk00)[(unsigned long long)start];  // src: GUESS (medium)
+    char* cur = (char*)&((Struct_1415a6570_unk00_el*)arr->entries)[(unsigned long long)start];  // src: GUESS (medium)
     u64 remaining = count;  // src: GUESS (high)
     do {
         __assume(cur != 0);

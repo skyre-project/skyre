@@ -10,7 +10,7 @@ namespace {
 // Struct_1412c54f0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412c54f0_a1 {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* platform;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412c54f0_a1) == 0x10, "Struct_1412c54f0_a1 layout");
 }
@@ -121,7 +121,7 @@ struct ReqResult {
 extern "C" long long sub_1412c54f0(Struct_1412c54f0_a1* owner /* src: GUESS (medium) */, char* update /* src: GUESS (low) */, char* src /* src: GUESS (medium) */) {
     FuncArgGuard g3{src};
     long long res = -1;
-    if (BSPlatform_BSBethesdaPlatform_IsAvailable(owner->unk08)) {
+    if (BSPlatform_BSBethesdaPlatform_IsAvailable(owner->platform)) {
         ContentData content(update);
         ReqResult req;
         {

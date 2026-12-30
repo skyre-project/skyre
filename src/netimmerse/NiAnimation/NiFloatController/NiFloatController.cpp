@@ -14,7 +14,7 @@ namespace {
 // Struct_140f98230_newRef: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f98230_newRef {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f98230_newRef) == 0x10, "Struct_140f98230_newRef layout");
 }
@@ -68,7 +68,7 @@ void NiFloatController::SetUnk50Ref(NiStream* source /* src: GUESS (low) */) {
     NiFloatData* oldRef = this->floatData;  // src: GUESS (medium)
     if (((volatile long*)oldRef) != (volatile long*)newRef) {
         if (newRef)
-            _InterlockedIncrement((volatile long*)((Struct_140f98230_newRef*)newRef)->unk08);
+            _InterlockedIncrement((volatile long*)((Struct_140f98230_newRef*)newRef)->refCount);
         *(void**)&this->floatData = newRef;
         if (oldRef) {
             // Last reference: release through the object's vtable slot 1.

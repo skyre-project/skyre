@@ -5,7 +5,7 @@
 namespace {
 // Struct_140397db0_elemPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140397db0_elemPtr {
-    void* unk00;  // 00
+    void* key;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140397db0_elemPtr) == 0x8, "Struct_140397db0_elemPtr layout");
 }
@@ -42,7 +42,7 @@ extern "C" void sub_140397db0(Array8* arr /* src: GUESS (medium) */, Struct_1403
         } else {
             while (idx == 0xFFFFFFFFu) {
                 int mid = low + ((high - low) >> 1);  // src: GUESS (medium)
-                int r = cmp(elemPtr->unk00, arr->data[mid]);  // src: GUESS (low)
+                int r = cmp(elemPtr->key, arr->data[mid]);  // src: GUESS (low)
                 if (r > 0) {
                     low = mid + 1;
                 } else if (r < 0) {
@@ -70,6 +70,6 @@ extern "C" void sub_140397db0(Array8* arr /* src: GUESS (medium) */, Struct_1403
         ok = BSTArrayBase_InsertUninitialized(&arr->size, &fn.vtbl, arr->data, arr->cap, idx, 8);
     }
     if (ok) {
-        arr->data[idx] = elemPtr->unk00;
+        arr->data[idx] = elemPtr->key;
     }
 }

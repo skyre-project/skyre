@@ -110,7 +110,7 @@ namespace {
 // Struct_1408371b0_DAT_1420a2f00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408371b0_DAT_1420a2f00 {
     unsigned char _pad_0[0x8];
-    float unk08;  // 08
+    float maxDistance;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408371b0_DAT_1420a2f00) == 0xC, "Struct_1408371b0_DAT_1420a2f00 layout");
 }
@@ -340,7 +340,7 @@ bool CombatMagicCasterArmor::CheckStopCast(CombatController* rec /* src: GUESS (
     float d = CombatMagicCasterArmor_CalculatePhysicalAttackRange(second, first);
     if (!(d > 0.0f))
         return true;
-    float limit = ((Struct_1408371b0_DAT_1420a2f00*)fCombatMagicArmorDistanceMax)->unk08;  // src: GUESS (medium)
+    float limit = ((Struct_1408371b0_DAT_1420a2f00*)fCombatMagicArmorDistanceMax)->maxDistance;  // src: GUESS (medium)
     float distSq = CombatUtilities_CalculateDistanceSquared_6a730(first, second);  // src: GUESS (medium)
     limit += d;
     return distSq > limit * limit;

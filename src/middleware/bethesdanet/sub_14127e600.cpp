@@ -8,7 +8,7 @@
 namespace {
 // Struct_14127e600_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14127e600_v4 {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     long long callable;                    // 08  src: GUESS (medium)
     long long destroyFn;                    // 10  src: GUESS (medium)
     unsigned char inlineStorage[0x60];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
@@ -43,7 +43,7 @@ extern "C" long long* sub_14127e600(long long* outSlot /* src: GUESS (medium) */
     unsigned char cleanupFlags;
     long long unk08;
     Struct_14127e600_v4* newCallback = (Struct_14127e600_v4*)g_bnet_ModDetails_dtor_pItem(0x4d0);
-    newCallback->unk00 = bnet_detail_CallbackImpl_1_bnet_UniquePtr_bnet_Mods_ListContentResponse_bnet_HttpResponseInfo_vftable;
+    newCallback->vtbl = bnet_detail_CallbackImpl_1_bnet_UniquePtr_bnet_Mods_ListContentResponse_bnet_HttpResponseInfo_vftable;
     long long callable = source[1];
     if (callable) {
         movedPair = (long long*)(*(void* (**)(void*, void*, void*, unsigned int, int))(*(char**)callable + 0x10))((void*)callable, saved, &newCallback->inlineStorage, 0x60, 0);
@@ -79,7 +79,7 @@ extern "C" long long* sub_14127e600(long long* outSlot /* src: GUESS (medium) */
     newCallback->unk4C8 = 0;
     newCallback->unk78 = source[0xF];
     newCallback->unk4C0 = source[0x98];
-    newCallback->unk00 = bnet_Callback_bnet_UniquePtr_bnet_Mods_ListContentResponse_bnet_HttpResponseInfo_vftable;
+    newCallback->vtbl = bnet_Callback_bnet_UniquePtr_bnet_Mods_ListContentResponse_bnet_HttpResponseInfo_vftable;
     *outSlot = (long long)newCallback;
     outSlot[1] = (long long)bnet_DeleteObject_7f180;
     return outSlot;

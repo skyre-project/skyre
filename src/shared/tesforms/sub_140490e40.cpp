@@ -8,7 +8,7 @@
 namespace {
 // Struct_140490e40_outMagicItem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140490e40_outMagicItem {
-    void* unk00;  // 00
+    void* magicItem;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140490e40_outMagicItem) == 0x8, "Struct_140490e40_outMagicItem layout");
 }
@@ -23,6 +23,6 @@ extern "C" bool sub_140490e40(BGSLoadGameBuffer* key /* src: GUESS (medium) */, 
     bool found = key->ReadTag3(&lookupKey);  // src: GUESS (medium) lookup success flag
     TESForm* form = TESForm_GetFormByNumericID((unsigned)lookupKey);  // src: GUESS (medium) form resolved from the key
     // dynamic_cast to the MagicItem RTTI type; result goes to the caller's out-pointer
-    outMagicItem->unk00 = RTDynamicCast_a97da(form, 0, TESForm_TypeDescriptor, MagicItem_TypeDescriptor, 0);
+    outMagicItem->magicItem = RTDynamicCast_a97da(form, 0, TESForm_TypeDescriptor, MagicItem_TypeDescriptor, 0);
     return found;  // src: GUESS (low)
 }

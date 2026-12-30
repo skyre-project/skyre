@@ -6,8 +6,8 @@ namespace {
 // Struct_1403e8140_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403e8140_a1 {
     unsigned char _pad_0[0x410];
-    unsigned char unk410[0x10];         // 410  src: SHAPE (embedded object: address only)
-    unsigned int unk420;                // 420
+    unsigned char entries[0x10];         // 410  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned int entryCount;                // 420  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403e8140_a1) == 0x424, "Struct_1403e8140_a1 layout");
 }
@@ -24,7 +24,7 @@ extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunc
 extern "C" char DAT_1417e16e8[];
 
 extern "C" void sub_1403e8140(Struct_1403e8140_a1* listOwner /* src: GUESS (medium) */, Opaque_1403e8140_a2* entry /* src: GUESS (medium) */) {
-    BSTArrHdr* arr = (BSTArrHdr*)&listOwner->unk410;
+    BSTArrHdr* arr = (BSTArrHdr*)&listOwner->entries;
     unsigned idx = 0xFFFFFFFF;
     unsigned n = arr->size;
     unsigned i = 0;
@@ -40,6 +40,6 @@ extern "C" void sub_1403e8140(Struct_1403e8140_a1* listOwner /* src: GUESS (medi
     void* f[2];
     f[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     f[1] = arr;
-    idx = BSTArrayBase_AddUninitialized(&listOwner->unk420, (IAllocatorFunctor*)f, arr->cap, 8);
+    idx = BSTArrayBase_AddUninitialized(&listOwner->entryCount, (IAllocatorFunctor*)f, arr->cap, 8);
     if (idx != 0xFFFFFFFF) arr->data[idx] = entry;
 }

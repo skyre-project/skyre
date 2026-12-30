@@ -18,7 +18,7 @@ namespace {
 // Struct_140ce48c0_held: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ce48c0_held {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ce48c0_held) == 0xC, "Struct_140ce48c0_held layout");
 }
@@ -50,7 +50,7 @@ void* CompactingStore__Accessor::Destruct_140ce48c0() {
     SKD_FN(140ce48c0);
     CompactingStore__Accessor* slot /* src: GUESS (high) */ = this;
     Struct_140ce48c0_held* held = (Struct_140ce48c0_held*)slot->storeBlock;  // src: GUESS (medium)
-    if (held) _InterlockedDecrement((volatile long*)&held->unk08);
+    if (held) _InterlockedDecrement((volatile long*)&held->refCount);
     return held;  // src: GUESS (low)
 }
 

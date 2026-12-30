@@ -14,8 +14,8 @@ namespace {
 // Struct_1412c2dc0_blk: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412c2dc0_blk {
     unsigned char _pad_0[0x8];
-    int unk08;                          // 08
-    int unk0C;                          // 0C
+    int useCount;                          // 08  src: GUESS (medium)
+    int weakCount;                          // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412c2dc0_blk) == 0x10, "Struct_1412c2dc0_blk layout");
 }
@@ -26,10 +26,10 @@ extern "C" __int64 sub_1412c2dc0(Struct_1412c2dc0_a1* self /* src: GUESS (medium
     Struct_1412c2dc0_blk* blk = (Struct_1412c2dc0_blk*)self->blk;
     __int64 result = 0;
     if (blk) {
-        result = (unsigned int)_InterlockedExchangeAdd((volatile long*)&blk->unk08, -1);
+        result = (unsigned int)_InterlockedExchangeAdd((volatile long*)&blk->useCount, -1);
         if ((int)result == 1) {
             result = (*(__int64 (**)(void*))(*(char**)blk + 0))(blk);
-            if (_InterlockedExchangeAdd((volatile long*)&blk->unk0C, -1) == 1)
+            if (_InterlockedExchangeAdd((volatile long*)&blk->weakCount, -1) == 1)
                 result = (*(__int64 (**)(void*))(*(char**)blk + 8))(blk);
         }
     }

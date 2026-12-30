@@ -12,7 +12,7 @@
 namespace {
 // Struct_14013ab60_base: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14013ab60_base {
-    long long unk00;                    // 00
+    long long rawBlock;                    // 00  src: GUESS (medium)
 };
 }
 extern "C" char vtbl_141840168[];
@@ -31,7 +31,7 @@ extern "C" void sub_14013ab60(basic_stringbuf* self) {
     unsigned long long n = (unsigned long long)(end - base);
     long long blk = base;
     if (n >= 0x1000) {
-      blk = ((Struct_14013ab60_base*)base)[-1].unk00;
+      blk = ((Struct_14013ab60_base*)base)[-1].rawBlock;
       n = n + 0x27;
       if ((unsigned long long)(base - blk) - 8 > 0x1f) _invalid_parameter_noinfo_noreturn();
     }

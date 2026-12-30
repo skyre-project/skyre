@@ -61,7 +61,7 @@ namespace {
 // Struct_1403abd10_heldRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403abd10_heldRef {
     unsigned char _pad_0[0x14];
-    unsigned int unk14;  // 14
+    unsigned int formID;  // 14  src: GUESS (low) (field of TESObjectREFR)
 };
 static_assert(sizeof(Struct_1403abd10_heldRef) == 0x18, "Struct_1403abd10_heldRef layout");
 }
@@ -464,7 +464,7 @@ char BGSSceneActionDialogue::InitLoadGame(BGSScene* scene /* src: GUESS (medium)
         Struct_1403abd10_heldRef* heldRef = 0;  // src: GUESS (medium) refcounted object returned by sub_14017ed00
         r = BSPointerHandleManagerInterface_GetSmartPointer_7ed00(lookupHandle, (char**)&heldRef);
         if (heldRef) {
-            Actor_DialogueConversationCallBack((void*)(unsigned long long)heldRef->unk14, 1);
+            Actor_DialogueConversationCallBack((void*)(unsigned long long)heldRef->formID, 1);
             HeldRef g(((char*)heldRef));  // src: GUESS (medium) guard releasing heldRef on scope exit
         }
     }

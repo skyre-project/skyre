@@ -5,17 +5,17 @@ namespace {
 // Struct_14064aae0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14064aae0_self {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* callbackImpl;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14064aae0_self) == 0x40, "Struct_14064aae0_self layout");
 }
 extern "C" long long sub_14064aae0(Struct_14064aae0_self* self) {
-    char* child = (char*)self->unk38;  // src: GUESS (medium) (object held at +0x38)
+    char* child = (char*)self->callbackImpl;  // src: GUESS (medium) (object held at +0x38)
     long long result;  // src: GUESS (low) (return value of the virtual call)
     if (child) {
         // vfn 0x20 gets a flag that is true when the held object differs from self
         result = (*(long long (**)(void*, bool))(*(char**)child + 0x20))(child, child != (char*)self);
-        self->unk38 = 0;
+        self->callbackImpl = 0;
     }
     return result;
 }

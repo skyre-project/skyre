@@ -5,11 +5,11 @@
 namespace {
 // Struct_140dde7d0_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140dde7d0_p {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x18];
     void* unk20;  // 20
     unsigned char _pad_28[0xE0];
-    void* unk108;  // 108
+    void* gasPrototypeGASDropShadowFilterObjectVtbl;  // 108  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dde7d0_p) == 0x110, "Struct_140dde7d0_p layout");
 }
@@ -26,11 +26,11 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 
 extern "C" void* sub_140dde7d0(Struct_140dde7d0_p* self, char flags) {
     Struct_140dde7d0_p* p = self;
-    p->unk00 = GASPrototype_GASDropShadowFilterObject_vftable;
+    p->vtbl = GASPrototype_GASDropShadowFilterObject_vftable;
     p->unk20 = GASPrototype_GASDropShadowFilterObject_vftable_20;
-    p->unk108 = GASPrototype_GASDropShadowFilterObject_vftable_108;
-    GASPrototypeBase_dtor((Rec*)&p->unk108);
-    p->unk00 = GASDropShadowFilterObject_vftable;
+    p->gasPrototypeGASDropShadowFilterObjectVtbl = GASPrototype_GASDropShadowFilterObject_vftable_108;
+    GASPrototypeBase_dtor((Rec*)&p->gasPrototypeGASDropShadowFilterObjectVtbl);
+    p->vtbl = GASDropShadowFilterObject_vftable;
     p->unk20 = GASDropShadowFilterObject_vftable_GASObjectInterface;
     GASBitmapFilterObject_dtor((char*)p);
     if (flags & 1) {

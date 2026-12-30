@@ -13,7 +13,7 @@ namespace {
 // Struct_1408e75d0_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408e75d0_refObj {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408e75d0_refObj) == 0xC, "Struct_1408e75d0_refObj layout");
 }
@@ -84,7 +84,7 @@ CombatPathingDebugData* CombatPathingDebugData::DeletingDtor(unsigned int freeFl
     try {
         // Drop one reference on the object at +0x58 (refcount at +8); call its slot 0 when the last ref goes.
         Struct_1408e75d0_refObj* refObj = (Struct_1408e75d0_refObj*)this->request;  // src: GUESS (medium)
-        if (refObj && _InterlockedExchangeAdd((volatile long*)&refObj->unk08, -1) == 1)
+        if (refObj && _InterlockedExchangeAdd((volatile long*)&refObj->refCount, -1) == 1)
             ((PolymorphicObject*)refObj)->DeletingDtor(1);
 
         // Each field block: release the held object if present, then clear its paired int32 and destroy the field.

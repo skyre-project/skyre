@@ -30,7 +30,7 @@ static_assert(sizeof(Struct_1415c3f10_self) == 0x70, "Struct_1415c3f10_self layo
 namespace {
 // Struct_1415c3f10_other: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415c3f10_other {
-    Struct_1415c3f10_unk00* unk00;  // 00
+    Struct_1415c3f10_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x4];
     float rectLeft;                        // 0C  src: GUESS (low)
     float rectTop;                        // 10  src: GUESS (low)
@@ -72,9 +72,9 @@ extern "C" void** sub_1415c3f10(Struct_1415c3f10_self* self /* src: GUESS (mediu
     quad[1] = rectTop;
     quad[2] = rectRight;
     quad[3] = rectBottom;
-    void** ret = (void**)other->unk00;  // src: GUESS (low) vtable of second record
-    if ((void**)other->unk00 != (void**)UI_image3_vftable) {
-        return (*(void** (**)(void*, float*))(other->unk00)->unk40)(other, quad);
+    void** ret = (void**)other->vtbl;  // src: GUESS (low) vtable of second record
+    if ((void**)other->vtbl != (void**)UI_image3_vftable) {
+        return (*(void** (**)(void*, float*))(other->vtbl)->unk40)(other, quad);
     }
     other->rectLeft = rectLeft;
     other->rectTop = rectTop;

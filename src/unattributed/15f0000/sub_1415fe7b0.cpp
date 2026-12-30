@@ -15,7 +15,7 @@ static_assert(sizeof(Struct_1415fe7b0_unk00) == 0xC0, "Struct_1415fe7b0_unk00 la
 namespace {
 // Struct_1415fe7b0_child: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415fe7b0_child {
-    Struct_1415fe7b0_unk00* unk00;  // 00
+    Struct_1415fe7b0_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x70];
     int scrollOffset;                          // 78  src: GUESS (medium)
     int level;                          // 7C  src: GUESS (low)
@@ -32,7 +32,7 @@ extern "C" void* vtbl_141b5b570[];
 
 extern "C" void sub_1415fe7b0(UI_homePage* self /* src: GUESS (high) */) {
     Struct_1415fe7b0_child* child = (Struct_1415fe7b0_child*)*(char**)((char*)self->scrollingLists.data + 8ULL * self->selectedListIndex);  // src: GUESS (medium)
-    void** vtbl = (void**)child->unk00;  // src: GUESS (high)
+    void** vtbl = (void**)child->vtbl;  // src: GUESS (high)
     void (*vfunc)(char*) = (void (*)(char*))vtbl[0xD0 / 8];  // src: GUESS (medium)
     if (vtbl == vtbl_141b5b570) {
         // UI_ScrollingList fast path: bump counters inline instead of virtual call
@@ -48,7 +48,7 @@ extern "C" void sub_1415fe7b0(UI_homePage* self /* src: GUESS (high) */) {
         }
         child->isDirty = 1;
         uint32_t total = child->level + child->scrollOffset;  // src: GUESS (low)
-        (*(void (**)(char*, uint32_t))(child->unk00)->unkB8)((char*)child, total);
+        (*(void (**)(char*, uint32_t))(child->vtbl)->unkB8)((char*)child, total);
     } else {
         vfunc((char*)child);
     }

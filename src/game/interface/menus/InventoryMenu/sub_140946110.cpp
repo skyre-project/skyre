@@ -11,7 +11,7 @@ namespace {
 // Struct_140946110_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140946110_slot {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char movieObject[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140946110_slot) == 0x20, "Struct_140946110_slot layout");
 }
@@ -71,7 +71,7 @@ extern "C" void sub_140946110(void* ctx /* src: GUESS (low) */, InventoryChanges
                 break;
             if (InventoryEntryData_IsPlayable((InventoryEntryData*)*it)) {
                 Struct_140946110_slot* slot = (Struct_140946110_slot*)Menu_AddListEntry(ctx, *it, &resultId);  // src: GUESS (low) per-entry slot
-                ItemList_WriteSoulLevel(*it, &slot->unk18);
+                ItemList_WriteSoulLevel(*it, &slot->movieObject);
                 it++;
             } else {
                 Opaque_140946110_entry* entry = (Opaque_140946110_entry*)*it;  // src: GUESS (medium) current entry

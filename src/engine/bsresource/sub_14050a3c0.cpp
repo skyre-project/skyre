@@ -5,7 +5,7 @@
 namespace {
 // Struct_14050a3c0_tbl: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14050a3c0_tbl {
-    long long unk00;                    // 00
+    long long buckets;                    // 00  src: GUESS (medium)
     long long capacity;                    // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14050a3c0_tbl) == 0x10, "Struct_14050a3c0_tbl layout");
@@ -16,8 +16,8 @@ extern "C" long long* sub_14050a3c0(Struct_14050a3c0_tbl* tbl /* src: GUESS (med
     unsigned mask = capacity - 1;  // src: GUESS (high)
     unsigned index = key[0] & mask;  // src: GUESS (high)
     do {
-        unsigned* entry = ((unsigned**)tbl->unk00)[(unsigned long long)index];  // src: GUESS (medium)
-        long long* candidate = &((long long*)tbl->unk00)[(unsigned long long)index];  // src: GUESS (medium)
+        unsigned* entry = ((unsigned**)tbl->buckets)[(unsigned long long)index];  // src: GUESS (medium)
+        long long* candidate = &((long long*)tbl->buckets)[(unsigned long long)index];  // src: GUESS (medium)
         long long* prevSlot = slot;  // src: GUESS (medium)
         if (entry == 0) {
             // empty bucket: take it, unless an earlier free/hinted slot was already found

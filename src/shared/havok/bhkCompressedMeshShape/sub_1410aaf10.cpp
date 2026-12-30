@@ -21,7 +21,7 @@ namespace {
 // Struct_1410aaf10_child: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410aaf10_child {
     unsigned char _pad_0[0x118];
-    void* unk118;  // 118
+    void* children;  // 118  src: GUESS (medium)
     unsigned char _pad_120[0x2];
     unsigned short childCount;  // 122  src: GUESS (low)
     unsigned char _pad_124[0x4];
@@ -44,7 +44,7 @@ extern "C" unsigned int sub_1410aaf10(void* node /* src: GUESS (medium) */, Stru
                 unsigned int childStatus;  // src: GUESS (medium)
                 size_t childOffset = 0;  // src: GUESS (medium)
                 while (status != 1) {
-                    childStatus = sub_1410aaf10(*(void**)((char*)child->unk118 + childOffset), visitor);  // src: GUESS (low)
+                    childStatus = sub_1410aaf10(*(void**)((char*)child->children + childOffset), visitor);  // src: GUESS (low)
                     ++childIndex;
                     childOffset += 8;
                     status = childStatus;

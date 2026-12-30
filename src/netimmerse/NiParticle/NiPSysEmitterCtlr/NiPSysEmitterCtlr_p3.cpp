@@ -15,8 +15,8 @@ namespace {
 // Struct_140f9bcf0_cfg: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f9bcf0_cfg {
     unsigned char _pad_0[0x180];
-    float unk180;                       // 180
-    float unk184;                       // 184
+    float birthRate;                       // 180  src: GUESS (medium)
+    float previousBirthRate;                       // 184  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140f9bcf0_cfg) == 0x188, "Struct_140f9bcf0_cfg layout");
 }
@@ -66,8 +66,8 @@ void NiPSysEmitterCtlr::EmitParticles(float time /* src: GUESS (medium) */, floa
     float dtStart = (intervalStart >= windowStart) ? (intervalStart - windowStart) : 0.0f;  // src: GUESS (medium)
 
     Struct_140f9bcf0_cfg* cfg = (Struct_140f9bcf0_cfg*)this->target;  // src: GUESS (medium)
-    float rate1 = cfg->unk180;  // src: GUESS (medium)
-    float rate2 = cfg->unk184;  // src: GUESS (medium)
+    float rate1 = cfg->birthRate;  // src: GUESS (medium)
+    float rate2 = cfg->previousBirthRate;  // src: GUESS (medium)
 
     float scaledRate1 = rate1 * rateScale;  // src: GUESS (medium)
     float val = (scaledRate1 * dtEnd) - ((rate2 * rateScale) * dtStart);  // src: GUESS (medium)

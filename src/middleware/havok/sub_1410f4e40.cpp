@@ -5,7 +5,7 @@ namespace {
 // Struct_1410f4e40_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410f4e40_a1 {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* vertexList;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410f4e40_a1) == 0x18, "Struct_1410f4e40_a1 layout");
 }
@@ -19,5 +19,5 @@ extern "C" long long sub_1410f4e40(Struct_1410f4e40_a1* self, Opaque_1410f4e40_a
         char scratchSlot;
         char v5_room[0x10];
     };  // stackobj: retail rsp0+0x8 next 0x20 room 0x20; sub_1410f7640 touches 0x8 through it
-    return ClassifyVertexListAgainstPlane(self->unk10, plane, thickness, &scratchSlot, bounds);
+    return ClassifyVertexListAgainstPlane(self->vertexList, plane, thickness, &scratchSlot, bounds);
 }

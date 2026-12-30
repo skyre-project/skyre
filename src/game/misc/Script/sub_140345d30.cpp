@@ -8,7 +8,7 @@ struct Opaque_140345d30_target;
 namespace {
 // Struct_140345d30_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140345d30_node {
-    void* unk00;                        // 00
+    void* target;                        // 00  src: GUESS (low)
     void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140345d30_node) == 0x10, "Struct_140345d30_node layout");
@@ -23,7 +23,7 @@ extern "C" bool sub_140345d30(Opaque_140345d30_target* target /* src: GUESS (med
     EnterCriticalSection((LPCRITICAL_SECTION)g_Script_AddPendingDisabledReference_data);
     if (target) {
         Struct_140345d30_node* node = (Struct_140345d30_node*)g_Script_data_4;  // src: GUESS (medium)
-        while (node->unk00 != target) {
+        while (node->target != target) {
             node = (Struct_140345d30_node*)node->next;  // second pointer of each node is the link to the next
             if (!node)
                 goto done;

@@ -153,7 +153,7 @@ namespace {
 // Struct_140f24010_pOtherObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f24010_pOtherObj {
     unsigned char _pad_0[0x7C];
-    unsigned char unk7C[0x4];  // 7C  src: SHAPE (embedded object: address only)
+    unsigned char worldTransform[0x4];  // 7C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f24010_pOtherObj) == 0x80, "Struct_140f24010_pOtherObj layout");
 }
@@ -161,7 +161,7 @@ namespace {
 // Struct_140f24010_srcA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f24010_srcA {
     unsigned char _pad_0[0x7C];
-    unsigned char unk7C[0x4];  // 7C  src: SHAPE (embedded object: address only)
+    unsigned char worldTransform[0x4];  // 7C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f24010_srcA) == 0x80, "Struct_140f24010_srcA layout");
 }
@@ -172,7 +172,7 @@ namespace {
 // Struct_140f240d0_pOtherObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f240d0_pOtherObj {
     unsigned char _pad_0[0x7C];
-    unsigned char unk7C[0x4];  // 7C  src: SHAPE (embedded object: address only)
+    unsigned char worldTransform[0x4];  // 7C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f240d0_pOtherObj) == 0x80, "Struct_140f240d0_pOtherObj layout");
 }
@@ -189,7 +189,7 @@ struct Struct_140f24380_node {
     unsigned char _pad_0[0x30];
     Struct_140f24380_node* parent;  // 30
     unsigned char _pad_38[0x8];
-    void* unk40;  // 40
+    void* collisionObject;  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f24380_node) == 0x48, "Struct_140f24380_node layout");
 }
@@ -607,13 +607,13 @@ long long NiCollisionData::TestOBBCollisions(float deltaTime /* src: GUESS (medi
     *(int*)&rootA->velocity.x = objA->velocityX;
     *(int*)&rootA->velocity.y = objA->velocityY;
     *(int*)&rootA->velocity.z = objA->velocityZ;
-    rootA->Transform((NiTransform*)&srcA->unk7C);
+    rootA->Transform((NiTransform*)&srcA->worldTransform);
     NiOBBRoot* rootB = (NiOBBRoot*)pkTestData->unk48;  // src: GUESS (medium)
     rootB->deltaTime = deltaTime;
     *(int*)&rootB->velocity.x = pkTestData->unk24;
     *(int*)&rootB->velocity.y = pkTestData->unk28;
     *(int*)&rootB->velocity.z = pkTestData->unk2C;
-    rootB->Transform((NiTransform*)&pOtherObj->unk7C);
+    rootB->Transform((NiTransform*)&pOtherObj->worldTransform);
     // vtable slot 1 of the first root's object; slot has no typed signature in NiOBBRoot_vtbl, so left as a cast
     return (*(long long (**)(void*, void*, void*, void*, int, int))(*(char**)objA->obbRoot + 8))(
         objA->obbRoot, pkTestData->unk48, pThisObj, pOtherObj, iMaxDepth, iTestMaxDepth);
@@ -635,10 +635,10 @@ long long NiCollisionData::FindOBBCollisions(float deltaTime /* src: GUESS (medi
     otherRoot->velocity.x = pkTestData->worldVelocity.x;
     otherRoot->velocity.y = pkTestData->worldVelocity.y;
     otherRoot->velocity.z = pkTestData->worldVelocity.z;
-    otherRoot->Transform((NiTransform*)&pOtherObj->unk7C);
+    otherRoot->Transform((NiTransform*)&pOtherObj->worldTransform);
 
     // Dispatch reloads this->obbRoot after the calls above, so the original loads are kept.
-    return ((long long (*)(void*, void*, long long, long long, long long, char*, int, int, long long))(*(const NiOBBRoot_vtbl**)this->obbRoot)->FindCollisions)(this->obbRoot, pkTestData->obbRoot, pThisRoot, pOtherRoot, pThisObj, (char*)&pOtherObj->unk7C, iMaxDepth, iTestMaxDepth, bCollision);
+    return ((long long (*)(void*, void*, long long, long long, long long, char*, int, int, long long))(*(const NiOBBRoot_vtbl**)this->obbRoot)->FindCollisions)(this->obbRoot, pkTestData->obbRoot, pThisRoot, pOtherRoot, pThisObj, (char*)&pOtherObj->worldTransform, iMaxDepth, iTestMaxDepth, bCollision);
 }
 
 // sub_140f241d0  name: NiCollisionData::GetCollisionTestType  // src: FO4_PDB (NiCollisionData::GetCollisionTestType, Diaphora partial match (Local affinity, ratio 0.885), agrees with candidate rank 1)
@@ -680,7 +680,7 @@ void* NiCollisionData::FindAncestorWithCollisionData(void* start /* src: GUESS (
         node = node->parent;
         if (!node)
             return nullptr;
-        if (node->unk40)
+        if (node->collisionObject)
             return node;
     }
 }

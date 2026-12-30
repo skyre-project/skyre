@@ -8,7 +8,7 @@ namespace {
 // Struct_141324000_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141324000_obj {
     unsigned char _pad_0[0x4B8];
-    unsigned long long unk4B8;  // 4B8
+    unsigned long long userID;  // 4B8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141324000_obj) == 0x4C0, "Struct_141324000_obj layout");
 }
@@ -17,7 +17,7 @@ namespace {
 // Struct_141324000_ctx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141324000_ctx {
     unsigned char _pad_0[0x1A70];
-    char* unk1A70;  // 1A70
+    char* network;  // 1A70  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141324000_ctx) == 0x1A78, "Struct_141324000_ctx layout");
 }
@@ -81,7 +81,7 @@ extern "C" char* sub_141324000(char* out /* src: GUESS (medium) */, unsigned lon
     }
     Pair callbackCopy;
     (*(void (**)(void*, void*))(*(char**)callback + 0x18))(callback, &callbackCopy);
-    ((Struct_141324000_obj*)callbackCopy.obj)->unk4B8 = key;
+    ((Struct_141324000_obj*)callbackCopy.obj)->userID = key;
     Out o;
     bnet_UserRegistry_Find(&o, key);
     if (g_bnet_Account_NoSession == o.p) {
@@ -94,7 +94,7 @@ extern "C" char* sub_141324000(char* out /* src: GUESS (medium) */, unsigned lon
         requestTask.obj = (long long)bnet_Account_ResendVerificationRequest_ctor(mem, s, &callbackCopy);
         requestTask.fn = (void (*)(long long))bnet_DeleteObject_ede90;
         Struct_141324000_ctx* ctx = (Struct_141324000_ctx*)bnet_GetGlobalContext();
-        bnet_Network_StartRequest(ctx->unk1A70, out, &requestTask);
+        bnet_Network_StartRequest(ctx->network, out, &requestTask);
         if (requestTask.fn) requestTask.fn(requestTask.obj);
         requestTask.obj = 0;
         release(o.c);

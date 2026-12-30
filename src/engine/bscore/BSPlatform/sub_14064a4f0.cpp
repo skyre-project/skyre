@@ -11,7 +11,7 @@ struct Struct_14064a4f0_entry {
     unsigned char _pad_0[0x60];
     long long entryHandle;  // 60  src: GUESS (low)
     unsigned char _pad_68[0x10];
-    char unk78;  // 78
+    char isDone;  // 78  src: GUESS (low)
     unsigned char _pad_79[0x7];
 };
 static_assert(sizeof(Struct_14064a4f0_entry) == 0x80, "Struct_14064a4f0_entry layout");
@@ -59,7 +59,7 @@ extern "C" long long sub_14064a4f0(Struct_140648d70* self /* src: GUESS (high) *
     self->queryHandle = -1;
     for (; i < self->entryCount; ++i) {
         Struct_14064a4f0_entry* entry = &((Struct_14064a4f0_entry*)self->entries)[(unsigned long long)i];  // src: GUESS (medium) entry in table at +0xD8, stride 0x80
-        if (!entry->unk78) {
+        if (!entry->isDone) {
             long long entryHandle = entry->entryHandle;  // src: GUESS (medium) handle at entry+0x60
             if (entryHandle != -1) {
                 FileStreamRequests_Cancel((void*)entryHandle);

@@ -5,8 +5,8 @@
 namespace {
 // Struct_140e04db0_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e04db0_a2 {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* creator;                        // 00  src: GUESS (medium)
+    void* resourceData;                        // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e04db0_a2) == 0x10, "Struct_140e04db0_a2 layout");
 }
@@ -15,7 +15,7 @@ extern "C" char DAT_1420ce050[];
 extern "C" void** sub_140e04db0(char* self, Struct_140e04db0_a2* out /* src: GUESS (medium) */) {
     char* obj = g_GFxGradientImageResourceCreator;
     (*(void (**)(void*, char*))(*(char**)obj + 8))(obj, self);
-    out->unk00 = obj;
-    out->unk08 = self;
+    out->creator = obj;
+    out->resourceData = self;
     return (void**)out;
 }

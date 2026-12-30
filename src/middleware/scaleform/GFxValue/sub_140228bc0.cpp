@@ -8,7 +8,7 @@ namespace {
 // Struct_140228bc0_v7: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140228bc0_v7 {
     unsigned char _pad_0[0x108];
-    unsigned char unk108;  // 108
+    unsigned char containedSoul;  // 108  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140228bc0_v7) == 0x109, "Struct_140228bc0_v7 layout");
 }
@@ -16,7 +16,7 @@ static_assert(sizeof(Struct_140228bc0_v7) == 0x109, "Struct_140228bc0_v7 layout"
 namespace {
 // Struct_140228bc0_v1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140228bc0_v1 {
-    void* unk00;  // 00
+    void* firstList;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140228bc0_v1) == 0x8, "Struct_140228bc0_v1 layout");
 }
@@ -31,7 +31,7 @@ extern "C" int sub_140228bc0(InventoryEntryData* self) {
     if (!extraLists)
         goto fallback;
     {
-        void* unk00 = extraLists->unk00;
+        void* unk00 = extraLists->firstList;
         if (!unk00)
             goto fallback;
         if (!ExtraDataList_GetSoul(unk00))
@@ -48,7 +48,7 @@ extern "C" int sub_140228bc0(InventoryEntryData* self) {
 fallback: {
     TESBoundObject* object = self->object;
     if (object && object->formType == 0x34) {
-        unsigned char unk108 = ((Struct_140228bc0_v7*)object)->unk108;
+        unsigned char unk108 = ((Struct_140228bc0_v7*)object)->containedSoul;
         if (unk108)
             return TESSoulGem_GetSoulLevelValue(unk108);
     }

@@ -8,7 +8,7 @@ namespace {
 // Struct_14026eb70_extraData: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14026eb70_extraData {
     unsigned char _pad_0[0x28];
-    unsigned int unk28;  // 28
+    unsigned int markersSize;  // 28  src: GUESS (low) (field of BSFurnitureMarkerNode)
 };
 static_assert(sizeof(Struct_14026eb70_extraData) == 0x2C, "Struct_14026eb70_extraData layout");
 }
@@ -19,7 +19,7 @@ extern "C" char sub_14026eb70(unsigned int index /* src: GUESS (medium) */, NiOb
     Struct_14026eb70_extraData* extraData;  // src: GUESS (medium) // extra data list found by key on owner
     char* entry;  // src: GUESS (medium) // element at index within extraData
     // Each step must succeed: owner present, key found, index within count, entry found.
-    if (owner && (extraData = (Struct_14026eb70_extraData*)owner->GetExtraData((long long*)g_strFRN)) != 0 && index < extraData->unk28 && (entry = BSFurnitureMarkerNode_GetMarker(extraData, (char*)(unsigned long long)index)) != 0) {
+    if (owner && (extraData = (Struct_14026eb70_extraData*)owner->GetExtraData((long long*)g_strFRN)) != 0 && index < extraData->markersSize && (entry = BSFurnitureMarkerNode_GetMarker(extraData, (char*)(unsigned long long)index)) != 0) {
         return *(entry + 0x10) & 1;
     }
     return 0;

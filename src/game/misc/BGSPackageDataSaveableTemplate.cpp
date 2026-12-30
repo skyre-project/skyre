@@ -11,7 +11,7 @@ namespace {
 // Struct_14044e850_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14044e850_this {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int floatValue;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14044e850_this) == 0x14, "Struct_14044e850_this layout");
 }
@@ -35,7 +35,7 @@ unsigned BGSPackageDataSaveableTemplate::InternalLoad_IPackageData_Float(TESFile
         if (*((char*)&stream->isBigEndian)) {
             cnamValue = _byteswap_ulong(cnamValue);
         }
-        ((Struct_14044e850_this*)this)->unk10 = cnamValue;
+        ((Struct_14044e850_this*)this)->floatValue = cnamValue;
     }
     return subrecordType;  // src: GUESS (low)
 }
@@ -66,7 +66,7 @@ unsigned BGSPackageDataSaveableTemplate::InternalLoad_IPackageData_Int(TESFile* 
         file->NextChunk();  // advance to next subrecord
         if (file->isBigEndian)  // byteswap flag
             value = _byteswap_ulong(value);
-        ((Struct_14044e850_this*)this)->unk10 = value;
+        ((Struct_14044e850_this*)this)->floatValue = value;
         return value;  // src: GUESS (low)
     }
     return subRecordType;  // src: GUESS (low)

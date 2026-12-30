@@ -7,7 +7,7 @@ namespace {
 // Struct_1409ec1f0_data: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409ec1f0_data {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refObject[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409ec1f0_data) == 0x10, "Struct_1409ec1f0_data layout");
 }
@@ -16,7 +16,7 @@ namespace {
 // Struct_1409ec1f0_refCounted: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409ec1f0_refCounted {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409ec1f0_refCounted) == 0xC, "Struct_1409ec1f0_refCounted layout");
 }
@@ -29,12 +29,12 @@ extern "C" void sub_1409ec1f0(clib::BSTArray<void>* array /* src: GUESS (medium)
     unsigned* countField = &array->size;  // src: GUESS (medium) (count lives at +0x10)
     if (array->data) {
         if (*countField) {
-            char* entry = (char*)((Struct_1409ec1f0_data*)array->data)->unk08;  // src: GUESS (medium) (entries are 16 bytes, refcount at +8)
+            char* entry = (char*)((Struct_1409ec1f0_data*)array->data)->refObject;  // src: GUESS (medium) (entries are 16 bytes, refcount at +8)
             unsigned remaining = *countField;  // src: GUESS (medium)
             do {
                 Struct_1409ec1f0_refCounted* refCounted = (Struct_1409ec1f0_refCounted*)*(void**)entry;  // src: GUESS (medium)
                 // release each entry whose refcount drops to zero
-                if (refCounted && _InterlockedExchangeAdd((volatile long*)&refCounted->unk08, -1) == 1)
+                if (refCounted && _InterlockedExchangeAdd((volatile long*)&refCounted->refCount, -1) == 1)
                     ((PolymorphicObject*)refCounted)->DeletingDtor(1);
                 entry += 0x10;
                 --remaining;

@@ -12,7 +12,7 @@ namespace {
 struct Struct_140aaf460_a2 {
     unsigned char _pad_0[0x8];
     int offset;                          // 08  src: GUESS (medium)
-    int unk0C;                          // 0C
+    int capacityAndFlags;                          // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140aaf460_a2) == 0x10, "Struct_140aaf460_a2 layout");
 }
@@ -40,7 +40,7 @@ extern "C" hkArrayStreamWriter* sub_140aaf460(hkArrayStreamWriter* self, Struct_
     self->offset = array->offset;
     self->ownerShip = ownership;
     int needed = array->offset + 1;
-    int arrayCapacity = array->unk0C & 0x3FFFFFFF;
+    int arrayCapacity = array->capacityAndFlags & 0x3FFFFFFF;
     if (arrayCapacity < needed) {
         int doubledCapacity = 2 * arrayCapacity;
         if (needed < doubledCapacity)

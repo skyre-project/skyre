@@ -17,7 +17,7 @@ namespace {
 // Struct_141569550_entry_unk48: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_141569550_entry::unk48; class not known)
 struct Struct_141569550_entry_unk48 {
     unsigned char _pad_0[0xF4];
-    unsigned char unkF4;  // F4
+    unsigned char flags;  // F4  src: GUESS (low) (field of NiLight)
 };
 static_assert(sizeof(Struct_141569550_entry_unk48) == 0xF5, "Struct_141569550_entry_unk48 layout");
 }
@@ -134,7 +134,7 @@ LABEL_25:
             if (count >= limit)
                 break;
             entry = (BSLight*)((char**)(ctx->lightList))[entryIndex];
-            if (!entry || ((int)entry->frustrumCull != 0xFF && (((Struct_141569550_entry_unk48*)entry->light)->unkF4 & 1) == 0)) {
+            if (!entry || ((int)entry->frustrumCull != 0xFF && (((Struct_141569550_entry_unk48*)entry->light)->flags & 1) == 0)) {
                 newSlot2 = count++;
                 outPtr[newSlot2] = entry;
             }

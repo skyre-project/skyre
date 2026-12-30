@@ -44,7 +44,7 @@ static_assert(sizeof(Struct_1409a0fe0_sub) == 0x18, "Struct_1409a0fe0_sub layout
 namespace {
 // Struct_1409a0fe0_obj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1409a0fe0_obj {
-    Struct_1409a0fe0_unk00* unk00;  // 00
+    Struct_1409a0fe0_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x38];
     Struct_1409a0fe0_sub* baseForm;  // 40  src: GUESS (medium)
 };
@@ -160,7 +160,7 @@ extern "C" unsigned char sub_1409a0fe0(TESObjectCELL* self, Struct_1409a0fe0_a2*
         if (obj) {
             Struct_1409a0fe0_sub* sub = obj->baseForm;
             if (hasBit28(sub->flags)) {
-                Struct_1409a0fe0_res* res = (Struct_1409a0fe0_res*)(*(char* (**)(void*))(obj->unk00)->unk380)(obj);
+                Struct_1409a0fe0_res* res = (Struct_1409a0fe0_res*)(*(char* (**)(void*))(obj->vtbl)->unk380)(obj);
                 void* mgr = res->mgr;
                 (*(void (**)(void*, char*))(*(char**)mgr + 0x1C0))(mgr, (char*)res);
                 void* ctx = context->context;

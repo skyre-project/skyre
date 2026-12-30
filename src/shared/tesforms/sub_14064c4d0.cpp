@@ -8,7 +8,7 @@ struct TESForm;
 namespace {
 // Struct_14064c4d0_out: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14064c4d0_out {
-    void* unk00;  // 00
+    void* projectile;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14064c4d0_out) == 0x8, "Struct_14064c4d0_out layout");
 }
@@ -22,6 +22,6 @@ extern "C" bool sub_14064c4d0(BGSLoadGameBuffer* key /* src: GUESS (low) */, Str
     bool ok = key->ReadTag3((int*)&formKey);  // src: GUESS (medium)
     TESForm* form = TESForm_GetFormByNumericID(formKey);  // src: GUESS (medium) lookup result
     // RTTI cast of the looked-up form to the Projectile type descriptor
-    out->unk00 = RTDynamicCast_a97da(form, 0, TESForm_TypeDescriptor, Projectile_TypeDescriptor, 0);
+    out->projectile = RTDynamicCast_a97da(form, 0, TESForm_TypeDescriptor, Projectile_TypeDescriptor, 0);
     return ok;  // src: GUESS (low)
 }

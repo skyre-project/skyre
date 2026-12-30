@@ -9,7 +9,7 @@ namespace {
 // Struct_1414a1f00_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1414a1f00_self {
     unsigned char _pad_0[0x98];
-    char* unk98;  // 98
+    char* parentStack;  // 98  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1414a1f00_self) == 0xA0, "Struct_1414a1f00_self layout");
 }
@@ -53,7 +53,7 @@ extern "C" void sub_1414a1f00(Struct_14149c7d0* self /* src: GUESS (high) */) {
             }
             *tagSlot = oldTag;
 
-            sub_1414a1f00((Struct_14149c7d0*)(((Struct_1414a1f00_self*)self)->unk98));
+            sub_1414a1f00((Struct_14149c7d0*)(((Struct_1414a1f00_self*)self)->parentStack));
 
             RefObj* ownerA = (RefObj*)self->callback;  // src: GUESS (low) refcounted member at 0x90
             if (ownerA && _InterlockedExchangeAdd(&ownerA->refCount, -1) == 1) {

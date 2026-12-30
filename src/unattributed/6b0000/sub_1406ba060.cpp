@@ -7,7 +7,7 @@ namespace {
 // Struct_1406ba060_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406ba060_self {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x208];         // 18  src: SHAPE (embedded object: address only)
+    unsigned char entries[0x208];         // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char unk220[0x8];          // 220  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1406ba060_self) == 0x228, "Struct_1406ba060_self layout");
@@ -22,7 +22,7 @@ extern "C" void* sub_1406ba060(BSTStaticFreeList* self) {
     sub_1406ba8f0(((Struct_1406ba060_self*)self)->unk220);
     // base vtable is installed first, then replaced by the final one below
     *(void**)self = BSTStaticFreeList_ActorMovementMessageMap_16_RawMessageHandlerWrapperType_16_vftable;
-    CRT_EHVectorDestructorIterator(((Struct_1406ba060_self*)self)->unk18, 0x20, 0x10, EmptyFunction_ba8c0);
+    CRT_EHVectorDestructorIterator(((Struct_1406ba060_self*)self)->entries, 0x20, 0x10, EmptyFunction_ba8c0);
     *(void**)self = BSTFreeList_ActorMovementMessageMap_16_RawMessageHandlerWrapperType_vftable;
     return BSTFreeList_ActorMovementMessageMap_16_RawMessageHandlerWrapperType_vftable;
 }

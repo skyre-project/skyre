@@ -56,7 +56,7 @@ namespace {
 // Struct_1408aa1f0_threadCtx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408aa1f0_threadCtx {
     unsigned char _pad_0[0x6A0];
-    void* combatThread;  // 6A0  src: GUESS (medium)
+    void* currentThread;  // 6A0  // src: LE_MAP (CombatBehaviorController::pCurrentThread)
 };
 static_assert(sizeof(Struct_1408aa1f0_threadCtx) == 0x6A8, "Struct_1408aa1f0_threadCtx layout");
 }
@@ -121,7 +121,7 @@ __forceinline void releaseSlot(char* slot /* src: GUESS (medium) */) {
 extern "C" void sub_1408aa1f0(Struct_1408aa1f0_holder* holder /* src: GUESS (medium) */) {
     ModuleTlsBlock** tlsSlots = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (low)
     Struct_1408aa1f0_threadCtx* threadCtx = (Struct_1408aa1f0_threadCtx*)tlsSlots[g_tls_index];  // src: GUESS (low) TLS slot holding the actor context
-    Struct_1408aa1f0_behavior* behaviorCtx = (Struct_1408aa1f0_behavior*)threadCtx->combatThread;  // src: GUESS (low)
+    Struct_1408aa1f0_behavior* behaviorCtx = (Struct_1408aa1f0_behavior*)threadCtx->currentThread;  // src: GUESS (low)
     Struct_1408aa1f0_controller* controller = behaviorCtx->controller;  // src: GUESS (low)
     Struct_1408aa1f0_info* info = (Struct_1408aa1f0_info*)controller->info;  // src: GUESS (low)
     Actor* target;  // src: GUESS (medium) handle-resolved target ref [retyped target -> Actor: GUESS (confidence: medium), read off the code]
@@ -147,7 +147,7 @@ extern "C" void sub_1408aa1f0(Struct_1408aa1f0_holder* holder /* src: GUESS (med
         CombatPath_Update((char*)holder->combatPath);
         int stateKind = holder->combatPath->unk14;  // src: GUESS (medium) state enum
         if (stateKind == 5) {
-            Struct_1408aa1f0_behavior* behavior = (Struct_1408aa1f0_behavior*)threadCtx->combatThread;  // src: GUESS (medium)
+            Struct_1408aa1f0_behavior* behavior = (Struct_1408aa1f0_behavior*)threadCtx->currentThread;  // src: GUESS (medium)
             CombatBehaviorThread_SetStatus((char*)behavior, (char*)1);
             CombatBehaviorThread_Ascend((char*)behavior);
         } else if ((unsigned)(stateKind - 1) > 2) {
@@ -159,7 +159,7 @@ extern "C" void sub_1408aa1f0(Struct_1408aa1f0_holder* holder /* src: GUESS (med
         }
     } else if (holder->timeLeft == 0.0f) {
         if ((target->actorState1.lifeState & 0x1C0000) != 0xC0000)
-            CombatBehaviorThread_Ascend((char*)threadCtx->combatThread);
+            CombatBehaviorThread_Ascend((char*)threadCtx->currentThread);
     } else if ((AITimer_fTimer - holder->timerStartTime) > holder->timeLeft && !Actor_IsMidAction((char*)target)) {
         Actor_RequestStopHover((char*)target);
         *(unsigned int*)&holder->timeLeft = 0;

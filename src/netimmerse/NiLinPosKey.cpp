@@ -17,8 +17,8 @@ struct NiStream;
 namespace {
 // Struct_140f90e40_allocBase: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f90e40_allocBase {
-    unsigned long long unk00;           // 00
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
+    unsigned long long count;           // 00  src: GUESS (medium)
+    unsigned char keys[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f90e40_allocBase) == 0x10, "Struct_140f90e40_allocBase layout");
 }
@@ -87,8 +87,8 @@ void* NiLinPosKey::CreateFromStream(BSStream* self /* src: GUESS (low) */, unsig
     Struct_140f90e40_allocBase* allocBase = (Struct_140f90e40_allocBase*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, 0);  // src: GUESS (medium) raw allocation
     char* elems;  // src: GUESS (medium) element base, after the count prefix
     if (allocBase) {
-        allocBase->unk00 = n;
-        elems = (char*)&allocBase->unk08;
+        allocBase->count = n;
+        elems = (char*)&allocBase->keys;
         EHVectorConstructorIterator(elems, 0x10, n, sub_140f913a0, EmptyFunction_913b0);  // src: GUESS (low)
     } else {
         elems = 0;

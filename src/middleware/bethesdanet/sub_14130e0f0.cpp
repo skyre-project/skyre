@@ -9,7 +9,7 @@ namespace {
 // Struct_14130e0f0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14130e0f0_a1 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char capturedState[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_14130e0f0_a1) == 0x10, "Struct_14130e0f0_a1 layout");
 }
@@ -28,7 +28,7 @@ struct Guard {
 
 extern "C" __int64* sub_14130e0f0(Struct_14130e0f0_a1* self /* src: GUESS (medium) */, __int64* out /* src: GUESS (medium) */, __int64 buffer /* src: GUESS (medium) */, unsigned __int64 room /* src: GUESS (medium) */) {
     Guard g;
-    __m128i src = _mm_loadu_si128((__m128i*)&self->unk08);
+    __m128i src = _mm_loadu_si128((__m128i*)&self->capturedState);
     __int64* functional = (__int64*)bnet_std_Functional_ctor_0b8e0(&g, &src, buffer, room);
     out[0] = functional[0];
     out[1] = functional[1];

@@ -34,14 +34,14 @@ namespace {
 // Struct_141556730_RaceSexMenu_spFaceTintTexture_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_141556730_RaceSexMenu_spFaceTintTexture_h {
     unsigned char _pad_0[0x20A0];
-    unsigned char unk20A0[0x8];  // 20A0
+    unsigned char renderTargets[0x8];  // 20A0  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_141556730_RaceSexMenu_spFaceTintTexture_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_141556730_RaceSexMenu_spFaceTintTexture_el {
-    long long unk00;                    // 00
+    long long texture;                    // 00  src: GUESS (medium)
     unsigned char _pad_8[0x90];         // 08
 };
 }
@@ -372,7 +372,7 @@ void BSEffectShader::RestoreTechnique(long long flags /* src: GUESS (low) */) {
     SKD_FN(141556730);
     if ((((int)flags - 0x2C) & 0x40000) != 0) {
         // Reset the global state when the tracked slot matches the current one.
-        if (g_BSGraphics_Renderer_Init_07b70_ptr_4 == ((Struct_141556730_RaceSexMenu_spFaceTintTexture_el*)((Struct_141556730_RaceSexMenu_spFaceTintTexture_h*)BSGraphics_gRenderer)->unk20A0)[(long long)g_UI_RenderMenus_6ac80_int].unk00) {
+        if (g_BSGraphics_Renderer_Init_07b70_ptr_4 == ((Struct_141556730_RaceSexMenu_spFaceTintTexture_el*)((Struct_141556730_RaceSexMenu_spFaceTintTexture_h*)BSGraphics_gRenderer)->renderTargets)[(long long)g_UI_RenderMenus_6ac80_int].texture) {
             g_BSGraphics_Renderer_Init_07b70_index |= 8;
             g_BSGraphics_RenderLocalMap_pStateCache |= 1;
             g_BSGraphics_Renderer_Init_07b70_ptr_4 = 0;

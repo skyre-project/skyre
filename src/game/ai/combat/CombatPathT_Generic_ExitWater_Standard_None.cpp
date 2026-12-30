@@ -24,7 +24,7 @@ namespace {
 // Struct_1408bfac0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408bfac0_this {
     unsigned char _pad_0[0x58];
-    unsigned char unk58[0x8];  // 58  src: SHAPE (embedded object: address only)
+    unsigned char searchPolicy[0x8];  // 58  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408bfac0_this) == 0x60, "Struct_1408bfac0_this layout");
 }
@@ -33,7 +33,7 @@ namespace {
 // Struct_1408bfd80_ref: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408bfd80_ref {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408bfd80_ref) == 0x10, "Struct_1408bfd80_ref layout");
 }
@@ -54,7 +54,7 @@ static_assert(sizeof(Struct_1408bfdf0_newRequest) == 0x138, "Struct_1408bfdf0_ne
 namespace {
 // Struct_1408bfef0_request: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408bfef0_request {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned char refCount[0x110];         // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned long long unk118;          // 118
     unsigned int unk120;                // 120
@@ -137,7 +137,7 @@ long long CombatPathT_Generic_ExitWater_Standard_None::Accept(BGSSaveGameBuffer*
         if (tempRef && _InterlockedExchangeAdd((volatile long*)(tempRef + 8), -1) == 1)
             ((PolymorphicObject*)tempRefPtr)->DeletingDtor(1);
     }
-    return ((long long (*)(char* a, char* b))CombatPathingSearchPolicyStandard_SaveGame)((char*)((Struct_1408bfac0_this*)this)->unk58, (char*)visitor);
+    return ((long long (*)(char* a, char* b))CombatPathingSearchPolicyStandard_SaveGame)((char*)((Struct_1408bfac0_this*)this)->searchPolicy, (char*)visitor);
 }
 // sub_1408bfb60  name: CombatPathT<CombatPathRequestGeneric<CombatPathingGoalPolicyExitWater,CombatPathingSearchPolicyStandard>,CombatPathDestinationNone>::LoadGame  // src: LE_MAP (?LoadGame@?$CombatPathT@V?$CombatPathRequestGeneric@VCombatPathingGoalPolicyExitWater@@VCombatPathingSearchPolicyStandard@@@@VCombatPathDestinationNone@@@@UAEXPAVBGSLoadGameBuffer@@@Z, matched by vtable slot 0x4 of ?$CombatPathT@V?$CombatPathRequestGeneric@VCombatPathingGoalPolicyExitWater@@VCombatPathingSearchPolicyStandard@@@@VCombatPathDestinationNone@@)
 // Swaps a refcounted pointer at this+0x38 for the one returned by a vtable query, then dispatches on this->+0x14 == 6.
@@ -170,7 +170,7 @@ long long CombatPathT_Generic_ExitWater_Standard_None::LoadGame_1408bfb60(BGSLoa
     if (newPtr && _InterlockedExchangeAdd((volatile long*)(newPtr + 8), -1) == 1)
         ((PolymorphicObject*)newPtr)->DeletingDtor(1);
     PathingStreamLoadGame_dtor(queryOut);
-    CombatPathingSearchPolicyStandard_LoadGame((char*)((Struct_1408bfac0_this*)this)->unk58, r);
+    CombatPathingSearchPolicyStandard_LoadGame((char*)((Struct_1408bfac0_this*)this)->searchPolicy, r);
     if ((int)this->state == 6) {
         CombatPath_Queue((CombatPath*)this);
     }
@@ -225,7 +225,7 @@ unsigned int CombatPathT_Generic_ExitWater_Standard_None::Update_1408bfd80() {
     RefRelease releaseGuard;  // src: GUESS (medium) releases the held ref on exit
     Struct_1408bfd80_ref* ref = (Struct_1408bfd80_ref*)this->request;  // src: GUESS (medium) ref taken from obj+0x38
     if (ref)
-        _InterlockedIncrement((volatile long*)ref->unk08);
+        _InterlockedIncrement((volatile long*)ref->refCount);
     unsigned char status = CombatPathManager_QueueRequest(CombatPathManager_pInstance, this, (void**)&ref);  // src: GUESS (low) call status byte
     releaseGuard.p = ref;
     return (unsigned int)(unsigned char)(status);
@@ -246,7 +246,7 @@ void* CombatPathT_Generic_ExitWater_Standard_None::CreateCombatPathingRequest() 
         newRequest->unk120 = this->unk48;
         newRequest->unk124 = this->unk4C;
         newRequest->unk128 = this->unk50;
-        _mm_storeu_si128((__m128i*)((Struct_1408bfdf0_newRequest*)newRequest)->searchPolicy, _mm_loadu_si128((__m128i*)((Struct_1408bfac0_this*)this)->unk58));
+        _mm_storeu_si128((__m128i*)((Struct_1408bfdf0_newRequest*)newRequest)->searchPolicy, _mm_loadu_si128((__m128i*)((Struct_1408bfac0_this*)this)->searchPolicy));
     } else {
         newRequest = 0;
     }
@@ -259,7 +259,7 @@ void* CombatPathT_Generic_ExitWater_Standard_None::CreateCombatPathingRequest() 
     if (!oldRequest)
         return newRequest;  // src: GUESS (low)
     // Drop the reference held on the previous request; destroy it when this was the last one.
-    if (_InterlockedExchangeAdd((volatile long*)((Struct_1408bfd80_ref*)oldRequest)->unk08, -1) == 1)
+    if (_InterlockedExchangeAdd((volatile long*)((Struct_1408bfd80_ref*)oldRequest)->refCount, -1) == 1)
         ((PolymorphicObject*)oldRequest)->DeletingDtor(1);
     return this->request;
 }
@@ -273,7 +273,7 @@ void* CombatPathT_Generic_ExitWater_Standard_None::CopyCombatPathingRequest() {
     if (request) {
         Struct_1408bfef0_source* source = (Struct_1408bfef0_source*)this->request;  // src: GUESS (medium)
         CombatPathingRequest_ctor_87c50(request, source);  // src: GUESS (low)
-        request->unk00 = CombatPathingRequestGeneric_CombatPathingRequestGeneric_CombatPathingGoalPolicyExitWater_Comba_vftable;
+        request->vtbl = CombatPathingRequestGeneric_CombatPathingRequestGeneric_CombatPathingGoalPolicyExitWater_Comba_vftable;
         // Copy the trailing request fields (0x118..0x140) from the source.
         request->unk118 = source->unk118;
         request->unk120 = source->unk120;

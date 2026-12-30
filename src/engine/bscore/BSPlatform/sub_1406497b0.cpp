@@ -4,7 +4,7 @@ namespace {
 // Struct_1406497b0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1406497b0_self {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x38];          // 08
+    unsigned char callbackStorage[0x38];          // 08  src: GUESS (medium)
     void* orig;                        // 40  src: GUESS (low)
     unsigned char _pad_48[0x80];
     long long unkC8;  // C8
@@ -32,7 +32,7 @@ extern "C" void sub_1406497b0(Struct_1406497b0_self* self /* src: GUESS (low) */
         clone = invoker;
         void** orig = (void**)self->orig;  // src: GUESS (medium) (original functor still stored in self)
         if (orig) {
-            (*(void (**)(void*, bool))(*(char**)orig + 0x20))(orig, orig != (void**)(&self->unk08));
+            (*(void (**)(void*, bool))(*(char**)orig + 0x20))(orig, orig != (void**)(&self->callbackStorage));
             self->orig = 0;
             invoker = clone;
         }

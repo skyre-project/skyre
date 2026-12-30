@@ -7,7 +7,7 @@ namespace {
 // Struct_14082a320_arr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14082a320_arr {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14082a320_arr) == 0x14, "Struct_14082a320_arr layout");
 }
@@ -59,7 +59,7 @@ extern "C" void sub_14082a320(void*** arr /* src: GUESS (medium) */, Cmp* cmp /*
         data[scanR] = pivotVal;
         if (scanR)
             sub_14082a320(arr, cmp, lo, scanR - 1);
-        if (scanR >= ((Struct_14082a320_arr*)arr)->unk10 - 1)
+        if (scanR >= ((Struct_14082a320_arr*)arr)->count - 1)
             return;
         lo = scanR + 1;
     } while (lo < hi);

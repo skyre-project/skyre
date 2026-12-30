@@ -6,7 +6,7 @@ namespace {
 // Struct_140a801c0_v: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140a801c0_v {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char type[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a801c0_v) == 0x10, "Struct_140a801c0_v layout");
 }
@@ -21,7 +21,7 @@ struct JVal {
 }
 
 extern "C" const char* sub_140a801c0(JVal* v) {
-    if (*((unsigned char*)((Struct_140a801c0_v*)v)->unk08) != 4) {
+    if (*((unsigned char*)((Struct_140a801c0_v*)v)->type) != 4) {
         std::ostringstream oss;
         oss << "in Json::Value::asCString(): requires stringValue";
         _wassert(L"false && oss.str().c_str()", L"e:\\skyrim10\\sdk10\\jsoncpp\\src\\lib_json\\jsoncpp.cpp", 0xBAB);

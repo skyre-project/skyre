@@ -39,7 +39,7 @@ namespace {
 // Struct_1408b2f60_threadLocals: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408b2f60_threadLocals {
     unsigned char _pad_0[0x6A0];
-    Struct_1408b2f60_ctx* context;  // 6A0  src: GUESS (low)
+    Struct_1408b2f60_ctx* currentThread;  // 6A0  // src: LE_MAP (CombatBehaviorController::pCurrentThread)
 };
 static_assert(sizeof(Struct_1408b2f60_threadLocals) == 0x6A8, "Struct_1408b2f60_threadLocals layout");
 }
@@ -107,7 +107,7 @@ long long CombatBehaviorPursueTarget::Enter() {
     SKD_FN(1408b2f60);
     s64* slot /* src: GUESS (medium) */ = (s64*)this;
     Struct_1408b2f60_threadLocals* threadLocals = (Struct_1408b2f60_threadLocals*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
-    Struct_1408b2f60_ctx* ctx = threadLocals->context;  // src: GUESS (medium)
+    Struct_1408b2f60_ctx* ctx = threadLocals->currentThread;  // src: GUESS (medium)
     Struct_1408b2f60_aiState* aiState = (Struct_1408b2f60_aiState*)ctx->controller->unk20;  // src: GUESS (medium)
     long long refA;  // src: GUESS (medium)
     unsigned formIdA;  // src: GUESS (medium)
@@ -132,7 +132,7 @@ long long CombatBehaviorPursueTarget::Enter() {
     if (formIdA) {
         BSPointerHandleManagerInterface_GetSmartPointer_676c0(&keyA, &tempRefA[0]);
         refA = tempRefA[0];
-        ctx = threadLocals->context;
+        ctx = threadLocals->currentThread;
     }
     tempRefA[1] = refA;
     Struct_1408b2f60_aiState* aiStateB = (Struct_1408b2f60_aiState*)ctx->controller->unk20;  // src: GUESS (medium)
@@ -189,7 +189,7 @@ void CombatBehaviorPursueTarget::Update() {
     // Tail-call to CombatBehaviorThread::Ascend for state values outside 1..3.
     if ((unsigned int)(obj->state - 1) > 2) {
         ModuleTlsBlock** tls = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (low)
-        return CombatBehaviorThread_Ascend(tls[g_tls_index]->unk6A0);
+        return CombatBehaviorThread_Ascend(tls[g_tls_index]->currentThread);
     }
 }
 
@@ -203,7 +203,7 @@ char* CombatBehaviorPursueTarget::Update_1408b3100() {
     if ((unsigned)(object->state - 1) > 2) {
         unsigned tlsIndex = g_tls_index;  // src: GUESS (medium) TLS slot index
         ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)tlsIndex * 8);  // src: GUESS (medium) thread-local block
-        CombatBehaviorThread_Ascend(tlsBlock->unk6A0);
+        CombatBehaviorThread_Ascend(tlsBlock->currentThread);
         return (char*)object;  // src: GUESS (low)
     }
     return (char*)object;  // src: GUESS (low)

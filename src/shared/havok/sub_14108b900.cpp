@@ -48,7 +48,7 @@ static_assert(sizeof(Struct_14108b900_iter2) == 0x10, "Struct_14108b900_iter2 la
 namespace {
 // Struct_14108b900_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14108b900_self {
-    Struct_14108b900_unk00* unk00;  // 00
+    Struct_14108b900_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     void* name;  // 10  src: GUESS (low)
     unsigned char _pad_18[0x108];
@@ -95,7 +95,7 @@ extern "C" long long sub_14108b900(Struct_14108b900_self* self /* src: GUESS (me
         const char* targetName = (const char*)target->targetName;  // src: GUESS (medium) name string of target
         unsigned int cmpLen = BSFixedString_length(&target->targetName);  // src: GUESS (medium) compare length
         if (!strncmp(targetName, selfName, cmpLen)) {
-            Struct_14108b900_iter* iter = (Struct_14108b900_iter*)(*(void* (**)(void*))(self->unk00)->unk10)(self);  // src: GUESS (low) list iterator
+            Struct_14108b900_iter* iter = (Struct_14108b900_iter*)(*(void* (**)(void*))(self->vtbl)->unk10)(self);  // src: GUESS (low) list iterator
             char found;  // src: GUESS (medium) flag from first scan
             if (iter) {
                 while (iter != (void*)NiTriShape_ms_RTTI) {
@@ -110,7 +110,7 @@ extern "C" long long sub_14108b900(Struct_14108b900_self* self /* src: GUESS (me
             char* match = 0;  // src: GUESS (medium) self when first scan hit
             if (found) match = (char*)self;
             if (!match) {
-                Struct_14108b900_iter2* iter2 = (Struct_14108b900_iter2*)(*(void* (**)(void*))(self->unk00)->unk10)(self);  // src: GUESS (low) second iterator
+                Struct_14108b900_iter2* iter2 = (Struct_14108b900_iter2*)(*(void* (**)(void*))(self->vtbl)->unk10)(self);  // src: GUESS (low) second iterator
                 char found2;  // src: GUESS (medium) flag from second scan
                 if (iter2) {
                     while (iter2 != (void*)NiTriStrips_ms_RTTI) {
@@ -131,7 +131,7 @@ extern "C" long long sub_14108b900(Struct_14108b900_self* self /* src: GUESS (me
         }
     }
 LABEL_20: {
-    Struct_14108b900_parent* parent = (Struct_14108b900_parent*)(*(void* (**)(void*))(self->unk00)->unk18)(self);  // src: GUESS (medium) parent node
+    Struct_14108b900_parent* parent = (Struct_14108b900_parent*)(*(void* (**)(void*))(self->vtbl)->unk18)(self);  // src: GUESS (medium) parent node
     Struct_14108b900_parent* parentCopy = parent;  // src: GUESS (medium) copy of parent
     if (parent) {
         unsigned int childCount = parent->childCount;  // src: GUESS (medium) number of children

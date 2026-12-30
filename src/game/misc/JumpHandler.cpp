@@ -12,7 +12,7 @@ namespace {
 // Struct_1407b3150_g_pPlayer: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1407b3150_g_pPlayer {
     unsigned char _pad_0[0x218];
-    unsigned int unk218;  // 218
+    unsigned int flags;  // 218  src: GUESS (low) (field of bhkCharacterController)
 };
 }
 struct Actor;
@@ -21,7 +21,7 @@ struct ActorState;
 namespace {
 // Struct_1407b4f10_event_result: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407b4f10_event_result {
-    void* unk00;  // 00
+    void* eventName;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407b4f10_event_result) == 0x8, "Struct_1407b4f10_event_result layout");
 }
@@ -67,7 +67,7 @@ char JumpHandler::ProcessButton(ButtonEvent* event /* src: GUESS (medium) */) {
             }
         }
     } else if (value != 0.0f && event->heldDownSecs == 0.0f &&
-               ((((Struct_1407b3150_g_pPlayer*)(Actor_GetCharController(g_pPlayer)))->unk218 & 0x400) != 0 ||
+               ((((Struct_1407b3150_g_pPlayer*)(Actor_GetCharController(g_pPlayer)))->flags & 0x400) != 0 ||
                 (state = Actor_IsOnHorse(g_pPlayer)) != 0)) {
         state = Actor_GetWantSprinting(g_pPlayer);  // src: GUESS (low)
         if (!state) {
@@ -85,5 +85,5 @@ bool JumpHandler::CanProcess(InputEvent* event /* src: GUESS (medium) */) {
     SKD_FN(1407b4f10);
     UserEvents* input_global = g_pUserEvents;  // src: GUESS (low) global object read at +0x78
     Struct_1407b4f10_event_result* event_result = (Struct_1407b4f10_event_result*)event->QUserEvent();  // src: GUESS (low) vcall slot 2 on event
-    return event_result->unk00 == (void*)input_global->jump.data;
+    return event_result->eventName == (void*)input_global->jump.data;
 }

@@ -35,7 +35,7 @@ namespace {
 // Struct_1402aabd0_baseTable_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1402aabd0_baseTable_h {
     unsigned char _pad_0[0x4890];
-    unsigned char unk4890[0x8];  // 4890
+    unsigned char defaultTextures[0x8];  // 4890  src: GUESS (medium)
 };
 }
 
@@ -43,7 +43,7 @@ namespace {
 // Struct_1402aabd0_layerTable_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1402aabd0_layerTable_h {
     unsigned char _pad_0[0x48B0];
-    unsigned char unk48B0[0x8];  // 48B0
+    unsigned char layerTextures[0x8];  // 48B0  src: GUESS (medium)
 };
 }
 
@@ -481,7 +481,7 @@ namespace {
 // Struct_1402aedd0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402aedd0_self {
     unsigned char _pad_0[0x28];
-    unsigned int unk28;  // 28
+    unsigned int landFlags;  // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x4];
     void* parentCell;  // 30  // src: FO4_PDB (confidence: high) (TESObjectLAND::pParentCell)
 };
@@ -492,9 +492,9 @@ namespace {
 // Struct_1402b06c0_owner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402b06c0_owner {
     unsigned char _pad_0[0x40];
-    char unk40;  // 40
+    char cellFlags;  // 40  src: GUESS (low) (field of TESObjectCELL)
     unsigned char _pad_41[0xE7];
-    void* unk128;  // 128
+    void* worldSpace;  // 128  src: GUESS (low) (field of TESObjectCELL)
 };
 static_assert(sizeof(Struct_1402b06c0_owner) == 0x130, "Struct_1402b06c0_owner layout");
 }
@@ -702,11 +702,11 @@ TESLandTexture* TESObjectLAND::GetMainTexture(unsigned char quadrant /* src: GUE
         if (maxWeightNext <= 1.0f - totalWeight) {
             char* baseTable = (char*)this->loadedData;  // src: GUESS (low)
             if (baseTable)
-                return (TESLandTexture*)(*ARRAY_ELEMENT(long long, ((Struct_1402aabd0_baseTable_h*)baseTable)->unk4890, quadrant));
+                return (TESLandTexture*)(*ARRAY_ELEMENT(long long, ((Struct_1402aabd0_baseTable_h*)baseTable)->defaultTextures, quadrant));
         } else {
             char* layerTable = (char*)this->loadedData;  // src: GUESS (low)
             if (layerTable)
-                return (TESLandTexture*)(*ARRAY_ELEMENT(long long, ((Struct_1402aabd0_layerTable_h*)layerTable)->unk48B0, (bestLayer + 6 * quadrant)));
+                return (TESLandTexture*)(*ARRAY_ELEMENT(long long, ((Struct_1402aabd0_layerTable_h*)layerTable)->layerTextures, (bestLayer + 6 * quadrant)));
         }
     }
     return result;
@@ -1496,7 +1496,7 @@ bool TESObjectLAND::ShouldQuadBeCulled(void* other__p) {
         if (((unsigned char (*)(TESObjectCELL* p, unsigned int q))TESObjectCELL_GetHideLand)(target, (unsigned int)other))
             return true;
         // 0x400 flag on self+0x28 plus equal fields at target+0x94/+0x98
-        if ((self->unk28 & 0x400) != 0 &&
+        if ((self->landFlags & 0x400) != 0 &&
             target->references.capacity == target->references.free)
             return true;
         return false;
@@ -1525,8 +1525,8 @@ float TESObjectLAND::GetMinBlockHeight(int index /* src: GUESS (high) */) {
         } else {
             Struct_1402b06c0_owner* owner = (Struct_1402b06c0_owner*)self->parentCell;  // src: GUESS (low)
             value = -2048.0f;
-            if (owner && !(owner->unk40 & 1)) {
-                TESWorldSpace* ptr = (TESWorldSpace*)owner->unk128;  // src: GUESS (low)
+            if (owner && !(owner->cellFlags & 1)) {
+                TESWorldSpace* ptr = (TESWorldSpace*)owner->worldSpace;  // src: GUESS (low)
                 if (ptr) value = ((float (*)(TESWorldSpace* obj /* src: GUESS (low) */))TESWorldSpace_GetDefaultLandHeight)(ptr);
             }
         }

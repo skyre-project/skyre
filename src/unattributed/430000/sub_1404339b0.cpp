@@ -14,7 +14,7 @@ namespace {
 struct Struct_1404339b0_target;
 struct Struct_1404339b0_holder {
     unsigned char _pad_0[0x78];
-    Struct_1404339b0_target* unk78;  // 78
+    Struct_1404339b0_target* material;  // 78  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1404339b0_holder) == 0x80, "Struct_1404339b0_holder layout");
 // Struct_1404339b0_target: a record only this function uses (the object at holder+0x78; its texture ref at +0xB0); fields as it accesses them (unk<offset>), size is the known prefix; src: SHAPE (class not known)
@@ -59,7 +59,7 @@ extern "C" long long sub_1404339b0(Opaque_1404339b0_ctx* ctx /* src: GUESS (low)
             refPtr[0] = globalRef;
         }
     }
-    ret = holder->unk78;
+    ret = holder->material;
     oldRef = ret->ref;
     if ((volatile long*)oldRef != (volatile long*)newRef) {
         // take a reference on the new ref before publishing it, then release the old one

@@ -10,7 +10,7 @@ namespace {
 // Struct_140769b70_array: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140769b70_array {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10
+    unsigned char count[0x8];  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140769b70_array) == 0x18, "Struct_140769b70_array layout");
 }
@@ -36,7 +36,7 @@ extern "C" unsigned sub_140769b70(clib::BSTArray<void>* array /* src: GUESS (med
     AllocFunctor f;
     f.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     f.self = array;
-    unsigned index = BSTArrayBase_AddUninitialized(((Struct_140769b70_array*)array)->unk10, &f,  // src: GUESS (low)
+    unsigned index = BSTArrayBase_AddUninitialized(((Struct_140769b70_array*)array)->count, &f,  // src: GUESS (low)
                                                    array->capacity, 8);  // src: GUESS (medium)
     if (index != 0xFFFFFFFFu) {
         s64* slot = &((s64*)(*(char**)array))[(unsigned long long)index];  // src: GUESS (high)

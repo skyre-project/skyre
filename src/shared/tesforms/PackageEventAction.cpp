@@ -57,9 +57,9 @@ static_assert(sizeof(Struct_1404a2590_lhs) == 0x18, "Struct_1404a2590_lhs layout
 namespace {
 // Struct_1404a2590_rhs: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404a2590_rhs {
-    long long unk00;  // 00
+    long long idle;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char topic[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404a2590_rhs) == 0x18, "Struct_1404a2590_rhs layout");
 }
@@ -162,9 +162,9 @@ char PackageEventAction::Compare(void* rhs__p) {
     SKD_FN(1404a2590);
     Struct_1404a2590_lhs* lhs /* src: GUESS (low) */ = (Struct_1404a2590_lhs*)this;
     Struct_1404a2590_rhs* rhs /* src: GUESS (low) */ = (Struct_1404a2590_rhs*)rhs__p;
-    if (lhs->idle != rhs->unk00)
+    if (lhs->idle != rhs->idle)
         return 1;
-    char result = BGSTopicOrSubtype_differs(&lhs->topic, &rhs->unk10);  // src: GUESS (low)
+    char result = BGSTopicOrSubtype_differs(&lhs->topic, &rhs->topic);  // src: GUESS (low)
     if (result)
         return 1;
     return result;

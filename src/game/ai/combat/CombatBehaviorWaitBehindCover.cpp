@@ -148,7 +148,7 @@ namespace {
 // Struct_1408d4560_held: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408d4560_held {
     unsigned char _pad_0[0x14];
-    int unk14;  // 14
+    int state;  // 14  src: GUESS (low) (field of CombatPath)
 };
 static_assert(sizeof(Struct_1408d4560_held) == 0x18, "Struct_1408d4560_held layout");
 }
@@ -272,7 +272,7 @@ void CombatBehaviorWaitBehindCover::Update() {
     if (ref) {
         ref->Update();
         NiRefObject* held = (NiRefObject*)self->path;  // src: GUESS (medium) same slot, re-read after call
-        int state = ((Struct_1408d4560_held*)held)->unk14;  // src: GUESS (medium) state field
+        int state = ((Struct_1408d4560_held*)held)->state;  // src: GUESS (medium) state field
         if (state == 5) {
             Opaque_1408d4560_blk* blk = (Opaque_1408d4560_blk*)tls_blk();  // src: GUESS (medium) TLS block
             CombatBehaviorThread_SetStatus(blk, (char*)1);

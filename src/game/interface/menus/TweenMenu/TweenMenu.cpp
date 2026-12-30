@@ -405,7 +405,7 @@ namespace {
 // Struct_140988ba0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140988ba0_node {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int flags;  // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140988ba0_node) == 0x10, "Struct_140988ba0_node layout");
 }
@@ -729,7 +729,7 @@ void TweenMenu::OpenHighlightedMenu(TweenMenu* self, int action /* src: GUESS (m
     case 1: {
         Struct_140988ba0_node* node = (Struct_140988ba0_node*)*(char**)self->perkData.data;  // src: GUESS (medium)
         float mult;  // src: GUESS (medium)
-        if (node && (((node->unk0C & 0x70000000u) - 0x30000000u) & 0xEFFFFFFFu) == 0) {
+        if (node && (((node->flags & 0x70000000u) - 0x30000000u) & 0xEFFFFFFFu) == 0) {
             mult = kFloat_0p5_copy3;
         } else {
             mult = kFloat_1_copy10;

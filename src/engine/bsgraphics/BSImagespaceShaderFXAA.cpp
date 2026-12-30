@@ -25,7 +25,7 @@ namespace {
 // Struct_1414f9440_arr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1414f9440_arr {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int capacity;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414f9440_arr) == 0xC, "Struct_1414f9440_arr layout");
 }
@@ -102,7 +102,7 @@ BSImagespaceShaderFXAA* BSImagespaceShaderFXAA::Construct() {
             f.owner = arr;
             if (cap > n)
                 n = cap;
-            BSTArrayBase_SetAllocSize(&this->psConstantNames.size, &f, ((Struct_1414f9440_arr*)arr)->unk08, n, 8);
+            BSTArrayBase_SetAllocSize(&this->psConstantNames.size, &f, ((Struct_1414f9440_arr*)arr)->capacity, n, 8);
         }
         PUSH_NAME(arr, "Offsets0");
         PUSH_NAME(arr, "Offsets1");

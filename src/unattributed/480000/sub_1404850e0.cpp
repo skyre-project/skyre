@@ -7,7 +7,7 @@
 namespace {
 // Struct_1404850e0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404850e0_entry {
-    unsigned long long unk00;           // 00
+    unsigned long long key;           // 00  src: GUESS (medium)
     void* handlerObj;                        // 08  src: GUESS (low)
     void* next;                        // 10  src: GUESS (medium)
 };
@@ -30,7 +30,7 @@ extern "C" __int64 sub_1404850e0() {
             u64 key = BGSProcedureTyped_BGSProcedureBase_kProcedureShoutParamTypes_ProcedureTypeName;
             handlerResult = key;
             for (;;) {
-                if (entry->unk00 == key) break;
+                if (entry->key == key) break;
                 entry = (Struct_1404850e0_entry*)entry->next;  // follow chain link
                 if ((char*)entry == (char*)self->endMarker)  // chain sentinel reached, no match
                     return handlerResult;  // src: GUESS (low)

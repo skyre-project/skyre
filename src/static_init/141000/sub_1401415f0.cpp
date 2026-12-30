@@ -18,7 +18,7 @@ static_assert(sizeof(Struct_1401415f0_arr) == 0x10, "Struct_1401415f0_arr layout
 namespace {
 // Struct_1401415f0_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401415f0_p {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned char _pad_8[0x50];
     void* sizer;                        // 58  src: GUESS (medium)
     unsigned char _pad_60[0x8];
@@ -48,7 +48,7 @@ extern "C" void  _invalid_parameter_noinfo_noreturn(void);
 
 extern "C" void* sub_1401415f0(void* self /* src: GUESS (medium) */, unsigned freeFlag /* src: GUESS (medium) */) {
     Struct_1401415f0_p* p = (Struct_1401415f0_p*)self;
-    p->unk00 = &LoadOrderArchive_vftable;
+    p->vtbl = &LoadOrderArchive_vftable;
     try {
         Sizing_mpSizer_DeleteAllChildren(p->sizer);
 

@@ -7,9 +7,9 @@
 namespace {
 // Struct_140918960_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140918960_a2 {
-    void* unk00;  // 00
+    void* entries;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140918960_a2) == 0x18, "Struct_140918960_a2 layout");
@@ -52,12 +52,12 @@ extern "C" void sub_140918960(CraftingSubMenus__EnchantConstructMenu* menu /* sr
     if ((((menu->itemList.type) & 0x8f) - 6) <= 2 &&
         (unsigned char)((menu->entryList.type) & 0x8f) == 7) {
         for (i = 0; i < GFxValue_ObjectInterface_GetArraySize((char*)menu->entryList.objectInterface, (char*)menu->entryList.value); ++i) {
-            if (i >= entries->unk10)
+            if (i >= entries->count)
                 break;
             elemData = 0;
             elemFlags = 0;
             GFxValue_ObjectInterface_GetElement((void**)menu->entryList.objectInterface, (char*)menu->entryList.value, i, &elemData);
-            EnchantConstructItem_WriteToMovie(((void**)entries->unk00)[i], &elemData);
+            EnchantConstructItem_WriteToMovie(((void**)entries->entries)[i], &elemData);
             if ((elemFlags & 0x40) != 0)
                 GFxValue_ObjectInterface_ObjectRelease((void*)elemData, (char*)&elemData, (int*)elemObj);
         }

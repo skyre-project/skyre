@@ -15,7 +15,7 @@ static_assert(sizeof(Struct_140226130_unk00) == 0x50, "Struct_140226130_unk00 la
 namespace {
 // Struct_140226130_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140226130_node {
-    Struct_140226130_unk00* unk00;  // 00
+    Struct_140226130_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     void* name;  // 10  src: GUESS (medium)
 };
@@ -44,12 +44,12 @@ extern "C" char sub_140226130(Struct_140226130_node* node /* src: GUESS (medium)
     if (!node)
         return 0;
     // Count nodes that pass both name-prefix filters.
-    if ((*(void* (**)(char*))(node->unk00)->unk48)((char*)node)) {
+    if ((*(void* (**)(char*))(node->vtbl)->unk48)((char*)node)) {
         if ((!filterA || (node->name != nullptr && strncmp((const char*)node->name, str_Decal, 5))) &&
             (!filterB || !strncmp((const char*)node->name, str_Block, 7)))
             ++*matchCount;
     }
-    Struct_140226130_container* container = (Struct_140226130_container*)(*(void* (**)(char*))(node->unk00)->unk18)((char*)node);  // src: GUESS (medium)
+    Struct_140226130_container* container = (Struct_140226130_container*)(*(void* (**)(char*))(node->vtbl)->unk18)((char*)node);  // src: GUESS (medium)
     if (!container)
         return 0;
     if (container->childCount == 0)

@@ -9,7 +9,7 @@ struct Struct_140b14750_that {
     unsigned char _pad_0[0x48];
     char enable;  // 48  src: GUESS (medium)
     unsigned char _pad_49[0x7];
-    unsigned char unk50[0x8];  // 50  src: SHAPE (embedded object: address only)
+    unsigned char offsetPerSecondMS[0x8];  // 50  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b14750_that) == 0x58, "Struct_140b14750_that layout");
 }
@@ -24,7 +24,7 @@ extern "C" void* sub_140b14750(hkbMoveCharacterModifier* self /* src: GUESS (hig
     (*(void**)self) = hkbModifier_vftable;
     *(char*)&self->enable = that->enable;
     (*(void**)self) = hkbMoveCharacterModifier_vftable;
-    (*(__m128*)(unsigned char*)&self->offsetPerSecondMS) = *(__m128*)&that->unk50;
+    (*(__m128*)(unsigned char*)&self->offsetPerSecondMS) = *(__m128*)&that->offsetPerSecondMS;
     *(int*)&self->timeSinceLastModify = 0;
     return self;
 }

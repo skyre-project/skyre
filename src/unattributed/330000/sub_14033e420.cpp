@@ -18,7 +18,7 @@ namespace {
 // Struct_14033e420_tlsBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14033e420_tlsBlock {
     unsigned char _pad_0[0x600];
-    unsigned char unk600;  // 600
+    unsigned char systemOutput;  // 600  // src: LE_MAP (Script::m_bSystemOutput)
     unsigned char _pad_601[0x7];
 };
 static_assert(sizeof(Struct_14033e420_tlsBlock) == 0x608, "Struct_14033e420_tlsBlock layout");
@@ -42,7 +42,7 @@ extern "C" char sub_14033e420(TESObjectREFR* self /* src: GUESS (medium) */, Opa
             *out = 1.0;
         // TLS slot holds the per-thread block that carries the debug flag at +0x600
         Struct_14033e420_tlsBlock* tlsBlock = (Struct_14033e420_tlsBlock*)*(char**)((char*)__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium)
-        if (tlsBlock->unk600) {
+        if (tlsBlock->systemOutput) {
             double absValue = *out;  // src: GUESS (medium)
             unsigned long long bits = *(unsigned long long*)&absValue & 0x7FFFFFFFFFFFFFFFULL;  // src: GUESS (medium)
             absValue = *(double*)&bits;

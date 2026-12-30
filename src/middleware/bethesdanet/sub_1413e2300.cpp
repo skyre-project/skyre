@@ -6,13 +6,13 @@ namespace {
 // Struct_1413e2300_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413e2300_a1 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int statusClass;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413e2300_a1) == 0xC, "Struct_1413e2300_a1 layout");
 }
 
 extern "C" void sub_1413e2300(Struct_1413e2300_a1* self /* src: GUESS (medium) */, int status /* src: GUESS (low) */) {
-    int* dst = &self->unk08;
+    int* dst = &self->statusClass;
     if (status >= 100 && status < 200) {
         *dst = 0;
     } else if (status >= 200 && status < 300) {

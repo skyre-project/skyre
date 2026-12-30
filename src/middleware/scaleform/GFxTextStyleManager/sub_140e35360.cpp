@@ -11,7 +11,7 @@ namespace {
 // Struct_140e35360_xFFFFFFFFFFFFFFFCULL: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140e35360_xFFFFFFFFFFFFFFFCULL {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08
+    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
 };
 }
 
@@ -35,7 +35,7 @@ extern "C" long long sub_140e35360(GFxTextStyleManager* self /* src: GUESS (low)
     lookupResult = GFxTextStyleManager_GetStyle_352a0((char*)self, kind, &handle);  // src: GUESS (low)
     long long savedResult = lookupResult;  // src: GUESS (medium)
     // low 2 bits of handle are tag bits; on last ref drop, release via vcall 0x60
-    if (_InterlockedExchangeAdd((volatile long*)&((Struct_140e35360_xFFFFFFFFFFFFFFFCULL*)(handle & 0xFFFFFFFFFFFFFFFCULL))->unk08[0], -1) == 1) {
+    if (_InterlockedExchangeAdd((volatile long*)&((Struct_140e35360_xFFFFFFFFFFFFFFFCULL*)(handle & 0xFFFFFFFFFFFFFFFCULL))->refCount[0], -1) == 1) {
         GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)(handle & 0xFFFFFFFFFFFFFFFCULL));
         return savedResult;  // src: GUESS (low)
     }

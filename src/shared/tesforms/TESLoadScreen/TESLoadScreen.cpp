@@ -14,7 +14,7 @@ namespace {
 // Struct_140341680_nifRecord: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140341680_nifRecord {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+    unsigned char model[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140341680_nifRecord) == 0x38, "Struct_140341680_nifRecord layout");
 }
@@ -181,7 +181,7 @@ char* TESLoadScreen::GetLoadNIF() {
     if (!nifLink)
         return 0;
     Struct_140341680_nifRecord* nifRecord = (Struct_140341680_nifRecord*)nifLink->nifPath;  // src: GUESS (medium) record pointed to by the link
-    return nifRecord ? (char*)&nifRecord->unk30 : 0;
+    return nifRecord ? (char*)&nifRecord->model : 0;
 }
 
 namespace {

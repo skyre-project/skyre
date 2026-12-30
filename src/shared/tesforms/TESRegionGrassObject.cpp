@@ -25,7 +25,7 @@ namespace {
 // Struct_1402541c0_reqTex2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402541c0_reqTex2 {
     unsigned char _pad_0[0x14];
-    int unk14;  // 14
+    int formId;  // 14  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402541c0_reqTex2) == 0x18, "Struct_1402541c0_reqTex2 layout");
 }
@@ -61,9 +61,9 @@ namespace {
 // Struct_1402544b0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402544b0_self {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int formFlags;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x24];
-    unsigned char unk38[0x8];  // 38  src: SHAPE (embedded object: address only)
+    unsigned char modelPath[0x8];  // 38  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1402544b0_self) == 0x40, "Struct_1402544b0_self layout");
 }
@@ -170,7 +170,7 @@ float TESRegionGrassObject::GetGenerateChance(float* pos /* src: GUESS (medium) 
             return 0.0f;
         int cellTexId = cellTex->formID;  // src: GUESS (low)
         Struct_1402541c0_reqTex2* reqTex2 = (Struct_1402541c0_reqTex2*)((void* (*)(void*))(*(const TESRegionGrassObject_vtbl**)this)->GetParentTexture)(this);  // src: GUESS (low)
-        if (cellTexId != reqTex2->unk14)
+        if (cellTexId != reqTex2->formId)
             return 0.0f;
     }
 
@@ -282,9 +282,9 @@ long long TESRegionGrassObject::ValidObject(void* self__p) {
     Struct_1402544b0_self* self /* src: GUESS (medium) */ = (Struct_1402544b0_self*)self__p;
     if (!self)
         return 1;
-    if ((((self->unk10) >> 5) & 1) != 0)
+    if ((((self->formFlags) >> 5) & 1) != 0)
         return 2;
-    int childResult = BSFixedString_length(&self->unk38);  // src: GUESS (medium)
+    int childResult = BSFixedString_length(&self->modelPath);  // src: GUESS (medium)
     unsigned int zero = 0;  // src: GUESS (low)
     if (!childResult)
         return 4;

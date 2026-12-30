@@ -23,9 +23,9 @@ namespace {
 // Struct_1402cf380_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402cf380_obj {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int formFlags;  // 10  src: GUESS (low) (field of TESObjectREFR)
     unsigned char _pad_14[0x14];
-    unsigned char unk28[0x18];          // 28  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x18];          // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     char* baseForm;                        // 40  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1402cf380_obj) == 0x48, "Struct_1402cf380_obj layout");
@@ -117,12 +117,12 @@ extern "C" int sub_1402cf380(Table* table /* src: GUESS (medium) */, ListNode***
         Struct_1402cf380_obj* obj = (Struct_1402cf380_obj*)cur->val;  // src: GUESS (medium) candidate form reference
         char* held = (char*)obj;  // src: GUESS (medium) ref-counted copy of obj
         if (obj) {
-            _InterlockedIncrement((volatile long*)&obj->unk28);
+            _InterlockedIncrement((volatile long*)&obj->refCount);
             held = (char*)obj;
         }
         RefGuard guard{&held};
         ListNode*** ctx = *ctxSlot;  // src: GUESS (low) list context
-        if (obj && (obj->unk10 & 0x820) == 0) {
+        if (obj && (obj->formFlags & 0x820) == 0) {
             char* baseForm = obj->baseForm;  // src: GUESS (medium) base form of obj
             if (((TESObjectDOOR*)baseForm)->formType == 0x1D && baseForm != pJailMarker) {
                 auto checkFn = (void* (*)(char*))TESObjectREFR_GetTeleport;

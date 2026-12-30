@@ -10,7 +10,7 @@ namespace {
 // Struct_1402fd570_oldGraph: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402fd570_oldGraph {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1402fd570_oldGraph) == 0x10, "Struct_1402fd570_oldGraph layout");
@@ -52,7 +52,7 @@ extern "C" bool sub_1402fd570(IAnimationGraphManagerHolder* self /* src: GUESS (
         if (graph)
             _InterlockedIncrement((volatile long*)&graph->_refCount);
         graphSlot->graph = graph;
-        if (oldGraph && _InterlockedExchangeAdd((volatile long*)&oldGraph->unk08, -1) == 1)
+        if (oldGraph && _InterlockedExchangeAdd((volatile long*)&oldGraph->refCount, -1) == 1)
             ((PolymorphicObject*)oldGraph)->DeletingDtor(1);
     }
     return graphSlot->graph != 0;

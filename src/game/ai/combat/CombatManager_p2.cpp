@@ -13,7 +13,7 @@ namespace {
 namespace {
 // Struct_140853180_n: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140853180_n {
-    unsigned int unk00;  // 00
+    unsigned int key;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0xC];
     Struct_140853180_n* next;  // 10  src: GUESS (medium)
 };
@@ -45,7 +45,7 @@ void CombatManager::AddLocalActor(TESObjectREFR* obj /* src: GUESS (medium) */) 
         Struct_140853180_n* n = &((Struct_140853180_n*)tbl->entries)[(unsigned long long)((tbl->capacity - 1) & hash)];  // src: GUESS (medium)
         if (n->next != nullptr) {
             do {
-                if (n->unk00 == id) return;
+                if (n->key == id) return;
                 n = n->next;
             } while ((char*)n != (char*)tbl->sentinel);
         }

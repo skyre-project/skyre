@@ -31,7 +31,7 @@ NiPSysInitialRotAngleVarCtlr* NiPSysInitialRotAngleVarCtlr::Create() {
     SKD_FN(140fb22e0);
     unsigned tlsIndex = g_tls_index;  // src: GUESS (medium)
     ModuleTlsBlock* tlsBase = *(ModuleTlsBlock**)(__readgsqword(0x58) + (unsigned long long)tlsIndex * 8);  // src: GUESS (medium)
-    unsigned* slot = &tlsBase->allocTag;  // src: GUESS (medium)
+    unsigned* slot = &tlsBase->memContext;  // src: GUESS (medium)
     TagScope tag(slot, 0x42);  // src: GUESS (low) RAII guard restoring the TLS tag on exit
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);

@@ -9,7 +9,7 @@ namespace {
 // Struct_140b0b620_v3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b0b620_v3 {
     unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
+    unsigned short memSizeAndFlags;  // 08  src: GUESS (low) (field of hkbFootIkModifier)
 };
 static_assert(sizeof(Struct_140b0b620_v3) == 0xA, "Struct_140b0b620_v3 layout");
 }
@@ -22,6 +22,6 @@ extern "C" __int64 sub_140b0b620(__int64 mod /* src: GUESS (medium) */) {
     hkMemoryRouter* Value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = Value->heap;
     Struct_140b0b620_v3* footIkModifier = (Struct_140b0b620_v3*)obj->blockAlloc(0x100);
-    footIkModifier->unk08 = 0x100;
+    footIkModifier->memSizeAndFlags = 0x100;
     return hkbFootIkModifier_ctor_0aaf0(footIkModifier, mod);
 }

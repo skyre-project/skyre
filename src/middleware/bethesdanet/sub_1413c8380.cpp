@@ -10,7 +10,7 @@ namespace {
 // Struct_1413c8380_r10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413c8380_r10 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413c8380_r10) == 0xC, "Struct_1413c8380_r10 layout");
 }
@@ -31,7 +31,7 @@ extern "C" void* sub_1413c8380(void** account /* src: GUESS (medium) */, void** 
     _mm_storeu_si128((__m128i*)&pair, _mm_setzero_si128());
     Struct_1413c8380_r10* r10 = (Struct_1413c8380_r10*)account[1];
     if (r10) {
-        _InterlockedIncrement((volatile long*)&r10->unk08);
+        _InterlockedIncrement((volatile long*)&r10->refCount);
     }
     r10 = (Struct_1413c8380_r10*)account[1];
     void* p3 = *a3;

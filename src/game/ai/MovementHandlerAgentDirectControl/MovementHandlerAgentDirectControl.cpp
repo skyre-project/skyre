@@ -104,7 +104,7 @@ struct Struct_1407a2f40_self {
     unsigned char _pad_30[0x10];
     int unk40;  // 40
     unsigned char _pad_44[0xC];
-    unsigned char unk50[0x14];          // 50  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x14];          // 50  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of MovementHandlerAgentDirectControl)
     float targetMovementSpeedMult;                        // 64
 };
 static_assert(sizeof(Struct_1407a2f40_self) == 0x68, "Struct_1407a2f40_self layout");
@@ -152,7 +152,7 @@ namespace {
 // Struct_1407a3260_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407a3260_self {
     unsigned char _pad_0[0x50];
-    unsigned char unk50[0x8];  // 50  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x8];  // 50  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of MovementHandlerAgentDirectControl)
 };
 static_assert(sizeof(Struct_1407a3260_self) == 0x58, "Struct_1407a3260_self layout");
 }
@@ -341,7 +341,7 @@ void MovementHandlerAgentDirectControl::SetMovementSpeed(float speed /* src: GUE
     SKD_FN(1407a2f40);
     Struct_1407a2f40_self* self = (Struct_1407a2f40_self*)this;
     try {
-        clib::BSReadWriteLock* p = (clib::BSReadWriteLock*)&self->unk50;
+        clib::BSReadWriteLock* p = (clib::BSReadWriteLock*)&self->lock;
         BSReadWriteLock_LockForWrite(p);
         self->stateMovementSpeedMult = speed;
         self->targetMovementSpeedMult = speed;
@@ -384,7 +384,7 @@ void MovementHandlerAgentDirectControl::RampToMovementSpeed(float value /* src: 
     SKD_FN(1407a3260);
     float* self /* src: GUESS (medium) */ = (float*)this;
     // Lock sits at +0x50 and guards the field writes below.
-    char* lock = (char*)((Struct_1407a3260_self*)self)->unk50;  // src: GUESS (medium)
+    char* lock = (char*)((Struct_1407a3260_self*)self)->lock;  // src: GUESS (medium)
     UnlockGuard guard{lock};  // src: GUESS (high)
     BSReadWriteLock_LockForWrite(lock);
     if (rate >= kFloat_0p01_copy3) {

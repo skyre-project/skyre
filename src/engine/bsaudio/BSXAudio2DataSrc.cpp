@@ -237,7 +237,7 @@ namespace {
 // Struct_140cdc240_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140cdc240_self {
     unsigned char _pad_0[0x24];
-    unsigned int unk24;  // 24
+    unsigned int sampleRate;  // 24  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cdc240_self) == 0x28, "Struct_140cdc240_self layout");
 }
@@ -245,7 +245,7 @@ namespace {
 // Struct_140cdc280_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cdc280_a1 {
     unsigned char _pad_0[0x24];
-    unsigned int unk24;  // 24
+    unsigned int sampleRate;  // 24  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cdc280_a1) == 0x28, "Struct_140cdc280_a1 layout");
 }
@@ -620,11 +620,11 @@ done:
 }
 
 // sub_140cdc240  name: BSXAudio2DataSrc::SamplesToMilliseconds  // src: FO4_PDB (order: between 140cdbb60 and 140cdc280; same size, bytes alike, no other candidate close, 1 direct neighbour paired; FO4 size 43, here 43)
-// sub_140cdc240: scales an unsigned value by 1000.0f / *(uint32_t*)&((Struct_140cdc240_self*)self)->unk24
+// sub_140cdc240: scales an unsigned value by 1000.0f / *(uint32_t*)&((Struct_140cdc240_self*)self)->sampleRate
 uint32_t BSXAudio2DataSrc::SamplesToMilliseconds(uint32_t value /* src: GUESS (low) */) {
     SKD_FN(140cdc240);
     // 0x24 falls inside beamEnd (float y), but the code reads it as uint32_t, so keep the raw access
-    uint32_t div = *(uint32_t*)&(*(float*)&((Struct_140cdc240_self*)this)->unk24);  // src: GUESS (medium)
+    uint32_t div = *(uint32_t*)&(*(float*)&((Struct_140cdc240_self*)this)->sampleRate);  // src: GUESS (medium)
     return (1000.0f / (float)div) * (float)value;
 }
 
@@ -634,7 +634,7 @@ uint32_t BSXAudio2DataSrc::SamplesToMilliseconds(uint32_t value /* src: GUESS (l
 uint32_t BSXAudio2DataSrc::MillisecondsToSamples(uint32_t sampleRate /* src: GUESS (medium) */) {
     SKD_FN(140cdc280);
     const Struct_140cdc280_a1* source = (const Struct_140cdc280_a1*)this;
-    uint32_t v = (const uint32_t)source->unk24;
+    uint32_t v = (const uint32_t)source->sampleRate;
     return (uint32_t)(uint64_t)((float)(uint64_t)v * 0.001f * (float)(uint64_t)sampleRate);
 }
 

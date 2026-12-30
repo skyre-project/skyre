@@ -7,7 +7,7 @@ namespace {
 // Struct_140b33220_offset: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140b33220_offset {
     unsigned char _pad_0[0x18];
-    char* unk18;  // 18
+    char* parent;  // 18  src: GUESS (low) (field of hkMemoryResourceContainer)
 };
 }
 extern "C" char DAT_1419e66c8[];
@@ -23,7 +23,7 @@ extern "C" hkMemoryResourceContainer* sub_140b33220(hkMemoryResourceContainer* s
             do {
                 offset += 8;
                 ++index;
-                ((Struct_140b33220_offset*)(*(char**)((char*)self->children.data + offset - 8)))->unk18 = (char*)self;
+                ((Struct_140b33220_offset*)(*(char**)((char*)self->children.data + offset - 8)))->parent = (char*)self;
             } while (index < self->children.size);
         }
     }

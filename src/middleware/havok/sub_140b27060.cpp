@@ -9,8 +9,8 @@ namespace {
 // Struct_140b27060_p_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b27060_p_2 {
     unsigned char _pad_0[0x50];
-    unsigned char unk50[0x10];          // 50  src: SHAPE (embedded object: address only)
-    unsigned char unk60[0x8];           // 60  src: SHAPE (embedded object: address only)
+    unsigned char translationOut[0x10];          // 50  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of hkbCombineTransformsModifier)
+    unsigned char rotationOut[0x8];           // 60  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of hkbCombineTransformsModifier)
 };
 static_assert(sizeof(Struct_140b27060_p_2) == 0x68, "Struct_140b27060_p_2 layout");
 }
@@ -41,9 +41,9 @@ extern "C" long long sub_140b27060(hkbCombineTransformsModifier* p) {
         translation = _mm_xor_ps(translation, *(const __m128*)kMask_SSS0);
     }
     __m128 rightTrans = translation;
-    long long unk60 = (long long)((Struct_140b27060_p_2*)p)->unk60;
+    long long unk60 = (long long)((Struct_140b27060_p_2*)p)->rotationOut;
     __m128 rightRot = rightRotation;
-    long long unk50 = (long long)((Struct_140b27060_p_2*)p)->unk50;
+    long long unk50 = (long long)((Struct_140b27060_p_2*)p)->translationOut;
     if (unkB2)
         return hkbCombineTransformsModifierUtils_modifyInternal(&rightRot, &rightTrans, &leftPos, &leftRot, unk50, unk60);
     else

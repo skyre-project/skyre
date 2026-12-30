@@ -17,7 +17,7 @@ namespace {
 // Struct_1412df980_mgr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412df980_mgr {
     unsigned char _pad_0[0x1A70];
-    char* unk1A70;  // 1A70
+    char* network;  // 1A70  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412df980_mgr) == 0x1A78, "Struct_1412df980_mgr layout");
 }
@@ -132,7 +132,7 @@ extern "C" char* sub_1412df980(char* self /* src: GUESS (medium) */, unsigned lo
                 th.ptr = task;
                 th.del = bnet_DeleteObject_d75c0;
                 Struct_1412df980_mgr* mgr = (Struct_1412df980_mgr*)bnet_GetGlobalContext();
-                bnet_Network_StartRequest(mgr->unk1A70, self, &th);
+                bnet_Network_StartRequest(mgr->network, self, &th);
             } else {
                 if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkInternal, 4)) {
                     if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_LogCategory_BdkInternal) <= 4) {

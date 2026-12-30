@@ -12,7 +12,7 @@ namespace {
 // Struct_1415ffe00_subObject: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415ffe00_subObject {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char arrayBase[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415ffe00_subObject) == 0x18, "Struct_1415ffe00_subObject layout");
 }
@@ -77,7 +77,7 @@ namespace {
 // Struct_1415fee40_item: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1415fee40_item {
     unsigned char _pad_0[0x80];
-    int unk80;  // 80
+    int selectionIndex;  // 80  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415fee40_item) == 0x84, "Struct_1415fee40_item layout");
 }
@@ -145,7 +145,7 @@ UI_homePage* UI_homePage::Construct() {
         this->emptyListsCapacityEnd = 0;
         Struct_1415ffe00_subObject* subObject = (Struct_1415ffe00_subObject*)&self->scrollingLists;  // src: GUESS (medium) embedded sub-object at +0xE0
         BSTArrayHeapAllocator_ctor(subObject);
-        BSTArrayBase_ctor(&subObject->unk10);
+        BSTArrayBase_ctor(&subObject->arrayBase);
     } catch (...) {
         throw;
     }
@@ -200,7 +200,7 @@ void UI_homePage::SetSelectedItem(unsigned index /* src: GUESS (high) */, int se
         int sel;  // src: GUESS (medium)
         // Items of the vtable type expose the selection index as a raw field.
         if (*(void**)item == (void*)vtbl_141b5b570)
-            sel = ((Struct_1415fee40_item*)item)->unk80;
+            sel = ((Struct_1415fee40_item*)item)->selectionIndex;
         else
             sel = item->GetSel();
         if (sel != selection) ((void (*)(int, const char*))SendMarketplaceEvent_c1cc0)(3, "UIMenuFocus");

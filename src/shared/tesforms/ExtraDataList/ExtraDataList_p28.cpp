@@ -24,8 +24,8 @@ namespace {
 // Struct_14016fab0_existing: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14016fab0_existing {
     unsigned char _pad_0[0x10];
-    long long unk10;                    // 10
-    long long unk18;                    // 18
+    long long model;                    // 10  src: GUESS (medium)
+    long long form;                    // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14016fab0_existing) == 0x20, "Struct_14016fab0_existing layout");
 }
@@ -97,8 +97,8 @@ void ExtraDataList::SetModelSwap(long long a /* src: GUESS (low) */, long long b
         this->Add((BSExtraData*)newExtra);
     } else {
         // existing extra: overwrite its two fields in place
-        existing->unk10 = a;
-        existing->unk18 = b;
+        existing->model = a;
+        existing->form = b;
     }
 }
 

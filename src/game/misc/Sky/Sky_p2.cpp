@@ -72,7 +72,7 @@ namespace {
 // Struct_140415b80_lastWeather_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140415b80_lastWeather_h {
     unsigned char _pad_0[0x8A8];
-    unsigned char unk8A8[0x8];  // 8A8
+    unsigned char volumetricLighting[0x8];  // 8A8  src: GUESS (low) (field of TESWeather)
 };
 }
 
@@ -125,7 +125,7 @@ namespace {
 // Struct_140415b80_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140415b80_p {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char lightingSettings[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140415b80_p) == 0x28, "Struct_140415b80_p layout");
 }
@@ -133,7 +133,7 @@ static_assert(sizeof(Struct_140415b80_p) == 0x28, "Struct_140415b80_p layout");
 namespace {
 // Struct_140419020_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140419020_data_el {
-    int unk00;  // 00
+    int refHandle;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];
 };
 static_assert(sizeof(Struct_140419020_data_el) == 0x8, "Struct_140419020_data_el layout");
@@ -161,7 +161,7 @@ namespace {
 // Struct_140415660_imageSpace: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140415660_imageSpace {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char data[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESImageSpace)
 };
 static_assert(sizeof(Struct_140415660_imageSpace) == 0x28, "Struct_140415660_imageSpace layout");
 }
@@ -656,7 +656,7 @@ struct Opaque_140410900_newCopy;
 namespace {
 // Struct_1404199a0_rawArray: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404199a0_rawArray {
-    void* unk00;  // 00
+    void* entries;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
@@ -674,7 +674,7 @@ namespace {
 // Struct_1404184a0_held: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404184a0_held {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int _refCount;  // 08  src: GUESS (low) (field of ReferenceEffect)
 };
 static_assert(sizeof(Struct_1404184a0_held) == 0xC, "Struct_1404184a0_held layout");
 }
@@ -884,7 +884,7 @@ void Sky::UpdateHDRValues() {
     if (mode - 1 <= 1) return;
     if (mode == 0) {
         Struct_140415660_imageSpace* imageSpace = (Struct_140415660_imageSpace*)RTDynamicCast_a97da(TESForm_GetFormByNumericID(0x167), 0, TESForm_TypeDescriptor, TESImageSpace_TypeDescriptor, 0);  // src: GUESS (medium)
-        if (imageSpace) *(Block*)TESWeather_kImageSpaceBaseData = *(Block*)imageSpace->unk20;
+        if (imageSpace) *(Block*)TESWeather_kImageSpaceBaseData = *(Block*)imageSpace->data;
         return;
     }
     int neighbourPhase = 0;  // src: GUESS (medium)
@@ -1002,8 +1002,8 @@ void Sky::BlendVolumetricLighting(unsigned poseIdxA /* src: GUESS (low) */, unsi
         float s = this->currentWeatherPct;  // src: GUESS (low)
         AccumulateVolumetricLighting(accum, srcPtr((char*)arr2, poseIdxA, defaultSrc), (one - s) * weight);
         if (blendFlag) {
-            Struct_140415b80_p* p = (Struct_140415b80_p*)((char**)((Struct_140415b80_lastWeather_h*)this->lastWeather)->unk8A8)[(unsigned long long)poseIdxB];  // src: GUESS (low)
-            char* e = p ? (char*)&p->unk20 : nullptr;  // src: GUESS (low)
+            Struct_140415b80_p* p = (Struct_140415b80_p*)((char**)((Struct_140415b80_lastWeather_h*)this->lastWeather)->volumetricLighting)[(unsigned long long)poseIdxB];  // src: GUESS (low)
+            char* e = p ? (char*)&p->lightingSettings : nullptr;  // src: GUESS (low)
             if (!e) e = defaultSrc;
             AccumulateVolumetricLighting(accum, e, (one - weight) * (one - s));
         }
@@ -1923,7 +1923,7 @@ void Sky::RemoveSkyStaticReference(int* id /* src: GUESS (high) */) {
         do {
             if (found != 0xffffffff) break;
             unsigned next = idx + 1;  // src: GUESS (low)
-            if (((Struct_140419020_data_el*)this->skyStaticRefData.data)[(unsigned long long)idx].unk00 != *id) idx = found;
+            if (((Struct_140419020_data_el*)this->skyStaticRefData.data)[(unsigned long long)idx].refHandle != *id) idx = found;
             found = idx;
             idx = next;
         } while (idx < count);
@@ -2054,7 +2054,7 @@ void Sky::Shutdown() {
         }
     }
     Struct_1404199a0_rawArray* rawArray = (Struct_1404199a0_rawArray*)&this->storedCloudTextures;  // src: GUESS (low) array header inside Sky
-    void** entry = (void**)rawArray->unk00;  // src: GUESS (medium) array data pointer
+    void** entry = (void**)rawArray->entries;  // src: GUESS (medium) array data pointer
     if (entry) {
         unsigned int cnt = rawArray->count;  // src: GUESS (medium) element count
         if (cnt) {
@@ -2097,7 +2097,7 @@ void Sky::RemoveReferenceEffect(char* obj /* src: GUESS (medium) (object whose h
         singleton->lastReferenceEffect = nullptr;
     }
     // Release the reference; the last release destroys the object through its vtable.
-    if (_InterlockedExchangeAdd((volatile long*)&held->unk08, -1) == 1)
+    if (_InterlockedExchangeAdd((volatile long*)&held->_refCount, -1) == 1)
         ((NiRefObject*)held)->DeleteThis();
 }
 

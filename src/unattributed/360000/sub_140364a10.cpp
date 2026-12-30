@@ -13,7 +13,7 @@ namespace {
 // Struct_140364a10_container: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140364a10_container {
     unsigned char _pad_0[0x5];
-    unsigned char unk05[0x3];  // 05  src: SHAPE (embedded object: address only)
+    unsigned char flags[0x3];  // 05  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140364a10_container) == 0x8, "Struct_140364a10_container layout");
 }
@@ -32,7 +32,7 @@ extern "C" char sub_140364a10(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, 
             if (form) {
                 Struct_140364a10_container* container = (Struct_140364a10_container*)*(void**)&form->sourceFiles.array;  // src: GUESS (low)
                 if (container)
-                    currentFlag = (*((unsigned char*)container->unk05) & 1) != 0;
+                    currentFlag = (*((unsigned char*)container->flags) & 1) != 0;
             }
             if (currentFlag == wantFlag) {
                 TESForm_SetVATSTargetOverride(state, 0);

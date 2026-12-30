@@ -30,7 +30,7 @@ extern "C" bool sub_1403729f0(SCRIPT_PARAMETER* apParameters /* name src: FO4_PD
 
     ModuleTlsBlock* tlsData = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[_tls_index];  // src: GUESS (medium) (thread-local block)
     // byte at TLS+0x600 is a debug flag that gates the log message
-    if ((char)tlsData->unk600 != 0)
+    if ((char)tlsData->systemOutput != 0)
         ConsoleLog_PrintLine(g_pConsoleLog, str_ThisFunctionNotSupported, level);
 
     return true;

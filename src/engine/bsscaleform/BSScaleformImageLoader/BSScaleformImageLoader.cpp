@@ -312,7 +312,7 @@ static_assert(sizeof(Struct_141172d00_self_2) == 0x28, "Struct_141172d00_self_2 
 namespace {
 // Struct_141172d00_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141172d00_self {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     int stateType;  // 10  src: GUESS (low) (field of BSScaleformImageLoader)
@@ -600,9 +600,9 @@ char* BSScaleformImageLoader::Construct_141172d00() {
     Struct_141172d00_self* self /* src: GUESS (high) */ = (Struct_141172d00_self*)this;
     self->stateType = 5;
     // first vtable store is the base class vtable, overwritten below by the final one
-    self->unk00 = vtbl_1418ef390;
+    self->vtbl = vtbl_1418ef390;
     self->refCount = 1;
-    self->unk00 = vtbl_141a9af88;
+    self->vtbl = vtbl_141a9af88;
     self->unk30 = g_BSScaleformImageLoader_ctor_data;
     *(unsigned long long*)((Struct_141172d00_self_2*)self)->unk24 = 0;
     self->unk2C = 0;

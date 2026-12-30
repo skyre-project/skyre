@@ -21,12 +21,12 @@ namespace {
 // Struct_1410a1c10_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410a1c10_a1 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int numThreads;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0xC];
     unsigned int tid;  // 20  src: GUESS (low)
     unsigned char _pad_24[0x4];
     void* queue;                        // 28  src: GUESS (low)
-    void* unk30;                        // 30
+    void* threadPool;                        // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410a1c10_a1) == 0x38, "Struct_1410a1c10_a1 layout");
 }
@@ -144,11 +144,11 @@ extern "C" void sub_1410a1c10(Struct_1410a1c10_a1* jobState /* src: GUESS (low) 
         jobState->tid = tid;
 
         CInfo1 ci1;
-        ci1.f0 = jobState->unk10;
+        ci1.f0 = jobState->numThreads;
 
         hkCpuJobThreadPool* threadPool = (hkCpuJobThreadPool*)hkTlsAlloc(0x340);
         threadPool->memSizeAndFlags = 0x340;
-        jobState->unk30 = threadPool->ctor((char*)&ci1);
+        jobState->threadPool = threadPool->ctor((char*)&ci1);
 
         {
             CInfo2 ci2;

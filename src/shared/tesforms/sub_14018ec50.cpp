@@ -6,7 +6,7 @@ namespace {
 // Struct_14018ec50_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14018ec50_self {
     void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14018ec50_self) == 0x10, "Struct_14018ec50_self layout");
 }
@@ -18,7 +18,7 @@ extern "C" void* sub_14018ec50(SayTopicOnceADayNode* obj /* src: GUESS (medium) 
         SayTopicOnceADayNode* self = obj;  // src: GUESS (medium)
         Struct_14018ec50_self* child = (Struct_14018ec50_self*)self->next;  // src: GUESS (medium)
         while (child) {
-            void** nextPtr = &child->unk08;  // src: GUESS (medium)
+            void** nextPtr = &child->next;  // src: GUESS (medium)
             child = (Struct_14018ec50_self*)*nextPtr;
             *nextPtr = 0;
             SayTopicOnceADayNode* firstChild = self->next;  // src: GUESS (medium)

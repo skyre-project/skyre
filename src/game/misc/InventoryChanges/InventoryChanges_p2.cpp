@@ -653,7 +653,7 @@ namespace {
 // Struct_140233fd0_entryRecord: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140233fd0_entryRecord {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int outfitFormID;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140233fd0_entryRecord) == 0x18, "Struct_140233fd0_entryRecord layout");
@@ -843,7 +843,7 @@ namespace {
 // Struct_1402398b0_v14: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402398b0_v14 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int countDelta;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402398b0_v14) == 0x14, "Struct_1402398b0_v14 layout");
 }
@@ -2097,7 +2097,7 @@ void InventoryChanges::WearOutfit(BGSOutfit* keyOwner /* src: GUESS (medium) */,
             if (BaseExtraList_GetExtraByType_0x8e(entry) != nullptr) {
                 int key = keyOwner->formID;  // src: GUESS (medium)
                 Struct_140233fd0_entryRecord* entryRecord = (Struct_140233fd0_entryRecord*)BaseExtraList_GetExtraByType_0x8e(entry);  // src: GUESS (medium)
-                if (entryRecord->unk10 == key) {
+                if (entryRecord->outfitFormID == key) {
                     bool otherFlagged = false;  // src: GUESS (medium)
                     // scan for another entry flagged by BaseExtraList::IsWorn
                     for (clib::BSSimpleList<ExtraDataList*>* scanNode = innerHead->extraLists; scanNode != nullptr && scanNode->item != nullptr;  // src: GUESS (medium)
@@ -2534,7 +2534,7 @@ void* InventoryChanges::GetBestFood() {
                 if (matchChanges) {
                     Struct_1402398b0_v14* bestEntry = (Struct_1402398b0_v14*)matchChanges->entryList;
                     if (bestEntry) {
-                        if (*(int*)*containerCursor + bestEntry->unk10 != 0)
+                        if (*(int*)*containerCursor + bestEntry->countDelta != 0)
                             return bestEntry;
                     } else {
                         return new EntryObj(candidateForm, 0);
@@ -2575,7 +2575,7 @@ void* InventoryChanges::GetBestFood() {
             InventoryChanges* calcLevel = (InventoryChanges*)(calcOwner ? calcOwner->GetContainer() : nullptr);
             if (!((unsigned char (*)(InventoryChanges* self, TESBoundObject* key))TESContainer_HasItem)(calcLevel, boundItem)) {
                 Struct_1402398b0_v14* bestEntry = (Struct_1402398b0_v14*)chainHead->entryList;
-                if (bestEntry->unk10 > 0)
+                if (bestEntry->countDelta > 0)
                     return bestEntry;
             }
         }

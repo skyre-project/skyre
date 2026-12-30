@@ -46,7 +46,7 @@ namespace {
 struct Struct_140407bc0_entry {
     Struct_140407bc0_next* next;       // 00  src: GUESS (low)
     long long unk08;                    // 08
-    long long unk10;                    // 10
+    long long entryHandle;                    // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140407bc0_entry) == 0x18, "Struct_140407bc0_entry layout");
 }
@@ -102,7 +102,7 @@ void TESTrapListener::UnregisterTrap(int* targetId /* src: GUESS (medium) */) {
             node->unk48 = 0;
         else
             next->unk08 = 0;
-        long long data = entry->unk10;  // src: GUESS (low)
+        long long data = entry->entryHandle;  // src: GUESS (low)
         // rdx holds the entry when the allocator's vfunc +0x10 runs: it is Deallocate(entry).
         ((void (*)(void*, void*))(*(const BSPointerListBase_vtbl**)&node->entryList)->DeleteItem)(&node->entryList, entry);  // class: GUESS (confidence: medium) (read, not recorded)
         node->entryCount = node->entryCount - 1;

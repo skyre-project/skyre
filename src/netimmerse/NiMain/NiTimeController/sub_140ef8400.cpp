@@ -46,7 +46,7 @@ static_assert(sizeof(Struct_140ef8400_altNode) == 0x130, "Struct_140ef8400_altNo
 namespace {
 // Struct_140ef8400_child: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ef8400_child {
-    Struct_140ef8400_unk00* unk00;  // 00
+    Struct_140ef8400_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x38];
     void* next;  // 40  src: GUESS (medium)
 };
@@ -56,7 +56,7 @@ static_assert(sizeof(Struct_140ef8400_child) == 0x48, "Struct_140ef8400_child la
 namespace {
 // Struct_140ef8400_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ef8400_node {
-    Struct_140ef8400_unk00_2* unk00;  // 00
+    Struct_140ef8400_unk00_2* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];
     Struct_140ef8400_child* controllers;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0xF8];
@@ -74,10 +74,10 @@ extern "C" __int64 sub_140ef8400(void* self /* src: GUESS (high) */, float f /* 
     Struct_140ef8400_node* node = (Struct_140ef8400_node*)self;  // src: GUESS (low) alias of self, kept for offset accesses
     Struct_140ef8400_child* child = node->controllers;  // src: GUESS (medium) head of child list
     while (child) {
-        (*(void (**)(void*, float))((char*)(child->unk00)->unk128))(child, f);
+        (*(void (**)(void*, float))((char*)(child->vtbl)->unk128))(child, f);
         child = (Struct_140ef8400_child*)(char*)child->next;  // next sibling
     }
-    Struct_140ef8400_altNode* altNode = (Struct_140ef8400_altNode*)(*(void* (**)(void*))((char*)(node->unk00)->unk38))(node);  // src: GUESS (low) vfunc +0x38 result
+    Struct_140ef8400_altNode* altNode = (Struct_140ef8400_altNode*)(*(void* (**)(void*))((char*)(node->vtbl)->unk38))(node);  // src: GUESS (low) vfunc +0x38 result
     if (altNode) {
         Struct_140ef8400_primary* primary = altNode->primary;  // src: GUESS (low) first sub-node slot
         if (primary && primary->controllers)
@@ -86,7 +86,7 @@ extern "C" __int64 sub_140ef8400(void* self /* src: GUESS (high) */, float f /* 
         if (secondary && secondary->controllers)
             sub_140ef8400(secondary, f);
     }
-    __int64 retval = (*(__int64 (**)(void*))((char*)(node->unk00)->unk18))(node);  // src: GUESS (low) vfunc +0x18 result
+    __int64 retval = (*(__int64 (**)(void*))((char*)(node->vtbl)->unk18))(node);  // src: GUESS (low) vfunc +0x18 result
     if (retval) {
         unsigned int childIdx = 0;  // src: GUESS (medium) loop index over child array
         if (node->retval) {

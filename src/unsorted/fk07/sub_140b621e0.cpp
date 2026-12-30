@@ -7,14 +7,14 @@ namespace {
 struct Struct_140b621e0_a1 {
     unsigned short unk00;  // 00
     unsigned char _pad_2[0xE];
-    int unk10;  // 10
+    int count;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140b621e0_a1) == 0x18, "Struct_140b621e0_a1 layout");
 }
 
 extern "C" uint32_t sub_140b621e0(const Struct_140b621e0_a1* object /* src: GUESS (low) */, int32_t index /* src: GUESS (low) */) {
-    if (index + 1 == (const int32_t)object->unk10)
+    if (index + 1 == (const int32_t)object->count)
         return (const uint16_t)object->unk00;
     return 0x3C0;
 }

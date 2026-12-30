@@ -10,7 +10,7 @@ namespace {
 // Struct_140769580_holder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140769580_holder {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char handleRefObject[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140769580_holder) == 0x28, "Struct_140769580_holder layout");
 }
@@ -22,7 +22,7 @@ unsigned long long* TargetLock__SetTargetLockFilter::Destruct_140769580(char fla
     SKD_FN(140769580);
     Struct_140769580_holder* holder = (Struct_140769580_holder*)((unsigned long long*)this)[1];  // src: GUESS (medium)
     if (holder) {
-        NiRefObject* inner = (NiRefObject*)&holder->unk20;  // src: GUESS (medium)
+        NiRefObject* inner = (NiRefObject*)&holder->handleRefObject;  // src: GUESS (medium)
         // drop one reference; the last release destroys the member
         if ((_InterlockedExchangeAdd((volatile long*)&inner->_refCount, -1) - 1 & 0x3FF) == 0)
             inner->DeleteThis();

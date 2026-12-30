@@ -19,7 +19,7 @@ static_assert(sizeof(Struct_1415f2bd0_unk00) == 0x48, "Struct_1415f2bd0_unk00 la
 namespace {
 // Struct_1415f2a10_frameWidget: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415f2a10_frameWidget {
-    char* unk00;  // 00
+    char* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x4];
     unsigned int left;                 // 0C  src: GUESS (medium)
     unsigned int top;                 // 10  src: GUESS (medium)
@@ -95,13 +95,13 @@ long long LoadOrder_SSB::UpdateLoadingAnimation(float deltaTime /* src: GUESS (m
     float progressOffset = progress - kFloat_4;  // src: GUESS (low)
     Struct_1415f2a10_frameWidget* frameWidget = (Struct_1415f2a10_frameWidget*)this->backgroundImage;  // src: GUESS (low)
     // default-vtable widgets are patched directly; others get a virtual update call
-    if ((char*)frameWidget->unk00 == UI_image3_vftable) {
+    if ((char*)frameWidget->vtbl == UI_image3_vftable) {
         frameWidget->progress = progress;
         frameWidget->left = 0;
         frameWidget->top = 0x42a00000u;
         frameWidget->bottom = 0x430c0000u;
     } else {
-        (*(void (**)(void*, void*))(frameWidget->unk00 + 0x40))(frameWidget, &args);
+        (*(void (**)(void*, void*))(frameWidget->vtbl + 0x40))(frameWidget, &args);
     }
     UI_image* iconWidget = this->usedBar;  // src: GUESS (low)
     args.f = progressOffset;

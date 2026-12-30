@@ -20,7 +20,7 @@ namespace {
 // Struct_1403fc0f0_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403fc0f0_ref {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403fc0f0_ref) == 0x10, "Struct_1403fc0f0_ref layout");
 }
@@ -29,7 +29,7 @@ namespace {
 // Struct_1403fc3c0_refA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403fc3c0_refA {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403fc3c0_refA) == 0xC, "Struct_1403fc3c0_refA layout");
 }
@@ -38,7 +38,7 @@ namespace {
 // Struct_1403fc2d0_record: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403fc2d0_record {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* actorCause;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403fc2d0_record) == 0x18, "Struct_1403fc2d0_record layout");
 }
@@ -47,7 +47,7 @@ namespace {
 // Struct_1403fc0f0_v10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403fc0f0_v10 {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* sceneObject;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403fc0f0_v10) == 0x18, "Struct_1403fc0f0_v10 layout");
 }
@@ -118,7 +118,7 @@ extern "C" float DAT_1417f6ba8;
 namespace {
 // Struct_1403fbb80_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403fbb80_self {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned char damageImpacts[0x10];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of FOCollisionListener)
     unsigned char arrayBase[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
@@ -147,7 +147,7 @@ void FOCollisionListener::DealObjectDamage() {
         if (handle && it->f > 0.0f) {
             hkpRigidBody* rigidBody = (hkpRigidBody*)(handle->rigidBody);
             Struct_1403fc0f0_v10* collisionObj;
-            TESObjectREFR* hitRef = (TESObjectREFR*)((rigidBody && (collisionObj = (Struct_1403fc0f0_v10*)bhkNiCollisionObject_Getbhk(rigidBody)) != 0) ? collisionObj->unk10 : nullptr);
+            TESObjectREFR* hitRef = (TESObjectREFR*)((rigidBody && (collisionObj = (Struct_1403fc0f0_v10*)bhkNiCollisionObject_Getbhk(rigidBody)) != 0) ? collisionObj->sceneObject : nullptr);
 
             RefGuard guard;
             if (hitRef) {
@@ -184,7 +184,7 @@ void FOCollisionListener::DealObjectDamage() {
                 }
                 Struct_1403fc0f0_ref* ref = (Struct_1403fc0f0_ref*)arr->a;  // src: GUESS (medium) refcounted object released below
                 if (ref) {
-                    if (_InterlockedExchangeAdd((volatile long*)&ref->unk08, -1) == 1) {
+                    if (_InterlockedExchangeAdd((volatile long*)&ref->refCount, -1) == 1) {
                         ((NiRefObject*)ref)->DeleteThis();
                     }
                 }
@@ -206,7 +206,7 @@ void FOCollisionListener::ClearDamageImpacts() {
         unsigned int remaining = this->damageImpacts.size;  // src: GUESS (medium) records left to release
         if (remaining) {
             do {
-                ActorCause* owner = (ActorCause*)record->unk10;  // src: GUESS (low) object released per record
+                ActorCause* owner = (ActorCause*)record->actorCause;  // src: GUESS (low) object released per record
                 if (owner)
                     owner->DecRefCount();
                 NiRefObject* refCount = (NiRefObject*)*(volatile long**)record;  // src: GUESS (medium) intrusive refcount
@@ -282,7 +282,7 @@ void FOCollisionListener::StoreObjectDamageHelper(float f /* src: GUESS (low) */
                 Struct_1403fc3c0_e* e = (Struct_1403fc3c0_e*)(d + ((unsigned long long)insertIdx * 3) * 8);  // src: GUESS (low)
                 e->refA = refA;
                 if (refA) {
-                    _InterlockedIncrement((volatile long*)&refA->unk08);
+                    _InterlockedIncrement((volatile long*)&refA->refCount);
                     refB = refBSaved;
                     refA = (Struct_1403fc3c0_refA*)retainedRef;
                 }
@@ -300,7 +300,7 @@ void FOCollisionListener::StoreObjectDamageHelper(float f /* src: GUESS (low) */
             if (refB)
                 refB->DecRefCount();
             if (refA) {
-                if (_InterlockedExchangeAdd((volatile long*)&refA->unk08, -1) == 1)
+                if (_InterlockedExchangeAdd((volatile long*)&refA->refCount, -1) == 1)
                     (*(void (**)(char*))(*(char**)retainedRef + 8))(retainedRef);
             }
         }
@@ -313,13 +313,13 @@ bhkBackfaceContactListener* FOCollisionListener::Construct() {
     bhkBackfaceContactListener* self_1403fbb80 = (bhkBackfaceContactListener*)this;
     Struct_1403fbb80_self* self /* src: GUESS (high) */ = (Struct_1403fbb80_self*)self_1403fbb80;
     try {
-        self->unk00 = bhkBackfaceContactListener_vftable;
+        self->vtbl = bhkBackfaceContactListener_vftable;
         // Sentinel -8 (invalid address) publishes a null global instead of self.
         if ((char*)self == (char*)-8)
             g_pFOCollisionListener = 0;
         else
             g_pFOCollisionListener = self;
-        self->unk00 = FOCollisionListener_vftable;
+        self->vtbl = FOCollisionListener_vftable;
         BSTArrayHeapAllocator_ctor(&self->damageImpacts);  // src: GUESS (low)
         BSTArrayBase_ctor(&self->arrayBase);  // src: GUESS (low)
         return (bhkBackfaceContactListener*)self;  // src: GUESS (low)

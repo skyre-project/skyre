@@ -12,7 +12,7 @@ namespace {
 // Struct_1412a6360_aCallback: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412a6360_aCallback {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* callable;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412a6360_aCallback) == 0x40, "Struct_1412a6360_aCallback layout");
 }
@@ -114,10 +114,10 @@ extern "C" unsigned long long sub_1412a6360(void** owner /* src: GUESS (medium) 
             BSPlatform_BSAsyncRequestMap_SetRequestName((void*)handle, "bnet::VCCS::Wallet::GetBalance", 0, 0);
         }
     }
-    void* unk38 = aCallback->unk38;
+    void* unk38 = aCallback->callable;
     if (unk38) {
         (*(void (**)(void*, bool))(*(uint64_t*)unk38 + 0x20))(unk38, unk38 != (void*)aCallback);
-        aCallback->unk38 = nullptr;
+        aCallback->callable = nullptr;
     }
     return handle;
 }

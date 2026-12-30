@@ -13,7 +13,7 @@ namespace {
 // Struct_140361c70_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140361c70_obj {
     unsigned char _pad_0[0xDC];
-    unsigned char unkDC;  // DC
+    unsigned char questFlags;  // DC  src: GUESS (medium)
     unsigned char _pad_DD[0x3];
 };
 static_assert(sizeof(Struct_140361c70_obj) == 0xE0, "Struct_140361c70_obj layout");
@@ -31,7 +31,7 @@ extern "C" char sub_140361c70(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, 
         if (obj) {
             TESQuestObjective* entry = (TESQuestObjective*)TESQuest_GetObjective((TESQuest*)obj, idx);  // src: GUESS (medium) (resolved sub-entry of obj)
             if (entry) {
-                if ((obj->unkDC & 2) == 0) {
+                if ((obj->questFlags & 2) == 0) {
                     if (hasTarget) {
                         unsigned char kind = entry->flags;  // src: GUESS (low) (entry type byte)
                         if ((unsigned char)(kind - 2) > 3u) {

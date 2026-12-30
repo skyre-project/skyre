@@ -13,9 +13,9 @@ namespace {
 // Struct_140291f50_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140291f50_owner {
     unsigned char _pad_0[0x90];
-    unsigned int unk90;  // 90
+    unsigned int lock;  // 90  src: GUESS (medium)
     unsigned char _pad_94[0x34];
-    unsigned char unkC8[0x8];  // C8  src: SHAPE (embedded object: address only)
+    unsigned char gridTable[0x8];  // C8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140291f50_owner) == 0xD0, "Struct_140291f50_owner layout");
 }
@@ -139,7 +139,7 @@ struct TempTable {
 
 extern "C" void sub_140291f50(Struct_140291f50_owner* owner /* src: GUESS (low) */) {
     Struct_140291f50* const self_ = (Struct_140291f50*)owner;
-    LockGuard guard((volatile unsigned long*)&owner->unk90);
+    LockGuard guard((volatile unsigned long*)&owner->lock);
 
     unsigned int count = self_->gridTableCapacity - self_->gridTableFreeCount;
 
@@ -153,7 +153,7 @@ extern "C" void sub_140291f50(Struct_140291f50_owner* owner /* src: GUESS (low) 
     Entry* scanEntries = nullptr;  // src: GUESS (medium) entries of the table used for the final scan
     uint32_t scanCap = 0;  // src: GUESS (medium) capacity matching scanEntries
 
-    TempTable* src = (TempTable*)&owner->unkC8;
+    TempTable* src = (TempTable*)&owner->gridTable;
     if (src != &table) {
         scanCap = 0;
         table.capacity = 0;

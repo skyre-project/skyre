@@ -7,7 +7,7 @@ namespace {
 // Struct_141457f40_src_off: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_141457f40_src_off {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long length;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x20];
     void* poly;  // 30  src: GUESS (low)
     unsigned char _pad_38[0x18];
@@ -49,7 +49,7 @@ extern "C" uint64_t* sub_141457f40(uintptr_t a1, uintptr_t last /* src: GUESS (m
             if (*(const char**)src_off == str_ptr) {
                 str_ptr = (const char*)((uintptr_t)src_off + 0x10);
             }
-            FixedString_Append_ae090(dst, str_ptr, src_off->unk08);
+            FixedString_Append_ae090(dst, str_ptr, src_off->length);
 
             void* poly = src_off->poly;
             ScopedClone temp;

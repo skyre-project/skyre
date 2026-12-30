@@ -7,7 +7,7 @@ namespace {
 // Struct_1413b6ed0_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413b6ed0_p {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413b6ed0_p) == 0xC, "Struct_1413b6ed0_p layout");
 }
@@ -21,7 +21,7 @@ extern "C" void* sub_1413b6ed0(void** out /* src: GUESS (medium) */, void** sess
     void* v[2] = {0, 0};
     Struct_1413b6ed0_p* p = (Struct_1413b6ed0_p*)sessionPair[1];
     if (p) {
-        _InterlockedIncrement((volatile long*)&p->unk08);
+        _InterlockedIncrement((volatile long*)&p->refCount);
         p = (Struct_1413b6ed0_p*)sessionPair[1];
     }
     long long c = *usernamePtr;

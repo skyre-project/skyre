@@ -19,7 +19,7 @@ namespace {
 // Struct_140c29540_storage: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140c29540_storage {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int memSizeAndFlags;  // 08  src: GUESS (medium)
 };
 }
 
@@ -116,7 +116,7 @@ extern "C" void sub_140c29540(hkpStorageExtendedMeshShape* self, const Triangles
     Copy(copy, part);
 
     MeshSubpartStorage* storage = (MeshSubpartStorage*)ThreadRouter()->heap->blockAlloc(sizeof(MeshSubpartStorage));
-    ((Struct_140c29540_storage*)storage)->unk08 = 0x1ffff;  // memSizeAndFlags 0xffff, referenceCount 1
+    ((Struct_140c29540_storage*)storage)->memSizeAndFlags = 0x1ffff;  // memSizeAndFlags 0xffff, referenceCount 1
     SetVtbl(storage, vtbl_141a10438);
     storage->vertices.data = nullptr;
     storage->vertices.size = 0;

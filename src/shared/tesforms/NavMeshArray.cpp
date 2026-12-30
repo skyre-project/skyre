@@ -13,7 +13,7 @@ namespace {
 // Struct_1402d46a0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402d46a0_entry {
     unsigned char _pad_0[0x30];
-    int unk30;  // 30
+    int _refCount;  // 30  src: GUESS (low) (field of NavMesh)
 };
 static_assert(sizeof(Struct_1402d46a0_entry) == 0x34, "Struct_1402d46a0_entry layout");
 }
@@ -156,7 +156,7 @@ void** NavMeshArray::GetNavMeshByIndex(void** out /* src: GUESS (high) */, unsig
     }
     Struct_1402d46a0_entry* entry = (Struct_1402d46a0_entry*)((char**)self->data)[idx];  // src: GUESS (medium) array element at idx
     *out = entry;
-    if (entry) _InterlockedIncrement((volatile long*)&entry->unk30);  // add-ref under lock
+    if (entry) _InterlockedIncrement((volatile long*)&entry->_refCount);  // add-ref under lock
     return out;
 }
 

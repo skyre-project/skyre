@@ -15,7 +15,7 @@ namespace {
 // Struct_14044dcf0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14044dcf0_obj {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14044dcf0_obj) == 0x10, "Struct_14044dcf0_obj layout");
 }
@@ -24,7 +24,7 @@ namespace {
 // Struct_14044dcf0_smartPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14044dcf0_smartPtr {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char handleRefObject[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14044dcf0_smartPtr) == 0x28, "Struct_14044dcf0_smartPtr layout");
 }
@@ -58,7 +58,7 @@ struct Opaque_14044dd90_out__p;
 namespace {
 // Struct_14044dd90_parent: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14044dd90_parent {
-    Struct_14044dd90_unk00* unk00;  // 00
+    Struct_14044dd90_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0xC];
     unsigned int parentId;  // 14  src: GUESS (low)
 };
@@ -68,7 +68,7 @@ static_assert(sizeof(Struct_14044dd90_parent) == 0x18, "Struct_14044dd90_parent 
 namespace {
 // Struct_14044dd90_form: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14044dd90_form {
-    Struct_14044dd90_unk00* unk00;  // 00
+    Struct_14044dd90_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0xC];
     unsigned int formID;  // 14  src: GUESS (medium)
     unsigned char _pad_18[0x48];
@@ -208,8 +208,8 @@ unsigned int BGSPackageDataRefOLD::IsValidTarget(Opaque_14044dcf0_unused* unused
     bool matches = ((char*)smartPtr == expected);  // src: GUESS (medium)
     if (smartPtr) {
         // release the reference taken by GetSmartPointer; free the object on the last release
-        Struct_14044dcf0_obj* obj = (Struct_14044dcf0_obj*)&smartPtr->unk20;  // src: GUESS (medium)
-        volatile long* refCount = (volatile long*)&obj->unk08;  // src: GUESS (medium)
+        Struct_14044dcf0_obj* obj = (Struct_14044dcf0_obj*)&smartPtr->handleRefObject;  // src: GUESS (medium)
+        volatile long* refCount = (volatile long*)&obj->refCount;  // src: GUESS (medium)
         long prev = _InterlockedExchangeAdd(refCount, -1);  // src: GUESS (medium)
         if ((((unsigned)prev - 1) & 0x3ff) == 0)
             ((NiRefObject*)obj)->DeleteThis();
@@ -230,12 +230,12 @@ void BGSPackageDataRefOLD::GetDescription(Opaque_14044dd90_out__p* out__p) {
         if (parent) {
             unsigned parentId = parent->parentId;  // src: GUESS (medium)
             unsigned selfId = form->formID;  // src: GUESS (medium)
-            const char* parentName = (*(const char* (**)(char*))(parent->unk00)->unk190)((char*)parent);  // src: GUESS (low)
-            const char* selfName = (*(const char* (**)(char*))(form->unk00)->unk190)((char*)form);  // src: GUESS (low)
+            const char* parentName = (*(const char* (**)(char*))(parent->vtbl)->unk190)((char*)parent);  // src: GUESS (low)
+            const char* selfName = (*(const char* (**)(char*))(form->vtbl)->unk190)((char*)form);  // src: GUESS (low)
             FormatString_27190(out, "%s (%08X) in %s (%08X)", selfName, selfId, parentName, parentId);
         } else {
             unsigned selfId = form->formID;  // src: GUESS (medium)
-            const char* selfName = (*(const char* (**)(char*))(form->unk00)->unk190)((char*)form);  // src: GUESS (low)
+            const char* selfName = (*(const char* (**)(char*))(form->vtbl)->unk190)((char*)form);  // src: GUESS (low)
             FormatString_27190(out, "%s (%08X)", selfName, selfId);
         }
     } else {

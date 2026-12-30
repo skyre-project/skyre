@@ -29,7 +29,7 @@ namespace {
 // Struct_1408dec00_srcRef: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1408dec00_srcRef {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08
+    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
 };
 }
 
@@ -106,7 +106,7 @@ namespace {
 // Struct_1408df670_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408df670_p {
     unsigned char _pad_0[0x8];
-    float unk08;  // 08
+    float z;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408df670_p) == 0xC, "Struct_1408df670_p layout");
 }
@@ -552,7 +552,7 @@ CombatPathBuilder* CombatPathBuilder::Construct(void** srcRef /* src: GUESS (med
         (*(void**)this) = CombatPathBuilder_vftable;
         *(void**)&this->request = *srcRef;
         if (*srcRef)
-            _InterlockedIncrement((volatile long*)&((Struct_1408dec00_srcRef*)(*srcRef))->unk08[0]);
+            _InterlockedIncrement((volatile long*)&((Struct_1408dec00_srcRef*)(*srcRef))->refCount[0]);
         *(void**)&this->solution = (void*)*counter;
         if (*counter)
             _InterlockedIncrement(*counter);
@@ -824,7 +824,7 @@ bool CombatPathBuilder::HasReachableNavmeshPath(long long startPos /* src: GUESS
     sub_1408e4470(&filter.v10, this->request);
     float height = this->request->actorAttributes.radius;  // src: GUESS (medium) actor height
     if (BSPathing_CheckLineOfSightRadius(BSPathing_pInstance, (float*)startPos, goal, height, path.p, &filter, nullptr)) {
-        float dz = goal->unk08 - ((Struct_1408df670_p*)path.p)->unk08;  // src: GUESS (high) vertical delta
+        float dz = goal->unk08 - ((Struct_1408df670_p*)path.p)->z;  // src: GUESS (high) vertical delta
         hit = !(fabsf(dz) >= 180.0f);
     }
     filter.vt = BSPathing_CheckLineOfSightFilter_vftable;

@@ -9,7 +9,7 @@
 namespace {
 // Struct_140e03940_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e03940_self {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned short width;               // 08  src: GUESS (medium)
     unsigned char _pad_A[0x2];
     unsigned int color;                 // 0C  src: GUESS (medium)
@@ -52,7 +52,7 @@ extern "C" void* sub_140e03940(Struct_140e03940_self* elem /* src: GUESS (low) *
     Struct_140e03940_src* src = sourceStyle;
     char* unk10 = nullptr;
     self->complexFill = nullptr;
-    self->unk00 = GFxLineStyle_vftable;
+    self->vtbl = GFxLineStyle_vftable;
     self->width = src->width;
     self->color = src->color;
     _ReadWriteBarrier();

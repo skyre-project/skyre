@@ -19,7 +19,7 @@ namespace {
 // Struct_140329df0_freeSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140329df0_freeSlot {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int key;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140329df0_freeSlot) == 0x10, "Struct_140329df0_freeSlot layout");
@@ -66,7 +66,7 @@ extern "C" unsigned char sub_140329df0(int key /* src: GUESS (medium) */, Struct
     if (freeIndex >= 0) {
         Struct_140329df0_freeSlot* freeSlot = (Struct_140329df0_freeSlot*)ARRAY_ELEMENT(Struct_140329df0_DAT_1431df750_el, g_SettingT, freeIndex);  // src: GUESS (medium)
         outSlot->freeSlot = freeSlot;
-        freeSlot->unk08 = key;  // key lives at +8 of each 0x50-byte slot
+        freeSlot->key = key;  // key lives at +8 of each 0x50-byte slot
     }
     return returnFlag;  // src: GUESS (low)
 }

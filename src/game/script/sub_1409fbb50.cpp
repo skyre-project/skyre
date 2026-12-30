@@ -9,8 +9,8 @@ namespace {
 // Struct_1409fbb50_object: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409fbb50_object {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
-    int unk28;                          // 28
+    unsigned char handleRefObject[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    int refCount;                          // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409fbb50_object) == 0x2C, "Struct_1409fbb50_object layout");
 }
@@ -27,8 +27,8 @@ extern "C" void* sub_1409fbb50(BSScript__Internal__VirtualMachine* unused1 /* sr
         Struct_1409fbb50_object* object = 0;  // src: GUESS (medium) (out param of BSPointerHandle::get)
         BSPointerHandleManagerInterface_GetSmartPointer_676c0(&handle, &object);  // src: GUESS (low)
         if (object) {
-            void* ctrlBlock = &object->unk20;  // src: GUESS (low) (embedded control block)
-            long prevCount = _InterlockedExchangeAdd((volatile long*)&object->unk28, -1);  // src: GUESS (medium) (refcount at +0x28)
+            void* ctrlBlock = &object->handleRefObject;  // src: GUESS (low) (embedded control block)
+            long prevCount = _InterlockedExchangeAdd((volatile long*)&object->refCount, -1);  // src: GUESS (medium) (refcount at +0x28)
             if (((prevCount - 1) & 0x3FF) == 0)
                 ((NiRefObject*)ctrlBlock)->DeleteThis();
             return object;  // src: GUESS (low)

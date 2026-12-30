@@ -16,7 +16,7 @@ namespace {
 // Struct_1404537c0_this: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1404537c0_this {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* target;  // 10  src: GUESS (medium)
 };
 }
 
@@ -211,7 +211,7 @@ long long BGSPackageDataPointerTemplate::Assign(char* source /* src: GUESS (low)
         if (casted) {
             Opaque_1404537c0_payload* payload = (Opaque_1404537c0_payload*)casted->unk18;  // src: GUESS (medium) cast payload
             if (payload) {
-                Opaque_1404537c0_oldObj* oldObj = (Opaque_1404537c0_oldObj*)((Struct_1404537c0_this*)this)->unk10;  // src: GUESS (medium) object being replaced
+                Opaque_1404537c0_oldObj* oldObj = (Opaque_1404537c0_oldObj*)((Struct_1404537c0_this*)this)->target;  // src: GUESS (medium) object being replaced
                 if (oldObj) {
                     PackageTarget_dtor(oldObj);
                     operator_delete_sized(oldObj, 0x18);
@@ -221,7 +221,7 @@ long long BGSPackageDataPointerTemplate::Assign(char* source /* src: GUESS (low)
                 Opaque_1404537c0_mem* mem = (Opaque_1404537c0_mem*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);  // src: GUESS (medium) raw 0x18-byte allocation
                 if (mem)
                     wrapper = PackageTarget_ctor((char*)mem);
-                ((Struct_1404537c0_this*)this)->unk10 = wrapper;
+                ((Struct_1404537c0_this*)this)->target = wrapper;
                 return ((long long (*)(unsigned char* dst, unsigned char* src))PackageTarget_Copy)((unsigned char*)wrapper, (unsigned char*)payload);
             }
         }

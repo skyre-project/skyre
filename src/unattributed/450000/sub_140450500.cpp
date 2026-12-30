@@ -5,7 +5,7 @@
 namespace {
 // Struct_140450500_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140450500_self {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     void* unk08;                        // 08
     void* name;                        // 10  src: GUESS (medium)
 };
@@ -21,10 +21,10 @@ extern "C" char DAT_1418c5588[];
 extern "C" void** sub_140450500(Struct_140450500_self* self /* src: GUESS (high) */) {
     // low two bits of the handle slot at self[2] are tag flags; clear them
     *(unsigned long long*)&self->name &= 0xFFFFFFFFFFFFFFFCull;
-    self->unk00 = BGSNamedPackageData_IPackageDataAIWorldLocationHandle_vftable;
+    self->vtbl = BGSNamedPackageData_IPackageDataAIWorldLocationHandle_vftable;
     self->unk08 = BGSNamedPackageData_IPackageDataAIWorldLocationHandle_vftable_IPackageData;
     BSFixedString_Release(&self->name);
     self->unk08 = IPackageData_vftable;
-    self->unk00 = IAIWorldLocationHandle_vftable;
+    self->vtbl = IAIWorldLocationHandle_vftable;
     return (void**)IAIWorldLocationHandle_vftable;
 }

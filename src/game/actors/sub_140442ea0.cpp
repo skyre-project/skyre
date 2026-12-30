@@ -8,7 +8,7 @@ namespace {
 // Struct_140442ea0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140442ea0_self {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long actorValues;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140442ea0_self) == 0x10, "Struct_140442ea0_self layout");
 }
@@ -32,8 +32,8 @@ struct TlsTagGuard {
 extern "C" void* sub_140442ea0(Opaque_14034fd70_avInfoTable* self /* src: GUESS (medium) */) {
     g_ActorValueList_ctor_pTable = self;
     ModuleTlsBlock* tls = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium) TLS block base
-    TlsTagGuard g((unsigned*)&tls->allocTag, 0x68);  // src: GUESS (medium) restores tag on scope exit
-    long long* cursor = &((Struct_140442ea0_self*)self)->unk08;  // src: GUESS (medium) zeroing cursor over this+8
+    TlsTagGuard g((unsigned*)&tls->memContext, 0x68);  // src: GUESS (medium) restores tag on scope exit
+    long long* cursor = &((Struct_140442ea0_self*)self)->actorValues;  // src: GUESS (medium) zeroing cursor over this+8
     unsigned remaining = 0x14;  // src: GUESS (medium) loop count of 8-qword blocks
     do {
         cursor[0] = 0;

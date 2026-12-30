@@ -64,13 +64,13 @@ struct Struct_140773250_self {
     Arr active;                         // 00
     Arr pendingAdd;                     // 18
     Arr pendingRemove;                  // 30
-    unsigned char unk48[8];             // 48  lock (address only)
+    unsigned char lock[8];             // 48  lock (address only)  src: GUESS (medium)
     char iterating;                     // 50
 };
 }
 extern "C" void sub_140773250(Struct_140773250_self* self, Opaque_14073e3f0_owner* listener /* src: GUESS (high) */) {
     if (!listener) return;
-    LockGuard g(&self->unk48);  // src: GUESS (medium)
+    LockGuard g(&self->lock);  // src: GUESS (medium)
     if (self->iterating) {
         // iterating: defer the removal through the pending-remove list
         Arr* pendingRemove = &self->pendingRemove;  // src: GUESS (medium)

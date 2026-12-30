@@ -12,7 +12,7 @@ namespace {
 // Struct_140165660_existing: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140165660_existing {
     unsigned char _pad_0[0x14];
-    int unk14;  // 14
+    int parent;  // 14  src: GUESS (low) (field of ExtraEnableStateParent)
 };
 static_assert(sizeof(Struct_140165660_existing) == 0x18, "Struct_140165660_existing layout");
 }
@@ -73,7 +73,7 @@ void ExtraDataList::SetEnableStateParent(int* parentValue /* src: GUESS (low) */
             created->x = *parentValue;
             ExtraDataList_Add(self, (BSExtraData*)created);
         } else {
-            existing->unk14 = *parentValue;
+            existing->parent = *parentValue;
         }
     }
 }

@@ -10,7 +10,7 @@ namespace {
 // Struct_140650c70_DAT_143230a18: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140650c70_DAT_143230a18 {
     unsigned char _pad_0[0xA];
-    signed char unk0A;  // 0A
+    signed char sendMessages;  // 0A  src: GUESS (low) (field of CharacterCollisionHandler)
 };
 static_assert(sizeof(Struct_140650c70_DAT_143230a18) == 0xB, "Struct_140650c70_DAT_143230a18 layout");
 }
@@ -43,9 +43,9 @@ BSEventNotifyControl CharacterCollisionMessagePlayerAdapter::ProcessEvent_140650
     SKD_FN(140650c70);
     AllocTagScope140650c70 tag(0x4b);
     if (*mode == 0) {
-        ((Struct_140650c70_DAT_143230a18*)CharacterCollisionHandler_pInstance)->unk0A = 0;
+        ((Struct_140650c70_DAT_143230a18*)CharacterCollisionHandler_pInstance)->sendMessages = 0;
     } else if (*mode == 3) {
-        ((Struct_140650c70_DAT_143230a18*)CharacterCollisionHandler_pInstance)->unk0A = 1;
+        ((Struct_140650c70_DAT_143230a18*)CharacterCollisionHandler_pInstance)->sendMessages = 1;
     }
     return BSEventNotifyControl::kContinue;
 }

@@ -35,7 +35,7 @@ namespace {
 // Struct_1408d0b00_tlsData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408d0b00_tlsData {
     unsigned char _pad_0[0x6A0];
-    Struct_1408d0b00_owner* combatThread;  // 6A0  src: GUESS (medium)
+    Struct_1408d0b00_owner* currentThread;  // 6A0  // src: LE_MAP (CombatBehaviorController::pCurrentThread)
 };
 static_assert(sizeof(Struct_1408d0b00_tlsData) == 0x6A8, "Struct_1408d0b00_tlsData layout");
 }
@@ -84,7 +84,7 @@ long long* CombatBehaviorContextShout::Construct_1408d0b00(Struct_1408b3f80* src
     if (dst->unk18) {
         RefRel guard;  // src: GUESS (medium) (refcount release on scope exit)
         Struct_1408d0b00_tlsData* tlsData = (Struct_1408d0b00_tlsData*)*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium)
-        Struct_1408d0b00_owner* owner = tlsData->combatThread;  // src: GUESS (low)
+        Struct_1408d0b00_owner* owner = tlsData->currentThread;  // src: GUESS (low)
         Struct_1408d0b00_info* info = (owner->controller)->unk20;  // src: GUESS (low)
         long long refTemp = 0;  // src: GUESS (low)
         long long pairB;  // src: GUESS (low)

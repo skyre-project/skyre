@@ -33,7 +33,7 @@ namespace {
 // Struct_140fef480_subobj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fef480_subobj {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char arraySize[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140fef480_subobj) == 0x18, "Struct_140fef480_subobj layout");
 }
@@ -42,7 +42,7 @@ namespace {
 // Struct_140fef790_refreshed: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140fef790_refreshed {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fef790_refreshed) == 0x10, "Struct_140fef790_refreshed layout");
 }
@@ -60,7 +60,7 @@ namespace {
 // Struct_140fef850_detached: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fef850_detached {
     void* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140fef850_detached) == 0x10, "Struct_140fef850_detached layout");
@@ -70,7 +70,7 @@ namespace {
 // Struct_140fef950_childOut: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fef950_childOut {
     void* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140fef950_childOut) == 0x10, "Struct_140fef950_childOut layout");
@@ -432,8 +432,8 @@ namespace {
 // Struct_140ff02a0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ff02a0_self {
     unsigned char _pad_0[0x118];
-    char* unk118;                       // 118
-    unsigned short unk120;              // 120
+    char* masterSystems;                       // 118  src: GUESS (medium)
+    unsigned short masterSystemCount;              // 120  src: GUESS (medium)
     unsigned char _pad_122[0x6];
 };
 static_assert(sizeof(Struct_140ff02a0_self) == 0x128, "Struct_140ff02a0_self layout");
@@ -527,7 +527,7 @@ static_assert(sizeof(Struct_140ff0530_children) == 0x128, "Struct_140ff0530_chil
 namespace {
 // Struct_140ff0530_chain: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ff0530_chain {
-    Struct_140ff0530_unk00_2* unk00;  // 00
+    Struct_140ff0530_unk00_2* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x38];
     void* next;  // 40  src: GUESS (medium)
     unsigned char _pad_48[0x10];
@@ -642,7 +642,7 @@ BSParticleSystemManager* BSParticleSystemManager::Construct() {
     *(void**)this = BSParticleSystemManager_vftable;
     Struct_140fef480_subobj* subobj = (Struct_140fef480_subobj*)&this->addQueue;  // src: GUESS (medium) inline sub-object at +0x128, no header member
     BSTArrayHeapAllocator_ctor((char*)subobj);
-    BSTArrayBase_ctor((char*)&subobj->unk10);
+    BSTArrayBase_ctor((char*)&subobj->arraySize);
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     void** alloc = (void**)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 8, 0, false);  // src: GUESS (medium) 8-byte allocation stored at +0x140
@@ -743,13 +743,13 @@ void BSParticleSystemManager::DetachChild1(NiAVObject* child /* src: GUESS (medi
     Obj* newRef = refreshed;  // src: GUESS (medium) new holder
     if (oldRef != refreshed) {
         if (refreshed)
-            _InterlockedIncrement((volatile long*)((Struct_140fef790_refreshed*)refreshed)->unk08);
+            _InterlockedIncrement((volatile long*)((Struct_140fef790_refreshed*)refreshed)->refCount);
         *outRef = newRef;
         if (oldRef && _InterlockedExchangeAdd((volatile long*)&((NiRefObject*)oldRef)->_refCount, -1) == 1)  // src: GUESS (confidence: medium) (read off the code: oldRef -> NiRefObject)
             ((NiRefObject*)oldRef)->DeleteThis();
     }
     Obj* tmpRef = refreshed;  // src: GUESS (low) temp copy for the release below
-    if (refreshed && _InterlockedExchangeAdd((volatile long*)((Struct_140fef790_refreshed*)refreshed)->unk08, -1) == 1)
+    if (refreshed && _InterlockedExchangeAdd((volatile long*)((Struct_140fef790_refreshed*)refreshed)->refCount, -1) == 1)
         ((NiRefObject*)tmpRef)->DeleteThis();
     BSReadWriteLock_UnlockForWrite(ParticleSystemManagerLock);
 }
@@ -762,7 +762,7 @@ long long BSParticleSystemManager::DetachChildAt2(ptrdiff_t idx /* src: GUESS (m
     try {
         result = ((long long (*)(void*, long long, void**))(*(const BSParticleSystemManager_vtbl**)this)->DetachChildAt1)(this, idx, (void**)&detached);
         if (detached) {
-            result = (unsigned int)_InterlockedExchangeAdd((volatile long*)&detached->unk08, -1);
+            result = (unsigned int)_InterlockedExchangeAdd((volatile long*)&detached->refCount, -1);
             if ((int)result == 1)
                 return ((long long (*)(void*))(*(const NiRefObject_vtbl**)detached)->DeleteThis)(detached);
         }
@@ -806,7 +806,7 @@ __int64 BSParticleSystemManager::SetAt2(Opaque_140fef950_idx* idx /* src: GUESS 
     result = ((__int64 (*)(void*, void*, void*, void**, size_t))(*(const BSParticleSystemManager_vtbl**)this)->SetAt1)(this, idx, child, (void**)&childOut, -2);
     if (childOut) {
         // release the returned reference; destroy when the count drops to zero
-        result = (unsigned int)_InterlockedExchangeAdd((volatile long*)&childOut->unk08, -1);
+        result = (unsigned int)_InterlockedExchangeAdd((volatile long*)&childOut->refCount, -1);
         if ((int)result == 1)
             return ((long long (*)(void*))(*(const NiRefObject_vtbl**)childOut)->DeleteThis)(childOut);
     }
@@ -1127,8 +1127,8 @@ void BSParticleSystemManager::RemoveMasterParticleSystem(unsigned index /* src: 
     {
         // Read the indexed entry under the read lock.
         LockGuard_140ff02a0 guard = {(unsigned*)ParticleSystemManagerLock};  // src: GUESS (low)
-        if ((unsigned short)index < self->unk120)
-            ref = (Opaque_140ff02a0_ref*)*(void**)(self->unk118 + 8 * (__int64)index);
+        if ((unsigned short)index < self->masterSystemCount)
+            ref = (Opaque_140ff02a0_ref*)*(void**)(self->masterSystems + 8 * (__int64)index);
     }
     if (ref) {
         RefGuard guard;  // src: GUESS (low)
@@ -1175,7 +1175,7 @@ char BSParticleSystemManager::CheckEmitterRecurse(NiAVObject* target /* src: GUE
             if ((((Struct_140ff0530_obj_2*)obj)->isWorldspace)) {
                 Struct_140ff0530_chain* chain = (Struct_140ff0530_chain*)obj->controllers;  // src: GUESS (low)
                 if (chain) {
-                    while ((*(void* (**)(void*))(chain->unk00)->unk10)(chain) != (void*)g_strBSPSysMultiTargetEmitterCtlr) {
+                    while ((*(void* (**)(void*))(chain->vtbl)->unk10)(chain) != (void*)g_strBSPSysMultiTargetEmitterCtlr) {
                         chain = (Struct_140ff0530_chain*)chain->next;
                         if (!chain) return 0;
                     }

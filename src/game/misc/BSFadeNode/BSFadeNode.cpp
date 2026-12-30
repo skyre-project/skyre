@@ -392,7 +392,7 @@ namespace {
 // Struct_1414e6c10_alphaProp: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414e6c10_alphaProp {
     unsigned char _pad_0[0x30];
-    unsigned short unk30;  // 30
+    unsigned short alphaFlags;  // 30  src: GUESS (low) (field of NiAlphaProperty)
     unsigned char _pad_32[0x6];
 };
 static_assert(sizeof(Struct_1414e6c10_alphaProp) == 0x38, "Struct_1414e6c10_alphaProp layout");
@@ -872,7 +872,7 @@ unsigned BSFadeNode::InitSDM() {
 
     char* alpha = (char*)new AlphaProp();  // src: GUESS (medium) (freshly allocated NiAlphaProperty)
     Struct_1414e6c10_alphaProp* alphaProp = (Struct_1414e6c10_alphaProp*)AssignRef(&NiPointer_NiAlphaProperty_BSFadeNode_spFadeAlpha, alpha);  // src: GUESS (medium) (ref-counted NiAlphaProperty global)
-    alphaProp->unk30 |= 1;
+    alphaProp->alphaFlags |= 1;
 
     BSFadeNode_pFadeNodeAnimName = new NameHolder();
 

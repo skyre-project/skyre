@@ -47,7 +47,7 @@ static_assert(sizeof(Struct_140e06f20_unk10) == 0x39, "Struct_140e06f20_unk10 la
 namespace {
 // Struct_140e06f20_obj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e06f20_obj {
-    Struct_140e06f20_unk00* unk00;  // 00
+    Struct_140e06f20_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x30];
     char flags;  // 38  src: GUESS (medium)
     unsigned char _pad_39[0x57];
@@ -124,7 +124,7 @@ char GFxDrawingContext::Display(Struct_140e323a0* arg /* src: GUESS (low) */, vo
         // Lazily initialise the object's state block once.
         if (!(obj->flags & 0x10)) {
             __m128i zeroVec = _mm_setzero_si128();  // src: GUESS (high)
-            (*(void (**)(char*, __m128i*))(obj->unk00)->unk28)((char*)obj, &zeroVec);
+            (*(void (**)(char*, __m128i*))(obj->vtbl)->unk28)((char*)obj, &zeroVec);
             *(__m128i*)((Struct_140e06f20_unk10*)self->unk10)->bounds = zeroVec;
             ((Struct_140e06f20_unk10*)self->unk10)->flags |= 0x10;
             obj = (Struct_140e06f20_obj*)self->unk10;
@@ -143,7 +143,7 @@ char GFxDrawingContext::Display(Struct_140e323a0* arg /* src: GUESS (low) */, vo
         blk.v16[0] = arg;
         blk.v21 = a4Hi;
         blk.v22 = a5;
-        (*(void (**)(char*, void**))(obj->unk00)->unk58)((char*)obj, blk.v16);
+        (*(void (**)(char*, void**))(obj->vtbl)->unk58)((char*)obj, blk.v16);
         return GFxShapeBase_Display_271e0(self->unk10, blk.v16, displayFlags, 0);
     }
     return initResult;  // src: GUESS (low)

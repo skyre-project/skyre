@@ -8,7 +8,7 @@ namespace {
 // Struct_14130fc50_v9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14130fc50_v9 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14130fc50_v9) == 0xC, "Struct_14130fc50_v9 layout");
 }
@@ -39,7 +39,7 @@ extern "C" __int64 sub_14130fc50(__int64* sharedSession /* src: GUESS (medium) *
     curCh = ch;
     Q128 copy = {0, 0};
     if (hi) {
-        _InterlockedIncrement((volatile long*)&hi->unk08);
+        _InterlockedIncrement((volatile long*)&hi->refCount);
         hi = (Struct_14130fc50_v9*)sharedSession[1];
     }
     __int64 lo = *sharedSession;

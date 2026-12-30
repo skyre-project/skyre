@@ -8,7 +8,7 @@
 namespace {
 // Struct_1414c8b30_value: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414c8b30_value {
-    void* unk00;  // 00
+    void* element;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414c8b30_value) == 0x8, "Struct_1414c8b30_value layout");
 }
@@ -30,7 +30,7 @@ extern "C" unsigned sub_1414c8b30(clib::BSTArray<void>* array /* src: GUESS (med
         unsigned index = BSTArrayBase_AddUninitialized(&array->size, &allocator, array->capacity, 8u);  // src: GUESS (medium)
         if (index != 0xFFFFFFFFu) {
             void** data = (void**)array->data;  // src: GUESS (medium)
-            data[index] = value->unk00;
+            data[index] = value->element;
         }
         return index;  // src: GUESS (low)
     } catch (...) {

@@ -101,7 +101,7 @@ namespace {
 // Struct_1408f8ca0_activeState: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408f8ca0_activeState {
     unsigned char _pad_0[0xD4];
-    float unkD4;  // D4
+    float yawOffset;  // D4  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408f8ca0_activeState) == 0xD8, "Struct_1408f8ca0_activeState layout");
 }
@@ -439,7 +439,7 @@ void PlayerCamera::UpdateCameraHeading() {
             if (activeState)
                 hasSecondaryState = activeState->id >= 9u;
             if (hasSecondaryState) {
-                float yawResult = ((Actor*)g.p)->GetHeading(0) + ((Struct_1408f8ca0_activeState*)activeState)->unkD4;  // src: GUESS (medium) (yaw value)
+                float yawResult = ((Actor*)g.p)->GetHeading(0) + ((Struct_1408f8ca0_activeState*)activeState)->yawOffset;  // src: GUESS (medium) (yaw value)
                 this->yaw = yawResult;
             }
         }
@@ -716,8 +716,8 @@ int PlayerCamera::UpdateCameraRigidBodyPos() {
     if (found) {
         // TLS slot tag is set around the call and restored afterwards
         ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (low)
-        unsigned oldTag = tlsBlock->allocTag;  // src: GUESS (low)
-        tlsBlock->allocTag = 0x33;
+        unsigned oldTag = tlsBlock->memContext;  // src: GUESS (low)
+        tlsBlock->memContext = 0x33;
         bhkRigidBody* rigidBody = this->rigidBody;
         alignas(16) float scaledPos[10];  // retail rsp+0x30 (16-aligned, 40 bytes): the vfunc loads it with aligned SSE  // src: GUESS (low)
         scaledPos[0] = refObj->data.location.x * kFloat_0p0142875;
@@ -726,7 +726,7 @@ int PlayerCamera::UpdateCameraRigidBodyPos() {
         scaledPos[3] = 0.0f;
         rigidBody->SetPosition(scaledPos);
         this->rigidBody->SetLinearVelocity(kVec4_Zero_copy2);
-        tlsBlock->allocTag = oldTag;
+        tlsBlock->memContext = oldTag;
     }
     return found;  // src: GUESS (low)
 }

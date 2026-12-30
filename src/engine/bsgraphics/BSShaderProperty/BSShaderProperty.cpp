@@ -58,9 +58,9 @@ namespace {
 struct Struct_1414e7390_material {
     unsigned char _pad_0[0xC];
     unsigned char texCoordOffset[0x8];           // 0C  src: SHAPE (embedded object: address only)
-    unsigned char unk14[0x8];           // 14  src: SHAPE (embedded object: address only)
+    unsigned char texCoordOffsetBackup[0x8];           // 14  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char texCoordScale[0x8];           // 1C  src: SHAPE (embedded object: address only)
-    unsigned char unk24[0x4];           // 24  src: SHAPE (embedded object: address only)
+    unsigned char texCoordScaleBackup[0x4];           // 24  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414e7390_material) == 0x28, "Struct_1414e7390_material layout");
 }
@@ -69,7 +69,7 @@ namespace {
 // Struct_141533280_cachedEntry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141533280_cachedEntry {
     unsigned char _pad_0[0x18];
-    unsigned short unk18;               // 18
+    unsigned short emitterType;               // 18  src: GUESS (low) (field of BSParticleShaderEmitter)
 };
 static_assert(sizeof(Struct_141533280_cachedEntry) == 0x1A, "Struct_141533280_cachedEntry layout");
 }
@@ -183,7 +183,7 @@ namespace {
 // Struct_1414e8160_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1414e8160_node {
     unsigned char _pad_0[0x118];
-    void* unk118;                       // 118
+    void* children;                       // 118  src: GUESS (medium)
     unsigned char _pad_120[0x2];
     unsigned short unk122;              // 122
     unsigned char _pad_124[0x4];
@@ -195,7 +195,7 @@ namespace {
 // Struct_1414e81f0_self: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1414e81f0_self {
     unsigned char _pad_0[0x128];
-    void* unk128;                       // 128
+    void* shaderProperty;                       // 128  src: GUESS (low) (field of BSGeometry)
 };
 static_assert(sizeof(Struct_1414e81f0_self) == 0x130, "Struct_1414e81f0_self layout");
 }
@@ -203,7 +203,7 @@ namespace {
 // Struct_1414e81f0_c: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1414e81f0_c {
     unsigned char _pad_0[0x118];
-    void* unk118;                       // 118
+    void* children;                       // 118  src: GUESS (medium)
     unsigned char _pad_120[0x2];
     unsigned short count;              // 122  src: GUESS (low)
     unsigned char _pad_124[0x4];
@@ -273,8 +273,8 @@ __int64 BSShaderProperty::LoadBinary_1414e7390(NiStream* stream /* src: GUESS (h
     NiPoint2_LoadBinary(&material->texCoordOffset, stream);
     __int64 readResult = NiPoint2_LoadBinary(&material->texCoordScale, stream);  // src: GUESS (low)
     double value = *(double*)material->texCoordScale;  // src: GUESS (low)
-    *(double*)material->unk14 = *(double*)material->texCoordOffset;
-    *(double*)material->unk24 = value;
+    *(double*)material->texCoordOffsetBackup = *(double*)material->texCoordOffset;
+    *(double*)material->texCoordScaleBackup = value;
     return readResult;  // src: GUESS (low)
 }
 
@@ -477,7 +477,7 @@ void BSShaderProperty::sub_141533280(char* item__p /* src: GUESS (medium) */) {
         cachedEntry = 0;
     } else {
         cachedEntry = (Struct_141533280_cachedEntry*)**(char***)heapArray;
-        if ((unsigned short)(cachedEntry->unk18 - 3) > 1)
+        if ((unsigned short)(cachedEntry->emitterType - 3) > 1)
             cachedEntry = 0;
     }
     (*(char**)&static_cast<BSParticleShaderProperty*>(this)->particleEmitter) = (char*)cachedEntry;
@@ -563,7 +563,7 @@ void BSShaderProperty::SetMotionBlurRecurse(NiAVObject* apObject /* src: FO4_PDB
                 u64 remaining = childCount; // src: GUESS (medium)
                 // Walk the child pointer array (8 bytes per entry); null entries are skipped.
                 do {
-                    Opaque_1414e8160_child* child = (Opaque_1414e8160_child*)*(void**)(byteOffset + (char*)nodeBase->unk118); // src: GUESS (medium)
+                    Opaque_1414e8160_child* child = (Opaque_1414e8160_child*)*(void**)(byteOffset + (char*)nodeBase->children); // src: GUESS (medium)
                     if (child)
                         BSShaderProperty_SetMotionBlurRecurse((NiAVObject*)child, abMotionBlur);
                     byteOffset += 8;
@@ -585,7 +585,7 @@ unsigned char BSShaderProperty::SetFlagRecurse(NiAVObject* self, unsigned idx, u
   if (self != nullptr) {
     BSGeometry* geometry = self->AsGeometry();  // src: GUESS (medium)
     if (geometry != nullptr) {
-      BSShaderProperty* prop = (BSShaderProperty*)((Struct_1414e81f0_self*)self)->unk128;  // src: GUESS (medium)
+      BSShaderProperty* prop = (BSShaderProperty*)((Struct_1414e81f0_self*)self)->shaderProperty;  // src: GUESS (medium)
       if (prop != nullptr && (strict == 0 || prop->GetRTTI() == BSLightingShaderProperty_ms_RTTI)) {
         unsigned long long bit = 1ull << idx;
         unsigned long long cur = prop->flags;
@@ -605,7 +605,7 @@ unsigned char BSShaderProperty::SetFlagRecurse(NiAVObject* self, unsigned idx, u
         if ((unsigned short)off < c->count) {
           unsigned long long cnt = c->count;
           do {
-            NiAVObject* child = (NiAVObject*)*(void***)(off + (char*)c->unk118);
+            NiAVObject* child = (NiAVObject*)*(void***)(off + (char*)c->children);
             if (child != nullptr) {
               r |= BSShaderProperty_SetFlagRecurse(child, idx, set, strict);
             }

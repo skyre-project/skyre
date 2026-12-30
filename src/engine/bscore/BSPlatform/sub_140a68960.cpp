@@ -12,7 +12,7 @@ namespace {
 // Struct_140a68960_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a68960_self {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* entries;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
     unsigned int count;  // 20  src: GUESS (low)
     unsigned char _pad_24[0x4];
@@ -58,7 +58,7 @@ struct ArchiveObj {
 extern "C" void sub_140a68960(Struct_140a68960_self* self /* src: GUESS (high) */) {
     unsigned int count = self->count;  // src: GUESS (medium)
     for (unsigned int i = 0; i < count; ++i) {  // src: GUESS (high)
-        const char** entry = ((const char***)self->unk10)[i];  // src: GUESS (medium)
+        const char** entry = ((const char***)self->entries)[i];  // src: GUESS (medium)
         const char* name = *entry ? *entry : str_Empty_19;  // src: GUESS (medium)
         TESFile* existing = TESDataHandler_GetListFile(g_pTESDataHandler, name);  // src: GUESS (medium)
         if (existing) {

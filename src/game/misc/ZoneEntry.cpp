@@ -8,7 +8,7 @@
 namespace {
 // Struct_1403f6d60_alloc: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403f6d60_alloc {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned int isHitProcessed;                 // 08  src: GUESS (low) (field of TargetEntry)
     unsigned char _pad_C[0x4];
     long long next;                    // 10  src: GUESS (low) (field of TargetEntry)
@@ -117,7 +117,7 @@ void* ZoneEntry::FindOrAddEntry(int* key /* src: GUESS (medium) */, long long en
     Struct_1403f6d60_result* result = (Struct_1403f6d60_result*)alloc;  // src: GUESS (medium)
     if (alloc) {
         alloc->targetHandle = *key;
-        alloc->unk00 = TargetEntry_vftable;
+        alloc->vtbl = TargetEntry_vftable;
         alloc->entryData = entryData;
         alloc->isHitProcessed = 0;
         alloc->next = 0;

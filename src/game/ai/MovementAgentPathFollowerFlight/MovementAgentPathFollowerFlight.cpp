@@ -49,7 +49,7 @@ namespace {
 // Struct_1412296e0_a0: the fields this code uses; src: SHAPE (5 accesses, class not known)
 struct Struct_1412296e0_a0 {
     unsigned char _pad_0[0x18];
-    void* unk18;                        // 18
+    void* movementAgentPathFollowerFlightVtbl;                        // 18  src: GUESS (medium)
     void* unk20;                        // 20
     void* unk28;                        // 28
     void* unk30;                        // 30
@@ -102,9 +102,9 @@ namespace {
 // Struct_1412280f0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412280f0_self {
     unsigned char _pad_0[0x20];
-    unsigned int unk20;                 // 20
+    unsigned int followState;                 // 20  src: GUESS (medium)
     unsigned char _pad_24[0x64];
-    unsigned char unk88[0x8];           // 88  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x8];           // 88  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412280f0_self) == 0x90, "Struct_1412280f0_self layout");
 }
@@ -262,7 +262,7 @@ namespace {
 // Struct_141227d80_refCounted40: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141227d80_refCounted40 {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_141227d80_refCounted40) == 0x10, "Struct_141227d80_refCounted40 layout");
@@ -295,9 +295,9 @@ namespace {
 // Struct_141228eb0_out: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141228eb0_out {
     unsigned char _pad_0[0x4];
-    float unk04;                        // 04
+    float pitch;                        // 04  src: GUESS (medium)
     unsigned char _pad_8[0x4];
-    float unk0C;                        // 0C
+    float yaw;                        // 0C  src: GUESS (medium)
     float aux;                        // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141228eb0_out) == 0x14, "Struct_141228eb0_out layout");
@@ -507,8 +507,8 @@ int MovementAgentPathFollowerFlight::RefreshMovementState() {
 void MovementAgentPathFollowerFlight::UpdateSmallDelta(__int64 scale /* src: GUESS (low) */, __int64 arg3 /* src: GUESS (low) */) {
     SKD_FN(1412280f0);
     Struct_1412280f0_self* self /* src: GUESS (medium) */ = (Struct_1412280f0_self*)this;
-    LockGuard g((char*)&self->unk88);
-    if (self->unk20 <= 2u)
+    LockGuard g((char*)&self->lock);
+    if (self->followState <= 2u)
         MovementAgentPathFollowerFlight_ProcessUpdate((char*)self - 0x18, scale, arg3);
 }
 
@@ -695,7 +695,7 @@ void** MovementAgentPathFollowerFlight::DeletingDtor(unsigned int flags /* src: 
     void** obj /* src: GUESS (high) */ = (void**)this;
     MovementAgentPathFollowerFlight* const self_ = (MovementAgentPathFollowerFlight*)obj;  // src: GUESS (low)
     obj[0] = MovementAgentPathFollowerFlight_vftable;
-    ((Struct_1412296e0_a0*)obj)->unk18 = MovementAgentPathFollowerFlight_vftable_IMovementPlannerAgent;
+    ((Struct_1412296e0_a0*)obj)->movementAgentPathFollowerFlightVtbl = MovementAgentPathFollowerFlight_vftable_IMovementPlannerAgent;
     ((Struct_1412296e0_a0*)obj)->unk20 = MovementAgentPathFollowerFlight_vftable_IMovementPathManagerAgent;
     ((Struct_1412296e0_a0*)obj)->unk28 = MovementAgentPathFollowerFlight_vftable_IMovementQueryPathFollowing;
     ((Struct_1412296e0_a0*)obj)->unk30 = MovementAgentPathFollowerFlight_vftable_IMovementQueryFlight;
@@ -754,7 +754,7 @@ void** MovementAgentPathFollowerFlight::Destruct_141227d80() {
         ((void (*)(void* block, unsigned long long size))operator_delete_sized)((void*)refCounted48, 0xb0);
     }
     Struct_141227d80_refCounted40* refCounted40 = (Struct_141227d80_refCounted40*)*(char**)&self_->request;  // src: GUESS (low)
-    if (refCounted40 && _InterlockedExchangeAdd((volatile long*)&refCounted40->unk08, -1) == 1)
+    if (refCounted40 && _InterlockedExchangeAdd((volatile long*)&refCounted40->refCount, -1) == 1)
         ((PolymorphicObject*)refCounted40)->DeletingDtor(1);
     self_->__vftable_IMovementQueryFlight_ = IMovementQueryFlight_vftable;
     ((void (*)(void* a))IMovementInterface_dtor_15fa0)(obj + 6);  // src: GUESS (low)
@@ -852,9 +852,9 @@ void MovementAgentPathFollowerFlight::ProcessUpdate(float* scale /* src: GUESS (
     float dy = dir.y;  // src: GUESS (medium)
     float dx = dir.x;  // src: GUESS (medium)
     *(unsigned*)out = 0x3F800000u;
-    out->unk04 = -atan2f_a996c(dir.z, _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(dy * dy + dx * dx))));
+    out->pitch = -atan2f_a996c(dir.z, _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(dy * dy + dx * dx))));
     ((unsigned*)out)[2] = 0u;
-    out->unk0C = atan2f_a996c(dx, dy);
+    out->yaw = atan2f_a996c(dx, dy);
     out->aux = aux;
 }
 

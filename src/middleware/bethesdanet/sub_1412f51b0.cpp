@@ -7,7 +7,7 @@
 namespace {
 // Struct_1412f51b0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412f51b0_self {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned char callback[0x70];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char params[0x658];         // 78  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char unk6D0;               // 6D0
@@ -87,11 +87,11 @@ struct FuncStorage {
 
 extern "C" long long sub_1412f51b0(long long a1, Struct_1412f51b0_src* src) {
     Struct_1412f51b0_self* self = (Struct_1412f51b0_self*)a1;
-    self->unk00 = bnet_detail_CallbackImpl_1_bnet_Telemetry_EventResponse_bnet_HttpResponseInfo_vftable;
+    self->vtbl = bnet_detail_CallbackImpl_1_bnet_Telemetry_EventResponse_bnet_HttpResponseInfo_vftable;
     FuncStorage* fs = new ((char*)&self->callback) FuncStorage((*(FuncStorage*)&src->callback));
     (void)fs;
     bnet_CallbackParams_CallbackParams_Copy((char*)&self->params, (char*)&src->params);
     self->unk6D0 = src->unk6D0;
-    self->unk00 = bnet_Callback_bnet_Telemetry_EventResponse_bnet_HttpResponseInfo_vftable;
+    self->vtbl = bnet_Callback_bnet_Telemetry_EventResponse_bnet_HttpResponseInfo_vftable;
     return a1;
 }

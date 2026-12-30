@@ -31,7 +31,7 @@ extern "C" char sub_14033c340(TESObjectREFR* self, Opaque_14033c340_unusedA* unu
         // per-thread block; byte at +0x600 gates logging
         ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (low)
         *flyingStateOut = flyingState;
-        if (tlsBlock->unk600) {
+        if (tlsBlock->systemOutput) {
             ConsoleLog_PrintLine(g_pConsoleLog, "GetFlyingState >> %0.2f", flyingState);
             return 1;
         }

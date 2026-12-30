@@ -9,8 +9,8 @@ namespace {
 // Struct_14129c4c0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14129c4c0_a1 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
-    unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
+    unsigned char label[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char displayOrder[0x8];           // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14129c4c0_a1) == 0x20, "Struct_14129c4c0_a1 layout");
 }
@@ -159,7 +159,7 @@ extern "C" void sub_14129c4c0(Struct_14129c4c0_a1* self /* src: GUESS (medium) *
         JsonValue displayOrder(Json_Value_at_7d8b0(&root, "DisplayOrder"));
         if (!Json_Value_isNull(reinterpret_cast<char*>(&displayOrder)) &&
             Json_Value_isInt(reinterpret_cast<char*>(&displayOrder))) {
-            *(unsigned int*)&self->unk18 = Json_Value_asInt(&displayOrder);
+            *(unsigned int*)&self->displayOrder = Json_Value_asInt(&displayOrder);
         }
 
         JsonValue label(Json_Value_at_7d8b0(&root, "Label"));
@@ -168,7 +168,7 @@ extern "C" void sub_14129c4c0(Struct_14129c4c0_a1* self /* src: GUESS (medium) *
             StdString labelStr;
             if (BSPlatform_Translations_TranslateToString(reinterpret_cast<char*>(&label), reinterpret_cast<__m128i*>(&labelStr))) {
                 BSFixedString fixedLabel(labelStr.c_str());
-                BSFixedString_assign_b11e0(reinterpret_cast<char**>((char*)&self->unk10), &fixedLabel.data);
+                BSFixedString_assign_b11e0(reinterpret_cast<char**>((char*)&self->label), &fixedLabel.data);
             }
         }
     }

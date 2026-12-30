@@ -10,7 +10,7 @@ namespace {
 // Struct_140a1f690_scriptObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a1f690_scriptObj {
     unsigned char _pad_0[0x20];
-    unsigned int unk20;  // 20
+    unsigned int linkedValid;  // 20  src: GUESS (low) (field of BSScript__ObjectTypeInfo)
 };
 static_assert(sizeof(Struct_140a1f690_scriptObj) == 0x24, "Struct_140a1f690_scriptObj layout");
 }
@@ -53,7 +53,7 @@ extern "C" void sub_140a1f690(BSScript__Internal__VirtualMachine* self /* src: G
         if (!resolved || !scriptObj) {
             crt_sprintf_s_18990(errMsg, 0x400u, str_ScriptSDoesNotExistIgnoringProfilingRequest, nameGuard.v);
             self->PostErrorToLogger_2(errMsg, msgId, 2);
-        } else if ((scriptObj->unk20 & 3) != 3) {  // src: GUESS (low): flag bits check
+        } else if ((scriptObj->linkedValid & 3) != 3) {  // src: GUESS (low): flag bits check
             crt_sprintf_s_18990(failMsg, 0x400u, str_ScriptSIsNotValidIgnoringProfilingRequest, nameGuard.v);
             self->PostErrorToLogger_2(failMsg, msgId, 1);
         } else {

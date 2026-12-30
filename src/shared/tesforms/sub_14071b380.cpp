@@ -8,7 +8,7 @@
 namespace {
 // Struct_14071b380_outIdleForm: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14071b380_outIdleForm {
-    void* unk00;  // 00
+    void* idleForm;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14071b380_outIdleForm) == 0x8, "Struct_14071b380_outIdleForm layout");
 }
@@ -23,6 +23,6 @@ extern "C" bool sub_14071b380(BGSLoadGameBuffer* lookupKey /* src: GUESS (low) *
     bool found = lookupKey->ReadTag3(&formKey);  // src: GUESS (medium)
     TESForm* form = TESForm_GetFormByNumericID(formKey);  // src: GUESS (medium)
     // RTTI cast of the looked-up form to TESIdleForm
-    outIdleForm->unk00 = RTDynamicCast_a97da(form, 0, TESForm_TypeDescriptor, TESIdleForm_TypeDescriptor, 0);
+    outIdleForm->idleForm = RTDynamicCast_a97da(form, 0, TESForm_TypeDescriptor, TESIdleForm_TypeDescriptor, 0);
     return found;  // src: GUESS (low)
 }

@@ -9,7 +9,7 @@ namespace {
 // Struct_140db95c0_stringContext: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140db95c0_stringContext {
     unsigned char _pad_0[0x520];
-    char* unk520;  // 520
+    char* heap;  // 520  src: GUESS (medium)
 };
 }
 
@@ -17,7 +17,7 @@ namespace {
 // Struct_140db95c0_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140db95c0_v6 {
     unsigned char _pad_0[0x298];
-    unsigned char unk298[0x8];  // 298  src: SHAPE (embedded object: address only)
+    unsigned char listenersName[0x8];  // 298  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140db95c0_v6) == 0x2A0, "Struct_140db95c0_v6 layout");
 }
@@ -32,7 +32,7 @@ extern "C" char sub_140db95c0(long long* stringContext /* src: GUESS (medium) */
     if (!pobj)
         return 0;
     GASNameFunction_AddConstMembers((void**)pobj, stringContext, (long long*)GASAsBroadcaster_FunctionTable, 1);
-    char* obj = ((Struct_140db95c0_stringContext*)(*stringContext))->unk520;
+    char* obj = ((Struct_140db95c0_stringContext*)(*stringContext))->heap;
     char* arrayMemory = (*(char* (**)(void*, unsigned int, int))(*(char**)obj + 0x50))(obj, 0x98, 0);
     GVClass_141a2c670* arrayObject;
     if (arrayMemory)
@@ -44,7 +44,7 @@ extern "C" char sub_140db95c0(long long* stringContext /* src: GUESS (medium) */
     unsigned char flag = 1;
     unsigned char out[32];
     unsigned char* value = GASValue_ctor_0bb00(out, (char*)arrayObject);
-    (*(void (**)(void*, void*, char*, unsigned char*, unsigned char*))(objectVtable + 0x50))(pobj, stringContext, (char*)&globalContext->unk298, value, &flag);
+    (*(void (**)(void*, void*, char*, unsigned char*, unsigned char*))(objectVtable + 0x50))(pobj, stringContext, (char*)&globalContext->listenersName, value, &flag);
     GASValue_dtor((char*)out);
     if (arrayObject) {
         int unk10 = arrayObject->refCount;

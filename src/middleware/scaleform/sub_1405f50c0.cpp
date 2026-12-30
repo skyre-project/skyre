@@ -15,7 +15,7 @@ namespace {
 // Struct_1405f50c0_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405f50c0_a3 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int thisOffset;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1405f50c0_a3) == 0x10, "Struct_1405f50c0_a3 layout");
@@ -30,7 +30,7 @@ extern "C" void BNETRequestList_AddWithValue(long long p1, unsigned p2, unsigned
 extern "C" unsigned long long sub_1405f50c0(long long requesterBase /* src: GUESS (low) */, unsigned int requestCode /* src: GUESS (medium) */, Struct_1405f50c0_a3* requestFn /* src: GUESS (low) */, int requestFlags /* src: GUESS (low) */) {
     void* callbackStorage[9];
     if (*(char*)&((Struct_140573d00_ret*)(BSWin32SystemUtility_func()))->unk11F) {
-        long long platformObject = g_pBSPlatform_BSBethesdaPlatform + requestFn->unk08;
+        long long platformObject = g_pBSPlatform_BSBethesdaPlatform + requestFn->thisOffset;
         callbackStorage[0] = std_BSUserContent_BSTArrayHeapAllocator_Ref_vftable;
         callbackStorage[1] = (void*)BNETRequester_OnRequestDone_fa6f0;
         callbackStorage[7] = callbackStorage;

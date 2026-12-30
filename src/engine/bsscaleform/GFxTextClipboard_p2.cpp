@@ -27,7 +27,7 @@ namespace {
 // Struct_140d9d5b0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of GFxTextClipboard at the same offsets
 struct Struct_140d9d5b0_self {
-    Struct_140d9d5b0_unk00* unk00;  // 00
+    Struct_140d9d5b0_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];
     void* PlainText;                        // 18
     void* PlainText_Length;                        // 20
@@ -62,7 +62,7 @@ long long GFxTextClipboard::RebuildCachedHandle(void* ctx__p, void* a3__p, void*
     void* fallback = str_Empty_15;  // src: GUESS (low) default used when +0x18 is empty
     if (self->PlainText)
         fallback = self->PlainText;
-    (*(void (**)(void*, void*, void*))(self->unk00)->unk08)(self, fallback, self->PlainText_Length);
+    (*(void (**)(void*, void*, void*))(self->vtbl)->unk08)(self, fallback, self->PlainText_Length);
     void* curHandle = self->pStyledText;  // src: GUESS (medium) handle re-read after the virtual call
     if (curHandle)
         GRefCountNTSImpl_Release(curHandle);

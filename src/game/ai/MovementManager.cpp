@@ -55,7 +55,7 @@ namespace {
 // Struct_1407a0090_mgr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407a0090_mgr {
     unsigned char _pad_0[0x520];
-    unsigned char unk520[0x8];  // 520  src: SHAPE (embedded object: address only)
+    unsigned char streamBuffer[0x8];  // 520  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407a0090_mgr) == 0x528, "Struct_1407a0090_mgr layout");
 }
@@ -338,7 +338,7 @@ uint32_t* MovementManager::Construct_1407a0090() {
     uint32_t* secondArr = mgr + 0x44;  // second array lives at +0x110 (src: GUESS (low))
     new ((void*)secondArr) SmallArr64();
 
-    char* streamBuf = (char*)((Struct_1407a0090_mgr*)mgr)->unk520;  // src: GUESS (medium) stream buffer base
+    char* streamBuf = (char*)((Struct_1407a0090_mgr*)mgr)->streamBuffer;  // src: GUESS (medium) stream buffer base
     if (streamBuf) {
         g_Main_Shutdown_ptr_3 = streamBuf - 0x520;
     } else {

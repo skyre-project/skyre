@@ -10,7 +10,7 @@ namespace {
 // Struct_140fe4bd0_src: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140fe4bd0_src {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char isValid[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fe4bd0_src) == 0x10, "Struct_140fe4bd0_src layout");
 }
@@ -35,7 +35,7 @@ TOStream* TOStream::Construct(void** src /* src: GUESS (high) */) {
                 cur = _InterlockedCompareExchange((volatile long*)&obj->refCount, expected + 0x1000, expected);
             } while (cur != expected);
         }
-        this->valid = *((char*)((Struct_140fe4bd0_src*)src)->unk08);
+        this->valid = *((char*)((Struct_140fe4bd0_src*)src)->isValid);
         BSFixedString_ctor_b1040(&this->fileName, src + 2);  // src: GUESS (low)
         (*(void**)this) = BSTIOStream_TOStream_BSIOStreamTraits_vftable;  // vtable pointer lives at offset 0
         return this;  // src: GUESS (low)

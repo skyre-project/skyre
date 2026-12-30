@@ -13,7 +13,7 @@ namespace {
 // Struct_141082ea0_ctx: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141082ea0_ctx {
     unsigned char _pad_0[0x4];
-    float unk04;  // 04
+    float mass;  // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141082ea0_ctx) == 0x8, "Struct_141082ea0_ctx layout");
 }
@@ -27,7 +27,7 @@ namespace {
 // Struct_141082fb0_refObj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141082fb0_refObj {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int userData;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141082fb0_refObj) == 0x14, "Struct_141082fb0_refObj layout");
 }
@@ -127,7 +127,7 @@ int bhkShape::CalcMass(char* ctx /* src: GUESS (low) */) {
     hkReferencedObject* referencedObject = this->referencedObject;
     if (!referencedObject)
         return 1;
-    hkpInertiaTensorComputer_computeShapeVolumeMassProperties(referencedObject, ((Struct_141082ea0_ctx*)ctx)->unk04, ctx);
+    hkpInertiaTensorComputer_computeShapeVolumeMassProperties(referencedObject, ((Struct_141082ea0_ctx*)ctx)->mass, ctx);
     return 0;
 }
 
@@ -152,7 +152,7 @@ unsigned long long bhkShape::GetCinfo(unsigned* outValue /* src: GUESS (high) */
     bhkRefObject* self = (bhkRefObject*)this;
     hkReferencedObject* refObj = self->referencedObject;  // src: GUESS (medium) (hkRefPtr at +0x10)
     if (refObj) {
-        unsigned value = ((Struct_141082fb0_refObj*)refObj)->unk10;  // src: GUESS (high) (value read from referenced object +0x10)
+        unsigned value = ((Struct_141082fb0_refObj*)refObj)->userData;  // src: GUESS (high) (value read from referenced object +0x10)
         *outValue = value;
         return value;  // src: GUESS (low)
     }

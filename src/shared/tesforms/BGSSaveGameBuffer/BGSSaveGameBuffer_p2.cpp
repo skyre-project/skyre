@@ -17,7 +17,7 @@
 namespace {
 // Struct_140639a80_dst: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140639a80_dst {
-    unsigned short unk00;               // 00
+    unsigned short idLowBytes;               // 00  src: GUESS (low)
     char recTag;                         // 02  src: GUESS (low)
     unsigned char _pad_3[0x5];
 };
@@ -118,7 +118,7 @@ void BGSSaveGameBuffer::WriteNumericID(ptrdiff_t numericId /* src: GUESS (low) *
     this->ExpandBuffer(pos + 3, output, p4);
     if (!((BGSSaveLoadManager*)pSaveLoadManager)->simulatedMode) {
         Struct_140639a80_dst* dst = (Struct_140639a80_dst*)((char*)this->buffer + pos);  // src: GUESS (medium)
-        dst->unk00 = record16;
+        dst->idLowBytes = record16;
         dst->recTag = recTag;
     }
     if (newPos > this->bufferPosition)

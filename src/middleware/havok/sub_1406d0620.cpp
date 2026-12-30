@@ -7,7 +7,7 @@
 namespace {
 // Struct_1406d0620_a1: a record only this function uses, as far as it is known; src: SHAPE (the class is hkpAllCdBodyPairCollector, field names from there)
 struct Struct_1406d0620_a1 {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     void* hits;                        // 10
     unsigned int hitCount;                 // 18  src: GUESS (medium)
@@ -22,7 +22,7 @@ extern "C" char DAT_1420bce08[];
 
 extern "C" void** sub_1406d0620(Struct_1406d0620_a1* self) {
     try {
-        self->unk00 = hkpAllCdBodyPairCollector_vftable;
+        self->vtbl = hkpAllCdBodyPairCollector_vftable;
         self->hitCount = 0;
         int unk1C = self->capacityAndFlags;
         if (unk1C >= 0) {
@@ -31,7 +31,7 @@ extern "C" void** sub_1406d0620(Struct_1406d0620_a1* self) {
         }
         self->hits = 0;
         self->capacityAndFlags = 0x80000000u;
-        self->unk00 = hkpCdBodyPairCollector_vftable;
+        self->vtbl = hkpCdBodyPairCollector_vftable;
         return (void**)hkpCdBodyPairCollector_vftable;
     } catch (...) {
         throw;

@@ -6,7 +6,7 @@ namespace {
 // Struct_1410b7f60_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410b7f60_self {
     unsigned char _pad_0[0x298];
-    char* unk298;  // 298
+    char* inStream;  // 298  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410b7f60_self) == 0x2A0, "Struct_1410b7f60_self layout");
 }
@@ -24,7 +24,7 @@ static_assert(sizeof(Struct_1410b7f60_target) == 0x18, "Struct_1410b7f60_target 
 
 // Forwards arg to the function pointer at target+0x10 with size 0x30 and accumulates the int result into target+8.
 extern "C" int sub_1410b7f60(bhkHingeLimitsConstraint* self /* src: GUESS (medium) */, long long arg /* src: GUESS (low) */) {
-    bhkSerializable* target = (bhkSerializable*)((Struct_1410b7f60_self*)self)->unk298;  // src: GUESS (medium)
+    bhkSerializable* target = (bhkSerializable*)((Struct_1410b7f60_self*)self)->inStream;  // src: GUESS (medium)
     int bufSize = 0x30;  // src: GUESS (medium)  in/out size passed by pointer
     int result = ((int (*)(void*, long long, int, int*, int))(target->referencedObject))(target, arg, 0x30, &bufSize, 1);  // src: GUESS (medium)
     *(int*)&target->_refCount += result;

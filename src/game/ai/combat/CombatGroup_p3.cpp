@@ -70,7 +70,7 @@ namespace {
 // Struct_140819190_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140819190_entry {
     unsigned char _pad_0[0xA0];
-    unsigned int unkA0;  // A0
+    unsigned int memberHandle;  // A0  src: GUESS (medium)
     unsigned char _pad_A4[0x4];
 };
 static_assert(sizeof(Struct_140819190_entry) == 0xA8, "Struct_140819190_entry layout");
@@ -82,7 +82,7 @@ namespace {
 // Struct_14081ec40_arr: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14081ec40_arr {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int capacity;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14081ec40_arr) == 0xC, "Struct_14081ec40_arr layout");
 }
@@ -91,7 +91,7 @@ namespace {
 // Struct_14081ec40_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14081ec40_self {
     unsigned char _pad_0[0x160];
-    unsigned char unk160[0x8];  // 160  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x8];  // 160  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of CombatGroup)
 };
 static_assert(sizeof(Struct_14081ec40_self) == 0x168, "Struct_14081ec40_self layout");
 }
@@ -183,7 +183,7 @@ extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(void*, void*) th
 namespace {
 // Struct_14081bc10_unk20_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14081bc10_unk20_el {
-    unsigned int unk00;                 // 00
+    unsigned int memberHandle;                 // 00  src: GUESS (medium)
     unsigned char _pad_4[0x8];          // 04
 };
 static_assert(sizeof(Struct_14081bc10_unk20_el) == 0xC, "Struct_14081bc10_unk20_el layout");
@@ -341,7 +341,7 @@ void CombatGroup::RemoveMember(Actor* ref /* src: GUESS (medium) reference being
             if (left != 0) {
                 for (; recordIdx < self->targetCount; ++recordIdx) {
                     Struct_140819190_entry* entry = &((Struct_140819190_entry*)self->targets)[(u64)recordIdx];  // src: GUESS (medium) 0xa8-byte record
-                    if ((u32)entry->unkA0 == refHandle) entry->unkA0 = (*(u32*)&BSUntypedPointerHandle_16_10_hNull);
+                    if ((u32)entry->memberHandle == refHandle) entry->memberHandle = (*(u32*)&BSUntypedPointerHandle_16_10_hNull);
                 }
             }
             if (bDebugCombatGroups_Combat && VF((char*)ref, SlotOf(TESObjectREFR, Get3D2), void*(char*))((char*)ref))
@@ -364,7 +364,7 @@ void CombatGroup::AddSearchLocation(void* pos__p, float dur /* src: GUESS (mediu
     SKD_FN(14081ec40);
     CombatGroup* self = this;
     Entry* pos /* src: GUESS (medium) */ = (Entry*)pos__p;
-    Lock lock((char*)((Struct_14081ec40_self*)self)->unk160);  // src: GUESS (medium)  guard for the entry array
+    Lock lock((char*)((Struct_14081ec40_self*)self)->lock);  // src: GUESS (medium)  guard for the entry array
     float scale[3];  // src: GUESS (high)  per-axis distance weights {1,1,0.25}
     scale[0] = 1.0f;
     scale[1] = 1.0f;
@@ -387,7 +387,7 @@ void CombatGroup::AddSearchLocation(void* pos__p, float dur /* src: GUESS (mediu
     u32 idx;  // src: GUESS (medium)  index of the appended slot
     {
         Functor f(vtbl_1417e16e8, arr);  // src: GUESS (medium)
-        idx = BSTArrayBase_AddUninitialized(arr + 2, &f, ((Struct_14081ec40_arr*)arr)->unk08, 0x20);
+        idx = BSTArrayBase_AddUninitialized(arr + 2, &f, ((Struct_14081ec40_arr*)arr)->capacity, 0x20);
     }
     Entry* n = *arr + idx;  // src: GUESS (medium)  new entry
     n->x = ex;
@@ -453,7 +453,7 @@ Actor* CombatGroup::FindRandomMember(TESObjectREFR* skipRef /* src: GUESS (low) 
     BSTArrayBase_InitialReserve(&f.cnt, scanAlloc, entryCount, 8);
     scanAlloc[0] = BSTArrayBase_IAllocatorFunctor_vftable;
     for (i = 0; i < owner->memberArray.size; ++i) {
-        handleId = ARRAY_ELEMENT(Struct_14081bc10_unk20_el, owner->memberArray.data, i)->unk00;
+        handleId = ARRAY_ELEMENT(Struct_14081bc10_unk20_el, owner->memberArray.data, i)->memberHandle;
         handleOut = 0;
         BSPointerHandleManagerInterface_GetSmartPointer_676c0(&handleId, &handleOut);
         char* ref = handleOut;  // src: GUESS (medium)

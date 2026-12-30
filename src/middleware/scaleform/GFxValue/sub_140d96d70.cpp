@@ -104,7 +104,7 @@ static_assert(sizeof(Struct_140d96d70_r) == 0x25E4, "Struct_140d96d70_r layout")
 namespace {
 // Struct_140d96d70_desc: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d96d70_desc {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     void* imgRes;                        // 10  src: GUESS (low)
@@ -326,9 +326,9 @@ extern "C" void sub_140d96d70(GFxEditTextCharacter* textField /* src: GUESS (med
     void* heap = ((Struct_140d96d70_xF0*)(((Struct_140d96d70_unk30*)(void*)call->Env)->globalContext))->heap;
     Struct_140d96d70_desc* desc = (Struct_140d96d70_desc*)(*(void* (**)(void*, size_t, size_t))(*(long long*)heap + 0x50))(heap, 0x48, 0);
     if (desc) {
-        desc->unk00 = vtbl_1418ef390;
+        desc->vtbl = vtbl_1418ef390;
         desc->refCount = 1;
-        desc->unk00 = vtbl_141a2f228;
+        desc->vtbl = vtbl_141a2f228;
         desc->imgRes = 0;
         desc->unk18 = 0;
         desc->unk20 = 0;

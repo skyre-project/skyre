@@ -20,9 +20,9 @@ namespace {
 // Struct_140f172f0_pkObject: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f172f0_pkObject {
     unsigned char _pad_0[0x70];
-    int unk70;  // 70
+    int triListLength;  // 70  src: GUESS (low) (field of NiTriShapeData)
     unsigned char _pad_74[0x4];
-    void* unk78;  // 78
+    void* pusTriList;  // 78  src: GUESS (low) (field of NiTriShapeData)
 };
 static_assert(sizeof(Struct_140f172f0_pkObject) == 0x80, "Struct_140f172f0_pkObject layout");
 }
@@ -145,7 +145,7 @@ bool NiTriShapeData::IsEqual(NiObject* pkObject /* name src: FO4_PDB */) {
     bool equal = false;  // src: GUESS (low) (only false-initialised result returned on the fall-through path)
     if (this->NiTriBasedGeomData::IsEqual(pkObject)) {
         int count = this->triListLength;  // src: GUESS (medium)
-        if (count == ((Struct_140f172f0_pkObject*)pkObject)->unk70 && !crt_memcmp(this->pusTriList, ((Struct_140f172f0_pkObject*)pkObject)->unk78, (unsigned)(2 * count))) {
+        if (count == ((Struct_140f172f0_pkObject*)pkObject)->triListLength && !crt_memcmp(this->pusTriList, ((Struct_140f172f0_pkObject*)pkObject)->pusTriList, (unsigned)(2 * count))) {
             return true;
         }
     }
@@ -360,7 +360,7 @@ unsigned long long NiTriShapeData::CalculateNormals_140f1f0a0() {
 NiTriShapeData* NiTriShapeData::CreateObject() {
     SKD_FN(140f17350);
     ModuleTlsBlock* tls = (ModuleTlsBlock*)*(char**)((char*)__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);
-    TagScope g((unsigned*)&tls->allocTag, 0x3d);
+    TagScope g((unsigned*)&tls->memContext, 0x3d);
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     NiTriShapeData* p = (NiTriShapeData*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x80, 0, 0);

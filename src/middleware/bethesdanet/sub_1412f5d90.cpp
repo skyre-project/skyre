@@ -7,7 +7,7 @@ namespace {
 // Struct_1412f5d90_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412f5d90_a1 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char callback[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412f5d90_a1) == 0x10, "Struct_1412f5d90_a1 layout");
 }
@@ -32,7 +32,7 @@ extern "C" unsigned long long* sub_1412f5d90(Struct_1412f5d90_a1* self /* src: G
     Hold h;
     h.p = out;
     Arr220 array;
-    bnet_detail_CallbackImpl_1_EventResponse_HttpResponseInfo_ctor(&array, &self->unk08);
+    bnet_detail_CallbackImpl_1_EventResponse_HttpResponseInfo_ctor(&array, &self->callback);
     unsigned long long* functional = (unsigned long long*)bnet_std_Functional_ctor_f4f00(&h, &array, buffer, room);
     out[0] = functional[0];
     out[1] = functional[1];

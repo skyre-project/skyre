@@ -36,7 +36,7 @@ namespace {
 struct Struct_1404b4d70_data {
     unsigned char _pad_0[0x28];
     unsigned int unk28;                 // 28
-    float unk2C;                        // 2C
+    float scale;                        // 2C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1404b4d70_data) == 0x30, "Struct_1404b4d70_data layout");
 }
@@ -170,7 +170,7 @@ bool BSTempEffectSPG::Update(float deltaTime /* src: GUESS (medium) */) {
         if (reverse)
             fadeRatio = kFloat_1_copy10 - fadeRatio;
     }
-    float scale = fadeRatio * ((Struct_1404b4d70_data*)this->data->data.data)->unk2C;  // src: GUESS (low)
+    float scale = fadeRatio * ((Struct_1404b4d70_data*)this->data->data.data)->scale;  // src: GUESS (low)
     if (scale <= 0.0f)
         return 0;
     NiNode* cellNode = TESObjectCELL_Get3D((char*)g_pPlayer->parentCell);  // src: GUESS (medium)

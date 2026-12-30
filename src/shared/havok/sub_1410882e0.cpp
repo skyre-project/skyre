@@ -8,15 +8,15 @@ namespace {
 // Struct_1410882e0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410882e0_self {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int position;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    void* unk10;  // 10
+    void* readFn;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410882e0_self) == 0x18, "Struct_1410882e0_self layout");
 }
 extern "C" int sub_1410882e0(Struct_1410882e0_self* self /* src: GUESS (medium) */, Opaque_1410882e0_query* query /* src: GUESS (low) */, int index /* src: GUESS (low) */) {
     int bufSize = 0x40;  // src: GUESS (low)
-    int result = (((int (*)(void*, void*, int, int*, int))self->unk10))(self, query, index << 6, &bufSize, 1);  // src: GUESS (medium)
-    self->unk08 += result;  // accumulate into the running total at +8
+    int result = (((int (*)(void*, void*, int, int*, int))self->readFn))(self, query, index << 6, &bufSize, 1);  // src: GUESS (medium)
+    self->position += result;  // accumulate into the running total at +8
     return result;
 }

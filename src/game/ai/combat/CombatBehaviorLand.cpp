@@ -44,7 +44,7 @@ namespace {
 // Struct_1408ab2d0_tlsBase: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408ab2d0_tlsBase {
     unsigned char _pad_0[0x6A0];
-    char* combatThread;  // 6A0  src: GUESS (medium)
+    char* currentThread;  // 6A0  // src: LE_MAP (CombatBehaviorController::pCurrentThread)
 };
 static_assert(sizeof(Struct_1408ab2d0_tlsBase) == 0x6A8, "Struct_1408ab2d0_tlsBase layout");
 }
@@ -159,7 +159,7 @@ static_assert(sizeof(Struct_1408ab630_result) == 0xCC, "Struct_1408ab630_result 
 namespace {
 // Struct_1408ab630_tlsSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408ab630_tlsSlot {
-    Struct_1408ab630_unk00* combatThread;  // 00  src: GUESS (medium)
+    Struct_1408ab630_unk00* currentThread;  // 00  src: LE_MAP (CombatBehaviorController::pCurrentThread)
 };
 static_assert(sizeof(Struct_1408ab630_tlsSlot) == 0x8, "Struct_1408ab630_tlsSlot layout");
 }
@@ -209,7 +209,7 @@ void CombatBehaviorLand::Enter() {
     CombatBehaviorLand* landState = this;
     if (unsigned_int_CombatBehaviorTrackedFlightAction_CombatBehaviorLand_uiActiveCount <= 1 && unsigned_CombatBehaviorGroundAttack_uiActiveCount <= 1) {
         Struct_1408ab2d0_tlsBase* tlsBase = (Struct_1408ab2d0_tlsBase*)((char**)__readgsqword(0x58))[_tls_index];
-        Struct_1408ab2d0_mgr* mgr = (Struct_1408ab2d0_mgr*)*(char**)(((Struct_1408ab2d0_unk6A0*)tlsBase->combatThread)->behaviorController + 0x20);
+        Struct_1408ab2d0_mgr* mgr = (Struct_1408ab2d0_mgr*)*(char**)(((Struct_1408ab2d0_unk6A0*)tlsBase->currentThread)->behaviorController + 0x20);
 
         Actor* actor = nullptr;
         unsigned int hVal = 0;
@@ -324,7 +324,7 @@ void CombatBehaviorLand::Enter() {
 
     if (!landState->path) {
         Struct_1408ab2d0_tlsBase* tlsBase = (Struct_1408ab2d0_tlsBase*)((char**)__readgsqword(0x58))[_tls_index];
-        Opaque_1408ab2d0_p* p = (Opaque_1408ab2d0_p*)tlsBase->combatThread;
+        Opaque_1408ab2d0_p* p = (Opaque_1408ab2d0_p*)tlsBase->currentThread;
         CombatBehaviorThread_SetStatus((char*)p, (char*)1);
         CombatBehaviorThread_Ascend((char*)p);
     }
@@ -357,7 +357,7 @@ long long CombatBehaviorLand::Update() {
         }
 
         Struct_1408ab630_tlsSlot* tlsSlot = (Struct_1408ab630_tlsSlot*)(TlsBase() + 0x6a0);  // src: GUESS (low)
-        Struct_1408ab630_info* info = (Struct_1408ab630_info*)((Struct_1408ab630_unk158*)tlsSlot->combatThread->unk158)->combatController;  // src: GUESS (low)
+        Struct_1408ab630_info* info = (Struct_1408ab630_info*)((Struct_1408ab630_unk158*)tlsSlot->currentThread->unk158)->combatController;  // src: GUESS (low)
         Struct_1408ab630_resolved* resolved = 0;  // src: GUESS (low)
         Struct_1408ab630_result* result;  // src: GUESS (low)
         int flag;  // src: GUESS (low)
@@ -399,7 +399,7 @@ long long CombatBehaviorLand::Update() {
         (void)resultCopy;
         if (((result->actorStateFlags) & 0x1c0000) == 0 ||
             ((result->actorStateFlags) & 0x1c0000) == 0x140000)
-            CombatBehaviorThread_Ascend((char*)tlsSlot->combatThread);  // CombatBehaviorThread::Ascend
+            CombatBehaviorThread_Ascend((char*)tlsSlot->currentThread);  // CombatBehaviorThread::Ascend
         if (resolved) {
             long prev = _InterlockedExchangeAdd((volatile long*)&resolved->refCount, -1);  // src: GUESS (low)
             unsigned int newCount = prev - 1;  // src: GUESS (low)

@@ -8,7 +8,7 @@
 namespace {
 // Struct_140ee89c0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ee89c0_self {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned long long elements;           // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ee89c0_self) == 0x10, "Struct_140ee89c0_self layout");
@@ -23,7 +23,7 @@ struct Opaque_140ee8a80_vtbl;
 namespace {
 // Struct_140ee8a80_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ee8a80_self {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     void* elements;                        // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ee8a80_self) == 0x10, "Struct_140ee8a80_self layout");
@@ -34,7 +34,7 @@ extern "C" char DAT_141a470c8[];
 namespace {
 // Struct_141084a40_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141084a40_self {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     void* elements;                        // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141084a40_self) == 0x10, "Struct_141084a40_self layout");
@@ -44,7 +44,7 @@ extern "C" void NiPointer_dtor_f84d0(void*);
 namespace {
 // Struct_141084aa0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141084aa0_self {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     void* elements;                        // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141084aa0_self) == 0x10, "Struct_141084aa0_self layout");
@@ -71,7 +71,7 @@ void** NiTLargeArray::Destruct_140ee89c0() {
     void** vtblPtr;  // src: GUESS (medium)
     try {
         vtblPtr = (void**)NiTLargeArray_NiPointer_NiObject_NiTNewInterface_NiPointer_NiObject_vftable;
-        self->unk00 = NiTLargeArray_NiPointer_NiObject_NiTNewInterface_NiPointer_NiObject_vftable;
+        self->vtbl = NiTLargeArray_NiPointer_NiObject_NiTNewInterface_NiPointer_NiObject_vftable;
         unsigned long long elements = self->elements;  // src: GUESS (medium)
         if (elements) {
             // the element count sits in the 8 bytes just before the element data
@@ -92,7 +92,7 @@ void** NiTLargeArray::Destruct_140ee8a80() {
     Struct_140ee8a80_self* self /* src: GUESS (high) */ = (Struct_140ee8a80_self*)this;
     Opaque_140ee8a80_vtbl* vtable = (Opaque_140ee8a80_vtbl*)NiTLargeArray_NiPointer_NiObject_NiTNewInterface_NiPointer_NiObject_vftable;  // src: GUESS (medium) vtable pointer reused as return value
     try {
-        self->unk00 = NiTLargeArray_NiPointer_NiObject_NiTNewInterface_NiPointer_NiObject_vftable;
+        self->vtbl = NiTLargeArray_NiPointer_NiObject_NiTNewInterface_NiPointer_NiObject_vftable;
         NiObject** elements = (NiObject**)self->elements;  // src: GUESS (medium) data pointer at self+8 (NiPointer<NiObject> slots, 8 bytes each)
         if (elements) {
             // element count is stored in the 8 bytes just before the data
@@ -127,7 +127,7 @@ void** NiTLargeArray::Destruct_141084a40() {
     Struct_141084a40_self* self /* src: GUESS (medium) */ = (Struct_141084a40_self*)this;
     void** vtable_ptr = (void**)NiTLargeArray_hkNiTriStripsData_NiTNewInterface_hkNiTriStripsData_vftable;  // src: GUESS (medium) vtable address, returned when no elements
     try {
-        self->unk00 = NiTLargeArray_hkNiTriStripsData_NiTNewInterface_hkNiTriStripsData_vftable;  // install the array vtable first
+        self->vtbl = NiTLargeArray_hkNiTriStripsData_NiTNewInterface_hkNiTriStripsData_vftable;  // install the array vtable first
         void* elements = self->elements;  // src: GUESS (medium) element buffer pointer
         if (elements) {
             unsigned long long* header = (unsigned long long*)((char*)elements - 8);  // src: GUESS (medium) count stored before the buffer
@@ -147,7 +147,7 @@ void** NiTLargeArray::Destruct_141084aa0() {
     SKD_FN(141084aa0);
     Struct_141084aa0_self* self /* src: GUESS (high) */ = (Struct_141084aa0_self*)this;
     void** vtable = (void**)NiTLargeArray_hkNiTriStripsData_NiTNewInterface_hkNiTriStripsData_vftable;  // src: GUESS (high) vtable global
-    self->unk00 = NiTLargeArray_hkNiTriStripsData_NiTNewInterface_hkNiTriStripsData_vftable;
+    self->vtbl = NiTLargeArray_hkNiTriStripsData_NiTNewInterface_hkNiTriStripsData_vftable;
     char* elements = (char*)self->elements;  // src: GUESS (medium) element block at +8
     if (elements) {
         // The element count sits in an 8-byte header just before the data.

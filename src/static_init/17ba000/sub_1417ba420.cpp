@@ -7,8 +7,8 @@ namespace {
 // Struct_1417ba420_v0: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1417ba420_v0 {
     char* unk00;                        // 00
-    unsigned char unk08[0x4];           // 08  src: SHAPE (embedded object: address only)
-    int unk0C;                          // 0C
+    unsigned char useCount[0x4];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    int weakCount;                          // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1417ba420_v0) == 0x10, "Struct_1417ba420_v0 layout");
 }
@@ -21,10 +21,10 @@ long long sub_1417ba420() {
     Struct_1417ba420_v0* stdRef = (Struct_1417ba420_v0*)DAT_1433593d0;
     long result;
     if (stdRef) {
-        result = _InterlockedExchangeAdd((volatile long*)&stdRef->unk08, -1);
+        result = _InterlockedExchangeAdd((volatile long*)&stdRef->useCount, -1);
         if (result == 1) {
             result = ((long long (*)(void *))(*(StdRefCountBase_vtbl**)stdRef)->Destroy)(stdRef);  // class: GUESS (confidence: low) (read, not recorded)
-            if (_InterlockedExchangeAdd((volatile long*)&stdRef->unk0C, -1) == 1)
+            if (_InterlockedExchangeAdd((volatile long*)&stdRef->weakCount, -1) == 1)
                 return ((long long (*)(void *))(*(StdRefCountBase_vtbl**)stdRef)->DeleteThis)(stdRef);  // class: GUESS (confidence: low) (read, not recorded)
         }
     }

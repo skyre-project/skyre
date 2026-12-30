@@ -7,7 +7,7 @@ namespace {
 // Struct_14019afb0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14019afb0_node {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char next[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14019afb0_node) == 0x10, "Struct_14019afb0_node layout");
 }
@@ -25,7 +25,7 @@ extern "C" void* sub_14019afb0(SettingCollection* self /* src: GUESS (medium) */
         Struct_14019afb0_node* node = (Struct_14019afb0_node*)((void**)self)[0x24];  // src: GUESS (medium)
         if (node) {
             do {
-                void** nextSlot = (void**)&node->unk08;  // src: GUESS (low)
+                void** nextSlot = (void**)&node->next;  // src: GUESS (low)
                 node = (Struct_14019afb0_node*)*nextSlot;
                 *nextSlot = 0;
                 Opaque_14019afb0_head* head = (Opaque_14019afb0_head*)((void**)self)[0x24];  // src: GUESS (medium)

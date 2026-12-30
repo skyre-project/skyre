@@ -24,7 +24,7 @@ namespace {
 // Struct_140f824c0_handle60: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f824c0_handle60 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f824c0_handle60) == 0x10, "Struct_140f824c0_handle60 layout");
 }
@@ -64,7 +64,7 @@ namespace {
 // Struct_140f824c0_handle58: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f824c0_handle58 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f824c0_handle58) == 0xC, "Struct_140f824c0_handle58 layout");
 }
@@ -355,7 +355,7 @@ void NiPathController::LinkObject(NiStream* stream /* src: GUESS (medium) */) {
     NiRefObject* oldHandle58 = (NiRefObject*)this->pathData;  // src: GUESS (medium)
     if ((volatile long*)oldHandle58 != (volatile long*)handle58) {
         if (handle58)
-            _InterlockedIncrement((volatile long*)&handle58->unk08);
+            _InterlockedIncrement((volatile long*)&handle58->refCount);
         this->pathData = handle58;
         if (oldHandle58 && _InterlockedExchangeAdd((volatile long*)&oldHandle58->_refCount, -1) == 1)
             oldHandle58->DeleteThis();
@@ -365,7 +365,7 @@ void NiPathController::LinkObject(NiStream* stream /* src: GUESS (medium) */) {
     NiFloatData* oldHandle60 = this->pctData;  // src: GUESS (medium)
     if ((volatile long*)oldHandle60 != (volatile long*)handle60) {
         if (handle60)
-            _InterlockedIncrement((volatile long*)handle60->unk08);
+            _InterlockedIncrement((volatile long*)handle60->refCount);
         *(void**)&this->pctData = handle60;
         if (oldHandle60 && _InterlockedExchangeAdd((volatile long*)&oldHandle60->_refCount, -1) == 1)
             ((NiRefObject*)oldHandle60)->DeleteThis();

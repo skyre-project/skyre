@@ -75,7 +75,7 @@ namespace {
 // Struct_141230e50_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141230e50_self {
     unsigned char _pad_0[0xBC];
-    unsigned char unkBC[0x4];  // BC  src: SHAPE (embedded object: address only)
+    unsigned char correction[0x4];  // BC  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141230e50_self) == 0xC0, "Struct_141230e50_self layout");
 }
@@ -372,7 +372,7 @@ long long MovementTweenerArbiter::Reset() {
 char MovementTweenerArbiter::SetupTweenerForNextAnim(Opaque_141230e50_a2* arCorrection /* name src: FO4_PDB */) {
     SKD_FN(141230e50);
     IMovementSetTweener* self = (IMovementSetTweener*)this;
-    MovementCorrection_assign(((Struct_141230e50_self*)self)->unkBC, arCorrection);
+    MovementCorrection_assign(((Struct_141230e50_self*)self)->correction, arCorrection);
     return 1;
 }
 

@@ -13,7 +13,7 @@ struct TESObjectREFR;
 namespace {
 // Struct_14037b3a0_targetLookup2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14037b3a0_targetLookup2 {
-    void* unk00;  // 00
+    void* controller;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14037b3a0_targetLookup2) == 0x8, "Struct_14037b3a0_targetLookup2 layout");
 }
@@ -72,7 +72,7 @@ extern "C" char sub_14037b3a0(SCRIPT_PARAMETER* self /* src: GUESS (high) */, SC
         char controlsDriven = (*(char (**)(void*))(*(char**)controls + 0x78))(controls);  // src: GUESS (medium) (current toggle state)
         // re-lookup after the state query, then flip to the opposite state
         Struct_14037b3a0_targetLookup2* targetLookup2 = (Struct_14037b3a0_targetLookup2*)Actor_QMovementControllerNPC((Actor*)target);  // src: GUESS (low) (lookup result)
-        char* controls2 = (char*)targetLookup2->unk00;  // src: GUESS (low) (inner object pointer)
+        char* controls2 = (char*)targetLookup2->controller;  // src: GUESS (low) (inner object pointer)
         if (controlsDriven) {
             (*(void (**)(void*))(*(char**)controls2 + 0x60))(controls2);
             PlayerCamera_pInstance->SetCameraTarget((TESObjectREFR*)g_pPlayer);
@@ -82,7 +82,7 @@ extern "C" char sub_14037b3a0(SCRIPT_PARAMETER* self /* src: GUESS (high) */, SC
         }
     }
     Struct_14037b3a0_targetLookup2* targetLookup3 = (Struct_14037b3a0_targetLookup2*)Actor_QMovementControllerNPC((Actor*)target);  // src: GUESS (low) (lookup result)
-    char* controls3 = (char*)targetLookup3->unk00;  // src: GUESS (low) (inner object pointer)
+    char* controls3 = (char*)targetLookup3->controller;  // src: GUESS (low) (inner object pointer)
     if ((*(char (**)(void*))(*(char**)controls3 + 0x78))(controls3))  // final state check, selects log message
         ConsoleLog_PrintLine(g_pConsoleLog, str_ToggleControlsDrivenActorMovementIsNow);
     else

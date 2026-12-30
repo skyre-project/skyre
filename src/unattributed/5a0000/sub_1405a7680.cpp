@@ -6,7 +6,7 @@ namespace {
 // Struct_1405a7680_table: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405a7680_table {
     unsigned char _pad_0[0x448];
-    int unk448;  // 448
+    int maxCodes;  // 448  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405a7680_table) == 0x44C, "Struct_1405a7680_table layout");
 }
@@ -19,8 +19,8 @@ extern "C" int sub_1405a7680(Struct_1405a4eb0* reader /* src: GUESS (medium) */,
     unsigned e = hi | lo;  // src: GUESS (low)
     int code = ((e & 0xFFu) << 8) | (e >> 8);  // src: GUESS (medium)
     int len = 0xA;  // src: GUESS (medium)
-    int* limit = &table->unk448;  // src: GUESS (medium)
-    if (code >= table->unk448) {
+    int* limit = &table->maxCodes;  // src: GUESS (medium)
+    if (code >= table->maxCodes) {
         do {
             ++len;
             ++limit;

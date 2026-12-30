@@ -8,7 +8,7 @@
 namespace {
 // Struct_140c825b0_result: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c825b0_result {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned int memSizeAndRefCount;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     void* contactMgr;                        // 10  src: GUESS (low)
@@ -28,6 +28,6 @@ extern "C" void* sub_140c825b0(void* a1, void* a2, void* a3, void* contactMgr /*
     result->memSizeAndRefCount = 0x1FFFF;
     result->contactMgr = contactMgr;
     result->contactPointId = 0xFFFF;
-    result->unk00 = hkpSymmetricAgentLinearCast_hkpSphereCapsuleAgent_vftable;
+    result->vtbl = hkpSymmetricAgentLinearCast_hkpSphereCapsuleAgent_vftable;
     return result;
 }

@@ -7,8 +7,8 @@ namespace {
 // Struct_14051e690_manager: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14051e690_manager {
     unsigned char _pad_0[0x1F8];
-    unsigned char unk1F8[0x180];        // 1F8  src: SHAPE (embedded object: address only)
-    unsigned int unk378;                // 378
+    unsigned char releaseQueue[0x180];        // 1F8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned int stamp;                // 378  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14051e690_manager) == 0x37C, "Struct_14051e690_manager layout");
 }
@@ -32,7 +32,7 @@ extern "C" long long* sub_14051e690(long long* slot /* src: GUESS (medium) */, S
             // Last reference: try to mark the object as being destroyed.
             refState = _InterlockedCompareExchange((volatile long*)&oldObj->stateAndRefCount, 0x40000000L, 0x30000001L);
             if (refState == 0x30000001u) {
-                BSResource_EntryBucketQueue_Push(&manager->unk1F8, oldObj, manager->unk378 + 0xf);
+                BSResource_EntryBucketQueue_Push(&manager->releaseQueue, oldObj, manager->stamp + 0xf);
                 return slot;  // src: GUESS (low)
             }
             continue;

@@ -36,7 +36,7 @@ namespace {
 // Struct_1406b8080_holderObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406b8080_holderObj {
     void* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1406b8080_holderObj) == 0x10, "Struct_1406b8080_holderObj layout");
@@ -310,7 +310,7 @@ void IAnimationGraphManagerHolder::ForEachContainerElement(Struct_1405561a0* cal
     Struct_1406b8080_holderObj* holderObj = (Struct_1406b8080_holderObj*)holder.ptr;  // src: GUESS (medium)
     if (holderObj) {
         // last reference drops -> release through vfn[0]
-        if (_InterlockedExchangeAdd((volatile long*)&holderObj->unk08, -1) == 1) ((PolymorphicObject*)holderObj)->DeletingDtor(1);
+        if (_InterlockedExchangeAdd((volatile long*)&holderObj->refCount, -1) == 1) ((PolymorphicObject*)holderObj)->DeletingDtor(1);
     }
 }
 

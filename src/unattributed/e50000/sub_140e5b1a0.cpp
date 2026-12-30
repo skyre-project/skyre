@@ -10,7 +10,7 @@ namespace {
 // Struct_140e5b1a0_block: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e5b1a0_block {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long sizeMask;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e5b1a0_block) == 0x10, "Struct_140e5b1a0_block layout");
 }
@@ -25,7 +25,7 @@ extern "C" long long sub_140e5b1a0(Struct_140e5b0c0* recordBlock /* src: GUESS (
     Struct_140e5b1a0_block* block = (Struct_140e5b1a0_block*)recordBlock->table;  // src: GUESS (medium) the record block base
     if (recordBlock->table) {
         s64 offset = 0;  // src: GUESS (high) byte offset into the 0x20-byte records
-        long long remaining = block->unk08 + 1;  // src: GUESS (medium) count stored at +8, plus one
+        long long remaining = block->sizeMask + 1;  // src: GUESS (medium) count stored at +8, plus one
         do {
             char* record = (char*)recordBlock->table;  // src: GUESS (medium) current record block
             if (*(long long*)(record + offset + 0x10) != -2) {  // -2 marks a record already released

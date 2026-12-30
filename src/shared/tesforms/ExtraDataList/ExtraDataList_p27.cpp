@@ -11,7 +11,7 @@ namespace {
 // Struct_140169f70_existing: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140169f70_existing {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int container;  // 10  src: GUESS (low) (field of ExtraSpawnContainer)
 };
 static_assert(sizeof(Struct_140169f70_existing) == 0x14, "Struct_140169f70_existing layout");
 }
@@ -85,7 +85,7 @@ void ExtraDataList::SetSpawnContainer(int* newId /* src: GUESS (medium) */) {
             container->id = *newId;
             this->Add((BSExtraData*)container);
         } else {
-            existing->unk10 = *newId;
+            existing->container = *newId;
         }
     }
 }

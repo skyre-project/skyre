@@ -15,7 +15,7 @@ namespace {
 // Struct_140d94160_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d94160_v6 {
     unsigned char _pad_0[0xF0];
-    long long unkF0;  // F0
+    long long stringContext;  // F0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d94160_v6) == 0xF8, "Struct_140d94160_v6 layout");
 }
@@ -68,7 +68,7 @@ extern "C" void* sub_140d94160(GFxEditTextCharacter* self) {
         *(long long*)&textFieldObject->pTextField = GRefCountWeakSupportImpl_CreateWeakProxy((char*)self);
         Struct_140d94160_v6* asEnvironment = (Struct_140d94160_v6*)((void* (*)(void*))((const GFxEditTextCharacter_vtbl*)self->__vftable)->GetASEnvironment_1C)(self);
         GFxValueStorage* unkA8 = (GFxValueStorage*)self->prototype;
-        long long* unkF0 = &asEnvironment->unkF0;
+        long long* unkF0 = &asEnvironment->stringContext;
         if (!textFieldObject->pProto) {
             Struct_140d94160_v9* unk20 = (Struct_140d94160_v9*)textFieldObject->unk20;
             long long constructorName = *(long long*)unkF0 + 0x280;

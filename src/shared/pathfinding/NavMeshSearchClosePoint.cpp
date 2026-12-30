@@ -45,7 +45,7 @@ namespace {
 // Struct_1404e78d0_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404e78d0_refObj {
     void* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1404e78d0_refObj) == 0x10, "Struct_1404e78d0_refObj layout");
@@ -55,7 +55,7 @@ namespace {
 // Struct_1404e96f0_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404e96f0_refObj {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1404e96f0_refObj) == 0x10, "Struct_1404e96f0_refObj layout");
@@ -285,7 +285,7 @@ void NavMeshSearchClosePoint::Destruct() {
     (*(void**)this) = vtbl_1418de238;
     Struct_1404e78d0_refObj* refObj = (Struct_1404e78d0_refObj*)this->currentRequest;  // src: GUESS (medium) ref-counted object held at +0x160
     // refcount lives at +8; last release calls the object's slot-0 destructor
-    if (refObj && _InterlockedExchangeAdd((long*)&refObj->unk08, -1) == 1)
+    if (refObj && _InterlockedExchangeAdd((long*)&refObj->refCount, -1) == 1)
         ((PolymorphicObject*)refObj)->DeletingDtor(1);
     this->Destruct_1404e91f0();
 }
@@ -563,7 +563,7 @@ NavMeshSearchClosePoint* NavMeshSearchClosePoint::DeletingDtor(unsigned int flag
     (*(void**)this) = NavMeshSearchClosePoint_vftable;
     Struct_1404e96f0_refObj* refObj = (Struct_1404e96f0_refObj*)this->currentRequest;  // src: GUESS (medium) (ref-counted member at +0x160)
     // Drop one reference; the last release destroys the object through its vtable slot 0.
-    if (refObj && _InterlockedExchangeAdd((volatile long*)&refObj->unk08, -1) == 1)
+    if (refObj && _InterlockedExchangeAdd((volatile long*)&refObj->refCount, -1) == 1)
         ((PolymorphicObject*)refObj)->DeletingDtor(1);
     this->Destruct_1404e91f0();  // src: GUESS (low)
     if (flag & 1)

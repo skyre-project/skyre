@@ -39,7 +39,7 @@ namespace {
 // Struct_1404d7130_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404d7130_p {
     unsigned char _pad_0[0x14];
-    unsigned int unk14;  // 14
+    unsigned int formID;  // 14  src: GUESS (low) (field of TESObjectREFR)
 };
 static_assert(sizeof(Struct_1404d7130_p) == 0x18, "Struct_1404d7130_p layout");
 }
@@ -89,8 +89,8 @@ namespace {
 // Struct_1404dad80_record: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404dad80_record {
     unsigned char _pad_0[0x10];
-    int unk10;                          // 10
-    int unk14;                          // 14
+    int worldSpaceID;                          // 10  src: GUESS (medium)
+    int cellKey;                          // 14  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404dad80_record) == 0x18, "Struct_1404dad80_record layout");
 }
@@ -281,7 +281,7 @@ namespace {
 struct TlsTag {
     int* slot;  // src: GUESS (medium)
     int old;  // src: GUESS (medium)
-    TlsTag(char* blk /* src: GUESS (medium) */) : slot((int*)&((ModuleTls*)blk)->allocTag), old(((ModuleTls*)blk)->allocTag) { *slot = 0x4b; }
+    TlsTag(char* blk /* src: GUESS (medium) */) : slot((int*)&((ModuleTls*)blk)->memContext), old(((ModuleTls*)blk)->memContext) { *slot = 0x4b; }
     ~TlsTag() { *slot = old; }
 };
 }
@@ -463,7 +463,7 @@ unsigned Pathing::GetSelectedDebugRef() {
     g.p = 0;
     BSPointerHandleManagerInterface_GetSmartPointer(&BSPointerHandle_Main_hDebugTextReference, &g.p);
     if (g.p && g.p != TESObjectREFR_pPlayerRefr)
-        formId = ((Struct_1404d7130_p*)g.p)->unk14;
+        formId = ((Struct_1404d7130_p*)g.p)->formID;
     return formId;  // src: GUESS (low)
 }
 
@@ -615,11 +615,11 @@ unsigned int Pathing::GetPathingCell(float* location /* src: GUESS (high) */, lo
     Struct_1404dad80_record* record = (Struct_1404dad80_record*)*recordHandle;  // src: GUESS (high)
     if (record) {
         int pair[2];  // src: GUESS (high)
-        pair[0] = record->unk10;
+        pair[0] = record->worldSpaceID;
         if (pair[0])
             pair[1] = TESWorldSpace_GetKeyForWorldCoord(location);
         else
-            pair[1] = record->unk14;
+            pair[1] = record->cellKey;
         found = Pathing_GetPathingCell_db240((long long)self - 0x18, pair, cellOut);
     }
     core1_tlsAllocTag = savedTag;

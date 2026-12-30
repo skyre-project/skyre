@@ -90,7 +90,7 @@ namespace {
 // Struct_1414b4840_waitedOn: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414b4840_waitedOn {
     unsigned char _pad_0[0x28];
-    unsigned int unk28;  // 28
+    unsigned int selfVariable;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414b4840_waitedOn) == 0x2C, "Struct_1414b4840_waitedOn layout");
 }
@@ -99,7 +99,7 @@ namespace {
 // Struct_1414b4e00_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414b4e00_base {
     unsigned char _pad_0[0x768];
-    int allocTag;  // 768  src: GUESS (medium)
+    int memContext;  // 768  // src: LE_MAP (etMemContextS)
 };
 static_assert(sizeof(Struct_1414b4e00_base) == 0x76C, "Struct_1414b4e00_base layout");
 }
@@ -108,7 +108,7 @@ namespace {
 // Struct_1414b5820_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414b5820_self {
     unsigned char _pad_0[0x9390];
-    unsigned int unk9390;  // 9390
+    unsigned int frozenStacks;  // 9390  src: GUESS (low) (field of BSScript__Internal__VirtualMachine)
 };
 static_assert(sizeof(Struct_1414b5820_self) == 0x9394, "Struct_1414b5820_self layout");
 }
@@ -154,8 +154,8 @@ namespace {
 // Struct_1414b1d20_range: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1414b1d20_range {
     unsigned char _pad_0[0xC];
-    int unk0C;                          // 0C
-    int unk10;                          // 10
+    int capacity;                          // 0C  src: GUESS (medium)
+    int freeCount;                          // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414b1d20_range) == 0x14, "Struct_1414b1d20_range layout");
 }
@@ -182,7 +182,7 @@ namespace {
 // Struct_1414b4840_waitFrame: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1414b4840_waitFrame {
     unsigned char _pad_0[0x28];
-    unsigned int unk28;  // 28
+    unsigned int selfVariable;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414b4840_waitFrame) == 0x2C, "Struct_1414b4840_waitFrame layout");
 }
@@ -550,9 +550,9 @@ static_assert(sizeof(Struct_1414b0c30_nameNode) == 0x18, "Struct_1414b0c30_nameN
 namespace {
 // Struct_1414b3730_container: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1414b3730_container {
-    unsigned int unk00;  // 00
+    unsigned int flags;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    void* unk08;  // 08
+    void* typeInfo;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414b3730_container) == 0x10, "Struct_1414b3730_container layout");
 }
@@ -560,7 +560,7 @@ static_assert(sizeof(Struct_1414b3730_container) == 0x10, "Struct_1414b3730_cont
 namespace {
 // Struct_1414b2290_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1414b2290_entry {
-    void* unk00;                        // 00
+    void* name;                        // 00  src: GUESS (medium)
     void* typeObj;                        // 08  src: GUESS (low)
     void* next;                        // 10  src: GUESS (medium)
 };
@@ -2773,7 +2773,7 @@ unsigned int BSScript__Internal__VirtualMachine::CreateObject_b1d20(void* ctx /*
     SKD_FN(1414b1d20);
     RefRelease ownerGuard((char*)this);  // src: GUESS (medium) keeps this alive for the call
     bool ok = (*(unsigned char (**)(void*, void*, unsigned int))(*(char**)&static_cast<BSScript__IVMObjectBindInterface&>(*this) + 0x48))(  // src: GUESS (low)
-                  &static_cast<BSScript__IVMObjectBindInterface&>(*this), ctx, ((Struct_1414b1d20_range*)range)->unk0C - ((Struct_1414b1d20_range*)range)->unk10) != 0  // src: GUESS (low)
+                  &static_cast<BSScript__IVMObjectBindInterface&>(*this), ctx, ((Struct_1414b1d20_range*)range)->capacity - ((Struct_1414b1d20_range*)range)->freeCount) != 0  // src: GUESS (low)
               && static_cast<BSScript__IVMObjectBindInterface&>(*this).InitObjectProperties(out, range, false) != 0;  // src: GUESS (low)
     return (unsigned int)(bool)(ok);
 }
@@ -2939,7 +2939,7 @@ void BSScript__Internal__VirtualMachine::SetFunctionCallableFromTasklets(const c
     if (typeTable) {
         Struct_1414b2290_entry* entry = &((Struct_1414b2290_entry*)typeTable)[(hash & (this->objectTypeMap.capacity - 1))];  // src: GUESS (medium) bucket entry
         if (entry->next) {
-            while (entry->unk00 != typeStr.p) {
+            while (entry->name != typeStr.p) {
                 entry = (Struct_1414b2290_entry*)entry->next;
                 if ((char*)entry == (char*)this->objectTypeMap.sentinel) goto miss;
             }
@@ -3348,9 +3348,9 @@ unsigned int BSScript__Internal__VirtualMachine::GetIndexedElement(uintptr_t* ar
     BSScript_Variable_Assign(out, (unsigned long long*)defaultValue);
     bool found = false;  // src: GUESS (high)
     Struct_1414b3730_container* container = (Struct_1414b3730_container*)*arrayRef;  // src: GUESS (medium)
-    if (container && ((container->unk00 >> 2) & 1) != 0) {
+    if (container && ((container->flags >> 2) & 1) != 0) {
         RefGuard guard;
-        volatile long* refObj = (volatile long*)container->unk08;  // src: GUESS (medium)
+        volatile long* refObj = (volatile long*)container->typeInfo;  // src: GUESS (medium)
         volatile long* refCopy = nullptr;  // src: GUESS (medium)
         if (refObj) {
             refCopy = refObj;
@@ -3595,9 +3595,9 @@ void BSScript__Internal__VirtualMachine::ReceiveLatentReturn(int stackId /* src:
             BSScript__StackFrame* waitFrame = stack->topFrame;  // src: GUESS (medium)
             Struct_1414b4840_waitedOn* waitedOn = (Struct_1414b4840_waitedOn*)*(char**)&waitFrame->previousFrame;  // src: GUESS (low)
             if (waitedOn) {
-                unsigned* ownerSlot = &((Struct_1414b4840_waitFrame*)waitFrame)->unk28;  // src: GUESS (low)
+                unsigned* ownerSlot = &((Struct_1414b4840_waitFrame*)waitFrame)->selfVariable;  // src: GUESS (low)
                 ObjPtr_1414b4840 ownerObject(*(char**)BSScript_Variable_AsObjectReference(ownerSlot));
-                ObjPtr_1414b4840 waitedObject(*(char**)BSScript_Variable_AsObjectReference(&waitedOn->unk28));
+                ObjPtr_1414b4840 waitedObject(*(char**)BSScript_Variable_AsObjectReference(&waitedOn->selfVariable));
                 if (ownerObject.p && waitedObject.p && ownerObject.p == waitedObject.p) {
                     BSScript_Variable_Assign((unsigned long long*)ownerSlot, (unsigned long long*)BSScript_GetNoneVariable());
                 }
@@ -3655,7 +3655,7 @@ unsigned int BSScript__Internal__VirtualMachine::DispatchEventToHandlers(char* k
     BSScript__Internal__VirtualMachine* whole = (BSScript__Internal__VirtualMachine*)((char*)this - 0x10);  // `this` is the BSScript::IVMObjectBindInterface part
     char* self /* src: GUESS (high) */ = (char*)this;
     Struct_1414b4e00_base* base = (Struct_1414b4e00_base*)((char**)__readgsqword(0x58))[g_tls_index];
-    int* tlsDepth = &base->allocTag;  // src: GUESS (medium)
+    int* tlsDepth = &base->memContext;  // src: GUESS (medium)
     int saved = *tlsDepth;
     TlsRestore g = {tlsDepth, saved};
     *tlsDepth = 0x18;
@@ -3841,7 +3841,7 @@ void BSScript__Internal__VirtualMachine::RemoveObjectBindings(long long key /* s
     char* tls = (char*)__readgsqword(0x58);  // src: GUESS (medium)
     unsigned* tag = (unsigned*)(((char**)tls)[(unsigned long long)g_tls_index] + 0x768);  // src: GUESS (low)
     TagScope_1414b5820 scope(tag);
-    unsigned* lock = &self->unk9390;  // src: GUESS (medium)
+    unsigned* lock = &self->frozenStacks;  // src: GUESS (medium)
 
     // BSRecursiveLock::Lock
     BSRecursiveLock_Lock(lock, 0);

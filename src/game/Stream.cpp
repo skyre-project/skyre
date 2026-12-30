@@ -60,7 +60,7 @@ static_assert(sizeof(Struct_1409ebe00_sink) == 0x18, "Struct_1409ebe00_sink layo
 namespace {
 // Struct_1409ebe00_base: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1409ebe00_base {
-    Struct_1409ebe00_unk00* unk00;  // 00
+    Struct_1409ebe00_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     Struct_1409ebe00_sink* sink;       // 10  src: GUESS (low)
     char useStreamBuffer;                         // 18  src: GUESS (medium)
@@ -187,7 +187,7 @@ unsigned long long Stream::WriteByte(char ch /* src: GUESS (medium) */) {
     Struct_1409ebe00_base* base = (Struct_1409ebe00_base*)this;  // src: GUESS (medium)
     // Unbuffered path: no sink, or the sink flag is clear, so call the virtual write.
     if (!base->useStreamBuffer || !base->sink) {
-        return (*(unsigned long long (**)(void*, long long, char*))(base->unk00)->unk28)(base, 1, &byte);
+        return (*(unsigned long long (**)(void*, long long, char*))(base->vtbl)->unk28)(base, 1, &byte);
     }
     // Buffered path: reserve one byte of space first, then store it directly.
     unsigned int result = BSStorage_PrepareStreamBuffer(this, 1);  // src: GUESS (medium)

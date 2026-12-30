@@ -5,7 +5,7 @@ namespace {
 // Struct_141342a40_owner: the part of the owning object this function reads; src: SHAPE (unk<offset>, size is the known prefix)
 struct Struct_141342a40_owner {
     unsigned char _pad_0[0x21FC0];
-    void* unk21FC0;  // 21FC0  // src: GUESS (confidence: low) (sub-object pointer, null when absent)
+    void* callback;  // 21FC0  // src: GUESS (confidence: low) (sub-object pointer, null when absent); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_141342a40_owner) == 0x21FC8, "Struct_141342a40_owner layout");
 
@@ -18,7 +18,7 @@ static_assert(sizeof(Struct_141342a40_sub) == 0x80, "Struct_141342a40_sub layout
 }
 
 extern "C" unsigned long long sub_141342a40(Struct_141342a40_owner* self /* src: GUESS (high) */) {
-    Struct_141342a40_sub* sub = (Struct_141342a40_sub*)self->unk21FC0;
+    Struct_141342a40_sub* sub = (Struct_141342a40_sub*)self->callback;
     if (sub)
         return sub->unk78;
     return 0xFFFFFFFFFFFFFFFFull;

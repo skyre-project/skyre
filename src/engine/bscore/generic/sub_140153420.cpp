@@ -9,7 +9,7 @@ namespace {
 // Struct_140153420_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140153420_a2 {
     unsigned char _pad_0[0x40];
-    unsigned char unk40[0x8];  // 40  src: SHAPE (embedded object: address only)
+    unsigned char model[0x8];  // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140153420_a2) == 0x48, "Struct_140153420_a2 layout");
 }
@@ -32,5 +32,5 @@ extern "C" void sub_140153420(_A0x569cf5d7__PreloadModelsVisitor* owner /* src: 
     record.unk04 = 3;
     record.unk08 = 0x1010001;
     void** inner = (void**)BSAutoQueuedResourceCollection_arrow_52160(*(BSAutoQueuedResourceCollection**)&owner->queued);
-    TESModelDB_TESQueuedHandles_AddRequest((TESModelDB__TESQueuedHandles*)*inner, form ? (TESModel*)&form->unk40 : nullptr, (int*)&record);
+    TESModelDB_TESQueuedHandles_AddRequest((TESModelDB__TESQueuedHandles*)*inner, form ? (TESModel*)&form->model : nullptr, (int*)&record);
 }

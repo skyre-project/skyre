@@ -10,7 +10,7 @@ struct Struct_1412b8440_a1 {
     unsigned char _pad_0[0x18];
     char* ents;  // 18  src: GUESS (low)
     unsigned char _pad_20[0x8];
-    unsigned int unk28;  // 28
+    unsigned int entryCount;  // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x4];
 };
 static_assert(sizeof(Struct_1412b8440_a1) == 0x30, "Struct_1412b8440_a1 layout");
@@ -39,7 +39,7 @@ extern "C" void sub_1412b8440(Struct_1412b8440_a1* self /* src: GUESS (medium) *
     Fin g = {&k};
     BSPlatform_ContentId_ctor_5b430(&k, text);
     unsigned found = 0xFFFFFFFF;
-    unsigned n = self->unk28;
+    unsigned n = self->entryCount;
     unsigned i = 0;
     if (n) {
         unsigned long long off = 0;

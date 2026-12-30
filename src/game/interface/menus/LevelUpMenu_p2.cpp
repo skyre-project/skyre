@@ -241,7 +241,7 @@ namespace {
 // Struct_14094af20_mgrRoot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14094af20_mgrRoot {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char musicType[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_14094af20_mgrRoot) == 0x28, "Struct_14094af20_mgrRoot layout");
 }
@@ -326,7 +326,7 @@ IMenu* LevelUpMenu::Construct_14094af20() {
         Struct_14094af20_mgrRoot* mgrRoot = 0;  // src: GUESS (low) (global-gated base pointer)
         if (g_LevelUpMenu_ctor_flag)
             mgrRoot = (Struct_14094af20_mgrRoot*)g_LevelUpMenu_ctor_ptr;
-        char* focusTarget = (char*)&mgrRoot->unk20;  // src: GUESS (low) (sub-object of mgrRoot)
+        char* focusTarget = (char*)&mgrRoot->musicType;  // src: GUESS (low) (sub-object of mgrRoot)
         if (!mgrRoot)
             focusTarget = 0;
         // splitlocal_fix: retail stack record rsp+0x38..0x44 {v8 +0x0, v9 +0x8} as ONE object (were separate locals)

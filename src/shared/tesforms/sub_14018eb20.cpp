@@ -7,7 +7,7 @@ namespace {
 // Struct_14018eb20_counted: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14018eb20_counted {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14018eb20_counted) == 0x10, "Struct_14018eb20_counted layout");
 }
@@ -16,7 +16,7 @@ namespace {
 // Struct_14018eb20_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14018eb20_obj {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char handleRef[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14018eb20_obj) == 0x28, "Struct_14018eb20_obj layout");
 }
@@ -26,8 +26,8 @@ extern "C" long long sub_14018eb20(s64* handle /* src: GUESS (medium) */) {
     try {
         Struct_14018eb20_obj* obj = (Struct_14018eb20_obj*)(*handle);  // src: GUESS (medium)
         if (obj) {
-            Struct_14018eb20_counted* counted = (Struct_14018eb20_counted*)&obj->unk20;  // src: GUESS (low)
-            unsigned newCount = (unsigned)_InterlockedExchangeAdd((volatile long*)&counted->unk08, -1) - 1;  // src: GUESS (medium)
+            Struct_14018eb20_counted* counted = (Struct_14018eb20_counted*)&obj->handleRef;  // src: GUESS (low)
+            unsigned newCount = (unsigned)_InterlockedExchangeAdd((volatile long*)&counted->refCount, -1) - 1;  // src: GUESS (medium)
             // Free/destroy path runs when the low 10 bits of the count reach zero.
             if ((newCount & 0x3FF) == 0)
                 return ((long long (*)(void*))(*(const NiRefObject_vtbl**)counted)->DeleteThis)(counted);

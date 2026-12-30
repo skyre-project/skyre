@@ -10,7 +10,7 @@ namespace {
 // Struct_140ed1ca0_140ed1ca0: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140ed1ca0_140ed1ca0 {
     unsigned char _pad_0[0x8];
-    signed char unk08;  // 08
+    signed char isDone;  // 08  src: GUESS (low)
 };
 }
 
@@ -23,14 +23,14 @@ extern "C" unsigned sub_140ed1ca0(BSResource___A0xac99f91c__GlobalLocations* sel
     if (n) {
         for (;;) {
             void** o = n->obj;
-            if (!*(char*)&((Struct_140ed1ca0_140ed1ca0*)o)->unk08) {
+            if (!*(char*)&((Struct_140ed1ca0_140ed1ca0*)o)->isDone) {
                 if (((Slot1)(*(void***)o)[1])(o)) {
                     *prev = n->next;
                     n->next = *(LNode**)&self->free;
                     *(LNode**)&self->free = n;
                     goto next;
                 }
-                *(char*)&((Struct_140ed1ca0_140ed1ca0*)o)->unk08 = 1;
+                *(char*)&((Struct_140ed1ca0_140ed1ca0*)o)->isDone = 1;
             }
             prev = &n->next;
         next:

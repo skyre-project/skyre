@@ -8,10 +8,10 @@ namespace {
 struct Struct_140b50cc0_limits {
     void* vtbl;  // 00  // src: SHAPE (vtable pointer)
     unsigned char _pad_8[0xA2];
-    unsigned char unkAA;  // AA  // src: GUESS (medium) (nonzero: stabilization is on)
+    unsigned char needsStabilization;  // AA  // src: GUESS (medium) (nonzero: stabilization is on); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140b50cc0_limits) == 0xB0, "Struct_140b50cc0_limits layout");
-static_assert(offsetof(Struct_140b50cc0_limits, unkAA) == 0xAA, "unkAA offset");
+static_assert(offsetof(Struct_140b50cc0_limits, needsStabilization) == 0xAA, "unkAA offset");
 }
 
 extern "C" void* vtbl_1419f3a38;  // hkpRagdollLimitsData vtable  // src: GUESS (confidence: high) (the vftable the code stores)
@@ -21,6 +21,6 @@ extern "C" void sub_140b50cc0(Struct_140b50cc0_limits* self /* src: GUESS (high)
     if (!self)
         return;
     self->vtbl = &vtbl_1419f3a38;
-    if (enableStabilization && self->unkAA)
+    if (enableStabilization && self->needsStabilization)
         hkpRagdollLimitsData_setConeLimitStabilization(self, true);
 }

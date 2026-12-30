@@ -17,7 +17,7 @@ namespace {
 struct Struct_140ec9fe0_self {
     unsigned char _pad_0[0x8];
     unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+    unsigned char tree[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ec9fe0_self) == 0x18, "Struct_140ec9fe0_self layout");
 }
@@ -60,7 +60,7 @@ extern "C" void sub_140ec9fe0(Struct_140ec9fe0_self* self) {
     {
         Stk s;  // src: GUESS (medium) (holds the 8-slot array filled by sub_140ec9650)
         unsigned long long tmp;  // out-param for sub_140ec9650; value unused here  // src: GUESS (low)
-        BSResourceTree_Reset(&self->unk10, s.elems, &tmp);
+        BSResourceTree_Reset(&self->tree, s.elems, &tmp);
     }
     EmptyFunction_d7600(&self->unk08);
 }

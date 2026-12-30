@@ -7,8 +7,8 @@ namespace {
 // Struct_140e06e30_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e06e30_p {
     unsigned char _pad_0[0xA0];
-    long long unkA0;                    // A0
-    long long unkA8;                    // A8
+    long long lineStyles;                    // A0  src: GUESS (medium)
+    long long lineStyleCount;                    // A8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e06e30_p) == 0xB0, "Struct_140e06e30_p layout");
 }
@@ -19,6 +19,6 @@ extern "C" GFxFillStyle* sub_140e06e30(GFxDrawingContext* drawingContext /* src:
     if (!drawingContext->FreshLineStyle)
         drawingContext->PathPacker_Line = GFxDrawingContext_AddLineStyle(drawingContext->Shapes, &drawingContext->LineStyle);
     Struct_140e06e30_p* p = (Struct_140e06e30_p*)drawingContext->Shapes;
-    long long t = p->unkA0 - 0x20 + (p->unkA8 << 5);
+    long long t = p->lineStyles - 0x20 + (p->lineStyleCount << 5);
     return GFxLineStyle_CreateComplexFill(t);
 }

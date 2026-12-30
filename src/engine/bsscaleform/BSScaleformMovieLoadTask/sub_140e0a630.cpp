@@ -28,7 +28,7 @@ static_assert(sizeof(Struct_140e0a630_unk00) == 0xB0, "Struct_140e0a630_unk00 la
 namespace {
 // Struct_140e0a630_obj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e0a630_obj {
-    Struct_140e0a630_unk00* unk00;  // 00
+    Struct_140e0a630_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x1D8];
     void* proc;  // 1E0  src: GUESS (medium)
 };
@@ -84,7 +84,7 @@ extern "C" void sub_140e0a630(Struct_140e0a630_spans* spans /* src: GUESS (mediu
                 Struct_140e0a630_obj* obj = (Struct_140e0a630_obj*)*(char**)(entries + byteOff);  // src: GUESS (medium)
                 char* proc = (char*)obj->proc;  // src: GUESS (medium)
                 if (!proc) {
-                    void* owner = (*(void* (**)(void*))(obj->unk00)->unkA8)(obj);  // src: GUESS (low)
+                    void* owner = (*(void* (**)(void*))(obj->vtbl)->unkA8)(obj);  // src: GUESS (low)
                     void* factory = (*(void* (**)(void*))(*(char**)owner + 0x1E8))(owner);  // src: GUESS (low)
                     Struct_140e0a630_alloc* alloc = (Struct_140e0a630_alloc*)(*(char* (**)(void*, uint64_t, uint64_t))(*(char**)factory + 0x50))(factory, 0xF8, 0);  // src: GUESS (medium)
                     if (alloc) {

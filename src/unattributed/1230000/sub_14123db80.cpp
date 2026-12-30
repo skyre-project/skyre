@@ -5,7 +5,7 @@ namespace {
 // Struct_14123db80_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14123db80_base {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long entries;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
     unsigned int unk18;  // 18
     unsigned char _pad_1C[0x4];
@@ -19,7 +19,7 @@ extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);  // 140ce11f0
 extern "C" void sub_14123db80(ScrapArray* scrapArray /* src: GUESS (medium) */) {
     try {
         Struct_14123db80_base* base = (Struct_14123db80_base*)scrapArray;  // src: GUESS (medium) byte view for +8 / +0x18 offsets
-        if (base->unk08) {
+        if (base->entries) {
             BSScrapArrayAllocator_Deallocate(scrapArray);
             base->unk18 = 0;
         }

@@ -8,7 +8,7 @@ namespace {
 // Struct_140da1610_env: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140da1610_env {
     unsigned char _pad_0[0xF0];
-    char* unkF0;  // F0
+    char* globalContext;  // F0  src: GUESS (medium)
 };
 }
 
@@ -24,7 +24,7 @@ namespace {
 // Struct_140da1610_xF0: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140da1610_xF0 {
     unsigned char _pad_0[0x520];
-    void* unk520;  // 520
+    void* heap;  // 520  src: GUESS (medium)
 };
 }
 
@@ -143,7 +143,7 @@ extern "C" void sub_140da1610(GASFnCall* fnCall /* src: GUESS (low) */) {
     GASValue pt[2];
     GASPointObject_GetProperties_af380((char*)pt_obj, reinterpret_cast<__int64*>(fnCall->env + 0xF0), reinterpret_cast<__int64>(pt));
 
-    void* heap_ctx = ((Struct_140da1610_xF0*)(((Struct_140da1610_env*)fnCall->env)->unkF0))->unk520;
+    void* heap_ctx = ((Struct_140da1610_xF0*)(((Struct_140da1610_env*)fnCall->env)->globalContext))->heap;
     void** raw_mem = (*reinterpret_cast<void** (**)(void*, uintptr_t, uintptr_t)>(*reinterpret_cast<uintptr_t*>(heap_ctx) + 0x50))(heap_ctx, 0x68, 0);
     GASPointPtr new_pt(raw_mem ? reinterpret_cast<char*>(GASPointObject_ctor_ae910(raw_mem, fnCall->env)) : nullptr);
 

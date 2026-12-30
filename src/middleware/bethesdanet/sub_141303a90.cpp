@@ -7,7 +7,7 @@
 namespace {
 // Struct_141303a90_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141303a90_p {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned char lock[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     long long unk10;                    // 10
     long long unk18;                    // 18
@@ -45,9 +45,9 @@ struct InitGuard {
 extern "C" void* sub_141303a90(void* self) {
     InitGuard g(self);
     Struct_141303a90_p* p = (Struct_141303a90_p*)g.p;
-    p->unk00 = bnet_Player_CounterBase_vftable;
+    p->vtbl = bnet_Player_CounterBase_vftable;
     _InterlockedExchangeAdd64(&g_bnet_PlayerCount, 1);
-    p->unk00 = bnet_Player_vftable;
+    p->vtbl = bnet_Player_vftable;
     bnet_SharedMutex_ctor(&p->lock);
     p->unk10 = 0;
     p->unk18 = 0;

@@ -6,7 +6,7 @@ namespace {
 // Struct_141485990_v1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141485990_v1 {
     unsigned char _pad_0[0x1A0];
-    unsigned char unk1A0[0x8];  // 1A0  src: SHAPE (embedded object: address only)
+    unsigned char socket[0x8];  // 1A0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141485990_v1) == 0x1A8, "Struct_141485990_v1 layout");
 }
@@ -19,7 +19,7 @@ extern "C" char sub_141485990(void* self /* src: GUESS (high) */) {
         return 1;
     if (((char*)channel)[0x1250])
         return 1;
-    char r = bnet_SocketHolder_IsClosed(&channel->unk1A0);
+    char r = bnet_SocketHolder_IsClosed(&channel->socket);
     if (r)
         return 1;
     return r;

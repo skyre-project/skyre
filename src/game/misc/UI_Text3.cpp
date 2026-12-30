@@ -12,7 +12,7 @@ namespace {
 struct Struct_1415e8b20_nameSrc {
     unsigned long long next;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];
-    unsigned long long unk18;  // 18
+    unsigned long long capacity;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415e8b20_nameSrc) == 0x20, "Struct_1415e8b20_nameSrc layout");
 }
@@ -28,9 +28,9 @@ extern "C" void* CreateTextField_815b0(void*, void*, void*, void*);  // 1411815b
 namespace {
 // Struct_1415e87e0_out: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415e87e0_out {
-    void* unk00;  // 00
+    void* hitElement;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0xC];
-    unsigned int unk14;  // 14
+    unsigned int hitId;  // 14  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415e87e0_out) == 0x18, "Struct_1415e87e0_out layout");
 }
@@ -190,7 +190,7 @@ void UI_Text3::sub_1415e8b20() {
         Struct_1415e8b20_nameSrc* nameSrc = (Struct_1415e8b20_nameSrc*)&this->upperText;  // src: GUESS (low)
         if (!this->isUpperCase)
             nameSrc = (Struct_1415e8b20_nameSrc*)&this->plainText;
-        if (nameSrc->unk18 >= 0x10)  // heap-allocated string when capacity >= 16
+        if (nameSrc->capacity >= 0x10)  // heap-allocated string when capacity >= 16
             nameSrc = (Struct_1415e8b20_nameSrc*)nameSrc->next;
         DebugText* resolved = (DebugText*)CreateTextField_815b0(g_pGFxDrawTextManager, nameSrc, &this->screenLeft, &this->textColor);  // src: GUESS (low)
         DebugText* prev = this->debugText;  // src: GUESS (medium)
@@ -217,8 +217,8 @@ unsigned int UI_Text3::HitTest(const float* pt, void* out__p) {
     }
     if (x <= this->right && x >= this->left &&
         y <= this->bottom && y >= this->top) {
-        out->unk00 = this;
-        out->unk14 = this->unk50;
+        out->hitElement = this;
+        out->hitId = this->unk50;
         return (unsigned int)(bool)(true);
     }
     return (unsigned int)(bool)(false);

@@ -91,7 +91,7 @@ static_assert(sizeof(Struct_140b4aea0_self) == 0x298, "Struct_140b4aea0_self lay
 namespace {
 // Struct_140b4bac0_ext: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b4bac0_ext {
-    char* unk00;  // 00
+    char* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned char listener[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
@@ -367,7 +367,7 @@ void hkpEntity::deallocateInternalArrays() {
     Struct_140b4bac0_ext* ext = (Struct_140b4bac0_ext*)((unsigned long long)this->limitContactImpulseUtilAndFlag & ~1ull);
     if (ext) {
         this->RemoveContactListener((long long)(char*)&ext->listener);
-        (*(void (**)(char*, int))(ext->unk00))((char*)ext, 1);
+        (*(void (**)(char*, int))(ext->vtbl))((char*)ext, 1);
         this->limitContactImpulseUtilAndFlag = nullptr;
     }
 

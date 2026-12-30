@@ -6,7 +6,7 @@ namespace {
 // Struct_140d7d9e0_locked: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d7d9e0_locked {
     unsigned char _pad_0[0x138];
-    unsigned char unk138[0x8];  // 138  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x8];  // 138  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d7d9e0_locked) == 0x140, "Struct_140d7d9e0_locked layout");
 }
@@ -31,6 +31,6 @@ extern "C" int* sub_140d7d9e0(GFxMovieDataDef__LoadTaskData* self /* src: GUESS 
     args[1] = entry;
     GFxObjectMap_Insert(&self->Resources, &self->Resources, args, hash);
     if (locked)
-        LeaveCriticalSection((LPCRITICAL_SECTION)&locked->unk138);
+        LeaveCriticalSection((LPCRITICAL_SECTION)&locked->lock);
     return entry;  // src: GUESS (low)
 }

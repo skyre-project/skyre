@@ -30,7 +30,7 @@ struct Struct_140ef8d70_out {
     int unk00;                          // 00
     float scaledX;                        // 04  src: GUESS (low)
     float scaledY;                        // 08  src: GUESS (low)
-    float unk0C;                        // 0C
+    float z;                        // 0C  src: GUESS (low) (field of NiQuaternion)
 };
 static_assert(sizeof(Struct_140ef8d70_out) == 0x10, "Struct_140ef8d70_out layout");
 }
@@ -197,7 +197,7 @@ void* NiQuaternion::Log(void* out__p, float* quat /* src: GUESS (medium) */) {
     float scaledX = scale * quat[1];  // src: GUESS (medium)
     out->unk00 = 0;
     float scaledY = scale * quat[2];  // src: GUESS (medium)
-    out->unk0C = scale * quat[3];
+    out->z = scale * quat[3];
     out->scaledX = scaledX;
     out->scaledY = scaledY;
     return out;  // src: GUESS (low)

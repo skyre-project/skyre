@@ -5,7 +5,7 @@
 namespace {
 // Struct_1409f74f0_out: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409f74f0_out {
-    void* unk00;  // 00
+    void* position;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409f74f0_out) == 0x8, "Struct_1409f74f0_out layout");
 }
@@ -17,10 +17,10 @@ extern "C" void* sub_1409f74f0(clib::BSTArray<void>* self /* src: GUESS (medium)
     unsigned int idx = elemDiff;  // src: GUESS (medium)
     BSTArrayBase_ReleaseAndRemoveRange(self, idx, 1);
     if (self->size) {
-        out->unk00 = &((unsigned long long*)self->data)[(size_t)idx];
+        out->position = &((unsigned long long*)self->data)[(size_t)idx];
         return out;  // src: GUESS (low)
     } else {
-        out->unk00 = 0;
+        out->position = 0;
         return out;  // src: GUESS (low)
     }
 }

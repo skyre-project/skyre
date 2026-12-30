@@ -14,7 +14,7 @@ namespace {
 // Struct_140945fe0_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140945fe0_slot {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char movieObject[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140945fe0_slot) == 0x20, "Struct_140945fe0_slot layout");
 }
@@ -71,7 +71,7 @@ void InventoryMenu::RefreshItemList_140945fe0(InventoryChanges* changes /* src: 
         for (index = 1; child; ++index) {
             if (InventoryEntryData_IsPlayable((InventoryEntryData*)child)) {
                 Struct_140945fe0_slot* slot = (Struct_140945fe0_slot*)Menu_AddListEntry(this, child, &handle);  // src: GUESS (low) slot inside returned object
-                ItemList_WriteSoulLevel(child, &slot->unk18);
+                ItemList_WriteSoulLevel(child, &slot->movieObject);
             } else {
                 if (child) {
                     InventoryEntryData_dtor(child);

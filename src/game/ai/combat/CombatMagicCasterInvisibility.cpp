@@ -26,7 +26,7 @@ namespace {
 // Struct_140836960_oldRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140836960_oldRef {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140836960_oldRef) == 0xC, "Struct_140836960_oldRef layout");
 }
@@ -166,7 +166,7 @@ bool CombatMagicCasterInvisibility::CheckShouldEquip(CombatController* apCombatC
                     if (flags & 2) {
                         flags &= ~2;
                         if (oldRef) {
-                            if (!_InterlockedDecrement((volatile long*)&oldRef->unk08))
+                            if (!_InterlockedDecrement((volatile long*)&oldRef->refCount))
                                 (*(void (**)(char*))(*(char**)pendingRelease + 8))(pendingRelease);
                         }
                     }

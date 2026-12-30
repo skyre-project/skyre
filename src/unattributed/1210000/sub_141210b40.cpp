@@ -10,9 +10,9 @@ namespace {
 // Struct_141210b40_container: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141210b40_container {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;  // 04
+    unsigned int lock;  // 04  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char entries[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141210b40_container) == 0x18, "Struct_141210b40_container layout");
 }
@@ -108,8 +108,8 @@ extern "C" bool sub_141210b40(Struct_141210b40_container* container /* src: GUES
                               unsigned key /* src: GUESS (high) */,
                               const float* src /* src: GUESS (medium) */,
                               Opaque_141210b40_extra* extra /* src: GUESS (low) */) {
-    SpinLockGuard lockGuard((unsigned*)&container->unk04);  // src: GUESS (high)
-    Array* arr = (Array*)&container->unk10;  // src: GUESS (medium)
+    SpinLockGuard lockGuard((unsigned*)&container->lock);  // src: GUESS (high)
+    Array* arr = (Array*)&container->entries;  // src: GUESS (medium)
     unsigned idx = 0xFFFFFFFF;  // src: GUESS (medium)
     unsigned count = arr->size;  // src: GUESS (medium)
     unsigned i = 0;  // src: GUESS (low)

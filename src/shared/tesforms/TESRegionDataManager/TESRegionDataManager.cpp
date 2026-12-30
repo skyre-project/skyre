@@ -70,7 +70,7 @@ void* TESRegionDataManager::ConstructRegionData(int aType /* name src: FO4_PDB *
     unsigned tlsSlotIndex = g_tls_index;  // src: GUESS (medium)
     ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)tlsSlotIndex * 8);  // src: GUESS (medium)
     TagGuard tagGuard;  // src: GUESS (medium)
-    tagGuard.tagSlot = &tlsBlock->allocTag;
+    tagGuard.tagSlot = &tlsBlock->memContext;
     tagGuard.savedTag = *tagGuard.tagSlot;
     // Mark the thread with tag 0x65 while the region data is built; restored by the guard.
     *tagGuard.tagSlot = 0x65;

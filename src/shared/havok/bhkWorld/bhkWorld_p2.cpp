@@ -36,7 +36,7 @@ namespace {
 // Struct_14104cd50_owner: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14104cd50_owner {
     unsigned char _pad_0[0x18];
-    unsigned char unk18;  // 18
+    unsigned char flags;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14104cd50_owner) == 0x19, "Struct_14104cd50_owner layout");
 }
@@ -268,7 +268,7 @@ bool bhkWorld::Activate(NiAVObject* self_14104cd50, unsigned char val /* src: GU
         NiExtraData* owner = (NiExtraData*)NiObjectNET_GetTypedExtraData(self);  // src: GUESS (high) (name from the header comment)
         if (!owner) return false;
         // Only events whose owner has bit1 set at +0x18 are eligible unless forced.
-        if (!(((Struct_14104cd50_owner*)owner)->unk18 & 2)) return false;
+        if (!(((Struct_14104cd50_owner*)owner)->flags & 2)) return false;
     }
     struct {
         long long a;

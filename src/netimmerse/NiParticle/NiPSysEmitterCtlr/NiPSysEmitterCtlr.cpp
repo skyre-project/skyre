@@ -96,7 +96,7 @@ namespace {
 // Struct_140f9bbb0_particleSystem: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f9bbb0_particleSystem {
     unsigned char _pad_0[0x168];
-    void* unk168;  // 168
+    void* modifiers;  // 168  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f9bbb0_particleSystem) == 0x170, "Struct_140f9bbb0_particleSystem layout");
 }
@@ -105,7 +105,7 @@ namespace {
 // Struct_140f9bbb0_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f9bbb0_unk00 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char getRtti[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f9bbb0_unk00) == 0x18, "Struct_140f9bbb0_unk00 layout");
 }
@@ -117,7 +117,7 @@ namespace {
 // Struct_140f9bc50_target: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f9bc50_target {
     unsigned char _pad_0[0x168];
-    Struct_140f9bc50_listNode* unk168;  // 168
+    Struct_140f9bc50_listNode* modifiers;  // 168  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f9bc50_target) == 0x170, "Struct_140f9bc50_target layout");
 }
@@ -144,7 +144,7 @@ namespace {
 // Struct_140f9bc50_handler: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f9bc50_handler {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* name;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f9bc50_handler) == 0x18, "Struct_140f9bc50_handler layout");
 }
@@ -220,10 +220,10 @@ struct TagScope {
     char* tls;
     unsigned old;
     TagScope(char* t) : tls(t) {
-        old = ((ModuleTls*)tls)->allocTag;
-        ((ModuleTls*)tls)->allocTag = 0x42;
+        old = ((ModuleTls*)tls)->memContext;
+        ((ModuleTls*)tls)->memContext = 0x42;
     }
-    ~TagScope() { ((ModuleTls*)tls)->allocTag = old; }
+    ~TagScope() { ((ModuleTls*)tls)->memContext = old; }
 };
 }
 extern "C" void NiStream_ReadLinkID(char* self) noexcept;  // 140ee50f0
@@ -914,7 +914,7 @@ char NiPSysEmitterCtlr::InterpTargetIsCorrectType(char* particleSystem /* src: G
     Struct_140f9bbb0_chainHead* chainHead;  // src: GUESS (low)
     if (!((NiPSysModifierCtlr*)this)->InterpTargetIsCorrectType(particleSystem))  // class: GUESS (confidence: medium) (read, not recorded)
         goto LABEL_6;
-    listEntry = (Struct_140f9bbb0_entryNode*)*(char***)&((Struct_140f9bbb0_particleSystem*)particleSystem)->unk168;
+    listEntry = (Struct_140f9bbb0_entryNode*)*(char***)&((Struct_140f9bbb0_particleSystem*)particleSystem)->modifiers;
     if (!listEntry)
         goto LABEL_6;
     for (;;) {
@@ -927,7 +927,7 @@ char NiPSysEmitterCtlr::InterpTargetIsCorrectType(char* particleSystem /* src: G
         if (!listEntry)
             goto LABEL_6;
     }
-    chainHead = (Struct_140f9bbb0_chainHead*)(*(char* (**)(void*))((Struct_140f9bbb0_unk00*)entryNode->next)->unk10)(entryNode);
+    chainHead = (Struct_140f9bbb0_chainHead*)(*(char* (**)(void*))((Struct_140f9bbb0_unk00*)entryNode->next)->getRtti)(entryNode);
     if (chainHead) {
         while ((char*)chainHead != NiPSysEmitter_ms_RTTI) {
             chainHead = chainHead->next;
@@ -946,7 +946,7 @@ char NiPSysEmitterCtlr::TargetIsRequiredType() {
     SKD_FN(140f9bc50);
     if (!((char (*)(char*))NiSingleInterpController_TargetIsRequiredType)((char*)this))
         return 0;
-    Struct_140f9bc50_listNode* listNode = ((Struct_140f9bc50_target*)this->target)->unk168;  // src: GUESS (medium) handler list head
+    Struct_140f9bc50_listNode* listNode = ((Struct_140f9bc50_target*)this->target)->modifiers;  // src: GUESS (medium) handler list head
     if (!listNode)
         return 0;
     Struct_140f9bc50_handler* handler;  // src: GUESS (medium) list entry whose key matches this->unk50
@@ -954,7 +954,7 @@ char NiPSysEmitterCtlr::TargetIsRequiredType() {
         handler = listNode->handler;
         listNode = listNode->next;
         if (handler) {
-            if (handler->unk10 == (char*)(*(void**)&this->modifierName))
+            if (handler->name == (char*)(*(void**)&this->modifierName))
                 break;
         }
         if (!listNode)

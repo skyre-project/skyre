@@ -20,7 +20,7 @@ namespace {
 // Struct_140f94a20_records: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f94a20_records {
     unsigned char _pad_0[0x14];
-    unsigned char unk14[0x4];  // 14  src: SHAPE (embedded object: address only)
+    unsigned char continuity[0x4];  // 14  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140f94a20_records) == 0x18, "Struct_140f94a20_records layout");
 }
@@ -28,7 +28,7 @@ namespace {
 // Struct_140f94a20_allocPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f94a20_allocPtr {
     unsigned long long count;           // 00  src: GUESS (low)
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
+    unsigned char keys[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f94a20_allocPtr) == 0x10, "Struct_140f94a20_allocPtr layout");
 }
@@ -43,7 +43,7 @@ namespace {
 // Struct_140f94c60_records: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f94c60_records {
     unsigned char _pad_0[0x14];
-    unsigned char unk14[0x4];  // 14  src: SHAPE (embedded object: address only)
+    unsigned char continuity[0x4];  // 14  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140f94c60_records) == 0x18, "Struct_140f94c60_records layout");
 }
@@ -62,7 +62,7 @@ namespace {
 // Struct_140f94ea0_block: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f94ea0_block {
     unsigned long long elementCount;           // 00  src: GUESS (low)
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
+    unsigned char keys[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f94ea0_block) == 0x10, "Struct_140f94ea0_block layout");
 }
@@ -128,13 +128,13 @@ void* NiTCBPosKey::CreateFromStream(NiStream* self /* src: GUESS (low) */, unsig
     Struct_140f94a20_records* records;  // src: GUESS (medium)
     if (allocPtr) {
         allocPtr->count = countCopy;
-        records = (Struct_140f94a20_records*)&allocPtr->unk08;
+        records = (Struct_140f94a20_records*)&allocPtr->keys;
         EHVectorConstructorIterator(records, 0x4C, countCopy, EmptyFunction_95b00, sub_140f95ad0);
     } else {
         records = 0;
     }
     if ((unsigned)countCopy) {
-        char* rec = (char*)&records->unk14;  // src: GUESS (medium)
+        char* rec = (char*)&records->continuity;  // src: GUESS (medium)
         do {
             NiPosKey_LoadBinary(rec - 0x14, self);
             NiBinaryStream* streamObj = self->iStr;  // src: GUESS (medium)
@@ -189,7 +189,7 @@ void NiTCBPosKey::SaveToStream(Struct_140f60230* self /* src: GUESS (medium) */,
     SKD_FN(140f94c60);
     Struct_140f94c60_records* records /* src: GUESS (low) */ = (Struct_140f94c60_records*)records__p;
     if (count) {
-        char* cursor = (char*)&records->unk14;  // src: GUESS (low)
+        char* cursor = (char*)&records->continuity;  // src: GUESS (low)
         unsigned int remaining = count;  // src: GUESS (high)
         do {
             NiPosKey_SaveBinary(self, cursor - 0x14);
@@ -259,7 +259,7 @@ void* NiTCBPosKey::CreateArray(unsigned int count /* src: GUESS (medium) */) {
     if (!block)
         return 0;
     block->elementCount = elementCount;
-    char* payload = (char*)&block->unk08;  // src: GUESS (medium)
+    char* payload = (char*)&block->keys;  // src: GUESS (medium)
     EHVectorConstructorIterator(payload, 0x4C, elementCount, sub_140f95ad0, EmptyFunction_95b00);  // src: GUESS (low)
     return payload;  // src: GUESS (low)
 }

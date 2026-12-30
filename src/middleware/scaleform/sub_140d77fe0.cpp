@@ -11,7 +11,7 @@ namespace {
 // Struct_140d77fe0_uintptr_t: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140d77fe0_uintptr_t {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08
+    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
 };
 }
 
@@ -24,7 +24,7 @@ extern "C" void operator_delete_sized();  // 1415a743c
 extern "C" void** sub_140d77fe0(GVClass_141a2dab0* self, char flags) {
     uintptr_t unk30 = (uintptr_t)self->fileName;
     *(void**)self = GFxStream_vftable;
-    if (_InterlockedExchangeAdd((volatile long*)&((Struct_140d77fe0_uintptr_t*)(unk30 & ~(uintptr_t)3))->unk08[0], -1) == 1) {
+    if (_InterlockedExchangeAdd((volatile long*)&((Struct_140d77fe0_uintptr_t*)(unk30 & ~(uintptr_t)3))->refCount[0], -1) == 1) {
         GMemoryHeap* m = GMemory_pGlobalHeap;
         m->vtbl->Free(m, (void*)(unk30 & ~(uintptr_t)3));
     }

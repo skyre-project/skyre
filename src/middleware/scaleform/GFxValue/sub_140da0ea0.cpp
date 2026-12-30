@@ -10,7 +10,7 @@ namespace {
 // Struct_140da0ea0_v3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140da0ea0_v3 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140da0ea0_v3) == 0x18, "Struct_140da0ea0_v3 layout");
@@ -40,9 +40,9 @@ extern "C" void sub_140da0ea0(GASFnCall* fnCall) {
             GASMatrixObject_SetMatrix((char*)matrixObject, (char*)fnCall->Env, matrixTwips);
             GASValue_SetAsObject((char*)fnCall->Result, (char*)matrixObject);
             if (matrixObject) {
-                int unk10 = matrixObject->unk10;
+                int unk10 = matrixObject->refCount;
                 if ((unk10 & 0x3ffffff) != 0) {
-                    matrixObject->unk10 = unk10 - 1;
+                    matrixObject->refCount = unk10 - 1;
                     GRefCountBaseGC_323_ReleaseInternal((char*)matrixObject);
                 }
             }

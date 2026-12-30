@@ -17,7 +17,7 @@ namespace {
 // Struct_14036a570_ptarget: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14036a570_ptarget {
     unsigned char _pad_0[0x1A];
-    char unk1A;  // 1A
+    char formType;  // 1A  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14036a570_ptarget) == 0x1B, "Struct_14036a570_ptarget layout");
 }
@@ -45,7 +45,7 @@ extern "C" unsigned int sub_14036a570(SCRIPT_PARAMETER* self /* src: GUESS (low)
         TESForm* mountSource = 0;  // src: GUESS (medium)
         if (actorA->formType == 0x3e)
             mountSource = actorA;
-        if (ptarget->unk1A == 0x3e)
+        if (ptarget->formType == 0x3e)
             mountTarget = (Actor*)ptarget;
         if (mountSource && mountTarget) {
             if ((mountTarget->boolFlags & 2) != 0) {

@@ -17,7 +17,7 @@ static_assert(sizeof(Struct_140b7e510_a3) == 0x100, "Struct_140b7e510_a3 layout"
 namespace {
 // Struct_140b7e510_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b7e510_self {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
     unsigned int unk10;  // 10
@@ -37,7 +37,7 @@ extern "C" char vtbl_1419f6278[];
 extern "C" void* sub_140b7e510(Struct_140b7e510_self* self, Opaque_140b7e510_a2* world /* src: GUESS (medium) */, Struct_140b7e510_a3* bodyA /* src: GUESS (medium) */, Struct_140b7e510_a3* bodyB /* src: GUESS (medium) */) {
     self->unk08 = 0x1FFFF;
     self->unk10 = 1;
-    self->unk00 = vtbl_1419f6278;
+    self->vtbl = vtbl_1419f6278;
 
     uint16_t unkFE = bodyA->minKey;
     uint16_t minKey = bodyB->minKey;

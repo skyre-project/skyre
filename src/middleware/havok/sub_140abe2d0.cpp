@@ -7,7 +7,7 @@ namespace {
 // Struct_140abe2d0_v9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140abe2d0_v9 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char name[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of hkTrackerTypeTreeNode)
 };
 static_assert(sizeof(Struct_140abe2d0_v9) == 0x10, "Struct_140abe2d0_v9 layout");
 }
@@ -60,7 +60,7 @@ extern "C" int* sub_140abe2d0(hkTrackerTypeTreeCache* cache /* src: GUESS (high)
             newNode = 0;
         if (allocName)
             text = hkTrackerTypeTreeCache_newText((char*)cache, text);
-        hkSubString_assign((char*)&newNode->unk08, text);
+        hkSubString_assign((char*)&newNode->name, text);
         hkCachedHashMap_insert_b5b10((char*)&cache->namedTypeMap, text, newNode);
         return (int*)newNode;
     }

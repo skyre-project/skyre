@@ -13,7 +13,7 @@ static_assert(sizeof(Struct_140225f90_unk00) == 0x20, "Struct_140225f90_unk00 la
 namespace {
 // Struct_140225f90_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140225f90_node {
-    Struct_140225f90_unk00* unk00;  // 00
+    Struct_140225f90_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     void* name;  // 10  src: GUESS (medium)
 };
@@ -44,7 +44,7 @@ extern "C" char sub_140225f90(Struct_140225f90_node* node /* src: GUESS (medium)
     // Count this node unless the decal filter is set and it is a "Decal" node.
     if (!decalFilter || node->name != nullptr && strncmp((const char*)node->name, "Decal", 5))
         ++*count;
-    Struct_140225f90_children* children /* src: GUESS (medium) */ = (Struct_140225f90_children*)(*(void* (**)(void*))(node->unk00)->unk18)(node);
+    Struct_140225f90_children* children /* src: GUESS (medium) */ = (Struct_140225f90_children*)(*(void* (**)(void*))(node->vtbl)->unk18)(node);
     if (!children)
         return 0;
     unsigned idx = 0;  // src: GUESS (high)

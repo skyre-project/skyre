@@ -49,7 +49,7 @@ extern "C" int DAT_1433388a8;
 void bhkCylinderShape::Init(void* dataA /* src: GUESS (low) */, void* dataB /* src: GUESS (low) */, float scale /* src: GUESS (low) */) {
     SKD_FN(1410b0020);
     ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)*((char**)__readgsqword(0x58) + g_tls_index);  // src: GUESS (low)
-    TagScope tag((unsigned*)&tlsBlock->allocTag, 0x35);  // src: GUESS (medium) (RAII restore of TLS tag)
+    TagScope tag((unsigned*)&tlsBlock->memContext, 0x35);  // src: GUESS (medium) (RAII restore of TLS tag)
     hkMemoryRouter* ctx = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);  // src: GUESS (medium)
     hkMemoryAllocator* allocator = ctx->heap;  // src: GUESS (medium)
     hkpCylinderShape* mem = (hkpCylinderShape*)allocator->blockAlloc(0x70);  // src: GUESS (medium)

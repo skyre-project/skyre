@@ -6,7 +6,7 @@
 namespace {
 // Struct_140de0790_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140de0790_p {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x18];
     void* unk20;  // 20
     unsigned char _pad_28[0xE0];
@@ -27,11 +27,11 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 
 extern "C" void* sub_140de0790(Struct_140de0790_p* self, char flags) {
     Struct_140de0790_p* p = self;
-    p->unk00 = GASPrototype_GASGlowFilterObject_GASEnvironment_vftable;
+    p->vtbl = GASPrototype_GASGlowFilterObject_GASEnvironment_vftable;
     p->unk20 = GASPrototype_GASGlowFilterObject_GASEnvironment_vftable_20;
     p->unk108 = GASPrototype_GASGlowFilterObject_GASEnvironment_vftable_108;
     GASPrototypeBase_dtor((Rec*)&p->unk108);
-    p->unk00 = GASGlowFilterObject_vftable;
+    p->vtbl = GASGlowFilterObject_vftable;
     p->unk20 = GASGlowFilterObject_vftable_GASObjectInterface;
     GASBitmapFilterObject_dtor((char*)p);
     if (flags & 1) {

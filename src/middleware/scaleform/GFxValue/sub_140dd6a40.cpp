@@ -9,7 +9,7 @@ namespace {
 struct Struct_140dd6a40_p {
     void* __vftable;  // 00
     unsigned char _pad_8[0x20];
-    unsigned char unk28[0x18];          // 28  src: SHAPE (embedded object: address only)
+    unsigned char buttonRecords[0x18];          // 28  src: SHAPE (embedded object: address only); name src: GUESS (low)
     void* ButtonActions_Data;                        // 40
     void* ButtonActions_Size;                        // 48
     unsigned char _pad_50[0x8];
@@ -30,7 +30,7 @@ extern "C" void* sub_140dd6a40(Struct_140dd6a40_p* p) {
     GConstructorMov_GFxButtonAction_DestructArray(p->ButtonActions_Data, p->ButtonActions_Size);
     g = GMemory_pGlobalHeap;
     g->vtbl->Free(g, p->ButtonActions_Data);
-    GArrayDataBase_dtor_d6910(&p->unk28);
+    GArrayDataBase_dtor_d6910(&p->buttonRecords);
     p->__vftable = GFxResource_vftable;
     return GFxResource_vftable;
 }

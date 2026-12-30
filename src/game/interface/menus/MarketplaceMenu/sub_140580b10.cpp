@@ -5,7 +5,7 @@
 namespace {
 // Struct_140580b10_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140580b10_self {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x18];
     void* buffer;                        // 20  src: GUESS (low)
     void* bufferLast;                        // 28  src: GUESS (medium)
@@ -20,7 +20,7 @@ extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 
 extern "C" void** sub_140580b10(Struct_140580b10_self* self /* src: GUESS (high) (first store writes this object's vptr) */) {
     void* buffer;  // src: GUESS (medium) (owned heap buffer at self[4..6])
-    self->unk00 = MarketplaceMenu_InputHandler_vftable;
+    self->vtbl = MarketplaceMenu_InputHandler_vftable;
     buffer = self->buffer;
     if (buffer) {
         // Large blocks (>= 0x1000) store their allocation base 8 bytes before the user pointer.
@@ -35,6 +35,6 @@ extern "C" void** sub_140580b10(Struct_140580b10_self* self /* src: GUESS (high)
         self->bufferEnd = 0;
     }
     // Final vptr store rebases the object to the MenuEventHandler base vtable.
-    self->unk00 = MenuEventHandler_vftable;
+    self->vtbl = MenuEventHandler_vftable;
     return (void**)MenuEventHandler_vftable;
 }

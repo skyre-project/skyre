@@ -9,7 +9,7 @@ namespace {
 // Struct_1408e6f70_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408e6f70_owner {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408e6f70_owner) == 0xC, "Struct_1408e6f70_owner layout");
 }
@@ -57,10 +57,10 @@ extern "C" CombatPathBuilderT* sub_1408e6f70(Struct_1408e6f70_owner* owner /* sr
     if (builder) {
         guard.refA = (char*)owner;
         if (owner)
-            _InterlockedIncrement((volatile long*)&owner->unk08);
+            _InterlockedIncrement((volatile long*)&owner->refCount);
         guard.refB = (char*)owner;
         if (owner)
-            _InterlockedIncrement((volatile long*)&owner->unk08);
+            _InterlockedIncrement((volatile long*)&owner->refCount);
         guard.flags = 3;
         // CombatPathBuilderStandard::CombatPathBuilderStandard (sub_1408e00c0)
         ((CombatPathBuilderStandard*)builder)->Construct(&guard.refB, (volatile long**)pathArgs);

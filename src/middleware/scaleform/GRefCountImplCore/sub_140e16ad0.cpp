@@ -9,10 +9,10 @@ namespace {
 struct Struct_140e16ad0_a1 {
     unsigned char _pad_0[0x50];
     void* stream;                        // 50  src: GUESS (medium)
-    unsigned int unk58;                 // 58
+    unsigned int glyphCount;                 // 58  src: GUESS (medium)
     unsigned int baseOff;                 // 5C  src: GUESS (low)
     unsigned char _pad_60[0x24];
-    int unk84;  // 84
+    int nominalSize;  // 84  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e16ad0_a1) == 0x88, "Struct_140e16ad0_a1 layout");
 }
@@ -38,7 +38,7 @@ struct GlyphBoundsReader {
 extern "C" __m128* sub_140e16ad0(Struct_140e16ad0_a1* glyphTable /* src: GUESS (medium) */, unsigned int glyphIndex /* src: GUESS (medium) */, __m128* boundsOut /* src: GUESS (medium) */) {
     float f0, f1, f2, f3;
 
-    if (glyphIndex == 0xFFFFFFFF || glyphIndex >= glyphTable->unk58) {
+    if (glyphIndex == 0xFFFFFFFF || glyphIndex >= glyphTable->glyphCount) {
         f2 = kFloat_512;
         f3 = kFloat_1024;
         f0 = 0.0f;
@@ -78,7 +78,7 @@ extern "C" __m128* sub_140e16ad0(Struct_140e16ad0_a1* glyphTable /* src: GUESS (
     out[2] = f2;
     out[3] = f3;
 
-    __m128 scaleInt = _mm_cvtepi32_ps(_mm_shuffle_epi32(_mm_cvtsi32_si128(glyphTable->unk84), 0));
+    __m128 scaleInt = _mm_cvtepi32_ps(_mm_shuffle_epi32(_mm_cvtsi32_si128(glyphTable->nominalSize), 0));
     __m128 cur = _mm_loadu_ps(out);
     __m128 mask = _mm_cmplt_ps(scaleInt, _mm_setzero_ps());
     __m128 denom = _mm_add_ps(_mm_and_ps(mask, DAT_141a3e600), scaleInt);

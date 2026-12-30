@@ -13,7 +13,7 @@ namespace {
 // Struct_140db6110_unkF0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140db6110_unkF0 {
     unsigned char _pad_0[0x520];
-    void* unk520;  // 520
+    void* heap;  // 520  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140db6110_unkF0) == 0x528, "Struct_140db6110_unkF0 layout");
 }
@@ -33,7 +33,7 @@ extern "C" char DAT_141a33c40[];
 extern "C" char DAT_141a33c88[];
 
 extern "C" GASBooleanObject* sub_140db6110(void* a1, GASEnvironment* environment /* src: GUESS (high) */) {
-    void* obj = ((Struct_140db6110_unkF0*)(*(int64_t*)&environment->StringContext_pContext))->unk520;
+    void* obj = ((Struct_140db6110_unkF0*)(*(int64_t*)&environment->StringContext_pContext))->heap;
     GASBooleanObject* v = (GASBooleanObject*)(*(void* (**)(void*, int, int))(*(char**)obj + 0x50))(obj, 0x70, 0);
     if (v) {
         GASObject_ctor_10f50((void**)v, environment);

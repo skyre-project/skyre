@@ -22,7 +22,7 @@ namespace {
 // Struct_1402a12e0_result: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402a12e0_result {
     unsigned char _pad_0[0x45];
-    char unk45;  // 45
+    char autoWaterLoaded;  // 45  src: GUESS (low) (field of TESObjectCELL)
 };
 static_assert(sizeof(Struct_1402a12e0_result) == 0x46, "Struct_1402a12e0_result layout");
 }
@@ -91,7 +91,7 @@ long long CellLoaderTask::Run_1402a12e0() {
                             BGSAutoWater_GeneratePlaceableWaterForCell(BGSAutoWater_pInstance, cell4, 1);
                     }
                     result = (long long)this->cell;
-                    ((Struct_1402a12e0_result*)result)->unk45 = 1;
+                    ((Struct_1402a12e0_result*)result)->autoWaterLoaded = 1;
                 }
             }
         }

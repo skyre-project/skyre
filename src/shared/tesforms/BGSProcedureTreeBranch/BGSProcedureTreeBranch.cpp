@@ -59,7 +59,7 @@ struct Opaque_14048aff0_target;
 namespace {
 // Struct_14048aff0_expectedOwner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14048aff0_expectedOwner {
-    void* unk00;                        // 00
+    void* typeName;                        // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14048aff0_expectedOwner) == 0x8, "Struct_14048aff0_expectedOwner layout");
 }
@@ -505,7 +505,7 @@ char BGSProcedureTreeBranch::ValidateExecState(void** arState /* name src: FO4_P
   // slot 0x28 of the context object yields the expected owner pointer
   Struct_14048aff0_expectedOwner* expectedOwner = (Struct_14048aff0_expectedOwner*)((void* (*)(void*))(*(TESPackage_vtbl**)arState)->ClearData)(arState);  // src: GUESS (medium)
   // both sides are read through the returned pointer: the type names themselves are compared
-  if (*((void** (*)(void*))(*(const BGSProcedureTreeBranch_vtbl**)this)->QType)(this) != (void*)expectedOwner->unk00)
+  if (*((void** (*)(void*))(*(const BGSProcedureTreeBranch_vtbl**)this)->QType)(this) != (void*)expectedOwner->typeName)
     return 0;
   Opaque_14048aff0_target* target = (Opaque_14048aff0_target*)arState[1];  // src: GUESS (low)
   unsigned int index = ((unsigned int (*)(void*))(*(TESPackage_vtbl**)arState)->CreateDuplicateForm)(arState);  // src: GUESS (medium)

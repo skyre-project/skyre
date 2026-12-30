@@ -325,7 +325,7 @@ namespace {
 // Struct_140f4f9e0_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f4f9e0_base {
     unsigned char _pad_0[0x768];
-    int unk768;  // 768
+    int memContext;  // 768  // src: LE_MAP (etMemContextS)
 };
 static_assert(sizeof(Struct_140f4f9e0_base) == 0x76C, "Struct_140f4f9e0_base layout");
 }
@@ -393,7 +393,7 @@ namespace {
 // Struct_140f50b00_manager: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f50b00_manager {
     unsigned char _pad_0[0x68];
-    int unk68;  // 68
+    int state;  // 68  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f50b00_manager) == 0x6C, "Struct_140f50b00_manager layout");
 }
@@ -427,7 +427,7 @@ namespace {
 // Struct_140f516f0_sequence: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f516f0_sequence {
     unsigned char _pad_0[0x90];
-    void* unk90;  // 90
+    void* target;  // 90  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140f516f0_sequence) == 0x98, "Struct_140f516f0_sequence layout");
 }
@@ -478,7 +478,7 @@ namespace {
 // Struct_140f52940_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f52940_self {
     unsigned char _pad_0[0x6C];
-    unsigned int unk6C;  // 6C
+    unsigned int activeSequenceCount;  // 6C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f52940_self) == 0x70, "Struct_140f52940_self layout");
 }
@@ -486,7 +486,7 @@ namespace {
 // Struct_140f52940_child: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f52940_child {
     unsigned char _pad_0[0x68];
-    int unk68;  // 68
+    int state;  // 68  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f52940_child) == 0x6C, "Struct_140f52940_child layout");
 }
@@ -1304,7 +1304,7 @@ NiControllerManager* NiControllerManager::CreateObject() {
     SKD_FN(140f4f9e0);
     char* tls = (char*)__readgsqword(0x58);  // src: GUESS (high) (TEB thread-local storage pointer)
     Struct_140f4f9e0_base* base = (Struct_140f4f9e0_base*)*(char**)(tls + (unsigned)g_tls_index * 8);  // src: GUESS (medium) (this thread's TLS block)
-    TagScope scope((int*)&base->unk768);  // src: GUESS (high) (RAII restore of tag at +0x768)
+    TagScope scope((int*)&base->memContext);  // src: GUESS (high) (RAII restore of tag at +0x768)
     if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
     NiControllerManager* result = (NiControllerManager*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0xC8u, 0, false);  // src: GUESS (medium) (allocated object pointer) [retyped result -> NiControllerManager: GUESS (confidence: low), read off the code]
@@ -1354,7 +1354,7 @@ char NiControllerManager::CrossFade(void* manager__p, NiControllerSequence* sequ
     Struct_140f50b00_manager* manager /* src: GUESS (low) */ = (Struct_140f50b00_manager*)manager__p;
     (void)context;
     // Only deactivate when the manager flag is set and the sequence is not already active.
-    if (manager->unk68 != 0 && sequence->state == 0) {
+    if (manager->state != 0 && sequence->state == 0) {
         // Vfunc at +0x128 (slot 0x25); its arguments do not match the header's slot 025, so keep the raw call.
         (*(void (**)(char*, char*, int))(*(char**)manager + 0x128))((char*)manager, (char*)manager, 0);
         return sequence->Activate(flagA, flagB, weight, time, animData, 0);
@@ -1460,7 +1460,7 @@ char NiControllerManager::GetAccumulatedTransform(void* data__p) {
         if (++idx >= count)
             return 0;
     }
-    NiObjectNET* owner = (NiObjectNET*)sequence->unk90;  // src: GUESS (low)
+    NiObjectNET* owner = (NiObjectNET*)sequence->target;  // src: GUESS (low)
     if (!owner)
         return 0;
     NiMultiTargetTransformController* ctlr = owner->GetController(NiTransformController_ms_RTTI);  // src: GUESS (medium)
@@ -1605,9 +1605,9 @@ found:
 // sub_140f52940: for each child at this+0x60 with type 4, call vfunc +0x128(child, step, 0); returns 0
 char NiControllerManager::StopTransSourceSequence(float step /* src: GUESS (medium) (time delta passed to child) */) {
     SKD_FN(140f52940);
-    for (unsigned i = 0; i < ((Struct_140f52940_self*)this)->unk6C; i++) {  // 0x6c: child count  // src: GUESS (high) (loop index)
+    for (unsigned i = 0; i < ((Struct_140f52940_self*)this)->activeSequenceCount; i++) {  // 0x6c: child count  // src: GUESS (high) (loop index)
         Struct_140f52940_child* child = (Struct_140f52940_child*)((void**)this->activeSequences.unk00)[i];  // src: GUESS (medium) (child list element)
-        if (child->unk68 == 4)  // type tag 4
+        if (child->state == 4)  // type tag 4
             (*(void (**)(void*, float, int))(*(char**)child + 0x128))(child, step, 0);  // vfunc slot 0x25
     }
     return 0;

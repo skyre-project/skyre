@@ -18,8 +18,8 @@ namespace {
 // Struct_140ad7be0_v5: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ad7be0_v5 {
     unsigned char _pad_0[0x130];
-    void* unk130;                       // 130
-    void* unk138;                       // 138
+    void* eventIdMap;                       // 130  src: GUESS (medium)
+    void* variableIdMap;                       // 138  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ad7be0_v5) == 0x140, "Struct_140ad7be0_v5 layout");
 }
@@ -41,8 +41,8 @@ extern "C" __int64 sub_140ad7be0(hkbCharacter* self, Struct_140ad7be0_a2* object
     char* result = (char*)(void*)self->behaviorGraph;
     if (result && result[0x12c]) {
         Struct_140ad7be0_v5* unk78 = (Struct_140ad7be0_v5*)self->world;
-        char* eventIdMap = unk78 ? (char*)unk78->unk130 : 0;
-        char* variableIdMap = unk78 ? (char*)unk78->unk138 : 0;
+        char* eventIdMap = unk78 ? (char*)unk78->eventIdMap : 0;
+        char* variableIdMap = unk78 ? (char*)unk78->variableIdMap : 0;
         hkbContext_ctor(contextStorage, (char*)self, variableIdMap, eventIdMap, 0);
         hkbBehaviorGraph* unk58 = (hkbBehaviorGraph*)((void*)self->behaviorGraph);
         eventId = *(int*)object;

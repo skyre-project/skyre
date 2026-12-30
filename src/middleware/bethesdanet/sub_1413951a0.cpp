@@ -7,7 +7,7 @@ namespace {
 // Struct_1413951a0_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413951a0_base {
     unsigned char _pad_0[0x1A70];
-    unsigned long long unk1A70;  // 1A70
+    unsigned long long engine;  // 1A70  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1413951a0_base) == 0x1A78, "Struct_1413951a0_base layout");
 }
@@ -21,7 +21,7 @@ extern "C" unsigned long long sub_1413951a0(unsigned long long* sessionKey /* sr
     void* systems[2];
     systems[0] = kNotificationSystemNames;
     systems[1] = (void*)8;
-    unsigned long long obj = base->unk1A70 + 0xccf0;
+    unsigned long long obj = base->engine + 0xccf0;
     unsigned long long emptyOptions = 0;
     sub_14141b470((void*)obj, proxyOut, r8, systems, &emptyOptions, callback);
     return proxyOut;

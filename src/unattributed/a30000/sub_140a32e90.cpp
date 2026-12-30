@@ -20,7 +20,7 @@ struct SkyrimVM;
 namespace {
 // Struct_140a32e90_functor: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a32e90_functor {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned int refCount;                 // 08  src: GUESS (medium)
     int stackID;                          // 0C  src: GUESS (low)
     void* context;                        // 10  src: GUESS (low)
@@ -72,7 +72,7 @@ extern "C" unsigned int sub_140a32e90(BSScript__Internal__VirtualMachine* self /
         unsigned* valB = inB->GetHandle((unsigned*)&outB);  // src: GUESS (low)
         functor->refCount = 0;
         functor->stackID = tag;
-        functor->unk00 = SkyrimScript_CastFunctor_vftable;
+        functor->vtbl = SkyrimScript_CastFunctor_vftable;
         functor->context = context;
         functor->casterHandle = *valB;
         functor->targetHandle = *valA;

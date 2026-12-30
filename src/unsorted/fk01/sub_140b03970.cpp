@@ -6,16 +6,16 @@ namespace {
 // Struct_140b03970_a1: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140b03970_a1 {
     unsigned char _pad_0[0x50];
-    signed char unk50;  // 50
+    signed char count;  // 50  src: GUESS (low)
     unsigned char _pad_51[0x7];
-    signed char unk58;  // 58
+    signed char index;  // 58  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b03970_a1) == 0x59, "Struct_140b03970_a1 layout");
 }
 
 extern "C" signed char sub_140b03970(Struct_140b03970_a1* trackState /* src: GUESS (medium) */) {
-    signed char maxVal = trackState->unk50 - 1;
-    signed char val = trackState->unk58;
+    signed char maxVal = trackState->count - 1;
+    signed char val = trackState->index;
     if (val < 0)
         return 0;
     if (val > maxVal)

@@ -6,7 +6,7 @@ namespace {
 // Struct_140c2fa40_table: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c2fa40_table {
     unsigned char _pad_0[0xC];
-    unsigned char unk0C[0x4];  // 0C  src: SHAPE (embedded object: address only)
+    unsigned char entries[0x4];  // 0C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c2fa40_table) == 0x10, "Struct_140c2fa40_table layout");
 }
@@ -15,7 +15,7 @@ static_assert(sizeof(Struct_140c2fa40_table) == 0x10, "Struct_140c2fa40_table la
 struct Opaque_140c2fa40_unused;
 extern "C" void sub_140c2fa40(Opaque_140c2fa40_unused* unused /* src: GUESS (high) */, Struct_140c2fa40_table* table /* src: GUESS (medium) */, unsigned short value /* src: GUESS (medium) */) {
     long long count = ((unsigned char*)table)[0xe];  // src: GUESS (medium)
-    unsigned char* entryBase = (unsigned char*)&table->unk0C;  // src: GUESS (medium)
+    unsigned char* entryBase = (unsigned char*)&table->entries;  // src: GUESS (medium)
     int slot = 0;  // src: GUESS (medium)
     for (long long i = 0; i < count; ++i, ++slot) {
         // Entry i's u16 at +2 is 0xffff when the slot is free.

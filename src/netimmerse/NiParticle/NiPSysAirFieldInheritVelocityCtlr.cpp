@@ -60,7 +60,7 @@ static_assert(sizeof(Struct_140fa47d0_listNode) == 0x18, "Struct_140fa47d0_listN
 namespace {
 // Struct_140fa47d0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140fa47d0_entry {
-    Struct_140fa47d0_unk00* unk00;  // 00
+    Struct_140fa47d0_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     void* name;  // 10  src: GUESS (medium)
 };
@@ -154,7 +154,7 @@ bool NiPSysAirFieldInheritVelocityCtlr::InterpTargetIsCorrectType(NiObjectNET* c
         }
         if (!listNode) goto L6;
     }
-    chain = (Struct_140fa47d0_chain*)(*(void* (**)(void*))(entry->unk00)->unk10)(entry);
+    chain = (Struct_140fa47d0_chain*)(*(void* (**)(void*))(entry->vtbl)->unk10)(entry);
     if (chain) {
         while ((char*)chain != (char*)NiPSysAirFieldModifier_ms_RTTI) {
             chain = chain->next;

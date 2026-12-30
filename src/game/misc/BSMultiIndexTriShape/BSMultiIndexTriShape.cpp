@@ -42,7 +42,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 BSMultiIndexTriShape* BSMultiIndexTriShape::CreateClone(void* cloning /* src: GUESS (high) */) {
     SKD_FN(141574e40);
     ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium)
-    TagScope tagScope((unsigned*)&tlsBlock->allocTag, 0x3d);  // src: GUESS (medium)
+    TagScope tagScope((unsigned*)&tlsBlock->memContext, 0x3d);  // src: GUESS (medium)
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     BSMultiIndexTriShape* clone = (BSMultiIndexTriShape*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x1d8, 0, false);  // src: GUESS (high)

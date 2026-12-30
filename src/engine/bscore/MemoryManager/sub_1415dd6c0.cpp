@@ -7,7 +7,7 @@ namespace {
 // Struct_1415dd6c0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415dd6c0_self {
     unsigned char _pad_0[0x4720];
-    unsigned int unk4720;               // 4720
+    unsigned int bitBuffer;               // 4720  src: GUESS (medium)
     int bitCount;                        // 4724  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415dd6c0_self) == 0x4728, "Struct_1415dd6c0_self layout");
@@ -24,9 +24,9 @@ extern "C" unsigned int sub_1415dd6c0(Struct_1415dd6c0_self* self /* src: GUESS 
         stbi_grow_buffer_unsafe(self);
         bitCount = self->bitCount;
     }
-    unsigned int rotated = _rotl(self->unk4720, index);  // src: GUESS (medium)
+    unsigned int rotated = _rotl(self->bitBuffer, index);  // src: GUESS (medium)
     self->bitCount = bitCount - (int)index;
     unsigned int mask = Table_stbi_jpeg_huffman_decode[index];  // src: GUESS (low)
-    self->unk4720 = rotated & ~mask;
+    self->bitBuffer = rotated & ~mask;
     return rotated & mask;
 }

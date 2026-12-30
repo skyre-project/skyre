@@ -88,7 +88,7 @@ static_assert(sizeof(Struct_140ef85d0_linkA) == 0x20, "Struct_140ef85d0_linkA la
 namespace {
 // Struct_140ef85d0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ef85d0_self {
-    Struct_140ef85d0_unk00* unk00;  // 00
+    Struct_140ef85d0_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];
     Struct_140ef85d0_child* controllers;  // 18  src: GUESS (low) (field of NiObjectNET)
     unsigned char _pad_20[0xF8];
@@ -519,7 +519,7 @@ long long NiTimeController::StopAnimations(void* self__p) {
         (*(void (**)(void*))(*(char**)child + 0x130))(child);
         child = child->next;
     }
-    Struct_140ef85d0_avObj* avObj = (Struct_140ef85d0_avObj*)(*(void* (**)(void*))(self->unk00)->unk38)(self);  // src: GUESS (medium)
+    Struct_140ef85d0_avObj* avObj = (Struct_140ef85d0_avObj*)(*(void* (**)(void*))(self->vtbl)->unk38)(self);  // src: GUESS (medium)
     if (avObj) {
         // Recurse into the two linked objects at +0x128 / +0x120 when they have a nonzero field at +0x18.
         Struct_140ef85d0_linkA* linkA = avObj->linkA;  // src: GUESS (low)

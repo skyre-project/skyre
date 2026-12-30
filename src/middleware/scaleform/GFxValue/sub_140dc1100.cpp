@@ -18,7 +18,7 @@ namespace {
 // Struct_140dc1100_v9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dc1100_v9 {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* namePath;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140dc1100_v9) == 0x20, "Struct_140dc1100_v9 layout");
 }
@@ -52,7 +52,7 @@ extern "C" void sub_140dc1100(char* self, GASEnvironment* environment, int mouse
         Struct_140dc1100_v9* characterHandle = (Struct_140dc1100_v9*)ptarget->characterHandle;
         if (!characterHandle)
             characterHandle = (Struct_140dc1100_v9*)GFxASCharacter_CreateCharacterHandle((char*)ptarget);
-        Obj* unk18 = (Obj*)characterHandle->unk18;
+        Obj* unk18 = (Obj*)characterHandle->namePath;
         desc.vtbl = off_141A35EA0;
         ptarget = (Struct_140dc1100_a5*)unk18;
         desc.nsPtr = &ptarget;

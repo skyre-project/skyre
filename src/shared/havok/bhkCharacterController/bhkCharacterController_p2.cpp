@@ -232,7 +232,7 @@ static_assert(sizeof(Struct_141064c30_unk00_2) == 0x158, "Struct_141064c30_unk00
 namespace {
 // Struct_141064c30_obj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141064c30_obj {
-    Struct_141064c30_unk00_2* unk00;  // 00
+    Struct_141064c30_unk00_2* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x30];
     char isActive;  // 38  src: GUESS (medium)
     unsigned char _pad_39[0x7];
@@ -243,7 +243,7 @@ namespace {
 // Struct_141064c30_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of bhkCharacterController at the same offsets
 struct Struct_141064c30_self {
-    Struct_141064c30_unk00* unk00;  // 00
+    Struct_141064c30_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x268];
     void* collisionBox;  // 270  src: GUESS (medium)
 };
@@ -451,10 +451,10 @@ void bhkCharacterController::SyncSubobjectActiveState(bool flag /* src: GUESS (m
     Struct_141064c30_obj* obj = (Struct_141064c30_obj*)self->collisionBox;  // src: GUESS (medium)
     if (obj && obj->isActive != flag) {
         if (flag) {
-            long long value = (*(long long (**)(void*))(self->unk00)->unk78)(self);  // src: GUESS (low)
-            (*(void (**)(void*, long long))(obj->unk00)->unk148)(obj, value);
+            long long value = (*(long long (**)(void*))(self->vtbl)->unk78)(self);  // src: GUESS (low)
+            (*(void (**)(void*, long long))(obj->vtbl)->unk148)(obj, value);
         } else {
-            (*(void (**)(void*))(obj->unk00)->unk150)(obj);
+            (*(void (**)(void*))(obj->vtbl)->unk150)(obj);
         }
     }
 }

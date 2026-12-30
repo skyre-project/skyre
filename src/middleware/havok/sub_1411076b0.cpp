@@ -10,7 +10,7 @@ namespace {
 // Struct_1411076b0_a4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411076b0_a4 {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* buffer;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411076b0_a4) == 0x20, "Struct_1411076b0_a4 layout");
 }
@@ -21,7 +21,7 @@ extern "C" unsigned long DAT_14325a844;
 
 extern "C" long long sub_1411076b0(hkpDefaultToiResourceMgr* self, hkpToiEvent* event, long long otherEvents, Struct_1411076b0_a4* resources) {
     unsigned int unk10 = self->allocatedSize;
-    void* unk18 = resources->unk18;
+    void* unk18 = resources->buffer;
     hkMemoryRouter* value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = value->solver;
     return ((long long (*)(hkMemoryAllocator*, void*, unsigned int))(*(const hkMemoryAllocator_vtbl**)obj)->bufFree)(obj, unk18, unk10);

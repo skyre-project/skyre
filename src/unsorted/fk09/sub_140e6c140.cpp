@@ -16,7 +16,7 @@ static_assert(sizeof(Struct_140e6c140_a2) == 0x10, "Struct_140e6c140_a2 layout")
 namespace {
 // Struct_140e6c140_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e6c140_self {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned int refCount;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     void* unk10;                        // 10
@@ -37,11 +37,11 @@ extern "C" char vtbl_141a3fce8[];
 
 extern "C" void* sub_140e6c140(Struct_140e6c140_self* object /* src: GUESS (low) */, Struct_140e6c140_a2* source /* src: GUESS (low) */, char flag /* src: GUESS (low) */) {
     Struct_140e6c140_self* self = object;
-    self->unk00 = vtbl_1418ef390;
+    self->vtbl = vtbl_1418ef390;
     self->refCount = 1;
     self->unk18 = 0;
     _ReadWriteBarrier();
-    self->unk00 = vtbl_141a3fcb0;
+    self->vtbl = vtbl_141a3fcb0;
     self->unk10 = vtbl_141a3fce8;
     if (source)
         ++source->refCount;

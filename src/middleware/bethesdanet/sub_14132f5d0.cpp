@@ -8,7 +8,7 @@ namespace {
 // Struct_14132f5d0_req: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14132f5d0_req {
     unsigned char _pad_0[0x80];
-    unsigned char unk80[0x8];  // 80  src: SHAPE (embedded object: address only)
+    unsigned char callback[0x8];  // 80  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14132f5d0_req) == 0x88, "Struct_14132f5d0_req layout");
 }
@@ -159,7 +159,7 @@ extern "C" void sub_14132f5d0(void* a1, RequestContext* rec /* src: GUESS (low) 
                     }
                 }
 
-                void* fnTarget = *(void**)&req->unk80;
+                void* fnTarget = *(void**)&req->callback;
                 if (fnTarget) {
                     unsigned long long keyCopy = rec->key;
                     int resCopy = res;

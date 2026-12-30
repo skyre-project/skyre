@@ -7,7 +7,7 @@
 namespace {
 // Struct_14018e130_outProjectile: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14018e130_outProjectile {
-    void* unk00;  // 00
+    void* projectile;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14018e130_outProjectile) == 0x8, "Struct_14018e130_outProjectile layout");
 }
@@ -21,6 +21,6 @@ extern "C" bool sub_14018e130(BGSLoadGameBuffer* key /* src: GUESS (medium) */, 
     int lookupId = 0;  // src: GUESS (low)
     bool found = key->ReadTag3(&lookupId);  // src: GUESS (medium)
     TESForm* form = TESForm_GetFormByNumericID(lookupId);  // src: GUESS (medium)
-    outProjectile->unk00 = RTDynamicCast_a97da(form, 0, TESForm_TypeDescriptor, BGSProjectile_TypeDescriptor, 0);
+    outProjectile->projectile = RTDynamicCast_a97da(form, 0, TESForm_TypeDescriptor, BGSProjectile_TypeDescriptor, 0);
     return found;  // src: GUESS (low)
 }

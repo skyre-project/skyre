@@ -6,7 +6,7 @@
 namespace {
 // Struct_1412bb630_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412bb630_self {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned long long callable;           // 08  src: GUESS (medium)
     unsigned long long destroyFn;           // 10  src: GUESS (medium)
     unsigned char inlineStorage[0x60];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
@@ -55,7 +55,7 @@ struct Tmp {
 
 extern "C" void* sub_1412bb630(unsigned long long* source /* src: GUESS (medium) */) {
     Struct_1412bb630_self* self = (Struct_1412bb630_self*)g_bnet_ModDetails_dtor_pItem(0x4C8);
-    self->unk00 = bnet_detail_CallbackImpl_1_bnet_Mods_VerifiedCreatorCheckResponse_bnet_HttpResponseInfo_vftable;
+    self->vtbl = bnet_detail_CallbackImpl_1_bnet_Mods_VerifiedCreatorCheckResponse_bnet_HttpResponseInfo_vftable;
     {
         Tmp t;
         unsigned long long* copiedOwner;
@@ -89,6 +89,6 @@ extern "C" void* sub_1412bb630(unsigned long long* source /* src: GUESS (medium)
     self->unk4C0 = 0;
     self->unk78 = source[0xF];
     self->unk4B8 = source[0x97];
-    self->unk00 = bnet_Callback_bnet_Mods_VerifiedCreatorCheckResponse_bnet_HttpResponseInfo_vftable;
+    self->vtbl = bnet_Callback_bnet_Mods_VerifiedCreatorCheckResponse_bnet_HttpResponseInfo_vftable;
     return self;
 }

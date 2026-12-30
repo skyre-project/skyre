@@ -9,7 +9,7 @@ namespace {
 // Struct_140d5d740_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d5d740_v8 {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* heap;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d5d740_v8) == 0x40, "Struct_140d5d740_v8 layout");
 }
@@ -17,7 +17,7 @@ extern "C" long long GFxSprite_ctor(void*, void*, void*, void*, void*, int*, boo
 
 extern "C" long long sub_140d5d740(GFxSpriteDef* self, GFxASCharacter* parent, int* id, GFxMovieDefImpl* pbindingImpl) {
     Struct_140d5d740_v8* movieRoot = (Struct_140d5d740_v8*)((void* (*)(GFxASCharacter*))(*(const GFxASCharacter_vtbl**)parent)->vf15)(parent);
-    void* obj = movieRoot->unk38;
+    void* obj = movieRoot->heap;
     char* result = (char*)(*(long long (**)(void*, int, int))(*(char**)obj + 0x50))(obj, 0x350, 0);
     if (result) {
         int characterId = *id;

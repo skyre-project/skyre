@@ -7,7 +7,7 @@ namespace {
 // Struct_140db2820_rdi: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140db2820_rdi {
     unsigned char _pad_0[0x48];
-    unsigned char unk48[0x8];  // 48  src: SHAPE (embedded object: address only)
+    unsigned char stringValue[0x8];  // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140db2820_rdi) == 0x50, "Struct_140db2820_rdi layout");
 }
@@ -16,7 +16,7 @@ namespace {
 // Struct_140db2820_v5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140db2820_v5 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140db2820_v5) == 0x14, "Struct_140db2820_v5 layout");
 }
@@ -33,9 +33,9 @@ extern "C" long long sub_140db2820(GASFnCall* self) {
     if (rbx->T >= 5)
         GASValue_DropRefs(rbx);
     rbx->T = 5;
-    char* p = rdi ? (char*)&rdi->unk48 : (char*)0x68;
+    char* p = rdi ? (char*)&rdi->stringValue : (char*)0x68;
     Struct_140db2820_v5* stringNode = (Struct_140db2820_v5*)*(long long*)p;
     rbx->payload = stringNode;
-    ++stringNode->unk10;
+    ++stringNode->refCount;
     return (long long)p;
 }

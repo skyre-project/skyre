@@ -29,7 +29,7 @@ namespace {
 // Struct_1407b1fb0_procMgr_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1407b1fb0_procMgr_h {
     unsigned char _pad_0[0x1C8];
-    unsigned char unk1C8[0x8];  // 1C8
+    unsigned char selectedSpells[0x8];  // 1C8  src: GUESS (low) (field of PlayerCharacter)
 };
 }
 
@@ -581,7 +581,7 @@ long long AttackBlockHandler::CastSpell(MagicCaster* caster /* src: GUESS (high)
     PlayerCharacter* procMgr = g_pPlayer;  // src: GUESS (low)
     // slot index comes from the caster's virtual GetCastingSource (stored as a raw slot, not a typed fn ptr)
     int slot = ((int (*)(void*))(*(MagicCaster_vtbl**)(caster))->GetCastingSource)(caster);  // src: GUESS (medium)
-    SpellItem* castObj = (SpellItem*)(((char**)((Struct_1407b1fb0_procMgr_h*)procMgr)->unk1C8)[(long long)slot]);  // src: GUESS (low)
+    SpellItem* castObj = (SpellItem*)(((char**)((Struct_1407b1fb0_procMgr_h*)procMgr)->selectedSpells)[(long long)slot]);  // src: GUESS (low)
     bool casterValid = castObj->IsSelfTargetedOnly();  // src: GUESS (low)
     Actor* refObj = 0;  // src: GUESS (medium)
     Actor* outRef = 0;  // src: GUESS (medium)

@@ -9,7 +9,7 @@ namespace {
 // Struct_1411afbb0_png_ptr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1411afbb0_png_ptr {
     unsigned char _pad_0[0x248];
-    unsigned short unk248;  // 248
+    unsigned short numPalette;  // 248  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411afbb0_png_ptr) == 0x24A, "Struct_1411afbb0_png_ptr layout");
 }
@@ -57,7 +57,7 @@ extern "C" void sub_1411afbb0(char* png_ptr /* src: GUESS (high) */, long long t
     unsigned char buf[6];  // src: GUESS (medium) tRNS payload bytes
 
     if (color_type == 3) {
-        if (num_trans <= 0 || num_trans > (int)((Struct_1411afbb0_png_ptr*)png_ptr)->unk248) {
+        if (num_trans <= 0 || num_trans > (int)((Struct_1411afbb0_png_ptr*)png_ptr)->numPalette) {
             png_warning_a16f0((PngReadContext*)png_ptr, "Invalid number of transparent colors specified");
             return;
         }

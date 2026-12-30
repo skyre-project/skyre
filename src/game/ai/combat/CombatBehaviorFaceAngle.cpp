@@ -28,9 +28,9 @@ namespace {
 // Struct_1408bb330_obj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408bb330_obj {
     unsigned char _pad_0[0x28];
-    int unk28;  // 28
+    int attackerHandle;  // 28  src: GUESS (low) (field of CombatController)
     unsigned char _pad_2C[0x9C];
-    int unkC8;  // C8
+    int cacheCount;  // C8  src: GUESS (low) (field of CombatController)
     unsigned char _pad_CC[0x4];
     void* getterObj;  // D0  src: GUESS (low)
 };
@@ -97,7 +97,7 @@ namespace {
 // Struct_1408bb690_slot: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408bb690_slot {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char angle[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of CombatBehaviorFaceAngle)
 };
 static_assert(sizeof(Struct_1408bb690_slot) == 0x10, "Struct_1408bb690_slot layout");
 }
@@ -131,11 +131,11 @@ char* CombatBehaviorFaceAngle::Construct_1408bb330(float value /* src: GUESS (me
         Struct_1408bb330_obj* obj = (Struct_1408bb330_obj*)curObj();  // src: GUESS (medium)
         char* getterObj;  // src: GUESS (medium)
         int id;  // src: GUESS (low)
-        if (obj->unkC8) {
+        if (obj->cacheCount) {
             getterObj = (char*)obj->getterObj;
             id = 0;
         } else {
-            id = obj->unk28;
+            id = obj->attackerHandle;
             getterObj = 0;
         }
         int idCopy = id;  // src: GUESS (low)
@@ -199,7 +199,7 @@ void CombatBehaviorFaceAngle::Update() {
 void* CombatBehaviorFaceAngle::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medium) */) {
     SKD_FN(1408bb690);
     volatile long** slot /* src: GUESS (medium) */ = (volatile long**)this;
-    stream->LoadDataEndian(((Struct_1408bb690_slot*)slot)->unk08, 4);
+    stream->LoadDataEndian(((Struct_1408bb690_slot*)slot)->angle, 4);
     CombatProjectileAimController* newObj = ReadTaggedObject_55090(stream);  // src: GUESS (medium)
     volatile long* oldObj = *slot;  // src: GUESS (medium)
     if (oldObj != (volatile long*)newObj) {

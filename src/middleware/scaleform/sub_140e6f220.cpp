@@ -8,7 +8,7 @@ namespace {
 // Struct_140e6f220_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e6f220_a1 {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* freeHead;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e6f220_a1) == 0x20, "Struct_140e6f220_a1 layout");
 }
@@ -27,8 +27,8 @@ extern "C" void* sub_140e6f220(Struct_140e6f220_a1* self, GFxFontCacheManagerImp
     GFxShapeNoStyles* shape = element->pShape;
     if (shape)
         GFxResource_Release_2b2b0(shape);
-    void* result = self->unk18;
+    void* result = self->freeHead;
     (*(void**)element) = result;
-    self->unk18 = element;
+    self->freeHead = element;
     return result;
 }

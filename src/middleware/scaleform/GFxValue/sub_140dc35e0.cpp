@@ -66,7 +66,7 @@ static_assert(sizeof(Struct_140dc35e0_v10) == 0x10, "Struct_140dc35e0_v10 layout
 namespace {
 // Struct_140dc35e0_v11: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140dc35e0_v11 {
-    Struct_140dc35e0_unk00* unk00;      // 00
+    Struct_140dc35e0_unk00* vtbl;      // 00  src: GUESS (medium)
     int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
@@ -109,8 +109,8 @@ extern "C" long long sub_140dc35e0(Struct_140dc35e0_a1* fnCall /* src: GUESS (me
                 ++focusedCharacter->refCount;
                 ++focusedCharacter->refCount;
                 GRefCountNTSImpl_Release((char*)focusedCharacter);
-                if ((*(unsigned int (**)(void*))(focusedCharacter->unk00)->unk160)(focusedCharacter) == 4) {
-                    long long x = (*(long long (**)(void*))(focusedCharacter->unk00)->unk2F8)(focusedCharacter);
+                if ((*(unsigned int (**)(void*))(focusedCharacter->vtbl)->unk160)(focusedCharacter) == 4) {
+                    long long x = (*(long long (**)(void*))(focusedCharacter->vtbl)->unk2F8)(focusedCharacter);
                     GASValue_SetNumber(fnCall->Result, x);
                 }
                 return GRefCountNTSImpl_Release((char*)focusedCharacter);

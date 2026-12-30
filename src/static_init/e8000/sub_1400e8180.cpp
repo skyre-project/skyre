@@ -5,7 +5,7 @@ namespace {
 // Struct_1400e8180_DAT_14332dec0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1400e8180_DAT_14332dec0 {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;                 // 04
+    unsigned int activePlanes;                 // 04  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1400e8180_DAT_14332dec0) == 0x8, "Struct_1400e8180_DAT_14332dec0 layout");
 }
@@ -23,6 +23,6 @@ extern "C" long long sub_1400e8180() {
         --n;
     } while (n);
     *(unsigned*)g_InitStaticTableAndMasks_qword = 0x3f;
-    *(unsigned*)&((Struct_1400e8180_DAT_14332dec0*)g_InitStaticTableAndMasks_qword)->unk04 = 0x3f;
+    *(unsigned*)&((Struct_1400e8180_DAT_14332dec0*)g_InitStaticTableAndMasks_qword)->activePlanes = 0x3f;
     return result;
 }

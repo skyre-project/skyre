@@ -6,18 +6,18 @@ namespace {
 // Struct_14014ef80_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14014ef80_self {
     unsigned char _pad_0[0x138];
-    unsigned short unk138;              // 138
+    unsigned short gamedata;              // 138  src: GUESS (low) (field of IngredientItem)
 };
 static_assert(sizeof(Struct_14014ef80_self) == 0x13A, "Struct_14014ef80_self layout");
 }
 extern "C" int sub_14014ef80(Struct_14014ef80_self* self) {
-    int v = self->unk138;
+    int v = self->gamedata;
     unsigned int i = 0;
     while ((v >> i) & 1) {
         if (++i >= 4)
             return -1;
     }
-    self->unk138 = (unsigned short)(v | (1u << i));
+    self->gamedata = (unsigned short)(v | (1u << i));
     ((IngredientItem*)self)->AddChange(0x80000000u);
     return (int)i;
 }

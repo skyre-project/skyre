@@ -8,7 +8,7 @@ namespace {
 // Struct_140eaf0d0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140eaf0d0_this {
     unsigned char _pad_0[0x110];
-    unsigned char unk110[0x8];  // 110  src: SHAPE (embedded object: address only)
+    unsigned char alternatePath[0x8];  // 110  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140eaf0d0_this) == 0x118, "Struct_140eaf0d0_this layout");
 }
@@ -32,7 +32,7 @@ namespace {
 // Struct_140eaefd0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140eaefd0_obj {
     unsigned char _pad_0[0xC];
-    unsigned char unk0C;  // 0C
+    unsigned char filePath;  // 0C  src: GUESS (medium)
     unsigned char _pad_D[0x3];
 };
 static_assert(sizeof(Struct_140eaefd0_obj) == 0x10, "Struct_140eaefd0_obj layout");
@@ -60,13 +60,13 @@ bool NiSearchPath::GetNextSearchPath(void* outList /* src: GUESS (low) */, unsig
         break;
     case 2:
         strcpy_s(L.dest, 3, str_Empty_19);
-        strcpy_s(L.dir, 0x100, (char*)((Struct_140eaf0d0_this*)this)->unk110);
+        strcpy_s(L.dir, 0x100, (char*)((Struct_140eaf0d0_this*)this)->alternatePath);
         NiFilename_ctor(L.tmp, (char*)&this->filePath[0]);
         strcpy_s(L.second, 0x100, L.tmp);
         break;
     case 3:
         strcpy_s(L.dest, 3, str_Empty_19);
-        strcpy_s(L.dir, 0x100, (char*)((Struct_140eaf0d0_this*)this)->unk110);
+        strcpy_s(L.dir, 0x100, (char*)((Struct_140eaf0d0_this*)this)->alternatePath);
         strcpy_s(L.second, 0x100, str_Empty_19);
         break;
     case 4:
@@ -100,10 +100,10 @@ bool NiSearchPath::SetFilePath(const char* pcFilePath /* name src: FO4_PDB */) {
     bool result;  // uninitialised on the empty-name path; kept as in the original
     // name buffer lives at obj+0xC; copy up to 0x103 chars when a non-empty name is given
     if (pcFilePath && *pcFilePath) {
-        strncpy_s((char*)&obj->unk0C, 0x104, pcFilePath, 0x103);
+        strncpy_s((char*)&obj->filePath, 0x104, pcFilePath, 0x103);
         return ((bool (*)())ReturnFalse_ad760)();
     } else {
-        obj->unk0C = 0;
+        obj->filePath = 0;
     }
     return result;
 }

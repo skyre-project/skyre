@@ -5,7 +5,7 @@ namespace {
 // Struct_140221bd0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140221bd0_self {
     unsigned char _pad_0[0x48];
-    unsigned char unk48[0x8];  // 48  src: SHAPE (embedded object: address only)
+    unsigned char rotation[0x8];  // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140221bd0_self) == 0x50, "Struct_140221bd0_self layout");
 }
@@ -32,7 +32,7 @@ extern "C" void sub_140221bd0(Struct_140221bd0_self* self, const float* q) {
     float zzyy = zz + yy;  // src: GUESS (high)
     float yyxx = yy + xx;  // src: GUESS (high)
     // 3x3 rotation matrix stored row-major at self+0x48
-    float* m = (float*)&self->unk48;  // src: GUESS (medium)
+    float* m = (float*)&self->rotation;  // src: GUESS (medium)
     m[0] = 1.0f - zzyy;
     m[3] = xy + wz;
     m[1] = xy - wz;

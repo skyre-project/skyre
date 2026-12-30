@@ -8,7 +8,7 @@ namespace {
 // Struct_140202140_arrayHolder: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140202140_arrayHolder {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140202140_arrayHolder) == 0x14, "Struct_140202140_arrayHolder layout");
 }
@@ -19,7 +19,7 @@ extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
 
 extern "C" long long sub_140202140(void*** arrayHolder /* src: GUESS (medium) array holder */) {
     void** elements = *arrayHolder;  // src: GUESS (medium) element pointer array
-    unsigned int* countField = &((Struct_140202140_arrayHolder*)arrayHolder)->unk10;  // src: GUESS (high) element count at +0x10
+    unsigned int* countField = &((Struct_140202140_arrayHolder*)arrayHolder)->count;  // src: GUESS (high) element count at +0x10
     if (elements) {
         if (*countField) {
             unsigned long long remaining = *countField;  // src: GUESS (medium) loop counter

@@ -35,7 +35,7 @@ namespace {
 // Struct_140a430e0_newPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a430e0_newPtr {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a430e0_newPtr) == 0xC, "Struct_140a430e0_newPtr layout");
 }
@@ -44,7 +44,7 @@ namespace {
 // Struct_140a430e0_oldPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a430e0_oldPtr {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140a430e0_oldPtr) == 0x10, "Struct_140a430e0_oldPtr layout");
@@ -160,9 +160,9 @@ done: {
     Struct_140a430e0_newPtr* newPtr = (Struct_140a430e0_newPtr*)*(char**)&vm->impl;  // src: GUESS (medium) pointer read from VM slot 0x210
     if ((char*)newPtr != (char*)oldPtr) {
         if (newPtr)
-            _InterlockedIncrement((volatile long*)&newPtr->unk08);
+            _InterlockedIncrement((volatile long*)&newPtr->refCount);
         this->virtualMachine = newPtr;
-        if (oldPtr && _InterlockedExchangeAdd((volatile long*)&oldPtr->unk08, -1) == 1)
+        if (oldPtr && _InterlockedExchangeAdd((volatile long*)&oldPtr->refCount, -1) == 1)
             ((PolymorphicObject*)oldPtr)->DeletingDtor(1);
     }
 }

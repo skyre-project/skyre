@@ -11,7 +11,7 @@ namespace {
 // Struct_140930a00_res: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140930a00_res {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char movieObject[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140930a00_res) == 0x20, "Struct_140930a00_res layout");
 }
@@ -192,7 +192,7 @@ extern "C" void sub_140930a00(char* ctx /* src: GUESS (low) */, Struct_140913eb0
                 }
 
                 Struct_140930a00_res* res = (Struct_140930a00_res*)Menu_AddListEntry(ctx, entry, &handle);
-                ItemList_WriteSoulLevel(reinterpret_cast<long long*>(entry), (char*)&res->unk18);
+                ItemList_WriteSoulLevel(reinterpret_cast<long long*>(entry), (char*)&res->movieObject);
             } else {
                 delete entry;
             }

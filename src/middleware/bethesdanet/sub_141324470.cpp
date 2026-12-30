@@ -8,7 +8,7 @@ namespace {
 // Struct_141324470_ptr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141324470_ptr {
     unsigned char _pad_0[0x4C0];
-    unsigned long long unk4C0;  // 4C0
+    unsigned long long userID;  // 4C0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141324470_ptr) == 0x4C8, "Struct_141324470_ptr layout");
 }
@@ -17,7 +17,7 @@ namespace {
 // Struct_141324470_tls: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141324470_tls {
     unsigned char _pad_0[0x1A70];
-    char* unk1A70;  // 1A70
+    char* network;  // 1A70  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141324470_tls) == 0x1A78, "Struct_141324470_tls layout");
 }
@@ -84,7 +84,7 @@ extern "C" void* sub_141324470(void* a1, unsigned long long key /* src: GUESS (m
     } else {
         Pending p;
         (*(Pending * (**)(void*, Pending*))(*(char**)callback + 0x18))(callback, &p);
-        ((Struct_141324470_ptr*)p.ptr)->unk4C0 = key;
+        ((Struct_141324470_ptr*)p.ptr)->userID = key;
         Out out;
         bnet_UserRegistry_Find(&out, key);
         if (g_bnet_Account_NoSession == out.ptr) {
@@ -101,7 +101,7 @@ extern "C" void* sub_141324470(void* a1, unsigned long long key /* src: GUESS (m
             pk.z1 = 0;
             pk.z2 = 0;
             Struct_141324470_tls* tls = (Struct_141324470_tls*)bnet_GetGlobalContext();
-            bnet_Network_StartRequest(tls->unk1A70, a1, &task);
+            bnet_Network_StartRequest(tls->network, a1, &task);
             if (task.del) {
                 task.del(task.ptr);
             }

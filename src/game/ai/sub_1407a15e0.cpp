@@ -6,7 +6,7 @@ namespace {
 // Struct_1407a15e0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407a15e0_self {
     unsigned char _pad_0[0x110];
-    unsigned int unk110;  // 110
+    unsigned int entries;  // 110  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407a15e0_self) == 0x114, "Struct_1407a15e0_self layout");
 }
@@ -48,5 +48,5 @@ extern "C" void sub_1407a15e0(Struct_1407a15e0_self* self /* src: GUESS (medium)
                               Opaque_1407a15e0_extra* extra /* src: GUESS (low) */) {
     // Entry is a temporary; its string holders are released when it goes out of scope.
     Entry e(first, second, (void*)extra);
-    BSTArray_Add_a20d0(&self->unk110, &e.s1.data);
+    BSTArray_Add_a20d0(&self->entries, &e.s1.data);
 }

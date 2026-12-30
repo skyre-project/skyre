@@ -6,7 +6,7 @@ namespace {
 // Struct_140d33f40_a1: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140d33f40_a1 {
     unsigned char _pad_0[0xF0];
-    long long unkF0;  // F0
+    long long nameHandle;  // F0  src: GUESS (low)
 };
 }
 extern "C" long long GFxASCharacter_CreateCharacterHandle(GFxASCharacter* p);  // 140d31c90
@@ -23,7 +23,7 @@ extern "C" long long sub_140d33f40(GFxASCharacter* character /* src: GUESS (high
     if (!v) {
         v = GFxASCharacter_CreateCharacterHandle(character);
         if (!v)
-            v = ((Struct_140d33f40_a1*)(((long long (*)(GFxASCharacter*))(*(const GFxASCharacter_vtbl**)character)->vf1B)(character)))->unkF0;
+            v = ((Struct_140d33f40_a1*)(((long long (*)(GFxASCharacter*))(*(const GFxASCharacter_vtbl**)character)->vf1B)(character)))->nameHandle;
     }
     return v + 0x10;
 }

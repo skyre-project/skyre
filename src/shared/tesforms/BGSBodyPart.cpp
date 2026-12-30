@@ -140,7 +140,7 @@ static_assert(sizeof(Struct_14038aca0_request_2) == 0x20, "Struct_14038aca0_requ
 namespace {
 // Struct_14038aca0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14038aca0_obj {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned char refCount[0x30];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     void* unk38;                        // 38
     unsigned char _pad_40[0x18];
@@ -355,11 +355,11 @@ long long BGSBodyPart::QueueModels(BSAutoQueuedResourceCollection* request /* sr
             if (obj) {
                 char* flagsSlot = (char*)&obj->queuedCapacity;  // src: GUESS (low)
                 ((void* (*)(char*, unsigned, void*)) & BSQueuedResourceCollectionBase_ctor_c8380)((char*)obj, (((Struct_14038aca0_request_2*)request)->priority), (((Struct_14038aca0_request_2*)request)->queuedFile));
-                obj->unk00 = BSQueuedResourceCollection_BSResource_EntryDB_BSModelDB_DBTraits_2_vftable;
+                obj->vtbl = BSQueuedResourceCollection_BSResource_EntryDB_BSModelDB_DBTraits_2_vftable;
                 obj->unk38 = BSQueuedResourceCollection_BSResource_EntryDB_BSModelDB_DBTraits_2_vftable_BSResource_IEntryDB_PostFlushNotify;
                 *(unsigned*)(flagsSlot) = 0x80000000u;
                 BSTArrayBase_ctor((char*)&obj->queuedCount);
-                obj->unk00 = TESModelDB_TESQueuedHandles_vftable;
+                obj->vtbl = TESModelDB_TESQueuedHandles_vftable;
                 obj->unk38 = TESModelDB_TESQueuedHandles_vftable_BSResource_IEntryDB_PostFlushNotify;
             } else {
                 obj = 0;

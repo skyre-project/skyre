@@ -6,7 +6,7 @@ namespace {
 // Struct_1409e7b30_out: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409e7b30_out {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* variables;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409e7b30_out) == 0x10, "Struct_1409e7b30_out layout");
 }
@@ -33,7 +33,7 @@ char SkyrimVM__SleepStopEventFunctor::sub_1409e7b30(void* out__p) {
     Variant variant;  // src: GUESS (medium)
     variant.d[0] = 5;
     variant.d[1] = (this->isInterrupted != 0) ? 1ULL : 0ULL;
-    BSScript_Variable_Assign(((Struct_1409e7b30_out*)out)->unk08, variant.d);
+    BSScript_Variable_Assign(((Struct_1409e7b30_out*)out)->variables, variant.d);
     return 1;
 }
 

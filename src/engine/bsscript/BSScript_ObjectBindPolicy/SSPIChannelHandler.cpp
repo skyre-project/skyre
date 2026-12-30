@@ -62,7 +62,7 @@ static_assert(sizeof(Struct_1414812c0_self_unk1240) == 0x80, "Struct_1414812c0_s
 namespace {
 // Struct_1414812c0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1414812c0_self {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];
     void* unk18;  // 18
     unsigned char _pad_20[0xC0];
@@ -186,11 +186,11 @@ char* SSPIChannelHandler::Construct_1414812c0(void* a2__p, void* provider /* src
     Struct_1414812c0_self* self = (Struct_1414812c0_self*)this;
     Struct_1414812c0_a2* options = (Struct_1414812c0_a2*)a2__p;
     bnet_TaskList_ctor((char*)self);
-    self->unk00 = vtbl_141ae6418;
+    self->vtbl = vtbl_141ae6418;
     self->unk18 = vtbl_141ae6468;
 
     bnet_SharedMutex_ctor(&self->lock);
-    self->unk00 = vtbl_141ae64a8;
+    self->vtbl = vtbl_141ae64a8;
     self->unk18 = vtbl_141ae64f8;
 
     Struct_1414812c0_sub_e8* sub_e8 = (Struct_1414812c0_sub_e8*)&self->jobQueue;
@@ -203,11 +203,11 @@ char* SSPIChannelHandler::Construct_1414812c0(void* a2__p, void* provider /* src
         (void(__cdecl*)(void*)) & bnet_JobShard_ctor_f9660,
         &bnet_JobShard_dtor_f9f20);
 
-    self->unk00 = vtbl_141ae6538;
+    self->vtbl = vtbl_141ae6538;
     self->unk18 = vtbl_141ae6588;
 
     bnet_Subscription_ctor(&self->unk178);
-    self->unk00 = vtbl_141b20d30;
+    self->vtbl = vtbl_141b20d30;
     self->unk18 = vtbl_141b20d80;
     self->unk178 = vtbl_141b20d90;
 

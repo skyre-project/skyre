@@ -12,8 +12,8 @@ namespace {
 // Struct_140c75470_a3: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c75470_a3 {
     unsigned char _pad_0[0x4];
-    unsigned char unk04[0x1];           // 04  src: SHAPE (embedded object: address only)
-    unsigned char unk05[0x3];           // 05  src: SHAPE (embedded object: address only)
+    unsigned char layout[0x1];           // 04  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char littleEndian[0x3];           // 05  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c75470_a3) == 0x8, "Struct_140c75470_a3 layout");
 }
@@ -74,11 +74,11 @@ extern "C" int sub_140c75470(hkBinaryPackfileWriter* self, hkStreamWriter* strea
     b.v21 = 0;
     b.v22 = 0;
     b.v23 = 0x80000000u;
-    hkPlatformObjectWriter_ctor(b.v25, ((Struct_140c75470_a3*)options)->unk04, 0, 2);
+    hkPlatformObjectWriter_ctor(b.v25, ((Struct_140c75470_a3*)options)->layout, 0, 2);
 
     ((void* (*)(void*, unsigned char))hkCachedHashMap_ctor_b5560)(b.v26, seekable);
 
-    unsigned char ch = *((unsigned char*)((Struct_140c75470_a3*)options)->unk05);
+    unsigned char ch = *((unsigned char*)((Struct_140c75470_a3*)options)->littleEndian);
     b.v27 = 0;
     b.v30 = ((unsigned char*)hkStructureLayout_HostLayoutRules)[1] != ch;
     b.v28 = 0;

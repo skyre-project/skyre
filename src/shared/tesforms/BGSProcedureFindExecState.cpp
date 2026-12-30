@@ -23,7 +23,7 @@ struct Opaque_140469180_table;
 namespace {
 // Struct_140469200_nameSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140469200_nameSlot {
-    void* unk00;  // 00
+    void* name;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140469200_nameSlot) == 0x8, "Struct_140469200_nameSlot layout");
 }
@@ -32,9 +32,9 @@ namespace {
 // Struct_1404692a0_owner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404692a0_owner {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int capacity;  // 0C  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    void* unk18;  // 18
+    void* sentinel;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x180];
     unsigned long long bucketsPtr;  // 1A0  src: GUESS (low)
 };
@@ -117,7 +117,7 @@ void BGSProcedureFindExecState::SaveGame(BGSSaveGameBuffer* buf) {
         // Sub-object's name is fetched through its vtable, then written as a string
         BGSAIWorldLocationRefRadius* target = this->location;  // src: GUESS (medium)
         Struct_140469200_nameSlot* nameSlot = (Struct_140469200_nameSlot*)((void* (*)(void*))(*(BGSAIWorldLocationRefRadius_vtbl**)(target))->QType)(target);  // src: GUESS (low)
-        buf->SaveString((const char*)nameSlot->unk00);
+        buf->SaveString((const char*)nameSlot->name);
         target = this->location;
         ((void (*)(void*, void*))(*(BGSAIWorldLocationRefRadius_vtbl**)(target))->SaveGame)(target, buf);
     }
@@ -147,11 +147,11 @@ void BGSProcedureFindExecState::LoadGame(BGSLoadGameBuffer* loadBuffer /* src: G
         BSCRC32_CRC_8Bytes(&hashIdx, keyArr[0]);
         bucketsPtr = owner->bucketsPtr;
         if (bucketsPtr) {
-            node = (HNode*)(bucketsPtr + 0x18ull * ((unsigned long long)(owner->unk0C - 1) & (unsigned long long)hashIdx));
+            node = (HNode*)(bucketsPtr + 0x18ull * ((unsigned long long)(owner->capacity - 1) & (unsigned long long)hashIdx));
             if (node->next) {
                 while (node->key != keyArr[0]) {
                     node = node->next;
-                    if (node == (HNode*)owner->unk18)
+                    if (node == (HNode*)owner->sentinel)
                         goto LABEL_9;
                 }
                 entry = (BSTDerivedCreator*)node->val;

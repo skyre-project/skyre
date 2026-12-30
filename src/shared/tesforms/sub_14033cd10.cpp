@@ -14,12 +14,12 @@ namespace {
 // Struct_14033cd10_tlsContext: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14033cd10_tlsContext {
     unsigned char _pad_0[0x600];
-    char logResults;  // 600  src: GUESS (medium)
+    char systemOutput;  // 600  // src: LE_MAP (Script::m_bSystemOutput)
     unsigned char _pad_601[0x1F];
-    void* unk620;  // 620
+    void* scopeQuest;  // 620  // src: LE_MAP (Script::pScopeQuest)
     unsigned char _pad_628[0x18];
-    void* dataList;                       // 640  src: GUESS (medium)
-    void* package;                       // 648  src: GUESS (low)
+    void* scopePackageDataList;                       // 640  // src: LE_MAP (Script::pScopePackageDataList)
+    void* scopeActor;                       // 648  // src: LE_MAP (Script::pScopeActor)
 };
 static_assert(sizeof(Struct_14033cd10_tlsContext) == 0x650, "Struct_14033cd10_tlsContext layout");
 }
@@ -35,11 +35,11 @@ extern "C" char sub_14033cd10(TESObjectREFR* self /* src: GUESS (low) */, Opaque
     Struct_14033cd10_tlsContext* tlsContext = (Struct_14033cd10_tlsContext*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium) (TLS slot block)
     char tempBuffer[24];  // src: GUESS (low) (scratch passed to sub_14044d790)
     *((unsigned long long*)outValue) = 0;
-    if (tlsContext->package) {
-        if (tlsContext->dataList) {
-            char* packageData = (char*)BGSPackageDataList_GetByUID(tlsContext->dataList, (char)packageUid);  // src: GUESS (medium) (retail passes it (Hex-Rays dropped the argument, 2026-11-11))
+    if (tlsContext->scopeActor) {
+        if (tlsContext->scopePackageDataList) {
+            char* packageData = (char*)BGSPackageDataList_GetByUID(tlsContext->scopePackageDataList, (char)packageUid);  // src: GUESS (medium) (retail passes it (Hex-Rays dropped the argument, 2026-11-11))
             if (packageData) {
-                sub_14044d790(tempBuffer, tlsContext->package, tlsContext->unk620);
+                sub_14044d790(tempBuffer, tlsContext->scopeActor, tlsContext->scopeQuest);
                 // a zero result from the vtable check means the package is null, so outValue becomes 1.0
                 if (!(*(unsigned char (**)(void*, void*))(*(char**)packageData + 0x28))(packageData, tempBuffer))
                     *((unsigned long long*)outValue) = 0x3FF0000000000000ULL;
@@ -47,7 +47,7 @@ extern "C" char sub_14033cd10(TESObjectREFR* self /* src: GUESS (low) */, Opaque
         }
     }
     // debug flag at tls+0x600 enables logging of the result
-    if (tlsContext->logResults)
+    if (tlsContext->systemOutput)
         ConsoleLog_PrintLine(g_pConsoleLog, str_IsNullPackageDataF, *(double*)outValue);
     return 1;
 }

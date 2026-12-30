@@ -25,7 +25,7 @@ extern "C" char sub_140330210(TESObjectREFR* self /* src: GUESS (medium) */, Opa
             *outValue = 1.0;
     }
     ModuleTlsBlock* tlsData = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
-    if (tlsData->unk600)
+    if (tlsData->systemOutput)
         ConsoleLog_PrintLine(g_pConsoleLog, str_IsWaterActivatorF, *outValue);
     return 1;
 }

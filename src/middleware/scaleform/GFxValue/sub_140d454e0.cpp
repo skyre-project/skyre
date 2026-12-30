@@ -7,7 +7,7 @@ namespace {
 // Struct_140d454e0_item: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d454e0_item {
     unsigned char _pad_0[0x58];
-    int unk58;  // 58
+    int timerId;  // 58  src: GUESS (medium)
     unsigned char _pad_5C[0x4];
 };
 static_assert(sizeof(Struct_140d454e0_item) == 0x60, "Struct_140d454e0_item layout");
@@ -22,7 +22,7 @@ extern "C" void sub_140d454e0(GFxMovieRoot* movieRoot /* src: GUESS (medium) */,
         char** arr = (char**)movieRoot->IntervalTimers;
         while (true) {
             Struct_140d454e0_item* item = (Struct_140d454e0_item*)arr[i];
-            if (item && item->unk58 == timerId) {
+            if (item && item->timerId == timerId) {
                 sub_140d76fd0((char*)item);
                 return;
             }

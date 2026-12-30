@@ -12,7 +12,7 @@ namespace {
 // Struct_14064b510_handleRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14064b510_handleRef {
     unsigned char _pad_0[0x1E8];
-    unsigned char unk1E8[0x8];  // 1E8  src: SHAPE (embedded object: address only)
+    unsigned char impactEventSource[0x8];  // 1E8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14064b510_handleRef) == 0x1F0, "Struct_14064b510_handleRef layout");
 }
@@ -53,7 +53,7 @@ void* ChainExplosion::Destruct() {
         HandleRef guard;  // src: GUESS (low)
         guard.p = (char*)handleRef;
         if (handleRef)
-            ::BSTEventSource_BeamProjectileImpactEvent_UnregisterSink(&handleRef->unk1E8, &(*(void**)((char*)(this) + 0x148)));  // ListenerSet::Remove
+            ::BSTEventSource_BeamProjectileImpactEvent_UnregisterSink(&handleRef->impactEventSource, &(*(void**)((char*)(this) + 0x148)));  // ListenerSet::Remove
     }
     if (this->pastTargets.data) {
         BSTArrayHeapAllocator_Deallocate((void**)&this->pastTargets);  // BSTArrayBase::FreeBuffer

@@ -13,7 +13,7 @@ namespace {
 // Struct_14082f150_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14082f150_p {
     unsigned char _pad_0[0x90];
-    void* unk90;  // 90
+    void* enchantment;  // 90  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14082f150_p) == 0x98, "Struct_14082f150_p layout");
 }
@@ -41,7 +41,7 @@ void* CombatInventoryItemStaff::GetMagic_14082f150() {
     SKD_FN(14082f150);
     Struct_14082f150_p* p = (Struct_14082f150_p*)this->item;
     if (p)
-        return p->unk90;
+        return p->enchantment;
     return p;
 }
 

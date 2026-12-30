@@ -10,7 +10,7 @@ namespace {
 struct Struct_1415f90c0_msgList {
     unsigned char _pad_0[0x8];
     void* msgListEnd;                        // 08  src: GUESS (low)
-    void* unk10;                        // 10
+    void* capacityEnd;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415f90c0_msgList) == 0x18, "Struct_1415f90c0_msgList layout");
 }
@@ -51,7 +51,7 @@ extern "C" UI_DialogMessage* sub_1415f90c0(void* first /* src: GUESS (low) */, v
     outSlot = dialogRef;
     Struct_1415f90c0_msgList* msgList = (Struct_1415f90c0_msgList*)(g_MemoryManager_Shutdown_bb9b0_pGlobalMgr + 0x90);  // src: GUESS (low)
     char* msgListEnd = (char*)msgList->msgListEnd;  // src: GUESS (medium)
-    if ((char*)msgList->unk10 == msgListEnd) {
+    if ((char*)msgList->capacityEnd == msgListEnd) {
         std_vector_EmplaceReallocate_2f9c0(msgList, msgListEnd, &outSlot);
         return (UI_DialogMessage*)g_UI_DialogMessage_dtor_pUI_DialogMessage;
     }

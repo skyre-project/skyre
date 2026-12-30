@@ -46,7 +46,7 @@ namespace {
 // Struct_1405af230_payload: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405af230_payload {
     unsigned char _pad_0[0x10];
-    unsigned char unk10;  // 10
+    unsigned char useTransparentBackground;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405af230_payload) == 0x11, "Struct_1405af230_payload layout");
 }
@@ -452,7 +452,7 @@ long long ModManagerMenu::ProcessMessage(UIMessage* message /* src: GUESS (mediu
     if (message->type == 1) {  // message type 1 = handled here
         Struct_1405af230_payload* payload = (Struct_1405af230_payload*)*(char**)&message->data;  // src: GUESS (medium)
         if (payload) {
-            unsigned char flag = payload->unk10;  // src: GUESS (medium)
+            unsigned char flag = payload->useTransparentBackground;  // src: GUESS (medium)
             *(unsigned char*)&this->useTransparentBackground = flag;
             if (flag) {
                 NiTimeController* target = (NiTimeController*)this->uiMovie;  // src: GUESS (low)

@@ -99,7 +99,7 @@ namespace {
 // Struct_140bbc170_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bbc170_a3 {
     unsigned char _pad_0[0x40];
-    float unk40;  // 40
+    float baseFrequency;  // 40  src: GUESS (low) (field of hkbGeneratorSyncInfo)
     unsigned char _pad_44[0x4];
 };
 static_assert(sizeof(Struct_140bbc170_a3) == 0x48, "Struct_140bbc170_a3 layout");
@@ -248,7 +248,7 @@ void BSTweenerModifier::modifySyncInfo_140bbc170(void* unusedArg /* src: GUESS (
         return;
     }
 
-    float v = syncInfo->unk40;
+    float v = syncInfo->baseFrequency;
     if (v != 0.0f) {
         this->duration = 1.0f / v;
     }

@@ -8,9 +8,9 @@
 namespace {
 // Struct_141620b10_out: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141620b10_out {
-    void* unk00;  // 00
+    void* hitElement;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0xC];
-    unsigned int unk14;  // 14
+    unsigned int hitId;  // 14  src: GUESS (medium)
 };
 }
 
@@ -30,8 +30,8 @@ unsigned int UIComponent::HitTest(const float* pt, void* out__p) {
         x >= self->left &&
         y <= self->bottom &&
         y >= self->top) {
-        out->unk00 = self;
-        out->unk14 = self->unk50;
+        out->hitElement = self;
+        out->hitId = self->unk50;
         return (unsigned int)(bool)(true);
     }
     return (unsigned int)(bool)(false);

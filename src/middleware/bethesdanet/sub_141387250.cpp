@@ -7,7 +7,7 @@ namespace {
 // Struct_141387250_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141387250_a1 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char sharedState[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141387250_a1) == 0x10, "Struct_141387250_a1 layout");
 }
@@ -29,7 +29,7 @@ struct LeaveGuard {
 // virtual: its callers may test eax). The value in al is unchanged.
 extern "C" unsigned int sub_141387250(Struct_141387250_a1* self /* src: GUESS (medium) */) {
     long long r[2];
-    bnet_SharedState_Lock_879b0(&self->unk08, r);
+    bnet_SharedState_Lock_879b0(&self->sharedState, r);
     LeaveGuard g = {(char*)r[1]};
     bool result = r[0] != 0;
     return (unsigned int)(bool)(result);

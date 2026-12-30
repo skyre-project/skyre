@@ -11,7 +11,7 @@
 namespace {
 // Struct_140ef7cf0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ef7cf0_node {
-    long long unk00;                    // 00
+    long long key;                    // 00  src: GUESS (medium)
     long long matched;                    // 08  src: GUESS (low)
     void* next;                        // 10  src: GUESS (medium)
 };
@@ -83,7 +83,7 @@ long long NiTimeController::CopyMembers(NiTimeController* dst /* src: GUESS (med
         unsigned bucketIndex = hash & (table->capacity - 1);  // this: GUESS (medium)
         Struct_140ef7cf0_node* node = &((Struct_140ef7cf0_node*)buckets)[(unsigned long long)bucketIndex];  // this: GUESS (medium)
         if (!node->next) goto L6;
-        while (node->unk00 != key) {
+        while (node->key != key) {
             node = (Struct_140ef7cf0_node*)node->next;
             if ((char*)node == (char*)table->sentinel) goto L6;
         }

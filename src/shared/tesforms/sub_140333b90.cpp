@@ -17,7 +17,7 @@ namespace {
 // Struct_140333b90_blk: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140333b90_blk {
     unsigned char _pad_0[0x600];
-    unsigned char unk600;  // 600
+    unsigned char systemOutput;  // 600  // src: LE_MAP (Script::m_bSystemOutput)
     unsigned char _pad_601[0x7];
 };
 static_assert(sizeof(Struct_140333b90_blk) == 0x608, "Struct_140333b90_blk layout");
@@ -49,7 +49,7 @@ extern "C" char sub_140333b90(TESObjectREFR* self, TESRace* targetRace /* src: G
     ModuleTlsBlock** tlsp = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium) per-thread block table from TEB
     Struct_140333b90_blk* blk = (Struct_140333b90_blk*)tlsp[*(unsigned int*)g_tls_index];  // src: GUESS (medium) this thread's data block
     // Debug-log flag lives in the per-thread block
-    if (blk->unk600)
+    if (blk->systemOutput)
         ConsoleLog_PrintLine(*(void**)g_pConsoleLog, str_GetIsRaceF, logValue);
     return 1;
 }

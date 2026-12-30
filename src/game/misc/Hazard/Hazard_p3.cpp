@@ -12,7 +12,7 @@ namespace {
 // Struct_1407edab0_base: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1407edab0_base {
     unsigned char _pad_0[0x14];
-    unsigned char unk14[0x8];  // 14
+    unsigned char flags[0x8];  // 14  src: GUESS (medium)
 };
 }
 namespace {
@@ -190,7 +190,7 @@ void* Hazard::Spawn(void* d__p) {
     if (!d->base) return h;
     h = new Hazard_1407edab0(d->base, d->cell, d->owner, d);
     if (!h) return h;
-    if (((BitF<2>*)&((Struct_1407edab0_base*)(BGSHazard_GetData(d->base)))->unk14[0])->v) {
+    if (((BitF<2>*)&((Struct_1407edab0_base*)(BGSHazard_GetData(d->base)))->flags[0])->v) {
         float nx = d->normal[0];
         if (!(nx == NiPoint3_ZERO && g_HighProcessData_ctor_float == d->normal[1] && g_HighProcessData_ctor_float_2 == d->normal[2])) {
             float rot[3][3];  // src: GUESS (low) (3x3 orientation matrix)

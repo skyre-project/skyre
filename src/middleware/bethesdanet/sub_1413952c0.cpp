@@ -6,8 +6,8 @@ namespace {
 // Struct_1413952c0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413952c0_a1 {
     unsigned char _pad_0[0x50];
-    unsigned char unk50[0x28];          // 50  src: SHAPE (embedded object: address only)
-    unsigned char unk78[0x8];           // 78  src: SHAPE (embedded object: address only)
+    unsigned char operation[0x28];          // 50  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char isCancelled[0x8];           // 78  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413952c0_a1) == 0x80, "Struct_1413952c0_a1 layout");
 }
@@ -15,6 +15,6 @@ static_assert(sizeof(Struct_1413952c0_a1) == 0x80, "Struct_1413952c0_a1 layout")
 extern "C" void bnet_AsyncOperationProxy_Cancel(void* p);  // 1412ed610
 
 extern "C" int sub_1413952c0(Struct_1413952c0_a1* self /* src: GUESS (medium) */) {
-    bnet_AsyncOperationProxy_Cancel(&self->unk50);
-    return _InterlockedExchange8((char volatile*)&self->unk78, 1);
+    bnet_AsyncOperationProxy_Cancel(&self->operation);
+    return _InterlockedExchange8((char volatile*)&self->isCancelled, 1);
 }

@@ -9,9 +9,9 @@ namespace {
 // Struct_140e2f980_table: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e2f980_table {
     unsigned char _pad_0[0x84];
-    float unk84;  // 84
+    float savedMatrix;  // 84  src: GUESS (medium)
     unsigned char _pad_88[0x3C];
-    unsigned char unkC4[0x4];  // C4  src: SHAPE (embedded object: address only)
+    unsigned char isMatrixSaved[0x4];  // C4  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e2f980_table) == 0xC8, "Struct_140e2f980_table layout");
 }
@@ -107,7 +107,7 @@ extern "C" void sub_140e2f980(Struct_140e2f980_table* table /* src: GUESS (mediu
         ((float*)&tmp[1])[1] = inv;
         ((float*)&tmp[2])[2] = inv;
         // save the old current matrix at table+0x84 before overwriting it
-        float* save = &table->unk84;  // src: GUESS (medium)
+        float* save = &table->savedMatrix;  // src: GUESS (medium)
         _mm_storeu_ps(save, _mm_loadu_ps(c));
         _mm_storeu_ps(save + 4, _mm_loadu_ps(c + 4));
         _mm_storeu_ps(save + 8, _mm_loadu_ps(c + 8));
@@ -118,6 +118,6 @@ extern "C" void sub_140e2f980(Struct_140e2f980_table* table /* src: GUESS (mediu
         expandedMatrix[2] = _mm_loadu_ps(dst + 8);
         expandedMatrix[3] = _mm_loadu_ps(dst + 12);
         MultiplyMatrix4x4(dst, tmp, expandedMatrix);
-        *((char*)table->unkC4) = 1;
+        *((char*)table->isMatrixSaved) = 1;
     }
 }

@@ -36,7 +36,7 @@ static_assert(sizeof(Struct_1412aa4a0_a1) == 0x1E19, "Struct_1412aa4a0_a1 layout
 namespace {
 // Struct_1412aa4a0_v2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412aa4a0_v2 {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned char callable[0x70];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char params[0x1DA0];        // 78  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char unk1E18;              // 1E18
@@ -67,7 +67,7 @@ struct TempPtr {
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void* sub_1412aa4a0(Struct_1412aa4a0_a1* source /* src: GUESS (low) */) {
     Struct_1412aa4a0_v2* result = (Struct_1412aa4a0_v2*)g_bnet_ModDetails_dtor_pItem(0x1E20);
-    result->unk00 = vtbl_141ad8218;
+    result->vtbl = vtbl_141ad8218;
     Struct_1412aa4a0_rsi* rsi = (Struct_1412aa4a0_rsi*)&result->callable;
     ((long long*)rsi)[0] = 0;
     ((long long*)rsi)[1] = 0;
@@ -99,6 +99,6 @@ extern "C" void* sub_1412aa4a0(Struct_1412aa4a0_a1* source /* src: GUESS (low) *
     }
     bnet_DocumentsParams_ctor((char*)&result->params, (char*)&source->params);
     result->unk1E18 = source->unk1E18;
-    result->unk00 = vtbl_141ad8238;
+    result->vtbl = vtbl_141ad8238;
     return result;
 }

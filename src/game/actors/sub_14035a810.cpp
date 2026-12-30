@@ -19,7 +19,7 @@ namespace {
 // Struct_14035a810_resolvedRef: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14035a810_resolvedRef {
     unsigned char _pad_0[0x1A];
-    unsigned char unk1A;  // 1A
+    unsigned char formType;  // 1A  src: GUESS (low) (field of TESObjectREFR)
 };
 static_assert(sizeof(Struct_14035a810_resolvedRef) == 0x1B, "Struct_14035a810_resolvedRef layout");
 }
@@ -82,7 +82,7 @@ extern "C" char sub_14035a810(SCRIPT_PARAMETER* self /* src: GUESS (low) */, SCR
                         Struct_14035a810_resolvedRef* resolvedRef = (Struct_14035a810_resolvedRef*)smartPtr;  // src: GUESS (medium) (resolved smart pointer)
                         RefRelease refGuard;  // src: GUESS (medium) (scope guard for resolvedRef)
                         refGuard.p = (char*)resolvedRef;
-                        if (resolvedRef && resolvedRef->unk1A == 0x3E)
+                        if (resolvedRef && resolvedRef->formType == 0x3E)
                             matchedRef = (long long)resolvedRef;
                         bool release = (matchedRef != (long long)g_pPlayer);  // src: GUESS (medium) (release decision)
                         if (!release)

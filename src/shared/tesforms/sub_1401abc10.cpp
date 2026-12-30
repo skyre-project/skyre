@@ -8,7 +8,7 @@
 namespace {
 // Struct_1401abc10_queryHolder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401abc10_queryHolder {
-    void* unk00;  // 00
+    void* query;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401abc10_queryHolder) == 0x8, "Struct_1401abc10_queryHolder layout");
 }
@@ -44,7 +44,7 @@ struct LockGuard {
 }
 
 extern "C" int sub_1401abc10(Struct_1401abc10_queryHolder* queryHolder /* src: GUESS (low) */, TESObjectCELL* cell /* src: GUESS (medium) */) {
-    Query* q = (Query*)queryHolder->unk00;  // src: GUESS (low) query pointer loaded from first arg
+    Query* q = (Query*)queryHolder->query;  // src: GUESS (low) query pointer loaded from first arg
     unsigned* lock = (unsigned*)&cell->spinLock;  // src: GUESS (medium) recursive lock at +0x120
     BSRecursiveLock_Lock(lock, 0);
     LockGuard lockGuard{lock};  // src: GUESS (low) RAII release of the recursive lock

@@ -6,7 +6,7 @@
 namespace {
 // Struct_1402b75c0_objPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402b75c0_objPtr {
-    void* unk00;  // 00
+    void* cell;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402b75c0_objPtr) == 0x8, "Struct_1402b75c0_objPtr layout");
 }
@@ -19,7 +19,7 @@ BSEventNotifyControl DecalApplier::ProcessEvent(void* objPtr__p) {
     _A0x5e019490__DecalApplier* self = (_A0x5e019490__DecalApplier*)this;
     Struct_1402b75c0_objPtr* objPtr /* src: GUESS (medium) */ = (Struct_1402b75c0_objPtr*)objPtr__p;
     (void)((void*)self);
-    if (objPtr->unk00)
-        TESObjectCELL_VisitDecalRefs(objPtr->unk00);
+    if (objPtr->cell)
+        TESObjectCELL_VisitDecalRefs(objPtr->cell);
     return BSEventNotifyControl::kContinue;
 }

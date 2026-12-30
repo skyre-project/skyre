@@ -22,7 +22,7 @@ static_assert(sizeof(Struct_140c65980_v7) == 0x18, "Struct_140c65980_v7 layout")
 namespace {
 // Struct_140c65980_obj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c65980_obj {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     long long refCount;                    // 08  src: GUESS (low)
     unsigned char variant[0x10];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     void* classRegistry;                        // 20  src: GUESS (medium)
@@ -73,7 +73,7 @@ extern "C" hkDataObjectImpl* sub_140c65980(hkVariant* object /* src: GUESS (low)
     hkMemoryAllocator* mm = Value->heap;
     Struct_140c65980_obj* obj = (Struct_140c65980_obj*)mm->blockAlloc(0x28);
     obj->refCount = 0xffff;
-    obj->unk00 = hkDataObjectNative_vftable;
+    obj->vtbl = hkDataObjectNative_vftable;
     sub_140ab05b0((char*)&obj->variant, (char*)object);
     obj->classRegistry = a2;
     return (hkDataObjectImpl*)obj;

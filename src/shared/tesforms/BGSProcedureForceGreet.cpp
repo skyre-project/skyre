@@ -82,7 +82,7 @@ namespace {
 // Struct_140472dd0_record: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140472dd0_record {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long location;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140472dd0_record) == 0x10, "Struct_140472dd0_record layout");
 }
@@ -194,12 +194,12 @@ void* BGSProcedureForceGreet::InitExecState(void* request /* src: GUESS (low) */
 long long BGSProcedureForceGreet::InitActorLocation(Struct_140472dd0* arContext /* name src: FO4_PDB */ /* src: GUESS (low) */, BGSVisitProceduresInitActorLocation* arVisitor /* name src: FO4_PDB */ /* src: GUESS (low) */) {
     SKD_FN(140472dd0);
     Struct_140472dd0_record* record = (Struct_140472dd0_record*)arContext->execState;  // src: GUESS (low) -- intermediate record at a2+8
-    long long field = record->unk08;  // src: GUESS (low) -- field at record+8, tested for non-null
+    long long field = record->location;  // src: GUESS (low) -- field at record+8, tested for non-null
     if (field)
         return BGSVisitProceduresInitActorLocation_SetInitialLocation((long long)arVisitor, field);
     // Field was empty: ask the virtual handler to fill it in, then recheck.
     long long dispatchResult = ((long long (*)(long long, long long))(*(const BGSProcedureForceGreet_vtbl**)this)->InitExecState)((long long)this, (long long)arContext);  // src: GUESS (medium)
-    field = record->unk08;
+    field = record->location;
     if (field)
         return BGSVisitProceduresInitActorLocation_SetInitialLocation((long long)arVisitor, field);
     return dispatchResult;  // src: GUESS (low)

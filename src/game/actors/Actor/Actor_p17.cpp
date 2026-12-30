@@ -75,7 +75,7 @@ namespace {
 // Struct_1406746d0_pkg: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1406746d0_pkg {
     unsigned char _pad_0[0x22];
-    unsigned char unk22;  // 22
+    unsigned char packageFlags;  // 22  src: GUESS (medium)
 };
 }
 
@@ -283,7 +283,7 @@ namespace {
 // Struct_140676210_newRef: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140676210_newRef {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+    unsigned char actorBaseData[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140676210_newRef) == 0x38, "Struct_140676210_newRef layout");
 }
@@ -362,7 +362,7 @@ namespace {
 // Struct_140676710_ifaceObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140676710_ifaceObj {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char fullName[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140676710_ifaceObj) == 0x28, "Struct_140676710_ifaceObj layout");
 }
@@ -484,7 +484,7 @@ namespace {
 // Struct_140678a50_nextForm: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140678a50_nextForm {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+    unsigned char actorBaseData[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140678a50_nextForm) == 0x38, "Struct_140678a50_nextForm layout");
 }
@@ -699,7 +699,7 @@ bool Actor::IsWaiting() {
         if (pkg != nullptr) {
             int procType = pkg->procedureType;  // src: GUESS (medium)
             if (procType != -1) {
-                if ((((Struct_1406746d0_pkg*)pkg)->unk22 & 1) == 0) {
+                if ((((Struct_1406746d0_pkg*)pkg)->packageFlags & 1) == 0) {
                     int slot = process->GetProcedureIndexRunning();  // src: GUESS (low)
                     if (PTR_DAT_1420b7dc0[procType][slot] != 0xc) return false;
                 }
@@ -936,8 +936,8 @@ void Actor::HandleActorReset() {
             TESObjectREFR_SetLeveledCreature(this, nullptr, nullptr);
             GarbageCollector_Add_4df30(g_pGarbageCollector, oldObjectRef);
             objectChanged = true;
-            if (TESActorBaseData_IsLeveledBase((char*)((Struct_140676210_newRef*)newRef)->unk30))
-                TESActorBaseData_CalcTemplateForRef((char*)((Struct_140676210_newRef*)newRef)->unk30, (void**)this, false);
+            if (TESActorBaseData_IsLeveledBase((char*)((Struct_140676210_newRef*)newRef)->actorBaseData))
+                TESActorBaseData_CalcTemplateForRef((char*)((Struct_140676210_newRef*)newRef)->actorBaseData, (void**)this, false);
         }
     }
 
@@ -1026,7 +1026,7 @@ int Actor::HandleCorpseClear() {
 long long Actor::GetClassFullName() {
     SKD_FN(140676710);
     Struct_140676710_ifaceObj* ifaceObj = (Struct_140676710_ifaceObj*)*(char**)((char*)this->data.objectReference + 0x1c0);  // src: GUESS (low)
-    char* ifaceSub = (char*)&ifaceObj->unk20;  // src: GUESS (low)
+    char* ifaceSub = (char*)&ifaceObj->fullName;  // src: GUESS (low)
     if (!ifaceObj)
         ifaceSub = 0;
     if (ifaceSub && (*(unsigned (**)(void*))(*(char**)ifaceSub + 0x20))(ifaceSub))
@@ -1297,8 +1297,8 @@ char Actor::RecalcLeveledActor(unsigned int stateFlags /* src: GUESS (low) */) {
     ((TESObjectREFR*)this)->SetObjectReference((TESBoundObject*)nextForm);
     TESObjectREFR_SetLeveledCreature(this, 0, 0);
     ((GarbageCollector*)g_pGarbageCollector)->Add((long long*)currentTarget);
-    if (TESActorBaseData_IsLeveledBase((char*)((Struct_140678a50_nextForm*)nextForm)->unk30))
-        TESActorBaseData_CalcTemplateForRef((char*)((Struct_140678a50_nextForm*)nextForm)->unk30, (void**)this, false);
+    if (TESActorBaseData_IsLeveledBase((char*)((Struct_140678a50_nextForm*)nextForm)->actorBaseData))
+        TESActorBaseData_CalcTemplateForRef((char*)((Struct_140678a50_nextForm*)nextForm)->actorBaseData, (void**)this, false);
     return 1;
 }
 

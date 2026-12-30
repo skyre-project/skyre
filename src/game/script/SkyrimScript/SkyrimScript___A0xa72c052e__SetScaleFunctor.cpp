@@ -32,7 +32,7 @@ namespace {
 // Struct_140a49b30_reader: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140a49b30_reader {
     unsigned char _pad_0[0xC];
-    unsigned char unk0C[0x4];  // 0C  src: SHAPE (embedded object: address only)
+    unsigned char swapBytes[0x4];  // 0C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a49b30_reader) == 0x10, "Struct_140a49b30_reader layout");
 }
@@ -84,7 +84,7 @@ unsigned int SkyrimScript___A0xa72c052e__SetScaleFunctor::LoadFloatValue(void** 
     if (((SkyrimScript__DelayFunctor*)this)->ReadFormID((BSStorage*)reader) && SkyrimScript_LoadObjectReferenceHandle(reader, &this->objectToChangeHandle[0]) && !((BSStorage*)reader)->Read(4, (void*)&rawBits)) {
         this->scale = *(float*)&rawBits;
         // reader flag at +0xC requests a byte-swapped (big-endian) value
-        if (*((char*)((Struct_140a49b30_reader*)reader)->unk0C))
+        if (*((char*)((Struct_140a49b30_reader*)reader)->swapBytes))
             *(unsigned int*)&this->scale = _byteswap_ulong((*(unsigned int*)&this->scale));
         succeeded = 1;
     } else {

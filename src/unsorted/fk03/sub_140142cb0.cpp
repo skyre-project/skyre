@@ -13,14 +13,14 @@ namespace {
 struct Struct_140142cb0_str {
     Struct_140142cb0_str* unk00;  // 00
     unsigned char _pad_8[0x10];
-    unsigned long long unk18;  // 18
+    unsigned long long capacity;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140142cb0_str) == 0x20, "Struct_140142cb0_str layout");
 }
 
 extern "C" const char* sub_140142cb0(UI_ScrollingList* self) {
     Struct_140142cb0_str* str = (Struct_140142cb0_str*)&self->titleText->plainText;
-    if (str->unk18 >= 0x10)
+    if (str->capacity >= 0x10)
         return (const char*)str->unk00;
     return (char*)str;
 }

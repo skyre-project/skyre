@@ -7,8 +7,8 @@ namespace {
 // Struct_140648cf0_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140648cf0_obj {
     unsigned char _pad_0[0xD8];
-    unsigned char unkD8[0x10];          // D8  src: SHAPE (embedded object: address only)
-    unsigned char unkE8[0x8];           // E8  src: SHAPE (embedded object: address only)
+    unsigned char entries[0x10];          // D8  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char count[0x8];           // E8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140648cf0_obj) == 0xF0, "Struct_140648cf0_obj layout");
 }
@@ -24,8 +24,8 @@ extern "C" Struct_140649a60* sub_140648cf0(Struct_140649a60* self /* src: GUESS 
     obj->unkC0 = 0;
     obj->unkC8 = -1;
     try {
-        BSTArrayHeapAllocator_ctor(((Struct_140648cf0_obj*)obj)->unkD8);
-        BSTArrayBase_ctor(((Struct_140648cf0_obj*)obj)->unkE8);
+        BSTArrayHeapAllocator_ctor(((Struct_140648cf0_obj*)obj)->entries);
+        BSTArrayBase_ctor(((Struct_140648cf0_obj*)obj)->count);
     } catch (...) {
         throw;
     }

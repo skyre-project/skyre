@@ -10,8 +10,8 @@
 namespace {
 // Struct_140ac1bc0_p: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140ac1bc0_p {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* block;                        // 00  src: GUESS (medium)
+    void* childBlock;                        // 08  src: GUESS (medium)
 };
 }
 
@@ -43,8 +43,8 @@ extern "C" long long sub_140ac1bc0(hkTrackerScanSnapshot* scanSnapshot /* src: G
     if (s.n - 1 > 0) {
         long long k = 0;
         do {
-            void* block = ((Struct_140ac1bc0_p*)(&((unsigned long long*)s.p)[k]))->unk00;
-            void* childBlock = ((Struct_140ac1bc0_p*)(&((unsigned long long*)s.p)[k]))->unk08;
+            void* block = ((Struct_140ac1bc0_p*)(&((unsigned long long*)s.p)[k]))->block;
+            void* childBlock = ((Struct_140ac1bc0_p*)(&((unsigned long long*)s.p)[k]))->childBlock;
             if (k > 0)
                 hkStringBuf_append((char*)text, str_Dot_2, -1);
             const char* memberName = hkScanReportUtil_calcMemberName((char*)scanSnapshot, block, childBlock);

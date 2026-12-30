@@ -15,7 +15,7 @@ extern "C" extern int DAT_14219e520;  // thread-safe static guard
 namespace {
 // Struct_140224be0_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140224be0_self_2 {
-    char* unk00;  // 00
+    char* npcRoot;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140224be0_self_2) == 0x8, "Struct_140224be0_self_2 layout");
 }
@@ -54,7 +54,7 @@ char* FixedStrings::Construct_140224be0() {
     SKD_FN(140224be0);
     FixedStrings* self /* src: GUESS (high) */ = this;
     // Each 8-byte slot in the table at self is filled with a BSFixedString name.
-    BSFixedString_ctor_b0f90(&((Struct_140224be0_self_2*)self)->unk00, "NPC Root [Root]");  // src: GUESS (low)
+    BSFixedString_ctor_b0f90(&((Struct_140224be0_self_2*)self)->npcRoot, "NPC Root [Root]");  // src: GUESS (low)
     BSFixedString_ctor_b0f90((char**)&self->npc, "NPC");  // src: GUESS (low)
     BSFixedString_ctor_b0f90((char**)&self->npcHead, "NPC Head [Head]");  // src: GUESS (low)
     BSFixedString_ctor_b0f90((char**)&self->npcPelvis_Pelv, "NPC Pelvis [Pelv]");  // src: GUESS (low)

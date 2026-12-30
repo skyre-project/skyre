@@ -64,5 +64,5 @@ void CombatBehaviorTreeNodeObject1::Enter(char** apThread /* name src: FO4_PDB *
     *(unsigned long long*)((Struct_1408b03e0_base_2*)base)->minDuration = 0x3a83126f;
     base->repeatCount = 0;
     ModuleTlsBlock** tls = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium)
-    CombatBehaviorThread_Descend(tls[g_tls_index]->unk6A0, 0);
+    CombatBehaviorThread_Descend(tls[g_tls_index]->currentThread, 0);
 }

@@ -7,8 +7,8 @@ namespace {
 // Struct_141026910_statBuf: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141026910_statBuf {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;                 // 10
-    int unk14;                          // 14
+    unsigned int sizeLow;                 // 10  src: GUESS (medium)
+    int sizeHigh;                          // 14  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141026910_statBuf) == 0x18, "Struct_141026910_statBuf layout");
 }
@@ -62,11 +62,11 @@ extern "C" long sub_141026910(Opaque_141026910_data* data /* src: GUESS (low) */
     hr = (*(long (**)(void*, void*, unsigned long))(*(char**)ppstm[0] + 0x60))(ppstm[0], statBuf, 1);
     if (hr < 0)
         goto L16;
-    if (((Struct_141026910_statBuf*)statBuf)->unk14) {
+    if (((Struct_141026910_statBuf*)statBuf)->sizeHigh) {
         hr = 0x800700DF;  // ERROR_FILE_TOO_LARGE
         goto L16;
     }
-    hr = MemoryManager_AllocAligned16(outBuf, ((Struct_141026910_statBuf*)statBuf)->unk10);
+    hr = MemoryManager_AllocAligned16(outBuf, ((Struct_141026910_statBuf*)statBuf)->sizeLow);
     if (hr < 0)
         goto L16;
     hr = (*(long (**)(void*, long long, unsigned long, void*))(*(char**)ppstm[0] + 0x28))(ppstm[0], 0, 0, nullptr);

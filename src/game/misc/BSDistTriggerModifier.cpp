@@ -104,7 +104,7 @@ extern "C" void hkStringPtr_dtor(void* self, unsigned int a2, void* a3, void* a4
 namespace {
 // Struct_140bb6e50_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bb6e50_self {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x28];
     unsigned long long userData;  // 30  src: GUESS (low) (field of BSDistTriggerModifier)
     unsigned char _pad_38[0x10];
@@ -277,9 +277,9 @@ char* BSDistTriggerModifier::Construct_140bb6e50(BSDistTriggerModifier* mod /* n
     SKD_FN(140bb6e50);
     Struct_140bb6e50_self* self = (Struct_140bb6e50_self*)this;
     hkbNode_ctor((hkbNode*)self, (const hkbNode*)mod);
-    self->unk00 = hkbModifier_vftable;
+    self->vtbl = hkbModifier_vftable;
     self->enable = mod->enable;
-    self->unk00 = BSDistTriggerModifier_vftable;
+    self->vtbl = BSDistTriggerModifier_vftable;
     (*(__m128*)&self->targetPosition) = *(__m128*)&mod->targetPosition;
     self->distance = *(unsigned int*)&mod->distance;
     self->distanceTrigger = *(unsigned int*)&mod->distanceTrigger;

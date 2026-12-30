@@ -11,7 +11,7 @@ namespace {
 // Struct_140d2cbc0_unkF0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d2cbc0_unkF0 {
     unsigned char _pad_0[0x550];
-    char* unk550;  // 550
+    char* heap;  // 550  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d2cbc0_unkF0) == 0x558, "Struct_140d2cbc0_unkF0 layout");
 }
@@ -46,7 +46,7 @@ extern "C" unsigned char* sub_140d2cbc0(GASEnvironment* self, GASValue* out /* s
     }
     GASValue_ctor_0b700((char*)stackTop, src);
     GASObject* object = GASEnvironment_OperatorNew_2c5e0(self,
-                                                         ((Struct_140d2cbc0_unkF0*)(*(int64_t*)&self->StringContext_pContext))->unk550,
+                                                         ((Struct_140d2cbc0_unkF0*)(*(int64_t*)&self->StringContext_pContext))->heap,
                                                          (char*)(*(int64_t*)&self->StringContext_pContext) + prototypeOffset,
                                                          1,
                                                          0x20 * (unsigned int)(*(uint64_t*)&self->Stack_Pages_Size) - 0x20 +

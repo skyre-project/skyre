@@ -6,9 +6,9 @@ namespace {
 // Struct_1401afda0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401afda0_self {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* entries;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401afda0_self) == 0x20, "Struct_1401afda0_self layout");
 }
@@ -18,8 +18,8 @@ extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);  // 140ce11f0
 extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 
 extern "C" void sub_1401afda0(Struct_1401afda0_self* self /* src: GUESS (medium) */) {
-    char* entry = self->unk08;  // src: GUESS (medium)
-    unsigned* count = (unsigned*)&self->unk18;  // src: GUESS (medium)
+    char* entry = self->entries;  // src: GUESS (medium)
+    unsigned* count = (unsigned*)&self->count;  // src: GUESS (medium)
     try {
         if (entry) {
             if (*count) {

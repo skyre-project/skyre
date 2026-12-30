@@ -9,7 +9,7 @@ namespace {
 // Struct_140df2d50_xFFFFFFFFFFFFFFFCULL: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140df2d50_xFFFFFFFFFFFFFFFCULL {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08
+    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
 };
 }
 
@@ -35,7 +35,7 @@ extern "C" bool sub_140df2d50(unsigned long long* path /* src: GUESS (low) */) {
         GString_assign_fd1f0(path, tempStr);
         // low 2 bits of tempRef are tag bits, so mask them off to reach the refcounted object
         // drop the refcount on the temp string; free through the global manager when it hits zero
-        if (_InterlockedExchangeAdd((volatile long*)&((Struct_140df2d50_xFFFFFFFFFFFFFFFCULL*)(tempRef & 0xFFFFFFFFFFFFFFFCULL))->unk08[0], -1) == 1)
+        if (_InterlockedExchangeAdd((volatile long*)&((Struct_140df2d50_xFFFFFFFFFFFFFFFCULL*)(tempRef & 0xFFFFFFFFFFFFFFFCULL))->refCount[0], -1) == 1)
             GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)(tempRef & 0xFFFFFFFFFFFFFFFCULL));
     }
     return lastIdx >= 0;

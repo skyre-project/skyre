@@ -9,7 +9,7 @@ namespace {
 // Struct_140d4a660_MovieLevels: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140d4a660_MovieLevels {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* sprite;  // 08  src: GUESS (medium)
 };
 }
 
@@ -49,7 +49,7 @@ extern "C" char sub_140d4a660(GFxMovieRoot* movieRoot /* src: GUESS (medium) */,
 
     int64_t offset = (count << 4) - 0x10;
     while (true) {
-        char* child = ((Struct_140d4a660_MovieLevels*)((char*)movieRoot->MovieLevels + offset))->unk08;
+        char* child = ((Struct_140d4a660_MovieLevels*)((char*)movieRoot->MovieLevels + offset))->sprite;
         union {
             unsigned long long mat[3];
             EventData ev;

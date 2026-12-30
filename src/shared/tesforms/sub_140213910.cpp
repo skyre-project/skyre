@@ -7,14 +7,14 @@
 namespace {
 // Struct_140213910_handle: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140213910_handle {
-    void* unk00;  // 00
+    void* refTarget;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140213910_handle) == 0x8, "Struct_140213910_handle layout");
 }
 
 extern "C" long long sub_140213910(Struct_140213910_handle* handle /* src: GUESS (medium) */) {
     try {
-        NiRefObject* obj = (NiRefObject*)handle->unk00;  // src: GUESS (medium)
+        NiRefObject* obj = (NiRefObject*)handle->refTarget;  // src: GUESS (medium)
         s64 oldRefCount;  // src: GUESS (high) [retyped oldRefCount -> s64: GUESS (confidence: low), read off the code]
         if (obj) {
             // Atomically drop the refcount at +8; a previous value of 1 means this was the last reference.

@@ -8,7 +8,7 @@ namespace {
 // Struct_1412e3d20_ptr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1412e3d20_ptr {
     unsigned char _pad_0[0x4B8];
-    unsigned long long unk4B8;  // 4B8
+    unsigned long long userID;  // 4B8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1412e3d20_ptr) == 0x4C0, "Struct_1412e3d20_ptr layout");
 }
@@ -17,7 +17,7 @@ namespace {
 // Struct_1412e3d20_ctx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412e3d20_ctx {
     unsigned char _pad_0[0x1A70];
-    char* unk1A70;  // 1A70
+    char* network;  // 1A70  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412e3d20_ctx) == 0x1A78, "Struct_1412e3d20_ctx layout");
 }
@@ -115,7 +115,7 @@ extern "C" char* sub_1412e3d20(char* self /* src: GUESS (medium) */, unsigned lo
     } else {
         Holder h18;
         factory->vftable->clone(factory, &h18);
-        ((Struct_1412e3d20_ptr*)h18.ptr)->unk4B8 = key;
+        ((Struct_1412e3d20_ptr*)h18.ptr)->userID = key;
 
         Out registryOut;
         bnet_UserRegistry_Find(&registryOut, key);
@@ -128,7 +128,7 @@ extern "C" char* sub_1412e3d20(char* self /* src: GUESS (medium) */, unsigned lo
                 void* res = bnet_Mods_DeleteMediaRequest_ctor(mem, &userRef, mediaId, &h18);
                 Holder h22(res, (void (*)(void*))bnet_DeleteObject_d74c0);
                 Struct_1412e3d20_ctx* ctx = (Struct_1412e3d20_ctx*)bnet_GetGlobalContext();
-                bnet_Network_StartRequest(ctx->unk1A70, self, &h22);
+                bnet_Network_StartRequest(ctx->network, self, &h22);
                 if (h22.deleter) {
                     h22.deleter(h22.ptr);
                 }

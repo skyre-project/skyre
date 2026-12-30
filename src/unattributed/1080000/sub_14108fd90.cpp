@@ -16,9 +16,9 @@ namespace {
 // Struct_14108fd90_handler: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14108fd90_handler {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int totalBytes;  // 08  src: GUESS (low)
     unsigned char _pad_C[0xC];
-    void* unk18;  // 18
+    void* writeFunc;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14108fd90_handler) == 0x20, "Struct_14108fd90_handler layout");
 }
@@ -26,7 +26,7 @@ extern "C" int sub_14108fd90(Struct_14108fd90_self* self /* src: GUESS (medium) 
     Struct_14108fd90_handler* handler = (Struct_14108fd90_handler*)self->handler;  // src: GUESS (medium) (object stored at +0x2a0 of self)
     int flag = 1;  // src: GUESS (low) (in/out int passed by pointer)
     // Virtual call at slot 0x18 of handler; result is added to counter at handler+8.
-    int result = (((int (*)(void*, void*, int, int*, int))handler->unk18))(handler, input, 1, &flag, 1);  // src: GUESS (medium) (return value of call)
-    handler->unk08 += result;
+    int result = (((int (*)(void*, void*, int, int*, int))handler->writeFunc))(handler, input, 1, &flag, 1);  // src: GUESS (medium) (return value of call)
+    handler->totalBytes += result;
     return result;
 }

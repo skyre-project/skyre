@@ -23,7 +23,7 @@ static_assert(sizeof(Struct_14161bb80_newOwner) == 0x88, "Struct_14161bb80_newOw
 namespace {
 // Struct_14161bb80_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14161bb80_entry {
-    Struct_14161bb80_unk00* unk00;  // 00
+    Struct_14161bb80_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x50];
     long long marketplaceItem;  // 58  src: GUESS (medium)
 };
@@ -66,9 +66,9 @@ extern "C" unsigned long long sub_14161bb80(Struct_14161bb80_self* self /* src: 
                 nameStr = name;
             BSString_Set_0d710(&tmp, nameStr, 0);
             if (MarketplaceItem_HasID((void*)entry->marketplaceItem, &tmp)) {
-                long long vtblPtr = (long long)entry->unk00;  // src: GUESS (low)
+                long long vtblPtr = (long long)entry->vtbl;  // src: GUESS (low)
                 entry->marketplaceItem = (long long)newOwner;
-                (*(void (**)(void*))(entry->unk00)->unk70)(entry);
+                (*(void (**)(void*))(entry->vtbl)->unk70)(entry);
                 (void)vtblPtr;
             }
         }

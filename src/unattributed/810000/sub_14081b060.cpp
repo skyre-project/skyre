@@ -13,7 +13,7 @@ namespace {
 // Struct_14081b060_result: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14081b060_result {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int capacity;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14081b060_result) == 0xC, "Struct_14081b060_result layout");
 }
@@ -174,7 +174,7 @@ extern "C" ResultArray* sub_14081b060(Struct_14081b060_searchList* searchList /*
                     unsigned idx;
                     {
                         FunctorScope fs(vtbl_1417e16e8, result);
-                        idx = BSTArrayBase_AddUninitialized(&result->base, &fs.f, ((Struct_14081b060_result*)result)->unk08, 0x24);  // src: GUESS (confidence: medium) (read off the code: member ArrayBase)
+                        idx = BSTArrayBase_AddUninitialized(&result->base, &fs.f, ((Struct_14081b060_result*)result)->capacity, 0x24);  // src: GUESS (confidence: medium) (read off the code: member ArrayBase)
                     }
                     Entry* dst = (Entry*)(*(char**)result) + idx;
                     dst->x = px;

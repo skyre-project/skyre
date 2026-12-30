@@ -22,7 +22,7 @@ static_assert(sizeof(Struct_140f1ec30_next) == 0x10, "Struct_140f1ec30_next layo
 namespace {
 // Struct_141520990_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141520990_node {
-    void* unk00;  // 00
+    void* next;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     void* unk10;  // 10
 };
@@ -166,7 +166,7 @@ void NiBackToFrontAccumulator::ClearItemsList() {
     char* cursor = (char*)this->itemsList.head;  // src: GUESS (medium)
     while (cursor) {
         Struct_141520990_node* node = (Struct_141520990_node*)cursor;  // src: GUESS (medium)
-        cursor = (char*)node->unk00;
+        cursor = (char*)node->next;
         node->unk10 = 0;
         operator_delete_sized(node, 0x18);
     }

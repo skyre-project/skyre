@@ -14,7 +14,7 @@ namespace {
 // Struct_140992b80_holder: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140992b80_holder {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];  // 28  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140992b80_holder) == 0x30, "Struct_140992b80_holder layout");
 }
@@ -76,7 +76,7 @@ extern "C" __int64 sub_140992b80(Struct_140992a70* messageQueue /* src: GUESS (l
             if (item) {
                 Struct_1409928f0* holder = item->next;  // src: GUESS (low) refcounted holder at +8
                 if (holder) {
-                    volatile long* refCount = (volatile long*)((Struct_140992b80_holder*)holder)->unk28;  // src: GUESS (medium) refcount at +0x28
+                    volatile long* refCount = (volatile long*)((Struct_140992b80_holder*)holder)->refCount;  // src: GUESS (medium) refcount at +0x28
                     // Last reference drops: call the release slot at +0x20 + 8.
                     if (((_InterlockedExchangeAdd(refCount, -1) - 1) & 0x3FF) == 0)
                         ((NiRefObject*)&holder->handleRefCounted)->DeleteThis();

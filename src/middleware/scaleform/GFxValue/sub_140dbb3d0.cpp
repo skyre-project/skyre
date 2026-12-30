@@ -14,8 +14,8 @@ namespace {
 // Struct_140dbb3d0_v3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dbb3d0_v3 {
     unsigned char _pad_0[0x54];
-    int unk54;                          // 54
-    int unk58;                          // 58
+    int localYear;                          // 54  src: GUESS (low)
+    int localDayOfYear;                          // 58  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140dbb3d0_v3) == 0x5C, "Struct_140dbb3d0_v3 layout");
 }
@@ -30,9 +30,9 @@ extern "C" int sub_140dbb3d0(GASFnCall* fnCall) {
     if (GASFnCall_CheckThisPtr(fnCall, 0x23)) {
         Struct_140dbb3d0_v3* thisPtr = (Struct_140dbb3d0_v3*)fnCall->ThisPtr;
         int month = 0;
-        int* p = thisPtr ? (int*)&thisPtr->unk58 : (int*)(uintptr_t)0x78;
+        int* p = thisPtr ? (int*)&thisPtr->localDayOfYear : (int*)(uintptr_t)0x78;
         int dayOfYear = *p;
-        int* q = thisPtr ? (int*)&thisPtr->unk54 : (int*)(uintptr_t)0x74;
+        int* q = thisPtr ? (int*)&thisPtr->localYear : (int*)(uintptr_t)0x74;
         int year = *q;
         int yearRemainder = year % 4;
         int index = 0;

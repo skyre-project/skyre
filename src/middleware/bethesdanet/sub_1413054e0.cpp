@@ -5,7 +5,7 @@ namespace {
 // Struct_1413054e0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413054e0_a1 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x144];         // 08  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x144];         // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned int unk14C;                // 14C
 };
 static_assert(sizeof(Struct_1413054e0_a1) == 0x150, "Struct_1413054e0_a1 layout");
@@ -24,7 +24,7 @@ struct ShGuard {
 };
 }
 extern "C" unsigned int sub_1413054e0(Struct_1413054e0_a1* session /* src: GUESS (low) */) {
-    ShGuard g((char*)&session->unk08);
+    ShGuard g((char*)&session->lock);
     unsigned int v = session->unk14C;
     return v;
 }

@@ -30,7 +30,7 @@ struct Opaque_140477940_mgr;
 namespace {
 // Struct_1404772c0_name: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404772c0_name {
-    void* unk00;  // 00
+    void* name;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404772c0_name) == 0x8, "Struct_1404772c0_name layout");
 }
@@ -39,7 +39,7 @@ namespace {
 // Struct_140477380_factoryMgr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140477380_factoryMgr {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int capacity;  // 0C  src: GUESS (medium)
     unsigned char _pad_10[0x8];
     void* endNode;  // 18  src: GUESS (low)
     unsigned char _pad_20[0x180];
@@ -129,7 +129,7 @@ void BGSProcedureLockUnlockExecState::SaveGame(BGSSaveGameBuffer* buf /* src: GU
     if (flag) {
         IAIWorldLocation* obj = (IAIWorldLocation*)this->location;  // src: GUESS (medium)
         Struct_1404772c0_name* name = (Struct_1404772c0_name*)((char* (*)(void*))(*(IAIWorldLocation_vtbl**)obj)->QType)(obj);  // src: GUESS (low)
-        buf->SaveString((char*)name->unk00);
+        buf->SaveString((char*)name->name);
         obj = (IAIWorldLocation*)this->location;
         ((void (*)(void*, void*))(*(IAIWorldLocation_vtbl**)obj)->SaveGame)(obj, buf);
     }
@@ -152,7 +152,7 @@ void BGSProcedureLockUnlockExecState::LoadGame(BGSLoadGameBuffer* stream /* src:
         BSCRC32_CRC_8Bytes(&hashOut, (unsigned long long)keyName.data);
         FactoryEntry* bucketTable = (FactoryEntry*)factoryMgr->bucketTable;  // src: GUESS (medium) (hash bucket array)
         if (bucketTable) {
-            unsigned bucketMask = factoryMgr->unk0C - 1;  // src: GUESS (medium) (power-of-two mask)
+            unsigned bucketMask = factoryMgr->capacity - 1;  // src: GUESS (medium) (power-of-two mask)
             FactoryEntry* node = &bucketTable[hashOut & bucketMask];  // src: GUESS (medium) (bucket head)
             if (node->next != nullptr) {
                 FactoryEntry* endNode = (FactoryEntry*)factoryMgr->endNode;  // src: GUESS (medium) (chain sentinel)

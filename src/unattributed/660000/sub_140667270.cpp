@@ -10,7 +10,7 @@ namespace {
 // Struct_140667270_q1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140667270_q1 {
     unsigned char _pad_0[0x38];
-    unsigned char unk38[0x8];  // 38  src: SHAPE (embedded object: address only)
+    unsigned char handler[0x8];  // 38  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140667270_q1) == 0x40, "Struct_140667270_q1 layout");
 }
@@ -86,7 +86,7 @@ extern "C" void sub_140667270(Struct_140667100* queues /* src: GUESS (medium) */
 
     Struct_140667270_q1* secondQueue = (Struct_140667270_q1*)queues->secondaryQueue;  // src: GUESS (medium)
     while (((BSTMessageQueue*)secondQueue)->TryPop(buf1)) {
-        Handler handle = *(Handler*)secondQueue->unk38;  // the function the queue was made with
+        Handler handle = *(Handler*)secondQueue->handler;  // the function the queue was made with
         handle(buf1);
     }
 
@@ -96,7 +96,7 @@ extern "C" void sub_140667270(Struct_140667100* queues /* src: GUESS (medium) */
 
     Struct_140667270_q1* firstQueue = (Struct_140667270_q1*)queues->primaryQueue;  // src: GUESS (medium)
     while (((BSTMessageQueue*)firstQueue)->TryPop(buf2)) {
-        Handler handle = *(Handler*)firstQueue->unk38;
+        Handler handle = *(Handler*)firstQueue->handler;
         handle(buf2);
     }
 

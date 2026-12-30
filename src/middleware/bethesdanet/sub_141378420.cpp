@@ -10,7 +10,7 @@ namespace {
 struct Struct_141378420_a1 {
     void* unk00;  // 00
     unsigned char _pad_8[0x21FD8];
-    unsigned char unk21FE0[0x8];  // 21FE0  src: SHAPE (embedded object: address only)
+    unsigned char fileWriter[0x8];  // 21FE0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141378420_a1) == 0x21FE8, "Struct_141378420_a1 layout");
 }
@@ -53,6 +53,6 @@ extern "C" void* sub_141378420(Struct_141378420_a1* self, __int64 a2, char* body
         bnet_BytesRequestA_ctor_77500(self, downloadParams, body, bodySize, copy, flag);
     }
     self->unk00 = DAT_141afbd60;
-    (*(void (**)(void*, void*))(*(char**)fileWriter + 0x10))(fileWriter, &self->unk21FE0);
+    (*(void (**)(void*, void*))(*(char**)fileWriter + 0x10))(fileWriter, &self->fileWriter);
     return self;
 }

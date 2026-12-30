@@ -20,7 +20,7 @@ namespace {
 // Struct_140fd66f0_arHandle: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140fd66f0_arHandle {
     unsigned char _pad_0[0x28];
-    void* unk28;  // 28
+    void* texture;  // 28  src: GUESS (medium)
 };
 }
 
@@ -40,7 +40,7 @@ namespace {
 // Struct_140fd3840_manager: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fd3840_manager {
     unsigned char _pad_0[0xD0];
-    unsigned char unkD0[0x8];  // D0  src: SHAPE (embedded object: address only)
+    unsigned char database[0x8];  // D0  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140fd3840_manager) == 0xD8, "Struct_140fd3840_manager layout");
 }
@@ -100,7 +100,7 @@ struct Struct_140fd3e10_tab {
     void* buckets;                       // 110  src: GUESS (low)
     unsigned int count;                // 118  src: GUESS (low)
     unsigned char _pad_11C[0x10];
-    unsigned char unk12C[0x4];  // 12C  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x4];  // 12C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fd3e10_tab) == 0x130, "Struct_140fd3e10_tab layout");
 }
@@ -168,7 +168,7 @@ namespace {
 // Struct_140fd6400_record: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fd6400_record {
     unsigned char _pad_0[0x28];
-    void* unk28;  // 28
+    void* texture;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fd6400_record) == 0x30, "Struct_140fd6400_record layout");
 }
@@ -194,7 +194,7 @@ namespace {
 // Struct_140fd66f0_sourceObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fd66f0_sourceObj {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int stateAndRefCount;  // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fd66f0_sourceObj) == 0x10, "Struct_140fd66f0_sourceObj layout");
 }
@@ -421,8 +421,8 @@ int BSTextureDB::Request(const char* name /* src: GUESS (high) */, int64_t* out 
         char keyBuf[24];  // src: GUESS (low)
         Struct_140ec9c20* key = (Struct_140ec9c20*)BSResource_ID_ctor(keyBuf, path);  // src: GUESS (low)
         long long cacheEntry = 0;  // src: GUESS (low)
-        if (BSResource_ConcurrentCache_FindOrCreateEntry(&manager->unkD0, key, &cacheEntry, reuseCache)) {
-            status = BSResource_EntryDB_BSTextureDB_DBTraits_RequestEntry((BSResourceLoaderContext*)&manager->unkD0, path, (void*)cacheEntry, out, loadFlags, &options);  // src: GUESS (low)
+        if (BSResource_ConcurrentCache_FindOrCreateEntry(&manager->database, key, &cacheEntry, reuseCache)) {
+            status = BSResource_EntryDB_BSTextureDB_DBTraits_RequestEntry((BSResourceLoaderContext*)&manager->database, path, (void*)cacheEntry, out, loadFlags, &options);  // src: GUESS (low)
             if (status == 6) BSResource_IEntryDB_QRequestQueuedCB_instance();
         }
         if (status != 0 && status != 6 && (*out)) {
@@ -581,7 +581,7 @@ char BSTextureDB::GetDBID(const char* Source /* src: GUESS (high) */, unsigned* 
     BSResource_ID_ctor(key, path);
     Struct_140fd3e10_tab* tab = (Struct_140fd3e10_tab*)(*(long long*)&g_BSTSingletonSDMBase_QInstancePtr_pinstanceS);  // src: GUESS (medium)
     unsigned state = 0x60000000;  // src: GUESS (medium)
-    volatile long* rc = (volatile long*)&tab->unk12C;  // src: GUESS (medium)
+    volatile long* rc = (volatile long*)&tab->lock;  // src: GUESS (medium)
     long observed = *rc;  // reader lock count, bumped with a CAS loop // src: GUESS (low)
     long expected;  // src: GUESS (low)
     do {
@@ -755,7 +755,7 @@ bool BSTextureDB::GetTexture(char* name /* src: GUESS (medium) */, volatile long
     NiRefObject* acquired = nullptr;  // src: GUESS (medium)
     unsigned state = 0;  // src: GUESS (low)
     if (found) {
-        object = (volatile long*)record->unk28;
+        object = (volatile long*)record->texture;
         if (object)
             _InterlockedIncrement(object + 2);
         acquired = (NiRefObject*)object;
@@ -861,11 +861,11 @@ __int64 BSTextureDB::GetTextureFromHandle(volatile signed __int32** arspTexture 
     sourceObj = (Struct_140fd66f0_sourceObj*)*arHandle;
     if (sourceObj) {
         // type/flags check on the source object at +0x0C
-        unsigned int flagBits = (sourceObj->unk0C & 0x70000000u) + 0xD0000000u;  // src: GUESS (low)
+        unsigned int flagBits = (sourceObj->stateAndRefCount & 0x70000000u) + 0xD0000000u;  // src: GUESS (low)
         if ((flagBits & 0xEFFFFFFFu) == 0) {
             sourceObj = (Struct_140fd66f0_sourceObj*)*arHandle;
             volatile signed __int32* prevPtr = *arspTexture;  // src: GUESS (medium)
-            volatile signed __int32* newPtr = *(volatile signed __int32**)&((Struct_140fd66f0_arHandle*)(*arHandle))->unk28;  // src: GUESS (medium)
+            volatile signed __int32* newPtr = *(volatile signed __int32**)&((Struct_140fd66f0_arHandle*)(*arHandle))->texture;  // src: GUESS (medium)
             if (*arspTexture != newPtr) {
                 // take a new reference before publishing it
                 if (newPtr)

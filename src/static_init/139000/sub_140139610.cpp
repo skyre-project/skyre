@@ -8,7 +8,7 @@
 namespace {
 // Struct_140139610_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140139610_self {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned char _pad_8[0x68];
     char* textBuffer;                        // 70  src: GUESS (medium)
 };
@@ -31,7 +31,7 @@ __forceinline void release_mem(void* p) {
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char* sub_140139610(UI_MarkdownText* markdown /* src: GUESS (medium) */, char freeFlag /* src: GUESS (medium) */) {
     Struct_140139610_self* self = (Struct_140139610_self*)markdown;
-    self->unk00 = (void*)UI_MarkdownText_vftable;
+    self->vtbl = (void*)UI_MarkdownText_vftable;
     UI_MarkdownText_ClearRecordEntries((char*)self);
 
     unsigned long long cap = markdown->textCapacity;

@@ -9,7 +9,7 @@ namespace {
 // Struct_14059a480_rc: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14059a480_rc {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14059a480_rc) == 0xC, "Struct_14059a480_rc layout");
 }
@@ -47,7 +47,7 @@ extern "C" char sub_14059a480(Struct_140575800* pair /* src: GUESS (high) */) {
         Pair key = {0, 0};  // src: GUESS (medium) (argument block for the lookup)
         Struct_14059a480_rc* rc = (Struct_14059a480_rc*)pair->controlBlock;  // src: GUESS (medium) (refcount object)
         if (rc) {
-            _InterlockedIncrement((volatile long*)&rc->unk08);
+            _InterlockedIncrement((volatile long*)&rc->refCount);
             rc = (Struct_14059a480_rc*)pair->controlBlock;
         }
         key.p = pair->response;

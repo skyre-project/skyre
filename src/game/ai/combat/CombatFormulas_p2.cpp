@@ -30,7 +30,7 @@ namespace {
 // Struct_14041edd0_owner: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14041edd0_owner {
     unsigned char _pad_0[0x158];
-    long long unk158;  // 158
+    long long race;  // 158  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14041edd0_owner) == 0x160, "Struct_14041edd0_owner layout");
 }
@@ -68,7 +68,7 @@ float CombatFormulas::CalcCombatWeaponDPS(TESObjectREFR* self_14041edd0, TESObje
             magnitude = 0.0f;  // src: GUESS (low)
         if (actorState->weaponData.animationType != 0) goto L_after;
     }
-    if (owner->unk158 != 0 && TESRace_QCanUseMeleeWeapons((void*)owner->unk158) != 0) magnitude = magnitude * fDamageUnarmedPenalty;  // retail +0xc3: rcx = [rbp+0x158] (the race), not the owner (src: GUESS (low))
+    if (owner->race != 0 && TESRace_QCanUseMeleeWeapons((void*)owner->race) != 0) magnitude = magnitude * fDamageUnarmedPenalty;  // retail +0xc3: rcx = [rbp+0x158] (the race), not the owner (src: GUESS (low))
 L_after:
     if (dataBlock != 0) {
         if (actorState == 0 || actorState->weaponData.animationType == 0)

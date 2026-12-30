@@ -10,7 +10,7 @@ namespace {
 // Struct_140447a40_first: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140447a40_first {
     unsigned char _pad_0[0x40];
-    signed char unk40;  // 40
+    signed char cellFlags;  // 40  src: GUESS (low) (field of TESObjectCELL)
 };
 static_assert(sizeof(Struct_140447a40_first) == 0x41, "Struct_140447a40_first layout");
 }
@@ -28,11 +28,11 @@ bool BGSAIWorldLocation::IsInSameSpaceAs(void** apThatRef /* name src: FO4_PDB *
     // vf8 result is accepted only if its flag byte at 0x40 has bit 0 set
     Struct_140447a40_first* first = (Struct_140447a40_first*)((void* (*)(void*))(*(const BGSAIWorldLocation_vtbl**)(this))->GetParentCell)(this);  // src: GUESS (medium)
     if (first) {
-        if (!(first->unk40 & 1)) first = 0;
+        if (!(first->cellFlags & 1)) first = 0;
     }
     Struct_140447a40_first* second = (Struct_140447a40_first*)*(void**)&((TESObjectREFR*)apThatRef)->parentCell;  // src: GUESS (medium)
     if (second) {
-        if (second->unk40 & 1) return (char*)second == (char*)first;
+        if (second->cellFlags & 1) return (char*)second == (char*)first;
         second = 0;
     }
     if (!first) {

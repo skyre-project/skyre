@@ -36,7 +36,7 @@ namespace {
 // Struct_1407992d0_dstArr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407992d0_dstArr {
     unsigned char _pad_0[0x18];
-    unsigned int unk18;  // 18
+    unsigned int locationCount;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407992d0_dstArr) == 0x1C, "Struct_1407992d0_dstArr layout");
 }
@@ -64,7 +64,7 @@ inline void assignElem(char* dst, char* srcArg) {
 }
 
 extern "C" unsigned char sub_1407992d0(clib::BSTArray<void>* srcArr /* src: GUESS (medium) */, Struct_1407992d0* dstArr /* src: GUESS (medium) */) {
-    unsigned* sizep = &((Struct_1407992d0_dstArr*)dstArr)->unk18;
+    unsigned* sizep = &((Struct_1407992d0_dstArr*)dstArr)->locationCount;
     unsigned n = srcArr->size;
 
     if (*sizep >= n) {

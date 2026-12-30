@@ -9,7 +9,7 @@ namespace {
 // Struct_1411b5140_parentSlot: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1411b5140_parentSlot {
     unsigned char _pad_0[0xC];
-    unsigned char unk0C;  // 0C
+    unsigned char priority;  // 0C  src: GUESS (medium)
 };
 }
 
@@ -17,7 +17,7 @@ namespace {
 // Struct_1411b5140_itemRaw: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411b5140_itemRaw {
     unsigned char _pad_0[0xC];
-    unsigned char unk0C;  // 0C
+    unsigned char priority;  // 0C  src: GUESS (medium)
     unsigned char _pad_D[0x3];
 };
 static_assert(sizeof(Struct_1411b5140_itemRaw) == 0x10, "Struct_1411b5140_itemRaw layout");
@@ -74,7 +74,7 @@ extern "C" unsigned int sub_1411b5140(clib::BSTArray<void>* heap /* src: GUESS (
         parentIndex = (holeIndex - 1) >> 1;
         parentSlot = ((unsigned long long*)heap->data) + parentIndex;
         if (*parentSlot) {
-            if (!newItem || ((Struct_1411b5140_parentSlot*)(*parentSlot))->unk0C <= newItem->unk0C)
+            if (!newItem || ((Struct_1411b5140_parentSlot*)(*parentSlot))->priority <= newItem->priority)
                 break;
         }
         curSlot = ((unsigned long long*)heap->data) + holeIndex;

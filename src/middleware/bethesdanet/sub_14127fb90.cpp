@@ -19,7 +19,7 @@ static_assert(sizeof(Struct_14127fb90_a1) == 0x4C9, "Struct_14127fb90_a1 layout"
 namespace {
 // Struct_14127fb90_v2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14127fb90_v2 {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned char callback[0x70];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char params[0x450];         // 78  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char unk4C8;               // 4C8
@@ -50,7 +50,7 @@ struct UniqueDeleterPair {
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_14127fb90(Struct_14127fb90_a1* self /* src: GUESS (medium) */) {
     Struct_14127fb90_v2* result = (Struct_14127fb90_v2*)g_bnet_ModDetails_dtor_pItem(0x4D0);
-    result->unk00 = vtbl_141ad1698;
+    result->vtbl = vtbl_141ad1698;
     long long* rsi = (long long*)&result->callback;
     rsi[0] = 0;
     rsi[1] = 0;
@@ -81,6 +81,6 @@ extern "C" void* sub_14127fb90(Struct_14127fb90_a1* self /* src: GUESS (medium) 
     }
     bnet_CallbackParams_ctor_80f40((char*)&result->params, (char*)&self->params);
     result->unk4C8 = self->unk4C8;
-    result->unk00 = vtbl_141ad16b8;
+    result->vtbl = vtbl_141ad16b8;
     return result;
 }

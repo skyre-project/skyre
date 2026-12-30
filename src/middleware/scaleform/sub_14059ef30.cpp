@@ -22,7 +22,7 @@ namespace {
 // Struct_14059ef30_mgr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14059ef30_mgr {
     unsigned char _pad_0[0x68];
-    unsigned char unk68[0x8];  // 68  src: SHAPE (embedded object: address only)
+    unsigned char imageQueue[0x8];  // 68  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14059ef30_mgr) == 0x70, "Struct_14059ef30_mgr layout");
 }
@@ -146,7 +146,7 @@ extern "C" void sub_14059ef30(SharedPtr* sharedRef /* src: GUESS (medium) */, un
         Node* n = new Node(*sharedRef, imageIndex, entryRef);
         Node* tmp = n;
         Struct_14059ef30_mgr* mgr = (Struct_14059ef30_mgr*)g_TextureCreator_StartImageCreationThread_pImageCreationThread;
-        LockFreeQueue_Push(&mgr->unk68, &tmp);
+        LockFreeQueue_Push(&mgr->imageQueue, &tmp);
         SignalWorkerThread_At50((char*)mgr);
     }
     sharedRef->~SharedPtr();

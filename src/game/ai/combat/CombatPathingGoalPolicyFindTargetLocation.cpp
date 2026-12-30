@@ -250,7 +250,7 @@ namespace {
 struct Struct_14085d210_oldObj {
     long unk00;  // 00
     unsigned char _pad_4[0x4];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14085d210_oldObj) == 0xC, "Struct_14085d210_oldObj layout");
 }
@@ -315,7 +315,7 @@ long long CombatPathingGoalPolicyFindTargetLocation::LoadGame(BGSLoadGameBuffer*
         *(long long*)&base->unk20 = incomingObj;
         if (oldObj) {
             // Drop our ref on the old object; the value is reused as the decremented count.
-            incomingObj = (unsigned)_InterlockedExchangeAdd((volatile long*)&oldObj->unk08, -1);
+            incomingObj = (unsigned)_InterlockedExchangeAdd((volatile long*)&oldObj->refCount, -1);
             if ((int)incomingObj == 1)
                 return ((long long (*)(void*))(*(const NiRefObject_vtbl**)oldObj)->DeleteThis)((void*)oldObj);  // release via vtable[1]
         }

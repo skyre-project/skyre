@@ -28,7 +28,7 @@ extern "C" char sub_14032fd30(TESObjectREFR* self /* src: GUESS (medium) */, BGS
         *(unsigned long long*)result = 0x3ff0000000000000ULL;
     ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)*(char**)((char*)__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium)
     // Debug logging only runs when the TLS debug flag is set.
-    if (tlsBlock->unk600) {
+    if (tlsBlock->systemOutput) {
         double resultValue = *result;  // src: GUESS (medium)
         ConsoleLog* logSink = (ConsoleLog*)g_pConsoleLog;  // src: GUESS (low)
         const char* label = str_false;  // src: GUESS (low)

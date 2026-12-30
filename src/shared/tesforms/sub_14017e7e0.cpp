@@ -15,14 +15,14 @@ static_assert(sizeof(Struct_14017e7e0_unk00_el) == 0x18, "Struct_14017e7e0_unk00
 namespace {
 // Struct_14017e7e0_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14017e7e0_owner {
-    Struct_14017e7e0_unk00_el* unk00;  // 00
+    Struct_14017e7e0_unk00_el* entries;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14017e7e0_owner) == 0x8, "Struct_14017e7e0_owner layout");
 }
 
 extern "C" void sub_14017e7e0(Struct_14017e7e0_owner* owner /* src: GUESS (medium) */, unsigned int startIndex /* src: GUESS (medium) */, unsigned int count /* src: GUESS (medium) */) {
     if (count) {
-        volatile long** entry = (volatile long**)(owner->unk00)[startIndex].unk00;  // src: GUESS (medium)
+        volatile long** entry = (volatile long**)(owner->entries)[startIndex].unk00;  // src: GUESS (medium)
         unsigned int remaining = count;  // src: GUESS (high)
         do {
             NiRefObject* refObj = (NiRefObject*)*entry;  // src: GUESS (medium)

@@ -54,7 +54,7 @@ namespace {
 // Struct_14097e710_treeId: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14097e710_treeId {
     unsigned char _pad_0[0x118];
-    char* unk118;  // 118
+    char* perkTree;  // 118  src: GUESS (low) (field of ActorValueInfo)
 };
 }
 
@@ -89,7 +89,7 @@ namespace {
 // Struct_14097e710_valueRecord: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14097e710_valueRecord {
     unsigned char _pad_0[0x34];
-    float unk34;  // 34
+    float perkLimit;  // 34  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14097e710_valueRecord) == 0x38, "Struct_14097e710_valueRecord layout");
 }
@@ -764,7 +764,7 @@ struct Struct_1409796c0_self {
     unsigned char _pad_0[0x50];
     void* skillTrees;  // 50
     unsigned char _pad_58[0x8];
-    unsigned int unk60;  // 60
+    unsigned int skillTreeCount;  // 60  src: GUESS (medium)
     unsigned char _pad_64[0x15C];
     unsigned int selectedTree;  // 1C0
     unsigned char _pad_1C4[0xFC];
@@ -798,7 +798,7 @@ namespace {
 // Struct_14097f8b0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14097f8b0_entry {
     unsigned char _pad_0[0x78];
-    Struct_14097f8b0_entry* unk78;  // 78
+    Struct_14097f8b0_entry* nextPerk;  // 78  src: GUESS (low) (field of BGSPerk)
 };
 static_assert(sizeof(Struct_14097f8b0_entry) == 0x80, "Struct_14097f8b0_entry layout");
 }
@@ -1155,12 +1155,12 @@ unsigned StatsMenu::GetAvailablePerkCount() {
     } else if (selected < this->skillTrees.size) {
         treeId = *ARRAY_ELEMENT(unsigned, this->skillTrees.data, selected);
     }
-    BGSSkillPerkTreeNode* targetRecord = (BGSSkillPerkTreeNode*)(((Struct_14097e710_treeId*)(((char* (*)(int index))ActorValueList_GetActorValueInfo)(treeId)))->unk118);  // src: GUESS (medium)
+    BGSSkillPerkTreeNode* targetRecord = (BGSSkillPerkTreeNode*)(((Struct_14097e710_treeId*)(((char* (*)(int index))ActorValueList_GetActorValueInfo)(treeId)))->perkTree);  // src: GUESS (medium)
     Tmp scratch;  // src: GUESS (low)
     scratch.value = 0;
     StatsMenu_perk_tree_CountAvailablePerks(targetRecord, scratch.d);
     if (scratch.value && valueRecord) {
-        unsigned limit = (unsigned)(long long)((Struct_14097e710_valueRecord*)valueRecord)->unk34;  // src: GUESS (medium)
+        unsigned limit = (unsigned)(long long)((Struct_14097e710_valueRecord*)valueRecord)->perkLimit;  // src: GUESS (medium)
         if (scratch.value < limit)
             limit = scratch.value;
         result = limit;
@@ -1576,7 +1576,7 @@ long long StatsMenu::UpdateConstellationAnims() {
         unsigned int altId = 0x9f;  // src: GUESS (low)
         if (avIndex != 1) altId = 0xb;
         avId = altId;
-    } else if (avIndex < self->unk60) {
+    } else if (avIndex < self->skillTreeCount) {
         avId = ((unsigned int*)(self->skillTrees))[avIndex];
     }
     functor.vt = (void**)UpdateConstellationAnims_vftable;
@@ -1641,7 +1641,7 @@ bool StatsMenu::HasUnmetPerkRequirements() {
                                 stopped = true;
                             lastNode = (long long)entry;
                         }
-                        entry = entry->unk78;
+                        entry = entry->nextPerk;
                         ++nodeCount;
                     } while (entry);
                     if (lastNode && TESCondition_IsTrue_a6e20((void*)(lastNode + 0x58), g_pPlayer, nullptr)) {

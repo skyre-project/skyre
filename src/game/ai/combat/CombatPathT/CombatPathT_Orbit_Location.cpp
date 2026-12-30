@@ -33,7 +33,7 @@ namespace {
 // Struct_1408eb8d0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408eb8d0_this {
     unsigned char _pad_0[0x50];
-    unsigned char unk50[0x8];  // 50  src: SHAPE (embedded object: address only)
+    unsigned char destination[0x8];  // 50  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408eb8d0_this) == 0x58, "Struct_1408eb8d0_this layout");
 }
@@ -51,7 +51,7 @@ namespace {
 // Struct_1408eba70_oldRef: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408eba70_oldRef {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408eba70_oldRef) == 0x10, "Struct_1408eba70_oldRef layout");
 }
@@ -87,7 +87,7 @@ void* CombatPathT_Orbit_Location::SaveGame_1408eb8d0(BGSSaveGameBuffer* writer /
     SKD_FN(1408eb8d0);
     ((CombatPath*)this)->CombatPath::SaveGame(writer);
     CombatPathRequestOrbit_SaveGame((char*)&this->request, writer);
-    return CombatPathDestinationLocation_SaveGame((CombatPathT*)((Struct_1408eb8d0_this*)this)->unk50, writer);
+    return CombatPathDestinationLocation_SaveGame((CombatPathT*)((Struct_1408eb8d0_this*)this)->destination, writer);
 }
 // sub_1408eb910  name: CombatPathT<CombatPathRequestOrbit,CombatPathDestinationLocation>::LoadGame  // src: LE_MAP (?LoadGame@?$CombatPathT@VCombatPathRequestOrbit@@VCombatPathDestinationLocation@@@@UAEXPAVBGSLoadGameBuffer@@@Z, matched by vtable slot 0x4 of ?$CombatPathT@VCombatPathRequestOrbit@@VCombatPathDestinationLocation@@)
 // sub_1408eb910: call three init/update helpers on the object; if state at +0x14 == 6, call sub_1408d8fd0.
@@ -96,7 +96,7 @@ void CombatPathT_Orbit_Location::LoadGame_1408eb910(BGSLoadGameBuffer* buf /* sr
     SKD_FN(1408eb910);
     ((CombatPath*)this)->CombatPath::LoadGame(buf);
     CombatPathRequestOrbit_LoadGame(&this->request, buf);
-    CombatPathDestinationLocation_LoadGame(((Struct_1408eb8d0_this*)this)->unk50, buf);
+    CombatPathDestinationLocation_LoadGame(((Struct_1408eb8d0_this*)this)->destination, buf);
     // state is unsigned char[4] at +0x14; compared as a 32-bit int, matching the original read
     if ((int)this->state == 6) {
         CombatPath_Queue((CombatPath*)this);
@@ -150,7 +150,7 @@ CombatPathingRequestAdapter* CombatPathT_Orbit_Location::SetPathingRequestAdapte
     this->request = chain;
     if (oldRef) {
         // Drop the old reference; destroy the object when the count reaches zero.
-        if (_InterlockedExchangeAdd((volatile long*)((Struct_1408eba70_oldRef*)oldRef)->unk08, -1) == 1)
+        if (_InterlockedExchangeAdd((volatile long*)((Struct_1408eba70_oldRef*)oldRef)->refCount, -1) == 1)
             ((PolymorphicObject*)oldRef)->DeletingDtor(1);
         return (CombatPathingRequestAdapter*)(this->request);
     }

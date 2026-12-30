@@ -9,7 +9,7 @@ namespace {
 // Struct_14059d310_c: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14059d310_c {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14059d310_c) == 0x10, "Struct_14059d310_c layout");
 }
@@ -33,13 +33,13 @@ extern "C" __int64 sub_14059d310(char* src /* src: GUESS (medium) */) {
         queuedRecord.p = 0;
         queuedRecord.c = 0;
         if (foundFile.c)
-            _InterlockedIncrement((volatile long*)((Struct_14059d310_c*)foundFile.c)->unk08);
+            _InterlockedIncrement((volatile long*)((Struct_14059d310_c*)foundFile.c)->refCount);
         queuedRecord = foundFile;
         result = BNETRequester_StartRequest_f6220(g_pRequester, 0x12f, src, &queuedRecord);
     }
     volatile Struct_14059d310_c* controlBlock = (Struct_14059d310_c*)foundFile.c;
     if (controlBlock) {
-        if (_InterlockedExchangeAdd((volatile long*)controlBlock->unk08, -1) == 1) {
+        if (_InterlockedExchangeAdd((volatile long*)controlBlock->refCount, -1) == 1) {
             (*(void (**)(volatile long*))(*(char**)controlBlock))((volatile long*)controlBlock);
             if (_InterlockedExchangeAdd((volatile long*)controlBlock + 3, -1) == 1)
                 ((NiRefObject*)controlBlock)->DeleteThis();

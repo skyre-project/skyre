@@ -4,7 +4,7 @@
 namespace {
 // Struct_1403a41b0_array: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403a41b0_array {
-    void* unk00;  // 00
+    void* entries;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned int size;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
@@ -15,7 +15,7 @@ extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int s
 
 extern "C" void sub_1403a41b0(Struct_1403a41b0_array* array /* src: GUESS (medium) */, int index /* src: GUESS (high) */, int count /* src: GUESS (high) */) {
     unsigned size = array->size;  // src: GUESS (medium)
-    char* base = (char*)array->unk00;  // src: GUESS (medium)
+    char* base = (char*)array->entries;  // src: GUESS (medium)
     if (count == (int)size) {
         // removing everything: just reset the count if there is storage
         if (base)

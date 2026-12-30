@@ -25,7 +25,7 @@ namespace {
 // Struct_1402a7bc0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402a7bc0_this {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];  // 28  src: SHAPE (embedded object: address only)
+    unsigned char keyCounts[0x8];  // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402a7bc0_this) == 0x30, "Struct_1402a7bc0_this layout");
 }
@@ -219,7 +219,7 @@ namespace {
 // Struct_1402a83e0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402a83e0_self {
     unsigned char _pad_0[0x28];
-    unsigned long long unk28;  // 28
+    unsigned long long keyCounts;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402a83e0_self) == 0x30, "Struct_1402a83e0_self layout");
 }
@@ -413,7 +413,7 @@ bool TESImageSpaceModifier::Load(TESFile* mod) {
             if (tag - 0x44414900u <= 0xFFu) {
                 int subIdx = ((int)tag >> 6) & 3;
                 s64 idx = subIdx + 2LL * (tag & 0x3F);
-                RefObj* res = (RefObj*)LoadChunk(mod, &((unsigned int*)(((Struct_1402a7bc0_this*)this)->unk28))[idx], (this->data).animatable, TESImageSpaceModifier_fOpDefault[subIdx]);
+                RefObj* res = (RefObj*)LoadChunk(mod, &((unsigned int*)(((Struct_1402a7bc0_this*)this)->keyCounts))[idx], (this->data).animatable, TESImageSpaceModifier_fOpDefault[subIdx]);
                 AssignRef(&((RefObj**)(&this->hdr))[idx], res);
             }
             break;
@@ -615,7 +615,7 @@ char TESImageSpaceModifier::RemoveKeyAtStep(void* ownerHolder__p) {
 // body: MUDCRAB (unmapped/support/TESImageSpaceModifier_2a83e0.cpp)
 void TESImageSpaceModifier::SetupDefaultInterpolators() {
     SKD_FN(1402a83e0);
-    unsigned int (*keyCounts)[2] = (unsigned int (*)[2])&((Struct_1402a83e0_self*)this)->unk28;
+    unsigned int (*keyCounts)[2] = (unsigned int (*)[2])&((Struct_1402a83e0_self*)this)->keyCounts;
     for (unsigned int k = 0; k < 21; ++k) {
         for (unsigned int n = 0; n < 2; ++n)
             keyCounts[k][n] = 0;

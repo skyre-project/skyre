@@ -13,9 +13,9 @@ struct Opaque_14025e420_scorer;
 namespace {
 // Struct_14025e420_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14025e420_entry {
-    int unk00;  // 00
+    int count;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    void* unk08;  // 08
+    void* requiredItem;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14025e420_entry) == 0x10, "Struct_14025e420_entry layout");
 }
@@ -47,11 +47,11 @@ bool BGSConstructibleObject::PlayerHasRequiredItems() {
         return 1;
     do {
         Struct_14025e420_entry* entry = (Struct_14025e420_entry*)((char**)this->requiredItems.containerObjects)[(size_t)idx];  // src: GUESS (medium)
-        int key = entry->unk00;  // src: GUESS (medium)
+        int key = entry->count;  // src: GUESS (medium)
         {
             QuestFilter f((void*)InventoryUtils_QuestItemFilter_vftable);
             if (scorer)
-                score = ((int (*)(char*, char*, void*))&sub_140239600)((char*)scorer, (char*)entry->unk08, &f);
+                score = ((int (*)(char*, char*, void*))&sub_140239600)((char*)scorer, (char*)entry->requiredItem, &f);
             else
                 score = 0;
             absKey = (key ^ (key >> 31)) - (key >> 31);

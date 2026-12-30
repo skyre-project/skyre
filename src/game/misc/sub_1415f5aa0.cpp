@@ -25,7 +25,7 @@ namespace {
 // Struct_1415f5aa0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of UI_image at the same offsets
 struct Struct_1415f5aa0_self {
-    Struct_1415f5aa0_unk00* unk00;  // 00
+    Struct_1415f5aa0_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0xA8];
     void* picture;  // B0  src: GUESS (medium)
 };
@@ -49,5 +49,5 @@ extern "C" long long sub_1415f5aa0(Struct_1415f5aa0_self* self /* src: GUESS (hi
     rec.x = x;
     rec.y = y;
     rec.a = 0;
-    return (*(long long (**)(void*, void*))(self->unk00)->unk40)(self, &rec);
+    return (*(long long (**)(void*, void*))(self->vtbl)->unk40)(self, &rec);
 }

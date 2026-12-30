@@ -23,7 +23,7 @@ static_assert(sizeof(Struct_140a48ae0_vt) == 0x8, "Struct_140a48ae0_vt layout");
 namespace {
 // Struct_140a48ae0_functor: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a48ae0_functor {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned int refCount;                 // 08  src: GUESS (medium)
     unsigned int actionId;                 // 0C  src: GUESS (low)
     unsigned int refHandle;                 // 10  src: GUESS (medium)
@@ -84,7 +84,7 @@ extern "C" char sub_140a48ae0(BSScript__IVirtualMachine* taskQueue /* src: GUESS
         unsigned* refHandle = targetRef->GetHandle((unsigned*)&rotY);  // src: GUESS (low)
         functor->refCount = 0;
         functor->actionId = actionId;
-        functor->unk00 = SkyrimScript_SetAngleFunctor_vftable;
+        functor->vtbl = SkyrimScript_SetAngleFunctor_vftable;
         functor->refHandle = *refHandle;
         functor->rotXRad = rotXRad;
         functor->rotYRad = rotYRad;
@@ -101,7 +101,7 @@ extern "C" char sub_140a48ae0(BSScript__IVirtualMachine* taskQueue /* src: GUESS
     queued = GameVM_pInstance->QueuePostRenderCall((void**)&functorRef);  // src: GUESS (low)
     if (functorRef) {
         if (_InterlockedExchangeAdd((volatile long*)&functorRef->refCount, -1) == 1) {
-            void** vt = (void**)functorRef->unk00;  // src: GUESS (medium)
+            void** vt = (void**)functorRef->vtbl;  // src: GUESS (medium)
             ((PolymorphicObject*)functorRef)->DeletingDtor(1);
         }
     }

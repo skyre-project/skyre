@@ -8,7 +8,7 @@ namespace {
 // Struct_140d079d0_unk10: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d079d0_unk10 {
     unsigned char _pad_0[0x40];
-    unsigned char unk40[0x8];  // 40  src: SHAPE (embedded object: address only)
+    unsigned char doneEvent[0x8];  // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d079d0_unk10) == 0x48, "Struct_140d079d0_unk10 layout");
 }
@@ -23,6 +23,6 @@ extern "C" void sub_140d079d0(GFxResourceLib__ResourceSlot* self, void* arg) {
     self->State = 2;
     BSFixedString_Set(&self->ErrorMessage, arg);
     GHashSetBase_RemoveAlt(&self->pLib->unk40, &self->Key_pKeyInterface);
-    GEvent_SetEvent(((Struct_140d079d0_unk10*)self)->unk40);
+    GEvent_SetEvent(((Struct_140d079d0_unk10*)self)->doneEvent);
     LeaveCriticalSection(&owner->lock);
 }

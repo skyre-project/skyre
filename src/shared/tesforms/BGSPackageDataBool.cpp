@@ -22,7 +22,7 @@ namespace {
 // Struct_14044d840_otherData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14044d840_otherData {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long nameAndFlags;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14044d840_otherData) == 0x10, "Struct_14044d840_otherData layout");
 }
@@ -76,7 +76,7 @@ bool BGSPackageDataBool::Compare(BGSPackageDataBool* apCompare /* name src: FO4_
     // RTTI-cast other to the package-data class before comparing flags
     Struct_14044d840_otherData* otherData = (Struct_14044d840_otherData*)RTDynamicCast_a97da(apCompare, 0, IPackageData_TypeDescriptor, TypeDescriptor_BGSNamedPackageData_IPackageData, 0);  // src: GUESS (low)
     if (otherData) {
-        if (((((unsigned long long)this->nameAndValue.data) ^ otherData->unk08) & 0xFFFFFFFFFFFFFFFCull) == 0) {
+        if (((((unsigned long long)this->nameAndValue.data) ^ otherData->nameAndFlags) & 0xFFFFFFFFFFFFFFFCull) == 0) {
             Struct_14044d7e0_castObj* otherFlag = (Struct_14044d7e0_castObj*)RTDynamicCast_a97da(apCompare, 0, IPackageData_TypeDescriptor, BGSPackageDataBool_TypeDescriptor, 0);  // src: GUESS (low)
             if (otherFlag) {
                 if ((((*(unsigned char*)&this->nameAndValue.data >> 1) ^ (otherFlag->flags >> 1)) & 1) == 0)

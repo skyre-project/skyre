@@ -20,9 +20,9 @@ struct Struct_GFxStr_d {
 namespace {
 // Struct_140cf86c0_v13: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140cf86c0_v13 {
-    void* unk00;  // 00
+    void* text;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140cf86c0_v13) == 0x18, "Struct_140cf86c0_v13 layout");
@@ -118,10 +118,10 @@ extern "C" unsigned long long* sub_140cf86c0(GFxValue* gfxValue /* src: GUESS (m
         GASValue_ToStringImpl((char*)scratch, (long long*)&textNode, (long long)ctx, -1, 0);
         {
             GFxStr s;
-            unsigned long long* r = (unsigned long long*)GString_ctor_fc860(&s.p, (const char*)textNode->unk00);
+            unsigned long long* r = (unsigned long long*)GString_ctor_fc860(&s.p, (const char*)textNode->text);
             GString_assign_fd1f0(outString, r);
         }
-        if (--textNode->unk10 == 0)
+        if (--textNode->refCount == 0)
             GASStringNode_ReleaseNode((Obj*)textNode);
         GASValue_dtor((char*)scratch);
         break;

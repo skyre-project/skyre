@@ -73,7 +73,7 @@ static_assert(sizeof(Struct_140c8a820_a3) == 0x30, "Struct_140c8a820_a3 layout")
 namespace {
 // Struct_140c8a820_v9: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c8a820_v9 {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     int memSizeAndFlags;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     void* mgr;                        // 10  src: GUESS (low)
@@ -110,7 +110,7 @@ extern "C" void* sub_140c8a820(void** bodyA, __m128** bodyB, Struct_140c8a820_a3
     Struct_140c8a820_v9* memory = (Struct_140c8a820_v9*)mm->blockAlloc(0x20);
     memory->memSizeAndFlags = 0x1FFFF;
     memory->mgr = mgr;
-    memory->unk00 = hkpTransformAgent_vftable;
+    memory->vtbl = hkpTransformAgent_vftable;
 
     __m128* transform = bodyB[2];
     Struct_140c8a820_p10* transformRec = (Struct_140c8a820_p10*)transform;
@@ -154,6 +154,6 @@ extern "C" void* sub_140c8a820(void** bodyA, __m128** bodyB, Struct_140c8a820_a3
     unsigned char idx = *(unsigned char*)(unk6B0 + shapeA->shapeType + 0x20LL * unk28->shapeType);
     void* result = (*(void* (**)(void*, void*, void*, void*))((char*)unk00 + 0x28 * idx + 0xAB0))(&ctx, bodyA, input, mgr);
     memory->childAgent = result;
-    memory->unk00 = hkpSymmetricAgent_hkpTransformAgent_vftable;
+    memory->vtbl = hkpSymmetricAgent_hkpTransformAgent_vftable;
     return memory;
 }

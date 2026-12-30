@@ -4,7 +4,7 @@
 namespace {
 // Struct_14125e360_old: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14125e360_old {
-    char* unk00;                        // 00
+    char* vtbl;                        // 00  src: GUESS (medium)
     unsigned char refCount[0x4];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     int weakCount;                          // 0C  src: GUESS (medium)
 };
@@ -76,9 +76,9 @@ extern "C" void* sub_14125e360(Struct_14125e360_a1* self /* src: GUESS (medium) 
             Struct_14125e360_old* old = (Struct_14125e360_old*)outHandle[1];
             outHandle[1] = ctrl;
             if (old && _InterlockedExchangeAdd((volatile long*)&old->refCount, -1) == 1) {
-                (*(void (**)(void*))(old->unk00))(old);
+                (*(void (**)(void*))(old->vtbl))(old);
                 if (_InterlockedExchangeAdd((volatile long*)&old->weakCount, -1) == 1)
-                    (*(void (**)(void*))(old->unk00 + 8))(old);
+                    (*(void (**)(void*))(old->vtbl + 8))(old);
             }
             bestRank = *(long long*)((char*)outHandle[0] + 0x78);
         }

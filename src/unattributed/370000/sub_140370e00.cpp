@@ -18,7 +18,7 @@ extern "C" char sub_140370e00() {
     (*(char*)&ProcessLists_pInstance->processLow) = ((*(char*)&ProcessLists_pInstance->processLow) == 0);
     ModuleTlsBlock* threadData = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
     // per-thread debug byte at +0x600 gates the print
-    if (threadData->unk600) {
+    if (threadData->systemOutput) {
         const char* stateName = str_Off;  // src: GUESS (medium)
         if ((*(char*)&ProcessLists_pInstance->processLow))
             stateName = str_On;

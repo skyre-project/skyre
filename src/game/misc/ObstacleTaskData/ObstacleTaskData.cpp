@@ -103,7 +103,7 @@ namespace {
 // Struct_1404d6860_ownerA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404d6860_ownerA {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1404d6860_ownerA) == 0x10, "Struct_1404d6860_ownerA layout");
@@ -113,7 +113,7 @@ namespace {
 // Struct_1404d6860_ownerB: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404d6860_ownerB {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1404d6860_ownerB) == 0x10, "Struct_1404d6860_ownerB layout");
@@ -569,10 +569,10 @@ ObstacleTaskData* ObstacleTaskData::DeletingDtor(unsigned int flags /* src: GUES
     BSTArrayHeapAllocator_dtor(&this->operations);
     Struct_1404d6860_ownerA* ownerA = (Struct_1404d6860_ownerA*)this->newNavMesh;  // src: GUESS (low)
     // interlocked release of a refcounted owner; last reference triggers its vfunc 0
-    if (ownerA && _InterlockedExchangeAdd((volatile long*)&ownerA->unk08, -1) == 1)
+    if (ownerA && _InterlockedExchangeAdd((volatile long*)&ownerA->refCount, -1) == 1)
         ((PolymorphicObject*)ownerA)->DeletingDtor(1);
     Struct_1404d6860_ownerB* ownerB = (Struct_1404d6860_ownerB*)this->srcMesh;  // src: GUESS (low)
-    if (ownerB && _InterlockedExchangeAdd((volatile long*)&ownerB->unk08, -1) == 1)
+    if (ownerB && _InterlockedExchangeAdd((volatile long*)&ownerB->refCount, -1) == 1)
         ((PolymorphicObject*)ownerB)->DeletingDtor(1);
     this->Destruct();
     if ((flags & 1) != 0)  // bit 0 set: free the object after teardown

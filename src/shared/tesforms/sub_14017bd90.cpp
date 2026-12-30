@@ -8,7 +8,7 @@ namespace {
 // Struct_14017bd90_apObject: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14017bd90_apObject {
     unsigned char _pad_0[0x14];
-    int unk14;  // 14
+    int refCount;  // 14  src: GUESS (low) (field of ActorCause)
 };
 static_assert(sizeof(Struct_14017bd90_apObject) == 0x18, "Struct_14017bd90_apObject layout");
 }
@@ -17,7 +17,7 @@ extern "C" long long* sub_14017bd90(s64* slot /* src: GUESS (medium) */, Struct_
     ActorCause* oldObj = (ActorCause*)(*slot);  // src: GUESS (medium)
     if (((char*)oldObj) != (char*)apObject) {
         if (apObject)
-            _InterlockedIncrement((volatile long*)&apObject->unk14);  // refcount at +0x14
+            _InterlockedIncrement((volatile long*)&apObject->refCount);  // refcount at +0x14
         *slot = (long long)apObject;
         if (oldObj)
             oldObj->DecRefCount();  // release previous object

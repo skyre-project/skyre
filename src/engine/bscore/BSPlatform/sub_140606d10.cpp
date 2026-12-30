@@ -5,18 +5,18 @@ namespace {
 // Struct_140606d10_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140606d10_self {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* callbackImpl;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140606d10_self) == 0x40, "Struct_140606d10_self layout");
 }
 extern "C" long long sub_140606d10(Struct_140606d10_self* self) {
     long long result;  // src: GUESS (low)
-    char* child = (char*)self->unk38;  // src: GUESS (medium)
+    char* child = (char*)self->callbackImpl;  // src: GUESS (medium)
     if (child) {
         bool isNotSelf = (child != (char*)self);  // src: GUESS (medium)
         // virtual call on the child gets whether it is a different object than self
         result = (*(long long (**)(void*, bool))(*(char**)child + 0x20))(child, isNotSelf);
-        self->unk38 = 0;
+        self->callbackImpl = 0;
     }
     return result;
 }

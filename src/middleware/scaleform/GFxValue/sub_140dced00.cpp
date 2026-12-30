@@ -18,7 +18,7 @@ struct Struct_140dced00_oldTable {
     unsigned char _pad_0[0x10];
     long long nextInChain;                    // 10  src: GUESS (medium)
     char* key;                        // 18  src: GUESS (medium)
-    void* unk20;                        // 20
+    void* gasSharedObjectPtrVtbl;                        // 20  src: GUESS (medium)
     char* sharedObject;                        // 28  src: GUESS (medium)
 };
 }
@@ -37,7 +37,7 @@ struct Struct_140dced00_tableData {
     unsigned char _pad_0[0x10];
     long long nextInChain;                    // 10  src: GUESS (medium)
     char* key;                        // 18  src: GUESS (medium)
-    void* unk20;                        // 20
+    void* gasSharedObjectPtrVtbl;                        // 20  src: GUESS (medium)
     char* sharedObject;                        // 28  src: GUESS (medium)
 };
 }
@@ -99,7 +99,7 @@ extern "C" void* sub_140dced00(void** tableHandle /* src: GUESS (low) */, long l
             do {
                 char* oldTable = (char*)*tableHandle;
                 if (((Struct_140dced00_oldTable*)((char*)oldTable + offset))->nextInChain != -2) {
-                    ((Struct_140dced00_oldTable*)((char*)oldTable + offset))->unk20 = GASSharedObjectPtr_vftable;
+                    ((Struct_140dced00_oldTable*)((char*)oldTable + offset))->gasSharedObjectPtrVtbl = GASSharedObjectPtr_vftable;
                     Struct_140dced00_o* o = (Struct_140dced00_o*)((Struct_140dced00_oldTable*)((char*)oldTable + offset))->sharedObject;
                     if (o) {
                         int eax = o->refCount;
@@ -146,7 +146,7 @@ extern "C" void* sub_140dced00(void** tableHandle /* src: GUESS (low) */, long l
                 char* tableData = (char*)*tableHandle;
                 if (((Struct_140dced00_tableData*)((char*)tableData + tableOffset))->nextInChain != -2) {
                     GHashSetBase_add_cc410(&object, heapOwner, tableData + tableOffset + 0x18, ((Struct_140dced00_x18*)(((Struct_140dced00_tableData_b*)((char*)tableData + tableOffset))->key))->HashFlags);
-                    ((Struct_140dced00_tableData*)((char*)tableData + tableOffset))->unk20 = GASSharedObjectPtr_vftable;
+                    ((Struct_140dced00_tableData*)((char*)tableData + tableOffset))->gasSharedObjectPtrVtbl = GASSharedObjectPtr_vftable;
                     Struct_140dced00_o* o = (Struct_140dced00_o*)((Struct_140dced00_tableData*)((char*)tableData + tableOffset))->sharedObject;
                     if (o) {
                         int eax = o->refCount;

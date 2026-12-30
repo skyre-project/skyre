@@ -17,7 +17,7 @@ namespace {
 // Struct_140a525b0_handle: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140a525b0_handle {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long name;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a525b0_handle) == 0x10, "Struct_140a525b0_handle layout");
 }
@@ -26,7 +26,7 @@ namespace {
 // Struct_140a525b0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140a525b0_p {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* typeInfo;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a525b0_p) == 0x10, "Struct_140a525b0_p layout");
 }
@@ -137,14 +137,14 @@ extern "C" unsigned long long* sub_140a525b0(unsigned long long* out /* src: GUE
     ObjPtr objVal;  // src: GUESS (medium)
     BSScript__IObjectHandlePolicy* ctx = (BSScript__IObjectHandlePolicy*)(*(void* (**)(void*))((char*)*vm + 0x168))(vm);  // src: GUESS (medium)
     void* varId = (void*)ctx->GetHandleForObject(0x62, target);  // src: GUESS (low)
-    if (!((BSScript__IVirtualMachine*)vm)->FindBoundObject((uint64_t)varId, (const char*)(((Struct_140a525b0_handle*)handle)->unk08), &objVal.p)) {
+    if (!((BSScript__IVirtualMachine*)vm)->FindBoundObject((uint64_t)varId, (const char*)(((Struct_140a525b0_handle*)handle)->name), &objVal.p)) {
         if (((BSScript__IVirtualMachine*)vm)->CreateObject2((void*)(handle + 8), (void*)&objVal.p)) {
             if (objVal.p) {
                 void** ctx2 = (void**)(*(void* (**)(void*))((char*)*vm + 0x168))(vm);  // src: GUESS (medium)
                 unsigned int typeId = 0;  // src: GUESS (low)
                 RefPtr refHold2;  // src: GUESS (low)
                 RefObj* ref2 = nullptr;  // src: GUESS (low)
-                RefObj* ref2Raw = (RefObj*)((Struct_140a525b0_p*)objVal.p)->unk08;  // src: GUESS (low)
+                RefObj* ref2Raw = (RefObj*)((Struct_140a525b0_p*)objVal.p)->typeInfo;  // src: GUESS (low)
                 if (ref2Raw) {
                     ref2 = ref2Raw;
                     _InterlockedIncrement(&ref2Raw->rc);

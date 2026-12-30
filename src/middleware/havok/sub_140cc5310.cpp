@@ -9,7 +9,7 @@ namespace {
 // Struct_140cc5310_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140cc5310_a1 {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+    unsigned char translation[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140cc5310_a1) == 0x38, "Struct_140cc5310_a1 layout");
 }
@@ -154,7 +154,7 @@ extern "C" unsigned int sub_140cc5310(Struct_140cc5310* a1, Opaque_140cc5310_a2*
         delta.m128_f32[0] = r;
         delta.m128_f32[1] = r;
         delta.m128_f32[2] = r;
-        delta = _mm_add_ps(delta, *(__m128*)((Struct_140cc5310_a1*)a1)->unk30);
-        *(__m128*)((Struct_140cc5310_a1*)a1)->unk30 = delta;
+        delta = _mm_add_ps(delta, *(__m128*)((Struct_140cc5310_a1*)a1)->translation);
+        *(__m128*)((Struct_140cc5310_a1*)a1)->translation = delta;
     }
 }

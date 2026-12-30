@@ -13,7 +13,7 @@ namespace {
 // Struct_14065b520_record_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14065b520_record_2 {
     unsigned char _pad_0[0x18];
-    char* unk18;  // 18
+    char* eventName;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14065b520_record_2) == 0x20, "Struct_14065b520_record_2 layout");
 }
@@ -59,7 +59,7 @@ extern "C" void BSPlatform_LogStub_On_57f90(void*);  // 141257f90
 extern "C" long long sub_14065b520() {
     Struct_14065b520_record* record = (Struct_14065b520_record*)BSTCreateFactoryManager_BSFixedString_IUIMessageData_16_Create(&g_pInterfaceStrings->bsUIMessageData);  // src: GUESS (medium) allocated record
     record->unk20 = 1;
-    BSFixedString_assign_b11e0(&((Struct_14065b520_record_2*)record)->unk18, &g_pInterfaceStrings->userSettingsLoaded);
+    BSFixedString_assign_b11e0(&((Struct_14065b520_record_2*)record)->eventName, &g_pInterfaceStrings->userSettingsLoaded);
     g_pUIMessageQueue->AddMessage(&g_pInterfaceStrings->mainMenu, 0, (IUIMessageData*)record);  // UIMessageQueue::AddMessage
     PlayerCharacter_SetDifficultyLevel(g_pPlayer, iDifficulty_GamePlay);
     TESDataHandler* flushOwner = g_pTESDataHandler;  // src: GUESS (low) container whose list is flushed

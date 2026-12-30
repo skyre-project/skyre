@@ -9,7 +9,7 @@ struct BSTEventSource;
 namespace {
 // Struct_14093d020_primaryArr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14093d020_primaryArr {
-    char* unk00;  // 00
+    char* entries;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned int primaryCount;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
@@ -55,7 +55,7 @@ extern "C" void sub_14093d020(BSTEventSource* self /* src: GUESS (medium) */, ch
         unsigned i = 0;  // src: GUESS (high) loop index
         if (primaryCount) {
             while (foundIdx == 0xFFFFFFFF) {
-                if (((char**)primaryArr->unk00)[i] == item)
+                if (((char**)primaryArr->entries)[i] == item)
                     foundIdx = i;
                 if (++i >= primaryCount) {
                     if (foundIdx == 0xFFFFFFFF)

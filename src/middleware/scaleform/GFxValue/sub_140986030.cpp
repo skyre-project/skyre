@@ -8,7 +8,7 @@ namespace {
 // Struct_140986030_DAT_143230778: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140986030_DAT_143230778 {
     unsigned char _pad_0[0x9C0];
-    void* unk9C0;  // 9C0
+    void* skills;  // 9C0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140986030_DAT_143230778) == 0x9C8, "Struct_140986030_DAT_143230778 layout");
 }
@@ -46,7 +46,7 @@ extern "C" void sub_140986030(TrainingMenu* self, bool target, bool full) {
             int dummy = 0;
             float curVal = 0.0f;
             float maxVal = 0.0f;
-            void* mgr = ((Struct_140986030_DAT_143230778*)g_pPlayer)->unk9C0;
+            void* mgr = ((Struct_140986030_DAT_143230778*)g_pPlayer)->skills;
             PlayerCharacter_PlayerSkills_GetSkillData(mgr, self->skill, &dummy, &curVal, &maxVal, nullptr);
             pct = (curVal / maxVal) * 100.0f;
         }

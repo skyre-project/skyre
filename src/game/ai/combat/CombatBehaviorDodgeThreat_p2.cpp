@@ -81,7 +81,7 @@ namespace {
 // Struct_14087dcb0_tls: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14087dcb0_tls {
     unsigned char _pad_0[0x6A0];
-    void* tlsObj;  // 6A0  src: GUESS (low)
+    void* currentThread;  // 6A0  // src: LE_MAP (CombatBehaviorController::pCurrentThread)
 };
 static_assert(sizeof(Struct_14087dcb0_tls) == 0x6A8, "Struct_14087dcb0_tls layout");
 }
@@ -240,7 +240,7 @@ struct HandlePair {
 void CombatBehaviorDodgeThreat::UpdateFlankMovement() {
     SKD_FN(14087dcb0);
     Struct_14087dcb0_tls* tls = (Struct_14087dcb0_tls*)((char**)__readgsqword(0x58))[_tls_index];
-    Struct_14087dcb0_curTlsObj* tlsObj = (Struct_14087dcb0_curTlsObj*)tls->tlsObj;
+    Struct_14087dcb0_curTlsObj* tlsObj = (Struct_14087dcb0_curTlsObj*)tls->currentThread;
     CombatController* mgr = (CombatController*)(tlsObj->behaviorController)->unk20;
 
     HandlePair hp;
@@ -258,7 +258,7 @@ void CombatBehaviorDodgeThreat::UpdateFlankMovement() {
     if (hp.handle != 0) {
         BSPointerHandleManagerInterface_GetSmartPointer_676c0(&hp.handle, &actorGuard.p);
         actor = actorGuard.p;
-        tlsObj = (Struct_14087dcb0_curTlsObj*)tls->tlsObj;
+        tlsObj = (Struct_14087dcb0_curTlsObj*)tls->currentThread;
     }
 
     bool success = false;
@@ -368,7 +368,7 @@ void CombatBehaviorDodgeThreat::UpdateFlankMovement() {
                     float checkRadius = kFloat_Neg1;
 
                     for (unsigned int iter = 0; iter < 2; ++iter) {
-                        CombatController* curMgr = (CombatController*)(*(char**)(((Struct_14087dcb0_unk6A0*)tls->tlsObj)->behaviorController + 0x20));
+                        CombatController* curMgr = (CombatController*)(*(char**)(((Struct_14087dcb0_unk6A0*)tls->currentThread)->behaviorController + 0x20));
                         float* curCand = &candPos[side * 3];
                         if (CombatController_CheckStraightPath(curMgr, curCand, dists[side], checkRadius)) {
                             Vec3 delta;
@@ -428,7 +428,7 @@ void CombatBehaviorDodgeThreat::UpdateFlankMovement() {
                         Struct_140809ee0* mem = (Struct_140809ee0*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x48, 0, false);
                         RefObj* newGoal = nullptr;
                         if (mem) {
-                            CombatController* aimOwner = (CombatController*)*(char**)(((Struct_14087dcb0_unk6A0*)tls->tlsObj)->behaviorController + 0x20);
+                            CombatController* aimOwner = (CombatController*)*(char**)(((Struct_14087dcb0_unk6A0*)tls->currentThread)->behaviorController + 0x20);
                             newGoal = (RefObj*)CombatAimController_ctor_09ee0(mem, aimOwner, 1);
                         }
                         AssignRefObj((RefObj**)&((uint64_t*)((Struct_14087dcb0_a1*)this))[2], newGoal);
@@ -456,7 +456,7 @@ void CombatBehaviorDodgeThreat::UpdateFlankMovement() {
             ((void(__fastcall*)(RefObj*, unsigned int))subObj->vtbl[0])(subObj, 1);
         }
     }
-    Struct_14087dcb0_curTlsObj* curTlsObj = (Struct_14087dcb0_curTlsObj*)tls->tlsObj;
+    Struct_14087dcb0_curTlsObj* curTlsObj = (Struct_14087dcb0_curTlsObj*)tls->currentThread;
     CombatBehaviorThread_SetStatus((char*)curTlsObj, (char*)1);
     CombatBehaviorThread_Ascend((char*)curTlsObj);
 }

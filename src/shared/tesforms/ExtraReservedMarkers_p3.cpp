@@ -13,7 +13,7 @@ struct Struct_1401821a0_self {
     unsigned char _pad_18[0x8];
     unsigned int count;  // 20  src: GUESS (low)
     unsigned char _pad_24[0x4];
-    unsigned char unk28[0x1];  // 28 only its address is used: extent unknown
+    unsigned char lock[0x1];  // 28 only its address is used: extent unknown  src: GUESS (low) (field of ExtraReservedMarkers)
 };
 static_assert(sizeof(Struct_1401821a0_self) == 0x30, "Struct_1401821a0_self layout");
 }
@@ -25,7 +25,7 @@ extern "C" float DAT_14324430c;
 bool ExtraReservedMarkers::GetMarkerReserved(int key /* src: GUESS (medium) */) {
     SKD_FN(1401821a0);
     Struct_1401821a0_self* self = (Struct_1401821a0_self*)this;
-    LockG2 guard((char*)&self->unk28);  // src: GUESS (low)
+    LockG2 guard((char*)&self->lock);  // src: GUESS (low)
     bool live = false;  // src: GUESS (high) -- set when a matching entry has not expired
     unsigned long long idx = 0;  // src: GUESS (medium) -- index into the 12-byte entry array
     unsigned count = self->count;  // src: GUESS (medium) -- number of entries

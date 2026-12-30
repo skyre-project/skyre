@@ -47,7 +47,7 @@ namespace {
 // Struct_140ef5580_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ef5580_base {
     unsigned char _pad_0[0x78];
-    unsigned char unk78[0x8];  // 78  src: SHAPE (embedded object: address only)
+    unsigned char boneName[0x8];  // 78  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ef5580_base) == 0x80, "Struct_140ef5580_base layout");
 }
@@ -74,7 +74,7 @@ namespace {
 // Struct_140ef4030_dstInner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ef4030_dstInner {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;  // 04
+    unsigned int capacity;  // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ef4030_dstInner) == 0x8, "Struct_140ef4030_dstInner layout");
 }
@@ -377,7 +377,7 @@ void BSFlattenedBoneTree::CopyMembers(BSFlattenedBoneTree* dst /* src: GUESS (me
                     }
                     ++p;
                 } while (n);
-                n = dstInner->unk04;
+                n = dstInner->capacity;
             }
             dstTbl->freeCount = n;
             dstTbl->lastFree = n;
@@ -691,7 +691,7 @@ void* BSFlattenedBoneTree::DeletingDtor_140ef5580(unsigned int flags /* src: GUE
             return (char*)base - 8;
         } else {
             // single case: destroy the member at +0x78 only
-            BSFixedString_Release((clib::BSFixedString*)&base->unk78);
+            BSFixedString_Release((clib::BSFixedString*)&base->boneName);
             if (flags & 1)
                 operator_delete_sized(base, 0x80);
             return base;  // src: GUESS (low)

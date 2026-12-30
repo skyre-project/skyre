@@ -52,7 +52,7 @@ namespace {
 // Struct_140204dd0_g_BGSDynamicPersistenceManager_BSTArrayHeapAllocator: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140204dd0_g_BGSDynamicPersistenceManager_BSTArrayHeapAllocator {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long owner;  // 08  src: GUESS (medium)
 };
 }
 
@@ -60,7 +60,7 @@ namespace {
 // Struct_1402049c0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402049c0_self {
     unsigned char _pad_0[0x70];
-    unsigned char unk70[0x8];  // 70  src: SHAPE (embedded object: address only)
+    unsigned char extraList[0x8];  // 70  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402049c0_self) == 0x78, "Struct_1402049c0_self layout");
 }
@@ -68,9 +68,9 @@ static_assert(sizeof(Struct_1402049c0_self) == 0x78, "Struct_1402049c0_self layo
 namespace {
 // Struct_140204ba0_dst: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140204ba0_dst {
-    int unk00;  // 00
+    int actorHandle;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    unsigned long long unk08;  // 08
+    unsigned long long owner;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140204ba0_dst) == 0x10, "Struct_140204ba0_dst layout");
 }
@@ -149,7 +149,7 @@ namespace {
 struct Struct_14062eb90_cur {
     unsigned char _pad_0[0x8];
     char* cell;                        // 08  src: GUESS (low)
-    void* unk10;                        // 10
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14062eb90_cur) == 0x18, "Struct_14062eb90_cur layout");
 }
@@ -335,7 +335,7 @@ namespace {
 // Struct_140204f00_item: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140204f00_item {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140204f00_item) == 0xC, "Struct_140204f00_item layout");
 }
@@ -444,7 +444,7 @@ bool BGSDynamicPersistenceManager::PromoteReference(TESForm* self, TESForm* key 
         if (!TESObjectREFR_GetPersistFlagValue((char*)self)) {
             TESObjectREFR_SetRefPersists((TESObjectREFR*)self, 1);
         }
-        ExtraDataList_AddPromotedRefOwner(((Struct_1402049c0_self*)self)->unk70, key);
+        ExtraDataList_AddPromotedRefOwner(((Struct_1402049c0_self*)self)->extraList, key);
         if (!TESObjectREFR_GetPermanentlyPersistent((char*)self) && !BGSSaveLoadGame_LoadForm_160b0(pSaveLoadGame, (char*)self)) {
             self->formFlags &= 0xffdfffffu;
         }
@@ -506,8 +506,8 @@ unsigned char BGSDynamicPersistenceManager::DemoteReference(long long* ref__p /*
     SKD_FN(140204ba0);
     unsigned char ret = 1;
     ModuleTlsBlock* tls = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)(unsigned long)(*(long*)&_tls_index) * 8);  // src: GUESS (medium) TLS block
-    unsigned savedTag = tls->allocTag;  // src: GUESS (high) previous TLS tag, restored on exit
-    tls->allocTag = 0x67;
+    unsigned savedTag = tls->memContext;  // src: GUESS (high) previous TLS tag, restored on exit
+    tls->memContext = 0x67;
 
     BSRecursiveLock_Lock(&(PromoteLock), 0);
     TESObjectREFR* node = 0;  // src: GUESS (medium) ref when its type byte is '>'
@@ -551,8 +551,8 @@ unsigned char BGSDynamicPersistenceManager::DemoteReference(long long* ref__p /*
         if (slot != 0xffffffff) {
             unsigned int v = *rec;  // src: GUESS (low) record word
             Struct_140204ba0_dst* dst = &((Struct_140204ba0_dst*)(*(long long*)&g_BGSDynamicPersistenceManager_BSTArrayHeapAllocator))[(unsigned long long)slot];  // src: GUESS (medium) new entry
-            dst->unk00 = v;
-            dst->unk08 = (unsigned long long)key;
+            dst->actorHandle = v;
+            dst->owner = (unsigned long long)key;
         }
     }
 
@@ -565,7 +565,7 @@ unsigned char BGSDynamicPersistenceManager::DemoteReference(long long* ref__p /*
             _InterlockedExchangeAdd((long*)&(*(unsigned int*)&g_BGSDynamicPersistenceManager_int), -1);
         }
     }
-    tls->allocTag = savedTag;
+    tls->memContext = savedTag;
     return ret ^ 1;
 }
 
@@ -586,7 +586,7 @@ void BGSDynamicPersistenceManager::DemoteQueuedActors() {
             TESObjectREFR* refObj = entryObj;  // src: GUESS (medium)
             if (entryObj) {
                 // BGSDynamicPersistenceManager::DemoteReference
-                this->DemoteReference((long long*)entryObj, (TESForm*)((Struct_140204dd0_g_BGSDynamicPersistenceManager_BSTArrayHeapAllocator*)((char*)(*(void**)&g_BGSDynamicPersistenceManager_BSTArrayHeapAllocator) + entryOffset))->unk08, 1);
+                this->DemoteReference((long long*)entryObj, (TESForm*)((Struct_140204dd0_g_BGSDynamicPersistenceManager_BSTArrayHeapAllocator*)((char*)(*(void**)&g_BGSDynamicPersistenceManager_BSTArrayHeapAllocator) + entryOffset))->owner, 1);
             }
             // Last reference dropped: release the object through its vtable.
             if (refObj && ((_InterlockedExchangeAdd((volatile long*)&refObj->_refCount, -1) - 1) & 0x3ff) == 0) {
@@ -666,7 +666,7 @@ void BGSDynamicPersistenceManager::CleanupUnusedReferences() {
             do {
                 if ((char*)cur >= end)
                     break;
-                if (cur->unk10)
+                if (cur->next)
                     found = true;
                 else
                     ++cur;
@@ -683,7 +683,7 @@ void BGSDynamicPersistenceManager::CleanupUnusedReferences() {
             }
             do {
                 ++cur;
-            } while ((char*)cur < end && !cur->unk10);
+            } while ((char*)cur < end && !cur->next);
 
             TESObjectREFR* ref = (TESObjectREFR*)(cell ? (char*)((TESForm*)cell)->AsReference2() : nullptr);
             RefPtr refGuard((char*)ref);
@@ -809,7 +809,7 @@ __int64 BGSDynamicPersistenceManager::QueueTask(void* item__p) {
         ((char**)self->taskArray.data)[(__int64)slot] = (char*)item;
         // the array holds a reference to item, so bump its refcount
         if (item)
-            _InterlockedIncrement((volatile long*)&item->unk08);
+            _InterlockedIncrement((volatile long*)&item->refCount);
     }
     _mm_lfence();
     // release the recursive lock if this thread owns it

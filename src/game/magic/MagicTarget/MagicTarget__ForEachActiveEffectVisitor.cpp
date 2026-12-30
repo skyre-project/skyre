@@ -14,7 +14,7 @@ namespace {
 // Struct_140383d50_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140383d50_refObj {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140383d50_refObj) == 0x10, "Struct_140383d50_refObj layout");
@@ -49,7 +49,7 @@ namespace {
 // Struct_1409ecf30_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409ecf30_this {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char name[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409ecf30_this) == 0x10, "Struct_1409ecf30_this layout");
 }
@@ -83,7 +83,7 @@ void** MagicTarget__ForEachActiveEffectVisitor::Destruct_140383d50() {
     SKD_FN(140383d50);
     void** self /* src: GUESS (medium) */ = (void**)this;
     Struct_140383d50_refObj* refObj = (Struct_140383d50_refObj*)self[1];  // src: GUESS (medium) held object at this+8
-    if (refObj && _InterlockedExchangeAdd((volatile long*)&refObj->unk08, -1) == 1)
+    if (refObj && _InterlockedExchangeAdd((volatile long*)&refObj->refCount, -1) == 1)
         ((PolymorphicObject*)refObj)->DeletingDtor(1);  // last ref: destroy via vtbl[0]
     void* vtable = MagicTarget_ForEachActiveEffectVisitor_vftable;  // src: GUESS (medium) ForEachActiveEffectVisitor vftable
     *self = vtable;
@@ -173,7 +173,7 @@ void** MagicTarget__ForEachActiveEffectVisitor::Destruct_140955ba0() {
 // sub_1409ecf30  name: ForEachActiveEffectVisitor::~ForEachActiveEffectVisitor  // src: GUESS (confidence: medium) (writes the vtable of this class and doesn't return this, so a destructor)
 void** MagicTarget__ForEachActiveEffectVisitor::ForEachActiveEffectVisitor() {
     SKD_FN(1409ecf30);
-    BSFixedString_Release((clib::BSFixedString*)((Struct_1409ecf30_this*)this)->unk08);
+    BSFixedString_Release((clib::BSFixedString*)((Struct_1409ecf30_this*)this)->name);
     *(void**)this = MagicTarget_ForEachActiveEffectVisitor_vftable;
     return (void**)MagicTarget_ForEachActiveEffectVisitor_vftable;
 }

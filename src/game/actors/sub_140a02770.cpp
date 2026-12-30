@@ -11,8 +11,8 @@ namespace {
 // Struct_140a02770_baseForm: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140a02770_baseForm {
     unsigned char _pad_0[0x218];
-    void* unk218;                       // 218
-    void* unk220;                       // 220
+    void* defaultOutfit;                       // 218  src: GUESS (medium)
+    void* sleepOutfit;                       // 220  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a02770_baseForm) == 0x228, "Struct_140a02770_baseForm layout");
 }
@@ -29,13 +29,13 @@ extern "C" void sub_140a02770(BSScript__Internal__VirtualMachine* reporter /* sr
     }
     Struct_140a02770_baseForm* baseForm /* src: GUESS (low) */ = (Struct_140a02770_baseForm*)*(char**)&self->data.objectReference;
     if (useSleepSlot) {
-        TESForm* currentOutfit /* src: GUESS (medium) */ = (TESForm*)baseForm->unk220;  // src: GUESS (confidence: low) (read off the code: currentOutfit -> TESForm)
+        TESForm* currentOutfit /* src: GUESS (medium) */ = (TESForm*)baseForm->sleepOutfit;  // src: GUESS (confidence: low) (read off the code: currentOutfit -> TESForm)
         if (outfit == (char*)currentOutfit)
             return;
         self->RemoveOutfitItems(currentOutfit);
         sub_1403bf520(baseForm, outfit);
     } else {
-        TESForm* currentOutfit /* src: GUESS (medium) */ = (TESForm*)baseForm->unk218;
+        TESForm* currentOutfit /* src: GUESS (medium) */ = (TESForm*)baseForm->defaultOutfit;
         if (outfit == (char*)currentOutfit)
             return;
         self->RemoveOutfitItems(currentOutfit);

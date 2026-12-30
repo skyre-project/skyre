@@ -21,7 +21,7 @@ namespace {
 // Struct_1415ceb00_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415ceb00_entry {
     unsigned char _pad_0[0x50];
-    int unk50;  // 50
+    int categoryType;  // 50  src: GUESS (medium)
     unsigned char _pad_54[0x4];
 };
 static_assert(sizeof(Struct_1415ceb00_entry) == 0x58, "Struct_1415ceb00_entry layout");
@@ -60,7 +60,7 @@ extern "C" void sub_1415ceb00(Opaque_1415ceb00_ctx* ctx /* src: GUESS (low) */, 
             // Find the first table entry whose type field at +0x50 is 6.
             for (unsigned i = 0; i < count; ++i) {  // src: GUESS (high)
                 Struct_1415ceb00_entry* entry = (Struct_1415ceb00_entry*)table[i];  // src: GUESS (medium)
-                if (entry->unk50 == 6) {
+                if (entry->categoryType == 6) {
                     handler = entry;
                     break;
                 }

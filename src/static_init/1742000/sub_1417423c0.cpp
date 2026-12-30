@@ -7,7 +7,7 @@ namespace {
 // Struct_1417423c0_i: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1417423c0_i {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
+    unsigned char next[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1417423c0_i) == 0x10, "Struct_1417423c0_i layout");
 }
@@ -22,7 +22,7 @@ extern "C" void* sub_1417423c0() {
   Struct_1417423c0_i* i = (Struct_1417423c0_i*)g_pListNode;
   void** result = 0;
   while (i) {
-    result = (void**)&i->unk08;
+    result = (void**)&i->next;
     i = (Struct_1417423c0_i*)*result;
     *result = 0;
     void* freedNode = g_pListNode;

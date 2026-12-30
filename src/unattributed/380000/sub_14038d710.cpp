@@ -24,7 +24,7 @@ static_assert(sizeof(Struct_14038d710_target) == 0x1B, "Struct_14038d710_target 
 namespace {
 // Struct_14038d710_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14038d710_entry {
-    Struct_14038d710_unk00* unk00;      // 00
+    Struct_14038d710_unk00* vtbl;      // 00  src: GUESS (medium)
     float actorValueId;                        // 08  src: GUESS (medium)
     float scale;                        // 0C  src: GUESS (low)
 };
@@ -43,7 +43,7 @@ extern "C" void sub_14038d710(Struct_14038d710_target* target /* src: GUESS (med
             return;
     }
 
-    if (entry && (*(uint32_t (**)(char*))(entry->unk00)->unk08)((char*)entry) != 2)
+    if (entry && (*(uint32_t (**)(char*))(entry->vtbl)->unk08)((char*)entry) != 2)
         return;
 
     float* actorValueOut = *inputs;  // src: GUESS (medium)

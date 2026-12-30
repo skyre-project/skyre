@@ -13,14 +13,14 @@ namespace {
 // Struct_140cec380_nb: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 2 accesses, class not known)
 struct Struct_140cec380_nb {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long previous;  // 08  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_140cecb60_apPointer: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140cecb60_apPointer {
-    unsigned long long unk00;           // 00
+    unsigned long long sizeAndFlags;           // 00  src: GUESS (medium)
     unsigned char _pad_8[0x18];         // 08
 };
 }
@@ -29,7 +29,7 @@ namespace {
 // Struct_140cecc40_nx: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140cecc40_nx {
     unsigned char _pad_0[0x28];
-    void* unk28;  // 28
+    void* previous;  // 28  src: GUESS (medium)
 };
 }
 
@@ -37,7 +37,7 @@ namespace {
 // Struct_140cecd00_nx: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140cecd00_nx {
     unsigned char _pad_0[0x28];
-    unsigned long long unk28;  // 28
+    unsigned long long previous;  // 28  src: GUESS (medium)
 };
 }
 
@@ -56,7 +56,7 @@ namespace {
 // Struct_140ced080_hp: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 1 accesses, class not known)
 struct Struct_140ced080_hp {
     unsigned char _pad_0[0x18];
-    unsigned long long unk18;  // 18
+    unsigned long long next;  // 18  src: GUESS (medium)
 };
 }
 
@@ -547,7 +547,7 @@ u64 AbstractHeap::BaseAllocate(u64 size, u64 align, bool exact) {
                 *prev = nps | (pv & FLAGS);
                 if (pfree) AbstractHeap_AddBlockToFreeList(this, prev);
                 sub_140ced290((void*)(a - 0x20), nsz);
-                *(u64*)&((Struct_140cec380_nb*)nb)->unk08 = (u64)prev;
+                *(u64*)&((Struct_140cec380_nb*)nb)->previous = (u64)prev;
                 if ((u64)this->blockTail == (u64)blk)
                     *(u64*)&this->blockTail = (u64)nb;
                 else
@@ -559,7 +559,7 @@ u64 AbstractHeap::BaseAllocate(u64 size, u64 align, bool exact) {
             *blk |= a - body - 0x20;
             AbstractHeap_AddBlockToFreeList(this, blk);
             sub_140ced290((void*)(a - 0x20), nsz);
-            *(u64*)&((Struct_140cec380_nb*)nb)->unk08 = (u64)blk;
+            *(u64*)&((Struct_140cec380_nb*)nb)->previous = (u64)blk;
             ++*(unsigned int*)&this->numBlocks;
             if ((u64)this->blockTail == (u64)blk)
                 *(u64*)&this->blockTail = (u64)nb;
@@ -601,7 +601,7 @@ void AbstractHeap::BaseFree(char* apPointer /* name src: FO4_PDB */) {
     if (!apPointer) return;
     CSLock lock((CRITICAL_SECTION*)&self->criticalSection);  // src: GUESS (high)
     // header size field; top bits are flags, masked off
-    unsigned long long blockSize = ((Struct_140cecb60_apPointer*)apPointer)[-1].unk00 & 0x1FFFFFFFFFFFFFFFull;  // src: GUESS (medium)
+    unsigned long long blockSize = ((Struct_140cecb60_apPointer*)apPointer)[-1].sizeAndFlags & 0x1FFFFFFFFFFFFFFFull;  // src: GUESS (medium)
     // counter is stored as a negated total, so adding the wrapped value subtracts header + rounded size
     self->blockMemAllocated += 0xFFFFFFFFFFFFFFE0ull - ((blockSize + 0xF) & ~0xFull);
     ((void (*)(AbstractHeap*, void*))AbstractHeap_AddBlockToFreeList)(self, apPointer - 0x20);
@@ -624,7 +624,7 @@ void AbstractHeap::MergeFreeBlocks(u64* blk /* src: GUESS (medium) */, u64* nx /
     if (nx == (u64*)this->blockTail)
         this->blockTail = (HeapBlock*)blk;  // heap's last block now ends at the merged block
     else
-        *(u64**)&((Struct_140cecc40_nx*)((char*)nx + (*nx & MASK)))->unk28 = blk;  // successor's prev pointer -> merged block
+        *(u64**)&((Struct_140cecc40_nx*)((char*)nx + (*nx & MASK)))->previous = blk;  // successor's prev pointer -> merged block
     --*(unsigned int*)&this->numBlocks;
     ((void (*)(AbstractHeap* heap, void* node))AbstractHeap_AddBlockToFreeList)(this, blk);
 }
@@ -658,7 +658,7 @@ void AbstractHeap::TryAndDefragment(u64* blk /* src: GUESS (medium) block being 
             if (nx == (u64*)(u64)this->blockTail)
                 *(u64*)&this->blockTail = (u64)blk;
             else
-                *(u64*)&((Struct_140cecd00_nx*)((char*)nx + (*nx & MASK)))->unk28 = (u64)blk;
+                *(u64*)&((Struct_140cecd00_nx*)((char*)nx + (*nx & MASK)))->previous = (u64)blk;
             --this->numBlocks;
             ((void (*)(AbstractHeap* heap, void* node))AbstractHeap_AddBlockToFreeList)(this, blk);
         }
@@ -724,7 +724,7 @@ void AbstractHeap::AddBlockToFreeList(u64* apBlock /* name src: FO4_PDB */) {
             *(u64*)&((HeapBlock*)apBlock)->nextFree = (u64)head;
             u64* hp = (u64*)*(u64*)&((Struct_AbstractHeap_smallFreeLists*)head)->unk10;  // src: GUESS (medium) (old head's next link)
             *(u64*)&((HeapBlock*)apBlock)->freeOrUsed = (u64)hp;
-            if (hp) *(u64*)&((Struct_140ced080_hp*)hp)->unk18 = (u64)apBlock;
+            if (hp) *(u64*)&((Struct_140ced080_hp*)hp)->next = (u64)apBlock;
             *(u64*)&((Struct_AbstractHeap_smallFreeLists*)head)->unk10 = (u64)apBlock;
         }
         this->smallFreeLists[cls] = (HeapBlock*)apBlock;

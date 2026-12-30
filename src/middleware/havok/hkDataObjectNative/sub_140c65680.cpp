@@ -6,7 +6,7 @@ namespace {
 // Struct_140c65680_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c65680_self {
     unsigned char _pad_0[0x18];
-    char* unk18;  // 18
+    char* nativeClass;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c65680_self) == 0x20, "Struct_140c65680_self layout");
 }
@@ -14,5 +14,5 @@ static_assert(sizeof(Struct_140c65680_self) == 0x20, "Struct_140c65680_self layo
 extern "C" void* hkClass_getMember_b19d0(char* self, int idx);  // 140ab19d0
 
 extern "C" long long sub_140c65680(Struct_140c65680_self* self, int idx) {
-    return *(long long*)hkClass_getMember_b19d0(self->unk18, idx);
+    return *(long long*)hkClass_getMember_b19d0(self->nativeClass, idx);
 }

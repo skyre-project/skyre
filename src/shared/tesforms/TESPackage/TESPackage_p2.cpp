@@ -43,7 +43,7 @@ namespace {
 // Struct_14049d800_parentData: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14049d800_parentData {
     unsigned char _pad_0[0x30];
-    char* unk30;  // 30
+    char* parentPackage;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14049d800_parentData) == 0x38, "Struct_14049d800_parentData layout");
 }
@@ -52,7 +52,7 @@ namespace {
 // Struct_14049d800_parentPkg: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14049d800_parentPkg {
     unsigned char _pad_0[0x60];
-    unsigned char unk60[0x8];  // 60  src: SHAPE (embedded object: address only)
+    unsigned char packConditions[0x8];  // 60  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESPackage)
 };
 static_assert(sizeof(Struct_14049d800_parentPkg) == 0x68, "Struct_14049d800_parentPkg layout");
 }
@@ -847,8 +847,8 @@ sched: {
             // Types 0x12/0x13 also require the parent package's conditions to pass.
             TESPackageData* parentData = this->data;  // src: GUESS (medium)
             if (parentData) {
-                Struct_14049d800_parentPkg* parentPkg = (Struct_14049d800_parentPkg*)(((Struct_14049d800_parentData*)parentData)->unk30);  // src: GUESS (medium)
-                if (parentPkg) valid = TESCondition_IsTrue_a6e70(&parentPkg->unk60, &evalCtx) ? valid : false;  // src: GUESS (low)
+                Struct_14049d800_parentPkg* parentPkg = (Struct_14049d800_parentPkg*)(((Struct_14049d800_parentData*)parentData)->parentPackage);  // src: GUESS (medium)
+                if (parentPkg) valid = TESCondition_IsTrue_a6e70(&parentPkg->packConditions, &evalCtx) ? valid : false;  // src: GUESS (low)
             }
         }
     }

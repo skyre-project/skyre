@@ -7,7 +7,7 @@ namespace {
 // Struct_140db2640_environment: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140db2640_environment {
     unsigned char _pad_0[0xF0];
-    char* unkF0;  // F0
+    char* globalContext;  // F0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140db2640_environment) == 0xF8, "Struct_140db2640_environment layout");
 }
@@ -42,7 +42,7 @@ extern "C" void sub_140db2640(const gfx::FunctionCall* call) {
         int end = IntegerArg(call, 1);
         if (end < start) {
             if (start >= GASString_GetLength(text)) {
-                const char* context = ((Struct_140db2640_environment*)call->environment)->unkF0;
+                const char* context = ((Struct_140db2640_environment*)call->environment)->globalContext;
                 GASValue_SetString(call->result, (gfx::ActionStringNode* const*)(context + kEmptyText));
                 return;
             }

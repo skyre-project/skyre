@@ -6,7 +6,7 @@
 namespace {
 // Struct_140dfe430_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140dfe430_self {
-    long long unk00;  // 00
+    long long nextIndex;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
     long long refCount;  // 10  src: GUESS (low)
 };
@@ -20,8 +20,8 @@ extern "C" void sub_140dfe430(Struct_140dfe430_self* self) {
     if (refCount && --*refCount == 0) {
         GFxTextFormat_dtor(refCount);
         ((GMemoryHeap*)GMemory_pGlobalHeap)->vtbl->Free((GMemoryHeap*)GMemory_pGlobalHeap, refCount);
-        self->unk00 = -2;  // -2 marks the slot as released
+        self->nextIndex = -2;  // -2 marks the slot as released
         return;
     }
-    self->unk00 = -2;  // -2 marks the slot as released
+    self->nextIndex = -2;  // -2 marks the slot as released
 }

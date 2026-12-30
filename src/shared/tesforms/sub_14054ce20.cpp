@@ -5,7 +5,7 @@ namespace {
 // Struct_14054ce20_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14054ce20_self {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* havokObject;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14054ce20_self) == 0x18, "Struct_14054ce20_self layout");
 }
@@ -14,11 +14,11 @@ extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 
 extern "C" void sub_14054ce20(Struct_14054ce20_self* self) {
     try {
-        RefObj* refObj = (RefObj*)self->unk10;  // src: GUESS (medium) (passed to hkReferencedObject::RemoveReference)
+        RefObj* refObj = (RefObj*)self->havokObject;  // src: GUESS (medium) (passed to hkReferencedObject::RemoveReference)
         if (refObj)
             hkReferencedObject_RemoveReference(refObj);
     } catch (...) {
         throw;
     }
-    self->unk10 = 0;
+    self->havokObject = 0;
 }

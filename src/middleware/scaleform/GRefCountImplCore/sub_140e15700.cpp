@@ -7,7 +7,7 @@
 namespace {
 // Struct_140e15700_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e15700_self {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned int refCount;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     void* sourceFile;                        // 10  src: GUESS (medium)
@@ -27,13 +27,13 @@ extern "C" void RefCountImpl_AddRef(void* p);  // 140cf31e0
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_140e15700(GBufferedFile* bufferedFile, void* object /* src: GUESS (low) */) {
     Struct_140e15700_self* self = (Struct_140e15700_self*)bufferedFile;
-    self->unk00 = GRefCountImplCore_vftable;
-    self->unk00 = DAT_141a3dd18;
+    self->vtbl = GRefCountImplCore_vftable;
+    self->vtbl = DAT_141a3dd18;
     self->refCount = 1;
     if (object)
         RefCountImpl_AddRef(object);
     self->sourceFile = object;
-    self->unk00 = GBufferedFile_vftable;
+    self->vtbl = GBufferedFile_vftable;
     void* bufferStorage = GMemory_pGlobalHeap->vtbl->Alloc(GMemory_pGlobalHeap, 0x1ff8, 0x20, 0);
     self->unk20 = 0;
     self->bufferStorage = bufferStorage;

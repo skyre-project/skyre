@@ -35,7 +35,7 @@ namespace {
 // Struct_140af7e60_idx: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140af7e60_idx {
     unsigned char _pad_0[0x50];
-    char* unk50;  // 50
+    char* transitions;  // 50  src: GUESS (medium)
 };
 }
 
@@ -105,8 +105,8 @@ __forceinline void walkChildren(char* sm, void** ctx) {
 
 extern "C" void sub_140af7e60(hkbStateMachine* self, unsigned int stateId, unsigned long long isReturnToPreviousState /* name src: FO4_PDB */, void** context /* name src: FO4_PDB */, bool isGlobalTransition /* name src: FO4_PDB */) {
     long long idx = hkbStateMachine_getStateIndex((char*)self, stateId, isReturnToPreviousState);
-    hkbStateMachine_reserveTransitionIntervals((char*)self, ((Struct_140af7e60_idx*)((((char**)self->states.data))[idx]))->unk50, (char*)&self->transitionFlags);
-    hkbStateMachine_initTransitionIntervals(self, ((Struct_140af7e60_idx*)((((char**)self->states.data))[idx]))->unk50, (unsigned char**)&self->transitionFlags);
+    hkbStateMachine_reserveTransitionIntervals((char*)self, ((Struct_140af7e60_idx*)((((char**)self->states.data))[idx]))->transitions, (char*)&self->transitionFlags);
+    hkbStateMachine_initTransitionIntervals(self, ((Struct_140af7e60_idx*)((((char**)self->states.data))[idx]))->transitions, (unsigned char**)&self->transitionFlags);
     if (self->wildcardTransitions) hkbStateMachine_initTransitionIntervals(self, (char*)self->wildcardTransitions, (unsigned char**)&self->wildcardTransitionFlags);
     if (self->isActive) {
         self->sendCurrentStateOnExit(context);

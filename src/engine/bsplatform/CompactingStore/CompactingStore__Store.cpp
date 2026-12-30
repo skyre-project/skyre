@@ -27,7 +27,7 @@ namespace {
 // Struct_140ce4a40_block: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ce4a40_block {
     unsigned long long commitBytes;           // 00  src: GUESS (low)
-    unsigned long long unk08;           // 08
+    unsigned long long previous;           // 08  src: GUESS (low)
     unsigned long long allocBase;       // 10  // src: FO4_PDB (confidence: high) (CompactingStore::Store::pAllocBase)
 };
 static_assert(sizeof(Struct_140ce4a40_block) == 0x18, "Struct_140ce4a40_block layout");
@@ -51,14 +51,14 @@ namespace {
 // Struct_140ce5660_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ce5660_owner {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 }
 namespace {
 // Struct_140ce5660_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ce5660_this {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of CompactingStore__Store)
 };
 }
 extern "C" __declspec(dllimport) unsigned long GetCurrentThreadId();
@@ -167,7 +167,7 @@ namespace {
 // Struct_140ce5c10_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ce5c10_self {
     unsigned char _pad_0[0x38];
-    unsigned char unk38[0x8];  // 38  src: SHAPE (embedded object: address only)
+    unsigned char smallFreeA[0x8];  // 38  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of CompactingStore__Store)
 };
 static_assert(sizeof(Struct_140ce5c10_self) == 0x40, "Struct_140ce5c10_self layout");
 }
@@ -234,7 +234,7 @@ namespace {
 // Struct_140ce61d0_chunk: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ce61d0_chunk {
     unsigned char _pad_0[0x100];
-    unsigned long long unk100;  // 100
+    unsigned long long nextChunk;  // 100  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ce61d0_chunk) == 0x108, "Struct_140ce61d0_chunk layout");
 }
@@ -313,7 +313,7 @@ namespace {
 // Struct_140ce69f0_desc: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ce69f0_desc {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int state;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ce69f0_desc) == 0xC, "Struct_140ce69f0_desc layout");
 }
@@ -441,7 +441,7 @@ CompactingStore__Store* CompactingStore__Store::Store(size_t initialSize /* src:
     block = (Struct_140ce4a40_block*)this->allocBase;
     block->commitBytes = commitBytes;
     block->allocBase = (size_t)block;
-    block->unk08 = (size_t)block;
+    block->previous = (size_t)block;
     *(size_t**)&this->currentFree = (size_t*)block;
     *(size_t**)&this->lastBlock = (size_t*)block;
     self->numFreeBlocks = 1;
@@ -539,7 +539,7 @@ void CompactingStore__Store::DeallocatePinned(void* ctx /* src: GUESS (low) */, 
     SKD_FN(140ce5660);
     CompactingStore__Store* self = this;
     if (slot != nullptr) {
-        volatile long* spinLock = (volatile long*)((Struct_140ce5660_this*)self)->unk08;  // src: GUESS (high)
+        volatile long* spinLock = (volatile long*)((Struct_140ce5660_this*)self)->lock;  // src: GUESS (high)
         while (_InterlockedCompareExchange(spinLock, 1L, 0L) != 0L) {
             Sleep(0);
         }
@@ -547,7 +547,7 @@ void CompactingStore__Store::DeallocatePinned(void* ctx /* src: GUESS (low) */, 
         self->currentThread = GetCurrentThreadId();
         // slot points just past an object header; the owner's refcount sits at +8
         Struct_140ce5660_owner* owner = (Struct_140ce5660_owner*)*(char**)((char*)slot - 8);  // src: GUESS (medium)
-        _InterlockedDecrement((long volatile*)&owner->unk08);
+        _InterlockedDecrement((long volatile*)&owner->refCount);
         CompactingStore_Store_DeallocateBlock(self, ctx, flags, owner);
         self->currentThread = 0;
         *(volatile long*)spinLock = 0;
@@ -804,7 +804,7 @@ unsigned long long CompactingStore__Store::RequestCompact(u64 want) {
     u64 foundSize = 0;  // src: GUESS (medium)
     if ((unsigned int)self->compacted < 1 && self->numFreeBlocks > 1) {
         unsigned long long accum = (unsigned long long)self->lastBlock;  // src: GUESS (low)
-        char* slotPtr = (char*)((Struct_140ce5c10_self*)self)->unk38;  // src: GUESS (high)
+        char* slotPtr = (char*)((Struct_140ce5c10_self*)self)->smallFreeA;  // src: GUESS (high)
         for (s64 i = 0; i < 0x42; ++i, slotPtr += 8) {
             accum = CompactingStore_Store_MergeBlockList(self, slotPtr, accum);
         }
@@ -998,8 +998,8 @@ void CompactingStore__Store::ProcessBatchDeallocate(Struct_140ce61d0* arBatch /*
         // forwards each item to CompactingStore::FreeBlock
         ((void (*)(long long self, unsigned long long a, unsigned char b, unsigned long long item))CompactingStore_Store_DeallocateBlock)((long long)drainer, ctx, flags, *cursor);
         cursor = cursor + 1;
-        if ((unsigned long long*)&chunk->unk100 <= cursor) {
-            chunk = (Struct_140ce61d0_chunk*)chunk->unk100;
+        if ((unsigned long long*)&chunk->nextChunk <= cursor) {
+            chunk = (Struct_140ce61d0_chunk*)chunk->nextChunk;
             if (chunk != 0)
                 cursor = (unsigned long long*)chunk;
         }
@@ -1306,7 +1306,7 @@ u64 CompactingStore__Store::UpdateFree(u64** pp /* src: GUESS (medium) */) {
                         *(u64**)(binOff + ((char*)self)) = cur;
                         self->numFreeBlocks = self->numFreeBlocks + 1;
                         _mm_mfence();
-                        ((Struct_140ce69f0_desc*)desc)->unk08 = stateWord;
+                        ((Struct_140ce69f0_desc*)desc)->state = stateWord;
                         desc = freeBlk;
                         ret = freeHdr;
                         if (remain == 0) {

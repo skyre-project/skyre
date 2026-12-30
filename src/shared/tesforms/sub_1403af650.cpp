@@ -7,7 +7,7 @@ namespace {
 // Struct_1403af650_item: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403af650_item {
     unsigned long long unk00;           // 00
-    unsigned char unk08;                // 08
+    unsigned char chance;                // 08  src: GUESS (medium)
     unsigned char _pad_9[0x7];
 };
 static_assert(sizeof(Struct_1403af650_item) == 0x10, "Struct_1403af650_item layout");
@@ -61,7 +61,7 @@ extern "C" uint64_t sub_1403af650(Bucket** buckets /* src: GUESS (medium) */, ui
                     }
                 }
                 // roll 0..99 (RNG::NextUInt) against the entry weight at item[8]
-                if (BSRandom_UnsignedInt(g_MersenneTwister, 100) < item->unk08)
+                if (BSRandom_UnsignedInt(g_MersenneTwister, 100) < item->chance)
                     return item->unk00;
             }
             ++cur;

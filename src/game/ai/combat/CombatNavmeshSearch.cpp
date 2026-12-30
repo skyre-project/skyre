@@ -9,7 +9,7 @@ namespace {
 // Struct_1408e1d60_navmeshRef: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1408e1d60_navmeshRef {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08
+    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
 };
 }
 
@@ -66,7 +66,7 @@ static_assert(sizeof(Struct_1408e1eb0_node) == 0x18, "Struct_1408e1eb0_node layo
 namespace {
 // Struct_1408e1eb0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408e1eb0_self {
-    Struct_1408e1eb0_unk00* unk00;  // 00
+    Struct_1408e1eb0_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x44];
     unsigned int nodeMapCapacity;  // 4C  src: GUESS (low) (field of CombatNavmeshSearch)
     unsigned char _pad_50[0x8];
@@ -109,7 +109,7 @@ CombatNavmeshSearch* CombatNavmeshSearch::Construct(void* actor /* src: GUESS (m
     *(void**)&((CombatNavmeshSearch*)self)->builder = actor;
     *(void**)&((CombatNavmeshSearch*)self)->request = (void*)*navmeshRef;
     if (*navmeshRef != 0)
-        _InterlockedIncrement((long*)&((Struct_1408e1d60_navmeshRef*)(*navmeshRef))->unk08[0]);
+        _InterlockedIncrement((long*)&((Struct_1408e1d60_navmeshRef*)(*navmeshRef))->refCount[0]);
     BSScrapArray_ctor_e3260((void**)self + 0x2e, 0x20);  // src: GUESS (low)
     BSScrapArray_Initialize((void**)self + 0x32, 0x20);  // src: GUESS (low)
     ((CombatNavmeshSearch*)self)->waypointArray = 0;
@@ -141,7 +141,7 @@ unsigned long long CombatNavmeshSearch::GetOrAddNode(void* owner__p, void* extra
     Opaque_1408e1eb0_extraA* extraA /* src: GUESS (low) */ = (Opaque_1408e1eb0_extraA*)extraA__p;
     Opaque_1408e1eb0_extraB* extraB /* src: GUESS (low) */ = (Opaque_1408e1eb0_extraB*)extraB__p;
     volatile float spill = threshold;
-    unsigned long long cached = (*(unsigned long long (**)(void*))(self->unk00)->unk20)(self);  // src: GUESS (medium)
+    unsigned long long cached = (*(unsigned long long (**)(void*))(self->vtbl)->unk20)(self);  // src: GUESS (medium)
     if (cached)
         return cached;  // src: GUESS (low)
     u64 notFound = 0;  // src: GUESS (medium)

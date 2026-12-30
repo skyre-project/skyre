@@ -7,7 +7,7 @@ namespace {
 struct Struct_140a86d10_obj {
     unsigned char _pad_0[0x20];
     void* text;                        // 20  src: GUESS (low)
-    unsigned int unk28;                 // 28
+    unsigned int lengthAndFlags;                 // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x4];
 };
 static_assert(sizeof(Struct_140a86d10_obj) == 0x30, "Struct_140a86d10_obj layout");
@@ -18,12 +18,12 @@ extern "C" __declspec(dllimport) void free(void* p);
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" unsigned int sub_140a86d10(long long* holder /* src: GUESS (low) */) {
     Struct_140a86d10_obj* obj = (Struct_140a86d10_obj*)*holder;
-    unsigned int r8 = obj->unk28;
+    unsigned int r8 = obj->lengthAndFlags;
     void* unk20;
     void* text;
     if ((r8 & 3) != 0 && obj->text != 0) {
         unk20 = Json_duplicateStringValue(obj->text, (unsigned long long)r8 >> 2);
-        r8 = obj->unk28;
+        r8 = obj->lengthAndFlags;
         text = obj->text;
     } else {
         unk20 = obj->text;

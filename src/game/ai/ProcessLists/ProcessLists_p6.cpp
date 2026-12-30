@@ -319,7 +319,7 @@ namespace {
 struct Struct_1406b84a0_o {
     void* unk00;  // 00
     unsigned char _pad_8[0x128];
-    unsigned int unk130;  // 130
+    unsigned int flags;  // 130  src: GUESS (medium)
     unsigned char _pad_134[0x4];
 };
 static_assert(sizeof(Struct_1406b84a0_o) == 0x138, "Struct_1406b84a0_o layout");
@@ -720,7 +720,7 @@ void ProcessLists::SetFlag4OnMatchingEntries(u64* key /* src: GUESS (medium) */)
         for (; p != e; p++) {
             Struct_1406b84a0_o* o = (Struct_1406b84a0_o*)*p;  // src: GUESS (medium) -- current entry object
             if (o != 0 && ((int (*)(void*))(*(const BSTempEffect_vtbl**)o)->GetType)(o) == 10 && ReferenceEffect_GetTargetActor(o) == *key)  // class: RECORDED (receiver seen in the original game)
-                o->unk130 |= 4;
+                o->flags |= 4;
         }
     }
 }

@@ -7,7 +7,7 @@ namespace {
 // Struct_140c60160_base_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140c60160_base_el {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* memberValue;  // 08  src: GUESS (medium)
 };
 }
 
@@ -24,6 +24,6 @@ extern "C" long long sub_140c60160(hkDataObjectDict* self /* src: GUESS (high) *
     int f = value->getType();
     hkDataObjectDict_writeAccess(self, &out, handle, f | 0x10);
     char* base = (char*)self->memberEntries;
-    ((Struct_140c60160_base_el*)base)[(long long)out.idx].unk08 = value;
+    ((Struct_140c60160_base_el*)base)[(long long)out.idx].memberValue = value;
     return (long long)base;
 }

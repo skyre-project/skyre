@@ -7,7 +7,7 @@ namespace {
 // Struct_140e8ee60_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e8ee60_a1 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;           // 08
+    unsigned long long pageCount;           // 08  src: GUESS (medium)
     unsigned long long capacity;           // 10  src: GUESS (low)
     unsigned long long pageData;           // 18  src: GUESS (low)
 };
@@ -33,6 +33,6 @@ extern "C" __int64 sub_140e8ee60(Struct_140e8ee60_a1* self, unsigned __int64 idx
     int tag2 = 0x85;
     __int64 result = (__int64)GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, container, 0x300, &tag2);
     ((__int64*)container->pageData)[idx] = result;
-    ++container->unk08;
+    ++container->pageCount;
     return result;
 }

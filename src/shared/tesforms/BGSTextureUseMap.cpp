@@ -30,7 +30,7 @@ static_assert(sizeof(Struct_140216a40_unk00_2) == 0x18, "Struct_140216a40_unk00_
 namespace {
 // Struct_140216a40_cacheMap: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140216a40_cacheMap {
-    Struct_140216a40_unk00_2* unk00;  // 00
+    Struct_140216a40_unk00_2* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     void* buckets;  // 10  src: GUESS (low)
 };
@@ -119,12 +119,12 @@ void BGSTextureUseMap::CollectTexUseDataRecursive(NiAVObject* node /* src: GUESS
             Struct_140216a40_cacheMap* cacheMap = (Struct_140216a40_cacheMap*)g_BGSTextureUseMap_CollectTexUseDataRecursive_ptr;  // src: GUESS (medium)
             if (cacheMap) {
                 unsigned key = lookupKey;  // src: GUESS (medium)
-                unsigned bucketIdx = (*(unsigned (**)(char*, unsigned*))(cacheMap->unk00)->unk08)((char*)cacheMap, &key);  // src: GUESS (low)
+                unsigned bucketIdx = (*(unsigned (**)(char*, unsigned*))(cacheMap->vtbl)->unk08)((char*)cacheMap, &key);  // src: GUESS (low)
                 char** buckets = (char**)cacheMap->buckets;  // src: GUESS (low)
                 for (Struct_140216a40_entry* entry = (Struct_140216a40_entry*)buckets[bucketIdx]; entry; entry = (Struct_140216a40_entry*)entry->next) {  // src: GUESS (low)
                     unsigned entryKey = entry->entryKey;  // src: GUESS (low)
                     unsigned searchKey = lookupKey;  // src: GUESS (low)
-                    if ((*(bool (**)(char*, unsigned*, unsigned*))(cacheMap->unk00)->unk10)((char*)cacheMap, &searchKey, &entryKey)) {
+                    if ((*(bool (**)(char*, unsigned*, unsigned*))(cacheMap->vtbl)->unk10)((char*)cacheMap, &searchKey, &entryKey)) {
                         cachedUse = entry->use;
                         break;
                     }

@@ -9,7 +9,7 @@ struct Struct_140dcd490_p;
 namespace {
 // Struct_140dcd490_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dcd490_a1 {
-    Struct_140dcd490_p* unk00;  // 00
+    Struct_140dcd490_p* table;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dcd490_a1) == 0x8, "Struct_140dcd490_a1 layout");
 }
@@ -26,7 +26,7 @@ static_assert(sizeof(Struct_140dcd490_p) == 0x10, "Struct_140dcd490_p layout");
 extern "C" void* GHashSetBase_setRawCapacity_ced00(void* a1, long long a2, unsigned long long newSize);  // 140dced00
 
 extern "C" void* sub_140dcd490(Struct_140dcd490_a1* table /* src: GUESS (medium) */, long long a2) {
-    Struct_140dcd490_p* p = table->unk00;
+    Struct_140dcd490_p* p = table->table;
     if (!p)
         return GHashSetBase_setRawCapacity_ced00(table, a2, 8);
     unsigned long long cap = p->capacity;

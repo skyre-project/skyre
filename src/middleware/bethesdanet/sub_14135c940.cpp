@@ -68,13 +68,13 @@ struct Struct_14135c940_pending {
     unsigned char _pad_0[0x80];
     void* data;                         // 80  // src: GUESS (confidence: medium) (owned result, freed by deleter)
     void* (*deleter)(void*);            // 88  // src: GUESS (confidence: medium)
-    long long unk90;                    // 90
+    long long status;                    // 90  src: GUESS (medium)
     unsigned char _pad_98[0x430];
-    bool unk4C8;  // 4C8  // src: GUESS (confidence: low) (set when a result is attached)
+    bool isDone;  // 4C8  // src: GUESS (confidence: low) (set when a result is attached); name src: GUESS (medium)
     unsigned char _pad_4C9[0x7];
 };
 static_assert(sizeof(Struct_14135c940_pending) == 0x4D0, "Struct_14135c940_pending layout");
-static_assert(offsetof(Struct_14135c940_pending, unk4C8) == 0x4C8, "unk4C8");
+static_assert(offsetof(Struct_14135c940_pending, isDone) == 0x4C8, "unk4C8");
 
 // Struct_14135c940_out: the returned handle (object + release function); src: SHAPE (class not known)
 struct Struct_14135c940_out {
@@ -202,8 +202,8 @@ extern "C" Struct_14135c940_out* sub_14135c940(Struct_14135c940_self* self /* sr
     pending->data = status;
     if (oldDeleter)
         oldDeleter(oldData);
-    pending->unk4C8 = true;
-    self->callback->unk90 = code;
+    pending->isDone = true;
+    self->callback->status = code;
     Struct_14135c940_pending* handedOut = self->callback;
     self->callback = nullptr;
     out->pending = handedOut;

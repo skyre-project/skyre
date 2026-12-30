@@ -18,7 +18,7 @@ namespace {
 // Struct_1404f4520_tempRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404f4520_tempRef {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1404f4520_tempRef) == 0x10, "Struct_1404f4520_tempRef layout");
@@ -251,7 +251,7 @@ PathingCoverLocation* PathingCoverLocation::Construct_1404f4520(__int64 initArg 
     BSPathingLocation_SetLocationAndCell((PathingCoverLocation*)((__int64)this + 8), (int*)initArg, &resolvedRef);
     // release the refcounted temp returned by the lookup
     Struct_1404f4520_tempRef* tempRef = (Struct_1404f4520_tempRef*)resolvedRef;  // src: GUESS (medium)
-    if (tempRef && _InterlockedExchangeAdd((volatile long*)&tempRef->unk08, -1) == 1)
+    if (tempRef && _InterlockedExchangeAdd((volatile long*)&tempRef->refCount, -1) == 1)
         ((PolymorphicObject*)tempRef)->DeletingDtor(1);
     return this;
 }

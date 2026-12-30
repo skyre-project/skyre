@@ -10,8 +10,8 @@ namespace {
 struct Struct_1417b8f80_v0 {
     long unk00;                         // 00
     unsigned char _pad_4[0x4];
-    int unk08;                          // 08
-    int unk0C;                          // 0C
+    int useCount;                          // 08  src: GUESS (medium)
+    int weakCount;                          // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1417b8f80_v0) == 0x10, "Struct_1417b8f80_v0 layout");
 }
@@ -22,10 +22,10 @@ extern "C" __int64 sub_1417b8f80() {
     volatile Struct_1417b8f80_v0* stdRefAlt = (Struct_1417b8f80_v0*)DAT_143358fb0;
     __int64 result = 0;
     if (stdRefAlt) {
-        result = (unsigned int)_InterlockedExchangeAdd((volatile long*)&stdRefAlt->unk08, -1);
+        result = (unsigned int)_InterlockedExchangeAdd((volatile long*)&stdRefAlt->useCount, -1);
         if ((int)result == 1) {
             result = ((long long (*)(void *))(*(StdRefCountBase_vtbl**)stdRefAlt)->Destroy)((void*)stdRefAlt);  // class: GUESS (confidence: low) (read, not recorded)
-            if (_InterlockedExchangeAdd((volatile long*)&stdRefAlt->unk0C, -1) == 1)
+            if (_InterlockedExchangeAdd((volatile long*)&stdRefAlt->weakCount, -1) == 1)
                 return ((long long (*)(void *))(*(StdRefCountBase_vtbl**)stdRefAlt)->DeleteThis)((void*)stdRefAlt);  // class: GUESS (confidence: low) (read, not recorded)
         }
     }

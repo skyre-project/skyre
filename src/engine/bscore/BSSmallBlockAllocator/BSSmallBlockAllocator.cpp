@@ -31,7 +31,7 @@ namespace {
 // Struct_140ce9ea0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ce9ea0_this {
     unsigned char _pad_0[0x18];
-    unsigned int unk18;                 // 18
+    unsigned int bucketCounters;                 // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ce9ea0_this) == 0x1C, "Struct_140ce9ea0_this layout");
 }
@@ -140,7 +140,7 @@ void BSSmallBlockAllocator::GetMemoryStats(MemoryStats* stats__p /* src: GUESS (
   stats[2] = arenaBytes;
   stats[3] = this->addressSpaceSize;
   stats[4] = 0x20 * (arenaBytes >> 13) + 0x1268;
-  const unsigned int* bucketCounters = &((Struct_140ce9ea0_this*)this)->unk18;  // src: GUESS (medium)
+  const unsigned int* bucketCounters = &((Struct_140ce9ea0_this*)this)->bucketCounters;  // src: GUESS (medium)
   unsigned int sizeCursor = 0x18;  // src: GUESS (low)
 #define STEP(k)                                                    bucketTotalAt0 += (unsigned int)((sizeCursor - 0x10 + 8 * (k)) * bucketCounters[18 * (k)]);     stats[5] = bucketTotalAt0;                                                      bucketTotalAt4 += (unsigned int)((sizeCursor - 0x10 + 8 * (k)) * bucketCounters[18 * (k) + 1]);   stats[1] = bucketTotalAt4;
   for (int n = 2; n; --n) {

@@ -10,7 +10,7 @@ namespace {
 // Struct_14129f010_v4: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14129f010_v4 {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char inlineStorage[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14129f010_v4) == 0x20, "Struct_14129f010_v4 layout");
 }
@@ -45,7 +45,7 @@ extern "C" void** sub_14129f010(Struct_14127e770* self, void** out) {
             void* sourceCopy;
             {
                 TmpGuard g;
-                sourceCopy = (*(void* (**)(void*, void*, void*, unsigned int))(*(char**)sourceCallable + 0x18))(sourceCallable, &g, ((Struct_14129f010_v4*)newCallback)->unk18, 0x60);
+                sourceCopy = (*(void* (**)(void*, void*, void*, unsigned int))(*(char**)sourceCallable + 0x18))(sourceCallable, &g, ((Struct_14129f010_v4*)newCallback)->inlineStorage, 0x60);
                 bnet_OwnedPointer_assign_9e3b0(&newCallback->callable, sourceCopy);
             }
             void (*unk10)(void*) = (void (*)(void*))self->destroyFunction;

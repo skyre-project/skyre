@@ -18,7 +18,7 @@ namespace {
 // Struct_14156c4a0_header: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14156c4a0_header {
     unsigned long long allocBytes;           // 00  src: GUESS (low)
-    unsigned long long unk08;           // 08
+    unsigned long long refCount;           // 08  src: GUESS (medium)
     unsigned long long unk10;           // 10
 };
 static_assert(sizeof(Struct_14156c4a0_header) == 0x18, "Struct_14156c4a0_header layout");
@@ -109,7 +109,7 @@ extern "C" void sub_14156c4a0(Struct_14156c4a0_self* self, const char* fmt, ...)
         capacity = 0;
         text = reinterpret_cast<char*>((uint64_t*)header + 3);
         header->allocBytes = allocBytes;
-        header->unk08 = 1;
+        header->refCount = 1;
         header->unk10 = 0;
         if (text != nullptr)
             capacity = allocBytes - 0x18;

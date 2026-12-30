@@ -26,7 +26,7 @@ namespace {
 // Struct_14092be70_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14092be70_refObj {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_14092be70_refObj) == 0x10, "Struct_14092be70_refObj layout");
@@ -36,7 +36,7 @@ namespace {
 // Struct_14092c4a0_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14092c4a0_refObj {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_14092c4a0_refObj) == 0x10, "Struct_14092c4a0_refObj layout");
@@ -46,7 +46,7 @@ namespace {
 // Struct_14092c4f0_rc: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14092c4f0_rc {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_14092c4f0_rc) == 0x10, "Struct_14092c4f0_rc layout");
@@ -136,7 +136,7 @@ int FaderMenu::ProcessMessage(UIMessage* message /* src: GUESS (medium) */, long
     Struct_14092be70_refObj* refObj = (Struct_14092be70_refObj*)this->fadeCallback;  // src: GUESS (low)
     if (refObj) {
         this->fadeCallback = 0;
-        if (_InterlockedExchangeAdd((volatile long*)&refObj->unk08, -1) == 1)
+        if (_InterlockedExchangeAdd((volatile long*)&refObj->refCount, -1) == 1)
             ((PolymorphicObject*)refObj)->DeletingDtor(1);
     }
     return 0;
@@ -182,7 +182,7 @@ void FaderMenu::Destruct() {
     void** self = (void**)this;
     *self = FaderMenu_vftable;
     Struct_14092c4a0_refObj* refObj = (Struct_14092c4a0_refObj*)self[6];  // src: GUESS (medium) member at +0x30, refcounted object
-    if (refObj && _InterlockedExchangeAdd((volatile long*)&refObj->unk08, -1) == 1)
+    if (refObj && _InterlockedExchangeAdd((volatile long*)&refObj->refCount, -1) == 1)
         ((PolymorphicObject*)refObj)->DeletingDtor(1);
     IMenu_dtor_6ed80(self);
 }
@@ -196,7 +196,7 @@ FaderMenu* FaderMenu::DeletingDtor(unsigned int flags /* src: GUESS (medium) */)
     // cellfix4: atomic_audit --offsets)
     Struct_14092c4f0_rc* rc = (Struct_14092c4f0_rc*)((FaderMenu*)self)->fadeCallback;  // src: GUESS (medium) refcounted object at +0x30
     if (rc) {
-        if (_InterlockedExchangeAdd((volatile long*)&rc->unk08, -1) == 1) {
+        if (_InterlockedExchangeAdd((volatile long*)&rc->refCount, -1) == 1) {
             ((PolymorphicObject*)rc)->DeletingDtor(1);
         }
     }

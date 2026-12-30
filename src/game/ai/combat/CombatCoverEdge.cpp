@@ -11,7 +11,7 @@ namespace {
 // Struct_140813280_probe: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140813280_probe {
     unsigned char _pad_0[0x8];
-    float unk08;  // 08
+    float z;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140813280_probe) == 0x10, "Struct_140813280_probe layout");
@@ -30,7 +30,7 @@ namespace {
 // Struct_1408134c0_record: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408134c0_record {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* navmeshInfo;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408134c0_record) == 0x10, "Struct_1408134c0_record layout");
 }
@@ -64,7 +64,7 @@ bool CombatCoverEdge::CheckCover(void* probe__p, long long pos /* src: GUESS (lo
         scaled = (float)(unsigned char)self->coverHeight * 16.0f;
     }
     float clamped = scaled > fCombatCoverCheckCoverHeightMin ? scaled : fCombatCoverCheckCoverHeightMin;  // src: GUESS (low) lower-bounded value
-    return (clamped + probe->unk08) > (fCombatCoverCheckCoverHeightOffset + hit.b);
+    return (clamped + probe->z) > (fCombatCoverCheckCoverHeightOffset + hit.b);
 }
 
 // sub_1408134c0  name: CombatCoverEdge::LoadGame  // src: FO4_PDB (?LoadGame@CombatCoverEdge@@QEAAXPEAVBGSLoadGameBuffer@@@Z, matched within its source file (tools: small pool), confidence: medium: score 10.9, gap 6.0)
@@ -81,9 +81,9 @@ void CombatCoverEdge::LoadGame(BGSLoadGameBuffer* buffer /* src: GUESS (medium) 
     (*(void (**)(void*, int*))(*(char**)guard.v + 0x60))(guard.v, &flag);
     if (flag) {
         void* obj = BSNavmeshInfoMap_pInstance;  // src: GUESS (low) global object used to resolve the pointer
-        ((Struct_1408134c0_record*)record)->unk08 = ((BSNavmeshInfoMap*)obj)->GetNavmeshInfo(flag);
+        ((Struct_1408134c0_record*)record)->navmeshInfo = ((BSNavmeshInfoMap*)obj)->GetNavmeshInfo(flag);
     } else {
-        ((Struct_1408134c0_record*)record)->unk08 = 0;
+        ((Struct_1408134c0_record*)record)->navmeshInfo = 0;
     }
     (*(void (**)(void*, void*))(*(char**)guard.v + 0x30))(guard.v, record + 0x10);
     (*(void (**)(void*, void*))(*(char**)guard.v + 0x28))(guard.v, record + 0x18);

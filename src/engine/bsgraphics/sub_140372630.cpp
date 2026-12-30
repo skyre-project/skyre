@@ -48,7 +48,7 @@ extern "C" char sub_140372630(SCRIPT_PARAMETER* apParameters /* name src: FO4_PD
     ProcessLists_pInstance->statdetect = statValue;
     // per-thread data block, used to check the debug-print setting
     ModuleTlsBlock* tlsData = (ModuleTlsBlock*)((void**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium) (TLS slot lookup)
-    if (tlsData->unk600) {
+    if (tlsData->systemOutput) {
         const char* stateStr = "Off";  // src: GUESS (high) (On/Off label)
         if (((char*)ProcessLists_pInstance)[2])
             stateStr = "On";

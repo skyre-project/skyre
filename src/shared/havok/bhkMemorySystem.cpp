@@ -9,7 +9,7 @@ namespace {
 // Struct_1410a18d0_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1410a18d0_b {
     unsigned char _pad_0[0x70];
-    char* unk70;  // 70
+    char* heap;  // 70  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410a18d0_b) == 0x78, "Struct_1410a18d0_b layout");
 }
@@ -164,7 +164,7 @@ bhkMemorySystem* bhkMemorySystem::DeletingDtor(char flags /* src: GUESS (low) */
 void bhkMemorySystem::garbageCollectThread_1410a18d0(char* b) {
     SKD_FN(1410a18d0);
     char* a = (char*)this;
-    char* heapPtr = *(char**)&((Struct_1410a18d0_b*)b)->unk70;
+    char* heapPtr = *(char**)&((Struct_1410a18d0_b*)b)->heap;
     if ((unsigned long long)(unsigned long long)(heapPtr) == 0) {
         return;
     }

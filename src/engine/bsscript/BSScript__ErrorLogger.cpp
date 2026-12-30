@@ -329,7 +329,7 @@ void BSScript__ErrorLogger::PostError_14149a140(const char* file /* src: GUESS (
     SKD_FN(14149a140);
     Struct_141499f20* self = (Struct_141499f20*)this;
     ModuleTlsBlock* tls = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium)
-    TagScope_14149a140 g((unsigned*)&tls->allocTag, 0x14);  // RAII restore of the TLS error-context tag
+    TagScope_14149a140 g((unsigned*)&tls->memContext, 0x14);  // RAII restore of the TLS error-context tag
     char buf[1024];  // src: GUESS (medium)
     ((int (*)(char* dst, unsigned long long cap, const char* fmt, ...))crt_sprintf_s_18990)(buf, 0x400, str_SU, file, line);
     BSScript_ErrorLogger_PostError_99f20(self, buf, msg, sev);

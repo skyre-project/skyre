@@ -30,7 +30,7 @@ static_assert(sizeof(Struct_1415d4dc0_entry) == 0x44, "Struct_1415d4dc0_entry la
 namespace {
 // Struct_1415d4dc0_stream: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415d4dc0_stream {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     unsigned char path[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
@@ -166,9 +166,9 @@ extern "C" long long sub_1415d4dc0(const char* path /* src: GUESS (medium) */,
         typedef void* (*AllocFn)(void*, unsigned long long, unsigned long long);
         Struct_1415d4dc0_stream* stream = (Struct_1415d4dc0_stream*)(*(AllocFn*)(*(char**)heap + 0x50))(heap, 0x30, 0);  // src: GUESS (medium)
         if (stream) {
-            stream->unk00 = &vtbl_1418ef390;
+            stream->vtbl = &vtbl_1418ef390;
             stream->refCount = 1;
-            stream->unk00 = &vtbl_141a9aed0;
+            stream->vtbl = &vtbl_141a9aed0;
             GString_ctor_fc860((void**)&stream->path, path);
             stream->fileBuffer = data;
             stream->dataSize = dataSize;

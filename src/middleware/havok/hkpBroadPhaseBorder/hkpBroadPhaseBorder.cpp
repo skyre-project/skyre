@@ -7,7 +7,7 @@ namespace {
 // Struct_140b7ca40_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b7ca40_a2 {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* world;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b7ca40_a2) == 0x18, "Struct_140b7ca40_a2 layout");
 }
@@ -25,7 +25,7 @@ void hkpBroadPhaseBorder::maxPositionExceededCallback_140b7ca40(void* a2__p) {
         hkpRigidBody_setMotionType(entity, 5, 1, 0);
     } else if (state == 2) {
         hkpWorld* world = this->world;
-        if ((hkpWorld*)entity->unk10 == world) {
+        if ((hkpWorld*)entity->world == world) {
             unsigned char out;
             world->RemoveEntity(&out, (char*)entity);
         }

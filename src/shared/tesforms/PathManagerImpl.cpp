@@ -34,7 +34,7 @@ namespace {
 // Struct_1411f56a0_taskData: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1411f56a0_taskData {
     unsigned char _pad_0[0xBA];
-    unsigned char unkBA;  // BA
+    unsigned char requestFlags;  // BA  src: GUESS (medium)
 };
 }
 namespace {
@@ -333,7 +333,7 @@ struct PathingTaskData;
 namespace {
 // Struct_1411f5f80_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411f5f80_entry {
-    unsigned long long unk00;           // 00
+    unsigned long long request;           // 00  src: GUESS (medium)
     char* entryObj;                        // 08  src: GUESS (low)
     char* next;                        // 10  src: GUESS (medium)
 };
@@ -422,8 +422,8 @@ namespace {
 // Struct_1411f5ce0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1411f5ce0_self {
     unsigned char _pad_0[0x50];
-    unsigned char unk50[0x820];         // 50  src: SHAPE (embedded object: address only)
-    unsigned char unk870[0x8];          // 870  src: SHAPE (embedded object: address only)
+    unsigned char altSlot[0x820];         // 50  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char mainSlot[0x8];          // 870  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1411f5ce0_self) == 0x878, "Struct_1411f5ce0_self layout");
 }
@@ -435,7 +435,7 @@ namespace {
 // Struct_1411f5d60_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411f5d60_self {
     unsigned char _pad_0[0x10A4];
-    unsigned int unk10A4;  // 10A4
+    unsigned int capacity;  // 10A4  src: GUESS (medium)
     unsigned char _pad_10A8[0x8];
     void* sentinel;  // 10B0  src: GUESS (low)
     unsigned char _pad_10B8[0x8];
@@ -498,7 +498,7 @@ char PathManagerImpl::BuildPath(void** taskData /* src: GUESS (low) */, void** t
     SKD_FN(1411f56a0);
     Struct_140ec3aa0* self /* src: GUESS (high) */ = (Struct_140ec3aa0*)this;
     if (self->requestMapCapacity - self->unk10A8 >= iMaxQueuedPathingRequests_Pathfinding &&
-        (((Struct_1411f56a0_taskData*)(*taskData))->unkBA & 0x40) == 0) {
+        (((Struct_1411f56a0_taskData*)(*taskData))->requestFlags & 0x40) == 0) {
         return 0;
     }
 
@@ -700,7 +700,7 @@ unsigned int PathManagerImpl::GetRayCastPathToNavmesh(u64* keyPtr /* src: GUESS 
             Struct_1411f5f80_entry* entry = (Struct_1411f5f80_entry*)(table + 0x18 * mask);  // src: GUESS (medium)
             if (((char*)entry)[0x10] != 0) {
                 for (;;) {
-                    if (entry->unk00 == key) {
+                    if (entry->request == key) {
                         entryObj = (PathingTaskData*)entry->entryObj;
                         if (entryObj) {
                             _InterlockedIncrement((volatile long*)&entryObj->_refCount);
@@ -1043,10 +1043,10 @@ char PathManagerImpl::ResetSubobjectSlot(void* unused__p, char useAltSlot /* src
     Opaque_1411f5ce0_unused* unused /* src: GUESS (low) */ = (Opaque_1411f5ce0_unused*)unused__p;
     char* sub;  // src: GUESS (medium) subobject at 0x50 or 0x870, chosen by flag
     if (useAltSlot) {
-        sub = (char*)((Struct_1411f5ce0_self*)self)->unk50;
+        sub = (char*)((Struct_1411f5ce0_self*)self)->altSlot;
         (*(void (**)(void*))(*(char**)sub + 8))(sub);
     } else {
-        sub = (char*)((Struct_1411f5ce0_self*)self)->unk870;
+        sub = (char*)((Struct_1411f5ce0_self*)self)->mainSlot;
         (*(void (**)(void*))(*(char**)sub + 8))(sub);
     }
     return 1;
@@ -1066,7 +1066,7 @@ bool PathManagerImpl::LookupAndMarkFlag89(u64* keyPtr /* src: GUESS (medium) */)
         ((unsigned long long (*)(unsigned* out, unsigned long long key))BSCRC32_CRC_8Bytes)(&hash, key);  // CRC32 of the key
         Node_1411f5d60* table = (Node_1411f5d60*)self->table;  // src: GUESS (medium)
         if (table) {
-            unsigned mask = self->unk10A4 - 1;  // src: GUESS (medium)
+            unsigned mask = self->capacity - 1;  // src: GUESS (medium)
             Node_1411f5d60* node = &table[hash & mask];  // src: GUESS (high)
             Node_1411f5d60* sentinel = (Node_1411f5d60*)self->sentinel;  // src: GUESS (medium)
             for (bool empty = (node->next == nullptr); !empty; empty = (node == sentinel)) {  // src: GUESS (medium)

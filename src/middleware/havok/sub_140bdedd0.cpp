@@ -8,7 +8,7 @@ namespace {
 // Struct_140bdedd0_o: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bdedd0_o {
     unsigned char _pad_0[0x78];
-    void* unk78;  // 78
+    void* randomGenerator;  // 78  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bdedd0_o) == 0x80, "Struct_140bdedd0_o layout");
 }
@@ -27,7 +27,7 @@ extern "C" char DAT_14219e810[];
 struct Opaque_140bdedd0_a;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 extern "C" char* sub_140bdedd0(Opaque_140bdedd0_a* a, hkbBehaviorGraph* b) {
     Struct_140bdedd0_o* o = (Struct_140bdedd0_o*)hkbBehaviorGraph_cloneShallow(b, 0);
-    if (o != 0 && o->unk78 != 0 && bRandomizeGraphSeed_Animation != 0) {
+    if (o != 0 && o->randomGenerator != 0 && bRandomizeGraphSeed_Animation != 0) {
         if (ImageSpaceEffectTemporalAA_Render_guard > _Init_thread_epoch) {
             crt_Init_thread_header(&ImageSpaceEffectTemporalAA_Render_guard);
             if (ImageSpaceEffectTemporalAA_Render_guard == -1) {
@@ -37,7 +37,7 @@ extern "C" char* sub_140bdedd0(Opaque_140bdedd0_a* a, hkbBehaviorGraph* b) {
             }
         }
         unsigned v = BSRandom_UnsignedInt(g_MersenneTwister, 0xffffffffu);
-        unsigned* p = (unsigned int*)o->unk78;
+        unsigned* p = (unsigned int*)o->randomGenerator;
         p[0] = v;
         p[1] = v;
     }

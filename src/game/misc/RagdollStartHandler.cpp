@@ -39,7 +39,7 @@ namespace {
 // Struct_1407ce940_threadState: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407ce940_threadState {
     unsigned char _pad_0[0x768];
-    unsigned int tlsField;  // 768  src: GUESS (medium)
+    unsigned int memContext;  // 768  // src: LE_MAP (etMemContextS)
     unsigned char _pad_76C[0x4];
 };
 static_assert(sizeof(Struct_1407ce940_threadState) == 0x770, "Struct_1407ce940_threadState layout");
@@ -88,8 +88,8 @@ char RagdollStartHandler::executeHandler(Actor* actor /* src: GUESS (high) */) {
         Struct_1407ce940_entryList* entryList = (Struct_1407ce940_entryList*)refHolder;  // src: GUESS (low) object whose +0x48 array is walked
         char* tlsBase = (char*)__readgsqword(0x58);  // src: GUESS (medium) TLS block base
         Struct_1407ce940_threadState* threadState = (Struct_1407ce940_threadState*)*ARRAY_ELEMENT(char*, tlsBase, (unsigned long long)g_tls_index);  // src: GUESS (low) per-thread state block
-        unsigned int savedTlsField = threadState->tlsField;  // src: GUESS (low) saved value restored below
-        threadState->tlsField = 0x3A;  // marks current state while the walk runs
+        unsigned int savedTlsField = threadState->memContext;  // src: GUESS (low) saved value restored below
+        threadState->memContext = 0x3A;  // marks current state while the walk runs
         BSAutoLock_BSSpinLock_ctor(guard, (void*)((long long)entryList + 0xA0));
         int keepVisiting = 1;  // src: GUESS (medium) loop continues while callback returns 1
         unsigned int entryIndex = 0;  // src: GUESS (medium) loop index over the entry array
@@ -115,7 +115,7 @@ char RagdollStartHandler::executeHandler(Actor* actor /* src: GUESS (high) */) {
                 }
             }
         }
-        threadState->tlsField = savedTlsField;
+        threadState->memContext = savedTlsField;
     }
     if (refHolder && _InterlockedExchangeAdd((volatile long*)&((Struct_1407ce940_refHolder*)refHolder)->refCount[0], -1) == 1)
         ((PolymorphicObject*)refHolder)->DeletingDtor(1);

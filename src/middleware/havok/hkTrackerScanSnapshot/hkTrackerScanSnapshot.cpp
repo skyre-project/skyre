@@ -18,7 +18,7 @@ namespace {
 // Struct_140ab8d40_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ab8d40_a2 {
     unsigned char _pad_0[0x1C];
-    int unk1C;                          // 1C
+    int firstReference;                          // 1C  src: GUESS (medium)
     int count;                          // 20  src: GUESS (low)
     unsigned char _pad_24[0x4];
 };
@@ -35,7 +35,7 @@ int hkTrackerScanSnapshot::findReferenceIndex(void* a2__p, void* a3__p) {
     Opaque_140ab8d40_a3* target = (Opaque_140ab8d40_a3*)a3__p;
     int count = slice->count;
     if (count > 0) {
-        void** base = (void**)self->references + slice->unk1C;
+        void** base = (void**)self->references + slice->firstReference;
         int i = 0;
         _ReadWriteBarrier();
         for (s64 idx = 0; idx < count; ++idx, ++i) {

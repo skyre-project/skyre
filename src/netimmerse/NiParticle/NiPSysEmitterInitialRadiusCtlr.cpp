@@ -59,7 +59,7 @@ static_assert(sizeof(Struct_140fae620_node) == 0x18, "Struct_140fae620_node layo
 namespace {
 // Struct_140fae620_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140fae620_entry {
-    Struct_140fae620_unk00* unk00;  // 00
+    Struct_140fae620_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     void* name;  // 10  src: GUESS (medium)
 };
@@ -167,7 +167,7 @@ bool NiPSysEmitterInitialRadiusCtlr::InterpTargetIsCorrectType(NiObjectNET* ctx 
         }
         if (!node) goto fail;
     }
-    chain = (Struct_140fae620_chain*)(*(char* (**)(void*))(entry->unk00)->unk10)(entry);
+    chain = (Struct_140fae620_chain*)(*(char* (**)(void*))(entry->vtbl)->unk10)(entry);
     if (chain) {
         while ((char*)chain != NiPSysEmitter_ms_RTTI) {
             chain = chain->next;

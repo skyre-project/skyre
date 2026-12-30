@@ -6,13 +6,13 @@
 namespace {
 // Struct_140555f80_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140555f80_slot {
-    void* unk00;  // 00
+    void* animGraph;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140555f80_slot) == 0x8, "Struct_140555f80_slot layout");
 }
 
 extern "C" unsigned long long sub_140555f80(char* latch /* src: GUESS (medium) */, Struct_140555f80_slot* slot /* src: GUESS (medium) */) {
-    BShkbAnimationGraph* obj = (BShkbAnimationGraph*)slot->unk00;  // src: GUESS (medium) [retyped vcall BShkbAnimationGraph: GUESS (confidence: medium), read off the code]
+    BShkbAnimationGraph* obj = (BShkbAnimationGraph*)slot->animGraph;  // src: GUESS (medium) [retyped vcall BShkbAnimationGraph: GUESS (confidence: medium), read off the code]
     if (obj != 0) {
         if (*latch == 0) {
             // slot 3 is queried only until it reports nonzero; the sticky byte then stays set

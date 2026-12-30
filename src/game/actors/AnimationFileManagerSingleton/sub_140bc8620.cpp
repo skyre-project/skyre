@@ -9,7 +9,7 @@ namespace {
 // Struct_140bc8620_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bc8620_slot {
     unsigned char _pad_0[0x10];
-    s64* unk10;  // 10
+    s64* tail;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bc8620_slot) == 0x18, "Struct_140bc8620_slot layout");
 }
@@ -30,9 +30,9 @@ extern "C" void sub_140bc8620(char* slots /* src: GUESS (medium) */, long long n
     }
     _mm_mfence();
     // Tail pointer lives at slot+0x10; store node there and advance tail by one 0x18 entry.
-    s64* tail = slot->unk10;  // src: GUESS (medium)
+    s64* tail = slot->tail;  // src: GUESS (medium)
     *tail = node;
-    *(long long*)&slot->unk10 = node + 0x18;
+    *(long long*)&slot->tail = node + 0x18;
     *lock = 0;
     _mm_mfence();
 }

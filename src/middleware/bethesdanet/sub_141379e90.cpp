@@ -5,14 +5,14 @@ namespace {
 // Struct_141379e90_owner: the part of the owner this function reads (unk<offset>); src: SHAPE (a view, class not known)
 struct Struct_141379e90_owner {
     unsigned char _pad_0[0x21FD0];
-    unsigned char* unk21FD0;  // 21FD0  // src: GUESS (confidence: low) (object holding the name)
+    unsigned char* callback;  // 21FD0  // src: GUESS (confidence: low) (object holding the name); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_141379e90_owner) == 0x21FD8, "Struct_141379e90_owner layout");
 
 // Struct_141379e90_named: the object at unk21FD0, read at +0x2C0 for its name; src: SHAPE (unk<offset>)
 struct Struct_141379e90_named {
     unsigned char _pad_0[0x2C0];
-    const char* unk2C0;  // 2C0  // src: GUESS (confidence: low) (name text)
+    const char* errorMessage;  // 2C0  // src: GUESS (confidence: low) (name text); name src: GUESS (medium)
 };
 }
 
@@ -20,8 +20,8 @@ struct Struct_141379e90_named {
 extern "C" const char* bnet_Request_GetDefaultErrorMessage(Struct_141379e90_owner* self /* src: GUESS (high) */);  // 1413d67b0
 
 extern "C" const char* sub_141379e90(Struct_141379e90_owner* self /* src: GUESS (high) */) {
-    Struct_141379e90_named* named = (Struct_141379e90_named*)self->unk21FD0;
+    Struct_141379e90_named* named = (Struct_141379e90_named*)self->callback;
     if (named)
-        return (const char*)&named->unk2C0;
+        return (const char*)&named->errorMessage;
     return bnet_Request_GetDefaultErrorMessage(self);
 }

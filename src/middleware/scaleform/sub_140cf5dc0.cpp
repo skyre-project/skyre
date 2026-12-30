@@ -6,7 +6,7 @@ namespace {
 // Struct_140cf5dc0_character: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cf5dc0_character {
     unsigned char _pad_0[0x98];
-    unsigned char unk98[0x8];  // 98  src: SHAPE (embedded object: address only)
+    unsigned char objectInterface[0x8];  // 98  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cf5dc0_character) == 0xA0, "Struct_140cf5dc0_character layout");
 }
@@ -23,7 +23,7 @@ extern "C" bool sub_140cf5dc0(const GFxValue__ObjectInterface* self, void* chara
     Struct_140cf5dc0_character* character = (Struct_140cf5dc0_character*)GFxCharacterHandle_ResolveCharacter(characterHandle, self->pMovieRoot);
     if (!character)
         return false;
-    char* objectInterface = (char*)&character->unk98;
+    char* objectInterface = (char*)&character->objectInterface;
     auto getObjectType = *(int (**)(void*))(*(char**)objectInterface + 0x10);
     if (getObjectType(objectInterface) != kObjectSprite)
         return false;

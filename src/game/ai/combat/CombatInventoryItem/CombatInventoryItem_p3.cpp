@@ -9,7 +9,7 @@ namespace {
 // Struct_14082ce60_typeEntry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14082ce60_typeEntry {
     unsigned char _pad_0[0x8];
-    float unk08;  // 08
+    float minEquipTime;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_14082ce60_typeEntry) == 0x10, "Struct_14082ce60_typeEntry layout");
@@ -21,5 +21,5 @@ float CombatInventoryItem::GetMinEquipTime() {
     SKD_FN(14082ce60);
     int typeIndex = ((int (*)(void*))(*(CombatInventoryItem_vtbl**)(this))->GetType)(this);  // src: GUESS (medium)
     Struct_14082ce60_typeEntry* typeEntry = (Struct_14082ce60_typeEntry*)((char**)g_CombatInventoryItem_GetMinEquipTime_data)[typeIndex];  // src: GUESS (medium)
-    return typeEntry->unk08;
+    return typeEntry->minEquipTime;
 }

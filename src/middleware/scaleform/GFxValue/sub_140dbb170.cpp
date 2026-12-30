@@ -9,7 +9,7 @@ namespace {
 // Struct_140dbb170_rax: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dbb170_rax {
     unsigned char _pad_0[0x54];
-    int unk54;  // 54
+    int localYear;  // 54  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140dbb170_rax) == 0x58, "Struct_140dbb170_rax layout");
 }
@@ -23,7 +23,7 @@ extern "C" char sub_140dbb170(GASFnCall* self) {
     if (GASFnCall_CheckThisPtr((void**)self, 0x23)) {
         Struct_140dbb170_rax* rax = (Struct_140dbb170_rax*)p->ThisPtr;
         GASValue* rbx = p->Result;
-        int* src = rax ? (int*)&rax->unk54 : (int*)0x74;
+        int* src = rax ? (int*)&rax->localYear : (int*)0x74;
         double v = *src;
         r = (char)(uintptr_t)rax;
         if (rbx->T >= 5) {

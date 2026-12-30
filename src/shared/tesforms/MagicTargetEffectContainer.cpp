@@ -72,7 +72,7 @@ extern "C" unsigned DAT_1420ab840;
 namespace {
 // Struct_14072a5b0_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14072a5b0_data_el {
-    unsigned int unk00;  // 00
+    unsigned int key;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0xC];
 };
 static_assert(sizeof(Struct_14072a5b0_data_el) == 0x10, "Struct_14072a5b0_data_el layout");
@@ -182,7 +182,7 @@ void MagicTargetEffectContainer::RemoveEntryByKey16(unsigned* key /* src: GUESS 
     for (unsigned i = 0; i < entryCount; ++i) {  // src: GUESS (high) (loop counter)
         if (foundIdx != 0xffffffffu) break;
         foundIdx = i;
-        if (((Struct_14072a5b0_data_el*)list->data)[(unsigned long long)i].unk00 != *key) foundIdx = 0xffffffffu;
+        if (((Struct_14072a5b0_data_el*)list->data)[(unsigned long long)i].key != *key) foundIdx = 0xffffffffu;
     }
     unsigned* sizeField = &list->count;  // src: GUESS (high) (pointer to the size field)
     if (foundIdx < *sizeField) {

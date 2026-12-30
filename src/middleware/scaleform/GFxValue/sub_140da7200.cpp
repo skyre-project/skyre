@@ -9,7 +9,7 @@ namespace {
 // Struct_140da7200_ptObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140da7200_ptObj {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char objectInterface[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140da7200_ptObj) == 0x28, "Struct_140da7200_ptObj layout");
 }
@@ -79,7 +79,7 @@ extern "C" void sub_140da7200(GASFnCall* fnCall /* src: GUESS (medium) */) {
     GASVal pt[2];
     GFxObject_GetPointProperties_af0a0((char*)env, (char*)ptObj, (char*)pt);
 
-    unsigned int objType = (*(unsigned int (**)(char*))(*(uintptr_t*)&ptObj->unk20 + 0x10))((char*)&ptObj->unk20);
+    unsigned int objType = (*(unsigned int (**)(char*))(*(uintptr_t*)&ptObj->objectInterface + 0x10))((char*)&ptObj->objectInterface);
     if (objType != 0x10 &&
         (pt[0].v.type == 0 || pt[0].v.type == 0xA || pt[1].v.type == 0 || pt[1].v.type == 0xA)) {
         GASRectangleObject_GetProperties_a8f10(obj, (char*)&fnCall->Env->StringContext_pContext, (char*)rect);

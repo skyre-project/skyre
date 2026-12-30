@@ -8,7 +8,7 @@ namespace {
 // Struct_140c2e780_a3: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c2e780_a3 {
     unsigned char _pad_0[0x40];
-    unsigned char unk40[0x8];  // 40  src: SHAPE (embedded object: address only)
+    unsigned char nextEntry[0x8];  // 40  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c2e780_a3) == 0x48, "Struct_140c2e780_a3 layout");
 }
@@ -19,5 +19,5 @@ extern "C" long long sub_140c2e780(void* a1, hkpAgent3Input* a2, hkpAgentEntry* 
     if (!agentEntry)
         return 0x40;
     fk01_ctor(agentEntry);
-    return (long long)((Struct_140c2e780_a3*)agentEntry)->unk40;
+    return (long long)((Struct_140c2e780_a3*)agentEntry)->nextEntry;
 }

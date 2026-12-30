@@ -90,7 +90,7 @@ namespace {
 // Struct_1402be530_rec: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1402be530_rec {
     unsigned char _pad_0[0x20];
-    void* unk20;  // 20
+    void* zoneOwner;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402be530_rec) == 0x28, "Struct_1402be530_rec layout");
 }
@@ -108,7 +108,7 @@ namespace {
 // Struct_1402cc340_unk08: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402cc340_unk08 {
     unsigned char _pad_0[0x30];
-    char* unk30;  // 30
+    char* parent;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402cc340_unk08) == 0x38, "Struct_1402cc340_unk08 layout");
 }
@@ -487,7 +487,7 @@ void* TESObjectCELL::GetOwner() {
     if (!rec) return found;
 have:
     if ((char*)rec == BGSEncounterZone_pNoZone) return found;
-    return rec->unk20;
+    return rec->zoneOwner;
 }
 
 // sub_1402c5160  name: BGSListForm::AddForm  // src: GUESS (confidence: low) (locks self+0x120, inserts form into list at self+0x90 after a type check, returns sub_1402cbef0 resu)
@@ -639,7 +639,7 @@ void TESObjectCELL::FreeLoadedData() {
         if (tmpl->cell3D) {
             this->ClearPortalGraph();
             tmpl = this->loadedData;
-            NiNode* x = (NiNode*)((Struct_1402cc340_unk08*)tmpl->cell3D)->unk30;
+            NiNode* x = (NiNode*)((Struct_1402cc340_unk08*)tmpl->cell3D)->parent;
             if (x) {
                 x->DetachChild2((NiAVObject*)tmpl->cell3D);  // retail rdx = the child (DetachChild)
                 tmpl = this->loadedData;

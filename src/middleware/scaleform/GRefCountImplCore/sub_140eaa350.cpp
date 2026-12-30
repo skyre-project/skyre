@@ -9,9 +9,9 @@ namespace {
 // field names: those of GFILEFile at the same offsets
 struct Struct_140eaa350_self {
     void* __vftable;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned long long unk10;  // 10
+    unsigned long long filePath;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x10];
     int fileMode;  // 28  src: GUESS (low)
     unsigned char _pad_2C[0x4];
@@ -27,9 +27,9 @@ extern "C" void GFILEFile_init(void* self);  // 140eaacf0
 extern "C" void* sub_140eaa350(Struct_140eaa350_self* object /* src: GUESS (low) */, void* path /* src: GUESS (medium) */, int fileMode /* src: GUESS (medium) */) {
     Struct_140eaa350_self* self = object;
     *(void* volatile*)&self->__vftable = GRefCountImplCore_vftable;
-    self->unk08 = 1;
+    self->refCount = 1;
     self->__vftable = GFILEFile_vftable;
-    GString_ctor_fc640(&self->unk10, (unsigned long long*)path);
+    GString_ctor_fc640(&self->filePath, (unsigned long long*)path);
     self->fileMode = fileMode;
     GFILEFile_init(object);
     return object;

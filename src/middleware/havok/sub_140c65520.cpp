@@ -7,7 +7,7 @@ namespace {
 struct Struct_140c65520_a1 {
     unsigned char _pad_0[0x18];
     void* classNode;                        // 18  src: GUESS (low)
-    void* unk20;                        // 20
+    void* classRegistry;                        // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c65520_a1) == 0x28, "Struct_140c65520_a1 layout");
 }
@@ -18,7 +18,7 @@ extern "C" hkDataClassImpl* /* src: LE_MAP */ sub_140c65520(Struct_140c65520_a1*
     char* classNode = (char*)lookupCtx->classNode;
     if (!classNode)
         return nullptr;
-    char* vt = *(char**)lookupCtx->unk20;
+    char* vt = *(char**)lookupCtx->classRegistry;
     unsigned long long r = hkClass_getName(classNode);
-    return (hkDataClassImpl*)((*(unsigned long long (**)(void*, unsigned long long))(vt + 0x48))(lookupCtx->unk20, r));
+    return (hkDataClassImpl*)((*(unsigned long long (**)(void*, unsigned long long))(vt + 0x48))(lookupCtx->classRegistry, r));
 }

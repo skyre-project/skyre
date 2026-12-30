@@ -23,7 +23,7 @@ namespace {
 struct Struct_140ec6ff0_block {
     int unk00;  // 00
     unsigned char _pad_4[0x4];
-    long long unk08;  // 08
+    long long nameHash;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ec6ff0_block) == 0x10, "Struct_140ec6ff0_block layout");
 }
@@ -80,7 +80,7 @@ namespace {
 // Struct_140ec6990_src: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ec6990_src {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];  // 28  src: SHAPE (embedded object: address only)
+    unsigned char name[0x8];  // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ec6990_src) == 0x30, "Struct_140ec6990_src layout");
 }
@@ -285,7 +285,7 @@ unsigned long long BSResource__ArchiveStream::GetNameHash() {
     if (block != 0) {
         if (_InterlockedExchangeAdd((volatile long*)block, -1) == 1) BSResource_ArchiveStream_dtor_ca520(block, 1);
     }
-    return (unsigned long long)block->unk08 << 32 | nameLow;
+    return (unsigned long long)block->nameHash << 32 | nameLow;
 }
 
 // sub_140ec70f0  name: BSResource::ArchiveStream::~ArchiveStream (body)  // src: GUESS (confidence: medium) (destructor body, vtable swaps, refcount release)
@@ -347,6 +347,6 @@ BSResource__CompressedArchiveStream* BSResource__ArchiveStream::ArchiveStream_14
     AddRef(src->archiveHandle);
     self->startOffset = src->dataOffset;
     self->currentOffset = src->dataOffset;
-    BSFixedString_ctor_b1040(&self->name, ((Struct_140ec6990_src*)src)->unk28);
+    BSFixedString_ctor_b1040(&self->name, ((Struct_140ec6990_src*)src)->name);
     return self;
 }

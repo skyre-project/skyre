@@ -8,7 +8,7 @@ namespace {
 // Struct_140dc2810_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140dc2810_a1 {
     unsigned char _pad_0[0x68];
-    unsigned char unk68[0x8];  // 68  src: SHAPE (embedded object: address only)
+    unsigned char prototypeBase[0x8];  // 68  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dc2810_a1) == 0x70, "Struct_140dc2810_a1 layout");
 }
@@ -24,7 +24,7 @@ extern "C" char off_141A36370[];
 extern "C" GVClass_141a36280* sub_140dc2810(GVClass_141a36280* self, char flags) {
     *(void**)self = off_141A36280;
     self->unk20 = off_141A362C8;
-    char* unk68 = (char*)((Struct_140dc2810_a1*)self)->unk68;
+    char* unk68 = (char*)((Struct_140dc2810_a1*)self)->prototypeBase;
     *(void**)unk68 = off_141A36370;
     GASPrototypeBase_dtor((Rec*)unk68);
     GASObject_dtor((char*)self);

@@ -7,7 +7,7 @@ namespace {
 // Struct_140ad7100_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ad7100_self {
     unsigned char _pad_0[0xC];
-    float unk0C;  // 0C
+    float w;  // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ad7100_self) == 0x10, "Struct_140ad7100_self layout");
 }
@@ -17,7 +17,7 @@ extern "C" float DAT_141b5be44;  // 2.0
 extern "C" float DAT_141b5be64;  // pi
 
 extern "C" float sub_140ad7100(Struct_140ad7100_self* self /* src: GUESS (low) */) {
-    float absComponent = fabsf(self->unk0C);  // src: GUESS (medium)
+    float absComponent = fabsf(self->w);  // src: GUESS (medium)
     float result;  // src: GUESS (medium)
     if (absComponent < kFloat_1_copy10) {
         result = acosf_a98fa(absComponent);

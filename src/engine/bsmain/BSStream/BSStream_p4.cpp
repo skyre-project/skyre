@@ -6,8 +6,8 @@
 namespace {
 // Struct_140fd2a70_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140fd2a70_node {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long niObject;                    // 00  src: GUESS (medium)
+    long long key;                    // 08  src: GUESS (medium)
     long long next;                    // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fd2a70_node) == 0x18, "Struct_140fd2a70_node layout");
@@ -29,8 +29,8 @@ NiObject* BSStream::FindObjectByName(char* name /* src: GUESS (medium) */) {
             if (node->next) {
                 bool found = false;
                 do {
-                    if ((char*)node->unk08 == name) {
-                        result = (NiObject*)node->unk00;
+                    if ((char*)node->key == name) {
+                        result = (NiObject*)node->niObject;
                         found = true;
                     } else {
                         node = (Struct_140fd2a70_node*)node->next;

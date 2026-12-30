@@ -51,7 +51,7 @@ struct PlayerCharacter;
 namespace {
 // Struct_14076a7a0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14076a7a0_node {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned int refCount;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     int handleVal;                          // 10  src: GUESS (low)
@@ -199,7 +199,7 @@ extern "C" bool sub_14076a7a0(int* handle /* src: GUESS (medium) */) {
                 if (node) {
                     int handleVal = *handle;  // src: GUESS (medium) handle value stored in the callback
                     node->refCount = 0;
-                    node->unk00 = ActivateChoiceMenuCallbackFunctor_vftable;
+                    node->vtbl = ActivateChoiceMenuCallbackFunctor_vftable;
                     node->handleVal = handleVal;
                     node->entryCount = entryCount;
                 } else {

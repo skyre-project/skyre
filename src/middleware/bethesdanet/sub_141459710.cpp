@@ -16,7 +16,7 @@ static_assert(sizeof(Struct_141459710_a1) == 0x18, "Struct_141459710_a1 layout")
 namespace {
 // Struct_141459710_v: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141459710_v {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     int valueType;                          // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     void* entriesBegin;                        // 10  src: GUESS (medium)
@@ -34,9 +34,9 @@ extern "C" void* bnet_DeleteObject_08d70(void* p);  // 141408d70
 
 extern "C" long long* sub_141459710(Struct_141459710_a1* self /* src: GUESS (medium) */, long long* out /* src: GUESS (medium) */) {
     Struct_141459710_v* v = (Struct_141459710_v*)((void* (*)(unsigned))g_bnet_ModDetails_dtor_pItem)(0x2830);
-    v->unk00 = bnet_CustomData_Value_vftable;
+    v->vtbl = bnet_CustomData_Value_vftable;
     int r8 = self->valueType;
-    v->unk00 = bnet_CustomData_Container_vftable;
+    v->vtbl = bnet_CustomData_Container_vftable;
     v->valueType = r8;
     v->entriesBegin = 0;
     v->entriesEnd = 0;

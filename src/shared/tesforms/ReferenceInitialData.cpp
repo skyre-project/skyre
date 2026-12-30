@@ -9,7 +9,7 @@ namespace {
 // Struct_140620360_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140620360_obj {
     unsigned char _pad_0[0x128];
-    char* unk128;  // 128
+    char* worldSpace;  // 128  src: GUESS (low) (field of TESObjectCELL)
 };
 static_assert(sizeof(Struct_140620360_obj) == 0x130, "Struct_140620360_obj layout");
 }
@@ -67,7 +67,7 @@ unsigned char ReferenceInitialData::GetLocationCellAndWorld(void* arpCell__p, vo
         if (((char*)obj)[0x40] & 1)
             flaggedObj = 0;
         else
-            flaggedObj = (Opaque_140620360_flaggedObj*)((Struct_140620360_obj*)obj)->unk128;
+            flaggedObj = (Opaque_140620360_flaggedObj*)((Struct_140620360_obj*)obj)->worldSpace;
         arpWorld->flaggedObj = flaggedObj;
     }
     return found;  // src: GUESS (low)

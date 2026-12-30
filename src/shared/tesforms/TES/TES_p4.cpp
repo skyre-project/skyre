@@ -46,7 +46,7 @@ namespace {
 // Struct_1401a3f40_item: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401a3f40_item {
     unsigned char _pad_0[0x160];
-    unsigned long long unk160;  // 160
+    unsigned long long lightingTemplate;  // 160  src: GUESS (low) (field of TESWorldSpace)
 };
 static_assert(sizeof(Struct_1401a3f40_item) == 0x168, "Struct_1401a3f40_item layout");
 }
@@ -112,7 +112,7 @@ namespace {
 // Struct_1401a2100_ref: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401a2100_ref {
     unsigned char _pad_0[0x40];
-    unsigned char unk40;  // 40
+    unsigned char cellFlags;  // 40  src: GUESS (low) (field of TESObjectCELL)
     unsigned char _pad_41[0xE7];
     long long refCell;  // 128  src: GUESS (low)
 };
@@ -172,8 +172,8 @@ extern "C" void* DAT_1421a05f8;
 namespace {
 // Struct_1401a49f0_item: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401a49f0_item {
-    void* unk00;                        // 00
-    unsigned short unk08;               // 08
+    void* actorBase;                        // 00  src: GUESS (medium)
+    unsigned short count;               // 08  src: GUESS (medium)
     unsigned char _pad_A[0x6];
 };
 static_assert(sizeof(Struct_1401a49f0_item) == 0x10, "Struct_1401a49f0_item layout");
@@ -205,7 +205,7 @@ namespace {
 // Struct_1401a45c0_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401a45c0_target {
     unsigned char _pad_0[0x40];
-    unsigned char unk40;  // 40
+    unsigned char cellFlags;  // 40  src: GUESS (low) (field of TESObjectCELL)
     unsigned char _pad_41[0x7];
 };
 static_assert(sizeof(Struct_1401a45c0_target) == 0x48, "Struct_1401a45c0_target layout");
@@ -225,7 +225,7 @@ namespace {
 // Struct_1401a8a30_refA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401a8a30_refA {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1401a8a30_refA) == 0x10, "Struct_1401a8a30_refA layout");
@@ -234,7 +234,7 @@ namespace {
 // Struct_1401a8ca0_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401a8ca0_p {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401a8ca0_p) == 0xC, "Struct_1401a8ca0_p layout");
 }
@@ -320,7 +320,7 @@ namespace {
 // Struct_1401a9f10_ctx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401a9f10_ctx {
     unsigned char _pad_0[0x30190];
-    char* unk30190;  // 30190
+    char* portalGraphEntry;  // 30190  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401a9f10_ctx) == 0x30198, "Struct_1401a9f10_ctx layout");
 }
@@ -380,7 +380,7 @@ namespace {
 namespace {
 // Struct_1401abad0_gridSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401abad0_gridSlot {
-    void* unk00;  // 00
+    void* cell;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401abad0_gridSlot) == 0x8, "Struct_1401abad0_gridSlot layout");
 }
@@ -461,7 +461,7 @@ bool TES::IsCellInLoadedArea(void* ref__p, char outer /* src: GUESS (medium) */)
         // An interior cell is current: only that exact ref matches.
         if (this->interiorCell != 0) return (char*)ref == (char*)this->interiorCell;
         long long refCell;  // src: GUESS (low) (ref+0x128 pointer, zeroed when flag bit 0x40 set)
-        if ((ref->unk40 & 1) == 0)
+        if ((ref->cellFlags & 1) == 0)
             refCell = ref->refCell;
         else
             refCell = 0;  // src: GUESS (low)
@@ -769,7 +769,7 @@ void TES::SetAtmosphere(TESObjectCELL* cell /* src: GUESS (medium) */) {
         worldValue = 0;
         if (loadMode == 3 && this->worldSpace != nullptr) {
             flagSet = TESWorldSpace_GetNoSky(this->worldSpace);
-            worldValue = ((Struct_1401a3f40_item*)this->worldSpace)->unk160;
+            worldValue = ((Struct_1401a3f40_item*)this->worldSpace)->lightingTemplate;
             if (worldValue != 0) {
                 loadMode = 2 - (flagSet != 0 ? 1 : 0);
             }
@@ -920,8 +920,8 @@ unsigned int TES::GetDeadCount(TESNPC* key /* src: GUESS (medium) */) {
             Struct_1401a49f0_item* item = (Struct_1401a49f0_item*)*(char**)node;  // src: GUESS (medium) (list entry payload)
             if (!item)
                 break;
-            if (item->unk00 == (void*)key)
-                return item->unk08;
+            if (item->actorBase == (void*)key)
+                return item->count;
             node = node->next;
         } while (node);
     }
@@ -1287,7 +1287,7 @@ void TES::LoadGridCellIfInBounds(void* target__p) {
     SKD_FN(1401a45c0);
     Struct_1401a45c0_target* target /* src: GUESS (low) */ = (Struct_1401a45c0_target*)target__p;
     // Skip targets whose flag bit 0 is set.
-    if ((target->unk40 & 1) != 0) {
+    if ((target->cellFlags & 1) != 0) {
         return;
     }
     int gridX = 0;  // src: GUESS (medium)
@@ -1481,7 +1481,7 @@ void TES::UnloadDefaultModels() {
     Struct_1401a8a30_refA* refA = (Struct_1401a8a30_refA*)this->preloadedDefaultModels;  // src: GUESS (medium) refcounted object at +0x178
     if (refA) {
         this->preloadedDefaultModels = 0;
-        if (_InterlockedExchangeAdd((volatile long*)&refA->unk08, -1) == 1)
+        if (_InterlockedExchangeAdd((volatile long*)&refA->refCount, -1) == 1)
             ((PolymorphicObject*)refA)->DeletingDtor(1);
     }
     NiRefObject* refB = (NiRefObject*)this->bloodDecalPreload1;  // src: GUESS (medium) refcounted object at +0x168
@@ -1499,7 +1499,7 @@ void TES::UnPreloadForms() {
     Struct_1401a8ca0_p* p = (Struct_1401a8ca0_p*)this->preloadedForms;
     if (p) {
         this->preloadedForms = 0;
-        if (_InterlockedExchangeAdd((volatile long*)&p->unk08, -1) == 1)
+        if (_InterlockedExchangeAdd((volatile long*)&p->refCount, -1) == 1)
             ((PolymorphicObject*)p)->DeletingDtor(1);
     }
 }
@@ -1614,7 +1614,7 @@ int TES::AddMultiBoundsToDebugLines(void* ctx__p) {
     char Buffer[272];  // src: GUESS (medium) (scratch buffer passed to sprintf_s, cap 0xFF)
     unsigned int roomIndex;  // src: GUESS (medium) (loop index over room array)
     int result = 0;  // src: GUESS (medium) (sprintf_s return value, returned at end)
-    BSPortalGraphEntry_ResetRoomAccumList((BSPortalGraphEntry*)ctx->unk30190);
+    BSPortalGraphEntry_ResetRoomAccumList((BSPortalGraphEntry*)ctx->portalGraphEntry);
     {
         // Reset per-room flag at +0x40 on every room in the portal graph's list.
         Struct_1401a9f10* portalGraph /* src: GUESS (medium) */ = (Struct_1401a9f10*)*(char**)&g_pMainShadowSceneNode->portalGraph;
@@ -1726,9 +1726,9 @@ void TES::SetHideLandBlendPassForGridCell(unsigned int x /* src: GUESS (medium) 
     SKD_FN(1401abad0);
     TES* grid /* src: GUESS (low) */ = this;
     Struct_1401abad0_gridSlot* gridSlot = (Struct_1401abad0_gridSlot*)((void** (*)(void* grid, unsigned int x, unsigned int y))GridCellArray_Get)(grid->gridCells, x, y);  // src: GUESS (medium)
-    if (gridSlot != nullptr && gridSlot->unk00 != nullptr) {
+    if (gridSlot != nullptr && gridSlot->cell != nullptr) {
         for (int subIndex = 0; subIndex < 4; ++subIndex) {  // src: GUESS (medium)
-            TESObjectLAND* land = ((TESObjectLAND * (*)(TESObjectCELL * obj)) TESObjectCELL_GetLand_bcbf0)((TESObjectCELL*)gridSlot->unk00);  // src: GUESS (medium)
+            TESObjectLAND* land = ((TESObjectLAND * (*)(TESObjectCELL * obj)) TESObjectCELL_GetLand_bcbf0)((TESObjectCELL*)gridSlot->cell);  // src: GUESS (medium)
             BSGeometry* record = (BSGeometry*)TESObjectLAND_GetGeometry_b0fc0(land, subIndex);  // src: GUESS (medium)
             if (record != nullptr) {
                 BSShaderProperty_SetFlags(record->shaderProperty, 0x2e, flag ^ 1);

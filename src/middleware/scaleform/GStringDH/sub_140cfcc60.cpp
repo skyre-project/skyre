@@ -15,7 +15,7 @@ namespace {
 // Struct_140cfcc60_block: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cfcc60_block {
     long long size;                    // 00  src: GUESS (low)
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140cfcc60_block) == 0x10, "Struct_140cfcc60_block layout");
@@ -34,7 +34,7 @@ extern "C" long long* sub_140cfcc60(GStringDH* out /* src: GUESS (high) */, long
         // allocate through owner's vcall at slot 0x50, then fill block header
         block = (Struct_140cfcc60_block*)(*(long long (**)(long long, long long, long long))(*(long long*)owner + 0x50))(owner, size + 0x10, 0);
         *(char*)&((Struct_140cfcc60_block_b*)((char*)block + size))->unk0C = 0;
-        block->unk08 = 1;
+        block->refCount = 1;
         block->size = size;
     } else {
         // no size: use the static sentinel block and bump its counter

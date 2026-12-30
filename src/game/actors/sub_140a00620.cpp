@@ -8,7 +8,7 @@ struct BSScript__IVirtualMachine;
 namespace {
 // Struct_140a00620_nameRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a00620_nameRef {
-    void* unk00;  // 00
+    void* actorValueName;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a00620_nameRef) == 0x8, "Struct_140a00620_nameRef layout");
 }
@@ -18,9 +18,9 @@ extern "C" char DAT_1419952c0[];
 
 // body: MUDCRAB (skyrim_shared/actors/Actor_a00620.cpp)
 extern "C" float sub_140a00620(BSScript__Internal__VirtualMachine* self /* src: GUESS (low) */, unsigned int reportFlags /* src: GUESS (low) */, Actor* owner /* src: GUESS (low) */, Struct_140a00620_nameRef* nameRef /* src: GUESS (medium) */) {
-    unsigned int avId = ActorValueList_LookupActorValueByName(nameRef->unk00);  // src: GUESS (medium)
+    unsigned int avId = ActorValueList_LookupActorValueByName(nameRef->actorValueName);  // src: GUESS (medium)
     if (avId == 0xA4) {  // 0xA4 is the "not found" sentinel
-        SkyrimScript_LogAVError(nameRef->unk00, str_DoesNotExist, self, reportFlags);
+        SkyrimScript_LogAVError(nameRef->actorValueName, str_DoesNotExist, self, reportFlags);
         return 0.0f;
     }
     return owner->GetActorValuePercentage(avId);

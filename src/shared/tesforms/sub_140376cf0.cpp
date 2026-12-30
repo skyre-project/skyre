@@ -18,7 +18,7 @@ struct TESQuest;
 namespace {
 // Struct_140376cf0_cursor: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140376cf0_cursor {
-    long long unk00;                    // 00
+    long long stageItem;                    // 00  src: GUESS (medium)
     long long next;                    // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140376cf0_cursor) == 0x10, "Struct_140376cf0_cursor layout");
@@ -64,7 +64,7 @@ extern "C" char sub_140376cf0(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, 
         Struct_140376cf0_cursor* cursor = (Struct_140376cf0_cursor*)&recList;  // src: GUESS (medium)
         char Destination[272];  // src: GUESS (medium) (output buffer for log text)
         do {
-            TESQuestStageItem* item = (TESQuestStageItem*)(cursor->unk00);  // src: GUESS (high)
+            TESQuestStageItem* item = (TESQuestStageItem*)(cursor->stageItem);  // src: GUESS (high)
             if (!item)
                 break;
             TESQuest* quest = item->owner;  // src: GUESS (medium)

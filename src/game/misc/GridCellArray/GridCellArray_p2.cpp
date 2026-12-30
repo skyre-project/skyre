@@ -41,7 +41,7 @@ namespace {
 // Struct_140227210_cell: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140227210_cell {
     unsigned char _pad_0[0x44];
-    unsigned char unk44;  // 44
+    unsigned char cellState;  // 44  src: GUESS (medium)
     unsigned char _pad_45[0x3];
 };
 static_assert(sizeof(Struct_140227210_cell) == 0x48, "Struct_140227210_cell layout");
@@ -363,7 +363,7 @@ bool GridCellArray::HasAllCellsLoaded() {
         if (!ok)
             break;
         Struct_140227210_cell* cell = (Struct_140227210_cell*)self->cells[i];
-        if (!cell || cell->unk44 != 4)
+        if (!cell || cell->cellState != 4)
             ok = false;
     }
     return ok;

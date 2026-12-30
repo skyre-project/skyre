@@ -80,7 +80,7 @@ static_assert(sizeof(Struct_14105a5b0_cur) == 0x10, "Struct_14105a5b0_cur layout
 namespace {
 // Struct_14105a5b0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14105a5b0_self {
-    Struct_14105a5b0_unk00* unk00;  // 00
+    Struct_14105a5b0_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x38];
     void* context;  // 40  src: GUESS (low)
 };
@@ -108,7 +108,7 @@ extern "C" char* sub_14105a5b0(Struct_14105a5b0_self* self /* src: GUESS (high) 
     if (!self) return 0;
     bhkRigidBody* fallback = 0;  // src: GUESS (medium) result of sub_1402fa190 on the a1[8] object [retyped fallback -> bhkRigidBody: GUESS (confidence: medium), read off the code]
     Struct_14105a5b0_best* best = 0;  // src: GUESS (medium) lowest-key child candidate so far
-    Struct_14105a5b0_owner* owner = (Struct_14105a5b0_owner*)(*(char* (**)(void*))(self->unk00)->unk18)(self);  // src: GUESS (medium) child-list owner from vcall +0x18
+    Struct_14105a5b0_owner* owner = (Struct_14105a5b0_owner*)(*(char* (**)(void*))(self->vtbl)->unk18)(self);  // src: GUESS (medium) child-list owner from vcall +0x18
     float bestKey = 0.0f;  // src: GUESS (medium) key of best
     if (owner) {
         unsigned short childCount = owner->childCount;  // src: GUESS (medium) count at +0x122

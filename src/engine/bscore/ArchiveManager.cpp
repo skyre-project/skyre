@@ -24,7 +24,7 @@ namespace {
 // Struct_140eb50b0_DAT_1433016c8: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140eb50b0_DAT_1433016c8 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140eb50b0_DAT_1433016c8) == 0x14, "Struct_140eb50b0_DAT_1433016c8 layout");
 }
@@ -83,7 +83,7 @@ namespace {
 // Struct_140eb53b0_newArc: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140eb53b0_newArc {
     unsigned char _pad_0[0x188];
-    int unk188;  // 188
+    int _refCount;  // 188  src: GUESS (low) (field of Archive)
 };
 static_assert(sizeof(Struct_140eb53b0_newArc) == 0x18C, "Struct_140eb53b0_newArc layout");
 }
@@ -165,7 +165,7 @@ namespace {
 // Struct_140eb5d20_DAT_1433016c8: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140eb5d20_DAT_1433016c8 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140eb5d20_DAT_1433016c8) == 0x14, "Struct_140eb5d20_DAT_1433016c8 layout");
 }
@@ -188,7 +188,7 @@ namespace {
 // Struct_140eb4e20_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140eb4e20_obj {
     unsigned char _pad_0[0x188];
-    unsigned char unk188[0x8];  // 188  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 188  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140eb4e20_obj) == 0x190, "Struct_140eb4e20_obj layout");
 }
@@ -335,7 +335,7 @@ char ArchiveManager::CloseArchive(const char* Source) {
         return 0;
     Struct_140eb53b0* match = 0;  // src: GUESS (medium) first table entry whose name equals the resolved path
     if (ArchiveManager_pArchiveList) {
-        unsigned count = ((Struct_140eb50b0_DAT_1433016c8*)ArchiveManager_pArchiveList)->unk10;  // src: GUESS (medium) entry count at +0x10
+        unsigned count = ((Struct_140eb50b0_DAT_1433016c8*)ArchiveManager_pArchiveList)->count;  // src: GUESS (medium) entry count at +0x10
         if (count) {
             long long* entry = *(long long**)ArchiveManager_pArchiveList;  // src: GUESS (medium) cursor over entry array
             long long* entryEnd = (long long*)((char*)*(long long**)ArchiveManager_pArchiveList + 8 * count);  // src: GUESS (medium) one past last entry
@@ -459,7 +459,7 @@ long long ArchiveManager::GetFile(char* path /* src: GUESS (medium) */, s64 open
                         Struct_140eb53b0_newArc* newArc = (Struct_140eb53b0_newArc*)*arcIt;  // src: GUESS (medium)
                         Struct_140eb53b0_oldArc* oldArc = (Struct_140eb53b0_oldArc*)ArchiveManager_spLastArchive;  // src: GUESS (medium)
                         if ((char*)oldArc != (char*)newArc) {
-                            if (newArc) _InterlockedIncrement((volatile long*)&newArc->unk188);
+                            if (newArc) _InterlockedIncrement((volatile long*)&newArc->_refCount);
                             ArchiveManager_spLastArchive = (char*)newArc;
                             if (oldArc) RcDecNN(&oldArc->unk180);
                         }
@@ -552,7 +552,7 @@ void ArchiveManager::AddToFileList(Struct_140eb3600* nodeList /* src: GUESS (med
                 node = (Struct_140eb3600*)node->next;
             } while (node);
         }
-        unsigned handlerCount = ((Struct_140eb5d20_DAT_1433016c8*)(*(char**)&ArchiveManager_pArchiveList))->unk10;  // src: GUESS (medium)
+        unsigned handlerCount = ((Struct_140eb5d20_DAT_1433016c8*)(*(char**)&ArchiveManager_pArchiveList))->count;  // src: GUESS (medium)
         if (handlerCount) {
             long long* it = *(long long**)(*(char**)&ArchiveManager_pArchiveList);  // src: GUESS (medium)
             long long* end = it + handlerCount;
@@ -704,7 +704,7 @@ void ArchiveManager::RegisterGlobalRefCountedObject() {
                 arr->data[idx] = obj;
                 // AddRef on the appended object (refcount at +0x188)
                 if (obj)
-                    _InterlockedIncrement((volatile long*)((Struct_140eb4e20_obj*)obj)->unk188);
+                    _InterlockedIncrement((volatile long*)((Struct_140eb4e20_obj*)obj)->refCount);
             }
         }
     } catch (...) {

@@ -31,7 +31,7 @@ struct TagScope {
 
 extern "C" GrabActorEffect* sub_1405c79d0(Actor* ctorArg0 /* src: GUESS (low) */, MagicItem* ctorArg1 /* src: GUESS (low) */, Struct_1405baa30* ctorArg2 /* src: GUESS (low) */) {
     ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)*((char**)__readgsqword(0x58) + g_tls_index);  // src: GUESS (medium) per-thread block
-    unsigned* tagSlot = &tlsBase->allocTag;  // src: GUESS (medium) thread tag field
+    unsigned* tagSlot = &tlsBase->memContext;  // src: GUESS (medium) thread tag field
     TagScope guard(tagSlot);  // src: GUESS (medium) RAII tag restore
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);

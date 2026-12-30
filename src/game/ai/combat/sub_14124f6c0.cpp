@@ -12,9 +12,9 @@ namespace {
 // Struct_14124f6c0_bounds: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14124f6c0_bounds {
     unsigned char _pad_0[0x84];
-    float unk84;  // 84
+    float minZ;  // 84  src: GUESS (medium)
     unsigned char _pad_88[0x8];
-    float unk90;  // 90
+    float maxZ;  // 90  src: GUESS (medium)
     unsigned char _pad_94[0x4];
 };
 static_assert(sizeof(Struct_14124f6c0_bounds) == 0x98, "Struct_14124f6c0_bounds layout");
@@ -60,9 +60,9 @@ extern "C" bool sub_14124f6c0(Struct_14124b080* ctx /* src: GUESS (low) */, unsi
             continue;
         Struct_14124f6c0_bounds* bounds = (Struct_14124f6c0_bounds*)ctx->obstacleData;  // src: GUESS (medium) bounds record of the navmesh
         float recZ = recPos[2] + dz;  // src: GUESS (medium) record height after offset
-        if (recZ > fMaxHeightFromObstacleBoxToToNavmesh_Pathfinding + bounds->unk90)
+        if (recZ > fMaxHeightFromObstacleBoxToToNavmesh_Pathfinding + bounds->maxZ)
             continue;
-        if (recZ >= bounds->unk84 - fMaxHeightFromNavmeshToObstacleBoxBottom_Pathfinding)
+        if (recZ >= bounds->minZ - fMaxHeightFromNavmeshToObstacleBoxBottom_Pathfinding)
             return false;
     }
     return !IsPointInBox(centroid, &ctx->obstacleData, fMaxHeightFromNavmeshToObstacleBoxBottom_Pathfinding, fMaxHeightFromObstacleBoxToToNavmesh_Pathfinding);

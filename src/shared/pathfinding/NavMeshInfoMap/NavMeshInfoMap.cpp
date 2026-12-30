@@ -58,7 +58,7 @@ namespace {
 // Struct_1404c3b90_nav: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404c3b90_nav {
     unsigned char _pad_0[0x28];
-    void* unk28;  // 28
+    void* navMesh;  // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1404c3b90_nav) == 0x30, "Struct_1404c3b90_nav layout");
 }
@@ -365,9 +365,9 @@ namespace {
 // Struct_1404c5510_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404c5510_a1 {
     unsigned char _pad_0[0x6C];
-    unsigned int unk6C;  // 6C
+    unsigned int capacity;  // 6C  src: GUESS (medium)
     unsigned char _pad_70[0x18];
-    void* unk88;  // 88
+    void* entries;  // 88  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404c5510_a1) == 0x90, "Struct_1404c5510_a1 layout");
 }
@@ -415,7 +415,7 @@ namespace {
 // Struct_1404c5630_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404c5630_self {
     unsigned char _pad_0[0x88];
-    unsigned char unk88[0x8];  // 88  src: SHAPE (embedded object: address only)
+    unsigned char infoMap[0x8];  // 88  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404c5630_self) == 0x90, "Struct_1404c5630_self layout");
 }
@@ -612,12 +612,12 @@ bool NavMeshInfoMap::Load(TESFile* apFile /* name src: FO4_PDB */) {
                 Struct_1404c3b90_nav* nav = (Struct_1404c3b90_nav*)static_cast<BSNavmeshInfoMap&>(*this).GetNavmeshInfo(info->unk00);  // src: GUESS (medium)
                 if (nav) {
                     NavMesh* ref = 0;  // src: GUESS (medium)
-                    char* p = (char*)nav->unk28;  // src: GUESS (low)
+                    char* p = (char*)nav->navMesh;  // src: GUESS (low)
                     NavMesh* obj = (NavMesh*)(p ? p - 0x28 : 0);  // src: GUESS (low)
                     if (obj) {
                         _InterlockedIncrement((volatile long*)&obj->_refCount);
                         ref = obj;
-                        p = (char*)nav->unk28;
+                        p = (char*)nav->navMesh;
                     }
                     NavMeshInfo_CopyTo((char*)info, (char*)nav);
                     if (p)
@@ -1075,9 +1075,9 @@ void NavMeshInfoMap::ForEach_1404c5510(void* visitor /* src: GUESS (high) */) {
     Entry_1404c5510* end = 0;
     int status = 1;
 
-    Entry_1404c5510* entries = (Entry_1404c5510*)((Struct_1404c5510_a1*)this)->unk88;
+    Entry_1404c5510* entries = (Entry_1404c5510*)((Struct_1404c5510_a1*)this)->entries;
     if (entries) {
-        end = entries + ((Struct_1404c5510_a1*)this)->unk6C;
+        end = entries + ((Struct_1404c5510_a1*)this)->capacity;
         bool found = false;
         cur = entries;
         do {
@@ -1111,7 +1111,7 @@ void NavMeshInfoMap::AddNavMeshInfo(unsigned* info /* src: GUESS (medium) */) {
     Locker_1404c5630 lk((char*)&((NavMeshInfoMap*)self)->mapLock);  // src: GUESS (medium) -- map lock
     unsigned key = *info;  // src: GUESS (high) -- formID is the map key
     char scratch;  // src: GUESS (low) -- unused out-parameter
-    ((bool (*)(void* map, const unsigned* key, void* const* value, void* unused))BSTHashMap_u32_NavMeshInfo_insert_or_assign)(((Struct_1404c5630_self*)self)->unk88, &key, (void**)&value, &scratch);
+    ((bool (*)(void* map, const unsigned* key, void* const* value, void* unused))BSTHashMap_u32_NavMeshInfo_insert_or_assign)(((Struct_1404c5630_self*)self)->infoMap, &key, (void**)&value, &scratch);
     if (((NavMeshInfoMap*)self)->init) NavMeshInfoMap_AddInfoToCellKeyMap(self, info);
     self->SetAltered(true);
 }

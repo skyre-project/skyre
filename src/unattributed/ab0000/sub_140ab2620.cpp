@@ -8,13 +8,13 @@ namespace {
 // Struct_140ab2620_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ab2620_self {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int crc;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ab2620_self) == 0x14, "Struct_140ab2620_self layout");
 }
 
 extern "C" int sub_140ab2620(hkCrc32StreamWriter* self, const uint8_t* buf, int count) {
-    uint32_t crc = ((Struct_140ab2620_self*)self)->unk10;  // src: GUESS (medium) running CRC state
+    uint32_t crc = ((Struct_140ab2620_self*)self)->crc;  // src: GUESS (medium) running CRC state
     ptrdiff_t n = count;  // src: GUESS (medium) widened length
     for (int64_t i = 0; i < n; ++i) {  // src: GUESS (high) byte index
         uint32_t c = (uint8_t)(crc ^ buf[i]);  // src: GUESS (medium) working CRC value
@@ -27,6 +27,6 @@ extern "C" int sub_140ab2620(hkCrc32StreamWriter* self, const uint8_t* buf, int 
         }
         crc = (crc >> 8) ^ c;
     }
-    ((Struct_140ab2620_self*)self)->unk10 = crc;
+    ((Struct_140ab2620_self*)self)->crc = crc;
     return count;
 }

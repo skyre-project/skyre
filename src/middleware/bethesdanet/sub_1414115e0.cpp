@@ -6,8 +6,8 @@ namespace {
 // Struct_1414115e0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414115e0_a2 {
     unsigned char _pad_0[0x968];
-    unsigned char unk968[0x4];          // 968  src: SHAPE (embedded object: address only)
-    unsigned char unk96C[0x4];          // 96C  src: SHAPE (embedded object: address only)
+    unsigned char width[0x4];          // 968  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char height[0x4];          // 96C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414115e0_a2) == 0x970, "Struct_1414115e0_a2 layout");
 }
@@ -20,5 +20,5 @@ extern "C" bool sub_1414115e0(void* json /* src: GUESS (low) */, Struct_1414115e
     v[1] = json;
     v[2] = error;
     v[3] = request;
-    return ReadJsonInt(v, "width", &object->unk968, 0, false) && ReadJsonInt(v, "height", &object->unk96C, 0, false);
+    return ReadJsonInt(v, "width", &object->width, 0, false) && ReadJsonInt(v, "height", &object->height, 0, false);
 }

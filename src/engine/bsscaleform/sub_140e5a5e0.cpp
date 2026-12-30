@@ -5,7 +5,7 @@ namespace {
 // Struct_140e5a5e0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e5a5e0_self {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];  // 28  src: SHAPE (embedded object: address only)
+    unsigned char hashSet[0x8];  // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e5a5e0_self) == 0x30, "Struct_140e5a5e0_self layout");
 }
@@ -17,7 +17,7 @@ extern "C" void GHashSetBase_Clear_e73c0(void* p);  // 140de73c0
 extern "C" GMemoryHeap* DAT_143275ae0;
 
 extern "C" void** sub_140e5a5e0(Struct_140e5a5e0_self* self /* src: GUESS (low) */, char flags /* src: GUESS (medium) */) {
-    GHashSetBase_Clear_e73c0(&self->unk28);  // src: GUESS (low)
+    GHashSetBase_Clear_e73c0(&self->hashSet);  // src: GUESS (low)
     // Virtual call on the global manager, passing the object's field at index 2.
     GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, ((void**)self)[2]);
     GRefCountImplCore_dtor_f3100(self);  // src: GUESS (low)

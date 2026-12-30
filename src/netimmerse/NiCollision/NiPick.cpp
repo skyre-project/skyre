@@ -80,7 +80,7 @@ static_assert(sizeof(Struct_140fcd210_children) == 0x128, "Struct_140fcd210_chil
 namespace {
 // Struct_140f1f810_array: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140f1f810_array {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     void* buffer;                        // 08  src: GUESS (low)
     unsigned short capacity;               // 10  src: GUESS (low)
     unsigned char freeIndex[0x4];           // 12  src: GUESS (low)
@@ -110,7 +110,7 @@ NiPick* NiPick::Construct(unsigned short cap /* src: GUESS (medium) array capaci
     NiPick* self = this;
   self->root = 0;
   Struct_140f1f810_array* array = (Struct_140f1f810_array*)&self->pickResults;  // src: GUESS (medium) embedded NiTArray
-  array->unk00 = vtbl_141a50900;
+  array->vtbl = vtbl_141a50900;
   array->capacity = cap;
   array->growBy = w;
   (*(unsigned*)&array->freeIndex) = 0;
@@ -121,7 +121,7 @@ NiPick* NiPick::Construct(unsigned short cap /* src: GUESS (medium) array capaci
     EH(buf = NiBSScrapAdapter_AllocateFromBSScrap((unsigned)cap * 8));
     array->buffer = buf;
   }
-  array->unk00 = vtbl_141a50920;
+  array->vtbl = vtbl_141a50920;
   array->resultsCount = 0;
   *(long long*)self = 0;
   self->intersectType = 1;

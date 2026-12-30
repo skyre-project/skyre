@@ -5,7 +5,7 @@ namespace {
 // Struct_1403b9e70_map: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403b9e70_map {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char nameMap[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403b9e70_map) == 0x10, "Struct_1403b9e70_map layout");
 }
@@ -15,7 +15,7 @@ extern "C" unsigned char BSTHashMap_Find_bb040(void* map, void* key, void* out);
 
 extern "C" long long sub_1403b9e70(Struct_1403b9e70_map* map /* src: GUESS (medium) */, s64* key /* src: GUESS (medium) */) {
     long long lookupOut;  // src: GUESS (medium)
-    if (*key && *(char*)(*key) && (lookupOut = 0, BSTHashMap_Find_bb040(&map->unk08, key, &lookupOut)) && lookupOut)
+    if (*key && *(char*)(*key) && (lookupOut = 0, BSTHashMap_Find_bb040(&map->nameMap, key, &lookupOut)) && lookupOut)
         return lookupOut + 0x20;
     return 0;
 }

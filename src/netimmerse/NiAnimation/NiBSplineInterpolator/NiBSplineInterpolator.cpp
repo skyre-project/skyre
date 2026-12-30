@@ -37,8 +37,8 @@ namespace {
 // Struct_140f97850_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f97850_this {
     unsigned char _pad_0[0x20];
-    void* unk20;                        // 20
-    char* unk28;                        // 28
+    void* splineData;                        // 20  src: GUESS (low)
+    char* basisData;                        // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f97850_this) == 0x30, "Struct_140f97850_this layout");
 }
@@ -225,12 +225,12 @@ unsigned int NiBSplineInterpolator::GetControlPointCount(unsigned short index /*
     SKD_FN(140f97850);
     // slot 0x39 (header name vf39) returns the count
     unsigned short cnt = ((unsigned short (*)(void*))(*(const NiBSplineInterpolator_vtbl**)this)->GetChannelCount)(this);  // src: GUESS (medium)
-    if (index >= cnt || !((Struct_140f97850_this*)this)->unk20)
+    if (index >= cnt || !((Struct_140f97850_this*)this)->splineData)
         return 0;
     unsigned int rawIndex = ((unsigned int (*)(void*, unsigned short))(*(const NiBSplineInterpolator_vtbl**)this)->GetControlHandle)(this, index);  // src: GUESS (medium)
     if (rawIndex == 0xFFFF)
         return 0;
-    return *(unsigned int*)NiBSplineBasisData_GetDegree3Basis(((Struct_140f97850_this*)this)->unk28);
+    return *(unsigned int*)NiBSplineBasisData_GetDegree3Basis(((Struct_140f97850_this*)this)->basisData);
 }
 
 // sub_140f978d0  name: NiBSplineInterpolator::GetAllocatedSize  // src: FNV_XBOX_PDB (vtable slot 0x3f of NiBSplineInterpolator, by order between named slots)

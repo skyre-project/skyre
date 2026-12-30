@@ -7,7 +7,7 @@ namespace {
 // Struct_1412bd630_v5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412bd630_v5 {
     unsigned char _pad_0[0x80];
-    void* unk80;  // 80
+    void* callback;  // 80  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412bd630_v5) == 0x88, "Struct_1412bd630_v5 layout");
 }
@@ -16,7 +16,7 @@ namespace {
 // Struct_1412bd630_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412bd630_v6 {
     unsigned char _pad_0[0x80];
-    void* unk80;  // 80
+    void* callback;  // 80  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412bd630_v6) == 0x88, "Struct_1412bd630_v6 layout");
 }
@@ -35,11 +35,11 @@ extern "C" unsigned int sub_1412bd630(unsigned long long requestId /* src: GUESS
     if (result) {
         Struct_1412bd630_v5* typedRequest = (Struct_1412bd630_v5*)RTDynamicCast_a97da(result, 0, BSPlatform_BSAsyncRequestBase_TypeDescriptor, BSAsyncRequest_u64_TypeDescriptor, 0);
         Struct_1412bd630_v6* boolRequest = (Struct_1412bd630_v6*)typedRequest;
-        if (typedRequest && typedRequest->unk80) {
+        if (typedRequest && typedRequest->callback) {
             unsigned long long resultValue[3];
             resultValue[0] = requestId;
             int status = BSPlatform_GetBNetResultFromError(key);
-            void* unk80 = boolRequest->unk80;
+            void* unk80 = boolRequest->callback;
             int savedStatus = status;
             if (!unk80) {
                 std_Xbad_function_call();

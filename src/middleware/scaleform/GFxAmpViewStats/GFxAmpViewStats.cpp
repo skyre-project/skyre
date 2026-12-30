@@ -34,7 +34,7 @@ namespace {
 // Struct_140de85f0_curNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140de85f0_curNode {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long slotCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140de85f0_curNode) == 0x10, "Struct_140de85f0_curNode layout");
 }
@@ -43,7 +43,7 @@ namespace {
 struct Struct_140de85f0_firstNode {
     unsigned char _pad_0[0x8];
     unsigned long long slotCount;           // 08  src: GUESS (low)
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+    unsigned char firstSlot[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140de85f0_firstNode) == 0x18, "Struct_140de85f0_firstNode layout");
 }
@@ -160,7 +160,7 @@ void GFxAmpViewStats::ClearAmpSourceLineStats() {
     unsigned __int64 slot = 0;  // src: GUESS (medium)
     if (firstNode) {
         unsigned __int64 slotCount = firstNode->slotCount;  // src: GUESS (low)
-        unsigned __int64* freeProbe = (unsigned __int64*)&firstNode->unk10;  // src: GUESS (medium)
+        unsigned __int64* freeProbe = (unsigned __int64*)&firstNode->firstSlot;  // src: GUESS (medium)
         do {
             // 0xFFFFFFFFFFFFFFFE marks a slot that is already on the free list
             if (*freeProbe != 0xFFFFFFFFFFFFFFFEULL) break;
@@ -172,7 +172,7 @@ void GFxAmpViewStats::ClearAmpSourceLineStats() {
     }
     while (nodePtr) {
         Struct_140de85f0_curNode* curNode = (Struct_140de85f0_curNode*)*nodePtr;  // src: GUESS (medium)
-        if (!curNode || (__int64)slot > curNode->unk08) break;
+        if (!curNode || (__int64)slot > curNode->slotCount) break;
         *(unsigned __int64*)((__int64)curNode + 0x28 * slot + 0x30) = 0;
         unsigned __int64 curCount = *(unsigned __int64*)(*nodePtr + 0x8);  // src: GUESS (low)
         if ((__int64)slot <= (__int64)curCount && ++slot <= curCount) {

@@ -4,7 +4,7 @@
 namespace {
 // Struct_140c83980_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c83980_a1 {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     void* contactMgr;                        // 10  src: GUESS (medium)
     unsigned short contactPointId;               // 18  src: GUESS (medium)
@@ -18,5 +18,5 @@ extern "C" long long sub_140c83980(Struct_140c83980_a1* self, long long info) {
         void* obj = self->contactMgr;
         (*(void (**)(void*, unsigned int, long long))(*(char**)obj + 0x28))(obj, w, info);
     }
-    return (*(long long (**)(void*, int, long long))(self->unk00))(self, 1, info);
+    return (*(long long (**)(void*, int, long long))(self->vtbl))(self, 1, info);
 }

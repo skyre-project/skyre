@@ -9,7 +9,7 @@ namespace {
 // Struct_140c31810_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c31810_obj {
     unsigned char _pad_0[0xB];
-    unsigned char unk0B;  // 0B
+    unsigned char flags;  // 0B  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140c31810_obj) == 0x10, "Struct_140c31810_obj layout");
@@ -18,5 +18,5 @@ extern "C" void hkPredGskAgent3_createZombie(Opaque_140c2fa90_a1* a1, unsigned c
 
 // Forwards only when flag bit 0x20 at offset 0xB is set; otherwise a no-op.
 extern "C" void sub_140c31810(Opaque_140c2fa90_a1* ctx /* src: GUESS (low) */, Struct_140c31810_obj* obj /* src: GUESS (low) */, unsigned short arg /* src: GUESS (low) */) {
-    if (obj->unk0B & 0x20) hkPredGskAgent3_createZombie(ctx, (unsigned char*)obj, arg);
+    if (obj->flags & 0x20) hkPredGskAgent3_createZombie(ctx, (unsigned char*)obj, arg);
 }

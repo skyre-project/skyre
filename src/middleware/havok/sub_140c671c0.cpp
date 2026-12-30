@@ -9,7 +9,7 @@ namespace {
 // Struct_140c671c0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c671c0_a1 {
     unsigned char _pad_0[0xC];
-    int unk0C;  // 0C
+    int hashMask;  // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c671c0_a1) == 0x10, "Struct_140c671c0_a1 layout");
 }
@@ -18,7 +18,7 @@ extern "C" int hkMapBase_hkDataObject_Handle_hkDataObject_Handle_findKey(void* a
 
 extern "C" bool* sub_140c671c0(Struct_140c671c0_a1* self, bool* out /* src: GUESS (medium) */, __m128i* key) {
     __m128i keyCopy = _mm_loadu_si128(key);
-    bool r = (hkMapBase_hkDataObject_Handle_hkDataObject_Handle_findKey(self, &keyCopy) <= self->unk0C);
+    bool r = (hkMapBase_hkDataObject_Handle_hkDataObject_Handle_findKey(self, &keyCopy) <= self->hashMask);
     *out = r;
     return out;
 }

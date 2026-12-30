@@ -13,7 +13,7 @@ namespace {
 // Struct_141090bf0_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141090bf0_base {
     unsigned char _pad_0[0x768];
-    unsigned int allocTag;  // 768  src: GUESS (medium)
+    unsigned int memContext;  // 768  // src: LE_MAP (etMemContextS)
 };
 static_assert(sizeof(Struct_141090bf0_base) == 0x76C, "Struct_141090bf0_base layout");
 }
@@ -50,7 +50,7 @@ static_assert(sizeof(Struct_141090bf0_t) == 0x38, "Struct_141090bf0_t layout");
 namespace {
 // Struct_141090bf0_v7: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141090bf0_v7 {
-    Struct_141090bf0_unk00* unk00;  // 00
+    Struct_141090bf0_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x18];
     char flags;  // 20  src: GUESS (medium)
     unsigned char _pad_21[0x7];
@@ -78,7 +78,7 @@ void* bhkUnaryAction::ProcessEntity(char* target /* src: GUESS (medium) */) {
     ModuleTlsBlock** tls = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium) thread-local storage block
     Struct_141090bf0_base* base = (Struct_141090bf0_base*)tls[(unsigned)g_tls_index];  // src: GUESS (medium) per-thread data base
     void* r = base;  // src: GUESS (low) return value, seeded from TLS base
-    unsigned* slot = &base->allocTag;  // src: GUESS (medium) thread-state slot holding a tag
+    unsigned* slot = &base->memContext;  // src: GUESS (medium) thread-state slot holding a tag
     unsigned saved = *slot;  // src: GUESS (medium) previous tag value, restored on exit
     *slot = 0x31;
     Struct_141090bf0_t* t = (Struct_141090bf0_t*)this->referencedObject;  // src: GUESS (low)
@@ -87,9 +87,9 @@ void* bhkUnaryAction::ProcessEntity(char* target /* src: GUESS (medium) */) {
     if (t) {
         Struct_141090bf0_v7* worldObj = (Struct_141090bf0_v7*)t->worldObj;  // src: GUESS (low) world/entity object
         if (worldObj) {
-            r = (*(void* (**)(void*))(worldObj->unk00)->unk138)(worldObj);
+            r = (*(void* (**)(void*))(worldObj->vtbl)->unk138)(worldObj);
             if (!r && !((Struct_141090bf0_target*)target)->lockCount) {
-                r = (*(void* (**)(void*, void*))(worldObj->unk00)->unk148)(worldObj, target);
+                r = (*(void* (**)(void*, void*))(worldObj->vtbl)->unk148)(worldObj, target);
                 if (!(worldObj->flags & 0x30)) {
                     {
                         // Log a warning: the action is being added before its targets.
@@ -99,7 +99,7 @@ void* bhkUnaryAction::ProcessEntity(char* target /* src: GUESS (medium) */) {
                         HavokError* lg = (HavokError*)hkSingleton_hkError_s_instance;  // src: GUESS (medium) logger instance
                         lg->message(1, 0x234F24FCu, logBuf, "e:\\buildagent\\work\\f683c548f9575350\\scripts\\_workspace\\code\\bshavok\\bhkunaryaction.cpp", 0xC7);
                     }
-                    r = (*(void* (**)(void*, void*))(worldObj->unk00)->unk190)(worldObj, target);
+                    r = (*(void* (**)(void*, void*))(worldObj->vtbl)->unk190)(worldObj, target);
                 }
             }
         }

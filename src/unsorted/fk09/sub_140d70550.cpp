@@ -6,7 +6,7 @@
 namespace {
 // Struct_140d70550_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d70550_self {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d70550_self) == 0x8, "Struct_140d70550_self layout");
 }
@@ -27,7 +27,7 @@ extern "C" char vtbl_141a2cfe0[];
 
 extern "C" GStrFormatter* sub_140d70550(GStrFormatter* self, Opaque_140d70550_a2* parent /* src: GUESS (medium) */, const Struct_140d70550_a3* text /* src: GUESS (low) */) {
     self->pParentFmt = parent;
-    (((Struct_140d70550_self*)self)->unk00) = vtbl_141a2cfe0;
+    (((Struct_140d70550_self*)self)->vtbl) = vtbl_141a2cfe0;
     self->IsConverted = 0;
     *(unsigned long long*)&self->Value_pStr = text->text;
     self->Value_Size = text->length;

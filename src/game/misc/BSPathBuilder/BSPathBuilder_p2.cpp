@@ -84,7 +84,7 @@ namespace {
 // Struct_141207840_nextRec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141207840_nextRec {
     unsigned char _pad_0[0x2B];
-    unsigned char unk2B;  // 2B
+    unsigned char flags;  // 2B  src: GUESS (medium)
     unsigned char _pad_2C[0x4];
 };
 static_assert(sizeof(Struct_141207840_nextRec) == 0x30, "Struct_141207840_nextRec layout");
@@ -524,7 +524,7 @@ unsigned int BSPathBuilder::BuildPathFromNavMeshSearchGoal(unsigned int goalInde
             dataBase = (char*)navData->virtualNodes;
         Struct_141207840_nextRec* nextRec = (Struct_141207840_nextRec*)&((Struct_1408e0290_a1_el*)dataBase)[(goalIndex + 1)];  // src: GUESS (medium)
         if ((int)goalIndex < navData->lastLoadedVirtualNodeIndex) {
-            if ((nextRec->unk2B & 2) != 0) {
+            if ((nextRec->flags & 2) != 0) {
                 Rec_141207840 tmp;
                 if (BSPathBuilder_FindExitPoint(this, (char*)goal, (char*)nextRec, &tmp)) {
                     BSPathingLocation_assign(goal, &tmp);

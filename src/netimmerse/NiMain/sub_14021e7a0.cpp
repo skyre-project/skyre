@@ -9,7 +9,7 @@ namespace {
 // Struct_14021e7a0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14021e7a0_node {
     unsigned char _pad_0[0x118];
-    long long unk118;  // 118
+    long long children;  // 118  src: GUESS (medium)
     unsigned char _pad_120[0x2];
     unsigned short childCount;  // 122  src: GUESS (low)
     unsigned char _pad_124[0x4];
@@ -31,7 +31,7 @@ extern "C" unsigned long long sub_14021e7a0(long long* obj /* src: GUESS (medium
         unsigned nextIdx;  // src: GUESS (medium) (next loop index)
         do {
             if ((int)lastResult == 1) return lastResult;  // early out when child reports 1
-            ret = sub_14021e7a0(*(long long**)(childOffset + node->unk118), ctx);  // src: GUESS (low)
+            ret = sub_14021e7a0(*(long long**)(childOffset + node->children), ctx);  // src: GUESS (low)
             nextIdx = (int)idx + 1;
             lastResult = ret & 0xffffffff;
             childOffset = childOffset + 8;

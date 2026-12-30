@@ -8,7 +8,7 @@ namespace {
 // Struct_141424bb0_o: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141424bb0_o {
     unsigned char _pad_0[0x2C0];
-    unsigned char unk2C0[0x8];  // 2C0  src: SHAPE (embedded object: address only)
+    unsigned char errorMessage[0x8];  // 2C0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141424bb0_o) == 0x2C8, "Struct_141424bb0_o layout");
 }
@@ -30,5 +30,5 @@ extern "C" void* sub_141424bb0(Struct_141424bb0_self* self, int code) {
     if (*msg) return msg;
     Struct_141424bb0_o* o = (Struct_141424bb0_o*)self->callback;
     if (!o) return bnet_Request_GetDefaultErrorMessage();
-    return &o->unk2C0;
+    return &o->errorMessage;
 }

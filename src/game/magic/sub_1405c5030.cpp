@@ -13,8 +13,8 @@ namespace {
 // Struct_1405c5030_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405c5030_ref {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
-    int unk28;                          // 28
+    unsigned char handleRefObject[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    int refCount;                          // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405c5030_ref) == 0x2C, "Struct_1405c5030_ref layout");
 }
@@ -44,9 +44,9 @@ extern "C" bool sub_1405c5030(MagicTargetRefHandle* pair /* src: GUESS (low) */)
     BSPointerHandleManagerInterface_GetSmartPointer_676c0(handle, &ref);
     bool differs = ref && (char*)ref != (char*)pair->handle;  // src: GUESS (medium)
     if (ref) {
-        char* handleBase = (char*)&ref->unk20;  // src: GUESS (medium) subobject at +0x20, refcount at +0x28
+        char* handleBase = (char*)&ref->handleRefObject;  // src: GUESS (medium) subobject at +0x20, refcount at +0x28
         // Release the ref; free it when the refcount drops to zero.
-        if ((_InterlockedDecrement((volatile long*)&ref->unk28) & 0x3FF) == 0)
+        if ((_InterlockedDecrement((volatile long*)&ref->refCount) & 0x3FF) == 0)
             ((NiRefObject*)handleBase)->DeleteThis();
     }
     return differs;  // src: GUESS (low)

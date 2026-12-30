@@ -7,7 +7,7 @@
 namespace {
 // Struct_141421560_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141421560_self {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];
     void* jobCollectionVtable;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0xC8];
@@ -37,7 +37,7 @@ extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long siz
 extern "C" void bnet_JobShard_dtor_f9f20(void* p);  // 1412f9f20
 
 extern "C" void* sub_141421560(Struct_141421560_self* self, char flags /* src: GUESS (medium) */) {
-    self->unk00 = bnet_RetryRequestTask_vftable;
+    self->vtbl = bnet_RetryRequestTask_vftable;
     self->jobCollectionVtable = bnet_RetryRequestTask_vftable_for_IJobCollection;
     self->observable = bnet_RetryRequestTask_vftable_for_Observable;
     bnet_Subscription_Detach((char*)&self->observable);

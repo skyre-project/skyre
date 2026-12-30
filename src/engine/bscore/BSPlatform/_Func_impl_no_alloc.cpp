@@ -7,7 +7,7 @@
 namespace {
 // Struct_1405ac2f0_dst: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405ac2f0_dst {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned char storage[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405ac2f0_dst) == 0x10, "Struct_1405ac2f0_dst layout");
@@ -26,7 +26,7 @@ namespace {
 // Struct_1412b13b0_where: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1412b13b0_where {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char capture[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412b13b0_where) == 0x10, "Struct_1412b13b0_where layout");
 }
@@ -42,7 +42,7 @@ namespace {
 // Struct_1412c38e0_dst: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412c38e0_dst {
     unsigned char _pad_0[0x8];
-    float unk08;  // 08
+    float capture;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412c38e0_dst) == 0xC, "Struct_1412c38e0_dst layout");
 }
@@ -55,7 +55,7 @@ char* _Func_impl_no_alloc::Construct_1405ac2f0(void* src__p) {
     Struct_1405ac2f0_dst* dst /* src: GUESS (medium) */ = (Struct_1405ac2f0_dst*)this;
     Struct_1405ac2f0_src* src /* src: GUESS (medium) */ = (Struct_1405ac2f0_src*)src__p;
     // Vtable is written first; the functor move below works on the constructed object.
-    dst->unk00 = std_BSPlatform_BSUserContent_Ref_vftable;
+    dst->vtbl = std_BSPlatform_BSUserContent_Ref_vftable;
     Struct_1405ac2f0_src* storage = (Struct_1405ac2f0_src*)&dst->storage;  // src: GUESS (medium) functor storage inside dst
     ((void**)dst)[8] = 0;
     void* srcFunctor = src->functor;  // src: GUESS (medium) functor pointer in source
@@ -83,7 +83,7 @@ void* _Func_impl_no_alloc::_Copy(void* where__p) {
     SKD_FN(1412b13b0);
     Struct_1412b13b0_where* where = (Struct_1412b13b0_where*)where__p;
     *(void**)where = vtbl_141ad8548;
-    *(LambdaCapture*)where->unk08 = *(const LambdaCapture*)((const char*)this + 8);
+    *(LambdaCapture*)where->capture = *(const LambdaCapture*)((const char*)this + 8);
     return where;
 }
 
@@ -93,6 +93,6 @@ void* _Func_impl_no_alloc::_Clone_to(void* dst__p) {
     SKD_FN(1412c38e0);
     Struct_1412c38e0_dst* dst = (Struct_1412c38e0_dst*)dst__p;
     *(void**)dst = vtbl_141ade898;
-    _mm_storeu_ps(&dst->unk08, _mm_loadu_ps((const float*)((const char*)this + 8)));
+    _mm_storeu_ps(&dst->capture, _mm_loadu_ps((const float*)((const char*)this + 8)));
     return dst;
 }

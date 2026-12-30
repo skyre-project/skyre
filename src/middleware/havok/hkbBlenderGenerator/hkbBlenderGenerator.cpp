@@ -291,7 +291,7 @@ struct Opaque_140b01df0_arg5;
 namespace {
 // Struct_140b01df0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b01df0_a2 {
-    void* unk00;  // 00
+    void* character;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140b01df0_a2) == 0x8, "Struct_140b01df0_a2 layout");
 }
@@ -772,7 +772,7 @@ uint64_t hkbBlenderGenerator::Generate_140b01df0(void* a2__p, void* a3__p, void*
     Opaque_140b01df0_a3* generatorState = (Opaque_140b01df0_a3*)a3__p;
     Opaque_140b01df0_a4* output = (Opaque_140b01df0_a4*)a4__p;
     (void)unusedArg;
-    Struct_140b01df0_p* p = (Struct_140b01df0_p*)a2->unk00;
+    Struct_140b01df0_p* p = (Struct_140b01df0_p*)a2->character;
     Struct_140b01df0_p50* info = (Struct_140b01df0_p50*)p->info;
     Opaque_140b01df0_arg4* bindingSet = (Opaque_140b01df0_arg4*)p->bindingSet;
     Struct_140b01df0_p20* clipInfo = info->clipInfo;

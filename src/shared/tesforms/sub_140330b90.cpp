@@ -19,7 +19,7 @@ extern "C" char sub_140330b90(TESObjectREFR* self /* src: GUESS (low) */, void* 
     ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium)
     *outTime = now;
     // per-thread flag at +0x600 gates the log call
-    if (tlsBase->unk600)
+    if (tlsBase->systemOutput)
         ConsoleLog_PrintLine(g_pConsoleLog, str_GetCurrentTimeF, now);
     return 1;
 }

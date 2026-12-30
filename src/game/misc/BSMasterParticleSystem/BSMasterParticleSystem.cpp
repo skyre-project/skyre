@@ -25,7 +25,7 @@ namespace {
 // Struct_140ff0b10_particleArray: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140ff0b10_particleArray {
     unsigned char _pad_0[0x158];
-    void* unk158;  // 158
+    void* particleData;  // 158  src: GUESS (medium)
 };
 }
 
@@ -40,7 +40,7 @@ namespace {
 // Struct_140ffb520_b: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ffb520_b {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char arraySize[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ffb520_b) == 0x18, "Struct_140ffb520_b layout");
 }
@@ -88,7 +88,7 @@ namespace {
 // Struct_140ffb0e0_dst: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ffb0e0_dst {
     unsigned char _pad_0[0x162];
-    unsigned short unk162;  // 162
+    unsigned short maxEmitterObj;  // 162  src: GUESS (low) (field of BSMasterParticleSystem)
 };
 static_assert(sizeof(Struct_140ffb0e0_dst) == 0x164, "Struct_140ffb0e0_dst layout");
 }
@@ -147,7 +147,7 @@ struct Struct_140ffba30_node {
     unsigned char _pad_0[0x78];
     unsigned int scale;  // 78  src: GUESS (medium)
     unsigned char _pad_7C[0x78];
-    char unkF4;  // F4
+    char flags;  // F4  src: GUESS (medium)
     unsigned char _pad_F5[0x3];
 };
 static_assert(sizeof(Struct_140ffba30_node) == 0xF8, "Struct_140ffba30_node layout");
@@ -162,9 +162,9 @@ namespace {
 // Struct_140ffbd50_refObj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ffbd50_refObj {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0xE8];
-    unsigned char unkF4;  // F4
+    unsigned char flags;  // F4  src: GUESS (medium)
     unsigned char _pad_F5[0x3];
 };
 static_assert(sizeof(Struct_140ffbd50_refObj) == 0xF8, "Struct_140ffbd50_refObj layout");
@@ -174,7 +174,7 @@ namespace {
 // Struct_140ffbe80_particle: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ffbe80_particle {
     unsigned char _pad_0[0x158];
-    void* unk158;  // 158
+    void* particleData;  // 158  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ffbe80_particle) == 0x160, "Struct_140ffbe80_particle layout");
 }
@@ -221,7 +221,7 @@ unsigned int BSMasterParticleSystem::GetChildParticleCount() {
     unsigned int i = 0;  // src: GUESS (high) loop index over particles
     for (; i < this->particles.size; i++) {
         char* particleArray = (char*)this->particles.data;  // src: GUESS (medium) base of the particle pointer array
-        NiParticlesData* particleSub = *(NiParticlesData**)&((Struct_140ff0b10_particleArray*)(*ARRAY_ELEMENT(char*, particleArray, i)))->unk158;  // src: GUESS (low) object hanging off each particle at +0x158
+        NiParticlesData* particleSub = *(NiParticlesData**)&((Struct_140ff0b10_particleArray*)(*ARRAY_ELEMENT(char*, particleArray, i)))->particleData;  // src: GUESS (low) object hanging off each particle at +0x158
         sum += (unsigned short)particleSub->GetActiveVertexCount();
     }
     return sum;
@@ -316,7 +316,7 @@ BSMasterParticleSystem* BSMasterParticleSystem::Construct() {
     (*(void**)this) = BSMasterParticleSystem_vftable;
     Struct_140ffb520_b* b = (Struct_140ffb520_b*)&this->emitterObjs;  // src: GUESS (medium) (emitterObjs at 0x128)
     BSTArrayHeapAllocator_ctor((char*)b);
-    BSTArrayBase_ctor((char*)&b->unk10);
+    BSTArrayBase_ctor((char*)&b->arraySize);
     BSTArrayHeapAllocator_ctor((char*)&this->particles);  // particles at 0x140
     BSTArrayBase_ctor((char*)&this->particles.size);
     this->index = -1;
@@ -368,7 +368,7 @@ void* BSMasterParticleSystem::CreateClone_140ffb0e0(NiCloningProcess* ctx) {
     TagScope scope(0x3D);
     ClonedObj* dst = new ClonedObj();
     this->NiNode::CopyMembers((NiNode*)dst, ctx);
-    ((Struct_140ffb0e0_dst*)dst)->unk162 = this->maxEmitterObj;
+    ((Struct_140ffb0e0_dst*)dst)->maxEmitterObj = this->maxEmitterObj;
     return dst;
 }
 
@@ -502,7 +502,7 @@ unsigned long long BSMasterParticleSystem::EmitParticles(NiPSysVolumeEmitter* ta
         unsigned remaining = count;  // src: GUESS (medium)
         do {
             Struct_140ffba30_node* node = (Struct_140ffba30_node*)*(char**)((char*)this->emitterObjs.data + byteOffset);  // src: GUESS (medium)
-            if (node && !(node->unkF4 & 1)) {
+            if (node && !(node->flags & 1)) {
                 ((void (*)(char*, char*))(*(NiPSysVolumeEmitter_vtbl**)target)->SetEmitterObj)((char*)target, (char*)node);
                 *(unsigned int*)&target->scale = node->scale;
                 retVal = ((unsigned long long (*)(char*, float, unsigned, void*))(*(NiPSysVolumeEmitter_vtbl**)target)->EmitParticles)((char*)target, timeStep, arg4, extra);
@@ -543,7 +543,7 @@ unsigned BSMasterParticleSystem::ClearUnreferencedEmitters() {
         if (cursor == cursorEnd)
             break;
         Struct_140ffbd50_refObj* refObj = (Struct_140ffbd50_refObj*)*cursor;  // src: GUESS (medium) refcounted object at cursor
-        if (refObj->unk08 == 1 || (refObj->unkF4 & 1)) {
+        if (refObj->refCount == 1 || (refObj->flags & 1)) {
             char** data = (char**)this->emitterObjs.data;  // src: GUESS (medium) array base
             unsigned idx = cursor - data;  // src: GUESS (medium) index of removed entry
             unsigned tailCount = count - idx - 1;  // src: GUESS (medium) entries after removed one
@@ -581,7 +581,7 @@ char BSMasterParticleSystem::ChildHasActiveParticles() {
     do {
         Struct_140ffbe80_particle* particle = (Struct_140ffbe80_particle*)*(char**)((char*)this->particles.data + byteOffset);  // src: GUESS (medium)
         if (particle) {
-            NiParticlesData* obj = (NiParticlesData*)particle->unk158;  // src: GUESS (low)
+            NiParticlesData* obj = (NiParticlesData*)particle->particleData;  // src: GUESS (low)
             if (obj->GetActiveVertexCount())
                 return 1;
         }

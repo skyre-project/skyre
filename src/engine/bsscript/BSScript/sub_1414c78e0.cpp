@@ -5,8 +5,8 @@ namespace {
 // Struct_1414c78e0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1414c78e0_self {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x28];          // 18  src: SHAPE (embedded object: address only)
-    unsigned char unk40[0x8];           // 40  src: SHAPE (embedded object: address only)
+    unsigned char tree[0x28];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char hashTable[0x8];           // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414c78e0_self) == 0x48, "Struct_1414c78e0_self layout");
 }
@@ -17,6 +17,6 @@ extern "C" void BSTScatterTableBase_KillTable_void_cdecl_c7680(void* p);  // 141
 extern "C" void BSTBTree_dtor_99650(void* p);  // 141499650
 
 extern "C" void sub_1414c78e0(Opaque_1414c78e0_self* self) {
-    BSTScatterTableBase_KillTable_void_cdecl_c7680(((Struct_1414c78e0_self*)self)->unk40);
-    BSTBTree_dtor_99650(((Struct_1414c78e0_self*)self)->unk18);
+    BSTScatterTableBase_KillTable_void_cdecl_c7680(((Struct_1414c78e0_self*)self)->hashTable);
+    BSTBTree_dtor_99650(((Struct_1414c78e0_self*)self)->tree);
 }

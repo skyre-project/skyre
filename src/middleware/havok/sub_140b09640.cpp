@@ -9,7 +9,7 @@ namespace {
 // Struct_140b09640_r: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b09640_r {
     unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
+    unsigned short memSizeAndFlags;  // 08  src: GUESS (low) (field of hkbEvaluateHandleModifier)
 };
 static_assert(sizeof(Struct_140b09640_r) == 0xA, "Struct_140b09640_r layout");
 }
@@ -21,6 +21,6 @@ extern "C" long long sub_140b09640(long long mod /* src: GUESS (medium) */) {
     hkMemoryRouter* ctx = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = ctx->heap;
     Struct_140b09640_r* r = (Struct_140b09640_r*)obj->blockAlloc(0xF0u);
-    r->unk08 = 0xF0;
+    r->memSizeAndFlags = 0xF0;
     return hkbEvaluateHandleModifier_ctor_09500(r, mod);
 }

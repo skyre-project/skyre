@@ -7,7 +7,7 @@
 namespace {
 // Struct_14012d290_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14012d290_self {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned char _pad_8[0xC0];
     unsigned char yesStorage[0x40];          // C8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char noStorage[0x8];          // 108  src: SHAPE (embedded object: address only); name src: GUESS (medium)
@@ -20,7 +20,7 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 
 extern "C" void* sub_14012d290(UI_DialogYesNo* uiDialogYesNo, unsigned int flags) {
     Struct_14012d290_self* self = (Struct_14012d290_self*)uiDialogYesNo;
-    self->unk00 = (void*)UI_DialogYesNo_vftable;
+    self->vtbl = (void*)UI_DialogYesNo_vftable;
     char* d = (char*)&self->noStorage;
     void* unk140 = uiDialogYesNo->noHandler;
     if (unk140) {

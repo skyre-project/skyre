@@ -40,7 +40,7 @@ namespace {
 // Struct_141012480_entryOffset: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_141012480_entryOffset {
     unsigned char _pad_0[0x60];
-    void* unk60;  // 60
+    void* swapChain;  // 60  src: GUESS (medium)
     unsigned char _pad_68[0x8];
     long long unk70;  // 70
 };
@@ -49,9 +49,9 @@ namespace {
 // Struct_141011750_shader: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141011750_shader {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int byteCodeSize;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x54];
-    unsigned char unk68[0x8];  // 68  src: SHAPE (embedded object: address only)
+    unsigned char byteCode[0x8];  // 68  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141011750_shader) == 0x70, "Struct_141011750_shader layout");
 }
@@ -156,7 +156,7 @@ namespace {
 // Struct_14102b6c0_DAT_143330188: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14102b6c0_DAT_143330188 {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* device;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14102b6c0_DAT_143330188) == 0x40, "Struct_14102b6c0_DAT_143330188 layout");
 }
@@ -460,7 +460,7 @@ void* BSGraphics::CreateInputLayout(uint64_t desc /* src: GUESS (medium) */) {
 
     Struct_141011750_shader* shader = (Struct_141011750_shader*)BSGraphics_pDefaultContext;  // src: GUESS (medium) (shader blob the layout is validated against)
     void* device = BSGraphics_pDevice;  // src: GUESS (medium) (ID3D11Device*)
-    ((long (*)(void*, const InputElementDesc*, unsigned int, const void*, unsigned long long, void**))(*(ID3D11Device_vtbl**)device)->CreateInputLayout)(device, el, n, &shader->unk68, shader->unk10, &layout);
+    ((long (*)(void*, const InputElementDesc*, unsigned int, const void*, unsigned long long, void**))(*(ID3D11Device_vtbl**)device)->CreateInputLayout)(device, el, n, &shader->byteCode, shader->byteCodeSize, &layout);
     return layout;
 }
 
@@ -562,7 +562,7 @@ long long BSGraphics::CreateSwapChainRenderTarget(unsigned int index /* src: GUE
     unsigned texDesc[11];  // D3D11_TEXTURE2D_DESC (0x2c bytes): GetDesc (vfunc +0x50) fills all of it; only Width/Height read (src: GUESS (low))
     BSGraphics__RenderTargetProperties properties;  // src: GUESS (high); the rest stays unset, as in the original
 
-    void* swapEntry = ((Struct_141012480_entryOffset*)((char*)entryOffset + BSGraphics_pData))->unk60;  // src: GUESS (low)
+    void* swapEntry = ((Struct_141012480_entryOffset*)((char*)entryOffset + BSGraphics_pData))->swapChain;  // src: GUESS (low)
     ((void (*)(void*, int, void*, void**))(*(IDXGISwapChain_vtbl**)swapEntry)->GetBuffer)(swapEntry, 0, Table_DirectX_CaptureTexture, &backBuffer);
     ((void (*)(void*, void*, int, void*))(*(ID3D11Device_vtbl**)BSGraphics_pDevice)->CreateRenderTargetView)(BSGraphics_pDevice, backBuffer, 0, (void*)(entryOffset + BSGraphics_pData + 0x78));
     ((void (*)(void*, void*, int, void*))(*(ID3D11Device_vtbl**)BSGraphics_pDevice)->CreateShaderResourceView)(BSGraphics_pDevice, backBuffer, 0, (void*)(entryOffset + BSGraphics_pData + 0x80));
@@ -744,7 +744,7 @@ void BSGraphics::CreateRasterStateObjects() {
                     case 1: d.flag = 1; break;
                     default: BOOTH_ASSERT_FAIL(); break;
                     }
-                    void* dev = ((Struct_14102b6c0_DAT_143330188*)(*(char**)&BSGraphics_pData))->unk38;  // device object pointer, fetched each iteration
+                    void* dev = ((Struct_14102b6c0_DAT_143330188*)(*(char**)&BSGraphics_pData))->device;  // device object pointer, fetched each iteration
                     ((long (*)(void*, Desc*, void**))(*(ID3D11Device_vtbl**)dev)->CreateRasterizerState)(dev, &d, &g_BSGraphics_ReleaseStateObjects_data_2[a][b][c][k]);  // class: GUESS (confidence: medium) (read, not recorded)
                 }
             }

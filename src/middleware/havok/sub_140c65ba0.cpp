@@ -13,7 +13,7 @@
 namespace {
 // Struct_140c65ba0_v9: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c65ba0_v9 {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned long long unk08;           // 08
     void* unk10;                        // 10
     long long elements;                    // 18  src: GUESS (low)
@@ -52,7 +52,7 @@ extern "C" hkDataArrayImpl* /* src: LE_MAP */ sub_140c65ba0(hkDataArrayNative* s
     char* unk10 = (char*)self->world;
     int unk24 = self->stride;
     int unk20 = self->unk20;
-    result->unk00 = hkDataArrayNative_vftable;
+    result->vtbl = hkDataArrayNative_vftable;
     result->unk10 = unk10;
     result->unk20 = unk20;
     result->unk24 = unk24;

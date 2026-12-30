@@ -6,7 +6,7 @@
 namespace {
 // Struct_14173bbd0_p: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14173bbd0_p {
-    char* unk00;  // 00
+    char* rawBlock;  // 00  src: GUESS (medium)
 };
 }
 
@@ -14,7 +14,7 @@ namespace {
 // Struct_14173bbd0_DAT_1420db6e0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14173bbd0_DAT_1420db6e0 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long capacity;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14173bbd0_DAT_1420db6e0) == 0x10, "Struct_14173bbd0_DAT_1420db6e0 layout");
 }
@@ -27,11 +27,11 @@ extern "C" void operator_delete_sized(void* p);  // 1415a743c
 extern "C" __declspec(dllimport) __declspec(noreturn) void _invalid_parameter_noinfo_noreturn(void);
 
 extern "C" void sub_14173bbd0(void) {
-    unsigned long long cap = ((Struct_14173bbd0_DAT_1420db6e0*)g_ClearStaticMenuString_vector)->unk08;  // src: GUESS (medium) capacity field of the string
+    unsigned long long cap = ((Struct_14173bbd0_DAT_1420db6e0*)g_ClearStaticMenuString_vector)->capacity;  // src: GUESS (medium) capacity field of the string
     if (cap >= 0x10) {  // capacity >= 16 means the buffer is heap-allocated
         char* p = *(char**)g_ClearStaticMenuString_flag;  // src: GUESS (medium) heap buffer pointer
         if (cap + 1 >= 0x1000) {  // large block: the real allocation start sits just before the pointer
-            p = ((Struct_14173bbd0_p*)p)[-1].unk00;
+            p = ((Struct_14173bbd0_p*)p)[-1].rawBlock;
             if ((unsigned long long)(*(char**)g_ClearStaticMenuString_flag - p - 8) > 0x1F)
                 _invalid_parameter_noinfo_noreturn();
         }

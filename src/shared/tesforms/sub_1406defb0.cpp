@@ -8,7 +8,7 @@ struct TESForm;
 namespace {
 // Struct_1406defb0_outSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406defb0_outSlot {
-    void* unk00;  // 00
+    void* equipSlot;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406defb0_outSlot) == 0x8, "Struct_1406defb0_outSlot layout");
 }
@@ -21,6 +21,6 @@ extern "C" bool sub_1406defb0(BGSLoadGameBuffer* key /* src: GUESS (medium) */, 
     unsigned formKey = 0;  // src: GUESS (medium) -- filled by the key lookup
     bool resolved = key->ReadTag3((int*)&formKey);  // src: GUESS (medium)
     TESForm* form = TESForm_GetFormByNumericID(formKey);  // src: GUESS (medium)
-    outSlot->unk00 = RTDynamicCast_a97da(form, 0, TESForm_TypeDescriptor, BGSEquipSlot_TypeDescriptor, 0);
+    outSlot->equipSlot = RTDynamicCast_a97da(form, 0, TESForm_TypeDescriptor, BGSEquipSlot_TypeDescriptor, 0);
     return resolved;  // src: GUESS (low)
 }

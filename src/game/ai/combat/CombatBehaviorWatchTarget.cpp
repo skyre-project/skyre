@@ -28,7 +28,7 @@ namespace {
 // Struct_1408bb120_threadBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408bb120_threadBlock {
     unsigned char _pad_0[0x6A0];
-    Struct_1408bb120_tlsData* tlsData;  // 6A0  src: GUESS (low)
+    Struct_1408bb120_tlsData* currentThread;  // 6A0  // src: LE_MAP (CombatBehaviorController::pCurrentThread)
 };
 static_assert(sizeof(Struct_1408bb120_threadBlock) == 0x6A8, "Struct_1408bb120_threadBlock layout");
 }
@@ -65,7 +65,7 @@ char* CombatBehaviorWatchTarget::Construct_1408bb120(float offsetX /* src: GUESS
     CombatTrackTargetAimController* obj = (CombatTrackTargetAimController*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, 0);  // src: GUESS (medium)
     if (obj) {
         Struct_1408bb120_threadBlock* threadBlock = (Struct_1408bb120_threadBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium)
-        Struct_1408bb120_tlsData* tlsData = threadBlock->tlsData;  // src: GUESS (low)
+        Struct_1408bb120_tlsData* tlsData = threadBlock->currentThread;  // src: GUESS (low)
         Struct_1408bb120_subsystem* subsystem = tlsData->subsystem;  // src: GUESS (low)
         Opaque_1408bb120_param* param = (Opaque_1408bb120_param*)subsystem->param;  // src: GUESS (low)
         obj = obj->Construct((CombatController*)param, 2, aimScale, forceAim);

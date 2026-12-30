@@ -10,7 +10,7 @@
 namespace {
 // Struct_14013faa0_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14013faa0_p {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned char _pad_8[0x50];
     void* sizer;                        // 58  src: GUESS (medium)
     unsigned char _pad_60[0x8];
@@ -54,7 +54,7 @@ static inline void freeStr(char* obj, unsigned bufOff, unsigned capOff) {
 
 extern "C" void* sub_14013faa0(void* self /* src: GUESS (medium) */, unsigned freeFlag /* src: GUESS (medium) */) {
     Struct_14013faa0_p* p = (Struct_14013faa0_p*)self;
-    p->unk00 = &SearchPage_vftable;
+    p->vtbl = &SearchPage_vftable;
     try {
         Sizing_mpSizer_DeleteAllChildren(p->sizer);
 

@@ -21,7 +21,7 @@ namespace {
 // Struct_1402c04e0_unk40: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1402c04e0_unk40 {
     unsigned char _pad_0[0x1A];
-    signed char unk1A;  // 1A
+    signed char formType;  // 1A  src: GUESS (low) (field of TESForm)
 };
 }
 
@@ -37,7 +37,7 @@ namespace {
 // Struct_1402bb2d0_iter: the fields this code uses; src: SHAPE (4 accesses, class not known)
 struct Struct_1402bb2d0_iter {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402bb2d0_iter) == 0x10, "Struct_1402bb2d0_iter layout");
 }
@@ -81,7 +81,7 @@ namespace {
 // Struct_1402c04e0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402c04e0_p {
     unsigned char _pad_0[0x40];
-    char* unk40;  // 40
+    char* baseForm;  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402c04e0_p) == 0x48, "Struct_1402c04e0_p layout");
 }
@@ -138,7 +138,7 @@ void TESObjectCELL::SetLowestProcessToMiddleLow(bool inc /* src: GUESS (high) tr
             iter = tableBase;
             do {
                 if (iter >= tableEnd) break;
-                if (((Struct_1402bb2d0_iter*)iter)->unk08)
+                if (((Struct_1402bb2d0_iter*)iter)->next)
                     foundKey = 1;
                 else
                     iter += 16;
@@ -151,7 +151,7 @@ void TESObjectCELL::SetLowestProcessToMiddleLow(bool inc /* src: GUESS (high) tr
                 if (ref.p) ((TESObjectREFR*)ref.p)->TryMoveToMiddleLow();  // class: RECORDED (receiver seen in the original game)
             }
             do iter += 16;
-            while (iter < tableEnd && !((Struct_1402bb2d0_iter*)iter)->unk08);
+            while (iter < tableEnd && !((Struct_1402bb2d0_iter*)iter)->next);
         }
         BSRecursiveLock_Unlock_cbef0(this);
     }
@@ -187,7 +187,7 @@ void TESObjectCELL::RemoveObstaclesAndDoors() {
         refSlot = refTable;
         do {
             if (refSlot >= refLimit) break;
-            if (((Struct_1402bb2d0_iter*)refSlot)->unk08)
+            if (((Struct_1402bb2d0_iter*)refSlot)->next)
                 found = 1;
             else
                 refSlot += 16;
@@ -199,11 +199,11 @@ void TESObjectCELL::RemoveObstaclesAndDoors() {
             ObjRef objRef(*(char**)refSlot);  // src: GUESS (medium) -- ref held in the current slot
             if (objRef.p) {
                 if (((bool (*)(void*))(*(const TESForm_vtbl**)objRef.p)->GetObstacle)(objRef.p)) NavMeshObstacleManager_RemoveObstacleForReference(NavMeshObstacleManager_pInstance, objRef.p);
-                if (((Struct_1402c04e0_unk40*)(((Struct_1402c04e0_p*)objRef.p)->unk40))->unk1A == 0x1d) NavMeshObstacleManager_OnDoorRemove(NavMeshObstacleManager_pInstance, objRef.p);
+                if (((Struct_1402c04e0_unk40*)(((Struct_1402c04e0_p*)objRef.p)->baseForm))->formType == 0x1d) NavMeshObstacleManager_OnDoorRemove(NavMeshObstacleManager_pInstance, objRef.p);
             }
         }
         do refSlot += 16;
-        while (refSlot < refLimit && !((Struct_1402bb2d0_iter*)refSlot)->unk08);
+        while (refSlot < refLimit && !((Struct_1402bb2d0_iter*)refSlot)->next);
     }
 }
 

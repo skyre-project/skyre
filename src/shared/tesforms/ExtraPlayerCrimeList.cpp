@@ -11,7 +11,7 @@ namespace {
 // Struct_14018f6a0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14018f6a0_node {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char next[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14018f6a0_node) == 0x10, "Struct_14018f6a0_node layout");
 }
@@ -96,7 +96,7 @@ ExtraPlayerCrimeList* ExtraPlayerCrimeList::DeletingDtor(unsigned int flags /* s
     if (nodeList) {
         // Unlink each node from the list head and release it before freeing the list.
         for (Struct_14018f6a0_node* node = (Struct_14018f6a0_node*)nodeList->next; node; nodeList->next = node) {  // src: GUESS (medium)
-            char** nextSlot = (char**)&node->unk08;  // src: GUESS (low)
+            char** nextSlot = (char**)&node->next;  // src: GUESS (low)
             node = (Struct_14018f6a0_node*)*nextSlot;
             *nextSlot = 0;
             Opaque_140181b90_headLink* head = (Opaque_140181b90_headLink*)nodeList->next;  // src: GUESS (low)

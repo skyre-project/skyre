@@ -42,8 +42,8 @@ namespace {
 // Struct_140524c10_owner_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140524c10_owner_2 {
     unsigned char _pad_0[0x150];
-    unsigned char unk150[0xE0];         // 150  src: SHAPE (embedded object: address only)
-    unsigned char unk230[0x8];          // 230  src: SHAPE (embedded object: address only)
+    unsigned char motion[0xE0];         // 150  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char linearVelocity[0x8];          // 230  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 }
 namespace {
@@ -386,7 +386,7 @@ struct Struct_1405267c0_node {
     unsigned char _pad_0[0x8];
     int flags;  // 08  src: GUESS (low)
     unsigned char _pad_C[0x1C];
-    char* unk28;  // 28
+    char* next;  // 28  src: GUESS (low) (field of BGSWaterCollisionManager__BGSWaterUpdateI)
 };
 static_assert(sizeof(Struct_1405267c0_node) == 0x30, "Struct_1405267c0_node layout");
 }
@@ -427,10 +427,10 @@ void BGSWaterCollisionManager::PlaySplashEffects(bhkRigidBody* self, float thres
         if (((unsigned char)flags & 0x7f) != 8) {
             float extraOffset = 0.0f;  // src: GUESS (low)
             if (owner) {
-                extraOffset = bhkRigidBody_GetInverseMass((hkpMotion*)((Struct_140524c10_owner_2*)owner)->unk150);
+                extraOffset = bhkRigidBody_GetInverseMass((hkpMotion*)((Struct_140524c10_owner_2*)owner)->motion);
                 owner = (Struct_140524c10_owner*)self->referencedObject;
             }
-            const char* basePos = owner ? ((char*)((Struct_140524c10_owner_2*)owner)->unk230) : kVec4_Zero_copy2;  // src: GUESS (low)
+            const char* basePos = owner ? ((char*)((Struct_140524c10_owner_2*)owner)->linearVelocity) : kVec4_Zero_copy2;  // src: GUESS (low)
             __m128 vec = _mm_loadu_ps((const float*)basePos);  // src: GUESS (low)
             float vz = _mm_cvtss_f32(_mm_shuffle_ps(vec, vec, 0xAA)) * kFloat_69p99125;  // src: GUESS (medium)
             if (fabsf(vz) >= kFloat_0p001) {
@@ -476,7 +476,7 @@ void BGSWaterCollisionManager::PlaySplashEffects(bhkRigidBody* self, float thres
 // static
 void BGSWaterCollisionManager::SetAllEnabled(char enable /* src: GUESS (medium) */) {
     SKD_FN(1405267c0);
-    for (Struct_1405267c0_node* node = (Struct_1405267c0_node*)BGSWaterCollisionManager_BGSWaterUpdateI_pHead; node; node = (Struct_1405267c0_node*)node->unk28) {  // src: GUESS (medium)
+    for (Struct_1405267c0_node* node = (Struct_1405267c0_node*)BGSWaterCollisionManager_BGSWaterUpdateI_pHead; node; node = (Struct_1405267c0_node*)node->next) {  // src: GUESS (medium)
         int flags = node->flags;  // src: GUESS (medium)
         if (enable) {
             node->flags = flags & 0xFFFFFFFE;

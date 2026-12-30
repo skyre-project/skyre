@@ -7,7 +7,7 @@ namespace {
 // Struct_141487f30_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141487f30_self {
     unsigned char _pad_0[0x21FB8];
-    unsigned char unk21FB8[0x8];  // 21FB8  src: SHAPE (embedded object: address only)
+    unsigned char jsonWriter[0x8];  // 21FB8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141487f30_self) == 0x21FC0, "Struct_141487f30_self layout");
 }
@@ -30,6 +30,6 @@ extern "C" void sub_141487f30(Struct_141487f30_self* self, void* token /* src: G
     bnet_Request_AddHeader_d4050(self, str_ApplicationJson);
     void* platformName = bnet_GetPlatformName(1);
     bnet_Request_AddHeader_d41b0(self, platformName);
-    JsonWriter_BeginObject((char*)&self->unk21FB8);
-    JsonWriter_EndObject((Q*)&self->unk21FB8);
+    JsonWriter_BeginObject((char*)&self->jsonWriter);
+    JsonWriter_EndObject((Q*)&self->jsonWriter);
 }

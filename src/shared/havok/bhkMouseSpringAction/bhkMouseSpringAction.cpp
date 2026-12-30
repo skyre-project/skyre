@@ -158,7 +158,7 @@ long long bhkMouseSpringAction::DeletingDtor_14109f160(long long flags /* src: G
 bhkMouseSpringAction* bhkMouseSpringAction::CreateClone(void* cloning /* src: GUESS (medium) */) {
     SKD_FN(14109f280);
     ModuleTlsBlock* tls = (ModuleTlsBlock*)*(char**)((char*)__readgsqword(0x58) + (unsigned long long)(unsigned)g_tls_index * 8);  // src: GUESS (medium)
-    TagScope tagScope((int*)&tls->allocTag, 0x31);  // src: GUESS (medium)  // restores TLS tag on exit
+    TagScope tagScope((int*)&tls->memContext, 0x31);  // src: GUESS (medium)  // restores TLS tag on exit
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     bhkAction* obj = (bhkAction*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);  // src: GUESS (medium)

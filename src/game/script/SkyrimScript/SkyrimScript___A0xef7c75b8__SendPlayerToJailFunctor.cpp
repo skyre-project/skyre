@@ -19,7 +19,7 @@ namespace {
 // Struct_140a35ee0_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a35ee0_refObj {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140a35ee0_refObj) == 0x10, "Struct_140a35ee0_refObj layout");
@@ -106,7 +106,7 @@ char SkyrimScript___A0xef7c75b8__SendPlayerToJailFunctor::Load(BSMemStorage* oth
 SkyrimScript___A0xef7c75b8__SendPlayerToJailFunctor* SkyrimScript___A0xef7c75b8__SendPlayerToJailFunctor::Destruct_140a35ee0(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140a35ee0);
     Struct_140a35ee0_refObj* refObj = (Struct_140a35ee0_refObj*)this->vm;  // src: GUESS (medium)
-    if (refObj && _InterlockedExchangeAdd((volatile long*)&refObj->unk08, -1) == 1)
+    if (refObj && _InterlockedExchangeAdd((volatile long*)&refObj->refCount, -1) == 1)
         ((PolymorphicObject*)refObj)->DeletingDtor(1);
     SkyrimScript_DelayFunctor_dtor_b2650(this);  // src: GUESS (low)
     if ((flags & 1) != 0)

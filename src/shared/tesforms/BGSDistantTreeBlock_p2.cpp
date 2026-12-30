@@ -167,7 +167,7 @@ long long BGSDistantTreeBlock::OnLoadFinished() {
     SKD_FN(14050b230);
     u64 tlsIndex = g_tls_index;  // src: GUESS (medium) TLS slot index for this module [retyped tlsIndex -> u64: GUESS (confidence: low), read off the code]
     ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + tlsIndex * 8);  // src: GUESS (medium) per-thread TLS block
-    TagScope tagScope((int*)&tlsBase->allocTag);  // src: GUESS (medium) holds the tag for the loader call
+    TagScope tagScope((int*)&tlsBase->memContext);  // src: GUESS (medium) holds the tag for the loader call
     this->doneLoading = true;
     BGSTerrainNode* node = this->node;
     int gridY = node->baseCellY;  // src: GUESS (low) second word of node, passed as param_3

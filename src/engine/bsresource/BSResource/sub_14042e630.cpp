@@ -22,7 +22,7 @@ struct Opaque_14042c0e0_a4;
 namespace {
 // Struct_14042e630_obj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14042e630_obj {
-    Struct_14042e630_unk00* unk00;  // 00
+    Struct_14042e630_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
@@ -84,7 +84,7 @@ extern "C" unsigned int sub_14042e630(Struct_14042d600* self /* src: GUESS (medi
     if (refNow) {
         Guard g;
         g.p = 0;
-        if (!target && (*(bool (**)(void*, void*))(ref->unk00)->unk50)(ref, &g.p))
+        if (!target && (*(bool (**)(void*, void*))(ref->vtbl)->unk50)(ref, &g.p))
             target = (char*)g.p;
         BSResource_AssignResourceRef((char*)self, (void**)&ref, target, ctx, (char*)holder, flags);
         result = 0;

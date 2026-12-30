@@ -30,7 +30,7 @@ extern "C" char sub_14033ff20(TESObjectREFR* self /* src: GUESS (low) */, Opaque
     unsigned int tlsSlot = g_tls_index;  // src: GUESS (medium) (TLS index)
     ModuleTlsBlock* threadLocal = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[tlsSlot];  // src: GUESS (medium) (current thread's TLS block)
     // Byte at +0x600 of the thread-local block gates the debug log.
-    if (threadLocal->unk600)
+    if (threadLocal->systemOutput)
         ConsoleLog_PrintLine(g_pConsoleLog, "Is Ignoring Combat >> %0.2f", *(double*)outValue);
     return 1;
 }

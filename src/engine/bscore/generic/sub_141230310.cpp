@@ -9,7 +9,7 @@ namespace {
 // Struct_141230310_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141230310_refObj {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141230310_refObj) == 0x10, "Struct_141230310_refObj layout");
 }
@@ -46,7 +46,7 @@ extern "C" int sub_141230310(_A0x9d0d3146__SkipJumpNode* self /* src: GUESS (med
     char* heldObj = (char*)refObj;  // src: GUESS (medium)
     if (refObj) {
         // refcount decrement; the last reference releases the object via vfunc+0
-        if (_InterlockedExchangeAdd((volatile long*)&refObj->unk08, -1) == 1)
+        if (_InterlockedExchangeAdd((volatile long*)&refObj->refCount, -1) == 1)
             ((PolymorphicObject*)heldObj)->DeletingDtor(1);
     }
     return 1;

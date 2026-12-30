@@ -16,7 +16,7 @@ namespace {
 // Struct_1409d2180_resolved_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409d2180_resolved_2 {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long name;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409d2180_resolved_2) == 0x10, "Struct_1409d2180_resolved_2 layout");
 }
@@ -78,8 +78,8 @@ extern "C" long long* sub_1409d2180(long long* ret /* src: GUESS (medium) */,
         Struct_1409d2180_vm* vmSub = (Struct_1409d2180_vm*)(VF(vm, 0x168)((long long)vm));  // src: GUESS (low)
         long long key = VF(vmSub, 0x20)((long long)vmSub, 0, (long long)binding);  // src: GUESS (low)
         ScriptBoundObjectRef* objOut;  // src: GUESS (medium)
-        if (!(char)VF(vm, 0xE0)((long long)vm, key, resolved->unk08, &boundObj) &&
-            (char)VF(vm, 0xA8)((long long)vm, (long long)&resolved->unk08, &boundObj)) {
+        if (!(char)VF(vm, 0xE0)((long long)vm, key, resolved->name, &boundObj) &&
+            (char)VF(vm, 0xA8)((long long)vm, (long long)&resolved->name, &boundObj)) {
             objOut = boundObj;
             if (boundObj) {
                 Struct_1409d2180_vm* vmSub2 = (Struct_1409d2180_vm*)(VF(vm, 0x168)((long long)vm));  // src: GUESS (low)

@@ -6,7 +6,7 @@ namespace {
 // Struct_140a68b00_ctx: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140a68b00_ctx {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* contentProvider;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a68b00_ctx) == 0x10, "Struct_140a68b00_ctx layout");
 }
@@ -55,7 +55,7 @@ extern "C" bool sub_140a68b00(char* ctx /* src: GUESS (medium) */, const char* n
     Rec* ret;  // src: GUESS (medium)
     int* found;  // src: GUESS (medium)
 
-    if (((Struct_140a68b00_ctx*)ctx)->unk08) {
+    if (((Struct_140a68b00_ctx*)ctx)->contentProvider) {
         // ONE 0x40 output object (retail rsp0-0x48): lookupResult (0x28) and lookupName (+0x28, rsp0-0x20); sub_140a6d1e0 writes into
         // both (+0x28 dword)
         struct {
@@ -65,7 +65,7 @@ extern "C" bool sub_140a68b00(char* ctx /* src: GUESS (medium) */, const char* n
         static_assert(sizeof(PairG) == 0x28, "lookupName must sit at +0x28");
         PairG& lookupResult = scratch.g14;  // src: GUESS (medium)
         StrG& lookupName = scratch.g17;  // src: GUESS (medium)
-        if (sub_140a6d1e0(((Struct_140a68b00_ctx*)ctx)->unk08, (void*)name, (unsigned int*)&scratch)) {
+        if (sub_140a6d1e0(((Struct_140a68b00_ctx*)ctx)->contentProvider, (void*)name, (unsigned int*)&scratch)) {
             out[0] = lookupResult.p.a;
             out[1] = lookupResult.p.b;
             str = lookupResult.p.s1 ? lookupResult.p.s1 : (const char*)str_Empty_19;

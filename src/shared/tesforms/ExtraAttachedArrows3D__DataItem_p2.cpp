@@ -58,9 +58,9 @@ namespace {
 // Struct_14018a930_target: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14018a930_target {
     unsigned char _pad_0[0x109];
-    unsigned char unk109;  // 109
+    unsigned char fadeFlags;  // 109  src: GUESS (medium)
     unsigned char _pad_10A[0x26];
-    float unk130;  // 130
+    float currentFade;  // 130  src: GUESS (medium)
     unsigned char _pad_134[0x4];
 };
 static_assert(sizeof(Struct_14018a930_target) == 0x138, "Struct_14018a930_target layout");
@@ -170,9 +170,9 @@ bool ExtraAttachedArrows3D__DataItem::IsFadingOut() {
         Struct_14018a930_target* target = (Struct_14018a930_target*)(*(void* (**)(void*))(*(char**)owner + 0x28))((void*)owner);  // src: GUESS (medium)
         if (target) {
             // flag bit 0 at +0x109 short-circuits to true
-            if ((target->unk109 & 1) != 0)
+            if ((target->fadeFlags & 1) != 0)
                 return true;
-            float value = target->unk130;  // src: GUESS (low)
+            float value = target->currentFade;  // src: GUESS (low)
             if (value > 0.0f && value < *(float*)kFloat_1_copy10)
                 return true;
         }

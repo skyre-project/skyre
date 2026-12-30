@@ -47,7 +47,7 @@ extern "C" char sub_140359250(SCRIPT_PARAMETER* self /* src: GUESS (low) */, SCR
         NiAVObject_Update(rootNode, (NiUpdateData*)&timeDelta);  // NiAVObject::Update
     }
     ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium)
-    if (tlsBlock->unk600)  // TLS debug flag
+    if (tlsBlock->systemOutput)  // TLS debug flag
         ConsoleLog_PrintLine(g_pConsoleLog, str_AddFlamesF, *outValue);
     return 1;
 }

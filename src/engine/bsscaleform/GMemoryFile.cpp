@@ -8,7 +8,7 @@ namespace {
 struct Struct_140120ed0_self {
     unsigned char _pad_0[0x20];
     int limit;                          // 20  src: GUESS (low)
-    int unk24;                          // 24
+    int position;                          // 24  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140120ed0_self) == 0x28, "Struct_140120ed0_self layout");
 }
@@ -16,7 +16,7 @@ namespace {
 // Struct_140120f10_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140120f10_self {
     unsigned char _pad_0[0x20];
-    unsigned int unk20;                 // 20
+    unsigned int fileSize;                 // 20  src: GUESS (medium)
     unsigned int offset;                 // 24  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140120f10_self) == 0x28, "Struct_140120f10_self layout");
@@ -27,11 +27,11 @@ static_assert(sizeof(Struct_140120f10_self) == 0x28, "Struct_140120f10_self layo
 int GMemoryFile::SkipBytes(int count) {
     SKD_FN(140120ed0);
     Struct_140120ed0_self* self = (Struct_140120ed0_self*)this;
-    int pos = self->unk24;
+    int pos = self->position;
     int limit = self->limit;
     if (pos + count > limit)
         count = limit - pos;
-    self->unk24 = pos + count;
+    self->position = pos + count;
     return count;
 }
 
@@ -49,7 +49,7 @@ uint32_t GMemoryFile::Seek(int32_t offset, int32_t origin) {
         return self->offset;
     }
     if (origin == 2) {
-        uint32_t pos = self->unk20 - (uint32_t)offset;  // src: GUESS (medium) new position computed from end-relative offset
+        uint32_t pos = self->fileSize - (uint32_t)offset;  // src: GUESS (medium) new position computed from end-relative offset
         self->offset = pos;
         return pos;
     }

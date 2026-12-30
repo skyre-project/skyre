@@ -20,9 +20,9 @@ namespace {
 // Struct_140e33f20_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e33f20_self {
     unsigned char _pad_0[0x28];
-    int unk28;  // 28
+    int Geom_FirstVisibleLinePos;  // 28  src: GUESS (low) (field of GFxTextLineBuffer)
     unsigned char _pad_2C[0x5C];
-    unsigned char unk88;  // 88
+    unsigned char Geom_Flags;  // 88  src: GUESS (low) (field of GFxTextLineBuffer)
     unsigned char _pad_89[0x7];
 };
 static_assert(sizeof(Struct_140e33f20_self) == 0x90, "Struct_140e33f20_self layout");
@@ -47,6 +47,6 @@ uint32_t GFxTextLineBuffer::GetVScrollOffsetInTwips() {
 void GFxTextLineBuffer::SetFirstVisibleLine(int value) {
     SKD_FN(140e33f20);
     Struct_140e33f20_self* self = (Struct_140e33f20_self*)this;
-    self->unk28 = value;
-    self->unk88 |= 1;
+    self->Geom_FirstVisibleLinePos = value;
+    self->Geom_Flags |= 1;
 }

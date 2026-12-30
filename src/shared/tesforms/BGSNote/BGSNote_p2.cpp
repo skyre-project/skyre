@@ -15,7 +15,7 @@ namespace {
 // Struct_140395410_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140395410_node {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char next[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140395410_node) == 0x10, "Struct_140395410_node layout");
 }
@@ -122,7 +122,7 @@ BGSNote* BGSNote::DeletingDtor(unsigned int flags /* src: GUESS (high) bit 0 = f
         Struct_140395410_node* node /* src: GUESS (medium) */ = (Struct_140395410_node*)this->quests.next;
         if (node) {
             do {
-                char** nextField /* src: GUESS (medium) */ = (char**)&node->unk08;
+                char** nextField /* src: GUESS (medium) */ = (char**)&node->next;
                 node = (Struct_140395410_node*)*nextField;
                 *nextField = 0;
                 Struct_1403945f0* item /* src: GUESS (medium) */ = (Struct_1403945f0*)this->quests.next;

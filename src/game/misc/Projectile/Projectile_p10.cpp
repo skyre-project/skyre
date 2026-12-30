@@ -191,7 +191,7 @@ namespace {
 // Struct_140802230_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140802230_p {
     unsigned char _pad_0[0x1A];
-    unsigned char unk1A;  // 1A
+    unsigned char formType;  // 1A  src: GUESS (low) (field of TESObjectREFR)
 };
 static_assert(sizeof(Struct_140802230_p) == 0x1B, "Struct_140802230_p layout");
 }
@@ -623,7 +623,7 @@ void Projectile::SpawnMuzzleFlash() {
         BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&shooterHandle, &shooterRef.p);
         if (shooterRef.p) {
             Actor* actor = 0;  // src: GUESS (low) -- only set for form type 0x3e
-            if (((Struct_140802230_p*)shooterRef.p)->unk1A == 0x3e) actor = (Actor*)shooterRef.p;
+            if (((Struct_140802230_p*)shooterRef.p)->formType == 0x3e) actor = (Actor*)shooterRef.p;
             char skipQuery = ((char (*)(void*, int))(*(const TESObjectREFR_vtbl**)shooterRef.p)->IsDead)(shooterRef.p, 0);  // src: GUESS (medium) -- vtbl+0x4c8 "skip" query; class: GUESS (confidence: medium) (read, not recorded)
             if (skipQuery == 0 && (actor == 0 || (Actor_IsKnockedDown(actor) == 0 && sub_1406c8a60(actor) == 0)))
                 AIProcess_UpdateMuzzleFlash((TESForm*)shooterRef.p, this);

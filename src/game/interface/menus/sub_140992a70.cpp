@@ -24,7 +24,7 @@ namespace {
 struct Struct_140992a70_node {
     void* next;                        // 00  src: GUESS (low)
     void* prev;                        // 08  src: GUESS (low)
-    void* unk10;                        // 10
+    void* payload;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140992a70_node) == 0x18, "Struct_140992a70_node layout");
 }
@@ -63,7 +63,7 @@ extern "C" UIMessageQueueNode* sub_140992a70(Struct_140992a70* messageQueue /* s
         payload = 0;
     } else {
         Struct_140992a70_node* node = (Struct_140992a70_node*)head->next;  // src: GUESS (medium)
-        payload = (UIMessageQueueNode*)node->unk10;
+        payload = (UIMessageQueueNode*)node->payload;
         char* prev = (char*)node->prev;  // src: GUESS (medium)
         Struct_140992a70_next* next = (Struct_140992a70_next*)node->next;  // src: GUESS (medium)
         *(char**)prev = (char*)next;

@@ -14,7 +14,7 @@ namespace {
 // Struct_140151990_effect: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140151990_effect {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long baseEffect;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140151990_effect) == 0x18, "Struct_140151990_effect layout");
 }
@@ -86,7 +86,7 @@ void* MagicItem::GetUsageMonitorEffect() {
         do {
             Struct_140151990_effect* effect = (Struct_140151990_effect*)((long long**)this->effects.data)[(unsigned long long)index];  // src: GUESS (medium)
             if (effect != 0) {
-                long long value = effect->unk10;  // src: GUESS (low)
+                long long value = effect->baseEffect;  // src: GUESS (low)
                 if (value == GetGlobal_4d670()) return ((void**)this->effects.data)[(unsigned long long)index];
             }
             ++index;

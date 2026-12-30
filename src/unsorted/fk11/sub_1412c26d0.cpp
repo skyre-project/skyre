@@ -7,7 +7,7 @@ namespace {
 // Struct_1412c26d0_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412c26d0_ref {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412c26d0_ref) == 0x10, "Struct_1412c26d0_ref layout");
 }
@@ -25,7 +25,7 @@ extern "C" void* sub_1412c26d0(void** s, void* dst) {
 
     Struct_1412c26d0_ref* ref = (Struct_1412c26d0_ref*)s[2];
     if (ref) {
-        _InterlockedIncrement(reinterpret_cast<volatile long*>((char*)&ref->unk08));
+        _InterlockedIncrement(reinterpret_cast<volatile long*>((char*)&ref->refCount));
     }
 
     d[1] = s[1];

@@ -9,7 +9,7 @@ namespace {
 // Struct_140935aa0_threadState: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140935aa0_threadState {
     unsigned char _pad_0[0x768];
-    unsigned int unk768;  // 768
+    unsigned int memContext;  // 768  // src: LE_MAP (etMemContextS)
 };
 static_assert(sizeof(Struct_140935aa0_threadState) == 0x76C, "Struct_140935aa0_threadState layout");
 }
@@ -42,7 +42,7 @@ struct TagScope {
 extern "C" void* sub_140935aa0() {
     void** tlsSlots = (void**)__readgsqword(0x58);  // src: GUESS (medium) TLS slot array from gs:[0x58]
     Struct_140935aa0_threadState* threadState = (Struct_140935aa0_threadState*)tlsSlots[g_tls_index];  // src: GUESS (medium) per-thread block indexed by DAT_14369a278
-    TagScope tagGuard((unsigned*)&threadState->unk768);  // src: GUESS (medium) RAII save/restore of tag word
+    TagScope tagGuard((unsigned*)&threadState->memContext);  // src: GUESS (medium) RAII save/restore of tag word
     Opaque_140935aa0_savedSlots* savedSlots = (Opaque_140935aa0_savedSlots*)tlsSlots;  // src: GUESS (medium) value returned to caller
     // Show the HUD message only when all gating globals are set and both checks pass.
     if (UI_pInstance && g_pUIMessageQueue && g_pInterfaceStrings && bShowHUDMessages_Interface) {

@@ -10,7 +10,7 @@ namespace {
 struct Struct_140b1c160_a3 {
     unsigned char _pad_0[0x40];
     float frequency;                        // 40  src: GUESS (low)
-    float unk44;                        // 44
+    float localTime;                        // 44  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140b1c160_a3) == 0x48, "Struct_140b1c160_a3 layout");
 }
@@ -25,7 +25,7 @@ extern "C" void sub_140b1c160(hkbBlendingTransitionEffect* self, float duration 
         if (frequency == 0.0f) {
             self->timeRemaining = 0.0f;
         } else {
-            self->timeRemaining = (1.0f / frequency) - syncInfo->unk44;
+            self->timeRemaining = (1.0f / frequency) - syncInfo->localTime;
         }
         break;
     }
@@ -35,7 +35,7 @@ extern "C" void sub_140b1c160(hkbBlendingTransitionEffect* self, float duration 
         } else {
             float timeRemaining = duration - *(const float*)&self->timeInTransition;
             self->timeRemaining = timeRemaining;
-            float syncTimeRemaining = (1.0f / syncInfo->frequency) - syncInfo->unk44;
+            float syncTimeRemaining = (1.0f / syncInfo->frequency) - syncInfo->localTime;
             self->timeRemaining = _mm_cvtss_f32(_mm_min_ss(_mm_set_ss(syncTimeRemaining), _mm_set_ss(timeRemaining)));
         }
         break;

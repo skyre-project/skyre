@@ -53,7 +53,7 @@ namespace {
 // Struct_1405ca880_data: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405ca880_data {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char soundHandle[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405ca880_data) == 0x20, "Struct_1405ca880_data layout");
 }
@@ -62,7 +62,7 @@ namespace {
 // Struct_1405ce170_proc: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405ce170_proc {
     unsigned char _pad_0[0x10A];
-    unsigned char unk10A;  // 10A
+    unsigned char flags;  // 10A  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405ce170_proc) == 0x10B, "Struct_1405ce170_proc layout");
 }
@@ -77,7 +77,7 @@ namespace {
 // Struct_1405ce750_effectItem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405ce750_effectItem {
     unsigned char _pad_0[0x2C];
-    unsigned int unk2C;  // 2C
+    unsigned int collisionFilter;  // 2C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405ce750_effectItem) == 0x30, "Struct_1405ce750_effectItem layout");
 }
@@ -396,7 +396,7 @@ bool MagicCaster::ReleaseCast(TESBoundObject* a, char b) {
         this->FinishCast();
         return false;
     }
-    BSSoundHandle_Stop(((Struct_1405ca880_data*)this->sounds.data)->unk18);
+    BSSoundHandle_Stop(((Struct_1405ca880_data*)this->sounds.data)->soundHandle);
     float feffectStrength /* name src: FO4_PDB */ = 1.0f;  // name was: effectStrength (GUESS medium) (scale passed to probe and FindTargets)
     int prevState = this->state;  // src: GUESS (medium) (state before the probe overwrites it)
     Struct_1405bf5c0* vt = (Struct_1405bf5c0*)*(void***)this;
@@ -855,7 +855,7 @@ MagicProjectileSource* MagicCaster::FireProjectileFromSource() {
         caster->AdjustLocationForFirstPerson((float*)&pos);
 
         Struct_1405ce170_proc* proc = (Struct_1405ce170_proc*)caster->race;  // src: GUESS (medium)
-        if (proc && (proc->unk10A & 1) != 0 && magicNode) {
+        if (proc && (proc->flags & 1) != 0 && magicNode) {
             float rx, ry, rz;  // src: GUESS (low)
             NiMatrix3_ToEulerAnglesZXY((float*)&magicNode->world, &rx, &ry, &rz);
             angles.x = ry;
@@ -966,7 +966,7 @@ bool MagicCaster::FireProjectile(Effect* spell /* src: GUESS (low) */, char* out
             Struct_1405ce750_effectItem* effectItem = target->effectItem;  // src: GUESS (low)
             if (!effectItem)
                 return false;
-            unsigned int effectType = effectItem->unk2C & 0x7F;  // src: GUESS (low)
+            unsigned int effectType = effectItem->collisionFilter & 0x7F;  // src: GUESS (low)
             if (effectType != 1 && effectType != 0xD && effectType != 0x11)
                 return false;
         }

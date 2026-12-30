@@ -11,7 +11,7 @@ namespace {
 // Struct_140b16180_base: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140b16180_base {
     unsigned char _pad_0[0x20];
-    short unk20;  // 20
+    short boneIndex;  // 20  src: GUESS (medium)
 };
 }
 
@@ -145,7 +145,7 @@ extern "C" char sub_140b16180(hkbKeyframeBonesModifier* modifier /* src: GUESS (
                 curSize = arr.size;
             }
             ++i;
-            arr.data[curSize] = *(int16_t*)&((Struct_140b16180_base*)((char*)base + off))->unk20;
+            arr.data[curSize] = *(int16_t*)&((Struct_140b16180_base*)((char*)base + off))->boneIndex;
             off += 0x30;
             curSize = arr.size + 1;
             arr.size = curSize;

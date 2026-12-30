@@ -88,7 +88,7 @@ namespace {
 // Struct_1407c42d0_item: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407c42d0_item {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char _refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of DetectionListener)
 };
 static_assert(sizeof(Struct_1407c42d0_item) == 0x10, "Struct_1407c42d0_item layout");
 }
@@ -313,7 +313,7 @@ long long ActorKnowledge::ForceAddDetectionListener(void* item__p) {
             arrData[slot] = item;
             // take a reference on the stored object (refcount at +8)
             if (item)
-                _InterlockedIncrement((volatile long*)((Struct_1407c42d0_item*)item)->unk08);
+                _InterlockedIncrement((volatile long*)((Struct_1407c42d0_item*)item)->_refCount);
         }
         return result;
     } catch (...) {

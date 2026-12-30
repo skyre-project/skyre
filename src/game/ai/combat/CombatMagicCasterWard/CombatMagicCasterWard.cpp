@@ -41,7 +41,7 @@ struct Struct_HandleHold_p {
 namespace {
 // Struct_140834660_items_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140834660_items_el {
-    unsigned int unk00;  // 00
+    unsigned int targetHandle;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0xA4];
 };
 static_assert(sizeof(Struct_140834660_items_el) == 0xA8, "Struct_140834660_items_el layout");
@@ -287,7 +287,7 @@ bool CombatMagicCasterWard::CheckForHostileTarget(char* owner__p /* src: GUESS (
         float degToRad /* src: GUESS (medium) */ = kFloat_0p01745329;
 
         while (true) {
-            unsigned handle /* src: GUESS (medium) */ = ((Struct_140834660_items_el*)targetList->items)[(uintptr_t)targetIndex].unk00;
+            unsigned handle /* src: GUESS (medium) */ = ((Struct_140834660_items_el*)targetList->items)[(uintptr_t)targetIndex].targetHandle;
             RefGuard innerGuard;
             BSPointerHandleManagerInterface_GetSmartPointer_676c0(&handle, &innerGuard.p);
             Actor* candidate /* src: GUESS (medium) */ = (Actor*)(innerGuard.p);

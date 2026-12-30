@@ -17,7 +17,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 namespace {
 // Struct_141204a20_unk90_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141204a20_unk90_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char pathingNode[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_8[0x40];
 };
 static_assert(sizeof(Struct_141204a20_unk90_el) == 0x48, "Struct_141204a20_unk90_el layout");
@@ -131,7 +131,7 @@ int BSPathBuilder::UpdatePathStartingAtVirtualNode(unsigned int startNodeIdx /* 
             }
         } else {
             // remove the entry at lastIdx and shift the tail down by one (0x48-byte elements)
-            BSPathingNode_dtor(((Struct_141204a20_unk90_el*)pathData6->pathNodes)[lastIdx].unk00);
+            BSPathingNode_dtor(((Struct_141204a20_unk90_el*)pathData6->pathNodes)[lastIdx].pathingNode);
             BSTArrayBase_MoveItems(&pathData6->pathNodeCount, pathData6->pathNodes, lastIdx, oldCount, (int)pathData6->pathNodeCount - lastIdx - 1, 0x48);
             --pathData6->pathNodeCount;
         }

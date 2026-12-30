@@ -5,7 +5,7 @@ namespace {
 // Struct_14042a740_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14042a740_self {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char entryDatabase[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14042a740_self) == 0x10, "Struct_14042a740_self layout");
 }
@@ -17,7 +17,7 @@ extern "C" long long BSResource_ClearEntryArray_2a470(void* self);  // 14042a470
 
 extern "C" long long sub_14042a740(Opaque_14042a740_self* self /* src: GUESS (medium) */) {
     try {
-        char* inner = (char*)((Struct_14042a740_self*)self)->unk08;  // src: GUESS (medium) sub-object at offset 8
+        char* inner = (char*)((Struct_14042a740_self*)self)->entryDatabase;  // src: GUESS (medium) sub-object at offset 8
         char outByte;  // src: GUESS (low) out-param for sub_1404297f0, value unused
         BSResource_EntryDB_Clear(inner, &outByte, 0);
         return BSResource_ClearEntryArray_2a470(inner);

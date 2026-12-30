@@ -12,7 +12,7 @@ namespace {
 // Struct_1415ebdb0_unk68: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1415ebdb0_unk68 {
     unsigned char _pad_0[0x9C];
-    float unk9C;  // 9C
+    float position;  // 9C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415ebdb0_unk68) == 0xA0, "Struct_1415ebdb0_unk68 layout");
 }
@@ -40,7 +40,7 @@ void ArrowScroller::SetScrollPosition(float value /* src: GUESS (low) */) {
         float pos = *(float*)&this->animationAmount;  // src: GUESS (medium)
         __m128 clamped = _mm_max_ss(_mm_set_ss(pos), _mm_setzero_ps());  // src: GUESS (medium)
         clamped = _mm_min_ss(clamped, _mm_set_ss(kFloat_1_copy10));
-        ((Struct_1415ebdb0_unk68*)this->unk68)->unk9C = _mm_cvtss_f32(clamped);
+        ((Struct_1415ebdb0_unk68*)this->unk68)->position = _mm_cvtss_f32(clamped);
         void* target = this->unk68;  // src: GUESS (medium)
         (*(void (**)(void*, float))(*(char**)target + 0x18))(target, value);
     }

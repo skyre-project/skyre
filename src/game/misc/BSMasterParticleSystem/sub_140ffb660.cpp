@@ -16,10 +16,10 @@ namespace {
 struct TlsTagGuard {
     char* blk;
     unsigned old;
-    TlsTagGuard(char* b) : blk(b), old(((ModuleTls*)b)->allocTag) {
-        ((ModuleTls*)b)->allocTag = 0x42;
+    TlsTagGuard(char* b) : blk(b), old(((ModuleTls*)b)->memContext) {
+        ((ModuleTls*)b)->memContext = 0x42;
     }
-    ~TlsTagGuard() { ((ModuleTls*)blk)->allocTag = old; }
+    ~TlsTagGuard() { ((ModuleTls*)blk)->memContext = old; }
 };
 }
 

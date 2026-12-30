@@ -7,7 +7,7 @@ namespace {
 // field names: those of hkbAttachmentManager at the same offsets
 struct Struct_140afc0d0_a1 {
     void* attachments;                        // 00
-    int unk08;                          // 08
+    int attachmentCount;                          // 08  src: GUESS (medium)
     int capacity;                          // 0C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140afc0d0_a1) == 0x10, "Struct_140afc0d0_a1 layout");
@@ -17,14 +17,14 @@ extern "C" char DAT_1420bce08[];
 
 // locals: src: GUESS (confidence: high) (named from their use)
 extern "C" long long sub_140afc0d0(Struct_140afc0d0_a1* self /* src: GUESS (high) */) {
-    long long result = (unsigned int)(self->unk08 - 1);
+    long long result = (unsigned int)(self->attachmentCount - 1);
     long long i = (int)result;
     while (i >= 0) {
         result = hkbAttachmentManager_detach(self, 0, ((void**)self->attachments)[i]);
         i--;
     }
     int capacity = self->capacity;
-    self->unk08 = 0;
+    self->attachmentCount = 0;
     if (capacity >= 0) {
         hkMemoryAllocator* obj = (hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc;
         result = ((long long (*)(hkMemoryAllocator*, void*, unsigned int))(*(const hkMemoryAllocator_vtbl**)obj)->bufFree)(obj, self->attachments, (capacity & 0x3fffffff) << 3);

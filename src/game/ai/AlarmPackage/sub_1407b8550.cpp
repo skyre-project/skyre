@@ -14,7 +14,7 @@ namespace {
 // Struct_1407b8550_pkg_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407b8550_pkg_2 {
     unsigned char _pad_0[0xE0];
-    unsigned char unkE0[0x8];  // E0  src: SHAPE (embedded object: address only)
+    unsigned char crimes[0x8];  // E0  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of AlarmPackage)
 };
 static_assert(sizeof(Struct_1407b8550_pkg_2) == 0xE8, "Struct_1407b8550_pkg_2 layout");
 }
@@ -79,7 +79,7 @@ extern "C" uintptr_t sub_1407b8550(ProcessLists* owner /* src: GUESS (low) */, u
                     // Only AlarmPackages (type byte 0x15) carry the target list at +0xE0.
                     if (pkg && pkg->packData.packType == 0x15) {
                         uintptr_t target = *targetPtr;
-                        ListNode* head = (ListNode*)&(*(unsigned char(*)[8])((Struct_1407b8550_pkg_2*)pkg)->unkE0);
+                        ListNode* head = (ListNode*)&(*(unsigned char(*)[8])((Struct_1407b8550_pkg_2*)pkg)->crimes);
                         ListNode* cur = head;
                         if (head) {
                             while (cur->item != target) {

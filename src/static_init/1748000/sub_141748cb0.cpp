@@ -5,7 +5,7 @@
 namespace {
 // Struct_141748cb0_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141748cb0_p {
-    char* unk00;                        // 00
+    char* next;                        // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     void* unk10;                        // 10
 };
@@ -20,7 +20,7 @@ extern "C" void sub_141748cb0() {
     char* i = *(char**)g_TESObjectCELL_EnumReferencesCloseToPointFromInterior_vector;
     while (i) {
         Struct_141748cb0_p* p = (Struct_141748cb0_p*)i;
-        i = p->unk00;
+        i = p->next;
         p->unk10 = 0;
         operator_delete_sized(p, 0x18);  // retail frees (p, size); this was sub_1415a743c() with no arguments
     }

@@ -198,7 +198,7 @@ void CombatBehaviorBlock::Enter() {
     SKD_FN(140880070);
     float* outPos /* src: GUESS (medium) */ = (float*)this;
     ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium) thread-local block
-    Struct_140880070_combatCtx* combatCtx = (Struct_140880070_combatCtx*)tlsBlock->unk6A0;  // src: GUESS (medium)
+    Struct_140880070_combatCtx* combatCtx = (Struct_140880070_combatCtx*)tlsBlock->currentThread;  // src: GUESS (medium)
     Struct_140880070_combatState3* combatState = (combatCtx->behaviorController)->unk20;  // src: GUESS (medium)
 
     Struct_140880070_targetRef* targetRef;  // src: GUESS (medium)
@@ -221,7 +221,7 @@ void CombatBehaviorBlock::Enter() {
         BSPointerHandleManagerInterface_GetSmartPointer_676c0(&ref1.handle, &holder1.sp);
         targetRef = (Struct_140880070_targetRef*)holder1.sp;
         holder1.ptr = holder1.sp;
-        combatCtx = (Struct_140880070_combatCtx*)tlsBlock->unk6A0;
+        combatCtx = (Struct_140880070_combatCtx*)tlsBlock->currentThread;
     } else {
         holder1.ptr = (char*)targetRef;
     }
@@ -246,7 +246,7 @@ void CombatBehaviorBlock::Enter() {
     if (actorHandle != 0) {
         BSPointerHandleManagerInterface_GetSmartPointer_676c0(&ref2.handle, &holder2.sp);
         actorRef = holder2.sp;
-        combatCtx = (Struct_140880070_combatCtx*)tlsBlock->unk6A0;
+        combatCtx = (Struct_140880070_combatCtx*)tlsBlock->currentThread;
     }
     holder2.ptr = actorRef;
 
@@ -283,7 +283,7 @@ void CombatBehaviorBlock::Enter() {
         outPos[4] = AITimer_fTimer;
         outPos[5] = 1.0f;
     } else {
-        Struct_140880070_combatCtx* curCtx = (Struct_140880070_combatCtx*)tlsBlock->unk6A0;  // src: GUESS (medium)
+        Struct_140880070_combatCtx* curCtx = (Struct_140880070_combatCtx*)tlsBlock->currentThread;  // src: GUESS (medium)
         CombatBehaviorThread_SetStatus((char*)curCtx, (char*)1);
         CombatBehaviorThread_Ascend((char*)curCtx);
     }
@@ -295,7 +295,7 @@ void CombatBehaviorBlock::Update() {
     SKD_FN(140880320);
     TimerData* timer /* src: GUESS (medium) */ = (TimerData*)this;
     ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[_tls_index];  // src: GUESS (low)
-    Struct_140880320_ctx* ctx = (Struct_140880320_ctx*)tlsBase->unk6A0;  // src: GUESS (low)
+    Struct_140880320_ctx* ctx = (Struct_140880320_ctx*)tlsBase->currentThread;  // src: GUESS (low)
     Struct_140880320_subA* subA = (ctx->controller)->unk20;  // src: GUESS (low)
 
     char* refA;  // src: GUESS (low)
@@ -317,7 +317,7 @@ void CombatBehaviorBlock::Update() {
         ((bool (*)(void* handle, void* out))BSPointerHandleManagerInterface_GetSmartPointer_676c0)(&hpA.handle, &guardA.ref);  // src: GUESS (low)
         refA = guardA.ref;
         guardA.ptr = guardA.ref;
-        ctx = (Struct_140880320_ctx*)tlsBase->unk6A0;
+        ctx = (Struct_140880320_ctx*)tlsBase->currentThread;
     } else {
         guardA.ptr = refA;
     }
@@ -348,14 +348,14 @@ void CombatBehaviorBlock::Update() {
 
     bool doAction = false;  // src: GUESS (medium)
     if (timer->fC == 0.0f) {
-        ((void (*)(void* a, void* b))CombatBehaviorThread_SetStatus)(tlsBase->unk6A0, nullptr);
+        ((void (*)(void* a, void* b))CombatBehaviorThread_SetStatus)(tlsBase->currentThread, nullptr);
         timer->f8 = AITimer_fTimer;
         timer->fC = 0.25f;
     }
 
     float now = AITimer_fTimer;  // src: GUESS (medium)
     if (now - timer->f8 > timer->fC) {
-        CombatBehaviorThread_Descend(tlsBase->unk6A0, nullptr);
+        CombatBehaviorThread_Descend(tlsBase->currentThread, nullptr);
         timer->fC = 0.0f;
     } else if (now - timer->f0 > timer->f4) {
         doAction = true;
@@ -369,7 +369,7 @@ void CombatBehaviorBlock::Update() {
         timer->f14 = 1.0f;
     }
 
-    Struct_140880320_ctxAfter* ctxAfter = (Struct_140880320_ctxAfter*)tlsBase->unk6A0;  // src: GUESS (low)
+    Struct_140880320_ctxAfter* ctxAfter = (Struct_140880320_ctxAfter*)tlsBase->currentThread;  // src: GUESS (low)
     ScrapBuf sb = *(ScrapBuf*)ctxAfter->contextStack;  // src: GUESS (low)
     Opaque_140880320_elem* elem = nullptr;  // src: GUESS (low)
     if (sb.base != nullptr) {
@@ -378,7 +378,7 @@ void CombatBehaviorBlock::Update() {
 
     if (doAction) {
         if (CombatBehaviorContextBlock_CheckStopBlocking(elem)) {
-            ((void (*)(void* a))CombatBehaviorThread_Ascend)(tlsBase->unk6A0);
+            ((void (*)(void* a))CombatBehaviorThread_Ascend)(tlsBase->currentThread);
         }
     }
 }

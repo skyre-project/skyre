@@ -5,14 +5,14 @@ namespace {
 // Struct_140a84090_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a84090_a1 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char type[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a84090_a1) == 0x10, "Struct_140a84090_a1 layout");
 }
 extern "C" int Json_Value_size(void* self);  // 140a8ef90
 
 extern "C" bool sub_140a84090(Struct_140a84090_a1* self /* src: GUESS (medium) */) {
-    unsigned char v = *(unsigned char*)&self->unk08;
+    unsigned char v = *(unsigned char*)&self->type;
     if (v == 0 || (unsigned char)(v - 6) <= 1)
         return Json_Value_size(self) == 0;
     return false;

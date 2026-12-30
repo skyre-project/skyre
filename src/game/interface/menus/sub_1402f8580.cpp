@@ -8,7 +8,7 @@ namespace {
 // Struct_1402f8580_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402f8580_self {
     unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
+    unsigned short memSize;  // 08  src: GUESS (medium)
     unsigned char _pad_A[0x6];
 };
 static_assert(sizeof(Struct_1402f8580_self) == 0x10, "Struct_1402f8580_self layout");
@@ -28,7 +28,7 @@ extern "C" unsigned long DAT_14325a844;
 
 extern "C" long long sub_1402f8580(Struct_1402f8580_self* self /* src: GUESS (low) */, unsigned int fallbackCount /* src: GUESS (low) */) {
     try {
-        unsigned short w = self->unk08;  // src: GUESS (low) 16-bit field at +8
+        unsigned short w = self->memSize;  // src: GUESS (low) 16-bit field at +8
         hkMemoryRouter* threadData = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);  // src: GUESS (medium) per-thread block
         hkMemoryAllocator* handler = threadData->heap;  // src: GUESS (low) object stored at TLS +0x58
         unsigned int count = fallbackCount;  // src: GUESS (medium)

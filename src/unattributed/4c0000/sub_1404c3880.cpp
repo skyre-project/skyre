@@ -8,7 +8,7 @@ namespace {
 // Struct_1404c3880_sharedObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404c3880_sharedObj {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1404c3880_sharedObj) == 0x10, "Struct_1404c3880_sharedObj layout");
@@ -29,7 +29,7 @@ extern "C" void* sub_1404c3880(char* data /* src: GUESS (medium) */, char flags 
     } else {
         Struct_1404c3880_sharedObj* sharedObj = (Struct_1404c3880_sharedObj*)*(char**)data;  // src: GUESS (low)
         // object's refcount sits at +8; last reference releases it via vtable slot 0
-        if (sharedObj && _InterlockedExchangeAdd((volatile long*)&sharedObj->unk08, -1) == 1)
+        if (sharedObj && _InterlockedExchangeAdd((volatile long*)&sharedObj->refCount, -1) == 1)
             ((PolymorphicObject*)sharedObj)->DeletingDtor(1);
         if ((flags & 1) != 0)
             operator_delete_sized(data, 8);

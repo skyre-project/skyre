@@ -24,7 +24,7 @@ namespace {
 // Struct_1401da980_first: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1401da980_first {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];  // 28
+    unsigned char refCount[0x8];  // 28  src: GUESS (medium)
 };
 }
 
@@ -32,7 +32,7 @@ namespace {
 // Struct_1401da980_second: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1401da980_second {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];  // 28
+    unsigned char refCount[0x8];  // 28  src: GUESS (medium)
 };
 }
 
@@ -178,7 +178,7 @@ namespace {
 // Struct_1402fbd10_p: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1402fbd10_p {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];  // 28
+    unsigned char refCount[0x8];  // 28  src: GUESS (medium)
 };
 }
 namespace {
@@ -192,7 +192,7 @@ static_assert(sizeof(Struct_1402fbd10_self) == 0x6E8, "Struct_1402fbd10_self lay
 namespace {
 // Struct_1402fbd10_srcPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402fbd10_srcPtr {
-    void* unk00;  // 00
+    void* reference;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402fbd10_srcPtr) == 0x8, "Struct_1402fbd10_srcPtr layout");
 }
@@ -209,7 +209,7 @@ namespace {
 // Struct_1403f5960_refB: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1403f5960_refB {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];  // 28
+    unsigned char refCount[0x8];  // 28  src: GUESS (medium)
 };
 }
 namespace {
@@ -261,7 +261,7 @@ static_assert(sizeof(Struct_140409900_self) == 0x1088, "Struct_140409900_self la
 namespace {
 // Struct_140409900_refA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140409900_refA {
-    void* unk00;  // 00
+    void* reference;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140409900_refA) == 0x8, "Struct_140409900_refA layout");
 }
@@ -298,7 +298,7 @@ namespace {
 // Struct_1406c2af0_obj: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1406c2af0_obj {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];  // 28
+    unsigned char refCount[0x8];  // 28  src: GUESS (medium)
 };
 }
 namespace {
@@ -312,7 +312,7 @@ static_assert(sizeof(Struct_1406c2af0_self) == 0x480, "Struct_1406c2af0_self lay
 namespace {
 // Struct_1406c2af0_objSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406c2af0_objSlot {
-    void* unk00;  // 00
+    void* reference;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406c2af0_objSlot) == 0x8, "Struct_1406c2af0_objSlot layout");
 }
@@ -369,10 +369,10 @@ int ScriptEventSourceHolder::SendOpenCloseEvent(char** srcA /* src: GUESS (low) 
     // Take a reference on each source before the call; the guard releases them on any exit.
     refs.first = *srcA;
     if (refs.first)
-        _InterlockedIncrement((volatile long*)&((Struct_1401da980_first*)refs.first)->unk28[0]);
+        _InterlockedIncrement((volatile long*)&((Struct_1401da980_first*)refs.first)->refCount[0]);
     refs.second = *srcB;
     if (refs.second)
-        _InterlockedIncrement((volatile long*)&((Struct_1401da980_second*)refs.second)->unk28[0]);
+        _InterlockedIncrement((volatile long*)&((Struct_1401da980_second*)refs.second)->refCount[0]);
     refs.flag = flag;
     Guard guard = {&refs};  // src: GUESS (high)
     // 0x8f0: offset of the event source subobject inside the holder
@@ -398,8 +398,8 @@ void ScriptEventSourceHolder::SendLockChangedEvent(void* srcPtr__p) {
     Struct_1402fbd10_self* self = (Struct_1402fbd10_self*)this;
     Struct_1402fbd10_srcPtr* srcPtr /* src: GUESS (medium) */ = (Struct_1402fbd10_srcPtr*)srcPtr__p;
     SP20 tmp;  // src: GUESS (medium)
-    tmp.p = (char*)srcPtr->unk00;
-    if (tmp.p) _InterlockedIncrement((volatile long*)&((Struct_1402fbd10_p*)tmp.p)->unk28[0]);
+    tmp.p = (char*)srcPtr->reference;
+    if (tmp.p) _InterlockedIncrement((volatile long*)&((Struct_1402fbd10_p*)tmp.p)->refCount[0]);
     sub_1402fb290(&self->__vftable_BSTEventSource__6E0, &tmp.p);
 }
 
@@ -415,7 +415,7 @@ void ScriptEventSourceHolder::QueueChangeNotification(int x /* src: GUESS (low) 
     rec.refA = *refAIn;
     if (rec.refA != 0) _InterlockedIncrement(&rec.refA->rc);
     rec.refB = (char*)refBIn->refB;
-    if (rec.refB != 0) _InterlockedIncrement((volatile long*)&((Struct_1403f5960_refB*)rec.refB)->unk28[0]);
+    if (rec.refB != 0) _InterlockedIncrement((volatile long*)&((Struct_1403f5960_refB*)rec.refB)->refCount[0]);
     rec.x = x;
     rec.y = y;
     sub_1403f4800(self + 0xec8, &rec);
@@ -429,7 +429,7 @@ void ScriptEventSourceHolder::ForwardRefPairToSubobject(void* refA__p, void* ref
     Struct_140409900_refA* refA /* src: GUESS (low) */ = (Struct_140409900_refA*)refA__p;
     Struct_140409900_refA* refB /* src: GUESS (low) */ = (Struct_140409900_refA*)refB__p;
     // Copies both pointed-to refs into a local pair so the callee gets owned references.
-    RefPair pair((char*)refA->unk00, (char*)refB->unk00);
+    RefPair pair((char*)refA->reference, (char*)refB->reference);
     sub_1404096c0(&self->__vftable_BSTEventSource__1080, &pair);
 }
 
@@ -442,8 +442,8 @@ void ScriptEventSourceHolder::SendEquipEvent(void* objSlot__p, int a /* src: GUE
     Struct_1406c2af0_objSlot* objSlot /* src: GUESS (medium) */ = (Struct_1406c2af0_objSlot*)objSlot__p;
     Rec19 rec;  // src: GUESS (medium)
     // take a reference on the object so the record owns it until the destructor releases it
-    rec.obj = (char*)objSlot->unk00;
-    if (rec.obj) _InterlockedIncrement((long*)&((Struct_1406c2af0_obj*)rec.obj)->unk28[0]);
+    rec.obj = (char*)objSlot->reference;
+    if (rec.obj) _InterlockedIncrement((long*)&((Struct_1406c2af0_obj*)rec.obj)->refCount[0]);
     rec.a = a;
     rec.b = b;
     rec.c = c;

@@ -7,7 +7,7 @@ namespace {
 // Struct_1414d6680_holder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414d6680_holder {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long typeInfo;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414d6680_holder) == 0x10, "Struct_1414d6680_holder layout");
 }
@@ -16,7 +16,7 @@ extern "C" void BSScript_ObjectTypeInfo_dtor(BSScript__ObjectTypeInfo* self);  /
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
 extern "C" long long sub_1414d6680(Struct_1414d6680_holder* holder /* src: GUESS (medium) */, volatile long** dest /* src: GUESS (medium) */) {
-    long long newPtr = holder->unk08;  // src: GUESS (medium) pointer value held by holder
+    long long newPtr = holder->typeInfo;  // src: GUESS (medium) pointer value held by holder
     volatile long* oldPtr = *dest;  // src: GUESS (medium) previous pointer held by dest
     if ((volatile long*)newPtr != oldPtr) {
         if (newPtr)

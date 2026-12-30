@@ -7,7 +7,7 @@ namespace {
 // Struct_1407664b0_home: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407664b0_home {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char upperHalf[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1407664b0_home) == 0x18, "Struct_1407664b0_home layout");
 }
@@ -84,7 +84,7 @@ top:
             for (walker = displacedHomeBucket->next; walker != home; walker = walker->next)
                 displacedHomeBucket = walker;
             __m128i firstHalf = _mm_loadu_si128((const __m128i*)home);
-            __m128i secondHalf = _mm_loadu_si128((const __m128i*)((Struct_1407664b0_home*)home)->unk10);
+            __m128i secondHalf = _mm_loadu_si128((const __m128i*)((Struct_1407664b0_home*)home)->upperHalf);
             _mm_storeu_si128((__m128i*)freeNode, firstHalf);
             _mm_storeu_si128((__m128i*)&freeNode->v[2], secondHalf);  // src: GUESS (confidence: medium) (read off the code: member Node)
             displacedHomeBucket->next = freeNode;

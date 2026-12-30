@@ -37,7 +37,7 @@ namespace {
 // Struct_140cc9d60_retval: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cc9d60_retval {
     unsigned char _pad_0[0x16C];
-    unsigned char unk16C[0x4];  // 16C  src: SHAPE (embedded object: address only)
+    unsigned char flags[0x4];  // 16C  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BSAudioManager)
 };
 static_assert(sizeof(Struct_140cc9d60_retval) == 0x170, "Struct_140cc9d60_retval layout");
 }
@@ -400,7 +400,7 @@ long long BSSoundHandle::Release(long long (*callback)(long long, long long) /* 
     unsigned int* soundId /* src: GUESS (low) */ = (unsigned int*)this;
     Struct_140cc9d60_retval* retval = (Struct_140cc9d60_retval*)((unsigned long long (*)())BSAudioManager_GetSingleton_ca610)();  // src: GUESS (low)
     // flag bit 0 at +0x16C of the audio manager gates the fade callback
-    if ((*(unsigned char*)&retval->unk16C & 1) == 0 && callback)
+    if ((*(unsigned char*)&retval->flags & 1) == 0 && callback)
         retval = (Struct_140cc9d60_retval*)callback(callbackArg, 0x1388);
     unsigned int id = *soundId;  // src: GUESS (low)
     if (id != 0xFFFFFFFFu) {

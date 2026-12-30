@@ -8,7 +8,7 @@ namespace {
 // Struct_14010db70_v: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14010db70_v {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;                 // 10
+    unsigned int count;                 // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14010db70_v) == 0x14, "Struct_14010db70_v layout");
 }
@@ -18,7 +18,7 @@ extern "C" void BSTArrayHeapAllocator_Deallocate(void*);  // 140ce0ed0
 extern "C" void sub_14010db70(Struct_14010db70_v* v, bool release) {
   void** rec = (void**)*(void**)v;
   if (rec == 0) return;
-  unsigned n = v->unk10;
+  unsigned n = v->count;
   if (n != 0) {
     unsigned long long left = n;
     do {
@@ -36,5 +36,5 @@ extern "C" void sub_14010db70(Struct_14010db70_v* v, bool release) {
     } while (left != 0);
   }
   if (release) BSTArrayHeapAllocator_Deallocate(v);
-  v->unk10 = 0;
+  v->count = 0;
 }

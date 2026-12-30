@@ -5,9 +5,9 @@
 namespace {
 // Struct_140149420_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140149420_a1 {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    char* unk10;                        // 10
+    char* buckets;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140149420_a1) == 0x18, "Struct_140149420_a1 layout");
 }
@@ -17,9 +17,9 @@ extern "C" char DAT_1417e03c8[];
 
 extern "C" void sub_140149420(Struct_140149420_a1* table /* src: GUESS (medium) */) {
   try {
-    table->unk00 = (void*)NiTMapBase_DFALL_NiTMapItem_char_const_ptr64_Setting_ptr64_char_const_ptr64_Setting_ptr64_vftable;
+    table->vtbl = (void*)NiTMapBase_DFALL_NiTMapItem_char_const_ptr64_Setting_ptr64_char_const_ptr64_Setting_ptr64_vftable;
     BSTHashMap_Clear_49b10((char*)table);
-    crt_NiFree(table->unk10);
+    crt_NiFree(table->buckets);
   } catch (...) {
     throw;
   }

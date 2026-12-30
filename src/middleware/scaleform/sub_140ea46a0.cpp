@@ -6,7 +6,7 @@ namespace {
 // Struct_140ea46a0_p: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_140ea46a0_p {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int handle;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x23AC];
 };
 static_assert(sizeof(Struct_140ea46a0_p) == 0x23B8, "Struct_140ea46a0_p layout");
@@ -21,7 +21,7 @@ extern "C" void sub_140ea46a0() {
     do {
         if (p) {
             if (*(char*)p == 1) {
-                unsigned int id = p->unk08;
+                unsigned int id = p->handle;
                 unsigned long long v[4];
                 v[0] = 0x30005ULL;
                 memset(&v[1], 0, 0x18);

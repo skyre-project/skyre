@@ -7,7 +7,7 @@ namespace {
 // Struct_1412bd360_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412bd360_self {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char callable[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1412bd360_self) == 0x10, "Struct_1412bd360_self layout");
 }
@@ -33,7 +33,7 @@ extern "C" Pair16* bnet_std_Functional_ctor_bb220(Tmp* t, void* p, void* buffer,
 
 extern "C" void* sub_1412bd360(Struct_1412bd360_self* self, Pair16* out, void* buffer /* src: GUESS (medium) */, unsigned long long room /* src: GUESS (medium) */) {
     Guard g;
-    Pair16* v = bnet_std_Functional_ctor_bb220(&g.t, &self->unk08, buffer, room);
+    Pair16* v = bnet_std_Functional_ctor_bb220(&g.t, &self->callable, buffer, room);
     out->a = v->a;
     out->b = v->b;
     v->a = 0;

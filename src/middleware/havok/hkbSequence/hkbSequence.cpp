@@ -21,7 +21,7 @@ namespace {
 // Struct_140b1a240_v5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b1a240_v5 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char idMap[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b1a240_v5) == 0x28, "Struct_140b1a240_v5 layout");
 }
@@ -216,7 +216,7 @@ long long hkbSequence::handleEvent_1a240(hkbContext* context /* src: FO4_PDB */ 
     long long result = *e;
     Struct_140b1a240_v5* eventMap = (Struct_140b1a240_v5*)this->eventIdMap;
     if (eventMap && (int)result >= 0)
-        result = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault((char*)&eventMap->unk20, (long long)((int)result + 1), -1);
+        result = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault((char*)&eventMap->idMap, (long long)((int)result + 1), -1);
     if ((char)this->isEnabled) {
         if (this->disableEventId == (int)result)
             this->isEnabled = 0;

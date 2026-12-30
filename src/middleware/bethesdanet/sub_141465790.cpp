@@ -6,7 +6,7 @@ namespace {
 // Struct_141465790_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141465790_a1 {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* capturedState;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141465790_a1) == 0x10, "Struct_141465790_a1 layout");
 }
@@ -24,7 +24,7 @@ struct Tmp {
 }
 
 extern "C" unsigned long long* sub_141465790(Struct_141465790_a1* self /* src: GUESS (medium) */, unsigned long long* out /* src: GUESS (medium) */, void* buffer /* src: GUESS (medium) */, unsigned __int64 room /* src: GUESS (medium) */) {
-    void* in = self->unk08;
+    void* in = self->capturedState;
     Tmp t;
     unsigned long long* v = (unsigned long long*)bnet_std_Functional_ctor_5d600(&t, &in, buffer, room);
     *out = v[0];

@@ -20,7 +20,7 @@ namespace {
 // Struct_14025dec0_DAT_1431a5438: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14025dec0_DAT_1431a5438 {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* itemExtra;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14025dec0_DAT_1431a5438) == 0x18, "Struct_14025dec0_DAT_1431a5438 layout");
 }
@@ -262,7 +262,7 @@ bool BGSConstructibleObject::Load(TESFile* mod) {
             } else if (subsig == 0x44454f43) {
                 if (g_BGSConstructibleObject_Load_ptr) {
                     COEDObj* obj = new COEDObj();
-                    ((Struct_14025dec0_DAT_1431a5438*)g_BGSConstructibleObject_Load_ptr)->unk10 = obj;
+                    ((Struct_14025dec0_DAT_1431a5438*)g_BGSConstructibleObject_Load_ptr)->itemExtra = obj;
                     ContainerItemExtra_Load((char*)obj, (char*)mod);
                     g_BGSConstructibleObject_Load_ptr = 0;
                 }

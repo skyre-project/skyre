@@ -5,7 +5,7 @@ namespace {
 // Struct_14060d5f0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14060d5f0_a1 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char saveFileList[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_14060d5f0_a1) == 0x10, "Struct_14060d5f0_a1 layout");
 }
@@ -13,7 +13,7 @@ extern "C" long long SaveFileList_FlushRecords(void*, int, long long, long long)
 
 extern "C" long long sub_14060d5f0(Struct_14060d5f0_a1* self /* src: GUESS (medium) */, int* keyId /* src: GUESS (low) */, long long* records /* src: GUESS (medium) */, long long recList /* src: GUESS (medium) */) {
     try {
-        return SaveFileList_FlushRecords(&self->unk08, *keyId, *records, recList);
+        return SaveFileList_FlushRecords(&self->saveFileList, *keyId, *records, recList);
     } catch (...) {
         throw;
     }

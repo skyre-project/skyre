@@ -5,7 +5,7 @@
 namespace {
 // Struct_141382650_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141382650_self {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];
     void* unk18;                        // 18
     void* heapBegin;                        // 20  src: GUESS (medium)
@@ -26,7 +26,7 @@ extern "C" void operator_delete_sized();  // 1415a743c
 extern "C" void* sub_141382650(void* p, unsigned char flags /* src: GUESS (medium) */) {
     try {
         Struct_141382650_self* self = (Struct_141382650_self*)p;
-        self->unk00 = DAT_141afd418;
+        self->vtbl = DAT_141afd418;
         self->unk18 = DAT_141afd468;
         if (self->heapBegin == self->heapEnd)
             bnet_FixedVector_OwnedPointer_Destroy_Inline_82b50(&self->heapBegin);
@@ -34,7 +34,7 @@ extern "C" void* sub_141382650(void* p, unsigned char flags /* src: GUESS (mediu
             std_vector_clear_82fc0(&self->heapBegin);
         self->unk38 = 0;
         bnet_FixedVector_bnet_OwnedPointer_FreeBlock(&self->heapBegin);
-        self->unk00 = bnet_Job_vftable;
+        self->vtbl = bnet_Job_vftable;
         if ((flags & 1) != 0)
             ((void (*)(void*, unsigned))operator_delete_sized)(self, 0xe0);
         return self;

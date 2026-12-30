@@ -8,7 +8,7 @@ namespace {
 // Struct_1414321a0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414321a0_self {
     unsigned char _pad_0[0xE0];
-    void* unkE0;  // E0
+    void* iProducerConsumerQueueJobVtbl;  // E0  src: GUESS (medium)
     unsigned char _pad_E8[0x8];
     unsigned char unkF0[0x30];          // F0  src: SHAPE (embedded object: address only)
     void* unk120;                       // 120
@@ -32,6 +32,6 @@ extern "C" void sub_1414321a0(Struct_1414321a0_self* self) {
     self->unk120 = bnet_impl_Observable_AsyncOperation_vftable;
     bnet_Subscription_Detach((char*)&self->unk120);
     CRT_EHVectorDestructorIterator(&self->unkF0, 0x18, 2, std_vector_dtor_0a340);
-    self->unkE0 = bnet_IProducerConsumerQueue_Job_vftable;
+    self->iProducerConsumerQueueJobVtbl = bnet_IProducerConsumerQueue_Job_vftable;
     bnet_TaskList_dtor((void**)self);
 }

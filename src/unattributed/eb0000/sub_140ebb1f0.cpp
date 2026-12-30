@@ -7,7 +7,7 @@
 namespace {
 // Struct_140ebb1f0_holder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ebb1f0_holder {
-    void* unk00;  // 00
+    void* jobList;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ebb1f0_holder) == 0x8, "Struct_140ebb1f0_holder layout");
 }
@@ -15,7 +15,7 @@ static_assert(sizeof(Struct_140ebb1f0_holder) == 0x8, "Struct_140ebb1f0_holder l
 extern "C" void BSJobs_JobListLocal_Wait(Struct_140ebc070* self);
 
 extern "C" bool sub_140ebb1f0(Struct_140ebb1f0_holder* holder /* src: GUESS (low) */) {
-    Struct_140ebc070* self = (Struct_140ebc070*)(holder->unk00);  // src: GUESS (medium)
+    Struct_140ebc070* self = (Struct_140ebc070*)(holder->jobList);  // src: GUESS (medium)
     if (!self)
         return true;
     // Busy while the last entry in the list is still positive

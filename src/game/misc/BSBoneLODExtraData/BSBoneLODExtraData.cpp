@@ -15,7 +15,7 @@ namespace {
 struct Struct_140fff490_elem {
     int level;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char name[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fff490_elem) == 0x10, "Struct_140fff490_elem layout");
 }
@@ -24,7 +24,7 @@ namespace {
 // Struct_140fff640_record: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fff640_record {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char name[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fff640_record) == 0x10, "Struct_140fff640_record layout");
 }
@@ -32,8 +32,8 @@ static_assert(sizeof(Struct_140fff640_record) == 0x10, "Struct_140fff640_record 
 namespace {
 // Struct_140fff490_arr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140fff490_arr {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* entries;                        // 00  src: GUESS (medium)
+    unsigned int capacity;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
@@ -246,8 +246,8 @@ inline void Resize_fff490(Struct_140fff490_arr* arr, unsigned count) {
     bool resized = true;
     if (count == arr->count) {
         resized = true;
-    } else if (count > arr->unk08) {
-        resized = arr->unk08 == 0 ? BSTArrayHeapAllocator_Allocate((void**)arr, count, 0x10)
+    } else if (count > arr->capacity) {
+        resized = arr->capacity == 0 ? BSTArrayHeapAllocator_Allocate((void**)arr, count, 0x10)
                                   : BSTArrayHeapAllocator_Reallocate((void**)arr, count, arr->count, 0, 0, 0x10);
         if (resized)
             BSTArray_BSBoneLODTuple_BSTArrayHeapAllocator_ConstructItems(arr, arr->count, count - arr->count);
@@ -285,9 +285,9 @@ void BSBoneLODExtraData::LoadBinary(NiStream* stream /* src: GUESS (high) */) th
         for (unsigned index = 0; index < count; ++index) {
             ReadWord_fff490(stream->iStr, &entry.level);
             stream->LoadFixedString((long long*)&entry.name);
-            Struct_140fff490_elem* elem = &((Struct_140fff490_elem*)arr->unk00)[(size_t)index];
+            Struct_140fff490_elem* elem = &((Struct_140fff490_elem*)arr->entries)[(size_t)index];
             elem->level = entry.level;
-            BSFixedString_assign_b11e0((char**)&elem->unk08, (char**)&entry.name);
+            BSFixedString_assign_b11e0((char**)&elem->name, (char**)&entry.name);
         }
     }
 }
@@ -315,7 +315,7 @@ __int64 BSBoneLODExtraData::SaveBinary_140fff640(NiStream* stream /* src: GUESS 
         record = (Struct_140fff640_record*)((char*)(*(void**)&this->boneLODA) + ((unsigned __int64)i << 4));
         sizeBytes = 4;
         *(int*)&binStream->_absoluteCurrentPos += (((int (*)(void*, char*, unsigned int, int*, int))binStream->_writeFn))(binStream, (char*)record, 4, &sizeBytes, 1);
-        result = stream->SaveFixedString((long long*)&record->unk08);
+        result = stream->SaveFixedString((long long*)&record->name);
     }
     return result;
 }

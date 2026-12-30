@@ -29,9 +29,9 @@ static_assert(sizeof(Struct_140f758d0_kStream) == 0x2A8, "Struct_140f758d0_kStre
 namespace {
 // Struct_140f75640_newObj: a record only this function uses, as far as it is known; src: SHAPE (used as NiBoolInterpolator by the code it comes from or goes to, field names from there)
 struct Struct_140f75640_newObj {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];
-    signed char unk18;  // +18
+    signed char boolValue;  // +18  src: GUESS (low) (field of NiBoolInterpolator)
     unsigned char _pad_19[0x7];
     long long boolData;                    // 20
     unsigned int lastIdx;                 // 28
@@ -103,7 +103,7 @@ namespace {
 // Struct_140f75f00_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f75f00_base {
     unsigned char _pad_0[0x768];
-    int unk768;  // 768
+    int memContext;  // 768  // src: LE_MAP (etMemContextS)
 };
 static_assert(sizeof(Struct_140f75f00_base) == 0x76C, "Struct_140f75f00_base layout");
 }
@@ -132,8 +132,8 @@ NiObject* NiBoolInterpolator::CreateClone(void* cloning /* src: GUESS (medium) *
     NiBoolInterpolator* result;  // src: GUESS (medium)
     if (newObj) {
         NiKeyBasedInterpolator_ctor((void**)newObj);
-        newObj->unk00 = NiBoolInterpolator_vftable;
-        newObj->unk18 = kInt8_2_copy2;
+        newObj->vtbl = NiBoolInterpolator_vftable;
+        newObj->boolValue = kInt8_2_copy2;
         newObj->boolData = 0;
         newObj->lastIdx = 0;
         result = (NiBoolInterpolator*)newObj;
@@ -433,7 +433,7 @@ NiBoolInterpolator* NiBoolInterpolator::Create() {
     SKD_FN(140f75f00);
     ModuleTlsBlock** tls = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium) thread-local block array
     Struct_140f75f00_base* base = (Struct_140f75f00_base*)tls[(unsigned)(*(int*)&g_tls_index)];  // src: GUESS (medium) per-thread data block
-    TagScope_140f75f00 tagScope((int*)&base->unk768);  // src: GUESS (medium) RAII tag-scope guard
+    TagScope_140f75f00 tagScope((int*)&base->memContext);  // src: GUESS (medium) RAII tag-scope guard
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     NiBoolInterpolator* interp = (NiBoolInterpolator*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x30, 0, false);  // src: GUESS (high) freshly allocated interpolator

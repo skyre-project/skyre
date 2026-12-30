@@ -14,7 +14,7 @@ namespace {
 // Struct_14099fb20_DAT_1432303b8: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14099fb20_DAT_1432303b8 {
     unsigned char _pad_0[0x100];
-    void* unk100;  // 100
+    void* sky;  // 100  src: GUESS (low) (field of TES)
 };
 static_assert(sizeof(Struct_14099fb20_DAT_1432303b8) == 0x108, "Struct_14099fb20_DAT_1432303b8 layout");
 }
@@ -130,7 +130,7 @@ void sub_14099fb20() {
     int* tlsSlot = (int*)(*((char**)__readgsqword(0x58) + _tls_index) + 0x768);
     bhkThreadMemorySourceGuard tlsGuard(tlsSlot, 0x63);
 
-    Sky* mgr = (Sky*)(((Struct_14099fb20_DAT_1432303b8*)g_tes)->unk100);
+    Sky* mgr = (Sky*)(((Struct_14099fb20_DAT_1432303b8*)g_tes)->sky);
 
     ScrapQueue queue;
     MemoryManager_GetThreadScrapHeap_e3f00(&queue.unk00);

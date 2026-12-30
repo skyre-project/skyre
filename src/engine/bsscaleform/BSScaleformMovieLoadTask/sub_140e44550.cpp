@@ -11,7 +11,7 @@ namespace {
 // Struct_140e44550_data_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140e44550_data_el {
     unsigned char unk00[0x10];          // 00
-    int* unk10;                         // 10
+    int* textFormat;                         // 10  src: GUESS (medium)
 };
 }
 struct IntervalRangeArray;
@@ -20,7 +20,7 @@ namespace {
 // Struct_140e44550_removedSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e44550_removedSlot {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char followingEntries[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e44550_removedSlot) == 0x20, "Struct_140e44550_removedSlot layout");
 }
@@ -53,7 +53,7 @@ extern "C" void sub_140e44550(Struct_140e44550_arrayHeader* arrayRef /* src: GUE
         return;
     }
 
-    int* refEntry = ((Struct_140e44550_data_el*)arrayHeader->data)[entryIndex].unk10;  // src: GUESS (medium)
+    int* refEntry = ((Struct_140e44550_data_el*)arrayHeader->data)[entryIndex].textFormat;  // src: GUESS (medium)
     if (refEntry != 0) {
         *refEntry = *refEntry - 1;
         if (*refEntry == 0) {
@@ -64,6 +64,6 @@ extern "C" void sub_140e44550(Struct_140e44550_arrayHeader* arrayRef /* src: GUE
 
     // Shift the tail down over the removed slot
     Struct_140e44550_removedSlot* removedSlot = (Struct_140e44550_removedSlot*)&((Struct_140e44550_data_el*)arrayHeader->data)[entryIndex];  // src: GUESS (high)
-    crt_memmove(removedSlot, &removedSlot->unk18, ((long long)arrayHeader->count - (long long)entryIndex) * 0x18 - 0x18);
+    crt_memmove(removedSlot, &removedSlot->followingEntries, ((long long)arrayHeader->count - (long long)entryIndex) * 0x18 - 0x18);
     arrayHeader->count = (long long)arrayHeader->count - 1;
 }

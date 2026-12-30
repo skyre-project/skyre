@@ -53,7 +53,7 @@ namespace {
 // Struct_1401ed800_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401ed800_entry {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int textureIndex;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1401ed800_entry) == 0x10, "Struct_1401ed800_entry layout");
@@ -345,7 +345,7 @@ void TESModelTextureSwap::SwapTextures(NiNode* dst /* src: GUESS (medium) */) {
     ScrapMap map(this->numAlternateTextures);  // src: GUESS (medium)
     for (unsigned i = 0; i < this->numAlternateTextures; ++i) {  // src: GUESS (high)
         Struct_1401ed800_entry* entry = (Struct_1401ed800_entry*)((Struct_1401ed800_alternateTextures_el*)this->alternateTextures)[(unsigned long long)i].unk00;  // src: GUESS (high)
-        int key = entry->unk08;  // src: GUESS (high)
+        int key = entry->textureIndex;  // src: GUESS (high)
         if (key == -1) continue;
         unsigned h = ((unsigned int (*)(ScrapMap*, int))(*(BSMapBase_vtbl**)&map)->KeyToHashIndex)(&map, key);  // src: GUESS (medium); class: GUESS (confidence: medium) (read, not recorded)
         Node* n;  // src: GUESS (medium)

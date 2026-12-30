@@ -59,7 +59,7 @@ static_assert(sizeof(Struct_141371690_jsonText) == 0x10, "Struct_141371690_jsonT
 struct Struct_141371690_text {
     char* data;                         // 00
     void* unk8;                         // 08
-    char* unk10;                        // 10
+    char* capacityEnd;                        // 10  src: GUESS (medium)
     size_t length;                      // 18
     char inlineBuffer[0x80];            // 20
 };
@@ -123,7 +123,7 @@ extern "C" Struct_141371690_result* sub_141371690(Struct_141371690_self* self /*
 
     Struct_141371690_text text;
     text.data = nullptr;
-    text.unk10 = nullptr;
+    text.capacityEnd = nullptr;
     text.length = 0;
     text.inlineBuffer[0] = 0;
     text.unk8 = nullptr;
@@ -132,7 +132,7 @@ extern "C" Struct_141371690_result* sub_141371690(Struct_141371690_self* self /*
     size_t wantedLength = bnet_StringLength("VERIFIED_VALID") + 1;
     size_t haveLength = text.length + 1;
     size_t compareLength = wantedLength < haveLength ? wantedLength : haveLength;
-    const char* chars = text.unk10 != text.data ? text.data : text.inlineBuffer;
+    const char* chars = text.capacityEnd != text.data ? text.data : text.inlineBuffer;
     bool verified = bnet_MemCompare(chars, "VERIFIED_VALID", compareLength) == 0;
 
     if (text.data && g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)

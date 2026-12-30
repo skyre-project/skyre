@@ -7,7 +7,7 @@ namespace {
 // Struct_140ba4900_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ba4900_obj {
     unsigned char _pad_0[0x13C];
-    unsigned int unk13C;  // 13C
+    unsigned int sortKey;  // 13C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ba4900_obj) == 0x140, "Struct_140ba4900_obj layout");
 }
@@ -53,7 +53,7 @@ extern "C" void sub_140ba4900(Struct_140ba4900_self* self, hkReferencedObject* o
     arr->size = idx + 1;
     e->obj = obj;
     e->val = val;
-    uint64_t hi = ((Struct_140ba4900_obj*)obj)->unk13C;
+    uint64_t hi = ((Struct_140ba4900_obj*)obj)->sortKey;
     uint32_t lo = self->sequenceNumber;
     e->key = (hi << 32) | lo;
     self->sequenceNumber = lo + 1;

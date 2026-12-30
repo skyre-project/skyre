@@ -179,7 +179,7 @@ struct Out {
 namespace {
 // Struct_141577940_root: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141577940_root {
-    Struct_141577940_unk00* unk00;  // 00
+    Struct_141577940_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x110];
     void* children;  // 118  src: GUESS (medium)
     unsigned char _pad_120[0x2];
@@ -346,7 +346,7 @@ void BSLight::CollectLitGeometry(void* root__p) {
     SKD_FN(141577940);
     Struct_141577940_root* root /* src: GUESS (low) */ = (Struct_141577940_root*)root__p;
     if (root) {
-        BSGeometry* ref = (BSGeometry*)(*(void* (**)(void*))(root->unk00)->unk38)(root);  // src: GUESS (medium)
+        BSGeometry* ref = (BSGeometry*)(*(void* (**)(void*))(root->vtbl)->unk38)(root);  // src: GUESS (medium)
         if (ref) {
             char* inner = ((char*)ref->shaderProperty->lightData);  // src: GUESS (low)
             if (inner)

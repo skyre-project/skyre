@@ -10,7 +10,7 @@ namespace {
 // Struct_1412e8b90_ptr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1412e8b90_ptr {
     unsigned char _pad_0[0x4B8];
-    unsigned long long unk4B8;  // 4B8
+    unsigned long long userID;  // 4B8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1412e8b90_ptr) == 0x4C0, "Struct_1412e8b90_ptr layout");
 }
@@ -28,7 +28,7 @@ namespace {
 // Struct_1412e8b90_ctx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412e8b90_ctx {
     unsigned char _pad_0[0x1A70];
-    char* unk1A70;  // 1A70
+    char* network;  // 1A70  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412e8b90_ctx) == 0x1A78, "Struct_1412e8b90_ctx layout");
 }
@@ -137,7 +137,7 @@ extern "C" char* sub_1412e8b90(char* self /* src: GUESS (medium) */, unsigned lo
     } else {
         Holder h19;
         factory->vtbl->create(factory, &h19);
-        ((Struct_1412e8b90_ptr*)h19.ptr)->unk4B8 = key;
+        ((Struct_1412e8b90_ptr*)h19.ptr)->userID = key;
 
         Out registryOut;
         bnet_UserRegistry_Find(&registryOut, key);
@@ -150,7 +150,7 @@ extern "C" char* sub_1412e8b90(char* self /* src: GUESS (medium) */, unsigned lo
                 char* task = (char*)bnet_Mods_UpdateContentPreferenceRequest_ctor(mem, (unsigned long long*)&requestRef, (char*)info, (unsigned long long*)&h19);
                 Holder hTask(task, (void (*)(char*))&bnet_DeleteObject_d7b40);
                 Struct_1412e8b90_ctx* ctx = (Struct_1412e8b90_ctx*)bnet_GetGlobalContext();
-                bnet_Network_StartRequest(ctx->unk1A70, self, &hTask);
+                bnet_Network_StartRequest(ctx->network, self, &hTask);
                 if (hTask.deleter) {
                     hTask.deleter(hTask.ptr);
                 }

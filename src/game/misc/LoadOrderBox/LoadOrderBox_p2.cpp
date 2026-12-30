@@ -98,7 +98,7 @@ namespace {
 // Struct_1416033c0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1416033c0_entry {
     unsigned char _pad_0[0x98];
-    unsigned char unk98;  // 98
+    unsigned char isFocused;  // 98  src: GUESS (medium)
     unsigned char _pad_99[0x7];
 };
 static_assert(sizeof(Struct_1416033c0_entry) == 0xA0, "Struct_1416033c0_entry layout");
@@ -755,14 +755,14 @@ void* LoadOrderBox::SetFocusIndex(unsigned newIndex /* src: GUESS (high) */) {
         if ((int)cur < cnt) {
             char** arr = (char**)(*(void**)&this->entries);  // src: GUESS (medium) entry pointer array
             res = (Struct_1416033c0_entry*)arr[cur];
-            res->unk98 = 0;  // clear the old entry's focus flag
+            res->isFocused = 0;  // clear the old entry's focus flag
             cnt = this->entries.size;
         }
         if ((int)newIndex < cnt) {
             char** arr = (char**)(*(void**)&this->entries);  // src: GUESS (medium) entry pointer array
             this->selectedIndex = newIndex;
             Struct_1416033c0_entry* entry = (Struct_1416033c0_entry*)arr[newIndex];  // src: GUESS (medium) newly focused entry
-            entry->unk98 = 1;  // set the new entry's focus flag
+            entry->isFocused = 1;  // set the new entry's focus flag
             ((void (*)(unsigned, const char*))SendMarketplaceEvent_c1cc0)(3u, "UIMenuFocus");
             return entry;  // src: GUESS (low)
         }

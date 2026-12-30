@@ -12,7 +12,7 @@ namespace {
 // Struct_1414af7a0_rc: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414af7a0_rc {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1414af7a0_rc) == 0x10, "Struct_1414af7a0_rc layout");
@@ -85,7 +85,7 @@ __int64 BSScript__Internal__SuspendedStack::ReadStack(SkyrimScript__Store* reade
     Struct_1414af7a0_rc* rc = (Struct_1414af7a0_rc*)holder->funcCallQuery;  // src: GUESS (medium)
     if (rc) {
         holder->funcCallQuery = 0;
-        if (_InterlockedExchangeAdd((volatile long*)&rc->unk08, -1) == 1)
+        if (_InterlockedExchangeAdd((volatile long*)&rc->refCount, -1) == 1)
             ((PolymorphicObject*)rc)->DeletingDtor(1);
     }
     return ret;  // src: GUESS (low)

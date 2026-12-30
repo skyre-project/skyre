@@ -50,7 +50,7 @@ namespace {
 // Struct_14046f670_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14046f670_entry {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* handleRefObject;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14046f670_entry) == 0x10, "Struct_14046f670_entry layout");
 }
@@ -84,7 +84,7 @@ struct Opaque_14046f1f0_subCtx;
 namespace {
 // Struct_14046f170_returnedObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14046f170_returnedObj {
-    void* unk00;  // 00
+    void* typeName;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14046f170_returnedObj) == 0x8, "Struct_14046f170_returnedObj layout");
 }
@@ -241,7 +241,7 @@ unsigned long long BGSProcedureFollowTo::CreateExecState_14046f130() {
 bool BGSProcedureFollowTo::ValidateExecState(void* target /* src: GUESS (low) */) {
     SKD_FN(14046f170);
     Struct_14046f170_returnedObj* returnedObj = (Struct_14046f170_returnedObj*)(*(void* (**)(void*))(*(char**)target + 0x28))(target);  // src: GUESS (medium) virtual call returns object pointer
-    return returnedObj->unk00 == (*(void**)&BGSTypedItem_BGSProcedureFollowExecState_IProcedureTreeExecState_TypeName);  // compares the returned object's vtable against the expected class vtable
+    return returnedObj->typeName == (*(void**)&BGSTypedItem_BGSProcedureFollowExecState_IProcedureTreeExecState_TypeName);  // compares the returned object's vtable against the expected class vtable
 }
 
 // sub_14046f1a0  name: BGSProcedureFollowTo::InitActorLocation  // src: FO4_PDB (order: between 14046f040 and 14046f1f0; same size, bytes alike, no other candidate close, 2 direct neighbours paired; FO4 size 60, here 60)
@@ -382,7 +382,7 @@ unsigned int* BGSProcedureFollowTo::GetFollowTarget(unsigned int* out /* src: GU
     bool found = false;  // src: GUESS (medium)
     if ((((unsigned int*)entry)[0] & 0x4000000) != 0) {
         if (((((unsigned int*)entry)[0] ^ formId) & 0x3F00000) == 0) {
-            unsigned int* target = (unsigned int*)entry->unk08;  // src: GUESS (low)
+            unsigned int* target = (unsigned int*)entry->handleRefObject;  // src: GUESS (low)
             found = (target[2] >> 0xB) == index;
         }
     }

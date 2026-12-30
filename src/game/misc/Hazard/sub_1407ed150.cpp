@@ -48,7 +48,7 @@ struct TagScope {
 extern "C" unsigned int sub_1407ed150(HazardHandleArray* table /* src: GUESS (low) */, TESObjectREFR* ref /* src: GUESS (medium) */) {
     // per-thread tag slot is set for the duration of this call and restored by TagScope
     ModuleTlsBlock* base = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);
-    unsigned int* tagSlot = &base->allocTag;  // src: GUESS (medium)
+    unsigned int* tagSlot = &base->memContext;  // src: GUESS (medium)
     TagScope scope(tagSlot, 0x5E);
     unsigned int oldTag = scope.old;  // src: GUESS (medium)
     unsigned refKey;  // src: GUESS (low)

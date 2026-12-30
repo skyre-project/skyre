@@ -9,7 +9,7 @@
 namespace {
 // Struct_1405f9920_mem: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405f9920_mem {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     int useCount;                          // 08  src: GUESS (medium)
     int weakCount;                          // 0C  src: GUESS (medium)
     int requestId;                          // 10  src: GUESS (low)
@@ -100,7 +100,7 @@ extern "C" void sub_1405f9920(Struct_1405f9920_self* self /* src: GUESS (medium)
     if (mem) {
         mem->useCount = 1;
         mem->weakCount = 1;
-        mem->unk00 = std_Ref_count_obj_BNETRequester_CollectionRequestResponse_vftable;
+        mem->vtbl = std_Ref_count_obj_BNETRequester_CollectionRequestResponse_vftable;
         mem->requestId = request->requestId;
         mem->name = 0;
         mem->unk20 = 0;

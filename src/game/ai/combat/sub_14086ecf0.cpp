@@ -12,7 +12,7 @@ namespace {
 // Struct_14086ecf0_bucketHead: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14086ecf0_bucketHead {
     Struct_14086ecf0_bucketHead* next;  // 00  src: GUESS (medium)
-    unsigned int unk08;                  // 08
+    unsigned int key;                  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_14086ecf0_bucketHead) == 0x10, "Struct_14086ecf0_bucketHead layout");
@@ -28,7 +28,7 @@ extern "C" long long sub_14086ecf0(BSScrapMap* self /* src: GUESS (medium) */, C
     long long visitResult;  // src: GUESS (medium)
     if (bucketHead) {
         // Walk the bucket chain until an entry matches the key.
-        while (!(*(bool (**)(char*, unsigned, unsigned))(*(char**)self + 0x10))((char*)self, bucketKey, bucketHead->unk08)) {
+        while (!(*(bool (**)(char*, unsigned, unsigned))(*(char**)self + 0x10))((char*)self, bucketKey, bucketHead->key)) {
             bucketHead = bucketHead->next;
             if (!bucketHead)
                 goto L4;

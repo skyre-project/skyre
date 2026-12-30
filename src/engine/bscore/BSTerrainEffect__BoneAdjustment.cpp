@@ -20,7 +20,7 @@ namespace {
 struct Struct_1404b6b40_self {
     unsigned char _pad_0[0x28];
     Struct_1404b6b40_self_unk28* bone;  // 28  // src: FO4_PDB (confidence: medium) (BSTerrainEffect::BoneAdjustment::pBone)
-    float unk30;                        // 30
+    float height;                        // 30  src: GUESS (medium)
     unsigned char _pad_34[0x4];
 };
 static_assert(sizeof(Struct_1404b6b40_self) == 0x38, "Struct_1404b6b40_self layout");
@@ -70,7 +70,7 @@ char BSTerrainEffect__BoneAdjustment::SampleHeight(float offset /* src: GUESS (l
     float landHeight;  // src: GUESS (medium)  // land height output of TES::GetLandHeight
     // TES::GetLandHeight writes the land height to landHeight and returns a success flag
     char found = g_tes->GetLandHeight((float*)&self->bone->unkA0, (unsigned*)&landHeight);  // src: GUESS (low)
-    self->unk30 = landHeight - offset;
+    self->height = landHeight - offset;
     return found;  // src: GUESS (low)
 }
 

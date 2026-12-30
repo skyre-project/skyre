@@ -8,7 +8,7 @@ struct Opaque_14018daa0_key;
 namespace {
 // Struct_14018daa0_found: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14018daa0_found {
-    unsigned char unk00;  // 00
+    unsigned char isFound;  // 00  src: GUESS (medium)
     unsigned char _pad_1[0x7];
 };
 static_assert(sizeof(Struct_14018daa0_found) == 0x8, "Struct_14018daa0_found layout");
@@ -20,7 +20,7 @@ extern "C" int sub_14018daa0(clib::BSTArray<void>* sortedArray /* src: GUESS (me
     int hi;  // src: GUESS (medium)
     int mid;  // src: GUESS (medium)
     int cmp;  // src: GUESS (medium)
-    found->unk00 = 0;
+    found->isFound = 0;
     count = sortedArray->size;
     if (!count)
         return 0;
@@ -33,7 +33,7 @@ extern "C" int sub_14018daa0(clib::BSTArray<void>* sortedArray /* src: GUESS (me
         if (cmp <= 0) {
             if (cmp >= 0) {
                 match = lo + ((hi - lo) >> 1);
-                found->unk00 = 1;
+                found->isFound = 1;
             } else {
                 hi = mid - 1;
             }

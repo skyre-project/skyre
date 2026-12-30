@@ -11,14 +11,14 @@ namespace {
 // Struct_14118df90_self_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14118df90_self_h {
     unsigned char _pad_0[0x3D8];
-    unsigned char unk3D8[0x8];  // 3D8
+    unsigned char blendStates[0x8];  // 3D8  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_14118df90_v2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14118df90_v2 {
-    long long unk00;                    // 00
+    long long entries;                    // 00  src: GUESS (medium)
     long long count;                    // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14118df90_v2) == 0x10, "Struct_14118df90_v2 layout");
@@ -42,7 +42,7 @@ extern "C" long long sub_14118df90(GVClass_141ab7768* self /* src: GUESS (medium
     } else if (newCount < (unk738 >> 1)) {
         GArrayDataBase_GRenderer_BlendType_Reserve(unk728, unk728, newCount);
     }
-    char* unk00 = (char*)unk728->unk00;
+    char* unk00 = (char*)unk728->entries;
     unk728->count = newCount;
     long long result = self->blendMode;
     *(unsigned int*)(unk00 + 4 * newCount - 4) = result;
@@ -55,7 +55,7 @@ extern "C" long long sub_14118df90(GVClass_141ab7768* self /* src: GUESS (medium
             unsigned long long modePair[2];
             __m128i v = _mm_load_si128((__m128i*)kVec4_1);
             _mm_storeu_si128((__m128i*)modePair, v);
-            return ((long long (*)(void*, unsigned long long, void*, unsigned int, unsigned long long, unsigned long long))(*(ID3D11DeviceContext_vtbl**)obj)->OMSetBlendState)(obj, ((unsigned long long*)((Struct_14118df90_self_h*)self)->unk3D8)[(long long)kBlendModeToBlendStateIndex[idx]], modePair, 0xFFFFFFFFu, modePair[0], modePair[1]);
+            return ((long long (*)(void*, unsigned long long, void*, unsigned int, unsigned long long, unsigned long long))(*(ID3D11DeviceContext_vtbl**)obj)->OMSetBlendState)(obj, ((unsigned long long*)((Struct_14118df90_self_h*)self)->blendStates)[(long long)kBlendModeToBlendStateIndex[idx]], modePair, 0xFFFFFFFFu, modePair[0], modePair[1]);
         }
     }
     return result;

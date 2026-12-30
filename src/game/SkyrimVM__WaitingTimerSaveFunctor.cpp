@@ -7,7 +7,7 @@
 namespace {
 // Struct_1409ea950_entry_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409ea950_entry_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char targetTime[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_8[0x8];
 };
 static_assert(sizeof(Struct_1409ea950_entry_el) == 0x10, "Struct_1409ea950_entry_el layout");
@@ -29,7 +29,7 @@ struct Struct_1409ea950_state {
     unsigned char pending;  // 00  src: GUESS (medium)
     unsigned char _pad_1[0x7];
     void* stream;                        // 08  src: GUESS (low)
-    int unk10;                          // 10
+    int currentTime;                          // 10  src: GUESS (medium)
     unsigned int maxOffset;                 // 14  src: GUESS (low)
     void* log;                        // 18  src: GUESS (low)
 };
@@ -64,13 +64,13 @@ bool SkyrimVM__WaitingTimerSaveFunctor::sub_1409ea950(void* saveStateRaw__p) {
     if (!count)
         return true;
     Struct_1409ea950_entry* entry = (Struct_1409ea950_entry*)list->waitingTimers.data;  // src: GUESS (medium)
-    char* end = (char*)((Struct_1409ea950_entry_el*)entry)[(unsigned long long)count].unk00;  // src: GUESS (medium)
+    char* end = (char*)((Struct_1409ea950_entry_el*)entry)[(unsigned long long)count].targetTime;  // src: GUESS (medium)
     if ((char*)list->waitingTimers.data == end)
         return true;
     unsigned char pending = state->pending;  // src: GUESS (medium) - loop continues while set
     do {
         if (pending) {
-            int target = state->unk10;  // src: GUESS (medium)
+            int target = state->currentTime;  // src: GUESS (medium)
             int offset = *(int*)entry - target;  // src: GUESS (medium)
             unsigned maxOffset = state->maxOffset;  // src: GUESS (medium)
             int signMask = offset >> 31;  // src: GUESS (low) - sign of offset, used for abs

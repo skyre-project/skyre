@@ -6,7 +6,7 @@ namespace {
 // Struct_141485350_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141485350_a1 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char channelHandler[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_141485350_a1) == 0x10, "Struct_141485350_a1 layout");
 }
@@ -24,5 +24,5 @@ extern "C" void* sub_141485350(Struct_141485350_a1* self /* src: GUESS (medium) 
     f.v5[2] = frame[2];
     FixedString_FixedString_Move_60320((long long*)f.v6, frame + 3);
     f.v7 = frame[0x47];
-    return SSPIChannelHandler_Complete(&self->unk08, f.v5);
+    return SSPIChannelHandler_Complete(&self->channelHandler, f.v5);
 }

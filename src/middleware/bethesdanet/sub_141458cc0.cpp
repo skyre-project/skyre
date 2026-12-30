@@ -5,7 +5,7 @@
 namespace {
 // Struct_141458cc0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141458cc0_a1 {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
 };
@@ -19,7 +19,7 @@ extern "C" char DAT_141b10480[];
 // Scalar deleting destructor: base dtor on this+0x10, set vptr, optional free (size 0xB0).
 extern "C" void* sub_141458cc0(Struct_141458cc0_a1* self /* src: GUESS (medium) */, char flags /* src: GUESS (medium) */) {
     bnet_Buffer_dtor_58790(&self->unk10);
-    self->unk00 = bnet_CustomData_Value_vftable;
+    self->vtbl = bnet_CustomData_Value_vftable;
     if ((flags & 1) != 0)
         ((void (*)(void*, unsigned))operator_delete_sized)(self, 0xb0);
     return self;

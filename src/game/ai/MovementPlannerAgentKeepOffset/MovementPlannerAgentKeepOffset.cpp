@@ -64,7 +64,7 @@ namespace {
 // Struct_1407a8610_a1_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407a8610_a1_2 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char keepOffsetInterface[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407a8610_a1_2) == 0x28, "Struct_1407a8610_a1_2 layout");
 }
@@ -224,7 +224,7 @@ int64_t MovementPlannerAgentKeepOffset::RegisterWithController_1407a8610(Movemen
     SKD_FN(1407a8610);
     MovementPlannerAgentKeepOffset* agent = this;
     agent->movementController = controller;
-    return ((int64_t (*)(void*, void*, void*))(*(MovementControllerAI_vtbl**)controller)->RegisterInterface)(controller, IMovementSetKeepOffsetFromActor_TypeString, ((Struct_1407a8610_a1_2*)agent)->unk20);
+    return ((int64_t (*)(void*, void*, void*))(*(MovementControllerAI_vtbl**)controller)->RegisterInterface)(controller, IMovementSetKeepOffsetFromActor_TypeString, ((Struct_1407a8610_a1_2*)agent)->keepOffsetInterface);
 }
 
 // sub_1407a8690  name: MovementPlannerAgentKeepOffset::GetAgentType  // src: LE_MAP (?GetAgentType@MovementPlannerAgentKeepOffset@@UBEABVBSFixedString@@XZ, matched by vtable slot 0x1 of MovementPlannerAgentKeepOffset)

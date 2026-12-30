@@ -5,7 +5,7 @@ namespace {
 // Struct_1412bd790_m: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412bd790_m {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char size[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412bd790_m) == 0x18, "Struct_1412bd790_m layout");
 }
@@ -17,7 +17,7 @@ extern "C" void* sub_1412bd790(void** self, void* backing /* src: GUESS (medium)
     Struct_1412bd790_m* m = (Struct_1412bd790_m*)(self + 1);
     try {
         BSTArrayHeapAllocator_ctor((char*)m);
-        BSTArrayBase_ctor((char*)&m->unk10);
+        BSTArrayBase_ctor((char*)&m->size);
     } catch (...) {
         throw;
     }

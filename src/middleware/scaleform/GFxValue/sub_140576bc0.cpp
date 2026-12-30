@@ -6,7 +6,7 @@
 namespace {
 // Struct_140576bc0_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140576bc0_refObj {
-    unsigned long long unk00;           // 00
+    unsigned long long vtbl;           // 00  src: GUESS (medium)
     unsigned char useCount[0x4];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     int weakCount;                          // 0C  src: GUESS (medium)
 };
@@ -99,9 +99,9 @@ extern "C" void sub_140576bc0(Struct_140576bc0_a1* list /* src: GUESS (medium) *
             Struct_140576bc0_refObj* refObj = (Struct_140576bc0_refObj*)item->refControl;
             if (refObj) {
                 if (_InterlockedExchangeAdd((volatile long*)&refObj->useCount, -1) == 1) {
-                    (*(void (**)(void*))(refObj->unk00))(refObj);
+                    (*(void (**)(void*))(refObj->vtbl))(refObj);
                     if (_InterlockedExchangeAdd((volatile long*)&refObj->weakCount, -1) == 1) {
-                        (*(void (**)(void*))(refObj->unk00 + 0x8))(refObj);
+                        (*(void (**)(void*))(refObj->vtbl + 0x8))(refObj);
                     }
                 }
             }

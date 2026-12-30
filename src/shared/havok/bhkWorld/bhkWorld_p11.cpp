@@ -58,9 +58,9 @@ namespace {
 // Struct_14104e070_it: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14104e070_it {
     unsigned char _pad_0[0x18];
-    Struct_14104e070_it* unk18;  // 18
+    Struct_14104e070_it* userData;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x8];
-    unsigned char unk28;  // 28
+    unsigned char flags;  // 28  src: GUESS (medium)
     unsigned char _pad_29[0x7];
 };
 static_assert(sizeof(Struct_14104e070_it) == 0x30, "Struct_14104e070_it layout");
@@ -181,9 +181,9 @@ void* bhkWorld::ReleasePendingObjects(bool full /* src: GUESS (high) */) {
                 world1->removePhantomBatch((long long*)this->pendingRemovePhantoms.data, this->pendingRemovePhantoms.size);
                 for (unsigned i = 0; i < this->pendingRemovePhantoms.size; ++i) {
                     Struct_14104e070_it* it = (Struct_14104e070_it*)((char**)this->pendingRemovePhantoms.data)[i];
-                    if (it) it = it->unk18;
+                    if (it) it = it->userData;
                     if (it) {
-                        it->unk28 &= 0xDF;
+                        it->flags &= 0xDF;
                     }
                     hkReferencedObject_RemoveReference(((void**)this->pendingRemovePhantoms.data)[i]);
                 }

@@ -5,7 +5,7 @@ namespace {
 // Struct_14078bb20_a0: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 1 accesses, class not known)
 struct Struct_14078bb20_a0 {
     unsigned char _pad_0[0x8];
-    long long unk08;                    // 08
+    long long capacity;                    // 08  src: GUESS (medium)
 };
 }
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void*, void*, unsigned int, unsigned int);  // 140ce0a20
@@ -16,6 +16,6 @@ extern "C" void sub_14078bb20(long long* arr /* src: GUESS (medium) */, unsigned
   functor.vptr = vtbl_1417e16e8;
   functor.arr = arr;
   unsigned slot;  // src: GUESS (medium) index returned by sub_140ce0a20, 0xffffffff = failure
-  EH(slot = BSTArrayBase_AddUninitialized(arr + 2, &functor, (int)((Struct_14078bb20_a0*)arr)->unk08, 4));
+  EH(slot = BSTArrayBase_AddUninitialized(arr + 2, &functor, (int)((Struct_14078bb20_a0*)arr)->capacity, 4));
   if (slot != 0xffffffff) ((unsigned*)(*arr))[(unsigned long long)slot] = *val;
 }

@@ -160,7 +160,7 @@ extern "C" unsigned int sub_1409c81a0(Struct_1409c81a0_self* self /* src: GUESS 
 
     lookupKey = key;
     ModuleTlsBlock** tls = (ModuleTlsBlock**)__readgsqword(0x58);
-    threadState = &tls[g_tls_index]->allocTag;
+    threadState = &tls[g_tls_index]->memContext;
     prevState = *threadState;
     *threadState = 0x14;
     {

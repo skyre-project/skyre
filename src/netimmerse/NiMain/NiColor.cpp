@@ -7,8 +7,8 @@ namespace {
 // Struct_140ef2fd0_data: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ef2fd0_data {
     unsigned char _pad_0[0x4];
-    unsigned char unk04[0x4];           // 04  src: SHAPE (embedded object: address only)
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
+    unsigned char green[0x4];           // 04  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char blue[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ef2fd0_data) == 0x10, "Struct_140ef2fd0_data layout");
 }
@@ -44,11 +44,11 @@ int NiColor::SaveBinary(NiStream* stream /* src: GUESS (medium) */) {
     count = 4;
     *(int*)&out->_absoluteCurrentPos += written;
     out = stream->oStr;
-    written = (*(int (**)(void*, char*, unsigned, int*, int))(&out->_writeFn))(out, (char*)&data->unk04, 4, &count, 1);
+    written = (*(int (**)(void*, char*, unsigned, int*, int))(&out->_writeFn))(out, (char*)&data->green, 4, &count, 1);
     count = 4;
     *(int*)&out->_absoluteCurrentPos += written;
     out = stream->oStr;
-    written = (*(int (**)(void*, char*, unsigned, int*, int))(&out->_writeFn))(out, (char*)&data->unk08, 4, &count, 1);
+    written = (*(int (**)(void*, char*, unsigned, int*, int))(&out->_writeFn))(out, (char*)&data->blue, 4, &count, 1);
     *(int*)&out->_absoluteCurrentPos += written;
     return written;  // src: GUESS (low)
 }

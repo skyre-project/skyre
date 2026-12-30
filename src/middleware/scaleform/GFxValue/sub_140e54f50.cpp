@@ -14,7 +14,7 @@ namespace {
 // Struct_140e54f50_sheet: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e54f50_sheet {
     unsigned char _pad_0[0x68];
-    unsigned char unk68[0x8];  // 68  src: SHAPE (embedded object: address only)
+    unsigned char styleManager[0x8];  // 68  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e54f50_sheet) == 0x70, "Struct_140e54f50_sheet layout");
 }
@@ -91,7 +91,7 @@ extern "C" void sub_140e54f50(GASFnCall* fnCall /* src: GUESS (medium) */) {
 
             uintptr_t buf = cssText & ~3ULL;
             GFxTextStyleManager_ParseCSS(
-                &sheet->unk68,
+                &sheet->styleManager,
                 (char*)&((GString__DataDesc*)buf)->Data[0],
                 *(uint64_t*)buf & 0x7FFFFFFFFFFFFFFFULL);
 
@@ -112,7 +112,7 @@ extern "C" void sub_140e54f50(GASFnCall* fnCall /* src: GUESS (medium) */) {
         if (strNode->size > 0) {
             const char* cstr = strNode->str;
             int isClass = (*cstr == 0x2E) ? 1 : 0;
-            sub_140e34c50(&sheet->unk68, isClass, cstr, -1);
+            sub_140e34c50(&sheet->styleManager, isClass, cstr, -1);
             strNode = (Obj*)out2;
         }
     }

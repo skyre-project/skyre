@@ -26,7 +26,7 @@ extern "C" char sub_140336830(TESObjectREFR* self /* src: GUESS (low) */, Opaque
     ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[tlsSlot];  // src: GUESS (medium)
     *outValue = value;
     // TLS flag +0x600 gates the debug log
-    if (tlsBlock->unk600)
+    if (tlsBlock->systemOutput)
         ConsoleLog_PrintLine(g_pConsoleLog, str_AmountStolenThePlayerSoldF, value);
     return 1;
 }

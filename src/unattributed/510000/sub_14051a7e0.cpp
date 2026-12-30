@@ -6,7 +6,7 @@ namespace {
 // Struct_14051a7e0_g: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14051a7e0_g {
     unsigned char _pad_0[0x1F8];
-    unsigned char unk1F8[0x8];  // 1F8  src: SHAPE (embedded object: address only)
+    unsigned char releaseQueue[0x8];  // 1F8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14051a7e0_g) == 0x200, "Struct_14051a7e0_g layout");
 }
@@ -15,7 +15,7 @@ namespace {
 // Struct_14051a7e0_b: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14051a7e0_b {
     unsigned char _pad_0[0x30];
-    unsigned int unk30;  // 30
+    unsigned int queueIndex;  // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14051a7e0_b) == 0x34, "Struct_14051a7e0_b layout");
 }
@@ -40,7 +40,7 @@ extern "C" void sub_14051a7e0(char* self /* src: GUESS (medium) */) {
             cur = old;
         }
     }
-    Struct_14051a7e0_b* b = (Struct_14051a7e0_b*)&g->unk1F8;  // src: GUESS (low)
+    Struct_14051a7e0_b* b = (Struct_14051a7e0_b*)&g->releaseQueue;  // src: GUESS (low)
     // Queue the deferred release (BSResource::PushDeferredRelease).
-    BSResource_PushDeferredRelease(b, self, b->unk30 + 1);
+    BSResource_PushDeferredRelease(b, self, b->queueIndex + 1);
 }

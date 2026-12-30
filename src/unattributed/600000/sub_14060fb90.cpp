@@ -5,14 +5,14 @@ namespace {
 // Struct_14060fb90_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14060fb90_self {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* callable;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14060fb90_self) == 0x40, "Struct_14060fb90_self layout");
 }
 extern "C" void sub_14060fb90(Struct_14060fb90_self* self) {
-    char* child = (char*)self->unk38;  // src: GUESS (low) (object held at +0x38)
+    char* child = (char*)self->callable;  // src: GUESS (low) (object held at +0x38)
     if (child) {
         (*(void (**)(void*, bool))(*(char**)child + 0x20))(child, child != (char*)self);
-        self->unk38 = 0;
+        self->callable = 0;
     }
 }

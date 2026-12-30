@@ -8,7 +8,7 @@ namespace {
 // Struct_140fd8510_node: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140fd8510_node {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];  // 28  src: SHAPE (embedded object: address only)
+    unsigned char texture[0x8];  // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fd8510_node) == 0x30, "Struct_140fd8510_node layout");
 }
@@ -67,6 +67,6 @@ extern "C" unsigned int sub_140fd8510(BSTextureDB___A0x4306a7dc__NiTextureDBForw
         return (unsigned int)(bool)(false);
     NodeGuard g;
     bool ok = BSTextureDB_GetCached(path, &g.node);
-    *outPointer = ok ? *(SmartPtr*)((Struct_140fd8510_node*)g.node)->unk28 : SmartPtr();
+    *outPointer = ok ? *(SmartPtr*)((Struct_140fd8510_node*)g.node)->texture : SmartPtr();
     return (unsigned int)(bool)(ok);
 }

@@ -8,8 +8,8 @@ namespace {
 // Struct_140cc8ea0_a6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cc8ea0_a6 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x10];          // 10  src: SHAPE (embedded object: address only)
-    float unk20;                        // 20
+    unsigned char normal[0x10];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    float distance;                        // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140cc8ea0_a6) == 0x24, "Struct_140cc8ea0_a6 layout");
 }
@@ -143,9 +143,9 @@ extern "C" __int64 sub_140cc8ea0(__int64* shapeA /* src: GUESS (medium) */, __in
     *pointOut = res1;
 
     __m128 res2 = best[2];
-    resultRec->unk20 = res_w;
+    resultRec->distance = res_w;
     *(__m128*)resultRec = res2;
-    (*(__m128*)&resultRec->unk10) = res0;
+    (*(__m128*)&resultRec->normal) = res0;
 
     return (__int64)resultRec;
 }

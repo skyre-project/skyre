@@ -13,7 +13,7 @@ namespace {
 // Struct_140a77660_src: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a77660_src {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* entries;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
     unsigned int count;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
@@ -33,7 +33,7 @@ extern "C" char sub_140a77660(Struct_140a77660_src* src /* src: GUESS (medium) *
         // dst already big enough: assign over existing slots, then resize to srcCount
         unsigned copyIdx = 0;  // src: GUESS (medium)
         if (srcCount) {
-            char** srcCur = (char**)src->unk08;  // src: GUESS (medium)
+            char** srcCur = (char**)src->entries;  // src: GUESS (medium)
             char** srcEnd = srcCur + srcCount;  // src: GUESS (medium)
             if (srcCur != srcEnd) {
                 do {
@@ -61,7 +61,7 @@ extern "C" char sub_140a77660(Struct_140a77660_src* src /* src: GUESS (medium) *
     unsigned appendIdx = 0;  // src: GUESS (medium)
     unsigned srcCount2 = src->count;  // src: GUESS (medium)
     if (srcCount2) {
-        char** srcIt2 = (char**)src->unk08;  // src: GUESS (medium)
+        char** srcIt2 = (char**)src->entries;  // src: GUESS (medium)
         char** srcEnd2 = srcIt2 + srcCount2;  // src: GUESS (medium)
         for (; srcIt2 != srcEnd2; srcIt2 += 1) {
             if (appendIdx >= dstSize) {

@@ -9,7 +9,7 @@ namespace {
 // Struct_1405582f0_DAT_143204878: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405582f0_DAT_143204878 {
     unsigned char _pad_0[0x28];
-    void* unk28;  // 28
+    void* fadeNode;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405582f0_DAT_143204878) == 0x30, "Struct_1405582f0_DAT_143204878 layout");
 }
@@ -18,7 +18,7 @@ namespace {
 // Struct_1405582f0_newObj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405582f0_newObj {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405582f0_newObj) == 0x10, "Struct_1405582f0_newObj layout");
 }
@@ -58,10 +58,10 @@ extern "C" void sub_1405582f0() {
         lookupFlags[2] = 0x1010001;
         if (!BSModelDB_Demand_c8fe0(pathBuf, &g_ShakeData_ctor_data_2, &lookupFlags[0])) {
             BSFadeNode* oldObj = (BSFadeNode*)g_ShakeData_ctor_pBSFadeNode;  // src: GUESS (medium) previously cached object, released below
-            Opaque_1405582f0_newObj* newObj = (Opaque_1405582f0_newObj*)((Struct_1405582f0_DAT_143204878*)g_ShakeData_ctor_data_2)->unk28;  // src: GUESS (medium) object returned by the lookup
+            Opaque_1405582f0_newObj* newObj = (Opaque_1405582f0_newObj*)((Struct_1405582f0_DAT_143204878*)g_ShakeData_ctor_data_2)->fadeNode;  // src: GUESS (medium) object returned by the lookup
             if (g_ShakeData_ctor_pBSFadeNode != newObj) {
                 if (newObj)
-                    _InterlockedIncrement((volatile long*)((Struct_1405582f0_newObj*)newObj)->unk08);  // take a reference on the new object
+                    _InterlockedIncrement((volatile long*)((Struct_1405582f0_newObj*)newObj)->refCount);  // take a reference on the new object
                 g_ShakeData_ctor_pBSFadeNode = newObj;
                 if (oldObj && _InterlockedExchangeAdd((volatile long*)(&oldObj->_refCount), -1) == 1)
                     oldObj->DeleteThis();  // last reference dropped

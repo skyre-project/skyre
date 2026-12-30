@@ -10,7 +10,7 @@ namespace {
 // Struct_140571640_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140571640_a1 {
     unsigned char _pad_0[0x160];
-    unsigned char unk160[0x8];  // 160  src: SHAPE (embedded object: address only)
+    unsigned char imageLoader[0x8];  // 160  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140571640_a1) == 0x168, "Struct_140571640_a1 layout");
 }
@@ -47,7 +47,7 @@ extern "C" char sub_140571640(Struct_140571640_a1* menu /* src: GUESS (medium) *
             imageName = *(void**)f.o.v9;
         else
             imageName = f.o.v9;
-        char* slotByName = ImageLoader_FindSlotByName((char*)&menu->unk160, (const char*)imageName);
+        char* slotByName = ImageLoader_FindSlotByName((char*)&menu->imageLoader, (const char*)imageName);
         r = 0;
         if (slotByName)
             r = sub_1405763e0(slotByName);

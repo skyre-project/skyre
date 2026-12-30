@@ -54,7 +54,7 @@ static_assert(sizeof(Struct_140dd5330_v11) == 0x10, "Struct_140dd5330_v11 layout
 namespace {
 // Struct_140dd5330_v3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140dd5330_v3 {
-    Struct_140dd5330_unk00* unk00;      // 00
+    Struct_140dd5330_unk00* vtbl;      // 00  src: GUESS (medium)
     int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
@@ -124,8 +124,8 @@ extern "C" char sub_140dd5330(Struct_140dd5330_a1* self /* src: GUESS (medium) *
                 t++;
                 focusedCharacter->refCount = t;
                 GRefCountNTSImpl_Release(focusedCharacter);
-                if ((*(int (**)(void*))(focusedCharacter->unk00)->unk160)(focusedCharacter) == 4 &&
-                    (*(unsigned char (**)(void*))(focusedCharacter->unk00)->unk328)(focusedCharacter) &&
+                if ((*(int (**)(void*))(focusedCharacter->vtbl)->unk160)(focusedCharacter) == 4 &&
+                    (*(unsigned char (**)(void*))(focusedCharacter->vtbl)->unk328)(focusedCharacter) &&
                     (char*)focusedCharacter == (char*)heldCharacter) {
                     r = 1;
                 }

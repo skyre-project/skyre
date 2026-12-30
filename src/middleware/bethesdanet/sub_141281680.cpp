@@ -14,14 +14,14 @@ namespace {
 // Struct_141281680_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141281680_self {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x38];          // 10  src: SHAPE (embedded object: address only)
+    unsigned char inlineStorage[0x38];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     char* innerCallable;                        // 48  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141281680_self) == 0x50, "Struct_141281680_self layout");
 }
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_141281680(Struct_141281680_self* self, long long a2) {
-    Struct_141281680_v2* innerSlot = (Struct_141281680_v2*)&self->unk10;
+    Struct_141281680_v2* innerSlot = (Struct_141281680_v2*)&self->inlineStorage;
     char* innerCallable = self->innerCallable;
     long long result;
     if (innerCallable) {

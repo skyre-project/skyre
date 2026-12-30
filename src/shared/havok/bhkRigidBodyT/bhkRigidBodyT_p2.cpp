@@ -12,7 +12,7 @@ namespace {
 // Struct_1410812b0_child: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410812b0_child {
     unsigned char _pad_0[0x1A0];
-    float unk1A0;  // 1A0
+    float position;  // 1A0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410812b0_child) == 0x1A4, "Struct_1410812b0_child layout");
 }
@@ -21,7 +21,7 @@ namespace {
 // Struct_141081740_motion: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141081740_motion {
     unsigned char _pad_0[0x170];
-    unsigned char unk170[0x8];  // 170  src: SHAPE (embedded object: address only)
+    unsigned char rotation[0x8];  // 170  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141081740_motion) == 0x178, "Struct_141081740_motion layout");
 }
@@ -49,7 +49,7 @@ void* bhkRigidBodyT::GetPosition(void* outPosition__p) {
         __m128 dotB = _mm_add_ss(_mm_shuffle_ps(vq, vq, 0xAA), dotA);
         __m128 crossA = _mm_mul_ps(q_yzx, _mm_shuffle_ps(translation, translation, 0xD2));
         __m128 crossB = _mm_mul_ps(q_zxy, _mm_shuffle_ps(translation, translation, 0xC9));
-        __m128 base = _mm_loadu_ps(&child->unk1A0);
+        __m128 base = _mm_loadu_ps(&child->position);
         __m128 dot_q = _mm_mul_ps(_mm_shuffle_ps(dotB, dotB, 0x00), rotation);
         __m128 cross_w = _mm_mul_ps(_mm_sub_ps(crossA, crossB), qw);
         __m128 wTerm = _mm_add_ps(_mm_mul_ps(qw, qw), kVec4_Neg0p5);
@@ -96,7 +96,7 @@ void* bhkRigidBodyT::GetCenterOfMassWorld(void* outCenterOfMassWorld__p) {
     Struct_141081740_motion* motion = (Struct_141081740_motion*)this->referencedObject;  // src: GUESS (low) -- field at +0x10 is not in the header
     if (motion) {
         __m128 delta;  // src: GUESS (medium) -- offset from sub_140aa7140 result
-        hkMatrix3_TransformVector(&delta, &motion->unk170, this->translation);  // translation is hkVector4 at +0x50
+        hkMatrix3_TransformVector(&delta, &motion->rotation, this->translation);  // translation is hkVector4 at +0x50
         *outCenterOfMassWorld = _mm_sub_ps(*outCenterOfMassWorld, delta);
     }
     return outCenterOfMassWorld;  // src: GUESS (low)

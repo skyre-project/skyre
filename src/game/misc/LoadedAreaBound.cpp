@@ -240,7 +240,7 @@ namespace {
 // Struct_140402570_ref: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140402570_ref {
     unsigned char _pad_0[0x54];
-    unsigned char unk54[0x4];  // 54  src: SHAPE (embedded object: address only)
+    unsigned char position[0x4];  // 54  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140402570_ref) == 0x58, "Struct_140402570_ref layout");
 }
@@ -248,7 +248,7 @@ namespace {
 // Struct_140402570_notifyTarget: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140402570_notifyTarget {
     unsigned char _pad_0[0x218];
-    unsigned int unk218;  // 218
+    unsigned int flags;  // 218  src: GUESS (low) (field of bhkCharacterController)
 };
 static_assert(sizeof(Struct_140402570_notifyTarget) == 0x21C, "Struct_140402570_notifyTarget layout");
 }
@@ -260,7 +260,7 @@ namespace {
 // Struct_1404025e0_b1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404025e0_b1 {
     unsigned char _pad_0[0x100];
-    float unk100;  // 100
+    float boundsCorner;  // 100  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1404025e0_b1) == 0x104, "Struct_1404025e0_b1 layout");
 }
@@ -268,7 +268,7 @@ namespace {
 // Struct_1404025e0_b2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404025e0_b2 {
     unsigned char _pad_0[0xF0];
-    float unkF0;  // F0
+    float boundsCorner;  // F0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1404025e0_b2) == 0xF4, "Struct_1404025e0_b2 layout");
 }
@@ -569,12 +569,12 @@ long long LoadedAreaBound::WarpActor(TESForm* ref /* src: GUESS (medium) */) {
     static_assert(sizeof(slf_v5_t1) <= 0x4, "splitlocal_fix: component overruns its retail slot");
     warpPosition = 0;
     component = 0;
-    LoadedAreaBound_FindWarpLocation(this, ref, ((Struct_140402570_ref*)ref)->unk54, &warpPosition);
+    LoadedAreaBound_FindWarpLocation(this, ref, ((Struct_140402570_ref*)ref)->position, &warpPosition);
     ((Actor*)ref)->SetPosition((unsigned*)&warpPosition, true);  // notify ref via vtable slot 0x548
     Struct_140402570_notifyTarget* notifyTarget = (Struct_140402570_notifyTarget*)Actor_GetCharController((Actor*)ref);  // object returned by sub_140675310, cleared below if non-null (src: GUESS (low))
     if (notifyTarget) {
         notifyTarget = (Struct_140402570_notifyTarget*)Actor_GetCharController((Actor*)ref);  // src: GUESS (low)
-        notifyTarget->unk218 &= ~0x20u;
+        notifyTarget->flags &= ~0x20u;
     }
     return (long long)notifyTarget;  // src: GUESS (low)
 }
@@ -655,10 +655,10 @@ have_pos: {
     __m128 v = _mm_set_ps(0.0f, z * s, y * s, x * s);  // src: GUESS (medium) -- scaled position
     Struct_1404025e0_b1* minBoundsBlock = (Struct_1404025e0_b1*)*(char**)((char*)this->minYPhantom + 0x10);  // src: GUESS (medium) -- bounding box A
     Struct_1404025e0_b2* maxBoundsBlock = (Struct_1404025e0_b2*)*(char**)((char*)this->maxYPhantom + 0x10);  // src: GUESS (medium) -- bounding box B
-    __m128 a = _mm_loadu_ps(&minBoundsBlock->unk100);  // src: GUESS (medium)
+    __m128 a = _mm_loadu_ps(&minBoundsBlock->boundsCorner);  // src: GUESS (medium)
     __m128 mn = _mm_min_ps(kVec4_3p40282e38, a);  // src: GUESS (medium) -- running min
     __m128 mx = _mm_max_ps(kVec4_Neg3p40282e38, a);  // src: GUESS (medium) -- running max
-    __m128 b = _mm_loadu_ps(&maxBoundsBlock->unkF0);  // src: GUESS (medium)
+    __m128 b = _mm_loadu_ps(&maxBoundsBlock->boundsCorner);  // src: GUESS (medium)
     mn = _mm_min_ps(mn, b);
     mx = _mm_max_ps(mx, b);
     if ((_mm_movemask_ps(_mm_and_ps(_mm_cmple_ps(v, mx), _mm_cmple_ps(mn, v))) & 7) == 7)

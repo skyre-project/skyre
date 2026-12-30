@@ -10,7 +10,7 @@ namespace {
 // Struct_1408533b0_hashTable: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408533b0_hashTable {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x8];           // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     char* table;                        // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408533b0_hashTable) == 0x28, "Struct_1408533b0_hashTable layout");
@@ -19,7 +19,7 @@ static_assert(sizeof(Struct_1408533b0_hashTable) == 0x28, "Struct_1408533b0_hash
 namespace {
 // Struct_1408533b0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408533b0_node {
-    unsigned int unk00;  // 00
+    unsigned int key;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
     unsigned long long foundMask;           // 08  src: GUESS (low)
     unsigned long long next;           // 10  src: GUESS (medium)
@@ -37,7 +37,7 @@ extern "C" void BSReadWriteLock_UnlockForWrite(void* lock);  // 140ce3520
 extern "C" long long sub_1408533b0(Struct_1408533b0_hashTable* hashTable /* src: GUESS (medium) */,
                                    TESObjectREFR* ref /* src: GUESS (medium) */,
                                    unsigned* bitIndex /* src: GUESS (medium) */) {
-    char* lock = (char*)&hashTable->unk18;  // src: GUESS (medium)
+    char* lock = (char*)&hashTable->lock;  // src: GUESS (medium)
     unsigned key;  // src: GUESS (medium)
     unsigned hash;  // src: GUESS (medium)
     unsigned keyBuf;  // src: GUESS (medium)
@@ -68,7 +68,7 @@ extern "C" long long sub_1408533b0(Struct_1408533b0_hashTable* hashTable /* src:
         bool chainEnd;  // src: GUESS (low)
         for (chainEnd = node->next == 0; !chainEnd;
              chainEnd = (unsigned long long)node == (unsigned long long)table->sentinel) {
-            if (node->unk00 == key) {
+            if (node->key == key) {
                 foundMask = node->foundMask;
                 found = true;
                 break;

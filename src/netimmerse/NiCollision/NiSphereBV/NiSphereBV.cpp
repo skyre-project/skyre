@@ -35,7 +35,7 @@ namespace {
 // Struct_140f3c270_kABV: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f3c270_kABV {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char sphereCenterX[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of NiSphereBV)
 };
 static_assert(sizeof(Struct_140f3c270_kABV) == 0x10, "Struct_140f3c270_kABV layout");
 }
@@ -129,7 +129,7 @@ bool NiSphereBV::operator==(NiBoundingVolume* kABV /* src: FO4_PDB */ /* name sr
     unsigned int r = ((unsigned int (*)(void*))(*(NiStream_vtbl**)kABV)->Load3)(kABV);
     if (r != 0)
         return false;
-    return NiSphere_Vector4_IsEqual(((Struct_140f3c270_kABV*)kABV)->unk08, &this->sphereCenterX) != 0;
+    return NiSphere_Vector4_IsEqual(((Struct_140f3c270_kABV*)kABV)->sphereCenterX, &this->sphereCenterX) != 0;
 }
 
 // sub_140f3c2c0  name: NiSphereBV::operator!=  // src: FO4_PDB (NiSphereBV::operator!=, vtable sim 1.00)

@@ -46,7 +46,7 @@ static_assert(sizeof(Struct_140439270_oldAnimData) == 0xC, "Struct_140439270_old
 namespace {
 // Struct_140439270_clone: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140439270_clone {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x120];
     unsigned char baseRotation[0x10];         // 128  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BSFaceGenNiNode)
     unsigned char baseRotationRest[0x10];         // 138  src: SHAPE (embedded object: address only); name src: GUESS (low)
@@ -294,7 +294,7 @@ BSFaceGenNiNode* BSFaceGenNiNode::CreateClone(void* cloning /* src: GUESS (high)
     Struct_140439270_clone* clone = (Struct_140439270_clone*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x168, 0, 0);  // src: GUESS (medium)
     if (clone) {
         NiNode_Ctor((Node*)clone, 0);  // src: GUESS (low)
-        clone->unk00 = BSFaceGenNiNode_vftable;
+        clone->vtbl = BSFaceGenNiNode_vftable;
         _mm_storeu_ps((float*)&clone->baseRotation, _mm_loadu_ps((float*)NiMatrix3_IDENTITY));
         _mm_storeu_ps((float*)&clone->baseRotationRest, _mm_loadu_ps((float*)g_Sun_Update_float));
         clone->baseRotationEnd = g_Sun_Update_float_2;

@@ -12,7 +12,7 @@ namespace {
 // Struct_14033da90_actor: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14033da90_actor {
     unsigned char _pad_0[0x204];
-    unsigned int unk204;  // 204
+    unsigned int boolFlags;  // 204  src: GUESS (low) (field of Actor)
 };
 static_assert(sizeof(Struct_14033da90_actor) == 0x208, "Struct_14033da90_actor layout");
 }
@@ -26,7 +26,7 @@ extern "C" bool sub_14033da90(TESObjectREFR* self /* src: GUESS (high) */, void*
     if (self && ((char*)self)[0x1a] == 0x3e)
         actor = (Struct_14033da90_actor*)self;
     // bit 30 of the dword at +0x204 is the flag being tested
-    if (actor && ((actor->unk204 >> 0x1e) & 1)) {
+    if (actor && ((actor->boolFlags >> 0x1e) & 1)) {
         *outValue = kDouble_1;
         return true;
     }

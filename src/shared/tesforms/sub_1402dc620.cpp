@@ -35,7 +35,7 @@ struct Opaque_1402dc620_outPtr;
 namespace {
 // Struct_1402dc620_outFlag: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402dc620_outFlag {
-    unsigned char unk00;  // 00
+    unsigned char isHandled;  // 00  src: GUESS (low)
     unsigned char _pad_1[0x7];
 };
 static_assert(sizeof(Struct_1402dc620_outFlag) == 0x8, "Struct_1402dc620_outFlag layout");
@@ -101,7 +101,7 @@ static __forceinline void FreeHandle(const unsigned int& handle) {
 
 // body: MUDCRAB (unmapped/support/TESObjectCELL_2dc620.cpp)
 extern "C" unsigned int sub_1402dc620(s64* owner /* src: GUESS (low) */, s64* slotRef /* src: GUESS (low) */, Struct_1402dc620_outFlag* outFlag /* src: GUESS (low) */) throw(...) {
-    outFlag->unk00 = 1;
+    outFlag->isHandled = 1;
     TESObjectREFR*& ref = *(TESObjectREFR**)slotRef;  // src: GUESS (medium)
     if (ref) {
         if ((long long)ref != TESObjectREFR_pPlayerRefr) {

@@ -19,7 +19,7 @@ namespace {
 struct Struct_14159cb90_holder {
     char* unk00;  // 00
     unsigned char _pad_8[0x5C];
-    unsigned char unk64[0x4];  // 64  src: SHAPE (embedded object: address only)
+    unsigned char fileName[0x4];  // 64  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14159cb90_holder) == 0x68, "Struct_14159cb90_holder layout");
 }
@@ -513,7 +513,7 @@ void BSWin32SaveDataSystemUtility::LoadSaveDataFile(void* key /* src: GUESS (low
     Struct_14159cb90_holder* holder;  // src: GUESS (low) object whose vtable is used below
     BSWin32SaveDataSystemUtility_OpenSaveFile(this, (void**)&holder, key, 0);
     void** vtblPtr = (void**)holder;  // src: GUESS (low) vtable-bearing object
-    const char* nameField = (char*)&holder->unk64;  // src: GUESS (medium) name string inside holder
+    const char* nameField = (char*)&holder->fileName;  // src: GUESS (medium) name string inside holder
     const char* name = nameField ? nameField : "Unknown";  // src: GUESS (medium) file name, falls back to "Unknown"
     ((BSFile*)&file)->Construct_140ebe730(name, 0, 0x2800, 0);
     if (BSFile_Open((char*)&file, nullptr, 0)) {

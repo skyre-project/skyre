@@ -7,8 +7,8 @@
 namespace {
 // Struct_1413e0620_found: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413e0620_found {
-    char* unk00;                        // 00
-    unsigned long long unk08;           // 08
+    char* text;                        // 00  src: GUESS (low)
+    unsigned long long length;           // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413e0620_found) == 0x10, "Struct_1413e0620_found layout");
 }
@@ -58,7 +58,7 @@ extern "C" SsoStr* sub_1413e0620(void* self /* src: GUESS (medium) */, SsoStr* o
     Struct_1413e0620_found* found = (Struct_1413e0620_found*)bnet_HttpResponse_FindHeader(self, "ETag");
     if (found) {
         SsoStr tmp;
-        FixedString_Append_18560((unsigned long long*)&tmp, found->unk00, found->unk08);
+        FixedString_Append_18560((unsigned long long*)&tmp, found->text, found->length);
         out->len = 0;
         out->buf[0] = 0;
         out->end = out->begin;

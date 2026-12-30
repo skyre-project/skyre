@@ -153,7 +153,7 @@ void** NiTriShape::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
 void* NiTriShape::CreateObject() {
     SKD_FN(140f17be0);
     ModuleTlsBlock** threadLocals = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium)
-    unsigned* tagSlot = &threadLocals[g_tls_index]->allocTag;  // src: GUESS (medium)
+    unsigned* tagSlot = &threadLocals[g_tls_index]->memContext;  // src: GUESS (medium)
     TagScope_140f17be0 tagGuard(tagSlot, 0x3d);  // src: GUESS (medium)
     if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
@@ -174,7 +174,7 @@ void* NiTriShape::Create() {
     SKD_FN(140f18420);
     unsigned tlsIndex = (*(unsigned*)&g_tls_index);  // src: GUESS (medium) TLS slot index global
     ModuleTlsBlock** tlsBlocks = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium) TEB->ThreadLocalStoragePointer
-    unsigned* threadSlot = &tlsBlocks[tlsIndex]->allocTag;  // src: GUESS (low) per-thread flag at +0x768
+    unsigned* threadSlot = &tlsBlocks[tlsIndex]->memContext;  // src: GUESS (low) per-thread flag at +0x768
     TagScope_140f18420 g(threadSlot);  // src: GUESS (low) RAII guard; restores the flag on every return path
     if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));  // one-time init of the memory manager

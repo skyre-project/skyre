@@ -15,7 +15,7 @@ namespace {
 // Struct_1412f0020_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412f0020_v6 {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* controlBlock;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412f0020_v6) == 0x18, "Struct_1412f0020_v6 layout");
 }
@@ -28,7 +28,7 @@ extern "C" void sub_1412f0020(Struct_1412f0020_a1* self /* src: GUESS (medium) *
     try {
         Struct_1412f0020_v6* callbackParams = (Struct_1412f0020_v6*)bnet_CallbackParams_ctor_d1760(paramsStorage, other);
         sub_1412f04f0(self->unk08, callbackParams);
-        volatile long* unk10 = (volatile long*)callbackParams->unk10;
+        volatile long* unk10 = (volatile long*)callbackParams->controlBlock;
         if (unk10) {
             if (_InterlockedExchangeAdd(unk10 + 2, -1) == 1) {
                 (*(void (**)(volatile long*))(*(char**)unk10))(unk10);

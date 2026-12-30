@@ -8,8 +8,8 @@ namespace {
 // Struct_140dde220_e: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dde220_e {
     unsigned char _pad_0[0x8];
-    char* unk08;                        // 08
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+    char* next;                        // 08  src: GUESS (medium)
+    unsigned char refCount[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     char* pPrev;                        // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dde220_e) == 0x20, "Struct_140dde220_e layout");
@@ -39,7 +39,7 @@ extern "C" void sub_140dde220(Struct_140ddd240* self, GRefCountCollector_323* po
             char* arr = self->unk140;
             Struct_140dde220_e* e = (Struct_140dde220_e*)((char**)(*(char**)arr))[i];
             if (e) {
-                unsigned* rc = (unsigned*)&e->unk10;
+                unsigned* rc = (unsigned*)&e->refCount;
                 --*rc;
                 if ((*rc & 0x3ffffff) != 0) {
                     GRefCountBaseGC_323_ReleaseInternal((char*)e);
@@ -49,7 +49,7 @@ extern "C" void sub_140dde220(Struct_140ddd240* self, GRefCountCollector_323* po
                     if (((*rc >> 0x1b) & 1) == 0) {
                         GRefCountBaseGC_323* c = (GRefCountBaseGC_323*)(char*)pool->pLastPtr->pNext;
                         e->pPrev = (char*)(void*)c->pPrev;
-                        e->unk08 = (char*)c;
+                        e->next = (char*)c;
                         *(void**)&c->pPrev = e;
                         *(char**)&pool->pLastPtr->pNext = (char*)e;
                         pool->pLastPtr = (GRefCountBaseGC_323*)e;

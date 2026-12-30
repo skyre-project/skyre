@@ -6,7 +6,7 @@ namespace {
 // Struct_14116b200_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14116b200_self {
     unsigned char _pad_0[0x130];
-    unsigned char unk130[0x8];  // 130  src: SHAPE (embedded object: address only)
+    unsigned char messageMap[0x8];  // 130  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_14116b200_self) == 0x138, "Struct_14116b200_self layout");
 }
@@ -32,7 +32,7 @@ extern "C" void sub_14116b200(Struct_14116b200_self* self, const char* name /* s
         // Releases tempBuf via sub_140eb1100 when this scope ends.
         TempRelease tempRelease = {&tempBuf};  // src: GUESS (low)
         char** tempStr = (char**)BSFixedString_ctor_b0f90(&tempBuf, name);  // src: GUESS (medium) built temp string
-        BSTHashMap_Insert_6bfb0(&self->unk130, (UIMessage*)tempStr, args, &flag);
+        BSTHashMap_Insert_6bfb0(&self->messageMap, (UIMessage*)tempStr, args, &flag);
     }
     if (args[0])
         RefCountImpl_Release(args[0]);

@@ -41,7 +41,7 @@ namespace {
 // Struct_14123fe30_pathingRequest: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14123fe30_pathingRequest {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];           // 08
+    unsigned char refCount[0x8];           // 08  src: GUESS (medium)
 };
 }
 
@@ -59,7 +59,7 @@ namespace {
 // Struct_14123fdd0_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14123fdd0_p {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_14123fdd0_p) == 0x10, "Struct_14123fdd0_p layout");
@@ -69,7 +69,7 @@ namespace {
 // Struct_141241310_refHolder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141241310_refHolder {
     void* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_141241310_refHolder) == 0x10, "Struct_141241310_refHolder layout");
@@ -116,8 +116,8 @@ namespace {
 // Struct_1412410c0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412410c0_obj {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x28];          // 08  src: SHAPE (embedded object: address only)
-    char* unk30;                        // 30
+    unsigned char _refCount[0x28];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of NiAVObject)
+    char* parent;                        // 30  src: GUESS (low) (field of NiAVObject)
 };
 static_assert(sizeof(Struct_1412410c0_obj) == 0x38, "Struct_1412410c0_obj layout");
 }
@@ -151,7 +151,7 @@ namespace {
 // Struct_141241220_DAT_143350a08: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141241220_DAT_143350a08 {
     unsigned char _pad_0[0x8];
-    char* unk08;                        // 08
+    char* rootNode;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141241220_DAT_143350a08) == 0x10, "Struct_141241220_DAT_143350a08 layout");
 }
@@ -187,7 +187,7 @@ long long BSPathingSearchRayCast::Destruct() {
     SKD_FN(14123fdd0);
   *(char**)this = BSPathingSearchRayCast_vftable;
   Struct_14123fdd0_p* p = (Struct_14123fdd0_p*)this->request;
-  if (p && _InterlockedExchangeAdd((volatile long*)&p->unk08, -1) == 1)
+  if (p && _InterlockedExchangeAdd((volatile long*)&p->refCount, -1) == 1)
     ((PolymorphicObject*)p)->DeletingDtor(1);
   BSPathingLocation_dtor_b6ab0(&this->goalLocation);
   return BSPathingLocation_dtor_b6ab0(&this->startLocation[0]);
@@ -274,7 +274,7 @@ unsigned BSPathingSearchRayCast::BuildPath(Struct_14123fe30* castRequest /* src:
     this->type = request.mode;
     char* const old = (char*)this->request;
     if (request.pathingRequest != old) {
-        if (request.pathingRequest) _InterlockedIncrement((volatile long*)&((Struct_14123fe30_pathingRequest*)request.pathingRequest)->unk08[0]);
+        if (request.pathingRequest) _InterlockedIncrement((volatile long*)&((Struct_14123fe30_pathingRequest*)request.pathingRequest)->refCount[0]);
         *(char**)&this->request = request.pathingRequest;
         Release(old);
     }
@@ -502,7 +502,7 @@ BSPathingSearchRayCast* BSPathingSearchRayCast::DeletingDtor(unsigned int freeMe
     SKD_FN(141241310);
     (*(void**)this) = BSPathingSearchRayCast_vftable;
     Struct_141241310_refHolder* refHolder = (Struct_141241310_refHolder*)this->request;  // src: GUESS (medium) ref-counted object at +0x68
-    if (refHolder && _InterlockedExchangeAdd((volatile long*)&refHolder->unk08, -1) == 1)
+    if (refHolder && _InterlockedExchangeAdd((volatile long*)&refHolder->refCount, -1) == 1)
         ((PolymorphicObject*)refHolder)->DeletingDtor(1);
     BSPathingLocation_dtor_b6ab0(&this->goalLocation);
     BSPathingLocation_dtor_b6ab0(&this->startLocation[0]);
@@ -518,14 +518,14 @@ __int64 BSPathingSearchRayCast::RemoveDebugGeometry() {
   __int64 ret;  // src: GUESS (low) return value holder
   Struct_1412410c0_obj* obj = (Struct_1412410c0_obj*)g_BSPathingSearchRayCast_pNiAVObject;  // src: GUESS (medium) global object being released
   if (obj) {
-    char* child = obj->unk30;  // src: GUESS (medium) child pointer at +0x30 (not in header)
+    char* child = obj->parent;  // src: GUESS (medium) child pointer at +0x30 (not in header)
     if (child) {
       ret = (*(__int64 (**)(void*, void*))(*(char**)child + 0x1c0))(child, obj);
       obj = (Struct_1412410c0_obj*)g_BSPathingSearchRayCast_pNiAVObject;
     }
     if (obj) {
       g_BSPathingSearchRayCast_pNiAVObject = 0;
-      ret = (unsigned)_InterlockedExchangeAdd((volatile long*)&obj->unk08, -1);  // refcount at +8
+      ret = (unsigned)_InterlockedExchangeAdd((volatile long*)&obj->_refCount, -1);  // refcount at +8
       if ((int)ret == 1)
         return ((long long (*)(void *))(*(const NiRefObject_vtbl**)obj)->DeleteThis)(obj);
     }
@@ -580,6 +580,6 @@ long long BSPathingSearchRayCast::UpdateAndAttachDebugGeometry() {
     updateArg.i = 0;
     updateArg.f = 0.0f;
     NiAVObject_Update((NiAVObject*)g_BSPathingSearchRayCast_pNiAVObject, (NiUpdateData*)&updateArg);
-    char* obj = ((Struct_141241220_DAT_143350a08*)g_PathManagerImpl_Update_ptr)->unk08;  // src: GUESS (low)
+    char* obj = ((Struct_141241220_DAT_143350a08*)g_PathManagerImpl_Update_ptr)->rootNode;  // src: GUESS (low)
     return (*(long long (**)(void*, void*, bool))(*(char**)obj + 0x1a8))(obj, g_BSPathingSearchRayCast_pNiAVObject, true);
 }

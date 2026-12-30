@@ -5,7 +5,7 @@
 namespace {
 // Struct_1414586a0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414586a0_a1 {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
     unsigned char entries[0x18];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
@@ -31,9 +31,9 @@ extern "C" void bnet_FixedVector_bnet_CustomData_Entry_assign(void* dst, void* s
 
 extern "C" void* sub_1414586a0(Struct_1414586a0_a1* self /* src: GUESS (medium) */, Struct_1414586a0_a2* source /* src: GUESS (medium) */) {
     try {
-        self->unk00 = bnet_CustomData_Value_vftable;
+        self->vtbl = bnet_CustomData_Value_vftable;
         self->unk08 = source->unk08;
-        self->unk00 = bnet_CustomData_Container_vftable;
+        self->vtbl = bnet_CustomData_Container_vftable;
         std_vector_ctor_583e0(&self->entries, &source->entries);
         self->unk28 = 0;
         bnet_FixedVector_bnet_CustomData_Entry_assign(&self->entries, &source->entries);

@@ -14,7 +14,7 @@ namespace {
 // Struct_140ebac00_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ebac00_obj {
     unsigned char _pad_0[0xD0];
-    unsigned int unkD0;  // D0
+    unsigned int flags;  // D0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ebac00_obj) == 0xD4, "Struct_140ebac00_obj layout");
 }
@@ -82,7 +82,7 @@ extern "C" void** sub_140ebac00(void** out /* src: GUESS (medium) */,
     Struct_140ebac00_obj* obj = (Struct_140ebac00_obj*)group;  // src: GUESS (medium)
     if (group) obj = (Struct_140ebac00_obj*)BSJobs_JobListLocal_ctor(group, src, groupKind, groupCount, arg5, arg6, arg7, arg9, arg10);
     *out = obj;
-    unsigned int* flags = &obj->unkD0;  // src: GUESS (high)
+    unsigned int* flags = &obj->flags;  // src: GUESS (high)
     if (isWorker)
         *flags |= 0x10u;
     else

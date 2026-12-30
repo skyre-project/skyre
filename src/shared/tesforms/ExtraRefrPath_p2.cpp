@@ -10,7 +10,7 @@
 namespace {
 // Struct_14018b650_outFlag: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14018b650_outFlag {
-    unsigned char unk00;  // 00
+    unsigned char isAlmostDone;  // 00  src: GUESS (medium)
     unsigned char _pad_1[0x7];
 };
 static_assert(sizeof(Struct_14018b650_outFlag) == 0x8, "Struct_14018b650_outFlag layout");
@@ -72,7 +72,7 @@ unsigned long long ExtraRefrPath::ComputeNextPosition(float* aimPose /* src: GUE
         flag = 0;
     else
         flag = 1;
-    outFlag->unk00 = flag;
+    outFlag->isAlmostDone = flag;
     this->currentParameter = t;
 
     // the target point is ONE float[3] (retail [rsp+0x40..0x48]): sub_14018db40 writes all three through its param_7,

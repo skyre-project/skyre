@@ -8,9 +8,9 @@ namespace {
 // Struct_14093b930_cursor: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14093b930_cursor {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int Type;  // 08  src: GUESS (low) (field of GFxValue)
     unsigned char _pad_C[0x4];
-    void* unk10;  // 10
+    void* objectValue;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14093b930_cursor) == 0x18, "Struct_14093b930_cursor layout");
 }
@@ -28,8 +28,8 @@ extern "C" void sub_14093b930(clib::BSTArray<void>* container /* src: GUESS (med
                 unsigned long long remaining = *countPtr;  // src: GUESS (medium) records left to visit
                 do {
                     // finalize only records whose flags have bit 6 set (GFxValue::ObjectInterface::ObjectRelease)
-                    if ((unsigned char)(cursor->unk08 >> 6) & 1) {
-                        GFxValue_ObjectInterface_ObjectRelease(*(void**)cursor, cursor, cursor->unk10);
+                    if ((unsigned char)(cursor->Type >> 6) & 1) {
+                        GFxValue_ObjectInterface_ObjectRelease(*(void**)cursor, cursor, cursor->objectValue);
                         *(void**)cursor = 0;
                     }
                     ++cursor;

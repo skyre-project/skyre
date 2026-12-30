@@ -16,9 +16,9 @@ namespace {
 struct Struct_140e7c350_rgb {
     unsigned char lightColor;  // 00  src: GUESS (low)
     unsigned char _pad_1[0x3];
-    unsigned char unk04;  // 04
+    unsigned char green;  // 04  src: GUESS (medium)
     unsigned char _pad_5[0x3];
-    unsigned char unk08;  // 08
+    unsigned char blue;  // 08  src: GUESS (medium)
     unsigned char _pad_9[0x7];
 };
 static_assert(sizeof(Struct_140e7c350_rgb) == 0x10, "Struct_140e7c350_rgb layout");
@@ -179,8 +179,8 @@ void BSPCOrbisGamepadDevice::SetDeviceLight(void* rgb__p /* src: GUESS (medium) 
     unsigned int lightColor /* name src: FO4_PDB */ = 0;  // name was: packedRgb (GUESS medium)
     unsigned int userIndex = this->userIndex;
     *(unsigned char*)&lightColor = rgb->lightColor;
-    *((unsigned char*)&lightColor + 1) = rgb->unk04;
-    *((unsigned char*)&lightColor + 2) = rgb->unk08;
+    *((unsigned char*)&lightColor + 1) = rgb->green;
+    *((unsigned char*)&lightColor + 2) = rgb->blue;
     return (void)(scePadSetLightBar(userIndex, &lightColor));
 }
 

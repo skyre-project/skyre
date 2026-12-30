@@ -9,7 +9,7 @@ namespace {
 struct Struct_141048990_self {
     unsigned char _pad_0[0xB0];
     void* fallback;                        // B0  src: GUESS (low)
-    void* unkB8;                        // B8
+    void* hitCollector;                        // B8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141048990_self) == 0xC0, "Struct_141048990_self layout");
 }
@@ -43,7 +43,7 @@ struct Holder {
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" bool sub_141048990(Struct_141048990_self* self, int index, Entry60* out) {
-    Holder* h = (Holder*)self->unkB8;
+    Holder* h = (Holder*)self->hitCollector;
     ptrdiff_t idx = index;
     const Entry60* src;
     if (h) {

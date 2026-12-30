@@ -46,5 +46,5 @@ extern "C" __declspec(safebuffers) void sub_14055f4b0(CombatBehaviorTreeNodeObje
     rec->unk0C = 0;
     unsigned idx = g_tls_index;
     ModuleTlsBlock* blk = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[idx];
-    CombatBehaviorThread_Descend(blk->unk6A0, 0);
+    CombatBehaviorThread_Descend(blk->currentThread, 0);
 }

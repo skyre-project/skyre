@@ -8,9 +8,9 @@
 namespace {
 // Struct_141342b60_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141342b60_obj {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x21FB8];
-    unsigned char unk21FC0[0x8];  // 21FC0  src: SHAPE (embedded object: address only)
+    unsigned char callback[0x8];  // 21FC0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141342b60_obj) == 0x21FC8, "Struct_141342b60_obj layout");
 }
@@ -95,8 +95,8 @@ extern "C" long long* sub_141342b60(long long* self, long long str /* src: GUESS
         d2 = s2.begin;
     Struct_141342b60_obj* obj = (Struct_141342b60_obj*)g_bnet_ModDetails_dtor_pItem(0x21fd8);
     bnet_HttpTransportBase_ctor_dba50(obj, 2, d2, port, d1, (void*)pathBuf, secure);
-    obj->unk00 = bnet_UploadChunkRequest_vftable;
-    (*(void (**)(long long*, void*))(*(char**)callback + 0x18))(callback, &obj->unk21FC0);
+    obj->vtbl = bnet_UploadChunkRequest_vftable;
+    (*(void (**)(long long*, void*))(*(char**)callback + 0x18))(callback, &obj->callback);
     ((long long*)obj)[0x43FA] = chunkSize;
     if (useOctetStream)
         bnet_Request_AddHeader_d4050(obj, str_applicationOctetStream);

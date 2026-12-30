@@ -7,7 +7,7 @@ namespace {
 // Struct_140201ce0_element: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140201ce0_element {
     unsigned char _pad_0[0x28];
-    void* unk28;  // 28
+    void* refObject;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140201ce0_element) == 0x30, "Struct_140201ce0_element layout");
 }
@@ -24,7 +24,7 @@ extern "C" long long sub_140201ce0(clib::BSTArray<void>* array /* src: GUESS (me
             do {
                 Struct_140201ce0_element* element = (Struct_140201ce0_element*)*cursor;  // src: GUESS (medium) element being released
                 if (element) {
-                    NiRefObject* refCounted = (NiRefObject*)element->unk28;  // src: GUESS (medium) refcounted member
+                    NiRefObject* refCounted = (NiRefObject*)element->refObject;  // src: GUESS (medium) refcounted member
                     // refcount drop; last reference runs the object's vtable slot 1
                     if (refCounted && _InterlockedExchangeAdd((volatile long*)&refCounted->_refCount, -1) == 1)
                         refCounted->DeleteThis();

@@ -15,7 +15,7 @@ namespace {
 // Struct_14012a8d0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14012a8d0_a2 {
     unsigned char _pad_0[0x38];
-    char* unk38;                        // 38
+    char* target;                        // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14012a8d0_a2) == 0x40, "Struct_14012a8d0_a2 layout");
 }
@@ -24,10 +24,10 @@ extern "C" void std_Func_class_Reset_move(void* dest, void* other);  // 14012a9a
 extern "C" long long sub_14012a8d0(Struct_14012a8d0_a1* object /* src: GUESS (low) */, Struct_14012a8d0_a2* other /* src: GUESS (medium) */) {
     char* unk38 = object->ownTarget;
     if (unk38 != (char*)object) {
-        char* r = other->unk38;
+        char* r = other->target;
         if (r != (char*)other) {
             object->ownTarget = r;
-            other->unk38 = unk38;
+            other->target = unk38;
             return (long long)r;
         }
     }

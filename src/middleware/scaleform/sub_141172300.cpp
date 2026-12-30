@@ -6,7 +6,7 @@
 namespace {
 // Struct_141172300_v: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141172300_v {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141172300_v) == 0x8, "Struct_141172300_v layout");
 }
@@ -20,7 +20,7 @@ extern "C" _A0x3b91968a__BSScaleformAllocatorPaged* sub_141172300(_A0x3b91968a__
     *(void**)self = BSScaleformAllocatorPaged_vftable;
     Struct_141172300_v* v = (Struct_141172300_v*)self->allocator;
     if (v) {
-        (*(void (**)(void*, int))(v->unk00))(v, 1);
+        (*(void (**)(void*, int))(v->vtbl))(v, 1);
         self->allocator = 0;
     }
     self->mapper = GSysMemoryMap_vftable;

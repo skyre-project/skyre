@@ -21,7 +21,7 @@ namespace {
 // Struct_14092c240_newRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14092c240_newRef {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14092c240_newRef) == 0xC, "Struct_14092c240_newRef layout");
 }
@@ -30,7 +30,7 @@ namespace {
 // Struct_14092c240_oldRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14092c240_oldRef {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_14092c240_oldRef) == 0x10, "Struct_14092c240_oldRef layout");
@@ -171,10 +171,10 @@ void FaderMenu::InitFade(FaderData* arFaderData /* name src: FO4_PDB */, bool ab
         Struct_14092c240_oldRef* oldRef = (Struct_14092c240_oldRef*)*(char**)&this->fadeCallback;  // src: GUESS (medium)
         if ((char*)newRef != (char*)oldRef) {
             if (newRef)
-                _InterlockedIncrement((volatile long*)&newRef->unk08);
+                _InterlockedIncrement((volatile long*)&newRef->refCount);
             this->fadeCallback = newRef;
             if (oldRef) {
-                if (_InterlockedExchangeAdd((volatile long*)&oldRef->unk08, -1) == 1)
+                if (_InterlockedExchangeAdd((volatile long*)&oldRef->refCount, -1) == 1)
                     ((PolymorphicObject*)oldRef)->DeletingDtor(1);
             }
         }

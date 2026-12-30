@@ -90,7 +90,7 @@ static_assert(sizeof(Struct_140d89860_tf_unk118) == 0x188, "Struct_140d89860_tf_
 namespace {
 // Struct_140d89860_tf: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d89860_tf {
-    Struct_140d89860_unk00* unk00;  // 00
+    Struct_140d89860_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x110];
     Struct_140d89860_tf_unk118* doc;  // 118  src: GUESS (low)
     unsigned char _pad_120[0x50];
@@ -172,7 +172,7 @@ extern "C" void sub_140d89860(GASFnCall* fnCall /* src: GUESS (medium) */) {
     if (cb38)
         GFxTextDocView_SetTextFormat((char*)tf->doc, cb38, startPos, newPos);
 
-    Struct_140d89860_root* root = (Struct_140d89860_root*)(*(char* (**)(char*))(tf->unk00)->unkA8)((char*)tf);
+    Struct_140d89860_root* root = (Struct_140d89860_root*)(*(char* (**)(char*))(tf->vtbl)->unkA8)((char*)tf);
     if (root)
         root->movieFlags |= 0x400u;
 

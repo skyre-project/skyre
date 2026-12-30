@@ -28,7 +28,7 @@ extern "C" char sub_140334510(TESObjectREFR* self /* src: GUESS (medium) */, Opa
             ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (low)
             *outValue = alertFlag;
             // Debug log only when the flag at 0x600 in the thread-local block is set.
-            if (tls->unk600) ConsoleLog_PrintLine(g_pConsoleLog, str_GetIsAlertedF, alertFlag);
+            if (tls->systemOutput) ConsoleLog_PrintLine(g_pConsoleLog, str_GetIsAlertedF, alertFlag);
         }
     }
     return 1;

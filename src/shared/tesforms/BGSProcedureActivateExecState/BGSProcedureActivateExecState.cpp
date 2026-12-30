@@ -197,7 +197,7 @@ struct Opaque_1404618f0_procMgr;
 namespace {
 // Struct_14045f510_nameStr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14045f510_nameStr {
-    void* unk00;  // 00
+    void* name;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14045f510_nameStr) == 0x8, "Struct_14045f510_nameStr layout");
 }
@@ -206,7 +206,7 @@ namespace {
 // Struct_14045f6c0_factoryMgr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14045f6c0_factoryMgr {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int capacity;  // 0C  src: GUESS (medium)
     unsigned char _pad_10[0x8];
     void* sentinel;  // 18  src: GUESS (low)
     unsigned char _pad_20[0x180];
@@ -433,7 +433,7 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 namespace {
 // Struct_1404612e0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404612e0_entry {
-    unsigned int unk00;  // 00
+    unsigned int flags;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
     long long entryPtr;  // 08  src: GUESS (low)
 };
@@ -538,7 +538,7 @@ void BGSProcedureActivateExecState::SaveGame(BGSSaveGameBuffer* buf /* src: GUES
     if (hasRadius) {
         BGSAIWorldLocationRefRadius* refr = this->location;  // src: GUESS (medium) world location ref
         Struct_14045f510_nameStr* nameStr = (Struct_14045f510_nameStr*)((char* (*)(char*))(*(BGSAIWorldLocationRefRadius_vtbl**)refr)->QType)((char*)refr);  // src: GUESS (low)
-        buf->SaveString((const char*)nameStr->unk00);
+        buf->SaveString((const char*)nameStr->name);
         refr = this->location;
         ((IAIWorldLocation*)refr)->SaveGame(buf);
     }
@@ -586,7 +586,7 @@ void BGSProcedureActivateExecState::LoadGame(BGSLoadGameBuffer* stream /* src: G
         BSCRC32_CRC_8Bytes(&hash, (unsigned long long)keyStr.data);  // CRC32Calculator::SizeOf64
         FactoryEntry* table = (FactoryEntry*)factoryMgr->table;
         if (table) {
-            unsigned mask = factoryMgr->unk0C - 1;
+            unsigned mask = factoryMgr->capacity - 1;
             FactoryEntry* entry = &table[hash & mask];
             if (entry->next != nullptr) {
                 FactoryEntry* sentinel = (FactoryEntry*)factoryMgr->sentinel;
@@ -1434,7 +1434,7 @@ void BGSProcedureActivateExecState::SetLocationFromTarget(Struct_14045c070* keyR
                         form = resolvedRef;
                     }
                 }
-                if ((entry->unk00 & 0x4000000) != 0 && (entry->unk00 & 0x3F00000) == (unsigned)flagsMask && (form->_refCount >> 0xB) == (unsigned)index)
+                if ((entry->flags & 0x4000000) != 0 && (entry->flags & 0x3F00000) == (unsigned)flagsMask && (form->_refCount >> 0xB) == (unsigned)index)
                     goto have;
                 formId = 0;
             }

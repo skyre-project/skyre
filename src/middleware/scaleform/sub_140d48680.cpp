@@ -10,7 +10,7 @@ namespace {
 // Struct_140d48680_v3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d48680_v3 {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int refCount;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140d48680_v3) == 0x10, "Struct_140d48680_v3 layout");
@@ -26,7 +26,7 @@ extern "C" GFxSprite* sub_140d48680(GFxMovieRoot__FocusGroupDescr* self, GFxMovi
     void* result = character;
     if (!character)
         return nullptr;
-    ++character->unk08;
+    ++character->refCount;
     GRefCountNTSImpl_Release(character);
     return (GFxSprite*)result;
 }

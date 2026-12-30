@@ -6,7 +6,7 @@
 namespace {
 // Struct_141023330_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141023330_slot {
-    void* unk00;  // 00
+    void* memory;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141023330_slot) == 0x8, "Struct_141023330_slot layout");
 }
@@ -20,7 +20,7 @@ extern "C" int DAT_14369ac98;
 // Conditionally lazy-inits the MM singleton, then frees the pointer held in *slot.
 extern "C" void sub_141023330(Struct_141023330_slot* slot /* src: GUESS (medium) */) {
     try {
-        Opaque_141023330_ptr* ptr = (Opaque_141023330_ptr*)slot->unk00;  // src: GUESS (medium)
+        Opaque_141023330_ptr* ptr = (Opaque_141023330_ptr*)slot->memory;  // src: GUESS (medium)
         if (ptr) {
             // Init the MM singleton once, unless the init guard already reads 2.
             if (MemoryManager_Instance_uiinitFence != 2)

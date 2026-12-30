@@ -16,7 +16,7 @@ namespace {
 // Struct_140321950_form: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140321950_form {
     unsigned char _pad_0[0x1A];
-    signed char unk1A;  // 1A
+    signed char formType;  // 1A  src: GUESS (medium)
     unsigned char _pad_1B[0x6D];
     unsigned char refArr[0x8];  // 88  src: GUESS (low)
 };
@@ -36,7 +36,7 @@ extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
 namespace {
 // Struct_1403212d0_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403212d0_data_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char buffer[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_8[0x8];
 };
 static_assert(sizeof(Struct_1403212d0_data_el) == 0x10, "Struct_1403212d0_data_el layout");
@@ -47,7 +47,7 @@ namespace {
 struct Struct_140321200_arr {
     void* refs;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140321200_arr) == 0x18, "Struct_140321200_arr layout");
@@ -274,7 +274,7 @@ void BGSMaterialObject::ClearData() {
     Struct_140321200_arr* arr = (Struct_140321200_arr*)&this->properties;  // src: GUESS (medium) pointer array field
     volatile long** refs = (volatile long**)arr->refs;  // src: GUESS (medium) array of refcounted pointers
     if (refs) {
-        unsigned n = arr->unk10;  // src: GUESS (medium) element count
+        unsigned n = arr->count;  // src: GUESS (medium) element count
         if (n) {
             u64 remaining = n;  // src: GUESS (low) loop counter
             do {
@@ -286,7 +286,7 @@ void BGSMaterialObject::ClearData() {
             } while (remaining);
         }
         BSTArrayHeapAllocator_Deallocate((void**)arr);
-        arr->unk10 = 0;
+        arr->count = 0;
     }
     *tag = saved;
 }
@@ -325,7 +325,7 @@ bool BGSMaterialObject::Load(TESFile* mod /* src: GUESS (high) */) {
                     i = BSTArrayBase_AddUninitialized(&this->fileData.size, &f, this->fileData.capacity, 0x10);
                 }
                 if (i != 0xFFFFFFFFu)
-                    *(Blob*)((Struct_1403212d0_data_el*)this->fileData.data)[i].unk00 = b;
+                    *(Blob*)((Struct_1403212d0_data_el*)this->fileData.data)[i].buffer = b;
                 b.data = 0;
             }
             if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
@@ -425,7 +425,7 @@ void BGSMaterialObject::ReleaseAllProperties() {
         if (formCount != 0) formEnd = &((char**)dataHandler->formArrays[126].data)[(unsigned long long)formCount];
         if (formIt == formEnd) break;
         Struct_140321950_form* form = (Struct_140321950_form*)*formIt;  // src: GUESS (medium)
-        if (form != 0 && form->unk1A == 0x7e) {
+        if (form != 0 && form->formType == 0x7e) {
             Arr* refArr = (Arr*)form->refArr;  // src: GUESS (medium)
             RC** refs = refArr->data;  // src: GUESS (medium)
             if (refs != 0) {

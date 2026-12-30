@@ -37,7 +37,7 @@ namespace {
 // Struct_1401f3980_newPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401f3980_newPtr {
     unsigned char _pad_0[0x28];
-    int unk28;  // 28
+    int refCount;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401f3980_newPtr) == 0x2C, "Struct_1401f3980_newPtr layout");
 }
@@ -45,7 +45,7 @@ namespace {
 // Struct_1401f3980_oldPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401f3980_oldPtr {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char handleRefObject[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401f3980_oldPtr) == 0x28, "Struct_1401f3980_oldPtr layout");
 }
@@ -115,11 +115,11 @@ void ActionInput::SetRef(void* newPtr__p) {
     Struct_1401f3980_oldPtr* oldPtr = (Struct_1401f3980_oldPtr*)self->source;
     if ((char*)oldPtr != (char*)newPtr) {
         if (newPtr) {
-            _InterlockedIncrement((volatile long*)&newPtr->unk28);
+            _InterlockedIncrement((volatile long*)&newPtr->refCount);
         }
         *(char**)&self->source = (char*)newPtr;
         if (oldPtr) {
-            RefSubObj* sub = (RefSubObj*)&oldPtr->unk20;
+            RefSubObj* sub = (RefSubObj*)&oldPtr->handleRefObject;
             if ((_InterlockedDecrement(&sub->refCount) & 0x3FF) == 0) {
                 ((void (*)(void*))(*(const NiRefObject_vtbl**)sub)->DeleteThis)(sub);
             }

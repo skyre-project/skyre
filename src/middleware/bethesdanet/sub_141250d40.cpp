@@ -8,7 +8,7 @@ namespace {
 // Struct_141250d40_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141250d40_a1 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int size;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141250d40_a1) == 0x14, "Struct_141250d40_a1 layout");
 }
@@ -20,9 +20,9 @@ extern "C" void sub_141250d40(Struct_141250d40_a1* self /* src: GUESS (high) */)
     try {
         if (*(void**)self) {
             BSTArrayHeapAllocator_Deallocate((void**)self);
-            self->unk10 = 0;
+            self->size = 0;
         }
-        BSTArrayBase_dtor_e0ca0(&self->unk10);
+        BSTArrayBase_dtor_e0ca0(&self->size);
         BSTArrayHeapAllocator_dtor(self);
     } catch (...) {
         throw;

@@ -26,7 +26,7 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 unsigned int RaceSexCamera::SetCameraRoot(volatile long* newRoot /* src: GUESS (medium) */) {
     SKD_FN(1409677d0);
     ModuleTlsBlock* tls = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium) thread-local block
-    TagScope g((unsigned int*)&tls->allocTag, 0x46);  // src: GUESS (medium) RAII tag restore
+    TagScope g((unsigned int*)&tls->memContext, 0x46);  // src: GUESS (medium) RAII tag restore
     NiNode* cur = this->cameraRoot;  // src: GUESS (high) old root being replaced
     if (((volatile long*)cur) != newRoot) {
         if (newRoot)

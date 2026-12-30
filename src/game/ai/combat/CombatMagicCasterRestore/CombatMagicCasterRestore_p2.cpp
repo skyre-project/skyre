@@ -33,8 +33,8 @@ struct CombatMagicCasterRestore;
 namespace {
 // Struct_140834fe0_bucket: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140834fe0_bucket {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* key;                        // 00  src: GUESS (medium)
+    unsigned int valueOffset;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     void* next;  // 10  src: GUESS (medium)
 };
@@ -63,8 +63,8 @@ struct MagicItem;
 namespace {
 // Struct_140834cb0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140834cb0_node {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* key;                        // 00  src: GUESS (medium)
+    unsigned int valueOffset;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     void* next;  // 10  src: GUESS (medium)
 };
@@ -104,8 +104,8 @@ unsigned int CombatMagicCasterRestore::CheckStopCast_140834fe0(CombatController*
         if (buckets) {
             Struct_140834fe0_bucket* bucket = (Struct_140834fe0_bucket*)(buckets + 0x18ULL * (hashValue & (cacheOwner->capacity - 1)));  // src: GUESS (medium)
             for (bool done = bucket->next == nullptr; !done; done = (char*)bucket == (char*)cacheOwner->sentinel) {
-                if ((char*)bucket->unk00 == (char*)MagicRestoreRestrictionTimerKey) {
-                    cachedEntry = (float*)((char*)cacheOwner->valueStorage + bucket->unk08);
+                if ((char*)bucket->key == (char*)MagicRestoreRestrictionTimerKey) {
+                    cachedEntry = (float*)((char*)cacheOwner->valueStorage + bucket->valueOffset);
                     goto LABEL_9;
                 }
                 bucket = (Struct_140834fe0_bucket*)bucket->next;
@@ -169,8 +169,8 @@ bool CombatMagicCasterRestore::CheckShouldEquip(CombatController* apCombatContro
         node = &((Struct_140834cb0_node*)bucketArray)[(hash & (unsigned)(table->capacity - 1))];
         atEnd = node->next == nullptr;
         while (!atEnd) {
-            if (node->unk00 == (void*)MagicRestoreRestrictionTimerKey) {
-                entryValues = (float*)((char*)table->valueStorage + node->unk08);
+            if (node->key == (void*)MagicRestoreRestrictionTimerKey) {
+                entryValues = (float*)((char*)table->valueStorage + node->valueOffset);
                 goto LABEL_8;
             }
             node = (Struct_140834cb0_node*)node->next;

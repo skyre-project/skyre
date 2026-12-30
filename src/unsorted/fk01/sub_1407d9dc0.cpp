@@ -12,7 +12,7 @@ namespace {
 // Struct_1407d9dc0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407d9dc0_a1 {
     unsigned char _pad_0[0x38];
-    unsigned char unk38[0x8];  // 38  src: SHAPE (embedded object: address only)
+    unsigned char animGraphHolder[0x8];  // 38  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1407d9dc0_a1) == 0x40, "Struct_1407d9dc0_a1 layout");
 }
@@ -110,7 +110,7 @@ extern "C" Obj* sub_1407d9dc0(Struct_1407d9dc0_a1* object /* src: GUESS (low) */
     FixedStrGuard eventStr(&PathFollowerStatePlayIdle_LoadGame_static_BSFixedString);
     if (g_AnimationSetDataSingleton_ctor_ptr && g_pAnimationFileManagerSingleton && (Actor_PerformDefaultAction((Actor*)object, eventId, &eventStr.p) || animationSet->unk18 > 0)) {
         ScrapArrayGuard scrap;
-        sub_140543c10(g_AnimationSetDataSingleton_ctor_ptr, &object->unk38, &eventStr.p, animationSet, &scrap.arr);
+        sub_140543c10(g_AnimationSetDataSingleton_ctor_ptr, &object->animGraphHolder, &eventStr.p, animationSet, &scrap.arr);
         result = (Obj*)AnimationFileManagerSingleton_RequestAnimationSet_e7410((AnimationFileManagerSingleton*)g_pAnimationFileManagerSingleton, requestFlags, &scrap.arr, requestMode, animationSetCallbackFunctor, requestContext, forceReload);
     }
     return result;

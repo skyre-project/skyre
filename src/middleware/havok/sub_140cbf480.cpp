@@ -7,7 +7,7 @@ namespace {
 // Struct_140cbf480_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cbf480_a1 {
     unsigned char _pad_0[0xC];
-    int unk0C;  // 0C
+    int hashMask;  // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cbf480_a1) == 0x10, "Struct_140cbf480_a1 layout");
 }
@@ -18,7 +18,7 @@ extern "C" void hkMapBase_remove_67960(void* self, int index);  // 140c67960
 extern "C" int sub_140cbf480(Struct_140cbf480_a1* self /* src: GUESS (medium) */, __m128* keyVec /* src: GUESS (medium) */) {
     __m128 v = *keyVec;
     int iterator = hkMapBase_hkDataObject_Handle_int_findKey_669b0(self, &v);
-    if (iterator > self->unk0C)
+    if (iterator > self->hashMask)
         return 1;
     hkMapBase_remove_67960(self, iterator);
     return 0;

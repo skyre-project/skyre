@@ -8,7 +8,7 @@ namespace {
 // Struct_1413560f0_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413560f0_v6 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char inlineBuffer[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413560f0_v6) == 0x28, "Struct_1413560f0_v6 layout");
 }
@@ -48,7 +48,7 @@ extern "C" void* sub_1413560f0(void* self, void** collectionInfo /* src: GUESS (
             bnet_Url_AppendParameter(b.v, "product", collectionInfo[1]);
         void* s = (void*)((long long*)url)[0];
         if (((long long*)url)[2] == ((long long*)url)[0])
-            s = &url->unk20;
+            s = &url->inlineBuffer;
         bnet_Mods_CollectionRequest_Base_ctor(self, 10, s, 0, contentType, false, false);
     }
     *(void**)self = DAT_141af4570;

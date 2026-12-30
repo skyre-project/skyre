@@ -8,7 +8,7 @@ namespace {
 // Struct_14154b6a0_BSGraphics_pDefaultContext: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14154b6a0_BSGraphics_pDefaultContext {
     unsigned char _pad_0[0x50];
-    unsigned char unk50;  // 50
+    unsigned char constantOffset;  // 50  src: GUESS (medium)
 };
 }
 
@@ -18,7 +18,7 @@ extern "C" long long DAT_1420cff48;
 extern "C" __int64 sub_14154b6a0(Struct_14154b6a0* self /* src: GUESS (high) */, float* src /* src: GUESS (medium) */, unsigned int index /* src: GUESS (medium) */) {
     float block[18];  // src: GUESS (medium) 4x4 matrix staging buffer
     float* table = (float*)self->mappedConstants;  // src: GUESS (medium) float table pointer at +8
-    unsigned long long slot = ((Struct_14154b6a0_BSGraphics_pDefaultContext*)((char*)BSGraphics_pDefaultContext + (unsigned long long)index))->unk50;  // src: GUESS (medium) slot index from lookup table
+    unsigned long long slot = ((Struct_14154b6a0_BSGraphics_pDefaultContext*)((char*)BSGraphics_pDefaultContext + (unsigned long long)index))->constantOffset;  // src: GUESS (medium) slot index from lookup table
     long long ret = NiTransform_ToCameraRelativeMatrix(block, src);  // src: GUESS (low) status returned by the fetch
     float* dst = table + slot;  // src: GUESS (medium) destination row in table
     // Block is stored column-major; write it transposed into dst.

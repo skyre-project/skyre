@@ -16,7 +16,7 @@ namespace {
 // Struct_1414cd380_handles: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1414cd380_handles {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* scriptObjects;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414cd380_handles) == 0x10, "Struct_1414cd380_handles layout");
 }
@@ -30,10 +30,10 @@ extern "C" int DAT_14369ac98;
 
 extern "C" void sub_1414cd380(Struct_1414cd380_handles* handles /* src: GUESS (medium) */, unsigned int index /* src: GUESS (medium) */) {
     unsigned int count = *(unsigned int*)handles;  // src: GUESS (medium) (mode tag stored in first dword)
-    unsigned long long* dataPtr = (unsigned long long*)&handles->unk08;  // src: GUESS (medium) (data word at +8)
+    unsigned long long* dataPtr = (unsigned long long*)&handles->scriptObjects;  // src: GUESS (medium) (data word at +8)
     if (count == 1) {
         *dataPtr &= ~1ULL;
-        BSScript_Object_ReleaseHeld(&handles->unk08);
+        BSScript_Object_ReleaseHeld(&handles->scriptObjects);
         *(unsigned int*)handles = 0;
         return;
     }

@@ -23,7 +23,7 @@ namespace {
 // Struct_140427f00_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140427f00_p {
     unsigned char _pad_0[0x28];
-    long long unk28;  // 28
+    long long triData;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140427f00_p) == 0x30, "Struct_140427f00_p layout");
 }
@@ -97,7 +97,7 @@ extern "C" unsigned sub_140427f00(char* Source, s64* outRef /* src: GUESS (mediu
         }
     L12:
         if (!result) {
-            long long newRef = ((Struct_140427f00_p*)entryRef.p)->unk28;  // src: GUESS (medium)
+            long long newRef = ((Struct_140427f00_p*)entryRef.p)->triData;  // src: GUESS (medium)
             BSResourceEntryRecord* oldRef = (BSResourceEntryRecord*)*outRef;  // src: GUESS (medium) [retyped oldRef -> BSResourceEntryRecord: GUESS (confidence: low), read off the code]
             if (newRef == (s64)oldRef) return result;
             if (newRef) _InterlockedIncrement((volatile long*)newRef);

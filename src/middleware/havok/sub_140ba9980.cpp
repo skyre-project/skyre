@@ -6,7 +6,7 @@ namespace {
 // Struct_140ba9980_a3: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140ba9980_a3 {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long world;  // 10  src: GUESS (medium)
 };
 }
 struct Map;
@@ -35,7 +35,7 @@ extern "C" void sub_140ba9980(unsigned long long input, unsigned long long sys, 
     Frame f;
     long long i = 0;
     long long n = entCount;
-    unsigned long long world = ((Struct_140ba9980_a3*)(*entityIds))->unk10;
+    unsigned long long world = ((Struct_140ba9980_a3*)(*entityIds))->world;
     f.vt = hkEntitySelectorListed_vftable;
     f.a = 0;
     f.b = 0;

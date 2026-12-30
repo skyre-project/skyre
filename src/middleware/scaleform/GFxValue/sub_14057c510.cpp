@@ -6,7 +6,7 @@ namespace {
 // Struct_14057c510_DAT_1421a05c8: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14057c510_DAT_1421a05c8 {
     unsigned char _pad_0[0x1A0];
-    unsigned char unk1A0[0x8];  // 1A0  src: SHAPE (embedded object: address only)
+    unsigned char menuName[0x8];  // 1A0  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_14057c510_DAT_1421a05c8) == 0x1A8, "Struct_14057c510_DAT_1421a05c8 layout");
 }
@@ -81,5 +81,5 @@ extern "C" long long sub_14057c510(long long event /* src: GUESS (low) */, unsig
     }
 tail:
     return ((tail4_t)UIMessageQueue_AddMessage)(
-        (char*)g_pUIMessageQueue, ((Struct_14057c510_DAT_1421a05c8*)g_pInterfaceStrings)->unk1A0, 3, 0);
+        (char*)g_pUIMessageQueue, ((Struct_14057c510_DAT_1421a05c8*)g_pInterfaceStrings)->menuName, 3, 0);
 }

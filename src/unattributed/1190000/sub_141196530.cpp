@@ -9,7 +9,7 @@ struct Opaque_141196530_outValue;
 namespace {
 // Struct_141196530_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141196530_node {
-    unsigned long long unk00;  // 00
+    unsigned long long key;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned long long next;  // 10  src: GUESS (medium)
 };
@@ -28,7 +28,7 @@ extern "C" unsigned char sub_141196530(clib::BSTScatterTable* self /* src: GUESS
         Struct_141196530_node* node = &((Struct_141196530_node*)buckets)[(hash & (unsigned)(self->capacity - 1))];  // src: GUESS (medium)
         if (node->next) {
             // Node layout: [0] key, [1] value, [2] next pointer in the chain.
-            while (node->unk00 != *key) {
+            while (node->key != *key) {
                 node = (Struct_141196530_node*)node->next;
                 // Reached the table's end sentinel without a match.
                 if ((unsigned long long*)node == (unsigned long long*)self->sentinel)

@@ -13,7 +13,7 @@ static_assert(sizeof(Struct_140223ed0_unk00) == 0x20, "Struct_140223ed0_unk00 la
 namespace {
 // Struct_140223ed0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140223ed0_self {
-    Struct_140223ed0_unk00* unk00;  // 00
+    Struct_140223ed0_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     void* name;  // 10  src: GUESS (medium)
 };
@@ -40,7 +40,7 @@ extern "C" int sub_140223ed0(Struct_140223ed0_self* self /* src: GUESS (high) */
         // Mode 0 always counts this node; otherwise it counts only if its name is not "Decal" (and is set).
         if (!mode || ((name = (const char*)self->name) != nullptr && strncmp(name, "Decal", 5)))
             result = 1;
-        Struct_140223ed0_node* node = (Struct_140223ed0_node*)(*(void* (**)(void*))(self->unk00)->unk18)(self);  // src: GUESS (medium)
+        Struct_140223ed0_node* node = (Struct_140223ed0_node*)(*(void* (**)(void*))(self->vtbl)->unk18)(self);  // src: GUESS (medium)
         if (node && (unsigned short)index < node->childCount) {
             do {
                 result += sub_140223ed0((Struct_140223ed0_self*)(*(void**)((char*)node->children + index * 8)), mode);

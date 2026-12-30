@@ -10,7 +10,7 @@ namespace {
 // Struct_140c04320_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c04320_a1 {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* hkpBroadPhaseListenerVtbl;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c04320_a1) == 0x18, "Struct_140c04320_a1 layout");
 }
@@ -22,7 +22,7 @@ extern "C" char DAT_141820b98[];
 
 // locals: src: GUESS (confidence: high) (named from their use)
 extern "C" hkpNullBroadPhaseListener* sub_140c04320(hkpNullBroadPhaseListener* self /* src: GUESS (high) */, char deleteFlags /* src: GUESS (high) */) {
-    ((Struct_140c04320_a1*)self)->unk10 = hkpBroadPhaseListener_vftable;
+    ((Struct_140c04320_a1*)self)->hkpBroadPhaseListenerVtbl = hkpBroadPhaseListener_vftable;
     *(void**)self = hkBaseObject_vftable;
     if ((deleteFlags & 1) == 0)
         return self;

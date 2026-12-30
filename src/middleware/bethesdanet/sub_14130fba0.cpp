@@ -10,7 +10,7 @@ namespace {
 // Struct_14130fba0_v9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14130fba0_v9 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14130fba0_v9) == 0xC, "Struct_14130fba0_v9 layout");
 }
@@ -39,7 +39,7 @@ extern "C" __int64 sub_14130fba0(Pair16* self, Pair16* src, unsigned char* flag,
     copy.b = 0;
     Struct_14130fba0_v9* controlBlock = (Struct_14130fba0_v9*)self->b;
     if (controlBlock) {
-        _InterlockedIncrement((volatile long*)&controlBlock->unk08);
+        _InterlockedIncrement((volatile long*)&controlBlock->refCount);
         controlBlock = (Struct_14130fba0_v9*)self->b;
     }
     void* sessionObject = self->a;

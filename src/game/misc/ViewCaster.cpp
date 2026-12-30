@@ -479,7 +479,7 @@ namespace {
 // Struct_14040b1e0_actor: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14040b1e0_actor {
     unsigned char _pad_0[0xC8];
-    unsigned int unkC8;  // C8
+    unsigned int flags;  // C8  src: GUESS (medium)
     unsigned char _pad_CC[0x2C];
     long long handleMgr;  // F8  src: GUESS (low)
 };
@@ -499,7 +499,7 @@ namespace {
 // Struct_14040b1e0_refExtra: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14040b1e0_refExtra {
     unsigned char _pad_0[0xE4];
-    unsigned int unkE4;  // E4
+    unsigned int flags;  // E4  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14040b1e0_refExtra) == 0xE8, "Struct_14040b1e0_refExtra layout");
 }
@@ -1002,7 +1002,7 @@ bool ViewCaster::IsActivatable(TESObjectREFR* ref /* src: GUESS (high) */) {
     if (actor) {
         AIProcess* handleMgr = (AIProcess*)actor->handleMgr;  // src: GUESS (low)
         if (handleMgr) {
-            if ((actor->unkC8 & 0x3C000) != 0) {
+            if ((actor->flags & 0x3C000) != 0) {
                 long long handle;  // src: GUESS (low)
                 // Resolve the smart pointer handle (sub_14017ed00 = BSPointerHandleManagerInterface::GetSmartPointer)
                 char* smartPtrHandle = (char*)AIProcess_GetOccupiedFurniture(handleMgr, &handle);  // src: GUESS (low)
@@ -1011,7 +1011,7 @@ bool ViewCaster::IsActivatable(TESObjectREFR* ref /* src: GUESS (high) */) {
                 if (refPtr) {
                     Struct_14040b1e0_refExtra* refExtra = (Struct_14040b1e0_refExtra*)refPtr->refExtra;  // src: GUESS (low)
                     if (refExtra) {
-                        if ((refExtra->unkE4 & 0x2000000) != 0) {
+                        if ((refExtra->flags & 0x2000000) != 0) {
                             release_ref((Struct_14040b1e0_release_ref_obj*)(long long)refPtr);
                             return false;
                         }

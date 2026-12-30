@@ -9,8 +9,8 @@ namespace {
 // Struct_141398c10_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141398c10_a1 {
     unsigned char _pad_0[0x1358];
-    unsigned char unk1358[0x8];         // 1358  src: SHAPE (embedded object: address only)
-    unsigned char unk1360[0x8];         // 1360  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x8];         // 1358  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char streams[0x8];         // 1360  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141398c10_a1) == 0x1368, "Struct_141398c10_a1 layout");
 }
@@ -126,8 +126,8 @@ extern "C" void* sub_141398c10(Struct_141398c10_a1* object /* src: GUESS (low) *
     Elem element;
     Elem* streamHolder = (Elem*)sub_141390590(&element, streamPair, (void*)channelId, config, (void*)factory);
     {
-        ScopedLock lk((char*)&object->unk1358);
-        bnet_FixedVector_0x20_2_push_back(&object->unk1360, streamHolder);
+        ScopedLock lk((char*)&object->lock);
+        bnet_FixedVector_0x20_2_push_back(&object->streams, streamHolder);
     }
     if (streamHolder->fn)
         streamHolder->fn(streamHolder->ctx);

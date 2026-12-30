@@ -22,7 +22,7 @@ static_assert(sizeof(Struct_140e199b0_v24) == 0xC, "Struct_140e199b0_v24 layout"
 namespace {
 // Struct_140e199b0_v18: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e199b0_v18 {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     void* unk10;                        // 10
@@ -42,7 +42,7 @@ static_assert(sizeof(Struct_140e199b0_v18) == 0x58, "Struct_140e199b0_v18 layout
 namespace {
 // Struct_140e199b0_v8: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e199b0_v8 {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     void* pprovider;                        // 10  src: GUESS (low)
@@ -95,10 +95,10 @@ extern "C" GFxFontResource* sub_140e199b0(const char* name, unsigned int fontFla
     Struct_140e199b0_v8* memory = (Struct_140e199b0_v8*)(char*)heap->vtbl->Alloc_A(heap, 0x28, 0);
     Struct_140e199b0_v8* keyData = memory;
     if (memory) {
-        memory->unk00 = vtbl_1418ef390;
+        memory->vtbl = vtbl_1418ef390;
         _ReadWriteBarrier();
         memory->refCount = 1;
-        memory->unk00 = vtbl_141a3e5c0;
+        memory->vtbl = vtbl_141a3e5c0;
         memory->pprovider = 0;
         GString_ctor_fc9d0(&memory->fontName);
 
@@ -150,10 +150,10 @@ extern "C" GFxFontResource* sub_140e199b0(const char* name, unsigned int fontFla
         if (unk18 && pres) {
             result = (long long)pres;
             pres->unk10 = 0;
-            pres->unk00 = vtbl_141a2b938;
+            pres->vtbl = vtbl_141a2b938;
             _ReadWriteBarrier();
             pres->refCount = 1;
-            pres->unk00 = vtbl_141a3e110;
+            pres->vtbl = vtbl_141a3e110;
             pres->sourceFont = 0;
             pres->exportFont = 0;
             pres->unk28 = 0;

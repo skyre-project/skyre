@@ -82,7 +82,7 @@ namespace {
 struct Struct_1408970d0_oldTarget {
     long unk00;  // 00
     unsigned char _pad_4[0x4];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408970d0_oldTarget) == 0xC, "Struct_1408970d0_oldTarget layout");
 }
@@ -98,7 +98,7 @@ unsigned int CombatBehaviorContextFlankingMovement::CheckShouldStop(float range 
     bool result = false;  // src: GUESS (high)
     if (controllerPath->targetLocation) {
         ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[_tls_index];  // src: GUESS (medium)
-        Struct_140896e80_ctx* ctx = (Struct_140896e80_ctx*)((Struct_140896e80_unk158*)(((Struct_140896e80_unk6A0*)tlsBase->unk6A0)->behaviorController))->combatController;  // src: GUESS (medium)
+        Struct_140896e80_ctx* ctx = (Struct_140896e80_ctx*)((Struct_140896e80_unk158*)(((Struct_140896e80_unk6A0*)tlsBase->currentThread)->behaviorController))->combatController;  // src: GUESS (medium)
 
         HandleEntry entry1;  // src: GUESS (medium)
         if (ctx->cacheCount) {
@@ -119,7 +119,7 @@ unsigned int CombatBehaviorContextFlankingMovement::CheckShouldStop(float range 
             guard1.ptr = (char*)ref1;
         }
 
-        Struct_140896e80_ctx* ctx2 = (Struct_140896e80_ctx*)((Struct_140896e80_unk158*)(((Struct_140896e80_unk6A0*)tlsBase->unk6A0)->behaviorController))->combatController;  // src: GUESS (medium)
+        Struct_140896e80_ctx* ctx2 = (Struct_140896e80_ctx*)((Struct_140896e80_unk158*)(((Struct_140896e80_unk6A0*)tlsBase->currentThread)->behaviorController))->combatController;  // src: GUESS (medium)
         HandleEntry entry2;  // src: GUESS (medium)
         if (ctx2->cacheCount) {
             entry2.ptr = (char*)ctx2->cachedTarget;
@@ -161,7 +161,7 @@ void* CombatBehaviorContextFlankingMovement::LoadGame(BGSLoadGameBuffer* stream 
             _InterlockedIncrement((volatile long*)&target->_refCount);
         slot->targetLocation = target;
         if (oldTarget) {
-            target = (CombatProjectileAimController*)(unsigned long long)(unsigned)_InterlockedExchangeAdd((volatile long*)&oldTarget->unk08, -1);
+            target = (CombatProjectileAimController*)(unsigned long long)(unsigned)_InterlockedExchangeAdd((volatile long*)&oldTarget->refCount, -1);
             // last reference released: call the object's vtable slot 1
             if (target == (void*)1)
                 return ((void* (*)(void*))(*(const NiRefObject_vtbl**)oldTarget)->DeleteThis)((void*)oldTarget);

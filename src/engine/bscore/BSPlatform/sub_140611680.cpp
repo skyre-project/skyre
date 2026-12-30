@@ -7,7 +7,7 @@ namespace {
 // Struct_140611680_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140611680_entry {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];  // 28  src: SHAPE (embedded object: address only)
+    unsigned char version[0x8];  // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140611680_entry) == 0x30, "Struct_140611680_entry layout");
 }
@@ -35,7 +35,7 @@ extern "C" Rec* sub_140611680(Opaque_140611680_owner* owner /* src: GUESS (low) 
     Rec* record = (Rec*)BSPlatform_ContentId_ContentId_Copy(&scratch, key);  // src: GUESS (medium) (lookup result)
     Struct_140611980* entry = (Struct_140611980*)sub_140611980(record);  // src: GUESS (medium) (entry pointer from record)
     if (entry)
-        Rec_ctor_e7ac0(out, ((Struct_140611680_entry*)entry)->unk28);  // src: GUESS (low)
+        Rec_ctor_e7ac0(out, ((Struct_140611680_entry*)entry)->version);  // src: GUESS (low)
     else
         BSPlatform_ContentVersion_ctor(out, 0, nullptr, nullptr);  // src: GUESS (low)
     BSPlatform_ContentId_dtor((char*)key);

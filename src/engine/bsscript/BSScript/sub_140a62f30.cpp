@@ -8,7 +8,7 @@
 namespace {
 // Struct_140a62f30_slotA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a62f30_slotA {
-    void* unk00;  // 00
+    void* scriptObject;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a62f30_slotA) == 0x8, "Struct_140a62f30_slotA layout");
 }
@@ -26,12 +26,12 @@ extern "C" TESSound* sub_140a62f30(int* value /* src: GUESS (medium) */) {
     }
     if (tag != 1) return nullptr;
     Struct_140a62f30_slotA* slotA = (Struct_140a62f30_slotA*)BSScript_Variable_AsObjectReference(value);  // src: GUESS (medium)
-    BSScript__Object* handleA = (BSScript__Object*)(slotA->unk00);  // src: GUESS (medium)
+    BSScript__Object* handleA = (BSScript__Object*)(slotA->scriptObject);  // src: GUESS (medium)
     if (!handleA) return nullptr;
     char* handleAObj = (char*)handleA->GetHandle();  // src: GUESS (medium)
     if (BSScript_Object_pHandlePolicy->HandleIsType(0xF, (uint64_t)handleAObj)) {
         Struct_140a62f30_slotA* slotB = (Struct_140a62f30_slotA*)BSScript_Variable_AsObjectReference(value);  // src: GUESS (medium)
-        BSScript__Object* handleB = (BSScript__Object*)(slotB->unk00);  // src: GUESS (medium)
+        BSScript__Object* handleB = (BSScript__Object*)(slotB->scriptObject);  // src: GUESS (medium)
         if (handleB) {
             char* handleBObj = (char*)handleB->GetHandle();  // src: GUESS (medium)
             if (BSScript_Object_pHandlePolicy->IsHandleLoaded((uint64_t)handleBObj))

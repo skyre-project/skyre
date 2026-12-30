@@ -10,7 +10,7 @@ namespace {
 // Struct_141090160_v5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141090160_v5 {
     unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
+    unsigned short allocSize;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141090160_v5) == 0xA, "Struct_141090160_v5 layout");
 }
@@ -34,7 +34,7 @@ extern "C" long long sub_141090160(HavokConstraintCinfoRecord* self /* src: GUES
     if (self->constraintData == 0) {
         hkMemoryAllocator* allocator = (hkMemoryAllocator*)(*(char**)((char*)TlsGetValue(hkMemoryRouter_s_memoryRouter) + 0x58));
         Struct_141090160_v5* dataRec = (Struct_141090160_v5*)allocator->blockAlloc(0x40);
-        dataRec->unk08 = 0x40;
+        dataRec->allocSize = 0x40;
         self->constraintData = ahkpMalleableConstraintData_ctor(dataRec);
     }
     return 0x40;

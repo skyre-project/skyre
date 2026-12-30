@@ -10,7 +10,7 @@ namespace {
 // Struct_140f70500_buf: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140f70500_buf {
     unsigned char _pad_0[0x4];
-    float unk04;  // 04
+    float keyValue;  // 04  src: GUESS (medium)
 };
 }
 
@@ -105,9 +105,9 @@ extern "C" void sub_140f70500(NiTransformData* self, NiStream* stream /* src: GU
         unsigned int fltMaxBits = 0x7F7FFFFFu;  // src: GUESS (medium)
         float fltMax = *(float*)&fltMaxBits;  // src: GUESS (medium)
         for (unsigned int i = 0; i < count; ++i) {  // src: GUESS (medium)
-            float val = ((Struct_140f70500_buf*)((char*)buf + i * (unsigned int)stride))->unk04;  // src: GUESS (medium)
+            float val = ((Struct_140f70500_buf*)((char*)buf + i * (unsigned int)stride))->keyValue;  // src: GUESS (medium)
             if (val == fltMax || _isnan(val) || !_finite(val)) {
-                *(unsigned int*)&((Struct_140f70500_buf*)((char*)buf + i * (unsigned int)stride))->unk04 = 0;
+                *(unsigned int*)&((Struct_140f70500_buf*)((char*)buf + i * (unsigned int)stride))->keyValue = 0;
             }
         }
     }

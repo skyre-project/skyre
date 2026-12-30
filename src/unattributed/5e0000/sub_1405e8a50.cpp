@@ -10,7 +10,7 @@ namespace {
 // Struct_1405e8a50_refData: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405e8a50_refData {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+    unsigned char soundCategory[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405e8a50_refData) == 0x38, "Struct_1405e8a50_refData layout");
 }
@@ -38,7 +38,7 @@ extern "C" long long sub_1405e8a50() {
         unsigned long long outBuf;  // sub_140cd48e0 stores a qword  // src: GUESS (medium) output buffer
         TESForm* refData = BGSDefaultObjectManager_GetDefaultObject(0x92);  // src: GUESS (low) form record for id 0x92
         if (refData) {
-            InitPointerHolder(&outBuf, ((Struct_1405e8a50_refData*)refData)->unk30);
+            InitPointerHolder(&outBuf, ((Struct_1405e8a50_refData*)refData)->soundCategory);
             BSSoundCategoryHandle_SetFrequency(&outBuf, scaledValue);
         }
         g_Main_UpdateScaledSettingValue_float = scaledValue;

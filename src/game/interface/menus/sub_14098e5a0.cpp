@@ -12,7 +12,7 @@ namespace {
 // Struct_14098e5a0_menuData: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14098e5a0_menuData {
     unsigned char _pad_0[0x18];
-    char* unk18;  // 18
+    char* eventName;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14098e5a0_menuData) == 0x20, "Struct_14098e5a0_menuData layout");
 }
@@ -43,6 +43,6 @@ extern "C" void sub_14098e5a0() {
     // Restores the previous TLS tag when the scope exits.
     TagScope tag(tlsTagSlot(), 0x46);
     IUIMessageData* menuData = BSTCreateFactoryManager_BSFixedString_IUIMessageData_16_Create(&g_pInterfaceStrings->bsUIMessageData);  // src: GUESS (low)
-    BSFixedString_assign_b11e0(&((Struct_14098e5a0_menuData*)menuData)->unk18, &g_pInterfaceStrings->voiceReady);
+    BSFixedString_assign_b11e0(&((Struct_14098e5a0_menuData*)menuData)->eventName, &g_pInterfaceStrings->voiceReady);
     g_pUIMessageQueue->AddMessage(&g_pInterfaceStrings->dialogueMenu, 0, menuData);
 }

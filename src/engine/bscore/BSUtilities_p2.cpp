@@ -33,7 +33,7 @@ namespace {
 // Struct_140fde260_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fde260_self {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char name[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of NiControllerSequence)
 };
 static_assert(sizeof(Struct_140fde260_self) == 0x18, "Struct_140fde260_self layout");
 }
@@ -291,7 +291,7 @@ void BSUtilities::GetRotationZToVectorTranspose(float* dir /* src: GUESS (high) 
 void BSUtilities::SetSequenceFileName(void* self__p, const char* fullPath /* src: GUESS (medium) */) {
     SKD_FN(140fde260);
     Struct_140fde260_self* self /* src: GUESS (medium) */ = (Struct_140fde260_self*)self__p;
-    char** pathField = (char**)&self->unk10;  // src: GUESS (medium)
+    char** pathField = (char**)&self->name;  // src: GUESS (medium)
     const char* prefix = *pathField;  // src: GUESS (medium)
     char record[0x418];  // src: GUESS (medium)
     NiFilename_ctor(record, fullPath);

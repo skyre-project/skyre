@@ -10,7 +10,7 @@ namespace {
 // Struct_140188e00_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140188e00_arr {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140188e00_arr) == 0x18, "Struct_140188e00_arr layout");
 }
@@ -80,7 +80,7 @@ void ExtraPromotedRef::sub_140188e00(TESForm* item /* src: GUESS (medium) */) {
         AllocFunctor allocFn;  // src: GUESS (medium) (functor passed to grow call)
         allocFn.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
         allocFn.arr = arr;
-        unsigned newIdx = BSTArrayBase_AddUninitialized(&arr->unk10, &allocFn, FLD<unsigned>(arr, 8), 8);  // src: GUESS (medium) (index returned by grow)
+        unsigned newIdx = BSTArrayBase_AddUninitialized(&arr->count, &allocFn, FLD<unsigned>(arr, 8), 8);  // src: GUESS (medium) (index returned by grow)
         if (newIdx != 0xffffffff)
             FLD<void**>(arr, 0)[newIdx] = item;
     }

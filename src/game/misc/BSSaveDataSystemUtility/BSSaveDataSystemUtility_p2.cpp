@@ -6,7 +6,7 @@
 namespace {
 // Struct_14159b260_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14159b260_this {
-    void* unk00;  // 00
+    void* entries;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14159b260_this) == 0x8, "Struct_14159b260_this layout");
 }
@@ -33,11 +33,11 @@ void BSSaveDataSystemUtility::ReleaseHandles() {
         BSTArrayBase_dtor_e0ca0(&this->pendingRegisters.capacity);
         BSTArrayHeapAllocator_dtor(&this->sinks.size);
         if ((*(void**)this)) {
-            BSTArrayHeapAllocator_Deallocate(&((Struct_14159b260_this*)this)->unk00);
+            BSTArrayHeapAllocator_Deallocate(&((Struct_14159b260_this*)this)->entries);
             this->sinks.capacity = 0;
         }
         BSTArrayBase_dtor_e0ca0(&this->sinks.capacity);
-        BSTArrayHeapAllocator_dtor(&((Struct_14159b260_this*)this)->unk00);
+        BSTArrayHeapAllocator_dtor(&((Struct_14159b260_this*)this)->entries);
     } catch (...) {
         throw;
     }

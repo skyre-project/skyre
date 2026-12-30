@@ -27,7 +27,7 @@ namespace {
 // Struct_140d50680_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of GFxMovieRoot at the same offsets
 struct Struct_140d50680_a1 {
-    Struct_140d50680_unk00* unk00;  // 00
+    Struct_140d50680_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x2B40];
     unsigned int FocusGroupsCnt;               // 2B48
     unsigned char focusGroupIndexes;              // 2B4C  src: GUESS (medium)
@@ -127,7 +127,7 @@ extern "C" void sub_140d50680(Struct_140d50680_a1* self /* src: GUESS (medium) *
                     if (self->unk2B59 == groupIndex) mask |= 0x2000;
                     if (self->unk2B5A == groupIndex) mask |= 0x4000;
                     if (self->unk2B5B == groupIndex) mask |= 0x8000;
-                    unsigned int count = (*(unsigned int (**)(char*))(self->unk00)->unk1D8)((char*)self);
+                    unsigned int count = (*(unsigned int (**)(char*))(self->vtbl)->unk1D8)((char*)self);
                     unsigned int i = 0;
                     if (mask) {
                         unsigned int cur;

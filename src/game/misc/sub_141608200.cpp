@@ -11,7 +11,7 @@ namespace {
 struct Struct_141608200_nameObj {
     char* next;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];
-    unsigned long long unk18;  // 18
+    unsigned long long capacity;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141608200_nameObj) == 0x20, "Struct_141608200_nameObj layout");
 }
@@ -42,7 +42,7 @@ extern "C" void sub_141608200(UI_Text2* self) {
         pos[2] = posZ;
         pos[3] = posW;
         Struct_141608200_nameObj* nameObj = (Struct_141608200_nameObj*)((((char*)self)[0xE0] != 0) ? ((char*)&self->upperCaseText) : ((char*)&self->text));  // src: GUESS (low) picks one of two name holders
-        if (nameObj->unk18 >= 0x10u)  // long strings are stored behind a pointer
+        if (nameObj->capacity >= 0x10u)  // long strings are stored behind a pointer
             nameObj = (Struct_141608200_nameObj*)nameObj->next;
         DebugText* result = CreateTextField_815b0((*(char**)g_pGFxDrawTextManager), nameObj, pos, &self->textColor);  // src: GUESS (low) lookup result
         DebugText* oldObj = self->debugText;  // src: GUESS (medium) previously held object

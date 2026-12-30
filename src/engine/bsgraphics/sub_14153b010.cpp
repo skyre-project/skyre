@@ -8,7 +8,7 @@ struct Struct_14153b010_self {
     unsigned char _pad_0[0x8];
     char* entries;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14153b010_self) == 0x20, "Struct_14153b010_self layout");
 }
@@ -21,7 +21,7 @@ extern "C" void BSCompoundFrustum_dtor(BSCompoundFrustum* p);  // 140ff72a0: Pai
 extern "C" void sub_14153b010(Struct_14153b010_self* self /* src: GUESS (medium) */) {
     try {
         char* entries = self->entries;  // src: GUESS (medium) array base at +0x8
-        unsigned* countPtr = (unsigned*)&self->unk18;  // src: GUESS (medium) element count at +0x18
+        unsigned* countPtr = (unsigned*)&self->count;  // src: GUESS (medium) element count at +0x18
         if (entries) {
             if (*countPtr) {
                 size_t remaining = *countPtr;  // src: GUESS (high) loop counter

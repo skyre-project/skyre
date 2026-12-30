@@ -89,7 +89,7 @@ namespace {
 // Struct_1401cba10_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401cba10_entry {
     unsigned char _pad_0[0x438];
-    unsigned char unk438;  // 438
+    unsigned char recordFlags;  // 438  src: GUESS (low) (field of TESFile)
     unsigned char _pad_439[0x7];
 };
 static_assert(sizeof(Struct_1401cba10_entry) == 0x440, "Struct_1401cba10_entry layout");
@@ -447,7 +447,7 @@ static_assert(sizeof(Struct_1401cc390_self) == 0x448, "Struct_1401cc390_self lay
 namespace {
 // Struct_1401cc390_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401cc390_node {
-    void* unk00;                        // 00
+    void* masterName;                        // 00  src: GUESS (medium)
     void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401cc390_node) == 0x10, "Struct_1401cc390_node layout");
@@ -522,9 +522,9 @@ struct Struct_1401d01c0_node;
 namespace {
 // Struct_1401d01c0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401d01c0_node {
-    unsigned int unk00;  // 00
+    unsigned int tempID;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    unsigned long long unk08;           // 08
+    unsigned long long file;           // 08  src: GUESS (medium)
     Struct_1401d01c0_node* next;       // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401d01c0_node) == 0x18, "Struct_1401d01c0_node layout");
@@ -623,7 +623,7 @@ char TESFile::MastersChecked(Struct_1401cbaf0* loaded /* src: GUESS (medium) */)
         do {
             Struct_1401cba10_entry* entry = (Struct_1401cba10_entry*)*cursor;  // src: GUESS (low)
             // flag 0x4 at +0x438 must be set on every entry
-            if (!entry || !(entry->unk438 & 4))
+            if (!entry || !(entry->recordFlags & 4))
                 allFlagged = 0;
             cursor++;
         } while (--left);
@@ -1262,8 +1262,8 @@ unsigned long long TESFile::DependsOnMaster(const char* target /* src: GUESS (me
     Struct_1401cc390_node* node = (Struct_1401cc390_node*)&self->listMasters;  // src: GUESS (medium) list cursor
     if (node == 0) return 0;
     do {
-        if (node->next == 0 && node->unk00 == 0) break;
-        int cmp = _stricmp((const char*)node->unk00, target);  // src: GUESS (medium) comparison result
+        if (node->next == 0 && node->masterName == 0) break;
+        int cmp = _stricmp((const char*)node->masterName, target);  // src: GUESS (medium) comparison result
         if (cmp == 0) return 1;
         node = (Struct_1401cc390_node*)node->next;
     } while (node != 0);
@@ -1413,12 +1413,12 @@ unsigned long long TESFile::GetFileForTempID(unsigned int key /* src: GUESS (med
     Struct_1401d01c0_node* node = (Struct_1401d01c0_node*)(buckets + 0x18 * bucketIndex);  // src: GUESS (medium) first entry in the bucket chain
     if (!node->next)
         return 0;
-    while (node->unk00 != key) {
+    while (node->tempID != key) {
         node = node->next;
         if ((char*)node == (char*)table->chainEnd)  // end-of-chain sentinel
             return 0;
     }
-    return node->unk08;
+    return node->file;
 }
 
 // sub_1401ceb70  name: TESFile::InitRangeIterator  // src: GUESS (confidence: low) (writes begin twice, end at +0x10, zero flag at +0x18, returns state; iterator-like init)

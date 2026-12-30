@@ -29,7 +29,7 @@ namespace {
 // Struct_14032d700_unk20: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14032d700_unk20 {
     unsigned char _pad_0[0x30];
-    void* unk30;  // 30
+    void* shaderTextureSet;  // 30  src: GUESS (medium)
 };
 }
 
@@ -44,7 +44,7 @@ static_assert(sizeof(Struct_14032dad0_this_el) == 0xC, "Struct_14032dad0_this_el
 namespace {
 // Struct_14032d630_this_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14032d630_this_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char texture[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_8[0x8];
 };
 static_assert(sizeof(Struct_14032d630_this_el) == 0x10, "Struct_14032d630_this_el layout");
@@ -139,7 +139,7 @@ namespace {
 // Struct_14032dc60_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14032dc60_base {
     unsigned char _pad_0[0x768];
-    unsigned int unk768;  // 768
+    unsigned int memContext;  // 768  // src: LE_MAP (etMemContextS)
 };
 static_assert(sizeof(Struct_14032dc60_base) == 0x76C, "Struct_14032dc60_base layout");
 }
@@ -198,7 +198,7 @@ char* BGSTextureSet::GetTESTexture(int idx) {
     SKD_FN(14032d630);
     if (idx >= 8)
         return 0;
-    return (char*)((Struct_14032d630_this_el*)this)[((long long)idx + 4)].unk00;
+    return (char*)((Struct_14032d630_this_el*)this)[((long long)idx + 4)].texture;
 }
 
 // sub_14032d680  name: BGSTextureSet::SetBGSTextureFilename  // src: FO4_PDB (order: between 14032d630 and 14032d700; bytes partly alike, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 102, here 110)
@@ -216,7 +216,7 @@ void BGSTextureSet::SetBGSTextureFilename(int slotIndex /* src: GUESS (high) */,
 // sub_14032d700: address of the member at self+0x30, or null when self is null.
 BSTextureSet* BGSTextureSet::GetAsShaderTextureSet() {
     SKD_FN(14032d700);
-    return (BSTextureSet*)(this ? (char*)&(((Struct_14032d700_unk20*)this)->unk30) : 0);  // member at 0x30 is the BSTextureSet vftable slot
+    return (BSTextureSet*)(this ? (char*)&(((Struct_14032d700_unk20*)this)->shaderTextureSet) : 0);  // member at 0x30 is the BSTextureSet vftable slot
 }
 
 // sub_14032d720  name: BGSTextureSet::CreateShaderTextureSet  // src: FO4_PDB (order: between 14032d700 and 14032d880; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 327, here 335)
@@ -276,7 +276,7 @@ char BGSTextureSet::CreateNullTextureSet() {
     ModuleTlsBlock** tlsArr = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium) (TLS array from gs:[0x58])
     Struct_14032dc60_base* base = (Struct_14032dc60_base*)tlsArr[g_tls_index];  // src: GUESS (medium) (per-thread block base)
     unsigned long long r = (unsigned long long)base;  // src: GUESS (medium) (result holder, returned low byte)
-    TagScope_14032dc60 tag((unsigned*)&base->unk768);  // src: GUESS (medium) (RAII guard on TLS slot 0x768)
+    TagScope_14032dc60 tag((unsigned*)&base->memContext);  // src: GUESS (medium) (RAII guard on TLS slot 0x768)
     if (!BGSTextureSet_pNullTextureSet) {
         if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));

@@ -248,7 +248,7 @@ namespace {
 // Struct_1408f57c0_DAT_1431a5690: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408f57c0_DAT_1431a5690 {
     unsigned char _pad_0[0x120];
-    unsigned int unk120;  // 120
+    unsigned int enabledControls;  // 120  src: GUESS (low) (field of ControlMap)
 };
 static_assert(sizeof(Struct_1408f57c0_DAT_1431a5690) == 0x124, "Struct_1408f57c0_DAT_1431a5690 layout");
 }
@@ -834,7 +834,7 @@ void FirstPersonState::UpdateSittingRotation() {
     SKD_FN(1408f57c0);
     FirstPersonState* obj /* src: GUESS (low) */ = this;
     if (((*(PlayerCharacter**)&g_pPlayer)->actorState1.lifeState & 0x3c000) == 0xc000 || ((bool (*)(PlayerCharacter* inputState /* src: GUESS (low) */))sub_1407517d0)((*(PlayerCharacter**)&g_pPlayer))) {
-        if (((Struct_1408f57c0_DAT_1431a5690*)ControlMap_pInstance)->unk120 & 2) {
+        if (((Struct_1408f57c0_DAT_1431a5690*)ControlMap_pInstance)->enabledControls & 2) {
             obj->sittingRotation = fFirstPersonSittingRotationSpeed_Camera * PlayerControls_pInstance->data.lookInputVec.x + obj->sittingRotation;
         } else {
             float value = obj->sittingRotation;  // src: GUESS (medium) current float at +0x68

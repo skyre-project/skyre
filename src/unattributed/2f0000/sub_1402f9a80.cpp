@@ -7,7 +7,7 @@ namespace {
 // Struct_1402f9a80_a0: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 1 accesses, class not known)
 struct Struct_1402f9a80_a0 {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long capacity;  // 08  src: GUESS (medium)
 };
 }
 
@@ -24,7 +24,7 @@ extern "C" void sub_1402f9a80(long long* self, s64* value /* src: GUESS (medium)
     {
         // (fix 2026-10-27 functor sweep: retail {vtbl_1417e16e8, array} pair instead of an invented C++ functor)
         AllocFunctor fn = {vtbl_1417e16e8, self};
-        slotIdx = BSTArrayBase_AddUninitialized(self + 2, &fn, ((Struct_1402f9a80_a0*)self)->unk08, 8);
+        slotIdx = BSTArrayBase_AddUninitialized(self + 2, &fn, ((Struct_1402f9a80_a0*)self)->capacity, 8);
     }
     if (slotIdx != 0xffffffffu) {
         s64* slot = &((s64*)(*self))[(unsigned long long)slotIdx];  // src: GUESS (medium)

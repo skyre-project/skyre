@@ -8,7 +8,7 @@ struct TESTexture;
 namespace {
 // Struct_14017c560_obj: a record only this function uses, as far as it is known; src: SHAPE (used as ExtraCellWaterEnvMap by the code it comes from or goes to, field names from there)
 struct Struct_14017c560_obj {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned char waterEnvMap[0x8];  // 10  src: SHAPE (embedded object: address only)
 };
@@ -24,7 +24,7 @@ void* ExtraCellWaterEnvMap::DeletingDtor(unsigned int flags /* src: GUESS (mediu
     ExtraCellWaterEnvMap* self /* src: GUESS (high) */ = this;
     Struct_14017c560_obj* obj = (Struct_14017c560_obj*)self;  // src: GUESS (medium) alias of self, used for field offsets
     TESTexture_dtor_f2a20((TESTexture*)&obj->waterEnvMap);
-    obj->unk00 = BSExtraData_vftable;
+    obj->vtbl = BSExtraData_vftable;
     if (flags & 1)
         operator_delete_sized(self, 0x20);
     return self;

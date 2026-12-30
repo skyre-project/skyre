@@ -11,7 +11,7 @@ struct Struct_140cc0a80_p {
     unsigned long long pos;           // 18
     void* buffer;                        // 20
     int size;                          // 28  src: GUESS (low)
-    int unk2C;                          // 2C
+    int capacityAndFlags;                          // 2C  src: GUESS (medium)
     void* reader;                        // 30
 };
 static_assert(sizeof(Struct_140cc0a80_p) == 0x38, "Struct_140cc0a80_p layout");
@@ -28,7 +28,7 @@ extern "C" int sub_140cc0a80(Struct_140cc0a80_p* self, int size) {
     char* unk20 = (char*)p->buffer;
     if (size >= 0x100)
         curSize = size;
-    int capacity = p->unk2C & 0x3fffffff;
+    int capacity = p->capacityAndFlags & 0x3fffffff;
     int64_t s2 = unk28;
     int newCap = unk28 + curSize + 1;
     if (capacity < newCap) {

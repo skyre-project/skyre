@@ -184,7 +184,7 @@ struct Struct_1403196e0_target {
     unsigned char _pad_C[0x4];
     void* unk10;  // 10
     unsigned char _pad_18[0x18];
-    void* unk30;  // 30
+    void* parent;  // 30  src: GUESS (medium)
     unsigned char _pad_38[0x68];
     int unkA0;                          // A0
     int unkA4;                          // A4
@@ -559,7 +559,7 @@ void BGSCameraShot::SetCameraTarget(NiNode* target__p) {
         // Walk up the parent chain until a node answers the virtual query.
         Struct_1403196e0_target* cur = (Struct_1403196e0_target*)target;  // src: GUESS (medium)
         while (!((NiObject*)cur)->AsFadeNode()) {  // class: GUESS (confidence: medium) (read, not recorded)
-            cur = (Struct_1403196e0_target*)cur->unk30;
+            cur = (Struct_1403196e0_target*)cur->parent;
             if (!cur) {
                 prev = this->avObject;
                 if (prev == target) return;

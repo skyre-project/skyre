@@ -11,7 +11,7 @@ struct Struct_140dbf990_a1 {
     unsigned char _pad_0[0x78];
     char* unk78;  // 78
     unsigned char _pad_80[0x10];
-    unsigned char unk90[0x8];  // 90  src: SHAPE (embedded object: address only)
+    unsigned char functionRef[0x8];  // 90  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140dbf990_a1) == 0x98, "Struct_140dbf990_a1 layout");
 }
@@ -21,7 +21,7 @@ extern "C" void GASObject_ForEachChild_GC_GRefCountBaseGC_323_ReleaseFunctor(lon
 extern "C" void GASFunctionRefBase_ForEachChild_GC_159d0(char** p, char* pool);  // 140d159d0
 
 extern "C" void sub_140dbf990(Struct_140dbf990_a1* self, GRefCountCollector_323* prcc) {
-    GASFunctionRefBase_ForEachChild_GC_159d0((char**)&self->unk90, (char*)prcc);
+    GASFunctionRefBase_ForEachChild_GC_159d0((char**)&self->functionRef, (char*)prcc);
     Struct_140dbf7f0* unk78 = (Struct_140dbf7f0*)self->unk78;
     if (unk78) {
         if ((--unk78->refCountAndFlags) & 0x3ffffff) {

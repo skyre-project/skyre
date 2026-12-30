@@ -36,8 +36,8 @@ namespace {
 // Struct_14051b180_manager: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14051b180_manager {
     unsigned char _pad_0[0x1F8];
-    unsigned char unk1F8[0x30];         // 1F8  src: SHAPE (embedded object: address only)
-    unsigned int unk228;                // 228
+    unsigned char queue[0x30];         // 1F8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned int queueOrder;                // 228  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14051b180_manager) == 0x22C, "Struct_14051b180_manager layout");
 }
@@ -280,7 +280,7 @@ void BGSQueuedObjectUpgrade::ReleaseReferences() {
                 }
                 refCount = _InterlockedCompareExchange((long volatile*)&refObj->refCount, 0x40000000, 0x30000001);
             } while (refCount != 0x30000001);
-            BSResource_EntryQueue_Push((char*)&manager->unk1F8, (char*)refObj, manager->unk228 + 1);
+            BSResource_EntryQueue_Push((char*)&manager->queue, (char*)refObj, manager->queueOrder + 1);
         }
     label7:
         ++slot;

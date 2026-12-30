@@ -19,7 +19,7 @@ static_assert(sizeof(Struct_140dd35a0_p) == 0x28, "Struct_140dd35a0_p layout");
 namespace {
 // Struct_140dd35a0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140dd35a0_self {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     int unk10;  // 10
@@ -39,9 +39,9 @@ extern "C" void BSFixedString_Set(unsigned long long* self, const char* str);  /
 extern "C" void* sub_140dd35a0(GFxIMEManager* imeManager /* src: GUESS (medium) */) {
     Struct_140dd35a0_self* self = (Struct_140dd35a0_self*)imeManager;
     self->unk10 = 0x1b;
-    self->unk00 = GRefCountImplCore_vftable;
+    self->vtbl = GRefCountImplCore_vftable;
     self->refCount = 1;
-    self->unk00 = GFxIMEManager_vftable;
+    self->vtbl = GFxIMEManager_vftable;
     GMemoryHeap* mm = GMemory_pGlobalHeap;
     Struct_140dd35a0_p* p = (Struct_140dd35a0_p*)mm->vtbl->Alloc_A(mm, 0x30, 0);
     if (p) {

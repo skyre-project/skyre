@@ -5,7 +5,7 @@
 namespace {
 // Struct_14130a360_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14130a360_a1 {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned int refCount;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     unsigned char criticalSection[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
@@ -17,8 +17,8 @@ extern "C" char DAT_141ae87c0[];
 extern "C" void bnet_CriticalSection_dtor(void* cs);  // 1412ed480: DeleteCriticalSection thunk
 
 extern "C" unsigned int sub_14130a360(Struct_14130a360_a1* self /* src: GUESS (medium) */) {
-    self->unk00 = bnet_impl_SharedMutex_vftable;
+    self->vtbl = bnet_impl_SharedMutex_vftable;
     bnet_CriticalSection_dtor(&self->criticalSection);  // the critical section at +0x10 (retail: add rcx,0x10); was called with no argument
-    self->unk00 = bnet_impl_RefCount_vftable;
+    self->vtbl = bnet_impl_RefCount_vftable;
     return self->refCount;
 }

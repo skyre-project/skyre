@@ -9,7 +9,7 @@ namespace {
 // Struct_140dba050_v3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dba050_v3 {
     unsigned char _pad_0[0x68];
-    unsigned char unk68[0x8];  // 68  src: SHAPE (embedded object: address only)
+    unsigned char timeOfDay[0x8];  // 68  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dba050_v3) == 0x70, "Struct_140dba050_v3 layout");
 }
@@ -23,7 +23,7 @@ extern "C" int sub_140dba050(GASFnCall* fnCall) {
         return ((char (*)(char*, char*))GASFnCall_ThisPtrError)((char*)fnCall, str_Date);
     Struct_140dba050_v3* thisObject = (Struct_140dba050_v3*)fnCall->ThisPtr;
     GASValue* resultValue = fnCall->Result;
-    int* timePtr = (int*)(thisObject ? (char*)&thisObject->unk68 : (char*)0x88);
+    int* timePtr = (int*)(thisObject ? (char*)&thisObject->timeOfDay : (char*)0x88);
     unsigned result = (unsigned)(((long long)0x4A90BE59 * *timePtr) >> 32) >> 31;
     double hours = *timePtr / 0x36EE80;
     if ((unsigned char)(char)resultValue->T >= 5)

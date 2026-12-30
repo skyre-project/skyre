@@ -66,13 +66,13 @@ struct Struct_14152be10_src {
     void* accumulator;                        // 00  src: GUESS (medium)
     void* backHemisphereAccumulator;                        // 08  src: GUESS (medium)
     void* camera;                        // 10  src: GUESS (medium)
-    void* unk18;                        // 18
+    void* compoundFrustum;                        // 18  src: GUESS (medium)
     void* frustum;                        // 20  src: GUESS (low)
-    void* unk28;                        // 28
+    void* portalGraphEntry;                        // 28  src: GUESS (medium)
     long long cullingProcess;                    // 30  src: GUESS (low)
     void* customPlanes;                        // 38  src: GUESS (low)
     unsigned char _pad_40[0x10];
-    unsigned int unk50;                 // 50
+    unsigned int cullMode;                 // 50  src: GUESS (medium)
     float radius;                        // 54  src: GUESS (medium)
     unsigned char _pad_58[0x4];
     char isParabolic;                         // 5C  src: GUESS (medium)
@@ -102,10 +102,10 @@ extern "C" NiCullingProcess* sub_14152be10(int mode /* src: GUESS (medium) */, S
         }
         *(char**)&((NiAccumulator*)src->accumulator)->camera = (char*)src->camera;
         dst->ignorePreprocess = src->ignorePreprocess;
-        dst->cullMode = src->unk50;
-        dst->compoundFrustum = src->unk18;
+        dst->cullMode = src->cullMode;
+        dst->compoundFrustum = src->compoundFrustum;
         dst->cameraRelatedUpdates = src->cameraRelatedUpdates;
-        dst->portalGraphEntry = src->unk28;
+        dst->portalGraphEntry = src->portalGraphEntry;
         dst->doCustomCullPlanes = src->doCustomCullPlanes;
         dst->updateAccumulateFlag = src->updateAccumulateFlag;
         if (src->doCustomCullPlanes) {

@@ -86,7 +86,7 @@ static_assert(sizeof(Struct_141182f20_entries) == 0x10, "Struct_141182f20_entrie
 namespace {
 // Struct_141182f20_allocRes: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141182f20_allocRes {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned int refCount;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     unsigned long long unk10;           // 10
@@ -214,9 +214,9 @@ extern "C" void sub_141182f20(Struct_140e4b740* self /* src: GUESS (medium) */, 
                     imgRes = (Struct_141182f20_imgRes*)allocRes;
                     if (allocRes) {
                         allocRes->unk10 = 0;
-                        allocRes->unk00 = vtbl_141a2b938;
+                        allocRes->vtbl = vtbl_141a2b938;
                         allocRes->refCount = 1;
-                        allocRes->unk00 = vtbl_141a3be78;
+                        allocRes->vtbl = vtbl_141a3be78;
                         allocRes->imageInfo = 0;
                         GFxResourceKey_ctor_06980((char*)&allocRes->resourceKey);
                         if (imgInfo)

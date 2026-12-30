@@ -25,7 +25,7 @@ namespace {
 // Struct_14092a070_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14092a070_self {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+    unsigned char eventHandler[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14092a070_self) == 0x38, "Struct_14092a070_self layout");
 }
@@ -69,11 +69,11 @@ struct TagScope {
     unsigned saved;  // src: GUESS (medium) (previous tag value)
     TagScope() {
         tls = *(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);
-        saved = ((ModuleTls*)tls)->allocTag;
-        ((ModuleTls*)tls)->allocTag = 0x46;
+        saved = ((ModuleTls*)tls)->memContext;
+        ((ModuleTls*)tls)->memContext = 0x46;
     }
     ~TagScope() {
-        ((ModuleTls*)tls)->allocTag = saved;
+        ((ModuleTls*)tls)->memContext = saved;
     }
 };
 }
@@ -135,7 +135,7 @@ __int64 CursorMenu::ProcessMessage(UIMessage* message /* src: GUESS (medium) */)
         return 2;
     int msgType = message->type;  // src: GUESS (medium) message type at +8
     if (msgType == 1) {
-        MenuEventHandler* menuRect = (MenuEventHandler*)(self ? (char*)((Struct_14092a070_self*)self)->unk30 : 0);  // src: GUESS (low) sub-object past IMenu header
+        MenuEventHandler* menuRect = (MenuEventHandler*)(self ? (char*)((Struct_14092a070_self*)self)->eventHandler : 0);  // src: GUESS (low) sub-object past IMenu header
         MenuControls_RegisterHandler(g_pMenuControls, menuRect);
         void* obj = self->uiMovie;
         if (obj) {
@@ -161,7 +161,7 @@ __int64 CursorMenu::ProcessMessage(UIMessage* message /* src: GUESS (medium) */)
         }
         return 2;
     }
-    MenuEventHandler* menuRect = (MenuEventHandler*)(self ? (char*)((Struct_14092a070_self*)self)->unk30 : 0);  // src: GUESS (low) sub-object past IMenu header
+    MenuEventHandler* menuRect = (MenuEventHandler*)(self ? (char*)((Struct_14092a070_self*)self)->eventHandler : 0);  // src: GUESS (low) sub-object past IMenu header
     g_pMenuControls->UnregisterHandler(menuRect);
     while ((unsigned char)ControlMap_pInstance->ControlMap::PopInputContext(9));
     return 2;

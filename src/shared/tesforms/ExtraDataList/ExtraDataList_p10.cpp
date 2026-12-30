@@ -73,7 +73,7 @@ namespace {
 struct Struct_140161dd0_newNode {
     unsigned char _pad_0[0x8];
     void* unk08;  // +08
-    unsigned short unk10;  // 10
+    unsigned short levItem;  // 10  src: GUESS (low) (field of ExtraLeveledItem)
 };
 static_assert(sizeof(Struct_140161dd0_newNode) == 0x18, "Struct_140161dd0_newNode layout");
 }
@@ -135,7 +135,7 @@ struct LockGuard_140163b50 {
 namespace {
 // Struct_140163c40_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140163c40_node {
-    long long unk00;                    // 00
+    long long response;                    // 00  src: GUESS (medium)
     long long next;                    // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140163c40_node) == 0x10, "Struct_140163c40_node layout");
@@ -194,7 +194,7 @@ namespace {
 // Struct_140164150_alloc: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140164150_alloc {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int reference;  // 10  src: GUESS (low) (field of ExtraOriginalReference)
 };
 static_assert(sizeof(Struct_140164150_alloc) == 0x14, "Struct_140164150_alloc layout");
 }
@@ -262,7 +262,7 @@ void ExtraDataList::SetLevelItemExtra(unsigned short payload /* src: GUESS (medi
         } else {
             newNode->unk08 = nullptr;
             ((void**)newNode)[0] = vtbl_1417e9d18;
-            newNode->unk10 = payload;
+            newNode->levItem = payload;
             this->Add((BSExtraData*)newNode);
         }
     } else {
@@ -403,7 +403,7 @@ long long ExtraDataList::GetInitializedExtraPayload(void* initArg /* src: GUESS 
         int hasNonNull = 0;  // src: GUESS (medium)
         if (node != 0) {
             do {
-                long long entry = node->unk00;  // src: GUESS (medium)
+                long long entry = node->response;  // src: GUESS (medium)
                 node = (Struct_140163c40_node*)node->next;
                 hasNonNull = nonNullCount + 1;
                 if (entry == 0) hasNonNull = nonNullCount;
@@ -445,7 +445,7 @@ void* ExtraDataList::SetOriginalReferenceExtra(int* ahRef /* name src: FO4_PDB *
     TagScope_140164150 tagScope(tag, 0x61);  // src: GUESS (medium)
     BSExtraData* alloc = (BSExtraData*)((long long* (*)(long long param_1 /* src: GUESS (low) */, unsigned long long param_2 /* src: GUESS (low) */))BaseExtraList_GetExtraByType)((long long)this, 0x20);  // src: GUESS (medium)
     if (alloc) {
-        ((Struct_140164150_alloc*)alloc)->unk10 = *ahRef;
+        ((Struct_140164150_alloc*)alloc)->reference = *ahRef;
     } else {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);

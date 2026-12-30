@@ -6,7 +6,7 @@
 namespace {
 // Struct_140d11220_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d11220_p {
-    char* unk00;                        // 00
+    char* vtbl;                        // 00  src: GUESS (medium)
     void* garbageCollector;                        // 08  src: GUESS (medium)
     int refCount;                          // 10  src: GUESS (medium)
     unsigned char _pad_14[0xC];
@@ -71,7 +71,7 @@ extern "C" char* sub_140d11220(Struct_140d11220_p* p, long long** stringContext 
     p->refCount = 1;
     p->unk28 = 0;
     p->proto = 0;
-    p->unk00 = vtbl_141a27f20;
+    p->vtbl = vtbl_141a27f20;
     p->interfaceVtable = vtbl_141a27f68;
     p->unk38 = 0;
     p->unk50 = 0;
@@ -97,12 +97,12 @@ extern "C" char* sub_140d11220(Struct_140d11220_p* p, long long** stringContext 
     p->unk88 = 0;
     p->unk90 = 0;
     p->unkA0 = 0;
-    p->unk00 = vtbl_141a28148;
+    p->vtbl = vtbl_141a28148;
     p->interfaceVtable = vtbl_141a28190;
     p->prototypeVtable = vtbl_141a28238;
     GASObject_SetConstMemberRaw((char*)&p->prototypeVtable, (char*)p, stringContext, src);
     flags = 1;
-    p->unk00 = vtbl_141a28240;
+    p->vtbl = vtbl_141a28240;
     p->interfaceVtable = vtbl_141a28288;
     p->prototypeVtable = vtbl_141a28330;
     GASPrototypeBase_InitFunctionMembers((unsigned long long)&p->prototypeVtable, (long long)p, (long long*)stringContext, (long long*)DAT_141a27d50, (unsigned long long)&flags);

@@ -5,7 +5,7 @@
 namespace {
 // Struct_1412035d0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1412035d0_node {
-    unsigned int unk00;                 // 00
+    unsigned int key;                 // 00  src: GUESS (medium)
     unsigned int unk04;                 // 04
     void* next;                        // 08  src: GUESS (medium)
 };
@@ -25,7 +25,7 @@ extern "C" bool sub_1412035d0(clib::BSTScatterTable* hashMap /* src: GUESS (medi
             // the key is read once; the chain is walked until a hit or the sentinel
             const unsigned wanted = *key;
             do {
-                if (node->unk00 == wanted) {
+                if (node->key == wanted) {
                     *outValue = node->unk04;
                     found = true;
                 } else {

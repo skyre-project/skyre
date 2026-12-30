@@ -13,7 +13,7 @@ namespace {
 // Struct_140dcf4b0_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dcf4b0_v4 {
     unsigned char _pad_0[0x68];
-    unsigned char unk68[0x8];  // 68  src: SHAPE (embedded object: address only)
+    unsigned char snapshotData[0x8];  // 68  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dcf4b0_v4) == 0x70, "Struct_140dcf4b0_v4 layout");
 }
@@ -67,7 +67,7 @@ extern "C" void sub_140dcf4b0(GASFnCall* fnCall) {
             f.v16 = environment;
             f.vt = DAT_141a38140;
             f.v17 = arrayObject;
-            sub_140e0a7e0((char*)&textSnapshot->unk68, &f, beginIndex, endIndex);
+            sub_140e0a7e0((char*)&textSnapshot->snapshotData, &f, beginIndex, endIndex);
             GASValue_SetAsObject((char*)fnCall->Result, (char*)arrayObject);
             f.vt = GFxStaticTextSnapshotData_GlyphVisitor_vftable;
             if (arrayObject) {

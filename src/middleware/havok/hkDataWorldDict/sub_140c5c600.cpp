@@ -23,7 +23,7 @@ static_assert(sizeof(Struct_140c5c600_rdi) == 0x30, "Struct_140c5c600_rdi layout
 namespace {
 // Struct_140c5c600_rcx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c5c600_rcx {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x4];
     int refCount;  // 0C  src: GUESS (medium)
 };
@@ -40,7 +40,7 @@ extern "C" long long sub_140c5c600(hkDataWorldDict* dict /* src: GUESS (low) */,
     Struct_140c5c600_rcx* rcx = (Struct_140c5c600_rcx*)rdi->parent;
     if (rcx) {
         if ((rcx->refCount)-- == 1)
-            (*(void (**)(void*, int))(rcx->unk00))(rcx, 1);
+            (*(void (**)(void*, int))(rcx->vtbl))(rcx, 1);
     }
     rdi->parent = (char*)rbx;
     return hkDataWorldDict_ObjectTracker_retrackDerivedClass(dict->tracker, r14, *klass);

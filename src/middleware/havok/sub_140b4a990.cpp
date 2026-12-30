@@ -10,9 +10,9 @@
 namespace {
 // Struct_140b4a990_v3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b4a990_v3 {
-    char* unk00;  // 00
+    char* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char contactListener[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b4a990_v3) == 0x18, "Struct_140b4a990_v3 layout");
 }
@@ -50,8 +50,8 @@ extern "C" void* sub_140b4a990(hkpEntity* self) {
     *(void**)self = hkpEntity_vftable;
     Struct_140b4a990_v3* breakableUtil = (Struct_140b4a990_v3*)((uintptr_t)contactUtil & ~(uintptr_t)1);
     if (breakableUtil) {
-        self->RemoveContactListener((long long)(&breakableUtil->unk10));
-        (*(void (**)(void*, int))(breakableUtil->unk00))(breakableUtil, 1);
+        self->RemoveContactListener((long long)(&breakableUtil->contactListener));
+        (*(void (**)(void*, int))(breakableUtil->vtbl))(breakableUtil, 1);
         self->limitContactImpulseUtilAndFlag = 0;
     }
     hkpEntityCallbackUtil_fireEntityDeleted(self);

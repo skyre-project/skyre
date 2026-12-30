@@ -16,7 +16,7 @@ namespace {
 // Struct_1401a0630_o: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401a0630_o {
     unsigned char _pad_0[0xA0];
-    float unkA0;  // A0
+    float worldPosition;  // A0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1401a0630_o) == 0xA4, "Struct_1401a0630_o layout");
 }
@@ -280,7 +280,7 @@ extern "C" int sub_1401a0630(TES* self, float* pos /* src: GUESS (medium) */, u8
                     unsigned ev = 2;  // src: GUESS (medium)
                     Struct_1401a0630_o* o = (Struct_1401a0630_o*)FLD<char*>(Main_spWorldRoot, 0x128);  // src: GUESS (medium)
                     BGSTerrainManager* r = (BGSTerrainManager*)TESWorldSpace_GetTerrainManager(F(void*, 0x148));  // retail 0x1401a108e: rcx = self+0x148
-                    r->Update(&o->unkA0, &ev);
+                    r->Update(&o->worldPosition, &ev);
                 }
                 BSTaskThread_sDoUpdateSleep = 1;
                 return 1;

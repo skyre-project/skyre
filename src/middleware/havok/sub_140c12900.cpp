@@ -9,8 +9,8 @@ namespace {
 // Struct_140c12900_p4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c12900_p4 {
     unsigned char _pad_0[0x8];
-    int unk08;                          // 08
-    unsigned int unk0C;                 // 0C
+    int count;                          // 08  src: GUESS (medium)
+    unsigned int capacityAndFlags;                 // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c12900_p4) == 0x10, "Struct_140c12900_p4 layout");
 }
@@ -45,14 +45,14 @@ extern "C" void sub_140c12900(Struct_140c126f0* indexList /* src: GUESS (medium)
         (void)key;
         w[((int*)*permMap)[k]] = w[((int*)*permMap)[k]] + ((int*)*(long long*)outArr)[k];
     }
-    unsigned int uVar9 = outArr->unk0C & 0x3FFFFFFFu;
+    unsigned int uVar9 = outArr->capacityAndFlags & 0x3FFFFFFFu;
     if ((int)uVar9 < n) {
         int iVar1 = uVar9 * 2;
         int iVar2 = n;
         if (n < iVar1) iVar2 = iVar1;
         hkArrayUtil_reserve(PTR_vftable_1420bce08, outArr, iVar2, 4);
     }
-    outArr->unk08 = n;
+    outArr->count = n;
     for (int k = 0; k < n; ++k) {
         ((int*)*(long long*)outArr)[k] = w[k];
     }

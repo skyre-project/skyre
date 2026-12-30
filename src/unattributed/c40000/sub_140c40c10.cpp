@@ -8,7 +8,7 @@ namespace {
 // Struct_140c40c10_state: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c40c10_state {
     unsigned char _pad_0[0x60];
-    unsigned long long unk60;           // 60
+    unsigned long long name;           // 60  src: GUESS (medium)
     int foundIndex;                          // 68  src: GUESS (low)
     unsigned char _pad_6C[0x4];
 };
@@ -44,7 +44,7 @@ extern "C" int sub_140c40c10(hkbStateMachine* self /* src: GUESS (high) */, int 
     while (foundIndex == -1) {
         state = (Struct_140c40c10_state*)*(char**)((char*)self->states.data + byteOffset);
         if (BSFixedString_EqualsNoCase(key,
-                                       (const char*)((uintptr_t)state->unk60 & ~(uintptr_t)1)))
+                                       (const char*)((uintptr_t)state->name & ~(uintptr_t)1)))
             foundIndex = state->foundIndex;
         ++stateIdx;
         byteOffset += 8;

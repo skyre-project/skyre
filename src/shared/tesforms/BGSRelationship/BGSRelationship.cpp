@@ -22,7 +22,7 @@ namespace {
 // Struct_1403a4f30_buf: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403a4f30_buf {
     unsigned char _pad_0[0x1B];
-    unsigned char unk1B[0x5];  // 1B  src: SHAPE (embedded object: address only)
+    unsigned char headerChangeFlags[0x5];  // 1B  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BGSSaveFormBuffer)
 };
 static_assert(sizeof(Struct_1403a4f30_buf) == 0x20, "Struct_1403a4f30_buf layout");
 }
@@ -34,7 +34,7 @@ struct Opaque_1403a46d0_edid;
 namespace {
 // Struct_1403a5290_plVar4: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403a5290_plVar4 {
-    unsigned long long unk00;           // 00
+    unsigned long long key;           // 00  src: GUESS (medium)
     unsigned long long foundRelationship;           // 08  src: GUESS (low)
     unsigned long long next;           // 10  src: GUESS (medium)
 };
@@ -155,7 +155,7 @@ static_assert(sizeof(Struct_1403a4c00_bucketEntry) == 0x18, "Struct_1403a4c00_bu
 namespace {
 // Struct_1403a4c00_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403a4c00_node {
-    Struct_1403a4c00_unk00* unk00;  // 00
+    Struct_1403a4c00_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x18];
     void* firstActor;                        // 20  src: GUESS (low)
     void* secondActor;                        // 28  src: GUESS (low)
@@ -178,7 +178,7 @@ namespace {
 // Struct_1403a59c0_base: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403a59c0_base {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int capacity;  // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403a59c0_base) == 0x10, "Struct_1403a59c0_base layout");
 }
@@ -200,7 +200,7 @@ namespace {
 // Struct_1403a4e30_DAT_14209a5d0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403a4e30_DAT_14209a5d0 {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int settingValue;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403a4e30_DAT_14209a5d0) == 0xC, "Struct_1403a4e30_DAT_14209a5d0 layout");
 }
@@ -237,7 +237,7 @@ namespace {
 // Struct_1403a4f10_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403a4f10_entry {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int favorPoints;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1403a4f10_entry) == 0x10, "Struct_1403a4f10_entry layout");
@@ -367,7 +367,7 @@ long long BGSRelationship::InitItemImpl_1403a48c0() {
     SKD_FN(1403a48c0);
     unsigned idx = g_tls_index;
     ModuleTlsBlock* tls = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)idx * 8);
-    unsigned* tagSlot = &tls->allocTag;
+    unsigned* tagSlot = &tls->memContext;
     unsigned savedTag = *tagSlot;
     unsigned formIdKey;
     u64 pairKey;
@@ -445,7 +445,7 @@ unsigned long long BGSRelationship::SaveGame(BGSSaveGameBuffer* buf /* src: GUES
         ((void (*)(char*, unsigned long long, unsigned))&BGSSaveGameBuffer_SaveFormID_39b00)((char*)buf, (unsigned long long)this->assocType, 0);
     }
     // bit 0 of the shifted buffer byte gates the 4-byte level block
-    unsigned flagBits = *(unsigned*)((Struct_1403a4f30_buf*)buf)->unk1B >> 1;  // src: GUESS (low)
+    unsigned flagBits = *(unsigned*)((Struct_1403a4f30_buf*)buf)->headerChangeFlags >> 1;  // src: GUESS (low)
     if ((flagBits & 1) != 0) {
         ((void (*)(char*, const void*, unsigned, unsigned, unsigned))&BGSSaveGameBuffer_SaveDataEndian)((char*)buf, &this->level, 4, 4, 0);
     }
@@ -542,7 +542,7 @@ BGSRelationship* BGSRelationship::GetRelationship(TESBoundObject* otherForm /* s
             unsigned long long bucketIndex = (g_BGSRelationship_int - 1u) & local[0];
             Struct_1403a5290_plVar4* bucketEntry = &((Struct_1403a5290_plVar4*)g_BGSRelationship_ptr_2)[bucketIndex];
             if (bucketEntry->next != 0) {
-                while (bucketEntry->unk00 != key) {
+                while (bucketEntry->key != key) {
                     bucketEntry = (Struct_1403a5290_plVar4*)bucketEntry->next;
                     if ((void*)bucketEntry == PTR_DAT_14209a588) return nullptr;
                 }
@@ -619,9 +619,9 @@ void* BGSRelationship::FindOrCreateRelationship(BGSRelationship* rhs /* src: GUE
     if (((TESFile * (*)(char* form, int n)) TESForm_GetFile)((char*)node /* src: GUESS (low) */, mode - 5)) {
         node->level &= 0x80000004u;
         node->level |= 4u;
-        (*(void (**)(void*, int))(node->unk00)->unk50)(node, 2);
+        (*(void (**)(void*, int))(node->vtbl)->unk50)(node, 2);
         node->level &= 0x7fffffffu;
-        (*(void (**)(void*, int))(node->unk00)->unk50)(node, 2);
+        (*(void (**)(void*, int))(node->vtbl)->unk50)(node, 2);
     } else {
         g_pTESDataHandler->ReleaseForm((TESForm*)node);  // src: GUESS (low)
         ((void (*)(void* a, void* b))BGSRelationship_Erase)(g_BGSRelationship_pBGSRelationship, &keySave);
@@ -650,7 +650,7 @@ L11:
 L22:
     node->level &= 0x80000000u;
     node->level |= (unsigned)mode;
-    (*(void (**)(void*, int))(node->unk00)->unk50)(node, 2);
+    (*(void (**)(void*, int))(node->vtbl)->unk50)(node, 2);
 
 done:
     return node;  // src: GUESS (low)
@@ -667,7 +667,7 @@ unsigned char BGSRelationship::Erase(u64* key /* src: GUESS (high) */) {
     unsigned char removed = 0;  // src: GUESS (high)
     HNode* bucket = (HNode*)this->npc2;  // src: GUESS (low)
     if (bucket) {
-        unsigned long long idx = hash & (unsigned int)(((Struct_1403a59c0_base*)base)->unk0C - 1);  // src: GUESS (medium) bucket index from mask
+        unsigned long long idx = hash & (unsigned int)(((Struct_1403a59c0_base*)base)->capacity - 1);  // src: GUESS (medium) bucket index from mask
         HNode* cur = bucket + idx;  // src: GUESS (low)
         if (cur->next) {
             HNode* prev = nullptr;  // src: GUESS (medium)
@@ -761,7 +761,7 @@ unsigned int BGSRelationship::GetRelationshipLevel(TESNPC* apNPC1 /* name src: F
 // static
 unsigned BGSRelationship::GetRelationshipLevelValue(TESNPC* apNPC1 /* name src: FO4_PDB */, TESNPC* apNPC2 /* name src: FO4_PDB */) {
     SKD_FN(1403a4e30);
-    unsigned fallback = ((Struct_1403a4e30_DAT_14209a5d0*)g_pSettingT_4)->unk08;  // src: GUESS (medium) default read before lookup
+    unsigned fallback = ((Struct_1403a4e30_DAT_14209a5d0*)g_pSettingT_4)->settingValue;  // src: GUESS (medium) default read before lookup
     BGSRelationship* rel = (BGSRelationship*)BGSRelationship_GetRelationship(apNPC1, apNPC2);  // src: GUESS (medium) relationship lookup result
     if (rel != 0) {
         // index is a 32-bit read of +0x38 (not the 8-bit level member), masked to 31 bits
@@ -798,7 +798,7 @@ uint32_t BGSRelationship::GetFavorPointsValue(int favorIndex /* src: GUESS (high
     SKD_FN(1403a4f10);
     Struct_1403a4f10_entry* entry = (Struct_1403a4f10_entry*)((void**)FavorPointsValue)[favorIndex];
     if (entry)
-        return entry->unk08;
+        return entry->favorPoints;
     return 0;
 }
 

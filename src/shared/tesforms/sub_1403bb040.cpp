@@ -15,7 +15,7 @@ struct Struct_Holder_cap_el {
 namespace {
 // Struct_1403bb040_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403bb040_node {
-    long long unk00;                    // 00
+    long long key;                    // 00  src: GUESS (medium)
     long long unk08;                    // 08
     long long next;                    // 10  src: GUESS (medium)
 };
@@ -33,7 +33,7 @@ extern "C" unsigned char sub_1403bb040(clib::BSTScatterTable* map /* src: GUESS 
         Struct_1403bb040_node* node = (Struct_1403bb040_node*)&((Struct_Holder_cap_el*)entries)[bucket];  // src: GUESS (medium) first entry of the bucket
         if (((Struct_Holder_cap_el*)entries)[bucket].unk10 != 0) {
             // walk the chain until the key matches or the sentinel is reached
-            while (node->unk00 != *key) {
+            while (node->key != *key) {
                 node = (Struct_1403bb040_node*)node->next;
                 if ((long long*)node == (long long*)map->sentinel) return 0;
             }

@@ -362,7 +362,7 @@ struct EhScope {
 namespace {
 // Struct_1409084b0_obj1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1409084b0_obj1 {
-    Struct_1409084b0_unk00* unk00;  // 00
+    Struct_1409084b0_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x120];
     void* ctrl;  // 128  src: GUESS (low)
 };
@@ -657,7 +657,7 @@ void BookMenu::LoadBook() {
     }
 
     if (this->book && obj1) {
-        if ((*(void* (**)(void*))(obj1->unk00)->unk48)(obj1)) {
+        if ((*(void* (**)(void*))(obj1->vtbl)->unk48)(obj1)) {
             void* ctrl = obj1->ctrl;  // src: GUESS (low)
             if (ctrl) {
                 *(void**)&this->pageTexture = (*(void* (**)(void*))(*(char**)ctrl + 0x1b8))(ctrl);

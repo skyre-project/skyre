@@ -43,7 +43,7 @@ namespace {
 // Struct_140a42500_oldRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a42500_oldRef {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140a42500_oldRef) == 0x10, "Struct_140a42500_oldRef layout");
@@ -110,7 +110,7 @@ unsigned int SkyrimScript___A0xa72c052e__MoveToOwnEditorLocFunctor::ValidateAndR
             _InterlockedIncrement((volatile long*)&*(int*)&newRef->_refCount);
         this->vm = newRef;
         // release the previous ref; free it when the count drops to zero
-        if (oldRef && _InterlockedExchangeAdd((volatile long*)&oldRef->unk08, -1) == 1)
+        if (oldRef && _InterlockedExchangeAdd((volatile long*)&oldRef->refCount, -1) == 1)
             ((PolymorphicObject*)oldRef)->DeletingDtor(1);
     }
     return (unsigned int)(bool)(passed);

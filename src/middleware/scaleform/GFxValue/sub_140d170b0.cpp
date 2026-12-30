@@ -9,7 +9,7 @@ namespace {
 // Struct_140d170b0_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d170b0_v4 {
     unsigned char _pad_0[0x58];
-    void* unk58;  // 58
+    void* userData;  // 58  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d170b0_v4) == 0x60, "Struct_140d170b0_v4 layout");
 }
@@ -65,7 +65,7 @@ extern "C" void sub_140d170b0(GASCFunctionObject* cFunctionObject, GASFnCall* fn
             Frame nativeCall;
             nativeCall.vt = vtbl_141a23588;
             nativeCall.f8 = s->Result;
-            nativeCall.f10 = thisObject->unk58;
+            nativeCall.f10 = thisObject->userData;
             nativeCall.f18 = 0;
             nativeCall.f20 = 0;
             nativeCall.f28 = 0;

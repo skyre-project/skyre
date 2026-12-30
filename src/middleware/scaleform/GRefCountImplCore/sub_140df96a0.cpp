@@ -10,7 +10,7 @@ namespace {
 // Struct_140df96a0_v7: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140df96a0_v7 {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char logBase[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140df96a0_v7) == 0x20, "Struct_140df96a0_v7 layout");
 }
@@ -33,7 +33,7 @@ extern "C" GFile* sub_140df96a0(GFxLoadStates* self, const char* path /* src: GU
         Struct_140df96a0_v7* log = (Struct_140df96a0_v7*)self->pLog;
         if (log) {
             if (!(flags & 0x200000))
-                GFxLogBase_LogError_FromSubobject((char*)&log->unk18, "Error: GFxLoader failed to open '%s', GFxFileOpener not installed\n", (void*)path);
+                GFxLogBase_LogError_FromSubobject((char*)&log->logBase, "Error: GFxLoader failed to open '%s', GFxFileOpener not installed\n", (void*)path);
         }
         return nullptr;
     }

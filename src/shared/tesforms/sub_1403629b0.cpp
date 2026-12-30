@@ -18,7 +18,7 @@ namespace {
 // Struct_1403629b0_linkNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403629b0_linkNode {
     void* unk00;                        // 00
-    Struct_1403629b0_linkNode* unk08;   // 08
+    Struct_1403629b0_linkNode* next;   // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403629b0_linkNode) == 0x10, "Struct_1403629b0_linkNode layout");
 }
@@ -56,7 +56,7 @@ extern "C" char sub_1403629b0(SCRIPT_PARAMETER* self /* src: GUESS (low) */, SCR
                     } else {
                         linkNode = 0;
                     }
-                    *(void**)&linkNode->unk08 = g_Script_ptr;
+                    *(void**)&linkNode->next = g_Script_ptr;
                     g_Script_ptr = linkNode;
                 }
                 g_Script_data_3 = form;

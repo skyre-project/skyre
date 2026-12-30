@@ -28,7 +28,7 @@ namespace {
 // Struct_1408fdfe0_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408fdfe0_cur {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char name[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of NiAVObject)
 };
 static_assert(sizeof(Struct_1408fdfe0_cur) == 0x18, "Struct_1408fdfe0_cur layout");
 }
@@ -37,7 +37,7 @@ namespace {
 // Struct_1408fdfe0_old: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408fdfe0_old {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408fdfe0_old) == 0xC, "Struct_1408fdfe0_old layout");
 }
@@ -110,7 +110,7 @@ struct Struct_1408fd210_self {
     unsigned char _pad_0[0x20];
     void* __vftable_PlayerInputHandler_;  // 20
     unsigned char _pad_28[0x9C];
-    float unkC4;  // C4
+    float animationTranslationY;  // C4  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408fd210_self) == 0xC8, "Struct_1408fd210_self layout");
 }
@@ -167,11 +167,11 @@ void ThirdPersonState::SetAnimatedBone(char* newRef /* src: GUESS (medium) */, u
         if (newRef) _InterlockedIncrement((volatile long*)&((NiRefObject*)newRef)->_refCount);
         this->animatedBoneNode = newRef;
         if (old) {
-            if (_InterlockedExchangeAdd((volatile long*)&old->unk08, -1) == 1) ((NiRefObject*)old)->DeleteThis();  // class: RECORDED (memory, call not seen)
+            if (_InterlockedExchangeAdd((volatile long*)&old->refCount, -1) == 1) ((NiRefObject*)old)->DeleteThis();  // class: RECORDED (memory, call not seen)
         }
     }
     Struct_1408fdfe0_cur* cur = (Struct_1408fdfe0_cur*)(*(char**)&this->animatedBoneNode);  // src: GUESS (medium)
-    void* name = cur ? (void*)&cur->unk10 : InputEvent_QUserEvent_7eed0();  // src: GUESS (medium)
+    void* name = cur ? (void*)&cur->name : InputEvent_QUserEvent_7eed0();  // src: GUESS (medium)
     BSFixedString_assign_b11e0(&this->animatedBoneName, name);
     cur = (Struct_1408fdfe0_cur*)(*(char**)&this->animatedBoneNode);
     *(float*)&this->animationBlendRate = cur ? 1.0f : -1.0f;
@@ -347,7 +347,7 @@ ThirdPersonState* ThirdPersonState::Construct(PlayerCamera* camera /* src: GUESS
     _mm_storeu_ps((float*)&this->animationRotation, NiQuaternion_IDENTITY);
 
     *(float*)&this->animationTranslationX = NiPoint3_ZERO;
-    ((Struct_1408fd210_self*)this)->unkC4 = g_HighProcessData_ctor_float;
+    ((Struct_1408fd210_self*)this)->animationTranslationY = g_HighProcessData_ctor_float;
     this->animationTranslationZ = g_HighProcessData_ctor_float_2;
 
     *(uint32_t*)&this->animationBlend = 0;

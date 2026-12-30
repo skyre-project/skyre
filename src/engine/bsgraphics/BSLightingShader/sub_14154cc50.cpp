@@ -8,7 +8,7 @@ namespace {
 // Struct_14154cc50_rendererTex: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14154cc50_rendererTex {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long resourceView;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14154cc50_rendererTex) == 0x18, "Struct_14154cc50_rendererTex layout");
 }
@@ -26,7 +26,7 @@ extern "C" void sub_14154cc50(NiSourceTexture* self, BSLightingShaderMaterialBas
         rendererTex = ((long long)g_pNiSourceTexture_12->rendererTexture);
     int materialPad74 = material->pad74;  // src: GUESS (low) (copy of material pad field, stored to global)
     if (rendererTex)
-        rendererTex = ((Struct_14154cc50_rendererTex*)rendererTex)->unk10;
+        rendererTex = ((Struct_14154cc50_rendererTex*)rendererTex)->resourceView;
     if (g_BSGraphics_Renderer_Init_07b70_ptr_6 != rendererTex) {
         g_BSGraphics_Renderer_Init_07b70_ptr_6 = rendererTex;
         g_BSGraphics_Renderer_Init_07b70_index |= 0x20u;

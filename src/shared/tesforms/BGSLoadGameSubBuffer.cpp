@@ -36,7 +36,7 @@ namespace {
 // Struct_1406381f0_charObj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406381f0_charObj {
     unsigned char _pad_0[0xF8];
-    char* unkF8;  // F8
+    char* currentProcess;  // F8  src: GUESS (low) (field of Actor)
 };
 static_assert(sizeof(Struct_1406381f0_charObj) == 0x100, "Struct_1406381f0_charObj layout");
 }
@@ -134,11 +134,11 @@ namespace {
 // Struct_140638800_src: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140638800_src {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long buffer;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x4];
     unsigned int length;  // 14  src: GUESS (low)
     unsigned char _pad_18[0x8];
-    unsigned char unk20;  // 20
+    unsigned char payloadType;  // 20  src: GUESS (medium)
     unsigned char _pad_21[0x7];
 };
 static_assert(sizeof(Struct_140638800_src) == 0x28, "Struct_140638800_src layout");
@@ -204,7 +204,7 @@ void BGSLoadGameSubBuffer::LoadCharController(TESForm* apForm /* name src: FO4_P
             charObj = (Struct_1406381f0_charObj*)loaded;
         if (charObj) {
             if (Actor_GetCharController((char*)charObj)) {
-                AIProcess_LoadCharController(charObj->unkF8, (BGSLoadGameBuffer*)buf.d);
+                AIProcess_LoadCharController(charObj->currentProcess, (BGSLoadGameBuffer*)buf.d);
             } else {
                 unsigned int mobileErr = apForm->formID;  // src: GUESS (low) (error code field)
                 Opaque_1406381f0_errCtx* errCtx = (Opaque_1406381f0_errCtx*)apForm->GetFormEditorID();  // src: GUESS (low) (log context)
@@ -379,9 +379,9 @@ void BGSLoadGameSubBuffer::CopyBuffer(void* src__p) {
         unsigned hdrLen = GetVariableSizedValueSize(len);  // src: GUESS (medium) header size for len
         BGSSaveLoadBuffer_AllocateBuffer(out, hdrLen + len + 1);
         uint8_t* dst = (uint8_t*)out->buffer;  // src: GUESS (medium) write cursor into new buffer
-        *dst = src->unk20;
+        *dst = src->payloadType;
         dst += 1;
         ((void (*)(void* buf, unsigned size, void* r8, void* r9))SaveVariableSizedValueToBuffer)(dst, len, nullptr, nullptr);
-        memcpy(dst + hdrLen, (const void* const)src->unk08, len);
+        memcpy(dst + hdrLen, (const void* const)src->buffer, len);
     }
 }

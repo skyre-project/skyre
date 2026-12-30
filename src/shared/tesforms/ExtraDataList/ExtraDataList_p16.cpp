@@ -278,7 +278,7 @@ namespace {
 // Struct_14016ba60_data: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14016ba60_data {
     unsigned char _pad_0[0x20];
-    unsigned char unk20;  // 20
+    unsigned char isMaster;  // 20  src: GUESS (medium)
 };
 }
 namespace {
@@ -298,14 +298,14 @@ namespace {
 // Struct_14016bb70_data: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14016bb70_data {
     unsigned char _pad_0[0x28];
-    long long unk28;  // 28
+    long long lightingTemplate;  // 28  src: GUESS (medium)
 };
 }
 namespace {
 // Struct_14016c330_checkData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14016c330_checkData {
     unsigned char _pad_0[0x14];
-    float unk14;  // 14
+    float fade;  // 14  src: GUESS (medium)
     unsigned char _pad_18[0x8];
     char unk20;  // 20
     unsigned char _pad_21[0x3];
@@ -364,7 +364,7 @@ namespace {
 // Struct_14016e710_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14016e710_this {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char _lock[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of ExtraDataList)
 };
 }
 extern "C" unsigned char ExtraScriptedAnimDependence_RemoveScriptedDependentManager(void* a, void* b);  // 14018d170
@@ -427,9 +427,9 @@ namespace {
 // Struct_140172c50_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140172c50_refObj {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int formFlags;  // 10  src: GUESS (low) (field of TESObjectREFR)
     unsigned char _pad_14[0x5C];
-    unsigned char unk70[0x8];  // 70  src: SHAPE (embedded object: address only)
+    unsigned char extraList[0x8];  // 70  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESObjectREFR)
 };
 }
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);  // 14017ed00
@@ -802,7 +802,7 @@ void ExtraDataList::SetRoomIsMaster(unsigned char value /* src: GUESS (medium) *
     TESObjectREFR* self = (TESObjectREFR*)this;
     ExtraRoomRefData* extraData = (ExtraRoomRefData*)BaseExtraList_GetExtraByType(self, 0x77);  // keyed lookup (GetExtraByType); null when absent // src: GUESS (medium)
     if (extraData != nullptr) {
-        ((Struct_14016ba60_data*)extraData->data)->unk20 = value;
+        ((Struct_14016ba60_data*)extraData->data)->isMaster = value;
     }
 }
 
@@ -836,7 +836,7 @@ BGSLightingTemplate* ExtraDataList::GetRoomLightingTemplate() {
     SKD_FN(14016bb70);
     BaseExtraList* self = (BaseExtraList*)this;
     ExtraRoomRefData* extra = (ExtraRoomRefData*)self->GetExtraByType(0x77);  // src: GUESS (medium) extra entry found by type 0x77
-    if (extra != 0 && extra->data != nullptr) return (BGSLightingTemplate*)(((Struct_14016bb70_data*)extra->data)->unk28);
+    if (extra != 0 && extra->data != nullptr) return (BGSLightingTemplate*)(((Struct_14016bb70_data*)extra->data)->lightingTemplate);
     return nullptr;
 }
 
@@ -907,7 +907,7 @@ void ExtraDataList::SetLightFOV(float fade /* src: GUESS (high) */, long long un
     // Remove ExtraLightData (0x91) if fade is zero and secondary fields are unset
     Struct_14016c330_checkData* checkData;  // src: GUESS (medium)
     if (fade == 0.0f &&
-        ((checkData = (Struct_14016c330_checkData*)self->GetExtraByType(0x91)) == 0 || checkData->unk14 == 0.0f) &&
+        ((checkData = (Struct_14016c330_checkData*)self->GetExtraByType(0x91)) == 0 || checkData->fade == 0.0f) &&
         ((checkData = (Struct_14016c330_checkData*)((BSExtraData * (*)(BaseExtraList * self, int type)) BaseExtraList_GetExtraByType)(self, 0x91)) == 0 || checkData->unk20 == 0)) {
         BaseExtraList_RemoveExtraByType(self, 0x91);
     }
@@ -1173,7 +1173,7 @@ BGSPrimitiveBox* ExtraDataList::GetPrimitive() {
 void ExtraDataList::RemoveScriptedAnimDependentRefr(TESObjectREFR* tagSrc /* src: GUESS (low) */) {
     SKD_FN(14016e710);
     BaseExtraList* self = (BaseExtraList*)this;
-    char* lockp = (char*)((Struct_14016e710_this*)self)->unk18;  // src: GUESS (medium) lock lives at self+0x18
+    char* lockp = (char*)((Struct_14016e710_this*)self)->_lock;  // src: GUESS (medium) lock lives at self+0x18
     LockGuard_14016e710 g = {lockp};  // src: GUESS (low) scope guard releasing the lock on exit
     BSReadWriteLock_LockForWrite(lockp);
     BSExtraData* found = self->GetExtraByType(0xAF);  // src: GUESS (medium)
@@ -1334,10 +1334,10 @@ unsigned int ExtraDataList::HasKeyWordOnAlias(BGSKeyword* target /* src: GUESS (
     guard.p = ref;
     Struct_140172c50_refObj* refObj = (Struct_140172c50_refObj*)ref;  // src: GUESS (medium)
     BaseExtraList* lookupBase;  // src: GUESS (medium) [retyped lookupBase -> BaseExtraList: GUESS (confidence: low), read off the code]
-    if (!refObj || !(refObj->unk10 & 0x20))
+    if (!refObj || !(refObj->formFlags & 0x20))
         lookupBase = self;
     else
-        lookupBase = (BaseExtraList*)&refObj->unk70;
+        lookupBase = (BaseExtraList*)&refObj->extraList;
     long long* subObj = (long long*)lookupBase->GetExtraByType(0x88);  // src: GUESS (medium)
     bool matched = subObj && ExtraAliasInstanceArray_HasKeyWord(subObj, target);  // src: GUESS (medium)
     return (bool)(matched);

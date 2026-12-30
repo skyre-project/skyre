@@ -19,7 +19,7 @@ static_assert(sizeof(Struct_140450980_tlsBlock) == 0x2A10, "Struct_140450980_tls
 namespace {
 // Struct_140450980_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140450980_node {
-    unsigned long long unk00;           // 00
+    unsigned long long key;           // 00  src: GUESS (medium)
     void* keyHolder;                        // 08  src: GUESS (low)
     void* next;                        // 10  src: GUESS (medium)
 };
@@ -80,7 +80,7 @@ void IAIWorldLocation::DispatchKeyedHandler() {
         unsigned long long bucket = (unsigned int)AIProcess_ProcessLand_High_static_qword - 1u & hashOut[0];  // src: GUESS (medium)
         Struct_140450980_node* node = &((Struct_140450980_node*)AIProcess_ProcessLand_High_static_ptr_2)[bucket];  // src: GUESS (medium)
         if (node->next != 0) {
-            while (node->unk00 != (unsigned long long)*keyHolder) {
+            while (node->key != (unsigned long long)*keyHolder) {
                 node = (Struct_140450980_node*)node->next;
                 if (node == AIProcess_ProcessLand_High_static_ptr) return;
             }

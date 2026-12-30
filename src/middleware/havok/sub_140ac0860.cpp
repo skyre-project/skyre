@@ -10,7 +10,7 @@ namespace {
 // Struct_140ac0860_result: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ac0860_result {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int callStackIndex;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ac0860_result) == 0x14, "Struct_140ac0860_result layout");
 }
@@ -26,7 +26,7 @@ struct Opaque_140ac0860_a3;  // src: SHAPE (opaque placeholder: the pointer is o
 extern "C" void* sub_140ac0860(hkStackTracer* tracer, hkTrackerScanSnapshot* scanSnapshot, Opaque_140ac0860_a3* ptr, hkOstream* stream) {
     Struct_140ac0860_result* result = (Struct_140ac0860_result*)hkTrackerScanSnapshot_hkMemoryTracker_FindRange_Allocations((char*)scanSnapshot, ptr);
     if (result) {
-        int v = result->unk10;
+        int v = result->callStackIndex;
         if (v >= 0)
             return hkScanReportUtil_dumpCallStack((char*)tracer, (char*)scanSnapshot, v, (char*)stream);
         return result;

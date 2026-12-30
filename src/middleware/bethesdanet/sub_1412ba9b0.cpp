@@ -24,7 +24,7 @@ static_assert(sizeof(Struct_1412ba9b0_p2) == 0x4C0, "Struct_1412ba9b0_p2 layout"
 namespace {
 // Struct_1412ba9b0_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412ba9b0_v4 {
-    char* unk00;                        // 00
+    char* vtbl;                        // 00  src: GUESS (medium)
     long long callable;                    // 08  src: GUESS (medium)
     long long callableDeleter;                    // 10  src: GUESS (medium)
     unsigned char callableStorage[0x60];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
@@ -61,7 +61,7 @@ struct Slot {
 
 extern "C" long long* sub_1412ba9b0(long long* out /* src: GUESS (medium) */, Struct_1412ba9b0_p2* source /* src: GUESS (medium) */) {
     Struct_1412ba9b0_v4* newCallback = (Struct_1412ba9b0_v4*)g_bnet_ModDetails_dtor_pItem(0x4C8);
-    newCallback->unk00 = bnet_detail_CallbackImpl_1_bnet_Mods_VerifiedCreatorCheckResponse_bnet_HttpResponseInfo_vftable;
+    newCallback->vtbl = bnet_detail_CallbackImpl_1_bnet_Mods_VerifiedCreatorCheckResponse_bnet_HttpResponseInfo_vftable;
 
     Slot s12;
     Slot s10;
@@ -105,7 +105,7 @@ extern "C" long long* sub_1412ba9b0(long long* out /* src: GUESS (medium) */, St
     newCallback->unk4C0 = 0;
     newCallback->unk78 = source->unk78;
     newCallback->unk4B8 = source->unk4B8;
-    newCallback->unk00 = bnet_Callback_bnet_Mods_VerifiedCreatorCheckResponse_bnet_HttpResponseInfo_vftable;
+    newCallback->vtbl = bnet_Callback_bnet_Mods_VerifiedCreatorCheckResponse_bnet_HttpResponseInfo_vftable;
 
     *(char**)out = (char*)newCallback;
     ((void**)out)[1] = (void*)bnet_DeleteObject_baca0;

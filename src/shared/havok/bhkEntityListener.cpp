@@ -13,7 +13,7 @@ namespace {
 // Struct_141081a20_payload: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141081a20_payload {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141081a20_payload) == 0x10, "Struct_141081a20_payload layout");
 }
@@ -22,7 +22,7 @@ namespace {
 // Struct_141081a20_match: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141081a20_match {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int count;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_141081a20_match) == 0x10, "Struct_141081a20_match layout");
@@ -90,7 +90,7 @@ long long bhkEntityListener::entityRemovedCallback_141081a20(hkpEntity* a_entity
         TagScope tagGuard(tagSlot);  // src: GUESS (low) (RAII restore of tag word)
         //: retail +0x4e `cmp dword [r9+8],0; jbe +0x10d` skips the list walk
         // (straight to the tag restore) when the returned object's count at +8 is zero; we had no such check.
-        if (match->unk08 == 0)
+        if (match->count == 0)
             return tagGuard.old;
         HavokListenerListNode* listHead = this->trackedObjects;  // src: GUESS (medium) (sentinel node of circular list at +0x10)
         HavokListenerListNode* node = listHead ? listHead->next : 0;  // src: GUESS (medium) (list iterator) [retyped node -> HavokListenerListNode: GUESS (confidence: medium), read off the code]
@@ -114,7 +114,7 @@ long long bhkEntityListener::entityRemovedCallback_141081a20(hkpEntity* a_entity
             victim->next = 0;
             Struct_141081a20_payload* payload = (Struct_141081a20_payload*)victim->item;  // src: GUESS (medium) (refcounted payload of removed node)
             if (payload) {
-                if (_InterlockedExchangeAdd((volatile long*)&payload->unk08, -1) == 1)
+                if (_InterlockedExchangeAdd((volatile long*)&payload->refCount, -1) == 1)
                     ((void (*)(void*, long long))(*(const NiRefObject_vtbl**)payload)->DeleteThis)(payload, 0);  // class: GUESS (confidence: medium) (read, not recorded)
                 victim = candidate;
             }

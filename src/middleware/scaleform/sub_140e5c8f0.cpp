@@ -22,7 +22,7 @@ static_assert(sizeof(Struct_140e5c8f0_self) == 0x40, "Struct_140e5c8f0_self layo
 namespace {
 // Struct_140e5c8f0_v16: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e5c8f0_v16 {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned long long refCount;           // 08  src: GUESS (medium)
     unsigned long long unk10;           // 10
     unsigned long long unk18;           // 18
@@ -87,9 +87,9 @@ extern "C" void sub_140e5c8f0(void* item /* src: GUESS (medium) */, void** strea
             object->children = 0;
             object->childCount = 0;
             object->childCapacity = 0;
-            object->unk00 = GRefCountImplCore_vftable;
+            object->vtbl = GRefCountImplCore_vftable;
             *(unsigned int*)&object->refCount = 1;
-            object->unk00 = DAT_141a3b338;
+            object->vtbl = DAT_141a3b338;
             object->children = 0;
             object->childCount = 0;
             object->childCapacity = 0;

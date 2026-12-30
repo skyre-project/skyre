@@ -18,8 +18,8 @@ namespace {
 // Struct_140427dc0_fileMgr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140427dc0_fileMgr {
     unsigned char _pad_0[0xD0];
-    unsigned char unkD0[0x40];          // D0  src: SHAPE (embedded object: address only)
-    unsigned char unk110[0x8];          // 110  src: SHAPE (embedded object: address only)
+    unsigned char loadQueue[0x40];          // D0  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char entryTable[0x8];          // 110  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140427dc0_fileMgr) == 0x118, "Struct_140427dc0_fileMgr layout");
 }
@@ -91,8 +91,8 @@ unsigned long long BSFaceGenDB__TRI::Demand(const char* path /* src: GUESS (high
             Struct_140427dc0_fileMgr* fileMgr = (Struct_140427dc0_fileMgr*)(*(char**)&g_BSResource_EntryDB_BSFaceGenDB_pInstance);  // src: GUESS (medium)
             char tmpBuf[24];  // src: GUESS (low)
             long long key = ((long long (*)(void*, long long))BSResource_ID_ctor)(tmpBuf, resolved);  // src: GUESS (low)
-            Struct_14042d8f0* found = (Struct_14042d8f0*)BSResource_EntryDB_GetOrCreateEntry_2bbb0(&fileMgr->unk110, (const void*)key);  // src: GUESS (low)
-            if (found != 0) result = BSResourceManager_AcquireResourceSlot(&fileMgr->unkD0, (void*)resolved, found, pout, request);
+            Struct_14042d8f0* found = (Struct_14042d8f0*)BSResource_EntryDB_GetOrCreateEntry_2bbb0(&fileMgr->entryTable, (const void*)key);  // src: GUESS (low)
+            if (found != 0) result = BSResourceManager_AcquireResourceSlot(&fileMgr->loadQueue, (void*)resolved, found, pout, request);
         }
     }
     return result;

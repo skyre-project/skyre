@@ -7,7 +7,7 @@
 namespace {
 // Struct_1414a1410_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414a1410_slot {
-    void* unk00;  // 00
+    void* allocation;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414a1410_slot) == 0x8, "Struct_1414a1410_slot layout");
 }
@@ -21,7 +21,7 @@ extern "C" int DAT_14369ac98;
 extern "C" void sub_1414a1410(Struct_1414a1410_slot* slot /* src: GUESS (medium) */) {
     Opaque_1414a1410_object* object;  // src: GUESS (low)
     try {
-        object = (Opaque_1414a1410_object*)slot->unk00;
+        object = (Opaque_1414a1410_object*)slot->allocation;
         if (object) {
             // Lazy one-time init of the memory manager; once == 2 means already initialised.
             if (MemoryManager_Instance_uiinitFence != 2)

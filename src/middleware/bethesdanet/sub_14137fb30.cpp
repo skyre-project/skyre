@@ -6,9 +6,9 @@
 namespace {
 // Struct_14137fb30_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14137fb30_self {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x21FB0];
-    unsigned char unk21FB8[0x1070];     // 21FB8  src: SHAPE (embedded object: address only)
+    unsigned char textBuffers[0x1070];     // 21FB8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char callback[0x8];        // 23028  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char callbackDeleter[0x8];        // 23030  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
@@ -32,10 +32,10 @@ struct CbRelease {
 }
 
 extern "C" void sub_14137fb30(Struct_14137fb30_self* self) {
-    self->unk00 = bnet_TitleStorageGetRequest_Base_vftable;
+    self->vtbl = bnet_TitleStorageGetRequest_Base_vftable;
     {
         CbRelease g = {(char*)self};
     }
-    bnet_TextBuffers_Clear((void**)&self->unk21FB8);
+    bnet_TextBuffers_Clear((void**)&self->textBuffers);
     return bnet_Request_dtor_283c0((char*)self);
 }

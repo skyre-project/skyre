@@ -21,7 +21,7 @@ struct Struct_SetCurCell_a0 {
 namespace {
 // Struct_140e86560_pg_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140e86560_pg_el {
-    unsigned char unk00[0x10];  // 00
+    unsigned char cell[0x10];  // 00  src: GUESS (medium)
 };
 }
 extern "C" void* GArrayPagedBase_GRasterizer_Cell_PushBack(void* self, const void* value);  // 140e85a70
@@ -173,7 +173,7 @@ extern "C" long long sub_140e86560(Struct_140e862b0* self, int oldX /* src: GUES
                 }
                 unk78 = 0;
                 unk7C = 0;
-                *(Cell*)&((Struct_140e86560_pg_el*)((((char**)self->unk38))[pg]))[(unsigned char)cnt].unk00[0] = *(Cell*)&self->currentCellX;
+                *(Cell*)&((Struct_140e86560_pg_el*)((((char**)self->unk38))[pg]))[(unsigned char)cnt].cell[0] = *(Cell*)&self->currentCellX;
                 ++self->cells;
                 self->currentCellX = shiftedBits;
                 self->currentCellY = ey;

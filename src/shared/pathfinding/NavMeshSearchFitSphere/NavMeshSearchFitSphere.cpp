@@ -27,7 +27,7 @@ namespace {
 // Struct_1404eb2d0_table_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1404eb2d0_table_el {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int flags;  // 0C  src: GUESS (medium)
 };
 }
 
@@ -35,7 +35,7 @@ namespace {
 // Struct_1404ec7e0_state: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404ec7e0_state {
     unsigned char _pad_0[0x78];
-    unsigned char unk78[0x8];  // 78  src: SHAPE (embedded object: address only)
+    unsigned char openNodeBuckets[0x8];  // 78  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of NavMeshSearchFitSphere)
 };
 static_assert(sizeof(Struct_1404ec7e0_state) == 0x80, "Struct_1404ec7e0_state layout");
 }
@@ -371,7 +371,7 @@ unsigned int NavMeshSearchFitSphere::IsGoalNode(char* apNode /* name src: FO4_PD
             Struct_1404eb2d0_record* record = (Struct_1404eb2d0_record*)hit->data;  // src: GUESS (medium)
             char* table = (char*)record->table;  // src: GUESS (medium)
             unsigned short index = hit->capacity;  // src: GUESS (medium)
-            unsigned int flags = ((Struct_1404eb2d0_table_el*)table)[(size_t)index].unk0C;  // src: GUESS (low)
+            unsigned int flags = ((Struct_1404eb2d0_table_el*)table)[(size_t)index].flags;  // src: GUESS (low)
             // bit 9 of the table entry rejects the hit; otherwise CheckSphere decides
             if (((flags >> 9) & 1) != 0 ||
                 !CheckSphere_be080(BSPathing_pInstance, (char*)pos.v, this->sphereRadius)) {
@@ -503,7 +503,7 @@ bool NavMeshSearchFitSphere::BuildPathStep() {
             *(SearchNode**)&state->bestNodeSoFar = node;
     }
 
-    *(SearchNode**)&state->lastSearchedNode = TakeFirstNode((*(SearchNode * (*)[20])((Struct_1404ec7e0_state*)state)->unk78));
+    *(SearchNode**)&state->lastSearchedNode = TakeFirstNode((*(SearchNode * (*)[20])((Struct_1404ec7e0_state*)state)->openNodeBuckets));
     return (SearchNode*)state->lastSearchedNode == nullptr;
 }
 

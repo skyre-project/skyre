@@ -17,7 +17,7 @@ namespace {
 // Struct_140f8a340_timeAndFlags: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f8a340_timeAndFlags {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;  // 04
+    unsigned int flags;  // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f8a340_timeAndFlags) == 0x8, "Struct_140f8a340_timeAndFlags layout");
 }
@@ -67,7 +67,7 @@ struct TagScope_140f8a260 {
 NiVisController* NiVisController::Clone(void* kCloning /* name src: FO4_PDB */) {
     SKD_FN(140f8a130);
     ModuleTlsBlock** tlsBase = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium) TLS block pointer
-    int* tagSlot = (int*)&tlsBase[g_tls_index]->allocTag;  // src: GUESS (medium) per-thread tag word
+    int* tagSlot = (int*)&tlsBase[g_tls_index]->memContext;  // src: GUESS (medium) per-thread tag word
     TagScope tag(tagSlot);
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
@@ -153,7 +153,7 @@ L13:
     targetRaw->flags = targetFlagsOld;
     resultByte = resultFlags;
     if ((prevTargetFlagByte & 1) && out)
-        ((Struct_140f8a340_timeAndFlags*)timeAndFlags)->unk04 |= 0x1000u;
+        ((Struct_140f8a340_timeAndFlags*)timeAndFlags)->flags |= 0x1000u;
     return resultByte;
 }
 

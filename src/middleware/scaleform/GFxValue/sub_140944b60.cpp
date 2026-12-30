@@ -9,7 +9,7 @@ namespace {
 // Struct_140944b60_unk28: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140944b60_unk28 {
     unsigned char _pad_0[0x10];
-    double unk10;  // 10
+    double zoomDirection;  // 10  src: GUESS (low)
 };
 }
 
@@ -17,7 +17,7 @@ namespace {
 // Struct_140944b60_unk18: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140944b60_unk18 {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* movieView;  // 10  src: GUESS (low)
 };
 }
 
@@ -103,7 +103,7 @@ struct Provider {
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140944b60(InventoryMenu* menu /* src: GUESS (medium) */) {
     uintptr_t movieOwner = *(unsigned long long*)&menu->depthPriority;
-    double delegateArg = ((Struct_140944b60_unk28*)(unsigned long long)menu->fxDelegate)->unk10;
+    double delegateArg = ((Struct_140944b60_unk28*)(unsigned long long)menu->fxDelegate)->zoomDirection;
     GFxValue val(delegateArg);
 
     if ((val == GFxValue(-1.0) &&
@@ -116,7 +116,7 @@ extern "C" void sub_140944b60(InventoryMenu* menu /* src: GUESS (medium) */) {
          Inventory3DManager_ToggleItemZoom(g_pInventory3DManager))) {
         Provider response;
         FxValue_AssignAndInvokeCall(
-            ((Struct_140944b60_unk18*)movieOwner)->unk10,
+            ((Struct_140944b60_unk18*)movieOwner)->movieView,
             "ToggleMenuFade",
             &response,
             nullptr);

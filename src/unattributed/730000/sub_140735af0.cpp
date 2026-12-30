@@ -8,13 +8,13 @@ namespace {
 // Struct_140735af0_a0: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 1 accesses, class not known)
 struct Struct_140735af0_a0 {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long capacity;  // 08  src: GUESS (medium)
 };
 }
 
 extern "C" void sub_140735af0(long long* self, u64* value /* src: GUESS (medium) */) {
     ArrFunctor allocator(self);  // src: GUESS (medium) functor passed to the allocator
     unsigned slot;  // src: GUESS (high) index returned by the allocator, 0xFFFFFFFF = none
-    GUARD(slot = BSTArrayBase_AddUninitialized(self + 2, &allocator, (int)((Struct_140735af0_a0*)self)->unk08, 8));
+    GUARD(slot = BSTArrayBase_AddUninitialized(self + 2, &allocator, (int)((Struct_140735af0_a0*)self)->capacity, 8));
     if (slot != 0xFFFFFFFFu) ((unsigned long long*)(*self))[(unsigned long long)slot] = *value;
 }

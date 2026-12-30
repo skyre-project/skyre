@@ -5,7 +5,7 @@
 namespace {
 // Struct_140b50d60_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b50d60_self {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x38];
     void* entries;                        // 40  src: GUESS (medium)
     unsigned int capacityAndFlags;                 // 48  src: GUESS (medium)
@@ -22,11 +22,11 @@ extern "C" char* hkStringPtr_ctor_a77c0(void* subobj /* src: GUESS (medium) */);
 
 extern "C" void sub_140b50d60(Struct_140b50d60_self* self /* src: GUESS (high) */) {
     if (self) {
-        self->unk00 = hkpConstraintInstance_vftable;
+        self->vtbl = hkpConstraintInstance_vftable;
         self->entries = 0;
         self->capacityAndFlags = 0x80000000;
         hkStringPtr_ctor_a77c0(&self->name);
         self->uid = 0xFFFFFFF0;
-        self->unk00 = hkpConstraintChainInstance_vftable;
+        self->vtbl = hkpConstraintChainInstance_vftable;
     }
 }

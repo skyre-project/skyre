@@ -52,7 +52,7 @@ namespace {
 // Struct_14047f670_refHolder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14047f670_refHolder {
     unsigned char _pad_0[0x70];
-    unsigned char unk70[0x8];  // 70  src: SHAPE (embedded object: address only)
+    unsigned char extraList[0x8];  // 70  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESObjectREFR)
 };
 static_assert(sizeof(Struct_14047f670_refHolder) == 0x78, "Struct_14047f670_refHolder layout");
 }
@@ -263,7 +263,7 @@ unsigned char BGSProcedureSandboxExecState::MoveToNextLocation() {
         BSPointerHandleManagerInterface_GetSmartPointer(&this->centerRefHandle, &g.p);
         Struct_14047f670_refHolder* refHolder = (Struct_14047f670_refHolder*)g.p;  // src: GUESS (medium)
         if (refHolder && !((this->nextTimeToChangeLocations - AITimer_fTimer) > 0.0f)) {
-            TESObjectREFR* target = ExtraDataList_GetLinkedRef((char*)&refHolder->unk70, 0);  // src: GUESS (medium)
+            TESObjectREFR* target = ExtraDataList_GetLinkedRef((char*)&refHolder->extraList, 0);  // src: GUESS (medium)
             if (!target || ((char*)target) == (char*)refHolder) {
                 this->mightHaveNextLocation = 0;
             } else {

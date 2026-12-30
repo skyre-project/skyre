@@ -9,7 +9,7 @@ namespace {
 struct Struct_1408bd120_self {
     unsigned char _pad_0[0x20];
     void* ref;                        // 20  src: GUESS (medium)
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
+    unsigned char position[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408bd120_self) == 0x30, "Struct_1408bd120_self layout");
 }
@@ -28,5 +28,5 @@ extern "C" void sub_1408bd120(Struct_1408bd120_self* self /* src: GUESS (high) *
         if (oldRef && _InterlockedExchangeAdd((volatile long*)&oldRef->_refCount, -1) == 1)
             oldRef->DeleteThis();
     }
-    stream->LoadDataEndian(&self->unk28, 12);
+    stream->LoadDataEndian(&self->position, 12);
 }

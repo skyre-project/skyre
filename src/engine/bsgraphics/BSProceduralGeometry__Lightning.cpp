@@ -214,7 +214,7 @@ namespace {
 // Struct_141006bd0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141006bd0_self {
     unsigned char _pad_0[0x6];
-    unsigned short unk06;  // 06
+    unsigned short subdivisionCount;  // 06  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141006bd0_self) == 0x8, "Struct_141006bd0_self layout");
 }
@@ -690,7 +690,7 @@ long long BSProceduralGeometry__Lightning::OffsetHelper(char* buf /* src: GUESS 
 __int64 BSProceduralGeometry__Lightning::GetRandomBranchPos(void* self__p, float* vec3Records /* src: GUESS (medium) */, float* outVec /* src: GUESS (high) */) {
     SKD_FN(141006bd0);
     Struct_141006bd0_self* self /* src: GUESS (medium) */ = (Struct_141006bd0_self*)self__p;
-    unsigned slotCount = 1u << (self->unk06 - 1);  // src: GUESS (low)
+    unsigned slotCount = 1u << (self->subdivisionCount - 1);  // src: GUESS (low)
     Opaque_141006bd0_rngState* rngState = (Opaque_141006bd0_rngState*)GetSharedRandomGenerator();  // src: GUESS (medium)
     unsigned pairIndex = 4u * ((unsigned int (*)(void* rng, unsigned int n))BSRandom_UnsignedInt)(rngState, slotCount);  // src: GUESS (medium)
     // average the vec3 at pairIndex and the next one

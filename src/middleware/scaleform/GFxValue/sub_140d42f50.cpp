@@ -95,7 +95,7 @@ namespace {
 // Struct_140d42f50_root: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of GFxMovieRoot at the same offsets
 struct Struct_140d42f50_root {
-    Struct_140d42f50_unk00* unk00;  // 00
+    Struct_140d42f50_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x25E0];
     void* TopmostLevelCharacters;                      // 25E8
     unsigned long long TopmostLevelCharacters_Size;         // 25F0
@@ -145,12 +145,12 @@ extern "C" void sub_140d42f50(Struct_140d42f50_root* root, Struct_140d42f50_ch* 
         a.data = nullptr;
         a.size = 0;
         a.cap = 0;
-        a.heap = (*(void* (**)(char*))(root->unk00)->unk1E8)((char*)root);
+        a.heap = (*(void* (**)(char*))(root->vtbl)->unk1E8)((char*)root);
         GArr b;
         b.data = nullptr;
         b.size = 0;
         b.cap = 0;
-        b.heap = (*(void* (**)(char*))(root->unk00)->unk1E8)((char*)root);
+        b.heap = (*(void* (**)(char*))(root->vtbl)->unk1E8)((char*)root);
 
         Struct_140d42f50_lastA* lastA = nullptr;
         for (Struct_140d42f50_c* c = (Struct_140d42f50_c*)ch; c; c = c->parent) {

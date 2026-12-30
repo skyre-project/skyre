@@ -8,8 +8,8 @@
 namespace {
 // Struct_140ca15f0_v11: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ca15f0_v11 {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long name;                    // 00  src: GUESS (medium)
+    long long address;                    // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ca15f0_v11) == 0x10, "Struct_140ca15f0_v11 layout");
 }
@@ -40,8 +40,8 @@ extern "C" long long sub_140ca15f0(hkPackfileSectionHeader* self, char* sectionB
         if (exports->count == (int)(exports->cap & 0x3fffffff))
             hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, exports, 0x10);
         Struct_140ca15f0_v11* entry = &((Struct_140ca15f0_v11*)exports->data)[(int)(exports->count)++];
-        entry->unk08 = (long long)(sectionBegin + savedResult);
-        entry->unk00 = unk00;
+        entry->address = (long long)(sectionBegin + savedResult);
+        entry->name = unk00;
     }
     return result;
 }

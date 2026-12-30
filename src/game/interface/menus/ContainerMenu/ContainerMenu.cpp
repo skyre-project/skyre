@@ -23,7 +23,7 @@ namespace {
 // Struct_1409132f0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409132f0_p {
     unsigned char _pad_0[0x40];
-    unsigned long long unk40;  // 40
+    unsigned long long baseObject;  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409132f0_p) == 0x48, "Struct_1409132f0_p layout");
 }
@@ -210,13 +210,13 @@ void ContainerMenu::UpdateDroppedItems() {
             if (refA.p) {
                 unsigned long long keyA;  // src: GUESS (low)
                 // when this's filter count is 0 every entry passes, otherwise the key must match
-                if (this->updatedObjects.size == 0 || (keyA = ((Struct_1409132f0_p*)refA.p)->unk40, BSTArray_BinarySearch_U64((char*)&this->updatedObjects, &keyA))) {
+                if (this->updatedObjects.size == 0 || (keyA = ((Struct_1409132f0_p*)refA.p)->baseObject, BSTArray_BinarySearch_U64((char*)&this->updatedObjects, &keyA))) {
                     ContainerMenu_AddDroppedItem((char*)this, (void**)&refA.p);
                 }
             }
             if (refB.p) {
                 unsigned long long keyB;  // src: GUESS (low)
-                if (this->updatedObjects.size == 0 || (keyB = ((Struct_1409132f0_p*)refB.p)->unk40, BSTArray_BinarySearch_U64((char*)&this->updatedObjects, &keyB))) {
+                if (this->updatedObjects.size == 0 || (keyB = ((Struct_1409132f0_p*)refB.p)->baseObject, BSTArray_BinarySearch_U64((char*)&this->updatedObjects, &keyB))) {
                     ContainerMenu_AddDroppedItem((char*)this, (void**)&refB.p);
                 }
             }

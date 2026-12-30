@@ -5,7 +5,7 @@
 namespace {
 // Struct_1413455f0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413455f0_self {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
     unsigned char shards[0x80];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
@@ -23,7 +23,7 @@ extern "C" void* bnet_CriticalSection_ctor(void* cs);  // 1412ed460
 
 extern "C" void* sub_1413455f0(Struct_1413455f0_self* self) {
     try {
-        self->unk00 = bnet_ProducerConsumerQueue_Job_ThreadSafe_vftable;
+        self->vtbl = bnet_ProducerConsumerQueue_Job_ThreadSafe_vftable;
         self->unk08 = 0;
         EHVectorConstructorIterator(&self->shards, 0x40, 2, (void(__cdecl*)(void*))bnet_JobShard_ctor_f9660, (void(__cdecl*)(void*))bnet_JobShard_dtor_f9f20);
         self->unk90 = 0;

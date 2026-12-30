@@ -18,7 +18,7 @@ namespace {
 // Struct_140192e40_ref: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140192e40_ref {
     unsigned char _pad_0[0x60];
-    void* unk60;  // 60
+    void* parentCell;  // 60  src: GUESS (low) (field of TESObjectREFR)
 };
 static_assert(sizeof(Struct_140192e40_ref) == 0x68, "Struct_140192e40_ref layout");
 }
@@ -47,7 +47,7 @@ void AttachDistant3DTask::PostProcess_140192e40() {
     } else {
         // ref is still loaded but not yet attached: finish the attach and lock its 3D
         TESObjectREFR_Set3DSimple((TESObjectREFR*)this->ref, this->node);
-        g_tes->AttachModel((TESObjectREFR*)this->ref, (TESObjectCELL*)((Struct_140192e40_ref*)this->ref)->unk60, 0, false, 0);
+        g_tes->AttachModel((TESObjectREFR*)this->ref, (TESObjectCELL*)((Struct_140192e40_ref*)this->ref)->parentCell, 0, false, 0);
         TESObjectREFR_SetHasTemp3D((TESObjectREFR*)this->ref, true);
     }
 }

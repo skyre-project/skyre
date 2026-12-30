@@ -76,7 +76,7 @@ struct MemoryManager;
 namespace {
 // Struct_140f07b20_tempBuf: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140f07b20_tempBuf {
-    unsigned long long unk00;           // 00
+    unsigned long long vertexDesc;           // 00  src: GUESS (low)
     unsigned long long triPtr;           // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140f07b20_tempBuf) == 0x10, "Struct_140f07b20_tempBuf layout");
@@ -85,7 +85,7 @@ namespace {
 // Struct_140f07b20_triSource: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140f07b20_triSource {
     unsigned char _pad_0[0x20];
-    unsigned long long unk20;           // 20
+    unsigned long long vertexDesc;           // 20  src: GUESS (low)
     unsigned long long triPtr;           // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140f07b20_triSource) == 0x30, "Struct_140f07b20_triSource layout");
@@ -392,7 +392,7 @@ void NiSkinPartition__Partition::SaveBinary(NiStream* stream /* src: GUESS (high
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     }
     Struct_140f07b20_tempBuf* tempBuf = (Struct_140f07b20_tempBuf*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, false);  // src: GUESS (medium) 16-byte scratch block
-    tempBuf->unk00 = triSource->unk20;
+    tempBuf->vertexDesc = triSource->vertexDesc;
     uint64_t triPtr = triSource->triPtr;  // src: GUESS (medium) triangle data pointer
     tempBuf->triPtr = triPtr;
 

@@ -7,7 +7,7 @@
 namespace {
 // Struct_140de2150_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140de2150_v4 {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140de2150_v4) == 0x8, "Struct_140de2150_v4 layout");
 }
@@ -15,7 +15,7 @@ static_assert(sizeof(Struct_140de2150_v4) == 0x8, "Struct_140de2150_v4 layout");
 namespace {
 // Struct_140de2150_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140de2150_self {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x18];
     void* unk20;  // 20
     unsigned char _pad_28[0xE0];
@@ -39,12 +39,12 @@ extern "C" void crt_global_delete();  // 141177a80
 
 extern "C" void* sub_140de2150(Struct_140de2150_self* prototype /* src: GUESS (medium) */, char flags) {
     Struct_140de2150_self* self = prototype;
-    self->unk00 = GASPrototype_GASBlurFilterObject_GASEnvironment_vftable;
+    self->vtbl = GASPrototype_GASBlurFilterObject_GASEnvironment_vftable;
     self->unk20 = GASPrototype_GASBlurFilterObject_GASEnvironment_vftable_20;
     Struct_140de2150_v4* unk108 = (Struct_140de2150_v4*)&self->prototypeBase;
-    unk108->unk00 = GASPrototype_GASBlurFilterObject_GASEnvironment_vftable_108;
+    unk108->vtbl = GASPrototype_GASBlurFilterObject_GASEnvironment_vftable_108;
     GASPrototypeBase_dtor((Rec*)unk108);
-    self->unk00 = GASBlurFilterObject_vftable;
+    self->vtbl = GASBlurFilterObject_vftable;
     self->unk20 = GASBlurFilterObject_vftable_GASObjectInterface;
     GASBitmapFilterObject_dtor((char*)self);
     if (flags & 1) {

@@ -68,7 +68,7 @@ namespace {
 struct Struct_1405db4e0_targetRef {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0xC];
-    unsigned int unk10;  // 10
+    unsigned int formFlags;  // 10  src: GUESS (low) (field of TESObjectREFR)
 };
 static_assert(sizeof(Struct_1405db4e0_targetRef) == 0x14, "Struct_1405db4e0_targetRef layout");
 }
@@ -253,7 +253,7 @@ unsigned int ReferenceEffect::Update_1405db4e0(float deltaTime /* src: GUESS (me
     guard.p = &targetRef->unk00;
     unsigned char result = 0;  // src: GUESS (low)
     bool shouldLatch = false;  // src: GUESS (medium)
-    if (targetRef && !(targetRef->unk10 & 0x820)) {
+    if (targetRef && !(targetRef->formFlags & 0x820)) {
         Struct_1405db4e0_vt0* targetVtable = (Struct_1405db4e0_vt0*)*(char**)targetRef;
         FnI getNodeFunction = ((FnI)((const TESObjectREFR_vtbl*)targetVtable)->Get3D2);  // class: GUESS (confidence: medium) (read, not recorded)
         if (getNodeFunction(targetRef)) {

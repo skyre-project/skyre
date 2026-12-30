@@ -716,14 +716,14 @@ namespace {
 // Struct_1409d26f0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of StoryEventArguments at the same offsets
 struct Struct_1409d26f0_self {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned int firstArgMemberId;                 // 08
     unsigned int secondArgMemberId;                 // 0C
     unsigned int thirdArgMemberId;                 // 10
     unsigned int fourthArgMemberId;                 // 14
     unsigned char _pad_18[0x8];
     void* eventInfo;                        // 20  src: GUESS (low)
-    void* unk28;                        // 28
+    void* virtualMachine;                        // 28  src: GUESS (medium)
     unsigned int argumentCount;                 // 30
     unsigned char _pad_34[0x4];
 };
@@ -1627,7 +1627,7 @@ void* StoryEventArguments::Construct_1409d26f0(StoryEventPayload* eventInfo /* s
     SKD_FN(1409d26f0);
     Struct_1409d26f0_self* self /* src: GUESS (medium) */ = (Struct_1409d26f0_self*)this;
     // Vtable pointer of the object being constructed.
-    self->unk00 = SkyrimScript_EmptyStoryEventArgConverter_SkyrimScript_vftable_2;
+    self->vtbl = SkyrimScript_EmptyStoryEventArgConverter_SkyrimScript_vftable_2;
     // Each slot is a lookup via sub_140533280 (FindEntryIndex) in a table from sub_14036dc90.
     unsigned eventId1 = eventInfo->eventId;  // src: GUESS (medium)
     int lookupKey1 = (key1[1] << 8) + key1[0];  // src: GUESS (medium)
@@ -1646,7 +1646,7 @@ void* StoryEventArguments::Construct_1409d26f0(StoryEventPayload* eventInfo /* s
     BGSStoryEventManager* table4 = (BGSStoryEventManager*)BGSStoryEventManager_func();  // src: GUESS (medium)
     self->fourthArgMemberId = table4->FindEntryIndex(eventId4, lookupKey4);  // src: GUESS (low)
     self->eventInfo = eventInfo;
-    self->unk28 = extra;
+    self->virtualMachine = extra;
     self->argumentCount = 4;
     return self;  // src: GUESS (low)
 }

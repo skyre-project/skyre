@@ -26,7 +26,7 @@ static_assert(sizeof(Struct_14130c810_rdi) == 0x28, "Struct_14130c810_rdi layout
 namespace {
 // Struct_14130c810_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14130c810_self {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];
     void* unk18;  // 18
     unsigned char _pad_20[0xC0];
@@ -50,7 +50,7 @@ static_assert(sizeof(Struct_14130c810_self) == 0x170, "Struct_14130c810_self lay
 namespace {
 // Struct_14130c810_v: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14130c810_v {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned int refCount;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     unsigned char criticalSection[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
@@ -79,12 +79,12 @@ extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long lon
 extern "C" void* sub_14130c810(void* object /* src: GUESS (low) */, void* eventPtr /* src: GUESS (medium) */, void* callback /* src: GUESS (medium) */) {
     Struct_14130c810_self* self = (Struct_14130c810_self*)object;
     bnet_TaskList_ctor(object);
-    self->unk00 = bnet_Composite_NonThreadSafe_vftable;
+    self->vtbl = bnet_Composite_NonThreadSafe_vftable;
     self->unk18 = bnet_Composite_NonThreadSafe_vftable_for_IJobCollection;
     self->jobQueue = bnet_ProducerConsumerQueue_Job_NonThreadSafe_vftable;
     self->unkE8 = 0;
     EHVectorConstructorIterator(&self->jobLists, 0x18, 2, std_vector_ctor_09fe0, std_vector_dtor_0a340);
-    self->unk00 = bnet_Sequence_NonThreadSafe_vftable;
+    self->vtbl = bnet_Sequence_NonThreadSafe_vftable;
     self->unk18 = bnet_Sequence_NonThreadSafe_vftable_for_IJobCollection;
     Struct_14130c810_rdi* rdi = (Struct_14130c810_rdi*)&self->asyncOperation;
     bnet_AsyncOperation_ctor(rdi);
@@ -92,11 +92,11 @@ extern "C" void* sub_14130c810(void* object /* src: GUESS (low) */, void* eventP
     rdi->proxy = 0;
     Struct_14130c810_v* v = (Struct_14130c810_v*)g_bnet_ModDetails_dtor_pItem(0x38);
     v->refCount = 1;
-    v->unk00 = bnet_impl_SharedMutex_vftable;
+    v->vtbl = bnet_impl_SharedMutex_vftable;
     bnet_CriticalSection_ctor(&v->criticalSection);
     rdi->state = v;
     rdi->unk20 = 0;
-    self->unk00 = bnet_Telemetry_EventOperation_vftable;
+    self->vtbl = bnet_Telemetry_EventOperation_vftable;
     self->unk18 = bnet_Telemetry_EventOperation_vftable_for_IJobCollection;
     rdi->vtbl = bnet_Telemetry_EventOperation_vftable_for_Observable;
     (*(void (**)(void*, void*))(*(char**)callback + 0x18))(callback, &self->callback);

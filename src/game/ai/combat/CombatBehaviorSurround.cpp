@@ -65,7 +65,7 @@ static_assert(sizeof(Struct_1408835e0_subObj) == 0xBC, "Struct_1408835e0_subObj 
 namespace {
 // Struct_1408835e0_newObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408835e0_newObj {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned char _refCount[0x30];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of CombatPath)
     void* unk38;                        // 38
     float targetX;                        // 40  src: GUESS (medium)
@@ -189,7 +189,7 @@ void CombatBehaviorSurround::Enter() {
     SKD_FN(1408835e0);
     s64* procSlot /* src: GUESS (medium) */ = (s64*)this;
     ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[_tls_index];  // src: GUESS (medium)
-    Struct_1408835e0_actorMgr* actorMgr = (Struct_1408835e0_actorMgr*)tlsBase->unk6A0;  // src: GUESS (low)
+    Struct_1408835e0_actorMgr* actorMgr = (Struct_1408835e0_actorMgr*)tlsBase->currentThread;  // src: GUESS (low)
     Struct_1408835e0_combatState* combatState = (actorMgr->behaviorContext)->unk20;  // src: GUESS (low)
 
     Actor* actorA;  // src: GUESS (low) [retyped actorA -> Actor: GUESS (confidence: medium), read off the code]
@@ -210,7 +210,7 @@ void CombatBehaviorSurround::Enter() {
     if (handleA) {
         BSPointerHandleManagerInterface_GetSmartPointer_676c0(&refPairA.h, &guardA.p);
         actorA = (Actor*)guardA.p;
-        actorMgr = (Struct_1408835e0_actorMgr*)tlsBase->unk6A0;
+        actorMgr = (Struct_1408835e0_actorMgr*)tlsBase->currentThread;
     }
     guardA.copy = (char*)actorA;
 
@@ -233,7 +233,7 @@ void CombatBehaviorSurround::Enter() {
     if (handleB) {
         BSPointerHandleManagerInterface_GetSmartPointer_676c0(&refPairB.h, &guardB.p);
         actorB = (Actor*)guardB.p;
-        actorMgr = (Struct_1408835e0_actorMgr*)tlsBase->unk6A0;
+        actorMgr = (Struct_1408835e0_actorMgr*)tlsBase->currentThread;
     }
     guardB.copy = (char*)actorB;
 
@@ -299,7 +299,7 @@ void CombatBehaviorSurround::Enter() {
                 newObj->targetZ = pz;
                 newObj->midDist = midDist;
                 _mm_storeu_ps((float*)&newObj->unk50, tailVec);
-                newObj->unk00 = vtbl_14195b450;
+                newObj->vtbl = vtbl_14195b450;
             } else {
                 newObj = nullptr;
             }
@@ -323,7 +323,7 @@ void CombatBehaviorSurround::Enter() {
 
 done:
     if (!*procSlot) {
-        Struct_1408835e0_actorMgr* mgr2 = (Struct_1408835e0_actorMgr*)tlsBase->unk6A0;  // src: GUESS (low)
+        Struct_1408835e0_actorMgr* mgr2 = (Struct_1408835e0_actorMgr*)tlsBase->currentThread;  // src: GUESS (low)
         CombatBehaviorThread_SetStatus((char*)mgr2, (char*)1);
         CombatBehaviorThread_Ascend((char*)mgr2);
     }

@@ -39,9 +39,9 @@ namespace {
 // Struct_140172b80_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140172b80_ref {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int formFlags;  // 10  src: GUESS (low) (field of TESObjectREFR)
     unsigned char _pad_14[0x5C];
-    unsigned char unk70[0x8];  // 70  src: SHAPE (embedded object: address only)
+    unsigned char extraList[0x8];  // 70  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESObjectREFR)
 };
 static_assert(sizeof(Struct_140172b80_ref) == 0x78, "Struct_140172b80_ref layout");
 }
@@ -134,7 +134,7 @@ void ExtraDataList::ForEachAliasInExtraInstanceArray(SkyrimVM__EventRelayFunctor
     Struct_140172b80_ref* ref = 0;  // src: GUESS (medium) object resolved from the id
     BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&formId, &ref);
     ExtraDataList* list = this;  // src: GUESS (medium) list to search, may be the ref's own list
-    if (ref != 0 && ((ref->unk10 >> 5) & 1) != 0) list = (ExtraDataList*)&ref->unk70;
+    if (ref != 0 && ((ref->formFlags >> 5) & 1) != 0) list = (ExtraDataList*)&ref->extraList;
     ExtraAliasInstanceArray* found88 = (ExtraAliasInstanceArray*)BaseExtraList_GetExtraByType(list, 0x88);  // src: GUESS (low) extra of type 0x88
     if (found88 != 0) found88->ForEachAlias((long long*)a);
     if (ref != 0) Rel28(ref);

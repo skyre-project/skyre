@@ -6,7 +6,7 @@ namespace {
 // Struct_140576400_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140576400_self {
     unsigned char _pad_0[0x18];
-    unsigned int unk18;                 // 18
+    unsigned int state;                 // 18  src: GUESS (low)
     unsigned int count;                 // 1C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140576400_self) == 0x20, "Struct_140576400_self layout");
@@ -15,6 +15,6 @@ static_assert(sizeof(Struct_140576400_self) == 0x20, "Struct_140576400_self layo
 extern "C" void sub_140576400(Struct_140576400_self* self) {
     uint32_t count = self->count;
     if (!count || (self->count = --count) == 0) {
-        self->unk18 = 2;
+        self->state = 2;
     }
 }

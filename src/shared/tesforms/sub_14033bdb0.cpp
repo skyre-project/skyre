@@ -20,9 +20,9 @@ namespace {
 // Struct_14033bdb0_tlsBase: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14033bdb0_tlsBase {
     unsigned char _pad_0[0x600];
-    char unk600;  // 600
+    char systemOutput;  // 600  // src: LE_MAP (Script::m_bSystemOutput)
     unsigned char _pad_601[0x1F];
-    void* pendingLoc;  // 620  src: GUESS (low)
+    void* scopeQuest;  // 620  // src: LE_MAP (Script::pScopeQuest)
 };
 static_assert(sizeof(Struct_14033bdb0_tlsBase) == 0x628, "Struct_14033bdb0_tlsBase layout");
 }
@@ -37,7 +37,7 @@ extern "C" char sub_14033bdb0(TESObjectREFR* self /* src: GUESS (low) */, Opaque
     ModuleTlsBlock** tlsSlots = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (low)
     Struct_14033bdb0_tlsBase* tlsBase = (Struct_14033bdb0_tlsBase*)tlsSlots[g_tls_index];  // src: GUESS (medium)
     *(unsigned long long*)outValue = 0;
-    Opaque_14033bdb0_pendingLoc* pendingLoc = (Opaque_14033bdb0_pendingLoc*)tlsBase->pendingLoc;  // src: GUESS (low)
+    Opaque_14033bdb0_pendingLoc* pendingLoc = (Opaque_14033bdb0_pendingLoc*)tlsBase->scopeQuest;  // src: GUESS (low)
     if (pendingLoc) {
         typedef void* (*F1)(char*);
         BGSLocation* loc = (BGSLocation*)((F1)TESQuest_GetAliasedLoc)((char*)pendingLoc);  // src: GUESS (medium)
@@ -46,7 +46,7 @@ extern "C" char sub_14033bdb0(TESObjectREFR* self /* src: GUESS (low) */, Opaque
             if (loc->cleared)
                 *(unsigned long long*)outValue = 0x3FF0000000000000ULL;
             // debug byte gates the log line
-            if (tlsBase->unk600)
+            if (tlsBase->systemOutput)
                 ConsoleLog_PrintLine(g_pConsoleLog, str_LocationClearedF, *outValue);
         }
     }

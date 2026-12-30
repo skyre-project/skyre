@@ -95,7 +95,7 @@ namespace {
 // Struct_1403c6630_raceRef: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1403c6630_raceRef {
     unsigned char _pad_0[0x258];
-    long long unk258;  // 258
+    long long voiceTypes;  // 258  src: GUESS (medium)
 };
 }
 
@@ -121,7 +121,7 @@ namespace {
 // Struct_1403cbca0_prevNode: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 1 accesses, class not known)
 struct Struct_1403cbca0_prevNode {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long next;  // 08  src: GUESS (medium)
 };
 }
 
@@ -139,7 +139,7 @@ namespace {
 // Struct_1403bfe40_listEntry: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1403bfe40_listEntry {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int tintType;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403bfe40_listEntry) == 0x14, "Struct_1403bfe40_listEntry layout");
 }
@@ -176,7 +176,7 @@ namespace {
 // Struct_1403bdd00_apCopy: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403bdd00_apCopy {
     unsigned char _pad_0[0x190];
-    unsigned char unk190[0x70];         // 190  src: SHAPE (embedded object: address only)
+    unsigned char playerSkills[0x70];         // 190  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESNPC)
     void* unk200;                       // 200
 };
 static_assert(sizeof(Struct_1403bdd00_apCopy) == 0x208, "Struct_1403bdd00_apCopy layout");
@@ -503,7 +503,7 @@ static_assert(sizeof(Struct_1403c8d00_record) == 0x18, "Struct_1403c8d00_record 
 namespace {
 // Struct_1403cbca0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403cbca0_node {
-    long long unk00;                    // 00
+    long long npc;                    // 00  src: GUESS (medium)
     long long next;                    // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403cbca0_node) == 0x10, "Struct_1403cbca0_node layout");
@@ -512,7 +512,7 @@ static_assert(sizeof(Struct_1403cbca0_node) == 0x10, "Struct_1403cbca0_node layo
 namespace {
 // Struct_1403c8c00_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403c8c00_entry {
-    unsigned long long unk00;           // 00
+    unsigned long long actorBase;           // 00  src: GUESS (medium)
     unsigned long long unk08;           // 08
     Struct_1403c8c00_entry* next;      // 10  src: GUESS (medium)
 };
@@ -1237,7 +1237,7 @@ void TESNPC::Copy(TESForm* apCopy /* name src: FO4_PDB */) {
     BGSOverridePackCollection_CopyComponent(&(*(void**)&static_cast<BGSOverridePackCollection&>(*this)), apCopy);
     BGSPerkRankArray_CopyComponent((char*)&(*(void**)&static_cast<BGSPerkRankArray&>(*this)), apCopy);
 
-    *(Block2C*)&this->playerSkills.values[0] = *(const Block2C*)((Struct_1403bdd00_apCopy*)apCopy)->unk190;
+    *(Block2C*)&this->playerSkills.values[0] = *(const Block2C*)((Struct_1403bdd00_apCopy*)apCopy)->playerSkills;
     this->gearedUpWeapons = ((TESNPC*)apCopy)->gearedUpWeapons;
     BSFixedString_assign_b11e0((char**)&this->shortName, (char**)&((TESNPC*)apCopy)->shortName);
 
@@ -1496,7 +1496,7 @@ void TESNPC::CalculateBodyTintColor(float* rgbOut /* src: GUESS (high) */, char*
             if (g_pPlayer && formId == 7) BSTArray_CopyFrom(((void* (*)(void*))GetActiveTintingTextureArray)(&g_pPlayer->tintMasks), &effectList);
             for (u32 i = 0; i < effectList.size; ++i) {  // src: GUESS (high) (loop index over effect list)
                 Struct_1403bfe40_listEntry* listEntry = (Struct_1403bfe40_listEntry*)effectList.data[i];  // src: GUESS (medium)
-                if (listEntry && listEntry->unk10 == 6) {
+                if (listEntry && listEntry->tintType == 6) {
                     activeEffect = (Struct_1403bfe40_activeEffect*)(char*)listEntry;
                     break;
                 }
@@ -2767,7 +2767,7 @@ long long TESNPC::GetObjectVoiceType_1403c6630() {
     if (!cachedVoice) {
         char* raceRef = (char*)this->race;  // src: GUESS (medium) (race of this NPC)
         if (raceRef)
-            return (&((Struct_1403c6630_raceRef*)raceRef)->unk258)[(int)::TESActorBase_GetSex(this)];
+            return (&((Struct_1403c6630_raceRef*)raceRef)->voiceTypes)[(int)::TESActorBase_GetSex(this)];
         else
             return 0;
     }
@@ -2977,7 +2977,7 @@ bool TESNPC::HasOverlays() {
             unsigned long long idx = hash & (g_TESNPC_int - 1u);  // src: GUESS (medium) (bucket index)
             Struct_1403c8c00_entry* entry = &((Struct_1403c8c00_entry*)g_TESNPC_ptr_2)[idx];  // src: GUESS (medium) (hash bucket node)
             if (entry->next != 0) {
-                while (entry->unk00 != key) {
+                while (entry->actorBase != key) {
                     entry = entry->next;
                     if ((void*)entry == g_TESNPC_ptr)
                         goto done;
@@ -3076,7 +3076,7 @@ TESNPC* TESNPC::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */)
         if (g_TESNPC_pNPCItemListNode || g_TESNPC_data_3) {
             node = (Struct_1403cbca0_node*)&(*(long long*)&g_TESNPC_data_3);
             prevNode = &(*(long long*)&g_TESNPC_data_3);
-            while (node->unk00 != (long long)this) {
+            while (node->npc != (long long)this) {
                 prevNode = (long long*)node;
                 node = (Struct_1403cbca0_node*)node->next;
                 if (!node)
@@ -3093,7 +3093,7 @@ TESNPC* TESNPC::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */)
                 BSSimpleList_Clear_cd740(lastNode, 0, 0);
                 freed = lastNode;
             } else {
-                ((Struct_1403cbca0_prevNode*)prevNode)->unk08 = node->next;
+                ((Struct_1403cbca0_prevNode*)prevNode)->next = node->next;
                 node->next = 0;
                 BSSimpleList_Clear_cd740(node, 0, 0);
                 freed = (NPCItemListNode*)node;

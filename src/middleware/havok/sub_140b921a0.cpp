@@ -17,10 +17,10 @@ struct Struct_140b921a0_machine {  // hkpMoppObbVirtualMachine, as sub_140b92300
     int low[3];                         // 30
     unsigned int unk3C;                 // 3C
     const hkpMoppCode* code;            // 40
-    int unk48;                          // 48  -1 for a tree that begins with the command 0x0D, else 0
+    int chunkKeyMask;                          // 48  -1 for a tree that begins with the command 0x0D, else 0  src: GUESS (medium)
     unsigned int unk4C;                 // 4C
 };
-static_assert(offsetof(Struct_140b921a0_machine, low) == 0x30 && offsetof(Struct_140b921a0_machine, unk48) == 0x48, "Struct_140b921a0_machine layout");
+static_assert(offsetof(Struct_140b921a0_machine, low) == 0x30 && offsetof(Struct_140b921a0_machine, chunkKeyMask) == 0x48, "Struct_140b921a0_machine layout");
 
 struct Struct_140b921a0_query {  // the box on the coarsest level of the tree
     int high[3];                        // 00
@@ -70,6 +70,6 @@ extern "C" void sub_140b921a0(Struct_140b921a0_machine* self /* src: GUESS (high
     }
 
     const unsigned char* commands = code->data.items;
-    self->unk48 = commands[0] == kTreeStartCommand ? -1 : 0;
+    self->chunkKeyMask = commands[0] == kTreeStartCommand ? -1 : 0;
     hkpMoppObbVirtualMachine_queryAabbOnTree(self, &query, commands, 0);
 }

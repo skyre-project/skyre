@@ -7,9 +7,9 @@ namespace {
 // Struct_140b144d0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b144d0_a2 {
     unsigned char _pad_0[0x10];
-    float unk10;  // 10
+    float lookAtLastTarget;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0xC];
-    unsigned int unk20;                 // 20
+    unsigned int lookAtWeight;                 // 20  src: GUESS (medium)
     unsigned char isTargetInsideLimitCone;                // 24  src: GUESS (medium)
     unsigned char _pad_25[0x3];
 };
@@ -51,8 +51,8 @@ void hkbLookAtModifier::Activate_140b13af0() {
 void hkbLookAtModifier::getInternalState_140b144d0(void* object__p) {
     SKD_FN(140b144d0);
     Struct_140b144d0_a2* object /* src: GUESS (low) */ = (Struct_140b144d0_a2*)object__p;
-    _mm_store_ps(&object->unk10, _mm_load_ps((const float*)&this->lookAtLastTargetWS));
-    object->unk20 = *(const uint32_t*)&this->lookAtWeight;
+    _mm_store_ps(&object->lookAtLastTarget, _mm_load_ps((const float*)&this->lookAtLastTargetWS));
+    object->lookAtWeight = *(const uint32_t*)&this->lookAtWeight;
     object->isTargetInsideLimitCone = this->isTargetInsideLimitCone;
 }
 

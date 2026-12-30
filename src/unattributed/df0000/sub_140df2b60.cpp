@@ -16,8 +16,8 @@ namespace {
 // Struct_140df2b60_entryData: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140df2b60_entryData {
     unsigned char _pad_0[0x28];
-    unsigned short unk28;               // 28
-    unsigned short unk2A;               // 2A
+    unsigned short width;               // 28  src: GUESS (low)
+    unsigned short height;               // 2A  src: GUESS (low)
     unsigned char _pad_2C[0x4];
 };
 static_assert(sizeof(Struct_140df2b60_entryData) == 0x30, "Struct_140df2b60_entryData layout");
@@ -45,8 +45,8 @@ extern "C" void* sub_140df2b60(GFxStateBag* self /* src: GUESS (medium) */, GFxI
     Struct_140e6c7b0* payload = 0;  // src: GUESS (low)
     if ((int)entry->Type == 2) {
         Struct_140df2b60_entryData* entryData = (Struct_140df2b60_entryData*)entry->pFileInfo;  // src: GUESS (low)
-        r9Arg = entryData->unk2A;
-        r8Arg = entryData->unk28;
+        r9Arg = entryData->height;
+        r8Arg = entryData->width;
     } else {
         if ((int)entry->Type == 1)
             payload = (Struct_140e6c7b0*)entry->pFileInfo;

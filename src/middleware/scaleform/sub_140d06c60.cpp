@@ -10,7 +10,7 @@ namespace {
 // Struct_140d06c60_reloadedPinSet: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140d06c60_reloadedPinSet {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long nextInChain;  // 10  src: GUESS (low)
 };
 }
 extern "C" char DAT_141a27a10[];
@@ -31,7 +31,7 @@ extern "C" void sub_140d06c60(GFxResourceLib* self) {
         long long remaining = (long long)pinSet->unk08 + 1;
         do {
             char* reloadedPinSet = (char*)self->PinSet;
-            if (((Struct_140d06c60_reloadedPinSet*)((char*)reloadedPinSet + offset))->unk10 != (long long)-2)
+            if (((Struct_140d06c60_reloadedPinSet*)((char*)reloadedPinSet + offset))->nextInChain != (long long)-2)
                 *(long long*)(offset + reloadedPinSet + 0x10) = -2;
             offset += 0x10;
             --remaining;

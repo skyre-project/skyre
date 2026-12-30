@@ -5,16 +5,16 @@ namespace {
 // Struct_14105bc40_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14105bc40_self {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int position;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    void* unk10;  // 10
+    void* readFn;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14105bc40_self) == 0x18, "Struct_14105bc40_self layout");
 }
 extern "C" int sub_14105bc40(Struct_14105bc40_self* self /* src: GUESS (medium) */, long long object /* src: GUESS (low) */, long long context /* src: GUESS (low) */) {
     int flag = 1;  // src: GUESS (low)
     // Callee receives &flag plus a count of 1; its result is accumulated into self+0x8.
-    int result = (((int (*)(void*, long long, long long, int*, int))self->unk10))(self, object, context, &flag, 1);  // src: GUESS (medium)
-    self->unk08 += result;
+    int result = (((int (*)(void*, long long, long long, int*, int))self->readFn))(self, object, context, &flag, 1);  // src: GUESS (medium)
+    self->position += result;
     return result;
 }

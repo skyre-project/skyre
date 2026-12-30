@@ -6,8 +6,8 @@ namespace {
 // Struct_140d74770_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d74770_self {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x28];          // 28  src: SHAPE (embedded object: address only)
-    unsigned char unk50[0x8];           // 50  src: SHAPE (embedded object: address only)
+    unsigned char mutex[0x28];          // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char waitCondition[0x8];           // 50  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d74770_self) == 0x58, "Struct_140d74770_self layout");
 }
@@ -20,8 +20,8 @@ extern "C" GVClass_141a2d3c0* sub_140d74770(GVClass_141a2d3c0* self, unsigned ch
     GWaitable_ctor(self, b);
     *(void**)self = vtbl_141a2d3c0;
     self->acquireInterface = vtbl_141a2d3d8;
-    GMutex_ctor(((Struct_140d74770_self*)self)->unk28, true, 0);
-    GWaitCondition_ctor(((Struct_140d74770_self*)self)->unk50);
+    GMutex_ctor(((Struct_140d74770_self*)self)->mutex, true, 0);
+    GWaitCondition_ctor(((Struct_140d74770_self*)self)->waitCondition);
     self->unk20 = a;
     self->unk21 = 0;
     return self;

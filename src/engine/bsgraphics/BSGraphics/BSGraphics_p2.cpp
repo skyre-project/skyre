@@ -204,7 +204,7 @@ namespace {
 // Struct_140665d30_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140665d30_target {
     unsigned char _pad_0[0x48];
-    void* unk48;  // 48
+    void* rendererTexture;  // 48  src: GUESS (low) (field of NiSourceTexture)
 };
 static_assert(sizeof(Struct_140665d30_target) == 0x50, "Struct_140665d30_target layout");
 }
@@ -362,7 +362,7 @@ namespace {
 // Struct_141010290_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141010290_target {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* shader;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141010290_target) == 0x10, "Struct_141010290_target layout");
 }
@@ -403,9 +403,9 @@ namespace {
 // Struct_1410187b0_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410187b0_obj {
     unsigned char _pad_0[0x110];
-    float unk110;  // 110
+    float modelBound;  // 110  src: GUESS (medium)
     unsigned char _pad_114[0x24];
-    void* unk138;  // 138
+    void* lineShape;  // 138  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410187b0_obj) == 0x140, "Struct_1410187b0_obj layout");
 }
@@ -447,10 +447,10 @@ namespace {
 struct Struct_141020650_self {
     unsigned char _pad_0[0x10];
     unsigned long long depth;           // 10  src: GUESS (low)
-    unsigned long long unk18;           // 18
+    unsigned long long arraySize;           // 18  src: GUESS (medium)
     unsigned long long mipLevels;           // 20  src: GUESS (low)
     unsigned char _pad_28[0x8];
-    int unk30;  // 30
+    int dimension;  // 30  src: GUESS (medium)
     unsigned char _pad_34[0x4];
 };
 static_assert(sizeof(Struct_141020650_self) == 0x38, "Struct_141020650_self layout");
@@ -776,7 +776,7 @@ using volumetric_lighting::VolumetricLighting_14153df60;
 namespace {
 // Struct_1415416a0_ppTarget: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415416a0_ppTarget {
-    void* unk00;  // 00
+    void* shader;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415416a0_ppTarget) == 0x8, "Struct_1415416a0_ppTarget layout");
 }
@@ -785,7 +785,7 @@ namespace {
 // Struct_1415455c0_DAT_14219e5c0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1415455c0_DAT_14219e5c0 {
     unsigned char _pad_0[0x160];
-    int unk160;  // 160
+    int numPausesGame;  // 160  src: GUESS (low) (field of UI)
 };
 static_assert(sizeof(Struct_1415455c0_DAT_14219e5c0) == 0x164, "Struct_1415455c0_DAT_14219e5c0 layout");
 }
@@ -1023,7 +1023,7 @@ void BSGraphics::SetupBufferedScreenshot(void* slot__p, unsigned int mode /* src
     BSFixedString_Release(&s.p);
     Struct_140665d30_target* target = (Struct_140665d30_target*)slot->cached;  // src: GUESS (medium) (object whose 0x48 field is written)
     void* result = sub_14100ef50(renderer, mode, 3);  // src: GUESS (low) (value stored at +0x48)
-    target->unk48 = result;
+    target->rendererTexture = result;
     BSGraphics_Renderer_Unlock(renderer);
 }
 
@@ -1226,7 +1226,7 @@ BSGraphicsBufferPairRecord* BSGraphics::CreateVertexIndexBuffers(void* owner__p,
     SKD_FN(14100b770);
     Struct_14100b770_owner* owner /* src: GUESS (high) */ = (Struct_14100b770_owner*)owner__p;
     ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium)
-    TagScope_14100b770 tag((int*)&tlsBlock->allocTag, 0x1F);
+    TagScope_14100b770 tag((int*)&tlsBlock->memContext, 0x1F);
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
@@ -1271,7 +1271,7 @@ void BSGraphics::SetPixelShader(void* unused /* src: GUESS (high) */, void* targ
     Struct_141010290_target* target /* src: GUESS (medium) */ = (Struct_141010290_target*)target__p;
     (void)unused;
     g_BSGraphics_SetPixelShader_pBSPixelShaderState = (char*)target;
-    Opaque_141010290_d3dShader* d3dShader = (Opaque_141010290_d3dShader*)(target ? target->unk08 : nullptr);  // src: GUESS (medium) (D3D object at +8 of the shader)
+    Opaque_141010290_d3dShader* d3dShader = (Opaque_141010290_d3dShader*)(target ? target->shader : nullptr);  // src: GUESS (medium) (D3D object at +8 of the shader)
     void* deviceContext = (*(void**)&BSGraphics_pContext);  // src: GUESS (high) (ID3D11DeviceContext passed as first arg to PSSetShader)
     ((void (*)(void*, void*, void*, void*))(*(ID3D11DeviceContext_vtbl**)deviceContext)->PSSetShader)(deviceContext, d3dShader, nullptr, nullptr);
 }
@@ -1409,11 +1409,11 @@ void* BSGraphics::CreateVertexBuffer(unsigned int flags /* src: GUESS (medium) *
         vertexCount, (NiPoint3*)pVerts, (const char*)firstTexCoords, (const char*)secondTexCoords, (const void*)norm, (const void*)tang, (const void*)bitangent, (const void*)clr, (const void*)weights, (const void*)boneIdx, (const void*)a14, (const void*)a15, (const void*)a16,
         buf, &size, nullptr, flags, extra, elemSize);
 
-    ((Struct_1410187b0_obj*)obj)->unk138 = BSGraphics_Renderer_CreateDynamicLineShape(BSGraphics_gRenderer, buf, size, desc, vertexCount, srcData, mode * 2);
+    ((Struct_1410187b0_obj*)obj)->lineShape = BSGraphics_Renderer_CreateDynamicLineShape(BSGraphics_gRenderer, buf, size, desc, vertexCount, srcData, mode * 2);
     BSDynamicLines_Unlock((BSDynamicLines*)obj);
 
     if (pVerts)
-        NiBound_ComputeFromData(&((Struct_1410187b0_obj*)obj)->unk110, vertexCount, pVerts);
+        NiBound_ComputeFromData(&((Struct_1410187b0_obj*)obj)->modelBound, vertexCount, pVerts);
 
     heap->Deallocate((u64)buf);
     return obj;
@@ -1442,10 +1442,10 @@ uint64_t BSGraphics::CalcSubresourceIndex(void* self__p, u64 mip, u64 item, u64 
     const Struct_141020650_self* self = (const Struct_141020650_self*)self__p;
     uint64_t mipLevels = (const uint64_t)self->mipLevels;
     if (mip < mipLevels) {
-        switch ((const int)self->unk30) {
+        switch ((const int)self->dimension) {
         case 2:
         case 3:
-            if (slice == 0 && item < (const uint64_t)self->unk18) {
+            if (slice == 0 && item < (const uint64_t)self->arraySize) {
                 return item * mipLevels + mip;
             }
             break;
@@ -1756,7 +1756,7 @@ void BSGraphics::DispatchVolumetricLightingCompute(void* ppTarget__p, Struct_141
     vec4[2] = sizeZ;
     BSGraphics_Renderer_SetComputeConstants(BSGraphics_gRenderer, vec4, 0x10u);
     BSGraphics_Renderer_CSSetBufferUAV(BSGraphics_gRenderer, 0, ctx);
-    BSImagespaceShader* target = (BSImagespaceShader*)ppTarget->unk00;  // src: GUESS (medium) object whose vtable is dispatched
+    BSImagespaceShader* target = (BSImagespaceShader*)ppTarget->shader;  // src: GUESS (medium) object whose vtable is dispatched
     // vtable slot 0x60: dispatch with X/Y sizes scaled down by 32 (32-thread groups)
     target->DispatchComputeShader(sizeX >> 5, sizeY >> 5, sizeZ);
     ((void (*)(void* self, unsigned int flag, void* x))BSGraphics_Renderer_CSSetStructuredBufferUAV)(BSGraphics_gRenderer, 0, 0);
@@ -1820,7 +1820,7 @@ RenderViewState* BSGraphics::ComputeJitterConstants(Struct_14101e4e0* self /* sr
     out[4] = _mm_set_ps(g_ConfigureTAA_Execute_float_5, g_ConfigureTAA_Execute_float_4, g_ConfigureTAA_Execute_float_3, g_ConfigureTAA_Execute_float_2);
 
     float flag = 1.0f;  // src: GUESS (low)
-    if (!((Struct_1415455c0_DAT_14219e5c0*)UI_pInstance)->unk160)
+    if (!((Struct_1415455c0_DAT_14219e5c0*)UI_pInstance)->numPausesGame)
         flag = 0.0f;
     NiCamera* result = g_pNiCamera;  // src: GUESS (medium)
     out[5] = _mm_set_ps(fTAAEffectThreshold_Display, flag, result->viewFrustum.fFar, result->viewFrustum.fNear);

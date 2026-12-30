@@ -22,7 +22,7 @@ namespace {
 // Struct_1407f7600_sub8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407f7600_sub8 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char arraySize[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1407f7600_sub8) == 0x18, "Struct_1407f7600_sub8 layout");
 }
@@ -78,7 +78,7 @@ Projectile__Manager* Projectile__Manager::Manager() {
         ((char* (*)(void* a))BSTArrayHeapAllocator_ctor)(sub8);
     } catch (...) { throw; }
     try {
-        ((char* (*)(void* a))BSTArrayBase_ctor)(&sub8->unk10);
+        ((char* (*)(void* a))BSTArrayBase_ctor)(&sub8->arraySize);
     } catch (...) { throw; }
     char* sub20 = (char*)&self->limited;  // src: GUESS (low) embedded subobject at +0x20
     try {

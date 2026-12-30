@@ -11,7 +11,7 @@
 namespace {
 // Struct_1410bbe20_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410bbe20_v4 {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned int memSizeAndFlags;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     unsigned long long unk10;           // 10
@@ -74,7 +74,7 @@ extern "C" void sub_1410bbe20(hkBreakableConstraintCinfo* self /* src: GUESS (me
         breakableData->unk10 = 0;
         breakableData->unk18 = 1;
         breakableData->unk30 = 0;
-        breakableData->unk00 = vtbl_141a90058;
+        breakableData->vtbl = vtbl_141a90058;
         breakableData->threshold = 0x41200000;
         breakableData->removeOnBreak = 0;
     }

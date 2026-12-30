@@ -10,7 +10,7 @@ namespace {
 // Struct_14017ebe0_unk00: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14017ebe0_unk00 {
     unsigned char _pad_0[0x28];
-    unsigned int unk28;  // 28
+    unsigned int refCount;  // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14017ebe0_unk00) == 0x2C, "Struct_14017ebe0_unk00 layout");
 }
@@ -33,7 +33,7 @@ extern "C" bool sub_14017ebe0(unsigned* handle /* src: GUESS (high) */, Struct_1
             if (p) RefRelease(RefSub((char*)p));
         }
         if (((e->flags >> 26) & 1) && (e->flags & 0x3f00000) == gen &&
-            (((Struct_14017ebe0_unk00*)out->reference)->unk28 >> 11) == idx)
+            (((Struct_14017ebe0_unk00*)out->reference)->refCount >> 11) == idx)
             goto done;
         *handle = 0;
         p = (Opaque_14017ebe0_np*)out->reference;

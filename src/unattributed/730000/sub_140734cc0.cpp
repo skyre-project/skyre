@@ -6,7 +6,7 @@ namespace {
 // Struct_140734cc0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140734cc0_self {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140734cc0_self) == 0x18, "Struct_140734cc0_self layout");
 }
@@ -20,6 +20,6 @@ struct MemberGuard {
 }
 extern "C" char* sub_140734cc0(Struct_140734cc0_self* self /* src: GUESS (medium) object being torn down */) {
     BSTArrayHeapAllocator_ctor(self);  // src: GUESS (low)
-    MemberGuard g = {(char*)&self->unk10};  // member lives at +0x10, destroyed on scope exit (src: GUESS (low))
+    MemberGuard g = {(char*)&self->count};  // member lives at +0x10, destroyed on scope exit (src: GUESS (low))
     return (char*)self;  // src: GUESS (low)
 }

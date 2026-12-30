@@ -19,7 +19,7 @@ namespace {
 // Struct_140b6bc60_idx: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140b6bc60_idx {
     unsigned char _pad_0[0x2B8];
-    void* unk2B8;  // 2B8
+    void* extendedListeners;  // 2B8  src: GUESS (low) (field of hkpEntity)
 };
 }
 
@@ -100,7 +100,7 @@ extern "C" void sub_140b6bc60(hkpWorld* self, hkpSimulationIsland* island /* src
     if (island->entities.unk08 > 0) {
         do {
             char** entities = (char**)island->entities.unk00;
-            SmallArray* cbArr = *(SmallArray**)&((Struct_140b6bc60_idx*)entities[idx])->unk2B8;
+            SmallArray* cbArr = *(SmallArray**)&((Struct_140b6bc60_idx*)entities[idx])->extendedListeners;
             if (cbArr != nullptr) {
                 for (int k = (int)cbArr->size - 1; k >= 0; --k) {
                     if (cbArr->data[k] != nullptr) {

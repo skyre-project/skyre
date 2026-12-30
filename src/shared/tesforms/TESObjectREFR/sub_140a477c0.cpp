@@ -16,7 +16,7 @@ struct BGSImpactManager;
 namespace {
 // Struct_140a477c0_nodeName: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a477c0_nodeName {
-    void* unk00;  // 00
+    void* nodeName;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a477c0_nodeName) == 0x8, "Struct_140a477c0_nodeName layout");
 }
@@ -39,7 +39,7 @@ extern "C" char sub_140a477c0(BSScript__Internal__VirtualMachine* vm /* src: GUE
             pickDir[0] = dirX;
             pickDir[2] = dirZ;
             pickDir[1] = dirY;
-            return BGSImpactManager_PlayImpactEffect(BGSImpactManager_pInstance, refr, impactData, (const char*)nodeName->unk00, pickDir, pickLength, applyDecal, isSay);
+            return BGSImpactManager_PlayImpactEffect(BGSImpactManager_pInstance, refr, impactData, (const char*)nodeName->nodeName, pickDir, pickLength, applyDecal, isSay);
         }
         errorMsg = str_CannotPlayANoneImpactEffect;
     } else {

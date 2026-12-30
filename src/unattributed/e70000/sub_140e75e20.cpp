@@ -4,7 +4,7 @@
 namespace {
 // Struct_140e75e20_table: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e75e20_table {
-    void* unk00;  // 00
+    void* entries;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e75e20_table) == 0x8, "Struct_140e75e20_table layout");
 }
@@ -16,7 +16,7 @@ extern "C" long long sub_140e75e20(Struct_140e75e20_table* table /* src: GUESS (
     while (remaining > 0) {
         s64 half = remaining >> 1;  // src: GUESS (high)
         // records are 64 bytes each, so index scales by << 6
-        if (pred((char*)table->unk00 + ((half + lo) << 6), *key)) {
+        if (pred((char*)table->entries + ((half + lo) << 6), *key)) {
             lo += half + 1;
             remaining += -1 - half;
         } else {

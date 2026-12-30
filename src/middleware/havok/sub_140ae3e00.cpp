@@ -9,7 +9,7 @@ namespace {
 // Struct_140ae3e00_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ae3e00_a1 {
     unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
+    unsigned short allocSize;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ae3e00_a1) == 0xA, "Struct_140ae3e00_a1 layout");
 }
@@ -29,7 +29,7 @@ extern "C" Obj* sub_140ae3e00(Obj* self /* src: GUESS (high) */, unsigned int de
         ((void (*)(Obj*, unsigned int))crt_global_delete)(self, 0x78);
         return self;
     }
-    unsigned short w = ((Struct_140ae3e00_a1*)self)->unk08;
+    unsigned short w = ((Struct_140ae3e00_a1*)self)->allocSize;
     unsigned int allocSize;
     if (w != 0xFFFF)
         allocSize = w;

@@ -10,7 +10,7 @@ namespace {
 // Struct_1407cf1a0_target: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1407cf1a0_target {
     unsigned char _pad_0[0x218];
-    unsigned int unk218;  // 218
+    unsigned int flags;  // 218  src: GUESS (medium)
     unsigned char _pad_21C[0x30];
     unsigned int unk24C;  // 24C
 };
@@ -26,7 +26,7 @@ char DisableCharacterPitchHandler::executeHandler(Opaque_1407cf1a0_obj* obj /* s
     SKD_FN(1407cf1a0);
     Struct_1407cf1a0_target* target = (Struct_1407cf1a0_target*)Actor_GetCharController((char*)obj);  // src: GUESS (medium)
     if (target) {
-        target->unk218 &= ~0x2000000u;
+        target->flags &= ~0x2000000u;
         target->unk24C = 0;
     }
     return 1;

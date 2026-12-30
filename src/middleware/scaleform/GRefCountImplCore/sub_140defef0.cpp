@@ -18,7 +18,7 @@ static_assert(sizeof(Struct_140defef0_s_2) == 0x20, "Struct_140defef0_s_2 layout
 namespace {
 // Struct_140defef0_v5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140defef0_v5 {
-    char* unk00;                        // 00
+    char* vtbl;                        // 00  src: GUESS (medium)
     int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
@@ -72,7 +72,7 @@ extern "C" unsigned int sub_140defef0(GFxDisplayContextFilters* self, GFxDisplay
         _InterlockedExchangeAdd((volatile long*)&filterRTT->RefCount, 1);
     Struct_140defef0_v5* reloadedFilterRTT = (Struct_140defef0_v5*)d->pFilterRTT;
     if (reloadedFilterRTT && _InterlockedExchangeAdd((volatile long*)&reloadedFilterRTT->refCount, -1) == 1)
-        (*(void (**)(void*, int))(reloadedFilterRTT->unk00))(reloadedFilterRTT, 1);
+        (*(void (**)(void*, int))(reloadedFilterRTT->vtbl))(reloadedFilterRTT, 1);
     d->pFilterRTT = s->pFilterRTT;
     d->mcWidth = s->mcWidth;
     d->mcHeight = s->mcHeight;

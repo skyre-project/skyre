@@ -162,7 +162,7 @@ namespace {
 // Struct_1408ce7d0_sharedObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408ce7d0_sharedObj {
     unsigned char _pad_0[0x70];
-    int unk70;  // 70
+    int refCount;  // 70  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408ce7d0_sharedObj) == 0x74, "Struct_1408ce7d0_sharedObj layout");
 }
@@ -323,7 +323,7 @@ void CombatPathingGoalPolicySearch::Destruct_1408ce7d0() {
     try {
         // Drop the reference on the shared object at +0x38; free it when the count hits zero.
         Struct_1408ce7d0_sharedObj* sharedObj = (Struct_1408ce7d0_sharedObj*)*(char**)&self->losMap;  // src: GUESS (low)
-        if (sharedObj && _InterlockedExchangeAdd((volatile long*)&sharedObj->unk70, -1) == 1) {
+        if (sharedObj && _InterlockedExchangeAdd((volatile long*)&sharedObj->refCount, -1) == 1) {
             ((long long (*)(void* p))BSPathingLOSMap_dtor)(sharedObj);  // destructor (NavMeshSearchLOS::~NavMeshSearchLOS)
             ((void (*)(void* block, unsigned long long size))operator_delete_sized)(sharedObj, 0x78u);  // free storage, size 0x78
         }

@@ -6,7 +6,7 @@ namespace {
 // Struct_140339180_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140339180_obj {
     unsigned char _pad_0[0xF8];
-    char* unkF8;  // F8
+    char* currentProcess;  // F8  src: GUESS (low) (field of Actor)
 };
 static_assert(sizeof(Struct_140339180_obj) == 0x100, "Struct_140339180_obj layout");
 }
@@ -20,8 +20,8 @@ extern "C" unsigned int sub_140339180(TESObjectREFR* self /* src: GUESS (medium)
     if (self) {
         if (((char*)self)[0x1a] == 0x3e)
             obj = (Struct_140339180_obj*)self;
-        if (obj && obj->unkF8)
-            *outValue = (double)(int)AIProcess_GetHigh_GetPlantedExplosive(obj->unkF8);
+        if (obj && obj->currentProcess)
+            *outValue = (double)(int)AIProcess_GetHigh_GetPlantedExplosive(obj->currentProcess);
     }
     return 1;
 }

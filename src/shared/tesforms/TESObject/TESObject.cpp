@@ -30,7 +30,7 @@ namespace {
 // Struct_140275b60_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140275b60_base {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+    unsigned char releaseQueue[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140275b60_base) == 0x38, "Struct_140275b60_base layout");
 }
@@ -161,7 +161,7 @@ static_assert(sizeof(Struct_140275fa0_unk00) == 0x40, "Struct_140275fa0_unk00 la
 namespace {
 // Struct_140275fa0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140275fa0_node {
-    Struct_140275fa0_unk00* unk00;  // 00
+    Struct_140275fa0_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     void* nodeName;  // 10  src: GUESS (low)
 };
@@ -204,7 +204,7 @@ void TESObject::UnClone3D(TESObjectREFR* ref /* src: GUESS (high) */) {
     Struct_140275b60_base* base = (Struct_140275b60_base*)ref->loadedData;  // src: GUESS (medium)
     if (!base)
         return;
-    Struct_14021eab0* listHdr = (Struct_14021eab0*)&base->unk30;  // list header: {+0 head, +8 self, +0x10 mark, +0x18 free, ...}  // src: GUESS (medium)
+    Struct_14021eab0* listHdr = (Struct_14021eab0*)&base->releaseQueue;  // list header: {+0 head, +8 self, +0x10 mark, +0x18 free, ...}  // src: GUESS (medium)
     Struct_140218000* cur;  // src: GUESS (low) [retyped cur -> Struct_140218000: GUESS (confidence: low), read off the code]
     if (listHdr->count != 0) {
         do {
@@ -459,7 +459,7 @@ long long TESObject::FindGeometryByName(const char* cpName /* name src: FO4_PDB 
     SKD_FN(140275fa0);
     Struct_140275fa0_node* pObject /* name src: FO4_PDB */ = (Struct_140275fa0_node*)this;
     if (pObject) {
-        Struct_140275fa0_niNode* niNode = (Struct_140275fa0_niNode*)(*(void* (**)(void*))(pObject->unk00)->unk18)(pObject);  // src: GUESS (medium)
+        Struct_140275fa0_niNode* niNode = (Struct_140275fa0_niNode*)(*(void* (**)(void*))(pObject->vtbl)->unk18)(pObject);  // src: GUESS (medium)
         if (niNode) {
             unsigned int childCount = niNode->childCount;  // src: GUESS (medium)
             if (childCount) {
@@ -475,7 +475,7 @@ long long TESObject::FindGeometryByName(const char* cpName /* name src: FO4_PDB 
             return 0;
         }
         // Leaf: match on the node's name when the vtable check passes.
-        if ((*(long long (**)(void*))(pObject->unk00)->unk38)(pObject)) {
+        if ((*(long long (**)(void*))(pObject->vtbl)->unk38)(pObject)) {
             const char* nodeName = (const char*)pObject->nodeName;  // src: GUESS (medium)
             if (nodeName) {
                 if (!_stricmp(cpName, nodeName))

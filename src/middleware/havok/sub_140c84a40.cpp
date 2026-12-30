@@ -11,7 +11,7 @@ namespace {
 // Struct_140c84a40_r: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c84a40_r {
     unsigned char _pad_0[0x1C];
-    unsigned short unk1C;  // 1C
+    unsigned short contactPointId;  // 1C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c84a40_r) == 0x1E, "Struct_140c84a40_r layout");
 }
@@ -27,6 +27,6 @@ extern "C" hkpCapsuleCapsuleAgent* sub_140c84a40(void* a1, void* a2, void* a3, h
     r->contactMgr = mgr;
     *(void**)r = hkpCapsuleCapsuleAgent_vftable;
     *(unsigned int*)&r->contactPointId = 0xFFFFFFFFu;
-    ((Struct_140c84a40_r*)r)->unk1C = 0xFFFF;
+    ((Struct_140c84a40_r*)r)->contactPointId = 0xFFFF;
     return r;
 }

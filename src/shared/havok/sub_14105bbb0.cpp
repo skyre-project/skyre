@@ -12,16 +12,16 @@ namespace {
 // Struct_14105bbb0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14105bbb0_self {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int position;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    void* unk10;  // 10
+    void* readFn;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14105bbb0_self) == 0x18, "Struct_14105bbb0_self layout");
 }
 
 extern "C" int sub_14105bbb0(Struct_14105bbb0_self* self, Opaque_14105bbb0_arg2* object /* src: GUESS (low) */, Opaque_14105bbb0_arg3* context /* src: GUESS (low) */) {
     int flag = 1;  // src: GUESS (medium) passed by address to callback; initial value 1
-    int callbackResult = (((int (*)(void*, void*, void*, int*, int))self->unk10))(self, object, context, &flag, 1);  // src: GUESS (medium) return value of the callback
-    self->unk08 += callbackResult;  // accumulate callback result into self+0x8
+    int callbackResult = (((int (*)(void*, void*, void*, int*, int))self->readFn))(self, object, context, &flag, 1);  // src: GUESS (medium) return value of the callback
+    self->position += callbackResult;  // accumulate callback result into self+0x8
     return callbackResult;  // src: GUESS (low)
 }

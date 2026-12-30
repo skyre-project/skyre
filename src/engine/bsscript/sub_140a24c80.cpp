@@ -13,7 +13,7 @@ namespace {
 // Struct_140a24c80_settingRec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a24c80_settingRec {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* text;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a24c80_settingRec) == 0x10, "Struct_140a24c80_settingRec layout");
 }
@@ -70,7 +70,7 @@ extern "C" char sub_140a24c80(BSScript__Internal__VirtualMachine* self /* src: G
         strResult = (char**)BSFixedString_ctor_b0f90(&strTmp, str_Empty_19);
         goto LABEL_7;
     }
-    strResult = (char**)BSFixedString_ctor_b0f90(&strTmp, settingRec->unk08);
+    strResult = (char**)BSFixedString_ctor_b0f90(&strTmp, settingRec->text);
 LABEL_7: {
     unsigned long long resultVar[4];  // src: GUESS (medium) (Variant passed to self's vtable)
     VarGuard vg;  // src: GUESS (medium) (RAII guard that clears resultVar)

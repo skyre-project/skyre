@@ -7,7 +7,7 @@
 namespace {
 // Struct_140665160_outSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140665160_outSlot {
-    void* unk00;  // 00
+    void* file;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140665160_outSlot) == 0x8, "Struct_140665160_outSlot layout");
 }
@@ -43,7 +43,7 @@ extern "C" unsigned int sub_140665160(_A0x3b6c7024__MemoryManagerFileFactory* se
     const bool acquired = _InterlockedCompareExchange((volatile long*)&self->lock, 1, 0) == 0;  // src: GUESS (high)
     if (acquired) {
         _mm_mfence();  // full fence: the file is not touched before it is taken
-        outSlot->unk00 = new (&self->singletonBuffer) MemoryManagerFileInit_140665160(a_path);
+        outSlot->file = new (&self->singletonBuffer) MemoryManagerFileInit_140665160(a_path);
     }
     return acquired;
 }

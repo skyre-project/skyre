@@ -19,7 +19,7 @@ namespace {
 // Struct_140d47580_v5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d47580_v5 {
     unsigned char _pad_0[0xF0];
-    Struct_140d47580_v5_unkF0* unkF0;  // F0
+    Struct_140d47580_v5_unkF0* context;  // F0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d47580_v5) == 0xF8, "Struct_140d47580_v5 layout");
 }
@@ -55,6 +55,6 @@ extern "C" long long sub_140d47580(GFxPlaceObject* self, GFxSprite* sprite) {
     GFxMatrix2D_SetIdentity(matrix);
     (*(void (**)(void*, void*))(*(char**)self + 0x40))(self, buf);
     Struct_140d47580_v5* environment = (Struct_140d47580_v5*)((char* (*)(GFxSprite*))sprite->vtbl->vf1C)(sprite);
-    GFxSprite_AddDisplayObject((char*)sprite, buf, (char*)&environment->unkF0->unk10, 0, 0, -1, 4, 0, 0);
+    GFxSprite_AddDisplayObject((char*)sprite, buf, (char*)&environment->context->unk10, 0, 0, -1, 4, 0, 0);
     return ((long long (*)(void*, unsigned long long))GMemory_pGlobalHeap->vtbl->Free)(GMemory_pGlobalHeap, buf[0]);
 }

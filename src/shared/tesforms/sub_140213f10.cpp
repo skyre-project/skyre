@@ -21,7 +21,7 @@ namespace {
 // Struct_140213f10_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140213f10_node {
     unsigned char _pad_0[0x8];
-    Struct_140213f10_node* unk08;  // 08
+    Struct_140213f10_node* baseRtti;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140213f10_node) == 0x10, "Struct_140213f10_node layout");
 }
@@ -97,7 +97,7 @@ extern "C" void sub_140213f10(Struct_140214180* owner /* src: GUESS (medium) */)
                 char* slotBase = g_CollectNodeStatistics_BSTArrayHeapAllocator.data;  // src: GUESS (medium) base of the slot array
                 Struct_140213f10_node* node = (Struct_140213f10_node*)(*(char** (**)(void*))(*(char**)ref.obj + 0x10))(ref.obj);  // src: GUESS (low) class chain walk
                 bool match = false;  // src: GUESS (medium) loaded object derives from expected class
-                for (; node; node = node->unk08) {
+                for (; node; node = node->baseRtti) {
                     if ((char*)node == NiNode_ms_RTTI) {
                         match = true;
                         break;

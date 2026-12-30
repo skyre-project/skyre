@@ -15,7 +15,7 @@ namespace {
 // Struct_140a22050_args: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140a22050_args {
     unsigned char _pad_0[0x38];
-    int unk38;  // 38
+    int argCount;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a22050_args) == 0x3C, "Struct_140a22050_args layout");
 }
@@ -142,7 +142,7 @@ char NativeFunction2::Execute(long long reserved /* src: GUESS (low) */, void* o
     unsigned idx0 = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)*args, (unsigned long long)args);  // src: GUESS (low)
     unsigned idx = idx0;  // src: GUESS (low)
     void* resultObj;  // src: GUESS (medium)
-    if (((Struct_140a22050_args*)args)->unk38 != 0) {
+    if (((Struct_140a22050_args*)args)->argCount != 0) {
         long long variant = BSScript_Stack_GetStackFrameVariable((char*)*args, args, nullptr, idx0);  // src: GUESS (medium)
         resultObj = BSScript_Variable_AsStringReference((Variant_140a22050*)variant);
     } else {
@@ -150,7 +150,7 @@ char NativeFunction2::Execute(long long reserved /* src: GUESS (low) */, void* o
     }
     Opaque_140a22050_resultPtr* resultPtr = (Opaque_140a22050_resultPtr*)resultObj;  // src: GUESS (medium)
     int outFlag;  // src: GUESS (low)
-    if (((Struct_140a22050_args*)args)->unk38 <= 1u) {
+    if (((Struct_140a22050_args*)args)->argCount <= 1u) {
         outFlag = 0;
     } else {
         int* pair = (int*)BSScript_Stack_GetStackFrameVariable((char*)*args, args, (void*)1, idx);  // src: GUESS (medium)

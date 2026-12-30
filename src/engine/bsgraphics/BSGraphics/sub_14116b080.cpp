@@ -11,7 +11,7 @@ namespace {
 // Struct_14116b080_cur: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14116b080_cur {
     unsigned char _pad_0[0x1C];
-    unsigned int unk1C;  // 1C
+    unsigned int menuFlags;  // 1C  src: GUESS (low) (field of IMenu)
 };
 }
 
@@ -84,7 +84,7 @@ extern "C" void sub_14116b080(Struct_1411693c0* self /* src: GUESS (high) */) {
         if (cur == end)
             break;
         // Flag bit 12 of the object's field at +0x1C gates the call.
-        if (((((Struct_14116b080_cur*)(*cur))->unk1C >> 12) & 1) != 0) {
+        if (((((Struct_14116b080_cur*)(*cur))->menuFlags >> 12) & 1) != 0) {
             sub_14117bd50(BSScaleformManager_pInstance->renderer);
             ((IMenu*)(*cur))->PreDisplay();
             sub_14117bd70(BSScaleformManager_pInstance->renderer);

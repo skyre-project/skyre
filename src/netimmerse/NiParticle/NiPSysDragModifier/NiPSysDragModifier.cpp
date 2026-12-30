@@ -364,7 +364,7 @@ NiPSysDragModifier* NiPSysDragModifier::DeletingDtor(unsigned int flags) {
 NiPSysDragModifier* NiPSysDragModifier::CreateObject() {
     SKD_FN(140facaa0);
     ModuleTlsBlock** tls = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (high) (TLS block via gs:0x58)
-    TagScope_140facaa0 g((int*)&tls[(unsigned)g_tls_index]->allocTag, 0x42);  // src: GUESS (low) (RAII tag guard)
+    TagScope_140facaa0 g((int*)&tls[(unsigned)g_tls_index]->memContext, 0x42);  // src: GUESS (low) (RAII tag guard)
     if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
     NiPSysDragModifier* obj = (NiPSysDragModifier*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x50, 0, false);  // src: GUESS (medium) (0x50 bytes = sizeof NiPSysDragModifier)

@@ -11,7 +11,7 @@ namespace {
 // Struct_1407625f0_rec: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407625f0_rec {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+    unsigned char description[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407625f0_rec) == 0x38, "Struct_1407625f0_rec layout");
 }
@@ -70,7 +70,7 @@ extern "C" void sub_1407625f0(int index /* src: GUESS (medium) */) {
         TESForm* rec = BGSDefaultObjectManager_GetDefaultObject(index);  // src: GUESS (medium)
         if (rec) {
             BSStrGuard str;
-            TESDescription_GetDescription((TESDescription*)((Struct_1407625f0_rec*)rec)->unk30, &str, nullptr, 0x43534544);
+            TESDescription_GetDescription((TESDescription*)((Struct_1407625f0_rec*)rec)->description, &str, nullptr, 0x43534544);
             const char* s = str.data ? str.data : str_Empty_19;  // src: GUESS (medium)
             char* fixed;  // src: GUESS (medium)
             BSFixedString_ctor_b0f90(&fixed, s);

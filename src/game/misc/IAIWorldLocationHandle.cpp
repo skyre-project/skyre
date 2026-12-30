@@ -10,7 +10,7 @@ namespace {
 // Struct_140450470_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140450470_self {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long name;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140450470_self) == 0x18, "Struct_140450470_self layout");
 }
@@ -35,11 +35,11 @@ void** IAIWorldLocationHandle::Destruct_140450470() {
     SKD_FN(140450470);
     Struct_140450470_self* self /* src: GUESS (high) */ = (Struct_140450470_self*)this;
     // Low two bits of the handle at +0x10 are tag bits; clear them before use.
-    self->unk10 &= 0xFFFFFFFFFFFFFFFCULL;
+    self->name &= 0xFFFFFFFFFFFFFFFCULL;
     // First vptr is the base class table; the second is set during the sub-object setup.
     ((void**)self)[0] = BGSNamedPackageData_IAITarget_vftable;
     ((void**)self)[1] = BGSNamedPackageData_IAITarget_vftable_IPackageData;
-    BSFixedString_Release(&self->unk10);
+    BSFixedString_Release(&self->name);
     // Replace with the final vptrs once the handle sub-object is built.
     ((void**)self)[1] = IPackageData_vftable;
     ((void**)self)[0] = IAIWorldLocationHandle_vftable;

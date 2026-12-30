@@ -36,7 +36,7 @@ namespace {
 // Struct_14029a4d0_entries: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14029a4d0_entries {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int formID;  // 08  src: GUESS (medium)
 };
 }
 
@@ -62,7 +62,7 @@ namespace {
 // Struct_14029abb0_data: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14029abb0_data {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char formID[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14029abb0_data) == 0x10, "Struct_14029abb0_data layout");
 }
@@ -435,7 +435,7 @@ unsigned char BGSLocation::HasRefType(BGSKeyword* key /* src: GUESS (medium) */,
         while (!found || outCount) {
             char* entries = (char*)this->specialRefs.data;  // src: GUESS (medium)
             if (*(long long*)(entries + offset) == (long long)key) {
-                unsigned formId = ((Struct_14029a4d0_entries*)((char*)entries + offset))->unk08;  // src: GUESS (medium)
+                unsigned formId = ((Struct_14029a4d0_entries*)((char*)entries + offset))->formID;  // src: GUESS (medium)
                 if (!TESQuest_IsFormReserved(formId) && !BGSLocation_IsRefDisabled(formId)) {
                     bool ok = false;  // src: GUESS (medium)
                     long long out64 = 0;  // src: GUESS (low)
@@ -520,13 +520,13 @@ void BGSLocation::AddSpecialRef(TESObjectREFR* refr /* src: GUESS (medium) */) {
                 if (done)
                     break;
                 unsigned long long off = (unsigned long long)i * 0x18;  // src: GUESS (medium) byte offset of entry i
-                if (*(unsigned*)(off + (char*)((Struct_14029abb0_data*)this->specialRefs.data)->unk08) == refr->formID) {
+                if (*(unsigned*)(off + (char*)((Struct_14029abb0_data*)this->specialRefs.data)->formID) == refr->formID) {
                     if ((refr->formFlags & 0x20) || !TESObjectREFR_GetLocationRefType(refr)) {
                         BSTArrayBase_RemoveRange_9ded0(&this->specialRefs, i, 1);
                     } else {
                         char* data = (char*)this->specialRefs.data;  // src: GUESS (high) entry array base
                         *(void**)(off + data) = TESObjectREFR_GetLocationRefType(refr);
-                        BGSLocation_FillUnloadedRefDataForRef(refr, (char*)((Struct_14029abb0_data*)this->specialRefs.data)->unk08 + off);
+                        BGSLocation_FillUnloadedRefDataForRef(refr, (char*)((Struct_14029abb0_data*)this->specialRefs.data)->formID + off);
                     }
                     done = true;
                 }

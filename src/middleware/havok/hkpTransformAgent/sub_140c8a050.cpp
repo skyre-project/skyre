@@ -9,9 +9,9 @@ namespace {
 // Struct_140c8a050_v6: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c8a050_v6 {
     unsigned char _pad_0[0x28];
-    unsigned long long unk28;  // 28
+    unsigned long long childShape;  // 28  src: GUESS (medium)
     unsigned char _pad_30[0x20];
-    unsigned char unk50[0x8];  // 50  src: SHAPE (embedded object: address only)
+    unsigned char childTransform[0x8];  // 50  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c8a050_v6) == 0x58, "Struct_140c8a050_v6 layout");
 }
@@ -32,11 +32,11 @@ struct Rec {
 extern "C" __int64 sub_140c8a050(hkpTransformAgent* self, __m128** bodyA, __int64 bodyB, __int64 input, __int64 collector, __int64 startCollector) {
     __m128* transformShape = *bodyA;
     Rec r;
-    hkTransform_setMul(r.v17, bodyA[2], ((Struct_140c8a050_v6*)transformShape)->unk50);
+    hkTransform_setMul(r.v17, bodyA[2], ((Struct_140c8a050_v6*)transformShape)->childTransform);
     hkpCollisionAgent* childAgent = self->childAgent;
     r.v15 = r.v17;
     r.v16 = bodyA;
-    r.v13 = ((Struct_140c8a050_v6*)transformShape)->unk28;
+    r.v13 = ((Struct_140c8a050_v6*)transformShape)->childShape;
     r.v14 = 0;
     return ((__int64 (*)(char*, unsigned long long*, __int64, __int64, __int64, __int64))(*(hkpCollisionAgent_vtbl**)childAgent)->linearCast)(
         (char*)childAgent, &r.v13, bodyB, input, collector, startCollector);

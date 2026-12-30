@@ -14,7 +14,7 @@ namespace {
 // Struct_141607770_buttonListEnd: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141607770_buttonListEnd {
     char* button;                        // 00  src: GUESS (low)
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
+    unsigned char nextSlot[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141607770_buttonListEnd) == 0x10, "Struct_141607770_buttonListEnd layout");
 }
@@ -24,7 +24,7 @@ namespace {
 struct Struct_141607770_childList {
     unsigned char _pad_0[0x8];
     long long childListEnd;                    // 08  src: GUESS (low)
-    long long unk10;                    // 10
+    long long capacityEnd;                    // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141607770_childList) == 0x18, "Struct_141607770_childList layout");
 }
@@ -129,7 +129,7 @@ extern "C" int sub_141607770(UI_Dialog* menu /* src: GUESS (medium) */,
 
     Struct_141607770_childList* childList = (Struct_141607770_childList*)&menu->childrenBegin;  // src: GUESS (medium) first child list
     char* childListEnd = (char*)childList->childListEnd;  // src: GUESS (medium) end pointer of childList
-    if ((char*)childList->unk10 == childListEnd) {
+    if ((char*)childList->capacityEnd == childListEnd) {
         std_vector_void_Reallocate_insert_2cb60(childList, childListEnd, &buttonValue);
     } else {
         *(char**)childListEnd = button;
@@ -143,7 +143,7 @@ extern "C" int sub_141607770(UI_Dialog* menu /* src: GUESS (medium) */,
         button = (char*)buttonSlot;
     } else {
         buttonListEnd->button = button;
-        buttonList->last = (void**)&buttonListEnd->unk08;
+        buttonList->last = (void**)&buttonListEnd->nextSlot;
     }
 
     UIButton_ResizeToFitText(button);

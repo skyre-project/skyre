@@ -15,7 +15,7 @@ namespace {
 // Struct_140149520_g: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140149520_g {
     unsigned char _pad_0[0x34];
-    float unk34;                        // 34
+    float globalValue;                        // 34  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140149520_g) == 0x38, "Struct_140149520_g layout");
 }
@@ -61,7 +61,7 @@ extern "C" const char* sub_140149520(Builder* self, const char* name, void* /*un
         } else if (_stricmp(name, str_GLOBAL) == 0) {
             Struct_140149520_g* g = (Struct_140149520_g*)TESForm_GetFormByEditorID(arg);
             if (!g || ((char*)g)[0x1a] != 9) goto done;
-            value = (long long)g->unk34;
+            value = (long long)g->globalValue;
         } else {
             FormatString_27190(&self->buf, str_SSS, self->prefix, name, self->suffix);
             goto done;

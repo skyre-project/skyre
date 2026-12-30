@@ -49,7 +49,7 @@ void TESTopic::RefreshFromSourceFiles(TESFile* refreshSource /* src: GUESS (low)
         return;
     ModuleTlsBlock** tls = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (high)
     // TLS slot holding the re-entry guard byte at +0x5d8
-    Struct_1403edf40_reentryGuard* reentryGuard = (Struct_1403edf40_reentryGuard*)&tls[g_tls_index]->unk5D8;  // src: GUESS (medium)
+    Struct_1403edf40_reentryGuard* reentryGuard = (Struct_1403edf40_reentryGuard*)&tls[g_tls_index]->constructingObject;  // src: GUESS (medium)
     TESTopic_pLastTopic = (long long)this;
     unsigned char savedGuard = reentryGuard->guard;  // src: GUESS (medium)
     reentryGuard->guard = 1;

@@ -9,8 +9,8 @@ namespace {
 // Struct_1417a49b0_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1417a49b0_p {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
-    int unk28;                          // 28
+    unsigned char handleRefObject[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    int refCount;                          // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1417a49b0_p) == 0x2C, "Struct_1417a49b0_p layout");
 }
@@ -22,8 +22,8 @@ extern "C" __int64 sub_1417a49b0() {
     Struct_1417a49b0_p* p = (Struct_1417a49b0_p*)BookMenu_spBookREFR;
     unsigned int result = 0;
     if (p) {
-      char* v = (char*)&p->unk20;
-      result = (unsigned int)_InterlockedExchangeAdd((volatile long*)&p->unk28, -1) - 1;
+      char* v = (char*)&p->handleRefObject;
+      result = (unsigned int)_InterlockedExchangeAdd((volatile long*)&p->refCount, -1) - 1;
       if ((result & 0x3ff) == 0)
         return ((long long (*)(void *))(*(const NiRefObject_vtbl**)v)->DeleteThis)(v);
     }

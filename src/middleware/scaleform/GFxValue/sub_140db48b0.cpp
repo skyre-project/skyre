@@ -25,7 +25,7 @@ struct Struct_140db48b0_a1 {
     unsigned char _pad_38[0x30];
     long long unk68;                    // 68
     unsigned char stringValue[0x8];           // 70  src: SHAPE (embedded object: address only); name src: GUESS (low)
-    void* unk78;                        // 78
+    void* gasPrototypeGASNumberObjectGASEnvironmentVtbl;                        // 78  src: GUESS (medium)
     long long unk80;                    // 80
     long long unk88;                    // 88
     char unk90;                         // 90
@@ -109,13 +109,13 @@ extern "C" char* sub_140db48b0(Struct_140db48b0_a1* self, long long* stringConte
     self->unkB0 = 0;
     self->__vftable = GASPrototype_GASNumberObject_GASEnvironment_vftable;
     self->objectInterfaceVtable = GASPrototype_GASNumberObject_GASEnvironment_vftable_20;
-    self->unk78 = GASPrototype_GASNumberObject_GASEnvironment_vftable_78;
-    GASObject_SetConstMemberRaw((char*)&self->unk78, (char*)self, (long long**)stringContext, constructor);
+    self->gasPrototypeGASNumberObjectGASEnvironmentVtbl = GASPrototype_GASNumberObject_GASEnvironment_vftable_78;
+    GASObject_SetConstMemberRaw((char*)&self->gasPrototypeGASNumberObjectGASEnvironmentVtbl, (char*)self, (long long**)stringContext, constructor);
     flags = 1;
     self->__vftable = DAT_141a339e8;
     self->objectInterfaceVtable = DAT_141a33a30;
-    self->unk78 = DAT_141a33ad8;
-    GASPrototypeBase_InitFunctionMembers((unsigned long long)&self->unk78, (long long)self, stringContext,
+    self->gasPrototypeGASNumberObjectGASEnvironmentVtbl = DAT_141a33ad8;
+    GASPrototypeBase_InitFunctionMembers((unsigned long long)&self->gasPrototypeGASNumberObjectGASEnvironmentVtbl, (long long)self, stringContext,
                                          (long long*)DAT_141a33720, (unsigned long long)&flags);
     return (char*)self;
 }

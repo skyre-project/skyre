@@ -113,7 +113,7 @@ struct BSScript__IVirtualMachine;
 namespace {
 // Struct_14149c130_array_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14149c130_array_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char element[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_8[0x8];
 };
 static_assert(sizeof(Struct_14149c130_array_el) == 0x10, "Struct_14149c130_array_el layout");
@@ -122,7 +122,7 @@ namespace {
 // Struct_14149c130_array: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14149c130_array {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int elementCount;  // 10  src: GUESS (low) (field of BSScript__Array)
 };
 static_assert(sizeof(Struct_14149c130_array) == 0x14, "Struct_14149c130_array layout");
 }
@@ -283,14 +283,14 @@ long long BSScript__Array::LoadArray(void* array__p, BSMemStorage* reader /* src
     if (array) {
         unsigned int index = 0;  // src: GUESS (medium)
         do {
-            if (index >= array->unk10)
+            if (index >= array->elementCount)
                 break;
             unsigned long long element[2];  // src: GUESS (medium)
             element[0] = 0;
             element[1] = 0;
             ok = BSScript_Variable_ReadVariable(element, (const BSStorage*)reader, source, log, flag);  // src: GUESS (low)
             if (ok) {
-                BSScript_Variable_Assign(((Struct_14149c130_array_el*)array)[((unsigned long long)index + 2)].unk00, element);
+                BSScript_Variable_Assign(((Struct_14149c130_array_el*)array)[((unsigned long long)index + 2)].element, element);
             } else {
                 // Failure: ask the source for the array handle, then report the message through the log vtable.
                 long long arrayHandle = ((long long (*)(void*, void*))(*(BSScript__IVMSaveLoadInterface_vtbl**)source)->Unk_0B)(source, array);  // src: GUESS (medium)

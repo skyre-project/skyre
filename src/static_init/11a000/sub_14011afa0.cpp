@@ -6,9 +6,9 @@ namespace {
 // Struct_14011afa0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14011afa0_a1 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;                 // 10
+    unsigned int capacity;                 // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    unsigned int unk18;                 // 18
+    unsigned int count;                 // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14011afa0_a1) == 0x1C, "Struct_14011afa0_a1 layout");
 }
@@ -26,8 +26,8 @@ struct AllocFunctor {
 extern "C" unsigned sub_14011afa0(Struct_14011afa0_a1* scrapList /* src: GUESS (medium) */) {
     try {
         AllocFunctor f = { (void**)BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable, (void*)scrapList };
-        return BSTArrayBase_AddUninitialized((unsigned*)&scrapList->unk18, (void*)&f,
-                             scrapList->unk10, 8);
+        return BSTArrayBase_AddUninitialized((unsigned*)&scrapList->count, (void*)&f,
+                             scrapList->capacity, 8);
     } catch (...) {
         throw;
     }

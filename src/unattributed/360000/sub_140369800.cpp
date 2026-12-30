@@ -22,7 +22,7 @@ extern "C" unsigned int DAT_14369a278;
 extern "C" long long sub_140369800(SCRIPT_PARAMETER* self, SCRIPT_FUNCTION__ScriptData* a2, TESObjectREFR* actorRef /* src: GUESS (low) (forwarded to sub_14033e730 as first argument) */, TESObjectREFR* a4, Script* a5, ScriptLocals* a6, double* combatValue /* src: GUESS (medium) (format string names it) */) {
     unsigned char combatResult = GetCombatState_Condition(actorRef, 0, 0, combatValue);  // src: GUESS (medium) (returned as the function result)
     ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium) (per-thread TLS block)
-    if (tlsBlock->unk600)  // debug flag gates the log
+    if (tlsBlock->systemOutput)  // debug flag gates the log
         ConsoleLog_PrintLine(g_pConsoleLog, "The actor's combat state: %0.2f", *combatValue);
     return combatResult;  // src: GUESS (low)
 }

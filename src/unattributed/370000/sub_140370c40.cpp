@@ -50,7 +50,7 @@ extern "C" bool sub_140370c40(SCRIPT_PARAMETER* self /* src: GUESS (low) */, SCR
         RefGuard heldRefGuard(heldRef);  // src: GUESS (medium)
         ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (high)
         // Debug logging is gated by a per-thread flag byte.
-        if (tlsBase->unk600) {
+        if (tlsBase->systemOutput) {
             if (heldRef) {
                 ConsoleLog* logSink = (ConsoleLog*)g_pConsoleLog;  // src: GUESS (low)
                 const char* heldRefName = ((NameFn)TESObjectREFR_GetBaseFullName)(heldRef);  // src: GUESS (medium)

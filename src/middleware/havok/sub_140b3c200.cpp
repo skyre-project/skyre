@@ -5,7 +5,7 @@ namespace {
 // Struct_140b3c200_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b3c200_a3 {
     unsigned char _pad_0[0x2C];
-    unsigned int unk2C;  // 2C
+    unsigned int collisionFilterInfo;  // 2C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b3c200_a3) == 0x30, "Struct_140b3c200_a3 layout");
 }
@@ -14,7 +14,7 @@ namespace {
 // Struct_140b3c200_a4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b3c200_a4 {
     unsigned char _pad_0[0x2C];
-    unsigned int unk2C;  // 2C
+    unsigned int collisionFilterInfo;  // 2C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b3c200_a4) == 0x30, "Struct_140b3c200_a4 layout");
 }
@@ -22,6 +22,6 @@ extern "C" void* hkpGroupFilter_isCollisionEnabled_3c490(void* self, void* resul
 
 struct Opaque_140b3c200_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 extern "C" void* sub_140b3c200(char* self, Opaque_140b3c200_a2* a2, Struct_140b3c200_a3* infoA /* src: GUESS (medium) */, Struct_140b3c200_a4* infoB /* src: GUESS (medium) */) {
-    hkpGroupFilter_isCollisionEnabled_3c490(self - 0x10, a2, infoA->unk2C, infoB->unk2C);
+    hkpGroupFilter_isCollisionEnabled_3c490(self - 0x10, a2, infoA->collisionFilterInfo, infoB->collisionFilterInfo);
     return a2;
 }

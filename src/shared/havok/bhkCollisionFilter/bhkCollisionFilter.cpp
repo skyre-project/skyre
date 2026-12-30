@@ -15,7 +15,7 @@ namespace {
 // Struct_14107c5a0_chainA: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14107c5a0_chainA {
     unsigned char _pad_0[0x18];
-    char* unk18;                        // 18
+    char* parent;                        // 18  src: GUESS (low) (field of hkpCdBody)
 };
 static_assert(sizeof(Struct_14107c5a0_chainA) == 0x20, "Struct_14107c5a0_chainA layout");
 }
@@ -24,7 +24,7 @@ namespace {
 // Struct_14107c690_shapeInput: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14107c690_shapeInput {
     unsigned char _pad_0[0x20];
-    unsigned int unk20;                 // 20
+    unsigned int collisionFilterInfo;                 // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14107c690_shapeInput) == 0x24, "Struct_14107c690_shapeInput layout");
 }
@@ -33,7 +33,7 @@ namespace {
 // Struct_14107c6f0_rayInput: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14107c6f0_rayInput {
     unsigned char _pad_0[0x24];
-    unsigned int unk24;                 // 24
+    unsigned int collisionFilterInfo;                 // 24  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14107c6f0_rayInput) == 0x28, "Struct_14107c6f0_rayInput layout");
 }
@@ -42,7 +42,7 @@ namespace {
 // Struct_14107c6f0_collidable: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14107c6f0_collidable {
     unsigned char _pad_0[0x2C];
-    unsigned int unk2C;                 // 2C
+    unsigned int collisionFilterInfo;                 // 2C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14107c6f0_collidable) == 0x30, "Struct_14107c6f0_collidable layout");
 }
@@ -51,7 +51,7 @@ namespace {
 // Struct_14107f300_tlsData: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14107f300_tlsData {
     unsigned char _pad_0[0x58];
-    void* unk58;                        // 58
+    void* heapAllocator;                        // 58  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14107f300_tlsData) == 0x60, "Struct_14107f300_tlsData layout");
 }
@@ -60,7 +60,7 @@ namespace {
 // Struct_14107c5a0_nodeB: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14107c5a0_nodeB {
     unsigned char _pad_0[0x18];
-    char* unk18;                        // 18
+    char* parent;                        // 18  src: GUESS (low) (field of hkpCdBody)
 };
 static_assert(sizeof(Struct_14107c5a0_nodeB) == 0x20, "Struct_14107c5a0_nodeB layout");
 }
@@ -152,7 +152,7 @@ namespace {
 // Struct_14107c570_collidableA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14107c570_collidableA {
     unsigned char _pad_0[0x2C];
-    unsigned int unk2C;                 // 2C
+    unsigned int collisionFilterInfo;                 // 2C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14107c570_collidableA) == 0x30, "Struct_14107c570_collidableA layout");
 }
@@ -164,12 +164,12 @@ unsigned char* bhkCollisionFilter::isCollisionEnabled(unsigned char* outResult /
     char queryBuf[0x200];  // src: GUESS (low)
     char* nodeA;  // src: GUESS (medium)
     // walk chain A to its tail node (+0x18 is the next link)
-    for (nodeA = ((Struct_14107c5a0_chainA*)chainA)->unk18; nodeA; nodeA = (char*)((hkpCdBody*)nodeA)->parent)
+    for (nodeA = ((Struct_14107c5a0_chainA*)chainA)->parent; nodeA; nodeA = (char*)((hkpCdBody*)nodeA)->parent)
         chainA = nodeA;
     unsigned int flagsA = ((hkpCollidable*)chainA)->broadPhaseHandle.collisionFilterInfo;  // src: GUESS (medium)
     char* tailB = chainB;  // src: GUESS (medium)
     // walk chain B to its tail node (+0x18 is the next link)
-    for (Struct_14107c5a0_nodeB* nodeB = (Struct_14107c5a0_nodeB*)*(char**)&((hkpCdBody*)chainB)->parent; nodeB; nodeB = (Struct_14107c5a0_nodeB*)nodeB->unk18)
+    for (Struct_14107c5a0_nodeB* nodeB = (Struct_14107c5a0_nodeB*)*(char**)&((hkpCdBody*)chainB)->parent; nodeB; nodeB = (Struct_14107c5a0_nodeB*)nodeB->parent)
         tailB = (char*)nodeB;
     unsigned int flagsB = ((hkpCollidable*)tailB)->broadPhaseHandle.collisionFilterInfo;  // src: GUESS (medium)
     if (queryId != 0xFFFFFFFFu && (flagsB & 0x7F) == 0x1E && ((hkpShape*)(*(char**)chainB))->type == 9) {
@@ -191,7 +191,7 @@ unsigned char* bhkCollisionFilter::isCollisionEnabled(unsigned char* outResult /
     SKD_FN(14107c690);
     // Virtual query on the container; slot 0x20 is the IsCollisionEnabled entry.
     unsigned collisionEnabled = (*(unsigned (**)(void*, unsigned))(*(char**)container + 0x20))(container, shapeKey); // src: GUESS (medium)
-    *outResult = bhkCollisionFilter_CompareFilterInfo((bhkCollisionFilter*)(((char*)this) - 0x20), ((Struct_14107c690_shapeInput*)shapeInput)->unk20, collisionEnabled);  // src: GUESS (low)
+    *outResult = bhkCollisionFilter_CompareFilterInfo((bhkCollisionFilter*)(((char*)this) - 0x20), ((Struct_14107c690_shapeInput*)shapeInput)->collisionFilterInfo, collisionEnabled);  // src: GUESS (low)
     return outResult;  // src: GUESS (low)
 }
 
@@ -200,7 +200,7 @@ unsigned char* bhkCollisionFilter::isCollisionEnabled(unsigned char* outResult /
 char* bhkCollisionFilter::isCollisionEnabled(char* result /* src: GUESS (high) */, char* rayInput /* src: GUESS (medium) */, char* collidable /* src: GUESS (medium) */) {
     SKD_FN(14107c6f0);
     // Output byte is written through result and the same pointer is returned.
-    unsigned char hit = bhkCollisionFilter_CompareFilterInfo((bhkCollisionFilter*)(((char*)this) - 0x28), ((Struct_14107c6f0_rayInput*)rayInput)->unk24, ((Struct_14107c6f0_collidable*)collidable)->unk2C);  // src: GUESS (medium)
+    unsigned char hit = bhkCollisionFilter_CompareFilterInfo((bhkCollisionFilter*)(((char*)this) - 0x28), ((Struct_14107c6f0_rayInput*)rayInput)->collisionFilterInfo, ((Struct_14107c6f0_collidable*)collidable)->collisionFilterInfo);  // src: GUESS (medium)
     *result = hit;
     return result;
 }
@@ -271,7 +271,7 @@ bhkCollisionFilter* bhkCollisionFilter::DeletingDtor(unsigned int flags /* src: 
         allocSize = memSize;
     char* tlsData; // src: GUESS (medium)
     CALL1(tlsData = (char*)TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    void* memManager = ((Struct_14107f300_tlsData*)tlsData)->unk58; // src: GUESS (low)
+    void* memManager = ((Struct_14107f300_tlsData*)tlsData)->heapAllocator; // src: GUESS (low)
     CALL1(((void (*)(void*, void*, unsigned int))(*(const hkMemoryAllocator_vtbl**)memManager)->blockFree)(memManager, (void*)this, allocSize));  // class: GUESS (confidence: medium) (read, not recorded)
     return this;
     }
@@ -286,7 +286,7 @@ char* bhkCollisionFilter::isCollisionEnabled_14107c570(char* outResult /* src: G
     Struct_14107c570_collidableA* collidableA /* src: GUESS (medium) */ = (Struct_14107c570_collidableA*)collidableA__p;
     Struct_14107c570_collidableA* collidableB /* src: GUESS (medium) */ = (Struct_14107c570_collidableA*)collidableB__p;
     // filterBase is the bhkCollisionFilter subobject at +0x10, hence the -0x10 adjustment.
-    *outResult = (char)((unsigned char (*)(__int64, unsigned int, unsigned int))bhkCollisionFilter_CompareFilterInfo)(filterBase - 0x10, collidableA->unk2C, collidableB->unk2C);  // src: GUESS (low)
+    *outResult = (char)((unsigned char (*)(__int64, unsigned int, unsigned int))bhkCollisionFilter_CompareFilterInfo)(filterBase - 0x10, collidableA->collisionFilterInfo, collidableB->collisionFilterInfo);  // src: GUESS (low)
     return outResult;  // src: GUESS (low)
 }
 

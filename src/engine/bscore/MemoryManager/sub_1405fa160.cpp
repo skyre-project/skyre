@@ -7,7 +7,7 @@ namespace {
 // Struct_1405fa160_DAT_1432049c0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405fa160_DAT_1432049c0 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char requestList[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405fa160_DAT_1432049c0) == 0x10, "Struct_1405fa160_DAT_1432049c0 layout");
 }
@@ -38,6 +38,6 @@ extern "C" void sub_1405fa160(int slot /* src: GUESS (low) */, long long key /* 
     Guard3& recName = o.recName;  // src: GUESS (medium)
     Guard3& recPath = o.recPath;  // src: GUESS (medium)
     BSStringRecord_InitEmpty(&o);
-    if (BNETRequestList_Take(((Struct_1405fa160_DAT_1432049c0*)g_pRequester)->unk08, (void*)key, &o))
+    if (BNETRequestList_Take(((Struct_1405fa160_DAT_1432049c0*)g_pRequester)->requestList, (void*)key, &o))
         BNETRequester_QueueStringStringRequest(g_pRequester, slot, &o, text1, text2);
 }

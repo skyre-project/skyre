@@ -4,7 +4,7 @@
 namespace {
 // Struct_1408af220_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408af220_self {
-    int unk00;  // 00
+    int capacityAndFlags;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];
     void* subRec;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x3F8];
@@ -21,7 +21,7 @@ extern "C" void sub_1408af220(Struct_1408af220_self* obj /* src: GUESS (medium) 
     try {
         char* subRec = (char*)&self->subRec;  // src: GUESS (medium)
         // A non-negative flag at +0x0 means the sub-record pointer is loaded from +0x8.
-        if (self->unk00 >= 0)
+        if (self->capacityAndFlags >= 0)
             subRec = (char*)self->subRec;
         if (subRec) {
             BSTSmallArrayHeapAllocatorCore_Deallocate(self);

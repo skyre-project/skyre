@@ -5,7 +5,7 @@ namespace {
 // Struct_1413e64e0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413e64e0_a2 {
     unsigned char _pad_0[0x30];
-    unsigned long long unk30;  // 30
+    unsigned long long childCount;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413e64e0_a2) == 0x38, "Struct_1413e64e0_a2 layout");
 }
@@ -14,7 +14,7 @@ extern "C" __int64 sub_1413e64e0(void* allocator, Struct_1413e64e0_a2* firstNode
 extern "C" __int64 sub_1413e64e0(void* allocator /* src: GUESS (medium) */, Struct_1413e64e0_a2* firstNode /* src: GUESS (medium) */, unsigned __int64 count /* src: GUESS (low) */) {
     unsigned __int64 n = count;
     if (count) {
-        unsigned __int64* unk30 = &firstNode->unk30;
+        unsigned __int64* unk30 = &firstNode->childCount;
         do {
             if (firstNode) {
                 unsigned __int64 children = unk30[1];

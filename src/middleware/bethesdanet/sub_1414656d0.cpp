@@ -5,7 +5,7 @@ namespace {
 // Struct_1414656d0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414656d0_a1 {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* capturedState;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1414656d0_a1) == 0x10, "Struct_1414656d0_a1 layout");
 }
@@ -20,7 +20,7 @@ struct Pending {
 };
 }
 extern "C" void** sub_1414656d0(Struct_1414656d0_a1* self /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */, void* buffer /* src: GUESS (medium) */, void* room /* src: GUESS (medium) */) {
-    void* key = self->unk08;
+    void* key = self->capturedState;
     Pending p;
     void** v = bnet_std_Functional_ctor_5d400(&p, &key, buffer, room);
     out[0] = v[0];

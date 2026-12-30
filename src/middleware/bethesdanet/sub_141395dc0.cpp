@@ -39,7 +39,7 @@ static_assert(sizeof(Struct_141395dc0_weak) == 0x18, "Struct_141395dc0_weak layo
 struct Struct_141395dc0_key {
     unsigned char _pad_0[0x10];
     unsigned long long keyValue;           // 10  src: GUESS (confidence: medium) (compared with kNoCloseKey); name src: GUESS (low)
-    char unk18[0x8];                    // 18  src: SHAPE (start of the sub-object the constructor reads)
+    char downloadParams[0x8];                    // 18  src: SHAPE (start of the sub-object the constructor reads); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141395dc0_key) == 0x20, "Struct_141395dc0_key layout");
 
@@ -54,7 +54,7 @@ __forceinline long long CallSlot(void* object, unsigned int slot) {
 extern "C" long long sub_141395dc0(Struct_141395dc0_weak* self /* src: GUESS (high) */, Struct_141395dc0_key* key /* src: GUESS (high) */) {
     const unsigned long long keyValue = key->keyValue;
     char constructed[0x430];  // src: SHAPE (1072-byte object the constructor fills; never used afterwards)
-    long long result = reinterpret_cast<long long>(bnet_DownloadParams_DownloadParams_Move(constructed, key->unk18));
+    long long result = reinterpret_cast<long long>(bnet_DownloadParams_DownloadParams_Move(constructed, key->downloadParams));
 
     // weak_ptr::lock: take a use count only while the count is nonzero.
     Struct_141395dc0_connection* connection = nullptr;

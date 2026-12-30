@@ -7,7 +7,7 @@ namespace {
 // Struct_140b40da0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b40da0_self {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* hkpRemoveTerminalsMoppModifierVtbl;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b40da0_self) == 0x18, "Struct_140b40da0_self layout");
 }
@@ -20,12 +20,12 @@ struct Opaque_140b40da0_a3;  // src: SHAPE (opaque placeholder: the pointer is o
 extern "C" hkpRemoveTerminalsMoppModifier* sub_140b40da0(hkpRemoveTerminalsMoppModifier* self, Opaque_140b40da0_a2* moppCode, Opaque_140b40da0_a3* aabb /* src: GUESS (medium) */, void* keysToRemove) {
     *(unsigned int*)&self->memSizeAndFlags = 0x1ffff;
     *(void**)self = hkpRemoveTerminalsMoppModifier_vftable;
-    ((Struct_140b40da0_self*)self)->unk10 = hkpRemoveTerminalsMoppModifier_vftable_10;
+    ((Struct_140b40da0_self*)self)->hkpRemoveTerminalsMoppModifierVtbl = hkpRemoveTerminalsMoppModifier_vftable_10;
     self->removeInfo.data = 0;
     self->removeInfo.size = 0;
     self->removeInfo.capacityAndFlags = 0x80000000u;
     self->tempShapesToRemove = keysToRemove;
-    hkMoppModifyVirtualMachine_queryAabb(moppCode, aabb, &((Struct_140b40da0_self*)self)->unk10);
+    hkMoppModifyVirtualMachine_queryAabb(moppCode, aabb, &((Struct_140b40da0_self*)self)->hkpRemoveTerminalsMoppModifierVtbl);
     self->tempShapesToRemove = 0;
     return self;
 }

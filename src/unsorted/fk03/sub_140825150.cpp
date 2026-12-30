@@ -7,7 +7,7 @@ namespace {
 // Struct_140825150_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140825150_self {
     unsigned char _pad_0[0xC8];
-    void* unkC8;  // C8
+    void* entries;  // C8  src: GUESS (medium)
     unsigned char _pad_D0[0x8];
     unsigned int count;  // D8  src: GUESS (low)
     unsigned char _pad_DC[0x4];
@@ -19,7 +19,7 @@ extern "C" TESAmmo* sub_140825150(Struct_140825150_self* self) {
     uint32_t count = self->count;
     uint32_t i = 0;
     if (count) {
-        TESAmmo** data = (TESAmmo**)self->unkC8;  // src: GUESS (confidence: low) (read off the code: data -> TESAmmo)
+        TESAmmo** data = (TESAmmo**)self->entries;  // src: GUESS (confidence: low) (read off the code: data -> TESAmmo)
         do {
             TESAmmo* entry = data[i];  // src: GUESS (confidence: low) (read off the code: entry -> TESAmmo)
             if (entry->formType == 0x2A)

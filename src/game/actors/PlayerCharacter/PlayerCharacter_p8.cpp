@@ -61,8 +61,8 @@ struct TESNPC;
 namespace {
 // Struct_14075b130_n: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14075b130_n {
-    void* unk00;                        // 00
-    unsigned long long unk08;           // 08
+    void* faction;                        // 00  src: GUESS (medium)
+    unsigned long long friendshipCounts;           // 08  src: GUESS (medium)
     void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14075b130_n) == 0x18, "Struct_14075b130_n layout");
@@ -127,8 +127,8 @@ bool PlayerCharacter::IsFriendAnOwner(TESFaction* form /* src: GUESS (high) */, 
                     Struct_14075b130_n* n = &((Struct_14075b130_n*)tab)[(unsigned long long)((this->factionOwnerFriendsMap.capacity - 1) & hash)];  // src: GUESS (medium) -- current node
                     if (n->next != nullptr) {
                         do {
-                            if ((char*)n->unk00 == (char*)form) {
-                                val = n->unk08;
+                            if ((char*)n->faction == (char*)form) {
+                                val = n->friendshipCounts;
                                 break;
                             }
                             n = (Struct_14075b130_n*)n->next;
@@ -165,7 +165,7 @@ bool PlayerCharacter::IsActorFollowingEscortingPlayer(Actor* actor /* src: GUESS
         TESPackage* pkg = actor->GetPackageSetAsPcurrent();  // src: GUESS (medium)
         if (pkg) {
             ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (low)
-            unsigned* tagSlot = &tlsBlock->allocTag;  // src: GUESS (low)
+            unsigned* tagSlot = &tlsBlock->memContext;  // src: GUESS (low)
             TagScope_140749bd0 tg(tagSlot);
             char pkgType = pkg->packData.packType;  // src: GUESS (medium)
             if (pkgType == 1 || pkgType == 7) {

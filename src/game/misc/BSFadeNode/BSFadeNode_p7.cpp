@@ -6,7 +6,7 @@ namespace {
 // Struct_141061340_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141061340_node {
     unsigned char _pad_0[0x118];
-    void* unk118;  // 118
+    void* children;  // 118  src: GUESS (medium)
     unsigned char _pad_120[0x2];
     unsigned short childCount;  // 122  src: GUESS (low)
     unsigned char _pad_124[0x4];
@@ -33,7 +33,7 @@ unsigned int BSFadeNode::sub_141061340(void* context /* src: GUESS (low) */) {
     u64 byteOff = 0;  // src: GUESS (high)
     do {
         if (ret == 1) return ret;
-        BSFadeNode* child = (BSFadeNode*)*(void**)((char*)node->unk118 + byteOff);
+        BSFadeNode* child = (BSFadeNode*)*(void**)((char*)node->children + byteOff);
         ret = ::sub_141061340(child, context);
         byteOff += 8;
         ++idx;

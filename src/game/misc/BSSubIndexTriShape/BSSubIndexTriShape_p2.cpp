@@ -39,7 +39,7 @@ namespace {
 // Struct_140ff6800_segment: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ff6800_segment {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;                 // 04
+    unsigned int triangleCount;                 // 04  src: GUESS (low)
     char active;                         // 08  src: GUESS (low)
     unsigned char _pad_9[0x7];
 };
@@ -83,7 +83,7 @@ unsigned BSSubIndexTriShape::ResetSegmentTable() {
 bool BSSubIndexTriShape::UpdateSegmentActiveFlag(unsigned idx /* src: GUESS (medium) */) {
     SKD_FN(140ff6800);
     Struct_140ff6800_segment* segment = (Struct_140ff6800_segment*)((Struct_140ff6800_segmentData_el*)this->segmentData)[idx].unk00;  // src: GUESS (medium)
-    bool active = segment->unk04 != 0;  // src: GUESS (medium)
+    bool active = segment->triangleCount != 0;  // src: GUESS (medium)
     segment->active = active;
     this->needsSegmentUpdate = 1;
     return active;  // src: GUESS (low)

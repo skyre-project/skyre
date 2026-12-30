@@ -12,7 +12,7 @@ struct Struct_1410949f0_srcBytes {
     unsigned char _pad_0[0x10];
     float unk10;  // 10
     unsigned char _pad_14[0xC];
-    void* unk20;                        // 20
+    void* elements;                        // 20  src: GUESS (low)
     unsigned int dwordValue;                 // 28  src: GUESS (low)
     unsigned char _pad_2C[0x4];
     char byteValue;  // 30  src: GUESS (low)
@@ -41,7 +41,7 @@ extern "C" long long sub_1410949f0(NiStream* self /* src: GUESS (medium) */, Str
     *(int*)&stream3->_absoluteCurrentPos += (((int (*)(void*, char*, unsigned int, int*, int))stream3->_writeFn))(stream3, &byteValue, 1, &written, 1);
     if (dwordValue) {
         NiBinaryStream* stream4 = selfBytes->oStr;  // src: GUESS (medium)
-        Opaque_1410949f0_payload* payload = (Opaque_1410949f0_payload*)srcBytes->unk20;  // src: GUESS (medium)
+        Opaque_1410949f0_payload* payload = (Opaque_1410949f0_payload*)srcBytes->elements;  // src: GUESS (medium)
         written = 1;
         *(int*)&stream4->_absoluteCurrentPos += (((int (*)(void*, void*, unsigned int, int*, int))stream4->_writeFn))(stream4, payload, dwordValue, &written, 1);
         return dwordValue;  // src: GUESS (low)

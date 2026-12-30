@@ -6,7 +6,7 @@
 namespace {
 // Struct_140cd4a20_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cd4a20_slot {
-    void* unk00;  // 00
+    void* category;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cd4a20_slot) == 0x8, "Struct_140cd4a20_slot layout");
 }
@@ -15,11 +15,11 @@ extern "C" unsigned long long BSAudioManager_GetSingleton_ca610();  // 140cca610
 extern "C" void BSAudioManager_CategoryFade(BSAudioManager*, void*, unsigned short, int);  // 140ccbd30
 
 extern "C" void sub_140cd4a20(Struct_140cd4a20_slot* slot /* src: GUESS (low) */, unsigned short msg /* src: GUESS (low) */) {
-    BSISoundCategory* obj = (BSISoundCategory*)slot->unk00;  // src: GUESS (medium) [retyped obj -> BSISoundCategory: GUESS (confidence: medium), read off the code]
+    BSISoundCategory* obj = (BSISoundCategory*)slot->category;  // src: GUESS (medium) [retyped obj -> BSISoundCategory: GUESS (confidence: medium), read off the code]
     if (obj) {
         // slot 0x58 is not in BSAudio_vtbl; the object type is unknown, so the raw call stays
         obj->SetCategoryMute(false);
         BSAudioManager* audioManager = (BSAudioManager*)BSAudioManager_GetSingleton_ca610();  // src: GUESS (medium)
-        BSAudioManager_CategoryFade(audioManager, slot->unk00, msg, 0);
+        BSAudioManager_CategoryFade(audioManager, slot->category, msg, 0);
     }
 }

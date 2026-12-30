@@ -12,7 +12,7 @@ namespace {
 // Struct_140361d40_resolved: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140361d40_resolved {
     unsigned char _pad_0[0xDC];
-    unsigned char unkDC;  // DC
+    unsigned char questFlags;  // DC  src: GUESS (medium)
     unsigned char _pad_DD[0x3];
 };
 static_assert(sizeof(Struct_140361d40_resolved) == 0xE0, "Struct_140361d40_resolved layout");
@@ -34,7 +34,7 @@ extern "C" char sub_140361d40(SCRIPT_PARAMETER* apParameters /* name src: FO4_PD
             obj = (TESQuestObjective*)TESQuest_GetObjective((TESQuest*)pquest, handle);
             if (obj) {
                 // flag bit 2 on the resolved object suppresses the apply step
-                if ((pquest->unkDC & 2) == 0) {
+                if ((pquest->questFlags & 2) == 0) {
                     if (wantEnable) {
                         objType = obj->flags;
                         if ((((int)objType - 1) & 0xF9) != 0 || objType == 7) {

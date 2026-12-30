@@ -11,7 +11,7 @@ namespace {
 // Struct_1415d38f0_stackBuf: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1415d38f0_stackBuf {
     unsigned char _pad_0[0x20];
-    unsigned int unk20;  // 20
+    unsigned int color;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415d38f0_stackBuf) == 0x24, "Struct_1415d38f0_stackBuf layout");
 }
@@ -20,7 +20,7 @@ namespace {
 // Struct_1415d38f0_ref: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1415d38f0_ref {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415d38f0_ref) == 0x10, "Struct_1415d38f0_ref layout");
 }
@@ -58,11 +58,11 @@ extern "C" void sub_1415d38f0(Opaque_1415d38f0_src* src /* src: GUESS (medium) *
         unsigned char stackBuf[0x24];  // src: GUESS (medium)
         _mm_storeu_si128((__m128i*)(stackBuf + 0x00), _mm_loadu_si128((const __m128i*)src));
         _mm_storeu_si128((__m128i*)(stackBuf + 0x10), _mm_loadu_si128((const __m128i*)kVec4_0_0_1_1));
-        ((Struct_1415d38f0_stackBuf*)stackBuf)->unk20 = 0xFFFFFFFFu;
+        ((Struct_1415d38f0_stackBuf*)stackBuf)->color = 0xFFFFFFFFu;
         Opaque_1415d38f0_ref* ref = (Opaque_1415d38f0_ref*)refOut->texture;  // src: GUESS (medium)
         // take a reference on the object so it stays alive across the dispatch call
         if (ref)
-            _InterlockedExchangeAdd((volatile long*)((Struct_1415d38f0_ref*)ref)->unk08, 1);
+            _InterlockedExchangeAdd((volatile long*)((Struct_1415d38f0_ref*)ref)->refCount, 1);
         ref = (Opaque_1415d38f0_ref*)refOut->texture;
         RefGuard g;
         g.p = ref;

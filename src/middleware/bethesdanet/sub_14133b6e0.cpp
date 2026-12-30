@@ -7,7 +7,7 @@ namespace {
 // Struct_14133b6e0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14133b6e0_a1 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char capturedState[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_14133b6e0_a1) == 0x10, "Struct_14133b6e0_a1 layout");
 }
@@ -27,7 +27,7 @@ struct Guard {
 // Moves a 16-byte pair out of sub_141333570's result into a2, then runs the guard's callback.
 extern "C" void** sub_14133b6e0(Struct_14133b6e0_a1* self /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */, void** callbackArg /* src: GUESS (medium) */, unsigned long long room /* src: GUESS (medium) */) {
     Guard g;
-    void** functional = bnet_std_Functional_ctor_33570((void**)&g, (void**)&self->unk08, callbackArg, room);
+    void** functional = bnet_std_Functional_ctor_33570((void**)&g, (void**)&self->capturedState, callbackArg, room);
     out[0] = functional[0];
     out[1] = functional[1];
     functional[0] = 0;

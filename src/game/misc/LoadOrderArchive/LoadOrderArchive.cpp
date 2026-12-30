@@ -13,7 +13,7 @@ namespace {
 // Struct_141618aa0_member: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141618aa0_member {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char arraySize[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_141618aa0_member) == 0x18, "Struct_141618aa0_member layout");
 }
@@ -501,7 +501,7 @@ LoadOrderArchive* LoadOrderArchive::Construct() {
     // Embedded members at +0xE8 and +0xF8 (second init call is at member + 0x10).
     Struct_141618aa0_member* member = (Struct_141618aa0_member*)&this->unkE8;  // src: GUESS (low)
     BSTArrayHeapAllocator_ctor((char*)member);
-    BSTArrayBase_ctor((char*)&member->unk10);
+    BSTArrayBase_ctor((char*)&member->arraySize);
     return this;
 }
 

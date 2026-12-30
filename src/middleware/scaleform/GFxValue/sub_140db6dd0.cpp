@@ -10,7 +10,7 @@ namespace {
 struct Struct_140db6dd0_v7 {
     unsigned char T;  // 00
     unsigned char _pad_1[0x7];
-    double unk08;  // 08
+    double numberValue;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140db6dd0_v7) == 0x10, "Struct_140db6dd0_v7 layout");
 }
@@ -30,6 +30,6 @@ extern "C" void sub_140db6dd0(GASFnCall* self /* src: GUESS (medium) */) {
     Struct_140db6dd0_v7* resultValue = (Struct_140db6dd0_v7*)(*(char**)(uint64_t*)&self->Result);
     if (resultValue->T >= 5)
         GASValue_DropRefs((unsigned char*)resultValue);
-    resultValue->unk08 = unk08;
+    resultValue->numberValue = unk08;
     resultValue->T = 3;
 }

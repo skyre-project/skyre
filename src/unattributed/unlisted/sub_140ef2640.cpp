@@ -9,12 +9,12 @@ namespace {
 // Struct_140ef2640_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ef2640_self {
     void* name;                        // 00  src: GUESS (low)
-    void* unk08;                        // 08
+    void* parent;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ef2640_self) == 0x10, "Struct_140ef2640_self layout");
 }
 extern "C" void* sub_140ef2640(Struct_140ef2640_self* self, const char* name, const Opaque_140ef2640_parent* parent) {
     *(const char**)&self->name = name;
-    *(const void**)&self->unk08 = parent;
+    *(const void**)&self->parent = parent;
     return self;
 }

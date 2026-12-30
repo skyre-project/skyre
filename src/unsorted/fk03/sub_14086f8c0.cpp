@@ -9,7 +9,7 @@ namespace {
 // Struct_14086f8c0_unk_tls6a0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14086f8c0_unk_tls6a0 {
     unsigned char _pad_0[0x138];
-    char* unk138;  // 138
+    char* currentNode;  // 138  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14086f8c0_unk_tls6a0) == 0x140, "Struct_14086f8c0_unk_tls6a0 layout");
 }
@@ -18,7 +18,7 @@ namespace {
 // Struct_14086f8c0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14086f8c0_node {
     unsigned char _pad_0[0x20];
-    unsigned int unk20;  // 20
+    unsigned int childCount;  // 20  src: GUESS (medium)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_14086f8c0_node) == 0x28, "Struct_14086f8c0_node layout");
@@ -29,10 +29,10 @@ extern "C" void CombatBehaviorThread_Ascend(void* ctx);  // 140872fa0
 
 extern "C" void sub_14086f8c0(unsigned* counter /* src: GUESS (medium) */) {
     unsigned n = *counter + 1;
-    Struct_14086f8c0_node* node = (Struct_14086f8c0_node*)((Struct_14086f8c0_unk_tls6a0*)unk_tls6a0)->unk138;
+    Struct_14086f8c0_node* node = (Struct_14086f8c0_node*)((Struct_14086f8c0_unk_tls6a0*)unk_tls6a0)->currentNode;
     *counter = n;
     Struct_1408d42a0* ctx = (Struct_1408d42a0*)unk_tls6a0;
-    if (ctx->unk148 != 1 && n < node->unk20)
+    if (ctx->unk148 != 1 && n < node->childCount)
         CombatBehaviorThread_Descend((char*)ctx, n);
     else
         CombatBehaviorThread_Ascend(ctx);

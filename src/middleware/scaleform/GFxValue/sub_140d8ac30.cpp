@@ -9,7 +9,7 @@ namespace {
 // Struct_140d8ac30_v3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d8ac30_v3 {
     unsigned char _pad_0[0x80];
-    unsigned char unk80[0x8];  // 80  src: SHAPE (embedded object: address only)
+    unsigned char documentView[0x8];  // 80  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d8ac30_v3) == 0x88, "Struct_140d8ac30_v3 layout");
 }
@@ -50,7 +50,7 @@ extern "C" void sub_140d8ac30(GASFnCall* self) {
     void* result;
     double charIndexValue;
     if (indexOfChar >= 0) {
-        void* documentViewPtr = textField ? (void*)&textField->unk80 : (void*)0x118;
+        void* documentViewPtr = textField ? (void*)&textField->documentView : (void*)0x118;
         long long firstChar = GFxTextDocView_GetFirstCharInParagraph(*(void**)documentViewPtr, (unsigned int)indexOfChar);
         result = fnCall->Result;
         if (firstChar != -1LL) {

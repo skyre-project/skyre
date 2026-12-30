@@ -18,7 +18,7 @@ namespace {
 // Struct_1412e20c0_v12: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412e20c0_v12 {
     unsigned char _pad_0[0x1A70];
-    char* unk1A70;  // 1A70
+    char* network;  // 1A70  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412e20c0_v12) == 0x1A78, "Struct_1412e20c0_v12 layout");
 }
@@ -85,7 +85,7 @@ extern "C" long long sub_1412e20c0(Struct_1412e20c0_a1* self /* src: GUESS (medi
         s18.obj = 0;
         s18.fn = 0;
         Struct_1412e20c0_v12* globalContext = (Struct_1412e20c0_v12*)bnet_GetGlobalContext();
-        bnet_Network_StartRequest(globalContext->unk1A70, self, &s14);
+        bnet_Network_StartRequest(globalContext->network, self, &s14);
         if (s14.fn)
             s14.fn(s14.obj);
         s14.obj = 0;

@@ -12,7 +12,7 @@ namespace {
 // Struct_140a22200_frameRef: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140a22200_frameRef {
     unsigned char _pad_0[0x38];
-    unsigned int unk38;  // 38
+    unsigned int argCount;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a22200_frameRef) == 0x3C, "Struct_140a22200_frameRef layout");
 }
@@ -56,7 +56,7 @@ bool NativeFunction2::MarshallAndDispatch_140a22200(void* unusedArg /* src: GUES
     SKD_FN(140a22200);
     (void)unusedArg;
     unsigned slot = BSScript_Stack_GetPageForFrame(*frameRef, frameRef);  // src: GUESS (low)
-    unsigned argCount = ((Struct_140a22200_frameRef*)frameRef)->unk38;  // src: GUESS (low)
+    unsigned argCount = ((Struct_140a22200_frameRef*)frameRef)->argCount;  // src: GUESS (low)
     void* resultObj = nullptr;  // src: GUESS (low)
     if (argCount != 0) {
         unsigned* varPtr = (unsigned*)BSScript_Stack_GetStackFrameVariable((BSScript__Stack*)*frameRef, frameRef, nullptr, slot);  // src: GUESS (low)
@@ -87,7 +87,7 @@ bool NativeFunction2::MarshallAndDispatch_140a22200(void* unusedArg /* src: GUES
                 }
             }
         }
-        argCount = ((Struct_140a22200_frameRef*)frameRef)->unk38;
+        argCount = ((Struct_140a22200_frameRef*)frameRef)->argCount;
     }
 
     void* defaultVal;  // src: GUESS (low)

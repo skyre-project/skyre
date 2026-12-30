@@ -8,15 +8,15 @@ namespace {
 // Struct_1416081c0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1416081c0_self {
     unsigned char _pad_0[0xD8];
-    void* unkD8;  // D8
+    void* debugText;  // D8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1416081c0_self) == 0xE0, "Struct_1416081c0_self layout");
 }
 extern "C" void GRefCountNTSImpl_Release(void* p);  // 140cf3270
 
 extern "C" void sub_1416081c0(Struct_1416081c0_self* self) {
-    Opaque_1416081c0_child* child = (Opaque_1416081c0_child*)self->unkD8;  // src: GUESS (low)
+    Opaque_1416081c0_child* child = (Opaque_1416081c0_child*)self->debugText;  // src: GUESS (low)
     if (child)
         GRefCountNTSImpl_Release(child);
-    self->unkD8 = 0;
+    self->debugText = 0;
 }

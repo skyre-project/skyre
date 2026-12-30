@@ -104,7 +104,7 @@ namespace {
 struct Struct_140532a80_def {
     unsigned int defId;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];
-    void* unk08;  // 08
+    void* memberDefs;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140532a80_def) == 0x10, "Struct_140532a80_def layout");
 }
@@ -249,12 +249,12 @@ void BGSStoryEvent::SaveGame(BGSSaveGameBuffer* saveBuffer /* src: GUESS (medium
     unsigned defId = def->defId;
     SaveBytes(saveBuffer, &defId, 4, 4, 0);
 
-    Struct_140532a80_arr* arr = (Struct_140532a80_arr*)def->unk08;
+    Struct_140532a80_arr* arr = (Struct_140532a80_arr*)def->memberDefs;
     unsigned count = arr->count;
     SaveBytes(saveBuffer, &count, 4, 4, 0);
 
     for (unsigned i = 0; i < count; ++i) {
-        Struct_140532a80_arr* curArr = (Struct_140532a80_arr*)def->unk08;
+        Struct_140532a80_arr* curArr = (Struct_140532a80_arr*)def->memberDefs;
         unsigned* entries = (unsigned int*)curArr->entries;
         unsigned kind = entries[i * 6];
         SaveBytes(saveBuffer, &kind, 4, 4, 0);

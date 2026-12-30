@@ -8,7 +8,7 @@ namespace {
 // Struct_140d36140_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d36140_p {
     unsigned char _pad_0[0x25E0];
-    unsigned int unk25E0;  // 25E0
+    unsigned int flags;  // 25E0  src: GUESS (medium)
     unsigned char _pad_25E4[0x4];
 };
 static_assert(sizeof(Struct_140d36140_p) == 0x25E8, "Struct_140d36140_p layout");
@@ -16,5 +16,5 @@ static_assert(sizeof(Struct_140d36140_p) == 0x25E8, "Struct_140d36140_p layout")
 extern "C" unsigned int sub_140d36140(GFxCharacter* character /* src: GUESS (high) */) {
     char* self = (char*)character - 0x18;
     Struct_140d36140_p* p = (Struct_140d36140_p*)(*(char* (**)(void*))(*(char**)self + 0xA8))(self);
-    return (unsigned int)(bool)(((p->unk25E0) & 0x40) == 0);
+    return (unsigned int)(bool)(((p->flags) & 0x40) == 0);
 }

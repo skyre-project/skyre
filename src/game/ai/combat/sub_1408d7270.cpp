@@ -25,7 +25,7 @@ struct TlsRec16 {
 
 extern "C" __int64 sub_1408d7270(void) {
     ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium) per-thread TLS block selected by module TLS index
-    Struct_1408d7270_moduleCtx* moduleCtx = (Struct_1408d7270_moduleCtx*)tlsBlock->unk6A0;  // src: GUESS (medium) per-module context pointer from TLS block
+    Struct_1408d7270_moduleCtx* moduleCtx = (Struct_1408d7270_moduleCtx*)tlsBlock->currentThread;  // src: GUESS (medium) per-module context pointer from TLS block
     TlsRec16 rec = *(TlsRec16*)moduleCtx->unk128;  // src: GUESS (medium) 16-byte record stored in module context
     if (rec.p)
         return *(long long*)rec.p + (unsigned __int64)rec.d;

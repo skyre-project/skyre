@@ -28,8 +28,8 @@ struct Struct_1404f6f10_resolved {
     unsigned char _pad_0[0x14];
     unsigned int unk14;  // 14
     unsigned char _pad_18[0x8];
-    void* unk20;                        // 20
-    int unk28;                          // 28
+    void* handleRefObject;                        // 20  src: GUESS (medium)
+    int refCount;                          // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x4];
 };
 static_assert(sizeof(Struct_1404f6f10_resolved) == 0x30, "Struct_1404f6f10_resolved layout");
@@ -41,8 +41,8 @@ struct Struct_1404f6f10_smartPtr {
     unsigned char _pad_0[0x14];
     unsigned int formId;  // 14  src: GUESS (low)
     unsigned char _pad_18[0x8];
-    Struct_1404f6f10_unk20* unk20;      // 20
-    long unk28;                         // 28
+    Struct_1404f6f10_unk20* handleRefObject;      // 20  src: GUESS (medium)
+    long refCount;                         // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404f6f10_smartPtr) == 0x30, "Struct_1404f6f10_smartPtr layout");
 }
@@ -131,11 +131,11 @@ __int64 PathingRequestFlyLand::Visit(BSPathingStreamWrite* visitor /* src: FO4_P
         formId = smartPtr->formId;
     __int64 result = (*(__int64 (**)(void*, unsigned))((char*)*visObj + 0x58))(visObj, formId);
     if (smartPtr) {
-        long* refCount = &smartPtr->unk28;  // src: GUESS (medium) intrusive refcount
+        long* refCount = &smartPtr->refCount;  // src: GUESS (medium) intrusive refcount
         unsigned remaining = _InterlockedExchangeAdd(refCount, -1) - 1;  // src: GUESS (medium)
         result = remaining;
         if ((remaining & 0x3ff) == 0)
-            ((NiRefObject*)&smartPtr->unk20)->DeleteThis();
+            ((NiRefObject*)&smartPtr->handleRefObject)->DeleteThis();
     }
     return result;
 }

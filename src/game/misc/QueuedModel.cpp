@@ -71,7 +71,7 @@ namespace {
 // Struct_140192ff0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140192ff0_self {
     unsigned char _pad_0[0x88];
-    unsigned int unk88;  // 88
+    unsigned int baseModelIndex;  // 88  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140192ff0_self) == 0x8C, "Struct_140192ff0_self layout");
 }
@@ -148,7 +148,7 @@ long long QueuedModel::RequestBaseModel(void* apTESModel__p, void* arArgs__p) {
     unsigned int snapshotBefore = self->entryCount;  // src: GUESS (medium)
     long long result = ((long long (*)(void*, void*, void*))TESModelDB_TESQueuedHandles_AddRequest)(self, apTESModel, arArgs);  // src: GUESS (high)
     if (snapshotBefore < self->entryCount)
-        ((Struct_140192ff0_self*)self)->unk88 = snapshotBefore;
+        ((Struct_140192ff0_self*)self)->baseModelIndex = snapshotBefore;
     return result;
 }
 

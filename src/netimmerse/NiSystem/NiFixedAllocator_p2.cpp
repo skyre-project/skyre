@@ -33,7 +33,7 @@ struct PoolEnt {
 namespace {
 // Struct_140eb04b0_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140eb04b0_data_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char chunk[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_8[0x8];
 };
 static_assert(sizeof(Struct_140eb04b0_data_el) == 0x10, "Struct_140eb04b0_data_el layout");
@@ -139,7 +139,7 @@ void* NiFixedAllocator::Push_Back(void* src__p) {
         vec->stMaxNumChunks = newCount;
     }
     Opaque_140eacb50_memory* data = (Opaque_140eacb50_memory*)vec->chunks;  // src: GUESS (medium)
-    _mm_storeu_ps((float*)((Struct_140eb04b0_data_el*)data)[oldSize].unk00, _mm_loadu_ps((const float*)src));
+    _mm_storeu_ps((float*)((Struct_140eb04b0_data_el*)data)[oldSize].chunk, _mm_loadu_ps((const float*)src));
     ++vec->stNumChunks;
     return data;  // src: GUESS (low)
 }

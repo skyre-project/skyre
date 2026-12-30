@@ -5,7 +5,7 @@ namespace {
 // Struct_1414653b0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414653b0_a1 {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* capturedState;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1414653b0_a1) == 0x10, "Struct_1414653b0_a1 layout");
 }
@@ -18,7 +18,7 @@ extern "C" void sub_14145cfd0(char* a);
 extern "C" void** sub_1414653b0(Struct_1414653b0_a1* source /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */) {
     void** callable = (void**)g_bnet_ModDetails_dtor_pItem(0x10);
     callable[0] = bnet_std_Functional_IsHttpReplyComplete_vftable;
-    callable[1] = source->unk08;
+    callable[1] = source->capturedState;
     out[0] = callable;
     out[1] = (void*)bnet_DeleteObject_5d000;
     sub_14145cfd0(nullptr);

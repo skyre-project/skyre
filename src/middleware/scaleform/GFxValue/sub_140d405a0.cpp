@@ -17,9 +17,9 @@ static_assert(sizeof(Struct_140d405a0_v5) == 0x10, "Struct_140d405a0_v5 layout")
 namespace {
 // Struct_140d405a0_v2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d405a0_v2 {
-    int unk00;  // 00
+    int refCount;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    void* unk08;  // 08
+    void* character;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d405a0_v2) == 0x10, "Struct_140d405a0_v2 layout");
 }
@@ -28,14 +28,14 @@ extern "C" void** sub_140d405a0(void** a1, void** out);
 extern "C" void** sub_140d405a0(void** pointer /* src: GUESS (low) */, void** out /* src: GUESS (medium) */) {
     Struct_140d405a0_v2* object = (Struct_140d405a0_v2*)*pointer;
     if (object) {
-        Struct_140d405a0_v5* unk08 = (Struct_140d405a0_v5*)object->unk08;
+        Struct_140d405a0_v5* unk08 = (Struct_140d405a0_v5*)object->character;
         if (unk08) {
             int newRefCount = unk08->refCount + 1;
             *out = unk08;
             unk08->refCount = newRefCount;
             return out;
         }
-        if (--object->unk00 == 0) {
+        if (--object->refCount == 0) {
             GMemoryHeap* obj = GMemory_pGlobalHeap;
             obj->vtbl->Free(obj, object);
         }

@@ -9,7 +9,7 @@ namespace {
 // Struct_14033ec60_objectReference: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14033ec60_objectReference {
     unsigned char _pad_0[0x40];
-    unsigned char unk40[0x8];  // 40  src: SHAPE (embedded object: address only)
+    unsigned char keywordForm[0x8];  // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14033ec60_objectReference) == 0x48, "Struct_14033ec60_objectReference layout");
 }
@@ -21,7 +21,7 @@ extern "C" char sub_14033ec60(TESObjectREFR* self, BGSKeyword* keyword /* src: G
     // outValue is zeroed first so the result is 0 unless the check passes
     *outValue = 0;
     if (self && keyword) {
-        char* obj = (char*)((Struct_14033ec60_objectReference*)self->data.objectReference)->unk40;  // src: GUESS (low)
+        char* obj = (char*)((Struct_14033ec60_objectReference*)self->data.objectReference)->keywordForm;  // src: GUESS (low)
         if (((BGSKeywordForm*)obj)->HasKeyword(keyword)) {
             *(double*)outValue = kDouble_1;
             return 1;

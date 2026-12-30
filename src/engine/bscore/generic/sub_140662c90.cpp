@@ -10,8 +10,8 @@
 namespace {
 // Struct_140662c90_args: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140662c90_args {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* archiveName;                        // 00  src: GUESS (medium)
+    void* archive;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140662c90_args) == 0x10, "Struct_140662c90_args layout");
 }
@@ -22,8 +22,8 @@ extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 extern "C" void EmptyFunction_c6660(void*, long long);  // 140ec6660
 extern "C" BSEventNotifyControl sub_140662c90(_A0xd351a927__ScriptArchiveRegistered* self /* src: GUESS (medium) */, Struct_140662c90_args* args /* src: GUESS (medium) */) {
     // args[0] is the archive name, args[1] the ref-counted object delivered with it
-    if (_stricmp((const char*)args->unk00, "Skyrim - Misc.bsa") == 0) {
-        int* newObj = (int*)args->unk08;  // src: GUESS (medium)
+    if (_stricmp((const char*)args->archiveName, "Skyrim - Misc.bsa") == 0) {
+        int* newObj = (int*)args->archive;  // src: GUESS (medium)
         int* prevObj = (int*)self->miscArchive;  // src: GUESS (medium)
         if (newObj != prevObj) {
             // take a reference on the new object before publishing it

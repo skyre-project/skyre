@@ -10,7 +10,7 @@ namespace {
 // Struct_140331170_npcA: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140331170_npcA {
     unsigned char _pad_0[0x158];
-    unsigned long long unk158;  // 158
+    unsigned long long race;  // 158  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140331170_npcA) == 0x160, "Struct_140331170_npcA layout");
 }
@@ -35,7 +35,7 @@ extern "C" char sub_140331170(TESObjectREFR* self /* src: GUESS (medium) */, Act
         npcB = (Struct_140331170_npcA*)actorB->data.objectReference;
     sameRaceFlag = 0.0;
     // Compare the race pointers stored at +0x158 of each base record.
-    if (npcA && npcB && npcA->unk158 == npcB->unk158) {
+    if (npcA && npcB && npcA->race == npcB->race) {
         sameRaceFlag = 1.0;
         *((unsigned long long*)outBits) = 0x3FF0000000000000ULL;
     }

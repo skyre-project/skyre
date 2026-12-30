@@ -27,7 +27,7 @@ namespace {
 // Struct_140a43bf0_newPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a43bf0_newPtr {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a43bf0_newPtr) == 0xC, "Struct_140a43bf0_newPtr layout");
 }
@@ -36,7 +36,7 @@ namespace {
 // Struct_140a43bf0_oldPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a43bf0_oldPtr {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140a43bf0_oldPtr) == 0x10, "Struct_140a43bf0_oldPtr layout");
@@ -55,7 +55,7 @@ namespace {
 // Struct_140a43b40_stream: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140a43b40_stream {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* buffer;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a43b40_stream) == 0x18, "Struct_140a43b40_stream layout");
 }
@@ -219,9 +219,9 @@ char SkyrimScript___A0xa72c052e__ForceAddRemoveRagdollFunctor::SaveBoolValue(cha
     SKD_FN(140a43b40);
     if (((SkyrimScript__DelayFunctor*)this)->Save(stream) && SkyrimScript_SaveObjectReferenceHandle(stream, (int*)&this->refHandle[0])) {
         bool flag = this->add != 0;  // src: GUESS (medium) byte flag at this+0x20 becomes the appended value
-        if (*(stream + 0x18) && ((Struct_140a43b40_stream*)stream)->unk10) {
+        if (*(stream + 0x18) && ((Struct_140a43b40_stream*)stream)->buffer) {
             if (!BSStorage_PrepareStreamBuffer((Stream*)stream, 1)) {
-                Struct_140a23420* buf = (Struct_140a23420*)((Struct_140a43b40_stream*)stream)->unk10;  // src: GUESS (medium) buffer owned by the stream
+                Struct_140a23420* buf = (Struct_140a23420*)((Struct_140a43b40_stream*)stream)->buffer;  // src: GUESS (medium) buffer owned by the stream
                 Struct_140a43b40* dst = buf->writePosition;  // src: GUESS (medium) write position
                 dst->unk00 = flag;
                 (*(unsigned long long*)&buf->writePosition)++;  // src: GUESS (medium) advance write position by one byte
@@ -256,10 +256,10 @@ __int64 SkyrimScript___A0xa72c052e__ForceAddRemoveRagdollFunctor::Load(__int64* 
     if ((char*)newPtr != (char*)oldPtr) {
         // addref the new pointer before publishing it
         if (newPtr)
-            _InterlockedIncrement((long*)&newPtr->unk08);
+            _InterlockedIncrement((long*)&newPtr->refCount);
         this->vm = newPtr;
         // release the old refcounted pointer; destroy it when the count drops to zero
-        if (oldPtr && _InterlockedExchangeAdd((long*)&oldPtr->unk08, -1) == 1)
+        if (oldPtr && _InterlockedExchangeAdd((long*)&oldPtr->refCount, -1) == 1)
             ((PolymorphicObject*)oldPtr)->DeletingDtor(1);
     }
     return ok;  // src: GUESS (low)

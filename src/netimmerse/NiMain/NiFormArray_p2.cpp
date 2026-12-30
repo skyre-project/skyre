@@ -31,7 +31,7 @@ namespace {
 // Struct_1403b9be0_form: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403b9be0_form {
     unsigned char _pad_0[0x28];
-    unsigned int unk28;  // 28
+    unsigned int idleFormId;  // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403b9be0_form) == 0x2C, "Struct_1403b9be0_form layout");
 }
@@ -208,7 +208,7 @@ void NiFormArray::PlayGlobalIdleForm(s64 rec0 /* src: GUESS (low) */, s64 rec1 /
     TESForm* form = BGSDefaultObjectManager_GetDefaultObject(0x37);  // src: GUESS (medium)
     if (form) {
         // form+0x28 holds the handle that sub_14024aee0 resolves
-        TESIdleForm* idle = this->GetFormAt(((Struct_1403b9be0_form*)form)->unk28);  // src: GUESS (low)
+        TESIdleForm* idle = this->GetFormAt(((Struct_1403b9be0_form*)form)->idleFormId);  // src: GUESS (low)
         if (idle) {
             long long record[4];  // src: GUESS (medium)
             record[3] = rec3;

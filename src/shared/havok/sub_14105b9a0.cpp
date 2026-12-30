@@ -27,7 +27,7 @@ struct TagScope {
 extern "C" bhkRigidBody* sub_14105b9a0() {
     // Per-thread block resolved from the TLS index; holds the tag slot at +0x768.
     ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned)g_tls_index * 8);  // src: GUESS (medium)
-    TagScope tagScope((volatile int*)&tlsBlock->allocTag);  // src: GUESS (medium)
+    TagScope tagScope((volatile int*)&tlsBlock->memContext);  // src: GUESS (medium)
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     bhkRigidBody* block = (bhkRigidBody*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x40, 0, false);  // src: GUESS (medium)

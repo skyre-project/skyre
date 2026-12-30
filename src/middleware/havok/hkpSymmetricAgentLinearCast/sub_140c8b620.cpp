@@ -18,7 +18,7 @@ static_assert(sizeof(Struct_140c8b620_g) == 0x28, "Struct_140c8b620_g layout");
 namespace {
 // Struct_140c8b620_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c8b620_a1 {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned short memSize;               // 08  src: GUESS (medium)
     unsigned char _pad_A[0x16];
     void* entries;                        // 20  src: GUESS (medium)
@@ -44,7 +44,7 @@ extern "C" char* sub_140c8b620(Struct_140c8b620_a1* self, char flags) {
     }
     self->entries = 0;
     self->capacityAndFlags = 0x80000000;
-    self->unk00 = hkBaseObject_vftable;
+    self->vtbl = hkBaseObject_vftable;
     if ((flags & 1) == 0)
         return (char*)self;
     if ((flags & 4) != 0) {

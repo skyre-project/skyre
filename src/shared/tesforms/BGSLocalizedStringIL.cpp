@@ -8,7 +8,7 @@ namespace {
 // Struct_14020db80_text: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14020db80_text {
     unsigned char _pad_0[0xD];
-    unsigned char unk0D[0x3];  // 0D  src: SHAPE (embedded object: address only)
+    unsigned char textAfterID[0x3];  // 0D  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14020db80_text) == 0x10, "Struct_14020db80_text layout");
 }
@@ -38,6 +38,6 @@ const char* BGSLocalizedStringIL::QString() {
     bool hasIdPrefix = false;  // src: GUESS (high)
     if (text)
         hasIdPrefix = strncmp((const char*)text, "<ID=", 4) == 0;
-    const char* afterPrefix = (const char*)&text->unk0D;  // src: GUESS (high)
+    const char* afterPrefix = (const char*)&text->textAfterID;  // src: GUESS (high)
     return (!hasIdPrefix) ? (const char*)text : afterPrefix;  // src: GUESS (low)  // src: GUESS (low)
 }

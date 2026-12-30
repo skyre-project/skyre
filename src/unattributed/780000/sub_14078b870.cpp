@@ -5,9 +5,9 @@
 namespace {
 // Struct_14078b870_ctrlBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14078b870_ctrlBlock {
-    long unk00;  // 00
+    long refCount;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    int unk08;  // 08
+    int entries;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14078b870_ctrlBlock) == 0xC, "Struct_14078b870_ctrlBlock layout");
 }
@@ -29,9 +29,9 @@ extern "C" long long sub_14078b870(Struct_14078b870_self* self /* src: GUESS (hi
     volatile Struct_14078b870_ctrlBlock* ctrlBlock = (Struct_14078b870_ctrlBlock*)self->ctrlBlock;  // src: GUESS (medium) refcount control block at +0x10
     long long result = 0;  // src: GUESS (low) value returned by the control block free path
     if (ctrlBlock) {
-        result = (unsigned int)_InterlockedExchangeAdd(&ctrlBlock->unk00, -1);
+        result = (unsigned int)_InterlockedExchangeAdd(&ctrlBlock->refCount, -1);
         if ((int)result == 1) {
-            ReleaseRefCountedArrayElements((int*)&ctrlBlock->unk08);
+            ReleaseRefCountedArrayElements((int*)&ctrlBlock->entries);
             result = ((long long (*)(void*, int))operator_delete_sized)((void*)ctrlBlock, 0x30);
         }
     }

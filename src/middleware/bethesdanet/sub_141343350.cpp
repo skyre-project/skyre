@@ -5,9 +5,9 @@
 namespace {
 // Struct_141343350_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141343350_p {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];
-    void* unk18;  // 18
+    void* winHttpTransportVtbl;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x100];
     void* unk120;  // 120
     unsigned char _pad_128[0x20];
@@ -41,8 +41,8 @@ extern "C" char DAT_141af12a8[];
 extern "C" void* sub_141343350(void* self /* src: GUESS (medium) */, long long host /* src: GUESS (medium) */, long long buffer /* src: GUESS (low) */, long long size /* src: GUESS (low) */, void* options /* src: GUESS (medium) */) {
     Struct_141343350_p* p = (Struct_141343350_p*)self;
     bnet_HttpTransport_ctor(self, host, buffer, size, options);
-    p->unk00 = bnet_WinHttpTransport_vftable;
-    p->unk18 = bnet_WinHttpTransport_vftable_for_IJobCollection;
+    p->vtbl = bnet_WinHttpTransport_vftable;
+    p->winHttpTransportVtbl = bnet_WinHttpTransport_vftable_for_IJobCollection;
     p->unk120 = bnet_WinHttpTransport_vftable_for_Observable;
     p->unk148 = bnet_WinHttpTransport_vftable_for_ChunkWriter;
     p->unk208 = 1;

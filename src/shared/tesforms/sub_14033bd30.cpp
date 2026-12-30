@@ -23,7 +23,7 @@ extern "C" char sub_14033bd30(TESObjectREFR* self /* src: GUESS (low) */, BGSLoc
         }
         // thread-local slot lookup; byte offset 0x600 is a flag checked before logging
         ModuleTlsBlock* base = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (low)
-        if (base->unk600)
+        if (base->systemOutput)
             ConsoleLog_PrintLine(g_pConsoleLog, str_LocationClearedF, scale);
     }
     return 1;

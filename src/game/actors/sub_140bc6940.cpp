@@ -10,8 +10,8 @@ namespace {
 // Struct_140bc6940_globalBase: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bc6940_globalBase {
     unsigned char _pad_0[0x1F8];
-    unsigned char unk1F8[0x30];         // 1F8  src: SHAPE (embedded object: address only)
-    unsigned int unk228;                // 228
+    unsigned char releaseQueue[0x30];         // 1F8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned int queueGeneration;                // 228  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bc6940_globalBase) == 0x22C, "Struct_140bc6940_globalBase layout");
 }
@@ -40,7 +40,7 @@ extern "C" __int64 sub_140bc6940(__int64* self /* src: GUESS (medium) */) {
             refCount = _InterlockedCompareExchange((volatile long*)&target->stateAndRefCount, 0x40000000, 0x30000001);
         } while (refCount != 0x30000001);
         return ((__int64 (*)(char*, char*, unsigned int))BSResource_EntryQueue_Push_c8620)(
-            (char*)&globalBase->unk1F8, (char*)target, globalBase->unk228 + 1);
+            (char*)&globalBase->releaseQueue, (char*)target, globalBase->queueGeneration + 1);
     }
     return ret;
 }

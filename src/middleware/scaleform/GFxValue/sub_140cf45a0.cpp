@@ -11,9 +11,9 @@
 namespace {
 // Struct_140cf45a0_v11: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140cf45a0_v11 {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x18];
-    void* unk20;  // 20
+    void* gasUserDefinedFunctionObjectVtbl;  // 20  src: GUESS (medium)
     unsigned char _pad_28[0x8];
     void* prototype;  // 30  src: GUESS (low)
     unsigned char _pad_38[0x30];
@@ -86,20 +86,20 @@ extern "C" void sub_140cf45a0(GFxMovieRoot* self, GFxValue* pvalue, GFxFunctionH
     Struct_140cf45a0_v11* object = functionMemory;
     if (object) {
         GASFunctionObject_ctor_16220((char*)object, (char*)&environment->stringContext);
-        object->unk00 = GASUserDefinedFunctionObject_vftable;
-        object->unk20 = GASUserDefinedFunctionObject_vftable_GASObjectInterface;
+        object->vtbl = GASUserDefinedFunctionObject_vftable;
+        object->gasUserDefinedFunctionObjectVtbl = GASUserDefinedFunctionObject_vftable_GASObjectInterface;
         if (pfc)
             RefCountImpl_AddRef((char*)pfc);
         object->pfc = pfc;
         object->puserData = puserData;
         char* prototype = (char*)GASGlobalContext_GetPrototype((char*)environment->stringContext, 7);
         if (!object->prototype) {
-            char* unk20 = (char*)object->unk20;
+            char* unk20 = (char*)object->gasUserDefinedFunctionObjectVtbl;
             char* unk280 = (char*)&environment->stringContext->unk280;
             propertyFlags = 3;
             *(char*)&frameValue = 0xa;
             (*(void (**)(char*, char*, char*, long long*, char*))(unk20 + 0x50))(
-                (char*)&object->unk20, (char*)&environment->stringContext, unk280, &frameValue, &propertyFlags);
+                (char*)&object->gasUserDefinedFunctionObjectVtbl, (char*)&environment->stringContext, unk280, &frameValue, &propertyFlags);
             GASValue_dtor((char*)&frameValue);
         }
         if (prototype)

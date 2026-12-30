@@ -12,7 +12,7 @@
 namespace {
 // Struct_140c5bc50_v5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c5bc50_v5 {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned short memSize;               // 08  src: GUESS (medium)
     unsigned char _pad_A[0x2];
     int refCount;                          // 0C  src: GUESS (medium)
@@ -45,7 +45,7 @@ extern "C" hkDataObjectImpl* /* src: LE_MAP */ sub_140c5bc50(hkDataWorldDict* se
     unk48->memSize = 0x28;
     Struct_140c5bc50_v6* unk10 = (Struct_140c5bc50_v6*)*parentRef;
     *(unsigned long long*)&unk48->memSize = 0xffff;
-    unk48->unk00 = hkDataObjectDict_vftable;
+    unk48->vtbl = hkDataObjectDict_vftable;
     if (unk10)
         ++unk10->refCount;
     unk48->dataClass = unk10;
@@ -53,7 +53,7 @@ extern "C" hkDataObjectImpl* /* src: LE_MAP */ sub_140c5bc50(hkDataWorldDict* se
     unk48->entryCount = 0;
     unk48->entryCapacity = 0x80000000;
     ++unk48->refCount;
-    char* unk00 = (char*)unk48->unk00;
+    char* unk00 = (char*)unk48->vtbl;
     Struct_140c5bc50* tracker = (Struct_140c5bc50*)self->tracker;
     void* objHandle = unk48;
     void* newObject = (*(void* (**)(void*))(unk00 + 0x10))(unk48);

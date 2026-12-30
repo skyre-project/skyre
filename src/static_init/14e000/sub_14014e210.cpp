@@ -6,7 +6,7 @@ namespace {
 // Struct_14014e210_o: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14014e210_o {
     unsigned char _pad_0[0x4];
-    unsigned char unk04[0x4];           // 04  src: SHAPE (embedded object: address only)
+    unsigned char flags[0x4];           // 04  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14014e210_o) == 0x8, "Struct_14014e210_o layout");
 }
@@ -15,7 +15,7 @@ namespace {
 // Struct_14014e210_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14014e210_self {
     unsigned char _pad_0[0x9C];
-    int unk9C;                          // 9C
+    int chargeOverride;                          // 9C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14014e210_self) == 0xA0, "Struct_14014e210_self layout");
 }
@@ -24,8 +24,8 @@ extern "C" float MagicFormulas_GetEnchantmentCharge(float a);  // 140421e60
 
 extern "C" int sub_14014e210(Struct_14014e210_self* self) {
     Struct_14014e210_o* o = (Struct_14014e210_o*)((EnchantmentItem*)self)->GetData1();
-    if ((*(char*)&o->unk04 & 1) != 0)
-        return self->unk9C;
+    if ((*(char*)&o->flags & 1) != 0)
+        return self->chargeOverride;
     MagicItem_CalculateTotalGoldValue((void**)self, (void*)0);
     return (int)MagicFormulas_GetEnchantmentCharge(MagicItem_CalculateTotalGoldValue((void**)self, (void*)0));
 }

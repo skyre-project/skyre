@@ -6,7 +6,7 @@ namespace {
 // Struct_1412d3900_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412d3900_a3 {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* uploadID;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1412d3900_a3) == 0x10, "Struct_1412d3900_a3 layout");
 }
@@ -15,7 +15,7 @@ namespace {
 // Struct_1412d3900_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412d3900_p {
     unsigned char _pad_0[0x80];
-    char* unk80;  // 80
+    char* callback;  // 80  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412d3900_p) == 0x88, "Struct_1412d3900_p layout");
 }
@@ -63,7 +63,7 @@ extern "C" long long sub_1412d3900(unsigned long long requestId /* src: GUESS (m
     if (result) {
         Struct_1412d3900_p* p = (Struct_1412d3900_p*)__RTDynamicCast((void*)result, 0, BSPlatform_BSAsyncRequestBase_TypeDescriptor, BSAsyncRequest_u64_TypeDescriptor, 0);
         if (p) {
-            char* obj = p->unk80;
+            char* obj = p->callback;
             if (obj) {
                 unsigned long long key = requestId;
                 int code = status;
@@ -73,7 +73,7 @@ extern "C" long long sub_1412d3900(unsigned long long requestId /* src: GUESS (m
         BSPlatform_BSAsyncRequestMap_Remove(requestId);
     }
     if (status) {
-        char* b = uploadTask->unk08;
+        char* b = uploadTask->uploadID;
         if (b) {
             Inner in;
             Cb cb;

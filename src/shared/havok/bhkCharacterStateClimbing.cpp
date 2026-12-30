@@ -23,7 +23,7 @@ namespace {
 // Struct_1410c7c20_a2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410c7c20_a2 {
     unsigned char _pad_0[0xB4];
-    float unkB4;  // B4
+    float climbSpeed;  // B4  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410c7c20_a2) == 0xB8, "Struct_1410c7c20_a2 layout");
 }
@@ -63,7 +63,7 @@ void bhkCharacterStateClimbing::Update_1410c7c20(bhkCharacterController* control
     (void)this;
     if ((int)controller->wantState == 0xB) {
         controller->flags |= 0x400u;
-        _mm_storeu_ps((float*)&controller->outVelocity, _mm_set_ps(0.0f, ((Struct_1410c7c20_a2*)controller)->unkB4, 0.0f, 0.0f));
+        _mm_storeu_ps((float*)&controller->outVelocity, _mm_set_ps(0.0f, ((Struct_1410c7c20_a2*)controller)->climbSpeed, 0.0f, 0.0f));
     } else {
         bhkCharacterController_SwitchState(controller);
     }

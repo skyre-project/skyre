@@ -19,7 +19,7 @@ struct Struct_Ref_p {
 namespace {
 // Struct_140a45250_functor: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a45250_functor {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned int refCount;                 // 08  src: GUESS (medium)
     int damage;                          // 0C  src: GUESS (low)
     unsigned int refHandle;                 // 10  src: GUESS (medium)
@@ -62,7 +62,7 @@ extern "C" bool sub_140a45250(BSScript__Internal__VirtualMachine* self /* src: G
         unsigned* valuePtr = source->GetHandle(&value);  // src: GUESS (high)
         functor->refCount = 0;
         functor->damage = damage;
-        functor->unk00 = SkyrimScript_DamageObjectFunctor_vftable;
+        functor->vtbl = SkyrimScript_DamageObjectFunctor_vftable;
         functor->refHandle = *valuePtr;
         functor->multiplier = multiplier;
         functor->virtualMachine = self;

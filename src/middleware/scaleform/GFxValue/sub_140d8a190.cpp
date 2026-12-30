@@ -10,7 +10,7 @@ namespace {
 // Struct_140d8a190_unkF0: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140d8a190_unkF0 {
     unsigned char _pad_0[0x520];
-    char* unk520;  // 520
+    char* heap;  // 520  src: GUESS (medium)
 };
 }
 
@@ -18,7 +18,7 @@ namespace {
 // Struct_140d8a190_v3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d8a190_v3 {
     unsigned char _pad_0[0x80];
-    unsigned char unk80[0x8];  // 80  src: SHAPE (embedded object: address only)
+    unsigned char documentView[0x8];  // 80  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d8a190_v3) == 0x88, "Struct_140d8a190_v3 layout");
 }
@@ -55,7 +55,7 @@ extern "C" void sub_140d8a190(GASFnCall* self /* src: GUESS (medium) */) {
         return;
     char* indexArgument = GASFnCall_Arg(self, 0);
     unsigned int indexOfChar = ((unsigned long long (*)(char*, char*))GASValue_ToUInt32)(indexArgument, (char*)(Struct_140d192f0*)self->Env);
-    char* p = (char*)&textField->unk80;
+    char* p = (char*)&textField->documentView;
     float charRect[4];
     charRect[0] = 0.0f;
     charRect[1] = 0.0f;
@@ -64,7 +64,7 @@ extern "C" void sub_140d8a190(GASFnCall* self /* src: GUESS (medium) */) {
     if (!textField)
         p = (char*)(uintptr_t)0x118;
     if (Scaleform_Render_Text_DocView_GetExactCharBoundaries(*(char**)p, charRect, indexOfChar)) {
-        char* heap = ((Struct_140d8a190_unkF0*)((Struct_140d192f0*)self->Env)->stringContext)->unk520;
+        char* heap = ((Struct_140d8a190_unkF0*)((Struct_140d192f0*)self->Env)->stringContext)->heap;
         char* rectMemory = (*(char* (**)(char*, unsigned int, unsigned int))(*(char**)heap + 0x50))(heap, 0x68u, 0u);
         Struct_140d8a190_v9* rectangleObject;
         if (rectMemory)

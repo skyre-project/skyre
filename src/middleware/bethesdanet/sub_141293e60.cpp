@@ -5,7 +5,7 @@
 namespace {
 // Struct_141293e60_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141293e60_self {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned char unk08[0x10];          // 08  src: SHAPE (embedded object: address only)
     unsigned char contentId[0x28];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char contentVersion[0x18];          // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
@@ -25,11 +25,11 @@ extern "C" void BSPlatform_ContentId_dtor(char* self);  // 14125ad10
 extern "C" void BSPlatform_BSBNETFile_download_Clear(char* self);  // 141292e50
 
 extern "C" void sub_141293e60(Struct_141293e60_self* self) {
-    self->unk00 = BSPlatform_BSBNETFile_marketplaceDownload_vftable;
+    self->vtbl = BSPlatform_BSBNETFile_marketplaceDownload_vftable;
     FreeBlockAndNull((void**)&self->unkA0);
     FreeBlockAndNull((void**)&self->unk90);
     FreeBlockAndNull((void**)&self->unk80);
-    self->unk00 = BSPlatform_BSBNETFile_download_vftable;
+    self->vtbl = BSPlatform_BSBNETFile_download_vftable;
     BSPlatform_BSBNETFile_download_Clear((char*)self);
     FreeBlockAndNull((void**)&self->unk70);
     FreeBlockAndNull((void**)&self->unk58);

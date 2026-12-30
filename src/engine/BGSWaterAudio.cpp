@@ -289,7 +289,7 @@ done_remove:
 __int64 BGSWaterAudio::SetUnderWater(char begin /* src: GUESS (high) */) {
     SKD_FN(140524080);
     ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium)
-    int* tagSlot = (int*)&tlsBase->allocTag;  // src: GUESS (medium)
+    int* tagSlot = (int*)&tlsBase->memContext;  // src: GUESS (medium)
     TagScope_140524080 tag(tagSlot);
     alignas(8) char scratch[8];  // sub_140cd48e0 stores a qword  // src: GUESS (high)
     if (begin) {

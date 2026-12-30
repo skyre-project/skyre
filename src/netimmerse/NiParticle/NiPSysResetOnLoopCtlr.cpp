@@ -13,7 +13,7 @@ namespace {
 // Struct_140fb8400_targetRaw: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140fb8400_targetRaw {
     unsigned char _pad_0[0x190];
-    unsigned char unk190;  // 190
+    unsigned char isResetRequested;  // 190  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140fb8400_targetRaw) == 0x191, "Struct_140fb8400_targetRaw layout");
 }
@@ -129,7 +129,7 @@ unsigned int NiPSysResetOnLoopCtlr::Update(float* time /* src: GUESS (medium) */
                     prevMax = curScaled;
                 if (prevMax > curScaled) {
                     Struct_140fb8400_targetRaw* targetRaw = (Struct_140fb8400_targetRaw*)this->target;  // src: GUESS (medium)
-                    targetRaw->unk190 = 1;
+                    targetRaw->isResetRequested = 1;
                     curScaled = this->scaledTime;
                 }
                 this->lastScaledTime = curScaled;

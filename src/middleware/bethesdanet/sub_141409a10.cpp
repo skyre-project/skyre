@@ -5,7 +5,7 @@
 namespace {
 // Struct_141409a10_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141409a10_self {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned int valueType;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     unsigned char text[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
@@ -47,9 +47,9 @@ extern "C" void FixedString_Append_71510(void* self, void* data, unsigned long l
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_141409a10(void* a1, Struct_141409a10_src* src) {
     Struct_141409a10_self* self = (Struct_141409a10_self*)a1;
-    self->unk00 = bnet_CustomData_Value_vftable;
+    self->vtbl = bnet_CustomData_Value_vftable;
     self->valueType = src->valueType;
-    self->unk00 = DAT_141b106d8;
+    self->vtbl = DAT_141b106d8;
     Struct_141409a10_v4* buffer = (Struct_141409a10_v4*)&self->text;
     buffer->begin = 0;
     buffer->end = 0;

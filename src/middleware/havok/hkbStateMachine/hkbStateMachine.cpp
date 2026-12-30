@@ -28,7 +28,7 @@ namespace {
 // Struct_140af50e0_data: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140af50e0_data {
     unsigned char _pad_0[0x68];
-    int unk68;  // 68
+    int stateId;  // 68  src: GUESS (medium)
 };
 }
 
@@ -60,7 +60,7 @@ namespace {
 // Struct_140af50e0_i: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140af50e0_i {
     unsigned char _pad_0[0x68];
-    int unk68;  // 68
+    int stateId;  // 68  src: GUESS (medium)
 };
 }
 
@@ -93,7 +93,7 @@ namespace {
 // Struct_140af8c70_idx: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140af8c70_idx {
     unsigned char _pad_0[0x58];
-    void* unk58;  // 58
+    void* generator;  // 58  src: GUESS (medium)
 };
 }
 
@@ -169,7 +169,7 @@ namespace {
 // Struct_140af1b10_mem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140af1b10_mem {
     unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
+    unsigned short memSize;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140af1b10_mem) == 0xA, "Struct_140af1b10_mem layout");
 }
@@ -369,7 +369,7 @@ namespace {
 // Struct_140af4a30_states_data: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140af4a30_states_data {
     unsigned char _pad_0[0x68];
-    int unk68;  // 68
+    int stateId;  // 68  src: GUESS (medium)
 };
 }
 namespace {
@@ -603,7 +603,7 @@ char* hkbStateMachine::ctor(hkbStateMachine* sm /* name src: FO4_PDB */, char* r
                 Lifo* tls = (Lifo*)TlsGetValue((hkMemoryRouter_s_memoryRouter));
                 void*** heap = tls->heap;
                 Struct_140af1b10_mem* mem = (Struct_140af1b10_mem*)((hkMemoryAllocator*)heap)->blockAlloc(0x78);
-                mem->unk08 = 0x78;
+                mem->memSize = 0x78;
                 hkbStateMachine__StateInfo* newState = hkbStateMachine_StateInfo_ctor((char*)mem, (char*)stateInfo, (char*)&loc.arr);
                 if (states->size == (states->capAndFlags & 0x3FFFFFFF))
                     hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, states, 8);
@@ -670,13 +670,13 @@ void hkbStateMachine::Deactivate(void* context /* name src: FO4_PDB */) {
 // wrap flag at +0x84 is set, otherwise only when it did not wrap).
 bool hkbStateMachine::isThereNextClosestStateId(unsigned long long /*unused rdx*/, int eventId /* src: GUESS (medium) */, int* out) {
     SKD_FN(140af50e0);
-    int minId = ((Struct_140af50e0_data*)(*(char**)this->states.data))->unk68;
+    int minId = ((Struct_140af50e0_data*)(*(char**)this->states.data))->stateId;
     int maxId = minId;
     *out = this->currentStateID;
     bool backwards = this->transitionToNextHigherStateEventID != eventId;
 
     for (int i = 0; i < this->states.size; ++i) {
-        int id = ((Struct_140af50e0_i*)(((char**)this->states.data)[i]))->unk68;
+        int id = ((Struct_140af50e0_i*)(((char**)this->states.data)[i]))->stateId;
         int cur = this->currentStateID;
         if (id < minId)
             minId = id;
@@ -838,7 +838,7 @@ void* hkbStateMachine::getCurrentActiveChild() {
     }
     uint64_t idx = this->sCurrentStateIndexAndEntered;
     char** table = (char**)(*(clib::hkArray*)&this->states).data;
-    return ((Struct_140af8c70_idx*)(table[idx >> 1]))->unk58;
+    return ((Struct_140af8c70_idx*)(table[idx >> 1]))->generator;
 }
 
 // sub_140af9070  name: hkbStateMachine::getRandomState  // src: LE_MAP (?getRandomState@hkbStateMachine@@AAEHQBHHABVhkbBehaviorGraph@@@Z, LE les pick agreed by les+leq, LE-FO4 name edge closes with the accepted FO4 pair (lever E))
@@ -1202,7 +1202,7 @@ uint64_t hkbStateMachine::getStateIndex(int index /* src: GUESS (high) */, u64 u
     SKD_FN(140af4a30);
     (void)unusedArg;
     if (index == 0) {
-        if (this->states.size != 0 && ((Struct_140af4a30_states_data*)(*(char**)this->states.data))->unk68 == 0)
+        if (this->states.size != 0 && ((Struct_140af4a30_states_data*)(*(char**)this->states.data))->stateId == 0)
             return 0;
         return (uint32_t)-1;
     }

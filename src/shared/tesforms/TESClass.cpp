@@ -24,7 +24,7 @@ struct Opaque_1403b28d0_chunk;
 namespace {
 // Struct_1403b28d0_tlsSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403b28d0_tlsSlot {
-    Struct_1403b28d0_unk00* unk00;  // 00
+    Struct_1403b28d0_unk00* tlsBlock;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403b28d0_tlsSlot) == 0x8, "Struct_1403b28d0_tlsSlot layout");
 }
@@ -49,8 +49,8 @@ namespace {
 // Struct_1403b2890_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403b2890_self_2 {
     unsigned char _pad_0[0x68];
-    float unk68;                        // 68
-    unsigned int unk6C;                 // 6C
+    float bleedoutDefault;                        // 68  src: GUESS (medium)
+    unsigned int voicePoints;                 // 6C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403b2890_self_2) == 0x70, "Struct_1403b2890_self_2 layout");
 }
@@ -96,7 +96,7 @@ bool TESClass::Load(TESFile* mod) {
             } else {
                 switch (tag) {
                 case 0x44494445u: {
-                    int* flagPtr = &tlsSlot->unk00->unk768;  // src: GUESS (medium) thread flag
+                    int* flagPtr = &tlsSlot->tlsBlock->unk768;  // src: GUESS (medium) thread flag
                     int savedFlag = *flagPtr;  // src: GUESS (medium) restored after the read
                     *flagPtr = 0x65;
                     Opaque_1403b28d0_chunk* chunkHolder;  // src: GUESS (low) out-param of the allocator
@@ -171,8 +171,8 @@ void TESClass::InitializeData() {
     (*(unsigned long long*)&self->data.bleedoutDefault) = 0;
     (*(unsigned int*)&self->data.attributeWeights.health) = 0;
     _ReadWriteBarrier();
-    ((Struct_1403b2890_self_2*)self)->unk68 = fBleedoutDefault;
-    ((Struct_1403b2890_self_2*)self)->unk6C = iVoicePointsDefault;
+    ((Struct_1403b2890_self_2*)self)->bleedoutDefault = fBleedoutDefault;
+    ((Struct_1403b2890_self_2*)self)->voicePoints = iVoicePointsDefault;
 }
 
 // sub_1403b2b10  name: TESClass::GetMaximumTrainingLevel  // src: GUESS (confidence: high) (reads the field at that offset; nothing else happens)

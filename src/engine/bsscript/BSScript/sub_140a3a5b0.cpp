@@ -14,7 +14,7 @@
 namespace {
 // Struct_140a3a5b0_removeFn: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a3a5b0_removeFn {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x20];
     void* unk28;  // 28
     unsigned char _pad_30[0x20];
@@ -40,7 +40,7 @@ struct MemoryManager;
 namespace {
 // Struct_140a3a5b0_applyFn: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a3a5b0_applyFn {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x20];
     void* unk28;                            // 28
     Struct_140a3a5b0_applyFn_unk30* paramTypes;  // 30  src: GUESS (medium)
@@ -92,7 +92,7 @@ extern "C" unsigned sub_140a3a5b0(void** owner /* src: GUESS (medium) */) {
     Struct_140a3a5b0_applyFn* applyFn = (Struct_140a3a5b0_applyFn*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (medium)
     if (applyFn) {
         BSScript_NF_util_NativeFunctionBase_ctor(applyFn, "Apply", "ImageSpaceModifier", false, 1);
-        applyFn->unk00 = vtbl_1419a5b18;
+        applyFn->vtbl = vtbl_1419a5b18;
         applyFn->callback = (void*)Papyrus_ImageSpaceModifier_Apply;
         unsigned savedTagApply = core1_tlsAllocTag;  // src: GUESS (high)
         core1_tlsAllocTag = 0x14;
@@ -110,7 +110,7 @@ extern "C" unsigned sub_140a3a5b0(void** owner /* src: GUESS (medium) */) {
     Struct_140a3a5b0_applyFn* applyCrossFadeFn = (Struct_140a3a5b0_applyFn*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (medium)
     if (applyCrossFadeFn) {
         BSScript_NF_util_NativeFunctionBase_ctor(applyCrossFadeFn, "ApplyCrossFade", "ImageSpaceModifier", false, 1);
-        applyCrossFadeFn->unk00 = vtbl_1419a5b18;
+        applyCrossFadeFn->vtbl = vtbl_1419a5b18;
         applyCrossFadeFn->callback = (void*)Papyrus_ImageSpaceModifier_ApplyCrossFade;
         unsigned savedTagCrossFade = core1_tlsAllocTag;  // src: GUESS (high)
         core1_tlsAllocTag = 0x14;
@@ -128,7 +128,7 @@ extern "C" unsigned sub_140a3a5b0(void** owner /* src: GUESS (medium) */) {
     Struct_140a3a5b0_applyFn* popToFn = (Struct_140a3a5b0_applyFn*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (medium)
     if (popToFn) {
         BSScript_NF_util_NativeFunctionBase_ctor(popToFn, "PopTo", "ImageSpaceModifier", false, 2);
-        popToFn->unk00 = vtbl_1419a5bd8;
+        popToFn->vtbl = vtbl_1419a5bd8;
         popToFn->callback = (void*)Papyrus_ImageSpaceModifier_PopTo;
         unsigned savedTagPopTo = core1_tlsAllocTag;  // src: GUESS (high)
         core1_tlsAllocTag = 0x14;
@@ -165,7 +165,7 @@ extern "C" unsigned sub_140a3a5b0(void** owner /* src: GUESS (medium) */) {
     Struct_140a3a5b0_removeFn* removeFn = (Struct_140a3a5b0_removeFn*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (medium)
     if (removeFn) {
         BSScript_NF_util_NativeFunctionBase_ctor(removeFn, "Remove", "ImageSpaceModifier", false, 0);
-        removeFn->unk00 = vtbl_1419a5c98;
+        removeFn->vtbl = vtbl_1419a5c98;
         removeFn->callback = (void*)sub_140a3a580;
         unsigned savedTagRemove = core1_tlsAllocTag;  // src: GUESS (high)
         removeFn->unk28 = 0;
@@ -180,7 +180,7 @@ extern "C" unsigned sub_140a3a5b0(void** owner /* src: GUESS (medium) */) {
     Struct_140a3a5b0_applyFn* removeCrossFadeFn = (Struct_140a3a5b0_applyFn*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (medium)
     if (removeCrossFadeFn) {
         BSScript_NF_util_NativeFunctionBase_ctor(removeCrossFadeFn, "RemoveCrossFade", "ImageSpaceModifier", true, 1);
-        removeCrossFadeFn->unk00 = vtbl_1419a0c98;
+        removeCrossFadeFn->vtbl = vtbl_1419a0c98;
         removeCrossFadeFn->callback = (void*)Papyrus_ImageSpaceModifier_RemoveCrossFade;
         unsigned savedTagRemoveCrossFade = core1_tlsAllocTag;  // src: GUESS (high)
         core1_tlsAllocTag = 0x14;

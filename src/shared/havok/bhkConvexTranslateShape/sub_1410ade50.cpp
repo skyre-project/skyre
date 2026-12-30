@@ -12,7 +12,7 @@ struct Struct_1410ade50_holder {
     unsigned char _pad_0[0x10];
     void* refCountObj;  // 10  src: GUESS (low)
     unsigned char _pad_18[0x18];
-    void* unk30;  // 30
+    void* childShape;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410ade50_holder) == 0x38, "Struct_1410ade50_holder layout");
 }
@@ -38,7 +38,7 @@ extern "C" unsigned int sub_1410ade50(bhkConvexTranslateShape* self /* src: GUES
     TagScope tag(0x35);  // src: GUESS (medium)
     Struct_1410ade50_holder* holder = (Struct_1410ade50_holder*)self->referencedObject;  // referencedObject (src: GUESS (low))
     if (holder) {
-        holder = (Struct_1410ade50_holder*)holder->unk30;
+        holder = (Struct_1410ade50_holder*)holder->childShape;
         if (holder) {
             NiRefObject* refCountObj = (NiRefObject*)holder->refCountObj;  // src: GUESS (low)
             if (refCountObj) {

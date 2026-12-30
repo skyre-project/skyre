@@ -9,7 +9,7 @@ struct Struct_141054c30_self {
     unsigned char _pad_0[0x8];
     void* entries;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141054c30_self) == 0x20, "Struct_141054c30_self layout");
 }
@@ -22,7 +22,7 @@ extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);  // 140ce11f0
 extern "C" void sub_141054c30(Struct_141054c30_self* self /* src: GUESS (medium) */) {
     try {
         volatile long** entries = (volatile long**)self->entries;  // src: GUESS (medium)
-        unsigned int* count = (unsigned int*)&self->unk18;  // src: GUESS (medium)
+        unsigned int* count = (unsigned int*)&self->count;  // src: GUESS (medium)
         if (entries) {
             if (*count) {
                 unsigned int remaining = *count;  // src: GUESS (high)
@@ -41,5 +41,5 @@ extern "C" void sub_141054c30(Struct_141054c30_self* self /* src: GUESS (medium)
     } catch (...) {
         throw;
     }
-    BSTArrayBase_dtor_e0ca0(&self->unk18);
+    BSTArrayBase_dtor_e0ca0(&self->count);
 }

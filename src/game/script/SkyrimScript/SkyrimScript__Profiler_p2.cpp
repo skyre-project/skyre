@@ -387,8 +387,8 @@ struct Opaque_1409c3260_slots70;
 namespace {
 // Struct_1409c3e40_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1409c3e40_node {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long handle;           // 00  src: GUESS (medium)
+    unsigned long long log;           // 08  src: GUESS (medium)
     unsigned long long next;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409c3e40_node) == 0x18, "Struct_1409c3e40_node layout");
@@ -1069,8 +1069,8 @@ unsigned long SkyrimScript__Profiler::UnregisterObjectForProfile(unsigned long l
     Struct_1409c3e40_node* node = &((Struct_1409c3e40_node*)table)[(unsigned long long)(hash & mask)];  // src: GUESS (medium) -- bucket node
     if (node->next != 0) {
       do {
-        if (node->unk00 == key) {
-          Struct_140ff9de0* value = (Struct_140ff9de0*)node->unk08;  // src: GUESS (medium) -- stored object
+        if (node->handle == key) {
+          Struct_140ff9de0* value = (Struct_140ff9de0*)node->log;  // src: GUESS (medium) -- stored object
           if (value) {
             SkyrimScript_Log_Close(value);
             ((void (*)(void* block, unsigned long long size))operator_delete_sized)(value, 0x58);

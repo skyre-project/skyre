@@ -13,7 +13,7 @@ namespace {
 // Struct_1410c8030_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410c8030_self {
     unsigned char _pad_0[0x1F8];
-    char* unk1F8;  // 1F8
+    char* stateManager;  // 1F8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410c8030_self) == 0x200, "Struct_1410c8030_self layout");
 }
@@ -105,7 +105,7 @@ void bhkCharacterStateJumping::Update(char* self__p /* src: GUESS (high) */) {
     self->flags &= ~0x100u;
 
     // notify the owning controller of the updated state
-    Opaque_1406a1470_objA* owner = (Opaque_1406a1470_objA*)((Struct_1410c8030_self*)self)->unk1F8;  // src: GUESS (low)
+    Opaque_1406a1470_objA* owner = (Opaque_1406a1470_objA*)((Struct_1410c8030_self*)self)->stateManager;  // src: GUESS (low)
     unsigned int handleId = hkpCharacterContext_getState(&self->context);  // src: GUESS (low)
     char* target = (char*)hkpCharacterStateManager_getState(owner, (char*)(uintptr_t)handleId);  // src: GUESS (low)
     ((bhkCharacterState*)target)->Update_8(self);

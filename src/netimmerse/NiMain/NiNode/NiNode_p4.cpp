@@ -13,7 +13,7 @@ namespace {
 // Struct_14024dce0_child: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14024dce0_child {
     unsigned char _pad_0[0x38];
-    int unk38;  // 38
+    int parentIndex;  // 38  src: GUESS (low) (field of NiAVObject)
     unsigned char _pad_3C[0x4];
 };
 static_assert(sizeof(Struct_14024dce0_child) == 0x40, "Struct_14024dce0_child layout");
@@ -38,7 +38,7 @@ void NiNode::ReleaseChildren() {
         do {
             Struct_14024dce0_child* child = (Struct_14024dce0_child*)*ARRAY_ELEMENT(char*, this->children.data, idx);  // src: GUESS (medium)
             if (child)
-                child->unk38 = -1;
+                child->parentIndex = -1;
             ++idx;
             count = this->children.freeIdx;
         } while (idx < count);

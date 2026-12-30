@@ -6,7 +6,7 @@
 namespace {
 // Struct_140d6fd00_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d6fd00_self {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned long long owner;           // 08  src: GUESS (low)
     unsigned char unk10;                // 10
     unsigned char _pad_11[0x7];
@@ -32,7 +32,7 @@ extern "C" char vtbl_141a2d170[];
 extern "C" char vtbl_141a2d1f0[];
 
 extern "C" void* sub_140d6fd00(Struct_140d6fd00_self* self, double a2) {
-    self->unk00 = vtbl_141a2cf60;
+    self->vtbl = vtbl_141a2cf60;
     self->owner = 0;
     self->unk10 = 0;
     _ReadWriteBarrier();
@@ -43,7 +43,7 @@ extern "C" void* sub_140d6fd00(Struct_140d6fd00_self* self, double a2) {
     self->unk25 = 0;
     _ReadWriteBarrier();
 
-    self->unk00 = vtbl_141a2d170;
+    self->vtbl = vtbl_141a2d170;
     self->unk18 = vtbl_141a2d1f0;
 
     char* buf = (char*)&self->inlineText;

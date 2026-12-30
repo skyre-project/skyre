@@ -8,7 +8,7 @@ struct BSScript__IVirtualMachine;
 namespace {
 // Struct_140a00570_nameSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a00570_nameSlot {
-    void* unk00;  // 00
+    void* actorValueName;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a00570_nameSlot) == 0x8, "Struct_140a00570_nameSlot layout");
 }
@@ -19,9 +19,9 @@ extern "C" long long SkyrimScript_LogAVError(void* p, const void* s, const BSScr
 // Looks up the actor value named by *nameSlot (ActorValueList::LookupActorValueByName).
 // 0xA4 means the name is unknown, so the error is reported and 0 is returned.
 extern "C" float sub_140a00570(BSScript__Internal__VirtualMachine* self /* src: GUESS (medium) */, int idx /* src: GUESS (medium) */, Actor* actor /* src: GUESS (medium) */, Struct_140a00570_nameSlot* nameSlot /* src: GUESS (medium) */) {
-    unsigned int avCode = ActorValueList_LookupActorValueByName(nameSlot->unk00);  // src: GUESS (medium)
+    unsigned int avCode = ActorValueList_LookupActorValueByName(nameSlot->actorValueName);  // src: GUESS (medium)
     if (avCode == 0xA4) {
-        SkyrimScript_LogAVError(nameSlot->unk00, "does not exist", self, idx);
+        SkyrimScript_LogAVError(nameSlot->actorValueName, "does not exist", self, idx);
         return 0.0f;
     }
     float baseValue = static_cast<ActorValueOwner&>(*actor).GetPermanentActorValue(avCode);  // src: GUESS (low)

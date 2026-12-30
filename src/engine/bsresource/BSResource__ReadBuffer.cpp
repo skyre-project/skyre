@@ -13,7 +13,7 @@ namespace {
 // Struct_140edb870_cached: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140edb870_cached {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* buffer;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140edb870_cached) == 0x10, "Struct_140edb870_cached layout");
 }
@@ -46,7 +46,7 @@ void BSResource__ReadBuffer::KillSDM() {
         Struct_140edb870_cached* cached = (Struct_140edb870_cached*)g_BSResource_InitReadAheadArena_pBSResourceArenaBlock;  // src: GUESS (medium) global holding a cached object
         if (cached) {
             // object pointer stored at +8 of the cached block
-            Opaque_140edb870_payload* payload = (Opaque_140edb870_payload*)cached->unk08;  // src: GUESS (low)
+            Opaque_140edb870_payload* payload = (Opaque_140edb870_payload*)cached->buffer;  // src: GUESS (low)
             if (payload) {
                 // run the one-time init guard before first use of the MM
                 if (MemoryManager_Instance_uiinitFence != 2)

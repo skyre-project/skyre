@@ -28,7 +28,7 @@ static_assert(sizeof(Struct_140da4830_a1) == 0x90, "Struct_140da4830_a1 layout")
 namespace {
 // Struct_140da4830_sub: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140da4830_sub {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned long long unk08;           // 08
     unsigned long long unk10;           // 10
     unsigned char unk18;                // 18
@@ -118,13 +118,13 @@ extern "C" char* sub_140da4830(Struct_140da4830_a1* self, long long* stringConte
     sub->unk38 = 0;
     self->__vftable = GASPrototype_GASColorTransformObject_GASEnvironment_vftable;
     self->objectInterfaceVtable = GASPrototype_GASColorTransformObject_vftable_20;
-    sub->unk00 = GASPrototype_GASColorTransformObject_vftable_88;
+    sub->vtbl = GASPrototype_GASColorTransformObject_vftable_88;
     GASObject_SetConstMemberRaw((char*)sub, (char*)self, (long long**)stringContext, constructor);
 
     tag = 6;
     self->__vftable = DAT_141a31458;
     self->objectInterfaceVtable = DAT_141a314a0;
-    sub->unk00 = DAT_141a31548;
+    sub->vtbl = DAT_141a31548;
     GASPrototypeBase_InitFunctionMembers((unsigned long long)sub, (long long)self, stringContext, DAT_141a31240, (unsigned long long)&tag);
 
     RegSlot((char*)self, stringContext, "redMultiplier", 0xDu, &val, &tag, &str);

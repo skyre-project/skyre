@@ -36,7 +36,7 @@ namespace {
 // Struct_1401ab080_world: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401ab080_world {
     unsigned char _pad_0[0x250];
-    unsigned char unk250[0x8];  // 250  src: SHAPE (embedded object: address only)
+    unsigned char largeRefData[0x8];  // 250  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESWorldSpace)
 };
 static_assert(sizeof(Struct_1401ab080_world) == 0x258, "Struct_1401ab080_world layout");
 }
@@ -349,5 +349,5 @@ void TES::GridArrayLoad() {
         TESWorldSpace_AttachMultiBoundNodes(world);  // retail 0x1401ab3b9: rcx = world
         world = (Struct_1401ab080_world*)this->worldSpace;
     }
-    if (world != 0) TESWorldSpace_LoadGridAroundPlayer(&world->unk250, 0);
+    if (world != 0) TESWorldSpace_LoadGridAroundPlayer(&world->largeRefData, 0);
 }

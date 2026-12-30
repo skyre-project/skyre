@@ -8,7 +8,7 @@ typedef long long (*RequestCallback_1413963c0)(long long);  // src: GUESS (confi
 // Struct_1413963c0_owner: the part of the owning object this function uses (unk<offset>), size is the known prefix; src: SHAPE (class not known)
 struct Struct_1413963c0_owner {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08  // src: GUESS (confidence: low) (queue of request ids; the list the id is added to)
+    long long pendingRequests;  // 08  // src: GUESS (confidence: low) (queue of request ids; the list the id is added to); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1413963c0_owner) == 0x10, "Struct_1413963c0_owner layout");
 
@@ -46,7 +46,7 @@ extern "C" long long sub_1413963c0(Struct_1413963c0_owner* owner /* src: GUESS (
     bnet_DownloadParams_DownloadParams_Move(frame.payload, request->payload);
     frame.tail = request->tail;
 
-    sub_1413938b0(&owner->unk08, id);
+    sub_1413938b0(&owner->pendingRequests, id);
     if (callback)
         return callback(context);
     return 0;

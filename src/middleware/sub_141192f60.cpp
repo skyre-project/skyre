@@ -4,7 +4,7 @@ namespace {
 struct Struct_141192f60_self {
     char* unk00;  // 00
     unsigned char _pad_8[0x30];
-    unsigned char unk38[0x8];  // 38  src: SHAPE (embedded object: address only)
+    unsigned char granulator[0x8];  // 38  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141192f60_self) == 0x40, "Struct_141192f60_self layout");
 }
@@ -23,7 +23,7 @@ extern "C" void* sub_141192f60(Struct_141192f60_self* self, void* sysAlloc /* sr
     q[4] = 0;
     q[5] = 0;
     q[6] = 0;
-    void* granulator = GHeapGranulator_ctor(&self->unk38, sysAlloc, 0x1000, 0x1000, 0x2000);
+    void* granulator = GHeapGranulator_ctor(&self->granulator, sysAlloc, 0x1000, 0x1000, 0x2000);
     q[1] = (unsigned long long)granulator;
     unsigned long long v[6];
     v[0] = 0;

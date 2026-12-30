@@ -9,9 +9,9 @@ namespace {
 // Struct_1414aaa10_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414aaa10_arr {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* entries;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int count;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1414aaa10_arr) == 0x20, "Struct_1414aaa10_arr layout");
@@ -46,8 +46,8 @@ extern "C" bool sub_1414aaa10(CompiledScriptStringTable* strtab /* src: GUESS (m
     bool ok = ReadStringIndex(strtab, store, &idx);
     void* src;  // src: GUESS (medium) source string to copy from
     Struct_1414aaa10_arr* arr;  // src: GUESS (medium) loader table array
-    if (ok && (arr = (Struct_1414aaa10_arr*)strtab->arena) != 0 && idx < arr->unk18) {
-        Entry* e = &((Entry*)arr->unk08)[(unsigned long long)idx];  // src: GUESS (medium) table entry
+    if (ok && (arr = (Struct_1414aaa10_arr*)strtab->arena) != 0 && idx < arr->count) {
+        Entry* e = &((Entry*)arr->entries)[(unsigned long long)idx];  // src: GUESS (medium) table entry
         char** lazy = &e->lazy;  // src: GUESS (medium) interned string slot
         if (e->raw && *e->raw) {
             // Intern the raw string on first use.

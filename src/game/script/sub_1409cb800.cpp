@@ -27,7 +27,7 @@ static_assert(sizeof(Struct_1409cb800_unk00) == 0x28, "Struct_1409cb800_unk00 la
 namespace {
 // Struct_1409cb800_s: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1409cb800_s {
-    Struct_1409cb800_unk00* unk00;  // 00
+    Struct_1409cb800_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x4];
     char swapBytes;  // 0C  src: GUESS (medium)
     unsigned char _pad_D[0x3];
@@ -64,20 +64,20 @@ extern "C" char sub_1409cb800(Struct_1409cb800_self* selfRaw /* src: GUESS (medi
             ((PolymorphicObject*)oldInterface)->DeletingDtor(1);
     }
     char flag = 0;  // src: GUESS (medium)
-    int readResult = (*(int (**)(void*, int, void*))(s->unk00)->unk20)(s, 1, &flag);  // src: GUESS (medium)
+    int readResult = (*(int (**)(void*, int, void*))(s->vtbl)->unk20)(s, 1, &flag);  // src: GUESS (medium)
     char boolValue = 0;  // src: GUESS (medium)
     if (!readResult)
         boolValue = flag;
     self->unk00 = boolValue != 0;
     int field4 = 0;  // src: GUESS (low)
-    if (readResult || (*(int (**)(void*, int, int*))(s->unk00)->unk20)(s, 4, &field4))
+    if (readResult || (*(int (**)(void*, int, int*))(s->vtbl)->unk20)(s, 4, &field4))
         return 0;
     self->unk04 = field4;
     // Stream flag at +0xC requests byte-swapped (big-endian) data.
     if (s->swapBytes)
         self->unk04 = _byteswap_ulong((unsigned int)self->unk04);
     int field8 = 0;  // src: GUESS (low)
-    if ((*(int (**)(void*, int, int*))(s->unk00)->unk20)(s, 4, &field8))
+    if ((*(int (**)(void*, int, int*))(s->vtbl)->unk20)(s, 4, &field8))
         return 0;
     self->unk08 = field8;
     if (s->swapBytes)

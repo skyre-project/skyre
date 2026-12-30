@@ -291,7 +291,7 @@ void CombatBehaviorSearchInvestigateDoor::Enter() {
     CombatBehaviorSearchInvestigateDoor* outRef /* src: GUESS (medium) */ = this;
     // Per-thread base; the manager lives at a fixed chain of offsets from it.
     ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[_tls_index];  // src: GUESS (medium)
-    Struct_1408c8280_manager* manager = (Struct_1408c8280_manager*)((Struct_1408c8280_unk158*)(((Struct_1408c8280_unk6A0*)tlsBase->unk6A0)->behaviorController))->combatController;  // src: GUESS (medium)
+    Struct_1408c8280_manager* manager = (Struct_1408c8280_manager*)((Struct_1408c8280_unk158*)(((Struct_1408c8280_unk6A0*)tlsBase->currentThread)->behaviorController))->combatController;  // src: GUESS (medium)
 
     Actor* target;  // src: GUESS (low) [retyped target -> Actor: GUESS (confidence: medium), read off the code]
     unsigned handleId;  // src: GUESS (low)
@@ -317,7 +317,7 @@ void CombatBehaviorSearchInvestigateDoor::Enter() {
 
     Struct_1408c8280_subObject* subObject = (Struct_1408c8280_subObject*)target->race;  // src: GUESS (medium)
     if (((subObject->raceFlags >> 20) & 1) == 0) {
-        void* ctxObj = **(void***)&((Struct_1408c8280_unk158*)(((Struct_1408c8280_unk6A0*)tlsBase->unk6A0)->behaviorController))->combatController;  // src: GUESS (low)
+        void* ctxObj = **(void***)&((Struct_1408c8280_unk158*)(((Struct_1408c8280_unk6A0*)tlsBase->currentThread)->behaviorController))->combatController;  // src: GUESS (low)
         int res = Actor_GetProcessLevel_af250((char*)target);  // src: GUESS (low)
         bool isZero = (res == 0);
         float dist = res ? fCombatSearchDoorDistanceLow : fCombatSearchDoorDistance;
@@ -366,7 +366,7 @@ void CombatBehaviorSearchInvestigateDoor::Enter() {
 
     // No live path was produced: hand the thread over to Ascend.
     if (outRef->path == 0) {
-        Opaque_1408c8280_tlsObject* tlsObject = (Opaque_1408c8280_tlsObject*)tlsBase->unk6A0;  // src: GUESS (medium)
+        Opaque_1408c8280_tlsObject* tlsObject = (Opaque_1408c8280_tlsObject*)tlsBase->currentThread;  // src: GUESS (medium)
         CombatBehaviorThread_SetStatus((char*)tlsObject, (char*)1);
         CombatBehaviorThread_Ascend((char*)tlsObject);
     }

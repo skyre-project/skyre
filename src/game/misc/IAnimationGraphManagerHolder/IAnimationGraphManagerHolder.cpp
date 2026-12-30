@@ -828,7 +828,7 @@ unsigned int IAnimationGraphManagerHolder::GetGraphVariableImpl2(long long* key 
     if (this->GetAnimationGraphManagerImpl(&holder.ref)) {
         Struct_140554520_container* container = (Struct_140554520_container*)holder.ref;  // src: GUESS (medium)
         ModuleTlsBlock** tlsArray = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium)
-        int* tlsState = (int*)&tlsArray[(g_tls_index)]->allocTag;  // src: GUESS (medium)
+        int* tlsState = (int*)&tlsArray[(g_tls_index)]->memContext;  // src: GUESS (medium)
         int prevTlsState = *tlsState;  // src: GUESS (medium)
         *tlsState = 0x3A;
         BSAutoLock_BSSpinLock_ctor((void**)&lockGuard, &container->lock);
@@ -870,7 +870,7 @@ unsigned int IAnimationGraphManagerHolder::GetGraphVariableImpl1(long long* key 
     if (this->GetAnimationGraphManagerImpl(&holder.p)) {
         Struct_140554520_container* container = (Struct_140554520_container*)holder.p;  // src: GUESS (medium)
         ModuleTlsBlock** tlsBase = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium) thread-local storage base
-        int* tlsSlot = (int*)&tlsBase[(g_tls_index)]->allocTag;  // src: GUESS (low)
+        int* tlsSlot = (int*)&tlsBase[(g_tls_index)]->memContext;  // src: GUESS (low)
         int savedTag = *tlsSlot;  // src: GUESS (medium) restored before return
         // tag the TLS slot while the item is visited; restored before return
         *tlsSlot = 0x3A;

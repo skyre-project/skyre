@@ -8,7 +8,7 @@ namespace {
 // Struct_140559800_holder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140559800_holder {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char soundDescriptor[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140559800_holder) == 0x28, "Struct_140559800_holder layout");
 }
@@ -17,7 +17,7 @@ namespace {
 // Struct_140559800_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140559800_self {
     unsigned char _pad_0[0x30];
-    void* unk30;  // 30
+    void* soundForm;  // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140559800_self) == 0x38, "Struct_140559800_self layout");
 }
@@ -35,7 +35,7 @@ extern "C" void sub_140559800(Struct_140559800_self* self /* src: GUESS (medium)
     };
     Rec record;  // src: GUESS (low)
     if (self) {
-        Struct_140559800_holder* holder = (Struct_140559800_holder*)self->unk30;  // src: GUESS (medium)
+        Struct_140559800_holder* holder = (Struct_140559800_holder*)self->soundForm;  // src: GUESS (medium)
         int flagBits = flags;  // src: GUESS (medium)
         if (holder) {
             record.handleId = -1;
@@ -43,7 +43,7 @@ extern "C" void sub_140559800(Struct_140559800_self* self /* src: GUESS (medium)
             record.extra = 0;
             // Singleton audio manager; the handle is built against it.
             BSAudioManager* audioManager = (BSAudioManager*)BSAudioManager_GetSingleton_ca610();  // src: GUESS (medium)
-            audioManager->GetSoundHandle(&record.handleId, &holder->unk20, flagBits | 0x10);  // src: GUESS (low)
+            audioManager->GetSoundHandle(&record.handleId, &holder->soundDescriptor, flagBits | 0x10);  // src: GUESS (low)
             if (pos)
                 BSSoundHandle_SetPosition_c99c0(&record.handleId, pos[0], pos[1], pos[2]);  // src: GUESS (low)
             if (follow)

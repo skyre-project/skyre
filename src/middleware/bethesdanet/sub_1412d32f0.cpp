@@ -6,7 +6,7 @@ namespace {
 // Struct_1412d32f0_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412d32f0_p {
     unsigned char _pad_0[0x18];
-    unsigned long long unk18;  // 18
+    unsigned long long requestID;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412d32f0_p) == 0x20, "Struct_1412d32f0_p layout");
 }
@@ -53,7 +53,7 @@ extern "C" void sub_1412d32f0(char** a1, char* completion /* src: GUESS (medium)
     int err = BSPlatform_GetBNetResultFromError(res.err);
     if (err) {
         Struct_1412d32f0_p* p = (Struct_1412d32f0_p*)a1[1];
-        BSPlatform_OnUploadStarted(p->unk18, err, (char*)p);
+        BSPlatform_OnUploadStarted(p->requestID, err, (char*)p);
     } else {
         unsigned long long tmp[2];
         tmp[0] = res.ptr;

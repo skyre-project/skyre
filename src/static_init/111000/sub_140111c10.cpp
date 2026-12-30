@@ -7,9 +7,9 @@ namespace {
 // Struct_140111c10_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140111c10_arr {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;                 // 08
+    unsigned int capacity;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140111c10_arr) == 0x18, "Struct_140111c10_arr layout");
 }
@@ -24,7 +24,7 @@ struct AllocFunctor { void* vtbl; void* arr; };
 // noexcept + -EHs reproduces the retail `-2` EH frame and the nop after the call.
 extern "C" void sub_140111c10(Struct_140111c10_arr* arr, Elem16* src) noexcept {
   AllocFunctor f; f.vtbl = vtbl_1417e16e8; f.arr = arr;
-  unsigned i = BSTArrayBase_AddUninitialized((char*)&arr->unk10, &f, arr->unk08, 0x10);
+  unsigned i = BSTArrayBase_AddUninitialized((char*)&arr->count, &f, arr->capacity, 0x10);
   Elem16* d = (Elem16*)(*(char**)arr + (unsigned long long)i * 0x10);
   d->a = 0; d->b = 0;
   d->a = src->a;

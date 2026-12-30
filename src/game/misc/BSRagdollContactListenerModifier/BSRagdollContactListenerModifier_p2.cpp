@@ -51,7 +51,7 @@ namespace {
 // Struct_140bb2790_shapeData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bb2790_shapeData {
     unsigned char _pad_0[0x18];
-    int unk18;  // 18
+    int indexCount;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_140bb2790_shapeData) == 0x20, "Struct_140bb2790_shapeData layout");
@@ -287,7 +287,7 @@ BSRagdollContactListenerModifier* BSRagdollContactListenerModifier::Construct_14
     Struct_140bb2790_srcShape* srcShape = (Struct_140bb2790_srcShape*)*(char**)&src->bones;  // src: GUESS (low)
     if (srcShape) {
         Struct_140bb2790_shapeData* shapeData = (Struct_140bb2790_shapeData*)srcShape->shapeData;  // src: GUESS (low)
-        if (shapeData && shapeData->unk18 > 0) {
+        if (shapeData && shapeData->indexCount > 0) {
             Struct_140bb2790_tlsSlots* tlsSlots = (Struct_140bb2790_tlsSlots*)TlsGetValue((hkMemoryRouter_s_memoryRouter));  // src: GUESS (low)
             void* memMgr = tlsSlots->memMgr;  // src: GUESS (low)
             hkbBoneIndexArray* newBlock = (hkbBoneIndexArray*)(*(void* (**)(void*, unsigned int))(*(char**)memMgr + 8))(memMgr, 0x40);  // src: GUESS (low)

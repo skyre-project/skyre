@@ -35,7 +35,7 @@ namespace {
 // Struct_1408eab60_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408eab60_p {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408eab60_p) == 0x10, "Struct_1408eab60_p layout");
 }
@@ -105,7 +105,7 @@ unsigned int CombatPathT_Standard_Ref::ProcessHeldTargetRef() {
     RefGuard guard;  // src: GUESS (medium) holds a temporary ref to the object at +0x38
     guard.p = this->request;
     if (guard.p)
-        _InterlockedIncrement((volatile long*)((Struct_1408eab60_p*)guard.p)->unk08);
+        _InterlockedIncrement((volatile long*)((Struct_1408eab60_p*)guard.p)->refCount);
     bool callResult = ((bool (*)(void*, void*, void**))CombatPathManager_QueueRequest)(CombatPathManager_pInstance, this, &guard.p);  // src: GUESS (medium) result of the helper call
     return (unsigned int)(bool)(callResult);
 }

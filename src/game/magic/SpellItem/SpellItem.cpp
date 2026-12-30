@@ -71,7 +71,7 @@ namespace {
 // Struct_140155440_unk10: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140155440_unk10 {
     unsigned char _pad_0[0x78];
-    unsigned int unk78;  // 78
+    unsigned int associatedSkill;  // 78  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140155440_unk10) == 0x7C, "Struct_140155440_unk10 layout");
 }
@@ -109,7 +109,7 @@ namespace {
 // Struct_140155360_dataPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140155360_dataPtr {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;  // 04
+    unsigned int flags;  // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140155360_dataPtr) == 0x8, "Struct_140155360_dataPtr layout");
 }
@@ -133,8 +133,8 @@ namespace {
 struct Struct_140155540_skillData {
     Struct_140155540_record* effect;    // 00  // src: FO4_PDB (confidence: medium) (MagicItem::SkillUsageData::pEffect)
     unsigned int skillType;                 // 08  src: GUESS (low)
-    float unk0C;                        // 0C
-    unsigned char unk10;                // 10
+    float skillUseAmount;                        // 0C  src: GUESS (medium)
+    unsigned char hasSkillUse;                // 10  src: GUESS (low)
     unsigned char _pad_11[0x7];
 };
 static_assert(sizeof(Struct_140155540_skillData) == 0x18, "Struct_140155540_skillData layout");
@@ -230,7 +230,7 @@ void SpellItem::InitializeData() {
 unsigned int SpellItem::IgnoresResistance_140155360() {
     SKD_FN(140155360);
     Struct_140155360_dataPtr* dataPtr = (Struct_140155360_dataPtr*)this->GetData1();  // src: GUESS (low)
-    return (unsigned int)(unsigned char)((dataPtr->unk04 >> 0x14) & 1);
+    return (unsigned int)(unsigned char)((dataPtr->flags >> 0x14) & 1);
 }
 
 // sub_140155380  name: SpellItem::IgnoreLOS  // src: COMMONLIB (vtable slot 0x5c: bool IgnoreLOS() const override)
@@ -239,7 +239,7 @@ unsigned int SpellItem::IgnoreLOS_140155380() {
     SKD_FN(140155380);
     // vtbl slot 0x6C (GetData1) returns the object whose flags are tested
     Struct_140155360_dataPtr* dataPtr = (Struct_140155360_dataPtr*)this->GetData1();  // src: GUESS (low)
-    return (unsigned int)(unsigned char)((dataPtr->unk04 >> 0x13) & 1);
+    return (unsigned int)(unsigned char)((dataPtr->flags >> 0x13) & 1);
 }
 
 // sub_1401553a0  name: SpellItem::GetNoAbsorb  // src: COMMONLIB (vtable slot 0x5e: bool GetNoAbsorb() const override)
@@ -248,7 +248,7 @@ unsigned int SpellItem::GetNoAbsorb_1401553a0() {
     SKD_FN(1401553a0);
     // GetData1 returns the data block; the no-absorb flag is bit 21 of the dword at +4
     Struct_140155360_dataPtr* dataBlock = (Struct_140155360_dataPtr*)this->GetData1();  // src: GUESS (low)
-    return (unsigned int)(unsigned char)((dataBlock->unk04 >> 0x15) & 1);
+    return (unsigned int)(unsigned char)((dataBlock->flags >> 0x15) & 1);
 }
 
 // sub_1401553c0  name: SpellItem::GetNoDualCastModifications  // src: COMMONLIB (vtable slot 0x5f: bool GetNoDualCastModifications() const override)
@@ -256,7 +256,7 @@ unsigned int SpellItem::GetNoAbsorb_1401553a0() {
 unsigned int SpellItem::GetNoDualCastModifications_1401553c0() {
     SKD_FN(1401553c0);
     Struct_140155360_dataPtr* flagsBlock = (Struct_140155360_dataPtr*)CallSlot<void*>(&SpellItem_vtbl::GetData1, this);  // src: GUESS (low) (object returned by vcall, holds a flags dword at +4); class: GUESS (confidence: medium) (read, not recorded)
-    return (unsigned int)(unsigned char)((flagsBlock->unk04 >> 0x17) & 1);
+    return (unsigned int)(unsigned char)((flagsBlock->flags >> 0x17) & 1);
 }
 
 // sub_140155400  name: SpellItem::SetDelivery  // src: COMMONLIB (vtable slot 0x56: void SetDelivery(MagicSystem::Delivery a_type) override)
@@ -278,7 +278,7 @@ unsigned SpellItem::GetAssociatedSkill() {
         // costliest effect, then its associated actor value
         Struct_140155440* costliestEffect = (Struct_140155440*)this->GetCostliestEffectItem(5, 0);  // src: GUESS (medium)
         if (costliestEffect)
-            return ((Struct_140155440_unk10*)costliestEffect->unk10)->unk78;
+            return ((Struct_140155440_unk10*)costliestEffect->unk10)->associatedSkill;
     }
     return 0xFFFFFFFFu;
 }
@@ -324,11 +324,11 @@ bool SpellItem::GetSkillUsageData(void* arData /* name src: FO4_PDB */) {
         if (magnitude >= maxValue)
             magnitude = maxValue;
     }
-    skillData->unk0C = magnitude * recordData->data.skillUsageMult;
+    skillData->skillUseAmount = magnitude * recordData->data.skillUsageMult;
     unsigned skillType = recordData->data.associatedSkill;  // src: GUESS (low)
     skillData->skillType = skillType;
     unsigned tableIndex = recordData->data.archetype;  // src: GUESS (low)
-    skillData->unk10 = (*(unsigned*)&((Struct_g_EffectSetting_InitItemImpl_data_el_2*)g_EffectSetting_InitItemImpl_data)[(size_t)(tableIndex * 3)].unk00 >> 7) & 1;
+    skillData->hasSkillUse = (*(unsigned*)&((Struct_g_EffectSetting_InitItemImpl_data_el_2*)g_EffectSetting_InitItemImpl_data)[(size_t)(tableIndex * 3)].unk00 >> 7) & 1;
     return (skillType - 6) <= 0x11;
 }
 

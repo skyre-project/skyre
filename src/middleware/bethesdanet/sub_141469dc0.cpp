@@ -6,7 +6,7 @@ namespace {
 // Struct_141469dc0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141469dc0_self {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char capturedState[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_141469dc0_self) == 0x10, "Struct_141469dc0_self layout");
 }
@@ -31,7 +31,7 @@ struct Guard {
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_141469dc0(Struct_141469dc0_self* self, void* out, void* buffer /* src: GUESS (medium) */, unsigned long long room /* src: GUESS (medium) */) {
     Guard g;
-    Pair* pairResult = (Pair*)bnet_std_Functional_ctor_5de00(&g, &self->unk08, buffer, room);
+    Pair* pairResult = (Pair*)bnet_std_Functional_ctor_5de00(&g, &self->capturedState, buffer, room);
     Pair* o = (Pair*)out;
     o->a = pairResult->a;
     o->b = pairResult->b;

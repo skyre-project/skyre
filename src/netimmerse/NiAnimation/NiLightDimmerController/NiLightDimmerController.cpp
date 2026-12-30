@@ -26,7 +26,7 @@ namespace {
 // Struct_140f7ef20_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f7ef20_node {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* parent;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f7ef20_node) == 0x10, "Struct_140f7ef20_node layout");
 }
@@ -81,7 +81,7 @@ namespace {
 // Struct_140f7f0b0_tls: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f7f0b0_tls {
     unsigned char _pad_0[0x768];
-    unsigned int unk768;  // 768
+    unsigned int memContext;  // 768  // src: LE_MAP (etMemContextS)
     unsigned char _pad_76C[0x4];
 };
 static_assert(sizeof(Struct_140f7f0b0_tls) == 0x770, "Struct_140f7f0b0_tls layout");
@@ -101,7 +101,7 @@ NiLightDimmerController* NiLightDimmerController::Clone(void* kCloning /* name s
     SKD_FN(140f7eca0);
     unsigned tlsIndex = g_tls_index;  // src: GUESS (medium)
     ModuleTlsBlock** tlsArray = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium)
-    unsigned* tagSlot = &tlsArray[tlsIndex]->allocTag;  // src: GUESS (medium)
+    unsigned* tagSlot = &tlsArray[tlsIndex]->memContext;  // src: GUESS (medium)
     unsigned oldTag = *tagSlot;  // src: GUESS (medium)
     *tagSlot = 0x3F;
     TagRestore tagGuard = {tagSlot, oldTag};  // src: GUESS (low)
@@ -208,7 +208,7 @@ L13: {
     found = 0;
     if (node) {
         while ((char*)node != NiLight_ms_RTTI) {
-            node = (Struct_140f7ef20_node*)node->unk08;
+            node = (Struct_140f7ef20_node*)node->parent;
             if (!node) break;
         }
         if (node) found = 1;
@@ -279,7 +279,7 @@ NiLightDimmerController* NiLightDimmerController::Create() {
     SKD_FN(140f7f0b0);
     Struct_140f7f0b0_tls* tls = (Struct_140f7f0b0_tls*)*((char**)__readgsqword(0x58) + (*(unsigned*)&g_tls_index));
     // RAII guard restores the previous tag value on scope exit
-    TagScope_140f7f0b0 tagGuard = {(unsigned*)&tls->unk768, tls->unk768};  // src: GUESS (medium)
+    TagScope_140f7f0b0 tagGuard = {(unsigned*)&tls->memContext, tls->memContext};  // src: GUESS (medium)
     *tagGuard.slot = 0x3f;
     if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));

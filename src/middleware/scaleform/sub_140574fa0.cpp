@@ -35,7 +35,7 @@ static_assert(sizeof(Struct_140574fa0_v4) == 0x24, "Struct_140574fa0_v4 layout")
 namespace {
 // Struct_140574fa0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140574fa0_a1 {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x38];
     void* pendingCallback;  // 40  src: GUESS (low)
     unsigned char _pad_48[0x8];
@@ -120,7 +120,7 @@ extern "C" void sub_140574fa0(Struct_140574fa0_a1* loginMenu /* src: GUESS (low)
         bool ok = IsLoginError(err);
         unsigned int err2 = ((Struct_140574fa0_ptr*)event.ptr)->errorCode;
         if (ok) {
-            (*(void (**)(char*, unsigned int, unsigned int))loginMenu->unk00)((char*)loginMenu, err2, 0x6D);
+            (*(void (**)(char*, unsigned int, unsigned int))loginMenu->vtbl)((char*)loginMenu, err2, 0x6D);
         } else {
             ContentMenu_OnLoginError((char*)loginMenu, err2);
         }

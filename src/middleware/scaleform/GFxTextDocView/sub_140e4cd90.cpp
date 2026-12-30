@@ -6,7 +6,7 @@ namespace {
 // Struct_140e4cd90_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e4cd90_p {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long count;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e4cd90_p) == 0x10, "Struct_140e4cd90_p layout");
 }
@@ -15,7 +15,7 @@ namespace {
 // Struct_140e4cd90_entryPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e4cd90_entryPtr {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long count;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e4cd90_entryPtr) == 0x10, "Struct_140e4cd90_entryPtr layout");
 }
@@ -68,7 +68,7 @@ extern "C" long long sub_140e4cd90(GFxTextDocView* self /* src: GUESS (medium) *
     Struct_140e4cd90_entryPtr* entryPtr /* src: GUESS (low) */ = (Struct_140e4cd90_entryPtr*)entry.p;
     int entryIdx /* src: GUESS (low) */ = entry.idx;
     // no valid entry found: fall back to a fresh one at the clamped index
-    if (!entry.p || (unsigned long long)(unsigned int)entry.idx >= ((Struct_140e4cd90_p*)entry.p)->unk08 || entry.idx < 0) {
+    if (!entry.p || (unsigned long long)(unsigned int)entry.idx >= ((Struct_140e4cd90_p*)entry.p)->count || entry.idx < 0) {
         entry.p = listBase;
         entry.q = 0;
         entryPtr = (Struct_140e4cd90_entryPtr*)&self->LineBuffer_Lines;
@@ -82,7 +82,7 @@ extern "C" long long sub_140e4cd90(GFxTextDocView* self /* src: GUESS (medium) *
         entry.flag = (self->LineBuffer_Geom_Flags & 4) != 0;
         entryIdx = clampedIdx;
     }
-    if (entryPtr && (unsigned long long)(unsigned int)entryIdx < entryPtr->unk08 && entryIdx >= 0)
+    if (entryPtr && (unsigned long long)(unsigned int)entryIdx < entryPtr->count && entryIdx >= 0)
         return Scaleform_Render_Text_DocView_GetCursorPosInLineByOffset(self, entryIdx, localX);
     return -(long long)(*(int32_t*)&self->LineBuffer_Lines_Size != 0);
 }

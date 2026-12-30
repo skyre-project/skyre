@@ -24,7 +24,7 @@ struct Struct_1404dd230_node {
     unsigned char _pad_0[0x18];
     void* entries;  // 18  src: GUESS (low)
     unsigned char _pad_20[0x2];
-    unsigned short unk22;  // 22
+    unsigned short childCount;  // 22  src: GUESS (medium)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_1404dd230_node) == 0x28, "Struct_1404dd230_node layout");
@@ -38,7 +38,7 @@ extern "C" bool sub_1404dd230(Struct_1404dd230_node* node /* src: GUESS (medium)
     if (node && BSTArray_PushBackIfAbsent(ctx, node) == 1) {
         unsigned short index = 0;  // src: GUESS (medium)
         for (;;) {
-            if (index >= node->unk22)
+            if (index >= node->childCount)
                 return success;  // src: GUESS (low)
             Opaque_1404dd230_entries* entries = (Opaque_1404dd230_entries*)node->entries;  // src: GUESS (low)
             unsigned entryId = entries ? ((unsigned*)entries)[index] : 0u;  // src: GUESS (low)

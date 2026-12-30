@@ -6,7 +6,7 @@
 namespace {
 // Struct_140a253e0_callback: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a253e0_callback {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     int unk08;                          // 08
     unsigned char _pad_C[0x4];
 };
@@ -32,7 +32,7 @@ extern "C" long long sub_140a253e0() {
     Struct_140a253e0_callback* callback = (Struct_140a253e0_callback*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (medium)
     if (callback) {
         callback->unk08 = 0;
-        callback->unk00 = SkyrimScript_FadeThenMainMenuCallback_vftable;
+        callback->vtbl = SkyrimScript_FadeThenMainMenuCallback_vftable;
     }
     return StartLoadingScreenFadeIn(fLoadGameFadeSecs_General, callback, 0.0);
 }

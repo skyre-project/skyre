@@ -29,7 +29,7 @@ namespace {
 // Struct_1415850e0_data: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1415850e0_data {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* texture;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415850e0_data) == 0x10, "Struct_1415850e0_data layout");
 }
@@ -174,7 +174,7 @@ char ImageSpaceEffectMap::UpdateParams() {
     ImageSpaceEffectParam* firstParam = (ImageSpaceEffectParam*)*(void**)this->effectParams.data;  // src: GUESS (medium) first element of effectParams
     int width;  // src: GUESS (low) first int out of sub_141555030, used as a size
     int height;  // src: GUESS (low) second int out of sub_141555030, used as a size
-    ImageSpaceTexture_GetDimensions(((Struct_1415850e0_data*)this->effectTextures.data)->unk08, &width, &height);
+    ImageSpaceTexture_GetDimensions(((Struct_1415850e0_data*)this->effectTextures.data)->texture, &width, &height);
     // Pass reciprocals of the queried sizes as the scale terms.
     ImageSpaceShaderParam_SetPixelConstant_2b170((ImageSpaceShaderParam*)firstParam, 0, 1.0f / (float)width, 1.0f / (float)height, 0.0f, 0.0f);
     return 1;

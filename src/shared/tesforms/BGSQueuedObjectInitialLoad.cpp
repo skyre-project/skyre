@@ -19,7 +19,7 @@ namespace {
 // Struct_14051b460_loadState: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14051b460_loadState {
     unsigned char _pad_0[0x28];
-    void* unk28;  // 28
+    void* block;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14051b460_loadState) == 0x30, "Struct_14051b460_loadState layout");
 }
@@ -28,7 +28,7 @@ namespace {
 // Struct_14051c240_manager: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14051c240_manager {
     unsigned char _pad_0[0x1F8];
-    unsigned char unk1F8[0x30];         // 1F8  src: SHAPE (embedded object: address only)
+    unsigned char queue[0x30];         // 1F8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     int unk228;                         // 228
 };
 static_assert(sizeof(Struct_14051c240_manager) == 0x22C, "Struct_14051c240_manager layout");
@@ -38,7 +38,7 @@ namespace {
 // Struct_14051c5b0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14051c5b0_entry {
     unsigned char _pad_0[0x40];
-    unsigned int unk40;  // 40
+    unsigned int flags;  // 40  src: GUESS (medium)
     unsigned char _pad_44[0x4];
 };
 static_assert(sizeof(Struct_14051c5b0_entry) == 0x48, "Struct_14051c5b0_entry layout");
@@ -92,7 +92,7 @@ void BGSQueuedObjectInitialLoad::Perform() {
     BGSQueuedObjectLoadEntry* owner = this->node;
     owner->flags &= ~(0x20u | 0x40u | 0x100u);
     owner->flags |= 0x80u;
-    BGSDistantObjectBlock_Attach(((Struct_14051b460_loadState*)this->node->loadState)->unk28);
+    BGSDistantObjectBlock_Attach(((Struct_14051b460_loadState*)this->node->loadState)->block);
 
     Struct_14051c5b0* block = this->node->resultNode;
     while (block && ((const BlockBits*)&block->nodeFlags)->Is20()) {
@@ -116,7 +116,7 @@ BGSQueuedObjectInitialLoad* BGSQueuedObjectInitialLoad::DeletingDtor(unsigned in
                 // the last holder takes the record over to the queue with a locked compare-exchange
                 current = _InterlockedCompareExchange((volatile long*)&refHolder->refCountAndState, 0x40000000, expected);
                 if (current == expected) {
-                    char* queue = (char*)&manager->unk1F8;
+                    char* queue = (char*)&manager->queue;
                     unsigned int order = *(unsigned int*)(queue + 0x30);
                     BSResource_EntryQueue_Push(queue, (char*)refHolder, order + 1);
                     break;
@@ -147,7 +147,7 @@ unsigned int BGSQueuedObjectInitialLoad::AreAllEntriesFlagged() {
         if (!entries) continue;
         Struct_14051c5b0_entry* entry = (Struct_14051c5b0_entry*)&((Struct_BGSQueuedObjectLoadEntry_owner_el*)entries)[(uint64_t)i];  // src: GUESS (medium) current 0x50-byte entry
         if (!entry) continue;
-        if ((entry->unk40 & 0x120) == 0) return 0;
+        if ((entry->flags & 0x120) == 0) return 0;
     }
     return 1;
 }

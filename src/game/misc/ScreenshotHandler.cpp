@@ -36,7 +36,7 @@ ScreenshotHandler* ScreenshotHandler::DeletingDtor(unsigned int flags /* src: GU
 char ScreenshotHandler::ProcessButton(float* ref /* src: GUESS (low) */) {
     SKD_FN(140961ea0);
     ModuleTlsBlock* tls = (ModuleTlsBlock*)*((char**)__readgsqword(0x58) + g_tls_index);  // src: GUESS (medium)
-    TagScope tagGuard((unsigned*)&tls->allocTag, 0x46);  // src: GUESS (medium)  // restores the TLS tag on return
+    TagScope tagGuard((unsigned*)&tls->memContext, 0x46);  // src: GUESS (medium)  // restores the TLS tag on return
     char result;  // src: GUESS (medium)
     if (ref[0xA] == 0.0f || ref[0xB] != 0.0f) {
         result = 0;

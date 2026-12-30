@@ -6,7 +6,7 @@ namespace {
 // Struct_1410510e0_request: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410510e0_request {
     unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
+    unsigned short slotIndex;  // 08  src: GUESS (medium)
     unsigned char _pad_A[0x6];
 };
 static_assert(sizeof(Struct_1410510e0_request) == 0x10, "Struct_1410510e0_request layout");
@@ -17,7 +17,7 @@ extern "C" unsigned long DAT_14325a844;
 extern "C" __int64 sub_1410510e0(Struct_1410510e0_request* request /* src: GUESS (low) */, unsigned int index /* src: GUESS (low) */) {
     try {
         // word at +8 of the request overrides the index unless it is 0xFFFF (sentinel)
-        unsigned short slot = request->unk08;  // src: GUESS (medium)
+        unsigned short slot = request->slotIndex;  // src: GUESS (medium)
         char* dispatcher = *(char**)((char*)TlsGetValue(hkMemoryRouter_s_memoryRouter) + 0x58);  // src: GUESS (low)
         if (slot != 0xFFFF)
             index = slot;

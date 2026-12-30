@@ -53,7 +53,7 @@ namespace {
 // Struct_14153b680_DAT_1433363c4: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14153b680_DAT_1433363c4 {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;  // 04
+    unsigned int height;  // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14153b680_DAT_1433363c4) == 0x8, "Struct_14153b680_DAT_1433363c4 layout");
 }
@@ -195,7 +195,7 @@ long long BSGraphics__RenderTargetManager::CreateRenderTargets() {
     void* const tbl = BSGraphics_gRenderTargetManager;  // src: GUESS (medium) (table base passed to every register call)
     ImageSpaceTexture_ClearTexture(g_ImageSpaceEffectHDR_data);
     unsigned width = *(unsigned*)(g_BSGraphics_Renderer_Init_07b70_int_33);  // src: GUESS (medium) (screen width)
-    unsigned height = ((Struct_14153b680_DAT_1433363c4*)g_BSGraphics_Renderer_Init_07b70_int_33)->unk04;  // src: GUESS (medium) (screen height)
+    unsigned height = ((Struct_14153b680_DAT_1433363c4*)g_BSGraphics_Renderer_Init_07b70_int_33)->height;  // src: GUESS (medium) (screen height)
     unsigned scale = iShadowMaskQuarter_Display;  // src: GUESS (low) (resolution scale setting)
     unsigned hdrFormat = 0x1A;
     if (bUse64bitsHDRRenderTarget_Display) hdrFormat = 0xA;

@@ -7,7 +7,7 @@ namespace {
 // Struct_1412b90a0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412b90a0_a1 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char callable[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1412b90a0_a1) == 0x10, "Struct_1412b90a0_a1 layout");
 }
@@ -26,7 +26,7 @@ struct Slot {
 
 extern "C" unsigned long long* sub_1412b90a0(Struct_1412b90a0_a1* self /* src: GUESS (medium) */, unsigned long long* out /* src: GUESS (medium) */, void* buffer /* src: GUESS (medium) */, void* room /* src: GUESS (medium) */) {
     Slot s;
-    unsigned long long* functional = bnet_std_Functional_ctor_b8be0(&s, &self->unk08, buffer, room);
+    unsigned long long* functional = bnet_std_Functional_ctor_b8be0(&s, &self->callable, buffer, room);
     out[0] = functional[0];
     out[1] = functional[1];
     functional[0] = 0;

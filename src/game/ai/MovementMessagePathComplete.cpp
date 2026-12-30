@@ -10,7 +10,7 @@ namespace {
 // Struct_141236eb0_requestPtr: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_141236eb0_requestPtr {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08
+    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
 };
 }
 struct MovementControllerAI;
@@ -89,7 +89,7 @@ MovementMessagePathComplete* MovementMessagePathComplete::Construct_141236eb0(vo
     *(void**)this = vtbl_141aca2f0;
     *(void**)&this->request = *requestPtr;
     if (*requestPtr)
-        _InterlockedIncrement((volatile long*)&((Struct_141236eb0_requestPtr*)(*requestPtr))->unk08[0]);
+        _InterlockedIncrement((volatile long*)&((Struct_141236eb0_requestPtr*)(*requestPtr))->refCount[0]);
     *(void**)this = vtbl_141aca328;
     *(volatile long**)&this->path = *pathPtr;
     if (*pathPtr)

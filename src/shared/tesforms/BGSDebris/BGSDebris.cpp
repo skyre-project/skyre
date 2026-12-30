@@ -27,7 +27,7 @@ static_assert(sizeof(Struct_14025f830_old) == 0x10, "Struct_14025f830_old layout
 namespace {
 // Struct_14025f830_res: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14025f830_res {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned char refCount[0x30];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     void* unk38;                        // 38
     unsigned char _pad_40[0x18];
@@ -442,11 +442,11 @@ void** BGSDebris::QueueModelsImpl(Struct_14025f830* holder /* src: GUESS (medium
                     Struct_14025f830_res* res = (Struct_14025f830_res*)fresh;  // src: GUESS (medium)
                     if (fresh) {
                         ((void (*)(char*, unsigned, void*))BSQueuedResourceCollectionBase_ctor_c8380)(fresh, holder->unk18, holder->unk10);
-                        res->unk00 = BSQueuedResourceCollection_BSResource_EntryDB_BSModelDB_DBTraits_2_vftable;
+                        res->vtbl = BSQueuedResourceCollection_BSResource_EntryDB_BSModelDB_DBTraits_2_vftable;
                         res->unk38 = BSQueuedResourceCollection_BSResource_EntryDB_BSModelDB_DBTraits_2_vftable_BSResource_IEntryDB_PostFlushNotify;
                         res->queuedCapacity = 0x80000000u;
                         BSTArrayBase_ctor((char*)&res->queuedCount);
-                        res->unk00 = TESModelDB_TESQueuedHandles_vftable;
+                        res->vtbl = TESModelDB_TESQueuedHandles_vftable;
                         res->unk38 = TESModelDB_TESQueuedHandles_vftable_BSResource_IEntryDB_PostFlushNotify;
                     } else {
                         res = 0;

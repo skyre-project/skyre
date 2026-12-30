@@ -7,7 +7,7 @@ namespace {
 // Struct_140585550_data: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140585550_data {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char controlBlock[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140585550_data) == 0x10, "Struct_140585550_data layout");
 }
@@ -20,7 +20,7 @@ extern "C" void sub_140585550(clib::BSTArray<void>* entries /* src: GUESS (mediu
     unsigned* count = &entries->size;  // src: GUESS (medium) entry count at +0x10
     if (entries->data) {
         if (*count) {
-            char* entry = (char*)((Struct_140585550_data*)entries->data)->unk08;  // src: GUESS (medium) first entry's refcount pointer at +8
+            char* entry = (char*)((Struct_140585550_data*)entries->data)->controlBlock;  // src: GUESS (medium) first entry's refcount pointer at +8
             unsigned remaining = *count;  // src: GUESS (medium) loop counter
             do {
                 volatile long* obj = *(volatile long**)entry;  // src: GUESS (medium) refcounted object

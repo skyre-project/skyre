@@ -130,7 +130,7 @@ struct Gather {
 namespace {
 // Struct_1405d2b80_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405d2b80_entry {
-    Struct_1405d2b80_unk00* unk00;  // 00
+    Struct_1405d2b80_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x38];
     long long spell;  // 40  src: GUESS (low) (field of ActiveEffect)
     unsigned char _pad_48[0x20];
@@ -580,7 +580,7 @@ long long MagicTarget::SetDisplacementSpell(long long value /* src: GUESS (mediu
                 // Nodes whose key matches get the value stored and are notified.
                 if (entry->spell == key) {
                     entry->displacementSpell = value;
-                    result = (*(long long (**)(void*, float, bool))(entry->unk00)->unk28)(entry, 0.0f, true);  // ActiveEffect::EvaluateConditions
+                    result = (*(long long (**)(void*, float, bool))(entry->vtbl)->unk28)(entry, 0.0f, true);  // ActiveEffect::EvaluateConditions
                 }
             }
         } while (node);

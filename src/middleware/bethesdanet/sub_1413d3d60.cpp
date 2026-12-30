@@ -5,7 +5,7 @@ namespace {
 // Struct_1413d3d60_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413d3d60_a2 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char inlineBuffer[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413d3d60_a2) == 0x28, "Struct_1413d3d60_a2 layout");
 }
@@ -18,12 +18,12 @@ extern "C" void* sub_1413d3d60(void* self /* src: GUESS (medium) */, Struct_1413
     char* r8 = hdr[1];
     char* rbx = result;
     if (result == r8)
-        rbx = (char*)&a2->unk20;
+        rbx = (char*)&a2->inlineBuffer;
     long long cnt = ((long long*)a2)[3];
     long long byteSize = cnt * 0x2040;
     char* rdi;
     if (result == r8)
-        rdi = (char*)&a2->unk20 + byteSize;
+        rdi = (char*)&a2->inlineBuffer + byteSize;
     else
         rdi = result + byteSize;
     while (rbx != rdi) {

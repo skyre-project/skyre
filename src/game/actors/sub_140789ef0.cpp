@@ -15,7 +15,7 @@ namespace {
 struct Struct_140789ef0_entry {
     void* unk00;  // 00
     unsigned char _pad_8[0x10];
-    long long unk18;  // 18
+    long long cell;  // 18  src: GUESS (low) (field of BSTempEffect)
 };
 static_assert(sizeof(Struct_140789ef0_entry) == 0x20, "Struct_140789ef0_entry layout");
 }
@@ -50,9 +50,9 @@ extern "C" long long sub_140789ef0(clib::BSTArray<void>* arr /* src: GUESS (medi
         bool dropEntry = false;  // src: GUESS (medium)
         if (!entry) {
             dropEntry = true;
-        } else if (entry->unk18 == *key) {
+        } else if (entry->cell == *key) {
             // clear the key, then ask the object whether it should be dropped
-            entry->unk18 = 0;
+            entry->cell = 0;
             if (((BSTempEffect*)entry)->GetClearWhenCellIsUnloaded())
                 dropEntry = true;
         }

@@ -13,7 +13,7 @@ namespace {
 // Struct_140803c50_scaleSource_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140803c50_scaleSource_2 {
     unsigned char _pad_0[0xE0];
-    int unkE0;  // E0
+    int secondActorValue;  // E0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140803c50_scaleSource_2) == 0xE4, "Struct_140803c50_scaleSource_2 layout");
 }
@@ -22,7 +22,7 @@ namespace {
 // Struct_140803c50_source: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140803c50_source {
     unsigned char _pad_0[0xE0];
-    int unkE0;  // E0
+    int secondActorValue;  // E0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140803c50_source) == 0xE4, "Struct_140803c50_source layout");
 }
@@ -65,14 +65,14 @@ int HealthDamageFunctor::operator()(char* apItem /* name src: FO4_PDB */) {
         *(float*)&this->index = EffectItem_GetMagnitude(ctx) + damageAccum;
     }
     Struct_140803c50_source* source = (Struct_140803c50_source*)ctx->baseEffect;  // src: GUESS (low)
-    if (source->unkE0 != 0x18 ||
+    if (source->secondActorValue != 0x18 ||
         !((Fn3_14014b890)EffectSetting_IsTrue_Conditions)((char*)source, (char*)this->target, (char*)this->caster))
         return 1;
     EffectSetting* scaleSource = ctx->baseEffect;  // src: GUESS (low)
     float accum = *(float*)&this->index;  // src: GUESS (medium)
     float scale;  // src: GUESS (low)
     // -1 at +0xe0 means no scale value; contributes zero
-    if ((((Struct_140803c50_scaleSource_2*)scaleSource)->unkE0) == -1)
+    if ((((Struct_140803c50_scaleSource_2*)scaleSource)->secondActorValue) == -1)
         scale = 0.0f;
     else
         scale = (scaleSource->data).secondAVWeight;

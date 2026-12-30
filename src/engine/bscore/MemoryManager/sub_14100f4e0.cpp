@@ -8,7 +8,7 @@ namespace {
 // Struct_14100f4e0_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14100f4e0_owner {
     unsigned char _pad_0[0x60];
-    void* unk60;  // 60
+    void* shader;  // 60  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14100f4e0_owner) == 0x68, "Struct_14100f4e0_owner layout");
 }
@@ -21,7 +21,7 @@ extern "C" long long sub_14100f4e0(bool, Struct_14100f4e0_owner* owner /* src: G
     BSGraphics_State_FlushDeferredState(true);
     // vtable+0x228: bind owner's field at +0x60 with slots 0 and 0
     ((void (*)(void*, void*, unsigned int, unsigned int))(*(ID3D11DeviceContext_vtbl**)BSGraphics_pContext)->CSSetShader)(
-        BSGraphics_pContext, owner->unk60, 0, 0);
+        BSGraphics_pContext, owner->shader, 0, 0);
     // vtable+0x238: second setup call using the static string DAT_143331f00
     ((void (*)(void*, unsigned int, unsigned int, void*))(*(ID3D11DeviceContext_vtbl**)BSGraphics_pContext)->CSSetConstantBuffers)(
         BSGraphics_pContext, 0, 1, g_BSGraphics_Renderer_Shutdown_data_8);

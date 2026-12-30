@@ -35,7 +35,7 @@ namespace {
 // Struct_140281ed0_lockLevel: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140281ed0_lockLevel {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* label;  // 08  src: GUESS (medium)
 };
 }
 
@@ -43,7 +43,7 @@ namespace {
 // Struct_140281550_DAT_1431a5608: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140281550_DAT_1431a5608 {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* itemExtra;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140281550_DAT_1431a5608) == 0x18, "Struct_140281550_DAT_1431a5608 layout");
 }
@@ -204,8 +204,8 @@ namespace {
 // Struct_140281b00_lockData: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140281b00_lockData {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    char unk10;                         // 10
+    void* key;                        // 08  src: GUESS (medium)
+    char lockFlags;                         // 10  src: GUESS (medium)
     unsigned char _pad_11[0x7];
 };
 static_assert(sizeof(Struct_140281b00_lockData) == 0x18, "Struct_140281b00_lockData layout");
@@ -289,7 +289,7 @@ bool TESObjectCONT::Load(TESFile* mod) {
             } else if (subsig == 0x44454F43) {
                 if (TESObjectCONT_Load_plastloaded) {
                     char* extra = (char*)(new ExtraData());  // src: GUESS (medium) extra data for the pending container entry
-                    ((Struct_140281550_DAT_1431a5608*)TESObjectCONT_Load_plastloaded)->unk10 = extra;
+                    ((Struct_140281550_DAT_1431a5608*)TESObjectCONT_Load_plastloaded)->itemExtra = extra;
                     ContainerItemExtra_Load(extra, mod);
                     TESObjectCONT_Load_plastloaded = nullptr;
                 }
@@ -489,7 +489,7 @@ int TESObjectCONT::GetActivateText(TESObjectREFR* activator /* src: GUESS (high)
         }
         void* middleText = g_pInterfaceStrings->diamondMarker.data;  // src: GUESS (low)
         char* headText = str_Empty_19;  // src: GUESS (low)
-        label = (char*)((Struct_140281ed0_lockLevel*)PTR_PTR_142077190[lockLevel])->unk08;
+        label = (char*)((Struct_140281ed0_lockLevel*)PTR_PTR_142077190[lockLevel])->label;
         if (*labelSink != nullptr) {
             headText = (char*)*labelSink;
         }
@@ -592,7 +592,7 @@ bool TESObjectCONT::CanActivate(TESObjectREFR* refr /* src: GUESS (high) */, Act
     if (!actorChecked)
         return false;
     Struct_140281b00_lockData* lockData = (Struct_140281b00_lockData*)refr->GetLock();  // src: GUESS (medium) (lock info returned by GetLock)
-    if (!lockData || (lockData->unk10 & 1) == 0)
+    if (!lockData || (lockData->lockFlags & 1) == 0)
         return true;
     Actor* actorForUnlock = 0;  // src: GUESS (medium) (same actor re-checked for the unlock path)
     if (actor->formType == 0x3e)
@@ -602,7 +602,7 @@ bool TESObjectCONT::CanActivate(TESObjectREFR* refr /* src: GUESS (high) */, Act
             return true;
     }
     int ignoredOut = 0;  // src: GUESS (low) (out-param passed by address, value unused)
-    TESObjectMISC* owner = (TESObjectMISC*)lockData->unk08;  // src: GUESS (medium) (lock owner, tested with IsAnOwner path)
+    TESObjectMISC* owner = (TESObjectMISC*)lockData->key;  // src: GUESS (medium) (lock owner, tested with IsAnOwner path)
     if (owner) {
         if (((fn68be80_t)Actor_HasObjects)((char*)actorForUnlock, owner, 0, 1, 0, &ignoredOut))
             return true;

@@ -128,7 +128,7 @@ namespace {
 // Struct_14063efc0_slot: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14063efc0_slot {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14063efc0_slot) == 0x10, "Struct_14063efc0_slot layout");
 }
@@ -139,8 +139,8 @@ namespace {
 // Struct_14063f270_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14063f270_self {
     unsigned char _pad_0[0x38];
-    unsigned char unk38[0x90];          // 38  src: SHAPE (embedded object: address only)
-    unsigned int unkC8;                 // C8
+    unsigned char potionArray[0x90];          // 38  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned int lock;                 // C8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14063f270_self) == 0xCC, "Struct_14063f270_self layout");
 }
@@ -748,9 +748,9 @@ void BGSCreatedObjectManager::PerformQueuedDeletes() {
         if (remaining) {
             do {
                 --remaining;
-                if (slot->unk08) {
+                if (slot->next) {
                     ((void (*)(char*, char*))EmptyFunction_41130)((char*)slot, (char*)slot);
-                    slot->unk08 = 0;
+                    slot->next = 0;
                 }
                 ++slot;
             } while (remaining);
@@ -773,8 +773,8 @@ void BGSCreatedObjectManager::AddPotion(long long potionData /* src: GUESS (low)
     Struct_14063f270_self* self /* src: GUESS (high) */ = (Struct_14063f270_self*)this;
     Rel releaseGuard;  // src: GUESS (high)
     // Guard lives at this+0xC8; the manager object itself is at this+0x38 for the callee.
-    BSAutoLock_BSSpinLock_ctor((void**)&releaseGuard.g, (volatile unsigned long*)&self->unkC8);
-    MagicItemCreationHelpers_AddCreatedItem(potionData, &self->unk38, (long long)extra, (void*)MagicItemCreationHelpers_CreateNewPotion, false);
+    BSAutoLock_BSSpinLock_ctor((void**)&releaseGuard.g, (volatile unsigned long*)&self->lock);
+    MagicItemCreationHelpers_AddCreatedItem(potionData, &self->potionArray, (long long)extra, (void*)MagicItemCreationHelpers_CreateNewPotion, false);
 }
 
 // sub_14063f320  name: BGSCreatedObjectManager::AddPoison  // src: FO4_PDB (order: between 14063f270 and 14063f3d0; position, same number of functions between, no other candidate close, 2 direct neighbours paired; FO4 size 125, here 162)

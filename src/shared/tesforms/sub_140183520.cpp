@@ -7,7 +7,7 @@ namespace {
 // Struct_140183520_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140183520_self {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char handleArray[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140183520_self) == 0x18, "Struct_140183520_self layout");
 }
@@ -57,7 +57,7 @@ extern "C" void sub_140183520(Struct_140183520_self* self, TESObjectREFR* key /*
     TagScope tag(0x61);  // src: GUESS (low)
     if (key) {
         unsigned int tmp;  // src: GUESS (low)
-        Arr32* arr = (Arr32*)&self->unk10;  // src: GUESS (medium) (array at +0x10 per summary)
+        Arr32* arr = (Arr32*)&self->handleArray;  // src: GUESS (medium) (array at +0x10 per summary)
         unsigned int* pv = key->GetHandle(&tmp);  // src: GUESS (medium)
         // Insert only when the converted key is not already present.
         if (Find(arr, pv) == 0xFFFFFFFFu) {

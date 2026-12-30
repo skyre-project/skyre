@@ -9,8 +9,8 @@
 namespace {
 // Struct_140c7f6f0_v9: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c7f6f0_v9 {
-    void* unk00;                        // 00
-    unsigned short unk08;               // 08
+    void* vtbl;                        // 00  src: GUESS (medium)
+    unsigned short allocSize;               // 08  src: GUESS (medium)
     unsigned char _pad_A[0x6];
 };
 static_assert(sizeof(Struct_140c7f6f0_v9) == 0x10, "Struct_140c7f6f0_v9 layout");
@@ -28,8 +28,8 @@ extern "C" void* sub_140c7f6f0(Opaque_140c7f6f0_a1* bodyA, Opaque_140c7f6f0_a2* 
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* alloc = tls->heap;
     Struct_140c7f6f0_v9* result = (Struct_140c7f6f0_v9*)alloc->blockAlloc(0x50);
-    result->unk08 = 0x50;
+    result->allocSize = 0x50;
     hkpBvTreeStreamAgent_ctor(result, bodyB, bodyA, input, mgr);
-    result->unk00 = hkpSymmetricAgent_hkpBvTreeStreamAgent_vftable;
+    result->vtbl = hkpSymmetricAgent_hkpBvTreeStreamAgent_vftable;
     return result;
 }

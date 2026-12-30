@@ -25,7 +25,7 @@ namespace {
 // Struct_1403361e0_tls: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1403361e0_tls {
     unsigned char _pad_0[0x600];
-    signed char isConsoleOutput;  // 600  src: GUESS (medium)
+    signed char systemOutput;  // 600  // src: LE_MAP (Script::m_bSystemOutput)
 };
 }
 struct Actor;
@@ -66,7 +66,7 @@ extern "C" char sub_1403361e0(TESObjectREFR* pkgArg /* src: GUESS (medium) */, c
     }
     char* tls = (char*)__readgsqword(0x58);
     char* blk = ((char**)tls)[(unsigned long long)g_tls_index];
-    if (((Struct_1403361e0_tls*)blk)->isConsoleOutput) {
+    if (((Struct_1403361e0_tls*)blk)->systemOutput) {
         ConsoleLog_PrintLine(g_pConsoleLog, str_GetIsCurrentPackageF, *outValue);
     }
     return 1;

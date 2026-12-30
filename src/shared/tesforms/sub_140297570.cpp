@@ -15,7 +15,7 @@ namespace {
 // Struct_140297570_refr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140297570_refr {
     unsigned char _pad_0[0x20];
-    char* unk20;  // 20
+    char* handleRef;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140297570_refr) == 0x28, "Struct_140297570_refr layout");
 }
@@ -80,7 +80,7 @@ extern "C" unsigned sub_140297570(clib::BSTScatterTableBody* refSet /* src: GUES
             }
             // refcount decrement on the resolved reference; release when it reaches a zero low-bit count
             if ((_InterlockedDecrement((volatile long*)((float*)refr + 0xa)) & 0x3ff) == 0)
-                ((NiRefObject*)&refr->unk20)->DeleteThis();
+                ((NiRefObject*)&refr->handleRef)->DeleteThis();
         }
         do
             ++it;

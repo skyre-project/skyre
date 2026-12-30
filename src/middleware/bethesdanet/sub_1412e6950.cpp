@@ -9,7 +9,7 @@ namespace {
 // Struct_1412e6950_h: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1412e6950_h {
     unsigned char _pad_0[0x4C0];
-    long long unk4C0;  // 4C0
+    long long userID;  // 4C0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1412e6950_h) == 0x4C8, "Struct_1412e6950_h layout");
 }
@@ -18,7 +18,7 @@ namespace {
 // Struct_1412e6950_v14: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412e6950_v14 {
     unsigned char _pad_0[0x1A70];
-    char* unk1A70;  // 1A70
+    char* network;  // 1A70  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412e6950_v14) == 0x1A78, "Struct_1412e6950_v14 layout");
 }
@@ -67,7 +67,7 @@ extern "C" long long sub_1412e6950(long long self /* src: GUESS (medium) */, lon
     } else {
         Holder holder;
         (*(void (**)(void*, Holder*))(*factory + 0x18))(factory, &holder);
-        ((Struct_1412e6950_h*)holder.h)->unk4C0 = key;
+        ((Struct_1412e6950_h*)holder.h)->userID = key;
         SP registryOut;
         bnet_UserRegistry_Find(&registryOut, key);
         SP checkRef = {0, 0};
@@ -85,7 +85,7 @@ extern "C" long long sub_1412e6950(long long self /* src: GUESS (medium) */, lon
                 requestHolder.h = bnet_Mods_ContentSearchRequest_ctor(requestMem, &requestRef, filter, &holder);
                 requestHolder.rel = bnet_DeleteObject_d7800;
                 Struct_1412e6950_v14* globalContext = (Struct_1412e6950_v14*)bnet_GetGlobalContext();
-                bnet_Network_StartRequest(globalContext->unk1A70, self, &requestHolder);
+                bnet_Network_StartRequest(globalContext->network, self, &requestHolder);
             }
             SpRelease(registryOut.c);
         } else {

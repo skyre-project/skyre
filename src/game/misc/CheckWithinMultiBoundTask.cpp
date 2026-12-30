@@ -61,7 +61,7 @@ struct Struct_1402f69f0_tlsCache;
 namespace {
 // Struct_1402f69f0_slot: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402f69f0_slot {
-    Struct_1402f69f0_unk00* unk00;  // 00
+    Struct_1402f69f0_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x20];
     Struct_1402f69f0_tlsCache* tlsCache;  // 28  src: GUESS (low)
     unsigned char _pad_30[0x4];
@@ -319,7 +319,7 @@ long long CheckWithinMultiBoundTask::Finish_1402f69f0() {
         threadSlot = 0;
         unsigned nextIndex = _InterlockedExchangeAdd(&tlsCache->usedCount, 1);  // src: GUESS (medium)
         if (nextIndex < tlsCache->capacity) {
-            threadSlot = (*(void* (**)(void*, unsigned))(slot->unk00)->unk08)(slot, nextIndex);
+            threadSlot = (*(void* (**)(void*, unsigned))(slot->vtbl)->unk08)(slot, nextIndex);
             u64 pairIndex = 2ULL * nextIndex;  // src: GUESS (low)
             *(void**)((char*)tlsCache->slots + 8 * pairIndex + 8) = threadSlot;
             tlsCache->slots[pairIndex].unk00 = GetCurrentThreadId();

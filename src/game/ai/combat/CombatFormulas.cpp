@@ -48,7 +48,7 @@ namespace {
 // Struct_14041e9b0_VATS_pInstance: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14041e9b0_VATS_pInstance {
     unsigned char _pad_0[0x20];
-    int unk20;  // 20
+    int mode;  // 20  src: GUESS (low) (field of VATS)
 };
 }
 extern "C" float CombatFormulas_CalcWeaponDamage_1e9b0(void* a, TESObjectWEAP* b, int c, float d, float e, unsigned char f);  // 14041e9b0
@@ -56,7 +56,7 @@ namespace {
 // Struct_14041e9b0_other: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14041e9b0_other {
     unsigned char _pad_0[0x11C];
-    float unk11C;  // 11C
+    float damage;  // 11C  src: GUESS (medium)
 };
 }
 extern "C" float GamePlayFormulas_CalculateItemHealthDamageBonus(float a1);  // 140421a40
@@ -219,7 +219,7 @@ float CombatFormulas::CalcWeaponDamage(ActorValueOwner* self, TESObjectWEAP* sta
     } else {
         baseValue = 0.0f;
     }
-    float sum = other ? ((Struct_14041e9b0_other*)other)->unk11C : 0.0f;  // src: GUESS (low)
+    float sum = other ? ((Struct_14041e9b0_other*)other)->damage : 0.0f;  // src: GUESS (low)
     float termB = 0.0f;  // src: GUESS (low)
     sum = (sum + baseValue) * F(fDamageWeaponMult);
     bool skipToEnd = false;  // src: GUESS (low)
@@ -276,7 +276,7 @@ float CombatFormulas::CalcWeaponDamage(ActorValueOwner* self, TESObjectWEAP* sta
     }
     float scaled = lerped * mult;  // src: GUESS (low)
     if (stats && (stats->weaponData.flags & 2) && (unsigned)((int)*(signed char*)&stats->weaponData.animationType + 1) <= 7 &&
-        ((Struct_14041e9b0_VATS_pInstance*)(*(char**)VATS_pInstance))->unk20 == 0)
+        ((Struct_14041e9b0_VATS_pInstance*)(*(char**)VATS_pInstance))->mode == 0)
         defaultScale = F(appTimer_2);
     return (((sum + termB) * scaled) + termA) * defaultScale;
 }

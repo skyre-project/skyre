@@ -45,7 +45,7 @@ extern "C" char sub_14033c150(TESObjectREFR* self /* src: GUESS (medium) */, Opa
         }
         ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
         *phaseOut = phase;
-        if (tlsBlock->unk600)  // TLS debug flag
+        if (tlsBlock->systemOutput)  // TLS debug flag
             ConsoleLog_PrintLine(g_pConsoleLog, str_MovementDirectionF, phase);
     }
     return 1;

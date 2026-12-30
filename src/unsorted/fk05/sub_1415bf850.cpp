@@ -9,7 +9,7 @@ namespace {
 // Struct_1415bf850_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415bf850_a1 {
     unsigned char _pad_0[0xC8];
-    unsigned char unkC8[0x8];  // C8  src: SHAPE (embedded object: address only)
+    unsigned char names[0x8];  // C8  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415bf850_a1) == 0xD0, "Struct_1415bf850_a1 layout");
 }
@@ -91,7 +91,7 @@ extern "C" void sub_1415bf850(Struct_1415bf850_a1* owner /* src: GUESS (medium) 
         return;
     }
 
-    StdVectorString* vec = (StdVectorString*)&owner->unkC8;
+    StdVectorString* vec = (StdVectorString*)&owner->names;
     for (StdString* it = vec->first; it != vec->last; ++it) {
         if (_stricmp(it->c_str(), text) == 0) {
             return;

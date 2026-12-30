@@ -27,7 +27,7 @@ struct Opaque_141064b90_notifyArg;
 namespace {
 // Struct_141064b90_selfBytes: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141064b90_selfBytes {
-    Struct_141064b90_unk00* unk00;  // 00
+    Struct_141064b90_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x268];
     void* attachedRef;  // 270  src: GUESS (low)
 };
@@ -50,7 +50,7 @@ extern "C" void sub_141064b90(Struct_141064b90_selfBytes* self, volatile Struct_
                 oldRef->DeleteThis();
         }
         // Virtual slot 0x78 on self supplies the object to notify with.
-        Opaque_141064b90_notifyArg* notifyArg = (Opaque_141064b90_notifyArg*)(*(void* (**)(void*))(selfBytes->unk00)->unk78)(selfBytes);  // src: GUESS (low)
+        Opaque_141064b90_notifyArg* notifyArg = (Opaque_141064b90_notifyArg*)(*(void* (**)(void*))(selfBytes->vtbl)->unk78)(selfBytes);  // src: GUESS (low)
         if (notifyArg) {
             NiRefObject* currentRef = (NiRefObject*)selfBytes->attachedRef;  // src: GUESS (medium)
             if (currentRef)

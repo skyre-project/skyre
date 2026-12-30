@@ -7,7 +7,7 @@ namespace {
 // Struct_1414af2a0_data: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414af2a0_data {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char firstString[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1414af2a0_data) == 0x10, "Struct_1414af2a0_data layout");
 }
@@ -16,7 +16,7 @@ namespace {
 // Struct_1414af2a0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414af2a0_self {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
+    void* entries;                        // 08  src: GUESS (medium)
     unsigned int capacity;                 // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
     unsigned int count;  // 18  src: GUESS (medium)
@@ -46,11 +46,11 @@ extern "C" bool sub_1414af2a0(ScrapArr* scrap /* src: GUESS (high) */, unsigned 
 
     // Zero count: destroy every element in place, then fall through to set count.
     if (newCount == 0) {
-        data = (Struct_1414af2a0_data*)self->unk08;
+        data = (Struct_1414af2a0_data*)self->entries;
         if (data) {
             remaining = self->count;
             if (remaining) {
-                elem = (char*)&data->unk08;
+                elem = (char*)&data->firstString;
                 do {
                     BSFixedString_Release(elem);
                     elem += 0x10;

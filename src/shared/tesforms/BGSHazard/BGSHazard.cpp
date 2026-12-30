@@ -48,7 +48,7 @@ static_assert(sizeof(Struct_140262010_unk00) == 0x76C, "Struct_140262010_unk00 l
 namespace {
 // Struct_140262530_cache: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140262530_cache {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned char refCount[0x30];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     void* unk38;                        // 38
     unsigned char _pad_40[0x18];
@@ -75,7 +75,7 @@ struct Opaque_140262530_extra;
 namespace {
 // Struct_140262010_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140262010_slot {
-    Struct_140262010_unk00* unk00;  // 00
+    Struct_140262010_unk00* threadBlock;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140262010_slot) == 0x8, "Struct_140262010_slot layout");
 }
@@ -133,8 +133,8 @@ namespace {
 // Struct_1402624f0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402624f0_self {
     unsigned char _pad_0[0x40];
-    unsigned char unk40[0x8];           // 40  src: SHAPE (embedded object: address only)
-    unsigned char unk48[0x8];           // 48  src: SHAPE (embedded object: address only)
+    unsigned char model[0x8];           // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char modelName[0x8];           // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402624f0_self) == 0x50, "Struct_1402624f0_self layout");
 }
@@ -225,7 +225,7 @@ bool BGSHazard::Load(TESFile* mod) {
                 break;
             case 0x44494445: {
                 Struct_140262010_slot* slot = (Struct_140262010_slot*)((char*)__readgsqword(0x58) + 8ull * g_tls_index);
-                int* threadFlag = &slot->unk00->unk768;  // src: GUESS (medium) per-thread state flag
+                int* threadFlag = &slot->threadBlock->unk768;  // src: GUESS (medium) per-thread state flag
                 int savedFlag = *threadFlag;  // src: GUESS (medium) flag value to restore
                 *threadFlag = 0x65;
                 MemoryManager_AutoScrapBuffer_ctor(chunkBuffer, mod->actualChunkSize, 8);
@@ -312,12 +312,12 @@ long long BGSHazard::QueueModelsImpl(Struct_140262530* ctx /* src: GUESS (low) *
             Struct_140262530_cache* cache = (Struct_140262530_cache*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x88, 0, 0);  // src: GUESS (medium)
             if (cache) {
                 ((void* (*)(char*, unsigned, void*))BSQueuedResourceCollectionBase_ctor_c8380)((char*)cache, ctx->unk18, ctx->unk10);
-                cache->unk00 = BSQueuedResourceCollection_BSResource_EntryDB_BSModelDB_DBTraits_2_vftable;
+                cache->vtbl = BSQueuedResourceCollection_BSResource_EntryDB_BSModelDB_DBTraits_2_vftable;
                 cache->unk38 = BSQueuedResourceCollection_BSResource_EntryDB_BSModelDB_DBTraits_2_vftable_BSResource_IEntryDB_PostFlushNotify;
                 cacheRef = (char*)&cache->queuedCapacity;
                 cache->queuedCapacity = 0x80000000;
                 BSTArrayBase_ctor((char*)&cache->queuedArray);
-                cache->unk00 = TESModelDB_TESQueuedHandles_vftable;
+                cache->vtbl = TESModelDB_TESQueuedHandles_vftable;
                 cache->unk38 = TESModelDB_TESQueuedHandles_vftable_BSResource_IEntryDB_PostFlushNotify;
             } else {
                 cache = 0;
@@ -367,9 +367,9 @@ BGSHazard* BGSHazard::DeletingDtor(unsigned int deleteFlag /* src: GUESS (medium
 long long BGSHazard::TestHavokLayer() {
     SKD_FN(1402624f0);
     Struct_1402624f0_self* self /* src: GUESS (high) */ = (Struct_1402624f0_self*)this;
-    long long nameLength = BSFixedString_length((char* const*)&self->unk48);  // src: GUESS (medium)
+    long long nameLength = BSFixedString_length((char* const*)&self->modelName);  // src: GUESS (medium)
     if ((int)nameLength) {
-        char* nameOwner = (char*)&self->unk40;  // src: GUESS (low)
+        char* nameOwner = (char*)&self->model;  // src: GUESS (low)
         BGSDebris* vfResult = (BGSDebris*)((*(long long (**)(void*))(*(char**)nameOwner + 0x20))(nameOwner));  // src: GUESS (medium)
         return vfResult->Load3D();
     }

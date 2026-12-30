@@ -9,7 +9,7 @@ namespace {
 // Struct_140f20100_item: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f20100_item {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140f20100_item) == 0x10, "Struct_140f20100_item layout");
@@ -42,7 +42,7 @@ extern "C" void sub_140f20100(s64* slot /* src: GUESS (medium) */) {
             Struct_140f20100_item* item = (Struct_140f20100_item*)((long long*)refArray)[foundIdx];  // src: GUESS (medium)
             if (item) {
                 // release the refcount held by the slot being removed
-                if (_InterlockedExchangeAdd((volatile long*)&item->unk08, -1) == 1)
+                if (_InterlockedExchangeAdd((volatile long*)&item->refCount, -1) == 1)
                     ((PolymorphicObject*)item)->DeletingDtor(1);
                 refArray = (void**)g_NiCollision_RegisterGlobalObject_BSTArrayHeapAllocator;
                 count = g_RemoveFromGlobalRefArray_BSTArrayBase;

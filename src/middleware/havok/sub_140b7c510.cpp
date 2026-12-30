@@ -24,7 +24,7 @@ static_assert(sizeof(Struct_140b7c510_unk00_2) == 0x38, "Struct_140b7c510_unk00_
 namespace {
 // Struct_140b7c510_v2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b7c510_v2 {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x30];
     unsigned int status;  // 38  src: GUESS (medium)
     unsigned char _pad_3C[0x4];
@@ -34,10 +34,10 @@ static_assert(sizeof(Struct_140b7c510_v2) == 0x40, "Struct_140b7c510_v2 layout")
 extern "C" int sub_140b7c510(Struct_140b7c4a0* object /* src: GUESS (low) */) {
     Struct_140b7c510_v2* unk10 = (Struct_140b7c510_v2*)object->unk10;
     if ((unk10->status & 0xFFFFFFFDu) == 0)
-        (*(void (**)(void*))((Struct_140b7c510_unk00*)unk10->unk00)->unk28)(unk10);
+        (*(void (**)(void*))((Struct_140b7c510_unk00*)unk10->vtbl)->unk28)(unk10);
     Struct_140b7c510_v2* watchDog = (Struct_140b7c510_v2*)object->unk10;
     unsigned st = watchDog->status;
     if (st == 0 || st == 3)
-        return (*(int (**)(void*))((Struct_140b7c510_unk00_2*)watchDog->unk00)->unk30)(watchDog);
+        return (*(int (**)(void*))((Struct_140b7c510_unk00_2*)watchDog->vtbl)->unk30)(watchDog);
     return st;
 }

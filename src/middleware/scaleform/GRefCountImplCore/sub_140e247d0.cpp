@@ -17,7 +17,7 @@ static_assert(sizeof(Struct_140e247d0_a1_2) == 0x120, "Struct_140e247d0_a1_2 lay
 namespace {
 // Struct_140e247d0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e247d0_a1 {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned int refCount;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     unsigned int leftWidth;                 // 10  src: GUESS (low)
@@ -59,8 +59,8 @@ extern "C" char vtbl_1418ef390[];
 extern "C" char vtbl_141a3e890[];
 
 extern "C" char* sub_140e247d0(Struct_140e247d0_a1* styleState /* src: GUESS (medium) */) {
-    styleState->unk00 = vtbl_1418ef390;
-    styleState->unk00 = vtbl_141a3e890;
+    styleState->vtbl = vtbl_1418ef390;
+    styleState->vtbl = vtbl_141a3e890;
     styleState->refCount = 1;
     styleState->leftWidth = 0x3F800000;
     styleState->rightWidth = 0x3F800000;

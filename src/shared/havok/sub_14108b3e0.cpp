@@ -42,7 +42,7 @@ namespace {
 // Struct_14108b3e0_tlsBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14108b3e0_tlsBlock {
     unsigned char _pad_0[0x768];
-    unsigned int memoryContext;  // 768  src: GUESS (medium)
+    unsigned int memContext;  // 768  // src: LE_MAP (etMemContextS)
     unsigned char _pad_76C[0x4];
 };
 static_assert(sizeof(Struct_14108b3e0_tlsBlock) == 0x770, "Struct_14108b3e0_tlsBlock layout");
@@ -51,7 +51,7 @@ static_assert(sizeof(Struct_14108b3e0_tlsBlock) == 0x770, "Struct_14108b3e0_tlsB
 namespace {
 // Struct_14108b3e0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14108b3e0_self {
-    Struct_14108b3e0_unk00* unk00;  // 00
+    Struct_14108b3e0_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     Struct_14108b3e0_arrObj* arrObj;  // 10  src: GUESS (low)
 };
@@ -109,8 +109,8 @@ extern "C" bhkNiTriStripsShape* bhkNiTriStripsShape_ctor(bhkNiTriStripsShape* se
 extern "C" unsigned int sub_14108b3e0(Struct_14108b3e0_self* self /* src: GUESS (medium) */, volatile Struct_14108b3e0_refObj* refObj /* src: GUESS (medium) */, int count /* src: GUESS (low) */) {
     unsigned tlsSlot = g_tls_index;  // src: GUESS (medium)
     Struct_14108b3e0_tlsBlock* tlsBlock = (Struct_14108b3e0_tlsBlock*)*(char**)((char*)__readgsqword(0x58) + (unsigned long long)tlsSlot * 8);  // src: GUESS (medium)
-    unsigned savedScratch = tlsBlock->memoryContext;  // src: GUESS (medium)
-    tlsBlock->memoryContext = 0x35;
+    unsigned savedScratch = tlsBlock->memContext;  // src: GUESS (medium)
+    tlsBlock->memContext = 0x35;
     {
         RefGuard g;  // src: GUESS (low)
         g.r.p = 0;
@@ -123,13 +123,13 @@ extern "C" unsigned int sub_14108b3e0(Struct_14108b3e0_self* self /* src: GUESS 
         if (arrObj) {
             Struct_14108b3e0_arrObj* arrObj2 = self->arrObj;  // src: GUESS (medium)
             if (arrObj2) {
-                unsigned prevScratch = tlsBlock->memoryContext;  // src: GUESS (medium)
-                tlsBlock->memoryContext = 0x35;
+                unsigned prevScratch = tlsBlock->memContext;  // src: GUESS (medium)
+                tlsBlock->memContext = 0x35;
                 unsigned insertIdx = arrObj2->insertIndex;  // src: GUESS (medium)
                 if (insertIdx >= arrObj2->arrayCapacity)
                     NiTLargeObjectArray_SetSize((char*)&arrObj2->stripsDataArray, insertIdx + arrObj2->growBy);
                 NiTLargeObjectArray_SetAt(&arrObj2->stripsDataArray, insertIdx, &g.r);
-                tlsBlock->memoryContext = prevScratch;
+                tlsBlock->memContext = prevScratch;
             }
         } else {
             Arr a;  // src: GUESS (low)
@@ -152,7 +152,7 @@ extern "C" unsigned int sub_14108b3e0(Struct_14108b3e0_self* self /* src: GUESS 
             bhkNiTriStripsShape* result = 0;  // src: GUESS (medium)
             if (mem)
                 result = bhkNiTriStripsShape_ctor((bhkNiTriStripsShape*)mem, &a);
-            (*(void (**)(void*, void*))(self->unk00)->unk128)(self, result);
+            (*(void (**)(void*, void*))(self->vtbl)->unk128)(self, result);
             hkReferencedObject_RemoveReference((RefObj*)result);
             a.vt = (void**)NiTLargeArray_hkNiTriStripsData_NiTNewInterface_hkNiTriStripsData_vftable;
             if (a.data) {
@@ -162,6 +162,6 @@ extern "C" unsigned int sub_14108b3e0(Struct_14108b3e0_self* self /* src: GUESS 
             }
         }
     }
-    tlsBlock->memoryContext = savedScratch;
+    tlsBlock->memContext = savedScratch;
     return savedScratch;  // src: GUESS (low)
 }

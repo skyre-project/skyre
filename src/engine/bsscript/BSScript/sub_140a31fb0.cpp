@@ -27,7 +27,7 @@ struct MemoryManager;
 namespace {
 // Struct_140a31fb0_funcObj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a31fb0_funcObj {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x20];
     unsigned long long keyVal;           // 28  src: GUESS (low)
     void* params;                        // 30  src: GUESS (medium)
@@ -61,7 +61,7 @@ struct TagScope {
 
 extern "C" long long sub_140a31fb0(void** vmArgs /* src: GUESS (high) */) {
     ModuleTlsBlock** tlsSlots = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium) (TLS block array)
-    int* tagPtr = (int*)&tlsSlots[g_tls_index]->allocTag;  // src: GUESS (medium) (per-thread tag slot)
+    int* tagPtr = (int*)&tlsSlots[g_tls_index]->memContext;  // src: GUESS (medium) (per-thread tag slot)
     TagScope guard;  // src: GUESS (low) (restores tag slot on scope exit)
     guard.p = tagPtr;
     guard.old = *tagPtr;
@@ -72,7 +72,7 @@ extern "C" long long sub_140a31fb0(void** vmArgs /* src: GUESS (high) */) {
     Struct_140a31fb0_funcObj* funcObj = allocated;  // src: GUESS (medium) (native function object)
     if (allocated) {
         BSScript_NF_util_NativeFunctionBase_ctor(funcObj, "Cast", "Scroll", 0, 2);
-        funcObj->unk00 = BSScript_NativeFunction2_ScrollItem_bool_TESObjectREFR_Ptr_TESObjectREFR_Ptr_vftable;
+        funcObj->vtbl = BSScript_NativeFunction2_ScrollItem_bool_TESObjectREFR_Ptr_TESObjectREFR_Ptr_vftable;
         funcObj->callback = (void*)Papyrus_Scroll_Cast;
         int savedTag = *tagPtr;  // src: GUESS (low) (saved tag to restore)
         *tagPtr = 0x14;
@@ -85,7 +85,7 @@ extern "C" long long sub_140a31fb0(void** vmArgs /* src: GUESS (high) */) {
         unsigned long long keyArr[8];  // src: GUESS (low) (scratch key array)
         paramsB->secondParamType = *(unsigned long long*)BSScript_TypeTraits_TESObjectREFR_QTypeInfo(&keyArr[0], (BSScript__IVirtualMachine*)*vmArgs);
         *tagPtr = savedTag;
-        funcObj->unk00 = BSScript_Ptr_TESObjectREFR_vftable;
+        funcObj->vtbl = BSScript_Ptr_TESObjectREFR_vftable;
         funcObj->keyVal = 0;
         funcObj->isNative = 1;
     } else {

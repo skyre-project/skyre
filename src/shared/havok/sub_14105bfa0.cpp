@@ -16,16 +16,16 @@ namespace {
 // Struct_14105bfa0_stream: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14105bfa0_stream {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int position;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    void* unk10;  // 10
+    void* readFn;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14105bfa0_stream) == 0x18, "Struct_14105bfa0_stream layout");
 }
 extern "C" int sub_14105bfa0(Struct_14105bfa0_owner* owner /* src: GUESS (low) */, Opaque_14105bfa0_buffer* buffer /* src: GUESS (low) */) {
     Struct_14105bfa0_stream* stream = (Struct_14105bfa0_stream*)owner->stream;  // src: GUESS (low)
     int size = 0x30;  // src: GUESS (low)
-    int result = (((int (*)(void*, void*, int, int*, int))stream->unk10))(stream, buffer, 0x30, &size, 1);  // src: GUESS (low)
-    stream->unk08 += result;  // running total kept in the stream object
+    int result = (((int (*)(void*, void*, int, int*, int))stream->readFn))(stream, buffer, 0x30, &size, 1);  // src: GUESS (low)
+    stream->position += result;  // running total kept in the stream object
     return result;
 }

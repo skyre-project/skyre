@@ -15,7 +15,7 @@ namespace {
 // Struct_140ba8f70_elem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ba8f70_elem {
     unsigned char _pad_0[0x18];
-    unsigned char unk18;  // 18
+    unsigned char hitFlags;  // 18  src: GUESS (medium)
     unsigned char _pad_19[0x7];
 };
 static_assert(sizeof(Struct_140ba8f70_elem) == 0x20, "Struct_140ba8f70_elem layout");
@@ -52,6 +52,6 @@ void hkpProjectileGun::clearHitProjectiles() {
     int64_t count = this->projectiles.size;
     for (int64_t i = 0; i < count; ++i) {
         Struct_140ba8f70_elem* elem = (Struct_140ba8f70_elem*)((char**)this->projectiles.data)[i];
-        elem->unk18 &= 0xFDu;
+        elem->hitFlags &= 0xFDu;
     }
 }

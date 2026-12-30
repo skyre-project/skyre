@@ -9,9 +9,9 @@ namespace {
 // Struct_140284b20_form: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140284b20_form {
     unsigned char _pad_0[0x1A];
-    unsigned char unk1A;  // 1A
+    unsigned char formType;  // 1A  src: GUESS (medium)
     unsigned char _pad_1B[0x25];
-    unsigned char unk40;  // 40
+    unsigned char cellFlags;  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140284b20_form) == 0x41, "Struct_140284b20_form layout");
 }
@@ -72,9 +72,9 @@ void TESObjectDOOR::AddRandomTeleport(char* form /* src: GUESS (medium) */) {
     TagScope tag(0x65);  // src: GUESS (low)  // RAII slot tag, restored on exit
     if (!form)
         return;
-    uint8_t formType = ((Struct_140284b20_form*)form)->unk1A;  // src: GUESS (medium)  // form type byte at +0x1A
+    uint8_t formType = ((Struct_140284b20_form*)form)->formType;  // src: GUESS (medium)  // form type byte at +0x1A
     if (formType == 0x3C) {
-        if ((((Struct_140284b20_form*)form)->unk40 & 1) == 0)
+        if ((((Struct_140284b20_form*)form)->cellFlags & 1) == 0)
             return;
     } else if (formType != 0x47) {
         return;

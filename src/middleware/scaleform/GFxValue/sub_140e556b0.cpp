@@ -24,7 +24,7 @@ static_assert(sizeof(Struct_140e556b0_a1) == 0x90, "Struct_140e556b0_a1 layout")
 namespace {
 // Struct_140e556b0_b: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e556b0_b {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned long long unk08;           // 08
     unsigned long long unk10;           // 10
     unsigned char unk18;                // 18
@@ -75,12 +75,12 @@ extern "C" void* sub_140e556b0(Struct_140e556b0_a1* self, void** stringContext /
     b->unk38 = 0;
     self->__vftable = GASPrototype_GASStyleSheetObject_GASEnvironment_vftable;
     self->objectInterfaceVtable = GASPrototype_GASStyleSheetObject_GASEnvironment_vftable_20;
-    b->unk00 = GASPrototype_GASStyleSheetObject_GASEnvironment_vftable_88;
+    b->vtbl = GASPrototype_GASStyleSheetObject_GASEnvironment_vftable_88;
     GASObject_SetConstMemberRaw((char*)b, (char*)self, (long long**)stringContext, constructor);
     flags = 1;
     self->__vftable = DAT_141a3f738;
     self->objectInterfaceVtable = DAT_141a3f780;
-    b->unk00 = DAT_141a3f828;
+    b->vtbl = DAT_141a3f828;
     GASPrototypeBase_InitFunctionMembers((unsigned long long)b, (long long)self, (long long*)stringContext,
                                          (long long*)DAT_141a3f470, (unsigned long long)&flags);
     return self;

@@ -6,7 +6,7 @@ namespace {
 // Struct_141387d70_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141387d70_self {
     unsigned char _pad_0[0x58];
-    unsigned char unk58[0x8];  // 58  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x8];  // 58  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141387d70_self) == 0x60, "Struct_141387d70_self layout");
 }
@@ -24,7 +24,7 @@ struct SrwRelease {
 }
 
 extern "C" bool sub_141387d70(Struct_141387d70_self* self) {
-    char* p = (char*)&self->unk58;
+    char* p = (char*)&self->lock;
     if (p) ((void (*)(void*))bnet_SharedMutex_lock)(p);
     SrwRelease g;
     g.p = p;

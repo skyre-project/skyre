@@ -8,7 +8,7 @@ namespace {
 // Struct_141132810_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141132810_self {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char nodeManager[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141132810_self) == 0x28, "Struct_141132810_self layout");
 }
@@ -27,7 +27,7 @@ struct BVHNode {
 }  // namespace
 
 extern "C" void sub_141132810(Struct_141131b40* self, uint32_t rootIdx, uint32_t leafIdx, uint32_t internalIdx) {
-    char* pool = (char*)((Struct_141132810_self*)self)->unk20;
+    char* pool = (char*)((Struct_141132810_self*)self)->nodeManager;
     uint32_t curIdx = rootIdx;
 
     BVHNode* leaf = (BVHNode*)sub_141135e80(pool, (char*)(uintptr_t)leafIdx);

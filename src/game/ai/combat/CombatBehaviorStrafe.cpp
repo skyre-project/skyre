@@ -137,7 +137,7 @@ namespace {
 // Struct_1408c44d0_tls: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408c44d0_tls {
     unsigned char _pad_0[0x6A0];
-    char* combatThread;  // 6A0  src: GUESS (medium)
+    char* currentThread;  // 6A0  // src: LE_MAP (CombatBehaviorController::pCurrentThread)
 };
 static_assert(sizeof(Struct_1408c44d0_tls) == 0x6A8, "Struct_1408c44d0_tls layout");
 }
@@ -182,7 +182,7 @@ void CombatBehaviorStrafe::Enter() {
     SKD_FN(1408c40a0);
     s64* flankSlot = (s64*)this;
     ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[_tls_index];
-    Struct_1408c40a0_m* mgr = (Struct_1408c40a0_m*)tls->unk6A0;
+    Struct_1408c40a0_m* mgr = (Struct_1408c40a0_m*)tls->currentThread;
     Struct_1408c40a0_ctx* ctx = (mgr->behaviorController)->unk20;
     unsigned idx = 0;
 
@@ -205,7 +205,7 @@ void CombatBehaviorStrafe::Enter() {
     if (firstId) {
         BSPointerHandleManagerInterface_GetSmartPointer_676c0(&firstEntry.handle, &firstGuard.ref);
         actor = (Actor*)firstGuard.ref;
-        mgr = (Struct_1408c40a0_m*)tls->unk6A0;
+        mgr = (Struct_1408c40a0_m*)tls->currentThread;
     }
     firstGuard.ptr = (char*)actor;
 
@@ -279,7 +279,7 @@ void CombatBehaviorStrafe::Enter() {
                 r = minRad;
             }
 
-            TESForm* nav = (TESForm*)(((Struct_1408c40a0_unk158_b*)(((Struct_1408c40a0_unk6A0*)tls->unk6A0)->behaviorController))->combatController);
+            TESForm* nav = (TESForm*)(((Struct_1408c40a0_unk158_b*)(((Struct_1408c40a0_unk6A0*)tls->currentThread)->behaviorController))->combatController);
             flip ^= 1;
             float flankSpeed = CombatPath_CalculateSpeed_d9bb0((char*)actor, 1, (int)flip + 2);
             if (CombatController_CheckStraightPath((char*)nav, pos, flankSpeed, r)) {
@@ -306,7 +306,7 @@ void CombatBehaviorStrafe::Enter() {
     }
 
     // fallback when no flank spot was accepted
-    Struct_1408c40a0_m* m = (Struct_1408c40a0_m*)tls->unk6A0;
+    Struct_1408c40a0_m* m = (Struct_1408c40a0_m*)tls->currentThread;
     CombatBehaviorThread_SetStatus((char*)m, (char*)1);
     CombatBehaviorThread_Ascend((char*)m);
 }
@@ -320,13 +320,13 @@ char CombatBehaviorStrafe::Update() {
     unsigned int kind = ref->path->unk14 - 1;  // src: GUESS (low) type field at +0x14, biased by 1
     if (kind > 2) {
         Struct_1408c44d0_tls* tls = (Struct_1408c44d0_tls*)((char***)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium) thread-local block
-        ((void (*)(void* thread /* src: GUESS (medium) CombatBehaviorThread* */))CombatBehaviorThread_Ascend)(tls->combatThread == 0 ? 0 : tls->combatThread);  // src: GUESS (medium) CombatBehaviorThread::Ascend
+        ((void (*)(void* thread /* src: GUESS (medium) CombatBehaviorThread* */))CombatBehaviorThread_Ascend)(tls->currentThread == 0 ? 0 : tls->currentThread);  // src: GUESS (medium) CombatBehaviorThread::Ascend
         return 0;
     }
     char handled = CombatBehavior_CheckTargetChanged(ref);  // src: GUESS (medium) CombatBehavior::CheckTargetChanged
     if (handled) {
         Struct_1408c44d0_tls* tls = (Struct_1408c44d0_tls*)((char***)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium) thread-local block
-        ((void (*)(void* thread /* src: GUESS (medium) CombatBehaviorThread* */))CombatBehaviorThread_Ascend)(tls->combatThread);  // src: GUESS (medium) CombatBehaviorThread::Ascend
+        ((void (*)(void* thread /* src: GUESS (medium) CombatBehaviorThread* */))CombatBehaviorThread_Ascend)(tls->currentThread);  // src: GUESS (medium) CombatBehaviorThread::Ascend
         return 0;
     }
     return handled;  // src: GUESS (low)

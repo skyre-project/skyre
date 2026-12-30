@@ -8,7 +8,7 @@ struct TESForm;
 namespace {
 // Struct_14017a720_outCombatStyle: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14017a720_outCombatStyle {
-    void* unk00;  // 00
+    void* combatStyle;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14017a720_outCombatStyle) == 0x8, "Struct_14017a720_outCombatStyle layout");
 }
@@ -24,6 +24,6 @@ extern "C" bool sub_14017a720(BGSLoadGameBuffer* name /* src: GUESS (low) */, St
     // TESForm::LookupByID maps the key to a form
     TESForm* form = TESForm_GetFormByNumericID(key);  // src: GUESS (medium)
     // RTDynamicCast to the combat style type; result goes to the out pointer
-    outCombatStyle->unk00 = RTDynamicCast_a97da(form, 0, TESForm_TypeDescriptor, TESCombatStyle_TypeDescriptor, 0);
+    outCombatStyle->combatStyle = RTDynamicCast_a97da(form, 0, TESForm_TypeDescriptor, TESCombatStyle_TypeDescriptor, 0);
     return ok;  // src: GUESS (low)
 }

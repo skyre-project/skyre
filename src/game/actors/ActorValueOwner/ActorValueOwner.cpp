@@ -16,7 +16,7 @@ namespace {
 // Struct_14041ff60_rangedData: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14041ff60_rangedData {
     unsigned char _pad_0[0x4];
-    float unk04;  // 04
+    float critDivisor;  // 04  src: GUESS (low)
 };
 }
 
@@ -24,7 +24,7 @@ namespace {
 // Struct_140447180_idx: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140447180_idx {
     unsigned char _pad_0[0x60];
-    unsigned int unk60;  // 60
+    unsigned int flags;  // 60  src: GUESS (medium)
 };
 }
 
@@ -44,7 +44,7 @@ struct Struct_14041f5e0_inner;
 namespace {
 // Struct_14041f5e0_handle: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14041f5e0_handle {
-    Struct_14041f5e0_inner* unk00;  // 00
+    Struct_14041f5e0_inner* attackData;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14041f5e0_handle) == 0x8, "Struct_14041f5e0_handle layout");
 }
@@ -183,7 +183,7 @@ float ActorValueOwner::ComputeAnimationSpeedMultiplier(char* actorB /* src: GUES
         float factor = 1.0f;  // src: GUESS (medium) factor read from a resolved sub-object
         if (base) {
             Struct_14041f5e0_handle* handle = (Struct_14041f5e0_handle*)Actor_GetCurrentAttackData(base);  // src: GUESS (low) resolved handle
-            Struct_14041f5e0_inner* inner = handle->unk00;  // src: GUESS (low) inner pointer of handle
+            Struct_14041f5e0_inner* inner = handle->attackData;  // src: GUESS (low) inner pointer of handle
             if (inner)
                 factor = inner->factor;
             else
@@ -220,7 +220,7 @@ float ActorValueOwner::CalculateScaledMagnitude(TESObjectWEAP* record /* src: GU
     if (record != nullptr && (record->weaponData.flags & 2) != 0) {
         // Record scale at +0x168 overrides the default; zero falls back to 1.0.
         scale = g_TESFile_LoadDNAMData_float;
-        if (record->weaponData.rangedData != nullptr) scale = ((Struct_14041ff60_rangedData*)record->weaponData.rangedData)->unk04;
+        if (record->weaponData.rangedData != nullptr) scale = ((Struct_14041ff60_rangedData*)record->weaponData.rangedData)->critDivisor;
         if (scale == 0.0f) scale = 1.0f;
     }
     float baseValue = (this == nullptr) ? 0.0f : (float)this->GetActorValue(0x21);  // src: GUESS (medium)
@@ -254,7 +254,7 @@ float ActorValueOwner::CalcTargetedLimbDamage(Struct_140420250* rec /* src: GUES
 float ActorValueOwner::GetClampedActorValue(int idx) {
     SKD_FN(140447180);
     float value = ((float (*)(void*, int))(*(const ActorValueOwner_vtbl**)this)->GetActorValue)(this, idx);  // src: GUESS (medium)
-    unsigned flags = ((Struct_140447180_idx*)(F_(char*, g_ActorValueList_ctor_pTable, 8 + (long long)idx * 8)))->unk60;  // src: GUESS (medium)
+    unsigned flags = ((Struct_140447180_idx*)(F_(char*, g_ActorValueList_ctor_pTable, 8 + (long long)idx * 8)))->flags;  // src: GUESS (medium)
     // bit4 selects the percent range; otherwise bit3 selects the 0..10 range
     if ((flags >> 4) & 1) {
         if (100.0f <= value) value = 100.0f;

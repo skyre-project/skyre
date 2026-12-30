@@ -8,7 +8,7 @@ namespace {
 // Struct_14159dc30_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14159dc30_this {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* strings;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14159dc30_this) == 0x10, "Struct_14159dc30_this layout");
 }
@@ -24,7 +24,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 // sub_14159dc30: for 19 slots at this+8, release non-null entries via sub_140cde6a0 (lazy-init once-flag first) and null them.
 void BSSystemUtilitiesStrings::ReleaseEntries() {
     SKD_FN(14159dc30);
-    void** slot = &((Struct_14159dc30_this*)this)->unk08;  // src: GUESS (medium) iterates the 19-entry slot array at +8
+    void** slot = &((Struct_14159dc30_this*)this)->strings;  // src: GUESS (medium) iterates the 19-entry slot array at +8
     int n = 0x13;  // src: GUESS (medium) slot count
     do {
         Opaque_14159dc30_p* p = (Opaque_14159dc30_p*)*slot;  // src: GUESS (medium) entry to release

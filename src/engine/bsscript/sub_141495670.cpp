@@ -6,7 +6,7 @@ namespace {
 // Struct_141495670_scrap: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141495670_scrap {
     unsigned char _pad_0[0x18];
-    unsigned int unk18;  // 18
+    unsigned int count;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141495670_scrap) == 0x1C, "Struct_141495670_scrap layout");
 }
@@ -64,7 +64,7 @@ extern "C" unsigned sub_141495670(Struct_141495670_node* node /* src: GUESS (med
         functor.vt = vtbl_1417efb40;
         functor.arr = scrap;
         // reserve a slot in the scrap array; 0xFFFFFFFF means no slot was granted
-        unsigned slot = BSTArrayBase_AddUninitialized(&((Struct_141495670_scrap*)scrap)->unk18, &functor, scrap->unk10, 8);  // src: GUESS (medium)
+        unsigned slot = BSTArrayBase_AddUninitialized(&((Struct_141495670_scrap*)scrap)->count, &functor, scrap->unk10, 8);  // src: GUESS (medium)
         functor.vt = vtbl_1417e1408;
         if (slot != 0xFFFFFFFFu) BSFixedString_ctor_b1040((char*)scrap->unk08 + 8ull * slot, entry);
         result = 1;

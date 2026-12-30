@@ -48,7 +48,7 @@ namespace {
 // Struct_1411df780_a1: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 1 accesses, class not known)
 struct Struct_1411df780_a1 {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long endVertex;  // 08  src: GUESS (medium)
 };
 }
 
@@ -91,7 +91,7 @@ namespace {
 // Struct_1411e5fa0_index: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1411e5fa0_index {
     unsigned char _pad_0[0x18];
-    unsigned long long unk18;  // 18
+    unsigned long long obstacleData;  // 18  src: GUESS (medium)
 };
 }
 
@@ -213,7 +213,7 @@ namespace {
 // Struct_1411df610_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1411df610_data_el {
     unsigned char _pad_0[0xC];
-    int unk0C;  // 0C
+    int flags;  // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411df610_data_el) == 0x10, "Struct_1411df610_data_el layout");
 }
@@ -259,7 +259,7 @@ namespace {
 // Struct_1411e31d0_DAT_1431ec8d8: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1411e31d0_DAT_1431ec8d8 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char deltaZFilter[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411e31d0_DAT_1431ec8d8) == 0x10, "Struct_1411e31d0_DAT_1431ec8d8 layout");
 }
@@ -268,7 +268,7 @@ namespace {
 // Struct_1411e3bc0_pos: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1411e3bc0_pos {
     unsigned char _pad_0[0x8];
-    float unk08;  // 08
+    float z;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411e3bc0_pos) == 0xC, "Struct_1411e3bc0_pos layout");
 }
@@ -310,7 +310,7 @@ namespace {
 // Struct_1411dfcf0_oldRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411dfcf0_oldRef {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1411dfcf0_oldRef) == 0x10, "Struct_1411dfcf0_oldRef layout");
@@ -389,7 +389,7 @@ static_assert(sizeof(Struct_1411e1ee0_cell) == 0x18, "Struct_1411e1ee0_cell layo
 namespace {
 // Struct_1411e3050_candidateList: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411e3050_candidateList {
-    long long unk00;  // 00
+    long long triangleIndices;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
@@ -401,7 +401,7 @@ namespace {
 // Struct_1411e6050_item2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411e6050_item2 {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* obstacleData;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411e6050_item2) == 0x20, "Struct_1411e6050_item2 layout");
 }
@@ -420,7 +420,7 @@ static_assert(sizeof(Struct_1411e75a0_dst) == 0x10, "Struct_1411e75a0_dst layout
 namespace {
 // Struct_1411debe0_refArray: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411debe0_refArray {
-    void* unk00;  // 00
+    void* elements;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
@@ -441,9 +441,9 @@ static_assert(sizeof(Struct_1411e68e0_e) == 0x10, "Struct_1411e68e0_e layout");
 namespace {
 // Struct_1411e6810_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411e6810_entry {
-    unsigned short unk00;  // 00
+    unsigned short key;  // 00  src: GUESS (medium)
     unsigned char _pad_2[0x6];
-    void* unk08;                        // 08
+    void* obstacleData;                        // 08  src: GUESS (medium)
     void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411e6810_entry) == 0x18, "Struct_1411e6810_entry layout");
@@ -891,7 +891,7 @@ void BSNavmesh::Destruct() {
         freeArray((clib::BSTArray<void>*)&this->triangles);
         freeArray((clib::BSTArray<void>*)&this->extraEdgeInfo);
         Struct_1411debe0_refArray* refArray = (Struct_1411debe0_refArray*)&this->doorPortals;  // src: GUESS (medium)
-        char** elem = (char**)refArray->unk00;  // src: GUESS (medium)
+        char** elem = (char**)refArray->elements;  // src: GUESS (medium)
         if (elem) {
             unsigned count = refArray->count;  // src: GUESS (medium)
             if (count) {
@@ -1005,7 +1005,7 @@ void BSNavmesh::RebuildFilteredIndexList() {
     unsigned count = this->triangles.size;  // src: GUESS (medium) entry count
     if (count) {
         do {
-            int flags = ((Struct_1411df610_data_el*)this->triangles.data)[(unsigned short)index].unk0C;  // src: GUESS (medium) entry flag word
+            int flags = ((Struct_1411df610_data_el*)this->triangles.data)[(unsigned short)index].flags;  // src: GUESS (medium) entry flag word
             if ((flags & 0x20) == 0 && (flags & 0xFBE0000) != 0) {
                 AllocFunctor allocator(((char*)indexArray));  // src: GUESS (medium) grow functor for the array
                 unsigned newIndex = BSTArrayBase_AddUninitialized(&indexArray->size, &allocator, indexArray->capacity, 2u);  // src: GUESS (low) slot returned by grow
@@ -1025,7 +1025,7 @@ long long* BSNavmesh::GetEdgeVertices(long long* out /* src: GUESS (medium) */, 
     out[0] = verts + (unsigned long long)idx[(unsigned long long)i + (unsigned long long)tri * 8] * 0xc;
     int n = i + 1;  // src: GUESS (high)
     // wrap to the triangle's first vertex after the third edge
-    ((Struct_1411df780_a1*)out)->unk08 = verts + (unsigned long long)idx[(unsigned)(n % 3) + (unsigned long long)tri * 8] * 0xc;
+    ((Struct_1411df780_a1*)out)->endVertex = verts + (unsigned long long)idx[(unsigned)(n % 3) + (unsigned long long)tri * 8] * 0xc;
     return out;
 }
 
@@ -1048,7 +1048,7 @@ bool BSNavmesh::ResolveAndSetRef(unsigned short key /* src: GUESS (low) */, unsi
         *targetRef = ref;
         if (oldRef) {
             // release the previous holder; destroy it when the count drops to zero
-            if (_InterlockedDecrement((volatile long*)&oldRef->unk08) == 0)
+            if (_InterlockedDecrement((volatile long*)&oldRef->refCount) == 0)
                 ((PolymorphicObject*)oldRef)->DeletingDtor(1);
             ref = newRef;
         }
@@ -1405,7 +1405,7 @@ unsigned short BSNavmesh::FindTriangleForLocation(unsigned int* query /* src: GU
         do {
             if (stopScan)
                 break;
-            unsigned short candIdx = *(unsigned short*)(byteOff + candidateList->unk00);  // src: GUESS (medium)
+            unsigned short candIdx = *(unsigned short*)(byteOff + candidateList->triangleIndices);  // src: GUESS (medium)
             // flag 0x20 on the entry marks it as skipped
             if ((((Struct_BSNavmesh_triangles_data_el_2*)this->triangles.data)[candIdx].unk0C & 0x20) == 0) {
                 float score;  // src: GUESS (medium) candidate score
@@ -1434,14 +1434,14 @@ unsigned short BSNavmesh::FindTriangleForLocation(unsigned int* query /* src: GU
 unsigned char BSNavmesh::FindClosestTriangleForLocation(void* position /* src: GUESS (low) */, void* extra /* src: GUESS (low) */, void* flags /* src: GUESS (low) */) {
     SKD_FN(1411e31d0);
     // 3rd argument is the global table's +8 sub-object, not a caller value
-    return this->FindClosestTriangleForLocation((float*)position, (FindTriangleForLocationFilterCheckDeltaZ*)((Struct_1411e31d0_DAT_1431ec8d8*)BSPathing_pInstance)->unk08, (unsigned short*)extra, (char*)flags);
+    return this->FindClosestTriangleForLocation((float*)position, (FindTriangleForLocationFilterCheckDeltaZ*)((Struct_1411e31d0_DAT_1431ec8d8*)BSPathing_pInstance)->deltaZFilter, (unsigned short*)extra, (char*)flags);
 }
 
 // sub_1411e3850  name: BSNavmesh::IsPointInsideNavmesh  // src: FO4_PDB (?IsPointInsideNavmesh@BSNavmesh@@QEAA_NAEBVNiPoint3@@@Z, matched within its source file (tools: small pool), confidence: medium: score 15.9, gap 15.9)
 bool BSNavmesh::HasTrackedTarget(void* target /* src: GUESS (low) */) {
     SKD_FN(1411e3850);
     // Lookup result 0xFFFF means "not found"; the global's +8 slot is the table passed through.
-    return BSNavmesh_FindClosestValidTriangle(this, target, ((Struct_1411e31d0_DAT_1431ec8d8*)BSPathing_pInstance)->unk08) != 0xFFFF;
+    return BSNavmesh_FindClosestValidTriangle(this, target, ((Struct_1411e31d0_DAT_1431ec8d8*)BSPathing_pInstance)->deltaZFilter) != 0xFFFF;
 }
 
 // sub_1411e38a0  name: BSNavmesh::IsPointInsideTriangle  // src: FO4_PDB (order: between 1411e2320 and 1411e78b0; same size, bytes alike, no other candidate close; FO4 size 33, here 33)
@@ -1564,10 +1564,10 @@ long long BSNavmesh::ComputeNavMeshZForLocation(unsigned int* pos /* src: GUESS 
             long long offset = 0;  // src: GUESS (medium)
             float* out = outHeight;  // src: GUESS (medium)
             while (!hit) {
-                unsigned short triIndex = *(unsigned short*)(offset + triArray->unk00);  // src: GUESS (medium)
+                unsigned short triIndex = *(unsigned short*)(offset + triArray->triangleIndices);  // src: GUESS (medium)
                 hit = this->IsPointInsideTriangle(triIndex, pos, (long long*)&ctx, &height);  // src: GUESS (low)
                 if (hit)
-                    *out = height + ((Struct_1411e3bc0_pos*)pos)->unk08;
+                    *out = height + ((Struct_1411e3bc0_pos*)pos)->z;
                 ++index;
                 offset += 2;
                 if (index >= count)
@@ -1679,7 +1679,7 @@ char BSNavmesh::RemoveObstacle(unsigned long long* key /* src: GUESS (medium) */
     if (this->obstacles.size != 0) {
         char** elements = (char**)this->obstacles.data;  // src: GUESS (medium)
         do {
-            if (((Struct_1411e5fa0_index*)elements[index])->unk18 == *key) {
+            if (((Struct_1411e5fa0_index*)elements[index])->obstacleData == *key) {
                 if (index != 0xffffffffu)
                     result = BSNavmesh_RemoveObstacle_e6050(this, index, arg);
                 break;
@@ -1757,7 +1757,7 @@ char BSNavmesh::RemoveObstacle(unsigned int index /* src: GUESS (medium) */, voi
                             BSNavmeshObstacleCutter_UndoNavMeshFromObstacleUndoData(helper.buf, (char*)this, (char*)item, ctx);
                             if (j > index) {
                                 Struct_1411e6050_item2* item2 = (Struct_1411e6050_item2*)((char**)this->obstacles.data)[j];  // src: GUESS (medium)
-                                pending.push_back(*(RefObj**)&item2->unk18);
+                                pending.push_back(*(RefObj**)&item2->obstacleData);
                             }
                         }
                         BSNavmeshObstacleCutter_ResetNavMeshFromObstacleUndoData(helper.buf, this, ((char**)this->obstacles.data)[j]);
@@ -1824,13 +1824,13 @@ bool BSNavmesh::sub_1411e6810(unsigned short key /* src: GUESS (medium) */, void
         Struct_1411e6810_entry* entry = &((Struct_1411e6810_entry*)buckets)[bucketIndex];  // src: GUESS (medium)
         if (entry->next) {
             // walk the collision chain until the key matches or the chain sentinel is hit
-            while (entry->unk00 != key) {
+            while (entry->key != key) {
                 entry = (Struct_1411e6810_entry*)entry->next;
                 if ((char*)entry == (char*)table->data)
                     return false;
             }
             NiRefObject* oldObj = (NiRefObject*)*outRef;  // src: GUESS (medium)
-            NiRefObject* newObj = (NiRefObject*)entry->unk08;  // src: GUESS (medium)
+            NiRefObject* newObj = (NiRefObject*)entry->obstacleData;  // src: GUESS (medium)
             if (oldObj != newObj) {
                 // take a reference on the new object before dropping the old one
                 if (newObj)

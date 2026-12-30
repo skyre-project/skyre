@@ -7,7 +7,7 @@ struct Struct_1414c6890_base {
     unsigned char _pad_0[0x8];
     char* entries;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414c6890_base) == 0x20, "Struct_1414c6890_base layout");
 }
@@ -19,7 +19,7 @@ extern "C" long long BSScript_Internal_FunctionMessage_dtor(void* self);  // 141
 extern "C" void sub_1414c6890(ScrapArray* self /* src: GUESS (medium) */) {
     Struct_1414c6890_base* base = (Struct_1414c6890_base*)self;  // src: GUESS (low)
     char* entries = base->entries;  // src: GUESS (medium)
-    unsigned int* count = (unsigned int*)&base->unk18;  // src: GUESS (medium)
+    unsigned int* count = (unsigned int*)&base->count;  // src: GUESS (medium)
     try {
         if (entries) {
             unsigned int remaining = *count;  // src: GUESS (medium)

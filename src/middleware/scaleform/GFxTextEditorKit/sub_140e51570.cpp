@@ -7,7 +7,7 @@ namespace {
 // Struct_140e51570_unk10: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e51570_unk10 {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* styledText;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e51570_unk10) == 0x18, "Struct_140e51570_unk10 layout");
 }
@@ -31,7 +31,7 @@ extern "C" void sub_140e51570(GFxTextEditorKit* self /* src: GUESS (high) */, un
             length = hi - lo;
             if (hi < lo)
                 length = 0;
-            GFxStyledText_Remove(((Struct_140e51570_unk10*)*(void**)&self->pDocView)->unk10, lo, length);
+            GFxStyledText_Remove(((Struct_140e51570_unk10*)*(void**)&self->pDocView)->styledText, lo, length);
         }
     }
 }

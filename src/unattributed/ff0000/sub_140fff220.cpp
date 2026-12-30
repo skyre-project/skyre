@@ -7,7 +7,7 @@ namespace {
 // Struct_140fff220_buffer: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140fff220_buffer {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char name[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fff220_buffer) == 0x10, "Struct_140fff220_buffer layout");
 }
@@ -20,5 +20,5 @@ extern "C" long long sub_140fff220(Opaque_140fff220_buffer* buffer /* src: GUESS
     int elemSize = 4;  // src: GUESS (low) passed by pointer as a size/count argument
     // +0x18 is the _writeFn slot of NiBinaryStream, not a vtable entry
     *(int*)&outStream->_absoluteCurrentPos += ((int (*)(void*, void*, int, int*, int))outStream->_writeFn)(outStream, buffer, 4, &elemSize, 1);
-    return stream->SaveFixedString((long long*)((Struct_140fff220_buffer*)buffer)->unk08);
+    return stream->SaveFixedString((long long*)((Struct_140fff220_buffer*)buffer)->name);
 }

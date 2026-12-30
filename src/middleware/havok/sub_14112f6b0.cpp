@@ -36,7 +36,7 @@ static_assert(sizeof(Struct_14112f6b0_array) == 0x10, "Struct_14112f6b0_array la
 // the edge collection, only its count is read; src: SHAPE
 struct Struct_14112f6b0_edges {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10  // src: GUESS (confidence: low) (halved: each edge counted twice)
+    int count;  // 10  // src: GUESS (confidence: low) (halved: each edge counted twice); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_14112f6b0_edges) == 0x14, "Struct_14112f6b0_edges layout");
 }
@@ -85,6 +85,6 @@ extern "C" bool* sub_14112f6b0(bool* result /* src: GUESS (high) */, void* point
 
     const int vertexCount = usedVertices->size;
     if (vertexCount > 2)
-        *result = *result && count - edges->unk10 / 2 + (vertexCount - 2) == 0;
+        *result = *result && count - edges->count / 2 + (vertexCount - 2) == 0;
     return result;
 }

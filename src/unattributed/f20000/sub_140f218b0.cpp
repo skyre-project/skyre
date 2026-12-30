@@ -23,7 +23,7 @@ namespace {
 // Struct_140f218b0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f218b0_self {
     unsigned char _pad_0[0x118];
-    void* unk118;  // 118
+    void* children;  // 118  src: GUESS (medium)
     unsigned char _pad_120[0x2];
     unsigned short count;  // 122  src: GUESS (low)
     unsigned char _pad_124[0x4];
@@ -50,7 +50,7 @@ extern "C" int sub_140f218b0(Struct_140f218b0_self* self /* src: GUESS (medium) 
     if (!self->count)
         return 0;
     for (long long offset = 0;; offset += 8) {  // src: GUESS (high) byte offset into table
-        Opaque_140f218b0_entry* entry = (Opaque_140f218b0_entry*)*(void**)((char*)self->unk118 + offset);  // src: GUESS (medium) table entry
+        Opaque_140f218b0_entry* entry = (Opaque_140f218b0_entry*)*(void**)((char*)self->children + offset);  // src: GUESS (medium) table entry
         if (entry) {
             CallCtx c;  // src: GUESS (medium) call context
             c.src = ctx->unk08;

@@ -8,7 +8,7 @@ namespace {
 // Struct_140dbb320_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dbb320_p {
     unsigned char _pad_0[0x50];
-    int unk50;  // 50
+    int localTimeOfDay;  // 50  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140dbb320_p) == 0x54, "Struct_140dbb320_p layout");
 }
@@ -25,7 +25,7 @@ extern "C" void sub_140dbb320(GASFnCall* fnCall /* src: GUESS (high) */) {
 
     Struct_140dbb320_p* p = (Struct_140dbb320_p*)fnCall->ThisPtr;
     GASValue* res = fnCall->Result;
-    int* pTime = p ? (int*)&p->unk50 : (int*)0x70;
+    int* pTime = p ? (int*)&p->localTimeOfDay : (int*)0x70;
     int minutes = (*pTime % 3600000) / 60000;
     double val = minutes;
     if (res->T >= 5)

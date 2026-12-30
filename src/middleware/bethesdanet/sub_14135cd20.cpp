@@ -12,7 +12,7 @@ static_assert(sizeof(Struct_14135cd20_owner) == 0x23030, "Struct_14135cd20_owner
 // Struct_14135cd20_sub: the sub-object at 23028; src: SHAPE (unk<offset>, size is the known prefix)
 struct Struct_14135cd20_sub {
     unsigned char _pad_0[0x2C0];
-    const char* unk2C0;  // 2C0  // src: GUESS (confidence: low) (string returned to the caller)
+    const char* errorMessage;  // 2C0  // src: GUESS (confidence: low) (string returned to the caller); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14135cd20_sub) == 0x2C8, "Struct_14135cd20_sub layout");
 }
@@ -23,6 +23,6 @@ extern "C" const char* sub_14135cd20(void* self /* src: GUESS (high) */) {
     Struct_14135cd20_owner* owner = (Struct_14135cd20_owner*)self;
     Struct_14135cd20_sub* sub = (Struct_14135cd20_sub*)owner->callback;
     if (sub)
-        return sub->unk2C0;
+        return sub->errorMessage;
     return bnet_Request_GetDefaultErrorMessage(self);
 }

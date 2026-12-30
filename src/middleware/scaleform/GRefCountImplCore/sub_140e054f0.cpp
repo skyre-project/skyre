@@ -10,7 +10,7 @@ namespace {
 // Struct_140e054f0_v: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e054f0_v {
     unsigned char _pad_0[0x18];
-    long long unk18;  // 18
+    long long imageInfo;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e054f0_v) == 0x20, "Struct_140e054f0_v layout");
 }
@@ -18,7 +18,7 @@ extern "C" GFxResource* GFxResourceHandle_GetResource(void* a, void* b);  // 140
 extern "C" GImageInfoBase* sub_140e054f0(GFxFillStyle* self, GFxDisplayContext* displayContext /* src: GUESS (medium) */) {
     if ((((char*)self)[0] & 0x50) != 0) {
         Struct_140e054f0_v* v = (Struct_140e054f0_v*)GFxResourceHandle_GetResource((void*)displayContext->pResourceBinding, &self->pImage);
-        if (v) return (GImageInfoBase*)(v->unk18);
+        if (v) return (GImageInfoBase*)(v->imageInfo);
     }
     return nullptr;
 }

@@ -18,7 +18,7 @@ static_assert(sizeof(Struct_1413b5100_unk148) == 0x80, "Struct_1413b5100_unk148 
 namespace {
 // Struct_1413b5100_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413b5100_a1 {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];
     void* unk18;  // 18
     unsigned char _pad_20[0xC0];
@@ -42,7 +42,7 @@ static_assert(sizeof(Struct_1413b5100_a1) == 0x170, "Struct_1413b5100_a1 layout"
 namespace {
 // Struct_1413b5100_ctrl: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413b5100_ctrl {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned int refCount;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     unsigned char criticalSection[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
@@ -163,7 +163,7 @@ extern "C" void* sub_1413b5100(Struct_1413b5100_a1* self, uint64_t* pair /* src:
     SharedPtrArgGuard arg_guard{pair};
 
     bnet_TaskList_ctor(self);
-    self->unk00 = vtbl_141ae8860;
+    self->vtbl = vtbl_141ae8860;
     self->unk18 = vtbl_141ae88b0;
     self->jobQueue = vtbl_141ae8830;
     self->unkE8 = 0;
@@ -174,7 +174,7 @@ extern "C" void* sub_1413b5100(Struct_1413b5100_a1* self, uint64_t* pair /* src:
         (void(__cdecl*)(void*))std_vector_ctor_09fe0,
         (void(__cdecl*)(void*))std_vector_dtor_0a340);
 
-    self->unk00 = vtbl_141ae88c0;
+    self->vtbl = vtbl_141ae88c0;
     self->unk18 = vtbl_141ae8910;
 
     Struct_1413b5100_sub120* sub120 = (Struct_1413b5100_sub120*)&self->asyncOperation;
@@ -184,12 +184,12 @@ extern "C" void* sub_1413b5100(Struct_1413b5100_a1* self, uint64_t* pair /* src:
 
     Struct_1413b5100_ctrl* ctrl = (Struct_1413b5100_ctrl*)g_bnet_ModDetails_dtor_pItem(0x38);
     ctrl->refCount = 1;
-    ctrl->unk00 = vtbl_141ae87c8;
+    ctrl->vtbl = vtbl_141ae87c8;
     bnet_CriticalSection_ctor(&ctrl->criticalSection);
     sub120->state = ctrl;
     sub120->unk20 = 0;
 
-    self->unk00 = vtbl_141b055b0;
+    self->vtbl = vtbl_141b055b0;
     self->unk18 = vtbl_141b05600;
     sub120->vtbl = vtbl_141b05610;
 

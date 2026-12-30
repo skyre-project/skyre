@@ -63,7 +63,7 @@ namespace {
 // Struct_140fe5aa0_frustum: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_140fe5aa0_frustum {
     unsigned char _pad_0[0x60];
-    unsigned int unk60;                 // 60
+    unsigned int activePlanes;                 // 60  src: GUESS (medium)
     unsigned int unk64;                 // 64
     unsigned char _pad_68[0x8];
 };
@@ -129,7 +129,7 @@ static_assert(sizeof(Struct_140fe7840_this) == 0x1C8, "Struct_140fe7840_this lay
 namespace {
 // Struct_140fe5e90_self: a record only this function uses, as far as it is known; src: SHAPE (used as BSOcclusionBox by the code it comes from or goes to, field names from there)
 struct Struct_140fe5e90_self {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     int centerX;                          // 10  src: GUESS (low)
     int centerY;                          // 14  src: GUESS (low)
@@ -304,7 +304,7 @@ namespace {
 // Struct_140fe6d30_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140fe6d30_self {
     unsigned char _pad_0[0xC4];
-    unsigned char unkC4[0x4];  // C4  src: SHAPE (embedded object: address only)
+    unsigned char secondFrustumPlanes[0x4];  // C4  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fe6d30_self) == 0xC8, "Struct_140fe6d30_self layout");
 }
@@ -318,7 +318,7 @@ namespace {
 // Struct_140fe7790_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fe7790_self {
     unsigned char _pad_0[0x13C];
-    float unk13C;  // 13C
+    float cachedVertices;  // 13C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fe7790_self) == 0x140, "Struct_140fe7790_self layout");
 }
@@ -326,7 +326,7 @@ namespace {
 // Struct_140fe7790_record: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fe7790_record {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x58];          // 08  src: SHAPE (embedded object: address only)
+    unsigned char planes[0x58];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     int mask;                          // 60  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140fe7790_record) == 0x64, "Struct_140fe7790_record layout");
@@ -357,7 +357,7 @@ BSOcclusionBox* BSOcclusionBox::CreateClone(void* cloning__p /* src: GUESS (medi
                 plane += 0x10;
                 --planeIdx;
             } while (planeIdx);
-            frustum->unk60 = 0x3F;
+            frustum->activePlanes = 0x3F;
             frustum->unk64 = 0x3F;
             ++frustum;
         } while (frustumSet);
@@ -405,7 +405,7 @@ void* BSOcclusionBox::Construct_140fe5e90(int* posA /* src: GUESS (low) */, int*
     BSOcclusionBox* occlusion /* src: GUESS (medium) */ = this;
     Struct_140fe5e90_self* self = (Struct_140fe5e90_self*)occlusion;  // src: GUESS (medium)
     NiObject_ctor(occlusion);  // base class init runs before the derived vtable is written
-    self->unk00 = BSOcclusionShape_vftable;  // base vtable
+    self->vtbl = BSOcclusionShape_vftable;  // base vtable
     self->centerX = posA[0];
     self->centerY = posA[1];
     self->centerZ = posA[2];
@@ -414,7 +414,7 @@ void* BSOcclusionBox::Construct_140fe5e90(int* posA /* src: GUESS (low) */, int*
     self->rotationLast = ((Struct_140fe5e90_boundsIn*)boundsIn)->rotationLast;
     self->updateFacesOrVertices = 1;
     self->cullResult = 0;
-    self->unk00 = BSOcclusionBox_vftable;  // derived vtable overrides the base one
+    self->vtbl = BSOcclusionBox_vftable;  // derived vtable overrides the base one
     self->sizeX = posB[0];
     self->sizeY = posB[1];
     self->sizeZ = posB[2];
@@ -752,7 +752,7 @@ unsigned char BSOcclusionBox::GetFrustumPlanes(NiCamera* ctx /* src: GUESS (low)
     Opaque_140fe6d30_outB* outB /* src: GUESS (medium) */ = (Opaque_140fe6d30_outB*)outB__p;
     unsigned char status = BSOcclusionBox_UpdateFrustumPlanes(this, ctx, outA, outB);  // src: GUESS (low)
     sub_140fe8200(outA, &this->frustumPlanes[0]);  // frustumPlanes[0] sits at 0x54
-    sub_140fe8200(outB, ((Struct_140fe6d30_self*)this)->unkC4);
+    sub_140fe8200(outB, ((Struct_140fe6d30_self*)this)->secondFrustumPlanes);
     return status;  // src: GUESS (low)
 }
 
@@ -763,14 +763,14 @@ char BSOcclusionBox::CompletelyWithinFrustum(void* record__p) {
     Struct_140fe7790_record* record /* src: GUESS (medium) */ = (Struct_140fe7790_record*)record__p;
     int mask = record->mask;  // src: GUESS (high) per-row enable bits
     int row = 0;  // src: GUESS (high) row index, 0..5
-    float* recordValues = (float*)&record->unk08;  // src: GUESS (medium) 4 floats per row
+    float* recordValues = (float*)&record->planes;  // src: GUESS (medium) 4 floats per row
     float* weights;  // src: GUESS (medium) 3 floats per entry
     int col;  // src: GUESS (high) column index, 0..7
     for (;;) {
         // Rows whose mask bit is clear are skipped entirely.
         if (!(((unsigned)mask >> row) & 1))
             goto skip;
-        weights = &self->unk13C;
+        weights = &self->cachedVertices;
         for (col = 0; col < 8; ++col) {
             float s = (float)((float)((float)(recordValues[-2] * weights[0]) + (float)(recordValues[-1] * weights[1])) + (float)(recordValues[0] * weights[2])) - recordValues[1];  // src: GUESS (medium) dot product minus threshold
             if (s < 0.0f)

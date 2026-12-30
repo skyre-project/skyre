@@ -8,7 +8,7 @@ namespace {
 // Struct_140a59a20_frame: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140a59a20_frame {
     unsigned char _pad_0[0x38];
-    unsigned int unk38;  // 38
+    unsigned int argCount;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a59a20_frame) == 0x3C, "Struct_140a59a20_frame layout");
 }
@@ -141,13 +141,13 @@ unsigned int NativeFunction2::MarshallAndDispatch_TESObjectREFR_StringInt(int* d
     void* resultObj;  // src: GUESS (low)
     int extra = 0;  // src: GUESS (low)
     unsigned char success = 1;  // src: GUESS (low)
-    if (((Struct_140a59a20_frame*)frame)->unk38) {
+    if (((Struct_140a59a20_frame*)frame)->argCount) {
         Variant* resolved = (Variant*)BSScript_Stack_GetStackFrameVariable((char*)*frame, frame, nullptr, slot);  // src: GUESS (low) [retyped resolved -> Variant: GUESS (confidence: low), read off the code]
         resultObj = BSScript_Variable_AsStringReference(resolved);
     } else {
         resultObj = InputEvent_QUserEvent_7eed0();
     }
-    if (((Struct_140a59a20_frame*)frame)->unk38 > 1u) {
+    if (((Struct_140a59a20_frame*)frame)->argCount > 1u) {
         int* item = (int*)BSScript_Stack_GetStackFrameVariable((char*)*frame, frame, (void*)1, slot);  // src: GUESS (low)
         unsigned itemType = *(unsigned*)item;  // src: GUESS (low)
         if (itemType >= 0x10) {

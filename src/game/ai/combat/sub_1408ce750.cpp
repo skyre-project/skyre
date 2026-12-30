@@ -4,7 +4,7 @@
 namespace {
 // Struct_1408ce750_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408ce750_obj {
-    char* unk00;                        // 00
+    char* vtbl;                        // 00  src: GUESS (medium)
     int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
@@ -27,7 +27,7 @@ extern "C" long long sub_1408ce750(Struct_1408ce750_handle* handle /* src: GUESS
         // Drop one reference; the last owner destroys the object via vtbl slot 0.
         refResult = (unsigned int)_InterlockedExchangeAdd((volatile long*)&obj->refCount, -1);  // src: GUESS (low)
         if ((int)refResult == 1)
-            return (*(long long (**)(void*, int))(obj->unk00))(obj, 1);
+            return (*(long long (**)(void*, int))(obj->vtbl))(obj, 1);
     }
     return refResult;  // src: GUESS (low)
 }

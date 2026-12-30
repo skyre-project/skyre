@@ -5,7 +5,7 @@ namespace {
 // Struct_1404e59e0_cur: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404e59e0_cur {
     unsigned char _pad_0[0xB000];
-    long long unkB000;  // B000
+    long long next;  // B000  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404e59e0_cur) == 0xB008, "Struct_1404e59e0_cur layout");
 }
@@ -53,7 +53,7 @@ extern "C" void sub_1404e59e0(long long* self /* src: GUESS (medium) */) {
     }
     if (cur) {
         do {
-            next = ((Struct_1404e59e0_cur*)cur)->unkB000;
+            next = ((Struct_1404e59e0_cur*)cur)->next;
             if (cur == self[2]) {
                 self[4] = 0;
                 self[5] = 0;

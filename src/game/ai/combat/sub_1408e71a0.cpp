@@ -5,7 +5,7 @@ namespace {
 // Struct_1408e71a0_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408e71a0_arr {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* entries;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
     unsigned int count;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
@@ -23,8 +23,8 @@ extern "C" void sub_1408e71a0(Struct_1408e71a0_arr* arr /* src: GUESS (medium) *
             char elemTemp[0x28];  // src: GUESS (medium)
             do {
                 // swap elements lo and hi through the stack temp
-                MemSwapViaTemp((char*)arr->unk08 + 0x18 * lo,
-                               (char*)arr->unk08 + 0x18 * hi,
+                MemSwapViaTemp((char*)arr->entries + 0x18 * lo,
+                               (char*)arr->entries + 0x18 * hi,
                                elemTemp, 0x18u);
                 lo = lo + 1;
                 hi = hi - 1;

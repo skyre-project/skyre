@@ -17,8 +17,8 @@ static_assert(sizeof(Struct_140b0a710_result) == 0x48, "Struct_140b0a710_result 
 namespace {
 // Struct_140b0a710_v5: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b0a710_v5 {
-    long long unk00;                    // 00
-    unsigned int unk08;                 // 08
+    long long legs;                    // 00  src: GUESS (medium)
+    unsigned int legCount;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140b0a710_v5) == 0x10, "Struct_140b0a710_v5 layout");
@@ -31,7 +31,7 @@ extern "C" long long sub_140b0a710(hkbFootIkControlsModifier* self, hkbContext* 
     long long footIkDriver = (long long)result->footIkDriver;
     if (footIkDriver) {
         Struct_140b0a710_v5* driverInfo = (Struct_140b0a710_v5*)hkbFootIkDriver_getInternalLegData((char*)footIkDriver);
-        return hkbFootIkControlsModifier_copyLegControls((char*)self, driverInfo->unk00, driverInfo->unk08);
+        return hkbFootIkControlsModifier_copyLegControls((char*)self, driverInfo->legs, driverInfo->legCount);
     }
     return (long long)result;
 }

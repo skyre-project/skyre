@@ -75,7 +75,7 @@ namespace {
 // Struct_140bc0fc0_elem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bc0fc0_elem {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140bc0fc0_elem) == 0x10, "Struct_140bc0fc0_elem layout");
@@ -85,7 +85,7 @@ namespace {
 // Struct_140bc3190_srcEntry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bc3190_srcEntry {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char key[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bc3190_srcEntry) == 0x18, "Struct_140bc3190_srcEntry layout");
 }
@@ -93,7 +93,7 @@ static_assert(sizeof(Struct_140bc3190_srcEntry) == 0x18, "Struct_140bc3190_srcEn
 namespace {
 // Struct_140bc1d80_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140bc1d80_data_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char taggedManager[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bc1d80_data_el) == 0x8, "Struct_140bc1d80_data_el layout");
 }
@@ -125,7 +125,7 @@ namespace {
 // Struct_140549d10_ctx: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140549d10_ctx {
     unsigned char _pad_0[0x8];
-    bool unk08;  // 08
+    bool anySucceeded;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140549d10_ctx) == 0x9, "Struct_140549d10_ctx layout");
 }
@@ -161,7 +161,7 @@ namespace {
 // Struct_140bc0e70_request: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140bc0e70_request {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int count;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bc0e70_request) == 0x14, "Struct_140bc0e70_request layout");
 }
@@ -203,7 +203,7 @@ namespace {
 // Struct_140bc0e70_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bc0e70_entry {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140bc0e70_entry) == 0x10, "Struct_140bc0e70_entry layout");
@@ -213,7 +213,7 @@ namespace {
 // Struct_140bc3190_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bc3190_arr {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int capacity;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     unsigned int arrCount;  // 10  src: GUESS (low)
 };
@@ -302,7 +302,7 @@ namespace {
 // Struct_140a0b040_tls: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a0b040_tls {
     unsigned char _pad_0[0x768];
-    int allocTag;  // 768  src: GUESS (medium)
+    int memContext;  // 768  // src: LE_MAP (etMemContextS)
     unsigned char _pad_76C[0x4];
 };
 static_assert(sizeof(Struct_140a0b040_tls) == 0x770, "Struct_140a0b040_tls layout");
@@ -1032,9 +1032,9 @@ unsigned int BSAnimationGraphManager::sub_140549d10(char* ctx /* src: GUESS (low
         BShkbAnimationGraph* child = (BShkbAnimationGraph*)((char**)arr)[(unsigned long long)idx];  // src: GUESS (medium)
         if (child) {
             bool result = sub_140bcf800((char*)child, *(long long**)ctx);  // src: GUESS (medium)
-            if (result || ((Struct_140549d10_ctx*)ctx)->unk08)
+            if (result || ((Struct_140549d10_ctx*)ctx)->anySucceeded)
                 result = true;
-            ((Struct_140549d10_ctx*)ctx)->unk08 = result;
+            ((Struct_140549d10_ctx*)ctx)->anySucceeded = result;
         }
     }
     _mm_lfence();
@@ -1250,7 +1250,7 @@ int BSAnimationGraphManager::sub_140550ec0(long long* outKey /* src: GUESS (low)
         unsigned idx;  // src: GUESS (high)
 
         ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
-        int* tlsTag = (int*)&tlsBase->allocTag;  // src: GUESS (medium)
+        int* tlsTag = (int*)&tlsBase->memContext;  // src: GUESS (medium)
         int origTag = *tlsTag;  // src: GUESS (medium)
         int prevTag = *tlsTag;  // src: GUESS (low)
         *tlsTag = 0x3A;
@@ -1457,8 +1457,8 @@ int BSAnimationGraphManager::SetGraphVariableFloat(char* ctx /* src: GUESS (medi
     lockGuard.p = nullptr;
     // per-thread data block; flag at +0x768 is saved and set around the walk
     Struct_140a0b040_tls* tls = (Struct_140a0b040_tls*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
-    int savedFlag = tls->allocTag;  // src: GUESS (medium)
-    tls->allocTag = 0x3A;
+    int savedFlag = tls->memContext;  // src: GUESS (medium)
+    tls->memContext = 0x3A;
     BSAutoLock_BSSpinLock_ctor(&lockGuard.p, &this->dependentManagerLock);
 
     u64 entryCount = this->subManagers.size;  // src: GUESS (medium)
@@ -1473,8 +1473,8 @@ int BSAnimationGraphManager::SetGraphVariableFloat(char* ctx /* src: GUESS (medi
             // low bit of the stored pointer is a tag; mask it off
             Struct_140a0b040_node* node = (Struct_140a0b040_node*)(*entry & 0xFFFFFFFFFFFFFFFEull);  // src: GUESS (medium)
             if (node) {
-                int savedInner = tls->allocTag;  // src: GUESS (medium)
-                tls->allocTag = 0x3A;
+                int savedInner = tls->memContext;  // src: GUESS (medium)
+                tls->memContext = 0x3A;
                 Opaque_140a0b040_innerGuard* innerGuard = nullptr;  // src: GUESS (medium)
                 BSAutoLock_BSSpinLock_ctor(&innerGuard, (void*)((unsigned long long)node + 0xA0));
                 for (unsigned int i = 0; i < node->graphCount; ++i) {  // src: GUESS (medium)
@@ -1491,13 +1491,13 @@ int BSAnimationGraphManager::SetGraphVariableFloat(char* ctx /* src: GUESS (medi
                 }
                 if (innerGuard)
                     ReleaseLock((Lock*)innerGuard);
-                tls->allocTag = savedInner;
+                tls->memContext = savedInner;
             }
             ++entry;
         } while (entry != entryEnd);
     }
 
-    tls->allocTag = savedFlag;
+    tls->memContext = savedFlag;
     return savedFlag;  // src: GUESS (low)
 }
 
@@ -1579,7 +1579,7 @@ unsigned char BSAnimationGraphManager::SetActiveGraph(unsigned idx /* src: GUESS
 // sub_140bc0e70: build scrap-array functor, run helpers, release ref-counted entries in the result array, return the bool from sub_140bc1c10.
 unsigned char BSAnimationGraphManager::AddDependentManager(void* ctx /* src: GUESS (low) */, char* request /* src: GUESS (low) */) {
     SKD_FN(140bc0e70);
-    int extraCount = ((Struct_140bc0e70_request*)request)->unk10;  // src: GUESS (medium) request field at +0x10
+    int extraCount = ((Struct_140bc0e70_request*)request)->count;  // src: GUESS (medium) request field at +0x10
     int boundCount = this->boundChannels.size;  // src: GUESS (medium)
     // one BSScrapArray (retail rsp+0x38): {heap, data, cap} with the size at +0x18
     struct {
@@ -1606,7 +1606,7 @@ unsigned char BSAnimationGraphManager::AddDependentManager(void* ctx /* src: GUE
             do {
                 Struct_140bc0e70_entry* entry = (Struct_140bc0e70_entry*)entries[0];  // src: GUESS (medium) ref-counted element
                 // release one reference; the last owner frees via the vtable
-                if (entry && _InterlockedExchangeAdd((volatile long*)&entry->unk08, -1) == 1)
+                if (entry && _InterlockedExchangeAdd((volatile long*)&entry->refCount, -1) == 1)
                     ((PolymorphicObject*)entry)->DeletingDtor(1);
                 ++entries;
                 --remaining;
@@ -1650,7 +1650,7 @@ char BSAnimationGraphManager::RemoveDependentManager(void* other /* src: GUESS (
             u64 remaining = sizeBlock[0];  // src: GUESS (medium)
             do {
                 Struct_140bc0fc0_elem* elem = (Struct_140bc0fc0_elem*)*elems;  // src: GUESS (medium)
-                if (elem && _InterlockedExchangeAdd((volatile long*)&elem->unk08, -1) == 1)
+                if (elem && _InterlockedExchangeAdd((volatile long*)&elem->refCount, -1) == 1)
                     ((PolymorphicObject*)elem)->DeletingDtor(1);
                 ++elems;
                 --remaining;
@@ -1857,7 +1857,7 @@ bool BSAnimationGraphManager::AddSubGraphManager(char** handle /* src: GUESS (me
             if (matchIndex != 0xFFFFFFFF)
                 break;
             matchIndex = i;
-            if (*handle != (char*)(*(uintptr_t*)((Struct_140bc1d80_data_el*)this->subManagers.data)[(size_t)i].unk00 & ~(uintptr_t)1))
+            if (*handle != (char*)(*(uintptr_t*)((Struct_140bc1d80_data_el*)this->subManagers.data)[(size_t)i].taggedManager & ~(uintptr_t)1))
                 matchIndex = 0xFFFFFFFF;
             if (++i >= subCount)
                 break;
@@ -2059,14 +2059,14 @@ void BSAnimationGraphManager::UnregisterChannels(char* srcList__p /* src: GUESS 
                         // drop the matched entry from the owner list
                         BSTArray_ReleaseRange((char*)arr, matchIdx, 1);
                         Struct_140bc3190_srcEntry* srcEntry = (Struct_140bc3190_srcEntry*)((char**)srcList->channels)[(size_t)srcIdx];  // src: GUESS (medium)
-                        unsigned int mapIdx = FindIndexByKey((char*)&this->bumpedChannels, (char*)&srcEntry->unk10, g_BSAnimationGraphManager_IsChannelRegistered_data);  // src: GUESS (medium)
+                        unsigned int mapIdx = FindIndexByKey((char*)&this->bumpedChannels, (char*)&srcEntry->key, g_BSAnimationGraphManager_IsChannelRegistered_data);  // src: GUESS (medium)
                         if (mapIdx != 0xFFFFFFFF) {
                             RefItem* moved = ((RefItem**)this->bumpedChannels.data)[(size_t)mapIdx];  // src: GUESS (medium)
                             SmartPtr held(moved);
                             BSTArray_ReleaseRange((char*)&this->bumpedChannels, mapIdx, 1);
                             {
                                 HeapAllocFunctor func1(((char*)arr));
-                                unsigned int newIdx1 = BSTArrayBase_AddUninitialized((unsigned*)&arr->arrCount, &func1, arr->unk08, 8);  // src: GUESS (medium)
+                                unsigned int newIdx1 = BSTArrayBase_AddUninitialized((unsigned*)&arr->arrCount, &func1, arr->capacity, 8);  // src: GUESS (medium)
                                 if (newIdx1 != 0xFFFFFFFF) {
                                     *(RefItem**)(*(char**)arr + (size_t)newIdx1 * 8) = moved;
                                     if (moved)

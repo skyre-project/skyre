@@ -7,7 +7,7 @@
 namespace {
 // Struct_140e3b5d0_src: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e3b5d0_src {
-    void* unk00;                        // 00
+    void* text;                        // 00  src: GUESS (medium)
     unsigned long long count;           // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e3b5d0_src) == 0x10, "Struct_140e3b5d0_src layout");
@@ -22,6 +22,6 @@ extern "C" GFxTextParagraph__TextBuffer* sub_140e3b5d0(GFxTextParagraph__TextBuf
     out->pText = buffer;
     out->Size = count;
     out->Allocated = count;
-    crt_memcpy(buffer, src->unk00, 2 * src->count);
+    crt_memcpy(buffer, src->text, 2 * src->count);
     return out;  // src: GUESS (low)
 }

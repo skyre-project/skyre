@@ -23,7 +23,7 @@ struct TagScope {
 
 extern "C" bhkRagdollTemplateData* sub_14109cc30() {
     unsigned tlsSlotIndex = g_tls_index;  // src: GUESS (medium)
-    unsigned* tagSlot = &((ModuleTlsBlock**)__readgsqword(0x58))[tlsSlotIndex]->allocTag;  // src: GUESS (medium)
+    unsigned* tagSlot = &((ModuleTlsBlock**)__readgsqword(0x58))[tlsSlotIndex]->memContext;  // src: GUESS (medium)
     TagScope tag(tagSlot, 0x3e);  // src: GUESS (medium)
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);

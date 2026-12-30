@@ -6,7 +6,7 @@ namespace {
 // Struct_1413b6bb0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413b6bb0_self {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char capturedState[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1413b6bb0_self) == 0x10, "Struct_1413b6bb0_self layout");
 }
@@ -25,7 +25,7 @@ struct ScopeGuard {
 
 extern "C" void* sub_1413b6bb0(Struct_1413b6bb0_self* self, long long* dst, void** buffer /* src: GUESS (medium) */, unsigned long long room /* src: GUESS (medium) */) {
     ScopeGuard g;
-    long long* functional = (long long*)bnet_std_Functional_ctor_b6220(&g, &self->unk08, buffer, room);
+    long long* functional = (long long*)bnet_std_Functional_ctor_b6220(&g, &self->capturedState, buffer, room);
     dst[0] = functional[0];
     dst[1] = functional[1];
     functional[0] = 0;

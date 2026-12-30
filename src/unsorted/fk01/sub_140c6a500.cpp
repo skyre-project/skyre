@@ -8,7 +8,7 @@ namespace {
 // Struct_140c6a500_a1: a record only this function uses, as far as it is known; src: SHAPE (the class is Reader, field names from there)
 struct Struct_140c6a500_a1 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x40];          // 08  src: SHAPE (embedded object: address only)
+    unsigned char archive[0x40];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char errors_size[0x8];           // 48  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140c6a500_a1) == 0x50, "Struct_140c6a500_a1 layout");
@@ -35,7 +35,7 @@ extern "C" char* sub_140c6a500(Struct_140c6a500_a1* reader /* src: GUESS (medium
     if (len > 0) {
         void*** tls = (void***)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         char* buf = (char*)hkMemoryRouter_easyAlloc(tls[0xB], len + 1);
-        ((void (*)(char*, void*, uint32_t))(uintptr_t)hkIArchive_readRaw)((char*)&reader->unk08, buf, len);
+        ((void (*)(char*, void*, uint32_t))(uintptr_t)hkIArchive_readRaw)((char*)&reader->archive, buf, len);
         buf[len] = 0;
         ArrData* arr = (ArrData*)&reader->errors_size;
         if (arr->size == (int32_t)(arr->cap & 0x3FFFFFFF)) {

@@ -7,7 +7,7 @@ namespace {
 // Struct_141345dd0_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141345dd0_a3 {
     unsigned char _pad_0[0x55C8];
-    unsigned long long unk55C8;  // 55C8
+    unsigned long long threadCount;  // 55C8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141345dd0_a3) == 0x55D0, "Struct_141345dd0_a3 layout");
 }
@@ -44,7 +44,7 @@ extern "C" void* sub_141345dd0(unsigned long long* self, unsigned long long queu
     Obj10 jobListsCopy(jobListsSource);
     Obj11 scopeGuard;
     unsigned long long startIndex = 0;
-    unsigned long long unk55C8 = parent->unk55C8;
+    unsigned long long unk55C8 = parent->threadCount;
     self[0] = sp.a2;
     self[1] = sp.a3;
     bnet_JobLists_JobLists_Copy(self + 2, &jobListsCopy);

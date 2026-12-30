@@ -21,7 +21,7 @@ namespace {
 // Struct_140fa9b90_linked: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140fa9b90_linked {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08
+    unsigned char _refCount[0x8];  // 08  src: GUESS (low) (field of NiPSysCollider)
 };
 }
 
@@ -46,7 +46,7 @@ static_assert(sizeof(Struct_140fa99c0_clone) == 0xC, "Struct_140fa99c0_clone lay
 namespace {
 // Struct_140fa9e10_a4_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140fa9e10_a4_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char position[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char _pad_8[0x4];
 };
 static_assert(sizeof(Struct_140fa9e10_a4_el) == 0xC, "Struct_140fa9e10_a4_el layout");
@@ -56,7 +56,7 @@ namespace {
 // Struct_140fa9da0_a3: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140fa9da0_a3 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fa9da0_a3) == 0x10, "Struct_140fa9da0_a3 layout");
 }
@@ -180,7 +180,7 @@ __int64 NiPSysColliderManager::LinkObject_140fa9b90(NiStream* stream /* src: GUE
     NiPSysCollider* oldCollider = this->colliders;  // src: GUESS (medium) previously held collider
     if ((__int64)oldCollider != linked) {
         if (linked)
-            _InterlockedIncrement((volatile long*)&((Struct_140fa9b90_linked*)linked)->unk08[0]);
+            _InterlockedIncrement((volatile long*)&((Struct_140fa9b90_linked*)linked)->_refCount[0]);
         *(__int64*)&this->colliders = linked;
         if (oldCollider) {
             linked = (unsigned int)_InterlockedExchangeAdd((volatile long*)&oldCollider->_refCount, -1);
@@ -247,7 +247,7 @@ NiPSysColliderManager* NiPSysColliderManager::Construct_140fa9da0(const char* fi
     *((void**)this) = NiPSysColliderManager_vftable;
     ((void**)this)[6] = colliderManager;
     if (colliderManager)
-        _InterlockedIncrement((volatile long*)((Struct_140fa9da0_a3*)colliderManager)->unk08);
+        _InterlockedIncrement((volatile long*)((Struct_140fa9da0_a3*)colliderManager)->refCount);
     return this;
 }
 
@@ -271,7 +271,7 @@ char NiPSysColliderManager::UpdateParticles(float time /* src: GUESS (medium) */
             float curValue = time;
             Struct_140fa9e10_v16* hitCollider;
             if (reloadedColliders &&
-                (hitCollider = (Struct_140fa9e10_v16*)reloadedColliders->Resolve(lastUpdate, &curValue, pSysData, index, (void*)((Struct_140fa9e10_a4_el*)collisionTimes)[index].unk00)) != 0) {
+                (hitCollider = (Struct_140fa9e10_v16*)reloadedColliders->Resolve(lastUpdate, &curValue, pSysData, index, (void*)((Struct_140fa9e10_a4_el*)collisionTimes)[index].position)) != 0) {
                 ((void (*)(void*, float, void*, unsigned short, void*, void*, void*))(*(const NiPSysCollider_vtbl**)hitCollider)->Update)(hitCollider, time, pSysData, index, collisionTimes, a5, a6);  // (F130*: the function in the slot, not the slot); class: RECORDED (receiver seen in the original game)
                 lastUpdate = curValue;
             } else {
@@ -341,7 +341,7 @@ NiPSysColliderManager* NiPSysColliderManager::DeletingDtor(unsigned int deleteFl
 NiPSysColliderManager* NiPSysColliderManager::CreateObject() {
     SKD_FN(140fa9ce0);
     ModuleTlsBlock* tls = (ModuleTlsBlock*)*(char**)((char*)__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);
-    TagScope_140fa9ce0 tag((unsigned*)&tls->allocTag, 0x42);
+    TagScope_140fa9ce0 tag((unsigned*)&tls->memContext, 0x42);
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     void** p = (void**)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x38ull, 0u, false);

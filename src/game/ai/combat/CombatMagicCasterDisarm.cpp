@@ -20,8 +20,8 @@
 namespace {
 // Struct_140835fb0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140835fb0_entry {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* key;                        // 00  src: GUESS (medium)
+    unsigned int valueOffset;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     void* next;  // 10  src: GUESS (medium)
 };
@@ -158,8 +158,8 @@ unsigned int CombatMagicCasterDisarm::CheckStartCast_140835fb0(CombatController*
         if (entry->next != nullptr) {
             char* sentinel = (char*)scatterTable->sentinel;
             do {
-                if ((char*)entry->unk00 == MagicDisarmRestrictionTimerKey) {
-                    timerValues = (float*)((char*)scatterTable->valueStorage + entry->unk08);
+                if ((char*)entry->key == MagicDisarmRestrictionTimerKey) {
+                    timerValues = (float*)((char*)scatterTable->valueStorage + entry->valueOffset);
                     goto found;
                 }
                 entry = (Struct_140835fb0_entry*)entry->next;

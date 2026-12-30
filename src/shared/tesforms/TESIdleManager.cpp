@@ -161,7 +161,7 @@ namespace {
 struct Struct_1403b8620_obj {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int formFlags;  // 10  src: GUESS (low) (field of TESIdleForm)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1403b8620_obj) == 0x18, "Struct_1403b8620_obj layout");
@@ -202,7 +202,7 @@ namespace {
 // Struct_1403b9040_handle: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403b9040_handle {
     unsigned char _pad_0[0x28];
-    unsigned int unk28;  // 28
+    unsigned int index;  // 28  src: GUESS (low) (field of BGSAction)
 };
 static_assert(sizeof(Struct_1403b9040_handle) == 0x2C, "Struct_1403b9040_handle layout");
 }
@@ -216,7 +216,7 @@ namespace {
 // Struct_1403b91d0_record: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403b91d0_record {
     unsigned char _pad_0[0x28];
-    int unk28;  // 28
+    int actionIndex;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403b91d0_record) == 0x2C, "Struct_1403b91d0_record layout");
 }
@@ -250,7 +250,7 @@ namespace {
 // Struct_1403b8f60_found: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403b8f60_found {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char idleArray[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403b8f60_found) == 0x28, "Struct_1403b8f60_found layout");
 }
@@ -258,7 +258,7 @@ namespace {
 // Struct_1403b9b40_formRec: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403b9b40_formRec {
     unsigned char _pad_0[0x28];
-    unsigned int unk28;  // 28
+    unsigned int actionIndex;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403b9b40_formRec) == 0x2C, "Struct_1403b9b40_formRec layout");
 }
@@ -491,7 +491,7 @@ long long TESIdleManager::InitLoadedIdles() {
         if ((long long)cursor == endPtr)
             break;
         Struct_1403b8620_obj* obj = (Struct_1403b8620_obj*)*cursor;  // src: GUESS (medium)
-        if (!obj || ((obj->unk10 >> 3) & 1)) {
+        if (!obj || ((obj->formFlags >> 3) & 1)) {
             // null or flagged entry: remove it by shifting the tail down
             char* base = (char*)container->loadedIdleArrayBuffer;  // src: GUESS (medium)
             int index = ((char*)cursor - base) >> 3;  // src: GUESS (medium)
@@ -639,7 +639,7 @@ long long TESIdleManager::GetIdleToPlay(BGSActionData* actionData /* src: GUESS 
             if (handle != 0) {
                 hit = (long long)TESIdleManager_GetIdleAnimRoot_b8e80(resolver, sourceRef);  // src: GUESS (low)
                 if (hit != 0) {
-                    hit = (long long)NiFormArray_GetFormAt((NiFormArray*)hit, handle->unk28);  // src: GUESS (low)
+                    hit = (long long)NiFormArray_GetFormAt((NiFormArray*)hit, handle->index);  // src: GUESS (low)
                     if (hit != 0) {
                         ConditionCheckParams_ctor_a6660(keyBuf, (Actor*)sourceRef, target, 0);
                         result = TESIdleForm_GetIdleToPlay((TESIdleForm*)hit, keyBuf, sourceRef->loadedData);  // src: GUESS (low)
@@ -691,7 +691,7 @@ TESIdleForm* TESIdleManager::GetIdleToPlay_1403b91d0(TESObjectREFR* ref /* src: 
     refLookup = TESIdleManager_GetIdleAnimRoot_b8e80(self, ref);
     if (!refLookup)
         return nullptr;
-    entry = refLookup->GetFormAt(record->unk28);
+    entry = refLookup->GetFormAt(record->actionIndex);
     if (!entry)
         return nullptr;
     ConditionCheckParams_ctor_a6660(keyBuf, (Actor*)ref, extra, 0);
@@ -818,7 +818,7 @@ NiFormArray* TESIdleManager::GetLooseIdleArray(TESIdleForm* apForm /* name src: 
     if (apForm) {
         NiTLargePrimitiveArray* found = TESIdleManager_GetIdleAnimRoot_b8da0(self, apForm);  // src: GUESS (medium)
         if (found)
-            return (NiFormArray*)((Struct_1403b8f60_found*)found)->unk20;
+            return (NiFormArray*)((Struct_1403b8f60_found*)found)->idleArray;
     }
     return nullptr;
 }
@@ -849,7 +849,7 @@ void TESIdleManager::DispatchFormRequest(Actor* requester /* src: GUESS (medium)
     if (handler != 0) {
         Struct_1403b9b40_formRec* formRec = (Struct_1403b9b40_formRec*)BGSDefaultObjectManager_GetDefaultObject(0x37);  // src: GUESS (medium) (form type 0x37 lookup)
         if (formRec != 0) {
-            TESIdleForm* subTarget = handler->GetFormAt(formRec->unk28);  // src: GUESS (medium)
+            TESIdleForm* subTarget = handler->GetFormAt(formRec->actionIndex);  // src: GUESS (medium)
             if (subTarget != 0) {
                 Req r;
                 r.d = e;

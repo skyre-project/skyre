@@ -31,7 +31,7 @@ struct Struct_141414750_request {
     Struct_141414750_string response;   // 80   // src: GUESS (confidence: medium) (gets the "platform.response" text)
     unsigned long long resultCode;      // C8   // src: GUESS (confidence: medium) (bnet result from the core error)
     unsigned char _pad_d0[0x2E8 - 0xD0];
-    unsigned char unk2E8[8];            // 2E8  error text (start of an inline string)
+    unsigned char errorText[8];            // 2E8  error text (start of an inline string)  src: GUESS (medium)
     unsigned long long errorLength;     // 2F0  // src: GUESS (confidence: medium) (cleared before the error text is appended)
     char errorBuffer[0x200];            // 2F8  // src: GUESS (confidence: medium)
     unsigned char _pad_4f8[0x8];
@@ -160,7 +160,7 @@ extern "C" Struct_141414750_result* sub_141414750(Struct_141414750_self* self /*
         if (request->errorLength == 0) {
             request->errorLength = 0;
             request->errorBuffer[0] = 0;
-            FixedString_Append_8baf0(request->unk2E8, str_platformResponseNotFoundInJson, bnet_StringLength(str_platformResponseNotFoundInJson));
+            FixedString_Append_8baf0(request->errorText, str_platformResponseNotFoundInJson, bnet_StringLength(str_platformResponseNotFoundInJson));
         }
         if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkInternal, 1)) {
             if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel(g_bnet_LogCategory_BdkInternal) <= 1)

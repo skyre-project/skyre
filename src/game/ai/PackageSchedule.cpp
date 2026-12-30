@@ -6,8 +6,8 @@ namespace {
 // Struct_1404a56d0_schedule: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404a56d0_schedule {
     unsigned char _pad_0[0x3];
-    char unk03;                         // 03
-    char unk04;                         // 04
+    char startHour;                         // 03  src: GUESS (medium)
+    char startMinute;                         // 04  src: GUESS (medium)
     unsigned char _pad_5[0x3];
 };
 static_assert(sizeof(Struct_1404a56d0_schedule) == 0x8, "Struct_1404a56d0_schedule layout");
@@ -19,5 +19,5 @@ float PackageSchedule::GetPackageStartTime() {
     SKD_FN(1404a56d0);
     const Struct_1404a56d0_schedule* schedule /* src: GUESS (medium) */ = (const Struct_1404a56d0_schedule*)this;
     // byte +3 holds whole hours, byte +4 holds minutes
-    return (float)(signed char)(const char)schedule->unk04 * 0.016666668f + (float)(signed char)(const char)schedule->unk03;
+    return (float)(signed char)(const char)schedule->startMinute * 0.016666668f + (float)(signed char)(const char)schedule->startHour;
 }

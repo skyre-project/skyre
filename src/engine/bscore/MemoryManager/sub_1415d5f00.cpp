@@ -8,7 +8,7 @@
 namespace {
 // Struct_1415d5f00_rcx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415d5f00_rcx {
-    int unk00;                          // 00
+    int width;                          // 00  src: GUESS (medium)
     int height;                          // 04  src: GUESS (low)
     unsigned char _pad_8[0x4];
     int components;  // 0C  src: GUESS (low)
@@ -28,7 +28,7 @@ extern "C" long long sub_1415d5f00(MemoryManager* self, int* out /* src: GUESS (
         Struct_1415d5f00_rcx* rcx = (Struct_1415d5f00_rcx*)*(char**)self;
         heap = ((long long)self->heapsByContext[0]);
         self->heapsByContext[0] = nullptr;
-        *out = rcx->unk00;
+        *out = rcx->width;
         *height = rcx->height;
         if (components)
             *components = rcx->components;

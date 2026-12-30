@@ -9,7 +9,7 @@ namespace {
 // Struct_140a622a0_slot1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a622a0_slot1 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long payload;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140a622a0_slot1) == 0x10, "Struct_140a622a0_slot1 layout");
 }
@@ -81,7 +81,7 @@ unsigned NativeFunction3::MarshallAndDispatch(unsigned* arSelf /* name src: FO4_
     bool isFirst;  // src: GUESS (medium)
     if (argCount > 1) {
         Struct_140a622a0_slot1* slot1 = (Struct_140a622a0_slot1*)BSScript_Stack_GetStackFrameVariable((char*)*arStackFrame, arStackFrame, (void*)1, page);  // src: GUESS (medium)
-        isFirst = (VarType((unsigned*)slot1) == 5) && (slot1->unk08 != 0);
+        isFirst = (VarType((unsigned*)slot1) == 5) && (slot1->payload != 0);
         argCount = *((unsigned*)arStackFrame + 14);
     } else {
         isFirst = false;
@@ -90,7 +90,7 @@ unsigned NativeFunction3::MarshallAndDispatch(unsigned* arSelf /* name src: FO4_
     bool isSecond;  // src: GUESS (medium)
     if (argCount > 2) {
         Struct_140a622a0_slot1* slot2 = (Struct_140a622a0_slot1*)BSScript_Stack_GetStackFrameVariable((char*)*arStackFrame, arStackFrame, (void*)2, page);  // src: GUESS (medium)
-        isSecond = (VarType((unsigned*)slot2) == 5) && (slot2->unk08 != 0);
+        isSecond = (VarType((unsigned*)slot2) == 5) && (slot2->payload != 0);
     } else {
         isSecond = false;
     }

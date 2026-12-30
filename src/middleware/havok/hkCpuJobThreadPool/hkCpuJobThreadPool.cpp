@@ -16,7 +16,7 @@ namespace {
 // Struct_1410e51d0_this: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1410e51d0_this {
     unsigned char _pad_0[0x30];
-    signed char unk30;  // 30
+    signed char shouldExit;  // 30  src: GUESS (medium)
 };
 }
 
@@ -167,7 +167,7 @@ int hkCpuJobThreadPool::removeThread() {
     SKD_FN(1410e51d0);
     int n = --this->sharedThreadData.numThreads;
     long long recordOffset = (long long)this->sharedThreadData.numThreads << 6;
-    *(char*)&((Struct_1410e51d0_this*)((char*)this + recordOffset))->unk30 = 1;
+    *(char*)&((Struct_1410e51d0_this*)((char*)this + recordOffset))->shouldExit = 1;
     hkSemaphoreBusyWait_release((char*)&this->workerThreads[0].semaphore.semaphore + recordOffset, (char*)1);
     WaitForHandleInfinite(&this->sharedThreadData.workerThreadFinished.semaphore);
     return hkStackTracer_refreshSymbols_b3720((void**)((char*)&this->workerThreads[0].thread.thread + recordOffset));

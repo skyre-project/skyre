@@ -8,7 +8,7 @@ namespace {
 // Struct_141151f00_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141151f00_a2 {
     unsigned char _pad_0[0x20];
-    void* unk20;  // 20
+    void* triangle;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141151f00_a2) == 0x28, "Struct_141151f00_a2 layout");
 }
@@ -25,7 +25,7 @@ struct ArrData {
 }  // namespace
 extern "C" long long sub_141151f00(hkgpMeshInternals__SimpleCollector* self /* src: GUESS (medium) */, Struct_141151f00_a2* entry /* src: GUESS (medium) */) {
     ArrData* unk08 = (ArrData*)&self->trianglesSize;
-    void* unk20 = entry->unk20;
+    void* unk20 = entry->triangle;
     if (unk08->count == (int)(unk08->cap & 0x3fffffffu))
         hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, unk08, 8);
     long long result = (long long)unk08->data;

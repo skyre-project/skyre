@@ -8,8 +8,8 @@ namespace {
 // Struct_140b46fd0_a2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b46fd0_a2 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x10];          // 10  src: SHAPE (embedded object: address only)
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
+    unsigned char rayEnd[0x10];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char rayDirection[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b46fd0_a2) == 0x28, "Struct_140b46fd0_a2 layout");
 }
@@ -28,12 +28,12 @@ extern "C" long long sub_140b46fd0(hkpSampledHeightFieldShape* self, Struct_140b
     slf_v10_t1& rayEnd = *reinterpret_cast<slf_v10_t1*>(slf_v10 + 0x0 + 0x10);
     static_assert(sizeof(slf_v10_t1) <= 0x10, "splitlocal_fix: v11 overruns its retail slot");
     input = *(__m128*)object;
-    rayEnd = *(__m128*)object->unk10;
+    rayEnd = *(__m128*)object->rayEnd;
     // slf_extend: v12 [rsp+0x50] = record slf_v10 + 0x20 (retail); was a stand-alone local outside the record
     using slf_v10_t2 = __m128;
     slf_v10_t2& rayDirection = *reinterpret_cast<slf_v10_t2*>(slf_v10 + 0x0 + 0x20);
     static_assert(sizeof(slf_v10_t2) <= 0x10, "slf_extend: v12 overruns its retail slot");
-    rayDirection = *(__m128*)object->unk20;
+    rayDirection = *(__m128*)object->rayDirection;
     if (self->intToFloatScale.y > 0.0f)
         radius = -radius;
     ((float*)&input)[1] += radius;

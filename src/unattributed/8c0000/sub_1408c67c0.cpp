@@ -39,7 +39,7 @@ namespace {
 // Struct_1408c67c0_tlsBase: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408c67c0_tlsBase {
     unsigned char _pad_0[0x6A0];
-    Struct_1408c67c0_ctx* context;  // 6A0  src: GUESS (low)
+    Struct_1408c67c0_ctx* currentThread;  // 6A0  // src: LE_MAP (CombatBehaviorController::pCurrentThread)
 };
 static_assert(sizeof(Struct_1408c67c0_tlsBase) == 0x6A8, "Struct_1408c67c0_tlsBase layout");
 }
@@ -99,7 +99,7 @@ extern "C" unsigned int sub_1408c67c0(Struct_1408c67c0_timerState* timerState /*
     float lastTime = timerState->lastTime;  // src: GUESS (medium) last-run timestamp
     if ((AITimer_fTimer - lastTime) > timerState->interval) {
         Struct_1408c67c0_tlsBase* tlsBase = (Struct_1408c67c0_tlsBase*)((char**)__readgsqword(0x58))[_tls_index];  // src: GUESS (medium) thread-local block base
-        Struct_1408c67c0_ctx* ctx = tlsBase->context;  // src: GUESS (medium) per-thread context from TLS slot
+        Struct_1408c67c0_ctx* ctx = tlsBase->currentThread;  // src: GUESS (medium) per-thread context from TLS slot
         Struct_1408c67c0_mgr* mgr = (ctx->combatController)->unk20;  // src: GUESS (low) manager object
 
         char* target;  // src: GUESS (low) target object pointer
@@ -125,7 +125,7 @@ extern "C" unsigned int sub_1408c67c0(Struct_1408c67c0_timerState* timerState /*
             target = outPtr;
             resolved = outPtr;
             lastTime = timerState->lastTime;
-            ctx = tlsBase->context;
+            ctx = tlsBase->currentThread;
         } else {
             resolved = target;
         }

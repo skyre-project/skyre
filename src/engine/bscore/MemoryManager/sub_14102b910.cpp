@@ -16,7 +16,7 @@ namespace {
 // Struct_14102b910_DAT_143330188: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14102b910_DAT_143330188 {
     unsigned char _pad_0[0x38];
-    char* unk38;  // 38
+    char* device;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14102b910_DAT_143330188) == 0x40, "Struct_14102b910_DAT_143330188 layout");
 }
@@ -124,7 +124,7 @@ extern "C" long long sub_14102b910(void) {
                 break;
             }
             {
-                char* obj = ((Struct_14102b910_DAT_143330188*)BSGraphics_pData)->unk38;  // src: GUESS (medium) dispatch target object
+                char* obj = ((Struct_14102b910_DAT_143330188*)BSGraphics_pData)->device;  // src: GUESS (medium) dispatch target object
                 lastResult = ((long long (*)(void*, void*, void*))(*(ID3D11Device_vtbl**)obj)->CreateSamplerState)(obj, &rec, (char*)ARRAY_ELEMENT(Struct_g_BSGraphics_ReleaseStateObjects_data_4_el, g_BSGraphics_ReleaseStateObjects_data_4, (outerIdx * 5 + innerIdx)));
             }
         }

@@ -19,9 +19,9 @@ static_assert(sizeof(Struct_141086410_v4) == 0xC, "Struct_141086410_v4 layout");
 namespace {
 // Struct_141086410_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141086410_a1 {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x18];
-    void* unk20;                        // 20
+    void* hkPackedNiTriStripsShapeVtbl;                        // 20  src: GUESS (medium)
     unsigned char unk28;                // 28
     unsigned char _pad_29[0x47];
     unsigned char boundsMin[0x10];          // 70  src: SHAPE (embedded object: address only); name src: GUESS (medium)
@@ -54,8 +54,8 @@ extern "C" char DAT_141a04880[];
 
 extern "C" char* sub_141086410(Struct_141086410_a1* self, Struct_141086410_a2* cinfo /* src: GUESS (medium) */) {
     hkpShapeCollection_ctor((char*)self, (char*)0x20, (char*)3);
-    self->unk00 = hkPackedNiTriStripsShape_vftable;
-    self->unk20 = hkPackedNiTriStripsShape_vftable_20;
+    self->vtbl = hkPackedNiTriStripsShape_vftable;
+    self->hkPackedNiTriStripsShapeVtbl = hkPackedNiTriStripsShape_vftable_20;
     self->mesh = 0;
     Struct_141086410_v4* unk08 = (Struct_141086410_v4*)cinfo->mesh;
     if (unk08) {

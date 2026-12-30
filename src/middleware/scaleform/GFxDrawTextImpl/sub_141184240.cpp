@@ -9,7 +9,7 @@ namespace {
 // Struct_141184240_unk10: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141184240_unk10 {
     unsigned char _pad_0[0x20];
-    unsigned long long unk20;  // 20
+    unsigned long long pHeap;  // 20  src: GUESS (low) (field of GFxDrawTextManager)
 };
 static_assert(sizeof(Struct_141184240_unk10) == 0x28, "Struct_141184240_unk10 layout");
 }
@@ -25,7 +25,7 @@ extern "C" unsigned long long sub_141184240(GFxDrawTextImpl* self, GString* hand
     GFxDrawTextManager_CheckFontStatesChange((char*)self->drawTextManager);  // ReleaseProviderHandles
     char* owner = (char*)(((self->docView)));  // src: GUESS (low)
     unsigned long long handleBits = handleRef->_dataDesc.unk00 & 0xFFFFFFFFFFFFFFFCULL;  // src: GUESS (medium) low 2 bits masked off
-    outBuf[3] = ((Struct_141184240_unk10*)self->drawTextManager)->unk20;
+    outBuf[3] = ((Struct_141184240_unk10*)self->drawTextManager)->pHeap;
     outBuf[0] = 0;
     outBuf[1] = 0;
     outBuf[2] = 0;

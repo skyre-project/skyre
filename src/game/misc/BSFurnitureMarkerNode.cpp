@@ -17,7 +17,7 @@ namespace {
 // Struct_140ff11c0_marker: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ff11c0_marker {
     unsigned char _pad_0[0xC];
-    unsigned char unk0C[0x4];           // 0C  src: SHAPE (embedded object: address only)
+    unsigned char heading[0x4];           // 0C  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140ff11c0_marker) == 0x18, "Struct_140ff11c0_marker layout");
@@ -246,7 +246,7 @@ void BSFurnitureMarkerNode::SaveBinary(NiStream* stream) {
         NiPoint3_SaveBinary((char*)marker, stream);
         NiBinaryStream* ioStreamLoop = stream->oStr;  // src: GUESS (medium) binary stream for field 0xC
         size = 4;
-        int written = ((int (*)(char*, char*, unsigned int, int*, int))(*(char**)&ioStreamLoop->_writeFn))((char*)ioStreamLoop, (char*)&marker->unk0C, 4, &size, 1);  // src: GUESS (medium) written byte count
+        int written = ((int (*)(char*, char*, unsigned int, int*, int))(*(char**)&ioStreamLoop->_writeFn))((char*)ioStreamLoop, (char*)&marker->heading, 4, &size, 1);  // src: GUESS (medium) written byte count
         size = 4;
         *(int*)&ioStreamLoop->_absoluteCurrentPos += written;
         NiBinaryStream* ioStreamTail = stream->oStr;  // src: GUESS (medium) binary stream for field 0x10

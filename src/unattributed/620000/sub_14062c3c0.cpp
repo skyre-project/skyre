@@ -5,7 +5,7 @@ namespace {
 struct Struct_14062c3c0_self {
     unsigned char _pad_0[0x18];
     unsigned char unk18[0x18];          // 18  src: SHAPE (embedded object: address only)
-    char* unk30;                        // 30
+    char* strings;                        // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14062c3c0_self) == 0x38, "Struct_14062c3c0_self layout");
 }
@@ -17,7 +17,7 @@ extern "C" long long BSTArray_dtor_2bbc0(void* self);  // 14062bbc0
 
 // sub_14062c3c0: tears down sub-objects at +0x30 and +0x18, then tail-calls the base dtor-like routine on this.
 extern "C" long long sub_14062c3c0(Opaque_14062c3c0_self* self) {
-    BSTArray_BSFixedString_dtor(&((Struct_14062c3c0_self*)self)->unk30);
+    BSTArray_BSFixedString_dtor(&((Struct_14062c3c0_self*)self)->strings);
     BSTArray_dtor_2bbc0(((Struct_14062c3c0_self*)self)->unk18);
     return BSTArray_dtor_2bbc0(self);
 }

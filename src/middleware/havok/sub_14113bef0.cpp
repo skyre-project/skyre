@@ -6,7 +6,7 @@ namespace {
 // Struct_14113bef0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14113bef0_a2 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char boxMax[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14113bef0_a2) == 0x18, "Struct_14113bef0_a2 layout");
 }
@@ -18,7 +18,7 @@ struct Opaque_14113bef0_a3;  // src: SHAPE (opaque placeholder: the pointer is o
 extern "C" long long sub_14113bef0(void* tree /* src: GUESS (medium) */, Struct_14113bef0_a2* boxIn /* src: GUESS (medium) */, Opaque_14113bef0_a3* outputCursor /* src: GUESS (medium) */, int maxResults /* src: GUESS (medium) */) {
     if (!tree)
         return 0;
-    __m128i hi = *(__m128i*)&boxIn->unk10;
+    __m128i hi = *(__m128i*)&boxIn->boxMax;
     __m128i lo = *(__m128i*)boxIn;
     __m128i queryAabb[2];
     queryAabb[1] = hi;

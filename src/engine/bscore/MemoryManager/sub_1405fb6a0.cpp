@@ -51,7 +51,7 @@ static_assert(sizeof(Struct_1405fb6a0_outPair) == 0x10, "Struct_1405fb6a0_outPai
 namespace {
 // Struct_1405fb6a0_refCountObj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405fb6a0_refCountObj {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     int useCount;                          // 08  src: GUESS (medium)
     int weakCount;                          // 0C  src: GUESS (medium)
     unsigned int requestId;                 // 10  src: GUESS (low)
@@ -106,7 +106,7 @@ extern "C" void* sub_1405fb6a0(Struct_1405fb6a0_outPair* outPair /* src: GUESS (
     if (refCountObj) {
         refCountObj->useCount = 1;
         refCountObj->weakCount = 1;
-        refCountObj->unk00 = std_Ref_count_obj_BNETRequester_LegalDocumentListRequestResponse_vftable;
+        refCountObj->vtbl = std_Ref_count_obj_BNETRequester_LegalDocumentListRequestResponse_vftable;
         Struct_1405fb6a0_payload* payload = (Struct_1405fb6a0_payload*)&refCountObj->requestId;  // src: GUESS (medium)
         int val = *srcVal;  // src: GUESS (low)
         const char* name = *srcName;  // src: GUESS (low)

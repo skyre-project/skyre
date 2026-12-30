@@ -9,7 +9,7 @@ namespace {
 // Struct_14014d550_v3: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14014d550_v3 {
     unsigned char _pad_0[0xE0];
-    int unkE0;                          // E0
+    int secondaryAV;                          // E0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14014d550_v3) == 0xE4, "Struct_14014d550_v3 layout");
 }
@@ -47,7 +47,7 @@ extern "C" long long sub_14014d550() {
         EffectSetting_SetEffectName((char*)effectSetting, str_UsageMonitorEffect);
         *(int*)&(*(clib::EffectSetting__EffectSettingData*)&effectSetting->data).baseCost = 0;
         *(int*)&(*(clib::EffectSetting__EffectSettingData*)&effectSetting->data).primaryAV = -1;
-        ((Struct_14014d550_v3*)effectSetting)->unkE0 = -1;
+        ((Struct_14014d550_v3*)effectSetting)->secondaryAV = -1;
         *(int*)&(*(clib::EffectSetting__EffectSettingData*)&effectSetting->data).secondAVWeight = 0;
         *(long long*)&(*(clib::EffectSetting__EffectSettingData*)&effectSetting->data).associatedSkill = -1;
         *(int*)&(*(clib::EffectSetting__EffectSettingData*)&effectSetting->data).archetype = 1;

@@ -40,7 +40,7 @@ namespace {
 // Struct_1407cead0_v6: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of bhkCharacterController at the same offsets
 struct Struct_1407cead0_v6 {
-    Struct_1407cead0_unk00* unk00;  // 00
+    Struct_1407cead0_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x214];
     int wantState;  // 21C
     unsigned char _pad_220[0xC];
@@ -97,7 +97,7 @@ extern "C" char sub_1407cead0(GetUpStartHandler* self, Actor* actor) {
     zeroVector[0] = actor->data.location.x * k;
     zeroVector[2] = actor->data.location.z * k;
     zeroVector[1] = actor->data.location.y * k;
-    (*(void (**)(void*, float*, bool, int))(object->unk00)->unk18)(object, zeroVector, true, 0);
+    (*(void (**)(void*, float*, bool, int))(object->vtbl)->unk18)(object, zeroVector, true, 0);
     object->calculatePitchTimer = bhkCharacterController_fCalculatePitchTimeOut;
     int unk21C = 5;
     if (getUpType != 2)

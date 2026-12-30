@@ -10,7 +10,7 @@ namespace {
 struct Struct_140c56d20_a {
     unsigned char _pad_0[0x28];
     void* childShapes;                        // 28
-    int unk30;                          // 30
+    int childShapeCount;                          // 30  src: GUESS (medium)
     int capacity;                          // 34  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c56d20_a) == 0x38, "Struct_140c56d20_a layout");
@@ -23,7 +23,7 @@ extern "C" char DAT_1420bce08[];
 extern "C" void sub_140c56d20(Struct_140c56d20_a* p) {
     Struct_140c56d20_a* a = p;
     void** arr = (void**)a->childShapes;
-    long long i = a->unk30 - 1;
+    long long i = a->childShapeCount - 1;
     for (; i >= 0; i--) {
         void* v = arr[i];
         if (v)
@@ -31,7 +31,7 @@ extern "C" void sub_140c56d20(Struct_140c56d20_a* p) {
         arr[i] = 0;
     }
     int cap = a->capacity;
-    a->unk30 = 0;
+    a->childShapeCount = 0;
     if (cap >= 0) {
         unsigned sz = (cap & 0x3fffffff) << 3;
         ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(a->childShapes, sz);

@@ -8,7 +8,7 @@ namespace {
 // Struct_1414c7f60_srcSecondary: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414c7f60_srcSecondary {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414c7f60_srcSecondary) == 0xC, "Struct_1414c7f60_srcSecondary layout");
 }
@@ -44,7 +44,7 @@ extern "C" char* sub_1414c7f60(Struct_1414c7f60_dst* dst /* src: GUESS (high) */
     BSScript__Internal__RawFuncCallQuery* dstSecondary = (BSScript__Internal__RawFuncCallQuery*)dst->secondary;  // src: GUESS (medium) [retyped dstSecondary -> BSScript__Internal__RawFuncCallQuery: GUESS (confidence: medium), read off the code]
     if ((char*)srcSecondary != (char*)dstSecondary) {
         if (srcSecondary)
-            _InterlockedIncrement((volatile long*)&srcSecondary->unk08);
+            _InterlockedIncrement((volatile long*)&srcSecondary->refCount);
         dst->secondary = srcSecondary;
         if (dstSecondary && _InterlockedExchangeAdd((volatile long*)&dstSecondary->_refCount, -1) == 1)
             ((void (*)(char*, int))(*(BSScript__Internal__RawFuncCallQuery_vtbl**)dstSecondary)->__vecDelDtor)((char*)dstSecondary, 1);

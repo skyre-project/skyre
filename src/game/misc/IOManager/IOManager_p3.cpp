@@ -7,7 +7,7 @@ namespace {
 // Struct_140196ee0_subsys: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140196ee0_subsys {
     unsigned char _pad_0[0x68];
-    int unk68;  // 68
+    int pendingCount;  // 68  src: GUESS (medium)
     unsigned char _pad_6C[0x4];
     void* childObj;  // 70  src: GUESS (low)
 };
@@ -30,7 +30,7 @@ char IOManager::IsBusy() {
     Struct_140196ee0_subsys* subsys = (Struct_140196ee0_subsys*)this->bucketTaskCounts;  // src: GUESS (medium)
     void* childObj = subsys->childObj;  // src: GUESS (low)
     int busyResult = (*(int (**)(void*))(*(char**)childObj + 0x18))(childObj);  // src: GUESS (low) virtual check result
-    busyResult += subsys->unk68;
+    busyResult += subsys->pendingCount;
     if (busyResult)
         return 1;
     IOManager* g = pIOManager;  // src: GUESS (low)

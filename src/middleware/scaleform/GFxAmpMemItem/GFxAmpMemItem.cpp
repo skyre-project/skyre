@@ -26,7 +26,7 @@ static_assert(sizeof(Struct_140e582b0_a2) == 0x40, "Struct_140e582b0_a2 layout")
 namespace {
 // Struct_140e582b0_allocNode: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e582b0_allocNode {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     unsigned long long unk10;           // 10
@@ -38,7 +38,7 @@ static_assert(sizeof(Struct_140e582b0_allocNode) == 0x28, "Struct_140e582b0_allo
 namespace {
 // Struct_140e582b0_child: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e582b0_child {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     unsigned char name[0x8];           // 10  src: GUESS (low)
@@ -99,8 +99,8 @@ struct Struct_140e5ff70_node {
     unsigned long long Name;           // 10
     unsigned int Value;                 // 18
     unsigned char _pad_1C[0x14];
-    void* unk30;                        // 30
-    unsigned long long unk38;           // 38
+    void* children;                        // 30  src: GUESS (medium)
+    unsigned long long childCount;           // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e5ff70_node) == 0x40, "Struct_140e5ff70_node layout");
 }
@@ -125,9 +125,9 @@ void* GFxAmpMemItem::sub_140e582b0(void* src__p) {
         Struct_140e582b0_allocNode* allocNode = (Struct_140e582b0_allocNode*)(*(AllocFn*)(*(char**)obj + 0x70))(obj, dest, 0x28, &allocArg);  // src: GUESS (medium) node allocated from the pool
         Struct_140e582b0_newSlot* newSlot;  // src: GUESS (medium) new block stored at self+0x28
         if (allocNode) {
-            allocNode->unk00 = GRefCountImplCore_vftable;
+            allocNode->vtbl = GRefCountImplCore_vftable;
             allocNode->refCount = 1;
-            allocNode->unk00 = FunctionTable_BSScaleformObject_dtor_2;
+            allocNode->vtbl = FunctionTable_BSScaleformObject_dtor_2;
             allocNode->unk10 = 0;
             allocNode->unk18 = 0;
             allocNode->unk20 = 0;
@@ -162,9 +162,9 @@ void* GFxAmpMemItem::sub_140e582b0(void* src__p) {
         Struct_140e582b0_child* child = (Struct_140e582b0_child*)(*(AllocFn*)(*(char**)obj + 0x70))(obj, dest, 0x48, &allocArg2);  // src: GUESS (medium) child node allocated from the pool
         if (child) {
             int childTag = *(int*)(((char**)src->children)[i] + 0x20);  // src: GUESS (low) tag copied from the source child
-            child->unk00 = GRefCountImplCore_vftable;
+            child->vtbl = GRefCountImplCore_vftable;
             child->refCount = 1;
-            child->unk00 = FunctionTable_BSScaleform_GFxObjectArray_dtor;
+            child->vtbl = FunctionTable_BSScaleform_GFxObjectArray_dtor;
             GStringLH_ctor_fd1b0(&child->name);
             child->unk18 = 0;
             child->unk1C = 0;
@@ -232,7 +232,7 @@ unsigned int GFxAmpMemItem::SumValues(char* key /* src: GUESS (medium) */) {
     if (!diff)
         return node->Value;
     unsigned int sum = 0;  // src: GUESS (medium)
-    for (uint64_t childIndex = 0; childIndex < node->unk38; ++childIndex)  // src: GUESS (medium)
-        sum += GFxAmpMemItem_SumValues((Struct_140e5ff70_node*)(((char**)node->unk30)[childIndex]), key);  // src: GUESS (low)
+    for (uint64_t childIndex = 0; childIndex < node->childCount; ++childIndex)  // src: GUESS (medium)
+        sum += GFxAmpMemItem_SumValues((Struct_140e5ff70_node*)(((char**)node->children)[childIndex]), key);  // src: GUESS (low)
     return sum;  // src: GUESS (low)
 }

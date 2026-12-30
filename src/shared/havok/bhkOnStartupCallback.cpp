@@ -12,9 +12,9 @@ struct MemoryManager;
 namespace {
 // Struct_1410486a0_slot: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410486a0_slot {
-    unsigned int unk00;  // 00
+    unsigned int threadId;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    void* unk08;  // 08
+    void* havokThread;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410486a0_slot) == 0x10, "Struct_1410486a0_slot layout");
 }
@@ -64,9 +64,9 @@ void bhkOnStartupCallback::operator()() {
         if (block) {
             block = (Struct_1410a1030*)HavokThread_ctor(block, HavokThreadNameSC, 0x5000, true, 3);
         }
-        slot->unk08 = block;
+        slot->havokThread = block;
         hkThreadMemory_InitThreadState(block);
-        slot->unk00 = GetCurrentThreadId();
+        slot->threadId = GetCurrentThreadId();
         ++g_InitStaticCriticalSectionAndTable_count;
     }
 }

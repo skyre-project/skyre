@@ -10,7 +10,7 @@ namespace {
 // Struct_140646020_inner: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140646020_inner {
     unsigned char _pad_0[0x34];
-    float unk34;  // 34
+    float value;  // 34  src: GUESS (low) (field of TESGlobal)
 };
 static_assert(sizeof(Struct_140646020_inner) == 0x38, "Struct_140646020_inner layout");
 }
@@ -138,7 +138,7 @@ namespace {
 // Struct_140645fc0_node: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140645fc0_node {
     unsigned char _pad_0[0x34];
-    float unk34;  // 34
+    float value;  // 34  src: GUESS (low) (field of TESGlobal)
 };
 static_assert(sizeof(Struct_140645fc0_node) == 0x38, "Struct_140645fc0_node layout");
 }
@@ -147,7 +147,7 @@ namespace {
 // Struct_140646000_ext: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140646000_ext {
     unsigned char _pad_0[0x34];
-    float unk34;  // 34
+    float value;  // 34  src: GUESS (low) (field of TESGlobal)
 };
 static_assert(sizeof(Struct_140646000_ext) == 0x38, "Struct_140646000_ext layout");
 }
@@ -155,7 +155,7 @@ namespace {
 // Struct_1406460b0_owner: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406460b0_owner {
     unsigned char _pad_0[0x34];
-    float unk34;  // 34
+    float value;  // 34  src: GUESS (low) (field of TESGlobal)
 };
 static_assert(sizeof(Struct_1406460b0_owner) == 0x38, "Struct_1406460b0_owner layout");
 }
@@ -165,7 +165,7 @@ float Calendar::GetDaysPassedExact() {
     SKD_FN(140646020);
     Struct_140645ef0* self /* src: GUESS (medium) */ = (Struct_140645ef0*)this;
     Struct_140646020_inner* inner = (Struct_140646020_inner*)self->gameDaysPassed;  // src: GUESS (low) (pointer at +0x28, float read at +0x34)
-    if (inner) return inner->unk34;
+    if (inner) return inner->value;
     return *(float*)kFloat_1_copy10;
 }
 
@@ -205,7 +205,7 @@ int Calendar::GetDay() {
     Struct_140645ef0* owner /* src: GUESS (low) */ = (Struct_140645ef0*)this;
     Struct_140645fc0_node* node = (Struct_140645fc0_node*)owner->gameDay;  // src: GUESS (low)
     // Fall back to the global float when the sub-object is absent.
-    if (node) return node->unk34;
+    if (node) return node->value;
     return *(float*)kFloat_17;
 }
 
@@ -214,7 +214,7 @@ long long Calendar::GetDaysPassed() {
     SKD_FN(140646000);
     Struct_140645ef0* self /* src: GUESS (low) */ = (Struct_140645ef0*)this;
     Struct_140646000_ext* ext = (Struct_140646000_ext*)self->gameDaysPassed;  // src: GUESS (low)
-    if (ext) return ext->unk34;
+    if (ext) return ext->value;
     return *(float*)kFloat_1_copy10;
 }
 
@@ -224,6 +224,6 @@ int Calendar::GetDayOfTheWeek() {
     Struct_140645ef0* self /* src: GUESS (high) */ = (Struct_140645ef0*)this;
     Struct_1406460b0_owner* owner = (Struct_1406460b0_owner*)self->gameDaysPassed;  // src: GUESS (medium)
     // Falls back to the global float when there is no owner.
-    float value = owner ? owner->unk34 : *(float*)kFloat_1_copy10;  // src: GUESS (medium)
+    float value = owner ? owner->value : *(float*)kFloat_1_copy10;  // src: GUESS (medium)
     return (unsigned)(long long)value % 7u;
 }

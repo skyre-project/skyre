@@ -7,7 +7,7 @@
 namespace {
 // Struct_14107aab0_req: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14107aab0_req {
-    unsigned long long unk00;           // 00
+    unsigned long long blockStart;           // 00  src: GUESS (medium)
     unsigned int count;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
 };
@@ -34,7 +34,7 @@ extern "C" void* hkLifoAllocator_slowBlockFree(void* heap, void* base, int size)
 extern "C" void* sub_14107aab0(Struct_14107aab0_req* request /* src: GUESS (low) */) {
     try {
         Struct_14107aab0_req* req = request;  // src: GUESS (medium)
-        unsigned long long cursor = req->unk00;  // src: GUESS (medium)
+        unsigned long long cursor = req->blockStart;  // src: GUESS (medium)
         unsigned int count = req->count;  // src: GUESS (medium)
         int bytes = (4 * count + 0x7F) & 0xFFFFFF80;  // src: GUESS (medium)
         hkMemoryRouter* tls_heap = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);  // src: GUESS (medium)

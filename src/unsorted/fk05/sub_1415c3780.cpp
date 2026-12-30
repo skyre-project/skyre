@@ -61,7 +61,7 @@ static_assert(sizeof(Struct_1415c3780_a1) == 0x80, "Struct_1415c3780_a1 layout")
 namespace {
 // Struct_1415c3780_img: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415c3780_img {
-    Struct_1415c3780_unk00* unk00;  // 00
+    Struct_1415c3780_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x4];
     float left;                        // 0C  src: GUESS (medium)
     float top;                        // 10  src: GUESS (medium)
@@ -174,13 +174,13 @@ extern "C" void sub_1415c3780(Struct_1415c3780_a1* control /* src: GUESS (low) *
             rect.z = z;
             rect.w = w;
 
-            if ((void**)img->unk00 == vtbl_141b59880) {
+            if ((void**)img->vtbl == vtbl_141b59880) {
                 img->left = x;
                 img->top = y;
                 img->right = z;
                 img->bottom = w;
             } else {
-                (*(void (**)(void*, Float4*))(img->unk00)->unk40)(img, &rect);
+                (*(void (**)(void*, Float4*))(img->vtbl)->unk40)(img, &rect);
             }
         }
     }

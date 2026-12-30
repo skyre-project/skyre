@@ -14,7 +14,7 @@ namespace {
 // Struct_1407cdbb0_weapon: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407cdbb0_weapon {
     unsigned char _pad_0[0x19D];
-    unsigned char unk19D[0x3];  // 19D  src: SHAPE (embedded object: address only)
+    unsigned char weaponType[0x3];  // 19D  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407cdbb0_weapon) == 0x1A0, "Struct_1407cdbb0_weapon layout");
 }
@@ -39,7 +39,7 @@ char ArrowAttachHandler::executeHandler(Actor* actor /* src: GUESS (medium) */) 
     }
     TESAmmo* ammo = actor->GetCurrentAmmo();  // src: GUESS (medium)
     if (!weapon || !ammo) return 1;
-    unsigned char weaponType = *((unsigned char*)((Struct_1407cdbb0_weapon*)weapon)->unk19D);  // src: GUESS (low)
+    unsigned char weaponType = *((unsigned char*)((Struct_1407cdbb0_weapon*)weapon)->weaponType);  // src: GUESS (low)
     if (weaponType == 9) {
         if (*(&ammo->data_110.flags) & 4) return 1;
     } else if (weaponType != 7 || !(*(&ammo->data_110.flags) & 4)) {

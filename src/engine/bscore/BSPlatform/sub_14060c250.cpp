@@ -8,7 +8,7 @@ namespace {
 // Struct_14060c250_item: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14060c250_item {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long contentId;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14060c250_item) == 0x10, "Struct_14060c250_item layout");
 }
@@ -58,7 +58,7 @@ extern "C" void sub_14060c250(Struct_14060c100* self /* src: GUESS (medium) */) 
                     idx = BSTArrayBase_AddUninitialized(&idArray->size, &fg.f, idArray->capacity, 8);
                 }
                 if (idx != 0xFFFFFFFF) {
-                    ((uint64_t*)idArray->data)[idx] = item->unk08;
+                    ((uint64_t*)idArray->data)[idx] = item->contentId;
                 }
                 ++i;
             } while (i < self->contentFileCount);

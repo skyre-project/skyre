@@ -6,7 +6,7 @@
 namespace {
 // Struct_1412f6ca0_c: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412f6ca0_c {
-    char* unk00;                        // 00
+    char* vtbl;                        // 00  src: GUESS (medium)
     int useCount;                          // 08  src: GUESS (medium)
     int weakCount;                          // 0C  src: GUESS (medium)
 };
@@ -60,9 +60,9 @@ extern "C" long long sub_1412f6ca0(long long self /* src: GUESS (medium) */, lon
     Struct_1412f6ca0_c* c = (Struct_1412f6ca0_c*)sp.ctrl;
     if (c) {
         if (_InterlockedExchangeAdd((volatile long*)&c->useCount, -1) == 1) {
-            (*(void (**)(void*))(c->unk00))(c);
+            (*(void (**)(void*))(c->vtbl))(c);
             if (_InterlockedExchangeAdd((volatile long*)&c->weakCount, -1) == 1)
-                (*(void (**)(void*))((c->unk00) + 8))(c);
+                (*(void (**)(void*))((c->vtbl) + 8))(c);
         }
     }
     crt_security_check_cookie(cookie ^ (unsigned long long)&cookie);

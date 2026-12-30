@@ -8,7 +8,7 @@ namespace {
 // Struct_140d6c760_v9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d6c760_v9 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d6c760_v9) == 0x14, "Struct_140d6c760_v9 layout");
 }
@@ -47,7 +47,7 @@ extern "C" void sub_140d6c760(GASArrayObject* self, GASArrayCtorFunction* object
             (*(void (**)(char*, long long, long long*, long long, char*))(memberVtable + 0x18))(
                 r14, (long long)object->pProto, &keyName, element, &propertyFlags);
             Struct_140d6c760_v9* keyNode = (Struct_140d6c760_v9*)keyName;
-            if ((keyNode->unk10)-- == 1)
+            if ((keyNode->refCount)-- == 1)
                 GASStringNode_ReleaseNode((Obj*)keyNode);
             if (++innerIndex >= object->Members)
                 break;

@@ -14,9 +14,9 @@ namespace {
 // Struct_140f84600_sink: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140f84600_sink {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int position;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    void* unk10;  // 10
+    void* readFn;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f84600_sink) == 0x18, "Struct_140f84600_sink layout");
 }
@@ -24,7 +24,7 @@ extern "C" unsigned int sub_140f84600(Struct_140f84600_obj* obj /* src: GUESS (l
     Struct_140f84600_sink* sink = (Struct_140f84600_sink*)obj->sink;  // src: GUESS (low) object holding the callback at +0x10
     int flag = 4;  // src: GUESS (low) in/out size argument passed by pointer
     unsigned int value;  // src: GUESS (medium) out-value filled by the callback
-    sink->unk08 += (((int (*)(void*, unsigned int*, int, int*, int))sink->unk10))(sink, &value, 4, &flag, 1);
+    sink->position += (((int (*)(void*, unsigned int*, int, int*, int))sink->readFn))(sink, &value, 4, &flag, 1);
     unsigned int result = value;  // src: GUESS (medium) copy of the out-value
     *outValue = result;
     return result;

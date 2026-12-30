@@ -17,7 +17,7 @@ static_assert(sizeof(Struct_141409f60_a1) == 0x14, "Struct_141409f60_a1 layout")
 namespace {
 // Struct_141409f60_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141409f60_p {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
     unsigned int number;  // 10  src: GUESS (medium)
@@ -34,9 +34,9 @@ extern "C" void* (*DAT_143356368)(unsigned int);
 extern "C" void** sub_141409f60(Struct_141409f60_a1* self /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */) {
     try {
         Struct_141409f60_p* p = (Struct_141409f60_p*)g_bnet_ModDetails_dtor_pItem(0x18);
-        p->unk00 = bnet_CustomData_Value_vftable;
+        p->vtbl = bnet_CustomData_Value_vftable;
         p->unk08 = self->unk08;
-        p->unk00 = bnet_CustomData_Int32Value_vftable;
+        p->vtbl = bnet_CustomData_Int32Value_vftable;
         p->number = self->number;
         *out = p;
         out[1] = (void*)bnet_DeleteObject_08bf0;

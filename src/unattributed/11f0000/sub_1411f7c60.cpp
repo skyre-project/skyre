@@ -15,7 +15,7 @@ namespace {
 // Struct_1411f7c60_container: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411f7c60_container {
     unsigned char _pad_0[0x8];
-    Struct_1411f7c60_unk08_el* unk08;  // 08
+    Struct_1411f7c60_unk08_el* entries;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411f7c60_container) == 0x10, "Struct_1411f7c60_container layout");
 }
@@ -26,7 +26,7 @@ extern "C" void sub_1411f7c60(Struct_1411f7c60_container* container /* src: GUES
                               unsigned int count /* src: GUESS (medium) */) {
     if (count) {
         u64 remaining = count;  // src: GUESS (high) loop counter
-        char* record = (char*)(container->unk08)[startIndex].unk00;  // src: GUESS (medium) first record
+        char* record = (char*)(container->entries)[startIndex].unk00;  // src: GUESS (medium) first record
         do {
             BSPathingLocation_ctor_b65c0(record);
             record += 0x30;

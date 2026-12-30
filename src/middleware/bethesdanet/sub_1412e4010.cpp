@@ -8,7 +8,7 @@ namespace {
 // Struct_1412e4010_ptr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1412e4010_ptr {
     unsigned char _pad_0[0x4B8];
-    unsigned long long unk4B8;  // 4B8
+    unsigned long long userID;  // 4B8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1412e4010_ptr) == 0x4C0, "Struct_1412e4010_ptr layout");
 }
@@ -17,7 +17,7 @@ namespace {
 // Struct_1412e4010_ctx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412e4010_ctx {
     unsigned char _pad_0[0x1A70];
-    char* unk1A70;  // 1A70
+    char* network;  // 1A70  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412e4010_ctx) == 0x1A78, "Struct_1412e4010_ctx layout");
 }
@@ -95,7 +95,7 @@ extern "C" char* sub_1412e4010(char* self /* src: GUESS (medium) */, unsigned lo
     } else {
         Holder h;
         (*(Holder * (**)(void*, Holder*))(*(char**)factory + 0x18))(factory, &h);
-        ((Struct_1412e4010_ptr*)h.ptr)->unk4B8 = key;
+        ((Struct_1412e4010_ptr*)h.ptr)->userID = key;
 
         Out sp;
         bnet_UserRegistry_Find(&sp, key);
@@ -106,7 +106,7 @@ extern "C" char* sub_1412e4010(char* self /* src: GUESS (medium) */, unsigned lo
                 char* obj = bnet_Mods_UpdateMediaRequest_ctor(mem, &SP(sp), media, &h);
                 Holder h2(obj, &bnet_DeleteObject_d7500);
                 Struct_1412e4010_ctx* ctx = (Struct_1412e4010_ctx*)bnet_GetGlobalContext();
-                bnet_Network_StartRequest(ctx->unk1A70, self, &h2);
+                bnet_Network_StartRequest(ctx->network, self, &h2);
                 if (h2.deleter)
                     h2.deleter(h2.ptr);
                 h2.ptr = nullptr;

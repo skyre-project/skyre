@@ -4,7 +4,7 @@ namespace {
 // Struct_140115640_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140115640_a2 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
+    unsigned char chars[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140115640_a2) == 0x10, "Struct_140115640_a2 layout");
 }
@@ -15,7 +15,7 @@ extern "C" long long sub_140115640(void* a1, Struct_140115640_a2* textSlot /* sr
     unsigned long long cap = ((unsigned long long*)textSlot)[4];
     long long result;
     if (cap >= 0x10) {
-        char* p = (char*)*(unsigned long long*)&textSlot->unk08;
+        char* p = (char*)*(unsigned long long*)&textSlot->chars;
         if (cap + 1 >= 0x1000) {
             unsigned long long hdr = *(unsigned long long*)(p - 8);
             if ((unsigned long long)(p - hdr - 8) > 0x1F)
@@ -26,6 +26,6 @@ extern "C" long long sub_140115640(void* a1, Struct_140115640_a2* textSlot /* sr
     }
     ((unsigned long long*)textSlot)[3] = 0;
     ((unsigned long long*)textSlot)[4] = 0xF;
-    *(unsigned char*)&textSlot->unk08 = 0;
+    *(unsigned char*)&textSlot->chars = 0;
     return result;
 }

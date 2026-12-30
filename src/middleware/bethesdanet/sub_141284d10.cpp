@@ -5,7 +5,7 @@ namespace {
 // Struct_141284d10_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141284d10_a1 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char callable[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_141284d10_a1) == 0x10, "Struct_141284d10_a1 layout");
 }
@@ -23,7 +23,7 @@ struct Cleanup {
 
 extern "C" void* sub_141284d10(Struct_141284d10_a1* self /* src: GUESS (medium) */, void* out /* src: GUESS (medium) */, void* buffer /* src: GUESS (medium) */, unsigned long long room /* src: GUESS (medium) */) {
     Cleanup c;
-    long long* r = (long long*)bnet_std_Functional_ctor_7f8c0(&c.v, &self->unk08, buffer, room);
+    long long* r = (long long*)bnet_std_Functional_ctor_7f8c0(&c.v, &self->callable, buffer, room);
     ((long long*)out)[0] = r[0];
     ((long long*)out)[1] = r[1];
     r[0] = 0;

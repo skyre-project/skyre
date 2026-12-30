@@ -9,7 +9,7 @@ namespace {
 // Struct_140ed79f0_DAT_14331c370: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ed79f0_DAT_14331c370 {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* currentDirLocation;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ed79f0_DAT_14331c370) == 0x20, "Struct_140ed79f0_DAT_14331c370 layout");
 }
@@ -21,8 +21,8 @@ namespace {
 // Struct_140ed7a40_DAT_14331c370: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ed7a40_DAT_14331c370 {
     unsigned char _pad_0[0x10];
-    void* unk10;                        // 10
-    void* unk18;                        // 18
+    void* exeLocation;                        // 10  src: GUESS (medium)
+    void* currentDirLocation;                        // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ed7a40_DAT_14331c370) == 0x20, "Struct_140ed7a40_DAT_14331c370 layout");
 }
@@ -41,7 +41,7 @@ void BSResource__Private::RegisterDefaultLocations() {
         BSTSingletonSDMBase_QInstancePtr_pinstanceS_4 = gameRoots;
     }
     BSResource_RegisterLocation_ce470(gameRoots->exeLocation, 0x100);
-    BSResource_RegisterLocation_ce470(((Struct_140ed79f0_DAT_14331c370*)BSTSingletonSDMBase_QInstancePtr_pinstanceS_4)->unk18, 0x100);
+    BSResource_RegisterLocation_ce470(((Struct_140ed79f0_DAT_14331c370*)BSTSingletonSDMBase_QInstancePtr_pinstanceS_4)->currentDirLocation, 0x100);
 }
 
 // sub_140ed7a40  name: BSResource::Private::UnregisterDefaultLocations  // src: FO4_PDB (BSResource::Private::UnregisterDefaultLocations, exact hash of the masked bytes, unique on both sides)
@@ -50,8 +50,8 @@ void BSResource__Private::RegisterDefaultLocations() {
 int BSResource__Private::UnregisterDefaultLocations() {
     SKD_FN(140ed7a40);
     int lastResult;  // src: GUESS (low) (holds the return of the last call)
-    sub_140ece570(((Struct_140ed7a40_DAT_14331c370*)(*(char**)&BSTSingletonSDMBase_QInstancePtr_pinstanceS_4))->unk18);
-    lastResult = sub_140ece570(((Struct_140ed7a40_DAT_14331c370*)(*(char**)&BSTSingletonSDMBase_QInstancePtr_pinstanceS_4))->unk10);  // src: GUESS (low)
+    sub_140ece570(((Struct_140ed7a40_DAT_14331c370*)(*(char**)&BSTSingletonSDMBase_QInstancePtr_pinstanceS_4))->currentDirLocation);
+    lastResult = sub_140ece570(((Struct_140ed7a40_DAT_14331c370*)(*(char**)&BSTSingletonSDMBase_QInstancePtr_pinstanceS_4))->exeLocation);  // src: GUESS (low)
     if ((*(char**)&BSTSingletonSDMBase_QInstancePtr_pinstanceS_4)) {
         lastResult = (int)((PolymorphicObject*)(*(char**)&BSTSingletonSDMBase_QInstancePtr_pinstanceS_4))->DeletingDtor(0);
         (*(char**)&BSTSingletonSDMBase_QInstancePtr_pinstanceS_4) = 0;

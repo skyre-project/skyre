@@ -20,14 +20,14 @@ namespace {
 // Struct_14151ef40_RaceSexMenu_spFaceTintTexture_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14151ef40_RaceSexMenu_spFaceTintTexture_h {
     unsigned char _pad_0[0x2018];
-    unsigned char unk2018[0x8];  // 2018
+    unsigned char depthStencilTargets[0x8];  // 2018  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_14151ef40_RaceSexMenu_spFaceTintTexture_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14151ef40_RaceSexMenu_spFaceTintTexture_el {
-    void* unk00;                        // 00
+    void* texture;                        // 00  src: GUESS (medium)
     unsigned char _pad_8[0x90];         // 08
 };
 }
@@ -70,7 +70,7 @@ namespace {
 // Struct_141520cb0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141520cb0_node {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char next[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141520cb0_node) == 0x10, "Struct_141520cb0_node layout");
 }
@@ -85,7 +85,7 @@ namespace {
 // Struct_141520a10_firstBatch: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141520a10_firstBatch {
     unsigned char _pad_0[0x24];
-    unsigned short unk24;  // 24
+    unsigned short passCount;  // 24  src: GUESS (low)
     unsigned char _pad_26[0x2];
 };
 static_assert(sizeof(Struct_141520a10_firstBatch) == 0x28, "Struct_141520a10_firstBatch layout");
@@ -294,7 +294,7 @@ void BSShaderAccumulator::RenderBatches(unsigned int renderFlags /* src: GUESS (
         int idx /* src: GUESS (medium) */ = GetDepthStencilTarget_MAIN(BSGraphics_gRenderTargetManager);
         void* dev /* src: GUESS (medium) */ = BSGraphics_pContext;
         Opaque_14151ef40_arg2* copyDest /* src: GUESS (medium) */ = (Opaque_14151ef40_arg2*)g_BSShaderAccumulator_RenderBatches_1ef40_ptr;
-        Opaque_14151ef40_arg3* copySource /* src: GUESS (medium) */ = (Opaque_14151ef40_arg3*)((Struct_14151ef40_RaceSexMenu_spFaceTintTexture_el*)((Struct_14151ef40_RaceSexMenu_spFaceTintTexture_h*)BSGraphics_gRenderer)->unk2018)[(long long)idx].unk00;
+        Opaque_14151ef40_arg3* copySource /* src: GUESS (medium) */ = (Opaque_14151ef40_arg3*)((Struct_14151ef40_RaceSexMenu_spFaceTintTexture_el*)((Struct_14151ef40_RaceSexMenu_spFaceTintTexture_h*)BSGraphics_gRenderer)->depthStencilTargets)[(long long)idx].texture;
         ((void (*)(void*, void*, void*))(*(ID3D11DeviceContext_vtbl**)dev)->CopyResource)(dev, copyDest, copySource);
     }
 
@@ -813,7 +813,7 @@ char BSShaderAccumulator::RenderBatches_141520a10(NiCamera* cameraValue /* src: 
 
     if (ImageSpaceEffectRefraction_bClearedNormalsTexture) {
         Struct_141520a10_firstBatch* firstBatch = (Struct_141520a10_firstBatch*)this->batchRenderer->geometryGroups[6];  // src: GUESS (medium)
-        if (firstBatch->unk24 > 0) {
+        if (firstBatch->passCount > 0) {
             BSGraphics_Renderer_SetRenderTarget(BSGraphics_gRenderTargetManager, 0, 0xD, 4, 1);
             ((BSGraphics__State*)g_BSGraphics_ShadowSampleSet)->SetCameraData((NiCamera*)(*(uint64_t*)&this->camera), 0);
             Struct_14155dec0* firstBatchRef = (Struct_14155dec0*)this->batchRenderer->geometryGroups[6];  // src: GUESS (low)
@@ -830,7 +830,7 @@ char BSShaderAccumulator::RenderBatches_141520a10(NiCamera* cameraValue /* src: 
     BSBatchRenderer_ClearGeometryGroupPasses((Struct_14155dec0*)this->batchRenderer->geometryGroups[6]);
 
     Struct_141520a10_firstBatch* secondBatch = (Struct_141520a10_firstBatch*)this->batchRenderer->geometryGroups[5];  // src: GUESS (medium)
-    if (secondBatch->unk24 > 0) {
+    if (secondBatch->passCount > 0) {
         ImageSpaceEffectRefraction_bActive = true;
         if (!batchedFirst) {
             if (!ImageSpaceEffectRefraction_bClearedNormalsTexture) {
@@ -884,7 +884,7 @@ long long BSShaderAccumulator::ResetAccumulator() {
         // Unlink and release each node of the list at +0x60 before clearing the count at +0x58.
         Struct_141520cb0_node* node = (Struct_141520cb0_node*)renderer->activePassIndexList.unk00;  // src: GUESS (medium)
         while (node) {
-            void** nextLink = (void**)&node->unk08;  // src: GUESS (medium)
+            void** nextLink = (void**)&node->next;  // src: GUESS (medium)
             node = (Struct_141520cb0_node*)*nextLink;
             *nextLink = 0;
             BSBatchRenderer_ReturnPassListNodeToPool((BSSimpleListNode*)renderer->activePassIndexList.unk00, (void**)g_BSBatchRenderer_GeometryGroup_Render_data);
@@ -899,7 +899,7 @@ namespace {
 // Struct_141521190_target_a: the arrays this code reads in it (one element each, the length is not known); src: SHAPE (class not known)
 struct Struct_141521190_target_a {
     unsigned char _pad_0[0x70];
-    void* unk70[1];  // 70
+    void* geometryGroups[1];  // 70  src: GUESS (low) (field of BSBatchRenderer)
 };
 }
 
@@ -915,7 +915,7 @@ long long BSShaderAccumulator::RenderBatchGroup(int dataA /* src: GUESS (low) */
     target = this->batchRenderer;
     if (groupIndex > -1) {
         // groupIndex selects a per-group entry in the renderer's 0x130 table
-        slot = *(long long**)&((Struct_141521190_target_a*)target)->unk70[groupIndex];
+        slot = *(long long**)&((Struct_141521190_target_a*)target)->geometryGroups[groupIndex];
         target = (BSBatchRenderer*)(*slot);
     }
     this->currentPass = 0;

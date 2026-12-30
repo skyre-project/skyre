@@ -14,7 +14,7 @@ namespace {
 struct Struct_140c07560_a {
     unsigned char _pad_0[0x8];
     int newsize;                          // 08  src: GUESS (low)
-    unsigned int unk0C;                 // 0C
+    unsigned int capacityAndFlags;                 // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c07560_a) == 0x10, "Struct_140c07560_a layout");
 }
@@ -23,7 +23,7 @@ extern "C" void hkMemUtil_MemMove(void*, void*, int);  // 140aaaa10
 extern "C" void sub_140c07560(Struct_140c07560_a* a, hkMemoryAllocator* b, int c, int d, long long* e, int f) {
     int size = ((long long*)a)[1];
     long long cnt = f;
-    unsigned cap = a->unk0C & 0x3fffffff;
+    unsigned cap = a->capacityAndFlags & 0x3fffffff;
     long long ic = c;
     int newsize = (size - d) + f;
     if ((int)cap < newsize && (int)cap < newsize) {

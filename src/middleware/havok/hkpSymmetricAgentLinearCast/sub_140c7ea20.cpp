@@ -10,7 +10,7 @@ namespace {
 // Struct_140c7ea20_c: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c7ea20_c {
     unsigned char _pad_0[0x3040];
-    unsigned char unk3040[0x8];  // 3040  src: SHAPE (embedded object: address only)
+    unsigned char vertices[0x8];  // 3040  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c7ea20_c) == 0x3048, "Struct_140c7ea20_c layout");
 }
@@ -56,7 +56,7 @@ extern "C" void sub_140c7ea20(__m128* self, hkpCdBody* bodyA /* src: GUESS (medi
         c->b48 = countB;
         unsigned short lastWord = c->w[0];
         int idx = (int)countA + ((int)countB - 1);
-        unsigned short* W = (unsigned short*)((Struct_140c7ea20_c*)c)->unk3040;
+        unsigned short* W = (unsigned short*)((Struct_140c7ea20_c*)c)->vertices;
         unsigned short t = W[idx];
         W[0] = t;
         W[idx] = lastWord;

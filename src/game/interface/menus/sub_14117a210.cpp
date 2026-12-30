@@ -17,7 +17,7 @@ struct Struct_14117a210_self {
     float rectRight;                        // 14  src: GUESS (low)
     float rectBottom;                        // 18  src: GUESS (low)
     unsigned char _pad_1C[0xC];
-    float unk28;                        // 28
+    float cursorSpeed;                        // 28  src: GUESS (low)
     int showCursorResult;                          // 2C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14117a210_self) == 0x30, "Struct_14117a210_self layout");
@@ -36,10 +36,10 @@ struct TagScope {
     char* p;
     unsigned old;
     TagScope(char* base, unsigned v) : p(base) {
-        old = ((ModuleTls*)p)->allocTag;
-        ((ModuleTls*)p)->allocTag = v;
+        old = ((ModuleTls*)p)->memContext;
+        ((ModuleTls*)p)->memContext = v;
     }
-    ~TagScope() { ((ModuleTls*)p)->allocTag = old; }
+    ~TagScope() { ((ModuleTls*)p)->memContext = old; }
 };
 }
 
@@ -67,6 +67,6 @@ extern "C" int sub_14117a210(Struct_14117a210_self* self /* src: GUESS (high) */
             } while (showCursorResult >= 0);
         }
     }
-    self->unk28 = (self->rectRight - self->rectLeft) * kFloat_0p00078125;
+    self->cursorSpeed = (self->rectRight - self->rectLeft) * kFloat_0p00078125;
     return showCursorResult;  // src: GUESS (low)
 }

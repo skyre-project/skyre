@@ -14,7 +14,7 @@ namespace {
 // Struct_1402a4ca0_a4: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402a4ca0_a4 {
     unsigned char _pad_0[0xE4];
-    unsigned char unkE4[0x4];  // E4  src: SHAPE (embedded object: address only)
+    unsigned char worldBound[0x4];  // E4  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402a4ca0_a4) == 0xE8, "Struct_1402a4ca0_a4 layout");
 }
@@ -116,7 +116,7 @@ ImageSpaceModifierInstanceRB* ImageSpaceModifierInstanceRB::Construct_1402a4ca0(
     this->unk70 = 0;
     if (modifier) {
         alignas(8) char valueStorage[8];  // sub_1414eed20 -> sub_141566070 writes 8 bytes (two floats)
-        ImageSpaceManager_GetRadialBlurCenterFromWorldBound((const NiBound*)((Struct_1402a4ca0_a4*)modifier)->unkE4, valueStorage);
+        ImageSpaceManager_GetRadialBlurCenterFromWorldBound((const NiBound*)((Struct_1402a4ca0_a4*)modifier)->worldBound, valueStorage);
     }
     this->unk48 = value0;
     this->rampUp = value3;

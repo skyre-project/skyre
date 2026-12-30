@@ -6,8 +6,8 @@ namespace {
 // Struct_140aa3f40_out: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140aa3f40_out {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x10];          // 10  src: SHAPE (embedded object: address only)
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
+    unsigned char yAxis[0x10];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char zAxis[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140aa3f40_out) == 0x28, "Struct_140aa3f40_out layout");
 }
@@ -40,6 +40,6 @@ extern "C" void sub_140aa3f40(Struct_140aa3f40_out* out, const float* quat) {
     __m128 sh = _mm_shuffle_ps(p7x, p7x, 0xb1);
     __m128 hi = _mm_movehl_ps(r1, sh);
     hi = _mm_shuffle_ps(hi, x5, 0x8d);
-    *(__m128*)out->unk10 = sh;
-    *(__m128*)out->unk20 = hi;
+    *(__m128*)out->yAxis = sh;
+    *(__m128*)out->zAxis = hi;
 }

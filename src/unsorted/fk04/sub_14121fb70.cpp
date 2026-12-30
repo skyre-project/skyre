@@ -7,7 +7,7 @@ namespace {
 // Struct_14121fb70_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14121fb70_a1 {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* entries;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14121fb70_a1) == 0x10, "Struct_14121fb70_a1 layout");
 }
@@ -32,7 +32,7 @@ struct Entry64 {
 }  // namespace
 
 extern "C" void sub_14121fb70(Struct_14121fb70_a1* buffer /* src: GUESS (low) */, unsigned int idx, unsigned int count) {
-    char* p = (char*)buffer->unk08 + ((uint64_t)idx << 6);
+    char* p = (char*)buffer->entries + ((uint64_t)idx << 6);
     if (count) {
         char* cur = p + 0x14;
         size_t n = count;

@@ -12,7 +12,7 @@ namespace {
 // Struct_1403bbb40_DAT_14219e5c0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403bbb40_DAT_14219e5c0 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char sinks[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of UI)
 };
 static_assert(sizeof(Struct_1403bbb40_DAT_14219e5c0) == 0x10, "Struct_1403bbb40_DAT_14219e5c0 layout");
 }
@@ -24,7 +24,7 @@ extern "C" char desc_1420e0000[];
 namespace {
 // Struct_1403bbb40_cur: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403bbb40_cur {
-    void* unk00;                        // 00
+    void* npc;                        // 00  src: GUESS (medium)
     void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403bbb40_cur) == 0x10, "Struct_1403bbb40_cur layout");
@@ -95,7 +95,7 @@ void* TESNPC::Destruct() {
         if (g_TESNPC_pNPCItemListNode || g_TESNPC_data_3) {
             cur = (Struct_1403bbb40_cur*)&g_TESNPC_data_3;
             prev = &g_TESNPC_data_3;
-            while (cur->unk00 != (void*)this) {
+            while (cur->npc != (void*)this) {
                 prev = (void**)cur;
                 cur = (Struct_1403bbb40_cur*)cur->next;
                 if (!cur)
@@ -122,7 +122,7 @@ void* TESNPC::Destruct() {
     }
 LABEL_14:
     if (UI_pInstance)
-        ::BSTEventSource_UnregisterSink(((Struct_1403bbb40_DAT_14219e5c0*)UI_pInstance)->unk08, &(*(void**)&static_cast<BSTEventSink&>(*(this))));
+        ::BSTEventSource_UnregisterSink(((Struct_1403bbb40_DAT_14219e5c0*)UI_pInstance)->sinks, &(*(void**)&static_cast<BSTEventSink&>(*(this))));
     BSFixedString_Release(&this->shortName);
     (*(void**)&static_cast<BSTEventSink&>(*(this))) = BSTEventSink_MenuOpenCloseEvent_vftable;
     BaseFormComponent_dtor_daab0(&(*(void**)&static_cast<BGSOverridePackCollection&>(*(this))));

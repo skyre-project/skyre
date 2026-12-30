@@ -11,8 +11,8 @@ struct MemoryManager;
 namespace {
 // Struct_1414dcff0_block: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414dcff0_block {
-    void* unk00;                        // 00
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
+    void* count;                        // 00  src: GUESS (medium)
+    unsigned char elements[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414dcff0_block) == 0x10, "Struct_1414dcff0_block layout");
 }
@@ -29,7 +29,7 @@ extern "C" void operator_delete_array_sized(void* block, unsigned long long size
 namespace {
 // Struct_1414dd140_arrayPtr: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1414dd140_arrayPtr {
-    unsigned long long unk00;  // 00
+    unsigned long long count;  // 00  src: GUESS (medium)
 };
 }
 namespace {
@@ -37,7 +37,7 @@ namespace {
 struct Struct_1414dd140_src {
     unsigned char _pad_0[0x8];
     unsigned short paramCount;               // 08  src: GUESS (medium)
-    unsigned short unk0A;               // 0A
+    unsigned short totalEntryCount;               // 0A  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414dd140_src) == 0xC, "Struct_1414dd140_src layout");
 }
@@ -75,8 +75,8 @@ void* BSScript__Internal__VDescTable::VDescTable(unsigned short firstCount /* sr
                 MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
             Struct_1414dcff0_block* block = (Struct_1414dcff0_block*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, allocBytes, 0, 0);  // src: GUESS (medium) allocation with count header
             if (block) {
-                block->unk00 = (void*)count;  // count header precedes the element array
-                data = &block->unk08;
+                block->count = (void*)count;  // count header precedes the element array
+                data = &block->elements;
                 EHVectorConstructorIterator(data, 0x10, count, sub_1414dd680, BSFixedString_Release_Thunk_dd6b0);
             }
             self->entries = data;  // element array pointer lives at offset 0
@@ -111,14 +111,14 @@ long long BSScript__Internal__VDescTable::Adopt(void* src__p) {
     if (arrayPtr) {
         long long* arrayHeader = (long long*)(arrayPtr - 8);  // src: GUESS (medium)  element count stored 8 bytes before data
         // Destroy each element, then free the block that starts at the count header.
-        CRT_EHVectorDestructorIterator((void*)arrayPtr, 0x10, ((Struct_1414dd140_arrayPtr*)arrayPtr)[-1].unk00, BSFixedString_Release_Thunk_dd6b0);
+        CRT_EHVectorDestructorIterator((void*)arrayPtr, 0x10, ((Struct_1414dd140_arrayPtr*)arrayPtr)[-1].count, BSFixedString_Release_Thunk_dd6b0);
         operator_delete_array_sized(arrayHeader, 0x10ULL * (*(unsigned long long*)arrayHeader) + 8);
         dst->entries = 0;
     }
     // Move the handle: copy the data pointer, the 16-bit field at +8, and the 16-bit field at +0xa.
     dst->entries = *(long long*)src;
     dst->paramCount = src->paramCount;
-    unsigned short bits = src->unk0A;  // src: GUESS (low)
+    unsigned short bits = src->totalEntryCount;  // src: GUESS (low)
     dst->totalEntryCount = bits;
     *(long long*)src = 0;
     *(unsigned int*)&src->paramCount = 0;

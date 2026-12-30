@@ -9,7 +9,7 @@ namespace {
 // Struct_1410d42c0_v3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410d42c0_v3 {
     unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
+    unsigned short memSize;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410d42c0_v3) == 0xA, "Struct_1410d42c0_v3 layout");
 }
@@ -22,6 +22,6 @@ extern "C" __int64 sub_1410d42c0(__int64 world /* src: GUESS (medium) */) {
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = tls->heap;
     Struct_1410d42c0_v3* simulation = (Struct_1410d42c0_v3*)obj->blockAlloc(0x70);
-    simulation->unk08 = 0x70;
+    simulation->memSize = 0x70;
     return hkpContinuousSimulation_ctor(simulation, world);
 }

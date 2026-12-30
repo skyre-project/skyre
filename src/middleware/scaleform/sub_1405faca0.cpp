@@ -7,7 +7,7 @@ namespace {
 // Struct_1405faca0_DAT_1432049c0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405faca0_DAT_1432049c0 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char requestList[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405faca0_DAT_1432049c0) == 0x10, "Struct_1405faca0_DAT_1432049c0 layout");
 }
@@ -32,7 +32,7 @@ extern "C" void sub_1405faca0(int requestKind /* src: GUESS (medium) */, void* k
     static_assert(sizeof(slf_v7_t2) <= 0x20, "splitlocal_fix: v9 overruns its retail slot");
     try {
         BSStringRecord_InitEmpty(&recordTag);
-        if (BNETRequestList_Take(((Struct_1405faca0_DAT_1432049c0*)g_pRequester)->unk08, key, &recordTag))
+        if (BNETRequestList_Take(((Struct_1405faca0_DAT_1432049c0*)g_pRequester)->requestList, key, &recordTag))
             sub_1405f9d00(g_pRequester, requestKind, &recordTag, responseCtx);
         FreeBlockAndNull(secondBlock);
         FreeBlockAndNull(firstBlock);

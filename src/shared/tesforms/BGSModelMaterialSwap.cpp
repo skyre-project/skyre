@@ -106,7 +106,7 @@ namespace {
 // Struct_1401edbc0_hit: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401edbc0_hit {
     unsigned char _pad_0[0x30];
-    int unk30;  // 30
+    int numAlternateTextures;  // 30  src: GUESS (low) (field of TESModelTextureSwap)
 };
 }
 extern "C" char DAT_1420db9f8[];
@@ -133,5 +133,5 @@ bool BGSModelMaterialSwap::HasMaterialSwap(TESForm* self, TESObjectREFR* key /* 
         if (!hit)
             return false;
     }
-    return hit->unk30 != 0;
+    return hit->numAlternateTextures != 0;
 }

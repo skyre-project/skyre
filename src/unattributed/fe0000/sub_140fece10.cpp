@@ -4,7 +4,7 @@
 namespace {
 // Struct_140fece10_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fece10_slot {
-    void* unk00;  // 00
+    void* buffer;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140fece10_slot) == 0x8, "Struct_140fece10_slot layout");
 }
@@ -13,7 +13,7 @@ extern "C" void crt_NiFree(const char* a);  // 140eaca30
 
 extern "C" void sub_140fece10(Struct_140fece10_slot* slot /* src: GUESS (low) */) {
     try {
-        crt_NiFree((char*)slot->unk00);
+        crt_NiFree((char*)slot->buffer);
     } catch (...) {
         throw;
     }

@@ -7,7 +7,7 @@ namespace {
 // Struct_140b70950_n: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b70950_n {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* child;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b70950_n) == 0x20, "Struct_140b70950_n layout");
 }
@@ -17,7 +17,7 @@ extern "C" unsigned long long sub_140b70950(unsigned short* n, hkpConstraintInfo
     unsigned short t = *n;
     while (0x19 < t) {
         idx = n[9];
-        n = (unsigned short*)((Struct_140b70950_n*)n)->unk18;
+        n = (unsigned short*)((Struct_140b70950_n*)n)->child;
         t = *n;
     }
     if (*n != 0x19 && *n != 1) {

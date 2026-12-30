@@ -14,10 +14,10 @@ namespace {
 // Struct_140ec9580_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ec9580_self {
     unsigned char _pad_0[0x28];
-    Struct_140ec9580_unk28_el* unk28;  // 28
+    Struct_140ec9580_unk28_el* entries;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ec9580_self) == 0x30, "Struct_140ec9580_self layout");
 }
 extern "C" void* sub_140ec9580(Struct_140ec9580_self* self, unsigned idx) {
-    return (self->unk28)[(unsigned long long)idx].unk00;
+    return (self->entries)[(unsigned long long)idx].unk00;
 }

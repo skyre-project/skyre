@@ -21,7 +21,7 @@ namespace {
 // Struct_140264370_a0: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140264370_a0 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int formFlags;  // 10  src: GUESS (low) (field of TESObjectSTAT)
 };
 }
 extern "C" char DAT_1417e1430[];
@@ -197,7 +197,7 @@ void BGSMovableStatic::InitItemImpl_140264370() {
     SKD_FN(140264370);
     // `this` is the TESObjectSTAT sub-object at +0x20 (retail: BGSMovableStatic's vtable for TESObjectSTAT, slot 0x13); the object is `outer`
     BGSMovableStatic* outer = reinterpret_cast<BGSMovableStatic*>(reinterpret_cast<char*>(this) - 0x20);
-    if (((((Struct_140264370_a0*)this)->unk10) >> 3 & 1) == 0) {
+    if (((((Struct_140264370_a0*)this)->formFlags) >> 3 & 1) == 0) {
         BGSMovableStatic* ctx = this;  // src: GUESS (medium) resolved context for the callees
         if ((long long)this == 0x20) {
             ctx = nullptr;  // raw value 0x20 means no context

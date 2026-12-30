@@ -10,7 +10,7 @@ namespace {
 // Struct_1403bb0e0_form: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403bb0e0_form {
     unsigned char _pad_0[0x50];
-    unsigned char unk50[0x8];  // 50  src: SHAPE (embedded object: address only)
+    unsigned char name[0x8];  // 50  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403bb0e0_form) == 0x58, "Struct_1403bb0e0_form layout");
 }
@@ -45,7 +45,7 @@ extern "C" void sub_1403bb0e0(Struct_1403b96d0* src /* src: GUESS (medium) */, c
         do {
             Struct_1403bb0e0_form* form = (Struct_1403bb0e0_form*)((char**)src->unk08)[i];  // src: GUESS (medium) form pointer from src array
             if (form) {
-                const char* formString = (char*)&form->unk50;  // src: GUESS (medium) string-like field of form
+                const char* formString = (char*)&form->name;  // src: GUESS (medium) string-like field of form
                 Functor f;
                 f.vt = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
                 f.owner = dst;

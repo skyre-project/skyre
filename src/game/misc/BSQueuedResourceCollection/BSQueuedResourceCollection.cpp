@@ -98,7 +98,7 @@ namespace {
 // Struct_140fd8980_retVal: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fd8980_retVal {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int stateAndRefCount;  // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fd8980_retVal) == 0x10, "Struct_140fd8980_retVal layout");
 }
@@ -107,7 +107,7 @@ namespace {
 // Struct_14025d8f0_entryObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14025d8f0_entryObj {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int stateAndRefCount;  // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14025d8f0_entryObj) == 0x10, "Struct_14025d8f0_entryObj layout");
 }
@@ -182,7 +182,7 @@ namespace {
 struct Struct_140fd7e20_arr {
     int flags;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];
-    unsigned char unk08[0x20];          // 08
+    unsigned char entries[0x20];          // 08  src: GUESS (medium)
     unsigned int count;                 // 28  src: GUESS (low)
     unsigned char _pad_2C[0x4];
 };
@@ -443,7 +443,7 @@ unsigned BSQueuedResourceCollection::DoGetBusyHandleCount_EntryDB() {
             Struct_14025d8f0_entryObj* entryObj = (Struct_14025d8f0_entryObj*)*(char**)(base + byteOffset);  // src: GUESS (medium) (first pointer of entry)
             unsigned hit = 0;  // src: GUESS (high) (1 when state bits are clear)
             if (entryObj)
-                hit = (((entryObj->unk0C & 0x70000000u) - 0x10000000u) & 0xefffffffu) == 0;
+                hit = (((entryObj->stateAndRefCount & 0x70000000u) - 0x10000000u) & 0xefffffffu) == 0;
             matchCount += hit;
             byteOffset += 0x10;
             --remaining;
@@ -534,8 +534,8 @@ long long BSQueuedResourceCollection::FlushEntries() {
             ret = (unsigned long long)slot->handle;
             if (ret) {
                 int retriesLeft = 8;  // src: GUESS (low) retry budget for the flush call
-                volatile unsigned int flags = slot->handle->unk0C & 0x70000000;  // src: GUESS (medium) entry flag bits
-                for (;; flags = slot->handle->unk0C & 0x70000000) {
+                volatile unsigned int flags = slot->handle->stateAndRefCount & 0x70000000;  // src: GUESS (medium) entry flag bits
+                for (;; flags = slot->handle->stateAndRefCount & 0x70000000) {
                     ret = flags;
                     if (!flags || flags == 0x30000000 || flags == 0x40000000 || flags == 0x50000000)
                         break;
@@ -638,8 +638,8 @@ long long BSQueuedResourceCollection::Run_140547590() {
             if (lastFlags) {
                 // retry the deferred-job pump a few times before forcing the finish
                 int retriesLeft = 8;  // src: GUESS (low)
-                volatile unsigned int flag = entryPtr->handle->unk0C & 0x70000000;  // src: GUESS (medium)
-                for (;; flag = entryPtr->handle->unk0C & 0x70000000) {
+                volatile unsigned int flag = entryPtr->handle->stateAndRefCount & 0x70000000;  // src: GUESS (medium)
+                for (;; flag = entryPtr->handle->stateAndRefCount & 0x70000000) {
                     lastFlags = flag;
                     if (!flag || flag == 0x30000000 || flag == 0x40000000 || flag == 0x50000000)
                         break;
@@ -692,7 +692,7 @@ void BSQueuedResourceCollection::ClearEntries() {
     SKD_FN(140fd7e20);
     Struct_140fd7e20_arr* arr = (Struct_140fd7e20_arr*)&this->entryCapacity;  // src: GUESS (medium) record array at this+0x58
     int flags = arr->flags;  // src: GUESS (low) sign bit gates the indirect pointer
-    void** recs = (void**)&arr->unk08;  // src: GUESS (medium) inline or heap record storage
+    void** recs = (void**)&arr->entries;  // src: GUESS (medium) inline or heap record storage
     void** ptr = recs;  // src: GUESS (low) base of records to tear down
     if (flags >= 0)
         ptr = (void**)*recs;
@@ -733,7 +733,7 @@ long long BSQueuedResourceCollection::FlushResources() {
         retVal = (Struct_140fd8980_retVal*)*entry;
         if (retVal) {
             int retries = 8;  // src: GUESS (low) helper call budget
-            volatile unsigned typeBits = retVal->unk0C & 0x70000000;  // src: GUESS (medium) type bits of entry
+            volatile unsigned typeBits = retVal->stateAndRefCount & 0x70000000;  // src: GUESS (medium) type bits of entry
             for (;; typeBits = ((Struct_140508860*)(*entry))->stateAndRefCount & 0x70000000) {
                 retVal = (Struct_140fd8980_retVal*)typeBits;
                 if (!typeBits || typeBits == 0x30000000 || typeBits == 0x40000000 || typeBits == 0x50000000)

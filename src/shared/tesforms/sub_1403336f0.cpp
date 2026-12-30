@@ -11,7 +11,7 @@ namespace {
 // Struct_1403336f0_ownerClass: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403336f0_ownerClass {
     unsigned char _pad_0[0x1C0];
-    char* unk1C0;  // 1C0
+    char* npcClass;  // 1C0  src: GUESS (low) (field of TESNPC)
 };
 static_assert(sizeof(Struct_1403336f0_ownerClass) == 0x1C8, "Struct_1403336f0_ownerClass layout");
 }
@@ -35,7 +35,7 @@ extern "C" char sub_1403336f0(TESObjectREFR* self /* src: GUESS (medium) */, TES
     if (classForm && (char)classForm->formType == 0xa)
         matchForm = (char*)classForm;
     matchValue = 0.0;
-    if (ownerClass && matchForm && ownerClass->unk1C0 == matchForm) {
+    if (ownerClass && matchForm && ownerClass->npcClass == matchForm) {
         matchValue = 1.0;
         *outValue = 0x3ff0000000000000ULL;  // IEEE-754 bit pattern of 1.0
     }

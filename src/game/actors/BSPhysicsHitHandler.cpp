@@ -38,7 +38,7 @@ namespace {
 // Struct_1407dc630_entries: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1407dc630_entries {
     unsigned char _pad_0[0x18];
-    unsigned int unk18;  // 18
+    unsigned int actorHandle;  // 18  src: GUESS (medium)
 };
 }
 
@@ -46,7 +46,7 @@ namespace {
 // Struct_1407dc630_slot: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1407dc630_slot {
     unsigned char _pad_0[0x18];
-    unsigned int unk18;  // 18
+    unsigned int actorHandle;  // 18  src: GUESS (medium)
 };
 }
 namespace {
@@ -243,13 +243,13 @@ unsigned char BSPhysicsHitHandler::Remove(Actor* target /* src: GUESS (medium) *
         if (mode >= 0)
             entries = *(char**)entries;
         unsigned long long offset = (unsigned long long)index << 5;  // src: GUESS (medium)
-        if (((Struct_1407dc630_entries*)((char*)entries + offset))->unk18 == key) {
+        if (((Struct_1407dc630_entries*)((char*)entries + offset))->actorHandle == key) {
             // Re-resolve the base to write the matched entry's stamp.
             char* slot = (char*)&self->unk10;  // src: GUESS (medium)
             found = 1;
             if (mode >= 0)
                 slot = *(char**)slot;
-            ((Struct_1407dc630_slot*)((char*)slot + offset))->unk18 = (*(unsigned int*)&BSUntypedPointerHandle_16_10_hNull);
+            ((Struct_1407dc630_slot*)((char*)slot + offset))->actorHandle = (*(unsigned int*)&BSUntypedPointerHandle_16_10_hNull);
             sub_1407dc760(target);
         }
     }

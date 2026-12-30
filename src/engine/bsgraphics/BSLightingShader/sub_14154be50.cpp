@@ -6,7 +6,7 @@ namespace {
 // Struct_14154be50_DAT_1420cff48: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14154be50_DAT_1420cff48 {
     unsigned char _pad_0[0x52];
-    unsigned char unk52;  // 52
+    unsigned char constantOffset;  // 52  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14154be50_DAT_1420cff48) == 0x53, "Struct_14154be50_DAT_1420cff48 layout");
 }
@@ -15,7 +15,7 @@ namespace {
 // Struct_14154be50_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14154be50_owner {
     unsigned char _pad_0[0x8];
-    float* unk08;  // 08; src: GUESS (confidence: low) (read off the code: owner->unk08 -> float*)
+    float* mappedConstants;  // 08; src: GUESS (confidence: low) (read off the code: owner->unk08 -> float*); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14154be50_owner) == 0x10, "Struct_14154be50_owner layout");
 }
@@ -28,7 +28,7 @@ extern "C" float DAT_1420cff64;
 
 extern "C" float* sub_14154be50(Struct_14154be50_owner* owner /* src: GUESS (low) */, char* extra /* src: GUESS (low) */, int mode /* src: GUESS (medium) */) {
     // outSlot: float slot inside owner's pointed-to array, index taken from a global
-    float* outSlot = owner->unk08 + ((Struct_14154be50_DAT_1420cff48*)BSGraphics_pDefaultContext)->unk52;  // src: GUESS (medium)
+    float* outSlot = owner->mappedConstants + ((Struct_14154be50_DAT_1420cff48*)BSGraphics_pDefaultContext)->constantOffset;  // src: GUESS (medium)
     float* accumData = (float*)BSShaderManager_GetCurrentAccumulator();  // src: GUESS (medium) (returned by BSShaderAccumulator::GetCurrentAccumulator)
     // mode 1 hands the accumulator offset straight to the transform helper
     if (mode == 1)

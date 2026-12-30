@@ -21,8 +21,8 @@ namespace {
 // Struct_140b6de30_island: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b6de30_island {
     unsigned char _pad_0[0x60];
-    void* unk60;                        // 60
-    unsigned int unk68;                 // 68
+    void* entities;                        // 60  src: GUESS (medium)
+    unsigned int entityCount;                 // 68  src: GUESS (medium)
     unsigned char _pad_6C[0x4];
 };
 static_assert(sizeof(Struct_140b6de30_island) == 0x70, "Struct_140b6de30_island layout");
@@ -70,7 +70,7 @@ extern "C" void sub_140b6de30(hkpSimulation* simulation /* src: GUESS (high) */,
         int64_t off = 0;
         do {
             Struct_140b6de30_island* island = (Struct_140b6de30_island*)*(char**)((char*)w1->activeSimulationIslands.data + off);
-            hkpSimulation_collideEntitiesBroadPhaseDiscrete(island->unk60, island->unk68, simulation->world);
+            hkpSimulation_collideEntitiesBroadPhaseDiscrete(island->entities, island->entityCount, simulation->world);
             if (hkOutOfMemoryState == 1)
                 goto unlock_exit;
             ++i;

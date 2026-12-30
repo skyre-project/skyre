@@ -5,7 +5,7 @@ namespace {
 // Struct_14145fab0_self: a record only this function uses, as far as it is known; src: SHAPE (the class is OwnedPointer, field names from there)
 struct Struct_14145fab0_self {
     void* object;                        // 00
-    void* unk08;                        // 08
+    void* deleter;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14145fab0_self) == 0x10, "Struct_14145fab0_self layout");
 }
@@ -16,7 +16,7 @@ extern "C" void* sub_14145fab0(Struct_14145fab0_self* self, void** src) {
         void* v = *src;
         *src = 0;
         self->object = v;
-        self->unk08 = ((char*)&bnet_DeleteObject_5d000);
+        self->deleter = ((char*)&bnet_DeleteObject_5d000);
         return self;
     } catch (...) {
         throw;

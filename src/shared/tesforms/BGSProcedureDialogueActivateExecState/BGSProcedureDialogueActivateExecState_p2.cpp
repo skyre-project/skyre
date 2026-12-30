@@ -15,7 +15,7 @@ namespace {
 // Struct_140462f70_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140462f70_owner {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140462f70_owner) == 0x10, "Struct_140462f70_owner layout");
@@ -88,7 +88,7 @@ void** BGSProcedureDialogueActivateExecState::Destruct() {
     this->RecycleChildren();
     BGSTopicSubtypeUnion_dtor(&this->topicSelection[0]);
     Struct_140462f70_owner* owner = (Struct_140462f70_owner*)this->pathRequest;  // src: GUESS (low) refcounted object at +0x18
-    if (owner && _InterlockedExchangeAdd((volatile long*)&owner->unk08, -1) == 1) {
+    if (owner && _InterlockedExchangeAdd((volatile long*)&owner->refCount, -1) == 1) {
         ((PolymorphicObject*)owner)->DeletingDtor(1);
     }
     (*(void**)this) = IProcedureTreeExecState_vftable;

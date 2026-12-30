@@ -31,7 +31,7 @@ extern "C" char sub_14033b1a0(TESObjectREFR* self /* src: GUESS (low) */, Opaque
                 *outRank = (double)(float)BGSRelationship_iNumericValueForRelationShip[BGSRelationship_GetRelationshipLevel_a4a80(rankTable)];
             // TLS slot holds per-thread data; flag at +0x600 enables debug logging
             ModuleTlsBlock* tlsData = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
-            if (tlsData->unk600)
+            if (tlsData->systemOutput)
                 ConsoleLog_PrintLine(g_pConsoleLog, "GetHighestRelationshipRank >> %0.2f", *outRank);
         }
     }

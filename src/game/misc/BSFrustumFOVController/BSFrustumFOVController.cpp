@@ -37,7 +37,7 @@ namespace {
 // Struct_140f8d890_targetBytes: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f8d890_targetBytes {
     unsigned char _pad_0[0x154];
-    float unk154;  // 154
+    float halfWidth;  // 154  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140f8d890_targetBytes) == 0x158, "Struct_140f8d890_targetBytes layout");
 }
@@ -102,7 +102,7 @@ struct TagScope_140f8d610 {
 BSFrustumFOVController* BSFrustumFOVController::CreateClone(Opaque_140f8d4e0_cloning* kCloning /* name src: FO4_PDB */) {
     SKD_FN(140f8d4e0);
     ModuleTlsBlock** tlsSlots = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium)
-    int* tagSlot = (int*)&tlsSlots[g_tls_index]->allocTag;  // src: GUESS (medium)
+    int* tagSlot = (int*)&tlsSlots[g_tls_index]->memContext;  // src: GUESS (medium)
     TagScope tag(tagSlot);
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
@@ -209,7 +209,7 @@ void BSFrustumFOVController::GetTargetFloatValue(float* fValue /* name src: FO4_
     SKD_FN(140f8d890);
     // target's bytes at +0x154 are not in a shown header, so the field is read through a char*
     Struct_140f8d890_targetBytes* targetBytes = (Struct_140f8d890_targetBytes*)this->target;  // src: GUESS (medium)
-    float atanResult = atanf_a9936(targetBytes->unk154);  // src: GUESS (medium)
+    float atanResult = atanf_a9936(targetBytes->halfWidth);  // src: GUESS (medium)
     *fValue = atanResult + atanResult;
 }
 #pragma float_control(pop)

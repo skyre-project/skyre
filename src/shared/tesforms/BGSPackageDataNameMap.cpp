@@ -93,7 +93,7 @@ namespace {
 // Struct_14044cf40_table: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14044cf40_table {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x10];          // 08  src: SHAPE (embedded object: address only)
+    unsigned char nameMap[0x10];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BGSPackageDataNameMap)
     unsigned int entryCount;                 // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14044cf40_table) == 0x1C, "Struct_14044cf40_table layout");
@@ -298,7 +298,7 @@ u64* BGSPackageDataNameMap::SetName(char key /* src: GUESS (medium) */, const ch
     SKD_FN(14044cf40);
     Struct_14044cf40_table* table /* src: GUESS (medium) */ = (Struct_14044cf40_table*)this;
     unsigned int entryCount = table->entryCount;  // src: GUESS (medium) element count at +0x18
-    char** buffer = (char**)&table->unk08;  // src: GUESS (low) entry storage sub-object at +0x8
+    char** buffer = (char**)&table->nameMap;  // src: GUESS (low) entry storage sub-object at +0x8
     unsigned int foundIdx = 0xFFFFFFFFu;  // src: GUESS (medium) 0xFFFFFFFF means not found
     unsigned int scanIdx = 0;  // src: GUESS (high) linear scan cursor
     if (entryCount) {

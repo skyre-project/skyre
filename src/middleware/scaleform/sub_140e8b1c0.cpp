@@ -22,7 +22,7 @@ struct Struct_140e8b1c0_a1 {
     unsigned long long count;  // 30  src: GUESS (low)
     unsigned char _pad_38[0x10];
     void* pages;                        // 48  src: GUESS (low)
-    unsigned char unk50;                // 50
+    unsigned char isClosed;                // 50  src: GUESS (medium)
     unsigned char _pad_51[0x27];
     unsigned long long startTri;  // 78  src: GUESS (low)
     unsigned char _pad_80[0x10];
@@ -139,7 +139,7 @@ extern "C" void sub_140e8b1c0(Struct_140e8b1c0_a1* self /* src: GUESS (medium) *
     else
         widthRatio = rightTotalWidth / leftTotalWidth;
 
-    bool isOpen = self->unk50 == 0;
+    bool isOpen = self->isClosed == 0;
     uint64_t count = self->count;
     sp.f18 = widthRatio;
 

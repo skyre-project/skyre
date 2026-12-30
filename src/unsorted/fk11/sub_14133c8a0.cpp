@@ -12,7 +12,7 @@ struct Opaque_14133c8a0_ret;
 namespace {
 // Struct_14133c8a0_ctx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14133c8a0_ctx {
-    void* unk00;  // 00
+    void* client;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14133c8a0_ctx) == 0x8, "Struct_14133c8a0_ctx layout");
 }
@@ -115,7 +115,7 @@ extern "C" void* sub_14133c8a0(ArgGuard* handle /* src: GUESS (low) */) {
     Struct_14133c8a0_ctx* ctx = (Struct_14133c8a0_ctx*)((GetCtxFn)&sub_1412b71c0)();
 
     ResultFrame res;
-    bnet_Mods_SearchPlayerContent(&res, (long long)ctx->unk00, (void*)((long long)p + 0x48), &cb.vtbl);
+    bnet_Mods_SearchPlayerContent(&res, (long long)ctx->client, (void*)((long long)p + 0x48), &cb.vtbl);
 
     if (cb.destroy2) {
         cb.destroy2(cb.innerPtr);

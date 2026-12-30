@@ -31,7 +31,7 @@ namespace {
 // Struct_141536ec0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141536ec0_self {
     unsigned char _pad_0[0x24];
-    unsigned int unk24;  // 24
+    unsigned int tintColor;  // 24  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141536ec0_self) == 0x28, "Struct_141536ec0_self layout");
 }
@@ -39,7 +39,7 @@ namespace {
 // Struct_141536ef0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141536ef0_self {
     unsigned char _pad_0[0x30];
-    unsigned int unk30;  // 30
+    unsigned int header;  // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141536ef0_self) == 0x34, "Struct_141536ef0_self layout");
 }
@@ -144,7 +144,7 @@ void ImageSpaceBaseData::ImageSpaceBaseData_TESImageSpace_ByteSwapData9() {
 void ImageSpaceBaseData::ImageSpaceBaseData_ByteSwapTintColor() {
     SKD_FN(141536ec0);
     Struct_141536ec0_self* self = (Struct_141536ec0_self*)this;
-    unsigned* p = &self->unk24;
+    unsigned* p = &self->tintColor;
     for (int i = 0; i < 3; ++i)
         p[i] = _byteswap_ulong(p[i]);
 }
@@ -155,7 +155,7 @@ void ImageSpaceBaseData::ImageSpaceBaseData_ByteSwapTintColor() {
 void ImageSpaceBaseData::ByteSwapHeaderBlock() {
     SKD_FN(141536ef0);
     Struct_141536ef0_self* self = (Struct_141536ef0_self*)this;
-    unsigned* p = &self->unk30;
+    unsigned* p = &self->header;
     for (int i = 0; i < 4; ++i)
         p[i] = _byteswap_ulong(p[i]);
 }

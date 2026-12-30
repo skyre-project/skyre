@@ -8,7 +8,7 @@ namespace {
 // Struct_140d0c0e0_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d0c0e0_v6 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140d0c0e0_v6) == 0x10, "Struct_140d0c0e0_v6 layout");
@@ -18,7 +18,7 @@ namespace {
 // Struct_140d0c0e0_z: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d0c0e0_z {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140d0c0e0_z) == 0x10, "Struct_140d0c0e0_z layout");
@@ -40,12 +40,12 @@ extern "C" GASValueGuard* sub_140d0c0e0(GASValueGuard* self, GASValue* value) {
             void* poot = sub_140d27d70_v((char*)self->pEnv);
             Struct_140d0c0e0_v6* character = (Struct_140d0c0e0_v6*)GFxCharacterHandle_ResolveCharacter(value->payload, poot);
             *(void**)&self->pChar = character;
-            ++character->unk08;
+            ++character->refCount;
             return self;
         } else {
             Struct_140d0c0e0_z* z = 0;
             self->pChar = 0;
-            ++z->unk08;
+            ++z->refCount;
             return self;
         }
     } else {

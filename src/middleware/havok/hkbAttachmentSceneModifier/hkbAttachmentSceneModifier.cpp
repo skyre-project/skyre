@@ -8,7 +8,7 @@ namespace {
 // Struct_140afe9b0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140afe9b0_a1 {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* attachmentManager;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140afe9b0_a1) == 0x18, "Struct_140afe9b0_a1 layout");
 }
@@ -16,7 +16,7 @@ namespace {
 // Struct_140afe9b0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140afe9b0_a2 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int characterCount;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140afe9b0_a2) == 0x10, "Struct_140afe9b0_a2 layout");
@@ -29,8 +29,8 @@ void hkbAttachmentSceneModifier::modify_140afe9b0(void* sceneCharacters__p, floa
     SKD_FN(140afe9b0);
     Struct_140afe9b0_a1* self = (Struct_140afe9b0_a1*)this;
     Struct_140afe9b0_a2* sceneCharacters = (Struct_140afe9b0_a2*)sceneCharacters__p;
-    Opaque_140afe9b0_inner* inner = (Opaque_140afe9b0_inner*)self->unk10;
-    if (inner && timestep > 0.0f && (sceneCharacters->unk08 & 0x7FFFFFFF) > 0) {
+    Opaque_140afe9b0_inner* inner = (Opaque_140afe9b0_inner*)self->attachmentManager;
+    if (inner && timestep > 0.0f && (sceneCharacters->characterCount & 0x7FFFFFFF) > 0) {
         hkbAttachmentManager_update(inner, timestep, sceneCharacters, 0);
     }
 }

@@ -27,7 +27,7 @@ static_assert(sizeof(Struct_140c7f8b0_q) == 0xA, "Struct_140c7f8b0_q layout");
 namespace {
 // Struct_140c7f8b0_v: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c7f8b0_v {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned short memSize;               // 08  src: GUESS (medium)
     unsigned char _pad_A[0x6];
 };
@@ -64,7 +64,7 @@ extern "C" void* sub_140c7f8b0(void* bodyA /* src: GUESS (medium) */, void* body
         Struct_140c7f8b0_v* v = (Struct_140c7f8b0_v*)mgr3->blockAlloc(0x50);
         v->memSize = 0x50;
         hkpBvTreeStreamAgent_ctor(v, bodyB, bodyA, input, 0);
-        v->unk00 = hkpSymmetricAgent_hkpBvTreeStreamAgent_vftable;
+        v->vtbl = hkpSymmetricAgent_hkpBvTreeStreamAgent_vftable;
         return v;
     }
 }

@@ -14,7 +14,7 @@ struct Struct_140ea22c0_p_b {
 namespace {
 // Struct_140ea22c0_rc: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ea22c0_rc {
-    char* unk00;                        // 00
+    char* vtbl;                        // 00  src: GUESS (medium)
     int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
@@ -42,7 +42,7 @@ extern "C" void sub_140ea22c0(Struct_140ea22c0_p* p) {
             long old = _InterlockedExchangeAdd((volatile long*)&rc->refCount, -1);
             if (old == 1) {
                 if (rc)
-                    (*(void (**)(void*, int))(rc->unk00))(rc, 1);
+                    (*(void (**)(void*, int))(rc->vtbl))(rc, 1);
             }
             ((Struct_140ea22c0_p_b*)(&((unsigned long long*)p)[idx]))->texture = 0;
         }

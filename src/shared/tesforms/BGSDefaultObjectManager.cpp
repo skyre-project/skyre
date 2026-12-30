@@ -21,7 +21,7 @@ struct Struct_14031b8b0_this {
 namespace {
 // Struct_14031b8b0_DAT_14207bf4c_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14031b8b0_DAT_14207bf4c_el {
-    unsigned int unk00;                 // 00
+    unsigned int formID;                 // 00  src: GUESS (medium)
     unsigned char _pad_4[0x14];         // 04
 };
 static_assert(sizeof(Struct_14031b8b0_DAT_14207bf4c_el) == 0x18, "Struct_14031b8b0_DAT_14207bf4c_el layout");
@@ -31,7 +31,7 @@ namespace {
 // Struct_14031bad0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14031bad0_self {
     unsigned char _pad_0[0x20];
-    unsigned int unk20;                 // 20
+    unsigned int objects;                 // 20  src: GUESS (medium)
     unsigned char _pad_24[0xB9C];
     unsigned char unkBC0[0x8];          // BC0  src: SHAPE (embedded object: address only)
 };
@@ -169,7 +169,7 @@ bool BGSDefaultObjectManager::Load(TESFile* apFile /* name src: FO4_PDB */) {
                         if (!*entry)
                             goto LABEL_20;
                         cursor = (int*)g_BGSDefaultObjectManager_Load_data;
-                        if (((Struct_14031b8b0_DAT_14207bf4c_el*)g_BGSDefaultObjectManager_Load_data)[entryIdx].unk00 != formID)
+                        if (((Struct_14031b8b0_DAT_14207bf4c_el*)g_BGSDefaultObjectManager_Load_data)[entryIdx].formID != formID)
                             goto LABEL_search;
 LABEL_18:
                         if (slot != 0x174)
@@ -228,7 +228,7 @@ void BGSDefaultObjectManager::InitItemImpl(Opaque_14031bad0_arg2* arg2 /* src: G
     BGSDefaultObjectManager* self = this;
   unsigned flags = self->formFlags;  // src: GUESS (medium) (form flag word, bit 3 gates the whole body)
   if (((unsigned char)(flags >> 3) & 1) == 0) {
-    unsigned* cacheSlot = &((Struct_14031bad0_self*)self)->unk20;  // src: GUESS (medium) (8-byte stride cache of form pointers)
+    unsigned* cacheSlot = &((Struct_14031bad0_self*)self)->objects;  // src: GUESS (medium) (8-byte stride cache of form pointers)
     char* typeSlot = g_BGSDefaultObjectManager_InitItemImpl_data;  // src: GUESS (medium) (24-byte stride table of type bytes)
     char* doneFlag = (char*)self->objectInit;  // src: GUESS (medium) (per-slot done byte)
     unsigned index = 0;  // src: GUESS (high) (loop counter, bound 0x174)

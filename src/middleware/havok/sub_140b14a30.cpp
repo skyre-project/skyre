@@ -9,7 +9,7 @@
 namespace {
 // Struct_140b14a30_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b14a30_a1 {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x40];
     unsigned char enable;  // 48  src: GUESS (medium)
     unsigned char _pad_49[0x7];
@@ -48,9 +48,9 @@ extern "C" char DAT_1419ba670[];
 
 extern "C" char* sub_140b14a30(Struct_140b14a30_a1* self, hkbProxyModifier* proxyModifier) {
     hkbNode_ctor((void**)self, (char*)proxyModifier);
-    self->unk00 = hkbModifier_vftable;
+    self->vtbl = hkbModifier_vftable;
     self->enable = proxyModifier->enable;
-    self->unk00 = hkbProxyModifier_vftable;
+    self->vtbl = hkbProxyModifier_vftable;
     self->proxyInfo = 0x3F800000LL;
     self->unk58 = 0x3DCCCCCDu;
     self->unk70 = 0x3D4CCCCDu;

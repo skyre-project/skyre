@@ -15,7 +15,7 @@ namespace {
 // Struct_140cc6ce0_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cc6ce0_v8 {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* attributeValue;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cc6ce0_v8) == 0x18, "Struct_140cc6ce0_v8 layout");
 }
@@ -35,7 +35,7 @@ extern "C" char DAT_141a1efd8[];
 extern "C" long long sub_140cc6ce0(hkxAttributeGroup* self, char* name, char warnIfNotFound, __m128* quaternionOut) {
     Struct_140cc6ce0_v8* attribute = (Struct_140cc6ce0_v8*)((void* (*)(char*, char*))sub_140cc6fd0)((char*)self, name);
     if (attribute) {
-        char* p = attribute->unk10;
+        char* p = attribute->attributeValue;
         *quaternionOut = *(__m128*)p;
         return 0;
     }

@@ -7,7 +7,7 @@
 namespace {
 // Struct_1412aa380_v2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412aa380_v2 {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     long long callback;                    // 08  src: GUESS (medium)
     long long callbackDeleter;                    // 10  src: GUESS (medium)
     unsigned char inlineStorage[0x60];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
@@ -36,7 +36,7 @@ struct PairGuard {
 
 extern "C" char* sub_1412aa380(long long* source /* src: GUESS (medium) */) {
     Struct_1412aa380_v2* result = (Struct_1412aa380_v2*)g_bnet_ModDetails_dtor_pItem(0x1E20);
-    result->unk00 = vtbl_141ad8218;
+    result->vtbl = vtbl_141ad8218;
     PairGuard pairGuard;
     PairGuard saved;
     long long* movedPair;
@@ -69,6 +69,6 @@ extern "C" char* sub_1412aa380(long long* source /* src: GUESS (medium) */) {
     result->unk1E18 = 0;
     result->params = source[0xF];
     result->unk1E10 = source[0x3C2];
-    result->unk00 = vtbl_141ad8238;
+    result->vtbl = vtbl_141ad8238;
     return (char*)result;
 }

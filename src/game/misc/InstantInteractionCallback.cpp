@@ -12,7 +12,7 @@ struct Actor;
 namespace {
 // Struct_14071d1d0_p: a record only this function uses, as far as it is known; src: SHAPE (used as InstantInteractionCallback by the code it comes from or goes to, field names from there)
 struct Struct_14071d1d0_p {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];
     unsigned char animationEvent[0x8];  // 18  src: SHAPE (embedded object: address only)
 };
@@ -69,7 +69,7 @@ void* InstantInteractionCallback::DeletingDtor(unsigned int deleteFlags /* src: 
     SKD_FN(14071d1d0);
     Struct_14071d1d0_p* p = (Struct_14071d1d0_p*)this;
     BSFixedString_Release(&p->animationEvent);
-    p->unk00 = IAnimationSetCallbackFunctor_vftable;
+    p->vtbl = IAnimationSetCallbackFunctor_vftable;
     if (deleteFlags & 1)
         ((void (*)(void*, unsigned int))operator_delete_sized)(p, 0x20);
     return p;

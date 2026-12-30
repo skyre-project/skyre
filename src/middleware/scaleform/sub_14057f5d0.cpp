@@ -9,7 +9,7 @@
 namespace {
 // Struct_14057f5d0_prev: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14057f5d0_prev {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
@@ -147,7 +147,7 @@ extern "C" void sub_14057f5d0(char* menuBase /* src: GUESS (low) */, unsigned co
             _InterlockedIncrement((volatile long*)&cb->_refCount);
         messageObj->callback = cb;
         if (prev && _InterlockedExchangeAdd((volatile long*)&prev->refCount, -1) == 1)
-            (*(void (**)(void*, int))prev->unk00)(prev, 1);
+            (*(void (**)(void*, int))prev->vtbl)(prev, 1);
     }
     messageObj->priority = 0xa;
     MessageBoxMenu_QueueMessage(messageObj);

@@ -19,7 +19,7 @@ static_assert(sizeof(Struct_140df2150_unk00) == 0x38, "Struct_140df2150_unk00 la
 namespace {
 // Struct_140df2150_obj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140df2150_obj {
-    Struct_140df2150_unk00* unk00;  // 00
+    Struct_140df2150_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x58];
     void* usedSize;  // 60  src: GUESS (medium)
 };
@@ -33,5 +33,5 @@ extern "C" void sub_140df2150(GFxMeshCacheLimit* self, Struct_140df2150_obj* obj
     v -= amount;
     if (v < (unsigned long long)owner->MemLimit)
         return;
-    (*(void (**)(void*, unsigned long long, unsigned long long))(obj->unk00)->unk30)(obj, v, amount);
+    (*(void (**)(void*, unsigned long long, unsigned long long))(obj->vtbl)->unk30)(obj, v, amount);
 }

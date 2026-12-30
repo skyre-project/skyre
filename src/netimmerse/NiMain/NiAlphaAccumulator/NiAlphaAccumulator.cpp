@@ -14,9 +14,9 @@ struct MemoryManager;
 namespace {
 // Struct_140f0f370_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f0f370_self {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x48];
-    unsigned short unk50;  // 50
+    unsigned short observeNoSortHint;  // 50  src: GUESS (low) (field of NiAlphaAccumulator)
     unsigned char _pad_52[0x6];
 };
 static_assert(sizeof(Struct_140f0f370_self) == 0x58, "Struct_140f0f370_self layout");
@@ -114,9 +114,9 @@ NiAlphaAccumulator* NiAlphaAccumulator::Construct() {
     Struct_140f0f370_self* self = (Struct_140f0f370_self*)this;
     // Run the base-class constructor first, then set this class's fields.
     ((NiBackToFrontAccumulator*)self)->Construct();
-    self->unk50 = 1;
+    self->observeNoSortHint = 1;
     // Install the derived vtable after the base constructor has run.
-    self->unk00 = vtbl_141a4c860;
+    self->vtbl = vtbl_141a4c860;
     ((NiAlphaAccumulator*)self)->interfaceSort = false;
     return (NiAlphaAccumulator*)self;
 }
@@ -156,7 +156,7 @@ __int64 NiAlphaAccumulator::CopyMembers(void* pkDest__p, void* kCloning__p) {
 NiAlphaAccumulator* NiAlphaAccumulator::CreateObject() {
     SKD_FN(140f0f2b0);
     ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)*(char**)((char*)__readgsqword(0x58) + (unsigned)g_tls_index * 8);  // src: GUESS (medium)
-    unsigned* tagSlot = &tlsBlock->allocTag;  // src: GUESS (medium)
+    unsigned* tagSlot = &tlsBlock->memContext;  // src: GUESS (medium)
     TagScope_140f0f2b0 scope(tagSlot, 0x3D);  // src: GUESS (medium)
     NiAlphaAccumulator* obj;  // src: GUESS (medium)
     if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
@@ -179,7 +179,7 @@ NiAlphaAccumulator* NiAlphaAccumulator::CreateInstance() {
     SKD_FN(140f0f3e0);
     // Per-thread TLS block; the tag is restored on scope exit.
     ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)*((char**)__readgsqword(0x58) + (*(unsigned*)&g_tls_index));  // src: GUESS (high) (TLS base via gs:[0x58] index)
-    TagScope_140f0f3e0 tagGuard((unsigned*)&tlsBase->allocTag, 0x3D);  // src: GUESS (low) (scoped TLS slot tag)
+    TagScope_140f0f3e0 tagGuard((unsigned*)&tlsBase->memContext, 0x3D);  // src: GUESS (low) (scoped TLS slot tag)
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);  // one-time init of the memory manager
     NiAlphaAccumulator* accum = (NiAlphaAccumulator*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (medium) (allocated NiAlphaAccumulator)

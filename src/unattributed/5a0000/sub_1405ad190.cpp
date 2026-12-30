@@ -6,7 +6,7 @@ struct Struct_1405ad190_arr {
     unsigned char _pad_0[0x8];
     char* entries;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405ad190_arr) == 0x20, "Struct_1405ad190_arr layout");
 }
@@ -21,7 +21,7 @@ extern "C" void* sub_1405ad190(Struct_1405ad190_arr* arr /* src: GUESS (medium) 
     try {
         // entries array at +0x8, elements are 0x28 bytes each
         char* entries = arr->entries;  // src: GUESS (medium)
-        unsigned int* count = (unsigned int*)&arr->unk18;  // src: GUESS (medium)
+        unsigned int* count = (unsigned int*)&arr->count;  // src: GUESS (medium)
         if (entries) {
             if (*count) {
                 ptrdiff_t remaining = (unsigned int)*count;  // src: GUESS (medium)

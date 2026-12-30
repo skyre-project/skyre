@@ -12,7 +12,7 @@ namespace {
 // Struct_140f5cd50_block: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f5cd50_block {
     unsigned long long count;           // 00  src: GUESS (low)
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
+    unsigned char entries[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f5cd50_block) == 0x10, "Struct_140f5cd50_block layout");
 }
@@ -61,7 +61,7 @@ char NiBlendInterpolator::ReallocateArrays() {
     char* entries;  // src: GUESS (medium) new entry array, after the count header
     if (block) {
         block->count = newCount;  // count header sits just before the entries
-        entries = (char*)&block->unk08;
+        entries = (char*)&block->entries;
         EHVectorConstructorIterator(entries, 0x20, newCount, NiBlendInterpolator_InterpArrayItem_ctor, NiPointer_DecRefAndRelease);
     } else {
         entries = nullptr;

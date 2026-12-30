@@ -11,7 +11,7 @@ namespace {
 // Struct_140901a30_callbackOwner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140901a30_callbackOwner {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* movieView;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140901a30_callbackOwner) == 0x18, "Struct_140901a30_callbackOwner layout");
 }
@@ -21,7 +21,7 @@ struct Struct_140901a30_args {
     unsigned char _pad_0[0x18];
     unsigned long long callbackOwner;  // 18  src: GUESS (low)
     unsigned char _pad_20[0x8];
-    unsigned long long unk28;  // 28
+    unsigned long long args;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140901a30_args) == 0x30, "Struct_140901a30_args layout");
 }
@@ -119,7 +119,7 @@ void BarterMenu::ZoomItemModel() {
     SKD_FN(140901a30);
     Struct_140901a30_args* args /* src: GUESS (medium) */ = (Struct_140901a30_args*)this;
     Struct_140901a30_callbackOwner* callbackOwner = (Struct_140901a30_callbackOwner*)args->callbackOwner;  // src: GUESS (low)
-    double fadeValue = *reinterpret_cast<double*>((uintptr_t)args->unk28 + 0x10);  // src: GUESS (medium)
+    double fadeValue = *reinterpret_cast<double*>((uintptr_t)args->args + 0x10);  // src: GUESS (medium)
     GFxValue_140901a30 val(fadeValue);  // src: GUESS (medium)
 
     // Fade toggles only when the topic manager's state matches the menu-open or menu-close pair.
@@ -133,7 +133,7 @@ void BarterMenu::ZoomItemModel() {
          Inventory3DManager_ToggleItemZoom(g_pInventory3DManager))) {
         Provider response;  // src: GUESS (low)
         FxValue_AssignAndInvokeCall(
-            callbackOwner->unk10,
+            callbackOwner->movieView,
             "ToggleMenuFade",
             &response,
             nullptr);

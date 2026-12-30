@@ -6,7 +6,7 @@
 namespace {
 // Struct_141391260_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141391260_self {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x20];
     void* callback;                        // 28  src: GUESS (medium)
     unsigned char callbackDeleter[0x10];          // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
@@ -24,17 +24,17 @@ extern "C" void bnet_Subscription_Detach(char* self);  // 14130a840
 
 extern "C" void* sub_141391260(Struct_141391260_self* self) {
     try {
-        self->unk00 = bnet_FailedOperation_vftable;
+        self->vtbl = bnet_FailedOperation_vftable;
         self->observable = bnet_FailedOperation_vftable_for_Observable;
         bnet_Subscription_Detach((char*)&self->observable);
         self->observable = bnet_impl_Observable_AsyncOperation_vftable;
         bnet_Subscription_Detach((char*)&self->observable);
-        self->unk00 = bnet_BaseCallbackJob_Job_vftable;
+        self->vtbl = bnet_BaseCallbackJob_Job_vftable;
         void (*v)(void*) = *(void (**)(void*))(&self->callbackDeleter);
         if (v)
             v(self->callback);
         self->callback = 0;
-        self->unk00 = bnet_Job_vftable;
+        self->vtbl = bnet_Job_vftable;
         return bnet_Job_vftable;
     } catch (...) {
         throw;

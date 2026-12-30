@@ -27,7 +27,7 @@ namespace {
 // Struct_140f62de0_ret: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f62de0_ret {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f62de0_ret) == 0x10, "Struct_140f62de0_ret layout");
 }
@@ -165,7 +165,7 @@ long long NiSingleInterpController::CopyMembers_140f62de0(NiSingleInterpControll
         volatile long* oldPtr = *(volatile long**)&dst->interpolator;  // src: GUESS (medium)
         if ((long long)oldPtr != ret) {
             if (ret)
-                _InterlockedIncrement((volatile long*)((Struct_140f62de0_ret*)ret)->unk08);
+                _InterlockedIncrement((volatile long*)((Struct_140f62de0_ret*)ret)->refCount);
             *(long long*)&dst->interpolator = ret;
             if (oldPtr) {
                 // Release the previous refcounted object; destroy it when the count drops to zero.

@@ -16,7 +16,7 @@ namespace {
 // Struct_141525e50_newTexture: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141525e50_newTexture {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char _refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of NiSourceTexture)
 };
 static_assert(sizeof(Struct_141525e50_newTexture) == 0x10, "Struct_141525e50_newTexture layout");
 }
@@ -25,7 +25,7 @@ namespace {
 // Struct_141526080_ret: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141526080_ret {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int _refCount;  // 08  src: GUESS (low) (field of NiSourceTexture)
 };
 static_assert(sizeof(Struct_141526080_ret) == 0xC, "Struct_141526080_ret layout");
 }
@@ -120,7 +120,7 @@ long long BSLightingShaderMaterialParallax::CopyMembers_141525e50(BSShaderMateri
     long long newTexture = *(long long*)((char*)src + 0xa0);  // src: GUESS (medium) (source heightTexture at 0xA0, no header member)
     if (((volatile long*)oldTexture) != (volatile long*)newTexture) {
         if (newTexture)
-            _InterlockedIncrement((volatile long*)((Struct_141525e50_newTexture*)newTexture)->unk08);  // +8 is NiSourceTexture::_refCount
+            _InterlockedIncrement((volatile long*)((Struct_141525e50_newTexture*)newTexture)->_refCount);  // +8 is NiSourceTexture::_refCount
         *(long long*)&this->heightTexture = newTexture;
         if (oldTexture) {
             newTexture = (unsigned int)_InterlockedExchangeAdd((volatile long*)((char*)oldTexture + 8), -1);
@@ -210,7 +210,7 @@ void BSLightingShaderMaterialParallax::ReceiveValuesFromRootMaterial(bool skinne
     if (!this->heightTexture) {
         ret = (Struct_141526080_ret*)g_pNiSourceTexture_8;
         if (ret) {
-            _InterlockedIncrement((volatile long*)&ret->unk08);
+            _InterlockedIncrement((volatile long*)&ret->_refCount);
             this->heightTexture = (NiSourceTexture*)ret;
         }
     }

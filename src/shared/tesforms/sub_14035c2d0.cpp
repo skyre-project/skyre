@@ -20,7 +20,7 @@ namespace {
 // Struct_14035c2d0_actor: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14035c2d0_actor {
     unsigned char _pad_0[0x70];
-    unsigned char unk70[0x8];  // 70  src: SHAPE (embedded object: address only)
+    unsigned char extraList[0x8];  // 70  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of Actor)
 };
 static_assert(sizeof(Struct_14035c2d0_actor) == 0x78, "Struct_14035c2d0_actor layout");
 }
@@ -109,7 +109,7 @@ extern "C" bool sub_14035c2d0(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, 
         unsigned int count = 1;  // src: GUESS (low)
 
         if (form && actor) {
-            InventoryChanges* inv = (InventoryChanges*)ExtraDataList_GetInventoryChanges(&actor->unk70);  // src: GUESS (medium)
+            InventoryChanges* inv = (InventoryChanges*)ExtraDataList_GetInventoryChanges(&actor->extraList);  // src: GUESS (medium)
             bool doEquip = true;  // src: GUESS (medium)
             if (inv) {
                 Owner* entry = (Owner*)inv->GetInventoryItem(form, 0);  // src: GUESS (medium)

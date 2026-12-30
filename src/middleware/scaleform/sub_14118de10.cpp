@@ -10,7 +10,7 @@ namespace {
 // Struct_14118de10_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14118de10_a2 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int triangleCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_14118de10_a2) == 0x18, "Struct_14118de10_a2 layout");
@@ -27,7 +27,7 @@ extern "C" char sub_14118de10(Struct_14118b320* self /* src: GUESS (medium) */, 
     if (self->unk10)
         return 0;
     _mm_storeu_si128((__m128i*)&self->baseVertex, _mm_loadu_si128((const __m128i*)vertexFormat));
-    unsigned int unk10 = vertexFormat->unk10;
+    unsigned int unk10 = vertexFormat->triangleCount;
     unsigned int unk34 = self->vertexCount;
     self->triangleCount = unk10;
     if (unk34 < 0x20) {

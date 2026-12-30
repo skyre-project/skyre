@@ -8,7 +8,7 @@
 namespace {
 // Struct_141177540_bucketSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141177540_bucketSlot {
-    void* unk00;  // 00
+    void* entry;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141177540_bucketSlot) == 0x8, "Struct_141177540_bucketSlot layout");
 }
@@ -128,7 +128,7 @@ extern "C" void sub_141177540(HashTable* table) {
         uint32_t bucketCount;  // src: GUESS (medium)
         do {
             Struct_141177540_bucketSlot* bucketSlot = (Struct_141177540_bucketSlot*)&table->buckets[slotIdx];  // src: GUESS (low)
-            uint64_t* liveEntry = (uint64_t*)bucketSlot->unk00;  // src: GUESS (low)
+            uint64_t* liveEntry = (uint64_t*)bucketSlot->entry;  // src: GUESS (low)
             if (liveEntry && liveEntry != emptySentinel) {
                 uint64_t** writeSlot;  // src: GUESS (medium)
                 if (!curTail || (writeSlot = tmpQueue.writePtr, writeSlot == (uint64_t**)&curTail->next)) {  // src: GUESS (confidence: medium) (read off the code: member none)
@@ -150,7 +150,7 @@ extern "C" void sub_141177540(HashTable* table) {
                 }
                 tmpQueue.writePtr = writeSlot + 1;
                 ++tmpQueue.count;
-                *writeSlot = (uint64_t*)bucketSlot->unk00;
+                *writeSlot = (uint64_t*)bucketSlot->entry;
                 curRead = tmpQueue.readPtr;
                 curTail = tmpQueue.tail;
             }

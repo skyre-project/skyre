@@ -750,7 +750,7 @@ __forceinline void Inl_ISUnderwaterMask(char* pArg, Ctx& c) {
 namespace {
 // Struct_1414ed370_embedded: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1414ed370_embedded {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     void* elements;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414ed370_embedded) == 0x10, "Struct_1414ed370_embedded layout");
@@ -1099,7 +1099,7 @@ namespace {
 // Struct_1414ee6d0_self: a record only this function uses, as far as it is known; src: SHAPE (used as ImageSpaceManager by the code it comes from or goes to, field names from there)
 struct Struct_1414ee6d0_self {
     unsigned char _pad_0[0x28];
-    void* unk28;  // 28
+    void* effects;  // 28  src: GUESS (medium)
     unsigned char _pad_30[0x28];
     char useAlternateShape;  // 58
     unsigned char _pad_59[0x7];
@@ -1393,11 +1393,11 @@ void* ImageSpaceManager::Construct_1414ed370() {
         base->unk18 = 0;
         // embedded array object at +0x20, vtable swapped after its slots are set up
         Struct_1414ed370_embedded* embedded = (Struct_1414ed370_embedded*)&base->effects;  // src: GUESS (medium)
-        embedded->unk00 = vtbl_141b32938;
+        embedded->vtbl = vtbl_141b32938;
         base->effectCapacity = 0x9F;
         base->unk34 = 0x10000;
         embedded->elements = crt_NiMalloc(0x4F8);
-        embedded->unk00 = vtbl_141b32948;
+        embedded->vtbl = vtbl_141b32948;
         base->unk38 = 0;
         base->unk40 = 0xFFFFFFFFu;
         base->unk48 = 0;
@@ -1884,7 +1884,7 @@ void ImageSpaceManager::BindAndDispatchTarget(unsigned int index /* src: GUESS (
     Opaque_1414ee6d0_src1* src1 /* src: GUESS (low) */ = (Opaque_1414ee6d0_src1*)src1__p;
     Opaque_1414ee6d0_src2* src2 /* src: GUESS (low) */ = (Opaque_1414ee6d0_src2*)src2__p;
     TagScope_1414ee6d0 tag(0x21);  // src: GUESS (low)
-    ImageSpaceEffect* target = (ImageSpaceEffect*)*reinterpret_cast<char**>((char*)&((unsigned long long*)self->unk28)[index]);  // src: GUESS (medium)
+    ImageSpaceEffect* target = (ImageSpaceEffect*)*reinterpret_cast<char**>((char*)&((unsigned long long*)self->effects)[index]);  // src: GUESS (medium)
     Entry_1414ee6d0 firstEntry;  // src: GUESS (low)
     Entry_1414ee6d0 secondEntry;  // src: GUESS (low)
     Entry_1414ee6d0 targetEntry;  // src: GUESS (low)

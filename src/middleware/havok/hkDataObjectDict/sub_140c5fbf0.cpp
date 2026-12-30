@@ -6,7 +6,7 @@ namespace {
 // Struct_140c5fbf0_unk18_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140c5fbf0_unk18_el {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long memberValue;  // 08  src: GUESS (medium)
 };
 }
 
@@ -21,5 +21,5 @@ extern "C" long long sub_140c5fbf0(hkDataObjectDict* self /* src: GUESS (medium)
     } loc;
     unsigned int r = sub_140c63cd0((char*)(unsigned long long)rawIndex);
     hkDataObjectDict_readAccess((char*)self, &loc, handle, r);
-    return ((Struct_140c5fbf0_unk18_el*)(char*)self->memberEntries)[(long long)loc.v7].unk08;
+    return ((Struct_140c5fbf0_unk18_el*)(char*)self->memberEntries)[(long long)loc.v7].memberValue;
 }

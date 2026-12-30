@@ -8,7 +8,7 @@ namespace {
 // Struct_140a7a410_prev: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140a7a410_prev {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char key[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a7a410_prev) == 0x28, "Struct_140a7a410_prev layout");
 }
@@ -17,7 +17,7 @@ namespace {
 // Struct_140a7a410_new_node: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140a7a410_new_node {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+    unsigned char jsonValue[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a7a410_new_node) == 0x38, "Struct_140a7a410_new_node layout");
 }
@@ -137,12 +137,12 @@ extern "C" OutPair* sub_140a7a410(Node** this_ptr, OutPair* out, bool leftish, K
             }
         }
 
-        if (std_less_Json_Value_CZString_call(this_ptr, ((Struct_140a7a410_prev*)prev)->unk20, key)) {
+        if (std_less_Json_Value_CZString_call(this_ptr, ((Struct_140a7a410_prev*)prev)->key, key)) {
             out->iter = (Node*)*std_Tree_Json_Value_CZString_Json_Value_Insert_at(this_ptr, &saved_head, add_left, where, key, new_node);
             out->inserted = true;
             return out;
         } else {
-            Json_Value_dtor((char*)((Struct_140a7a410_new_node*)new_node)->unk30);
+            Json_Value_dtor((char*)((Struct_140a7a410_new_node*)new_node)->jsonValue);
             if (new_node->buf && (new_node->flags & 3) == 1)
                 free((void*)new_node->buf);
             operator_delete_sized(new_node, 0x58);

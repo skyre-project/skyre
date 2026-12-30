@@ -10,7 +10,7 @@ namespace {
 // Struct_140b78a80_a5: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b78a80_a5 {
     unsigned char _pad_0[0xC0];
-    int unkC0;  // C0
+    int runtimeIndex;  // C0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b78a80_a5) == 0xC4, "Struct_140b78a80_a5 layout");
 }
@@ -36,10 +36,10 @@ extern "C" long long sub_140b78a80(hkpGenericConstraintData* self, int** current
     r.p0 = pivotDelta;
     int frictionAxis = *commandData;
     *currentData = commandData + 4;
-    long long unkC0 = ((Struct_140b78a80_a5*)vars)->unkC0;
+    long long unkC0 = ((Struct_140b78a80_a5*)vars)->runtimeIndex;
     r.v14 = frictionAxis;
     r.v15 = constraintRuntime + 8 * unkC0;
     long long result = hk1dLinearFrictionBuildJacobian(&r, constraintQueryIn, out);
-    ++((Struct_140b78a80_a5*)vars)->unkC0;
+    ++((Struct_140b78a80_a5*)vars)->runtimeIndex;
     return result;
 }

@@ -39,7 +39,7 @@ static_assert(sizeof(Struct_140225d30_state) == 0x30, "Struct_140225d30_state la
 namespace {
 // Struct_140225d30_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140225d30_self {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     void* parent;  // 10  src: GUESS (medium)
 };
@@ -61,7 +61,7 @@ extern "C" long long sub_140225d30(Struct_140225d30_self* self /* src: GUESS (me
     if ((flags & 1) == 0 || !self)
         goto LABEL_7;
 
-    result = (*(long long (**)(char*))(((char*)self->unk00) + 0x10))((char*)self);
+    result = (*(long long (**)(char*))(((char*)self->vtbl) + 0x10))((char*)self);
     if (!result)
         goto LABEL_6;
     while (result != (long long)g_strWeaponObject) {

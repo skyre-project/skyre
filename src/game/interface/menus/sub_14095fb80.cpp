@@ -10,9 +10,9 @@ namespace {
 // Struct_14095fb80_request: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14095fb80_request {
     unsigned char _pad_0[0xC];
-    int unk0C;  // 0C
+    int eventType;  // 0C  src: GUESS (low) (field of InputEvent)
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int charCode;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_14095fb80_request) == 0x20, "Struct_14095fb80_request layout");
@@ -48,7 +48,7 @@ struct TagScope {
 
 extern "C" void sub_14095fb80(MenuControls* owner /* src: GUESS (low) */, Struct_14095fb80_request* request /* src: GUESS (medium) */) {
     void* task = nullptr;  // src: GUESS (medium) created task object
-    int kind = request->unk0C;  // src: GUESS (medium) request type at +0xC
+    int kind = request->eventType;  // src: GUESS (medium) request type at +0xC
     if (kind == 0) {
         task = owner->ProcessButtonEvent((ButtonEvent*)request);
     } else if (kind == 1) {
@@ -61,7 +61,7 @@ extern "C" void sub_14095fb80(MenuControls* owner /* src: GUESS (low) */, Struct
         if (ControlMap_pInstance->byTextEntryCount <= 0)
             return;
         TagScope scope(0x46);  // src: GUESS (medium) restores tag on exit
-        task = AppendFixedEntry(g_BSInputDeviceManager_ctor_ptr, request->unk18, 0);
+        task = AppendFixedEntry(g_BSInputDeviceManager_ctor_ptr, request->charCode, 0);
     } else {
         return;
     }

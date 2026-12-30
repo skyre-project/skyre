@@ -5,7 +5,7 @@ namespace {
 // Struct_1414c7390_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1414c7390_self {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char hashMap[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414c7390_self) == 0x10, "Struct_1414c7390_self layout");
 }
@@ -18,7 +18,7 @@ extern "C" void EmptyFunction_ca960();  // a code address (was DAT_1414ca960, a 
 extern "C" void sub_1414c7390(Opaque_1414c7390_self* self /* src: GUESS (medium) */) {
     // Rethrowing catch-all: kept so the function keeps its EH frame.
     try {
-        BSTScatterTableBase_KillTable_c4ff0(((Struct_1414c7390_self*)self)->unk08, ((char*)&EmptyFunction_ca960), true);
+        BSTScatterTableBase_KillTable_c4ff0(((Struct_1414c7390_self*)self)->hashMap, ((char*)&EmptyFunction_ca960), true);
     } catch (...) {
         throw;
     }

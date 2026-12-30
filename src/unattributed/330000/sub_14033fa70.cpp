@@ -115,7 +115,7 @@ extern "C" char sub_14033fa70(TESObjectREFR* self, BGSKeyword* keyword /* src: G
 LABEL_17: {
     ModuleTlsBlock* threadLocal = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
     // Debug logging only when the per-thread flag is set.
-    if (threadLocal->unk600)
+    if (threadLocal->systemOutput)
         ConsoleLog_PrintLine(g_pConsoleLog, str_GetCombatTargetHasKeywordF, *(double*)result);
 }
     return 1;

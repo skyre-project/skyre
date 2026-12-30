@@ -7,7 +7,7 @@
 namespace {
 // Struct_140a23d20_actorValueName: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a23d20_actorValueName {
-    void* unk00;  // 00
+    void* name;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a23d20_actorValueName) == 0x8, "Struct_140a23d20_actorValueName layout");
 }
@@ -18,7 +18,7 @@ extern "C" PlayerCharacter* DAT_143230778;
 
 extern "C" __int64 sub_140a23d20(BSScript__Internal__VirtualMachine* self /* src: GUESS (medium) */, unsigned int msgSource /* src: GUESS (low) */, __int64 unused3 /* src: GUESS (low) */, Struct_140a23d20_actorValueName* actorValueName /* src: GUESS (medium) */, float amount /* src: GUESS (medium) */) {
     char Buffer[256];
-    unsigned int avIndex = ActorValueList_LookupActorValueByName(actorValueName->unk00);  // src: GUESS (medium)
+    unsigned int avIndex = ActorValueList_LookupActorValueByName(actorValueName->name);  // src: GUESS (medium)
     // Skill range starts 6 entries into the actor value list; the 0x11 bound is the skill count minus one.
     unsigned int skillIndex = avIndex - 6;  // src: GUESS (medium)
     const char* message;  // src: GUESS (medium)
@@ -31,7 +31,7 @@ extern "C" __int64 sub_140a23d20(BSScript__Internal__VirtualMachine* self /* src
         message = "Invalid skill advancement amount, must be positive.";
     } else {
         // AV is outside the skill range; report it by name.
-        crt_sprintf_s_18990(Buffer, 0x100, "Actor value \"%s\" is not a Skill.", (char*)actorValueName->unk00);
+        crt_sprintf_s_18990(Buffer, 0x100, "Actor value \"%s\" is not a Skill.", (char*)actorValueName->name);
         message = Buffer;
     }
     // Slot 0x10 on self reports the message back to the caller.

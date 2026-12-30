@@ -231,7 +231,7 @@ namespace {
 // Struct_1411de8a0_self: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1411de8a0_self {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];           // 10
+    unsigned char count[0x8];           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411de8a0_self) == 0x18, "Struct_1411de8a0_self layout");
 }
@@ -766,7 +766,7 @@ void BSTArray::Destruct_1411de8a0() {
       BSTArrayHeapAllocator_Deallocate(self);
       self->size = 0;
     }
-    ((fn1)&BSTArrayBase_dtor_e0ca0)(((Struct_1411de8a0_self*)self)->unk10);
+    ((fn1)&BSTArrayBase_dtor_e0ca0)(((Struct_1411de8a0_self*)self)->count);
     ((fn1)&BSTArrayHeapAllocator_dtor)(self);
   } catch (...) {
     throw;

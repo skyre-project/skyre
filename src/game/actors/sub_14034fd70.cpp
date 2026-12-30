@@ -13,7 +13,7 @@ namespace {
 // Struct_14034fd70_actorObj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14034fd70_actorObj {
     unsigned char _pad_0[0xB8];
-    unsigned char unkB8[0x8];  // B8  src: SHAPE (embedded object: address only)
+    unsigned char actorValueOwner[0x8];  // B8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14034fd70_actorObj) == 0xC0, "Struct_14034fd70_actorObj layout");
 }
@@ -53,7 +53,7 @@ extern "C" char sub_14034fd70(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, 
             Struct_14034fd70_avInfo* avInfo = (Struct_14034fd70_avInfo*)avInfoTable[avInfoPair[0] + 1];  // src: GUESS (medium)
             unsigned flags = avInfo->flags;  // src: GUESS (low)
             if (!((unsigned char)(flags >> 14) & 1)) {
-                char* avMod = (char*)((Struct_14034fd70_actorObj*)actorObj)->unkB8;  // src: GUESS (medium)
+                char* avMod = (char*)((Struct_14034fd70_actorObj*)actorObj)->actorValueOwner;  // src: GUESS (medium)
                 (*(void (**)(void*))(*(char**)avMod + 8))(avMod);
                 float zero = 0.0f;  // src: GUESS (low)
                 (*(void (**)(void*, int, int, float))(*(char**)avMod + 0x30))(avMod, 0, avInfoPair[0], *(float*)&avInfoPair[1] - zero);

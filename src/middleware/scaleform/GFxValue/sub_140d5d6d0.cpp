@@ -9,7 +9,7 @@ namespace {
 // Struct_140d5d6d0_v5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d5d6d0_v5 {
     unsigned char _pad_0[0x72];
-    unsigned char unk72[0x6];  // 72  src: SHAPE (embedded object: address only)
+    unsigned char isButton[0x6];  // 72  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d5d6d0_v5) == 0x78, "Struct_140d5d6d0_v5 layout");
 }
@@ -26,7 +26,7 @@ extern "C" GFxMovieRoot* sub_140d5d6d0(GFxSprite* self, GFxASCharacter* source) 
         if (GFxSprite_ActsAsButton(sourceSprite)) {
             Struct_140d5d6d0_v5* movieClipASObject = (Struct_140d5d6d0_v5*)GFxSprite_GetMovieClipASObject(self);
             if (movieClipASObject)
-                *(char*)&movieClipASObject->unk72 = 1;
+                *(char*)&movieClipASObject->isButton = 1;
         }
     }
     GFxMovieRoot* result = self->pRoot;

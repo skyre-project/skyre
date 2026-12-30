@@ -24,7 +24,7 @@ struct ProcessLists;
 namespace {
 // Struct_140369520_effectRecord: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140369520_effectRecord {
-    Struct_140369520_unk00* unk00;  // 00
+    Struct_140369520_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x18];
     long long primaryEntry;                    // 20  src: GUESS (low)
     long long secondaryEntry;                    // 28  src: GUESS (low)
@@ -67,12 +67,12 @@ extern "C" char sub_140369520(SCRIPT_PARAMETER* apParameters /* name src: FO4_PD
             if (((fn_1402f0b30_t)TESObjectREFR_GetBaseFullName)((char*)effectOwner)) {
                 ConsoleLog* logger = (ConsoleLog*)g_pConsoleLog;  // src: GUESS (medium)
                 char* targetName = ((fn_1402f0b30_t)TESObjectREFR_GetBaseFullName)((char*)effectOwner);  // src: GUESS (medium)
-                char* effectName = (*(char* (**)(void*))(peffect->unk00)->unk190)(peffect);  // src: GUESS (medium)
+                char* effectName = (*(char* (**)(void*))(peffect->vtbl)->unk190)(peffect);  // src: GUESS (medium)
                 ConsoleLog_PrintLine(logger, "Visual effect %s has been removed from %s", effectName, targetName);
                 return 1;
             }
             ConsoleLog* logSink = (ConsoleLog*)g_pConsoleLog;  // src: GUESS (medium)
-            char* effectNameNoRef = (*(char* (**)(void*))(peffect->unk00)->unk190)(peffect);  // src: GUESS (medium)
+            char* effectNameNoRef = (*(char* (**)(void*))(peffect->vtbl)->unk190)(peffect);  // src: GUESS (medium)
             logSink->PrintLine("Visual effect %s has been removed from reference", effectNameNoRef);
         }
         return 1;

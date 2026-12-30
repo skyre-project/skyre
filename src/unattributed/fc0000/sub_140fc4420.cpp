@@ -30,7 +30,7 @@ static_assert(sizeof(Struct_140fc4420_node) == 0x10, "Struct_140fc4420_node layo
 namespace {
 // Struct_140fc4420_owner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140fc4420_owner {
-    Struct_140fc4420_unk00* unk00;      // 00
+    Struct_140fc4420_unk00* vtbl;      // 00  src: GUESS (medium)
     void* pointerArray;                        // 08  src: GUESS (low)
     unsigned char _pad_10[0x18];
     void* countPtr;  // 28  src: GUESS (low)
@@ -95,7 +95,7 @@ extern "C" void sub_140fc4420(unsigned long long* list /* src: GUESS (medium) no
                 } else {
                 LABEL_8:
                     node->next = 0;
-                    (*(void (**)(void*, void*))(owner->unk00)->unk48)(owner, node->releasedObject);
+                    (*(void (**)(void*, void*))(owner->vtbl)->unk48)(owner, node->releasedObject);
                     Struct_140fc4420_node* next = (Struct_140fc4420_node*)node->next;
                     if (next) {
                         if (_InterlockedExchangeAdd((volatile long*)&next->next, -1) == 1)

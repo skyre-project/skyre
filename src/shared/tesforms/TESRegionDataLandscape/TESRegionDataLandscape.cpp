@@ -18,7 +18,7 @@ namespace {
 // Struct_1402507f0_src: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402507f0_src {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* canopyTexture;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1402507f0_src) == 0x18, "Struct_1402507f0_src layout");
 }
@@ -134,10 +134,10 @@ TESRegionDataLandscape* TESRegionDataLandscape::Construct_1402507f0(char* src /*
         allocated = allocated->Construct();
     this->canopyShadowTexture = allocated;
     if ((*(int (**)(char*))(*(char**)src + 0x18))(src) == 5) {
-        const char* name = *(const char**)(((Struct_1402507f0_src*)src)->unk10 + 8);  // src: GUESS (low)
+        const char* name = *(const char**)(((Struct_1402507f0_src*)src)->canopyTexture + 8);  // src: GUESS (low)
         TESTexture* texture = this->canopyShadowTexture;  // src: GUESS (low)
         ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[(unsigned)(*(int*)&g_tls_index)];  // src: GUESS (medium)
-        TagScope_1402507f0 t((int*)&tls->allocTag, 0x65);  // src: GUESS (low)
+        TagScope_1402507f0 t((int*)&tls->memContext, 0x65);  // src: GUESS (low)
         BSFixedString_write((unsigned long long*)&texture->textureName, name);
     }
     return this;

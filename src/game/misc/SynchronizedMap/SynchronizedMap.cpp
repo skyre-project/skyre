@@ -26,7 +26,7 @@ namespace {
 // Struct_140fc4e70_cur: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140fc4e70_cur {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BSTask)
 };
 static_assert(sizeof(Struct_140fc4e70_cur) == 0x10, "Struct_140fc4e70_cur layout");
 }
@@ -43,7 +43,7 @@ namespace {
 // Struct_140fc5710_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fc5710_obj {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (low) (field of BSTask)
 };
 static_assert(sizeof(Struct_140fc5710_obj) == 0xC, "Struct_140fc5710_obj layout");
 }
@@ -51,7 +51,7 @@ static_assert(sizeof(Struct_140fc5710_obj) == 0xC, "Struct_140fc5710_obj layout"
 namespace {
 // Struct_140fc57d0_held: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fc57d0_held {
-    char* unk00;                        // 00
+    char* vtbl;                        // 00  src: GUESS (medium)
     int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
@@ -95,7 +95,7 @@ namespace {
 // Struct_140fc4e70_ptr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fc4e70_ptr {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* task;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fc4e70_ptr) == 0x10, "Struct_140fc4e70_ptr layout");
 }
@@ -361,10 +361,10 @@ unsigned int SynchronizedMap::Find(Opaque_140fc4e70_key* key /* src: GUESS (medi
     if (found) {
         SynchronizedMapEntry* old = (SynchronizedMapEntry*)*out;  // src: GUESS (medium)
         Struct_140fc4e70_ptr* ptr = (Struct_140fc4e70_ptr*)((uintptr_t)slot->currentNode & ~(uintptr_t)1);  // src: GUESS (medium)
-        void* cur = ptr->unk08;  // src: GUESS (medium)
+        void* cur = ptr->task;  // src: GUESS (medium)
         if (old != cur) {
             if (cur)
-                _InterlockedIncrement((volatile long*)((Struct_140fc4e70_cur*)cur)->unk08);
+                _InterlockedIncrement((volatile long*)((Struct_140fc4e70_cur*)cur)->refCount);
             *out = cur;
             // release the previous holder; the last reference destroys it
             if (old && _InterlockedExchangeAdd((volatile long*)&old->nextHazard, -1) == 1)
@@ -394,7 +394,7 @@ unsigned int SynchronizedMap::Insert(unsigned int value /* src: GUESS (low) */, 
         result = sub_140fc5870(target, value, refHolder);
     }
     Struct_140fc5710_obj* obj = (Struct_140fc5710_obj*)*refHolder;  // src: GUESS (medium)
-    if (obj && _InterlockedExchangeAdd((volatile long*)&obj->unk08, -1) == 1)
+    if (obj && _InterlockedExchangeAdd((volatile long*)&obj->refCount, -1) == 1)
         ((PolymorphicObject*)obj)->DeletingDtor(1);
     return (unsigned int)(unsigned char)(result);
 }
@@ -416,7 +416,7 @@ unsigned int SynchronizedMap::ForEach(void** handle /* src: GUESS (low) */) {
     Struct_140fc57d0_held* held = (Struct_140fc57d0_held*)*handle;  // src: GUESS (medium) entry released at the end
     // Release the entry; destroy it when the count drops to zero
     if (held && _InterlockedExchangeAdd((volatile long*)&held->refCount, -1) == 1)
-        (*(void (**)(void*))(held->unk00))(held);
+        (*(void (**)(void*))(held->vtbl))(held);
     return (unsigned int)(unsigned char)(result);
 }
 

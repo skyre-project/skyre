@@ -16,7 +16,7 @@ static_assert(sizeof(Struct_141607330_unk00) == 0x28, "Struct_141607330_unk00 la
 namespace {
 // Struct_141607330_button: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141607330_button {
-    Struct_141607330_unk00* unk00;      // 00
+    Struct_141607330_unk00* vtbl;      // 00  src: GUESS (medium)
     char isVisible;                         // 08  src: GUESS (low)
     char isEnabled;                         // 09  src: GUESS (low)
     unsigned char _pad_A[0x2];
@@ -52,14 +52,14 @@ char UI_Dialog::FindButtonAtPoint(float* point /* src: GUESS (medium) */, Struct
         pt[0] = dx;
         pt[1] = dy;
         button = (Struct_141607330_button*)*(char**)(buttons + offset);
-        if ((char*)button->unk00 == UI_button2_vftable) {
+        if ((char*)button->vtbl == UI_button2_vftable) {
             if (!button->isVisible || !button->isEnabled || dx > button->right || dx < button->left || dy > button->bottom || dy < button->top)
                 goto LABEL_12;
             out->unk00 = button;
             out->unk14 = button->buttonID;
             goto LABEL_11;
         }
-        if ((*(unsigned char (**)(void*, float*, void*))(button->unk00)->unk20)(button, pt, out))
+        if ((*(unsigned char (**)(void*, float*, void*))(button->vtbl)->unk20)(button, pt, out))
             goto LABEL_11;
     LABEL_12:
         buttons = (char*)this->buttonsBegin;

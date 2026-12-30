@@ -6,7 +6,7 @@ namespace {
 // Struct_1412d89f0_r: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412d89f0_r {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412d89f0_r) == 0xC, "Struct_1412d89f0_r layout");
 }
@@ -27,7 +27,7 @@ extern "C" long long sub_1412d89f0(void** sharedRef /* src: GUESS (medium) */, l
     Pair16 v = {0, 0};
     Struct_1412d89f0_r* r = (Struct_1412d89f0_r*)sharedRef[1];
     if (r) {
-        _InterlockedIncrement((volatile long*)&r->unk08);
+        _InterlockedIncrement((volatile long*)&r->refCount);
         r = (Struct_1412d89f0_r*)sharedRef[1];
     }
     void* first = *sharedRef;

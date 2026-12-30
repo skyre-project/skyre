@@ -42,7 +42,7 @@ namespace {
 // Struct_140237300_item: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140237300_item {
     unsigned char _pad_0[0x1A];
-    signed char unk1A;  // 1A
+    signed char formType;  // 1A  src: GUESS (medium)
 };
 }
 
@@ -65,7 +65,7 @@ namespace {
 // Struct_140237300_form: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140237300_form {
     unsigned char _pad_0[0x1A];
-    unsigned char unk1A;  // 1A
+    unsigned char formType;  // 1A  src: GUESS (medium)
     unsigned char _pad_1B[0x182];
     signed char index;  // 19D  src: GUESS (low)
 };
@@ -115,7 +115,7 @@ namespace {
 // Struct_14022b760_target: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14022b760_target {
     unsigned char _pad_0[0x200];
-    unsigned int unk200;  // 200
+    unsigned int equippedWeight;  // 200  src: GUESS (low) (field of Actor)
 };
 static_assert(sizeof(Struct_14022b760_target) == 0x204, "Struct_14022b760_target layout");
 }
@@ -174,7 +174,7 @@ namespace {
 // Struct_14022b850_next: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14022b850_next {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char next[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14022b850_next) == 0x10, "Struct_14022b850_next layout");
 }
@@ -183,7 +183,7 @@ namespace {
 // Struct_14022b850_next2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14022b850_next2 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char next[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14022b850_next2) == 0x10, "Struct_14022b850_next2 layout");
 }
@@ -192,7 +192,7 @@ namespace {
 // Struct_140237a20_item: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140237a20_item {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* extraData;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140237a20_item) == 0x10, "Struct_140237a20_item layout");
 }
@@ -202,7 +202,7 @@ namespace {
 struct Struct_14023b710_container {
     unsigned char _pad_0[0x8];
     void* objs;                        // 08  src: GUESS (low)
-    unsigned int unk10;                 // 10
+    unsigned int objectCount;                 // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_14023b710_container) == 0x18, "Struct_14023b710_container layout");
@@ -675,7 +675,7 @@ InventoryChanges* InventoryChanges::Ctor(TESObjectREFR* owner /* src: GUESS (med
         if ((char)ref->formType == 0x3e)
             target = (Struct_14022b760_target*)ref;
         if (target)
-            target->unk200 = 0xBF800000;
+            target->equippedWeight = 0xBF800000;
     }
     *(unsigned short*)&this->changed = 0;
     return this;
@@ -696,7 +696,7 @@ void InventoryChanges::Dtor() {
     }
     clib::BSSimpleList<InventoryEntryData*>* head = this->entryList;  // src: GUESS (medium) same list, second pass
     for (Struct_14022b850_next* next = (Struct_14022b850_next*)head->next; next; *(void**)& head->next = next) {  // src: GUESS (low) walks chain via link at +8
-        void** nextSlot = (void**)&next->unk08;  // src: GUESS (low) link field of node
+        void** nextSlot = (void**)&next->next;  // src: GUESS (low) link field of node
         next = (Struct_14022b850_next*)*nextSlot;
         *nextSlot = 0;
         clib::BSSimpleList<InventoryEntryData*>* cur = head->next;  // src: GUESS (low) node being freed
@@ -712,7 +712,7 @@ void InventoryChanges::Dtor() {
     clib::BSSimpleList<InventoryEntryData*>* head2 = this->entryList;  // src: GUESS (medium) second list, freed last
     if (head2) {
         for (Struct_14022b850_next2* next2 = (Struct_14022b850_next2*)head2->next; next2; *(void**)& head2->next = next2) {  // src: GUESS (low) walks chain via link at +8
-            void** nextSlot2 = (void**)&next2->unk08;  // src: GUESS (low) link field of node
+            void** nextSlot2 = (void**)&next2->next;  // src: GUESS (low) link field of node
             next2 = (Struct_14022b850_next2*)*nextSlot2;
             *nextSlot2 = 0;
             clib::BSSimpleList<InventoryEntryData*>* cur2 = head2->next;  // src: GUESS (low) node being released
@@ -842,7 +842,7 @@ void InventoryChanges::VisitWornItems(void* visitor /* src: GUESS (high) */) {
                 if (extra == 0) {
                     Struct_140237300_form* form = (Struct_140237300_form*)*item;  // src: GUESS (medium) -- item form
                     if (form != 0) {
-                        switch (form->unk1A) {
+                        switch (form->formType) {
                         case 0x29: {
                             signed char index = form->index;  // src: GUESS (low) -- table index
                             value = -1;
@@ -860,7 +860,7 @@ void InventoryChanges::VisitWornItems(void* visitor /* src: GUESS (high) */) {
                 L3c4:
                     if (value == 0) {
                     L3c8:
-                        if (*item == 0 || ((Struct_140237300_item*)(*item))->unk1A != 0x1f) goto L3e4;
+                        if (*item == 0 || ((Struct_140237300_item*)(*item))->formType != 0x1f) goto L3e4;
                     }
                 L3d6:
                     keepGoing = ((InventoryChanges__IItemChangeVisitor*)visitor)->Visit((InventoryEntryData*)item);
@@ -901,7 +901,7 @@ void InventoryChanges::RemoveFavorite(void** keyRef /* src: GUESS (low) */, char
     ListNode* node = entry->list;  // src: GUESS (medium)
     while (node) {
         Struct_140237a20_item* item = (Struct_140237a20_item*)node->item;  // src: GUESS (medium)
-        if (item && ExtraDataList_GetHotkey(item) && (char*)item == extraNode && ((BaseExtraList_RemoveExtraByType_0x49((char*)item), !item->unk08) || ((short)ExtraDataList_GetCount_648f0(item) > 1 && ((ExtraDataList*)item)->GetCount_14017ee40() == 1))) {
+        if (item && ExtraDataList_GetHotkey(item) && (char*)item == extraNode && ((BaseExtraList_RemoveExtraByType_0x49((char*)item), !item->extraData) || ((short)ExtraDataList_GetCount_648f0(item) > 1 && ((ExtraDataList*)item)->GetCount_14017ee40() == 1))) {
             ListNode* head = entry->list;  // src: GUESS (medium)
             ListNode* second = head->next;  // src: GUESS (medium)
             if (second || head->item) {
@@ -994,7 +994,7 @@ float InventoryChanges::GetInventoryWeight() {
     float total = 0.0f;
     float unitWeight = 0.0f;  // src: GUESS (medium) per-object weight
     Struct_14023b710_container* container = (Struct_14023b710_container*)(owner ? owner->GetContainer() : 0);  // src: GUESS (medium) owner's base container
-    unsigned int n = container->unk10;
+    unsigned int n = container->objectCount;
     ContainerObject** objs = (ContainerObject**)container->objs;
     if (n) {
         u64 left = n;

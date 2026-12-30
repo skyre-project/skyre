@@ -27,7 +27,7 @@ namespace {
 // Struct_140985740_payload: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140985740_payload {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char trainer[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140985740_payload) == 0x18, "Struct_140985740_payload layout");
 }
@@ -36,7 +36,7 @@ namespace {
 // Struct_140985740_dataPtr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140985740_dataPtr {
     unsigned char _pad_0[0x18];
-    char* unk18;  // 18
+    char* userEvent;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140985740_dataPtr) == 0x20, "Struct_140985740_dataPtr layout");
 }
@@ -45,7 +45,7 @@ namespace {
 // Struct_140985670_v: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140985670_v {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140985670_v) == 0xC, "Struct_140985670_v layout");
 }
@@ -266,7 +266,7 @@ long long TrainingMenu::Accept_140985670(FxDelegateHandler__CallbackProcessor* c
     void** vt = *(void***)cbReg;
     long long ret = ((long long (*)(void*, void*, void*))vt[1])(cbReg, &handle, (void*)UIMessageQueue_AddMessage_On_858b0);  // src: GUESS (medium)
     Struct_140985670_v* v = (Struct_140985670_v*)((unsigned long long)handle & ~3ULL);  // src: GUESS (medium)
-    if (_InterlockedExchangeAdd((volatile long*)&v->unk08, -1) == 1) {
+    if (_InterlockedExchangeAdd((volatile long*)&v->refCount, -1) == 1) {
         GMemoryHeap* singleton = GMemory_pGlobalHeap;  // src: GUESS (low)
         Struct_140985670_ovt* ovt = (Struct_140985670_ovt*)*(void***)singleton;
         return ((long long (*)(void*, void*))(*(const GMemoryHeap_vtbl**)singleton)->Free)(singleton, v);  // class: GUESS (confidence: medium) (read, not recorded)
@@ -284,7 +284,7 @@ __int64 TrainingMenu::ProcessMessage(UIMessage* msg /* src: GUESS (medium) */) {
         if (msg->type == 1) {
             Struct_140985740_payload* payload = (Struct_140985740_payload*)*(char**)&msg->data;  // src: GUESS (medium) (message payload)
             if (payload) {
-                TrainingMenu_UpdateTrainer(this, &payload->unk10);
+                TrainingMenu_UpdateTrainer(this, &payload->trainer);
                 result = this->trainer == nullptr;
                 return result;
             }
@@ -294,7 +294,7 @@ __int64 TrainingMenu::ProcessMessage(UIMessage* msg /* src: GUESS (medium) */) {
         }
         Struct_140985740_dataPtr* dataPtr = (Struct_140985740_dataPtr*)*(char**)&msg->data;  // src: GUESS (medium) (message payload)
         if (dataPtr) {
-            char* target = dataPtr->unk18;  // src: GUESS (low) (compared against menu objects)
+            char* target = dataPtr->userEvent;  // src: GUESS (low) (compared against menu objects)
             if (target == g_pUserEvents->cancel.data) {
                 g_pUIMessageQueue->AddMessage(&g_pInterfaceStrings->trainingMenu, 3, 0);
             } else if (target == g_pUserEvents->accept.data) {

@@ -6,14 +6,14 @@ namespace {
 struct Struct_140e5f8c0_a1 {
     unsigned char _pad_0[0x8];
     long long capacity;                    // 08  src: GUESS (low)
-    long long unk10;                    // 10
+    long long arrayCapacity;                    // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e5f8c0_a1) == 0x18, "Struct_140e5f8c0_a1 layout");
 }
 extern "C" void GArrayDataBase_Reserve_eb120(void* self, void* self2, unsigned long long n);  // 140deb120
 
 extern "C" void sub_140e5f8c0(Struct_140e5f8c0_a1* self /* src: GUESS (medium) */, unsigned long long newCapacity /* src: GUESS (medium) */) {
-    unsigned long long unk10 = (unsigned long long)self->unk10;
+    unsigned long long unk10 = (unsigned long long)self->arrayCapacity;
     if (newCapacity >= (unsigned long long)self->capacity) {
         if (newCapacity >= unk10) {
             GArrayDataBase_Reserve_eb120(self, self, newCapacity + (newCapacity >> 2));

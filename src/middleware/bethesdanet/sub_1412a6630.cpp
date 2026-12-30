@@ -12,7 +12,7 @@ namespace {
 // Struct_1412a6630_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412a6630_a1 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char accountText[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412a6630_a1) == 0x18, "Struct_1412a6630_a1 layout");
 }
@@ -21,7 +21,7 @@ namespace {
 // Struct_1412a6630_v9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412a6630_v9 {
     unsigned char _pad_0[0x80];
-    char* unk80;  // 80
+    char* callback;  // 80  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412a6630_v9) == 0x88, "Struct_1412a6630_v9 layout");
 }
@@ -89,7 +89,7 @@ extern "C" long long sub_1412a6630(Struct_1412a6630_a1* self /* src: GUESS (medi
             saved = error;
         int status = BSPlatform_GetBNetResultFromError(saved);
         if (status) {
-            char* unk80 = typedRequest->unk80;
+            char* unk80 = typedRequest->callback;
             if (unk80) {
                 long long copy = key;
                 unsigned long long noError = (unsigned)status;
@@ -97,7 +97,7 @@ extern "C" long long sub_1412a6630(Struct_1412a6630_a1* self /* src: GUESS (medi
             }
         } else {
             const char* accountText = BSPlatform_GetAccountText_90020(g_BSPlatform_BNetUser);
-            Struct_1412a6630_v14* unk10 = (Struct_1412a6630_v14*)&self->unk10;
+            Struct_1412a6630_v14* unk10 = (Struct_1412a6630_v14*)&self->accountText;
             unsigned long long position = -1;
             do
                 ++position;

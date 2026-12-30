@@ -11,7 +11,7 @@ namespace {
 // Struct_140ddeb20_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ddeb20_self {
     unsigned char _pad_0[0x6B];
-    unsigned char unk6B[0x5];  // 6B  src: SHAPE (embedded object: address only)
+    unsigned char colorAlpha[0x5];  // 6B  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ddeb20_self) == 0x70, "Struct_140ddeb20_self layout");
 }
@@ -68,7 +68,7 @@ extern "C" bool sub_140ddeb20(GVClass_141a39e20* self, GASEnvironment* env, cons
     GFxValue* val = reinterpret_cast<GFxValue*>(valPtr);
 
     if (strcmp(name, "alpha") == 0) {
-        unsigned char a = *reinterpret_cast<unsigned char*>((char*)((Struct_140ddeb20_self*)self)->unk6B);
+        unsigned char a = *reinterpret_cast<unsigned char*>((char*)((Struct_140ddeb20_self*)self)->colorAlpha);
         float f = a ? (static_cast<float>(a) / 255.0f) : 0.0f;
         val->SetNumberInline(f);
         return true;

@@ -6,9 +6,9 @@ namespace {
 // Struct_1408db820_r: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408db820_r {
     unsigned char _pad_0[0x82];
-    char unk82;  // 82
+    char pathFlags;  // 82  src: GUESS (low)
     unsigned char _pad_83[0x81];
-    char unk104;  // 104
+    char requestFlags;  // 104  src: GUESS (low)
     unsigned char _pad_105[0x3];
 };
 static_assert(sizeof(Struct_1408db820_r) == 0x108, "Struct_1408db820_r layout");
@@ -19,7 +19,7 @@ static_assert(sizeof(Struct_1408db820_r) == 0x108, "Struct_1408db820_r layout");
 void* CombatPathDestinationNone::SetupRequest(CombatPathT* pathOwner /* src: GUESS (medium) */) {
     SKD_FN(1408db820);
     Struct_1408db820_r* r /* src: GUESS (low) */ = (Struct_1408db820_r*)pathOwner->GetRequest();
-    if (!(r->unk104 & 1))
-        r->unk82 |= 2;
+    if (!(r->requestFlags & 1))
+        r->pathFlags |= 2;
     return r;
 }

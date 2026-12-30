@@ -98,7 +98,7 @@ struct ResolvedRef {
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" bool sub_14087f8f0() {
     ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[_tls_index];
-    Struct_14087f8f0_ctx* ctx = (Struct_14087f8f0_ctx*)*(char**)&tlsBase->unk6A0;
+    Struct_14087f8f0_ctx* ctx = (Struct_14087f8f0_ctx*)*(char**)&tlsBase->currentThread;
     Struct_14087f8f0_state1* state1 = (ctx->treeState)->unk20;
 
     HandleEntry firstHandle;
@@ -115,7 +115,7 @@ extern "C" bool sub_14087f8f0() {
     if (firstHandle.handle != 0) {
         BSPointerHandleManagerInterface_GetSmartPointer_676c0(&firstHandle.handle, &ref1);
         ptr1 = ref1;
-        ctx = (Struct_14087f8f0_ctx*)*(char**)&tlsBase->unk6A0;
+        ctx = (Struct_14087f8f0_ctx*)*(char**)&tlsBase->currentThread;
     } else {
         ptr1 = firstHandle.ptr;
     }

@@ -37,7 +37,7 @@ static_assert(sizeof(Struct_140d8b350_v11) == 0x18, "Struct_140d8b350_v11 layout
 namespace {
 // Struct_140d8b350_v4: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d8b350_v4 {
-    Struct_140d8b350_unk00* unk00;  // 00
+    Struct_140d8b350_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x110];
     void* docView;  // 118  src: GUESS (medium)
     unsigned char _pad_120[0x50];
@@ -65,7 +65,7 @@ extern "C" void sub_140d8b350(GASFnCall* self /* src: GUESS (medium) */) {
             Struct_140d8b350_v11* object;
             GASValue_ToStringImpl(argValue, (long long*)&object, ctx, -1, 0);
             Scaleform_Render_Text_DocView_AppendText_48710(textCharacter->docView, object->chars, -1);
-            Struct_140d8b350_v8* movieRoot = (Struct_140d8b350_v8*)(*(void* (**)(void*))(textCharacter->unk00)->unkA8)(textCharacter);
+            Struct_140d8b350_v8* movieRoot = (Struct_140d8b350_v8*)(*(void* (**)(void*))(textCharacter->vtbl)->unkA8)(textCharacter);
             if (movieRoot)
                 movieRoot->flags |= 0x400u;
             if (--object->refCount == 0)

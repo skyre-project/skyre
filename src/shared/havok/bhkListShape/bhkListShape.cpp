@@ -118,7 +118,7 @@ namespace {
 // Struct_1410b5310_refObj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410b5310_refObj {
     unsigned char _pad_0[0x20];
-    char* unk20;  // 20
+    char* shapeContainer;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410b5310_refObj) == 0x28, "Struct_1410b5310_refObj layout");
 }
@@ -127,7 +127,7 @@ namespace {
 // Struct_1410b55f0_refObj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410b55f0_refObj {
     unsigned char _pad_0[0x38];
-    int unk38;  // 38
+    int childCount;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410b55f0_refObj) == 0x3C, "Struct_1410b55f0_refObj layout");
 }
@@ -136,7 +136,7 @@ namespace {
 // Struct_1410b55f0_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410b55f0_entry {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* userData;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410b55f0_entry) == 0x18, "Struct_1410b55f0_entry layout");
 }
@@ -875,7 +875,7 @@ unsigned int bhkListShape::QSubMaterial(unsigned int index /* src: GUESS (medium
     unsigned int fallback = this->materialID;  // src: GUESS (medium) returned when no sub-entry matches
     Struct_1410b5310_refObj* refObj = (Struct_1410b5310_refObj*)this->referencedObject;  // src: GUESS (medium) referenced object used as lookup owner
     if (index < ((hkpListShape*)refObj)->childInfo.size) {
-        hkpShape* entry = (hkpShape*)((void* (*)(void*, unsigned int, void*))(*(const hkpShapeContainer_vtbl**)&refObj->unk20)->getChildShape)(&refObj->unk20, index, buf);  // src: GUESS (medium) entry returned by indexed lookup; class: GUESS (confidence: medium) (read, not recorded)
+        hkpShape* entry = (hkpShape*)((void* (*)(void*, unsigned int, void*))(*(const hkpShapeContainer_vtbl**)&refObj->shapeContainer)->getChildShape)(&refObj->shapeContainer, index, buf);  // src: GUESS (medium) entry returned by indexed lookup; class: GUESS (confidence: medium) (read, not recorded)
         if (entry != 0) {
             bhkShape* child = (bhkShape*)entry->userData;  // src: GUESS (medium) sub-object held by entry
             if (child != 0) {
@@ -912,11 +912,11 @@ void bhkListShape::AdjustRefCount(char increment__p /* src: GUESS (high) */) {
         }
     } else {
         ModuleTlsBlock** tlsBlock = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium)
-        int* slot = (int*)&tlsBlock[(g_tls_index)]->allocTag;  // src: GUESS (medium)
+        int* slot = (int*)&tlsBlock[(g_tls_index)]->memContext;  // src: GUESS (medium)
         int savedValue = *slot;  // src: GUESS (medium)
         *slot = 0x35;
         Struct_1410b55f0_refObj* refObj = (Struct_1410b55f0_refObj*)this->referencedObject;  // src: GUESS (medium)
-        int objCount = refObj ? refObj->unk38 : 0;  // src: GUESS (medium)
+        int objCount = refObj ? refObj->childCount : 0;  // src: GUESS (medium)
         long long remaining = objCount;  // src: GUESS (medium)
         if (objCount) {
             long long offset = 0x20LL * objCount;  // src: GUESS (medium)
@@ -927,7 +927,7 @@ void bhkListShape::AdjustRefCount(char increment__p /* src: GUESS (high) */) {
                 if (cur) {
                     Struct_1410b55f0_entry* entry = (Struct_1410b55f0_entry*)*(char**)(offset + cur->children);  // src: GUESS (medium)
                     if (entry) {
-                        char* rc = entry->unk10;  // src: GUESS (medium)
+                        char* rc = entry->userData;  // src: GUESS (medium)
                         if (rc) {
                             if (_InterlockedExchangeAdd((volatile long*)&((NiRefObject*)rc)->_refCount, -1) == 1)
                                 ((NiRefObject*)rc)->DeleteThis();

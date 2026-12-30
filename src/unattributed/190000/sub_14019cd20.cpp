@@ -7,7 +7,7 @@
 namespace {
 // Struct_14019cd20_entries_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_14019cd20_entries_el {
-    unsigned int unk00;  // 00
+    unsigned int threadID;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
     void* unk08;  // 08
 };
@@ -35,7 +35,7 @@ extern "C" void* sub_14019cd20(SynchronizedQueue* self) {
             value = self->AllocateInterface(slotIndex);
             char* entries = slotTable->entries;  // src: GUESS (medium) slot 2 points to the entry array
             ((Struct_14019cd20_entries_el*)entries)[(unsigned long long)slotIndex].unk08 = value;
-            ((Struct_14019cd20_entries_el*)entries)[(unsigned long long)slotIndex].unk00 = GetCurrentThreadId();
+            ((Struct_14019cd20_entries_el*)entries)[(unsigned long long)slotIndex].threadID = GetCurrentThreadId();
             TlsSetValue(((unsigned int*)slotTable)[1], value);
         }
     }

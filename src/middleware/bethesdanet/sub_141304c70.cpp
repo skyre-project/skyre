@@ -20,7 +20,7 @@ static_assert(sizeof(Struct_141304c70_a1) == 0x2B8, "Struct_141304c70_a1 layout"
 namespace {
 // Struct_141304c70_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141304c70_v4 {
-    char* unk00;                        // 00
+    char* vtbl;                        // 00  src: GUESS (medium)
     long long callable;                    // 08  src: GUESS (low)
     long long callableDeleter;                    // 10  src: GUESS (medium)
     unsigned char callableStorage[0x60];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
@@ -62,7 +62,7 @@ extern "C" long long* sub_141304c70(Struct_141304c70_a1* self /* src: GUESS (med
     unsigned int f = 0;
     try {
         newTask = (Struct_141304c70_v4*)g_bnet_ModDetails_dtor_pItem(0x2C0);
-        newTask->unk00 = bnet_detail_CallbackImpl_1_void_t_Message_vftable;
+        newTask->vtbl = bnet_detail_CallbackImpl_1_void_t_Message_vftable;
         char* unk08 = self->callable;
         if (unk08) {
             movedPair = (*(VFn*)(*(char**)unk08 + 0x10))(unk08, &pb, (char*)&newTask->callableStorage, 0x60, 0);
@@ -98,7 +98,7 @@ extern "C" long long* sub_141304c70(Struct_141304c70_a1* self /* src: GUESS (med
     newTask->unk2B8 = 0;
     newTask->unk78 = self->unk78;
     newTask->unk2B0 = self->unk2B0;
-    newTask->unk00 = bnet_Callback_void_t_Message_vftable;
+    newTask->vtbl = bnet_Callback_void_t_Message_vftable;
     *out = (long long)newTask;
     out[1] = (long long)(void*)bnet_DeleteObject_029b0;
     return out;

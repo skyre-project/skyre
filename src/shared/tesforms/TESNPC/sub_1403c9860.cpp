@@ -6,7 +6,7 @@
 namespace {
 // Struct_1403c9860_value: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403c9860_value {
-    void* unk00;  // 00
+    void* item;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403c9860_value) == 0x8, "Struct_1403c9860_value layout");
 }
@@ -21,7 +21,7 @@ extern "C" unsigned sub_1403c9860(clib::BSTArray<void>* array /* src: GUESS (hig
         do {
             result = i;
             if (prev != 0xFFFFFFFFu) return prev;
-            if (((void**)array->data)[i] != value->unk00) result = 0xFFFFFFFFu;
+            if (((void**)array->data)[i] != value->item) result = 0xFFFFFFFFu;
             i++;
             prev = result;
         } while (i < size);
@@ -34,7 +34,7 @@ extern "C" unsigned sub_1403c9860(clib::BSTArray<void>* array /* src: GUESS (hig
         try {
             result = BSTArrayBase_AddUninitialized(&array->size, &fn, array->capacity, 8);
         } catch (...) { throw; }
-        if (result != 0xFFFFFFFFu) ((void**)array->data)[result] = value->unk00;
+        if (result != 0xFFFFFFFFu) ((void**)array->data)[result] = value->item;
     }
     return result;
 }

@@ -7,8 +7,8 @@ namespace {
 struct Struct_140ce30b0_self {
     int capField;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];
-    unsigned char unk08[0x10];          // 08  src: SHAPE (embedded object: address only)
-    unsigned int unk18;                 // 18
+    unsigned char entries[0x10];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned int count;                 // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ce30b0_self) == 0x1C, "Struct_140ce30b0_self layout");
 }
@@ -31,11 +31,11 @@ extern "C" bool sub_140ce30b0(Struct_140ce30b0_self* self /* src: GUESS (medium)
         Functor allocator = {vtbl_141974168, (char*)self};  // src: GUESS (medium)
         int32_t capField = self->capField;  // src: GUESS (medium)
         uint32_t cap = (uint32_t)capField & 0x7FFFFFFFu;  // src: GUESS (high)
-        char* dataSlot = (char*)&self->unk08;  // src: GUESS (high)
+        char* dataSlot = (char*)&self->entries;  // src: GUESS (high)
         // High bit of capField set means data is stored inline.
         char* dataPtr = (capField < 0) ? dataSlot : *(char**)dataSlot;  // src: GUESS (medium)
         // sub_140ce0ab0 is BSTArrayBase::InsertSlot; it may grow the buffer.
-        inserted = BSTArrayBase_InsertUninitialized(&self->unk18, &allocator, dataPtr, cap, index, 4);  // src: GUESS (low)
+        inserted = BSTArrayBase_InsertUninitialized(&self->count, &allocator, dataPtr, cap, index, 4);  // src: GUESS (low)
         if (inserted) {
             // Re-read the inline flag because the call may have reallocated.
             uint32_t* dst = (self->capField < 0) ? (uint32_t*)dataSlot : *(uint32_t**)dataSlot;  // src: GUESS (medium)

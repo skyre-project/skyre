@@ -6,9 +6,9 @@
 namespace {
 // Struct_140253820_dataHeader: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140253820_dataHeader {
-    void* unk00;  // 00
+    void* entries;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char entryCount[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140253820_dataHeader) == 0x18, "Struct_140253820_dataHeader layout");
 }
@@ -89,10 +89,10 @@ void TESRegionDataSound::Reset() {
     try {
         Struct_140253820_dataHeader* dataHeader = ((Struct_140253820_dataHeader*)&this->dataHeader);  // holder at +0x08
         unsigned char* target;  // src: GUESS (low) either holder+0x10 or the sounds array
-        if (dataHeader->unk00) {
+        if (dataHeader->entries) {
             // holder is live: free its buffer, then zero the count at +0x18
             BSTArrayHeapAllocator_Deallocate(dataHeader);
-            target = (unsigned char*)&dataHeader->unk10;
+            target = (unsigned char*)&dataHeader->entryCount;
             *(int*)target = 0;
         } else {
             target = (unsigned char*)&this->sounds;

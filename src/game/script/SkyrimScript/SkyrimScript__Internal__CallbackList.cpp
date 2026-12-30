@@ -105,7 +105,7 @@ namespace {
 // Struct_1409b1150_it: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409b1150_it {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409b1150_it) == 0x18, "Struct_1409b1150_it layout");
 }
@@ -611,7 +611,7 @@ SkyrimScript__Internal__CallbackList* SkyrimScript__Internal__CallbackList::Dest
         it = (Struct_1409b1150_it*)entries;
         do {
             if ((char*)it >= last) break;
-            if (it->unk10)
+            if (it->next)
                 found = 1;
             else
                 ++it;
@@ -621,7 +621,7 @@ SkyrimScript__Internal__CallbackList* SkyrimScript__Internal__CallbackList::Dest
     while ((char*)it != end) {
         handler->ReleaseHandle((unsigned long long)(*(void**)it));
         do ++it;
-        while ((char*)it < last && !it->unk10);
+        while ((char*)it < last && !it->next);
     }
     sub_1409b0600((char*)SCATTER_BODY(&this->registeredHandles), (void*)EmptyFunction_b1860, true);
     ReleaseRefCountedArrayEntries_b1540(&this->pendingLatentReturns, 1);

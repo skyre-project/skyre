@@ -10,7 +10,7 @@
 namespace {
 // Struct_140f9ea90_listNode: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140f9ea90_listNode {
-    void* unk00;  // 00
+    void* next;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     void* ctl;  // 10  src: GUESS (low)
 };
@@ -26,7 +26,7 @@ extern "C" void sub_140f9ea90(BSStripParticleSystem* self) {
     void* node = (self->modifierList.head);  // src: GUESS (medium) (head of intrusive node list)
     while (node) {
         Struct_140f9ea90_listNode* listNode = (Struct_140f9ea90_listNode*)node;  // src: GUESS (medium) (0x18-byte list node)
-        node = listNode->unk00;
+        node = listNode->next;
         NiRefObject* ctl = (NiRefObject*)listNode->ctl;  // src: GUESS (medium) (refcounted control block)
         if (ctl) {
             listNode->ctl = 0;

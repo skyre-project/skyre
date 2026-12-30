@@ -11,7 +11,7 @@ namespace {
 // Struct_141173510_qword_14369B060: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141173510_qword_14369B060 {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long renderer;  // 10  src: GUESS (low) (field of BSScaleformManager)
 };
 static_assert(sizeof(Struct_141173510_qword_14369B060) == 0x18, "Struct_141173510_qword_14369B060 layout");
 }
@@ -43,7 +43,7 @@ struct ObjLock {
 long long* BSScaleformImageLoader::CreateImageFromPixels(long long* outPtr /* src: GUESS (medium) */, long long recordArg /* src: GUESS (low) */, int flagA /* src: GUESS (low) */, int flagB /* src: GUESS (low) */) {
     SKD_FN(141173510);
     long long* holder = (long long*)BSGraphics_Renderer_CreateTextureFromBuffer(BSGraphics_gRenderer, flagA, flagB, (void*)recordArg, 0, 0x1C, 0);  // src: GUESS (medium)
-    s64* singleton = (s64*)((Struct_141173510_qword_14369B060*)BSScaleformManager_pInstance)->unk10;  // src: GUESS (medium)
+    s64* singleton = (s64*)((Struct_141173510_qword_14369B060*)BSScaleformManager_pInstance)->renderer;  // src: GUESS (medium)
     long long singletonSub = *(long long*)(*singleton + 0x18);  // src: GUESS (medium)
     ObjLock lock(singletonSub);  // src: GUESS (medium)
     long long* manager = (long long*)(*(long long (**)(long long))(*(long long*)singletonSub + 0x10))(singletonSub);  // src: GUESS (medium)

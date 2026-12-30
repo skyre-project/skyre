@@ -19,7 +19,7 @@ namespace {
 // Struct_140acc7e0_m_stateTransitions: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140acc7e0_m_stateTransitions {
     unsigned char _pad_0[0x18];
-    void* unk18;                        // 18
+    void* transitionMap;                        // 18  src: GUESS (low)
     void* unk20;                        // 20
 };
 }
@@ -105,7 +105,7 @@ void hkbBehaviorGraph__GlobalTransitionData::Destruct_140acc7e0() {
                 hkFreeIntArray(arr);
                 hkTlsDelete16(arr);
             }
-            Opaque_140acc7e0_map* map = (Opaque_140acc7e0_map*)*(unsigned long long**)&((Struct_140acc7e0_m_stateTransitions*)((char*)self->m_stateTransitions + offset))->unk18;
+            Opaque_140acc7e0_map* map = (Opaque_140acc7e0_map*)*(unsigned long long**)&((Struct_140acc7e0_m_stateTransitions*)((char*)self->m_stateTransitions + offset))->transitionMap;
             if (map) {
                 hkMapBase_clearAndDeallocate_a66b0(map, &hkContainerHeapAllocator_s_alloc);
                 hkMapBase_dtor(map);

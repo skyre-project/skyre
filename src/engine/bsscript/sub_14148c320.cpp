@@ -7,7 +7,7 @@ namespace {
 // Struct_14148c320_recs: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14148c320_recs {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int byteSize;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14148c320_recs) == 0x14, "Struct_14148c320_recs layout");
 }
@@ -46,7 +46,7 @@ struct Scrap15 {
 }
 
 extern "C" __int64 sub_14148c320(char* recs /* src: GUESS (medium) record block base */, int* sizeAcc /* src: GUESS (high) accumulates encoded size */) {
-    unsigned int count = ((Struct_14148c320_recs*)recs)->unk10 >> 3;  // src: GUESS (medium) record count from header
+    unsigned int count = ((Struct_14148c320_recs*)recs)->byteSize >> 3;  // src: GUESS (medium) record count from header
     if (count) {
         char* rec = recs + 0x20;  // src: GUESS (medium) current 0x20-byte record
         ptrdiff_t remaining = count;  // src: GUESS (medium) loop counter

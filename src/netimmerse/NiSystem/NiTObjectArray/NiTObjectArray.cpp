@@ -21,7 +21,7 @@ struct Struct_1402d6180_oldBlock {
 namespace {
 // Struct_1403fb9e0_oldArray: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1403fb9e0_oldArray {
-    unsigned long long unk00;  // 00
+    unsigned long long count;  // 00  src: GUESS (medium)
 };
 }
 
@@ -473,8 +473,8 @@ long long NiTObjectArray::Resize_1403fb9e0(unsigned int newCount /* src: GUESS (
             this->_data = nullptr;
         }
         if (oldArray) {
-            CRT_EHVectorDestructorIterator((void*)oldArray, 8, ((Struct_1403fb9e0_oldArray*)oldArray)[-1].unk00, (void (*)(void*))ReleaseRefCountedSlot_b5ff0);
-            return ((long long (*)(void* p, unsigned long long size))operator_delete_array_sized)((void*)(oldArray - 8), 8ULL * ((Struct_1403fb9e0_oldArray*)oldArray)[-1].unk00 + 8ULL);
+            CRT_EHVectorDestructorIterator((void*)oldArray, 8, ((Struct_1403fb9e0_oldArray*)oldArray)[-1].count, (void (*)(void*))ReleaseRefCountedSlot_b5ff0);
+            return ((long long (*)(void* p, unsigned long long size))operator_delete_array_sized)((void*)(oldArray - 8), 8ULL * ((Struct_1403fb9e0_oldArray*)oldArray)[-1].count + 8ULL);
         }
     }
     return result;  // src: GUESS (low)

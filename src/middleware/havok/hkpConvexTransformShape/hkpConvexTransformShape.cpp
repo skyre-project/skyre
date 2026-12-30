@@ -33,7 +33,7 @@ namespace {
 // Struct_140b3e490_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b3e490_self {
     unsigned char _pad_0[0x80];
-    unsigned char unk80[0x8];  // 80  src: SHAPE (embedded object: address only)
+    unsigned char inlineChildShape[0x8];  // 80  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b3e490_self) == 0x88, "Struct_140b3e490_self layout");
 }
@@ -140,7 +140,7 @@ __int64 hkpConvexTransformShape::calcSizeForSpu_140b3e490(void* sizeInput /* src
     int v = child->calcSizeForSpu(sizeInput, edi);
     if (v < 0 || v > edi)
         return 0xFFFFFFFFULL;
-    if ((char*)self->childShape.childShape == (char*)((Struct_140b3e490_self*)self)->unk80) {
+    if ((char*)self->childShape.childShape == (char*)((Struct_140b3e490_self*)self)->inlineChildShape) {
         self->childShapeSize = 0;
         return (unsigned)v + 0x80LL;
     }

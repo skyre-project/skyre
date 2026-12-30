@@ -6,7 +6,7 @@
 namespace {
 // Struct_14118bb10_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14118bb10_p {
-    int unk00;  // 00
+    int color;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
 };
 static_assert(sizeof(Struct_14118bb10_p) == 0x8, "Struct_14118bb10_p layout");
@@ -22,7 +22,7 @@ extern "C" int sub_14118bb10(GVClass_141ab7768* self /* src: GUESS (medium) */, 
     };  // stackobj: retail rsp0+0x10 next 0x18 room 0x18; sub_140d6ea60 touches 0x4 through it
     Struct_14118bb10_p* p = (Struct_14118bb10_p*)GRenderer_Cxform_Transform(&self->colorTransform, &transformBuf, &sourceColor);
     self->fillMode = 1;
-    int result = p->unk00;
+    int result = p->color;
     self->unk7E0 = result;
     return result;
 }

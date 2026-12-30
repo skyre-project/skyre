@@ -12,7 +12,7 @@ namespace {
 // Struct_140454450_topicData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140454450_topicData {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long nameAndFlags;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140454450_topicData) == 0x10, "Struct_140454450_topicData layout");
 }
@@ -80,7 +80,7 @@ bool BGSPackageDataTopic::Compare(BGSPackageDataTopic* apCompare /* name src: FO
     SKD_FN(140454450);
     Struct_140454450_topicData* topicData = (Struct_140454450_topicData*)RTDynamicCast_a97da(apCompare, 0, IPackageData_TypeDescriptor, TypeDescriptor_BGSNamedPackageData_IPackageData, 0);  // src: GUESS (medium)
     // base check: a missing type or a different name/flag word means the objects differ
-    bool notEqual = (topicData == nullptr) || ((*(uint64_t*)&this->nameAndFlags ^ topicData->unk08) & ~3ull) != 0;
+    bool notEqual = (topicData == nullptr) || ((*(uint64_t*)&this->nameAndFlags ^ topicData->nameAndFlags) & ~3ull) != 0;
     if (!notEqual) {
         // second RTTI lookup: a null result means the other object is not a BGSPackageDataTopic, so they differ
         BGSPackageDataTopic* otherData = (BGSPackageDataTopic*)RTDynamicCast_a97da(apCompare, 0, IPackageData_TypeDescriptor, BGSPackageDataTopic_TypeDescriptor, 0);  // src: GUESS (medium)

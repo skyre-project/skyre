@@ -6,7 +6,7 @@ namespace {
 // Struct_14173bcb0_DAT_14369ad98: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14173bcb0_DAT_14369ad98 {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* controlBlock;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14173bcb0_DAT_14369ad98) == 0x10, "Struct_14173bcb0_DAT_14369ad98 layout");
 }
@@ -25,7 +25,7 @@ extern "C" void sub_14173bcb0() {
     if (g_MarketplaceEvents_RegisterHandlers_BSTArrayHeapAllocator) {
         if (g_MemoryManager_Shutdown_bb9b0_BSTArrayBase_3) {
             // Entries are 16 bytes wide; the pointer of interest sits at offset 8.
-            entry = &((Struct_14173bcb0_DAT_14369ad98*)g_MarketplaceEvents_RegisterHandlers_BSTArrayHeapAllocator)->unk08;
+            entry = &((Struct_14173bcb0_DAT_14369ad98*)g_MarketplaceEvents_RegisterHandlers_BSTArrayHeapAllocator)->controlBlock;
             remaining = g_MemoryManager_Shutdown_bb9b0_BSTArrayBase_3;
             do {
                 if (*entry)

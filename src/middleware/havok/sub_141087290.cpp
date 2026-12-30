@@ -9,7 +9,7 @@
 namespace {
 // Struct_141087290_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141087290_a1 {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned short memSizeAndFlags;               // 08  src: GUESS (medium)
     unsigned char _pad_A[0x16];
     void* unk20;  // 20
@@ -28,7 +28,7 @@ extern "C" unsigned long DAT_14325a844;
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char* sub_141087290(Struct_141087290_a1* self, char flags) {
-    self->unk00 = hkPackedNiTriStripsShape_vftable;
+    self->vtbl = hkPackedNiTriStripsShape_vftable;
     self->unk20 = hkPackedNiTriStripsShape_vftable_20;
     volatile long* unk98 = (volatile long*)self->shapeData;
     if (unk98) {
@@ -40,7 +40,7 @@ extern "C" char* sub_141087290(Struct_141087290_a1* self, char flags) {
     if (shapeData && _InterlockedExchangeAdd(shapeData + 2, -1) == 1)
         (*(void (**)(volatile long*))(*(char**)shapeData + 8))(shapeData);
     self->unk20 = hkpShapeContainer_vftable;
-    self->unk00 = hkBaseObject_vftable;
+    self->vtbl = hkBaseObject_vftable;
     if ((flags & 1) == 0)
         return (char*)self;
     if ((flags & 4) != 0) {

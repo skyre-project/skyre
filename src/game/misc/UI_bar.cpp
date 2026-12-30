@@ -9,7 +9,7 @@ namespace {
 // Struct_141606cc0_child: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141606cc0_child {
     unsigned char _pad_0[0x50];
-    int unk50;  // 50
+    int elementType;  // 50  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141606cc0_child) == 0x54, "Struct_141606cc0_child layout");
 }
@@ -28,7 +28,7 @@ char UI_bar::Pick(float* point /* src: GUESS (medium) */, Struct_141606cc0* hitI
         for (;;) {
             Struct_141606cc0_child* child = (Struct_141606cc0_child*)((char**)this->childrenBegin)[index];  // src: GUESS (medium)
             // Children with type 5 at 0x50 are skipped.
-            if (child->unk50 != 5) {
+            if (child->elementType != 5) {
                 if ((*(unsigned char (**)(void*, float*, void*))(*(char**)child + 0x20))(child, point, hitInfo)) {
                     found = true;
                     break;

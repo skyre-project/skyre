@@ -8,7 +8,7 @@ namespace {
 // Struct_14095c2c0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14095c2c0_self {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* movieView;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14095c2c0_self) == 0x18, "Struct_14095c2c0_self layout");
 }
@@ -117,7 +117,7 @@ extern "C" void sub_14095c2c0(Struct_14095c2c0_self* self /* src: GUESS (medium)
     args.Add(val);
     // invoke the ActionScript function with the args array
     FxValue_AssignAndInvokeCall(
-        self->unk10,
+        self->movieView,
         reinterpret_cast<int*>(const_cast<char*>("ShowGamerTagAndIcon")),
         reinterpret_cast<Provider*>(&args));
 }

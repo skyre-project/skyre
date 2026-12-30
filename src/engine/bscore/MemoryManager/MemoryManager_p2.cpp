@@ -365,7 +365,7 @@ namespace {
 // Struct_1415c21e0_DAT_14369ad58: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1415c21e0_DAT_14369ad58 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char controlBlock[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415c21e0_DAT_14369ad58) == 0x10, "Struct_1415c21e0_DAT_14369ad58 layout");
 }
@@ -833,15 +833,15 @@ unsigned MemoryManager::ProcessMemoryProblem(IMemoryStoreBase* second /* src: GU
     notifyState[0] = 0;
     BSTEventSource_SendEvent_dec60(GetPairs3Instance(), notifyState);
     ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)_tls_index * 8);  // src: GUESS (medium) per-thread block
-    tlsBlock->unk6B4 = tlsBlock->unk6B4 + 1;
+    tlsBlock->inPMPCount = tlsBlock->inPMPCount + 1;
     // nested call: reuse the mode saved by the outermost call
-    if (tlsBlock->unk6B4 != 1) mode = tlsBlock->unk6B8;
+    if (tlsBlock->inPMPCount != 1) mode = tlsBlock->passNumber;
     unsigned result = MemoryManager_ProcessMemoryProblemImpl(first, second, mode, extra);  // src: GUESS (high)
-    tlsBlock->unk6B4 = tlsBlock->unk6B4 - 1;
-    tlsBlock->unk6B8 = result;
+    tlsBlock->inPMPCount = tlsBlock->inPMPCount - 1;
+    tlsBlock->passNumber = result;
     notifyState[0] = 1;
     BSTEventSource_SendEvent_dec60(GetPairs3Instance(), notifyState);
-    return tlsBlock->unk6B8;
+    return tlsBlock->passNumber;
 }
 
 // sub_140cde250  name: MemoryManager::Allocate(size, align, aligned)  // src: FO4_PDB (FO4 MemoryManager::Allocate(unsigned __int64, unsigned, bool): allocates from the thread's or the default heap, 0 bytes give the sentinel; CommonLibSSE only calls it func)
@@ -1151,7 +1151,7 @@ __int64 MemoryManager::Shutdown_1415c21e0() {
     SKD_FN(1415c21e0);
     if ((*(void**)&g_EventRegistry_Reinit_BSTArrayHeapAllocator)) {
         if ((*(unsigned int*)&g_MemoryManager_Shutdown_bb9b0_BSTArrayBase_2)) {
-            char* entry = (char*)((Struct_1415c21e0_DAT_14369ad58*)(*(void**)&g_EventRegistry_Reinit_BSTArrayHeapAllocator))->unk08;  // src: GUESS (medium) walks table entries, pointer at +0 of each 16-byte slot
+            char* entry = (char*)((Struct_1415c21e0_DAT_14369ad58*)(*(void**)&g_EventRegistry_Reinit_BSTArrayHeapAllocator))->controlBlock;  // src: GUESS (medium) walks table entries, pointer at +0 of each 16-byte slot
             u64 remaining = (*(unsigned int*)&g_MemoryManager_Shutdown_bb9b0_BSTArrayBase_2);  // src: GUESS (high) loop counter counts down to zero
             do {
                 if (*(void**)entry)

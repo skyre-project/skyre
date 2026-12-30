@@ -7,7 +7,7 @@ namespace {
 // Struct_14123e3d0_rec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14123e3d0_rec {
     unsigned char _pad_0[0x4];
-    float unk04;  // 04
+    float fitness;  // 04  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14123e3d0_rec) == 0x8, "Struct_14123e3d0_rec layout");
 }
@@ -23,7 +23,7 @@ extern "C" long long sub_14123e3d0(BSPathSmootherPOVSearch* self /* src: GUESS (
     int status = AStarSearch_GetOrCreateAStarNode(self, key, 0.0f, pair, &rec);  // src: GUESS (medium) (status code from query)
     if (status == 0) {
         result = (long long)rec;
-        rec->unk04 = value;
+        rec->fitness = value;
         AStarQueue_BSPathSmootherPOVNode_BSPathSmootherPOVLink_AddNode(&self->searchQueueMaxFitness, rec);
     } else if (status == 1) {
         result = (long long)rec;

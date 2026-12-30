@@ -5,13 +5,13 @@
 namespace {
 // Struct_140666d10_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140666d10_slot {
-    void* unk00;  // 00
+    void* actorCause;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140666d10_slot) == 0x8, "Struct_140666d10_slot layout");
 }
 
 extern "C" void sub_140666d10(Struct_140666d10_slot* slot /* src: GUESS (low) */) {
-    ActorCause* obj = (ActorCause*)(slot->unk00);  // src: GUESS (medium)
+    ActorCause* obj = (ActorCause*)(slot->actorCause);  // src: GUESS (medium)
     try {
         if (obj) obj->DecRefCount();
     } catch (...) {

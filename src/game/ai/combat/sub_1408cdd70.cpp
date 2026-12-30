@@ -12,7 +12,7 @@ namespace {
 // Struct_1408cdd70_ownerArg: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408cdd70_ownerArg {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408cdd70_ownerArg) == 0x10, "Struct_1408cdd70_ownerArg layout");
 }
@@ -63,10 +63,10 @@ extern "C" CombatPathBuilderT* sub_1408cdd70(Opaque_1408cdd70_ownerArg* ownerArg
     if (builder) {
         guard.ownerRef = ownerArg;
         if (ownerArg)
-            _InterlockedIncrement((volatile long*)((Struct_1408cdd70_ownerArg*)ownerArg)->unk08);
+            _InterlockedIncrement((volatile long*)((Struct_1408cdd70_ownerArg*)ownerArg)->refCount);
         guard.builderRef = ownerArg;
         if (ownerArg)
-            _InterlockedIncrement((volatile long*)((Struct_1408cdd70_ownerArg*)ownerArg)->unk08);
+            _InterlockedIncrement((volatile long*)((Struct_1408cdd70_ownerArg*)ownerArg)->refCount);
         guard.flags = 3;
         ((CombatPathBuilderStandard*)builder)->Construct(&guard.builderRef, (volatile long**)ctxArg);
         *(void**)builder = CombatPathBuilderT_CombatPathBuilderStandard_CombatPathingGoalPolicyStandard_CombatPa_vftable;

@@ -6,7 +6,7 @@ namespace {
 // Struct_141096300_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141096300_a1 {
     unsigned char _pad_0[0x10];
-    void* unk10;                        // 10
+    void* entries;                        // 10  src: GUESS (medium)
     int count;                          // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
@@ -23,6 +23,6 @@ extern "C" void sub_141096300(Struct_141096300_a1* recordList /* src: GUESS (med
     int count = recordList->count;
     if (count > 1) {
         EmptyCmp cmp;
-        quicksort_partition_records64(recordList->unk10, 0, count - 1, *(unsigned char*)&cmp);
+        quicksort_partition_records64(recordList->entries, 0, count - 1, *(unsigned char*)&cmp);
     }
 }

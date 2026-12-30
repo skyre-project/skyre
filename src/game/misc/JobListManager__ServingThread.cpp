@@ -14,7 +14,7 @@ namespace {
 // Struct_14060f1e0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14060f1e0_this {
     unsigned char _pad_0[0x6C];
-    int unk6C;  // 6C
+    int command;  // 6C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14060f1e0_this) == 0x70, "Struct_14060f1e0_this layout");
 }
@@ -65,7 +65,7 @@ long long JobListManager__ServingThread::ServingThread_Run() {
     do {
         WaitForSingleObjectEx(this->newWork.event, 0xFFFFFFFF, 0);
         ResetEvent(this->workDone.event);
-        int cmd = ((Struct_14060f1e0_this*)this)->unk6C - 1;  // src: GUESS (medium) dispatch selector
+        int cmd = ((Struct_14060f1e0_this*)this)->command - 1;  // src: GUESS (medium) dispatch selector
         if (cmd == 0) {
             this->bProcessing = true;
             unsigned int itemCount = g_ReinitStaticHolders_BSTArrayBase;  // src: GUESS (medium) table length

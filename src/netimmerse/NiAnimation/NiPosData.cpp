@@ -51,7 +51,7 @@ namespace {
 // field names: those of NiPosData at the same offsets
 struct Struct_140f71940_self {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];           // 10
+    unsigned char numKeys[0x8];           // 10  src: GUESS (low) (field of NiPosData)
     long long pkKeys;                    // 18
     int type;                          // 20
     unsigned char _pad_24[0x4];
@@ -242,7 +242,7 @@ long long NiPosData::GuaranteeKeysAtStartAndEnd(float startTime /* src: GUESS (l
     Struct_140f71940_self* self /* src: GUESS (medium) */ = (Struct_140f71940_self*)this;
     int key = self->type;  // src: GUESS (low)
     long long value = self->pkKeys;  // src: GUESS (medium) value is round-tripped through the callee
-    NiAnimationKey_GuaranteeKeyAtStartAndEnd(1, key, &value, &self->unk10, startTime, endTime);  // src: GUESS (low)
+    NiAnimationKey_GuaranteeKeyAtStartAndEnd(1, key, &value, &self->numKeys, startTime, endTime);  // src: GUESS (low)
     self->pkKeys = value;
     return value;  // src: GUESS (low)
 }

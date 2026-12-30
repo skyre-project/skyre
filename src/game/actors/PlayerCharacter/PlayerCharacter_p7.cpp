@@ -12,7 +12,7 @@ namespace {
 // Struct_140777b20_old: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140777b20_old {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char handleRefObject[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140777b20_old) == 0x28, "Struct_140777b20_old layout");
 }
@@ -21,7 +21,7 @@ namespace {
 // Struct_140777b20_resolved: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140777b20_resolved {
     unsigned char _pad_0[0x28];
-    int unk28;  // 28
+    int refCount;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140777b20_resolved) == 0x2C, "Struct_140777b20_resolved layout");
 }
@@ -88,7 +88,7 @@ void PlayerCharacter::GetAutoAimActor(void** out /* src: GUESS (medium) */) {
     if (resolved && ((long long (*)(void*))(*(const TESObjectREFR_vtbl**)resolved)->Get3D2)(resolved) != 0) {  // class: GUESS (confidence: medium) (read, not recorded)
         old = (Struct_140777b20_old*)*out;
         if ((char*)old == (char*)resolved) return;
-        _InterlockedIncrement((long*)&resolved->unk28);
+        _InterlockedIncrement((long*)&resolved->refCount);
         *out = g.p;
         if (old == 0) return;
     } else {
@@ -97,7 +97,7 @@ void PlayerCharacter::GetAutoAimActor(void** out /* src: GUESS (medium) */) {
         *out = 0;
     }
     {
-        NiRefObject* refBlock = (NiRefObject*)&old->unk20;  // src: GUESS (low) (control block embedded at old+0x20)
+        NiRefObject* refBlock = (NiRefObject*)&old->handleRefObject;  // src: GUESS (low) (control block embedded at old+0x20)
         if (((_InterlockedExchangeAdd((long*)&refBlock->_refCount, decrement) - 1) & 0x3ff) == 0) refBlock->DeleteThis();
     }
 }

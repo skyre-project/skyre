@@ -31,7 +31,7 @@ static_assert(sizeof(Struct_1410b82e0_t_unk18) == 0x178, "Struct_1410b82e0_t_unk
 namespace {
 // Struct_1410b82e0_t: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410b82e0_t {
-    Struct_1410b82e0_unk00* unk00;      // 00
+    Struct_1410b82e0_unk00* vtbl;      // 00  src: GUESS (medium)
     void* constraint;                        // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     Struct_1410b82e0_t_unk18* bodyA;    // 18  src: GUESS (medium)
@@ -61,7 +61,7 @@ extern "C" void sub_1410b82e0(Struct_1410b82e0_t* t, Opaque_1410b82e0_a* a) {
     alignas(16) char L2[0x40];
     char L3[0x10];
     char L4[0x10];
-    (*(void (**)(void*))(t->unk00)->unk20)(t);
+    (*(void (**)(void*))(t->vtbl)->unk20)(t);
     hkpConstraintConstructionKit_begin(L0, t->constraint);
     Struct_1410b82e0_r* r = t->bodyB;
     hkTransform_setMulInverseMul_a4460(L1, &t->bodyA->unk170, a);

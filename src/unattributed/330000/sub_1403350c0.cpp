@@ -9,7 +9,7 @@ namespace {
 // Struct_1403350c0_owner: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403350c0_owner {
     unsigned char _pad_0[0x190];
-    int unk190;  // 190
+    int weaponSkill;  // 190  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403350c0_owner) == 0x194, "Struct_1403350c0_owner layout");
 }
@@ -30,7 +30,7 @@ extern "C" char sub_1403350c0(TESObjectREFR* self /* src: GUESS (medium) */, s64
         owner = 0;
     if (owner) {
         value = 0.0;
-        if (expectedId == owner->unk190) {
+        if (expectedId == owner->weaponSkill) {
             value = kDouble_1;
             *((long long*)outFlag) = 0x3FF0000000000000LL;  // 1.0 as raw double bits
         }

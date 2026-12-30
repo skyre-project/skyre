@@ -7,7 +7,7 @@ namespace {
 // Struct_141572270_a0: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_141572270_a0 {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* bsResourceStreamParserVtbl;  // 38  src: GUESS (medium)
 };
 }
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
@@ -32,7 +32,7 @@ void BSResourceStreamParser::Destruct() {
     SKD_FN(141572270);
     void** self = (void**)this;  // src: GUESS (medium)
     self[0] = BSResourceStreamParser_vftable;
-    ((Struct_141572270_a0*)self)->unk38 = BSResourceStreamParser_vftable_BSStreamParserData;
-    BSStreamParserData_dtor(&((Struct_141572270_a0*)self)->unk38);
+    ((Struct_141572270_a0*)self)->bsResourceStreamParserVtbl = BSResourceStreamParser_vftable_BSStreamParserData;
+    BSStreamParserData_dtor(&((Struct_141572270_a0*)self)->bsResourceStreamParserVtbl);
     this->dtor();
 }

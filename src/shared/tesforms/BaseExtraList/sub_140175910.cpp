@@ -42,7 +42,7 @@ static_assert(sizeof(Struct_140175910_ent) == 0x18, "Struct_140175910_ent layout
 namespace {
 // Struct_140175910_made: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140175910_made {
-    Struct_140175910_unk00* unk00;  // 00
+    Struct_140175910_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x28];
     unsigned char actorData[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
@@ -802,7 +802,7 @@ extern "C" void sub_140175910(char* list, BGSLoadGameBuffer* buf) {
                 FLD<unsigned>(buf, 0x40) = flags;
                 FLD<unsigned>(buf, 0x44) = 0;
                 FLD<unsigned short>(buf, 0x48) = savedBits & 0xfff7;
-                (*(void (**)(void*, void*))(made->unk00)->unk78)(made, buf);
+                (*(void (**)(void*, void*))(made->vtbl)->unk78)(made, buf);
                 TESActorBaseData_AddChangeFlags(&made->actorData, flags);
                 FLD<int>(buf, 0x40) = savedLo;
                 FLD<unsigned>(buf, 0x44) = savedHi;

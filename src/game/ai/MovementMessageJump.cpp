@@ -14,7 +14,7 @@ namespace {
 // Struct_14121b450_unk18: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14121b450_unk18 {
     unsigned char _pad_0[0xF8];
-    void* unkF8;  // F8
+    void* defaultParameters;  // F8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14121b450_unk18) == 0x100, "Struct_14121b450_unk18 layout");
 }
@@ -46,7 +46,7 @@ namespace {
 // Struct_14121b430_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14121b430_a1 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char pathFollowerAction[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14121b430_a1) == 0x18, "Struct_14121b430_a1 layout");
 }
@@ -75,7 +75,7 @@ void MovementMessageJump::Destruct() {
 bool MovementMessageJump::Prepare(Struct_14121b450* arUpdateData /* name src: FO4_PDB */, float* arOutPrepareData /* name src: FO4_PDB */) {
     SKD_FN(14121b450);
     IPathFollowerAction* self /* src: GUESS (low) */ = this;
-    void* obj = ((Struct_14121b450_unk18*)arUpdateData->unk18)->unkF8;  // src: GUESS (medium) obj: sub-object at +0xF8 of query->0x18
+    void* obj = ((Struct_14121b450_unk18*)arUpdateData->unk18)->defaultParameters;  // src: GUESS (medium) obj: sub-object at +0xF8 of query->0x18
     float v = ((IMovementParameters*)obj)->GetMaxSpeed();  // src: GUESS (medium) v: virtual slot 1 result
     float r = IMovementState_DenormalizeSpeed(arUpdateData->movementState, v);  // src: GUESS (medium) r: value returned by sub_1411d6ac0
     *arOutPrepareData = r;  // output written through the caller's pointer
@@ -140,7 +140,7 @@ int64_t MovementMessageJump::Read_14121b410(PathingStreamLoadGame* reader /* src
 IPathFollowerAction* MovementMessageJump::GetPathFollowerActionInterface() {
     SKD_FN(14121b430);
     Struct_14121b430_a1* message = (Struct_14121b430_a1*)this;
-    return (IPathFollowerAction*)(message ? (char*)&message->unk10 : nullptr);
+    return (IPathFollowerAction*)(message ? (char*)&message->pathFollowerAction : nullptr);
 }
 
 // sub_14121b4a0  name: MovementMessageJump::Execute  // src: LE_MAP (by vtable slot, confidence: high: slot 0x3 of IPathFollowerAction; the LE vtable of the class has the same number of slots and this function there; 1 of 1 other sourced functions in this slot have the name)

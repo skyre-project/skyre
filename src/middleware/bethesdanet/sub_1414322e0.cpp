@@ -9,7 +9,7 @@ namespace {
 struct Struct_1414322e0_a1 {
     void* unk00;  // 00
     unsigned char _pad_8[0x10];
-    void* unk18;  // 18
+    void* sessionStepsVtbl;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x100];
     unsigned char observable[0x78];         // 120  src: SHAPE (embedded object: address only); name src: GUESS (low)
     void* userData;                       // 198  src: GUESS (low)
@@ -27,7 +27,7 @@ extern "C" void bnet_SessionStepsBase_dtor(char* self);  // 1414321a0
 extern "C" void sub_1414322e0(Struct_1414322e0_a1* self) {
     try {
         *(void**)self = bnet_SessionSteps_vftable;
-        self->unk18 = bnet_SessionSteps_vftable_for_IJobCollection;
+        self->sessionStepsVtbl = bnet_SessionSteps_vftable_for_IJobCollection;
         char* unk120 = (char*)&self->observable;
         *(void**)unk120 = bnet_SessionSteps_vftable_for_Observable;
         bnet_Subscription_Detach(unk120);

@@ -26,7 +26,7 @@ namespace {
 // Struct_140d54850_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of GFxPlaceObject2 at the same offsets
 struct Struct_140d54850_a1 {
-    Struct_140d54850_unk00* unk00;      // 00
+    Struct_140d54850_unk00* vtbl;      // 00  src: GUESS (medium)
     signed char pData;                  // 08
     unsigned char _pad_9[0x7];
 };
@@ -70,7 +70,7 @@ extern "C" long long sub_140d54850(Struct_140d54850_a1* self) {
     f.v11 = 0x40000;
     f.v9 = 0.0f;
     f.v10 = 0;
-    (*(void (**)(void*, void*))(self->unk00)->unk40)(self, f.v5);
+    (*(void (**)(void*, void*))(self->vtbl)->unk40)(self, f.v5);
     long long eventFlags = f.v12;
     GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)(f.v5[0]));
     return eventFlags;

@@ -9,7 +9,7 @@ namespace {
 // Struct_140be3840_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140be3840_ref {
     unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
+    unsigned short memSizeAndFlags;  // 08  src: GUESS (low)
     unsigned char _pad_A[0x6];
 };
 static_assert(sizeof(Struct_140be3840_ref) == 0x10, "Struct_140be3840_ref layout");
@@ -28,7 +28,7 @@ extern "C" DWORD DAT_14325a844;
 
 extern "C" long long sub_140be3840(Struct_140be3840_ref* ref /* src: GUESS (low) */, unsigned int fallback /* src: GUESS (medium) */) {
     try {
-        unsigned short value = ref->unk08;  // src: GUESS (low)
+        unsigned short value = ref->memSizeAndFlags;  // src: GUESS (low)
         hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);  // src: GUESS (medium)
         char* handler = (char*)tls->heap;  // src: GUESS (medium)
         unsigned int index = (value != 0xFFFF) ? (unsigned int)value : fallback;  // src: GUESS (medium)

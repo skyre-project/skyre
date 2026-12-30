@@ -30,7 +30,7 @@ namespace {
 // Struct_1408baf60_tlsBase: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408baf60_tlsBase {
     unsigned char _pad_0[0x6A0];
-    Struct_1408baf60_tlsSub* tlsSub;  // 6A0  src: GUESS (low)
+    Struct_1408baf60_tlsSub* currentThread;  // 6A0  // src: LE_MAP (CombatBehaviorController::pCurrentThread)
 };
 static_assert(sizeof(Struct_1408baf60_tlsBase) == 0x6A8, "Struct_1408baf60_tlsBase layout");
 }
@@ -103,7 +103,7 @@ long long* CombatBehaviorTrackTarget::Construct_1408baf60(float scale /* src: GU
     if (allocated) {
         // per-thread slot lookup via the TLS index
         Struct_1408baf60_tlsBase* tlsBase = (Struct_1408baf60_tlsBase*)*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (low) thread-local base
-        Struct_1408baf60_tlsSub* tlsSub = tlsBase->tlsSub;  // src: GUESS (low) TLS sub-object
+        Struct_1408baf60_tlsSub* tlsSub = tlsBase->currentThread;  // src: GUESS (low) TLS sub-object
         Struct_1408baf60_tlsInner* tlsInner = tlsSub->tlsInner;  // src: GUESS (low) inner object
         Opaque_1408baf60_ctx* ctx = (Opaque_1408baf60_ctx*)tlsInner->context;  // src: GUESS (low) context pointer
         newObj = allocated->Construct((CombatController*)ctx, 2, scale, flag);

@@ -6,7 +6,7 @@ namespace {
 // Struct_140aaf120_self: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140aaf120_self {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* stream;  // 10  src: GUESS (medium)
 };
 }
 extern "C" char str_1419bf194[];
@@ -16,6 +16,6 @@ extern "C" void hkOstream_write_hkStringBuf_const(void*, char*);  // 140aaf830
 extern "C" char* sub_140aaf120(char* self, int a) {
     char buf[0x2728];
     hkString_snprintf(buf, sizeof(buf), str_1419bf194, a);
-    hkOstream_write_hkStringBuf_const(((Struct_140aaf120_self*)self)->unk10, buf);
+    hkOstream_write_hkStringBuf_const(((Struct_140aaf120_self*)self)->stream, buf);
     return self;
 }

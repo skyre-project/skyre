@@ -10,7 +10,7 @@ namespace {
 // Struct_140606eb0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140606eb0_p {
     unsigned char _pad_0[0x11];
-    unsigned char unk11[0x7];  // 11  src: SHAPE (embedded object: address only)
+    unsigned char resetGame[0x7];  // 11  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of Main)
 };
 static_assert(sizeof(Struct_140606eb0_p) == 0x18, "Struct_140606eb0_p layout");
 }
@@ -30,6 +30,6 @@ downloadConfirmResetCallback* downloadConfirmResetCallback::DeletingDtor(unsigne
 Main* downloadConfirmResetCallback::Run_140606eb0() {
     SKD_FN(140606eb0);
     Struct_140606eb0_p* p = (Struct_140606eb0_p*)appMain;
-    *(uint16_t*)p->unk11 = 0x101;
+    *(uint16_t*)p->resetGame = 0x101;
     return (Main*)p;
 }

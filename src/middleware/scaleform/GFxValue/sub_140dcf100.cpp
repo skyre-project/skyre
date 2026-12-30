@@ -7,7 +7,7 @@ namespace {
 // Struct_140dcf100_rsi: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dcf100_rsi {
     unsigned char _pad_0[0x48];
-    unsigned long long unk48;  // 48
+    unsigned long long snapshotData;  // 48  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dcf100_rsi) == 0x50, "Struct_140dcf100_rsi layout");
 }
@@ -36,7 +36,7 @@ extern "C" void sub_140dcf100(GASFnCall* fnCall /* src: GUESS (medium) */) {
     if (base && fnCall->NArgs >= 1) {
         Val* startArgument = GASFnCall_Arg((char*)fnCall, 0);
         unsigned int start = GASValue_ToUInt32(startArgument, (char*)fnCall->Env);
-        unsigned long long* snap = &rsi->unk48;
+        unsigned long long* snap = &rsi->snapshotData;
         unsigned int end;
         if (fnCall->NArgs > 1) {
             Val* endArgument = GASFnCall_Arg((char*)fnCall, 1);

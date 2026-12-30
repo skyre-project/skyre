@@ -16,7 +16,7 @@ namespace {
 // Struct_1402aa390_out: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402aa390_out {
     unsigned char _pad_0[0xC];
-    unsigned char unk0C[0x4];  // 0C  src: SHAPE (embedded object: address only)
+    unsigned char groupType[0x4];  // 0C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402aa390_out) == 0x10, "Struct_1402aa390_out layout");
 }
@@ -165,7 +165,7 @@ void TESObjectLAND::CreateGroupData(FORM* apOutGroupFORM /* name src: FO4_PDB */
         if ((int)query->groupData.flags != id)
             return;
         *out = *(unsigned int*)g_TESObjectCELL_CreateGroupData_int;
-        *(unsigned long long*)((Struct_1402aa390_out*)out)->unk0C = 6;
+        *(unsigned long long*)((Struct_1402aa390_out*)out)->groupType = 6;
         out[2] = objId;
     } else {
         if (kind != 6)

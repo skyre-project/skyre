@@ -29,7 +29,7 @@ static_assert(sizeof(Struct_1410ee460_a2) == 0x10, "Struct_1410ee460_a2 layout")
 namespace {
 // Struct_1410ee460_v8: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410ee460_v8 {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned short memSize;               // 08  src: GUESS (medium)
     unsigned char _pad_A[0x36];
     unsigned char unk40[0x10];          // 40  src: SHAPE (embedded object: address only)
@@ -73,7 +73,7 @@ extern "C" void* sub_1410ee460(hkOrientHingedBodyAction* self /* src: GUESS (med
         float f7 = *(float*)&self->unk74;
         float f6 = *(float*)&self->unk70;
         hkpUnaryAction_ctor(result, *(void**)(object->entities), *(void**)&self->userData);
-        result->unk00 = hkOrientHingedBodyAction_vftable;
+        result->vtbl = hkOrientHingedBodyAction_vftable;
         result->unk70 = f6;
         result->unk74 = f7;
         result->unk7C = 0;

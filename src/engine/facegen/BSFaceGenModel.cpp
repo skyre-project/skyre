@@ -25,7 +25,7 @@ namespace {
 // Struct_1404352c0_smartRef: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1404352c0_smartRef {
     unsigned char _pad_0[0x128];
-    char* unk128;  // 128
+    char* shaderProperty;  // 128  src: GUESS (medium)
 };
 }
 
@@ -33,7 +33,7 @@ namespace {
 // Struct_1404352c0_unk18: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1404352c0_unk18 {
     unsigned char _pad_0[0x28];
-    char* unk28;  // 28
+    char* triData;  // 28  src: GUESS (low)
 };
 }
 
@@ -64,7 +64,7 @@ namespace {
 // Struct_1404351a0_unk18: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404351a0_unk18 {
     unsigned char _pad_0[0x28];
-    Struct_1404351a0_chain* unk28;  // 28
+    Struct_1404351a0_chain* triData;  // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1404351a0_unk18) == 0x30, "Struct_1404351a0_unk18 layout");
 }
@@ -75,7 +75,7 @@ namespace {
 // Struct_140435600_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140435600_p {
     unsigned char _pad_0[0x58];
-    char* unk58;  // 58
+    char* morphs;  // 58  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140435600_p) == 0x60, "Struct_140435600_p layout");
 }
@@ -228,7 +228,7 @@ bool BSFaceGenModel::TryResolveTintedRef(long long** out /* src: GUESS (medium) 
             Struct_1403c36c0* node = meshData->tri;  // src: GUESS (low) type-checked node
             Struct_1404351a0_chain* chain;  // src: GUESS (low) next link in chain
             if (node == 0 || (((node->unk0C & 0x70000000) + 0xd0000000) & 0xefffffff) != 0 ||
-                (_ReadWriteBarrier(), chain = ((Struct_1404351a0_unk18*)meshData->tri)->unk28) == 0)
+                (_ReadWriteBarrier(), chain = ((Struct_1404351a0_unk18*)meshData->tri)->triData) == 0)
                 resolved = 0;
             else
                 resolved = (long long*)chain->resolved;
@@ -265,11 +265,11 @@ char BSFaceGenModel::CreateNewMesh(char** smartRef /* src: GUESS (medium) */) {
         *smartRef = (char*)clone;
         if (oldRef) RelObj(oldRef);
     }
-    BSShaderProperty* shaderProp = (BSShaderProperty*)((Struct_1404352c0_smartRef*)(*smartRef))->unk128;  // src: GUESS (medium)
+    BSShaderProperty* shaderProp = (BSShaderProperty*)((Struct_1404352c0_smartRef*)(*smartRef))->shaderProperty;  // src: GUESS (medium)
     // material is the BSShaderMaterial* at 0x78 of BSShaderProperty
     if (shaderProp) shaderProp->SetMaterial(shaderProp->material, true);
     if (((BSFaceGenModelMeshData*)this->modelMeshData)->tri) {
-        Obj28* morphExtra = new Obj28(*smartRef, ((Struct_1404352c0_unk18*)(((BSFaceGenModelMeshData*)this->modelMeshData)->tri))->unk28 + 0x10);  // src: GUESS (medium)
+        Obj28* morphExtra = new Obj28(*smartRef, ((Struct_1404352c0_unk18*)(((BSFaceGenModelMeshData*)this->modelMeshData)->tri))->triData + 0x10);  // src: GUESS (medium)
         if (morphExtra) NiObjectNET_AddExtraData_ead40(*smartRef, morphExtra);
     }
     Obj60* handler = new Obj60((char*)this);  // src: GUESS (medium)
@@ -292,7 +292,7 @@ unsigned char BSFaceGenModel::ApplyMorphToExistingMesh(void* ctx /* src: GUESS (
     Opaque_140435600_entryOwner* entryOwner = (Opaque_140435600_entryOwner*)((TESModel*)obj)->GetModel();  // src: GUESS (medium); class: RECORDED (receiver seen in the original game)
     int lookupResult = sub_140427f00(entryOwner, &h.p, &key);  // src: GUESS (medium)
     if (lookupResult == 0) {
-        char* entryObj = ((Struct_140435600_p*)h.p)->unk58;  // src: GUESS (medium)
+        char* entryObj = ((Struct_140435600_p*)h.p)->morphs;  // src: GUESS (medium)
         BSFaceGenModelMeshData* meshData = this->modelMeshData;  // src: GUESS (medium)
         char* oldRef = (char*)meshData->charGenMorphs;  // src: GUESS (medium)
         if (oldRef != entryObj) {
@@ -301,7 +301,7 @@ unsigned char BSFaceGenModel::ApplyMorphToExistingMesh(void* ctx /* src: GUESS (
             meshData->charGenMorphs = entryObj;
             if (oldRef) Rel8(oldRef);
         }
-        r = BSFaceGenMorphDataHead_ApplyDynamicMorph(((Struct_140435600_p*)h.p)->unk58, ctx, *pp, scale, flag);
+        r = BSFaceGenMorphDataHead_ApplyDynamicMorph(((Struct_140435600_p*)h.p)->morphs, ctx, *pp, scale, flag);
     }
     return r;
 }

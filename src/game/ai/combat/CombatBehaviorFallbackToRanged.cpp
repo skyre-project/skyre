@@ -158,8 +158,8 @@ struct BGSSaveGameBuffer;
 namespace {
 // Struct_140884960_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140884960_self {
-    void* unk00;                        // 00
-    float unk08;                        // 08
+    void* path;                        // 00  src: GUESS (low)
+    float fallbackTimer;                        // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140884960_self) == 0x10, "Struct_140884960_self layout");
@@ -386,8 +386,8 @@ void CombatBehaviorFallbackToRanged::SaveGame(BGSSaveGameBuffer* stream /* src: 
     SKD_FN(140884960);
     Struct_140884960_self* self /* src: GUESS (medium) */ = (Struct_140884960_self*)this;
     // self holds a VObj* in its first slot; the second call uses the field at +8.
-    CombatObject_Save(stream, self->unk00);
-    AITimer_SaveGame(&self->unk08, stream);
+    CombatObject_Save(stream, self->path);
+    AITimer_SaveGame(&self->fallbackTimer, stream);
 }
 
 // sub_1408849a0  name: CombatBehaviorFallbackToRanged::LoadGame  // src: FO4_PDB (order: between 140884960 and 1408871a0; bytes alike, no other candidate close, 2 direct neighbours paired; FO4 size 83, here 92)

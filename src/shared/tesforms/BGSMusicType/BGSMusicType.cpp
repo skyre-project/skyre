@@ -16,9 +16,9 @@ namespace {
 // Struct_140328410_p: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140328410_p {
     unsigned char _pad_0[0x1A];
-    signed char unk1A;  // 1A
+    signed char formType;  // 1A  src: GUESS (low) (field of BGSMusicTrackFormWrapper)
     unsigned char _pad_1B[0x5];
-    unsigned char unk20[0x8];  // 20
+    unsigned char musicTrack[0x8];  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140328410_p) == 0x28, "Struct_140328410_p layout");
 }
@@ -553,10 +553,10 @@ void BGSMusicType::InitItemImpl() {
             TESForm* formRecord = TESForm_GetFormByNumericID(tmpID);
             p = (Struct_140328410_p*)(char*)RTDynamicCast_a97da(formRecord, 0, TESForm_TypeDescriptor, BGSMusicTrackFormWrapper_TypeDescriptor, 0);
         }
-        if (p && p->unk1A == 0x74) {
+        if (p && p->formType == 0x74) {
             unsigned int writeIndex = keptCount++;
             ++cursor;
-            ((long long*)this->tracks.data)[(long long)writeIndex] = (long long)(p->unk20);
+            ((long long*)this->tracks.data)[(long long)writeIndex] = (long long)(p->musicTrack);
         } else {
             ++removedCount;
             ++cursor;

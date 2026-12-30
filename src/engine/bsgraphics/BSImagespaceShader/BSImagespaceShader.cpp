@@ -143,7 +143,7 @@ namespace {
 // Struct_1415652a0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1415652a0_self {
     unsigned char _pad_0[0x111];
-    char unk111;  // 111
+    char isComputeShader;  // 111  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415652a0_self) == 0x112, "Struct_1415652a0_self layout");
 }
@@ -154,7 +154,7 @@ struct Struct_141540db0_this {
     unsigned char _pad_0[0x18];
     unsigned long long unk18;  // 18
     unsigned char _pad_20[0x2C];
-    unsigned int unk4C;  // 4C
+    unsigned int height;  // 4C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141540db0_this) == 0x50, "Struct_141540db0_this layout");
 }
@@ -579,7 +579,7 @@ long long BSImagespaceShader::DispatchCopySubRegion() {
     BSGraphics_Renderer_SetComputeConstants(BSGraphics_gRenderer, &this->vertexShaders.sentinel, 0x20);
     BSImagespaceShader_SetSubRegion((*(void**)this), &this->vertexShaders.sentinel);
     BSImagespaceShader* obj = (BSImagespaceShader*)((*(void**)this));  // src: GUESS (low) object whose vtable is dispatched
-    obj->DispatchComputeShader((*(unsigned int*)&this->vertexShaders.allocPad + 7) >> 3, (((Struct_141540db0_this*)this)->unk4C + 7) >> 3, 1);
+    obj->DispatchComputeShader((*(unsigned int*)&this->vertexShaders.allocPad + 7) >> 3, (((Struct_141540db0_this*)this)->height + 7) >> 3, 1);
     BSGraphics_Renderer_CSSetStructuredBufferUAV(BSGraphics_gRenderer, 0, 0);
     BSGraphics_State_SetShaderResourceSlot(BSGraphics_gRenderer, 0, 0);
     return 0;
@@ -1541,7 +1541,7 @@ long long BSImagespaceShader::ShutDown_1415652a0() {
     // self is the ImageSpaceEffect subobject at +0x90 of the owning BSImagespaceShader
     long long ret = BSShader_DeleteShaders((char*)self - 0x90);  // src: GUESS (medium)
     // owner+0x1A1 (isComputeShader) gates release of owner+0x198 (computeShader)
-    if ((((Struct_1415652a0_self*)self)->unk111)) {
+    if ((((Struct_1415652a0_self*)self)->isComputeShader)) {
         ret = ((long long (*)(void* p))BSComputeShader_FreeComputeShaders)(self->effectOutput.data);  // src: GUESS (low)
         void** owned = (void**)self->effectOutput.data;  // src: GUESS (medium)
         if (owned)

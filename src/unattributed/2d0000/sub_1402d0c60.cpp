@@ -4,7 +4,7 @@ namespace {
 // Struct_1402d0c60_scrapArray: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402d0c60_scrapArray {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long entries;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
     int unk18;  // 18
     unsigned char _pad_1C[0x4];
@@ -18,7 +18,7 @@ extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);  // 140ce11f0
 // Conditionally releases scrap array (resets count at +0x18) then calls nullsub.
 extern "C" void sub_1402d0c60(Struct_1402d0c60_scrapArray* scrapArray /* src: GUESS (medium) */) {
     try {
-        if (scrapArray->unk08) {
+        if (scrapArray->entries) {
             BSScrapArrayAllocator_Deallocate(scrapArray);
             scrapArray->unk18 = 0;
         }

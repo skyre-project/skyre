@@ -9,7 +9,7 @@ namespace {
 // Struct_1413c6060_r8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413c6060_r8 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413c6060_r8) == 0xC, "Struct_1413c6060_r8 layout");
 }
@@ -18,7 +18,7 @@ namespace {
 // Struct_1413c6060_rc: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413c6060_rc {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413c6060_rc) == 0xC, "Struct_1413c6060_rc layout");
 }
@@ -38,7 +38,7 @@ extern "C" __int64 sub_1413c6060(__int64* account /* src: GUESS (medium) */, __i
     Pr gameSession = {0, 0};
     Struct_1413c6060_r8* r8 = (Struct_1413c6060_r8*)session[1];
     if (r8) {
-        _InterlockedIncrement((volatile long*)&r8->unk08);
+        _InterlockedIncrement((volatile long*)&r8->refCount);
         r8 = (Struct_1413c6060_r8*)session[1];
     }
     Struct_1413c6060_rc* rc = (Struct_1413c6060_rc*)account[1];
@@ -46,7 +46,7 @@ extern "C" __int64 sub_1413c6060(__int64* account /* src: GUESS (medium) */, __i
     gameSession.hi = (__int64)r8;
     Pr copy = {0, 0};
     if (rc) {
-        _InterlockedIncrement((volatile long*)&rc->unk08);
+        _InterlockedIncrement((volatile long*)&rc->refCount);
         rc = (Struct_1413c6060_rc*)account[1];
     }
     __int64 p1 = *account;

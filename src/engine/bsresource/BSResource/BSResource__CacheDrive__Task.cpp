@@ -55,7 +55,7 @@ namespace {
 // Struct_140ed8610_other: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ed8610_other {
     unsigned char _pad_0[0x20];
-    long long unk20;  // 20
+    long long path;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ed8610_other) == 0x28, "Struct_140ed8610_other layout");
 }
@@ -223,7 +223,7 @@ static_assert(sizeof(Struct_140ed9b20_objRef) == 0x8, "Struct_140ed9b20_objRef l
 namespace {
 // Struct_140ed9b20_obj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ed9b20_obj {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     int previous;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
@@ -325,7 +325,7 @@ __int64 BSResource__CacheDrive__Task::CleanFilesFromDrive(void* other__p) {
     s64 retval;  // src: GUESS (low) uninitialised; returned unchanged on the else path
     __int64 child = self->cleanFilesList;  // src: GUESS (medium) pointer at +0x28
     if (child) {
-        __int64 copiedArg = other->unk20;  // src: GUESS (medium) copied to stack for the callee
+        __int64 copiedArg = other->path;  // src: GUESS (medium) copied to stack for the callee
         BSResource_TraverseNameTextList_BSResource_CleanFilesFunctor((void*)child, &copiedArg);
         return retval;  // src: GUESS (low)
     }
@@ -434,7 +434,7 @@ int BSResource__CacheDrive__Task::SetDestStreamSize(void* objRef__p, long long a
         previous = obj->previous;
     } while (_InterlockedCompareExchange((volatile long*)&obj->previous, previous | 8, previous) != previous);
 
-    int status = (*(int (**)(void*))((Struct_140ed9b20_unk00*)obj->unk00)->unk08)(obj);  // src: GUESS (medium) initial vfunc check
+    int status = (*(int (**)(void*))((Struct_140ed9b20_unk00*)obj->vtbl)->unk08)(obj);  // src: GUESS (medium) initial vfunc check
     if (!status) {
         status = (*(int (**)(void*, long long, long long, long long*))(*(char**)objRef->cleanup + 0x40))(objRef->cleanup, arg, 0, &outVal);  // src: GUESS (medium) first step
         if (!status)
@@ -448,7 +448,7 @@ int BSResource__CacheDrive__Task::SetDestStreamSize(void* objRef__p, long long a
             do {
                 current = cleanup->previous;
             } while (_InterlockedCompareExchange((volatile long*)&cleanup->previous, current & ~14L, current) != current);
-            (*(void (**)(void*))((Struct_140ed9b20_unk00_2*)cleanup->unk00)->unk10)(cleanup);  // release via vfunc +0x10
+            (*(void (**)(void*))((Struct_140ed9b20_unk00_2*)cleanup->vtbl)->unk10)(cleanup);  // release via vfunc +0x10
         }
     }
     return status;  // src: GUESS (low)

@@ -23,7 +23,7 @@ namespace {
 // Struct_140c04b10_a3: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c04b10_a3 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char target[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c04b10_a3) == 0x18, "Struct_140c04b10_a3 layout");
 }
@@ -72,7 +72,7 @@ extern "C" void* sub_140c04b10(hkpWorldRayCaster* self, hkp3AxisSweep* broadphas
     *(char**)&self->shapeInput.rayShapeCollectionFilter = shapeFilter;
     Arg arg;
     arg.v20 = *input;
-    arg.v22 = ((Struct_140c04b10_a3*)input)->unk10;
+    arg.v22 = ((Struct_140c04b10_a3*)input)->target;
     arg.v24 = cache;
     arg.v21 = 1;
     arg.v23 = 0x10;

@@ -13,7 +13,7 @@ namespace {
 // Struct_140a3d910_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a3d910_target {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long name;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a3d910_target) == 0x10, "Struct_140a3d910_target layout");
 }
@@ -138,9 +138,9 @@ extern "C" uint64_t* sub_140a3d910(uint64_t* out /* src: GUESS (medium) */,
     void* owner = (*(void*(__fastcall**)(void*))((uintptr_t)*self + 0x168))(self);  // src: GUESS (low)
     void* slot = (*(void*(__fastcall**)(void*, uint32_t, void*))(*(uintptr_t*)owner + 0x20))(owner, 10, form);  // src: GUESS (low)
     if (!(*(bool(__fastcall**)(void*, void*, uint64_t, long long*))((uintptr_t)*self + 0xE0))(
-            self, slot, target->unk08, (long long*)&rec) &&
+            self, slot, target->name, (long long*)&rec) &&
         (*(bool(__fastcall**)(void*, uint64_t, long long*))((uintptr_t)*self + 0xA8))(
-            self, (uint64_t)&target->unk08, (long long*)&rec)) {
+            self, (uint64_t)&target->name, (long long*)&rec)) {
         if (rec) {
             unsigned long long* ctx = (unsigned long long*)(*(void*(__fastcall**)(void*))((uintptr_t)*self + 0x168))(self);  // src: GUESS (low)
             uint32_t flags = 0;  // src: GUESS (low)

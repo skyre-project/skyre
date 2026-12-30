@@ -9,7 +9,7 @@ namespace {
 // Struct_140b05680_attachment: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b05680_attachment {
     unsigned char _pad_0[0x70];
-    void* unk70;  // 70
+    void* constraintInstance;  // 70  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b05680_attachment) == 0x78, "Struct_140b05680_attachment layout");
 }
@@ -22,7 +22,7 @@ extern "C" void sub_140b05680(hkbAttachmentModifier* self, hkStatisticsCollector
     hkStatisticsCollectorUtil_addClassContents(self, hkbAttachmentModifierClass, collector);
     if (self->attachment) {
         hkStatisticsCollector_addNormalChunk(collector, "hkbAttachmentInstance", self->attachment, 0x78, 0);
-        collector->addReferencedObject("hkpConstraintInstance", (hkReferencedObject*)(((Struct_140b05680_attachment*)self->attachment)->unk70), 0);
+        collector->addReferencedObject("hkpConstraintInstance", (hkReferencedObject*)(((Struct_140b05680_attachment*)self->attachment)->constraintInstance), 0);
     }
     self->hkReferencedObject::calcContentStatistics(collector, hkbModifierClass);
 }

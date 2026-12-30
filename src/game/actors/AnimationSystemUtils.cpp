@@ -33,7 +33,7 @@ namespace {
 // Struct_1405486e0_pIter: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1405486e0_pIter {
     unsigned char _pad_0[0x4];
-    signed char unk04;  // 04
+    signed char isMirrored;  // 04  src: GUESS (medium)
 };
 }
 
@@ -361,7 +361,7 @@ namespace {
 // Struct_140548290_record: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_140548290_record {
     unsigned char _pad_0[0x8];
-    char* unk08;                        // 08
+    char* clip;                        // 08  src: GUESS (medium)
     float scale;                        // 10  src: GUESS (low)
     unsigned char _pad_14[0xC];
 };
@@ -371,7 +371,7 @@ namespace {
 // Struct_140548290_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140548290_target {
     unsigned char _pad_0[0x20];
-    float unk20;  // 20
+    float duration;  // 20  src: GUESS (medium)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_140548290_target) == 0x28, "Struct_140548290_target layout");
@@ -402,7 +402,7 @@ static_assert(sizeof(Struct_140549460_unk00) == 0x18, "Struct_140549460_unk00 la
 namespace {
 // Struct_140549460_obj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140549460_obj {
-    Struct_140549460_unk00* unk00;  // 00
+    Struct_140549460_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     int refCountFlags;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
@@ -662,7 +662,7 @@ bool AnimationSystemUtils::GetDeltaTransform(Actor* self /* src: GUESS (high) */
 
                         float zVal = angZ;
                         float yVal = angY;
-                        if (((Struct_1405486e0_pIter*)pIter)->unk04) {
+                        if (((Struct_1405486e0_pIter*)pIter)->isMirrored) {
                             zVal = -zVal;
                             yVal = -yVal;
                         }
@@ -688,7 +688,7 @@ bool AnimationSystemUtils::GetDeltaTransform(Actor* self /* src: GUESS (high) */
                         posCur.z = rz;
                         posCur.x = rx;
 
-                        if (((Struct_1405486e0_pIter*)pIter)->unk04) {
+                        if (((Struct_1405486e0_pIter*)pIter)->isMirrored) {
                             rx = -rx;
                             posCur.x = rx;
                         }
@@ -909,11 +909,11 @@ float AnimationSystemUtils::GetAnimationEndTime(MovementWeightedPoseTrack* self 
     float best = 0.0f;  // src: GUESS (high)
     Struct_140548290_record* record = (Struct_140548290_record*)self->poseData;  // src: GUESS (medium)
     for (unsigned int i = 0; i < count; ++i, ++record) {  // src: GUESS (medium)
-        Struct_140548290_target* target = (Struct_140548290_target*)record->unk08;  // src: GUESS (medium)
+        Struct_140548290_target* target = (Struct_140548290_target*)record->clip;  // src: GUESS (medium)
         if (!target)
             continue;
         float scale = record->scale;  // src: GUESS (medium)
-        float value = target->unk20;  // src: GUESS (medium)
+        float value = target->duration;  // src: GUESS (medium)
         // a scale at or below FLT_EPSILON is treated as no scaling
         if (scale > 1.1920929e-7f)
             value = value / scale;
@@ -992,7 +992,7 @@ unsigned long long AnimationSystemUtils::BuildFileArrayFromDirectoryFile(void* h
         do {
             bits = obj->refCountFlags;
         } while (bits != _InterlockedCompareExchange((volatile long*)&obj->refCountFlags, bits & 0xFFFFFFF1, bits));
-        (*(void (**)(char*))(obj->unk00)->unk10)((char*)obj);
+        (*(void (**)(char*))(obj->vtbl)->unk10)((char*)obj);
         BSResourceNiBinaryStream_dtor_014c0(stream);
         status = status;
     }
@@ -1006,7 +1006,7 @@ unsigned long long AnimationSystemUtils::BuildFileArrayFromDirectoryFile(void* h
             status = (unsigned)_InterlockedCompareExchange((volatile long*)&releaseObj->refCountFlags, (unsigned)status - 0x1000, (long)(unsigned)status);
         } while ((unsigned)status != prevCount);
         if ((newCount & 0xFFFFF000) == 0)
-            return (*(unsigned long long (**)(char*, int))(releaseObj->unk00))((char*)releaseObj, 1);
+            return (*(unsigned long long (**)(char*, int))(releaseObj->vtbl))((char*)releaseObj, 1);
     }
     return status;  // src: GUESS (low)
 }

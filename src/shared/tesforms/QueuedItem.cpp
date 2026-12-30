@@ -109,7 +109,7 @@ namespace {
 // Struct_140734690_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140734690_owner {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];  // 28  src: SHAPE (embedded object: address only)
+    unsigned char loadFormData[0x8];  // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140734690_owner) == 0x30, "Struct_140734690_owner layout");
 }
@@ -260,7 +260,7 @@ char QueuedItem::InitLoadGame(void* owner__p) {
     SKD_FN(140734690);
     char* self /* src: GUESS (low) */ = (char*)this;
     Struct_140734690_owner* owner /* src: GUESS (low) */ = (Struct_140734690_owner*)owner__p;
-    Actor* resolved = BGSLoadFormData_GetActor(&owner->unk28);  // src: GUESS (low) (pointer at owner+0x28 passed to resolver)
+    Actor* resolved = BGSLoadFormData_GetActor(&owner->loadFormData);  // src: GUESS (low) (pointer at owner+0x28 passed to resolver)
     return QueuedItem_QueueFiles(self, resolved);
 }
 

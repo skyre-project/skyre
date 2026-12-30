@@ -30,7 +30,7 @@ namespace {
 struct Struct_140a92680_v4 {
     unsigned char _pad_0[0x8];
     void* leadingComment;                        // 08  src: GUESS (low)
-    void* unk10;                        // 10
+    void* trailingComment;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a92680_v4) == 0x18, "Struct_140a92680_v4 layout");
 }
@@ -220,7 +220,7 @@ void Json__BuiltStyledStreamWriter::writeValue(void* a2__p) {
         comments = (Struct_140a92680_v4*)jsonNode->comments;
     }
 
-    if (comments && comments->unk10) {
+    if (comments && comments->trailingComment) {
         if (this->indentationSize) {
             StdStr* prefix = (StdStr*)&this->indentString;
             std::ostream* os = (std::ostream*)std_write_78a60(this->sout, 0x0A);
@@ -235,7 +235,7 @@ void Json__BuiltStyledStreamWriter::writeValue(void* a2__p) {
         StdStrNoReset tmp3;
         const char* trailingComment;
         size_t len2;
-        if (comments && (trailingComment = (const char*)comments->unk10) != nullptr) {
+        if (comments && (trailingComment = (const char*)comments->trailingComment) != nullptr) {
             tmp3.s.init_empty();
             size_t n = -1;
             do {

@@ -5,15 +5,15 @@ namespace {
 // Struct_1412595a0_s: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412595a0_s {
     unsigned char _pad_0[0x38];
-    char* unk38;  // 38
+    char* callable;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412595a0_s) == 0x40, "Struct_1412595a0_s layout");
 }
 extern "C" void sub_1412595a0(Struct_1412595a0_s* s) {
-    char* obj = s->unk38;
+    char* obj = s->callable;
     if (obj) {
         bool f = obj != (char*)s;
         (*(void (**)(void*, bool))(*(char**)obj + 0x20))(obj, f);
-        s->unk38 = 0;
+        s->callable = 0;
     }
 }

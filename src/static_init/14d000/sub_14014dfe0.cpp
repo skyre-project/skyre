@@ -7,7 +7,7 @@ namespace {
 // Struct_14014dfe0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14014dfe0_a1 {
     unsigned char _pad_0[0x68];
-    unsigned int unk68;                 // 68
+    unsigned int flags;                 // 68  src: GUESS (medium)
     unsigned char _pad_6C[0x54];
     int index;                          // C0  src: GUESS (low)
 };
@@ -18,7 +18,7 @@ namespace {
 // Struct_14014dfe0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14014dfe0_a2 {
     unsigned char _pad_0[0x68];
-    int unk68;                          // 68
+    int effectCount;                          // 68  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14014dfe0_a2) == 0x6C, "Struct_14014dfe0_a2 layout");
 }
@@ -27,12 +27,12 @@ extern "C" unsigned char MagicItem_HasEffect(void* a, unsigned int flags);  // 1
 extern "C" char DAT_142076030[];
 
 extern "C" bool sub_14014dfe0(Struct_14014dfe0_a1* object /* src: GUESS (low) */, Struct_14014dfe0_a2* target /* src: GUESS (medium) */) {
-    if (target->unk68 == 0)
+    if (target->effectCount == 0)
         return true;
     long long idx = object->index;
     if (*(int*)(g_EffectItem_GetScript_data + idx * 24) == 0)
         return true;
-    if ((object->unk68 & 0x40000) == 0)
+    if ((object->flags & 0x40000) == 0)
         return true;
     return MagicItem_HasEffect(target, 0x40000) == 0;
 }

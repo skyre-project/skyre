@@ -11,7 +11,7 @@
 namespace {
 // Struct_140599ee0_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140599ee0_data_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char contentId[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_8[0x20];
 };
 static_assert(sizeof(Struct_140599ee0_data_el) == 0x28, "Struct_140599ee0_data_el layout");
@@ -187,7 +187,7 @@ extern "C" uint64_t sub_140599ee0(Struct_140588f30* idVector /* src: GUESS (low)
                             idx = BSTArrayBase_AddUninitialized(&arr.size, &fn, arr.cap, 0x28);
                         }
                         if (idx != 0xFFFFFFFFU) {
-                            Entry* slot = (Entry*)((Struct_140599ee0_data_el*)arr.data)[idx].unk00;
+                            Entry* slot = (Entry*)((Struct_140599ee0_data_el*)arr.data)[idx].contentId;
                             new (slot) Entry(cur.asEntry());
                         }
                     }

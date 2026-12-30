@@ -8,8 +8,8 @@
 namespace {
 // Struct_140c674f0_nodes: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140c674f0_nodes {
-    unsigned char unk00[0x10];          // 00
-    int unk10;                          // 10
+    unsigned char key[0x10];          // 00  src: GUESS (low)
+    int next;                          // 10  src: GUESS (medium)
 };
 }
 extern "C" int hkMapBase_getWithDefault_670b0(void* self, void* key, int idx);  // 140c670b0
@@ -23,8 +23,8 @@ extern "C" __int64 sub_140c674f0(__int64* object /* src: GUESS (low) */, __m128i
     int freeIndex = hkSerializeMultiMap_hkDataObject_Handle_Copier_PointerPatch_hkMap_getFreeIndex(object);
     __int64 nodes = *object;
     __int64 wordIndex = 3LL * freeIndex;
-    _mm_storeu_si128((__m128i*)&((Struct_140c674f0_nodes*)(&((unsigned long long*)nodes)[wordIndex]))->unk00[0], _mm_loadu_si128(valueIn));
-    ((Struct_140c674f0_nodes*)(&((unsigned long long*)nodes)[wordIndex]))->unk10 = nextNode;
+    _mm_storeu_si128((__m128i*)&((Struct_140c674f0_nodes*)(&((unsigned long long*)nodes)[wordIndex]))->key[0], _mm_loadu_si128(valueIn));
+    ((Struct_140c674f0_nodes*)(&((unsigned long long*)nodes)[wordIndex]))->next = nextNode;
     keyCopy = _mm_loadu_si128(keyPtr);
     return hkMapBase_hkDataObject_Handle_int_insert_67280(object + 2, hkContainerHeapAllocator_s_alloc, &keyCopy, freeIndex);
 }

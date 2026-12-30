@@ -36,7 +36,7 @@ namespace {
 // Struct_14082e890_base_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14082e890_base_2 {
     unsigned char _pad_0[0x40];
-    float unk40;  // 40
+    float currentAV;  // 40  src: GUESS (low) (field of CombatInventoryItemMagic)
 };
 static_assert(sizeof(Struct_14082e890_base_2) == 0x44, "Struct_14082e890_base_2 layout");
 }
@@ -45,7 +45,7 @@ namespace {
 // Struct_14082ec80_state: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14082ec80_state {
     unsigned char _pad_0[0x28];
-    unsigned long long unk28;  // 28
+    unsigned long long currentSpell;  // 28  src: GUESS (low) (field of MagicCaster)
 };
 static_assert(sizeof(Struct_14082ec80_state) == 0x30, "Struct_14082ec80_state layout");
 }
@@ -54,9 +54,9 @@ namespace {
 // Struct_14082ee90_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14082ee90_entry {
     unsigned char _pad_0[0x58];
-    long long unk58;  // 58
+    long long effects;  // 58  src: GUESS (medium)
     unsigned char _pad_60[0x8];
-    unsigned int unk68;  // 68
+    unsigned int effectCount;  // 68  src: GUESS (medium)
     unsigned char _pad_6C[0x4];
 };
 static_assert(sizeof(Struct_14082ee90_entry) == 0x70, "Struct_14082ee90_entry layout");
@@ -66,9 +66,9 @@ namespace {
 // Struct_14082e840_equipData: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14082e840_equipData {
     unsigned char _pad_0[0x20];
-    void* unk20;  // 20
+    void* parentSlots;  // 20  src: GUESS (medium)
     unsigned char _pad_28[0x10];
-    unsigned char unk38;  // 38
+    unsigned char flags;  // 38  src: GUESS (low) (field of BGSEquipSlot)
     unsigned char _pad_39[0x7];
 };
 static_assert(sizeof(Struct_14082e840_equipData) == 0x40, "Struct_14082e840_equipData layout");
@@ -141,8 +141,8 @@ namespace {
 // Struct_14082e9f0_refCounted: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14082e9f0_refCounted {
     unsigned char _pad_0[0x20];
-    Struct_14082e9f0_unk20* unk20;      // 20
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
+    Struct_14082e9f0_unk20* handleRefObject;      // 20  src: GUESS (medium)
+    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14082e9f0_refCounted) == 0x30, "Struct_14082e9f0_refCounted layout");
 }
@@ -194,7 +194,7 @@ long long CombatInventoryItemMagic::GetEquipType(BGSEquipSlot* auiSlotIndex /* n
     s64 equipType = inst->GetType();  // src: GUESS (medium)
     Struct_14082e840_equipData* equipData = (Struct_14082e840_equipData*)inst->itemSlot.unk00;  // src: GUESS (low)
     // Flag bit 0 at +0x38 gates the slot check; mismatch means this item cannot use the slot.
-    if ((equipData->unk38 & 1) != 0 && ((long long)auiSlotIndex) != *(long long*)equipData->unk20)
+    if ((equipData->flags & 1) != 0 && ((long long)auiSlotIndex) != *(long long*)equipData->parentSlots)
         return 0;
     return equipType;  // src: GUESS (low)
 }
@@ -209,10 +209,10 @@ char CombatInventoryItemMagic::GetResource(CombatInventoryItemResource* outPair 
         float hi;
     };
     CombatInventoryItem* base = self;  // src: GUESS (low) raw view of the object
-    if (!(0.0f < (((Struct_14082e890_base_2*)base)->unk40)))
+    if (!(0.0f < (((Struct_14082e890_base_2*)base)->currentAV)))
         return 0;
     unsigned int resourceId = MagicSystem_GetMagicCastingSource(base->itemSlot.unk00);  // src: GUESS (medium) id from field 0x20
-    float amount = (((Struct_14082e890_base_2*)base)->unk40);  // src: GUESS (medium) positive count, checked above
+    float amount = (((Struct_14082e890_base_2*)base)->currentAV);  // src: GUESS (medium) positive count, checked above
     MagicItem* resource = self->GetMagic();  // src: GUESS (medium) vtable call result
     int pairLo = MagicUtilities_GetAssociatedResource(resource, resourceId);  // src: GUESS (medium) MagicUtilities::GetAssociatedResource result
     Pair pair;  // src: GUESS (medium) packed output pair
@@ -267,7 +267,7 @@ unsigned int CombatInventoryItemMagic::CheckBusy(CombatController* apCombatContr
     Struct_14082ec80_state* state = (Struct_14082ec80_state*)virtFn(object, slot);  // src: GUESS (low) (state object)
 
     bool busy;  // src: GUESS (medium) (busy result)
-    if (state->unk28 != 0) {
+    if (state->currentSpell != 0) {
         busy = true;
     } else {
         unsigned int stateCode = ((unsigned int (*)(char*))(*(const MagicCaster_vtbl**)state)->GetCastingSource)((char*)state);  // src: GUESS (low) (state code)
@@ -312,8 +312,8 @@ long long CombatInventoryItemMagic::LoadGame_14082ee90(BGSLoadGameBuffer* buf /*
     uieffectIndex = 0;
     buf->LoadDataEndian(&uieffectIndex, 4u);
     Struct_14082ee90_entry* entry = (Struct_14082ee90_entry*)this->GetMagic();  // src: GUESS (medium) -- virtual lookup returning owner list
-    if (entry && entry->unk68 > uieffectIndex) {
-        entry = (Struct_14082ee90_entry*)entry->unk58;
+    if (entry && entry->effectCount > uieffectIndex) {
+        entry = (Struct_14082ee90_entry*)entry->effects;
         ((long long*)this)[9] = ((long long*)entry)[uieffectIndex];
     } else {
         ((long long*)this)[9] = 0;
@@ -385,8 +385,8 @@ float CombatInventoryItemMagic::CalculateScore_14082e9f0(Struct_14082d3c0* self 
     float result = ((float (*)(CombatController* a1, MagicItem* a2, int a3, float a4))CombatInventoryItemMagic_CalculateScore_2eaf0)((CombatController*)self, ctx, flags, *(float*)&resultBits);  // retail xmm3 = the float sub_14086aca0 wrote to v14
     if (refCounted) {
         // Release the handle; free the object when the refcount reaches zero.
-        if ((_InterlockedDecrement((volatile long*)&refCounted->unk28) & 0x3FF) == 0)
-            ((NiRefObject*)&refCounted->unk20)->DeleteThis();
+        if ((_InterlockedDecrement((volatile long*)&refCounted->refCount) & 0x3FF) == 0)
+            ((NiRefObject*)&refCounted->handleRefObject)->DeleteThis();
     }
     return result;
 }

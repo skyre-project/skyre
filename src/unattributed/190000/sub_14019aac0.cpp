@@ -9,7 +9,7 @@ namespace {
 // Struct_14019aac0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14019aac0_self {
     unsigned char _pad_0[0x18];
-    unsigned int unk18;  // 18
+    unsigned int count;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14019aac0_self) == 0x1C, "Struct_14019aac0_self layout");
 }
@@ -18,7 +18,7 @@ extern "C" void BSScrapArrayAllocator_Deallocate(void*);  // 140ce11f0
 extern "C" void BSTArrayBase_dtor_e0ca0(void*);  // 140ce0ca0
 extern "C" void sub_14019aac0(Struct_14019aac0_self* self) {
     char* data = F_(char*, self, 8);  // src: GUESS (medium) (buffer pointer at +8)
-    unsigned* count = &self->unk18;  // src: GUESS (medium) (element count at +0x18)
+    unsigned* count = &self->count;  // src: GUESS (medium) (element count at +0x18)
     if (data) {
         unsigned c = *count;
         if (c) {

@@ -23,7 +23,7 @@ static_assert(sizeof(Struct_1402d1b00_v2) == 0x10, "Struct_1402d1b00_v2 layout")
 namespace {
 // Struct_1402d1b00_v3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402d1b00_v3 {
-    char* unk00;  // 00
+    char* next;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     char* refObject;  // 10  src: GUESS (low)
 };
@@ -42,7 +42,7 @@ extern "C" void** sub_1402d1b00(bhkEntityListener* self) {
         Struct_1402d1b00_v3* next = (Struct_1402d1b00_v3*)unk10->next;
         if ((char*)next != (char*)unk10) {
             do {
-                unk00 = next->unk00;
+                unk00 = next->next;
                 NiRefObject* refObject = (NiRefObject*)next->refObject;
                 if (refObject && _InterlockedExchangeAdd((volatile long*)&refObject->_refCount, -1) == 1)
                     refObject->DeleteThis();

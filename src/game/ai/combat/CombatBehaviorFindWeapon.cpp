@@ -232,7 +232,7 @@ struct Fighter {
     bool hasLookedForAmmo;
 };
 
-__forceinline BehaviorThread* CurrentThread(const ModuleTlsBlock* tls) { return (BehaviorThread*)tls->unk6A0; }
+__forceinline BehaviorThread* CurrentThread(const ModuleTlsBlock* tls) { return (BehaviorThread*)tls->currentThread; }
 
 __forceinline float Square(float x) { return x * x; }
 
@@ -448,7 +448,7 @@ namespace {
 // Struct_140876dd0_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140876dd0_slot {
     unsigned char _pad_0[0x6A0];
-    Struct_140876dd0_unk6A0* combatThread;  // 6A0  src: GUESS (medium)
+    Struct_140876dd0_unk6A0* currentThread;  // 6A0  // src: LE_MAP (CombatBehaviorController::pCurrentThread)
 };
 static_assert(sizeof(Struct_140876dd0_slot) == 0x6A8, "Struct_140876dd0_slot layout");
 }
@@ -535,13 +535,13 @@ void CombatBehaviorFindWeapon::Update() {
     if (kindIdx <= 1) {
         ModuleTlsBlock** tlsBlock = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium)
         if (kind == 5) {
-            Opaque_140876dd0_slotA* slotA = (Opaque_140876dd0_slotA*)*(char**)&tlsBlock[g_tls_index]->unk6A0;  // src: GUESS (low)
+            Opaque_140876dd0_slotA* slotA = (Opaque_140876dd0_slotA*)*(char**)&tlsBlock[g_tls_index]->currentThread;  // src: GUESS (low)
             ((void (*)(void* a, void* b))CombatBehaviorThread_SetStatus)(slotA, (char*)1);
             ((void (*)(void* a))CombatBehaviorThread_Ascend)(slotA);  // CombatBehaviorThread::Ascend
             return;
         } else {
             Struct_140876dd0_slot* slot = (Struct_140876dd0_slot*)tlsBlock[g_tls_index];  // src: GUESS (low)
-            __m128i slotPair = _mm_loadu_si128((__m128i*)(slot->combatThread)->unk128);  // src: GUESS (low)
+            __m128i slotPair = _mm_loadu_si128((__m128i*)(slot->currentThread)->unk128);  // src: GUESS (low)
             Struct_140876dd0_dest* dest;  // src: GUESS (low)
             if (_mm_cvtsi128_si64(slotPair))
                 dest = (Struct_140876dd0_dest*)(*(unsigned long long*)_mm_cvtsi128_si64(slotPair) +
@@ -569,7 +569,7 @@ void CombatBehaviorFindWeapon::Update() {
                         oldRef->DeleteThis();
                 }
             }
-            ((void (*)(void* a))CombatBehaviorThread_Ascend)(slot->combatThread);  // CombatBehaviorThread::Ascend
+            ((void (*)(void* a))CombatBehaviorThread_Ascend)(slot->currentThread);  // CombatBehaviorThread::Ascend
             return;
         }
     }

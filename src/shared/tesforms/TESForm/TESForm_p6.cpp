@@ -37,8 +37,8 @@ namespace {
 // Struct_1401d21c0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401d21c0_this {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x180];         // 30  src: SHAPE (embedded object: address only)
-    unsigned char unk1B0[0x8];          // 1B0  src: SHAPE (embedded object: address only)
+    unsigned char addonBipedForm[0x180];         // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char bipedForm[0x8];          // 1B0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401d21c0_this) == 0x1B8, "Struct_1401d21c0_this layout");
 }
@@ -140,9 +140,9 @@ BGSBipedObjectForm* TESForm::GetBipedModel() {
     if (this) {
         unsigned char formType = this->formType;  // src: GUESS (high) (name from TESForm::formType)
         if (formType == 0x1A)
-            return (BGSBipedObjectForm*)((Struct_1401d21c0_this*)this)->unk1B0;
+            return (BGSBipedObjectForm*)((Struct_1401d21c0_this*)this)->bipedForm;
         if (formType == 0x66)
-            return (BGSBipedObjectForm*)((Struct_1401d21c0_this*)this)->unk30;
+            return (BGSBipedObjectForm*)((Struct_1401d21c0_this*)this)->addonBipedForm;
     }
     return nullptr;
 }

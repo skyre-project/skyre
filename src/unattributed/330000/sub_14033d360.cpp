@@ -40,7 +40,7 @@ extern "C" char sub_14033d360(TESObjectREFR* self /* src: GUESS (medium) */, Opa
                 float speed = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(sumSq)));  // src: GUESS (medium)
                 double speedD = speed;  // src: GUESS (medium)
                 *out = speedD;
-                if (tls->unk600)  // debug log flag
+                if (tls->systemOutput)  // debug log flag
                     ConsoleLog_PrintLine(g_pConsoleLog, "GetPathingTargetSpeed >> %0.2f", speedD);
                 return 1;
             }

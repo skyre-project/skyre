@@ -35,7 +35,7 @@ namespace {
 // Struct_140bd72c0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bd72c0_a1 {
     void* outputBuffer;                        // 00  src: GUESS (low)
-    unsigned char unk08;                // 08
+    unsigned char isExternalBuffer;                // 08  src: GUESS (medium)
     unsigned char _pad_9[0x7];
 };
 static_assert(sizeof(Struct_140bd72c0_a1) == 0x10, "Struct_140bd72c0_a1 layout");
@@ -114,9 +114,9 @@ extern "C" char* sub_140bd72c0(Struct_140bd72c0_a1* self, hkbCharacter* characte
 
         if (outputBuf) {
             self->outputBuffer = outputBuf;
-            self->unk08 = 1;
+            self->isExternalBuffer = 1;
         } else {
-            self->unk08 = 0;
+            self->isExternalBuffer = 0;
             if (MemoryManager_Instance_uiinitFence != 2)
                 ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
             void* h = MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager_Instance_cbuffer, 0);

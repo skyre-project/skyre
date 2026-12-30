@@ -86,7 +86,7 @@ namespace {
 // Struct_14029a9c0_base: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_14029a9c0_base {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int formID;  // 08  src: GUESS (medium)
 };
 }
 
@@ -130,7 +130,7 @@ namespace {
 // Struct_1402980f0_loc: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402980f0_loc {
     unsigned char _pad_0[0x1A];
-    unsigned char unk1A[0x6];  // 1A  src: SHAPE (embedded object: address only)
+    unsigned char formType[0x6];  // 1A  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BGSLocation)
 };
 static_assert(sizeof(Struct_1402980f0_loc) == 0x20, "Struct_1402980f0_loc layout");
 }
@@ -238,7 +238,7 @@ namespace {
 // Struct_14029a6f0_cursor: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14029a6f0_cursor {
     unsigned long long unk00;           // 00
-    float unk08;                        // 08
+    float keywordValue;                        // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_14029a6f0_cursor) == 0x10, "Struct_14029a6f0_cursor layout");
@@ -630,7 +630,7 @@ struct Arr {
 namespace {
 // Struct_14029bd10_src: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14029bd10_src {
-    void* unk00;  // 00
+    void* elements;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
@@ -708,7 +708,7 @@ namespace {
 // Struct_14029af60_obj_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14029af60_obj_2 {
     unsigned char _pad_0[0x28];
-    int unk28;  // 28
+    int refCount;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14029af60_obj_2) == 0x2C, "Struct_14029af60_obj_2 layout");
 }
@@ -841,7 +841,7 @@ char* BGSLocation::Construct() {
     BGSLocation_1402980f0* loc = new ((char*)this) BGSLocation_1402980f0();  // src: GUESS (medium)
     loc->fa8 = 0;
     loc->fc8 = 0;
-    *((unsigned char*)((Struct_1402980f0_loc*)loc)->unk1A) = 0x68;
+    *((unsigned char*)((Struct_1402980f0_loc*)loc)->formType) = 0x68;
     loc->fcc = 0;
     loc->fa0 = 0;
     loc->f48 = 0;
@@ -1378,7 +1378,7 @@ float BGSLocation::GetKeywordData(BGSKeyword* key /* src: GUESS (medium) */) {
     }
     if (!match)
         return 0.0f;
-    return match->unk08;
+    return match->keywordValue;
 }
 
 // sub_14029a870  name: BGSLocation::GetRefTypeFlagValueCount  // src: LE_MAP (?GetRefTypeFlagValueCount@BGSLocation@@QAEIPAVBGSLocationRefType@@W4FLAG@SpecialRefMetaData@@_NPAI2I@Z, matched within its source file (tools: small pool), confidence: medium: score 11.6, gap 9.4)
@@ -1445,10 +1445,10 @@ unsigned char BGSLocation::CheckLocationCleared(unsigned int checkKey /* src: GU
             char* base = (char*)this->specialRefs.data;
             if (*(void**)(base + off) == keyForm) {
                 bool isPassing = false;
-                if (BGSLocation_IsRefDisabled(((Struct_14029a9c0_base*)((char*)base + off))->unk08)) {
+                if (BGSLocation_IsRefDisabled(((Struct_14029a9c0_base*)((char*)base + off))->formID)) {
                     keyForm = savedKeyForm;
                 } else {
-                    int id = ((Struct_14029a9c0_base*)((char*)base + off))->unk08;
+                    int id = ((Struct_14029a9c0_base*)((char*)base + off))->formID;
                     long long locationInfo = 0;
                     if (BGSLocation_TryGetLocationPair(id, (int*)&locationInfo)) {
                         isPassing = (locationInfo & 1) != 0;
@@ -1716,7 +1716,7 @@ char BGSLocation::FinishLoadingLocation(clib::BSTArray<void>* dst /* src: GUESS 
         unsigned* srcIt;  // src: GUESS (low)
         unsigned long long srcEnd;  // src: GUESS (low)
         if (srcCount) {
-            srcIt = (unsigned int*)src->unk00;
+            srcIt = (unsigned int*)src->elements;
             srcEnd = (unsigned long long)&((Struct_14029bd10_srcIt_el*)srcIt)[srcCount];
         } else {
             srcIt = 0;
@@ -1782,7 +1782,7 @@ char BGSLocation::FinishLoadingLocation(clib::BSTArray<void>* dst /* src: GUESS 
         unsigned long long srcCount2 = src->count;  // src: GUESS (low)
         if (!srcCount2)
             return 1;
-        unsigned* srcPtr = (unsigned int*)src->unk00;  // src: GUESS (low)
+        unsigned* srcPtr = (unsigned int*)src->elements;  // src: GUESS (low)
         unsigned* srcEnd2 = &((unsigned int*)srcPtr)[srcCount2];  // src: GUESS (low)
         if (srcPtr == srcEnd2)
             return 1;
@@ -1954,7 +1954,7 @@ bool BGSLocation::IsRefDead(unsigned id /* src: GUESS (medium) */) {
             obj = form;
         guard.p = (char*)obj;
         if (obj) {
-            _InterlockedIncrement((volatile long*)&(((Struct_14029af60_obj_2*)obj)->unk28));
+            _InterlockedIncrement((volatile long*)&(((Struct_14029af60_obj_2*)obj)->refCount));
             if ((char)obj->formType == 0x3e)  // formType byte check
                 refObj = (char*)obj;
             if (refObj) {

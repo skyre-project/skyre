@@ -56,7 +56,7 @@ extern "C" bool sub_140367e90(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, 
 
     // per-thread flag at +0x600 gates console output
     ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (low)
-    if (tls->unk600) {
+    if (tls->systemOutput) {
         ConsoleLog* console = (ConsoleLog*)g_pConsoleLog;  // src: GUESS (medium)
         PlayerCharacter* player2 = g_pPlayer;  // src: GUESS (low)
         TESFullName* fullName = &static_cast<TESFullName&>(*faction);  // src: GUESS (medium)

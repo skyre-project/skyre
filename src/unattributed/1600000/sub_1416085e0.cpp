@@ -9,7 +9,7 @@ struct Struct_1416085e0_self {
     unsigned char _pad_0[0xD0];
     int state;  // D0  src: GUESS (low)
     unsigned char _pad_D4[0x4];
-    void* unkD8;  // D8
+    void* resource;  // D8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1416085e0_self) == 0xE0, "Struct_1416085e0_self layout");
 }
@@ -18,10 +18,10 @@ extern "C" void GRefCountNTSImpl_Release(void* p);  // 140cf3270
 // Sets the int state at +0xD0; when it changes, releases the pointer at +0xD8 first.
 extern "C" void sub_1416085e0(Struct_1416085e0_self* self /* src: GUESS (high) */, int state /* src: GUESS (low) */) {
     if (self->state != state) {
-        Opaque_1416085e0_oldPtr* oldPtr = (Opaque_1416085e0_oldPtr*)self->unkD8;  // src: GUESS (medium)
+        Opaque_1416085e0_oldPtr* oldPtr = (Opaque_1416085e0_oldPtr*)self->resource;  // src: GUESS (medium)
         if (oldPtr)
             GRefCountNTSImpl_Release(oldPtr);
-        self->unkD8 = 0;
+        self->resource = 0;
         self->state = state;
     }
 }

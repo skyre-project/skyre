@@ -7,8 +7,8 @@ namespace {
 // Struct_140e06be0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e06be0_self {
     unsigned char _pad_0[0x88];
-    unsigned char unk88[0x8];           // 88  src: SHAPE (embedded object: address only)
-    unsigned int unk90;                 // 90
+    unsigned char fillStyles[0x8];           // 88  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned int fillStyleCount;                 // 90  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e06be0_self) == 0x94, "Struct_140e06be0_self layout");
 }
@@ -26,7 +26,7 @@ struct Arr38 {
 }
 
 extern "C" unsigned int sub_140e06be0(Struct_140e06be0_self* self, char* elem) {
-    Arr38* arr = (Arr38*)&self->unk88;
+    Arr38* arr = (Arr38*)&self->fillStyles;
     uint64_t oldSize = arr->size;
     uint64_t newSize = oldSize + 1;
     if (newSize < oldSize) {
@@ -46,5 +46,5 @@ extern "C" unsigned int sub_140e06be0(Struct_140e06be0_self* self, char* elem) {
     char* base = arr->data - 0x38;
     arr->size = newSize;
     GFxFillStyle_ctor_03710((char*)&((Struct_140e03710*)base)[newSize], elem);
-    return self->unk90;
+    return self->fillStyleCount;
 }

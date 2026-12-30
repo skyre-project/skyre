@@ -5,7 +5,7 @@ namespace {
 // Struct_1412fc0e0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412fc0e0_a1 {
     unsigned char _pad_0[0xE0];
-    unsigned char unkE0[0x8];  // E0  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x8];  // E0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412fc0e0_a1) == 0xE8, "Struct_1412fc0e0_a1 layout");
 }
@@ -26,6 +26,6 @@ struct LockGuard {
 }
 
 extern "C" void sub_1412fc0e0(Struct_1412fc0e0_a1* self /* src: GUESS (medium) */) {
-    LockGuard g((char*)&self->unkE0);
+    LockGuard g((char*)&self->lock);
     bnet_TaskList_CancelAll(self);
 }

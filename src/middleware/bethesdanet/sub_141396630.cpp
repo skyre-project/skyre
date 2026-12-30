@@ -7,7 +7,7 @@ namespace {
 // Struct_141396630_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141396630_p {
     unsigned char _pad_0[0x20];
-    char* unk20;                        // 20
+    char* connection;                        // 20  src: GUESS (medium)
     void* callback;                        // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141396630_p) == 0x30, "Struct_141396630_p layout");
@@ -23,7 +23,7 @@ extern "C" bool sub_141396630(void* self) {
         _InterlockedIncrement(cb + 2);
         cb = (volatile long*)p->callback;
     }
-    char* obj = p->unk20;
+    char* obj = p->connection;
     crt_Unlock_shared_ptr_spin_lock();
     bool r = false;
     if (obj && obj[0x48]) r = true;

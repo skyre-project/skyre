@@ -26,7 +26,7 @@ struct Struct_140ec5290_this_h {
 namespace {
 // Struct_140ec5290_this_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140ec5290_this_el {
-    unsigned char unk00[0x8];  // 00
+    unsigned char threadHandle[0x8];  // 00  src: GUESS (medium)
 };
 }
 extern "C" char DAT_141a42fc0[];
@@ -193,7 +193,7 @@ int BSWin32TaskletManager::Shutdown() {
     }
     if (this->numThreadsCreated) {
         do {
-            CloseHandle(*(HANDLE*)&((Struct_140ec5290_this_el*)((Struct_140ec5290_this_h*)this)->threadHandlesHandle)[i].unk00[0]);
+            CloseHandle(*(HANDLE*)&((Struct_140ec5290_this_el*)((Struct_140ec5290_this_h*)this)->threadHandlesHandle)[i].threadHandle[0]);
             i = i + 1;
         } while (i < this->numThreadsCreated);
     }

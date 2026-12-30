@@ -14,9 +14,9 @@ namespace {
 // Struct_140f9d6d0_callee: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140f9d6d0_callee {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int position;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    void* unk10;  // 10
+    void* readFn;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f9d6d0_callee) == 0x18, "Struct_140f9d6d0_callee layout");
 }
@@ -24,7 +24,7 @@ extern "C" unsigned int sub_140f9d6d0(Struct_140f9d6d0_self* self /* src: GUESS 
     Struct_140f9d6d0_callee* callee = (Struct_140f9d6d0_callee*)self->callee;  // src: GUESS (low)
     int size = 4;  // src: GUESS (low)
     unsigned int result;  // src: GUESS (medium)
-    callee->unk08 += ((int (*)(void*, unsigned int*, unsigned int, int*, int))(callee->unk10))(callee, &result, 4, &size, 1);
+    callee->position += ((int (*)(void*, unsigned int*, unsigned int, int*, int))(callee->readFn))(callee, &result, 4, &size, 1);
     *outValue = result;
     return result;
 }

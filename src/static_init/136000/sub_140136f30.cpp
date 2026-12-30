@@ -8,7 +8,7 @@ namespace {
 // Struct_140136f30_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140136f30_a1 {
     unsigned char _pad_0[0x80];
-    unsigned char unk80[0x8];           // 80  src: SHAPE (embedded object: address only)
+    unsigned char text[0x8];           // 80  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140136f30_a1) == 0x88, "Struct_140136f30_a1 layout");
 }
@@ -25,7 +25,7 @@ extern "C" char sub_140136f30(Struct_140136f30_a1* entry /* src: GUESS (medium) 
         char* chars = *source;
         if (chars)
             textSource = chars;
-        char result = (char)BSString_Set_0d710((BSStr*)&entry->unk80, textSource, 0);
+        char result = (char)BSString_Set_0d710((BSStr*)&entry->text, textSource, 0);
         char* ownedChars = *source;
         if (ownedChars) {
             if (MemoryManager_Instance_uiinitFence != 2)

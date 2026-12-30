@@ -10,7 +10,7 @@ namespace {
 // Struct_140e5b230_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e5b230_arr {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long sizeMask;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e5b230_arr) == 0x10, "Struct_140e5b230_arr layout");
 }
@@ -21,7 +21,7 @@ extern "C" long long sub_140e5b230(Struct_140deb840* arrRef /* src: GUESS (mediu
     Struct_140e5b230_arr* arr = (Struct_140e5b230_arr*)arrRef->table;  // src: GUESS (medium)
     if (arr) {
         s64 offset = 0;  // src: GUESS (high)
-        long long count = arr->unk08 + 1;  // src: GUESS (medium)
+        long long count = arr->sizeMask + 1;  // src: GUESS (medium)
         do {
             long long entries = (long long)arrRef->table;  // src: GUESS (medium)
             if (*(long long*)(entries + offset + 0x10) != -2) {

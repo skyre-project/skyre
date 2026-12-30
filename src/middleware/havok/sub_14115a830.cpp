@@ -8,7 +8,7 @@ namespace {
 // Struct_14115a830_unk18_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14115a830_unk18_el {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char createFunc[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_10[0x8];
 };
 static_assert(sizeof(Struct_14115a830_unk18_el) == 0x18, "Struct_14115a830_unk18_el layout");
@@ -18,7 +18,7 @@ extern "C" hkProcess* sub_14115a830(hkProcessFactory* factory /* src: GUESS (med
     CRITICAL_SECTION* cs = (CRITICAL_SECTION*)(void*)factory->criticalSection;
     __int64 idx = slotIdx;
     EnterCriticalSection(cs);
-    __int64 r = (*(__int64 (**)(__int64))((Struct_14115a830_unk18_el*)factory->name2creationFunction.data)[idx].unk08)(contexts);
+    __int64 r = (*(__int64 (**)(__int64))((Struct_14115a830_unk18_el*)factory->name2creationFunction.data)[idx].createFunc)(contexts);
     LeaveCriticalSection(cs);
     return (hkProcess*)r;
 }

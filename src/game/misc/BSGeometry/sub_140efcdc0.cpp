@@ -16,16 +16,16 @@ namespace {
 // Struct_140efcdc0_reader: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140efcdc0_reader {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int position;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0xC];
-    void* unk18;  // 18
+    void* writeFunction;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140efcdc0_reader) == 0x20, "Struct_140efcdc0_reader layout");
 }
 extern "C" int sub_140efcdc0(Struct_140efcdc0_owner* owner /* src: GUESS (low) */, Opaque_140efcdc0_data* data /* src: GUESS (low) */) {
     Struct_140efcdc0_reader* reader = (Struct_140efcdc0_reader*)owner->reader;  // src: GUESS (low)
     int count = 8;  // src: GUESS (low) // in: bytes requested, passed by pointer to the read callback
-    int written = (((int (*)(void*, void*, int, int*, int))reader->unk18))(reader, data, 8, &count, 1);  // src: GUESS (low)
-    reader->unk08 += written;  // advance the stream position by the bytes read
+    int written = (((int (*)(void*, void*, int, int*, int))reader->writeFunction))(reader, data, 8, &count, 1);  // src: GUESS (low)
+    reader->position += written;  // advance the stream position by the bytes read
     return written;  // src: GUESS (low)
 }

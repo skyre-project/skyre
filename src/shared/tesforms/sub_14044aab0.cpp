@@ -8,7 +8,7 @@ namespace {
 // Struct_14044aab0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14044aab0_self {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char refMap[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_14044aab0_self) == 0x18, "Struct_14044aab0_self layout");
 }
@@ -32,6 +32,6 @@ struct RefGuard {
 extern "C" unsigned char sub_14044aab0(Struct_14044aab0_self* self, Opaque_14044aab0_key* key /* src: GUESS (low) */) {
     RefGuard guard;  // src: GUESS (medium) (scoped ref holder)
     guard.ref = nullptr;
-    unsigned char result = BSTHashMap_Find_4b0a0(&self->unk10, key, &guard.ref);  // src: GUESS (medium) (bool result)
+    unsigned char result = BSTHashMap_Find_4b0a0(&self->refMap, key, &guard.ref);  // src: GUESS (medium) (bool result)
     return result;
 }

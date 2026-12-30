@@ -60,7 +60,7 @@ extern "C" long long TESIdleManager_RemoveAsActionRoot(void* g, TESForm* a);  //
 bool TESIdleForm::InitParents() {
     SKD_FN(1403b7390);
     ModuleTlsBlock* base = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium) TLS block base
-    int* tagSlot = (int*)&base->allocTag;  // src: GUESS (medium) per-thread tag slot
+    int* tagSlot = (int*)&base->memContext;  // src: GUESS (medium) per-thread tag slot
     TagScope tag(tagSlot);  // src: GUESS (medium) RAII restore of tag slot
     bool success = true;  // src: GUESS (high) returned flag
     TESIdleForm* parentIdle = this->parentIdle;

@@ -53,7 +53,7 @@ struct Struct_140b05310_poseBuffer {
     short boneCount;                    // 32  // src: GUESS (medium) (number of bones)
     short transformOffset;              // 34  // src: GUESS (medium) (offset of the bone transforms from the buffer start)
     unsigned char _pad_36[0x2];
-    float unk38;  // 38  // src: GUESS (low) (set to 1.0 with the bone copy)
+    float transformWeight;  // 38  // src: GUESS (low) (set to 1.0 with the bone copy); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b05310_poseBuffer) == 0x3C, "Struct_140b05310_poseBuffer layout");
 
@@ -108,7 +108,7 @@ extern "C" void* sub_140b05310(hkbReferencePoseGenerator* self /* src: GUESS (hi
                 transforms[4 * i + 2] = z;
                 transforms[4 * i + 3] = w;
             }
-            pose->unk38 = 1.0f;
+            pose->transformWeight = 1.0f;
 
             // One bit per bone, all set, after the transforms. Retail's follow-up call here sits behind a sign test
             // that always skips it (it ORs bit 31 into the count first), so it is not made.

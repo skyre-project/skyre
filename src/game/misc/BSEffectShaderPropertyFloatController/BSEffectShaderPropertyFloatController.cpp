@@ -19,7 +19,7 @@ namespace {
 // Struct_14157bed0_target: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14157bed0_target {
     unsigned char _pad_0[0x78];
-    void* unk78;  // 78
+    void* material;  // 78  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14157bed0_target) == 0x80, "Struct_14157bed0_target layout");
 }
@@ -198,7 +198,7 @@ do_interp:
                     }
                     offset_idx = BSEffectShaderPropertyFloatController_uiFloatOffsetTableA[idx];
                 }
-                float* base = (float*)((Struct_14157bed0_target*)this->target)->unk78;  // src: GUESS (low)
+                float* base = (float*)((Struct_14157bed0_target*)this->target)->material;  // src: GUESS (low)
                 base[offset_idx] = v;
             }
         }

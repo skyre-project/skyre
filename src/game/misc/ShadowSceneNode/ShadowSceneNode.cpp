@@ -454,7 +454,7 @@ namespace {
 // Struct_1415389b0_subObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415389b0_subObj {
     unsigned char _pad_0[0x30190];
-    void* unk30190;  // 30190
+    void* portalEntry;  // 30190  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415389b0_subObj) == 0x30198, "Struct_1415389b0_subObj layout");
 }
@@ -1135,7 +1135,7 @@ void ShadowSceneNode::UpdateShadowLights() {
             if (item) {
                 Struct_1415389b0_subObj* subObj = nullptr;  // src: GUESS (medium)
                 BSPortalGraphEntry* portalEntry = nullptr;  // src: GUESS (medium)
-                if (activeCount < 4 && item->UpdateCamera((NiCamera*)cam) && (subObj = (Struct_1415389b0_subObj*)((void**)item->shadowMapDataList.data)[28]) != nullptr && (portalEntry = (BSPortalGraphEntry*)subObj->unk30190) != nullptr && BSPortalGraphEntry_GetHasSharedVisibleRoom(*(void**)&((BSCullingProcess*)(*g_pBSCullingProcess))->portalGraphEntry, portalEntry)) {
+                if (activeCount < 4 && item->UpdateCamera((NiCamera*)cam) && (subObj = (Struct_1415389b0_subObj*)((void**)item->shadowMapDataList.data)[28]) != nullptr && (portalEntry = (BSPortalGraphEntry*)subObj->portalEntry) != nullptr && BSPortalGraphEntry_GetHasSharedVisibleRoom(*(void**)&((BSCullingProcess*)(*g_pBSCullingProcess))->portalGraphEntry, portalEntry)) {
                     if (*(bool*)&item->hasFocusShadows || (!g_ShadowSceneNode_UpdateShadowCullingJobs_flag && item->GetIsFrustumOrDirectionalLight())) {
                         item->UpdateShadowMapCameras(cam);
                         item->UpdateShadowSlots();

@@ -10,7 +10,7 @@ namespace {
 // Struct_14044d5e0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14044d5e0_this {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long nameAndFlags;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14044d5e0_this) == 0x10, "Struct_14044d5e0_this layout");
 }
@@ -38,7 +38,7 @@ namespace {
 // Struct_14044d5e0_casted: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14044d5e0_casted {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long nameAndFlags;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14044d5e0_casted) == 0x10, "Struct_14044d5e0_casted layout");
 }
@@ -47,7 +47,7 @@ namespace {
 // Struct_14044ec90_castResult: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14044ec90_castResult {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long nameAndFlags;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14044ec90_castResult) == 0x18, "Struct_14044ec90_castResult layout");
 }
@@ -79,7 +79,7 @@ bool BGSNamedPackageData::Compare(IPackageData* apCompare /* name src: FO4_PDB *
     Struct_14044d5e0_casted* casted = (Struct_14044d5e0_casted*)RTDynamicCast_a97da(apCompare, 0, IPackageData_TypeDescriptor, TypeDescriptor_BGSNamedPackageData_IPackageData, 0);  // src: GUESS (medium) (RTDynamicCast result)
     if (!casted)
         return true;
-    unsigned long long diff = ((Struct_14044d5e0_this*)this)->unk08 ^ casted->unk08;  // src: GUESS (medium) (xor of +8 fields)
+    unsigned long long diff = ((Struct_14044d5e0_this*)this)->nameAndFlags ^ casted->nameAndFlags;  // src: GUESS (medium) (xor of +8 fields)
     return (diff & ~3ULL) != 0;
 }
 
@@ -94,9 +94,9 @@ void BGSNamedPackageData::LoadPackage_IPackageData(TESFile* reader /* src: GUESS
         char chunkBuffer[260];  // src: GUESS (medium) (BNAM payload is a name string, read as 0x104 bytes)
         reader->ReadData(chunkBuffer, 0x104);
         reader->NextChunk();
-        flagsWord = ((Struct_14044d5e0_this*)this)->unk08 & 0xFFFFFFFFFFFFFFFCull;
+        flagsWord = ((Struct_14044d5e0_this*)this)->nameAndFlags & 0xFFFFFFFFFFFFFFFCull;
         BSFixedString_write(&flagsWord, chunkBuffer);
-        ((Struct_14044d5e0_this*)this)->unk08 = flagsWord | (*(unsigned*)&((Struct_14044d5e0_this*)this)->unk08 & 3);
+        ((Struct_14044d5e0_this*)this)->nameAndFlags = flagsWord | (*(unsigned*)&((Struct_14044d5e0_this*)this)->nameAndFlags & 3);
     }
     if (reader->GetCurrentSubRecordType() == 0x4D414E50) {
         ipublic = 0;
@@ -104,12 +104,12 @@ void BGSNamedPackageData::LoadPackage_IPackageData(TESFile* reader /* src: GUESS
         if (reader->isBigEndian)
             ipublic = _byteswap_ulong(ipublic);
         reader->NextChunk();
-        unsigned long long flags = ((Struct_14044d5e0_this*)this)->unk08;  // src: GUESS (medium) (flag word snapshot before PNAM update)
+        unsigned long long flags = ((Struct_14044d5e0_this*)this)->nameAndFlags;  // src: GUESS (medium) (flag word snapshot before PNAM update)
         if (ipublic)
             flags |= 1ULL;
         else
             flags &= ~1ULL;
-        ((Struct_14044d5e0_this*)this)->unk08 = flags;
+        ((Struct_14044d5e0_this*)this)->nameAndFlags = flags;
     }
 }
 
@@ -133,7 +133,7 @@ BGSNamedPackageData* BGSNamedPackageData::DeletingDtor_IPackageData(unsigned int
 bool BGSNamedPackageData::Compare(BGSNamedPackageData* apCompare /* name src: FO4_PDB */) {
     SKD_FN(14044ec90);
     Struct_14044ec90_castResult* castResult = (Struct_14044ec90_castResult*)RTDynamicCast_a97da(apCompare, 0, IPackageData_TypeDescriptor, TypeDescriptor_BGSNamedPackageData_IAITarget, 0);  // src: GUESS (medium) RTDynamicCast result
-    if (castResult != nullptr && ((castResult->unk10 ^ ((Struct_14044d5e0_this*)this)->unk08) & 0xFFFFFFFFFFFFFFFCull) == 0)
+    if (castResult != nullptr && ((castResult->nameAndFlags ^ ((Struct_14044d5e0_this*)this)->nameAndFlags) & 0xFFFFFFFFFFFFFFFCull) == 0)
         return false;
     return true;
 }
@@ -148,9 +148,9 @@ void BGSNamedPackageData::LoadPackage_IAITarget(TESFile* file /* src: GUESS (hig
         char subrecordBuf[0x104];  // src: GUESS (medium) (scratch buffer for the subrecord string)
         file->ReadData(subrecordBuf, 0x104);
         file->NextChunk();
-        namePtr = ((Struct_14044d5e0_this*)this)->unk08 & 0xFFFFFFFFFFFFFFFCull;
+        namePtr = ((Struct_14044d5e0_this*)this)->nameAndFlags & 0xFFFFFFFFFFFFFFFCull;
         BSFixedString_write(&namePtr, subrecordBuf);
-        ((Struct_14044d5e0_this*)this)->unk08 = namePtr | (*(unsigned*)&((Struct_14044d5e0_this*)this)->unk08 & 3);
+        ((Struct_14044d5e0_this*)this)->nameAndFlags = namePtr | (*(unsigned*)&((Struct_14044d5e0_this*)this)->nameAndFlags & 3);
     }
     if (file->GetCurrentSubRecordType() == 0x4D414E50) {
         ipublic = 0;
@@ -158,12 +158,12 @@ void BGSNamedPackageData::LoadPackage_IAITarget(TESFile* file /* src: GUESS (hig
         if (file->isBigEndian)
             ipublic = _byteswap_ulong(ipublic);
         file->NextChunk();
-        unsigned long long flags = ((Struct_14044d5e0_this*)this)->unk08;
+        unsigned long long flags = ((Struct_14044d5e0_this*)this)->nameAndFlags;
         if (ipublic)
             flags |= 1;
         else
             flags &= 0xFFFFFFFFFFFFFFFEull;
-        ((Struct_14044d5e0_this*)this)->unk08 = flags;
+        ((Struct_14044d5e0_this*)this)->nameAndFlags = flags;
     }
 }
 
@@ -191,7 +191,7 @@ bool BGSNamedPackageData::Compare(void* apCompare /* name src: FO4_PDB */) {
     SKD_FN(14044f150);
     Struct_14044ec90_castResult* castResult = (Struct_14044ec90_castResult*)RTDynamicCast_a97da(apCompare, 0, IPackageData_TypeDescriptor, TypeDescriptor_BGSNamedPackageData_IPackageDataAIWorldLocationHandle, 0);  // src: GUESS (medium)
     // equal only when the cast succeeds and the fields agree above the two low bits
-    if (castResult != nullptr && ((castResult->unk10 ^ ((Struct_14044d5e0_this*)this)->unk08) & 0xFFFFFFFFFFFFFFFCull) == 0)
+    if (castResult != nullptr && ((castResult->nameAndFlags ^ ((Struct_14044d5e0_this*)this)->nameAndFlags) & 0xFFFFFFFFFFFFFFFCull) == 0)
         return false;
     return true;
 }

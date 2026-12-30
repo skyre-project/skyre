@@ -50,7 +50,7 @@ namespace {
 // Struct_140259ae0_records: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140259ae0_records {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;  // 04
+    unsigned int y;  // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140259ae0_records) == 0x8, "Struct_140259ae0_records layout");
 }
@@ -335,7 +335,7 @@ char TESRegionPointList::LoadPoints(TESFile* apFile /* name src: FO4_PDB */) {
     apFile->ReadData(records, chunkSize);
     list->count = 0;  // src: GUESS (medium) reset record counter
     unsigned index = 0;  // src: GUESS (medium)
-    unsigned* srcWord = &records->unk04;  // src: GUESS (medium)
+    unsigned* srcWord = &records->y;  // src: GUESS (medium)
     do {
         if (*(char*)&apFile->isBigEndian != 0) {
             *(unsigned*)&((char*)records)[8 * index] = _byteswap_ulong(srcWord[-1]);

@@ -6,7 +6,7 @@ namespace {
 // Struct_1413b69d0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413b69d0_a1 {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* capturedState;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1413b69d0_a1) == 0x10, "Struct_1413b69d0_a1 layout");
 }
@@ -26,7 +26,7 @@ struct TmpGuard {
 
 extern "C" void* sub_1413b69d0(Struct_1413b69d0_a1* self /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */, void* buffer /* src: GUESS (medium) */, unsigned long long room /* src: GUESS (medium) */) {
     TmpGuard g;
-    void* unk08 = self->unk08;
+    void* unk08 = self->capturedState;
     void** functional = (void**)bnet_std_Functional_ctor_b6220(&g, &unk08, buffer, room);
     out[0] = functional[0];
     out[1] = functional[1];

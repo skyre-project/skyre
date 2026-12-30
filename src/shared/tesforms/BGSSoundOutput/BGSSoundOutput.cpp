@@ -16,7 +16,7 @@ namespace {
 // Struct_14032afa0_speakerOutputs: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14032afa0_speakerOutputs {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char stereoLevels[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_14032afa0_speakerOutputs) == 0x10, "Struct_14032afa0_speakerOutputs layout");
 }
@@ -292,7 +292,7 @@ bool BGSSoundOutput::Load(TESFile* mod) {
                     if (count == 1) {
                         crt_memcpy_s_0c240(this->speakerOutputs, 8, p, 8);
                     } else if (count == 2) {
-                        crt_memcpy_s_0c240(((Struct_14032afa0_speakerOutputs*)this->speakerOutputs)->unk08, 0x10, p, 0x10);
+                        crt_memcpy_s_0c240(((Struct_14032afa0_speakerOutputs*)this->speakerOutputs)->stereoLevels, 0x10, p, 0x10);
                     }
                 }
                 break;

@@ -36,7 +36,7 @@ namespace {
 // Struct_140776290_DAT_1431e0b70: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140776290_DAT_1431e0b70 {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int targetHandle;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140776290_DAT_1431e0b70) == 0xC, "Struct_140776290_DAT_1431e0b70 layout");
 }
@@ -45,7 +45,7 @@ namespace {
 // Struct_140776290_DAT_1431a5698: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140776290_DAT_1431a5698 {
     unsigned char _pad_0[0x44];
-    float unk44;  // 44
+    float magnetismPitch;  // 44  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140776290_DAT_1431a5698) == 0x48, "Struct_140776290_DAT_1431a5698 layout");
 }
@@ -154,7 +154,7 @@ int PlayerCharacter::SetGrabbedObjectRef(void** refSlot /* src: GUESS (medium) *
 void PlayerCharacter::UpdateMagnetism(float delta /* src: GUESS (medium) */, void* a3, float* output /* src: GUESS (medium) */) {
     SKD_FN(140776290);
     (void)a3;
-    unsigned handle = ((Struct_140776290_DAT_1431e0b70*)ViewCaster_pInstance)->unk08;
+    unsigned handle = ((Struct_140776290_DAT_1431e0b70*)ViewCaster_pInstance)->targetHandle;
     Character* actor = nullptr;  // src: GUESS (confidence: medium) (read off the code: actor -> Character)
     RefGuard guard;
     char* out = nullptr;
@@ -229,7 +229,7 @@ void PlayerCharacter::UpdateMagnetism(float delta /* src: GUESS (medium) */, voi
                     if (fabsf(yawInput) > 0.000099999997f)
                         headingAdjust = headingAdjust - ((yawInput * headingMult) * delta);
                     if (fabsf(pitchInput) > 0.000099999997f)
-                        ((Struct_140776290_DAT_1431a5698*)PlayerControls_pInstance)->unk44 = -((pitchInput * lookingMult) * delta);
+                        ((Struct_140776290_DAT_1431a5698*)PlayerControls_pInstance)->magnetismPitch = -((pitchInput * lookingMult) * delta);
                     *output = headingAdjust + *output;
                 }
             }

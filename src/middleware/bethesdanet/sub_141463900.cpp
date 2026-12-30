@@ -8,7 +8,7 @@
 namespace {
 // Struct_141463900_v5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141463900_v5 {
-    char* unk00;                        // 00
+    char* vtbl;                        // 00  src: GUESS (medium)
     unsigned char useCount[0x4];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     int weakCount;                          // 0C  src: GUESS (medium)
 };
@@ -18,7 +18,7 @@ static_assert(sizeof(Struct_141463900_v5) == 0x10, "Struct_141463900_v5 layout")
 namespace {
 // Struct_141463900_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141463900_a1 {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];
     void* observable;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x28];
@@ -43,7 +43,7 @@ extern "C" void operator_delete_sized();  // 1415a743c
 extern "C" void bnet_Buffer_dtor_ac4f0(char* self);  // 1413ac4f0
 
 extern "C" char* sub_141463900(Struct_141463900_a1* self, char flags) {
-    self->unk00 = DAT_141b1cc68;
+    self->vtbl = DAT_141b1cc68;
     self->observable = DAT_141b1cca0;
     bnet_Subscription_Detach((char*)&self->observable);
     bnet_Buffer_dtor_ac4f0((char*)&self->frameBuffer);
@@ -55,14 +55,14 @@ extern "C" char* sub_141463900(Struct_141463900_a1* self, char flags) {
     Struct_141463900_v5* unk48 = (Struct_141463900_v5*)self->controlBlock;
     if (unk48) {
         if (_InterlockedExchangeAdd((volatile long*)&unk48->useCount, -1) == 1) {
-            (*(void (**)(void*))(unk48->unk00))(unk48);
+            (*(void (**)(void*))(unk48->vtbl))(unk48);
             if (_InterlockedExchangeAdd((volatile long*)&unk48->weakCount, -1) == 1)
-                (*(void (**)(void*))(unk48->unk00 + 8))(unk48);
+                (*(void (**)(void*))(unk48->vtbl + 8))(unk48);
         }
     }
     self->observable = bnet_impl_Observable_AsyncOperation_vftable;
     bnet_Subscription_Detach((char*)&self->observable);
-    self->unk00 = bnet_Job_vftable;
+    self->vtbl = bnet_Job_vftable;
     if (flags & 1)
         ((void (*)(void*, unsigned))operator_delete_sized)(self, 0x498);
     return (char*)self;

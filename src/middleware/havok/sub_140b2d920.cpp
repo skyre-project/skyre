@@ -5,7 +5,7 @@
 namespace {
 // Struct_140b2d920_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b2d920_a1 {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     void* entries;                        // 10  src: GUESS (medium)
     int count;                          // 18  src: GUESS (medium)
@@ -32,6 +32,6 @@ extern "C" void** sub_140b2d920(Struct_140b2d920_a1* self) {
     }
     self->entries = 0;
     self->capacityAndFlags = 0x80000000;
-    self->unk00 = hkBaseObject_vftable;
+    self->vtbl = hkBaseObject_vftable;
     return (void**)hkBaseObject_vftable;
 }

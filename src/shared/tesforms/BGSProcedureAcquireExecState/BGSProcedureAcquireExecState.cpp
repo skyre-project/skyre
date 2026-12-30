@@ -16,8 +16,8 @@
 namespace {
 // Struct_14045e110_packageDataRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14045e110_packageDataRef {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* vtbl;                        // 00  src: GUESS (medium)
+    void* bgsPackageDataRefVtbl;                        // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
     char* initResult;  // 18  src: GUESS (low)
 };
@@ -95,7 +95,7 @@ BGSProcedureAcquireExecState* BGSProcedureAcquireExecState::Construct() {
     Struct_14045e110_packageDataRef* packageDataRef = (Struct_14045e110_packageDataRef*)&this->targetWrapper;  // src: GUESS (low)
     this->targetWrapperNameAndFlags = 1;
     this->targetWrapperNameAndFlags = 0;
-    packageDataRef->unk00 = BGSPackageDataPointerTemplate_IAITarget_PackageTarget_RefkPackageDataRef2TypeName_vftable;
+    packageDataRef->vtbl = BGSPackageDataPointerTemplate_IAITarget_PackageTarget_RefkPackageDataRef2TypeName_vftable;
     *(void**)&this->unk30 = BGSPackageDataPointerTemplate_IAITarget_PackageTarget_RefkPackageDataRef2TypeName_vftable_IPackageData;
     this->targetWrapperPointer = nullptr;
     if (MemoryManager_Instance_uiinitFence != 2)
@@ -105,8 +105,8 @@ BGSProcedureAcquireExecState* BGSProcedureAcquireExecState::Construct() {
     if (allocated)
         initResult = PackageTarget_ctor((char*)allocated);
     packageDataRef->initResult = initResult;
-    packageDataRef->unk00 = BGSPackageDataRef_vftable;
-    packageDataRef->unk08 = BGSPackageDataRef_vftable_IPackageData;
+    packageDataRef->vtbl = BGSPackageDataRef_vftable;
+    packageDataRef->bgsPackageDataRefVtbl = BGSPackageDataRef_vftable_IPackageData;
     return this;
 }
 

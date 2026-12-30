@@ -56,7 +56,7 @@ extern "C" unsigned int sub_140428530(Opaque_140428530_lookupA* lookupA /* src: 
     (void)spareSlot;
     unsigned int idx = _tls_index;  // src: GUESS (medium)
     ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[idx];  // src: GUESS (medium)
-    unsigned int* tlsWord = &tlsBase->allocTag;  // src: GUESS (medium)
+    unsigned int* tlsWord = &tlsBase->memContext;  // src: GUESS (medium)
     unsigned int savedWord = *tlsWord;  // src: GUESS (medium)
     *tlsWord = 0x53;  // marker value set while the lookup runs
     {

@@ -13,7 +13,7 @@
 namespace {
 // Struct_1409a2e20_arrObj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1409a2e20_arrObj {
-    void* unk00;  // 00
+    void* entries;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned int arrCount;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
@@ -25,7 +25,7 @@ namespace {
 // Struct_1409a2e20_ctx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1409a2e20_ctx {
     void* arrObj;                        // 00  src: GUESS (low)
-    void* unk08;                        // 08
+    void* questHolder;                        // 08  src: GUESS (low)
     void* gfxVal;                        // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409a2e20_ctx) == 0x18, "Struct_1409a2e20_ctx layout");
@@ -83,14 +83,14 @@ extern "C" void sub_1409a2e20(BGSQuestObjective* listObj /* src: GUESS (medium) 
                 if (foundIdx != 0xFFFFFFFF)
                     break;
                 foundIdx = idx;
-                if (((char**)arrObj->unk00)[idx] != (char*)itemPtr)
+                if (((char**)arrObj->entries)[idx] != (char*)itemPtr)
                     foundIdx = 0xFFFFFFFF;
                 ++idx;
             } while (idx < arrCount);
 
             if (foundIdx != 0xFFFFFFFF) {
                 unsigned int targetHandle;  // src: GUESS (low) handle out-param
-                TESQuest* src = (TESQuest*)*(void**)(*(char**)ctx->unk08 + 8);  // src: GUESS (low) source for handle lookup
+                TESQuest* src = (TESQuest*)*(void**)(*(char**)ctx->questHolder + 8);  // src: GUESS (low) source for handle lookup
                 itemPtr->GetTargetRef(&targetHandle, 1, src);
 
                 RefGuard targetGuard;  // src: GUESS (low) scoped ref holder for targetHandle

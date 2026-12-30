@@ -148,7 +148,7 @@ static_assert(sizeof(Struct_140cc25c0_v11) == 0x20, "Struct_140cc25c0_v11 layout
 namespace {
 // Struct_140cc25c0_v14: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140cc25c0_v14 {
-    Struct_140cc25c0_unk00* unk00;  // 00
+    Struct_140cc25c0_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x18];
     float radius;  // 20  src: GUESS (medium)
     unsigned char _pad_24[0x4];
@@ -233,7 +233,7 @@ extern "C" void* sub_140cc25c0(hkpGskBaseAgent* self, Struct_140cc25c0_b2* bodyA
 
     char* vertsA = c.vertsA;
     char* vertsB = c.vertsB;
-    (*(void (**)(void*, void*, long long, void*))(shapeA->unk00)->unk78)(shapeA, &(*(unsigned char(*)[8])(&agent->cache.vertices)), b20, vertsA);
+    (*(void (**)(void*, void*, long long, void*))(shapeA->vtbl)->unk78)(shapeA, &(*(unsigned char(*)[8])(&agent->cache.vertices)), b20, vertsA);
     (*(void (**)(void*, void*, unsigned int, void*))(shapeB->unk00)->unk78)(
         shapeB, (unsigned char*)&((Struct_140cc25c0_vertices_el*)(&(*(unsigned char(*)[8])(&agent->cache.vertices))))[(long long)c.v24], c.v25, vertsB);
 

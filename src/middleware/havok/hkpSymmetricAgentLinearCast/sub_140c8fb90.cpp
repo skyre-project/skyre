@@ -9,7 +9,7 @@
 namespace {
 // Struct_140c8fb90_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c8fb90_a1 {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned short memSize;               // 08  src: GUESS (medium)
     unsigned char _pad_A[0xE];
     void* entries;                        // 18  src: GUESS (medium)
@@ -32,7 +32,7 @@ extern "C" void* sub_140c8fb90(Struct_140c8fb90_a1* self, char flags) {
     }
     self->entries = 0;
     self->capacityAndFlags = 0x80000000u;
-    self->unk00 = hkBaseObject_vftable;
+    self->vtbl = hkBaseObject_vftable;
     if ((flags & 1) == 0)
         return self;
     if ((flags & 4) != 0) {

@@ -7,7 +7,7 @@ namespace {
 // Struct_1409c0150_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409c0150_self {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* typeInfo;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409c0150_self) == 0x10, "Struct_1409c0150_self layout");
 }
@@ -16,7 +16,7 @@ extern "C" void BSScript_ObjectTypeInfo_dtor(BSScript__ObjectTypeInfo* self);  /
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
 extern "C" long long sub_1409c0150(Struct_1409c0150_self* self /* src: GUESS (medium) */) {
-    volatile long* refCount = (volatile long*)self->unk08;  // src: GUESS (medium) (refcount at +8)
+    volatile long* refCount = (volatile long*)self->typeInfo;  // src: GUESS (medium) (refcount at +8)
     s64 prevCount;  // src: GUESS (medium) (result of InterlockedExchangeAdd)
     if (refCount) {
         prevCount = (unsigned int)_InterlockedExchangeAdd(refCount, -1);

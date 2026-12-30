@@ -14,7 +14,7 @@ namespace {
 // Struct_1417abcf0_c: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1417abcf0_c {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
+    unsigned char handleRefObject[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1417abcf0_c) == 0x28, "Struct_1417abcf0_c layout");
 }
@@ -68,7 +68,7 @@ extern "C" long long sub_1417abcf0() {
             if (message) {
                 Struct_1417abcf0_c* c = (Struct_1417abcf0_c*)*(void**)&message->next;
                 if (c) {
-                    NiRefObject* unk20 = (NiRefObject*)&c->unk20;  // src: GUESS (confidence: low) (read off the code: v5 -> NiRefObject)
+                    NiRefObject* unk20 = (NiRefObject*)&c->handleRefObject;  // src: GUESS (confidence: low) (read off the code: v5 -> NiRefObject)
                     long old = _InterlockedExchangeAdd((volatile long*)&unk20->_refCount, -1);
                     if (((old - 1) & 0x3FF) == 0)
                         ((NiRefObject*)unk20)->DeleteThis();

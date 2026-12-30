@@ -32,7 +32,7 @@ struct Opaque_140a485f0_refPtr;
 namespace {
 // Struct_140a485f0_actor: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a485f0_actor {
-    Struct_140a485f0_unk00* unk00;  // 00
+    Struct_140a485f0_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0xC];
     unsigned int formID;  // 14  src: GUESS (low) (field of Actor)
     unsigned char _pad_18[0xB0];
@@ -156,7 +156,7 @@ extern "C" void sub_140a485f0(BSScript__Internal__VirtualMachine* vmObj /* src: 
                         outParam.f8 = 0;
                         Actor_VoiceSoundFunctionEx((char*)actor, &outParam, topicInfo, (char*)actor, dialogueData, false, false, true);
                         Actor_SayToCallBack(actor->formID, true);
-                        (*(void (**)(char*))(actor->unk00)->unk200)((char*)actor);
+                        (*(void (**)(char*))(actor->vtbl)->unk200)((char*)actor);
                         return;
                     }
                 }

@@ -10,7 +10,7 @@ namespace {
 // Struct_140152160_newObj: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140152160_newObj {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08
+    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
 };
 }
 
@@ -18,7 +18,7 @@ namespace {
 // Struct_140152160_oldObj: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140152160_oldObj {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08
+    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
 };
 }
 
@@ -58,11 +58,11 @@ extern "C" char* sub_140152160(BSAutoQueuedResourceCollection* self) {
         char* newObj = (char*)new Obj((((Struct_140152160_self_2*)self)->priority), (((Struct_140152160_self_2*)self)->parent));  // src: GUESS (medium)
         char* oldObj = (char*)self->queuedHandles;  // src: GUESS (medium)
         if (newObj != oldObj) {
-            if (newObj) _InterlockedIncrement((volatile long*)&((Struct_140152160_newObj*)newObj)->unk08[0]);  // addref new
+            if (newObj) _InterlockedIncrement((volatile long*)&((Struct_140152160_newObj*)newObj)->refCount[0]);  // addref new
             self->queuedHandles = newObj;
             if (oldObj) {
                 // release old; destroy it via vtbl[0] when this was the last reference
-                if (_InterlockedExchangeAdd((volatile long*)&((Struct_140152160_oldObj*)oldObj)->unk08[0], -1) == 1) ((PolymorphicObject*)oldObj)->DeletingDtor(1);
+                if (_InterlockedExchangeAdd((volatile long*)&((Struct_140152160_oldObj*)oldObj)->refCount[0], -1) == 1) ((PolymorphicObject*)oldObj)->DeletingDtor(1);
             }
         }
     }

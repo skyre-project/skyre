@@ -20,7 +20,7 @@ namespace {
 // Struct_140de5500_x: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140de5500_x {
     unsigned char _pad_0[0x520];
-    void* unk520;  // 520
+    void* heap;  // 520  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140de5500_x) == 0x528, "Struct_140de5500_x layout");
 }
@@ -31,7 +31,7 @@ extern "C" char DAT_141a3af48[];
 extern "C" GASObject* sub_140de5500(GASColorMatrixFilterCtorFunction* a1, GASEnvironment* environment /* src: GUESS (medium) */) {
     GASEnvironment* self = environment;
     Struct_140de5500_x* x = (Struct_140de5500_x*)(*(int64_t*)&self->StringContext_pContext);
-    void* mm = x->unk520;
+    void* mm = x->heap;
     void* r = (*(void* (**)(void*, unsigned int, int))(*(char**)mm + 0x50))(mm, 0x108, 0);
     GVClass_141a3af00* p = (GVClass_141a3af00*)r;
     if (r) {

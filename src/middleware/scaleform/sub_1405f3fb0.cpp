@@ -15,7 +15,7 @@ namespace {
 // Struct_1405f3fb0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405f3fb0_a1 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char requestList[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405f3fb0_a1) == 0x10, "Struct_1405f3fb0_a1 layout");
 }
@@ -24,7 +24,7 @@ namespace {
 // Struct_1405f3fb0_a5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405f3fb0_a5 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int thisOffset;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405f3fb0_a5) == 0xC, "Struct_1405f3fb0_a5 layout");
 }
@@ -43,12 +43,12 @@ extern "C" long long sub_1405f3fb0(Struct_1405f3fb0_a1* self /* src: GUESS (medi
         callbackStorage[1] = (void*)BNETRequester_OnRequestDone;
         callbackStorage[7] = callbackStorage;
         long long platformHandle = (*(long long (**)(long long, void*, void*, void*))platformFn)(
-            g_pBSPlatform_BSBethesdaPlatform + platformFn->unk08, requestKey, requestData, callbackStorage);
+            g_pBSPlatform_BSBethesdaPlatform + platformFn->thisOffset, requestKey, requestData, callbackStorage);
         long long result = platformHandle;
         if (platformHandle == -1) {
             BNETRequester_QueueRequestResponse((long long)self, requestCode, (unsigned char*)srcName, 2);
         } else {
-            BNETRequestList_Add((char*)&self->unk08, requestCode, srcName, (void*)platformHandle);
+            BNETRequestList_Add((char*)&self->requestList, requestCode, srcName, (void*)platformHandle);
         }
         return result;
     } else {

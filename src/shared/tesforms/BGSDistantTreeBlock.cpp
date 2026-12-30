@@ -406,7 +406,7 @@ namespace {
 // Struct_14050bc80_node2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14050bc80_node2 {
     unsigned char _pad_0[0xF4];
-    unsigned char unkF4;  // F4
+    unsigned char flags;  // F4  src: GUESS (medium)
     unsigned char _pad_F5[0x3];
 };
 static_assert(sizeof(Struct_14050bc80_node2) == 0xF8, "Struct_14050bc80_node2 layout");
@@ -484,7 +484,7 @@ namespace {
 // Struct_14050c410_extents: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14050c410_extents {
     unsigned char _pad_0[0x4];
-    float unk04;                        // 04
+    float width;                        // 04  src: GUESS (medium)
     float extZ;                        // 08  src: GUESS (low)
     float uvS;                        // 0C  src: GUESS (low)
     float uvT;                        // 10  src: GUESS (low)
@@ -1072,7 +1072,7 @@ void BGSDistantTreeBlock::UpdateTreeVisibility() {
                     Opaque_14050bc80_node1* node1 = (Opaque_14050bc80_node1*)(char*)ref->Get3D2();
                     if (node1) {
                         Struct_14050bc80_node2* node2 = (Struct_14050bc80_node2*)(char*)ref->Get3D2();
-                        if ((node2->unkF4 & 1) == 0) {
+                        if ((node2->flags & 1) == 0) {
                             TESObjectCELL* data60 = ref->parentCell;
                             uint8_t state = data60->cellState;
                             if (bEnableStippleFade_Display != 0) {
@@ -1181,7 +1181,7 @@ unsigned BGSDistantTreeBlock::AllocateStaticDataForTreeType(void* extents__p) {
     float* uv = (float*)heap->Allocate(0x40, 8);  // src: GUESS (medium) uv pairs
     unsigned short* idx = (unsigned short*)heap->Allocate(0x18, 8);  // src: GUESS (medium) index buffer
 
-    float half = extents->unk04 * 0.5f;  // src: GUESS (medium) half extent
+    float half = extents->width * 0.5f;  // src: GUESS (medium) half extent
     float extZ = extents->extZ;  // src: GUESS (low) z extent
     float uvS = extents->uvS;  // src: GUESS (low) uv value
     float uvT = extents->uvT;  // src: GUESS (low) uv value

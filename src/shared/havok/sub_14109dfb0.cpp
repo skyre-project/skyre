@@ -16,7 +16,7 @@ namespace {
 // Struct_14109dfb0_owner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14109dfb0_owner {
     unsigned char _pad_0[0x118];
-    void* unk118;  // 118
+    void* children;  // 118  src: GUESS (medium)
     unsigned char _pad_120[0x2];
     unsigned short childCount;  // 122  src: GUESS (low)
     unsigned char _pad_124[0x4];
@@ -41,7 +41,7 @@ extern "C" unsigned int sub_14109dfb0(void* node /* src: GUESS (medium) */, Stru
                 size_t childOffset = 0;  // src: GUESS (high) byte offset into the child pointer array (8 bytes per entry)
                 // status 1 means stop walking siblings
                 while (status != 1) {
-                    child_status = sub_14109dfb0(*(void**)((char*)owner->unk118 + childOffset), ctx);  // src: GUESS (low)
+                    child_status = sub_14109dfb0(*(void**)((char*)owner->children + childOffset), ctx);  // src: GUESS (low)
                     ++visitedCount;
                     childOffset += 8;
                     status = child_status;

@@ -6,7 +6,7 @@ namespace {
 // Struct_1414c9bc0_container: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414c9bc0_container {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* scriptObjects;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414c9bc0_container) == 0x10, "Struct_1414c9bc0_container layout");
 }
@@ -16,7 +16,7 @@ extern "C" void sub_1414c9bc0(Struct_1414c9bc0_container* container /* src: GUES
     if (count) {
         u64 remaining = count;  // src: GUESS (high)
         // slot array lives at container->+8; walk it from firstIndex
-        void** slot = (void**)(&((unsigned long long*)container->unk08)[firstIndex]);  // src: GUESS (high)
+        void** slot = (void**)(&((unsigned long long*)container->scriptObjects)[firstIndex]);  // src: GUESS (high)
         do {
             BSScript_Object_ReleaseHeld(slot++);
             --remaining;

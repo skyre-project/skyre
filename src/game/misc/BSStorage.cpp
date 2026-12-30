@@ -8,7 +8,7 @@ namespace {
 // Struct_140ec1680_helper: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ec1680_helper {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char scrapBuffer[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ec1680_helper) == 0x10, "Struct_140ec1680_helper layout");
 }
@@ -68,7 +68,7 @@ void BSStorage::Destruct() {
     *((void**)self) = vtbl_1417fa160;
     Struct_140ec1680_helper* helper = (Struct_140ec1680_helper*)self->streamBuffer;  // src: GUESS (medium) (owned 0x18-byte helper at +0x10)
     if (helper) {
-        MemoryManager_AutoScrapBuffer_dtor(&helper->unk08);
+        MemoryManager_AutoScrapBuffer_dtor(&helper->scrapBuffer);
         operator_delete_sized(helper, 0x18);
     }
 }

@@ -9,7 +9,7 @@ namespace {
 // Struct_1408a62a0_outRef: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408a62a0_outRef {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char timeStamp[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408a62a0_outRef) == 0x10, "Struct_1408a62a0_outRef layout");
 }
@@ -28,5 +28,5 @@ extern "C" void sub_1408a62a0(BGSLoadGameBuffer* formKeyText /* src: GUESS (medi
     // RTTI cast of the resolved form to TESObjectREFR (RTDynamicCast), stored through the out pointer
     *outRef = (TESObjectREFR*)RTDynamicCast_a97da(form, 0, (void*)TESForm_TypeDescriptor, (void*)TESObjectREFR_TypeDescriptor, 0);
     // tail call: second-stage handler on the out slot at offset 8 (LoadGameFloatWithOffset)
-    AITimeStamp_LoadGame(((Struct_1408a62a0_outRef*)outRef)->unk08, formKeyText);
+    AITimeStamp_LoadGame(((Struct_1408a62a0_outRef*)outRef)->timeStamp, formKeyText);
 }

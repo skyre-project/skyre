@@ -29,7 +29,7 @@ namespace {
 // Struct_140fa71b0_fieldObj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140fa71b0_fieldObj {
     unsigned char _pad_0[0x7C];
-    unsigned char unk7C[0x4];  // 7C  src: SHAPE (embedded object: address only)
+    unsigned char worldTransform[0x4];  // 7C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fa71b0_fieldObj) == 0x80, "Struct_140fa71b0_fieldObj layout");
 }
@@ -159,7 +159,7 @@ namespace {
 // Struct_140fa6cb0_src: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fa6cb0_src {
     unsigned char _pad_0[0x38];
-    unsigned int unk38;  // 38
+    unsigned int bombAxis;  // 38  src: GUESS (low) (field of NiPSysBombModifier)
 };
 static_assert(sizeof(Struct_140fa6cb0_src) == 0x3C, "Struct_140fa6cb0_src layout");
 }
@@ -167,7 +167,7 @@ namespace {
 // Struct_140fa6cb0_pkDest: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140fa6cb0_pkDest {
     unsigned char _pad_0[0x38];
-    unsigned int unk38;  // 38
+    unsigned int bombAxis;  // 38  src: GUESS (low) (field of NiPSysBombModifier)
 };
 static_assert(sizeof(Struct_140fa6cb0_pkDest) == 0x3C, "Struct_140fa6cb0_pkDest layout");
 }
@@ -340,7 +340,7 @@ char NiPSysBombModifier::Update(float time /* src: GUESS (medium) */, NiPSysData
     if (particleData->active != 0) {
         Struct_140fa71b0_fieldObj* fieldObj = (Struct_140fa71b0_fieldObj*)this->bombObj;
         if (fieldObj) {
-            NiTransform fieldTr = *(NiTransform*)fieldObj->unk7C;
+            NiTransform fieldTr = *(NiTransform*)fieldObj->worldTransform;
             NiParticleSystem* sysObj = this->target;
             NiTransform* sysTr = (NiTransform*)&sysObj->world;
 
@@ -544,8 +544,8 @@ unsigned int NiPSysBombModifier::CopyMembers_140fa6cb0(NiPSysModifier* pkDest /*
     Struct_140fa6cb0_src* src = (Struct_140fa6cb0_src*)this;
     NiPSysModifier_CopyMembers((NiPSysModifier*)src, pkDest, kCloning);
     // Field block unk38..unk50 is copied as raw dwords, not by member type.
-    unsigned int* dstBlock = &((Struct_140fa6cb0_pkDest*)pkDest)->unk38;  // src: GUESS (medium)
-    unsigned int* srcBlock = &src->unk38;  // src: GUESS (medium)
+    unsigned int* dstBlock = &((Struct_140fa6cb0_pkDest*)pkDest)->bombAxis;  // src: GUESS (medium)
+    unsigned int* srcBlock = &src->bombAxis;  // src: GUESS (medium)
     dstBlock[0] = srcBlock[0];
     dstBlock[1] = srcBlock[1];
     dstBlock[2] = srcBlock[2];
@@ -565,7 +565,7 @@ NiPSysBombModifier* NiPSysBombModifier::CreateObject() {
     SKD_FN(140fa7020);
     unsigned idx = g_tls_index;
     ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[idx];
-    TagGuard g((unsigned*)&tls->allocTag);
+    TagGuard g((unsigned*)&tls->memContext);
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     NiPSysBombModifier* p = (NiPSysBombModifier*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);
@@ -590,7 +590,7 @@ NiPSysBombModifier* NiPSysBombModifier::Create() {
     SKD_FN(140fa7930);
     unsigned idx = g_tls_index;
     ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[idx];
-    TagGuard g((unsigned*)&tls->allocTag);
+    TagGuard g((unsigned*)&tls->memContext);
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     Struct_140fa7930_p* p = (Struct_140fa7930_p*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);

@@ -15,7 +15,7 @@ namespace {
 // Struct_14082ef90_itemBase_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14082ef90_itemBase_h {
     unsigned char _pad_0[0x68];
-    unsigned char unk68[0x8];  // 68
+    unsigned char variations[0x8];  // 68  src: GUESS (medium)
 };
 }
 struct Actor;
@@ -67,7 +67,7 @@ MagicItem* CombatInventoryItemShout::GetMagic() {
     TESShout* itemBase = (TESShout*)(self->item);  // src: GUESS (medium)
     if (itemBase) {
         int index = TESShout_GetHighestVariation(itemBase);  // src: GUESS (medium)
-        return (MagicItem*)(((void**)((Struct_14082ef90_itemBase_h*)itemBase)->unk68)[((long long)index * 3)]);
+        return (MagicItem*)(((void**)((Struct_14082ef90_itemBase_h*)itemBase)->variations)[((long long)index * 3)]);
     }
     return nullptr;
 }

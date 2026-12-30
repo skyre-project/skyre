@@ -140,7 +140,7 @@ namespace {
 struct Struct_141551e30_self {
     unsigned char _pad_0[0x90];
     void* unk90;                        // 90
-    void* unk98;                        // 98
+    void* entries;                        // 98  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141551e30_self) == 0xA0, "Struct_141551e30_self layout");
 }
@@ -389,7 +389,7 @@ void ImageSpaceEffect::Destruct_141551e30() {
     Struct_141551e30_self* self /* src: GUESS (medium) */ = (Struct_141551e30_self*)this;
     self->unk90 = NiTArray_bool_NiTMallocInterface_bool_vftable;
     try {
-        ((void (*)(const char* a))crt_NiFree)((char*)self->unk98);
+        ((void (*)(const char* a))crt_NiFree)((char*)self->entries);
     } catch (...) {
         throw;
     }

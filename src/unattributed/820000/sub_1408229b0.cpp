@@ -9,7 +9,7 @@ namespace {
 // Struct_1408229b0_oldPtr: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1408229b0_oldPtr {
     unsigned char _pad_0[0x80];
-    unsigned char unk80[0x8];  // 80
+    unsigned char refCount[0x8];  // 80  src: GUESS (medium)
 };
 }
 
@@ -20,7 +20,7 @@ extern "C" long long* sub_1408229b0(s64* self, BSPathingLOSGridMap* newPtr /* sr
         if (newPtr)
             _InterlockedIncrement((volatile long*)&newPtr->refCount);
         *self = (long long)newPtr;
-        if (oldPtr && _InterlockedExchangeAdd((volatile long*)&((Struct_1408229b0_oldPtr*)oldPtr)->unk80[0], -1) == 1)
+        if (oldPtr && _InterlockedExchangeAdd((volatile long*)&((Struct_1408229b0_oldPtr*)oldPtr)->refCount[0], -1) == 1)
             ((PolymorphicObject*)oldPtr)->DeletingDtor(1);
     }
     return self;

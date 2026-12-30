@@ -19,7 +19,7 @@ struct Struct_140d77f50_uintptr_t {
 namespace {
 // Struct_140d77f50_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d77f50_a1 {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x18];
     void* unk20;  // 20
     unsigned char _pad_28[0x8];

@@ -6,7 +6,7 @@ namespace {
 // Struct_1413c8080_r9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413c8080_r9 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413c8080_r9) == 0xC, "Struct_1413c8080_r9 layout");
 }
@@ -23,7 +23,7 @@ extern "C" long long* sub_1413c8080(long long* out /* src: GUESS (medium) */, lo
     Struct_1413c8080_r9* r9 = (Struct_1413c8080_r9*)account[1];
     Pair16 v = {0, 0};
     if (r9) {
-        _InterlockedIncrement((volatile long*)&r9->unk08);
+        _InterlockedIncrement((volatile long*)&r9->refCount);
     }
     v.lo = account[0];
     v.hi = account[1];

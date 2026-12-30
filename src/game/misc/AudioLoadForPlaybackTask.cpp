@@ -12,7 +12,7 @@ namespace {
 // Struct_140cd0e00_DAT_143273930: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140cd0e00_DAT_143273930 {
     unsigned char _pad_0[0x16C];
-    signed char unk16C;  // 16C
+    signed char flags;  // 16C  src: GUESS (low) (field of BSAudioManager)
 };
 static_assert(sizeof(Struct_140cd0e00_DAT_143273930) == 0x16D, "Struct_140cd0e00_DAT_143273930 layout");
 }
@@ -43,7 +43,7 @@ __int64 AudioLoadForPlaybackTask::Execute() {
     SKD_FN(140cd0e00);
     TagScope scope(0x2C);  // src: GUESS (medium)
     __int64 result = (__int64)tManagerInstanceS;  // src: GUESS (low)
-    if ((((Struct_140cd0e00_DAT_143273930*)tManagerInstanceS)->unk16C & 1) != 0) {
+    if ((((Struct_140cd0e00_DAT_143273930*)tManagerInstanceS)->flags & 1) != 0) {
         BSGameSound* obj = this->sound;  // src: GUESS (medium)
         result = ((__int64 (*)(void*))(*(const BSGameSound_vtbl**)obj)->SyncOpen)(obj);
     }

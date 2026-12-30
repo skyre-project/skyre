@@ -70,7 +70,7 @@ namespace {
 // Struct_140882350_tlsSlot: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140882350_tlsSlot {
     unsigned char _pad_0[0x6A0];
-    Struct_140882350_ctx* context;  // 6A0  src: GUESS (low)
+    Struct_140882350_ctx* currentThread;  // 6A0  // src: LE_MAP (CombatBehaviorController::pCurrentThread)
 };
 static_assert(sizeof(Struct_140882350_tlsSlot) == 0x6A8, "Struct_140882350_tlsSlot layout");
 }
@@ -147,11 +147,11 @@ unsigned int CombatBehaviorTreeCloseMovement::IsTargetOutOfCloseRange() {
     ModuleTlsBlock** tlsBase = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (high) TLS block from gs:[0x58]
     Struct_140882350_tlsSlot* tlsSlot = (Struct_140882350_tlsSlot*)tlsBase[_tls_index];  // src: GUESS (high) this thread's TLS slot
 
-    HandleEntry entryA = GetEntryA((Struct_140882350_GetEntryA_ctx*)tlsSlot->context);  // src: GUESS (medium) first handle entry
+    HandleEntry entryA = GetEntryA((Struct_140882350_GetEntryA_ctx*)tlsSlot->currentThread);  // src: GUESS (medium) first handle entry
     ResolvedRef refA(entryA);
     Actor* ptrA = (Actor*)(refA.ptr);  // src: GUESS (medium) first actor pointer
 
-    HandleEntry entryB = GetEntryB((Struct_140882350_GetEntryA_ctx*)tlsSlot->context);  // src: GUESS (medium) second handle entry
+    HandleEntry entryB = GetEntryB((Struct_140882350_GetEntryA_ctx*)tlsSlot->currentThread);  // src: GUESS (medium) second handle entry
     ResolvedRef refB(entryB);
     Actor* ptrB = (Actor*)(refB.ptr);  // src: GUESS (medium) second actor pointer
 
@@ -159,7 +159,7 @@ unsigned int CombatBehaviorTreeCloseMovement::IsTargetOutOfCloseRange() {
     float distB = 0.0f;  // src: GUESS (medium) out distance from sub_1408f1c90
     CombatAIFormulas_CalcAdvanceRanges(ptrA, ptrB, &distA, &distB);
 
-    Struct_140882350_ctx* ctx = tlsSlot->context;  // src: GUESS (medium) TLS context
+    Struct_140882350_ctx* ctx = tlsSlot->currentThread;  // src: GUESS (medium) TLS context
     Struct_140882350_subCtx* subCtx = (ctx->controller)->unk20;  // src: GUESS (medium) sub-context
     float threshold = subCtx->combatStyle->unk19C + distA;  // src: GUESS (low) combined range limit
 

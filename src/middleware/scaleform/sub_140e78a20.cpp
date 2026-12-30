@@ -31,7 +31,7 @@ static_assert(sizeof(Struct_140e78a20_obj_2) == 0x70, "Struct_140e78a20_obj_2 la
 namespace {
 // Struct_140e78a20_obj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e78a20_obj {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned int refCount;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     unsigned int curveTolerance;                 // 10  src: GUESS (low)
@@ -136,8 +136,8 @@ extern "C" unsigned int sub_140e78a20(GFxMorphCharacterDef* morph /* src: GUESS 
                 GMemoryHeap* heap = GMemory_pGlobalHeap;
                 Struct_140e78a20_obj* obj = (Struct_140e78a20_obj*)heap->vtbl->Alloc_A(heap, 0x80, 0);
                 if (obj) {
-                    obj->unk00 = vtbl_1418ef390;
-                    obj->unk00 = vtbl_141a3ff90;
+                    obj->vtbl = vtbl_1418ef390;
+                    obj->vtbl = vtbl_141a3ff90;
                     obj->refCount = 1;
                     obj->curveTolerance = 0x3F800000;
                     obj->unk14 = 0x3D800000;

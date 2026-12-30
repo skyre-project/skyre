@@ -9,7 +9,7 @@ namespace {
 // Struct_140944d50_fxDelegate: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140944d50_fxDelegate {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char inputKey[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140944d50_fxDelegate) == 0x18, "Struct_140944d50_fxDelegate layout");
 }
@@ -129,7 +129,7 @@ struct FxResponseArgs2 {
 }  // namespace
 
 extern "C" void sub_140944d50(InventoryMenu* menu /* src: GUESS (medium) */) {
-    double d = *reinterpret_cast<double*>((char*)((Struct_140944d50_fxDelegate*)menu->fxDelegate)->unk10);
+    double d = *reinterpret_cast<double*>((char*)((Struct_140944d50_fxDelegate*)menu->fxDelegate)->inputKey);
     ButtonEvent ev(static_cast<int>(d));
     ControlMap_MapEvents(ControlMap_pInstance, &ev);
 

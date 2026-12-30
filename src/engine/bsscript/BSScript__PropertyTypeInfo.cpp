@@ -83,7 +83,7 @@ namespace {
 // Struct_1414d68c0_oldObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414d68c0_oldObj {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1414d68c0_oldObj) == 0x10, "Struct_1414d68c0_oldObj layout");
@@ -92,7 +92,7 @@ namespace {
 // Struct_1414d68c0_prevObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414d68c0_prevObj {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1414d68c0_prevObj) == 0x10, "Struct_1414d68c0_prevObj layout");
@@ -145,7 +145,7 @@ long long BSScript__PropertyTypeInfo::GetGetFunction(void* handle_slot__p) {
         // Allocate a new node; temporarily tag the thread's slot so the allocator sees the expected id.
         ModuleTlsBlock** tls_block = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium)
         unsigned int tls_index = g_tls_index;  // src: GUESS (medium)
-        unsigned* tag_slot = &tls_block[tls_index]->allocTag;  // src: GUESS (medium)
+        unsigned* tag_slot = &tls_block[tls_index]->memContext;  // src: GUESS (medium)
         TagScope tag_scope(tag_slot);  // src: GUESS (medium)
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
@@ -189,7 +189,7 @@ long long BSScript__PropertyTypeInfo::GetSetFunction(void* slot__p) {
             _InterlockedIncrement((volatile long*)&((BSScript__IFunction*)held)->_refCount);
             slot->ptr = (void*)held;
             if (oldObj) {
-                held = (unsigned int)_InterlockedExchangeAdd((volatile long*)&oldObj->unk08, -1);
+                held = (unsigned int)_InterlockedExchangeAdd((volatile long*)&oldObj->refCount, -1);
                 if ((int)held == 1)
                     return (long long)((PolymorphicObject*)oldObj)->DeletingDtor(1);
             }
@@ -197,7 +197,7 @@ long long BSScript__PropertyTypeInfo::GetSetFunction(void* slot__p) {
     } else if (self->autoVarIndex != -1) {
         // Save the TLS allocator flag and set it while allocating, restored at the end.
         ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)((void**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
-        unsigned int* tlsGuard = &tlsBase->allocTag;  // src: GUESS (medium)
+        unsigned int* tlsGuard = &tlsBase->memContext;  // src: GUESS (medium)
         unsigned int savedGuard = *tlsGuard;  // src: GUESS (medium)
         *tlsGuard = 0x14;
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -220,7 +220,7 @@ long long BSScript__PropertyTypeInfo::GetSetFunction(void* slot__p) {
             if (newObj)
                 _InterlockedIncrement((volatile long*)&newObj->_refCount);
             slot->ptr = newObj;
-            if (prevObj && _InterlockedExchangeAdd((volatile long*)&prevObj->unk08, -1) == 1)
+            if (prevObj && _InterlockedExchangeAdd((volatile long*)&prevObj->refCount, -1) == 1)
                 ((PolymorphicObject*)prevObj)->DeletingDtor(1);
         }
         *tlsGuard = savedGuard;

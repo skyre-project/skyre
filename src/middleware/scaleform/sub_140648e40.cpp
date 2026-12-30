@@ -8,7 +8,7 @@ namespace {
 // Struct_140648e40_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140648e40_a2 {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* callbackImpl;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140648e40_a2) == 0x40, "Struct_140648e40_a2 layout");
 }
@@ -51,10 +51,10 @@ extern "C" unsigned int sub_140648e40(Struct_140648d70* object /* src: GUESS (lo
             result = 0;
         }
     }
-    void* unk38 = src->unk38;
+    void* unk38 = src->callbackImpl;
     if (unk38) {
         (*(void (**)(void*, bool))(*(char**)unk38 + 0x20))(unk38, unk38 != src);
-        src->unk38 = 0;
+        src->callbackImpl = 0;
     }
     return result;
 }

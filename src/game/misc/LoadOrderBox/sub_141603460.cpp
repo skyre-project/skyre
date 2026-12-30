@@ -64,7 +64,7 @@ struct Struct_141603460_mod {
     unsigned char _pad_A8[0x8];
     unsigned long long unkB0;  // B0
     unsigned char _pad_B8[0x29];
-    bool unkE1;                         // E1  switched on
+    bool isEnabled;                         // E1  switched on  src: GUESS (medium)
     bool unkE2;                         // E2
     unsigned char _pad_E3[0x2];
     bool unkE5;  // E5  belongs to the game, has no row of its own
@@ -166,7 +166,7 @@ __forceinline void AddMod(Struct_141603460_box* box, Struct_141603460_view* view
             item->unkB0 = mod.unkB0;
             Struct_141603460_row* row = NewKnownRow(box, item, id, mod);
             ui::Slots(row)->SetView(view);
-            ui::Slots(row)->Enable(mod.unkE1);
+            ui::Slots(row)->Enable(mod.isEnabled);
             bstarray::PushBack(box->unk80, row);
         }
     } else {
@@ -201,7 +201,7 @@ extern "C" void sub_141603460(Struct_141603460_box* box /* src: GUESS (high) */,
 
     int active = 0;  // src: GUESS (medium)
     for (size_t i = 0; i < (size_t)(mods->last - mods->first); ++i) {  // src: GUESS (high)
-        if (mods->first[i].unkE1)
+        if (mods->first[i].isEnabled)
             ++active;
         AddMod(box, view, mods->first[i]);
     }

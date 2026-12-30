@@ -10,7 +10,7 @@ namespace {
 // Struct_140a64e50_v: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140a64e50_v {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long boolValue;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a64e50_v) == 0x10, "Struct_140a64e50_v layout");
 }
@@ -86,7 +86,7 @@ extern "C" unsigned int sub_140a64e50(NativeFunction2* boundFunction /* src: GUE
     if (count != 0) {
         Struct_140a64e50_v* v = (Struct_140a64e50_v*)BSScript_Stack_GetStackFrameVariable((BSScript__Stack*)callFrame->parent, callFrame, 0, base);
         if (GetRawType((const unsigned int*)v) == 5u) {
-            firstFlag = v->unk08 != 0;
+            firstFlag = v->boolValue != 0;
             count = callFrame->size;
         } else {
             firstFlag = false;
@@ -100,7 +100,7 @@ extern "C" unsigned int sub_140a64e50(NativeFunction2* boundFunction /* src: GUE
     if (count > 1u) {
         Struct_140a64e50_v* v = (Struct_140a64e50_v*)BSScript_Stack_GetStackFrameVariable((BSScript__Stack*)callFrame->parent, callFrame, (void*)1, base);
         if (GetRawType((const unsigned int*)v) == 5u) {
-            secondFlag = v->unk08 != 0;
+            secondFlag = v->boolValue != 0;
         } else {
             secondFlag = false;
         }

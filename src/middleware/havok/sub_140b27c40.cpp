@@ -12,7 +12,7 @@ struct Struct_140b27c40_p_2 {
     unsigned char _pad_0[0x10];
     void* unk10;  // 10
     unsigned char _pad_18[0x30];
-    void* unk48;  // 48
+    void* hkBaseObjectVtbl;  // 48  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b27c40_p_2) == 0x50, "Struct_140b27c40_p_2 layout");
 }
@@ -36,7 +36,7 @@ extern "C" void crt_global_delete();  // 141177a80
 
 extern "C" void* sub_140b27c40(hkbClosestLocalFrameCollector* self /* src: GUESS (high) */, char flags /* src: GUESS (high) */) {
     hkbClosestLocalFrameCollector* p = self;
-    (((Struct_140b27c40_p_2*)p)->unk48) = hkBaseObject_vftable;
+    (((Struct_140b27c40_p_2*)p)->hkBaseObjectVtbl) = hkBaseObject_vftable;
     (((Struct_140b27c40_p_2*)p)->unk10) = hkBaseObject_vftable;
     (*(void**)p) = hkBaseObject_vftable;
     if ((flags & 1) == 0)

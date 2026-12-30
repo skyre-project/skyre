@@ -24,7 +24,7 @@ namespace {
 // Struct_140d41da0_t: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d41da0_t {
     unsigned char _pad_0[0x308];
-    int unk308;  // 308
+    int Level;  // 308  src: GUESS (low) (field of GFxSprite)
 };
 static_assert(sizeof(Struct_140d41da0_t) == 0x30C, "Struct_140d41da0_t layout");
 }
@@ -58,7 +58,7 @@ extern "C" void sub_140d41da0(GFxMovieRoot* self, GFxASCharacter* ptarget, const
     Struct_140d3db60* pentry;
     Struct_140d41da0_t* t = (Struct_140d41da0_t*)GASObjectInterface_ToSprite_14810(&ptarget->objectInterface);
     int idx;
-    if (!t || (idx = t->unk308) == -1) {
+    if (!t || (idx = t->Level) == -1) {
         char* obj = (char*)(void*)self->pHeap;
         pentry = (Struct_140d3db60*)(char*)((GMemoryHeap*)obj)->vtbl->Alloc_A((GMemoryHeap*)obj, 0xD0, 0);
         if (pentry) {

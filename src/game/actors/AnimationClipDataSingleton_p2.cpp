@@ -8,9 +8,9 @@ namespace {
 // Struct_14053f9d0_node: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14053f9d0_node {
     unsigned char _pad_0[0x50];
-    void* unk50;  // 50
+    void* rootBehavior;  // 50  src: GUESS (medium)
     unsigned char _pad_58[0x8];
-    unsigned int unk60;  // 60
+    unsigned int hasRootBehavior;  // 60  src: GUESS (medium)
     unsigned char _pad_64[0x4];
 };
 static_assert(sizeof(Struct_14053f9d0_node) == 0x68, "Struct_14053f9d0_node layout");
@@ -51,8 +51,8 @@ bool AnimationClipDataSingleton::GetProjectRootBehavior(void* key__p, void* out_
     Opaque_14053f9d0_out* out /* src: GUESS (medium) */ = (Opaque_14053f9d0_out*)out__p;
     bool found = false;  // src: GUESS (medium) (result flag returned to the caller)
     NodeRef ref;
-    if (BSTHashMapBase_GetAt(&this->clipGeneratorData, key, &ref.node) && ((Struct_14053f9d0_node*)ref.node)->unk60 != 0) {
-        BSFixedString_assign_b11e0(out, ((Struct_14053f9d0_node*)ref.node)->unk50);
+    if (BSTHashMapBase_GetAt(&this->clipGeneratorData, key, &ref.node) && ((Struct_14053f9d0_node*)ref.node)->hasRootBehavior != 0) {
+        BSFixedString_assign_b11e0(out, ((Struct_14053f9d0_node*)ref.node)->rootBehavior);
         found = true;
     }
     return found;  // src: GUESS (low)

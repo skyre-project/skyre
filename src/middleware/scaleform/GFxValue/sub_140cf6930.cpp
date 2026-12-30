@@ -8,8 +8,8 @@ namespace {
 // Struct_140cf6930_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cf6930_p {
     unsigned char _pad_0[0x70];
-    void* unk70;                        // 70
-    int unk78;                          // 78
+    void* elements;                        // 70  src: GUESS (medium)
+    int elementCount;                          // 78  src: GUESS (medium)
     unsigned char _pad_7C[0x4];
 };
 static_assert(sizeof(Struct_140cf6930_p) == 0x80, "Struct_140cf6930_p layout");
@@ -22,10 +22,10 @@ extern "C" char sub_140cf6930(long long* self, long long pdata /* src: GUESS (me
     Struct_140cf6930_p* p = (Struct_140cf6930_p*)(pdata ? (char*)(pdata - 0x20) : (char*)0);
     char* movieRoot = *(char**)&((GFxMovieRoot*)(*self))->pLevel0Movie;  // one load (retail: mov rax,[rcx]; mov rcx,[rax+0x58]); was dereferenced twice
     void* environment = (*(void* (**)(void*))(*(char**)movieRoot + 0xe0))(movieRoot);
-    int n = p->unk78;
+    int n = p->elementCount;
     if (n > 0) {
         if (pval)
-            GFxMovieRoot_ASValue2GFxValue((void*)*self, environment, ((char**)p->unk70)[n - 1], pval);
+            GFxMovieRoot_ASValue2GFxValue((void*)*self, environment, ((char**)p->elements)[n - 1], pval);
         sub_140d6cbb0((char*)p);
         return 1;
     }

@@ -8,7 +8,7 @@ namespace {
 // Struct_140cd4510_current: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cd4510_current {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cd4510_current) == 0xC, "Struct_140cd4510_current layout");
 }
@@ -16,7 +16,7 @@ namespace {
 // Struct_140cd4510_newRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cd4510_newRef {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cd4510_newRef) == 0xC, "Struct_140cd4510_newRef layout");
 }
@@ -65,7 +65,7 @@ void BSSoundMessage::SetSPData(void* srcRef__p) {
     Struct_140cd4510_srcRef* srcRef /* src: GUESS (high) */ = (Struct_140cd4510_srcRef*)srcRef__p;
     Struct_140cd4510_current* current = (Struct_140cd4510_current*)self->sharedPayload;  // src: GUESS (medium)
     if (current) {
-        _InterlockedIncrement((long*)&current->unk08);
+        _InterlockedIncrement((long*)&current->refCount);
         Ref tempRef;  // src: GUESS (medium)
         tempRef.obj = (char*)current;
         QueueNiRefObjectForDeferredRelease(&tempRef.obj);
@@ -73,7 +73,7 @@ void BSSoundMessage::SetSPData(void* srcRef__p) {
     NiRefObject* oldRef = (NiRefObject*)self->sharedPayload;  // src: GUESS (medium)
     Struct_140cd4510_newRef* newRef = (Struct_140cd4510_newRef*)srcRef->ref;  // src: GUESS (medium)
     if (((char*)oldRef) != (char*)newRef) {
-        if (newRef) _InterlockedIncrement((long*)&newRef->unk08);
+        if (newRef) _InterlockedIncrement((long*)&newRef->refCount);
         self->sharedPayload = newRef;
         if (oldRef) {
             if (_InterlockedExchangeAdd((long*)&oldRef->_refCount, -1) == 1) oldRef->DeleteThis();

@@ -6,7 +6,7 @@ namespace {
 // Struct_1412a1970_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412a1970_a1 {
     unsigned char _pad_0[0x78];
-    unsigned char unk78[0x8];  // 78  src: SHAPE (embedded object: address only)
+    unsigned char hasValue[0x8];  // 78  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1412a1970_a1) == 0x80, "Struct_1412a1970_a1 layout");
 }
@@ -20,7 +20,7 @@ extern "C" void sub_1412a1970(void* p) {
     if (((unsigned long long*)self)[0] == ((unsigned long long*)self)[1]) {
         unsigned long long i = 0;
         if (((unsigned long long*)self)[3]) {
-            char* b = (char*)&self->unk78;
+            char* b = (char*)&self->hasValue;
             do {
                 if (*b)
                     *b = 0;

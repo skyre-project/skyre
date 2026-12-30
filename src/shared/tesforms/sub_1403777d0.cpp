@@ -17,7 +17,7 @@ extern "C" char sub_1403777d0() {
     ModuleTlsBlock** tlsSlots = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium) TLS array pointer from gs:[0x58]
     bool newState = LocalMapRenderer_bFogOfWarEnabled == 0;  // src: GUESS (high) flag is inverted on each call
     LocalMapRenderer_bFogOfWarEnabled = newState;
-    if (tlsSlots[tlsIndex]->unk600) {
+    if (tlsSlots[tlsIndex]->systemOutput) {
         const char* stateName = str_ENABLED;  // src: GUESS (medium) "off" string by default
         if (!newState)
             stateName = str_DISABLED;  // src: GUESS (medium) "on" string when flag is cleared

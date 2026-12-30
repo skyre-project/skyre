@@ -6,7 +6,7 @@ namespace {
 // Struct_140b60870_e: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b60870_e {
     unsigned char _pad_0[0x31];
-    unsigned char unk31;  // 31
+    unsigned char activeStateFlags;  // 31  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140b60870_e) == 0x32, "Struct_140b60870_e layout");
 }
@@ -19,7 +19,7 @@ extern "C" void sub_140b60870(hkpWorld* self /* src: GUESS (high) */) {
         int lastIdx = self_->activeSimulationIslands.size - 1;
         for (long long i = lastIdx; i >= 0; --i) {
             Struct_140b60870_e* e = (Struct_140b60870_e*)((char**)self_->activeSimulationIslands.data)[i];
-            if ((e->unk31 & 3) != 0)
+            if ((e->activeStateFlags & 3) != 0)
                 hkpWorldOperationUtil_updateIslandActiveState((char*)self, (char*)e);
         }
     }

@@ -118,10 +118,10 @@ struct TagGuard {
     TagGuard() {
         unsigned idx = g_tls_index;  // src: GUESS (medium)
         tls = ((char**)__readgsqword(0x58))[idx];
-        saved = ((ModuleTls*)tls)->allocTag;
-        ((ModuleTls*)tls)->allocTag = 0x3F;
+        saved = ((ModuleTls*)tls)->memContext;
+        ((ModuleTls*)tls)->memContext = 0x3F;
     }
-    ~TagGuard() { ((ModuleTls*)tls)->allocTag = saved; }
+    ~TagGuard() { ((ModuleTls*)tls)->memContext = saved; }
 };
 }
 extern "C" void NiInterpolator_LoadBinary();  // 140f6cbb0

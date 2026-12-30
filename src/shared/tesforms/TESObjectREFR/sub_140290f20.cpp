@@ -8,7 +8,7 @@ namespace {
 // Struct_140290f20_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140290f20_self {
     unsigned char _pad_0[0x98];
-    unsigned char unk98[0x8];  // 98  src: SHAPE (embedded object: address only)
+    unsigned char lookupMap[0x8];  // 98  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140290f20_self) == 0xA0, "Struct_140290f20_self layout");
 }
@@ -34,5 +34,5 @@ struct TagScope {
 extern "C" bool sub_140290f20(Struct_140290f20_self* self, int keyValue /* src: GUESS (low) */) {
     int key = keyValue;  // copy so the callee gets a writable int*
     TagScope g(0x6B);
-    return BSTHashMap_Erase_951b0(&self->unk98, &key);
+    return BSTHashMap_Erase_951b0(&self->lookupMap, &key);
 }

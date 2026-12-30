@@ -8,8 +8,8 @@ namespace {
 // Struct_140a86c50_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a86c50_a1 {
     unsigned char _pad_0[0x40];
-    unsigned char unk40[0x24];          // 40  src: SHAPE (embedded object: address only)
-    int unk64;                          // 64
+    unsigned char document[0x24];          // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    int indentSize;                          // 64  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140a86c50_a1) == 0x68, "Struct_140a86c50_a1 layout");
 }
@@ -52,9 +52,9 @@ extern "C" __declspec(dllimport) __declspec(noreturn) void _invalid_parameter_no
 
 extern "C" void sub_140a86c50(Struct_140a86c50_a1* self /* src: GUESS (medium) */) {
     TempStr temp;
-    TempStr* string = (TempStr*)std_string_ctor_7ae30((__int64*)&temp, self->unk64, 0x20);
+    TempStr* string = (TempStr*)std_string_ctor_7ae30((__int64*)&temp, self->indentSize, 0x20);
     const char* text = (const char*)string;
     if (string->res >= 0x10)
         text = string->u.ptr;
-    std_string_append_14530((u64*)&self->unk40, text, string->size);
+    std_string_append_14530((u64*)&self->document, text, string->size);
 }

@@ -7,7 +7,7 @@ namespace {
 // Struct_140c602a0_tbl_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140c602a0_tbl_el {
     unsigned char _pad_0[0x8];
-    int unk08;                          // 08
+    int memberValue;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];          // 0C
 };
 }
@@ -26,6 +26,6 @@ extern "C" char* sub_140c602a0(hkDataObjectDict* self /* src: GUESS (high) */, O
     int bits = (int)r << 0x10;
     long long idx = out.v;
     char* tbl = (char*)self->memberEntries;
-    ((Struct_140c602a0_tbl_el*)tbl)[idx].unk08 = bits;
+    ((Struct_140c602a0_tbl_el*)tbl)[idx].memberValue = bits;
     return tbl;
 }

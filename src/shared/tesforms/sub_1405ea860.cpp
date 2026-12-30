@@ -5,7 +5,7 @@
 namespace {
 // Struct_1405ea860_array: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405ea860_array {
-    int unk00;  // 00
+    int capacity;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
     void* elems;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
@@ -25,7 +25,7 @@ extern "C" bool sub_1405ea860(Struct_1405ea860_array* array /* src: GUESS (mediu
             if (found != 0xFFFFFFFFu) break;
             // Inline storage when the header's sign bit is set, otherwise heap pointer at +8.
             unsigned long long* elems = (unsigned long long*)&array->elems;  // src: GUESS (medium)
-            if (array->unk00 >= 0)
+            if (array->capacity >= 0)
                 elems = (unsigned long long*)array->elems;
             found = index;
             if (elems[index] != *value)

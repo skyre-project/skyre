@@ -29,7 +29,7 @@ namespace {
 // Struct_140ef2ae0_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ef2ae0_obj {
     unsigned char _pad_0[0x30];
-    unsigned short unk30;               // 30
+    unsigned short alphaFlags;               // 30  src: GUESS (low) (field of NiAlphaProperty)
     unsigned char unk32;                // 32
     unsigned char _pad_33[0x1];
 };
@@ -138,7 +138,7 @@ NiAlphaProperty* NiAlphaProperty::_SDMInit() {
         obj->Construct();
         (*(const NiObjectNET_vtbl**)(obj)) = (const NiObjectNET_vtbl*)NiAlphaProperty_vftable;
         // 0x30 / 0x32 are fields of the derived 0x38-byte class, not in the base header
-        ((Struct_140ef2ae0_obj*)obj)->unk30 = 0xEC;
+        ((Struct_140ef2ae0_obj*)obj)->alphaFlags = 0xEC;
         ((Struct_140ef2ae0_obj*)obj)->unk32 = 0;
     } else {
         obj = 0;
@@ -173,7 +173,7 @@ unsigned short* NiAlphaProperty::Create() {
     unsigned tlsSlot = g_tls_index;  // src: GUESS (medium) index into the TLS block table
     ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[tlsSlot];  // src: GUESS (medium) current thread's TLS block
     // Tag the thread-local slot at +0x768 for the duration of the allocation
-    TagScope tag((unsigned*)&tlsBase->allocTag, 0x3D);  // src: GUESS (medium) RAII guard restoring the slot on exit
+    TagScope tag((unsigned*)&tlsBase->memContext, 0x3D);  // src: GUESS (medium) RAII guard restoring the slot on exit
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     NiAlphaProperty* alphaProp = (NiAlphaProperty*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38ull, 0u, false);  // src: GUESS (medium) 0x38-byte NiAlphaProperty allocation

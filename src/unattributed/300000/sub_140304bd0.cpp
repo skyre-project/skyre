@@ -6,7 +6,7 @@ namespace {
 // Struct_140304bd0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140304bd0_obj {
     unsigned char _pad_0[0x70];
-    unsigned char unk70[0x8];  // 70  src: SHAPE (embedded object: address only)
+    unsigned char extraList[0x8];  // 70  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESObjectREFR)
 };
 static_assert(sizeof(Struct_140304bd0_obj) == 0x78, "Struct_140304bd0_obj layout");
 }
@@ -21,7 +21,7 @@ extern "C" long long sub_140304bd0(unsigned* pid) {
         BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&id, &obj);
         SP20 g;
         g.p = (char*)obj;
-        if (obj) result = ExtraDataList_GetTeleport(&obj->unk70);
+        if (obj) result = ExtraDataList_GetTeleport(&obj->extraList);
     }
     return result;
 }

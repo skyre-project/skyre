@@ -41,7 +41,7 @@ namespace {
 // Struct_14086a000_meshData_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14086a000_meshData_el {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int flags;  // 0C  src: GUESS (medium)
 };
 }
 
@@ -764,7 +764,7 @@ bool CombatUtilities::CheckStraightPathFast(TESForm* form /* src: GUESS (high) *
 
     if (((uint8_t(__fastcall*)(void*))BSPathingLocation_ResolveNavMeshInfo_b70b0)(&path) && BSPathingLocation_GetFastNavMeshTriLocation((unsigned*)&path, (long long*)&nav)) {
         uint64_t meshData = nav.ptr->unk28;  // src: GUESS (low)
-        uint32_t flags = *(uint32_t*)&((Struct_14086a000_meshData_el*)meshData)[(uint64_t)nav.idx].unk0C;  // src: GUESS (low)
+        uint32_t flags = *(uint32_t*)&((Struct_14086a000_meshData_el*)meshData)[(uint64_t)nav.idx].flags;  // src: GUESS (low)
         if (((flags >> 9) & 1) == 0) {
             float maxDistSq;  // src: GUESS (low)
             if (slack < 0.0f) {

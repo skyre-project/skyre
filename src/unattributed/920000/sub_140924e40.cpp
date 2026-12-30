@@ -5,7 +5,7 @@ namespace {
 struct Struct_140924e40_self {
     int flags;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];
-    unsigned char unk08[0x10];          // 08
+    unsigned char entries[0x10];          // 08  src: GUESS (medium)
     int elementTotal;                          // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
@@ -17,7 +17,7 @@ extern "C" __int64 sub_140924e40(Struct_140924e40_self* self /* src: GUESS (high
     long long elementTotal = (unsigned)self->elementTotal;  // src: GUESS (medium) (stored element total)
     int* countPtr = &self->elementTotal;  // src: GUESS (medium) (element count field)
     int flags = self->flags;  // src: GUESS (medium) (high bit selects inline vs heap storage)
-    char* elementBuffer = (char*)&self->unk08;  // src: GUESS (medium) (element buffer or pointer to it)
+    char* elementBuffer = (char*)&self->entries;  // src: GUESS (medium) (element buffer or pointer to it)
     if (count == (int)elementTotal) {
         // Removing everything: just reset the count if there is storage.
         if (flags >= 0)

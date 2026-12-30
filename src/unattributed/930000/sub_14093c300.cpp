@@ -9,7 +9,7 @@ namespace {
 // Struct_14093c300_array: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14093c300_array {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10
+    unsigned char count[0x8];  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14093c300_array) == 0x18, "Struct_14093c300_array layout");
 }
@@ -40,7 +40,7 @@ extern "C" unsigned sub_14093c300(clib::BSTArray<void>* array /* src: GUESS (med
         HeapAllocFunctor allocFunctor;  // src: GUESS (medium) allocator functor passed to grow helper
         allocFunctor.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
         allocFunctor.self = array;
-        idx = BSTArrayBase_AddUninitialized(((Struct_14093c300_array*)array)->unk10, &allocFunctor,
+        idx = BSTArrayBase_AddUninitialized(((Struct_14093c300_array*)array)->count, &allocFunctor,
                                             array->capacity, 8);
     } catch (...) {
         throw;

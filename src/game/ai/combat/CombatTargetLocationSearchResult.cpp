@@ -18,7 +18,7 @@ struct Struct_14085d380_lockOwner {
     unsigned char _pad_0[0x10];
     void* unk10;  // 10
     unsigned char _pad_18[0x58];
-    unsigned char unk70[0x8];  // 70
+    unsigned char resultLock[0x8];  // 70  src: GUESS (low) (field of CombatTargetLocationSearch)
 };
 static_assert(sizeof(Struct_14085d380_lockOwner) == 0x78, "Struct_14085d380_lockOwner layout");
 }
@@ -169,7 +169,7 @@ CombatTargetLocationSearchResult* CombatTargetLocationSearchResult::DeletingDtor
     *((void**)this) = CombatTargetLocationSearchResult_vftable;
     Struct_14085d380_lockOwner* lockOwner = (Struct_14085d380_lockOwner*)this->targetLocationSearch;  // src: GUESS (low)
     void* guardLock = 0;  // src: GUESS (medium)
-    BSAutoLock_BSSpinLock_ctor(&guardLock, (volatile unsigned long*)lockOwner->unk70);
+    BSAutoLock_BSSpinLock_ctor(&guardLock, (volatile unsigned long*)lockOwner->resultLock);
     lockOwner->unk10 = nullptr;
     {
         LockRel guard = {guardLock};  // src: GUESS (medium)

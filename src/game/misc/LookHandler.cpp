@@ -56,7 +56,7 @@ static_assert(sizeof(Struct_1407b32a0_DAT_1420b8908) == 0x9, "Struct_1407b32a0_D
 namespace {
 // Struct_1407b4f40_eventTypeObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407b4f40_eventTypeObj {
-    void* unk00;  // 00
+    void* eventName;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407b4f40_eventTypeObj) == 0x8, "Struct_1407b4f40_eventTypeObj layout");
 }
@@ -320,7 +320,7 @@ bool LookHandler::CanProcess(InputEvent* event /* src: GUESS (high) */) {
     SKD_FN(1407b4f40);
     Struct_1407b4f40_eventTypeObj* eventTypeObj = (Struct_1407b4f40_eventTypeObj*)event->QUserEvent();  // src: GUESS (low) (vtable slot 2 result on event)
     // Matching the cached global entry at +0x30 accepts the event outright.
-    if (eventTypeObj->unk00 == ((void*)g_pUserEvents->look.data))
+    if (eventTypeObj->eventName == ((void*)g_pUserEvents->look.data))
         return true;
     if (event->eventType == 6) {
         if (sub_1407b5200(this, event))

@@ -26,7 +26,7 @@ namespace {
 // Struct_140404b10_data: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140404b10_data {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* world;  // 10  src: GUESS (low) (field of hkpRigidBody)
 };
 }
 
@@ -34,7 +34,7 @@ namespace {
 // Struct_140404b10_first: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140404b10_first {
     unsigned char _pad_0[0x130];
-    void* unk130;  // 130
+    void* simulationIsland;  // 130  src: GUESS (low) (field of hkpRigidBody)
 };
 static_assert(sizeof(Struct_140404b10_first) == 0x138, "Struct_140404b10_first layout");
 }
@@ -139,7 +139,7 @@ extern "C" void sub_140404b10(void* node /* src: GUESS (medium) */) {
     int32_t count = arr.m_size;
     char** data = arr.m_data;
     if (count) {
-        char* world = ((Struct_140404b10_data*)data[0])->unk10;
+        char* world = ((Struct_140404b10_data*)data[0])->world;
         if (world) {
             WorldLockGuard guard(world);
             count = arr.m_size;
@@ -148,7 +148,7 @@ extern "C" void sub_140404b10(void* node /* src: GUESS (medium) */) {
                 Struct_140404b10_first* first = (Struct_140404b10_first*)data[0];
                 hkpRigidBody* cur = (hkpRigidBody*)data[i];
                 if (world == (char*)cur->world &&
-                    first->unk130 != (void*)cur->simulationIsland) {
+                    first->simulationIsland != (void*)cur->simulationIsland) {
                     hkpWorldOperationUtil_mergeIslands(world, (char*)first, (char*)cur);
                     count = arr.m_size;
                     data = arr.m_data;

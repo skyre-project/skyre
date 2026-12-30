@@ -7,7 +7,7 @@ struct Opaque_140535bb0_data;
 namespace {
 // Struct_140535bb0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140535bb0_self {
-    void* unk00;  // 00
+    void* entries;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     int size;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
@@ -17,7 +17,7 @@ static_assert(sizeof(Struct_140535bb0_self) == 0x18, "Struct_140535bb0_self layo
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 extern "C" __int64 sub_140535bb0(Struct_140535bb0_self* self, int aiIndex /* name src: FO4_PDB */, int aiHowMany /* name src: FO4_PDB */) {
     unsigned oldSize = self->size;  // src: GUESS (medium)
-    Opaque_140535bb0_data* data = (Opaque_140535bb0_data*)self->unk00;  // src: GUESS (medium)
+    Opaque_140535bb0_data* data = (Opaque_140535bb0_data*)self->entries;  // src: GUESS (medium)
     if ((int)aiHowMany == (int)oldSize) {
         // removing everything: just reset the size when storage exists
         if (data)

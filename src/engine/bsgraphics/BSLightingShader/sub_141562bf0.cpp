@@ -9,7 +9,7 @@ namespace {
 // Struct_141562bf0_unk28: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141562bf0_unk28 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char shaderTable[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141562bf0_unk28) == 0x10, "Struct_141562bf0_unk28 layout");
 }
@@ -56,7 +56,7 @@ extern "C" unsigned int sub_141562bf0(Struct_141562af0* owner /* src: GUESS (low
             break;
         int key = *node;  // src: GUESS (low)
         // insert into the scatter table; free the node if insertion was rejected
-        if (!BSTScatterTable_InsertUnique_KeyAtValue(((Struct_141562bf0_unk28*)owner->unk28)->unk08, &key, outPair, &outFlag))
+        if (!BSTScatterTable_InsertUnique_KeyAtValue(((Struct_141562bf0_unk28*)owner->unk28)->shaderTable, &key, outPair, &outFlag))
             BSGraphics_Renderer_DestroyPixelShader(BSGraphics_gRenderer, node);
     }
     owner->loadedShaderTail = listHead;

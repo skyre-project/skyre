@@ -9,7 +9,7 @@ namespace {
 // Struct_14043fae0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14043fae0_self {
     unsigned char _pad_0[0x78];
-    float unk78;  // 78
+    float windStrength;  // 78  src: GUESS (low)
     unsigned char _pad_7C[0x4];
 };
 static_assert(sizeof(Struct_14043fae0_self) == 0x80, "Struct_14043fae0_self layout");
@@ -21,6 +21,6 @@ extern "C" ShadowSceneNode* DAT_1420d68b0;  // class: ShadowSceneNode (te: heap 
 
 extern "C" void sub_14043fae0(Struct_14043fae0_self* self, float x) {
     __m128 v = _mm_min_ss(_mm_set_ss(x * kFloat_0p01), _mm_set_ss(kFloat_0p1));
-    self->unk78 = _mm_cvtss_f32(_mm_max_ss(v, _mm_setzero_ps()));
+    self->windStrength = _mm_cvtss_f32(_mm_max_ss(v, _mm_setzero_ps()));
     g_pMainShadowSceneNode->windMagnitude = x;
 }

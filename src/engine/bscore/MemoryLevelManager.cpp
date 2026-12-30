@@ -140,7 +140,7 @@ namespace {
 // Struct_140664d80_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140664d80_self {
     unsigned char _pad_0[0x11];
-    char unk11;  // 11
+    char isPauseDisabled;  // 11  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140664d80_self) == 0x12, "Struct_140664d80_self layout");
 }
@@ -269,7 +269,7 @@ void MemoryLevelManager::BeginMemoryFree(void* self__p, char* aFreeData /* name 
     SKD_FN(140664d80);
     Struct_140664d80_self* self = (Struct_140664d80_self*)self__p;
     char purgeAllowed;  // src: GUESS (medium)
-    if (abPauseIOManager != 0 && self->unk11 == 0) {
+    if (abPauseIOManager != 0 && self->isPauseDisabled == 0) {
         if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
         if (g_MemoryLevelManager_flag == 0) {
             IOManager_Pause(pIOManager);

@@ -29,7 +29,7 @@ namespace {
 // Struct_1411e8630_rec: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1411e8630_rec {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int flags;  // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411e8630_rec) == 0x10, "Struct_1411e8630_rec layout");
 }
@@ -297,7 +297,7 @@ void BSNavmesh::QueryTrianglesForObject(float** objectRef /* src: GUESS (medium)
                 }
                 if (!skip) {
                     unsigned short* rec = (unsigned short*)&((clib::BSNavmeshTriangle*)this->triangles.data)[(unsigned long long)list[entryIndex]];  // src: GUESS (medium)
-                    if (!((((Struct_1411e8630_rec*)rec)->unk0C >> 5) & 1)) {
+                    if (!((((Struct_1411e8630_rec*)rec)->flags >> 5) & 1)) {
                         alignas(16) float mn[4], mx[4];  // src: GUESS (medium)
                         mn[0] = mn[1] = mn[2] = fmax;
                         mx[0] = mx[1] = mx[2] = fmin;

@@ -600,7 +600,7 @@ namespace {
 // Struct_14061de80_global: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14061de80_global {
     unsigned char _pad_0[0x34];
-    float unk34;  // 34
+    float value;  // 34  src: GUESS (low) (field of TESGlobal)
 };
 static_assert(sizeof(Struct_14061de80_global) == 0x38, "Struct_14061de80_global layout");
 }
@@ -1451,7 +1451,7 @@ void BGSSaveLoadGlobalData::LoadGlobals(BGSLoadGameBuffer* self /* src: GUESS (m
             if (global) {
                 // flag bit 6 of formFlags marks constant globals, which keep their value
                 if (((global->formFlags >> 6) & 1) == 0) {
-                    ((Struct_14061de80_global*)global)->unk34 = savedValue;
+                    ((Struct_14061de80_global*)global)->value = savedValue;
                 }
                 unsigned int idx = map.hash(global);
                 MapEntry* e = map.buckets[idx];

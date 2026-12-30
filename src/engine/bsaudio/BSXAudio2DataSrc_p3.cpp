@@ -14,9 +14,9 @@ namespace {
 // Struct_140cdc0f0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140cdc0f0_this {
     unsigned char _pad_0[0x4C];
-    unsigned int unk4C;  // 4C
+    unsigned int xmaLoopLength;  // 4C  src: GUESS (medium)
     unsigned char _pad_50[0x24];
-    unsigned int unk74;  // 74
+    unsigned int loopEnd;  // 74  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cdc0f0_this) == 0x78, "Struct_140cdc0f0_this layout");
 }
@@ -144,7 +144,7 @@ void BSXAudio2DataSrc::GetLoopRange(unsigned* outLoopStart /* src: GUESS (medium
     if (formatTag == 1) {
         if (this->headerFlags & 4) {
             *outLoopStart = *(unsigned int*)&this->loopRange;
-            *outLoopEnd = ((Struct_140cdc0f0_this*)this)->unk74;
+            *outLoopEnd = ((Struct_140cdc0f0_this*)this)->loopEnd;
             return;
         }
         *outLoopStart = 0;
@@ -168,7 +168,7 @@ void BSXAudio2DataSrc::GetLoopRange(unsigned* outLoopStart /* src: GUESS (medium
     }
     if (formatTag == 0x166) {
         *outLoopStart = *(unsigned int*)&this->xmaLoopStart;
-        *outLoopEnd = ((Struct_140cdc0f0_this*)this)->unk4C + *(unsigned int*)&this->xmaLoopStart;
+        *outLoopEnd = ((Struct_140cdc0f0_this*)this)->xmaLoopLength + *(unsigned int*)&this->xmaLoopStart;
     }
 }
 

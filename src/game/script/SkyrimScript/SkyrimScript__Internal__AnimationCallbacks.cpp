@@ -34,7 +34,7 @@ namespace {
 // Struct_1409aee80_curRec: a record only this function uses, as far as it is known; src: SHAPE (used as SkyrimScript::Internal::CallbackList by the code it comes from or goes to, field names from there)
 struct Struct_1409aee80_curRec {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x14];
     unsigned char eventName[0x8];  // 20  src: SHAPE (embedded object: address only)
 };
@@ -137,8 +137,8 @@ namespace {
 // Struct_1409aeb20_cur: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409aeb20_cur {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* callbackList;                        // 08  src: GUESS (medium)
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409aeb20_cur) == 0x18, "Struct_1409aeb20_cur layout");
 }
@@ -376,7 +376,7 @@ bool SkyrimScript__Internal__AnimationCallbacks::ReadCallbacks(long long ctx /* 
                 *outFailed = 1;
         }
     }
-    if (curRec && _InterlockedExchangeAdd((volatile long*)&curRec->unk08, -1) == 1)
+    if (curRec && _InterlockedExchangeAdd((volatile long*)&curRec->refCount, -1) == 1)
         ((PolymorphicObject*)slots[0])->DeletingDtor(1);
     return hasRecords;  // src: GUESS (low)
 }
@@ -511,7 +511,7 @@ void SkyrimScript__Internal__AnimationCallbacks::ReceivedEvent(BSAnimationGraphE
             do {
                 if ((char*)cur >= end)
                     break;
-                if (cur->unk10)
+                if (cur->next)
                     found = true;
                 else
                     ++cur;
@@ -528,7 +528,7 @@ void SkyrimScript__Internal__AnimationCallbacks::ReceivedEvent(BSAnimationGraphE
             if ((char*)cur == tblEnd)
                 break;
             if (cur) {
-                ptr.assign((RefObj*)cur->unk08);
+                ptr.assign((RefObj*)cur->callbackList);
             }
             if (ptr.p) {
                 SkyrimScript_Internal_CallbackList_ReceivedGraphDead(ptr.p);

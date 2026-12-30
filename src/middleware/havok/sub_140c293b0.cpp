@@ -19,7 +19,7 @@ namespace {
 // Struct_140c293b0_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c293b0_a1 {
     unsigned char _pad_0[0x20];
-    void* unk20;  // 20
+    void* hkpStorageExtendedMeshShapeVtbl;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c293b0_a1) == 0x28, "Struct_140c293b0_a1 layout");
 }
@@ -37,7 +37,7 @@ extern "C" long long sub_140c293b0(hkpStorageExtendedMeshShape* self) {
     hkpStorageExtendedMeshShape* storageExtendedMeshShape = self;
     *(void**)storageExtendedMeshShape = hkpStorageExtendedMeshShape_vftable;
     int index = 0;
-    ((Struct_140c293b0_a1*)storageExtendedMeshShape)->unk20 = hkpStorageExtendedMeshShape_vftable_20;
+    ((Struct_140c293b0_a1*)storageExtendedMeshShape)->hkpStorageExtendedMeshShapeVtbl = hkpStorageExtendedMeshShape_vftable_20;
     if (storageExtendedMeshShape->meshstorage.size > 0) {
         long long offset = 0;
         do {

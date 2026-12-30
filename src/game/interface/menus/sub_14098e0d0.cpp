@@ -13,7 +13,7 @@ namespace {
 // Struct_14098e0d0_record: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14098e0d0_record {
     unsigned char _pad_0[0x10];
-    long long unk10;                    // 10
+    long long location;                    // 10  src: GUESS (medium)
     char unk18;                         // 18
     unsigned char _pad_19[0x7];
 };
@@ -42,7 +42,7 @@ extern "C" void sub_14098e0d0(int messageType /* src: GUESS (medium) */, BGSLoca
     TagScope tagScope(tagSlot, 0x46);  // src: GUESS (low)
     if (g_pUIMessageQueue) {
         Struct_14098e0d0_record* record = (Struct_14098e0d0_record*)BSTCreateFactoryManager_BSFixedString_IUIMessageData_16_Create(&g_pInterfaceStrings->loadingMenuData);  // src: GUESS (medium)
-        record->unk10 = (long long)payload;
+        record->location = (long long)payload;
         record->unk18 = flag;
         g_pUIMessageQueue->AddMessage(&g_pInterfaceStrings->loadingMenu, messageType, (IUIMessageData*)record);
     }

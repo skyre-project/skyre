@@ -17,7 +17,7 @@ namespace {
 // Struct_140324d80_layerBase: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_140324d80_layerBase {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int trackCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140324d80_layerBase) == 0x18, "Struct_140324d80_layerBase layout");
@@ -275,7 +275,7 @@ int BGSMusicPaletteTrack::DoUpdate_140324d80() {
             }
             unsigned int newIndex = 0xFFFFFFFF;  // src: GUESS (medium) out index from helper
             if (layerDone) {
-                bool hasMultiple = layerBase->unk10 > 1;  // src: GUESS (low) layer has more than one entry
+                bool hasMultiple = layerBase->trackCount > 1;  // src: GUESS (low) layer has more than one entry
                 if (SelectRandomPassingEntry(&newIndex, layerCursor, hasMultiple, *layerIndex)) {
                     *layerIndex = newIndex;
                     BSIMusicTrack* track3 = (BSIMusicTrack*)(*(void***)layerBase)[newIndex];  // src: GUESS (medium) new layer child track

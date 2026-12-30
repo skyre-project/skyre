@@ -218,7 +218,7 @@ struct Opaque_1415c8860_img0;
 namespace {
 // Struct_1415c7ab0_slots: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415c7ab0_slots {
-    Struct_1415c7c10_vtable* unk00;  // 00
+    Struct_1415c7c10_vtable* firstButton;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415c7ab0_slots) == 0x8, "Struct_1415c7ab0_slots layout");
 }
@@ -957,7 +957,7 @@ static_assert(sizeof(Struct_1415cc240_s148_unk58) == 0x10, "Struct_1415cc240_s14
 namespace {
 // Struct_1415cc240_s148: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415cc240_s148 {
-    Struct_1415cc240_unk00* unk00;  // 00
+    Struct_1415cc240_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x50];
     Struct_1415cc240_s148_unk58* items;  // 58  src: GUESS (medium)
 };
@@ -1440,7 +1440,7 @@ void UI_detailsPage::ResetSelection() {
         UI_Button3_SetHighlighted(*(char**)((char*)self->buttons.data + 8 * slotIndex), 0);
     Struct_1415c7ab0_slots* slots = (Struct_1415c7ab0_slots*)self->buttons.data;  // src: GUESS (medium) pointer array at +0x70
     self->selectedIndex = 0;
-    UI_Button3_SetHighlighted((char*)slots->unk00, 1);
+    UI_Button3_SetHighlighted((char*)slots->firstButton, 1);
 }
 
 // sub_1415c7b20  name: I_detailsPage::HandleEvent  // src: GUESS (confidence: medium) (switches on event code at event+0x14, handles scroll-style subcodes on a list, forwards code 1 to a )
@@ -1558,7 +1558,7 @@ char UI_detailsPage::HitTest(float* pos /* src: GUESS (high) */, Opaque_1415c7c1
     for (;;) {
         if (child->state != (unsigned int)entryIndex) {
             entry = (Struct_1415c7ab0_slots*)((char**)child->unk58)[entryIndex];
-            if (((VFn2)(entry->unk00->unk20))(entry, pos, result))
+            if (((VFn2)(entry->firstButton->unk20))(entry, pos, result))
                 break;
         }
         entryIndex = (unsigned int)(entryIndex + 1);
@@ -2473,15 +2473,15 @@ UI_detailsPage* UI_detailsPage::Construct_1415cc240() {
     SetParentInline((char*)this->salePriceText, ((char*)this->priceRowSizer), vtbl_141b599b8, (void**)&tempSlot);
 
     Struct_1415cc240_s148* textSizer = (Struct_1415cc240_s148*)(*(char**)&this->priceRowSizer);
-    (*(void (**)(void*, void*, int, int, int))(textSizer->unk00)->unk78)(textSizer, ((char**)arr70->entries)[1], 1, 0x20, 0);
+    (*(void (**)(void*, void*, int, int, int))(textSizer->vtbl)->unk78)(textSizer, ((char**)arr70->entries)[1], 1, 0x20, 0);
     textSizer = (Struct_1415cc240_s148*)(*(char**)&this->priceRowSizer);
-    (*(void (**)(void*, void*, int, int, int))(textSizer->unk00)->unk78)(textSizer, this->ownedText, 0, 0x410, 0xF);
+    (*(void (**)(void*, void*, int, int, int))(textSizer->vtbl)->unk78)(textSizer, this->ownedText, 0, 0x410, 0xF);
     textSizer = (Struct_1415cc240_s148*)(*(char**)&this->priceRowSizer);
-    (*(void (**)(void*, void*, int, int, int))(textSizer->unk00)->unk78)(textSizer, this->priceRowIcon, 0, 0, 0);
+    (*(void (**)(void*, void*, int, int, int))(textSizer->vtbl)->unk78)(textSizer, this->priceRowIcon, 0, 0, 0);
     textSizer = (Struct_1415cc240_s148*)(*(char**)&this->priceRowSizer);
-    (*(void (**)(void*, void*, int, int, int))(textSizer->unk00)->unk78)(textSizer, this->salePriceText, 0, 0x400, 0);
+    (*(void (**)(void*, void*, int, int, int))(textSizer->vtbl)->unk78)(textSizer, this->salePriceText, 0, 0x400, 0);
     textSizer = (Struct_1415cc240_s148*)(*(char**)&this->priceRowSizer);
-    (*(void (**)(void*, void*, int, int, int))(textSizer->unk00)->unk78)(textSizer, this->priceText, 0, 2, 5);
+    (*(void (**)(void*, void*, int, int, int))(textSizer->vtbl)->unk78)(textSizer, this->priceText, 0, 2, 5);
 
     this->unk150 = AllocBoxSizer(this->buttonListSizer, 0x229, kVec4_0_0_1200_65, 1);
     char* img1C8 = AllocImage3_MM(this->unk150);
@@ -2680,7 +2680,7 @@ UI_detailsPage* UI_detailsPage::Construct_1415cc240() {
     *(void**)&this->saleDisplay = saleWidget;
 
     textSizer = (Struct_1415cc240_s148*)(*(char**)&this->priceRowSizer);
-    void* vt148 = textSizer->unk00;
+    void* vt148 = textSizer->vtbl;
     void (*fn88)(void*, int, void*, int, int, int) = *(void (**)(void*, int, void*, int, int, int))((Struct_1415cc240_vt148*)vt148)->unk88;
     if (vt148 == vtbl_141b5a398) {
         Struct_1415cc240_item* item = (Struct_1415cc240_item*)MemoryManager_Allocate_size_align_aligned((MemoryManager*)MemoryManager_func_0b9b0(), 0x30, 0, false);

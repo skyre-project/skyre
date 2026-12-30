@@ -70,7 +70,7 @@ static_assert(sizeof(Struct_14161f3b0_self) == 0x78, "Struct_14161f3b0_self layo
 namespace {
 // Struct_14161f3b0_target: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14161f3b0_target {
-    Struct_14161f3b0_unk00* unk00;  // 00
+    Struct_14161f3b0_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x4];
     float sliderMin;                        // 0C  src: GUESS (low)
     unsigned int top;                 // 10  src: GUESS (medium)
@@ -123,10 +123,10 @@ extern "C" void** sub_14161f3b0(Struct_14161f3b0_self* self /* src: GUESS (high)
     float sliderMin = rest - 95.0f;  // src: GUESS (medium) slider lower bound
     sliders[0] = sliderMin;
     sliders[2] = sliderMin + 70.0f;
-    void** vtbl = (void**)target->unk00;  // src: GUESS (high) object vtable pointer
+    void** vtbl = (void**)target->vtbl;  // src: GUESS (high) object vtable pointer
     // Targets with a non-default vtable get the slider update through virtual slot 8.
     if ((char*)vtbl != UI_image3_vftable)
-        return (*(void** (**)(void*, void*))(target->unk00)->unk40)(target, sliders);
+        return (*(void** (**)(void*, void*))(target->vtbl)->unk40)(target, sliders);
     // Default vtable: write the slider range fields directly.
     target->sliderMin = sliderMin;
     target->right = sliderMin + 70.0f;

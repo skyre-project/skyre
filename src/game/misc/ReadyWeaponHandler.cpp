@@ -15,8 +15,8 @@ namespace {
 // Struct_1407b38d0_a2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407b38d0_a2 {
     unsigned char _pad_0[0x28];
-    float unk28;                        // 28
-    float unk2C;                        // 2C
+    float pressValue;                        // 28  src: GUESS (medium)
+    float heldDuration;                        // 2C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407b38d0_a2) == 0x30, "Struct_1407b38d0_a2 layout");
 }
@@ -51,7 +51,7 @@ void ReadyWeaponHandler::ProcessButton_1407b38d0(void* a2__p) {
     void* unusedArg /* src: GUESS (low) */ = (void*)this;
     const Struct_1407b38d0_a2* buttonEvent = (const Struct_1407b38d0_a2*)a2__p;
     (void)unusedArg;
-    if (buttonEvent->unk28 != 0.0f && buttonEvent->unk2C == 0.0f) {
+    if (buttonEvent->pressValue != 0.0f && buttonEvent->heldDuration == 0.0f) {
         PlayerCharacter* p = g_pPlayer;
         if ((((const unsigned int)p->actorState1.lifeState >> 28) - 8u) <= 2u) {
             PlayerControls_pInstance->DoAction(0x34, 2u);

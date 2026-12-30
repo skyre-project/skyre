@@ -11,7 +11,7 @@ namespace {
 // Struct_140a544e0_descTable: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140a544e0_descTable {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long paramType;  // 08  src: GUESS (medium)
 };
 }
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
@@ -61,7 +61,7 @@ Struct_140a544e0* NativeFunction8::Construct_140a544e0(long long name /* src: GU
         BSScript_ObjectTypeInfo_dtor((void*)refObj);
         operator_delete_sized((void*)refObj, 0x38);
     }
-    ((Struct_140a544e0_descTable*)(*(void**)&this->_descTable))->unk08 = value;
+    ((Struct_140a544e0_descTable*)(*(void**)&this->_descTable))->paramType = value;
     SetTmp(bytes, 1, 2);
     SetTmp(bytes, 2, 4);
     SetTmp(bytes, 3, 4);

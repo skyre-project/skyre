@@ -23,21 +23,21 @@
 namespace {
 // Struct_141234250_this: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_141234250_this {
-    void* unk00;  // 00
+    void* movementState;  // 00  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_1412342b0_ifaceThis_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1412342b0_ifaceThis_b {
-    void* unk00;  // 00
+    void* movementState;  // 00  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_141234370_self_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_141234370_self_b {
-    void* unk00;  // 00
+    void* movementState;  // 00  src: GUESS (medium)
 };
 }
 
@@ -58,49 +58,49 @@ struct Struct_141234700_self_b {
 namespace {
 // Struct_1412347a0_state: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1412347a0_state {
-    void* unk00;  // 00
+    void* movementState;  // 00  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_141234230_a: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_141234230_a {
-    void*** unk00;  // 00
+    void*** movementState;  // 00  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_141234890_a: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_141234890_a {
-    void*** unk00;  // 00
+    void*** movementState;  // 00  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_1412348b0_a: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1412348b0_a {
-    void*** unk00;  // 00
+    void*** movementState;  // 00  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_141234930_a: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_141234930_a {
-    void*** unk00;  // 00
+    void*** movementState;  // 00  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_141234970_a: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_141234970_a {
-    void*** unk00;  // 00
+    void*** movementState;  // 00  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_1412349b0_a: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1412349b0_a {
-    void*** unk00;  // 00
+    void*** movementState;  // 00  src: GUESS (medium)
 };
 }
 
@@ -117,7 +117,7 @@ namespace {
 // Struct_141234370_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141234370_self {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* registerInterface;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141234370_self) == 0x10, "Struct_141234370_self layout");
 }
@@ -260,7 +260,7 @@ void MovementStateFollowPath::Exit() {
 long long MovementStateFollowPath::DoGetPathingLocation(char* out /* src: GUESS (medium) */) {
     SKD_FN(141234250);
     // Secondary base sits 8 bytes before the primary this pointer.
-    IMovementState* secondaryBase = *(IMovementState**)&((Struct_141234250_this*)this)[-1].unk00;  // src: GUESS (medium) -- object at this-8
+    IMovementState* secondaryBase = *(IMovementState**)&((Struct_141234250_this*)this)[-1].movementState;  // src: GUESS (medium) -- object at this-8
     secondaryBase->DoGetPathingLocation();
     Tmp24 tmp;  // src: GUESS (medium) -- zeroed output buffer passed to vt[3]
     tmp.target = 0;
@@ -277,7 +277,7 @@ void MovementStateFollowPath::DoGetLocation(Opaque_1412342b0_out__p* out__p) {
     Struct_1412342b0_ifaceThis* ifaceThis /* src: GUESS (low) */ = (Struct_1412342b0_ifaceThis*)this;
     Vec3* out /* src: GUESS (medium) */ = (Vec3*)out__p;
     Vec3 pos;  // src: GUESS (medium)
-    void* posSource = ((Struct_1412342b0_ifaceThis_b*)ifaceThis)[-1].unk00;  // src: GUESS (medium)
+    void* posSource = ((Struct_1412342b0_ifaceThis_b*)ifaceThis)[-1].movementState;  // src: GUESS (medium)
     ((IMovementState*)posSource)->DoGetLocation((clib::NiPoint3*)&pos);
 
     IMovementControllerRegisterInterface* owner = (IMovementControllerRegisterInterface*)ifaceThis->iface;  // src: GUESS (low)
@@ -304,11 +304,11 @@ void MovementStateFollowPath::DoGetEulerAngles(float* outAngles /* src: GUESS (h
     Struct_141234370_self* self /* src: GUESS (medium) */ = (Struct_141234370_self*)this;
     // Local Euler angles are read from the object at self-8 via its vtable slot 4.
     Vec3_141234370 localAngles = {0.0f, 0.0f, 0.0f};
-    void* src = ((Struct_141234370_self_b*)self)[-1].unk00;  // src: GUESS (medium)
+    void* src = ((Struct_141234370_self_b*)self)[-1].movementState;  // src: GUESS (medium)
     ((IMovementState*)src)->DoGetEulerAngles((clib::NiPoint3*)&localAngles);
 
     // Optional parent node at self+8; only transform when it resolves.
-    IMovementControllerRegisterInterface* node = (IMovementControllerRegisterInterface*)self->unk08;  // src: GUESS (medium)
+    IMovementControllerRegisterInterface* node = (IMovementControllerRegisterInterface*)self->registerInterface;  // src: GUESS (medium)
     if (node) {
         void* parent = node->GetInterface_3(IMovementQueryTweener_TypeString);  // src: GUESS (medium)
         if (parent) {
@@ -432,7 +432,7 @@ void MovementStateFollowPath::DoGetMovementRotation(Opaque_1412347a0_outAngles__
     Vec3_1412347a0* outAngles /* src: GUESS (medium) */ = (Vec3_1412347a0*)outAngles__p;
     Vec3_1412347a0 fallbackAngles;  // src: GUESS (low)
     // state-8 holds the owner whose vfunc +0x38 yields the fallback angles
-    ActorState* owner = (ActorState*)((Struct_1412347a0_state*)state)[-1].unk00;  // src: GUESS (medium) [retyped owner -> ActorState: GUESS (confidence: medium), read off the code]
+    ActorState* owner = (ActorState*)((Struct_1412347a0_state*)state)[-1].movementState;  // src: GUESS (medium) [retyped owner -> ActorState: GUESS (confidence: medium), read off the code]
     owner->DoGetMovementRotation((clib::NiPoint3*)&fallbackAngles);
 
     IMovementControllerRegisterInterface* iface = (IMovementControllerRegisterInterface*)state->iface;  // src: GUESS (medium)
@@ -440,7 +440,7 @@ void MovementStateFollowPath::DoGetMovementRotation(Opaque_1412347a0_outAngles__
         void* transformIf = iface->GetInterface_3(IMovementQueryTweener_TypeString);  // src: GUESS (medium)
         if (transformIf) {
             Mat3 ownerRot;  // src: GUESS (medium)
-            IMovementState_GetRotation(((Struct_1412347a0_state*)state)[-1].unk00, &ownerRot);
+            IMovementState_GetRotation(((Struct_1412347a0_state*)state)[-1].movementState, &ownerRot);
 
             Transform localXf;  // src: GUESS (medium)
             ((void (*)(void*, Transform*))(*(const IMovementQueryTweener_vtbl**)transformIf)->GetTransform)(transformIf, &localXf);
@@ -490,7 +490,7 @@ long long MovementStateFollowPath::MakeActorXform(Struct_141233d50* target /* sr
 void MovementStateFollowPath::DoGetNumericID_141234230() {
     SKD_FN(141234230);
     char* a = (char*)this;
-    void*** o = ((Struct_141234230_a*)a)[-1].unk00;
+    void*** o = ((Struct_141234230_a*)a)[-1].movementState;
     ((void (*)(void*))((const IMovementState_vtbl*)(*o))->DoGetNumericID)(o);  // class: GUESS (confidence: medium) (read, not recorded)
 }
 
@@ -498,7 +498,7 @@ void MovementStateFollowPath::DoGetNumericID_141234230() {
 void MovementStateFollowPath::DoGetCurrentMaxSpeeds_141234890() {
     SKD_FN(141234890);
     char* a = (char*)this;
-    void*** o = ((Struct_141234890_a*)a)[-1].unk00;
+    void*** o = ((Struct_141234890_a*)a)[-1].movementState;
     ((void (*)(void*))((const IMovementState_vtbl*)(*o))->DoGetCurrentMaxSpeeds)(o);  // class: GUESS (confidence: medium) (read, not recorded)
 }
 
@@ -506,7 +506,7 @@ void MovementStateFollowPath::DoGetCurrentMaxSpeeds_141234890() {
 void MovementStateFollowPath::DoGetMovementRadius_1412348b0() {
     SKD_FN(1412348b0);
     char* a = (char*)this;
-    void*** o = ((Struct_1412348b0_a*)a)[-1].unk00;
+    void*** o = ((Struct_1412348b0_a*)a)[-1].movementState;
     ((void (*)(void*))((const IMovementState_vtbl*)(*o))->DoGetMovementRadius)(o);  // class: GUESS (confidence: medium) (read, not recorded)
 }
 
@@ -514,7 +514,7 @@ void MovementStateFollowPath::DoGetMovementRadius_1412348b0() {
 void MovementStateFollowPath::DoGetLookingHeight_141234930() {
     SKD_FN(141234930);
     char* a = (char*)this;
-    void*** o = ((Struct_141234930_a*)a)[-1].unk00;
+    void*** o = ((Struct_141234930_a*)a)[-1].movementState;
     ((void (*)(void*))((const IMovementState_vtbl*)(*o))->DoGetLookingHeight)(o);  // class: GUESS (confidence: medium) (read, not recorded)
 }
 
@@ -522,7 +522,7 @@ void MovementStateFollowPath::DoGetLookingHeight_141234930() {
 void MovementStateFollowPath::DoGetDefaultMovementParameters_141234970() {
     SKD_FN(141234970);
     char* a = (char*)this;
-    void*** o = ((Struct_141234970_a*)a)[-1].unk00;
+    void*** o = ((Struct_141234970_a*)a)[-1].movementState;
     ((void (*)(void*))((const IMovementState_vtbl*)(*o))->DoGetDefaultMovementParameters)(o);  // class: GUESS (confidence: medium) (read, not recorded)
 }
 
@@ -530,7 +530,7 @@ void MovementStateFollowPath::DoGetDefaultMovementParameters_141234970() {
 void MovementStateFollowPath::DoGetCharacterState_1412349b0() {
     SKD_FN(1412349b0);
     char* a = (char*)this;
-    void*** o = ((Struct_1412349b0_a*)a)[-1].unk00;
+    void*** o = ((Struct_1412349b0_a*)a)[-1].movementState;
     ((void (*)(void*))((const IMovementState_vtbl*)(*o))->DoGetCharacterState)(o);  // class: GUESS (confidence: medium) (read, not recorded)
 }
 

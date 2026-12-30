@@ -8,7 +8,7 @@ namespace {
 // Struct_140874bc0_tail: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140874bc0_tail {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned int unk18;                 // 18
 };
 static_assert(sizeof(Struct_140874bc0_tail) == 0x1C, "Struct_140874bc0_tail layout");
@@ -67,7 +67,7 @@ extern "C" void* sub_140874bc0(clib::CombatBehaviorStack* self, Struct_140874bc0
     buf->size = needed;
     Struct_140874bc0_tail* tail = (Struct_140874bc0_tail*)((char*)buf->buffer + oldCount);  // src: GUESS (medium) — new tail record slot
     BSTArrayHeapAllocator_ctor(tail);
-    BSTArrayBase_ctor(&tail->unk10);
+    BSTArrayBase_ctor(&tail->count);
     tail->unk18 = 0;
     return result;
 }

@@ -10,7 +10,7 @@ namespace {
 // Struct_1413bd280_r6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413bd280_r6 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413bd280_r6) == 0xC, "Struct_1413bd280_r6 layout");
 }
@@ -58,7 +58,7 @@ extern "C" void* sub_1413bd280(void* object /* src: GUESS (low) */, void** sessi
     SP sessionCopy = {0, 0};
     Struct_1413bd280_r6* r6 = (Struct_1413bd280_r6*)sessionPair[1];
     if (r6) {
-        _InterlockedIncrement((volatile long*)&r6->unk08);
+        _InterlockedIncrement((volatile long*)&r6->refCount);
         r6 = (Struct_1413bd280_r6*)sessionPair[1];
     }
     sessionCopy.p = sessionPair[0];

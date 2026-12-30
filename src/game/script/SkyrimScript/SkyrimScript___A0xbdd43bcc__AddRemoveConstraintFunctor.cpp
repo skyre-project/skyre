@@ -15,7 +15,7 @@ namespace {
 // Struct_140a23590_oldRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a23590_oldRef {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140a23590_oldRef) == 0x10, "Struct_140a23590_oldRef layout");
@@ -139,7 +139,7 @@ join:
             if (newRef)
                 _InterlockedIncrement((volatile long*)&newRef->_refCount);
             this->virtualMachine = newRef;
-            if (oldRef && _InterlockedExchangeAdd((volatile long*)&oldRef->unk08, -1) == 1)
+            if (oldRef && _InterlockedExchangeAdd((volatile long*)&oldRef->refCount, -1) == 1)
                 ((PolymorphicObject*)oldRef)->DeletingDtor(1);
         }
     }

@@ -8,16 +8,16 @@ namespace {
 // Struct_141528b90_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141528b90_self {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int _absoluteCurrentPos;  // 08  src: GUESS (low) (field of NiBinaryStream)
     unsigned char _pad_C[0xC];
-    void* unk18;  // 18
+    void* _writeFn;  // 18  src: GUESS (low) (field of NiBinaryStream)
 };
 static_assert(sizeof(Struct_141528b90_self) == 0x20, "Struct_141528b90_self layout");
 }
 extern "C" int sub_141528b90(Struct_141528b90_self* self /* src: GUESS (medium) */, Opaque_141528b90_buffer* buffer /* src: GUESS (low) */, int count /* src: GUESS (low) */) {
     int elementSize = 4;  // src: GUESS (low)
     // Callback at +0x18 takes the byte size and an in/out element size.
-    int result = (((int (*)(void*, void*, unsigned int, int*, int))self->unk18))(self, buffer, 4 * count, &elementSize, 1);  // src: GUESS (low)
-    self->unk08 += result;
+    int result = (((int (*)(void*, void*, unsigned int, int*, int))self->_writeFn))(self, buffer, 4 * count, &elementSize, 1);  // src: GUESS (low)
+    self->_absoluteCurrentPos += result;
     return result;
 }

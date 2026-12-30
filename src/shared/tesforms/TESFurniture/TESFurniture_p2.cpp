@@ -105,7 +105,7 @@ extern "C" TESForm* BGSDefaultObjectManager_GetDefaultObject(int);  // 140154440
 namespace {
 // Struct_14026edc0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14026edc0_entry {
-    int unk00;  // 00
+    int key;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
     unsigned long long unk08;  // 08
 };
@@ -226,7 +226,7 @@ unsigned long long TESFurniture::FindEntryPointValue(int key /* src: GUESS (high
         do {
             if (found) break;
             Struct_14026edc0_entry* entry = &((Struct_14026edc0_entry*)this->entryPointDataArray.data)[(unsigned long long)index];  // src: GUESS (medium) (16-byte entry address)
-            if (entry->unk00 == key) {
+            if (entry->key == key) {
                 value = entry->unk08;
                 found = true;
             }

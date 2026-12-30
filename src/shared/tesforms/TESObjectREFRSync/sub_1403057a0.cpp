@@ -9,9 +9,9 @@ namespace {
 // Struct_1403057a0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403057a0_node {
     unsigned char _pad_0[0x118];
-    void* unk118;  // 118
+    void* children;  // 118  src: GUESS (medium)
     unsigned char _pad_120[0x2];
-    unsigned short unk122;  // 122
+    unsigned short childCount;  // 122  src: GUESS (medium)
     unsigned char _pad_124[0x4];
 };
 static_assert(sizeof(Struct_1403057a0_node) == 0x128, "Struct_1403057a0_node layout");
@@ -24,13 +24,13 @@ extern "C" unsigned int sub_1403057a0(NiNode* self, unsigned int (*cb)(void*)) {
     if (ret == 2) return 0;
     Struct_1403057a0_node* node = (Struct_1403057a0_node*)self->AsNode();
     if (!node) return ret;
-    unsigned short n = node->unk122;
+    unsigned short n = node->childCount;
     if (n == 0) return ret;
     u64 off = 0;
     unsigned int i = 0;
     do {
         if (ret == 1) return ret;
-        NiNode* child = (NiNode*)*(void**)((char*)node->unk118 + off);
+        NiNode* child = (NiNode*)*(void**)((char*)node->children + off);
         ret = sub_1403057a0(child, cb);
         off += 8;
         ++i;

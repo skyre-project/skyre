@@ -7,8 +7,8 @@ namespace {
 // Struct_14118b790_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14118b790_a1 {
     unsigned char _pad_0[0x64];
-    unsigned char unk64[0xC];           // 64  src: SHAPE (embedded object: address only)
-    unsigned char unk70[0x8];           // 70  src: SHAPE (embedded object: address only)
+    unsigned char vertexBufferOffset[0xC];           // 64  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char vertexBufferStride[0x8];           // 70  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14118b790_a1) == 0x78, "Struct_14118b790_a1 layout");
 }
@@ -45,7 +45,7 @@ extern "C" long long sub_14118b790(Struct_14118b320* self /* src: GUESS (medium)
             (*(void (**)(void*, void*, int))(*(char**)(self->deviceContext) + 0x78))(
                 self->deviceContext, self->vertexBuffer, 0);
             (*(void (**)(void*, int, int, void*, void*, void*))(*(char**)(self->deviceContext) + 0x90))(
-                self->deviceContext, 0, 1, &self->vertexBuffer, ((Struct_14118b790_a1*)self)->unk70, ((Struct_14118b790_a1*)self)->unk64);
+                self->deviceContext, 0, 1, &self->vertexBuffer, ((Struct_14118b790_a1*)self)->vertexBufferStride, ((Struct_14118b790_a1*)self)->vertexBufferOffset);
             (*(void (**)(void*, int))(*(char**)(self->deviceContext) + 0xC0))(self->deviceContext, 4);
             (*(void (**)(void*, int, unsigned))(*(char**)(self->deviceContext) + 0x68))(
                 self->deviceContext, 3 * unk8C, self->unk68);

@@ -5,7 +5,7 @@ namespace {
 // Struct_141406210_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141406210_p {
     unsigned char _pad_0[0x218];
-    unsigned long long unk218;  // 218
+    unsigned long long depth;  // 218  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141406210_p) == 0x220, "Struct_141406210_p layout");
 }
@@ -27,6 +27,6 @@ extern "C" void sub_141406210(void* self /* src: GUESS (high) */) {
         }
         bnet_impl_detail_FixedString_Append(self, s, n);
     }
-    ++p->unk218;
+    ++p->depth;
     ((char*)p)[0x220] = 1;
 }

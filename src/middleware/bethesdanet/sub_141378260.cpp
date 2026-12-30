@@ -3,9 +3,9 @@
 // sub_141378260: builds a Scratch-guarded object into a1, sets vtables, dispatches via a5/a4 vfuncs.
 
 namespace {
-// Struct_141378260_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_141378260_a1: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of DownloadRequest, field names from there)
 struct Struct_141378260_a1 {
-    char* unk00;  // 00
+    char* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x21FB0];
     unsigned char jsonWriter[0x1088];     // 21FB8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char writer[0x8];        // 23040  src: SHAPE (embedded object: address only); name src: GUESS (low)
@@ -45,7 +45,7 @@ extern "C" void* sub_141378260(Struct_141378260_a1* self, void* download /* src:
     Out out;
     void* copy = (*(void* (**)(void*, Out*))(*(char**)callback + 0x18))(callback, &out);
     bnet_DownloadRequest_ctor_77020(self, download, copy);
-    self->unk00 = DAT_141afb920;
+    self->vtbl = DAT_141afb920;
     if (object->unk08 == 0 && object->itemCount > 0) {
         Scratch scratch;
         void* jsonWriter = JsonWriter_ctor_07e40(&scratch, object);
@@ -54,7 +54,7 @@ extern "C" void* sub_141378260(Struct_141378260_a1* self, void* download /* src:
     if (out.fn)
         out.fn(out.p);
     out.p = 0;
-    self->unk00 = DAT_141afb9a8;
+    self->vtbl = DAT_141afb9a8;
     (*(void (**)(void*, void*))(*(char**)fileWriter + 0x10))(fileWriter, &self->writer);
     return self;
 }

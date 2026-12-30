@@ -26,7 +26,7 @@ namespace {
 // Struct_140f2e040_kABV: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f2e040_kABV {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char boxCenterX[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of NiBoxBV)
 };
 static_assert(sizeof(Struct_140f2e040_kABV) == 0x10, "Struct_140f2e040_kABV layout");
 }
@@ -219,7 +219,7 @@ char* NiBoxBV::Clone_140f2df20() {
 bool NiBoxBV::operator==(void* kABV /* name src: FO4_PDB */) {
     SKD_FN(140f2e040);
     // slot 3 of the other volume's vtable reports its type; only box (1) is tested here
-    return (*(int (**)(void*))(*(char**)kABV + 0x18))(kABV) == 1 && NiBoxBV_AreBoxesEqual(((Struct_140f2e040_kABV*)kABV)->unk08, &this->boxCenterX);
+    return (*(int (**)(void*))(*(char**)kABV + 0x18))(kABV) == 1 && NiBoxBV_AreBoxesEqual(((Struct_140f2e040_kABV*)kABV)->boxCenterX, &this->boxCenterX);
 }
 
 // sub_140f2e090  name: NiBoxBV::operator!=  // src: FO4_PDB (NiBoxBV::operator!=, vtable sim 1.00)

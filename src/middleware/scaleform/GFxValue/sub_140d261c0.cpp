@@ -10,7 +10,7 @@ namespace {
 // Struct_140d261c0_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d261c0_v4 {
     unsigned char _pad_0[0x9C0];
-    int unk9C0;  // 9C0
+    int buttonState;  // 9C0  src: GUESS (low)
     unsigned char _pad_9C4[0x4];
 };
 static_assert(sizeof(Struct_140d261c0_v4) == 0x9C8, "Struct_140d261c0_v4 layout");
@@ -27,7 +27,7 @@ extern "C" void sub_140d261c0(GASFnCall* fnCall) {
         GFxASCharacter* obj = (GFxASCharacter*)(((char*)fnCall->Env->Target));
         Struct_140d261c0_v4* movieRoot = (Struct_140d261c0_v4*)((char* (*)(GFxASCharacter*))(*(const GFxASCharacter_vtbl**)obj)->vf15)(obj);
         GASValue* resultValue = fnCall->Result;
-        int unk9C0 = movieRoot->unk9C0;
+        int unk9C0 = movieRoot->buttonState;
         GASValue_DropRefs((unsigned char*)resultValue);
         resultValue->T = 2;
         *(uint8_t*)&resultValue->payload = ((buttonMask & unk9C0) == buttonMask) ? 1 : 0;

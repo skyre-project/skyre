@@ -141,7 +141,7 @@ struct Struct_14017f8b0_tls {
     unsigned char _pad_14[0x4];
     long long cachedList;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x748];
-    unsigned int allocTag;  // 768  src: GUESS (medium)
+    unsigned int memContext;  // 768  // src: LE_MAP (etMemContextS)
     unsigned char _pad_76C[0x4];
 };
 static_assert(sizeof(Struct_14017f8b0_tls) == 0x770, "Struct_14017f8b0_tls layout");
@@ -396,7 +396,7 @@ namespace {
 // Struct_14016a8a0_holder: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14016a8a0_holder {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* bound;  // 10  src: GUESS (low) (field of ExtraMultiBound)
 };
 static_assert(sizeof(Struct_14016a8a0_holder) == 0x18, "Struct_14016a8a0_holder layout");
 }
@@ -497,8 +497,8 @@ void BaseExtraList::RemoveExtraByType(unsigned long long type /* src: GUESS (med
             (*(unsigned char*)((long long)this->presence + bi) & bit) != 0) {
             // per-thread cache block (TLS)
             Struct_14017f8b0_tls* tls = (Struct_14017f8b0_tls*)*(long long*)(__readgsqword(0x58) + (unsigned long long)_tls_index * 8);  // src: GUESS (medium)
-            unsigned saved = tls->allocTag;  // src: GUESS (medium)
-            tls->allocTag = 0x61;
+            unsigned saved = tls->memContext;  // src: GUESS (medium)
+            tls->memContext = 0x61;
 
             Struct_14017f8b0_cur* prev = 0;  // src: GUESS (medium)
             Struct_14017f8b0_cur* cur = (Struct_14017f8b0_cur*)this->data;  // src: GUESS (high)
@@ -524,7 +524,7 @@ void BaseExtraList::RemoveExtraByType(unsigned long long type /* src: GUESS (med
                 Struct_14017f8b0_pb* pb = (Struct_14017f8b0_pb*)((long long)this->presence + bi);  // src: GUESS (medium)
                 pb->presenceBits = pb->presenceBits & ~bit;  // clear presence bit
             }
-            tls->allocTag = saved;
+            tls->memContext = saved;
         }
     }
 }
@@ -733,7 +733,7 @@ void BaseExtraList::SetMultiBound(BSMultiBound* multiBound /* src: GUESS (high) 
             assignRef((long long**)&extraMultiBound->bound, (long long*)multiBound);
             ExtraDataList_Add(this, extraMultiBound);
         } else {
-            assignRef((long long**)&((Struct_14016a8a0_holder*)holder)->unk10, (long long*)multiBound);
+            assignRef((long long**)&((Struct_14016a8a0_holder*)holder)->bound, (long long*)multiBound);
         }
     }
 }

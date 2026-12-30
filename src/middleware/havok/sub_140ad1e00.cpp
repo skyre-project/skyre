@@ -11,7 +11,7 @@ namespace {
 // Struct_140ad1e00_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ad1e00_a1 {
     unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
+    unsigned short allocSize;  // 08  src: GUESS (medium)
     unsigned char _pad_A[0x2E];
     unsigned char unk38[0x8];  // 38  src: SHAPE (embedded object: address only)
 };
@@ -36,7 +36,7 @@ extern "C" void* sub_140ad1e00(Obj* self /* src: GUESS (high) */, unsigned delet
         ((void (*)(void*, unsigned))crt_global_delete)(self, 0x48);
         return self;
     }
-    unsigned short w = ((Struct_140ad1e00_a1*)self)->unk08;
+    unsigned short w = ((Struct_140ad1e00_a1*)self)->allocSize;
     unsigned allocSize = (w == 0xFFFF) ? 0x48u : (unsigned)w;
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = tls->heap;

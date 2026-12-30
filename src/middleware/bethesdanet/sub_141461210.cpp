@@ -16,7 +16,7 @@ static_assert(sizeof(Struct_141461210_tls_base) == 0x1A78, "Struct_141461210_tls
 namespace {
 // Struct_141461210_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141461210_a1 {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned long long unk08;           // 08
     unsigned short unk10;               // 10
     unsigned char _pad_12[0x6];
@@ -87,12 +87,12 @@ extern "C" void* sub_141461210(
     uint8_t flag /* src: GUESS (medium) */,
     uint64_t* extraA /* src: GUESS (low) */,
     void* extraB /* src: GUESS (low) */) {
-    operation->unk00 = vtbl_141afd3e0;
+    operation->vtbl = vtbl_141afd3e0;
     operation->unk08 = 0;
     operation->unk10 = 0;
     bnet_Subscription_ctor(&operation->observable);
 
-    operation->unk00 = vtbl_141b1cc68;
+    operation->vtbl = vtbl_141b1cc68;
     operation->observable = vtbl_141b1cca0;
     operation->owner = 0;
     operation->ctrl = 0;

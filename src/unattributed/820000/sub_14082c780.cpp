@@ -7,7 +7,7 @@
 namespace {
 // Struct_14082c780_buckets_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14082c780_buckets_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char key[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_8[0x8];
 };
 static_assert(sizeof(Struct_14082c780_buckets_el) == 0x10, "Struct_14082c780_buckets_el layout");
@@ -28,7 +28,7 @@ static_assert(sizeof(Struct_14082c780_next) == 0x10, "Struct_14082c780_next layo
 namespace {
 // Struct_14082c780_prev: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14082c780_prev {
-    unsigned long long unk00;           // 00
+    unsigned long long key;           // 00  src: GUESS (medium)
     unsigned long long sentinel;           // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14082c780_prev) == 0x10, "Struct_14082c780_prev layout");
@@ -44,7 +44,7 @@ extern "C" unsigned char sub_14082c780(clib::BSTScatterTable* self, u64* key /* 
     Opaque_14082c780_buckets* buckets = (Opaque_14082c780_buckets*)*(unsigned long long**)&self->entries;  // src: GUESS (medium)
     unsigned char found = 0;  // src: GUESS (medium)
     if (buckets) {
-        unsigned long long* node = (unsigned long long*)((Struct_14082c780_buckets_el*)buckets)[(hash & (unsigned)(self->capacity - 1))].unk00;  // src: GUESS (medium)
+        unsigned long long* node = (unsigned long long*)((Struct_14082c780_buckets_el*)buckets)[(hash & (unsigned)(self->capacity - 1))].key;  // src: GUESS (medium)
         if (node[1]) {
             Struct_14082c780_prev* prev = 0;  // src: GUESS (low)
             unsigned long long** link;  // src: GUESS (low)

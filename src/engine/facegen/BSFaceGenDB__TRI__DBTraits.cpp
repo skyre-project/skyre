@@ -91,7 +91,7 @@ struct Struct_140427c80_stateObj;
 namespace {
 // Struct_140427c80_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140427c80_ref {
-    Struct_140427c80_refObj* unk00;  // 00
+    Struct_140427c80_refObj* entry;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140427c80_ref) == 0x8, "Struct_140427c80_ref layout");
 }
@@ -107,7 +107,7 @@ namespace {
 // Struct_140427c80_stateObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140427c80_stateObj {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140427c80_stateObj) == 0x10, "Struct_140427c80_stateObj layout");
@@ -166,10 +166,10 @@ void BSFaceGenDB__TRI__DBTraits::Create(void* arspStream__p, const char* apNameT
 bool BSFaceGenDB__TRI__DBTraits::IsReleasable(Struct_14042d8f0* self, void* ref__p) {
     SKD_FN(140427c80);
     Struct_140427c80_ref* ref /* src: GUESS (high) */ = (Struct_140427c80_ref*)ref__p;
-    Struct_140427c80_refObj* refObj = ref->unk00;  // src: GUESS (medium) -- object the ref slot points to
+    Struct_140427c80_refObj* refObj = ref->entry;  // src: GUESS (medium) -- object the ref slot points to
     if (!refObj) return true;
     Struct_140427c80_stateObj* stateObj = refObj->stateObj;  // src: GUESS (medium) -- sub-object at +0x58
     if (!stateObj) return true;
     // +0x08 holds a state field; 1 is the value this predicate tests for
-    return stateObj->unk08 == 1;
+    return stateObj->refCount == 1;
 }

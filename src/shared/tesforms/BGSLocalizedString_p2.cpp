@@ -14,7 +14,7 @@ namespace {
 // Struct_14020d3d0_s1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14020d3d0_s1 {
     unsigned char _pad_0[0xD];
-    unsigned char unk0D[0x3];  // 0D  src: SHAPE (embedded object: address only)
+    unsigned char textAfterID[0x3];  // 0D  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14020d3d0_s1) == 0x10, "Struct_14020d3d0_s1 layout");
 }
@@ -53,7 +53,7 @@ bool BGSLocalizedString::GetEquals(char* target /* src: GUESS (medium) */) {
     Struct_14020d3d0_s1* localString = (Struct_14020d3d0_s1*)srcSlot->string;  // src: GUESS (medium) first slot entry is the string pointer
     bool hasIdPrefix = false;  // src: GUESS (high) prefix test is the only branch on localString
     if (localString != 0) hasIdPrefix = strncmp((char*)localString, "<ID=", 4) == 0;
-    char* cur = hasIdPrefix ? (char*)&localString->unk0D : (char*)localString;  // src: GUESS (medium) skip the 13-byte "<ID=...>" header
+    char* cur = hasIdPrefix ? (char*)&localString->textAfterID : (char*)localString;  // src: GUESS (medium) skip the 13-byte "<ID=...>" header
     long long delta = target - cur;  // src: GUESS (low) offset used to walk both strings in step
     char srcChar, c2;  // src: GUESS (medium) current characters of each string
     do {

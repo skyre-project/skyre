@@ -60,7 +60,7 @@ static_assert(sizeof(Struct_140d81310_unkE8) == 0x40, "Struct_140d81310_unkE8 la
 namespace {
 // Struct_140d81310_v11: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d81310_v11 {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned long long fillStyles;           // 08  src: GUESS (medium)
     unsigned long long fillStyleCount;           // 10  src: GUESS (low)
     unsigned long long fillStyleCapacity;           // 18  src: GUESS (low)
@@ -176,7 +176,7 @@ extern "C" void sub_140d81310(GFxMovieDataDef__LoadTaskData* self /* src: GUESS 
         *(uint64_t**)&self->TagMemAllocator_pAllocations = tagMemory;
         if (tagStorage) {
             Struct_140d81310_v11* shapeDefinition = (Struct_140d81310_v11*)(tagStorage + 1);
-            shapeDefinition->unk00 = vtbl_141a2df90;
+            shapeDefinition->vtbl = vtbl_141a2df90;
             shapeDefinition->fillStyles = 0;
             shapeDefinition->fillStyleCount = 0;
             shapeDefinition->fillStyleCapacity = 0;

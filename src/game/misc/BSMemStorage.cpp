@@ -11,7 +11,7 @@ namespace {
 // Struct_140ec17a0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ec17a0_this {
     unsigned char _pad_0[0x24];
-    unsigned int unk24;  // 24
+    unsigned int position;  // 24  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ec17a0_this) == 0x28, "Struct_140ec17a0_this layout");
 }
@@ -39,7 +39,7 @@ namespace {
 // Struct_140ec1730_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ec1730_self {
     unsigned char _pad_0[0x24];
-    unsigned int unk24;  // 24
+    unsigned int position;  // 24  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ec1730_self) == 0x28, "Struct_140ec1730_self layout");
 }
@@ -61,10 +61,10 @@ BSMemStorage* BSMemStorage::DeletingDtor(unsigned int flag) {
 // position (+0x24) into dst; fails (returns 1) if it would run past the size (+0x20).
 uint32_t BSMemStorage::Read(unsigned n /* src: GUESS (medium) */, void* dst /* src: GUESS (medium) */) {
     SKD_FN(140ec17a0);
-    unsigned pos = ((Struct_140ec17a0_this*)this)->unk24;  // src: GUESS (high) current read position
+    unsigned pos = ((Struct_140ec17a0_this*)this)->position;  // src: GUESS (high) current read position
     if (pos + n > *(unsigned*)&this->file) return 1;
     crt_memcpy_s_0c240(dst, n, (char*)this->currentPos + pos, n);
-    ((Struct_140ec17a0_this*)this)->unk24 += n;
+    ((Struct_140ec17a0_this*)this)->position += n;
     return 0;
 }
 
@@ -74,9 +74,9 @@ uint32_t BSMemStorage::Read(unsigned n /* src: GUESS (medium) */, void* dst /* s
 unsigned BSMemStorage::Write(unsigned n /* src: GUESS (high) */, const void* src /* src: GUESS (high) */) {
     SKD_FN(140ec1800);
     // Reject writes that would run past the capacity at +0x20.
-    if (((Struct_140ec17a0_this*)this)->unk24 + n > *(unsigned*)&this->file) return 1;
-    crt_memcpy_s_0c240((char*)this->currentPos + ((Struct_140ec17a0_this*)this)->unk24, n, src, n);
-    ((Struct_140ec17a0_this*)this)->unk24 += n;
+    if (((Struct_140ec17a0_this*)this)->position + n > *(unsigned*)&this->file) return 1;
+    crt_memcpy_s_0c240((char*)this->currentPos + ((Struct_140ec17a0_this*)this)->position, n, src, n);
+    ((Struct_140ec17a0_this*)this)->position += n;
     return 0;
 }
 
@@ -102,7 +102,7 @@ void BSMemStorage::Destruct() {
 // body: MUDCRAB (bscore/Ownerec1730.cpp)
 unsigned BSMemStorage::Seek(int off /* src: GUESS (high) */, int mode /* src: GUESS (high) */) {
     SKD_FN(140ec1730);
-    unsigned* pos = &((Struct_140ec1730_self*)this)->unk24;  // src: GUESS (medium)
+    unsigned* pos = &((Struct_140ec1730_self*)this)->position;  // src: GUESS (medium)
     unsigned* size = (unsigned*)&this->file;  // src: GUESS (medium)
     unsigned result = 0;
     switch (mode) {

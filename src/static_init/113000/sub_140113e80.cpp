@@ -6,8 +6,8 @@ namespace {
 struct Struct_140113e80_a1 {
     char* text;                        // 00
     unsigned char _pad_8[0x8];
-    unsigned long long unk10;           // 10
-    unsigned long long unk18;           // 18
+    unsigned long long length;           // 10  src: GUESS (medium)
+    unsigned long long capacity;           // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140113e80_a1) == 0x20, "Struct_140113e80_a1 layout");
 }
@@ -15,9 +15,9 @@ extern "C" void* crt_memchr(void* p, int c, unsigned long long n);  // 1415a9828
 
 extern "C" unsigned long long sub_140113e80(Struct_140113e80_a1* object /* src: GUESS (low) */, long long unusedArg /* src: GUESS (low) */, unsigned long long start /* src: GUESS (medium) */) {
     char* unk00 = (char*)object;
-    if (object->unk18 >= 0x10)
+    if (object->capacity >= 0x10)
         unk00 = object->text;
-    unsigned long long unk10 = object->unk10;
+    unsigned long long unk10 = object->length;
     if (start < unk10) {
         void* p = crt_memchr(unk00 + start, 0x3b, unk10 - start);
         if (p)

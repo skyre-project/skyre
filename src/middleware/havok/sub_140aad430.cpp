@@ -6,7 +6,7 @@ namespace {
 // Struct_140aad430_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140aad430_a1 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char inlineStorage[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140aad430_a1) == 0x18, "Struct_140aad430_a1 layout");
 }
@@ -14,7 +14,7 @@ extern "C" hkStringBuf* hkStringBuf_assign(hkStringBuf* self, const char* p2);
 
 extern "C" hkStringBuf* sub_140aad430(hkStringBuf* dest /* src: GUESS (high) */, unsigned long long* s /* name src: FO4_PDB */) {
     dest->string.size = 0;
-    dest->string.data = ((Struct_140aad430_a1*)dest)->unk10;
+    dest->string.data = ((Struct_140aad430_a1*)dest)->inlineStorage;
     dest->string.capacityAndFlags = (int)0x80000080;
     hkStringBuf_assign(dest, (const char*)(*s & 0xFFFFFFFFFFFFFFFEull));
     return dest;

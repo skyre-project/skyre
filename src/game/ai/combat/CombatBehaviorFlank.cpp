@@ -26,7 +26,7 @@ namespace {
 // Struct_140897130_inventory: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140897130_inventory {
     unsigned char _pad_0[0x1A0];
-    float unk1A0;  // 1A0
+    float optimalMinRange;  // 1A0  src: GUESS (low) (field of CombatInventory)
 };
 }
 
@@ -65,7 +65,7 @@ namespace {
 // Struct_140897130_request: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140897130_request {
     unsigned char _pad_0[0x104];
-    unsigned int unk104;  // 104
+    unsigned int flags;  // 104  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140897130_request) == 0x108, "Struct_140897130_request layout");
 }
@@ -348,7 +348,7 @@ void CombatBehaviorFlank::Enter() {
     NodeData* const data = (NodeData*)nodeData;
     const Fighter attacker(&Controller::cachedAttacker, &Controller::attacker);
     const Fighter target(&Controller::cachedTarget, &Controller::target);
-    const float range = ((Struct_140897130_inventory*)(CurrentController()->inventory))->unk1A0;  // of the weapon; src: GUESS (medium)
+    const float range = ((Struct_140897130_inventory*)(CurrentController()->inventory))->optimalMinRange;  // of the weapon; src: GUESS (medium)
     const float farthest = CombatAIFormulas_CalcFlankDistance(attacker.actor, target.actor) + range;
 
     CombatTargetLocationSearch* const search = (CombatTargetLocationSearch*)Allocate(sizeof(CombatTargetLocationSearch));
@@ -365,7 +365,7 @@ void CombatBehaviorFlank::Enter() {
     typedef char* (*GetRequest)(NiRefObject*);
     Struct_140897130_request* const request = (Struct_140897130_request*)((char* (*)(NiRefObject*))(*(const CombatPath_vtbl**)data->path)->GetRequest)(data->path);
     const unsigned kFlags = 0x1A;  // of a CombatPathingRequest; not known
-    request->unk104 |= kFlags;
+    request->flags |= kFlags;
     NiPointerAssign_d9500(data->path, MakeSpeedController(range));
     KeepAwayFrom(target.actor, data->path);
     CombatPath_Start((long long*)data->path);

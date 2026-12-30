@@ -5,7 +5,7 @@ namespace {
 // Struct_14014f320_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14014f320_p {
     unsigned char _pad_0[0x8];
-    long long unk08;                    // 08
+    long long next;                    // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14014f320_p) == 0x10, "Struct_14014f320_p layout");
 }
@@ -25,9 +25,9 @@ extern "C" void sub_14014f320() {
       esi = 0;
       do {
         --edi;
-        if (p->unk08 != 0) {
+        if (p->next != 0) {
           ((void (*)(void*, void*))EmptyFunction_4fd80)(p, p);
-          p->unk08 = 0;
+          p->next = 0;
         }
         ++p;
       } while (edi);

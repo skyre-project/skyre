@@ -9,7 +9,7 @@ namespace {
 // Struct_141585a20_tableB: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_141585a20_tableB {
     unsigned char _pad_0[0x7];
-    unsigned char unk07;  // 07
+    unsigned char permutation;  // 07  src: GUESS (medium)
 };
 }
 
@@ -17,7 +17,7 @@ namespace {
 // Struct_141585a20_tableA: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_141585a20_tableA {
     unsigned char _pad_0[0x7];
-    unsigned char unk07;  // 07
+    unsigned char permutation;  // 07  src: GUESS (medium)
 };
 }
 extern "C" unsigned char DAT_1420d9550[];
@@ -39,8 +39,8 @@ long long ImageSpaceEffectNoise::InitializeUtilityBuffers() {
         ++tableB;
         ++tableA;
         value = ImageSpaceEffectNoise_Gain_permutation[permByte];
-        ((Struct_141585a20_tableB*)tableB)[-1].unk07 = value;
-        ((Struct_141585a20_tableA*)tableA)[-1].unk07 = value;
+        ((Struct_141585a20_tableB*)tableB)[-1].permutation = value;
+        ((Struct_141585a20_tableA*)tableA)[-1].permutation = value;
     } while (index < 0x100);
     this->isLoaded = 1;
     return value;  // src: GUESS (low)

@@ -9,7 +9,7 @@ namespace {
 struct Struct_1410f9bb0_next {
     unsigned char _pad_0[0xA08];
     long long prev;                   // A08  src: GUESS (low)
-    long long unkA10;                   // A10
+    long long next;                   // A10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410f9bb0_next) == 0xA18, "Struct_1410f9bb0_next layout");
 }
@@ -28,13 +28,13 @@ extern "C" void sub_1410f9bb0(s64* listHead /* src: GUESS (medium) */) {
     while (*listHead) {
         Struct_1410f9bb0_next* node = (Struct_1410f9bb0_next*)(*listHead);  // src: GUESS (medium)
         Struct_1410f9bb0_prev* prev = (Struct_1410f9bb0_prev*)node->prev;  // src: GUESS (medium)
-        long long next = node->unkA10;  // src: GUESS (medium)
+        long long next = node->next;  // src: GUESS (medium)
         // Unlink: fix predecessor's next, or the list head when node is first.
         if (prev)
             prev->next = next;
         else
             *listHead = next;
-        Struct_1410f9bb0_next* nextNode = (Struct_1410f9bb0_next*)node->unkA10;  // src: GUESS (medium)
+        Struct_1410f9bb0_next* nextNode = (Struct_1410f9bb0_next*)node->next;  // src: GUESS (medium)
         if (nextNode)
             nextNode->prev = node->prev;
         // Free through the allocator vtable slot 0x10 with the fixed node size 0xa20.

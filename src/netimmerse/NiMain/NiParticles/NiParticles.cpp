@@ -25,7 +25,7 @@ namespace {
 struct Struct_140f04ef0_d {
     unsigned char _pad_0[0x10];
     unsigned char unk10[0xE4];          // 10  src: SHAPE (embedded object: address only)
-    int unkF4;                          // F4
+    int flags;                          // F4  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f04ef0_d) == 0xF8, "Struct_140f04ef0_d layout");
 }
@@ -87,7 +87,7 @@ namespace {
 // Struct_140f04cc0_clone: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140f04cc0_clone {
     unsigned char _pad_0[0x138];
-    void* unk138;  // 138
+    void* rendererData;  // 138  src: GUESS (low) (field of NiParticles)
     unsigned char _pad_140[0x20];
     unsigned short farFadeBegin;              // 160  src: GUESS (medium)
     unsigned short farFadeEnd;              // 162  src: GUESS (medium)
@@ -184,7 +184,7 @@ void NiParticles::LoadBinary(NiStream* stream) {
         NiCollisionObject* handleObj = this->collisionObject;  // src: GUESS (low) object behind the handle
         if (handleObj && (char*)handleObj->sceneObject != (char*)this)
             handleObj->SetSceneGraphObject(this);
-        this->flags = ((Struct_140f04ef0_d*)buf.d)->unkF4;
+        this->flags = ((Struct_140f04ef0_d*)buf.d)->flags;
     }
     unsigned int streamVersion = stream->header.version;  // src: GUESS (medium) stream header version
     if (streamVersion >= 0x49) {
@@ -356,7 +356,7 @@ void* NiParticles::CreateClone_140f04cc0(NiCloningProcess* cloneContext /* src: 
     clone->nearFadeBegin = source->nearFadeBegin;
     clone->nearFadeEnd = source->nearFadeEnd;
 
-    Opaque_140f04cc0_oldData* oldData = (Opaque_140f04cc0_oldData*)clone->unk138;
+    Opaque_140f04cc0_oldData* oldData = (Opaque_140f04cc0_oldData*)clone->rendererData;
     if (oldData) {
         void* mgr = IRendererResourceManager_pInstance;
         (*(void (**)(void*, void*))(*(char**)mgr + 0x90))(mgr, oldData);
@@ -366,7 +366,7 @@ void* NiParticles::CreateClone_140f04cc0(NiCloningProcess* cloneContext /* src: 
     if (srcData) {
         void* mgr = IRendererResourceManager_pInstance;
         (*(void (**)(void*, void*))(*(char**)mgr + 0x88))(mgr, srcData);
-        clone->unk138 = (*(void**)&source->rendererData);
+        clone->rendererData = (*(void**)&source->rendererData);
     }
 
     return clone;

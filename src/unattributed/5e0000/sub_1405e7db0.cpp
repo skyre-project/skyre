@@ -4,7 +4,7 @@
 namespace {
 // Struct_1405e7db0_objSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405e7db0_objSlot {
-    void* unk00;  // 00
+    void* magicTarget;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405e7db0_objSlot) == 0x8, "Struct_1405e7db0_objSlot layout");
 }
@@ -12,7 +12,7 @@ static_assert(sizeof(Struct_1405e7db0_objSlot) == 0x8, "Struct_1405e7db0_objSlot
 extern "C" void* MagicTarget_FindEffect_d2da0(void* p, unsigned int n, bool f);  // 1405d2da0
 
 extern "C" bool sub_1405e7db0(Struct_1405e7db0_objSlot* objSlot /* src: GUESS (low) */) {
-    void* obj = objSlot->unk00;  // src: GUESS (low)
+    void* obj = objSlot->magicTarget;  // src: GUESS (low)
     if (!obj)
         return false;
     return MagicTarget_FindEffect_d2da0(obj, 0x24u, true) == 0;

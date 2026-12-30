@@ -60,7 +60,7 @@ namespace {
 // Struct_140346630_variable: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140346630_variable {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* name;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140346630_variable) == 0x20, "Struct_140346630_variable layout");
 }
@@ -141,12 +141,12 @@ namespace {
 // Struct_140343960_tls: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140343960_tls {
     unsigned char _pad_0[0x608];
-    void* currentScript;  // 608  src: GUESS (medium)
+    void* lastRefSearchScript;  // 608  // src: LE_MAP (Script::pLastRefSearchScript)
     unsigned char _pad_610[0x10];
-    void* quest;  // 620  src: GUESS (medium)
+    void* scopeQuest;  // 620  // src: LE_MAP (Script::pScopeQuest)
     unsigned char _pad_628[0x18];
-    void* ref;                       // 640  src: GUESS (medium)
-    void* scriptTarget;                       // 648  src: GUESS (low)
+    void* scopePackageDataList;                       // 640  // src: LE_MAP (Script::pScopePackageDataList)
+    void* scopeActor;                       // 648  // src: LE_MAP (Script::pScopeActor)
     void* aliasContext;                       // 650  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140343960_tls) == 0x658, "Struct_140343960_tls layout");
@@ -217,7 +217,7 @@ namespace {
 // Struct_140352f10_manager: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140352f10_manager {
     unsigned char _pad_0[0x160];
-    unsigned int unk160;  // 160
+    unsigned int numPausesGame;  // 160  src: GUESS (low) (field of UI)
     unsigned char _pad_164[0x4];
 };
 static_assert(sizeof(Struct_140352f10_manager) == 0x168, "Struct_140352f10_manager layout");
@@ -328,25 +328,25 @@ char Script::Run(TESForm* form /* src: GUESS (medium) */, long long a3 /* src: G
     }
     Opaque_140343960_teb* teb = (Opaque_140343960_teb*)__readgsqword(0x58);  // src: GUESS (high) TEB pointer from gs:[0x58]
     Struct_140343960_tls* tls = (Struct_140343960_tls*)((char**)teb)[g_tls_index];  // src: GUESS (medium) TLS thread context
-    Opaque_140343960_savedQuest* savedQuest = (Opaque_140343960_savedQuest*)tls->quest;  // src: GUESS (low)
+    Opaque_140343960_savedQuest* savedQuest = (Opaque_140343960_savedQuest*)tls->scopeQuest;  // src: GUESS (low)
     TESQuest* quest = this->parentQuest;  // src: GUESS (medium)
-    tls->quest = quest;
+    tls->scopeQuest = quest;
     char* questScriptData = quest ? (char*)quest->startEventData : 0;  // src: GUESS (low)
     QuestAliasLoadContext* savedQuestData = (QuestAliasLoadContext*)tls->aliasContext;  // src: GUESS (low)
     tls->aliasContext = questScriptData;
     TESForm* scriptTarget = 0;  // src: GUESS (low)
     if (form && form->formType == 0x3e)
         scriptTarget = form;
-    char* savedTarget = (char*)tls->scriptTarget;  // src: GUESS (low)
-    tls->scriptTarget = scriptTarget;
-    Opaque_140343960_savedRef* savedRef = (Opaque_140343960_savedRef*)tls->ref;  // src: GUESS (low)
-    tls->ref = 0;
+    char* savedTarget = (char*)tls->scopeActor;  // src: GUESS (low)
+    tls->scopeActor = scriptTarget;
+    Opaque_140343960_savedRef* savedRef = (Opaque_140343960_savedRef*)tls->scopePackageDataList;  // src: GUESS (low)
+    tls->scopePackageDataList = 0;
     Opaque_1403426b0_manager* ctx = (Opaque_1403426b0_manager*)ScriptRunManager_Instance();  // src: GUESS (medium) per-thread scratch context
     char result = ScriptRunManager_Run((long long*)ctx, this, (long long)form, a3, a4, forceRun, 0, 0, 0.0f);  // src: GUESS (medium)
-    tls->quest = savedQuest;
+    tls->scopeQuest = savedQuest;
     tls->aliasContext = savedQuestData;
-    tls->scriptTarget = savedTarget;
-    tls->ref = savedRef;
+    tls->scopeActor = savedTarget;
+    tls->scopePackageDataList = savedRef;
     if (*(char*)&this->header.isQuestScript && fQuestScriptDelayTime_MAIN > 0.0f) {
         TESQuest* parentQuestData = this->parentQuest;  // src: GUESS (low)
         float questTimer;  // src: GUESS (low)
@@ -360,8 +360,8 @@ char Script::Run(TESForm* form /* src: GUESS (medium) */, long long a3 /* src: G
             this->questScriptDelay = scriptDelay;
         }
     }
-    if ((char*)tls->currentScript == (char*)this)
-        tls->currentScript = 0;
+    if ((char*)tls->lastRefSearchScript == (char*)this)
+        tls->lastRefSearchScript = 0;
     Struct_140343960_p* p = (Struct_140343960_p*)&this->refObjects;  // src: GUESS (medium) refObjects list head
     if (p) {
         do {
@@ -587,8 +587,8 @@ __int64 Script::ClearRefObjects() {
     SKD_FN(140346560);
     ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (low)
     __int64 ret = (__int64)tls;  // src: GUESS (low)
-    if ((char*)tls->unk608 == (char*)this)
-        tls->unk608 = 0;
+    if ((char*)tls->lastRefSearchScript == (char*)this)
+        tls->lastRefSearchScript = 0;
     Struct_140343960_p* refList = (Struct_140343960_p*)&this->refObjects;  // src: GUESS (medium) (BSSimpleList at +0x60)
     if (refList != 0) {
         for (;;) {
@@ -624,7 +624,7 @@ void Script::ClearVariables() {
         while (!sub_140346ba0((char*)list)) {
             Opaque_140346630_variable* variable = (Opaque_140346630_variable*)list->variable;  // src: GUESS (medium) (head item of the list)
             if (variable) {
-                FreeBlockAndNull(&((Struct_140346630_variable*)variable)->unk18);
+                FreeBlockAndNull(&((Struct_140346630_variable*)variable)->name);
                 operator_delete_sized(variable, 0x28);
             }
             Struct_140343960_p* nextNode = (Struct_140343960_p*)list->next;  // src: GUESS (medium) (list next pointer)
@@ -729,7 +729,7 @@ bool Script::GameModeFunction(SCRIPT_PARAMETER* self /* src: GUESS (low) */, voi
     (void)result;
     Struct_140352f10_manager* manager = (Struct_140352f10_manager*)UI_pInstance;  // src: GUESS (medium) global manager object
     // count at +0x160; zero or missing manager yields 1.0
-    *result = manager && manager->unk160 > 0 ? 0.0 : kDouble_1;
+    *result = manager && manager->numPausesGame > 0 ? 0.0 : kDouble_1;
     return true;
 }
 

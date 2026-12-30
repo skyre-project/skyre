@@ -8,7 +8,7 @@ struct Opaque_141568f00_context;
 namespace {
 // Struct_141568f00_list: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141568f00_list {
-    void* unk00;  // 00
+    void* lights;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned int countA;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
@@ -30,7 +30,7 @@ extern "C" bool sub_141568f00(Struct_141568f00_list* list /* src: GUESS (low) */
         size_t byteOffset = 0;  // src: GUESS (medium)
         size_t remaining = countB;  // src: GUESS (medium)
         do {
-            BSLight* item = (BSLight*)*(void**)((char*)list->unk00 + byteOffset);  // src: GUESS (medium)
+            BSLight* item = (BSLight*)*(void**)((char*)list->lights + byteOffset);  // src: GUESS (medium)
             if (item) {
                 float result = BSLight_ComputeLuminance(item, context, raised);  // src: GUESS (medium)
                 float prevMax = runningMax;  // src: GUESS (medium)

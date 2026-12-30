@@ -59,7 +59,7 @@ static_assert(sizeof(Struct_140fafe20_node) == 0x18, "Struct_140fafe20_node layo
 namespace {
 // Struct_140fafe20_match: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140fafe20_match {
-    Struct_140fafe20_unk00* unk00;  // 00
+    Struct_140fafe20_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     void* name;  // 10  src: GUESS (medium)
 };
@@ -156,7 +156,7 @@ bool NiPSysFieldMagnitudeCtlr::InterpTargetIsCorrectType(NiObjectNET* ctx /* src
         if (!node)
             return 0;
     }
-    Struct_140fafe20_entry* entry = (Struct_140fafe20_entry*)(*(void* (**)(void*))(match->unk00)->unk10)(match);  // src: GUESS (medium) vcall returns list head
+    Struct_140fafe20_entry* entry = (Struct_140fafe20_entry*)(*(void* (**)(void*))(match->vtbl)->unk10)(match);  // src: GUESS (medium) vcall returns list head
     if (entry) {
         while ((char*)entry != NiPSysFieldModifier_ms_RTTI) {
             entry = entry->next;

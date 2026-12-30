@@ -10,7 +10,7 @@ namespace {
 // Struct_141177280_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141177280_owner {
     unsigned char _pad_0[0x110];
-    unsigned char unk110[0x8];  // 110  src: SHAPE (embedded object: address only)
+    unsigned char entryTable[0x8];  // 110  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141177280_owner) == 0x118, "Struct_141177280_owner layout");
 }
@@ -58,7 +58,7 @@ void AcquireTableLock_141177280(Struct_1411758a0* table) {
 extern "C" int sub_141177280(Struct_141177280_owner* owner /* src: GUESS (low) */, Struct_140ec9c20* key /* src: GUESS (low) */, Opaque_141177280_a3* recordOut /* src: GUESS (low) */) throw(...) {
     RecordPath_141177280 path;  // src: GUESS (medium) 192-byte scope object
     BSResource_Table_FindOrCreateRecord(&path, key, recordOut);
-    Struct_1411758a0* lockTable = (Struct_1411758a0*)&owner->unk110;  // src: GUESS (medium) spin-lock table
+    Struct_1411758a0* lockTable = (Struct_1411758a0*)&owner->entryTable;  // src: GUESS (medium) spin-lock table
     AcquireTableLock_141177280(lockTable);
     void** slot = BSResource_EntryDB_FindSlot(lockTable, key, g_BSResource_QTombstone_deadbeef);  // src: GUESS (medium) table slot for key
     if (slot && g_BSResource_QTombstone_deadbeef != (char*)*slot) {

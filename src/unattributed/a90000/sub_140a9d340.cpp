@@ -8,7 +8,7 @@ namespace {
 // Struct_140a9d340_s: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140a9d340_s {
     unsigned char _pad_0[0xAA4];
-    unsigned char unkAA4[0x4];  // AA4  src: SHAPE (embedded object: address only)
+    unsigned char bitLengthFreqs[0x4];  // AA4  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a9d340_s) == 0xAA8, "Struct_140a9d340_s layout");
 }
@@ -29,14 +29,14 @@ extern "C" void sub_140a9d340(Struct_140a97980* s /* src: GUESS (low) */, unsign
             unsigned int nxt = nextlen;  // src: GUESS (medium) (copy of next Len)
             if (max_count <= run_count || cur != nxt) {
                 if (run_count < min_count) {
-                    *(unsigned short*)((char*)((Struct_140a9d340_s*)s)->unkAA4 + (unsigned long long)curlen * 4) += (unsigned short)run_count;
+                    *(unsigned short*)((char*)((Struct_140a9d340_s*)s)->bitLengthFreqs + (unsigned long long)curlen * 4) += (unsigned short)run_count;
                 } else if (cur == 0) {
                     if (run_count < 0xB)
                         s->unkAE8 = (short)s->unkAE8 + 1;
                     else
                         s->unkAEC = (short)s->unkAEC + 1;
                 } else {
-                    if (cur != prevlen) *(unsigned short*)((char*)((Struct_140a9d340_s*)s)->unkAA4 + (unsigned long long)curlen * 4) += 1;
+                    if (cur != prevlen) *(unsigned short*)((char*)((Struct_140a9d340_s*)s)->bitLengthFreqs + (unsigned long long)curlen * 4) += 1;
                     s->unkAE4 = (short)s->unkAE4 + 1;
                 }
                 run_count = 0;

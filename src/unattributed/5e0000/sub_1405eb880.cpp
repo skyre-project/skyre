@@ -6,7 +6,7 @@ namespace {
 struct Struct_1405eb880_obj {
     int flags;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];
-    unsigned char unk08[0x10];          // 08  src: SHAPE (embedded object: address only)
+    unsigned char entries[0x10];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     int count;                          // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
@@ -19,7 +19,7 @@ extern "C" void sub_1405eb880(Struct_1405eb880_obj* self, int index /* src: GUES
     int count = obj->count;  // src: GUESS (medium)
     int* countPtr = &obj->count;  // src: GUESS (medium)
     int flags = obj->flags;  // src: GUESS (low)
-    char* data = (char*)&obj->unk08;  // src: GUESS (low)
+    char* data = (char*)&obj->entries;  // src: GUESS (low)
     if (removeCount == count) {
         // Removing everything: reset the count, but only if there is storage.
         if (flags >= 0) data = *(char**)data;

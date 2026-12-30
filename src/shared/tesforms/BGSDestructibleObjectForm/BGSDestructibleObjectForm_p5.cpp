@@ -17,7 +17,7 @@ namespace {
 // Struct_1401d3690_obj: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1401d3690_obj {
     unsigned char _pad_0[0x1A];
-    signed char unk1A;  // 1A
+    signed char formType;  // 1A  src: GUESS (low) (field of TESForm)
 };
 static_assert(sizeof(Struct_1401d3690_obj) == 0x1B, "Struct_1401d3690_obj layout");
 }
@@ -26,7 +26,7 @@ namespace {
 // Struct_1401d3690_srcObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401d3690_srcObj {
     unsigned char _pad_0[0xB8];
-    long long unkB8;  // B8
+    long long valueOwner;  // B8  src: GUESS (medium)
 };
 }
 typedef float (*VFf)(void*, int);
@@ -37,9 +37,9 @@ unsigned long long BGSDestructibleObjectForm::GetMaxHealth(char* obj /* src: GUE
     TESForm* self = (TESForm*)this;
     if (obj != 0) {
         Struct_1401d3690_srcObj* srcObj = 0;  // src: GUESS (low) (override object chosen by the '>' marker)
-        if ((char)((Struct_1401d3690_obj*)obj)->unk1A == '>') srcObj = (Struct_1401d3690_srcObj*)obj;
+        if ((char)((Struct_1401d3690_obj*)obj)->formType == '>') srcObj = (Struct_1401d3690_srcObj*)obj;
         if (srcObj != 0) {
-            long long* t = &srcObj->unkB8;  // src: GUESS (low) (sub-object at +0xb8, dispatched through its vtable)
+            long long* t = &srcObj->valueOwner;  // src: GUESS (low) (sub-object at +0xb8, dispatched through its vtable)
             float f = ((VFf)(*(const ActorValueOwner_vtbl**)t)->GetBaseActorValue)(t, 0x18);  // src: GUESS (low) (vtable slot 3 result, truncated to a value); class: GUESS (confidence: medium) (read, not recorded)
             return (long long)f;
         }

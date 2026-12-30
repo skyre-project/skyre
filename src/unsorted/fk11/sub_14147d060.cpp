@@ -46,7 +46,7 @@ static_assert(sizeof(Struct_14147d060_v3_unk240) == 0x98, "Struct_14147d060_v3_u
 namespace {
 // Struct_14147d060_v3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14147d060_v3 {
-    unsigned long long unk00;  // 00
+    unsigned long long vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];
     unsigned char taskList[0x130];         // 18  src: GUESS (medium)
     unsigned long long unk148;          // 148
@@ -132,7 +132,7 @@ extern "C" void sub_14147d060(Struct_14147d060_a1* owner /* src: GUESS (low) */,
     MsgGuard guard{(uint64_t*)object};
     Struct_14147d060_v3* unk00 = (Struct_14147d060_v3*)owner->connection;
     if (object->errorCode) {
-        (*(void (**)(char*))(unk00->unk00 + 0x28))((char*)unk00);
+        (*(void (**)(char*))(unk00->vtbl + 0x28))((char*)unk00);
         Struct_14147d060_v4* lastError = (Struct_14147d060_v4*)&unk00->context->unk90;
         lastError->unk18 = 0;
         lastError->unk20 = 0;

@@ -16,7 +16,7 @@ namespace {
 // Struct_1407db1c0_g_BGSDefaultObjectManager_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1407db1c0_g_BGSDefaultObjectManager_h {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20
+    unsigned char objects[0x8];  // 20  src: GUESS (low) (field of BGSDefaultObjectManager)
 };
 }
 
@@ -236,7 +236,7 @@ bool Actor::PerformDefaultAction(int* id /* src: GUESS (medium) */, Opaque_1407d
         }
     }
     // table slot is only valid when its flag byte (+0xbc0) is set; otherwise use null
-    Opaque_1407db1c0_action* action = (Opaque_1407db1c0_action*)(g_BGSDefaultObjectManager[index + 0xbc0] ? ((void**)((Struct_1407db1c0_g_BGSDefaultObjectManager_h*)g_BGSDefaultObjectManager)->unk20)[index] : 0);  // src: GUESS (medium)
+    Opaque_1407db1c0_action* action = (Opaque_1407db1c0_action*)(g_BGSDefaultObjectManager[index + 0xbc0] ? ((void**)((Struct_1407db1c0_g_BGSDefaultObjectManager_h*)g_BGSDefaultObjectManager)->objects)[index] : 0);  // src: GUESS (medium)
     ActionData ad((void*)this, (void*)action);
     bool result = BGSActionData_ValidateAnimEvent(g_Main_Init_ptr_4, &ad);  // src: GUESS (medium)
     BSFixedString_assign_b11e0(outEvent, &ad.animEvent);

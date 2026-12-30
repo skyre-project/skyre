@@ -7,8 +7,8 @@
 namespace {
 // Struct_140bd8f20_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bd8f20_a1 {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* buffer;                        // 00  src: GUESS (medium)
+    unsigned int count;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140bd8f20_a1) == 0x10, "Struct_140bd8f20_a1 layout");
@@ -33,8 +33,8 @@ extern "C" void* hkLifoAllocator_slowBlockFree(void* p, void* v, int n);  // 140
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_140bd8f20(Struct_140bd8f20_a1* self) {
     try {
-        char* unk00 = (char*)self->unk00;
-        int alignedSize = (self->unk08 * 6u + 0x7Fu) & 0xFFFFFF80u;
+        char* unk00 = (char*)self->buffer;
+        int alignedSize = (self->count * 6u + 0x7Fu) & 0xFFFFFF80u;
         hkMemoryRouter* result = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         int size = (alignedSize + 0xF) & (int)0xFFFFFFF0;
         if (alignedSize > result->stack.slabSize ||

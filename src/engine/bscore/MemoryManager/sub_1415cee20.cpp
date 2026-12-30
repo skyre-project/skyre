@@ -8,14 +8,14 @@ namespace {
 // Struct_1415cee20_entry: the fields this function uses of a table entry (unk<offset>), size is the known prefix; src: SHAPE (a view, class not known)
 struct Struct_1415cee20_entry {
     unsigned char _pad_0[0x50];
-    int unk50;  // 50  // src: GUESS (medium) (key compared with the searched key)
+    int categoryType;  // 50  // src: GUESS (medium) (key compared with the searched key); name src: GUESS (medium)
     unsigned char _pad_54[0xC];
-    unsigned char unk60;  // 60  // src: GUESS (medium) (set to 1 on the matching entry)
+    unsigned char isComplete;  // 60  // src: GUESS (medium) (set to 1 on the matching entry); name src: GUESS (low)
     unsigned char _pad_61[0x3];
 };
 static_assert(sizeof(Struct_1415cee20_entry) == 0x64, "Struct_1415cee20_entry layout");
-static_assert(offsetof(Struct_1415cee20_entry, unk50) == 0x50, "Struct_1415cee20_entry.unk50 offset");
-static_assert(offsetof(Struct_1415cee20_entry, unk60) == 0x60, "Struct_1415cee20_entry.unk60 offset");
+static_assert(offsetof(Struct_1415cee20_entry, categoryType) == 0x50, "Struct_1415cee20_entry.unk50 offset");
+static_assert(offsetof(Struct_1415cee20_entry, isComplete) == 0x60, "Struct_1415cee20_entry.unk60 offset");
 }
 
 extern "C" unsigned int DAT_14369adc0;  // number of entries in the table
@@ -31,8 +31,8 @@ extern "C" unsigned int sub_1415cee20(void* unused /* src: GUESS (high) (not rea
     const int key = **keyRef;
     for (; index < count; ++index) {
         Struct_1415cee20_entry* entry = g_Marketplace_GetSideBarNodeForCommand_BSTArrayHeapAllocator[index];
-        if (entry->unk50 == key) {
-            entry->unk60 = 1;
+        if (entry->categoryType == key) {
+            entry->isComplete = 1;
             break;
         }
     }

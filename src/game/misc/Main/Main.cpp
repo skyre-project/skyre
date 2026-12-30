@@ -336,7 +336,7 @@ namespace {
 // Struct_140656d10_tls: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140656d10_tls {
     unsigned char _pad_0[0x768];
-    unsigned int unk768;  // 768
+    unsigned int memContext;  // 768  // src: LE_MAP (etMemContextS)
     unsigned char _pad_76C[0x4];
 };
 static_assert(sizeof(Struct_140656d10_tls) == 0x770, "Struct_140656d10_tls layout");
@@ -365,7 +365,7 @@ static_assert(sizeof(Struct_14065c910_roomData) == 0x128, "Struct_14065c910_room
 namespace {
 // Struct_1406514e0_secondaryTaskQueue: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1406514e0_secondaryTaskQueue {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     int unk08;                          // 08
     unsigned char _pad_C[0x4];
     void* heap;                        // 10  src: GUESS (medium)
@@ -680,7 +680,7 @@ namespace {
 struct TagScope_140656d10 {
     char* tls;
     unsigned old;
-    ~TagScope_140656d10() { ((ModuleTls*)tls)->allocTag = old; }
+    ~TagScope_140656d10() { ((ModuleTls*)tls)->memContext = old; }
 };
 }
 struct Holder;
@@ -1063,7 +1063,7 @@ Main* Main::Construct(long long hwnd /* src: GUESS (medium) */, long long hInsta
     Struct_1406514e0_secondaryTaskQueue* taskQueue = (Struct_1406514e0_secondaryTaskQueue*)&this->taskQueue;  // src: GUESS (medium)
     ScrapHeap_ctor(&this->packedTaskHeap, Return0x4000000_3bce0(), 0x10000, "ScrapHeap PackedTask");
     taskQueue->unk08 = 0;
-    taskQueue->unk00 = vtbl_141914118;
+    taskQueue->vtbl = vtbl_141914118;
     taskQueue->heap = &this->packedTaskHeap;
     taskQueue->head = 0;
     taskQueue->tail = &taskQueue->head;
@@ -1074,7 +1074,7 @@ Main* Main::Construct(long long hwnd /* src: GUESS (medium) */, long long hInsta
     Struct_1406514e0_secondaryTaskQueue* secondaryTaskQueue = (Struct_1406514e0_secondaryTaskQueue*)&this->secondaryTaskQueue;  // src: GUESS (medium)
     ScrapHeap_ctor(&this->secondaryPackedTaskHeap, Return0x4000000_3bce0(), 0x10000, "ScrapHeap SecondaryPackedTask");
     secondaryTaskQueue->unk08 = 0;
-    secondaryTaskQueue->unk00 = vtbl_141914118;
+    secondaryTaskQueue->vtbl = vtbl_141914118;
     secondaryTaskQueue->heap = &this->secondaryPackedTaskHeap;
     secondaryTaskQueue->head = 0;
     secondaryTaskQueue->tail = &secondaryTaskQueue->head;
@@ -1462,9 +1462,9 @@ long long Main::DrawWorld(unsigned flags /* src: GUESS (low) */, unsigned unused
     SKD_FN(140656d10);
     unsigned idx /* src: GUESS (medium) */ = g_tls_index;
     Struct_140656d10_tls* tls /* src: GUESS (medium) */ = (Struct_140656d10_tls*)((char**)__readgsqword(0x58))[idx];
-    unsigned old /* src: GUESS (medium) */ = tls->unk768;
+    unsigned old /* src: GUESS (medium) */ = tls->memContext;
     TagScope_140656d10 g{(char*)tls, old};
-    tls->unk768 = 0x1A;
+    tls->memContext = 0x1A;
     BSCompoundFrustum_bAllocateFromCache = 1;
     // cached camera pointer (NiCamera* at BSSceneGraph+0x128), used for the view-float copies below
     g_pNiCamera_4 = (char*)Main_spWorldRoot->camera;

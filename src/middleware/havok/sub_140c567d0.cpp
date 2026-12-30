@@ -10,7 +10,7 @@ namespace {
 // Struct_140c567d0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c567d0_self {
     unsigned char _pad_0[0x20];
-    char* unk20;  // 20
+    char* shapeContainerVtable;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c567d0_self) == 0x28, "Struct_140c567d0_self layout");
 }
@@ -20,13 +20,13 @@ extern "C" hkpMeshShape* sub_140c567d0(hkpMeshShape* self, int f) {
     *(char**)self = hkpShape_vftable;
     if (f) self->type = 0;
     *(char**)self = hkpShapeCollection_vftable;
-    ((Struct_140c567d0_self*)self)->unk20 = hkpShapeCollection_vftable_20;
+    ((Struct_140c567d0_self*)self)->shapeContainerVtable = hkpShapeCollection_vftable_20;
     if (f) {
         self->type = 7;
         self->collectionType = 3;
     }
     *(char**)self = hkpMeshShape_vftable;
-    ((Struct_140c567d0_self*)self)->unk20 = hkpMeshShape_vftable_20;
+    ((Struct_140c567d0_self*)self)->shapeContainerVtable = hkpMeshShape_vftable_20;
     if (f) {
         long long off = 0;
         for (int i = 0; i < self->subparts.size; ++i, off += 0x50) {

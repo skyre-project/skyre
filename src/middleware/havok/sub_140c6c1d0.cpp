@@ -6,7 +6,7 @@ namespace {
 // Struct_140c6c1d0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c6c1d0_a1 {
     unsigned char _pad_0[0xC];
-    int unk0C;  // 0C
+    int hashMask;  // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c6c1d0_a1) == 0x10, "Struct_140c6c1d0_a1 layout");
 }
@@ -18,7 +18,7 @@ extern "C" int hkMapBase_hkDataObject_Handle_int_findKey_6baf0(void* self, void*
 extern "C" int sub_140c6c1d0(Struct_140c6c1d0_a1* self, void* keyPtr /* src: GUESS (medium) */) {
     __m128 keyVec = _mm_loadu_ps((const float*)keyPtr);
     int r = hkMapBase_hkDataObject_Handle_int_findKey_6baf0(self, &keyVec);
-    if (r > self->unk0C) return 1;
+    if (r > self->hashMask) return 1;
     hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_remove_6c210(self, r);
     return 0;
 }

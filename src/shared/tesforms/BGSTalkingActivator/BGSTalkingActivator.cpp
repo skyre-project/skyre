@@ -18,7 +18,7 @@ namespace {
 // Struct_140267460_apSaveGameBuffer: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140267460_apSaveGameBuffer {
     unsigned char _pad_0[0x1B];
-    unsigned char unk1B[0x5];  // 1B  src: SHAPE (embedded object: address only)
+    unsigned char changeFlags[0x5];  // 1B  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140267460_apSaveGameBuffer) == 0x20, "Struct_140267460_apSaveGameBuffer layout");
 }
@@ -200,7 +200,7 @@ unsigned int BGSTalkingActivator::Activate(TESObjectREFR* targetRef, TESObjectRE
 unsigned long long BGSTalkingActivator::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer /* name src: FO4_PDB */) {
     SKD_FN(140267460);
     this->TESObjectACTI::SaveGame((char*)apSaveGameBuffer);
-    unsigned int saveFlags = *(unsigned int*)((Struct_140267460_apSaveGameBuffer*)apSaveGameBuffer)->unk1B;  // src: GUESS (low) (dword read at buffer offset 0x1B)
+    unsigned int saveFlags = *(unsigned int*)((Struct_140267460_apSaveGameBuffer*)apSaveGameBuffer)->changeFlags;  // src: GUESS (low) (dword read at buffer offset 0x1B)
     unsigned int upperBits = saveFlags >> 0x17;  // src: GUESS (low)
     // bit 23 set: hand the save buffer off to the tag writer
     if (saveFlags & 0x800000)

@@ -561,7 +561,7 @@ namespace {
 // Struct_140911810_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140911810_unk00 {
     unsigned char _pad_0[0x1A];
-    unsigned char unk1A;  // 1A
+    unsigned char formType;  // 1A  src: GUESS (low) (field of TESForm)
 };
 static_assert(sizeof(Struct_140911810_unk00) == 0x1B, "Struct_140911810_unk00 layout");
 }
@@ -701,7 +701,7 @@ namespace {
 // Struct_1409112b0_owner: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409112b0_owner {
     unsigned char _pad_0[0x48];
-    void* unk48;  // 48
+    void* itemList;  // 48  src: GUESS (low) (field of ContainerMenu)
 };
 static_assert(sizeof(Struct_1409112b0_owner) == 0x50, "Struct_1409112b0_owner layout");
 }
@@ -808,8 +808,8 @@ namespace {
 // Struct_140913020_form: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140913020_form {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
+    unsigned char handleRefObject[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140913020_form) == 0x30, "Struct_140913020_form layout");
 }
@@ -1428,7 +1428,7 @@ L14:
         Struct_1409112b0* info = (Struct_1409112b0*)*(char**)&self->_args;  // src: GUESS (low)
         if ((unsigned char)(info->unk20 & 0x8f) != 3)
             goto L27;
-        if (((Struct_140911810_unk00*)target->unk00)->unk1A != 0x1b) {
+        if (((Struct_140911810_unk00*)target->unk00)->formType != 0x1b) {
             if (!ContainerMenu_TransferItem(menu, target, info->unk28, true)) {
                 if (menu->pcControlsReady) {
                     if (ContainerMenu_eMode == 2)
@@ -1716,7 +1716,7 @@ void ContainerMenu::UpdateItem3D() {
         g_pInventory3DManager->UnloadInventoryItem();
         return;
     }
-    Struct_140901360* loadedItem = (Struct_140901360*)((long long (*)(ItemList* p))ItemList_GetSelectedItem)((ItemList*)owner->unk48);  // src: GUESS (medium) lookup result from owner+0x48
+    Struct_140901360* loadedItem = (Struct_140901360*)((long long (*)(ItemList* p))ItemList_GetSelectedItem)((ItemList*)owner->itemList);  // src: GUESS (medium) lookup result from owner+0x48
     if (!loadedItem)
         return;
     if (!loadedItem->inventoryEntry)
@@ -1966,10 +1966,10 @@ long long ContainerMenu::AttemptPickpocket() {
     InventoryChanges* inventoryChanges = TESObjectREFR_MakeInventoryChanges((long long)form);  // src: GUESS (medium)
     long long result = ((long long (*)(char* a, void* b, void* c))InventoryListUtils_AddAllItems)((char*)menu->itemList, inventoryChanges, &rec);  // src: GUESS (low)
     if (form) {
-        unsigned refCount = _InterlockedExchangeAdd((volatile long*)((Struct_140913020_form*)form)->unk28, -1) - 1;  // src: GUESS (medium)
+        unsigned refCount = _InterlockedExchangeAdd((volatile long*)((Struct_140913020_form*)form)->refCount, -1) - 1;  // src: GUESS (medium)
         result = refCount;
         if ((refCount & 0x3ff) == 0) {
-            char* obj = (char*)((Struct_140913020_form*)form)->unk20;  // src: GUESS (low)
+            char* obj = (char*)((Struct_140913020_form*)form)->handleRefObject;  // src: GUESS (low)
             return ((long long (*)(char*))(*(const NiRefObject_vtbl**)obj)->DeleteThis)(obj);
         }
     }

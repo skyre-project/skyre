@@ -7,7 +7,7 @@
 namespace {
 // Struct_140461680_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140461680_entry {
-    unsigned long long unk00;           // 00
+    unsigned long long key;           // 00  src: GUESS (medium)
     void* valueObj;                        // 08  src: GUESS (low)
     void* next;                        // 10  src: GUESS (medium)
 };
@@ -34,7 +34,7 @@ extern "C" unsigned long long sub_140461680(void) {
         if (entry->next) {
             result = key;
             // Walk the collision chain until the key matches or the chain sentinel is reached.
-            while (entry->unk00 != key) {
+            while (entry->key != key) {
                 entry = (Struct_140461680_entry*)entry->next;
                 if ((char*)entry == (char*)self->endMarker)
                     return result;

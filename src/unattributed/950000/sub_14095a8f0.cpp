@@ -11,7 +11,7 @@ namespace {
 // Struct_14095a8f0_DAT_143230530: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14095a8f0_DAT_143230530 {
     unsigned char _pad_0[0x11];
-    unsigned char unk11[0x7];  // 11  src: SHAPE (embedded object: address only)
+    unsigned char resetGame[0x7];  // 11  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of Main)
 };
 static_assert(sizeof(Struct_14095a8f0_DAT_143230530) == 0x18, "Struct_14095a8f0_DAT_143230530 layout");
 }
@@ -153,7 +153,7 @@ extern "C" char sub_14095a8f0(unsigned char mode /* src: GUESS (low) */) {
                 }
             }
             ((unsigned long long (*)(long long*))WritePluginsFile)((long long*)&entries);
-            *(unsigned short*)((Struct_14095a8f0_DAT_143230530*)appMain)->unk11 = 0x101;
+            *(unsigned short*)((Struct_14095a8f0_DAT_143230530*)appMain)->resetGame = 0x101;
         }
     }
     return result;

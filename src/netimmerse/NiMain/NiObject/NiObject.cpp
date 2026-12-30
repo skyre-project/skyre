@@ -87,7 +87,7 @@ namespace {
 // Struct_140404ea0_referencedObject: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140404ea0_referencedObject {
     unsigned char _pad_0[0x240];
-    float unk240;  // 240
+    float linearVelocity;  // 240  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140404ea0_referencedObject) == 0x244, "Struct_140404ea0_referencedObject layout");
 }
@@ -105,7 +105,7 @@ namespace {
 // Struct_140edca00_b: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140edca00_b {
     unsigned char _pad_0[0x38];
-    unsigned char unk38[0x8];  // 38  src: SHAPE (embedded object: address only)
+    unsigned char processMap[0x8];  // 38  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140edca00_b) == 0x40, "Struct_140edca00_b layout");
 }
@@ -153,7 +153,7 @@ namespace {
 // Struct_141517920_ctx: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141517920_ctx {
     unsigned char _pad_0[0x8];
-    unsigned char unk08;  // 08
+    unsigned char alphaThreshold;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141517920_ctx) == 0x9, "Struct_141517920_ctx layout");
 }
@@ -162,7 +162,7 @@ namespace {
 // Struct_141517ec0_state: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141517ec0_state {
     unsigned char _pad_0[0x8];
-    char* unk08;                        // 08
+    char* projectedColor;                        // 08  src: GUESS (medium)
     char* unk10;                        // 10
 };
 static_assert(sizeof(Struct_141517ec0_state) == 0x18, "Struct_141517ec0_state layout");
@@ -172,7 +172,7 @@ namespace {
 // Struct_141518220_limit: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141518220_limit {
     unsigned char _pad_0[0x4];
-    unsigned char unk04[0x4];  // 04  src: SHAPE (embedded object: address only)
+    unsigned char checkAlpha[0x4];  // 04  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_141518220_limit) == 0x8, "Struct_141518220_limit layout");
 }
@@ -246,7 +246,7 @@ namespace {
 // Struct_1402d04f0_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402d04f0_target {
     unsigned char _pad_0[0x130];
-    unsigned long long unk130;  // 130
+    unsigned long long shaderProperty;  // 130  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1402d04f0_target) == 0x138, "Struct_1402d04f0_target layout");
 }
@@ -282,9 +282,9 @@ namespace {
 // Struct_140fdf350_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fdf350_node {
     unsigned char _pad_0[0x118];
-    void* unk118;  // 118
+    void* children;  // 118  src: GUESS (medium)
     unsigned char _pad_120[0x2];
-    unsigned short unk122;  // 122
+    unsigned short childCount;  // 122  src: GUESS (medium)
     unsigned char _pad_124[0x4];
 };
 static_assert(sizeof(Struct_140fdf350_node) == 0x128, "Struct_140fdf350_node layout");
@@ -317,7 +317,7 @@ namespace {
 // Struct_141517920_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141517920_node {
     unsigned char _pad_0[0x120];
-    Struct_141517920_extra* unk120;  // 120
+    Struct_141517920_extra* alphaProperty;  // 120  src: GUESS (low) (field of BSGeometry)
 };
 static_assert(sizeof(Struct_141517920_node) == 0x128, "Struct_141517920_node layout");
 }
@@ -326,7 +326,7 @@ namespace {
 // Struct_1402f77f0_container: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402f77f0_container {
     unsigned char _pad_0[0x118];
-    long long unk118;  // 118
+    long long children;  // 118  src: GUESS (medium)
     unsigned char _pad_120[0x2];
     unsigned short childCount;  // 122  src: GUESS (low)
     unsigned char _pad_124[0x4];
@@ -353,7 +353,7 @@ namespace {
 struct Struct_141534900_uvData {
     void* unk00;  // 00
     unsigned char _pad_8[0x38];
-    void* unk40;  // 40
+    void* properties;  // 40  src: GUESS (low)
     unsigned char _pad_48[0x8];
     unsigned int count;  // 50  src: GUESS (low)
     unsigned char _pad_54[0x4];
@@ -368,7 +368,7 @@ struct Struct_1402f78b0_target {
     unsigned char _pad_8[0xEC];
     unsigned int flags;  // F4  src: GUESS (medium)
     unsigned char _pad_F8[0x20];
-    void* unk118;  // 118
+    void* children;  // 118  src: GUESS (medium)
     unsigned char _pad_120[0x2];
     unsigned short childCount;  // 122  src: GUESS (low)
     unsigned char _pad_124[0x4];
@@ -585,12 +585,12 @@ unsigned int NiObject::TraverseScenegraphGeometries(const unsigned char* enable 
     Struct_140fdf350_node* node = (Struct_140fdf350_node*)getNode(self);  // src: GUESS (medium)
     if (node) {
         unsigned int i = 0;  // src: GUESS (high)
-        unsigned int count = node->unk122;  // src: GUESS (medium)
+        unsigned int count = node->childCount;  // src: GUESS (medium)
         if (count) {
             do {
                 if (res == 1)
                     break;
-                void** children = (void**)node->unk118;  // src: GUESS (medium)
+                void** children = (void**)node->children;  // src: GUESS (medium)
                 res = BSVisit_TraverseScenegraphGeometries_FloraAlphaTestSetter((NiAVObject*)(children[i]), enable);
                 ++i;
             } while (i < count);
@@ -611,14 +611,14 @@ unsigned long long NiObject::TraverseScenegraphAVObjects(unsigned long long ctx 
     if (res == 2) return 0;
     Struct_140fdf350_node* node = (Struct_140fdf350_node*)self->AsNode();  // src: GUESS (medium) object returned by vtbl slot 3
     if (node != 0) {
-        unsigned short childCount = node->unk122;  // src: GUESS (medium) child count
+        unsigned short childCount = node->childCount;  // src: GUESS (medium) child count
         unsigned long long curResult = result;  // src: GUESS (medium) running value
         unsigned long long byteOff = 0;  // src: GUESS (medium) offset into child array
         unsigned int idx = 0;  // src: GUESS (medium) loop counter
         if (childCount != 0) {
             do {
                 if ((int)curResult == 1) return curResult;
-                char* childArray = (char*)node->unk118;  // src: GUESS (medium) child pointer array
+                char* childArray = (char*)node->children;  // src: GUESS (medium) child pointer array
                 NiObject* childObj = (NiObject*)*(void***)(childArray + byteOff);  // src: GUESS (medium) current child
                 result = ::BSVisit_TraverseScenegraphAVObjects_DoAddDecal((NiNode*)childObj, ctx);
                 unsigned int nextIdx = idx + 1;  // src: GUESS (low) next loop index
@@ -703,7 +703,7 @@ unsigned int NiObject::TraverseScenegraphObjects_14025bfe0(unsigned int (*callba
     if (target != nullptr) {
         unsigned int result = callback(target);  // src: GUESS (medium)
         if ((int)result != 2) {
-            unsigned short count = target->unk122;  // src: GUESS (medium)
+            unsigned short count = target->childCount;  // src: GUESS (medium)
             u64 acc = result;  // src: GUESS (low)
             u64 offset = 0;  // src: GUESS (low)
             if (count != 0) {
@@ -714,7 +714,7 @@ unsigned int NiObject::TraverseScenegraphObjects_14025bfe0(unsigned int (*callba
                     if ((int)result == 1) {
                         return result;
                     }
-                    NiObject* childPtr = (NiObject*)*(void***)((char*)target->unk118 + offset);  // src: GUESS (medium)
+                    NiObject* childPtr = (NiObject*)*(void***)((char*)target->children + offset);  // src: GUESS (medium)
                     if (childPtr != nullptr) {
                         result = BSVisit_TraverseScenegraphObjects_5bfe0((NiNode*)childPtr, callback);
                     }
@@ -749,7 +749,7 @@ int NiObject::sub_1402d04f0(uintptr_t** ctx /* src: GUESS (medium) */) {
                 // Match: write the value from ctx[1] into the target's slot at +0x28.
                 Struct_1402d04f0_target* target = (Struct_1402d04f0_target*)ctx[0];  // src: GUESS (medium)
                 u64* value = ctx[1];  // src: GUESS (medium)
-                ((Struct_1402d04f0_unk130*)target->unk130)->unk28 = *value;
+                ((Struct_1402d04f0_unk130*)target->shaderProperty)->unk28 = *value;
                 return 1;
             }
         }
@@ -838,7 +838,7 @@ unsigned long long NiObject::sub_1402f77f0(unsigned long long context /* src: GU
                 // early out once a child reports 1
                 if ((unsigned int)classValue == 1)
                     return classValue;  // src: GUESS (low)
-                result = ::sub_1402f77f0(((long long**)container->unk118)[(long long)index],
+                result = ::sub_1402f77f0(((long long**)container->children)[(long long)index],
                                          context);
                 classValue = (unsigned int)result;
                 ++index;
@@ -879,7 +879,7 @@ int NiObject::TraverseScenegraphNodes(char* flagPtr /* src: GUESS (medium) */) {
     for (unsigned int idx = 0; idx < childCount; idx++) {
         if (result == 1)
             return 1;  // early out once a child reports success
-        BSFadeNode* kid = (BSFadeNode*)((char**)target->unk118)[(size_t)idx];  // src: GUESS (medium) child array at +0x118
+        BSFadeNode* kid = (BSFadeNode*)((char**)target->children)[(size_t)idx];  // src: GUESS (medium) child array at +0x118
         if (kid)
             result = ::BSVisit_TraverseScenegraphNodes_CullAddonsFunctor(kid, flagPtr);
     }
@@ -981,7 +981,7 @@ unsigned long long NiObject::TraverseScenegraphAVObjects_03e60(unsigned long lon
             do {
                 if ((unsigned int)running == 1)
                     return running;  // src: GUESS (low)
-                result = BSVisit_TraverseScenegraphAVObjects_AddRemoveListenerFunctor(((long long**)childContainer->unk118)[(long long)i],
+                result = BSVisit_TraverseScenegraphAVObjects_AddRemoveListenerFunctor(((long long**)childContainer->children)[(long long)i],
                                        arg);
                 running = (unsigned int)result;
                 ++i;
@@ -1028,7 +1028,7 @@ void NiObject::ApplyVelocityToCollisionTree(float* velocity /* src: GUESS (mediu
                 if (linkedRaw->referencedObject == nullptr)
                     nodeOffset = ((float*)kVec4_Zero_copy2);
                 else
-                    nodeOffset = &((Struct_140404ea0_referencedObject*)linkedRaw->referencedObject)->unk240;  // src: GUESS (low)
+                    nodeOffset = &((Struct_140404ea0_referencedObject*)linkedRaw->referencedObject)->linearVelocity;  // src: GUESS (low)
                 for (int i = 0; i < 4; ++i) offsetVec[i] = offsetVec[i] + nodeOffset[i];  // src: GUESS (high) (loop index over the 4 components)
             }
             linked->SetAngularVelocity(offsetVec);
@@ -1074,7 +1074,7 @@ unsigned long long NiObject::sub_14043d930(char* flag /* src: GUESS (medium) */)
             if (childCount != 0) {
                 do {
                     if ((int)lastResult == 1) return lastResult;
-                    result = ::sub_14043d930((BSDynamicTriShape*)(*(void***)(byteOffset + child->unk118)), flag);
+                    result = ::sub_14043d930((BSDynamicTriShape*)(*(void***)(byteOffset + child->children)), flag);
                     nextIndex = (int)index + 1;
                     index = nextIndex;
                     byteOffset = byteOffset + 8;
@@ -1148,13 +1148,13 @@ unsigned long long NiObject::VisitWaterNodes(void** ctx /* src: GUESS (medium) *
     }
     Struct_140fdf350_node* node = (Struct_140fdf350_node*)self->AsNode();  // src: GUESS (medium) (child container node)
     if (node != 0) {
-        unsigned short n = node->unk122;  // src: GUESS (medium) (child count)
+        unsigned short n = node->childCount;  // src: GUESS (medium) (child count)
         if (n != 0) {
             unsigned int i = 0;  // src: GUESS (high) (loop index)
             unsigned long long off = 0;  // src: GUESS (high) (byte offset into child array)
             do {
                 if ((unsigned int)ret == 1) return ret;
-                BSFadeNode* child = (BSFadeNode*)*(void**)((char*)node->unk118 + off);  // src: GUESS (medium) (child pointer)
+                BSFadeNode* child = (BSFadeNode*)*(void**)((char*)node->children + off);  // src: GUESS (medium) (child pointer)
                 ret = DoAddWater_call(child, ctx);
                 off += 8;
                 ++i;
@@ -1182,13 +1182,13 @@ unsigned int NiObject::UnregisterRecursive(void* visitContext /* src: GUESS (med
     }
     Struct_140fdf350_node* node = (Struct_140fdf350_node*)self->AsNode();
     unsigned int ret = 0;
-    if (node != 0 && node->unk122 != 0) {
+    if (node != 0 && node->childCount != 0) {
         unsigned int i = 0;
         unsigned long long off = 0;
-        unsigned short n = node->unk122;
+        unsigned short n = node->childCount;
         do {
             if (ret == 1) return ret;
-            BSFadeNode* child = (BSFadeNode*)*(void**)((char*)node->unk118 + off);
+            BSFadeNode* child = (BSFadeNode*)*(void**)((char*)node->children + off);
             ret = BSVisit_TraverseScenegraphAVObjects_DoRemoveWater(child, visitContext);
             off += 8;
             ++i;
@@ -1259,7 +1259,7 @@ void NiObject::ProcessClone(long long b) {
     char flag = 1;  // src: GUESS (medium) passed by address as a true boolean flag
     char scratch;  // src: GUESS (low) output slot, value unused here
     NiObject* selfKey = this;  // src: GUESS (high) key is the address of this
-    ScatterMapU8_Set(((Struct_140edca00_b*)b)->unk38, &selfKey, &flag, &scratch);
+    ScatterMapU8_Set(((Struct_140edca00_b*)b)->processMap, &selfKey, &flag, &scratch);
 }
 
 // sub_140edd080  name: NiObject::~NiObject  // src: COMMONLIB (vtable slot 0x0: ~NiObject() override = default)
@@ -1294,13 +1294,13 @@ unsigned int NiObject::sub_140fdf350(unsigned char* flag /* src: GUESS (medium) 
     unsigned int result = 1;  // src: GUESS (high)
     Struct_140fdf350_node* node = (Struct_140fdf350_node*)(char*)self->AsNode();  // src: GUESS (low)
     if (node == 0) return result;
-    unsigned short childCount = node->unk122;  // src: GUESS (medium)
+    unsigned short childCount = node->childCount;  // src: GUESS (medium)
     if (childCount == 0) return result;
     unsigned int index = 0;  // src: GUESS (medium)
     unsigned long long childOffset = 0;  // src: GUESS (medium)
     do {
         if (result == 1) return result;
-        BSFadeNode* child = (BSFadeNode*)*(void**)((char*)node->unk118 + childOffset);  // src: GUESS (low)
+        BSFadeNode* child = (BSFadeNode*)*(void**)((char*)node->children + childOffset);  // src: GUESS (low)
         result = ((unsigned int (*)(BSFadeNode*, unsigned char* flag /* src: GUESS (medium) */))::sub_140fdf350)(child, flag);
         childOffset += 8;
         ++index;
@@ -1651,9 +1651,9 @@ unsigned long long NiObject::ApplyByteToMatchingChildren(void** ctx /* src: GUES
     if (self == nullptr) return 0;
     Struct_141517920_node* node = (Struct_141517920_node*)self->AsGeometry();  // src: GUESS (medium) (vslot 7 result)
     if (node != 0) {
-        NiAlphaProperty* extra = (NiAlphaProperty*)node->unk120;  // src: GUESS (low) (sub-object at +0x120)
+        NiAlphaProperty* extra = (NiAlphaProperty*)node->alphaProperty;  // src: GUESS (low) (sub-object at +0x120)
         if (extra != 0 && ((unsigned char (*)(void*))ctx[0])(node)) {
-            extra->alphaThreshold = ((Struct_141517920_ctx*)ctx)->unk08;
+            extra->alphaThreshold = ((Struct_141517920_ctx*)ctx)->alphaThreshold;
         }
     }
     NiNode* children = (NiNode*)self->AsNode();  // src: GUESS (medium) (vslot 3 child list)
@@ -1722,7 +1722,7 @@ unsigned int NiObject::sub_141517ec0(void* state /* src: GUESS (medium) */) {
                 ((void (*)(void* p, int id, bool b))BSShaderProperty_SetFlags)(shaderProp, 0x3c, true);
             *(__m128i*)&shaderProp->projectedUVParams.red = *(__m128i*)*(char**)state;
             char* vtbl = *(char**)shaderProp;  // src: GUESS (high)
-            *(__m128i*)&shaderProp->projectedUVColor.red = *(__m128i*)((Struct_141517ec0_state*)state)->unk08;
+            *(__m128i*)&shaderProp->projectedUVColor.red = *(__m128i*)((Struct_141517ec0_state*)state)->projectedColor;
             ((NiShadeProperty*)shaderProp)->SetupGeometry(geometryArg);
         }
         return 0;
@@ -1762,7 +1762,7 @@ unsigned long long NiObject::UpdateFadeRecursive(float* limit /* src: GUESS (med
         BSGeometry* host = (BSGeometry*)(self->AsGeometry());  // src: GUESS (medium)
         if (host != 0) {
             BSShaderProperty* payload = host->shaderProperty;  // src: GUESS (medium)
-            if (payload != 0 && (*((char*)((Struct_141518220_limit*)limit)->unk04) == 0 || *limit < payload->QMaterialAlpha())) {
+            if (payload != 0 && (*((char*)((Struct_141518220_limit*)limit)->checkAlpha) == 0 || *limit < payload->QMaterialAlpha())) {
                 // wake the payload only when its state word at +0x30 is idle
                 if (payload->material->uniqueCode == 0) payload->SetMaterial(payload->material, true);
                 payload->SetMaterialAlpha(*limit);
@@ -1831,7 +1831,7 @@ unsigned int NiObject::ApplyEffectShaderDataToNodeTree(char** ctx /* src: GUESS 
                 ((BSMaterialObject*)uvData)->EnsureLoaded();
                 unsigned int count = uvData->count;  // src: GUESS (medium)
                 if (count) {
-                    char** it = (char**)uvData->unk40;  // src: GUESS (medium)
+                    char** it = (char**)uvData->properties;  // src: GUESS (medium)
                     char** end = it + count;  // src: GUESS (medium)
                     for (; it != end; ++it) {
                         if (*it) {

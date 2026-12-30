@@ -14,7 +14,7 @@ namespace {
 // Struct_140ff5bf0_object: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ff5bf0_object {
     unsigned char _pad_0[0x128];
-    void* unk128;  // 128
+    void* shaderProperty;  // 128  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ff5bf0_object) == 0x130, "Struct_140ff5bf0_object layout");
 }
@@ -23,7 +23,7 @@ namespace {
 // Struct_140ff5ad0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ff5ad0_node {
     unsigned char _pad_0[0x100];
-    unsigned char unk100[0x8];  // 100  src: SHAPE (embedded object: address only)
+    unsigned char next[0x8];  // 100  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ff5ad0_node) == 0x108, "Struct_140ff5ad0_node layout");
 }
@@ -112,7 +112,7 @@ void BSGeometryListCullingProcess::ReleasePools() {
             if (node) {
                 uintptr_t next;  // src: GUESS (medium)
                 do {
-                    next = *(uintptr_t*)&node->unk100;
+                    next = *(uintptr_t*)&node->next;
                     if ((uintptr_t)node == pool->tail) {
                         pool->field_20 = 0;
                         pool->cur = 0;
@@ -121,7 +121,7 @@ void BSGeometryListCullingProcess::ReleasePools() {
                     } else {
                         pool->cur = next;
                     }
-                    *(uintptr_t*)&node->unk100 = pool->free_list;
+                    *(uintptr_t*)&node->next = pool->free_list;
                     pool->free_list = pool->head;
                     pool->head = next;
                     node = (Struct_140ff5ad0_node*)next;
@@ -152,7 +152,7 @@ long long BSGeometryListCullingProcess::AppendNonAccum(NiAVObject* object) {
                 _InterlockedIncrement((volatile long*)&object->_refCount);  // addref the stored object
         }
         if (this->appendLightState) {
-            void* slotObj = ((Struct_140ff5bf0_object*)object)->unk128;  // src: GUESS (low)
+            void* slotObj = ((Struct_140ff5bf0_object*)object)->shaderProperty;  // src: GUESS (low)
             return ((long long (*)(void*, int))(*(const BSShaderProperty_vtbl**)slotObj)->SetLightState)(slotObj, *(int*)&this->appendLightState);  // class: GUESS (confidence: medium) (read, not recorded)
         }
         return result;

@@ -85,7 +85,7 @@ namespace {
 // Struct_1407f4e80_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407f4e80_ref {
     unsigned char _pad_0[0x18];
-    unsigned int unk18;  // 18
+    unsigned int targetHandle;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407f4e80_ref) == 0x1C, "Struct_1407f4e80_ref layout");
 }
@@ -606,7 +606,7 @@ namespace {
 // Struct_1407f4c80_child: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407f4c80_child {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char filterInfo[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407f4c80_child) == 0x28, "Struct_1407f4c80_child layout");
 }
@@ -873,7 +873,7 @@ unsigned long long MissileProjectile::Initialize3D() {
             {
                 RefGuard guard;  // src: GUESS (high)
                 // BSPointerHandle::GetAndInvalidate
-                BSPointerHandleManagerInterface_GetSmartPointer(&ref->unk18, (char**)&found);
+                BSPointerHandleManagerInterface_GetSmartPointer(&ref->targetHandle, (char**)&found);
                 guarded = (char*)found;
                 guard.p = guarded;
                 if (found) {
@@ -1350,7 +1350,7 @@ uint64_t MissileProjectile::AddCollisionObjectToWorld(bhkRigidBodyT* collisionOb
 
     Struct_1407f4c80_child* child = (Struct_1407f4c80_child*)obj->referencedObject;  // src: GUESS (low)
     uint32_t savedFlags = 0;  // src: GUESS (low)
-    Struct_1407f4c80_childData* childData = (Struct_1407f4c80_childData*)(child ? (char*)&child->unk20 : nullptr);  // src: GUESS (low)
+    Struct_1407f4c80_childData* childData = (Struct_1407f4c80_childData*)(child ? (char*)&child->filterInfo : nullptr);  // src: GUESS (low)
     if (child && childData) {
         savedFlags = childData->flags;
     }

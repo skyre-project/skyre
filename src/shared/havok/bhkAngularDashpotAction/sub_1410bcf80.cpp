@@ -37,7 +37,7 @@ struct TagScope {
 // bhkAction-family allocation: TLS tag scope + MM alloc + vtable chain
 extern "C" bhkAngularDashpotAction* sub_1410bcf80() {
     ModuleTlsBlock* threadData = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (low)
-    TagScope ts((unsigned*)&threadData->allocTag, 0x31);  // src: GUESS (medium)
+    TagScope ts((unsigned*)&threadData->memContext, 0x31);  // src: GUESS (medium)
     void** result;  // src: GUESS (medium)
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);

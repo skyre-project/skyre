@@ -7,7 +7,7 @@ struct NamedObjectRecord;
 namespace {
 // Struct_1415be470_objHandle: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415be470_objHandle {
-    void* unk00;  // 00
+    void* record;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415be470_objHandle) == 0x8, "Struct_1415be470_objHandle layout");
 }
@@ -33,7 +33,7 @@ struct NamePath_1415be470 {
 // body: MUDCRAB (skyrim/interface/CollectionInfo_15be470.cpp)
 extern "C" void sub_1415be470(Opaque_1415be470_ctx* ctx /* src: GUESS (low) */, Struct_1415be470_objHandle* objHandle /* src: GUESS (medium) */, unsigned reserveFlag /* src: GUESS (high) */) {
     if (reserveFlag == 0) {
-        NamedObjectRecord* obj = *(NamedObjectRecord**)objHandle->unk00;  // src: GUESS (medium)
+        NamedObjectRecord* obj = *(NamedObjectRecord**)objHandle->record;  // src: GUESS (medium)
         const NamePath_1415be470& name = *(const NamePath_1415be470*)&obj->name;
         if (NamedObjectRecord* stored = FindMarketplaceCollection(name))
             stored->operator=(obj);

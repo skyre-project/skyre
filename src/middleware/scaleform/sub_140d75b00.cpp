@@ -8,11 +8,11 @@
 namespace {
 // Struct_140d75b00_rbx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d75b00_rbx {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     void* handlerList;                        // 10  src: GUESS (low)
-    void* unk18;                        // 18
+    void* gSemaphoreWaitableIncrementVtbl;                        // 18  src: GUESS (medium)
     void* waitObject;                        // 20  src: GUESS (medium)
     int count;                          // 28  src: GUESS (low)
     unsigned char _pad_2C[0x4];
@@ -47,9 +47,9 @@ extern "C" void* sub_140d75b00(void* self, int initialCount /* src: GUESS (mediu
     Struct_140d75b00_rbx* rbx = (Struct_140d75b00_rbx*)mm->vtbl->Alloc_A(mm, 0x30, 0);
     if (!rbx)
         return rbx;
-    *(void* volatile*)&rbx->unk00 = (void*)GRefCountImplCore_vftable;
+    *(void* volatile*)&rbx->vtbl = (void*)GRefCountImplCore_vftable;
     rbx->refCount = 1;
-    rbx->unk00 = GWaitable_vftable;
+    rbx->vtbl = GWaitable_vftable;
     mm = GMemory_pGlobalHeap;
     Struct_140d75b00_v7* unk10 = (Struct_140d75b00_v7*)mm->vtbl->Alloc_A(mm, 0x48, 0);
     if (unk10) {
@@ -62,9 +62,9 @@ extern "C" void* sub_140d75b00(void* self, int initialCount /* src: GUESS (mediu
         unk10 = 0;
     }
     rbx->handlerList = unk10;
-    rbx->unk00 = GSemaphoreWaitableIncrement_vftable;
+    rbx->vtbl = GSemaphoreWaitableIncrement_vftable;
     rbx->waitObject = self;
-    rbx->unk18 = GSemaphoreWaitableIncrement_vftable_GAcquireInterface;
+    rbx->gSemaphoreWaitableIncrementVtbl = GSemaphoreWaitableIncrement_vftable_GAcquireInterface;
     rbx->count = initialCount;
     GWaitable_AddWaitHandler(self, (void*)sub_140d75f10, rbx);
     return rbx;

@@ -11,7 +11,7 @@ namespace {
 // Struct_14132d020_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14132d020_a1 {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* platform;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14132d020_a1) == 0x10, "Struct_14132d020_a1 layout");
 }
@@ -128,7 +128,7 @@ struct AsyncReqAlloc {
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" int64_t sub_14132d020(Struct_14132d020_a1* self /* src: GUESS (medium) */, StdFunc* callback /* src: GUESS (medium) */) {
     int64_t result = -1;
-    if (BSPlatform_BSBethesdaPlatform_IsAvailable(self->unk08)) {
+    if (BSPlatform_BSBethesdaPlatform_IsAvailable(self->platform)) {
         SearchParams params;
         bnet_Mods_SearchParams_SetDefaults((char*)&params);
         params.f0 = 0xC;

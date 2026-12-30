@@ -50,7 +50,7 @@ static_assert(sizeof(Struct_141101cc0_unk00) == 0x30, "Struct_141101cc0_unk00 la
 namespace {
 // Struct_141101cc0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141101cc0_a1 {
-    Struct_141101cc0_unk00* unk00;  // 00
+    Struct_141101cc0_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];
     int shapeType;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0xC];
@@ -153,7 +153,7 @@ extern "C" hkpShape* sub_141101cc0(Struct_141101cc0_a1* shapeIn /* src: GUESS (m
     }
     }
 
-    if ((*(bool (**)(char*))(shapeIn->unk00)->unk28)((char*)shapeIn)) {
+    if ((*(bool (**)(char*))(shapeIn->vtbl)->unk28)((char*)shapeIn)) {
         char* p = hkThreadAlloc(0x80);
         return (hkpShape*)hkpConvexTransformShape_ctor(p, shapeIn, xform, 1);
     }

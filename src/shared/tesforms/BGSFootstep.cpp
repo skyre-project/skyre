@@ -14,9 +14,9 @@ namespace {
 // Struct_14031c770_rec1: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_14031c770_rec1 {
     unsigned char _pad_0[0x1A];
-    signed char unk1A;  // 1A
+    signed char formType;  // 1A  src: GUESS (low) (field of BGSFootstep)
     unsigned char _pad_1B[0x5];
-    unsigned char unk20[0x8];  // 20
+    unsigned char tag[0x8];  // 20  src: GUESS (low) (field of BGSFootstep)
 };
 static_assert(sizeof(Struct_14031c770_rec1) == 0x28, "Struct_14031c770_rec1 layout");
 }
@@ -36,7 +36,7 @@ struct Opaque_14031c7c0_heapBlock;
 namespace {
 // Struct_14031c7c0_tlsSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14031c7c0_tlsSlot {
-    Struct_14031c7c0_unk00* unk00;  // 00
+    Struct_14031c7c0_unk00* threadBlock;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14031c7c0_tlsSlot) == 0x8, "Struct_14031c7c0_tlsSlot layout");
 }
@@ -89,8 +89,8 @@ void BGSFootstep::InitializeData() {
     // store was dead and sub_1401e3350 saw the base constructor's type
     alignas(16) unsigned char rec1[0x30];
     long long(&footstep)[4] = *reinterpret_cast<long long(*)[4]>(rec1);
-    char& formType = *(char*)&((Struct_14031c770_rec1*)rec1)->unk1A;
-    __m128i& tagBlock = *(__m128i*)&((Struct_14031c770_rec1*)rec1)->unk20[0];
+    char& formType = *(char*)&((Struct_14031c770_rec1*)rec1)->formType;
+    __m128i& tagBlock = *(__m128i*)&((Struct_14031c770_rec1*)rec1)->tag[0];
     ((TESForm*)footstep)->Construct();
     formType = 0x6e;
     footstep[0] = (long long)BGSFootstep_vftable;
@@ -126,7 +126,7 @@ bool BGSFootstep::Load(TESFile* mod) {
                     this->LoadVMData(mod);
                     break;
                 case 0x44494445: {
-                    int* guard = &tlsSlot->unk00->unk768;  // src: GUESS (medium) thread-local flag guarded by TagScope
+                    int* guard = &tlsSlot->threadBlock->unk768;  // src: GUESS (medium) thread-local flag guarded by TagScope
                     TagScope ts(guard);  // src: GUESS (medium) restores flag on scope exit
                     *guard = 0x65;
                     MemoryManager_AutoScrapBuffer_ctor((unsigned long long*)&chunkBuf, mod->actualChunkSize, 8);

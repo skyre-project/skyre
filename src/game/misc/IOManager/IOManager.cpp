@@ -21,7 +21,7 @@ namespace {
 // Struct_140fc3950_unkB0: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140fc3950_unkB0 {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;  // 04
+    unsigned int taskCount;  // 04  src: GUESS (medium)
 };
 }
 
@@ -29,7 +29,7 @@ namespace {
 // Struct_140fc6710_m: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fc6710_m {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char arraySize[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140fc6710_m) == 0x18, "Struct_140fc6710_m layout");
 }
@@ -204,7 +204,7 @@ IOManager* IOManager::Construct() {
     (*(void**)this) = IOManager_vftable;
     Struct_140fc6710_m* m = (Struct_140fc6710_m*)&this->resourceDBA;  // src: GUESS (medium)
     BSTArrayHeapAllocator_ctor((char*)m);
-    BSTArrayBase_ctor((char*)&m->unk10);
+    BSTArrayBase_ctor((char*)&m->arraySize);
     this->loadingQueuedPriority = 6;
     handler = 0;
     this->getExternalCountCallback = nullptr;
@@ -490,7 +490,7 @@ int IOManager::GetCumulativeBucketCount(int lastIndex /* src: GUESS (medium) */)
     u64 byteOffset = 0;  // src: GUESS (medium) [retyped byteOffset -> u64: GUESS (confidence: low), read off the code]
     do {
         byteOffset += 4;
-        sum += *(unsigned*)&((Struct_140fc3950_unkB0*)((char*)self->bucketTaskCounts + byteOffset))[-1].unk04;
+        sum += *(unsigned*)&((Struct_140fc3950_unkB0*)((char*)self->bucketTaskCounts + byteOffset))[-1].taskCount;
         --remaining;
     } while (remaining);
     return sum;

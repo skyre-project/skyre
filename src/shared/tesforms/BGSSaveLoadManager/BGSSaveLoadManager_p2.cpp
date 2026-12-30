@@ -93,7 +93,7 @@ static_assert(sizeof(Struct_1406220c0_eventQueue) == 0x18, "Struct_1406220c0_eve
 namespace {
 // Struct_140626380_cmd: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140626380_cmd {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];
     unsigned char fileName[0x108];         // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned long long name;          // 120  src: GUESS (low)
@@ -280,7 +280,7 @@ static_assert(sizeof(Struct_1406259e0_a2_unk00) == 0x10, "Struct_1406259e0_a2_un
 namespace {
 // Struct_1406259e0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406259e0_a2 {
-    Struct_1406259e0_a2_unk00* unk00;  // 00
+    Struct_1406259e0_a2_unk00* request;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406259e0_a2) == 0x8, "Struct_1406259e0_a2 layout");
 }
@@ -499,7 +499,7 @@ BSEventNotifyControl BGSSaveLoadManager::ProcessSaveLoadRequest(void** request /
             Struct_140626380_cmd* cmd = (Struct_140626380_cmd*)MemoryManager_Allocate_0b9f0(0x150);  // src: GUESS (medium)
             if (cmd) {
                 BGSSaveLoadRequest_ctor(cmd, 0x40000004, 1);
-                cmd->unk00 = vtbl_14190abf8;
+                cmd->vtbl = vtbl_14190abf8;
                 cmd->name = 0;
                 cmd->nameLength = 0;
                 BSString_Assign_9ebc0((char*)&cmd->fileName, (char*)saveList->_left, 0);
@@ -750,7 +750,7 @@ char BGSSaveLoadManager::FinalizePendingSave() {
 void BGSSaveLoadManager::QueueRequest(void* a2__p) {
     SKD_FN(1406259e0);
     Struct_1406259e0_a2* dispatchItem = (Struct_1406259e0_a2*)a2__p;
-    if (dispatchItem->unk00->unk0C < 0) {
+    if (dispatchItem->request->unk0C < 0) {
         void* sub = &this->mainThreadRequestQueue;
         (*(void (**)(void*, void**))(*(char**)sub + 0x8))(sub, (void**)dispatchItem);
     } else {

@@ -8,7 +8,7 @@ namespace {
 // Struct_140590510_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140590510_self {
     unsigned char _pad_0[0x20];
-    void* unk20;  // 20
+    void* contentIdText;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140590510_self) == 0x28, "Struct_140590510_self layout");
 }
@@ -53,8 +53,8 @@ extern "C" void sub_140590510(Struct_140590510_self* self, Struct_140590510_a2* 
     } contentList;
     void* content;
     const char* unk20 = str_Empty_19;
-    if (self->unk20)
-        unk20 = (const char*)self->unk20;
+    if (self->contentIdText)
+        unk20 = (const char*)self->contentIdText;
     (*(void (**)(void*))(*(char**)self + 0x38))(self);
     content = &contentList;
     contentList.a = 0;

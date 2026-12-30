@@ -23,7 +23,7 @@ namespace {
 // Struct_1407dfe20_src: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1407dfe20_src {
     unsigned char _pad_0[0xA2];
-    unsigned char unkA2;  // A2
+    unsigned char useDesiredTarget;  // A2  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1407dfe20_src) == 0xA3, "Struct_1407dfe20_src layout");
 }
@@ -41,8 +41,8 @@ namespace {
 // Struct_1407e0630_shooterRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407e0630_shooterRef {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
-    int unk28;                          // 28
+    unsigned char handleRefObject[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    int refCount;                          // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407e0630_shooterRef) == 0x2C, "Struct_1407e0630_shooterRef layout");
 }
@@ -51,7 +51,7 @@ namespace {
 // Struct_1407dfec0_xformResult: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407dfec0_xformResult {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x10];          // 10  src: SHAPE (embedded object: address only)
+    unsigned char rotationMiddleRow[0x10];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
     int unk20;                          // 20
 };
 static_assert(sizeof(Struct_1407dfec0_xformResult) == 0x24, "Struct_1407dfec0_xformResult layout");
@@ -218,7 +218,7 @@ BeamProjectile* BeamProjectile::Construct_1407dfe20(char* src /* src: GUESS (med
     (*(void**)&static_cast<IAnimationGraphManagerHolder&>(*this)) = vtbl_14193dc78;
     this->__vftable_BSTEventSink__1E0 = vtbl_14193dd18;
     // copy source flag byte into the 0x240 pad slot
-    ((unsigned char*)&this->beamProperty)[0] = ((Struct_1407dfe20_src*)src)->unkA2;
+    ((unsigned char*)&this->beamProperty)[0] = ((Struct_1407dfe20_src*)src)->useDesiredTarget;
     this->formType = 0x42;
     return this;
 }
@@ -258,7 +258,7 @@ void BeamProjectile::Process3D() {
         NiAVObject* targetNode = this->Get3D2();  // src: GUESS (low)
         Struct_1407dfec0_xformResult* xformResult = (Struct_1407dfec0_xformResult*)NiMatrix3_times((const float*)(&targetNode->world), xformScratch, permuted);  // src: GUESS (low)
         *(__m128*)(&this->followOffset) = *(__m128*)xformResult;
-        *(__m128*)&this->followOffset.rotate.entry[1][1] = *(__m128*)xformResult->unk10;
+        *(__m128*)&this->followOffset.rotate.entry[1][1] = *(__m128*)xformResult->rotationMiddleRow;
         *(int*)&this->followOffset.rotate.entry[2][2] = xformResult->unk20;
         return (void)((void*)BeamProjectile_FindBeamLength(this, node3D));
     }
@@ -488,9 +488,9 @@ unsigned int BeamProjectile::ShouldUseDesiredTarget_1407e0630() {
         }
     }
     if (shooterRef) {
-        char* handleRefBase = (char*)&shooterRef->unk20;  // src: GUESS (low)
+        char* handleRefBase = (char*)&shooterRef->handleRefObject;  // src: GUESS (low)
         // Drop the handle's reference; free through the object's vtable when the count reaches zero.
-        if (((_InterlockedExchangeAdd((volatile long*)&shooterRef->unk28, -1) - 1) & 0x3FF) == 0)
+        if (((_InterlockedExchangeAdd((volatile long*)&shooterRef->refCount, -1) - 1) & 0x3FF) == 0)
             ((NiRefObject*)handleRefBase)->DeleteThis();
     }
     return (unsigned int)(unsigned char)(result);

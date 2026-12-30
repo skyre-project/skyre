@@ -9,7 +9,7 @@ namespace {
 // Struct_1415e3590_blob: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1415e3590_blob {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int size;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415e3590_blob) == 0xC, "Struct_1415e3590_blob layout");
 }
@@ -46,7 +46,7 @@ extern "C" void sub_1415e3590(u64* totalSize /* src: GUESS (medium) */) {
         *frameSlot = blob;
         if (blob) {
             ++g_MemoryManager_Shutdown_bb9b0_count;
-            *totalSize += ((Struct_1415e3590_blob*)blob)->unk08;
+            *totalSize += ((Struct_1415e3590_blob*)blob)->size;
         }
         if (nameHeapPtr) {
             // Lazily initialise the allocator once before freeing the name

@@ -11,7 +11,7 @@ namespace {
 // Struct_140317e60_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140317e60_this {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char cameraPaths[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140317e60_this) == 0x28, "Struct_140317e60_this layout");
 }
@@ -79,7 +79,7 @@ NiFormArray* NiFormArray::Construct() {
         this->_size = 0;
         this->_data = nullptr;
         *(void**)this = vtbl_14182ce30;
-        new ((char*)((Struct_140317e60_this*)this)->unk20) PrimArr();
+        new ((char*)((Struct_140317e60_this*)this)->cameraPaths) PrimArr();
     } catch (...) { throw; }
     return this;
 }

@@ -13,14 +13,14 @@
 namespace {
 // Struct_141568300_unk160_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_141568300_unk160_el {
-    unsigned char unk00[0xF0];  // 00
+    unsigned char transform[0xF0];  // 00  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_141568300_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141568300_data_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char transform[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_8[0xE8];
 };
 static_assert(sizeof(Struct_141568300_data_el) == 0xF0, "Struct_141568300_data_el layout");
@@ -108,7 +108,7 @@ extern "C" void sub_141568300(Struct_1415673f0* self /* src: GUESS (medium) */,
         for (unsigned int b = 0; b < boneCount; ++b) {  // src: GUESS (medium)
             if (((unsigned char)(1u << b)) & self->unk1D) {
                 float* dst = dstBase + 12 * b;
-                memcpy(mtx, ((Struct_141568300_data_el*)entry->shadowMapDataList.data)[(size_t)b].unk00, 0x40);
+                memcpy(mtx, ((Struct_141568300_data_el*)entry->shadowMapDataList.data)[(size_t)b].transform, 0x40);
                 translateRow3(mtx, tx, ty, tz);
                 D3DXMatrixTranspose_a9c78(tmp, mtx);
                 copy30(dst, tmp);

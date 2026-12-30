@@ -9,9 +9,9 @@ namespace {
 // Struct_1414aa930_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414aa930_arr {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* entries;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int count;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1414aa930_arr) == 0x20, "Struct_1414aa930_arr layout");
@@ -43,8 +43,8 @@ extern "C" bool sub_1414aa930(CompiledScriptStringTable* strtab /* src: GUESS (m
     bool ok = ReadStringIndex(strtab, store, &idx);  // src: GUESS (high) read succeeded
     void* src;  // src: GUESS (high) string to assign to out
     Struct_1414aa930_arr* arr;  // src: GUESS (medium) entry array from strtab+8
-    if (ok && (arr = (Struct_1414aa930_arr*)strtab->arena) != 0 && idx < arr->unk18) {
-        Entry* e = (Entry*)(arr->unk08 + ((unsigned long long)idx << 4));  // src: GUESS (medium) entry at idx
+    if (ok && (arr = (Struct_1414aa930_arr*)strtab->arena) != 0 && idx < arr->count) {
+        Entry* e = (Entry*)(arr->entries + ((unsigned long long)idx << 4));  // src: GUESS (medium) entry at idx
         char** lazy = &e->lazy;  // src: GUESS (medium) pointer to lazy BSFixedString slot
         if (e->raw && *e->raw) {
             if (!BSFixedString_length(lazy)) {

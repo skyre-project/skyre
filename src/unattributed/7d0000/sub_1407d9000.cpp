@@ -12,7 +12,7 @@ namespace {
 // Struct_1407d9000_table_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1407d9000_table_el {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x18];  // 10
+    unsigned char node[0x18];  // 10  src: GUESS (low)
 };
 }
 struct ShadowSceneNode;
@@ -32,7 +32,7 @@ extern "C" void sub_1407d9000(s64* table /* src: GUESS (medium) */,
                               unsigned int count /* src: GUESS (medium) */) {
     if (!count)
         return;
-    volatile long** entry = (volatile long**)&((Struct_1407d9000_table_el*)(*table))[index].unk10[0];  // src: GUESS (medium)
+    volatile long** entry = (volatile long**)&((Struct_1407d9000_table_el*)(*table))[index].node[0];  // src: GUESS (medium)
     unsigned int remaining = count;  // src: GUESS (high)
     do {
         if (entry[0]) {

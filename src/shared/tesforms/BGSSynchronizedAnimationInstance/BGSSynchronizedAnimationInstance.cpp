@@ -30,7 +30,7 @@ namespace {
 // Struct_14054e8c0_unk08: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14054e8c0_unk08 {
     unsigned char _pad_0[0x12A];
-    char unk12A;  // 12A
+    char isDirty;  // 12A  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14054e8c0_unk08) == 0x12B, "Struct_14054e8c0_unk08 layout");
 }
@@ -39,7 +39,7 @@ namespace {
 // Struct_14054e8c0_entry: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_14054e8c0_entry {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* target;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
 };
 static_assert(sizeof(Struct_14054e8c0_entry) == 0x18, "Struct_14054e8c0_entry layout");
@@ -49,7 +49,7 @@ namespace {
 // Struct_140551850_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140551850_obj {
     unsigned char _pad_0[0x1A];
-    unsigned char unk1A;  // 1A
+    unsigned char formType;  // 1A  src: GUESS (low) (field of TESObjectREFR)
 };
 static_assert(sizeof(Struct_140551850_obj) == 0x1B, "Struct_140551850_obj layout");
 }
@@ -58,7 +58,7 @@ namespace {
 // Struct_140551850_actor: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140551850_actor {
     unsigned char _pad_0[0x204];
-    unsigned int unk204;  // 204
+    unsigned int boolFlags;  // 204  src: GUESS (low) (field of Actor)
 };
 static_assert(sizeof(Struct_140551850_actor) == 0x208, "Struct_140551850_actor layout");
 }
@@ -360,7 +360,7 @@ unsigned int BGSSynchronizedAnimationInstance::getCharactersAtMarksImpl() {
         }
         if ((char*)entry == end || !more) break;
         acc = flagBits & 0xFFFFFFFEu;
-        more = ((Struct_14054e8c0_unk08*)entry->unk08)->unk12A != 0;
+        more = ((Struct_14054e8c0_unk08*)entry->target)->isDirty != 0;
         ++entry;
     }
     return (unsigned int)(bool)(more);
@@ -567,11 +567,11 @@ BGSSynchronizedAnimationInstance* BGSSynchronizedAnimationInstance::DeletingDtor
             Struct_140551850_obj* obj = (Struct_140551850_obj*)guard.p;  // src: GUESS (medium)
             if (obj) {
                 Struct_140551850_actor* actor = nullptr;  // src: GUESS (medium)
-                if (obj->unk1A == 0x3E) {
+                if (obj->formType == 0x3E) {
                     actor = (Struct_140551850_actor*)obj;
                 }
                 if (actor) {
-                    actor->unk204 &= ~0x800000u;
+                    actor->boolFlags &= ~0x800000u;
                 }
             }
         }

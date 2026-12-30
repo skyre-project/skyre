@@ -46,7 +46,7 @@ namespace {
 // Struct_140160a60_record: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140160a60_record {
     unsigned char _pad_0[0x10];
-    unsigned char unk10;  // 10
+    unsigned char soul;  // 10  src: GUESS (low) (field of ExtraSoul)
 };
 static_assert(sizeof(Struct_140160a60_record) == 0x11, "Struct_140160a60_record layout");
 }
@@ -263,7 +263,7 @@ void* ExtraDataList::GetOrAddExtra(TESObjectREFR* src /* src: GUESS (low) */) {
     SKD_FN(14015f490);
     unsigned idx = g_tls_index;
     ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[idx];
-    TagScope_14015f490 tag((int*)&tls->allocTag);
+    TagScope_14015f490 tag((int*)&tls->memContext);
     clib::BSReadWriteLock* lock = &this->_lock;  // src: GUESS (medium)
     BSReadWriteLock_LockForWrite((volatile unsigned long*)lock);
     BSExtraData* extra = ((BaseExtraList*)this)->GetExtraByType(0xAF);  // src: GUESS (low)
@@ -384,7 +384,7 @@ void* ExtraDataList::SetSoul(unsigned int value /* src: GUESS (medium) */) {
     LockGuard g(lock);  // src: GUESS (medium)
     Struct_140160a60_record* record = (Struct_140160a60_record*)((BaseExtraList*)this)->GetExtraByType(0x9c);  // src: GUESS (medium)
     if (record) {
-        record->unk10 = value;
+        record->soul = value;
     } else {
         if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
@@ -541,7 +541,7 @@ void ExtraDataList::AddPromotedRefOwner(TESForm* item /* src: GUESS (medium) */)
     unsigned tlsIndex = g_tls_index;  // src: GUESS (high)
     ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)*(char**)((char*)__readgsqword(0x58) + (unsigned long long)tlsIndex * 8);  // src: GUESS (medium)
     // Tag is set for the duration of this call and restored by the guard's destructor.
-    TagGuard tagGuard((int*)&tlsBlock->allocTag);  // src: GUESS (medium)
+    TagGuard tagGuard((int*)&tlsBlock->memContext);  // src: GUESS (medium)
     BSReadWriteLock_LockForWrite((volatile unsigned long*)&this->_lock);
     LockGuard_140172fa0 lockGuard((char*)&this->_lock);  // src: GUESS (medium)
     char* entry = (char*)((BaseExtraList*)this)->GetExtraByType(0x8C);  // src: GUESS (low)

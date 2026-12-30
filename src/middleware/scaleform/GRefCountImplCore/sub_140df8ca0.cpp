@@ -15,7 +15,7 @@ struct Struct_140df8ca0_g_tls_index {
 namespace {
 // Struct_140df8ca0_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140df8ca0_p {
-    void* unk00;                        // 00
+    void* creator;                        // 00  src: GUESS (medium)
     void* imageInfo;                        // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140df8ca0_p) == 0x10, "Struct_140df8ca0_p layout");
@@ -41,7 +41,7 @@ extern "C" void* sub_140df8ca0(GFxImageFileResourceCreator* resourceCreator /* s
     char* obj = DAT_1420cdff0;
     (*(void (**)(void*, char*))(*(char**)obj + 8))(obj, (char*)imageInfo);
     Struct_140df8ca0_p* p = (Struct_140df8ca0_p*)resourceCreator;
-    p->unk00 = obj;
+    p->creator = obj;
     p->imageInfo = imageInfo;
     return resourceCreator;
 }

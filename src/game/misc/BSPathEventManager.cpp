@@ -32,7 +32,7 @@ static_assert(sizeof(Struct_141211670_members) == 0x58, "Struct_141211670_member
 namespace {
 // Struct_141211670_self: a record only this function uses, as far as it is known; src: SHAPE (used as BSPathEventManager by the code it comes from or goes to, field names from there)
 struct Struct_141211670_self {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
     unsigned char eventSource[0x64];          // 10  src: SHAPE (embedded object: address only)
     unsigned char _pad_74[0x4];
@@ -145,7 +145,7 @@ namespace {
 // Struct_141211750_entries: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141211750_entries {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+    unsigned char next[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141211750_entries) == 0x18, "Struct_141211750_entries layout");
 }
@@ -254,7 +254,7 @@ BSPathEventManager* BSPathEventManager::Construct() {
   }
   members->unk48 = 0;
   members->unk50 = 0;
-  self->unk00 = BSPathEventManager_vftable;
+  self->vtbl = BSPathEventManager_vftable;
   *(unsigned long long*)((Struct_141211670_self_2*)self)->unk74 = 0;
   this->pathingCallbacks.good = 0;
   *(void**)&this->pathingCallbacks.sentinel = g_BSPathEventManager_ctor_data;
@@ -286,7 +286,7 @@ void BSPathEventManager::Destruct_141211750() {
         count = this->pathingCallbacks.capacity;
         if (count) {
             // free each non-null per-entry object, then re-read the count
-            void** slot = (void**)&entries->unk10;  // src: GUESS (medium)
+            void** slot = (void**)&entries->next;  // src: GUESS (medium)
             do {
                 --count;
                 if (*slot) {

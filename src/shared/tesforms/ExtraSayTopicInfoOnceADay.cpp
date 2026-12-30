@@ -13,7 +13,7 @@ namespace {
 // Struct_14018fac0_iter: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14018fac0_iter {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char next[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14018fac0_iter) == 0x10, "Struct_14018fac0_iter layout");
 }
@@ -164,7 +164,7 @@ ExtraSayTopicInfoOnceADay* ExtraSayTopicInfoOnceADay::DeletingDtor(unsigned int 
         list = (SayTopicOnceADayListNode*)((void**)this)[2];
         if (list) {
             for (iter = (Struct_14018fac0_iter*)list->next; iter; *(void**)& list->next = iter) {
-                nextPtr = (void**)&iter->unk08;
+                nextPtr = (void**)&iter->next;
                 iter = (Struct_14018fac0_iter*)*nextPtr;
                 *nextPtr = 0;
                 node = list->next;

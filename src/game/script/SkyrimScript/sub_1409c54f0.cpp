@@ -5,7 +5,7 @@
 namespace {
 // Struct_1409c54f0_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409c54f0_refObj {
-    char* unk00;                        // 00
+    char* vtbl;                        // 00  src: GUESS (medium)
     int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
@@ -40,7 +40,7 @@ extern "C" __int64 sub_1409c54f0(Struct_1409c54f0_self* self) {
         if (refObj) {
             long refCount = _InterlockedExchangeAdd((volatile long*)&refObj->refCount, -1);  // src: GUESS (high) refcount decremented at +8
             if (refCount == 1)
-                return (*(__int64 (**)(char*, int))(refObj->unk00))((char*)refObj, 1);
+                return (*(__int64 (**)(char*, int))(refObj->vtbl))((char*)refObj, 1);
         }
         return 0;
     } catch (...) {

@@ -44,7 +44,7 @@ namespace {
 // Struct_140a5b840_bool_var2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a5b840_bool_var2 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long payload;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140a5b840_bool_var2) == 0x10, "Struct_140a5b840_bool_var2 layout");
 }
@@ -537,13 +537,13 @@ char NativeFunction4::MarshallAndDispatch_TESObjectREFR(void* baseVar /* src: GU
     bool flag_arg2 = false;  // src: GUESS (medium) Bool arg 2
     if (arg_count > 2) {
         Struct_140a5b840_bool_var2* bool_var2 = (Struct_140a5b840_bool_var2*)BSScript_Stack_GetStackFrameVariable((char*)args->parent, args, (void*)2, frame_index);  // src: GUESS (medium)
-        flag_arg2 = norm_type((unsigned*)bool_var2) == 5 && bool_var2->unk08 != 0;
+        flag_arg2 = norm_type((unsigned*)bool_var2) == 5 && bool_var2->payload != 0;
         arg_count = args->size;
     }
     bool flag_arg3 = false;  // src: GUESS (medium) Bool arg 3
     if (arg_count > 3) {
         Struct_140a5b840_bool_var2* bool_var3 = (Struct_140a5b840_bool_var2*)BSScript_Stack_GetStackFrameVariable((char*)args->parent, args, (void*)3, frame_index);  // src: GUESS (medium)
-        flag_arg3 = norm_type((unsigned*)bool_var3) == 5 && bool_var3->unk08 != 0;
+        flag_arg3 = norm_type((unsigned*)bool_var3) == 5 && bool_var3->payload != 0;
     }
     long long (*handler)(void*, unsigned, long long, long long, int, bool, bool) =  // src: GUESS (medium) handler at +0x50
         *(long long (**)(void*, unsigned, long long, long long, int, bool, bool))(&this->stub);

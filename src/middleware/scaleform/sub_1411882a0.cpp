@@ -10,9 +10,9 @@ namespace {
 // Struct_1411882a0_self: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1411882a0_self {
     unsigned char _pad_0[0x3D8];
-    void* unk3D8;  // 3D8
+    void* blendStates;  // 3D8  src: GUESS (medium)
     unsigned char _pad_3E0[0x38];
-    void* unk418;  // 418
+    void* sourceAlphaBlendStates;  // 418  src: GUESS (medium)
 };
 }
 
@@ -30,9 +30,9 @@ extern "C" void sub_1411882a0(GVClass_141ab7768* self /* src: GUESS (medium) */,
         long long blendIndex = kBlendModeToBlendStateIndex[checkedMode];
         void* blendState;
         if (sourceAlpha)
-            blendState = ((Struct_1411882a0_self*)(&((unsigned long long*)self)[blendIndex]))->unk418;
+            blendState = ((Struct_1411882a0_self*)(&((unsigned long long*)self)[blendIndex]))->sourceAlphaBlendStates;
         else
-            blendState = ((Struct_1411882a0_self*)(&((unsigned long long*)self)[blendIndex]))->unk3D8;
+            blendState = ((Struct_1411882a0_self*)(&((unsigned long long*)self)[blendIndex]))->blendStates;
         ((void (*)(void*, void*, void*, int))(*(ID3D11DeviceContext_vtbl**)unk498)->OMSetBlendState)(unk498, blendState, blendFactor, -1);
     }
 }

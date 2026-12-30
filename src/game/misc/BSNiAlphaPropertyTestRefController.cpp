@@ -14,7 +14,7 @@ namespace {
 // Struct_14157ca50_target: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14157ca50_target {
     unsigned char _pad_0[0x32];
-    unsigned char unk32;  // 32
+    unsigned char alphaTestRef;  // 32  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14157ca50_target) == 0x33, "Struct_14157ca50_target layout");
 }
@@ -127,7 +127,7 @@ do_update:
                 } else if (clamped < 0.0f) {
                     clamped = 0.0f;
                 }
-                ((Struct_14157ca50_target*)target)->unk32 = (uint8_t)(int)clamped;
+                ((Struct_14157ca50_target*)target)->alphaTestRef = (uint8_t)(int)clamped;
             }
         }
     }

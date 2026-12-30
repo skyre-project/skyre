@@ -7,9 +7,9 @@
 namespace {
 // Struct_140d747d0_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d747d0_p {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];
-    void* unk18;                        // 18
+    void* gSemaphoreVtbl;                        // 18  src: GUESS (medium)
     int maxValue;                          // 20  src: GUESS (low)
     int currentValue;                          // 24  src: GUESS (medium)
     long long valueMutex;                    // 28  src: GUESS (medium)
@@ -27,8 +27,8 @@ extern "C" char DAT_141a2d418[];
 extern "C" void* sub_140d747d0(GSemaphore* self, int maxValue, unsigned char multiWait) {
     Struct_140d747d0_p* p = (Struct_140d747d0_p*)self;
     GWaitable_ctor((void**)self, multiWait);
-    p->unk00 = GSemaphore_vftable;
-    p->unk18 = GSemaphore_vftable_GAcquireInterface;
+    p->vtbl = GSemaphore_vftable;
+    p->gSemaphoreVtbl = GSemaphore_vftable_GAcquireInterface;
     GMutex_ctor(&p->valueMutex, 1, 0);
     GWaitCondition_ctor(&p->valueCondition);
     p->maxValue = maxValue;

@@ -8,8 +8,8 @@ namespace {
 // Struct_1411f0270_node: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 2 accesses, class not known)
 struct Struct_1411f0270_node {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long prev;           // 08  src: GUESS (medium)
+    unsigned long long item;           // 10  src: GUESS (low)
 };
 }
 typedef unsigned long long u64;
@@ -40,9 +40,9 @@ extern "C" char sub_1411f0270(u64** listHead /* src: GUESS (medium) */, u64* val
     if (!node)
         return 0;
     // node layout: [0] next, [1] prev, [2] payload
-    ((Struct_1411f0270_node*)node)->unk10 = *value;
+    ((Struct_1411f0270_node*)node)->item = *value;
     node[0] = (u64)*listHead;
-    ((Struct_1411f0270_node*)node)->unk08 = (*listHead)[1];
+    ((Struct_1411f0270_node*)node)->prev = (*listHead)[1];
     *(u64*)(*listHead)[1] = (u64)node;
     (*listHead)[1] = (u64)node;
     return 1;

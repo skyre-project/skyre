@@ -12,7 +12,7 @@ namespace {
 // Struct_14023f8c0_form: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14023f8c0_form {
     unsigned char _pad_0[0x1A0];
-    char* unk1A0;  // 1A0
+    char* equipType;  // 1A0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14023f8c0_form) == 0x1A8, "Struct_14023f8c0_form layout");
 }
@@ -36,7 +36,7 @@ extern "C" __int64 sub_14023f8c0(_A0x3f954fdf__CountObjectsWithKeywordFunctor* s
                 if (((bool (*)(void*, void*))(*(BGSKeywordForm_vtbl**)handle)->HasKeyword)(handle, self->keyword)) {
                     // Mode 0x1a needs an extra check on the sub-object at +0x1a0.
                     if (self->formType != 0x1a ||
-                        !BGSEquipSlot_IsHandedSlot((BGSEquipSlot*)((BGSEquipType*)&((Struct_14023f8c0_form*)form)->unk1A0)->GetEquipSlot())) {
+                        !BGSEquipSlot_IsHandedSlot((BGSEquipSlot*)((BGSEquipType*)&((Struct_14023f8c0_form*)form)->equipType)->GetEquipSlot())) {
                         ++self->count;
                     }
                 }

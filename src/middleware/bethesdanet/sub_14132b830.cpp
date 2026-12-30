@@ -11,7 +11,7 @@ namespace {
 // Struct_14132b830_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14132b830_a2 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int size;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14132b830_a2) == 0x14, "Struct_14132b830_a2 layout");
 }
@@ -34,7 +34,7 @@ extern "C" unsigned sub_14132b830(void** self /* src: GUESS (medium) */, Struct_
     unsigned result = 2;
     char* p = (char*)((void**)entries)[0];
     if (p) {
-        unsigned long long n = entries->unk10;
+        unsigned long long n = entries->size;
         if (n) {
             char* obj = p;
             do {
@@ -45,7 +45,7 @@ extern "C" unsigned sub_14132b830(void** self /* src: GUESS (medium) */, Struct_
             } while (n);
         }
         BSTArrayHeapAllocator_Deallocate((void**)entries);
-        entries->unk10 = 0;
+        entries->size = 0;
     }
     if (!BSPlatform_BSBethesdaPlatform_IsAvailable((char*)self[1]))
         return 5;

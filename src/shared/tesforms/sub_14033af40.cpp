@@ -14,9 +14,9 @@ namespace {
 // Struct_14033af40_threadCtx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14033af40_threadCtx {
     unsigned char _pad_0[0x600];
-    char isLogEnabled;  // 600  src: GUESS (medium)
+    char systemOutput;  // 600  // src: LE_MAP (Script::m_bSystemOutput)
     unsigned char _pad_601[0x1F];
-    void* conditionQuest;  // 620  src: GUESS (medium)
+    void* scopeQuest;  // 620  // src: LE_MAP (Script::pScopeQuest)
 };
 static_assert(sizeof(Struct_14033af40_threadCtx) == 0x628, "Struct_14033af40_threadCtx layout");
 }
@@ -31,15 +31,15 @@ extern "C" char sub_14033af40(TESObjectREFR* self /* src: GUESS (low) */, Opaque
     Struct_14033af40_threadCtx* tls = (Struct_14033af40_threadCtx*)((void**)__readgsqword(0x58))[g_tls_index];  // thread-local data block  // src: GUESS (medium)
     *((unsigned long long*)outValue) = 0;
     Struct_14033af40_threadCtx* threadCtx = tls;  // same block, second handle (src: GUESS (low))
-    if (threadCtx->conditionQuest) {
-        BGSLocation* locRef = ((BGSLocation * (*)(void*)) TESQuest_GetAliasedLoc)(threadCtx->conditionQuest);  // src: GUESS (medium)
+    if (threadCtx->scopeQuest) {
+        BGSLocation* locRef = ((BGSLocation * (*)(void*)) TESQuest_GetAliasedLoc)(threadCtx->scopeQuest);  // src: GUESS (medium)
         if (locRef) {
             // keyword test goes through the BGSKeywordForm subobject at +0x30
             if (keyword && static_cast<BGSKeywordForm&>(*locRef).HasKeyword(keyword))
                 *((unsigned long long*)outValue) = 0x3FF0000000000000ULL;  // 1.0 as double bits
         }
     }
-    if (threadCtx->isLogEnabled)
+    if (threadCtx->systemOutput)
         ConsoleLog_PrintLine(g_pConsoleLog, "LocAliasHasKeyword >> %0.2f", *(double*)outValue);
     return 1;
 }

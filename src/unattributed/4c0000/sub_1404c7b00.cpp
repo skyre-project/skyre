@@ -10,9 +10,9 @@ struct Struct_1404c7b00_node;
 namespace {
 // Struct_1404c7b00_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404c7b00_node {
-    unsigned int unk00;  // 00
+    unsigned int key;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    unsigned long long unk08;           // 08
+    unsigned long long item;           // 08  src: GUESS (low)
     Struct_1404c7b00_node* next;       // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404c7b00_node) == 0x18, "Struct_1404c7b00_node layout");
@@ -32,13 +32,13 @@ extern "C" bool sub_1404c7b00(clib::BSTScatterTable* self /* src: GUESS (medium)
         Struct_1404c7b00_node* node = (Struct_1404c7b00_node*)(entries + bucketIdx * 0x18);  // src: GUESS (medium) 0x18-byte bucket entry
         if (node->next) {
             // walk the collision chain until the key matches or the chain loops back to the head
-            while (node->unk00 != *key) {
+            while (node->key != *key) {
                 node = node->next;
                 if ((char*)node == (char*)self->sentinel)
                     return false;
             }
             found = true;
-            *out = node->unk08;
+            *out = node->item;
         }
     }
     return found;

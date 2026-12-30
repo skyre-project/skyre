@@ -173,7 +173,7 @@ namespace {
 // Struct_1408ac450_tlsBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408ac450_tlsBlock {
     unsigned char _pad_0[0x6A0];
-    Struct_1408ac450_unk6A0* combatThread;  // 6A0  src: GUESS (medium)
+    Struct_1408ac450_unk6A0* currentThread;  // 6A0  // src: LE_MAP (CombatBehaviorController::pCurrentThread)
 };
 static_assert(sizeof(Struct_1408ac450_tlsBlock) == 0x6A8, "Struct_1408ac450_tlsBlock layout");
 }
@@ -216,7 +216,7 @@ void CombatBehaviorPerchAttack::Update() {
     SKD_FN(1408ac0e0);
     TargetState* self = (TargetState*)this;
     ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[_tls_index];
-    Struct_1408ac0e0_mgr* mgr = (Struct_1408ac0e0_mgr*)tls->unk6A0;  // src: GUESS (medium) per-thread manager
+    Struct_1408ac0e0_mgr* mgr = (Struct_1408ac0e0_mgr*)tls->currentThread;  // src: GUESS (medium) per-thread manager
     Struct_1408ac0e0_mgrState* mgrState = (mgr->behaviorController)->unk20;  // src: GUESS (low) combat state block
 
     char* handlePtr1;  // src: GUESS (low)
@@ -266,14 +266,14 @@ void CombatBehaviorPerchAttack::Update() {
                 self->time0 = AITimer_fTimer;
                 self->dur0 = duration;
             } else if (stateBits == 2) {
-                CombatBehaviorThread_Ascend((char*)tls->unk6A0);
+                CombatBehaviorThread_Ascend((char*)tls->currentThread);
             }
         }
     }
 
     if (self->dur1 != 0.0f && (AITimer_fTimer - self->time1) > self->dur1) {
         if (self->obj0 != nullptr || self->dur0 != 0.0f) {
-            Struct_1408ac0e0_mgr* mgr2 = (Struct_1408ac0e0_mgr*)tls->unk6A0;  // src: GUESS (medium) per-thread manager
+            Struct_1408ac0e0_mgr* mgr2 = (Struct_1408ac0e0_mgr*)tls->currentThread;  // src: GUESS (medium) per-thread manager
             Struct_1408ac0e0_mgrState* mgrState2 = (mgr2->behaviorController)->unk20;  // src: GUESS (low) combat state block
             char* handlePtr2;  // src: GUESS (low)
             unsigned int handle2;  // src: GUESS (low)
@@ -309,7 +309,7 @@ void CombatBehaviorPerchAttack::Update() {
                     if (self->dur0 != 0.0f) {
                         self->dur0 = -1.0f;
                     } else {
-                        CombatBehaviorThread_Ascend((char*)tls->unk6A0);
+                        CombatBehaviorThread_Ascend((char*)tls->currentThread);
                     }
                 }
             }
@@ -398,7 +398,7 @@ void CombatBehaviorPerchAttack::Exit() {
         rel.p = 0;
         char* tlsBase = (char*)__readgsqword(0x58);  // src: GUESS (medium)
         Struct_1408ac450_tlsBlock* tlsBlock = (Struct_1408ac450_tlsBlock*)*(char**)(tlsBase + (uint64_t)g_tls_index * 8);  // src: GUESS (medium)
-        Struct_1408ac450_subsys* subsys = (Struct_1408ac450_subsys*)((Struct_1408ac450_unk158*)tlsBlock->combatThread->unk158)->context;  // src: GUESS (low)
+        Struct_1408ac450_subsys* subsys = (Struct_1408ac450_subsys*)((Struct_1408ac450_unk158*)tlsBlock->currentThread->unk158)->context;  // src: GUESS (low)
         char* held;  // src: GUESS (low)
         unsigned handleId;  // src: GUESS (low)
         if (subsys->useActorPointers) {

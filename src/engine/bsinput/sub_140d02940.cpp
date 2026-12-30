@@ -11,9 +11,9 @@ namespace {
 // Struct_140d02940_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d02940_obj {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int _absoluteCurrentPos;  // 08  src: GUESS (low) (field of NiBinaryStream)
     unsigned char _pad_C[0xC];
-    void* unk18;  // 18
+    void* _writeFn;  // 18  src: GUESS (low) (field of NiBinaryStream)
 };
 static_assert(sizeof(Struct_140d02940_obj) == 0x20, "Struct_140d02940_obj layout");
 }
@@ -40,8 +40,8 @@ extern "C" long long sub_140d02940(char* key /* src: GUESS (low) */, Opaque_140d
         (*(void (**)(void*, unsigned))(*(char**)handle[0] + 0x98))(handle[0], count);
         Struct_140d02940_obj* obj = (Struct_140d02940_obj*)handle[0];  // src: GUESS (low)
         record[0] = 1;
-        int bytesRead = (((int (*)(void*, char*, unsigned int, int*, int))obj->unk18))(obj, (char*)outData, count, record, 1);  // src: GUESS (medium) -- read count from outData
-        obj->unk08 += bytesRead;
+        int bytesRead = (((int (*)(void*, char*, unsigned int, int*, int))obj->_writeFn))(obj, (char*)outData, count, record, 1);  // src: GUESS (medium) -- read count from outData
+        obj->_absoluteCurrentPos += bytesRead;
         BSSaveDataRequest_Ctor(buffer, (char*)1, (char*)3, (char*)2);
         BSWin32SystemUtility_func();
         BSWin32SaveDataSystemUtility* saveUtil2 = BSWin32SaveDataSystemUtility::GetSingleton();  // src: GUESS (medium) -- same singleton, second use

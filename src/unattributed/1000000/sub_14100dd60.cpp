@@ -13,14 +13,14 @@ namespace {
 // Struct_14100dd60_self_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14100dd60_self_h {
     unsigned char _pad_0[0xA58];
-    unsigned char unkA58[0x8];  // A58
+    unsigned char textures[0x8];  // A58  src: GUESS (low)
 };
 }
 
 namespace {
 // Struct_14100dd60_self_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14100dd60_self_el {
-    void* unk00;                        // 00
+    void* texture;                        // 00  src: GUESS (medium)
     unsigned char _pad_8[0x28];         // 08
 };
 }
@@ -71,7 +71,7 @@ extern "C" Node* sub_14100dd60(char* self /* src: GUESS (medium) */, unsigned id
     TagScope guard(0x28);  // src: GUESS (medium)
     Node* node = new Node();  // src: GUESS (medium)
     char* globalObj = BSGraphics_pDevice;  // src: GUESS (medium)
-    ((void (*)(void*, void*, int, void*))(*(ID3D11Device_vtbl**)globalObj)->CreateShaderResourceView)(globalObj, ((Struct_14100dd60_self_el*)((Struct_14100dd60_self_h*)self)->unkA58)[(unsigned long long)idx].unk00, 0, &node->c);  // src: GUESS (confidence: medium) (read off the code: member Node)
+    ((void (*)(void*, void*, int, void*))(*(ID3D11Device_vtbl**)globalObj)->CreateShaderResourceView)(globalObj, ((Struct_14100dd60_self_el*)((Struct_14100dd60_self_h*)self)->textures)[(unsigned long long)idx].texture, 0, &node->c);  // src: GUESS (confidence: medium) (read off the code: member Node)
     node->e = 1;
     return node;
 }

@@ -11,7 +11,7 @@ namespace {
 // Struct_1405e82e0_record: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405e82e0_record {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+    unsigned char soundCategory[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405e82e0_record) == 0x38, "Struct_1405e82e0_record layout");
 }
@@ -35,7 +35,7 @@ BSEventNotifyControl LoadMenuOpenCloseListener::ProcessEvent(MenuOpenCloseEvent*
         unsigned short scale = BSAudioUtil_ClampFadeTimeSeconds(fMenuModeFadeOutTime_Audio);  // src: GUESS (medium) float scale for flag set
         if (record) {
             unsigned long long buf;  // src: GUESS (medium) qword written by sub_140cd48e0
-            InitPointerHolder(&buf, ((Struct_1405e82e0_record*)record)->unk30);
+            InitPointerHolder(&buf, ((Struct_1405e82e0_record*)record)->soundCategory);
             BSSoundCategoryHandle_Pause(&buf, scale);
             return BSEventNotifyControl::kContinue;
         }
@@ -43,7 +43,7 @@ BSEventNotifyControl LoadMenuOpenCloseListener::ProcessEvent(MenuOpenCloseEvent*
         unsigned short scale = BSAudioUtil_ClampFadeTimeSeconds(fMenuModeFadeInTime_Audio);  // src: GUESS (medium) float scale for flag clear
         if (record) {
             unsigned long long buf;  // src: GUESS (medium) qword written by sub_140cd48e0
-            InitPointerHolder(&buf, ((Struct_1405e82e0_record*)record)->unk30);
+            InitPointerHolder(&buf, ((Struct_1405e82e0_record*)record)->soundCategory);
             BSSoundCategoryHandle_UnPause(&buf, scale);
         }
     }

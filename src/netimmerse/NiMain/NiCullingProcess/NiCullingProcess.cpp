@@ -14,7 +14,7 @@ namespace {
 // Struct_140f04740_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f04740_p {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char nextPlane[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140f04740_p) == 0x18, "Struct_140f04740_p layout");
 }
@@ -51,7 +51,7 @@ long long* NiCullingProcess::Construct_140f04740(long long owner) {
     s64 planesLeft = 6;
     do {
         NiPlane_ctor_f7430(p);
-        p = (Struct_140f04740_p*)&p->unk10;
+        p = (Struct_140f04740_p*)&p->nextPlane;
         planesLeft = planesLeft - 1;
     } while (planesLeft != 0);
     (*(int*)&c->planes.activePlanes) = 0x3f;
@@ -59,7 +59,7 @@ long long* NiCullingProcess::Construct_140f04740(long long owner) {
     (*(int*)&c->planes.basePlaneStates) = 0x3f;
     do {
         NiPlane_ctor_f7430(p);
-        p = (Struct_140f04740_p*)&p->unk10;
+        p = (Struct_140f04740_p*)&p->nextPlane;
         n = n - 1;
     } while (n != 0);
     (*(int*)&c->customCullPlanes.activePlanes) = 0x3f;

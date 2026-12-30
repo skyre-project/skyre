@@ -13,9 +13,9 @@ namespace {
 // Struct_140fb45c0_subObject: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140fb45c0_subObject {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int position;  // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    void* unk10;  // 10
+    void* readFunc;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140fb45c0_subObject) == 0x18, "Struct_140fb45c0_subObject layout");
 }
@@ -25,7 +25,7 @@ extern "C" unsigned int sub_140fb45c0(Struct_140fb45c0_self* self /* src: GUESS 
     unsigned int readValue;  // src: GUESS (low)
     unsigned int returned;  // src: GUESS (low)
     // Read call through the sub-object's vtable; the byte count is passed in bufferSize and the count read is added to the counter at +8.
-    subObject->unk08 += ((int (*)(void*, unsigned int*, unsigned int, int*, int))(subObject->unk10))(subObject, &readValue, 4, &bufferSize, 1);
+    subObject->position += ((int (*)(void*, unsigned int*, unsigned int, int*, int))(subObject->readFunc))(subObject, &readValue, 4, &bufferSize, 1);
     returned = readValue;
     *outValue = readValue;
     return returned;  // src: GUESS (low)

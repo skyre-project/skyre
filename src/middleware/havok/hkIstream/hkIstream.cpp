@@ -14,7 +14,7 @@ namespace {
 // Struct_140c59e30_mem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c59e30_mem {
     unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
+    unsigned short memSize;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c59e30_mem) == 0xA, "Struct_140c59e30_mem layout");
 }
@@ -64,7 +64,7 @@ char* hkIstream::ctor_59e30(char* source /* src: GUESS (medium) */) {
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = tls->heap;
     Struct_140c59e30_mem* mem = (Struct_140c59e30_mem*)(char*)obj->blockAlloc(0x28);
-    mem->unk08 = 0x28;
+    mem->memSize = 0x28;
     *(char**)&this->streamReader = hkMemoryTrackStreamReader_ctor((char*)mem, source, (char*)2, nullptr);
     return (char*)this;
 }

@@ -6,7 +6,7 @@ namespace {
 // Struct_1401c94c0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401c94c0_self {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char map[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401c94c0_self) == 0x10, "Struct_1401c94c0_self layout");
 }
@@ -30,6 +30,6 @@ extern "C" char sub_1401c94c0(Struct_1401c94c0_self* self /* src: GUESS (medium)
     FS key(name);
     if (!name) BSFixedString_assign_b11e0(&key.h, InputEvent_QUserEvent_7eed0());
     Opaque_1401c94c0_scratch* scratch;  // src: GUESS (low) out-slot passed to the insert
-    char inserted = BSTScatterTable_BSFixedString_8_byte_value_insert_or_assign_c5fb0(&self->unk08, &key.h, &value, &scratch);  // src: GUESS (medium) insert result
+    char inserted = BSTScatterTable_BSFixedString_8_byte_value_insert_or_assign_c5fb0(&self->map, &key.h, &value, &scratch);  // src: GUESS (medium) insert result
     return inserted;  // src: GUESS (low)
 }

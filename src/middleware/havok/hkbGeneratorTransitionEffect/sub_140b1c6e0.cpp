@@ -7,7 +7,7 @@
 namespace {
 // Struct_140b1c6e0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b1c6e0_a1 {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x48];
     unsigned long long unk50;           // 50
     unsigned long long unk58;           // 58
@@ -45,7 +45,7 @@ extern "C" char* sub_140b1c6e0(Struct_140b1c6e0_a1* effect /* src: GUESS (medium
     hkbTransitionEffect_ctor_00150((char*)effect);
     sb.capFlags = 0x80000080;
     sb.size = 1;
-    effect->unk00 = hkbGeneratorTransitionEffect_vftable;
+    effect->vtbl = hkbGeneratorTransitionEffect_vftable;
     effect->unk50 = 0;
     effect->unk58 = 0;
     effect->unk60 = 1;

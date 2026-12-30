@@ -24,7 +24,7 @@ namespace {
 // Struct_1407a61e0_g_BGSDefaultObjectManager_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1407a61e0_g_BGSDefaultObjectManager_h {
     unsigned char _pad_0[0x228];
-    unsigned char unk228[0x8];  // 228
+    unsigned char sprintActions[0x8];  // 228  src: GUESS (medium)
 };
 }
 
@@ -47,7 +47,7 @@ namespace {
 // Struct_1407a61e0_g_BGSDefaultObjectManager: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1407a61e0_g_BGSDefaultObjectManager {
     unsigned char _pad_0[0xC01];
-    unsigned char unkC01;  // C01
+    unsigned char hasSprintAction;  // C01  src: GUESS (medium)
 };
 }
 
@@ -467,8 +467,8 @@ void MovementHandlerAgentSprintActionTrigger::DoSprintAction(bool sprinting /* s
     }
 
     Opaque_1407a61e0_action* action = nullptr;  // src: GUESS (medium)
-    if (((Struct_1407a61e0_g_BGSDefaultObjectManager*)((char*)g_BGSDefaultObjectManager + idx))->unkC01)
-        action = (Opaque_1407a61e0_action*)((void**)((Struct_1407a61e0_g_BGSDefaultObjectManager_h*)g_BGSDefaultObjectManager)->unk228)[(size_t)idx];
+    if (((Struct_1407a61e0_g_BGSDefaultObjectManager*)((char*)g_BGSDefaultObjectManager + idx))->hasSprintAction)
+        action = (Opaque_1407a61e0_action*)((void**)((Struct_1407a61e0_g_BGSDefaultObjectManager_h*)g_BGSDefaultObjectManager)->sprintActions)[(size_t)idx];
 
     RefGuard_1407a61e0 ref;  // src: GUESS (medium)
     ref.p = nullptr;

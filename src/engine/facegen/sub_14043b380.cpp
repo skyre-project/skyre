@@ -15,7 +15,7 @@ namespace {
 // Struct_14043b380_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14043b380_self {
     unsigned char _pad_0[0x20];
-    void* unk20;                        // 20
+    void* extraData;                        // 20  src: GUESS (medium)
     unsigned short count;               // 28  src: GUESS (low)
     unsigned char _pad_2A[0x6];
 };
@@ -40,7 +40,7 @@ extern "C" void* sub_14043b380(Struct_14043b380_self* self /* src: GUESS (medium
     do {
         if (index >= count)
             break;
-        entry = ((char**)(self->unk20))[index];  // array at +0x20
+        entry = ((char**)(self->extraData))[index];  // array at +0x20
         if (entry) {
             node = (Struct_14043b380_node*)(*(void* (**)(void*, void*))(*(char**)entry + 0x10))(entry, result);
             if (node) {

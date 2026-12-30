@@ -29,7 +29,7 @@ namespace {
 // Struct_1411c4560_tls: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411c4560_tls {
     unsigned char _pad_0[0x768];
-    unsigned int memoryContext;  // 768  src: GUESS (medium)
+    unsigned int memContext;  // 768  // src: LE_MAP (etMemContextS)
     unsigned char _pad_76C[0x4];
 };
 static_assert(sizeof(Struct_1411c4560_tls) == 0x770, "Struct_1411c4560_tls layout");
@@ -57,8 +57,8 @@ extern "C" bool sub_1411c4560(unsigned char (*filter /* src: GUESS (medium) */)(
                               BSPathing__EdgeFoundVisitor* visitor /* src: GUESS (medium) */) {
     // per-thread state block; field 0x768 is a flag saved and restored around the walk
     Struct_1411c4560_tls* tls = (Struct_1411c4560_tls*)*(char**)((char*)__readgsqword(0x58) + (unsigned)g_tls_index * 8);  // src: GUESS (medium)
-    unsigned saved = tls->memoryContext;  // src: GUESS (medium)
-    tls->memoryContext = 0x4B;
+    unsigned saved = tls->memContext;  // src: GUESS (medium)
+    tls->memContext = 0x4B;
     float halfExtent = radius * 1.4142135f;  // src: GUESS (medium)
     Struct_1411c4560_self* self = (Struct_1411c4560_self*)*refHandle;  // src: GUESS (medium)
     ScrapArray vs;  // src: GUESS (medium)
@@ -101,6 +101,6 @@ extern "C" bool sub_1411c4560(unsigned char (*filter /* src: GUESS (medium) */)(
         sizeBlock[0] = 0;
         BSTArrayBase_dtor_e0ca0(sizeBlock);
     }
-    tls->memoryContext = saved;
+    tls->memContext = saved;
     return keepGoing;  // src: GUESS (low)
 }

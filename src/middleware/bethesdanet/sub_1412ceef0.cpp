@@ -11,7 +11,7 @@ namespace {
 // Struct_1412ceef0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412ceef0_a1 {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* platform;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412ceef0_a1) == 0x10, "Struct_1412ceef0_a1 layout");
 }
@@ -20,7 +20,7 @@ namespace {
 // Struct_1412ceef0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412ceef0_a2 {
     unsigned char _pad_0[0xD0];
-    unsigned char unkD0[0x18];          // D0  src: SHAPE (embedded object: address only)
+    unsigned char contentID[0x18];          // D0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     char* modPath;                        // E8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1412ceef0_a2) == 0xF0, "Struct_1412ceef0_a2 layout");
@@ -142,7 +142,7 @@ extern "C" long long sub_1412ceef0(
     FuncGuard guard{progressCallback};
     long long result = -1;
 
-    if (BSPlatform_BSBethesdaPlatform_IsAvailable(a1->unk08)) {
+    if (BSPlatform_BSBethesdaPlatform_IsAvailable(a1->platform)) {
         const char* modPath = modInfo->modPath;
         if (modPath && *modPath) {
             if (MemoryManager_Instance_uiinitFence != 2)
@@ -263,7 +263,7 @@ extern "C" long long sub_1412ceef0(
                                 }
                             }
 
-                            char* token = BSPlatform_ContentId_GetText((char*)&modInfo->unkD0);
+                            char* token = BSPlatform_ContentId_GetText((char*)&modInfo->contentID);
                             UploadResult upRes;
                             BSPlatform_BSUploadRequest_UploadChunk((__int64)&upRes, (long long)(&req), (long long)token, (__int64)handle);
                             result = upRes.id;

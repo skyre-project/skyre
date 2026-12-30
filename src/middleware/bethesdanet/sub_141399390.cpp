@@ -16,7 +16,7 @@ static_assert(sizeof(Struct_141399390_ctl) == 0xC, "Struct_141399390_ctl layout"
 namespace {
 // Struct_141399390_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141399390_p {
-    char* unk00;                        // 00
+    char* vtbl;                        // 00  src: GUESS (medium)
     unsigned char refCount[0x4];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     int weakCount;                          // 0C  src: GUESS (medium)
 };
@@ -36,9 +36,9 @@ extern "C" long long sub_141399390(long long* user /* src: GUESS (low) */, long 
     Struct_141399390_p* p = (Struct_141399390_p*)source[1];
     if (p) {
         if (_InterlockedExchangeAdd((volatile long*)&p->refCount, -1) == 1) {
-            (*(void (**)(void*))(p->unk00))(p);
+            (*(void (**)(void*))(p->vtbl))(p);
             if (_InterlockedExchangeAdd((volatile long*)&p->weakCount, -1) == 1)
-                (*(void (**)(void*))(p->unk00 + 8))(p);
+                (*(void (**)(void*))(p->vtbl + 8))(p);
         }
     }
     return proxyOut;

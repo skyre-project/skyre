@@ -7,7 +7,7 @@ namespace {
 struct Struct_14130e150_a1 {
     unsigned char _pad_0[0x8];
     unsigned long long unk08;           // 08
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+    unsigned char operation[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14130e150_a1) == 0x18, "Struct_14130e150_a1 layout");
 }
@@ -29,7 +29,7 @@ struct Pack6 {
 extern "C" void** sub_14130e150(Struct_14130e150_a1* self /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */, void* buffer /* src: GUESS (medium) */, unsigned long long room /* src: GUESS (medium) */) {
     unsigned long long unk08 = self->unk08;
     Pack6 pack;
-    bnet_Operation_Operation_Copy(pack.d, &self->unk10);
+    bnet_Operation_Operation_Copy(pack.d, &self->operation);
     Owned o;
     void** functional = (void**)bnet_std_Functional_ctor_0b9e0(&o, &unk08, buffer, room);
     out[0] = functional[0];

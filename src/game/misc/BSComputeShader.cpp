@@ -23,7 +23,7 @@ namespace {
 // Struct_141589e20_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141589e20_base {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];  // 28  src: SHAPE (embedded object: address only)
+    unsigned char shaderMap[0x8];  // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141589e20_base) == 0x30, "Struct_141589e20_base layout");
 }
@@ -32,7 +32,7 @@ namespace {
 // Struct_14158a180_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14158a180_self {
     unsigned char _pad_0[0x10];
-    void* unk10;  // +10
+    void* bsComputeShaderVtbl;  // +10  src: GUESS (medium)
     void* name;  // +18  src: GUESS (low) (field of BSComputeShader)
     unsigned char _pad_20[0x8];
     unsigned char shaderData[0x8];  // 28  src: SHAPE (embedded object: address only); name src: GUESS (low)
@@ -43,9 +43,9 @@ static_assert(sizeof(Struct_14158a180_self) == 0x30, "Struct_14158a180_self layo
 namespace {
 // Struct_141589cf0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141589cf0_entry {
-    int unk00;  // 00
+    int techniqueID;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    void* unk08;                        // 08
+    void* computeShader;                        // 08  src: GUESS (medium)
     void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141589cf0_entry) == 0x18, "Struct_141589cf0_entry layout");
@@ -68,7 +68,7 @@ namespace {
 // Struct_141589d80_stream: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_141589d80_stream {
     unsigned char _pad_0[0x10];
-    signed char unk10;  // 10
+    signed char isValid;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141589d80_stream) == 0x11, "Struct_141589d80_stream layout");
 }
@@ -102,8 +102,8 @@ void BSComputeShader::Dispatch(int techniqueId /* src: GUESS (medium) */, unsign
         bool atEnd = entry->next == 0;  // src: GUESS (low)
         // walk the collision chain until it wraps back to the sentinel at self+0x38
         while (!atEnd) {
-            if (entry->unk00 == techniqueId) {
-                BSComputeShader_SetupAndDispatch(BSGraphics_gRenderer, entry->unk08, threadGroupCountX, threadGroupCountY, threadGroupCountZ);
+            if (entry->techniqueID == techniqueId) {
+                BSComputeShader_SetupAndDispatch(BSGraphics_gRenderer, entry->computeShader, threadGroupCountX, threadGroupCountY, threadGroupCountZ);
                 return;
             }
             entry = (Struct_141589cf0_entry*)entry->next;
@@ -131,7 +131,7 @@ void BSComputeShader::ReloadShaders(BSIStream* a_stream /* src: COMMONLIB (vtabl
                 Struct_1410102d0* entry = (Struct_1410102d0*)BSGraphics_Renderer_CreateComputeShaderFromStream(BSGraphics_gRenderer, a_stream, (BSComputeShader*)base);  // src: GUESS (medium)
                 Struct_1410102d0* entryRef = entry;  // src: GUESS (low) address-taken copy passed to sub_141589f40
                 if (entry)
-                    BSScatterTable_Insert_89f40(&base->unk28, &entry->unk68, &entryRef, &resultFlag);
+                    BSScatterTable_Insert_89f40(&base->shaderMap, &entry->unk68, &entryRef, &resultFlag);
                 ++index;
             } while (index < count);
         }
@@ -146,7 +146,7 @@ BSComputeShader* BSComputeShader::DeletingDtor(unsigned int freeMemory /* src: G
     try {
         // self[0] holds the vtable pointer; it is rewritten to the base-class vtable during teardown
         self[0] = BSComputeShader_vftable;
-        ((Struct_14158a180_self*)self)->unk10 = BSComputeShader_vftable_BSReloadShaderI;
+        ((Struct_14158a180_self*)self)->bsComputeShaderVtbl = BSComputeShader_vftable_BSReloadShaderI;
         if (((Struct_14158a180_self*)self)->name)
             BSShaderManager_UnregisterShaderLoader(((Struct_14158a180_self*)self)->name);
         sub_14158a0b0(((Struct_14158a180_self*)self)->shaderData);
@@ -183,7 +183,7 @@ void** BSComputeShader::Destruct_141589c90() {
 // sub_141589d80: count-driven loop feeding sub_141589f40, returns (a1->0x2c - a1->0x30)
 unsigned int BSComputeShader::LoadTechniquesFromStream(BSIStream* stream /* src: GUESS (medium) */) {
     SKD_FN(141589d80);
-    if (((Struct_141589d80_stream*)stream)->unk10) {
+    if (((Struct_141589d80_stream*)stream)->isValid) {
         unsigned int i = 0;  // src: GUESS (high) loop index
         unsigned int n = 0;  // src: GUESS (medium) entry count read from stream+8
         char scratch;  // src: GUESS (low) out slot passed to sub_141589f40

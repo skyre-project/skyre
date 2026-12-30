@@ -8,14 +8,14 @@ namespace {
 // Struct_1415f4be0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415f4be0_self {
     unsigned char _pad_0[0xD8];
-    void* unkD8;  // D8
+    void* resource;  // D8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415f4be0_self) == 0xE0, "Struct_1415f4be0_self layout");
 }
 extern "C" void GRefCountNTSImpl_Release(void*);  // 140cf3270
 extern "C" void sub_1415f4be0(Struct_1415f4be0_self* self) {
-    Opaque_1415f4be0_held* held = (Opaque_1415f4be0_held*)self->unkD8;  // src: GUESS (medium)
+    Opaque_1415f4be0_held* held = (Opaque_1415f4be0_held*)self->resource;  // src: GUESS (medium)
     if (held)
         GRefCountNTSImpl_Release(held);
-    self->unkD8 = 0;
+    self->resource = 0;
 }

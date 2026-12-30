@@ -24,9 +24,9 @@ namespace {
 // Struct_140528cd0_prop: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140528cd0_prop {
     unsigned char _pad_0[0x100];
-    float unk100;  // 100
+    float scrollOffsets;  // 100  src: GUESS (medium)
     unsigned char _pad_104[0xC];
-    float unk110;  // 110
+    float extraScrollOffsets;  // 110  src: GUESS (low)
     unsigned char _pad_114[0x4];
     float uvLast;                       // 118  src: GUESS (low)
     float uvFourth;                       // 11C  src: GUESS (low)
@@ -222,14 +222,14 @@ void TESWaterNormals::Update() {
 
     // pack (0x44, 0x48, 0x54, 0x58) -> prop+0x100 and (0x64, 0x68, prop+0x118, prop+0x11c) -> prop+0x110
     Struct_140528cd0_prop* prop = (Struct_140528cd0_prop*)(long long)this->waterMaterial;  // src: GUESS (medium)
-    _mm_storeu_ps(&prop->unk100,
+    _mm_storeu_ps(&prop->scrollOffsets,
                   _mm_set_ps(form->texScroll[1].green, form->texScroll[1].red, form->texScroll[0].green, form->texScroll[0].red));
     prop = (Struct_140528cd0_prop*)(long long)this->waterMaterial;
     float uvC = form->texScroll[2].red;  // src: GUESS (low)
     float uvD = form->texScroll[2].green;  // src: GUESS (low)
     float uvLast = prop->uvLast;
     float uvFourth = prop->uvFourth;
-    _mm_storeu_ps(&prop->unk110, _mm_set_ps(uvFourth, uvLast, uvD, uvC));
+    _mm_storeu_ps(&prop->extraScrollOffsets, _mm_set_ps(uvFourth, uvLast, uvD, uvC));
 }
 
 // sub_14052eff0  name: TESWaterNormals::~TESWaterNormals  // src: COMMONLIB (vtable slot 0x0: virtual ~TESWaterNormals())

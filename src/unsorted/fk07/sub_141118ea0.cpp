@@ -10,7 +10,7 @@ struct Struct_141118ea0_a1 {
     unsigned char _pad_0[0x8];
     float unk08;  // 08
     unsigned char _pad_C[0x24];
-    float unk30;  // 30
+    float epsilon;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141118ea0_a1) == 0x34, "Struct_141118ea0_a1 layout");
 }
@@ -80,7 +80,7 @@ extern "C" float sub_141118ea0(Struct_141118ea0_a1* a1, const __m128* pointA /* 
     }
 
     float absX = fabsf(x);
-    float eps = *(const float*)&a1->unk30;
+    float eps = *(const float*)&a1->epsilon;
     float res;
 
     if (absX < 1e-6f && fabsf(y) < 1e-7f) {

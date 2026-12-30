@@ -10,7 +10,7 @@ namespace {
 // Struct_140e323a0_unk68: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e323a0_unk68 {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* renderer;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e323a0_unk68) == 0x20, "Struct_140e323a0_unk68 layout");
 }
@@ -32,7 +32,7 @@ struct ColorBytes {
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char sub_140e323a0(Struct_140e323a0* loader /* src: GUESS (low) */, const float* matrix /* src: GUESS (medium) */, const float* rect /* src: GUESS (medium) */, unsigned int flags /* src: GUESS (low) */) {
-    void* renderer = ((Struct_140e323a0_unk68*)loader->unk68)->unk18;  // src: GUESS (low)
+    void* renderer = ((Struct_140e323a0_unk68*)loader->unk68)->renderer;  // src: GUESS (low)
     (*(void (**)(void*, unsigned int))(*(char**)renderer + 0x140))(renderer, flags);
 
     float skewX = matrix[1];  // src: GUESS (medium)

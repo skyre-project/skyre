@@ -9,7 +9,7 @@
 namespace {
 // Struct_140b0a2f0_data_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140b0a2f0_data_el {
-    float unk00;                        // 00
+    float upperBound;                        // 00  src: GUESS (medium)
     unsigned char _pad_4[0x1C];         // 04
 };
 }
@@ -31,7 +31,7 @@ extern "C" char sub_140b0a2f0(hkbEventsFromRangeModifier* self, Opaque_140b0a2f0
                 return 0;
             }
         } else {
-            if (*(float*)(*(char**)((char*)eventRanges + offsetof(hkbEventRangeDataArray, eventData.data)) + index * 0x20 - 0x20) >= ((Struct_140b0a2f0_data_el*)(*(char**)((char*)eventRanges + offsetof(hkbEventRangeDataArray, eventData.data))))[index].unk00) {
+            if (*(float*)(*(char**)((char*)eventRanges + offsetof(hkbEventRangeDataArray, eventData.data)) + index * 0x20 - 0x20) >= ((Struct_140b0a2f0_data_el*)(*(char**)((char*)eventRanges + offsetof(hkbEventRangeDataArray, eventData.data))))[index].upperBound) {
                 hkStringPtr_ctor_a77f0(character, str_EachRangeSUpperBoundMustBeLargerThanThe);
                 return 0;
             }

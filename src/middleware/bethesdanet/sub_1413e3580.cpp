@@ -15,7 +15,7 @@ static_assert(sizeof(Struct_1413e3580_self) == 0x10, "Struct_1413e3580_self layo
 namespace {
 // Struct_1413e3580_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413e3580_p {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     void* begin;                        // 08  src: GUESS (medium)
     void* capacity;                        // 10  src: GUESS (medium)
     void* cursor;                        // 18  src: GUESS (low)
@@ -29,7 +29,7 @@ extern "C" char DAT_141b0d0c8[];
 extern "C" char* sub_1413e3580(Struct_1413e3580_self* self, unsigned long long size /* src: GUESS (low) */) {
     self->unk00 = DAT_141b0d0e0;
     Struct_1413e3580_p* p = (Struct_1413e3580_p*)&self->heap;
-    p->unk00 = bnet_FreeLessHeap_vftable;
+    p->vtbl = bnet_FreeLessHeap_vftable;
     void* v = g_bnet_ModDetails_dtor_pItem(size);
     p->begin = v;
     p->capacity = (void*)size;

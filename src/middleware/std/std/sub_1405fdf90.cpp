@@ -6,7 +6,7 @@ namespace {
 // Struct_1405fdf90_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405fdf90_a1 {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* callback;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405fdf90_a1) == 0x10, "Struct_1405fdf90_a1 layout");
 }
@@ -20,7 +20,7 @@ extern "C" void* sub_1405fdf90(Struct_1405fdf90_a1* self /* src: GUESS (medium) 
         tmp[1] = rangePair[1];
         rangePair[0] = 0;
         rangePair[1] = 0;
-        return ((fn_1405fdf90_t)(self->unk08))(*keyArg, *payloadArg, tmp, *extraArg);
+        return ((fn_1405fdf90_t)(self->callback))(*keyArg, *payloadArg, tmp, *extraArg);
     } catch (...) {
         throw;
     }

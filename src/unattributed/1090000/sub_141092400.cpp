@@ -8,15 +8,15 @@ namespace {
 // Struct_141092400_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141092400_self {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int totalBytes;  // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    void* unk10;  // 10
+    void* readFunc;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141092400_self) == 0x18, "Struct_141092400_self layout");
 }
 extern "C" int sub_141092400(Struct_141092400_self* self, Opaque_141092400_data* data /* src: GUESS (low) */, int count /* src: GUESS (medium) */) {
     int elemSize = 4;  // src: GUESS (medium) passed by pointer as the element size, bytes = count * 4
-    int added = ((int (*)(char*, void*, int, int*, int))(self->unk10))((char*)self, data, count * 4, &elemSize, 1);  // src: GUESS (medium)
-    self->unk08 += added;
+    int added = ((int (*)(char*, void*, int, int*, int))(self->readFunc))((char*)self, data, count * 4, &elemSize, 1);  // src: GUESS (medium)
+    self->totalBytes += added;
     return added;  // src: GUESS (low)
 }

@@ -8,7 +8,7 @@ namespace {
 struct Struct_14042b430_obj {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_14042b430_obj) == 0x18, "Struct_14042b430_obj layout");
@@ -35,14 +35,14 @@ char* BSResource__ResourceEntry::Destruct_14042b430(unsigned flags /* src: GUESS
     }
     Struct_14042b430_obj* obj = (Struct_14042b430_obj*)self->unk20;  // src: GUESS (medium) refcounted object at +0x20
     if (obj) {
-        unsigned old = obj->unk10;  // src: GUESS (medium) packed refcount word
+        unsigned old = obj->refCount;  // src: GUESS (medium) packed refcount word
         unsigned nw;  // src: GUESS (medium) new packed value
         unsigned prev;  // src: GUESS (medium) value expected by the CAS
         // refcount lives in the upper bits (step 0x1000); retry the CAS until it lands
         do {
             nw = old - 0x1000;
             prev = old;
-            old = _InterlockedCompareExchange((volatile long*)&obj->unk10, nw, prev);
+            old = _InterlockedCompareExchange((volatile long*)&obj->refCount, nw, prev);
         } while (old != prev);
         // count field reached zero: destroy through vtable slot 0
         if ((nw & 0xfffff000u) == 0) ((PolymorphicObject*)obj)->DeletingDtor(1);

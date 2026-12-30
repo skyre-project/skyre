@@ -25,7 +25,7 @@ namespace {
 // Struct_140ec3aa0_held: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140ec3aa0_held {
     unsigned char _pad_0[0x8];
-    signed char unk08;  // 08
+    signed char isComplete;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ec3aa0_held) == 0x9, "Struct_140ec3aa0_held layout");
 }
@@ -101,7 +101,7 @@ BSWin32TaskletManager* BSTaskletManager::DestroyTaskGroup(Struct_140ec3aa0* aGro
         aGroup->taskletGroupData->Cancel();
         BSTaskletGroupData* held = aGroup->taskletGroupData;  // src: GUESS (medium)
         if (held) {
-            if (!((Struct_140ec3aa0_held*)held)->unk08) {
+            if (!((Struct_140ec3aa0_held*)held)->isComplete) {
                 ((void (*)(void*, unsigned char))(*(BSTaskletGroupData_vtbl**)held)->WaitForCompletion)(held, abPoll);
             }
         }

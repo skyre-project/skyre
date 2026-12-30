@@ -6,7 +6,7 @@ namespace {
 // Struct_140e58a30_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e58a30_self_2 {
     unsigned char _pad_0[0x38];
-    unsigned long long unk38;  // 38
+    unsigned long long childCount;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e58a30_self_2) == 0x40, "Struct_140e58a30_self_2 layout");
 }
@@ -27,10 +27,10 @@ extern "C" void* sub_140e58a30(GFxAmpMemItem* node /* src: GUESS (medium) */, un
     GFxAmpMemItem* self = node;  // src: GUESS (medium)
     self->Value *= scale;
     unsigned long long childIndex = 0;  // src: GUESS (medium)
-    if ((((Struct_140e58a30_self_2*)self)->unk38)) {
+    if ((((Struct_140e58a30_self_2*)self)->childCount)) {
         do {
             sub_140e58a30((GFxAmpMemItem*)(((void**)(*(void**)&self->Children))[childIndex++]), scale);
-        } while (childIndex < (((Struct_140e58a30_self_2*)self)->unk38));
+        } while (childIndex < (((Struct_140e58a30_self_2*)self)->childCount));
     }
     return node;  // src: GUESS (low)
 }

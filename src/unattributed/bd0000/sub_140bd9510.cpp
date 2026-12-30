@@ -19,8 +19,8 @@ static_assert(sizeof(Struct_140bd9510_tlsData) == 0x60, "Struct_140bd9510_tlsDat
 namespace {
 // Struct_140bd9510_obj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bd9510_obj {
-    void* unk00;                        // 00
-    char unk08;                         // 08
+    void* buffer;                        // 00  src: GUESS (low)
+    char isOwned;                         // 08  src: GUESS (medium)
     unsigned char _pad_9[0x7];
 };
 static_assert(sizeof(Struct_140bd9510_obj) == 0x10, "Struct_140bd9510_obj layout");
@@ -31,8 +31,8 @@ extern "C" DWORD DAT_14325a844;
 
 extern "C" void sub_140bd9510(Struct_140bd9510_obj* obj /* src: GUESS (low) */) {
     try {
-        if (obj->unk08) {
-            Opaque_140bd9510_payload* payload = (Opaque_140bd9510_payload*)obj->unk00;  // src: GUESS (low)
+        if (obj->isOwned) {
+            Opaque_140bd9510_payload* payload = (Opaque_140bd9510_payload*)obj->buffer;  // src: GUESS (low)
             hkMemoryRouter* tlsData = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);  // src: GUESS (medium)
             hkMemoryAllocator_SizedHeaderFree(tlsData->heap, payload);
         }

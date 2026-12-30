@@ -6,7 +6,7 @@ namespace {
 // Struct_140c78960_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c78960_a1 {
     unsigned char _pad_0[0xC];
-    int unk0C;  // 0C
+    int hashMask;  // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c78960_a1) == 0x10, "Struct_140c78960_a1 layout");
 }
@@ -15,7 +15,7 @@ extern "C" void hkMapBase_remove_789a0(void* self, long long idx);  // 140c789a0
 
 extern "C" int sub_140c78960(Struct_140c78960_a1* self /* src: GUESS (medium) */, unsigned long long key /* src: GUESS (medium) */) {
     long long iterator = hkMapBase_findKey_77fa0(self, key);
-    if ((int)iterator > self->unk0C)
+    if ((int)iterator > self->hashMask)
         return 1;
     hkMapBase_remove_789a0(self, iterator);
     return 0;

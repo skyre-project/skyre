@@ -218,7 +218,7 @@ namespace {
 // Struct_140fbe280_row_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140fbe280_row_el {
     unsigned char _pad_0[0x78];
-    unsigned char unk78[0x40];  // 78
+    unsigned char ribbonSegment[0x40];  // 78  src: GUESS (low)
 };
 }
 
@@ -532,5 +532,5 @@ void* BSStripPSysData::GetRibbonStripSegment(uint16_t rowIndex /* src: GUESS (me
     SKD_FN(140fbe280);
     char* table = (char*)(this->stripData);
     char* row = ((Struct_BSStripPSysData_stripData_el*)table)[(uint64_t)rowIndex].unk00;
-    return (char*)&((Struct_140fbe280_row_el*)row)[(uint64_t)columnIndex].unk78[0];
+    return (char*)&((Struct_140fbe280_row_el*)row)[(uint64_t)columnIndex].ribbonSegment[0];
 }

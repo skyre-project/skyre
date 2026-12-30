@@ -5,7 +5,7 @@
 namespace {
 // Struct_140670c60_actor: the fields this code uses; src: SHAPE (class not known)
 struct Struct_140670c60_actor {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x18];
     void* unk20;  // 20
     unsigned char _pad_28[0x8];
@@ -31,7 +31,7 @@ struct Struct_140670c60_actor {
 namespace {
 // Struct_140670c60_target: the fields this code uses; src: SHAPE (class not known)
 struct Struct_140670c60_target {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned long long unk08;           // 08
 };
 }
@@ -100,7 +100,7 @@ struct M0 {
 struct M1 {
     char d[0x18];
     __forceinline M1() {
-        ((Struct_140670c60_target*)d)->unk00 = vtbl_1417e9940;
+        ((Struct_140670c60_target*)d)->vtbl = vtbl_1417e9940;
         ((Struct_140670c60_target*)d)->unk08 = 0;
         d[0x10] = 0;
         _ReadWriteBarrier();
@@ -135,7 +135,7 @@ struct M6 {
     char d[0x70];
     __forceinline M6() {
         char* s = (char*)this - 0xe0;
-        ((Struct_140670c60_actor*)s)->unk00 = vtbl_14191b548;
+        ((Struct_140670c60_actor*)s)->vtbl = vtbl_14191b548;
         ((Struct_140670c60_actor*)s)->unk20 = vtbl_14191be90;
         ((Struct_140670c60_actor*)s)->unk30 = vtbl_14191bea8;
         ((Struct_140670c60_actor*)s)->unk38 = vtbl_14191bec0;

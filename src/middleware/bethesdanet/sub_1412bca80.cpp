@@ -7,7 +7,7 @@ namespace {
 // Struct_1412bca80_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412bca80_self {
     unsigned char _pad_0[0x40];
-    void* unk40;  // 40
+    void* callable;  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412bca80_self) == 0x48, "Struct_1412bca80_self layout");
 }
@@ -32,7 +32,7 @@ struct Hold {
 extern "C" void* sub_1412bca80(Struct_1412bca80_self* self, void* out, void* buffer /* src: GUESS (medium) */, unsigned long long room /* src: GUESS (medium) */) {
     Tmp t;
     t.p = 0;
-    void* obj = self->unk40;
+    void* obj = self->callable;
     if (obj)
         t.p = (*(void* (**)(void*, void*))(*(char**)obj))(obj, t.buf);
     Hold h;

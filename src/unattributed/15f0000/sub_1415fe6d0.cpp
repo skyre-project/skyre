@@ -15,7 +15,7 @@ static_assert(sizeof(Struct_1415fe6d0_unk00) == 0x30, "Struct_1415fe6d0_unk00 la
 namespace {
 // Struct_1415fe6d0_child: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415fe6d0_child {
-    Struct_1415fe6d0_unk00* unk00;      // 00
+    Struct_1415fe6d0_unk00* vtbl;      // 00  src: GUESS (medium)
     char isActive;                         // 08  src: GUESS (medium)
     unsigned char _pad_9[0x7];
 };
@@ -79,10 +79,10 @@ extern "C" void** sub_1415fe6d0(Struct_1415fe6d0_self* self /* src: GUESS (mediu
     }
     // Child at +0xb0: if it is the default vtable, flag it directly; otherwise call its vfunc.
     Struct_1415fe6d0_child* child = self->nextButton;  // src: GUESS (medium)
-    if ((void**)child->unk00 == (void**)UI_Button3_vftable) {
+    if ((void**)child->vtbl == (void**)UI_Button3_vftable) {
         child->isActive = 1;
     } else {
-        (*(void (**)(void*, unsigned char))(child->unk00)->unk28)(child, 1);
+        (*(void (**)(void*, unsigned char))(child->vtbl)->unk28)(child, 1);
     }
     // Child at +0xc0: forward the sign of the target value to its vfunc, or store it directly.
     Struct_1415fe6d0_child2* child2 = self->prevButton;  // src: GUESS (medium)

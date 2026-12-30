@@ -19,7 +19,7 @@ namespace {
 // Struct_1412a48c0_p0: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412a48c0_p0 {
     unsigned char _pad_0[0xA];
-    unsigned char unk0A;  // 0A
+    unsigned char isInitialized;  // 0A  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1412a48c0_p0) == 0xB, "Struct_1412a48c0_p0 layout");
 }
@@ -113,7 +113,7 @@ extern "C" unsigned long long sub_1412a48c0(unsigned long long contextPtr /* src
     unsigned long long result = 0xFFFFFFFFFFFFFFFFULL;
 
     Struct_1412a48c0_p0* accountInfo = (Struct_1412a48c0_p0*)*(unsigned long long*)contextPtr;
-    if (accountInfo && accountInfo->unk0A != 0 && BSPlatform_BSBNetAccountInfo_ValidForQuickCreate((char*)argTable)) {
+    if (accountInfo && accountInfo->isInitialized != 0 && BSPlatform_BSBNetAccountInfo_ValidForQuickCreate((char*)argTable)) {
         RequestObj req;
         char* argStr = *argTable ? *argTable : str_Empty_19;
         FixedString_ctor_18400(&req, argStr);

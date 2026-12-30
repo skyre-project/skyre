@@ -5,9 +5,9 @@
 namespace {
 // Struct_141123d00_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141123d00_self {
-    char* unk00;  // 00
+    char* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x18];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char nodeManager[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141123d00_self) == 0x28, "Struct_141123d00_self layout");
 }
@@ -16,7 +16,7 @@ extern "C" void hkAabbTree_hkAabbTreeData_hkAabbTreeAabb_u32_clear(void* self); 
 extern "C" void hkAabbTreeNodeManager_hkAabbTreeData_hkAabbTreeAabb_u32_dtor(void* self);  // 141123d50
 
 extern "C" void sub_141123d00(Struct_141123d00_self* self) {
-    self->unk00 = hkAabbTree_hkAabbTreeData_hkAabbTreeAabb_unsigned_int_vftable;
+    self->vtbl = hkAabbTree_hkAabbTreeData_hkAabbTreeAabb_unsigned_int_vftable;
     hkAabbTree_hkAabbTreeData_hkAabbTreeAabb_u32_clear(self);
-    hkAabbTreeNodeManager_hkAabbTreeData_hkAabbTreeAabb_u32_dtor(&self->unk20);
+    hkAabbTreeNodeManager_hkAabbTreeData_hkAabbTreeAabb_u32_dtor(&self->nodeManager);
 }

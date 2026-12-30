@@ -8,7 +8,7 @@ namespace {
 // Struct_140434d90_inner: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140434d90_inner {
     unsigned char _pad_0[0x58];
-    void* unk58;  // 58
+    void* texture;  // 58  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140434d90_inner) == 0x60, "Struct_140434d90_inner layout");
 }
@@ -22,12 +22,12 @@ struct RefObj {
 
 extern "C" void sub_140434d90(BSShaderProperty* self, RefObj* ptr) {
     Struct_140434d90_inner* inner = (Struct_140434d90_inner*)self->material;
-    RefObj* old = (RefObj*)inner->unk58;
+    RefObj* old = (RefObj*)inner->texture;
     if (old != ptr) {
         if (ptr) {
             _InterlockedIncrement(&ptr->refCount);
         }
-        inner->unk58 = ptr;
+        inner->texture = ptr;
         if (old && _InterlockedExchangeAdd(&old->refCount, -1) == 1) {
             ((void (*)(void*))(*(const NiRefObject_vtbl**)old)->DeleteThis)(old);
         }

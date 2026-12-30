@@ -21,7 +21,7 @@ namespace {
 // Struct_1403b78d0_skip: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403b78d0_skip {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* entries;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403b78d0_skip) == 0x10, "Struct_1403b78d0_skip layout");
 }
@@ -30,7 +30,7 @@ namespace {
 // Struct_1403ba220_ctx: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403ba220_ctx {
     unsigned char _pad_0[0x8];
-    char* unk08;                        // 08
+    char* idles;                        // 08  src: GUESS (medium)
     void* unk10;                        // 10
 };
 static_assert(sizeof(Struct_1403ba220_ctx) == 0x18, "Struct_1403ba220_ctx layout");
@@ -258,7 +258,7 @@ void** TESIdleForm::ReleaseMembers() {
     SKD_FN(1403b6a20);
     (*(void**)this) = TESIdleForm_vftable;
     ModuleTlsBlock* threadLocals = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (low) thread-local block
-    if (threadLocals->unk5D8) {
+    if (threadLocals->constructingObject) {
         if ((unsigned char)(this->formFlags >> 3) & 1) {
             TESIdleForm* parent = this->parentIdle;  // src: GUESS (low)
             if (parent)
@@ -340,7 +340,7 @@ void TESIdleForm::InitializeData() {
 void TESIdleForm::ClearData() {
     SKD_FN(1403b6c80);
     ModuleTlsBlock* tls = (ModuleTlsBlock*)((void**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
-    if (tls->unk5D8) {
+    if (tls->constructingObject) {
         if ((this->formFlags >> 3) & 1) {
             TESIdleForm* parent = this->parentIdle;  // src: GUESS (medium)
             if (parent)
@@ -570,10 +570,10 @@ char* TESIdleForm::GetIdleToPlay(void* arg, int* skip) {
         if (skip != 0) {
             unsigned n = skip[4];  // src: GUESS (medium)
             long long** it = 0;  // src: GUESS (medium)
-            if (n != 0) it = *skip >= 0 ? (long long**)((Struct_1403b78d0_skip*)skip)->unk08 : (long long**)&((LOADED_REF_DATA*)skip)->unk00.data;
+            if (n != 0) it = *skip >= 0 ? (long long**)((Struct_1403b78d0_skip*)skip)->entries : (long long**)&((LOADED_REF_DATA*)skip)->unk00.data;
             for (;;) {
                 long long** end = 0;  // src: GUESS (medium)
-                if (n != 0) end = (*skip >= 0 ? (long long**)((Struct_1403b78d0_skip*)skip)->unk08 : (long long**)&((LOADED_REF_DATA*)skip)->unk00.data) + n;
+                if (n != 0) end = (*skip >= 0 ? (long long**)((Struct_1403b78d0_skip*)skip)->entries : (long long**)&((LOADED_REF_DATA*)skip)->unk00.data) + n;
                 if (excluded || it == end) break;
                 excluded = **it == (long long)this;
                 ++it;
@@ -699,7 +699,7 @@ void TESIdleForm::VisitIdleTree(char* ctx /* src: GUESS (low) */) {
     // TESCondition::IsTrue gate on the node's conditions
     if (((unsigned char (*)(void*, void*, void*))TESCondition_IsTrue_a6e20)(&this->conditions, *(void**)ctx, ((Struct_1403ba220_ctx*)ctx)->unk10)) {
         if ((int)BSFixedString_length((char* const*)&this->animEventName))
-            BSScrapArray_Push_baf10((clib::BSScrapArray<void>*)((Struct_1403ba220_ctx*)ctx)->unk08, (long long*)&selfValue);
+            BSScrapArray_Push_baf10((clib::BSScrapArray<void>*)((Struct_1403ba220_ctx*)ctx)->idles, (long long*)&selfValue);
         if (this->childIdles) {
             for (unsigned i = 0;; i++) {
                 NiFormArray* children = this->childIdles;  // src: GUESS (medium) child idle list at +0x30

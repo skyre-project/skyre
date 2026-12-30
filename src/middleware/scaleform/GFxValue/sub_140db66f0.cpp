@@ -44,7 +44,7 @@ struct Struct_140db66f0_v7 {
     unsigned char _pad_38[0x30];
     unsigned char unk68;  // 68
     unsigned char _pad_69[0x7];
-    void* unk70;                        // 70
+    void* gasPrototypeGASBooleanObjectGASEnvironmentVtbl;                        // 70  src: GUESS (medium)
     long long unk78;                    // 78
     long long unk80;                    // 80
     unsigned char unk88;                // 88
@@ -159,13 +159,13 @@ extern "C" GASFunctionRef* sub_140db66f0(GASFunctionRef* functionRef, Struct_140
         pthis->unkA8 = 0;
         pthis->__vftable = GASPrototype_GASBooleanObject_GASEnvironment_vftable;
         pthis->objectInterfaceVtable = GASPrototype_GASBooleanObject_GASEnvironment_vftable_20;
-        pthis->unk70 = GASPrototype_GASBooleanObject_GASEnvironment_vftable_70;
-        GASObject_SetConstMemberRaw((char*)&pthis->unk70, (char*)pthis, (long long**)&stringContext, functionRef);
+        pthis->gasPrototypeGASBooleanObjectGASEnvironmentVtbl = GASPrototype_GASBooleanObject_GASEnvironment_vftable_70;
+        GASObject_SetConstMemberRaw((char*)&pthis->gasPrototypeGASBooleanObjectGASEnvironmentVtbl, (char*)pthis, (long long**)&stringContext, functionRef);
         unsigned char b1 = 1;
         pthis->__vftable = DAT_141a33e28;
         pthis->objectInterfaceVtable = DAT_141a33e70;
-        pthis->unk70 = DAT_141a33f18;
-        GASPrototypeBase_InitFunctionMembers((unsigned long long)&pthis->unk70, (long long)pthis, (long long*)&stringContext, (long long*)DAT_141a33c10,
+        pthis->gasPrototypeGASBooleanObjectGASEnvironmentVtbl = DAT_141a33f18;
+        GASPrototypeBase_InitFunctionMembers((unsigned long long)&pthis->gasPrototypeGASBooleanObjectGASEnvironmentVtbl, (long long)pthis, (long long*)&stringContext, (long long*)DAT_141a33c10,
                                              (unsigned long long)&b1);
         pthis->RefCount = (pthis->RefCount + 1) & 0x8FFFFFFF;
     } else {

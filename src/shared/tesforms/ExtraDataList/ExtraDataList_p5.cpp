@@ -50,7 +50,7 @@ namespace {
 // Struct_140179a70_settings: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140179a70_settings {
     unsigned char _pad_0[0x44];
-    int unk44;  // 44
+    int oldChangeFlags;  // 44  src: GUESS (low) (field of BGSLoadFormBuffer)
 };
 static_assert(sizeof(Struct_140179a70_settings) == 0x48, "Struct_140179a70_settings layout");
 }
@@ -58,7 +58,7 @@ static_assert(sizeof(Struct_140179a70_settings) == 0x48, "Struct_140179a70_setti
 namespace {
 // Struct_1401722f0_record: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401722f0_record {
-    char* unk00;                        // 00
+    char* vtbl;                        // 00  src: GUESS (medium)
     unsigned long long unk08;           // 08
     int targetHandle;                          // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
@@ -69,7 +69,7 @@ static_assert(sizeof(Struct_1401722f0_record) == 0x18, "Struct_1401722f0_record 
 namespace {
 // Struct_140173db0_created: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140173db0_created {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     void* unk08;                        // 08
     void* extraData;                        // 10  src: GUESS (low)
     void* unk18;                        // 18
@@ -82,7 +82,7 @@ namespace {
 // Struct_14017ee40_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14017ee40_p {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14017ee40_p) == 0x10, "Struct_14017ee40_p layout");
 }
@@ -224,7 +224,7 @@ void ExtraDataList::SetForcedTarget(int* ahRef /* name src: FO4_PDB */) {
                 if (record) {
                     int value = *ahRef;  // src: GUESS (medium) copied form id
                     record->unk08 = 0;
-                    record->unk00 = ExtraForcedTarget_vftable;
+                    record->vtbl = ExtraForcedTarget_vftable;
                     record->targetHandle = value;
                     this->Add((BSExtraData*)record);
                 } else {
@@ -250,7 +250,7 @@ void* ExtraDataList::SetWaterData(BGSWaterCollisionManager__bhkWaterfall* extraD
             Struct_140173db0_created* created = (Struct_140173db0_created*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, 0);  // src: GUESS (medium)
             if (created) {
                 created->unk08 = 0;
-                created->unk00 = ExtraWaterData_vftable;
+                created->vtbl = ExtraWaterData_vftable;
                 created->extraData = 0;
                 created->unk18 = 0;
                 created->unk20 = 0;
@@ -388,7 +388,7 @@ void ExtraDataList::RevertUnsavedExtra(long long settings /* src: GUESS (low) */
     ((BaseExtraList*)this)->RemoveExtraByType(0x41);
     ((BaseExtraList*)this)->RemoveExtraByType(0x3C);
     ((BaseExtraList*)this)->RemoveExtraByType(0x40);
-    if (((Struct_140179a70_settings*)settings)->unk44 < 0)
+    if (((Struct_140179a70_settings*)settings)->oldChangeFlags < 0)
         ((BaseExtraList*)this)->RemoveExtraByType(0x12);
 }
 // sub_14017ee40  name: ExtraDataList::GetCount  // src: GUESS (confidence: medium) (takes a read lock at self+0x18, walks the next-linked list counting nodes, returns the count)
@@ -397,7 +397,7 @@ int ExtraDataList::GetCount_14017ee40() {
     SKD_FN(14017ee40);
     RLock lk((char*)&this->_lock);  // src: GUESS (medium) scoped read lock guard
     int n = 0;  // src: GUESS (high) node count returned to caller
-    for (Struct_14017ee40_p* p = (Struct_14017ee40_p*)this->_extraData.data; p != nullptr; p = (Struct_14017ee40_p*)p->unk08) {  // src: GUESS (medium) list cursor, next at +8
+    for (Struct_14017ee40_p* p = (Struct_14017ee40_p*)this->_extraData.data; p != nullptr; p = (Struct_14017ee40_p*)p->next) {  // src: GUESS (medium) list cursor, next at +8
         n = n + 1;
     }
     return n;

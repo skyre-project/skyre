@@ -108,7 +108,7 @@ namespace {
 // Struct_140980820_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140980820_entry {
     unsigned char _pad_0[0x20];
-    void* unk20;  // 20
+    void* rootNode;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140980820_entry) == 0x28, "Struct_140980820_entry layout");
 }
@@ -336,7 +336,7 @@ void StatsNode::Update() {
             for (unsigned i = 0; i < this->linkLines.size; i++) {
                 Struct_140980820_entry* entry = ((Struct_140980820_entry*)this->linkLines.items[i]);  // src: GUESS (medium)
                 if (entry) {
-                    NiNode* owner = (NiNode*)entry->unk20;  // src: GUESS (low)
+                    NiNode* owner = (NiNode*)entry->rootNode;  // src: GUESS (low)
                     if (owner) IAnimationGraphManagerHolder_SetAnimationGraphTargets_53cb0((SimpleAnimationGraphManagerHolder*)entry, owner);
                 }
             }

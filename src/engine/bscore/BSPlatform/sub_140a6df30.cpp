@@ -7,7 +7,7 @@ namespace {
 // Struct_140a6df30_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a6df30_self {
     unsigned char _pad_0[0x50];
-    void* unk50;  // 50
+    void* names;  // 50  src: GUESS (medium)
     unsigned char _pad_58[0x8];
     unsigned int count;  // 60  src: GUESS (low)
     unsigned char _pad_64[0x4];
@@ -19,7 +19,7 @@ namespace {
 // Struct_140a6df30_wanted: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a6df30_wanted {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* names;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
     unsigned int wantedCount;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
@@ -40,7 +40,7 @@ extern "C" bool sub_140a6df30(Struct_140a6df30_self* self /* src: GUESS (low) */
     if (wantedCount) {
         while (1) {
             selfIndex = 0;
-            wantedString = ((const char**)wanted->unk08)[wantedIndex];
+            wantedString = ((const char**)wanted->names)[wantedIndex];
             if (selfCount)
                 break;
         LABEL_6:
@@ -48,7 +48,7 @@ extern "C" bool sub_140a6df30(Struct_140a6df30_self* self /* src: GUESS (low) */
             if (++wantedIndex >= wantedCount)
                 return matchedCount == wantedCount;  // src: GUESS (low)
         }
-        while (_stricmp(((const char**)self->unk50)[selfIndex], wantedString)) {
+        while (_stricmp(((const char**)self->names)[selfIndex], wantedString)) {
             selfCount = self->count;
             if (++selfIndex >= selfCount)
                 goto LABEL_6;

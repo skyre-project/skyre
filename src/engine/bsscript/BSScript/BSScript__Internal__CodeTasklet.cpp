@@ -49,7 +49,7 @@ namespace {
 // Struct_1414d58f0_topFrame: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1414d58f0_topFrame {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];  // 28  src: SHAPE (embedded object: address only)
+    unsigned char selfVariable[0x8];  // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414d58f0_topFrame) == 0x30, "Struct_1414d58f0_topFrame layout");
 }
@@ -58,7 +58,7 @@ namespace {
 // Struct_1414d5b60_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1414d5b60_p {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414d5b60_p) == 0x14, "Struct_1414d5b60_p layout");
 }
@@ -2025,7 +2025,7 @@ char BSScript__Internal__CodeTasklet::ResolveVariableTarget(int* operand /* src:
                 return 1;
             }
             if (index == 1) {
-                if (*(long long*)((void* (*)(void* p))BSScript_Variable_AsObjectReference)((void*)((Struct_1414d58f0_topFrame*)this->topFrame)->unk28)) {
+                if (*(long long*)((void* (*)(void* p))BSScript_Variable_AsObjectReference)((void*)((Struct_1414d58f0_topFrame*)this->topFrame)->selfVariable)) {
                     *resolved = 0;
                     *isStateSlot = 1;
                     return 1;
@@ -2082,12 +2082,12 @@ char BSScript__Internal__CodeTasklet::GetArrayElementSlot(unsigned int* arrayVar
     arrRef.p = *BSScript_Variable_AsArrayReference(arrayVar);
     if (arrRef.p) {
         _InterlockedIncrement((volatile long*)arrRef.p);
-        if (index >= 0 && (unsigned)index < *(unsigned*)&((Struct_1414d5b60_p*)arrRef.p)->unk10) {
+        if (index >= 0 && (unsigned)index < *(unsigned*)&((Struct_1414d5b60_p*)arrRef.p)->count) {
             *outElement = arrRef.p + 0x10 * (index + 2);
             result = 1;
             goto LABEL_12;
         }
-        crt_sprintf_s_18990(Buffer, 0x400, "Array index %d is out of range (0-%u)", index, *(unsigned*)&((Struct_1414d5b60_p*)arrRef.p)->unk10 - 1);
+        crt_sprintf_s_18990(Buffer, 0x400, "Array index %d is out of range (0-%u)", index, *(unsigned*)&((Struct_1414d5b60_p*)arrRef.p)->count - 1);
         ((void (*)(long long param_1, char* param_2, unsigned param_3, char* param_4, unsigned param_5))BSScript_FormatError_9ab10)(*(long long*)&this->stack, Buffer, 2, formatErr, 0x400);
         errText = formatErr;
     } else {

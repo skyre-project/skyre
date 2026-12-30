@@ -90,7 +90,7 @@ namespace {
 // Struct_140334590_DAT_1431a5690: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140334590_DAT_1431a5690 {
     unsigned char _pad_0[0x120];
-    unsigned int unk120;  // 120
+    unsigned int enabledControls;  // 120  src: GUESS (low) (field of ControlMap)
 };
 static_assert(sizeof(Struct_140334590_DAT_1431a5690) == 0x124, "Struct_140334590_DAT_1431a5690 layout");
 }
@@ -144,7 +144,7 @@ namespace {
 // Struct_140336dc0_target: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140336dc0_target {
     unsigned char _pad_0[0xA0];
-    unsigned char unkA0[0x8];  // A0  src: SHAPE (embedded object: address only)
+    unsigned char magicTarget[0x8];  // A0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140336dc0_target) == 0xA8, "Struct_140336dc0_target layout");
 }
@@ -155,7 +155,7 @@ namespace {
 // Struct_140336e50_DAT_1431a5720: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140336e50_DAT_1431a5720 {
     unsigned char _pad_0[0x20];
-    int unk20;  // 20
+    int mode;  // 20  src: GUESS (low) (field of VATS)
 };
 static_assert(sizeof(Struct_140336e50_DAT_1431a5720) == 0x24, "Struct_140336e50_DAT_1431a5720 layout");
 }
@@ -245,7 +245,7 @@ namespace {
 // Struct_14034e050_queue: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14034e050_queue {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x370];         // 08  src: SHAPE (embedded object: address only)
+    unsigned char messageQueue[0x370];         // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned int count;                // 378  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14034e050_queue) == 0x37C, "Struct_14034e050_queue layout");
@@ -373,7 +373,7 @@ namespace {
 // Struct_140360820_tlsData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140360820_tlsData {
     unsigned char _pad_0[0x600];
-    unsigned char unk600;  // 600
+    unsigned char systemOutput;  // 600  // src: LE_MAP (Script::m_bSystemOutput)
     unsigned char _pad_601[0x7];
 };
 static_assert(sizeof(Struct_140360820_tlsData) == 0x608, "Struct_140360820_tlsData layout");
@@ -450,7 +450,7 @@ namespace {
 // Struct_140370e70_tlsBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140370e70_tlsBlock {
     unsigned char _pad_0[0x600];
-    unsigned char unk600;  // 600
+    unsigned char systemOutput;  // 600  // src: LE_MAP (Script::m_bSystemOutput)
     unsigned char _pad_601[0x7];
 };
 static_assert(sizeof(Struct_140370e70_tlsBlock) == 0x608, "Struct_140370e70_tlsBlock layout");
@@ -564,7 +564,7 @@ namespace {
 // Struct_140373110_blurInstance: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140373110_blurInstance {
     unsigned char _pad_0[0x24];
-    unsigned int unk24;  // 24
+    unsigned int flags;  // 24  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140373110_blurInstance) == 0x28, "Struct_140373110_blurInstance layout");
 }
@@ -850,7 +850,7 @@ char Script::GetWeaponHealthPercConditionFunction(void* arg1__p, void* arg2__p, 
     Opaque_14032fc30_arg3* arg3 /* src: GUESS (low) */ = (Opaque_14032fc30_arg3*)arg3__p;
     unsigned int tlsIndex = g_tls_index;  // src: GUESS (medium) TLS slot index
     ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)*((char**)__readgsqword(0x58) + tlsIndex);  // src: GUESS (medium) per-thread data block
-    if (tlsBlock->unk600)  // debug/log flag
+    if (tlsBlock->systemOutput)  // debug/log flag
         ((void (*)(void* a, void* b, ...))ConsoleLog_PrintLine)((*(void**)&g_pConsoleLog), str_GetWeaponHealthPercF, *healthPerc);
     return 1;
 }
@@ -924,7 +924,7 @@ char Script::GetLevelConditionFunction(TESObjectREFR* self /* src: GUESS (medium
     }
     // TLS block holds the per-thread debug flag used for the log below
     ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];
-    if (tlsBlock->unk600)
+    if (tlsBlock->systemOutput)
         ((void (*)(void* a, void* b, ...))ConsoleLog_PrintLine)((*(void**)&g_pConsoleLog), "GetLevel >> %0.2f", level);
     return 1;
 }
@@ -937,12 +937,12 @@ char Script::GetPlayerControlsDisabledConditionFunction(TESObjectREFR* self /* s
     Opaque_140334590_reserved* reserved /* src: GUESS (low) */ = (Opaque_140334590_reserved*)reserved__p;
     double printedValue = 0.0;  // src: GUESS (medium)
     *((unsigned long long*)outValue) = 0;
-    if ((requiredMask & ((Struct_140334590_DAT_1431a5690*)ControlMap_pInstance)->unk120) == requiredMask) {
+    if ((requiredMask & ((Struct_140334590_DAT_1431a5690*)ControlMap_pInstance)->enabledControls) == requiredMask) {
         printedValue = kDouble_1;
         *((unsigned long long*)outValue) = 0x3FF0000000000000ULL;  // bit pattern of double 1.0
     }
     ModuleTlsBlock* threadBlock = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (low)
-    if (threadBlock->unk600) {
+    if (threadBlock->systemOutput) {
         const char* controlNames[8];  // src: GUESS (high)
         controlNames[0] = "Movement";
         controlNames[1] = "Fighting";
@@ -975,7 +975,7 @@ char Script::GetPlayerControlsDisabledConditionFunction(TESObjectREFR* self /* s
         char* flagPtr = (char*)&flagVector;  // src: GUESS (medium)
         do {
             const char* stateText = "Disabled";  // src: GUESS (medium)
-            if ((*(int*)flagPtr & ((Struct_140334590_DAT_1431a5690*)ControlMap_pInstance)->unk120) == *(int*)flagPtr)
+            if ((*(int*)flagPtr & ((Struct_140334590_DAT_1431a5690*)ControlMap_pInstance)->enabledControls) == *(int*)flagPtr)
                 stateText = "Enabled";
             ((void (*)(ConsoleLog* a, void* b, ...))ConsoleLog_PrintLine)((ConsoleLog*)(*(void**)&g_pConsoleLog), "     %s - %s", *nameIt, stateText);
             flagPtr += 4;
@@ -1035,7 +1035,7 @@ char Script::IsWeaponInListConditionFunction(TESObjectREFR* self /* src: GUESS (
     }
     // per-thread data block indexed by TLS slot; byte 0x600 is the debug flag
     ModuleTlsBlock* tlsData = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
-    if (tlsData->unk600)  // debug flag
+    if (tlsData->systemOutput)  // debug flag
         ((void (*)(void* a, void* b, ...))ConsoleLog_PrintLine)((*(void**)&g_pConsoleLog), "IsWeaponInList >> %0.2f", *(double*)outResult);
     return 1;
 }
@@ -1063,7 +1063,7 @@ char Script::GetKnockedStateConditionFunction(TESObjectREFR* self /* src: GUESS 
     }
     // per-thread block (TLS slot index in DAT_14369a278); byte 0x600 is the debug-log flag
     ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
-    if (tls->unk600)
+    if (tls->systemOutput)
         ((void (*)(void* a, void* b, ...))ConsoleLog_PrintLine)((*(void**)&g_pConsoleLog), "Get Knocked State >> %0.2f", knockedValue);
     return 1;
 }
@@ -1080,7 +1080,7 @@ char Script::GetDayOfWeekConditionFunction(TESObjectREFR* self /* src: GUESS (lo
     ModuleTlsBlock* tls = (ModuleTlsBlock*)((void**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (low) (per-thread block indexed by TLS slot)
     *resultOut = dayValue;
     // debug logging gated by TLS flag at +0x600
-    if (tls->unk600)
+    if (tls->systemOutput)
         ((void (*)(void* a, void* b, ...))ConsoleLog_PrintLine)((*(void**)&g_pConsoleLog), "GetDayOfWeek >> %0.2f", dayValue);
     return 1;
 }
@@ -1118,7 +1118,7 @@ char Script::GetPCFactionMurderConditionFunction(TESObjectREFR* self /* src: GUE
         *((unsigned long long*)outBits) = 0x3FF0000000000000ULL;
     }
     ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
-    if (tlsBlock->unk600) {
+    if (tlsBlock->systemOutput) {
         const char* message = "PC murdered a faction member.";  // src: GUESS (high)
         if (!(fabs(flagValue) > 0.0001))
             message = "PC did not Murder a faction member.";
@@ -1159,13 +1159,13 @@ char Script::GetSpellUsageNumberConditionFunction(TESObjectREFR* self /* src: GU
         target = self;
     double spellUsage = 0.0;  // src: GUESS (medium)
     if (target && query) {
-        spellUsage = MagicTarget_GetUsageMonitorEffectMagnitude(((Struct_140336dc0_target*)target)->unkA0, query);
+        spellUsage = MagicTarget_GetUsageMonitorEffectMagnitude(((Struct_140336dc0_target*)target)->magicTarget, query);
         *outUsage = spellUsage;
     }
     // Per-thread slot index for the TLS block that holds the debug/log state.
     unsigned int tlsIndex = g_tls_index;  // src: GUESS (medium)
     ModuleTlsBlock* threadLocalBlock = (ModuleTlsBlock*)*(char**)((char*)__readgsqword(0x58) + (unsigned long long)tlsIndex * 8);  // src: GUESS (medium)
-    if (threadLocalBlock->unk600)
+    if (threadLocalBlock->systemOutput)
         ((void (*)(void* a, void* b, ...))ConsoleLog_PrintLine)((*(void**)&g_pConsoleLog), "GetSpellUsageNum >> %0.2f", spellUsage);
     return 1;
 }
@@ -1179,10 +1179,10 @@ char Script::GetVATSModeConditionFunction(TESObjectREFR* self /* src: GUESS (low
     Opaque_140336e50_arg2* arg2 /* src: GUESS (low) */ = (Opaque_140336e50_arg2*)arg2__p;
     unsigned int tlsIndex = g_tls_index;  // slot index into the thread-local table (src: GUESS (low))
     *outValue = 0.0;
-    double vatsMode = ((Struct_140336e50_DAT_1431a5720*)VATS_pInstance)->unk20;  // src: GUESS (medium)
+    double vatsMode = ((Struct_140336e50_DAT_1431a5720*)VATS_pInstance)->mode;  // src: GUESS (medium)
     ModuleTlsBlock* tlsData = (ModuleTlsBlock*)*((void**)__readgsqword(0x58) + tlsIndex);  // src: GUESS (medium)
     *outValue = vatsMode;
-    if (tlsData->unk600)  // debug-log flag in the thread's data block
+    if (tlsData->systemOutput)  // debug-log flag in the thread's data block
         ((void (*)(void* a, void* b, ...))ConsoleLog_PrintLine)((*(void**)&g_pConsoleLog), "VATS Mode >> %0.2f", vatsMode);
     return 1;
 }
@@ -1218,7 +1218,7 @@ char Script::GetPlayerTeammateCountConditionFunction(TESObjectREFR* self /* src:
     double teammateCount = g_pPlayer->teammateCount;  // src: GUESS (medium)
     ModuleTlsBlock* tlsData = (ModuleTlsBlock*)((void**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
     *outCount = teammateCount;
-    if (tlsData->unk600)  // debug log flag in thread-local data
+    if (tlsData->systemOutput)  // debug log flag in thread-local data
         ((void (*)(void* a, void* b, ...))ConsoleLog_PrintLine)((*(void**)&g_pConsoleLog), "Player teammate count  >> %d", (int)teammateCount);
     return 1;
 }
@@ -1276,7 +1276,7 @@ char Script::IsCombatTargetConditionFunction(TESObjectREFR* self /* src: GUESS (
     }
     unsigned int tlsIndex = g_tls_index;  // src: GUESS (medium)
     ModuleTlsBlock* tlsData = (ModuleTlsBlock*)((void**)__readgsqword(0x58))[tlsIndex];  // src: GUESS (medium)
-    if (tlsData->unk600)
+    if (tlsData->systemOutput)
         ((void (*)(void* a, void* b, ...))ConsoleLog_PrintLine)((*(void**)&g_pConsoleLog), "IsCombatTarget >> %.2f", *(double*)outValue);
     return 1;
 }
@@ -1386,7 +1386,7 @@ char Script::GetVATSFrontTargetVisibleConditionFunction(TESObjectREFR* self /* s
     unsigned int tlsSlot = g_tls_index;  // src: GUESS (low)
     ModuleTlsBlock* tlsData = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[tlsSlot];  // src: GUESS (low)
     // Debug logging is gated by a flag in the thread's TLS block.
-    if (tlsData->unk600)
+    if (tlsData->systemOutput)
         ((void (*)(void* a, void* b, ...))ConsoleLog_PrintLine)((*(void**)&g_pConsoleLog), "VATSFrontTargetVisible >> %.2f", visibility);
     return 1;
 }
@@ -1652,7 +1652,7 @@ bool Script::ToggleMapMarkersFunction(SCRIPT_PARAMETER* apParameters /* name src
         poolNode->data = nullptr;
         poolNode->flags = 1;
         nodeSlot = (UIMessageNode*)((char*)queue + ((unsigned long long)(queue->count + 0x1C) << 5));
-        BSTCommonStaticMessageQueue* qInterface = (BSTCommonStaticMessageQueue*)&queue->unk08;  // src: GUESS (low) (queue sub-interface) [retyped qInterface -> BSTCommonStaticMessageQueue: GUESS (confidence: medium), read off the code]
+        BSTCommonStaticMessageQueue* qInterface = (BSTCommonStaticMessageQueue*)&queue->messageQueue;  // src: GUESS (low) (queue sub-interface) [retyped qInterface -> BSTCommonStaticMessageQueue: GUESS (confidence: medium), read off the code]
         (unsigned char)qInterface->Push(&nodeSlot);
         ++queue->count;
     } else {
@@ -1662,7 +1662,7 @@ bool Script::ToggleMapMarkersFunction(SCRIPT_PARAMETER* apParameters /* name src
         heapNode->type = 0;
         heapNode->data = nullptr;
         heapNode->flags = 0;
-        BSTCommonStaticMessageQueue* qInterface = (BSTCommonStaticMessageQueue*)&queue->unk08;  // src: GUESS (low) (queue sub-interface)
+        BSTCommonStaticMessageQueue* qInterface = (BSTCommonStaticMessageQueue*)&queue->messageQueue;  // src: GUESS (low) (queue sub-interface)
         if (!qInterface->Push(&nodeSlot)) {
             UIMessageNode* dead = nodeSlot;  // src: GUESS (medium) (node rejected by queue)
             if (dead) {
@@ -2010,7 +2010,7 @@ char Script::GetLinkedRefFunction(SCRIPT_PARAMETER* self /* src: GUESS (medium) 
             }
         }
         ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (high) thread-local block
-        if (tlsBlock->unk600)
+        if (tlsBlock->systemOutput)
             ((void (*)(void* a, void* b, ...))ConsoleLog_PrintLine)((*(void**)&g_pConsoleLog), "GetLinkedRef >> (%08x)", *(unsigned int*)&outRef);
         return 1;
     }
@@ -2024,7 +2024,7 @@ char Script::GetHitLocationFunction(SCRIPT_PARAMETER* self /* src: GUESS (low) *
     SKD_FN(140360820);
     GetHitLocation_Condition(hitSource, 0, 0, hitPos);
     Struct_140360820_tlsData* tlsData = (Struct_140360820_tlsData*)*((char**)__readgsqword(0x58) + g_tls_index);  // src: GUESS (medium)
-    if (tlsData->unk600) {  // debug flag in TLS block
+    if (tlsData->systemOutput) {  // debug flag in TLS block
         ((void (*)(void* a, void* b, ...))ConsoleLog_PrintLine)((*(void**)&g_pConsoleLog), "GetHitLocation >> %0.2f", *hitPos);
     }
     return 1;
@@ -2119,7 +2119,7 @@ char Script::ToggleMenusFunction() {
     menuState->isShowingMenus = (menuState->isShowingMenus == 0);
     unsigned tlsSlot = (*(unsigned*)&g_tls_index);  // src: GUESS (medium) TLS slot index for this thread's data
     ModuleTlsBlock* tlsData = (ModuleTlsBlock*)*((char**)__readgsqword(0x58) + tlsSlot);  // src: GUESS (medium) per-thread data block
-    if (tlsData->unk600) {  // logging enabled flag
+    if (tlsData->systemOutput) {  // logging enabled flag
         const char* stateText = "Off";  // src: GUESS (high) log text for flag value
         if (menuState->isShowingMenus)
             stateText = "On";
@@ -2156,7 +2156,7 @@ char Script::ToggleHighProcess() {
     toggleState->processHigh = (char)((char)toggleState->processHigh == 0);
     unsigned int tlsSlot = g_tls_index;  // src: GUESS (low)
     ModuleTlsBlock* threadState = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[tlsSlot];  // src: GUESS (low)
-    if (threadState->unk600) {
+    if (threadState->systemOutput) {
         const char* stateText = "Off";  // src: GUESS (high)
         if (((char*)(*(ProcessLists**)&ProcessLists_pInstance))[8])
             stateText = "On";
@@ -2175,7 +2175,7 @@ char Script::ToggleMiddleLowProcess() {
     ProcessLists* middleLowState = (*(ProcessLists**)&ProcessLists_pInstance);  // src: GUESS (low)
     middleLowState->processMLow = (unsigned char)((unsigned char)middleLowState->processMLow == 0);  // flip the enable flag
     Struct_140370e70_tlsBlock* tlsBlock = (Struct_140370e70_tlsBlock*)*((char**)__readgsqword(0x58) + g_tls_index);  // src: GUESS (medium)
-    if (tlsBlock->unk600) {  // TLS debug byte gates logging
+    if (tlsBlock->systemOutput) {  // TLS debug byte gates logging
         const char* stateText = "Off";  // src: GUESS (high)
         if (middleLowState->processMLow)
             stateText = "On";
@@ -2332,7 +2332,7 @@ char Script::ToggleCombatAI() {
     bool combatAIOn = CombatController_bProcessCombat == 0;  // src: GUESS (medium) new state after toggle
     CombatController_bProcessCombat = combatAIOn;
     ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)((void**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (low) per-thread data block
-    if (tlsBlock->unk600) {
+    if (tlsBlock->systemOutput) {
         const char* stateText = combatAIOn ? "On" : "Off";  // src: GUESS (medium) log label
         ((void (*)(void* a, void* b, ...))ConsoleLog_PrintLine)((*(void**)&g_pConsoleLog), "All Combat AI processing is %s", (void*)stateText);
     }
@@ -2355,11 +2355,11 @@ char Script::SetGlobalRadialBlur(SCRIPT_PARAMETER* apParameters /* name src: FO4
         Obj* blurInstance = ImageSpaceModifierInstanceRB_Trigger_a5020(blurParams[4], blurParams[3], blurParams[2], blurParams[1], blurParams[0], (int*)&blurParams[5], 0.0f);  // src: GUESS (medium)
         Script_SetGlobalRadialBlur_pmod = blurInstance;
         if (blurInstance)
-            ((Struct_140373110_blurInstance*)blurInstance)->unk24 |= 1u;
+            ((Struct_140373110_blurInstance*)blurInstance)->flags |= 1u;
         return 1;
     } else {
         ModuleTlsBlock* threadLocal = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[(*(unsigned*)&g_tls_index)];  // src: GUESS (low)
-        if (threadLocal->unk600)
+        if (threadLocal->systemOutput)
             ((void (*)(void* a, void* b, ...))ConsoleLog_PrintLine)((*(void**)&g_pConsoleLog), "SetGlobalRadialBlur strength rampup start rampdown downstart");
         return 0;
     }
@@ -2468,7 +2468,7 @@ char Script::PlayVATSCamerasFunction(SCRIPT_PARAMETER* apParameters /* name src:
         ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[(*(unsigned*)&g_tls_index)];
         pForceCameraPath = cameraRef;
         // log only when the per-thread console flag is set
-        if (tls->unk600) {
+        if (tls->systemOutput) {
             const char* msg = "PlayVATSCameras '%s' queued for next VATS playback.";  // src: GUESS (medium) log text
             if (!cameraRef)
                 msg = "PlayVATSCameras '%s' not found.";

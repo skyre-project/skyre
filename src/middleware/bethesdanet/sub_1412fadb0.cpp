@@ -7,9 +7,9 @@ namespace {
 // Struct_1412fadb0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412fadb0_self {
     unsigned char _pad_0[0xE8];
-    void* unkE8;  // E8
+    void* iProducerConsumerQueueJobVtbl;  // E8  src: GUESS (medium)
     unsigned char _pad_F0[0x8];
-    unsigned char unkF8[0x8];  // F8  src: SHAPE (embedded object: address only)
+    unsigned char jobShards[0x8];  // F8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412fadb0_self) == 0x100, "Struct_1412fadb0_self layout");
 }
@@ -22,8 +22,8 @@ extern "C" char DAT_141ae63e8[];
 
 extern "C" void* sub_1412fadb0(Struct_1412fadb0_self* self, char flag) {
     try {
-        CRT_EHVectorDestructorIterator(&self->unkF8, 0x40, 2, bnet_JobShard_dtor_f9f20);
-        self->unkE8 = bnet_IProducerConsumerQueue_Job_vftable;
+        CRT_EHVectorDestructorIterator(&self->jobShards, 0x40, 2, bnet_JobShard_dtor_f9f20);
+        self->iProducerConsumerQueueJobVtbl = bnet_IProducerConsumerQueue_Job_vftable;
         bnet_TaskList_dtor((void**)self);
         if ((flag & 1) != 0)
             ((void (*)(void*, unsigned int))operator_delete_sized)(self, 0x178);

@@ -7,7 +7,7 @@ namespace {
 // Struct_140b2e960_mergeFrom: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b2e960_mergeFrom {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char map[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b2e960_mergeFrom) == 0x18, "Struct_140b2e960_mergeFrom layout");
 }
@@ -21,7 +21,7 @@ extern "C" char* hkCachedHashMap_isValid(char* a, char* b, char* c);  // 140ab5c
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" bool* sub_140b2e960(hkTypeInfoRegistry* self, Struct_140b2e960_mergeFrom* mergeFrom /* name src: FO4_PDB */) {
-    char* unk10 = (char*)&mergeFrom->unk10;
+    char* unk10 = (char*)&mergeFrom->map;
     char* iter = hkCachedHashMap_getIterator_b59a0(unk10);
     bool valid;
     bool* result = (bool*)hkCachedHashMap_isValid(unk10, (char*)&valid, iter);

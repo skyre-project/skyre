@@ -16,7 +16,7 @@ namespace {
 // Struct_140afffe0_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140afffe0_v6 {
     unsigned char _pad_0[0x10];
-    Struct_140afffe0_unk10* unk10;  // 10
+    Struct_140afffe0_unk10* sourceSkeleton;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140afffe0_v6) == 0x18, "Struct_140afffe0_v6 layout");
 }
@@ -32,7 +32,7 @@ extern "C" hkaSkeletonMapper* /* src: FO4_PDB */ sub_140afffe0(hkbCharacterSetup
         return nullptr;
     for (long long i = 0;; i += 8) {
         mapper = (Struct_140afffe0_v6*)*(char**)((char*)self->retargetingSkeletonMappers.data + i);
-        if (!hkString_strCmp((void*)(*(uintptr_t*)(mapper->unk10)->unk10 & ~(uintptr_t)1), sourceSkeletonName))
+        if (!hkString_strCmp((void*)(*(uintptr_t*)(mapper->sourceSkeleton)->unk10 & ~(uintptr_t)1), sourceSkeletonName))
             break;
         if (++idx >= self->retargetingSkeletonMappers.size)
             return nullptr;

@@ -18,8 +18,8 @@ namespace {
 // Struct_1415270a0_material: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1415270a0_material {
     unsigned char _pad_0[0xA0];
-    double unkA0;                       // A0
-    unsigned int unkA8;                 // A8
+    double tintColor;                       // A0  src: GUESS (medium)
+    unsigned int tintColorBlue;                 // A8  src: GUESS (low)
     unsigned char _pad_AC[0x4];
 };
 static_assert(sizeof(Struct_1415270a0_material) == 0xB0, "Struct_1415270a0_material layout");
@@ -58,8 +58,8 @@ void* BSLightingShaderMaterialHairTint::Create() {
             return nullptr;
         material->Construct();  // src: GUESS (low)
         *(void**)material = BSLightingShaderMaterialHairTint_vftable;  // vtable slot 0 of the object
-        ((Struct_1415270a0_material*)material)->unkA0 = NiColor_WHITE;  // 0xA0 is past the base layout, so offset access stays
-        ((Struct_1415270a0_material*)material)->unkA8 = g_Sky_ctor_float;
+        ((Struct_1415270a0_material*)material)->tintColor = NiColor_WHITE;  // 0xA0 is past the base layout, so offset access stays
+        ((Struct_1415270a0_material*)material)->tintColorBlue = g_Sky_ctor_float;
         return material;  // src: GUESS (low)
     } catch (...) {
         throw;

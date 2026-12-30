@@ -12,7 +12,7 @@ namespace {
 // Struct_14098e4e0_msg: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14098e4e0_msg {
     unsigned char _pad_0[0x18];
-    char* unk18;                        // 18
+    char* eventName;                        // 18  src: GUESS (medium)
     unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_14098e4e0_msg) == 0x28, "Struct_14098e4e0_msg layout");
@@ -44,7 +44,7 @@ extern "C" void sub_14098e4e0(char flag /* src: GUESS (low) */) {
     *tagSlot = 0x46;
     // allocate and initialise the message, then queue it
     IUIMessageData* msg = BSTCreateFactoryManager_BSFixedString_IUIMessageData_16_Create(&g_pInterfaceStrings->bsUIMessageData);  // src: GUESS (medium)
-    BSFixedString_assign_b11e0(&((Struct_14098e4e0_msg*)msg)->unk18, &g_pInterfaceStrings->showList);
+    BSFixedString_assign_b11e0(&((Struct_14098e4e0_msg*)msg)->eventName, &g_pInterfaceStrings->showList);
     *((char*)((Struct_14098e4e0_msg*)msg)->unk20) = flag;
     g_pUIMessageQueue->AddMessage(&g_pInterfaceStrings->dialogueMenu, 0, msg);
 }

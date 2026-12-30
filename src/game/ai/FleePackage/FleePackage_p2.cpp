@@ -42,7 +42,7 @@ namespace {
 // Struct_1407bab80_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407bab80_this {
     unsigned char _pad_0[0xF0];
-    unsigned int unkF0;  // F0
+    unsigned int avoidRefCount;  // F0  src: GUESS (medium)
 };
 }
 extern "C" unsigned* PackageTarget_GetTargReference(PackageTargetCriteria* src, unsigned* out);  // 1404a6610
@@ -70,7 +70,7 @@ unsigned FleePackage::RemoveAvoidedRef(unsigned* id /* src: GUESS (medium) */) {
     unsigned headId;  // src: GUESS (medium) -- head id written back to slot
     alignas(8) char tmp[4];  // src: GUESS (low) -- scratch for sub_1404a6610 dword handle
     unsigned foundIdx = 0xFFFFFFFF;  // src: GUESS (medium) -- index of the id being removed
-    unsigned* count = &((Struct_1407bab80_this*)self)->unkF0;  // src: GUESS (high) -- element count at +0xf0
+    unsigned* count = &((Struct_1407bab80_this*)self)->avoidRefCount;  // src: GUESS (high) -- element count at +0xf0
     unsigned size = *count;  // src: GUESS (high) -- element count snapshot
     unsigned i = 0;  // src: GUESS (medium) -- scan index over the id array
     if (size) {

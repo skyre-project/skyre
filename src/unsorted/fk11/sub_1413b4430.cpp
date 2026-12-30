@@ -8,8 +8,8 @@
 namespace {
 // Struct_1413b4430_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1413b4430_a2 {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* instance;                        // 00  src: GUESS (low)
+    void* deleter;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413b4430_a2) == 0x10, "Struct_1413b4430_a2 layout");
 }
@@ -124,7 +124,7 @@ struct DerivedObj : BaseObj {
 
 extern "C" void** sub_1413b4430(DerivedObj* source /* src: GUESS (medium) */, Struct_1413b4430_a2* out /* src: GUESS (medium) */) {
     DerivedObj* p = new DerivedObj(static_cast<DerivedObj&&>(*source));
-    out->unk00 = p;
-    out->unk08 = (void*)bnet_DeleteObject_b2fe0;
+    out->instance = p;
+    out->deleter = (void*)bnet_DeleteObject_b2fe0;
     return (void**)out;
 }

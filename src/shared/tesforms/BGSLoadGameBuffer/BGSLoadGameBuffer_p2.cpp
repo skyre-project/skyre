@@ -230,7 +230,7 @@ void BGSLoadGameBuffer::LoadStringA_140637d20(char** dst /* src: GUESS (medium) 
         unsigned int tlsIndex = g_tls_index;  // src: GUESS (medium)
         ModuleTlsBlock* tls = (ModuleTlsBlock*)*((char**)__readgsqword(0x58) + tlsIndex);  // src: GUESS (medium)
         // scoped flag at tls+0x768 is set for the duration of the copy, then restored
-        TagScope_140637d20 tagScope((unsigned int*)&tls->allocTag, 0x5B);  // src: GUESS (medium)
+        TagScope_140637d20 tagScope((unsigned int*)&tls->memContext, 0x5B);  // src: GUESS (medium)
         crt_memcpy(buf, (char*)this->buffer + this->bufferPosition, len);
         this->bufferPosition += len;
         buf[len] = 0;

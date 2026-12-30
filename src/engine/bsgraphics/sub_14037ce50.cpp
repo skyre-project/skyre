@@ -12,7 +12,7 @@ namespace {
 // Struct_14037ce50_DAT_143436400: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14037ce50_DAT_143436400 {
     unsigned char _pad_0[0xCC];
-    float unkCC;  // CC
+    float iblScale;  // CC  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14037ce50_DAT_143436400) == 0xD0, "Struct_14037ce50_DAT_143436400 layout");
 }
@@ -50,7 +50,7 @@ extern "C" char sub_14037ce50(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, 
                     if (valueText[0] != str_Empty_19[0]) {
                         float value = atof(valueText);  // src: GUESS (medium)
                         // raw offset: 0xCC falls inside the unkC8 field, which has no typed member here
-                        ((Struct_14037ce50_DAT_143436400*)BSLightingShader_pInstance)->unkCC = value;
+                        ((Struct_14037ce50_DAT_143436400*)BSLightingShader_pInstance)->iblScale = value;
                     }
                     return 1;
                 }

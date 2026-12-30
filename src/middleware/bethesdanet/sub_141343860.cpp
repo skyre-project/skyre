@@ -9,7 +9,7 @@ struct Struct_141343860_ctx {
     unsigned char _pad_170[0x3020];
     unsigned long long requestHandle;  // 3190  src: GUESS (low)
     unsigned char _pad_3198[0x9];
-    unsigned char unk31A1[0x7];  // 31A1  src: SHAPE (embedded object: address only)
+    unsigned char isRequestSent[0x7];  // 31A1  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141343860_ctx) == 0x31A8, "Struct_141343860_ctx layout");
 }
@@ -31,7 +31,7 @@ extern "C" long long sub_141343860(unsigned long long dwContext, char* pathText 
     ctx->requestHandle = requestHandle;
     unsigned dwTotalLength = (*(unsigned (**)(void*))(*(char**)connection + 0x50))(connection);
     if (WinHttpSendRequest((void*)ctx->requestHandle, nullptr, 0, nullptr, 0, dwTotalLength, dwContext)) {
-        _InterlockedExchange8((char*)&ctx->unk31A1, 1);
+        _InterlockedExchange8((char*)&ctx->isRequestSent, 1);
         return 0;
     }
     return bnet_ErrorFromLastWindowsError();

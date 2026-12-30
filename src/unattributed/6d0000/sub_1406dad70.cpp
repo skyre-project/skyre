@@ -7,7 +7,7 @@
 namespace {
 // Struct_1406dad70_pp: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406dad70_pp {
-    void* unk00;  // 00
+    void* entries;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406dad70_pp) == 0x8, "Struct_1406dad70_pp layout");
 }
@@ -29,7 +29,7 @@ extern "C" void sub_1406dad70(clib::BSTArray<void>* arr /* src: GUESS (medium) *
     } catch (...) { throw; }
     if (slot != 0xFFFFFFFFu) {
         Struct_1406dad70_pp* pp = (Struct_1406dad70_pp*)arr;  // src: GUESS (medium) data pointer of the array
-        s64* elem = &((long long*)pp->unk00)[slot];  // src: GUESS (medium) element slot in the array data
+        s64* elem = &((long long*)pp->entries)[slot];  // src: GUESS (medium) element slot in the array data
         *elem = *val;
     }
 }

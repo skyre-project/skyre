@@ -11,7 +11,7 @@ namespace {
 // Struct_140a1a600_holder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a1a600_holder {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140a1a600_holder) == 0x10, "Struct_140a1a600_holder layout");
@@ -53,7 +53,7 @@ SkyrimScript___A0x0b1d96e2__ScriptMessageBoxCallback* SkyrimScript___A0x0b1d96e2
     SKD_FN(140a1a600);
     Struct_140a1a600_holder* holder = (Struct_140a1a600_holder*)this->vm;  // src: GUESS (medium) refcounted holder at +0x18
     // Drop one reference; only the last release destroys the holder.
-    if (holder && _InterlockedExchangeAdd((volatile long*)&holder->unk08, -1) == 1)
+    if (holder && _InterlockedExchangeAdd((volatile long*)&holder->refCount, -1) == 1)
         ((PolymorphicObject*)holder)->DeletingDtor(1);
     *(void**)this = IMessageBoxCallback_vftable;
     if (flags & 1)

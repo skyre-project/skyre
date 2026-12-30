@@ -21,7 +21,7 @@ struct Struct_1414d6b60_selfRecord {
     unsigned char _pad_0[0x28];
     unsigned int varType;  // 28  src: GUESS (low)
     unsigned char _pad_2C[0x4];
-    long long unk30;  // 30
+    long long boundObject;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414d6b60_selfRecord) == 0x38, "Struct_1414d6b60_selfRecord layout");
 }
@@ -71,7 +71,7 @@ long long BSScript__Internal__AutoPropGetFunction::Run(long long* ctx /* src: GU
     unsigned varType = selfRecord->varType;  // src: GUESS (high) Variant type tag
     if (varType >= 0x10)
         varType = (*(unsigned long long*)&selfRecord->varType & 1) ? 0xb : 1;
-    if (varType == 1 && selfRecord->unk30 != 0) {
+    if (varType == 1 && selfRecord->boundObject != 0) {
         u64* propArray = (u64*)BSScript_Variable_AsObjectReference(&selfRecord->varType);  // src: GUESS (medium)
         BSScript_Variable_Assign((unsigned long long*)&((Struct_14149e920*)(*ctx))->returnValue[0],
                                  (unsigned long long*)&((Struct_1414d6b60_propArray_el*)(*propArray))[(this->varIndex + 3ull)]);

@@ -7,7 +7,7 @@ namespace {
 // Struct_1408d9b80_idx: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1408d9b80_idx {
     unsigned char _pad_0[0x8];
-    float unk08;  // 08
+    float settingValue;  // 08  src: GUESS (medium)
 };
 }
 struct IMovementState;
@@ -15,5 +15,5 @@ extern "C" char* DAT_1420b9f58[];
 extern "C" float IMovementState_DenormalizeSpeed(IMovementState* obj, float scale);  // 1411d6ac0
 
 extern "C" float sub_1408d9b80(Actor* self, int idx) {
-    return IMovementState_DenormalizeSpeed(&static_cast<ActorState&>(*self), ((Struct_1408d9b80_idx*)g_pSettingT_8[idx])->unk08);
+    return IMovementState_DenormalizeSpeed(&static_cast<ActorState&>(*self), ((Struct_1408d9b80_idx*)g_pSettingT_8[idx])->settingValue);
 }

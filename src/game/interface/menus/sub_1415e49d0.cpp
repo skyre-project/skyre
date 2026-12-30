@@ -19,7 +19,7 @@ static_assert(sizeof(Struct_1415e49d0_owner) == 0x40, "Struct_1415e49d0_owner la
 namespace {
 // Struct_1415e49d0_out: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415e49d0_out {
-    long long unk00;                    // 00
+    long long eventPointer;                    // 00  src: GUESS (low)
     long long constructed;                    // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415e49d0_out) == 0x10, "Struct_1415e49d0_out layout");
@@ -33,7 +33,7 @@ extern "C" long long* sub_1415e49d0(Struct_1415e49d0_out* out, unsigned key /* s
         constructed = MarketplaceEvent_make_EventHandlerEnabler_RefCountBlock_MakeEventHandlerEnabler(mem, &key, owner, &flags);  // src: GUESS (low)
     else
         constructed = 0;  // src: GUESS (low)
-    out->unk00 = constructed + 0x10;
+    out->eventPointer = constructed + 0x10;
     out->constructed = constructed;
     long long* helper = (long long*)owner->helper;  // src: GUESS (medium)
     if (helper) {

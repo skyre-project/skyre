@@ -21,7 +21,7 @@ namespace {
 // Struct_1410893f0_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410893f0_refObj {
     unsigned char _pad_0[0x30];
-    float unk30;  // 30
+    float halfExtents;  // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410893f0_refObj) == 0x34, "Struct_1410893f0_refObj layout");
 }
@@ -30,7 +30,7 @@ namespace {
 // Struct_141089390_a3: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141089390_a3 {
     unsigned char _pad_0[0x68];
-    float unk68;  // 68
+    float scale;  // 68  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141089390_a3) == 0x6C, "Struct_141089390_a3 layout");
 }
@@ -204,8 +204,8 @@ __int64 bhkBoxShape::CopyMembers(bhkBoxShape* ctx /* src: GUESS (low) */, __int6
     // vfunc slot 0x178 / 8 = 0x2F (Unk_2F in bhkShape_vtbl, signature unknown)
     __m128* block = (__m128*)this->CreateCinfo((bool*)&flag);  // src: GUESS (medium)
     // broadcast the float at copySource+0x68 into all four lanes
-    __m128 scale = _mm_shuffle_ps(_mm_load_ss(&((Struct_141089390_a3*)copySource)->unk68),  // src: GUESS (low)
-                                  _mm_load_ss(&((Struct_141089390_a3*)copySource)->unk68), 0);  // src: GUESS (medium)
+    __m128 scale = _mm_shuffle_ps(_mm_load_ss(&((Struct_141089390_a3*)copySource)->scale),  // src: GUESS (low)
+                                  _mm_load_ss(&((Struct_141089390_a3*)copySource)->scale), 0);  // src: GUESS (medium)
     block[1] = _mm_mul_ps(scale, block[1]);
     return bhkShape_CopyMembers(this, ctx, copySource);
 }
@@ -224,7 +224,7 @@ bhkSerializable* bhkBoxShape::GetOrCreateSerializable(bool* isNull /* src: GUESS
             bhkConvexShape_GetCinfo(this, (float*)d);
             Struct_1410893f0_refObj* refObj = (Struct_1410893f0_refObj*)this->referencedObject;  // src: GUESS (medium) (ref object base)
             // fall back to the static default when there is no ref object
-            const float* src = refObj ? (const float*)&refObj->unk30 : kVec4_Zero_copy2;  // src: GUESS (medium) (float source)
+            const float* src = refObj ? (const float*)&refObj->halfExtents : kVec4_Zero_copy2;  // src: GUESS (medium) (float source)
             d->f10 = src[0];
             d->f14 = src[1];
             *(float*)&d->f18 = src[2];

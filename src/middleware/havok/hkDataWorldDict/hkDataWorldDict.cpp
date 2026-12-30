@@ -12,7 +12,7 @@ namespace {
 // Struct_140c5bd30_v2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c5bd30_v2 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char classMap[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c5bd30_v2) == 0x10, "Struct_140c5bd30_v2 layout");
 }
@@ -45,6 +45,6 @@ void* hkDataWorldDict::findClass_140c5bd30(void* name__p) {
     Opaque_140c5bd30_a2* name = (Opaque_140c5bd30_a2*)name__p;
     Struct_140c5bd30_v2* tracker = (Struct_140c5bd30_v2*)this->tracker;
     if (name)
-        return hkCachedHashMap_getWithDefault(&tracker->unk08, name, 0);
+        return hkCachedHashMap_getWithDefault(&tracker->classMap, name, 0);
     return 0;
 }

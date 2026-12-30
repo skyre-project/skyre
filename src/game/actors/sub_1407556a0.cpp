@@ -12,8 +12,8 @@ namespace {
 // Struct_1407556a0_entryRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407556a0_entryRef {
     unsigned char _pad_0[0x20];
-    char* unk20;                        // 20
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
+    char* handleRefObject;                        // 20  src: GUESS (medium)
+    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407556a0_entryRef) == 0x30, "Struct_1407556a0_entryRef layout");
 }
@@ -76,9 +76,9 @@ extern "C" int sub_1407556a0() {
                     }
                 }
                 if (entryRef) {
-                    long refCount = _InterlockedDecrement((volatile long*)&entryRef->unk28);  // src: GUESS (medium) refcount release
+                    long refCount = _InterlockedDecrement((volatile long*)&entryRef->refCount);  // src: GUESS (medium) refcount release
                     if ((refCount & 0x3FF) == 0)
-                        ((NiRefObject*)&entryRef->unk20)->DeleteThis();
+                        ((NiRefObject*)&entryRef->handleRefObject)->DeleteThis();
                 }
                 ++index;
             } while (index < handleList->count);

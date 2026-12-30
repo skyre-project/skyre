@@ -59,7 +59,7 @@ namespace {
 // Struct_14046d190_refHolder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14046d190_refHolder {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14046d190_refHolder) == 0xC, "Struct_14046d190_refHolder layout");
 }
@@ -402,7 +402,7 @@ namespace {
 // Struct_14046c500_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14046c500_self {
     unsigned char _pad_0[0x3C];
-    float unk3C;  // 3C
+    float dialogueTimer;  // 3C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14046c500_self) == 0x40, "Struct_14046c500_self layout");
 }
@@ -558,7 +558,7 @@ namespace {
 // Struct_14046bc90_DAT_1431ec7b8: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14046bc90_DAT_1431ec7b8 {
     unsigned char _pad_0[0x28];
-    unsigned int unk28;  // 28
+    unsigned int refCount;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14046bc90_DAT_1431ec7b8) == 0x2C, "Struct_14046bc90_DAT_1431ec7b8 layout");
 }
@@ -802,7 +802,7 @@ BGSProcedureFleeExecState* BGSProcedureFleeExecState::DeletingDtor(unsigned int 
     ((void (*)(char*))BSTArrayBase_dtor_e0ca0)((char*)&this->avoidRefsA.size);
     BSTArrayHeapAllocator_dtor();
     Struct_14046d190_refHolder* refHolder = (Struct_14046d190_refHolder*)this->request;  // src: GUESS (low)
-    if (refHolder && _InterlockedExchangeAdd((volatile long*)&refHolder->unk08, -1) == 1)
+    if (refHolder && _InterlockedExchangeAdd((volatile long*)&refHolder->refCount, -1) == 1)
         ((PolymorphicObject*)refHolder)->DeletingDtor(1);
     *(void**)this = IProcedureTreeExecState_vftable;
     if (freeMemory & 1)
@@ -1369,10 +1369,10 @@ void BGSProcedureFleeExecState::StartFleeDialogue(void* ctx__p) {
     Actor* actor = (Actor*)(*(long long*)ctx->params);  // src: GUESS (medium)
     AIProcess* process = actor->currentProcess;  // src: GUESS (medium)
     // sub_1406f45c0 is Actor::DispatchTopicEvent per the known-name list (comment only)
-    if (process && self->unk3C <= 0.0f && !PlayerCharacter_IsImportantConversationRunning((*(PlayerCharacter**)&g_pPlayer)) && (*((unsigned char*)&(*(PlayerCharacter**)&g_pPlayer)->playerFlags.greetingPlayer) & 0x40) == 0) {
+    if (process && self->dialogueTimer <= 0.0f && !PlayerCharacter_IsImportantConversationRunning((*(PlayerCharacter**)&g_pPlayer)) && (*((unsigned char*)&(*(PlayerCharacter**)&g_pPlayer)->playerFlags.greetingPlayer) & 0x40) == 0) {
         float newValue = GetRandomFloatInRange(fCombatDialogueFleeMinElapsedTime, fCombatDialogueFleeMaxElapsedTime);  // src: GUESS (low)
         bool flagClear = ((char*)self)[0x6d] == 0;  // src: GUESS (medium)
-        self->unk3C = newValue;
+        self->dialogueTimer = newValue;
         if (flagClear)
             AIProcess_ProcessGreet_f45c0(process, actor, 3, 0x1e, (*(PlayerCharacter**)&g_pPlayer), 0, 0, 0, 0, 0);
     }
@@ -1608,7 +1608,7 @@ unsigned int BGSProcedureFleeExecState::FindNearestValidTarget(TESObjectREFR* ta
     ctx.flag = self->unk6C;
     ctx.target = (char*)target;
     g_pTESDataHandler->EnumReferencesCloseToRef(target, limit, &target->data.location, limit, (void*)sub_14046c370, (TESObjectREFR*)&ctx);
-    if (!g_Actor_FindNearestValidTarget_pTESObjectREFR || (((Struct_14046bc90_DAT_1431ec7b8*)g_Actor_FindNearestValidTarget_pTESObjectREFR)->unk28 & 0x3ff) != 0) {
+    if (!g_Actor_FindNearestValidTarget_pTESObjectREFR || (((Struct_14046bc90_DAT_1431ec7b8*)g_Actor_FindNearestValidTarget_pTESObjectREFR)->refCount & 0x3ff) != 0) {
         unsigned handle;  // src: GUESS (medium) - filled by CreateRefHandle
         ((unsigned int* (*)(void* param_1, TESObjectREFR* param_2))CreateRefHandle)(&handle, (TESObjectREFR*)g_Actor_FindNearestValidTarget_pTESObjectREFR);
         foundHandle = handle;

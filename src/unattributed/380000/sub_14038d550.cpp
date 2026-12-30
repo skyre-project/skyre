@@ -24,7 +24,7 @@ static_assert(sizeof(Struct_14038d550_actorRef) == 0x1B, "Struct_14038d550_actor
 namespace {
 // Struct_14038d550_form: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14038d550_form {
-    Struct_14038d550_unk00* unk00;      // 00
+    Struct_14038d550_unk00* vtbl;      // 00  src: GUESS (medium)
     float avId;                        // 08  src: GUESS (low)
     float scale;                        // 0C  src: GUESS (low)
 };
@@ -44,7 +44,7 @@ extern "C" void sub_14038d550(Struct_14038d550_actorRef* actorRef /* src: GUESS 
             return;
     }
 
-    if (form && (*(uint32_t (**)(char*))(form->unk00)->unk08)((char*)form) != 2)
+    if (form && (*(uint32_t (**)(char*))(form->vtbl)->unk08)((char*)form) != 2)
         return;
 
     float* outValue = *values;  // src: GUESS (medium)

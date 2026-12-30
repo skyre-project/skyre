@@ -11,9 +11,9 @@ namespace {
 // Struct_140332700_lastWeather: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140332700_lastWeather {
     unsigned char _pad_0[0x66B];
-    signed char unk66B;  // 66B
+    signed char precipFadeOut;  // 66B  src: GUESS (medium)
     unsigned char _pad_66C[0x3];
-    signed char unk66F;  // 66F
+    signed char weatherFlags;  // 66F  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140332700_lastWeather) == 0x670, "Struct_140332700_lastWeather layout");
 }
@@ -38,15 +38,15 @@ extern "C" char sub_140332700(TESObjectREFR* self /* src: GUESS (low) */, Opaque
     TESWeather* weather = sky->currentWeather;  // src: GUESS (medium) (current weather record)
     double isRaining;  // src: GUESS (medium) (0.0 or 1.0 result)
     if ((weather && ((char)weather->data.flags & 4) && ((float)(unsigned char)(char)weather->data.precipitationBeginFadeIn * kFloat_0p003917648) < sky->currentWeatherPct) ||
-        (sky->lastWeather && (((Struct_140332700_lastWeather*)sky->lastWeather)->unk66F & 4) &&
-         ((float)(unsigned char)((Struct_140332700_lastWeather*)sky->lastWeather)->unk66B * kFloat_0p003917647 + kFloat_0p001) > sky->currentWeatherPct)) {
+        (sky->lastWeather && (((Struct_140332700_lastWeather*)sky->lastWeather)->weatherFlags & 4) &&
+         ((float)(unsigned char)((Struct_140332700_lastWeather*)sky->lastWeather)->precipFadeOut * kFloat_0p003917647 + kFloat_0p001) > sky->currentWeatherPct)) {
         isRaining = kDouble_1;
     } else {
         isRaining = 0.0;
     }
     ModuleTlsBlock** tls = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (high) (thread-local storage base)
     *outRaining = isRaining;
-    if (tls[g_tls_index]->unk600) {  // debug/log flag check
+    if (tls[g_tls_index]->systemOutput) {  // debug/log flag check
         ConsoleLog_PrintLine(g_pConsoleLog, str_GetIsRainingF, isRaining);
     }
     return 1;

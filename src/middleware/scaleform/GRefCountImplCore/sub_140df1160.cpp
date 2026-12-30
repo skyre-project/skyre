@@ -22,7 +22,7 @@ static_assert(sizeof(Struct_140df1160_q) == 0x28, "Struct_140df1160_q layout");
 namespace {
 // Struct_140df1160_s: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140df1160_s {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     void* pHeap;                        // 10  src: GUESS (low) (field of GFxMeshCache)
@@ -105,9 +105,9 @@ extern "C" void* sub_140df1160(GFxMeshCacheManager* cacheManager /* src: GUESS (
     Struct_140df1160_s* s = (Struct_140df1160_s*)(*(void* (**)(void*, unsigned, unsigned))(*(char**)rc + 0x50))(rc, 0xF8, 0);
     if (s) {
         void* m = p->pHeap;
-        *(void* volatile*)&s->unk00 = (void*)GRefCountImplCore_vftable;
+        *(void* volatile*)&s->vtbl = (void*)GRefCountImplCore_vftable;
         s->refCount = 1;
-        s->unk00 = GFxMeshCache_vftable;
+        s->vtbl = GFxMeshCache_vftable;
         s->pHeap = m;
         *(long long*)&s->MemLimit = 0x800000;
         s->LimHandler = DAT_141a3bc88;

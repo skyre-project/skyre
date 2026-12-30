@@ -10,7 +10,7 @@ struct Opaque_140de72c0_v;
 namespace {
 // Struct_140de72c0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140de72c0_a1 {
-    void* unk00;                        // 00
+    void* startTicks;                        // 00  src: GUESS (medium)
     void* viewStats;                        // 08  src: GUESS (low)
     unsigned int swdHandle;                 // 10  src: GUESS (low)
     unsigned int swfOffset;                 // 14  src: GUESS (low)
@@ -27,11 +27,11 @@ extern "C" void* sub_140de72c0(Struct_140de72c0_a1* self, Opaque_140de72c0_a2* v
     if (viewStats) {
         Opaque_140de72c0_v* v = (Opaque_140de72c0_v*)(GTimer_GetProfileTicks());
         Opaque_140de72c0_v8* unk08 = (Opaque_140de72c0_v8*)(self->viewStats);
-        self->unk00 = v;
+        self->startTicks = v;
         GFxAmpViewStats_PushCallstack(unk08, swdHandle, swfOffset, v);
         return self;
     } else {
-        self->unk00 = 0;
+        self->startTicks = 0;
         return self;
     }
 }

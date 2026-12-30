@@ -13,7 +13,7 @@ namespace {
 // Struct_140ffe8f0_newObj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ffe8f0_newObj {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ffe8f0_newObj) == 0x10, "Struct_140ffe8f0_newObj layout");
 }
@@ -82,7 +82,7 @@ unsigned int BSProceduralLightningTasklet::Process_140ffe8f0() {
         NiRefObject* curObj = (NiRefObject*)this->shape;  // src: GUESS (medium)
         if ((void*)curObj != newObj) {
             if (newObj)
-                _InterlockedIncrement((volatile long*)((Struct_140ffe8f0_newObj*)newObj)->unk08);
+                _InterlockedIncrement((volatile long*)((Struct_140ffe8f0_newObj*)newObj)->refCount);
             this->shape = newObj;
             // Release the previous object's reference; free it when the count hits zero.
             if (curObj && _InterlockedExchangeAdd((volatile long*)&curObj->_refCount, -1) == 1)

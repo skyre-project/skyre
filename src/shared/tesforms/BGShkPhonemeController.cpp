@@ -22,8 +22,8 @@ namespace {
 // Struct_140422400_arCInfo: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140422400_arCInfo {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;           // 08
-    int unk10;                          // 10
+    unsigned long long rootNode;           // 08  src: GUESS (medium)
+    int source;                          // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140422400_arCInfo) == 0x18, "Struct_140422400_arCInfo layout");
@@ -33,7 +33,7 @@ namespace {
 // Struct_1404224a0_apRoot: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404224a0_apRoot {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char _refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of NiNode)
 };
 static_assert(sizeof(Struct_1404224a0_apRoot) == 0x10, "Struct_1404224a0_apRoot layout");
 }
@@ -167,8 +167,8 @@ void BGShkPhonemeController::Sync(void** arOutput /* name src: FO4_PDB */) {
 // body: MUDCRAB (unmapped/support/Obj422400.cpp)
 char BGShkPhonemeController::Init(char* arCInfo /* name src: FO4_PDB */) {
     SKD_FN(140422400);
-    this->source = ((Struct_140422400_arCInfo*)arCInfo)->unk10;
-    ((void (*)(char*, char*, unsigned long long))(*(const BGShkPhonemeController_vtbl**)this)->FindTarget)((char*)this, arCInfo + 0x54, ((Struct_140422400_arCInfo*)arCInfo)->unk08);
+    this->source = ((Struct_140422400_arCInfo*)arCInfo)->source;
+    ((void (*)(char*, char*, unsigned long long))(*(const BGShkPhonemeController_vtbl**)this)->FindTarget)((char*)this, arCInfo + 0x54, ((Struct_140422400_arCInfo*)arCInfo)->rootNode);
     char* tagSrc = arCInfo + 0x34;  // src: GUESS (low)
     if (*tagSrc) {
         // Try each lookup in order; the first one that finds the phoneme sets its tag index.
@@ -240,7 +240,7 @@ char BGShkPhonemeController::FindTarget(const char* apName /* name src: FO4_PDB 
         } else {
             if ((volatile long*)prev != apRoot) {
                 if (apRoot)
-                    _InterlockedIncrement((volatile long*)((Struct_1404224a0_apRoot*)apRoot)->unk08);
+                    _InterlockedIncrement((volatile long*)((Struct_1404224a0_apRoot*)apRoot)->_refCount);
                 *(volatile long**)&this->target = apRoot;
                 if (prev && _InterlockedExchangeAdd((volatile long*)&prev->_refCount, -1) == 1)
                     ((NiRefObject*)prev)->DeleteThis();

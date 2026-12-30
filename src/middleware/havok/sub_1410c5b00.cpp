@@ -11,8 +11,8 @@ namespace {
 // Struct_1410c5b00_obj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410c5b00_obj {
     unsigned char _pad_0[0x28];
-    long long unk28;                    // 28
-    long long unk30;                    // 30
+    long long entityA;                    // 28  src: GUESS (medium)
+    long long entityB;                    // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410c5b00_obj) == 0x38, "Struct_1410c5b00_obj layout");
 }
@@ -88,8 +88,8 @@ extern "C" unsigned sub_1410c5b00(HkArr* boneKeys /* src: GUESS (low) */, HkArr*
         long long* A = (long long*)boneKeys->data;
         for (int i = 0; i < m; ++i) {
             Struct_1410c5b00_obj* obj = (Struct_1410c5b00_obj*)((char**)constraintsIn->data)[i];
-            long long key0 = obj->unk28;
-            long long key1 = obj->unk30;
+            long long key0 = obj->entityA;
+            long long key1 = obj->entityB;
             long long startIdx = -1;
             for (long long j = 0; j < n; ++j)
                 if (A[j] == key0) {

@@ -9,7 +9,7 @@ namespace {
 // Struct_1410f0fe0_v3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410f0fe0_v3 {
     unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
+    unsigned short allocSize;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410f0fe0_v3) == 0xA, "Struct_1410f0fe0_v3 layout");
 }
@@ -35,7 +35,7 @@ extern "C" hkgpConvexHull* sub_1410f0fe0(hkgpConvexHull* srcHull /* src: GUESS (
     hkMemoryRouter* value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj58 = value->heap;
     Struct_1410f0fe0_v3* cloneRec = (Struct_1410f0fe0_v3*)obj58->blockAlloc(0x28);
-    cloneRec->unk08 = 0x28;
+    cloneRec->allocSize = 0x28;
     hkgpConvexHull* cloneHull = (hkgpConvexHull*)hkgpConvexHull_ctor(cloneRec);
     char* oldImpl = (char*)cloneHull->data;
     if (oldImpl) {

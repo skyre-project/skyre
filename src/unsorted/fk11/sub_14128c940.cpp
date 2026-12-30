@@ -21,7 +21,7 @@ namespace {
 // Struct_14128c940_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14128c940_v8 {
     unsigned char _pad_0[0xB571];
-    unsigned char unkB571;  // B571
+    unsigned char isMuted;  // B571  src: GUESS (low)
     unsigned char _pad_B572[0x6];
 };
 static_assert(sizeof(Struct_14128c940_v8) == 0xB578, "Struct_14128c940_v8 layout");
@@ -107,7 +107,7 @@ extern "C" void sub_14128c940(unsigned int level /* src: GUESS (medium) */, cons
     if (g_bnet_Logger_Start_flag) {
         Struct_14128c940_base* base = (Struct_14128c940_base*)bnet_GetGlobalContext();
         Struct_14128c940_v8* loggerState = (Struct_14128c940_v8*)base->loggerState;
-        if (loggerState && !loggerState->unkB571) {
+        if (loggerState && !loggerState->isMuted) {
             wchar_t buffer[0x800];
             vswprintf_Thunk(buffer, 0x800, format, vaList);
 

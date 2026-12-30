@@ -7,7 +7,7 @@ namespace {
 // Struct_141792a10_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141792a10_p {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141792a10_p) == 0x10, "Struct_141792a10_p layout");
 }
@@ -22,7 +22,7 @@ extern "C" __int64 sub_141792a10() {
     Struct_141792a10_p* p = (Struct_141792a10_p*)*(char**)g_Actor_ReleaseCachedSubobjects_pNiRefObject;
     unsigned int r = 0;
     if (p) {
-      r = (unsigned int)_InterlockedExchangeAdd((volatile long*)&p->unk08, -1);
+      r = (unsigned int)_InterlockedExchangeAdd((volatile long*)&p->refCount, -1);
       if (r == 1)
         return ((long long (*)(void *))(*(const NiRefObject_vtbl**)p)->DeleteThis)(p);
     }

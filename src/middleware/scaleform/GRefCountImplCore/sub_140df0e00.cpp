@@ -9,7 +9,7 @@ namespace {
 // Struct_140df0e00_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140df0e00_self {
     unsigned char _pad_0[0xF8];
-    unsigned char unkF8[0x8];  // F8  src: SHAPE (embedded object: address only)
+    unsigned char maskStack[0x8];  // F8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140df0e00_self) == 0x100, "Struct_140df0e00_self layout");
 }
@@ -20,7 +20,7 @@ extern "C" long long sub_140df0e00(GFxDisplayContext* displayContext /* src: GUE
     ((void (*)(GRenderer*, unsigned int))unk18->vtbl->BeginSubmitMask)(unk18, (int)self->MaskStackIndex != 0);
     unsigned unkF0 = self->MaskStackIndex;
     if (unkF0 < 0x40) {
-        ((void**)(((Struct_140df0e00_self*)self)->unkF8))[(unsigned long long)unkF0] = pmask;
+        ((void**)(((Struct_140df0e00_self*)self)->maskStack))[(unsigned long long)unkF0] = pmask;
         unkF0 = self->MaskStackIndex;
     }
     ++self->MaskStackIndexMax;

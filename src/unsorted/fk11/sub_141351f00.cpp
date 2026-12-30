@@ -8,7 +8,7 @@ namespace {
 // Struct_141351f00_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141351f00_a1 {
     unsigned char _pad_0[0x21FB8];
-    unsigned char unk21FB8[0x8];  // 21FB8  src: SHAPE (embedded object: address only)
+    unsigned char jsonWriter[0x8];  // 21FB8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141351f00_a1) == 0x21FC0, "Struct_141351f00_a1 layout");
 }
@@ -94,7 +94,7 @@ extern "C" void* sub_141351f00(void** request /* src: GUESS (medium) */, SharedP
         StrBuilder sb("/ugcmods/v2/collection/", collectionName);
         bnet_Request_ctor_d39a0(request, 10, sb.c_str(), 3, 0, 0);
         *request = vtbl_141af2038;
-        JsonWriter_ctor_ffec0(((Struct_141351f00_a1*)request)->unk21FB8);
+        JsonWriter_ctor_ffec0(((Struct_141351f00_a1*)request)->jsonWriter);
         request[0x4605] = payload[0];
         request[0x4606] = payload[1];
         payload[0] = nullptr;

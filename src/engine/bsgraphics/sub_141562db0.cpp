@@ -11,7 +11,7 @@ namespace {
 // Struct_141562db0_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141562db0_owner {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char shaderTable[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141562db0_owner) == 0x10, "Struct_141562db0_owner layout");
 }
@@ -67,7 +67,7 @@ extern "C" void sub_141562db0(Struct_141562af0* table /* src: GUESS (low) */, BS
             *headSlot = (u64**)ReturnZero_104d0();
         } else {
             int key2 = *(int*)node;  // src: GUESS (low)
-            BSTScatterTable_InsertUnique_KeyAtValue(&owner->unk08, &key2, &node);  // src: GUESS (low)
+            BSTScatterTable_InsertUnique_KeyAtValue(&owner->shaderTable, &key2, &node);  // src: GUESS (low)
         }
     }
 }

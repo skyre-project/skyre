@@ -23,7 +23,7 @@ namespace {
 // Struct_140c60f70_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c60f70_self {
     unsigned char _pad_0[0x30];
-    unsigned int unk30;  // 30
+    unsigned int size;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c60f70_self) == 0x34, "Struct_140c60f70_self layout");
 }
@@ -239,7 +239,7 @@ unsigned VariableIntArrayImplementation::getSize_140c60f70() {
     if (kind == 0)
         return *(unsigned*)&self->swizzle;
     if (kind == 1)
-        return ((Struct_140c60f70_self*)self)->unk30;
+        return ((Struct_140c60f70_self*)self)->size;
     return 0;
 }
 

@@ -7,7 +7,7 @@ struct BGSHeadPart;
 namespace {
 // Struct_1403ca1b0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403ca1b0_self {
-    long long unk00;  // 00
+    long long headParts;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
@@ -19,7 +19,7 @@ extern "C" int VisitNodeTreeRecursive_cb8b0(void* a, BGSHeadPart* elem);  // 140
 extern "C" unsigned long long sub_1403ca1b0(Struct_1403ca1b0_self* self, Struct_1403cb8b0* ctx /* src: GUESS (low) */) {
     unsigned int count = self->count;  // src: GUESS (medium)
     if (count == 0) return 1;
-    void** it = (void**)self->unk00;
+    void** it = (void**)self->headParts;
     void** end = it + count;  // src: GUESS (medium)
     unsigned int result = 1;  // src: GUESS (medium)
     if (it != end) {

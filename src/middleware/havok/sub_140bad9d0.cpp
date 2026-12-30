@@ -5,7 +5,7 @@ namespace {
 // Struct_140bad9d0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bad9d0_a2 {
     unsigned char _pad_0[0xB0];
-    char* unkB0;  // B0
+    char* motor;  // B0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bad9d0_a2) == 0xB8, "Struct_140bad9d0_a2 layout");
 }
@@ -15,7 +15,7 @@ extern "C" void hkReferencedObject_AddReference(char* obj);  // 140aa26b0
 struct Opaque_140bad9d0_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 extern "C" void sub_140bad9d0(Opaque_140bad9d0_a1* src /* src: GUESS (medium) */, Struct_140bad9d0_a2* object /* src: GUESS (low) */) {
     hkpLimitedHingeConstraintData_Atoms_assign((char*)object, src);
-    char* v = object->unkB0;
+    char* v = object->motor;
     if (v)
         hkReferencedObject_AddReference(v);
 }

@@ -7,7 +7,7 @@
 namespace {
 // Struct_140ad21f0_obj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ad21f0_obj {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
     unsigned long long unk10;           // 10
@@ -32,7 +32,7 @@ extern "C" void* sub_140ad21f0(void* self /* src: GUESS (high) */) {
     Struct_140ad21f0_obj* obj = (Struct_140ad21f0_obj*)self;  // src: GUESS (medium)
     // Zero the fields and install the vtable pointer at offset 0.
     obj->unk08 = 0x1FFFF;
-    obj->unk00 = vtbl_1419c0f18;
+    obj->vtbl = vtbl_1419c0f18;
     obj->unk10 = 0;
     obj->unk18 = 0;
     obj->unk1C = 0x80000000;

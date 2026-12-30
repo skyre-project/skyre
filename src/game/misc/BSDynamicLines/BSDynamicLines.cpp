@@ -130,8 +130,8 @@ namespace {
 // Struct_141571550_srcBase: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141571550_srcBase {
     unsigned char _pad_0[0x4];
-    unsigned char unk04[0x4];           // 04  src: SHAPE (embedded object: address only)
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
+    unsigned char y[0x4];           // 04  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char z[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141571550_srcBase) == 0x10, "Struct_141571550_srcBase layout");
 }
@@ -317,7 +317,7 @@ void BSDynamicLines::CopyMembers_141570f10(BSDynamicLines* dst /* src: GUESS (me
 BSDynamicLines* BSDynamicLines::CreateObject() {
     SKD_FN(141571190);
     ModuleTlsBlock* base = *(ModuleTlsBlock**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium) (per-thread block from TLS index)
-    int* slot = (int*)&base->allocTag;  // src: GUESS (medium) (TLS per-thread tag slot)
+    int* slot = (int*)&base->memContext;  // src: GUESS (medium) (TLS per-thread tag slot)
     BSDynamicLines* result = nullptr;  // src: GUESS (high) (returned value)
     {
         TagScope_141571190 tag(slot, 0x3d);  // src: GUESS (high) (RAII tag scope restored on exit)
@@ -372,9 +372,9 @@ long long BSDynamicLines::UpdateDynamicPositions(char* dst /* src: GUESS (low) *
     (*(void (**)(void*, void*, unsigned int, void*, int, unsigned int, void*))(*(char**)IRendererResourceManager_pInstance + 0x78))(
         IRendererResourceManager_pInstance, srcBase, srcFlags, dst, 0xC, this->vertexCount, 0);
     (*(void (**)(void*, void*, unsigned int, void*, int, unsigned int, void*))(*(char**)IRendererResourceManager_pInstance + 0x78))(
-        IRendererResourceManager_pInstance, &srcBase->unk04, srcFlags, dst + 4, 0xC, this->vertexCount, 0);
+        IRendererResourceManager_pInstance, &srcBase->y, srcFlags, dst + 4, 0xC, this->vertexCount, 0);
     long long callResult = (*(long long (**)(void*, void*, unsigned int, void*, int, unsigned int, void*))(*(char**)IRendererResourceManager_pInstance + 0x78))(
-        IRendererResourceManager_pInstance, &srcBase->unk08, srcFlags, dst + 8, 0xC, this->vertexCount, 0);  // src: GUESS (medium)
+        IRendererResourceManager_pInstance, &srcBase->z, srcFlags, dst + 8, 0xC, this->vertexCount, 0);  // src: GUESS (medium)
     if (computeBound) {
         NiBound_ComputeFromData(&this->modelBound, this->vertexCount, dst);
         return callResult;  // src: GUESS (low)
@@ -402,7 +402,7 @@ long long BSDynamicLines::UpdateDynamicColors(char* outBuffer /* src: GUESS (low
 BSDynamicLines* BSDynamicLines::AllocateAndConstruct() {
     SKD_FN(1415717b0);
     ModuleTlsBlock* base = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (low) (TLS block base)
-    int* slot = (int*)&base->allocTag;  // src: GUESS (medium) (TLS tag slot)
+    int* slot = (int*)&base->memContext;  // src: GUESS (medium) (TLS tag slot)
     BSDynamicLines* r = nullptr;  // src: GUESS (high) (return value)
     {
         TagScope_1415717b0 tag(slot, 0x3d);  // src: GUESS (medium) (scoped tag restore)

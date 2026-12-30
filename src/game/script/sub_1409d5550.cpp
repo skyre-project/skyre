@@ -14,7 +14,7 @@ namespace {
 // Struct_1409d5550_container: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409d5550_container {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* variables;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409d5550_container) == 0x10, "Struct_1409d5550_container layout");
 }
@@ -25,7 +25,7 @@ extern "C" void BSScript_Variable_Cleanup(void* v);  // 141491a00
 extern "C" void sub_1409d5550(Struct_1409d5550_container* container /* src: GUESS (low) */, unsigned int startIndex /* src: GUESS (medium) */, unsigned int count /* src: GUESS (medium) */) {
     if (count) {
         try {
-            Variant* entry = (Variant*)((char*)container->unk08 + ((unsigned long long)startIndex << 4));  // src: GUESS (medium) 16-byte stride
+            Variant* entry = (Variant*)((char*)container->variables + ((unsigned long long)startIndex << 4));  // src: GUESS (medium) 16-byte stride
             u64 remaining = count;  // src: GUESS (medium)
             do {
                 BSScript_Variable_Cleanup(entry);

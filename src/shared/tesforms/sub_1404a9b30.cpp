@@ -9,8 +9,8 @@ namespace {
 // Struct_1404a9b30_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404a9b30_entry {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x20];          // 08  src: SHAPE (embedded object: address only)
-    int unk28;                          // 28
+    unsigned char refCount[0x20];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    int formID;                          // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404a9b30_entry) == 0x2C, "Struct_1404a9b30_entry layout");
 }
@@ -30,11 +30,11 @@ extern "C" unsigned char sub_1404a9b30(volatile long** slot /* src: GUESS (mediu
             if (found)
                 break;
             Struct_1404a9b30_entry* entry = (Struct_1404a9b30_entry*)*(char**)(g_FindAndRemoveGlobalEntryByKey_BSTArrayHeapAllocator + 8 * index);  // src: GUESS (medium)
-            if (entry->unk28 == formId) {
+            if (entry->formID == formId) {
                 // swap the held ref for the matched entry, releasing the old one
                 NiRefObject* oldRef = (NiRefObject*)*slot;  // src: GUESS (medium)
                 if (*slot != (volatile long*)entry) {
-                    _InterlockedIncrement((volatile long*)&entry->unk08);
+                    _InterlockedIncrement((volatile long*)&entry->refCount);
                     *slot = (volatile long*)entry;
                     if (oldRef) {
                         if (_InterlockedExchangeAdd((volatile long*)&oldRef->_refCount, -1) == 1)

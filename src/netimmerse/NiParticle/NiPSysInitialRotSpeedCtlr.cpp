@@ -181,7 +181,7 @@ NiPSysInitialRotSpeedCtlr* NiPSysInitialRotSpeedCtlr::CreateObject() {
     SKD_FN(140fb2510);
     unsigned tlsSlotIndex = g_tls_index;  // src: GUESS (medium) (index into TLS block table)
     ModuleTlsBlock** tlsBlock = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium) (gs:[0x58] TLS array)
-    TagScope_140fb2510 tag((unsigned*)&tlsBlock[tlsSlotIndex]->allocTag, 0x42);
+    TagScope_140fb2510 tag((unsigned*)&tlsBlock[tlsSlotIndex]->memContext, 0x42);
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     void** ctlr = (void**)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x60, 0, 0);  // src: GUESS (medium) (0x60-byte allocation)

@@ -386,7 +386,7 @@ extern "C" float DAT_141b5be28;
 namespace {
 // Struct_140171bb0_newExtra: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140171bb0_newExtra {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140171bb0_newExtra) == 0x8, "Struct_140171bb0_newExtra layout");
 }
@@ -464,7 +464,7 @@ namespace {
 // Struct_140174140_sub: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140174140_sub {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char velocities[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140174140_sub) == 0x18, "Struct_140174140_sub layout");
 }
@@ -479,7 +479,7 @@ namespace {
 // Struct_1401742a0_node: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401742a0_node {
     unsigned char _pad_0[0x10];
-    float unk10;  // 10
+    float position;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401742a0_node) == 0x14, "Struct_1401742a0_node layout");
 }
@@ -488,7 +488,7 @@ namespace {
 struct Struct_140156770_threadCache {
     unsigned char _pad_0[0x18];
     void* apList;                        // 18  src: GUESS (low)
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
+    unsigned char extras[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140156770_threadCache) == 0x28, "Struct_140156770_threadCache layout");
 }
@@ -804,7 +804,7 @@ void BaseExtraList::SetHeadTrackingWeight(float weight /* src: GUESS (medium) */
             Struct_140171bb0_newExtra* newExtra = (Struct_140171bb0_newExtra*)MMAlloc(0x18);  // src: GUESS (medium)
             if (newExtra != 0) {
                 ((BSExtraData*)newExtra)->next = 0;  // src: GUESS (confidence: medium) (read off the code: member BSExtraData)
-                newExtra->unk00 = &ExtraHeadTrackingWeight_vftable;
+                newExtra->vtbl = &ExtraHeadTrackingWeight_vftable;
                 *(unsigned*)&((ExtraHeadTrackingWeight*)newExtra)->weight = 0x3f800000;
             }
             ExtraDataList_Add(this, newExtra);
@@ -1002,7 +1002,7 @@ void* BaseExtraList::ProcessVec3AgainstDefaultBuffer(float* vec /* src: GUESS (m
     vec4[2] = vec[2];
     vec4[3] = 0.0f;
     if (sub)
-        return BSCurrent_Velocities_SetVel(vec4, sub->unk10);
+        return BSCurrent_Velocities_SetVel(vec4, sub->velocities);
     unsigned long long zeroPair[2] = {0, 0};  // src: GUESS (low)
     return BSCurrent_ActionArray_Add_cc5a0(bufCopy, zeroPair, vec4);
 }
@@ -1015,7 +1015,7 @@ long long* BaseExtraList::GetNodeWorldPosition(float* outPos /* src: GUESS (medi
         Struct_1401742a0_node* node = (Struct_1401742a0_node*)((void* (*)(void* p1, int p2, int p3))BSCurrent_ActionArray_GetFirstActionOfType)((void*)extraData[4], 0, 0);  // src: GUESS (low)
         if (node) {
             // node vector at +0x10; fall back to defaults when there is no node
-            __m128 pos = _mm_loadu_ps(&node->unk10);  // src: GUESS (low)
+            __m128 pos = _mm_loadu_ps(&node->position);  // src: GUESS (low)
             *outPos = _mm_cvtss_f32(pos);
             outPos[1] = _mm_cvtss_f32(_mm_shuffle_ps(pos, pos, 0x55));
             outPos[2] = _mm_cvtss_f32(_mm_shuffle_ps(pos, pos, 0xAA));
@@ -1038,7 +1038,7 @@ void BaseExtraList::SetLastExtra(void* apList__p, BSExtraData* item /* src: FO4_
         Struct_140156770_threadCache* threadCache = (Struct_140156770_threadCache*)((char**)__readgsqword(0x58))[slotIndex];  // src: GUESS (medium) per-thread table base
         if (apList != threadCache->apList) {
             // Owner changed: wipe the slot table before storing the new owner.
-            crt_memset(&threadCache->unk20, 0, 0x5B0);
+            crt_memset(&threadCache->extras, 0, 0x5B0);
             threadCache->apList = apList;
         }
         unsigned long long itemIndex =

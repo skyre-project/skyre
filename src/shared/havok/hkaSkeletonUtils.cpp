@@ -16,7 +16,7 @@ namespace {
 // Struct_140bf2340_flagOffset: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140bf2340_flagOffset {
     unsigned char _pad_0[0x8];
-    signed char unk08;  // 08
+    signed char isTranslationLocked;  // 08  src: GUESS (low)
 };
 }
 
@@ -30,7 +30,7 @@ namespace {
 // Struct_140bf21d0_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140bf21d0_data_el {
     unsigned char _pad_0[0x8];
-    unsigned char unk08;  // 08
+    unsigned char isTranslationLocked;  // 08  src: GUESS (low)
     unsigned char _pad_9[0x7];
 };
 static_assert(sizeof(Struct_140bf21d0_data_el) == 0x10, "Struct_140bf21d0_data_el layout");
@@ -38,7 +38,7 @@ static_assert(sizeof(Struct_140bf21d0_data_el) == 0x10, "Struct_140bf21d0_data_e
 namespace {
 // Struct_140bf21d0_data_el_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140bf21d0_data_el_2 {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char translation[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_8[0x28];
 };
 static_assert(sizeof(Struct_140bf21d0_data_el_2) == 0x30, "Struct_140bf21d0_data_el_2 layout");
@@ -126,9 +126,9 @@ void hkaSkeletonUtils::enforceSkeletonConstraintsModelSpace(hkaSkeleton* skeleto
     for (long long index = 0; index < count; ++index) {  // src: GUESS (medium)
         short parentIndex = ((short*)skeleton->parentIndices.data)[index];  // src: GUESS (medium)
         __m128* outPose = poseModelInOut + 3 * index;  // src: GUESS (medium)
-        if (((Struct_140bf21d0_data_el*)skeleton->bones.data)[index].unk08 == 0)
+        if (((Struct_140bf21d0_data_el*)skeleton->bones.data)[index].isTranslationLocked == 0)
             continue;
-        const __m128* srcTranslation = (const __m128*)((Struct_140bf21d0_data_el_2*)skeleton->referencePose.data)[index].unk00;  // src: GUESS (medium)
+        const __m128* srcTranslation = (const __m128*)((Struct_140bf21d0_data_el_2*)skeleton->referencePose.data)[index].translation;  // src: GUESS (medium)
         if (parentIndex == -1) {
             *outPose = *srcTranslation;
             continue;
@@ -167,7 +167,7 @@ __int64 hkaSkeletonUtils::enforcePoseConstraintsModelSpace(hkaSkeleton* skeleton
         do {
             short parentIndex = ((short*)skeleton->parentIndices.data)[boneIndex];  // src: GUESS (medium)
             resultValue = (long long)skeleton->bones.data;
-            if (((Struct_140bf2340_flagOffset*)((char*)flagOffset + resultValue))->unk08) {
+            if (((Struct_140bf2340_flagOffset*)((char*)flagOffset + resultValue))->isTranslationLocked) {
                 // parent index 0xFFFF marks a root bone: copy the input vector through unchanged
                 if (parentIndex == (short)0xFFFF) {
                     *(__m128*)((char*)constraintsLocal + outDelta) = *constraintsLocal;

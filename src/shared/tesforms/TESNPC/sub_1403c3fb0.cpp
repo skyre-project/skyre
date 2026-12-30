@@ -14,7 +14,7 @@ namespace {
 // Struct_1403c3fb0_form: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403c3fb0_form {
     unsigned char _pad_0[0x40];
-    void* unk40;  // 40
+    void* baseForm;  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403c3fb0_form) == 0x48, "Struct_1403c3fb0_form layout");
 }
@@ -50,7 +50,7 @@ extern "C" void sub_1403c3fb0(Opaque_1403c3fb0_ctx* ctx /* src: GUESS (low) */, 
     if (form) {
         if (*rcSlot) {
             InventoryChanges* container = (InventoryChanges*)(((void* (*)(char*))TESObjectREFR_GetInventoryChanges)((char*)form));  // src: GUESS (medium)
-            TESRace* sourceFiles = TESRaceForm_GetFormRace(form->unk40);  // src: GUESS (low)
+            TESRace* sourceFiles = TESRaceForm_GetFormRace(form->baseForm);  // src: GUESS (low)
             if (container) {
                 Visitor vis;
                 vis.vt = InitWornVisitor_vftable;

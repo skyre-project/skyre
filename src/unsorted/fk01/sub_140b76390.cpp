@@ -14,7 +14,7 @@ struct Struct_140b76390_a2 {
     void* bodyA;                        // 30  src: GUESS (low)
     void* bodyB;                        // 38  src: GUESS (low)
     unsigned char _pad_40[0x30];
-    void* unk70;                        // 70
+    void* constraintInstance;                        // 70  src: GUESS (medium)
     void* results;                        // 78  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140b76390_a2) == 0x80, "Struct_140b76390_a2 layout");
@@ -50,7 +50,7 @@ extern "C" void sub_140b76390(ahkpBreakableConstraintData* breakData /* src: GUE
         float threshold = (breakData->solverResultLimit);
         if (sumSq > threshold * threshold) {
             float mag = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(sumSq)));
-            hkpBreakableConstraintData_setBroken(breakData, (hkpConstraintInstance*)bodyPair->unk70, 1, mag);
+            hkpBreakableConstraintData_setBroken(breakData, (hkpConstraintInstance*)bodyPair->constraintInstance, 1, mag);
             if (((*(char*)&breakData->revertBackVelocityOnBreak)) != 0) {
                 __m128* bodyA = (__m128*)bodyPair->bodyA;
                 __m128* bodyB = (__m128*)bodyPair->bodyB;

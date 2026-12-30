@@ -14,9 +14,9 @@ namespace {
 // Struct_140f5aee0_stream: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140f5aee0_stream {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int position;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    void* unk10;  // 10
+    void* readFn;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f5aee0_stream) == 0x18, "Struct_140f5aee0_stream layout");
 }
@@ -24,7 +24,7 @@ extern "C" unsigned int sub_140f5aee0(Struct_140f5aee0_self* self /* src: GUESS 
     Struct_140f5aee0_stream* stream = (Struct_140f5aee0_stream*)self->stream;  // src: GUESS (medium) stream object held at +0x298
     int size = 4;  // src: GUESS (medium) in/out byte count for the read
     unsigned int readValue;  // src: GUESS (medium) value filled by the read callback
-    stream->unk08 += (((int (*)(void*, unsigned int*, int, int*, int))stream->unk10))(stream, &readValue, 4, &size, 1);
+    stream->position += (((int (*)(void*, unsigned int*, int, int*, int))stream->readFn))(stream, &readValue, 4, &size, 1);
     unsigned int result = readValue;  // src: GUESS (medium)
     *outValue = result;
     return result;

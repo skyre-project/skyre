@@ -7,7 +7,7 @@ namespace {
 // Struct_140ea47c0_p: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_140ea47c0_p {
     unsigned char _pad_0[0x4];
-    int unk04;  // 04
+    int handle;  // 04  src: GUESS (low)
     unsigned char _pad_8[0x23B0];
 };
 static_assert(sizeof(Struct_140ea47c0_p) == 0x23B8, "Struct_140ea47c0_p layout");
@@ -19,7 +19,7 @@ extern "C" char DAT_14327f7f0[];
 extern "C" char* sub_140ea47c0(int id, bool requireActive) {
     Struct_140ea47c0_p* p = (Struct_140ea47c0_p*)g_scePad_StoreInputState_data;
     do {
-        if ((!requireActive || *(char*)p != 0) && p->unk04 == id)
+        if ((!requireActive || *(char*)p != 0) && p->handle == id)
             return (char*)p;
         ++p;
     } while ((char*)p < g_scePad_CreateHandle_flag);

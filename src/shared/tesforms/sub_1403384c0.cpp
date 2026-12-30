@@ -10,7 +10,7 @@ struct Struct_1403384c0_obj {
     unsigned char _pad_0[0x60];
     char* unk60;  // 60
     unsigned char _pad_68[0x80];
-    unsigned int unkE8;  // E8
+    unsigned int actorFlags;  // E8  src: GUESS (low)
     unsigned char _pad_EC[0x4];
 };
 static_assert(sizeof(Struct_1403384c0_obj) == 0xF0, "Struct_1403384c0_obj layout");
@@ -31,7 +31,7 @@ extern "C" char sub_1403384c0(TESObjectREFR* self /* src: GUESS (medium) */, Opa
             obj = self;
         if (obj) {
             // flag bit 18 at +0xe8 gates the check (offset not in header, so raw access)
-            if ((((Struct_1403384c0_obj*)obj)->unkE8 >> 18) & 1) {
+            if ((((Struct_1403384c0_obj*)obj)->actorFlags >> 18) & 1) {
                 if (obj->parentCell) {
                     if (obj->parentCell->GetWaterType()) {
                         TESForm* ref = obj->parentCell->GetWaterType();  // src: GUESS (medium)

@@ -15,7 +15,7 @@ namespace {
 // Struct_140d7ea70_xFFFFFFFFFFFFFFFCULL: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140d7ea70_xFFFFFFFFFFFFFFFCULL {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08
+    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
 };
 }
 
@@ -36,7 +36,7 @@ extern "C" GFxMovieView* sub_140d7ea70(GFxMovieDefImpl* self, GFxMovieDef__Memor
     void* viewRoot = ((void* (*)(GFxMovieDefImpl*, unsigned long long, long long, bool))(*(const GFxMovieDefImpl_vtbl**)self)->vf16)(self, (viewName & 0xFFFFFFFFFFFFFFFCULL) + 0xC, (long long)movieDefMemoryParams, (p->pBindData->LoadFlags & 0x10000000) != 0);
     void* viewObj = ((void* (*)(GFxMovieDefImpl*, void*, unsigned char))(*(const GFxMovieDefImpl_vtbl**)self)->vf17)(self, viewRoot, initFirstFrame);
     RefCountImpl_Release(viewRoot);
-    if (_InterlockedExchangeAdd((volatile long*)&((Struct_140d7ea70_xFFFFFFFFFFFFFFFCULL*)(viewName & 0xFFFFFFFFFFFFFFFCULL))->unk08[0], -1) == 1)
+    if (_InterlockedExchangeAdd((volatile long*)&((Struct_140d7ea70_xFFFFFFFFFFFFFFFCULL*)(viewName & 0xFFFFFFFFFFFFFFFCULL))->refCount[0], -1) == 1)
         GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)(viewName & 0xFFFFFFFFFFFFFFFCULL));
     return (GFxMovieView*)viewObj;
 }

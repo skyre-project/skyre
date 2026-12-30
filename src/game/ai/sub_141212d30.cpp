@@ -6,8 +6,8 @@ namespace {
 // Struct_141212d30_refObj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141212d30_refObj {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x2B8];         // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk2C0[0x8];          // 2C0  src: SHAPE (embedded object: address only)
+    unsigned char boundsArray[0x2B8];         // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char location[0x8];          // 2C0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141212d30_refObj) == 0x2C8, "Struct_141212d30_refObj layout");
 }
@@ -41,8 +41,8 @@ extern "C" void sub_141212d30(Struct_141212d30_array* array /* src: GUESS (mediu
                 Opaque_141212d30_refObj* refObj = (Opaque_141212d30_refObj*)*elements;  // src: GUESS (medium) refcounted object
                 // Last reference dropped: tear the object down (sub_141212bf0 is MovementPlannerAgentNavmeshBounds::Clear).
                 if (refObj && _InterlockedExchangeAdd((volatile long*)refObj, -1) == 1) {
-                    BSPathingLocation_dtor_b6ab0(((Struct_141212d30_refObj*)refObj)->unk2C0);
-                    BSTArray_dtor_12bf0(((Struct_141212d30_refObj*)refObj)->unk08);
+                    BSPathingLocation_dtor_b6ab0(((Struct_141212d30_refObj*)refObj)->location);
+                    BSTArray_dtor_12bf0(((Struct_141212d30_refObj*)refObj)->boundsArray);
                     operator_delete_sized(refObj, 0x2f8);
                 }
                 ++elements;

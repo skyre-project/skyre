@@ -55,7 +55,7 @@ extern "C" char sub_140360010(SCRIPT_PARAMETER* apParameters /* name src: FO4_PD
                 ((Actor*)perkTarget)->AddPerk((BGSPerk*)(parsed[0]), 0);
                 unsigned char hasPerk = ((unsigned char (*)(char*, char*))Actor_HasPerk)((char*)perkTarget, parsed[0]);  // src: GUESS (low)
                 ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
-                if (tlsBlock->unk600) {
+                if (tlsBlock->systemOutput) {
                     if (hasPerk) {
                         Struct_140360010_perk* perk = (Struct_140360010_perk*)parsed[0];  // src: GUESS (medium)
                         ConsoleLog* logSink = (ConsoleLog*)g_pConsoleLog;  // src: GUESS (medium)

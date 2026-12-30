@@ -5,7 +5,7 @@
 namespace {
 // Struct_140397b70_found: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140397b70_found {
-    unsigned char unk00;  // 00
+    unsigned char isFound;  // 00  src: GUESS (medium)
     unsigned char _pad_1[0x7];
 };
 static_assert(sizeof(Struct_140397b70_found) == 0x8, "Struct_140397b70_found layout");
@@ -18,7 +18,7 @@ extern "C" int sub_140397b70(clib::BSTArray<void>* array /* src: GUESS (medium) 
     int hi;  // src: GUESS (medium) upper search bound
     int mid;  // src: GUESS (medium) midpoint
     int cmp;  // src: GUESS (medium) comparison result
-    found->unk00 = 0;
+    found->isFound = 0;
     count = array->size;
     if (!count)
         return 0;
@@ -31,7 +31,7 @@ extern "C" int sub_140397b70(clib::BSTArray<void>* array /* src: GUESS (medium) 
         if (cmp <= 0) {
             if (cmp >= 0) {
                 index = mid;
-                found->unk00 = 1;
+                found->isFound = 1;
             } else {
                 hi = mid - 1;
             }

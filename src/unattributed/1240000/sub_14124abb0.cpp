@@ -7,7 +7,7 @@ namespace {
 // Struct_14124abb0_arr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14124abb0_arr {
     unsigned char _pad_0[0x80];
-    unsigned int unk80;  // 80
+    unsigned int count;  // 80  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14124abb0_arr) == 0x84, "Struct_14124abb0_arr layout");
 }
@@ -28,7 +28,7 @@ extern "C" unsigned sub_14124abb0(Struct_14124abb0_arr* arr /* src: GUESS (low) 
     try {
         allocFunctor.vt = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_120_vftable;
         allocFunctor.self = (unsigned*)arr;
-        return BSTArrayBase_AddUninitialized(&arr->unk80, &allocFunctor, *(unsigned*)arr & 0x7FFFFFFF, 0xC);
+        return BSTArrayBase_AddUninitialized(&arr->count, &allocFunctor, *(unsigned*)arr & 0x7FFFFFFF, 0xC);
     } catch (...) {
         throw;
     }

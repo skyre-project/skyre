@@ -379,7 +379,7 @@ namespace {
 // Struct_14098aa30_self_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14098aa30_self_h {
     unsigned char _pad_0[0x38];
-    unsigned char unk38[0x8];  // 38
+    unsigned char menuObjects[0x8];  // 38  src: GUESS (low) (field of UI3DSceneManager)
 };
 }
 namespace {
@@ -447,7 +447,7 @@ namespace {
 // Struct_14098be80_self_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14098be80_self_h {
     unsigned char _pad_0[0x38];
-    unsigned char unk38[0x8];  // 38
+    unsigned char menuObjects[0x8];  // 38  src: GUESS (low) (field of UI3DSceneManager)
 };
 }
 
@@ -981,7 +981,7 @@ void UI3DSceneManager::AdvanceSlotMovie(NiNode* flags /* src: GUESS (low) */) {
     const int slotIndex = (int)this->currentlightScheme;  // src: GUESS (medium)
     SpinLockGuard_14098aa30 guard(&this->lock);
     if ((unsigned int)(slotIndex - 1) <= 6) {
-        char* slotObj = ((char**)((Struct_14098aa30_self_h*)this)->unk38)[slotIndex];  // src: GUESS (medium)
+        char* slotObj = ((char**)((Struct_14098aa30_self_h*)this)->menuObjects)[slotIndex];  // src: GUESS (medium)
         ((void (*)(void*, NiNode*, bool))(*(const NiNode_vtbl**)slotObj)->AttachChild)(slotObj, flags, true);
     }
 }
@@ -1030,7 +1030,7 @@ __int64 UI3DSceneManager::ProcessSlotEntry(unsigned int slotIndex /* src: GUESS 
         void* entry = ((void**)result)[(unsigned __int64)slotIndex];  // src: GUESS (low)
         if (entry) {
             if (slotIndex == 4)
-                return ((__int64 (*)(void* p /* src: GUESS (low) */, unsigned int n /* src: GUESS (low) */, __int64 extra /* src: GUESS (low) */))MenuLight_AddLights)(entry, 4, ((__int64*)((Struct_14098be80_self_h*)self)->unk38)[(__int64)(int)self->currentlightScheme]);
+                return ((__int64 (*)(void* p /* src: GUESS (low) */, unsigned int n /* src: GUESS (low) */, __int64 extra /* src: GUESS (low) */))MenuLight_AddLights)(entry, 4, ((__int64*)((Struct_14098be80_self_h*)self)->menuObjects)[(__int64)(int)self->currentlightScheme]);
             return ((__int64 (*)(void* p /* src: GUESS (low) */, unsigned int n /* src: GUESS (low) */, __int64 extra /* src: GUESS (low) */))MenuLight_AddLights)(entry, slotIndex, 0);
         }
     }

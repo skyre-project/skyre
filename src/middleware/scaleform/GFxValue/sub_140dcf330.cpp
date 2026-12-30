@@ -15,7 +15,7 @@ namespace {
 // Struct_140dcf330_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dcf330_obj {
     unsigned char _pad_0[0x68];
-    unsigned char unk68[0x8];  // 68  src: SHAPE (embedded object: address only)
+    unsigned char snapshotData[0x8];  // 68  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dcf330_obj) == 0x70, "Struct_140dcf330_obj layout");
 }
@@ -85,7 +85,7 @@ extern "C" void sub_140dcf330(GASFnCall* fnCall /* src: GUESS (medium) */) {
             end = start + 1;
         }
         long long str = 0;
-        GFxStaticTextSnapshotData_GetSubString((char*)&obj->unk68, &str, start, end, nl);
+        GFxStaticTextSnapshotData_GetSubString((char*)&obj->snapshotData, &str, start, end, nl);
         unsigned long long raw = (unsigned long long)str & ~3ULL;
         long long mgr = (long long)((GASGlobalContext*)(*(long long*)&fnCall->Env->StringContext_pContext))->StringManager;
         GASStringNode* snode = (GASStringNode*)GASStringManager_CreateStringNode_0a130(mgr, (char*)&((GString__DataDesc*)raw)->Data[0], *(unsigned long long*)raw & 0x7FFFFFFFFFFFFFFFULL);

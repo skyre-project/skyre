@@ -23,7 +23,7 @@
 namespace {
 // Struct_1403f7a90_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403f7a90_entry {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     int unk08;                          // 08
     unsigned char _pad_C[0x4];
     unsigned long long next;           // 10  src: GUESS (low)
@@ -117,7 +117,7 @@ static_assert(sizeof(Struct_1403f7290_obj) == 0x30, "Struct_1403f7290_obj layout
 namespace {
 // Struct_1403f7290_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403f7290_entry {
-    Struct_1403f7290_unk00* unk00;      // 00
+    Struct_1403f7290_unk00* vtbl;      // 00  src: GUESS (medium)
     unsigned int flags;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     void* next;  // 10  src: GUESS (medium)
@@ -214,7 +214,7 @@ struct alignas(16) TrapTargetEntry {
 namespace {
 // Struct_1403f71f0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403f71f0_node {
-    char* unk00;  // 00
+    char* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     char* next;  // 10  src: GUESS (low)
 };
@@ -259,7 +259,7 @@ static_assert(sizeof(Struct_1403f7720_ownerNextNode) == 0x18, "Struct_1403f7720_
 namespace {
 // Struct_1403f7720_child: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403f7720_child {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     void* ownerListHead;  // 10  src: GUESS (low)
     unsigned char _pad_18[0x10];
@@ -270,7 +270,7 @@ static_assert(sizeof(Struct_1403f7720_child) == 0x30, "Struct_1403f7720_child la
 namespace {
 // Struct_1403f7720_matchEntry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403f7720_matchEntry {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     void* next;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
@@ -333,7 +333,7 @@ TargetEntry* BGSZoneTargetListener::CreateTargetEntry(int* srcId /* src: GUESS (
     entry->unk08 = 0;
     entry->next = 0;
     entry->unk50 = 0;
-    entry->unk00 = TargetEntry_vftable;
+    entry->vtbl = TargetEntry_vftable;
     entry->unk30 = 0;
     entry->unk38 = 0;
     entry->unk40 = 0;
@@ -497,7 +497,7 @@ void* BGSZoneTargetListener::AddZoneTargetPair(Struct_1403f7290* collisionPoint 
     }
 
     _mm_storeu_ps(&entry->centerOffset, offset);
-    (*(void (**)(char*, char*, unsigned int))(entry->unk00)->unk10)((char*)entry, (char*)zoneEntry, is_new);
+    (*(void (**)(char*, char*, unsigned int))(entry->vtbl)->unk10)((char*)entry, (char*)zoneEntry, is_new);
 
     return zoneEntry;
 }
@@ -514,7 +514,7 @@ long long BGSZoneTargetListener::EmptyList() {
         do {
             // Read the link before the call, since the call frees the node.
             next = node->next;
-            lastResult = (*(long long (**)(char*, int))(node->unk00))((char*)node, 1);
+            lastResult = (*(long long (**)(char*, int))(node->vtbl))((char*)node, 1);
             node = (Struct_1403f71f0_node*)next;
         } while (next);
     }
@@ -634,7 +634,7 @@ long long BGSZoneTargetListener::RemoveTargetFromZone_1403f7720(void* node__p, u
         LABEL_14:
             child->targetList = childHead;
             // release the detached entry through its vtable
-            result = (*(long long (**)(void*, int))(matchEntry->unk00))(matchEntry, 1);
+            result = (*(long long (**)(void*, int))(matchEntry->vtbl))(matchEntry, 1);
         }
     LABEL_15:
         if (!child->targetList) {
@@ -660,7 +660,7 @@ long long BGSZoneTargetListener::RemoveTargetFromZone_1403f7720(void* node__p, u
         LABEL_23:
             *(char**)&owner->zoneListHead = ownerListHead;
             // release the owner-list node via its vtable
-            return (*(long long (**)(void*, int))(child->unk00))(child, 1);
+            return (*(long long (**)(void*, int))(child->vtbl))(child, 1);
         }
     }
     return result;  // src: GUESS (medium)

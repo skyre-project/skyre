@@ -7,7 +7,7 @@ namespace {
 // Struct_1405ae3b0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405ae3b0_a1 {
     unsigned char _pad_0[0x20];
-    char* unk20;  // 20
+    char* text;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405ae3b0_a1) == 0x28, "Struct_1405ae3b0_a1 layout");
 }
@@ -43,7 +43,7 @@ extern "C" long long sub_1405ae3b0(Struct_1405ae3b0_a1* self /* src: GUESS (medi
     ptrVec.end = 0;
     ptrVec.cap = 0;
     unsigned mask = *flagArg ? 0xfffffff8u : 0u;
-    const char* src = (const char*)self->unk20;
+    const char* src = (const char*)self->text;
     if (!src)
         src = str_Empty_19;
     long long result;

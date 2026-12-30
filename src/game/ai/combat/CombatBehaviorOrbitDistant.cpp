@@ -35,7 +35,7 @@ namespace {
 // Struct_1408ace00_tls: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408ace00_tls {
     unsigned char _pad_0[0x6A0];
-    Struct_1408ace00_ctx* context;  // 6A0  src: GUESS (low)
+    Struct_1408ace00_ctx* currentThread;  // 6A0  // src: LE_MAP (CombatBehaviorController::pCurrentThread)
 };
 static_assert(sizeof(Struct_1408ace00_tls) == 0x6A8, "Struct_1408ace00_tls layout");
 }
@@ -114,7 +114,7 @@ void CombatBehaviorOrbitDistant::Enter() {
     SKD_FN(1408ace00);
     s64* out /* src: GUESS (medium) */ = (s64*)this;
     Struct_1408ace00_tls* tls = (Struct_1408ace00_tls*)((char**)__readgsqword(0x58))[_tls_index];  // src: GUESS (medium)
-    Struct_1408ace00_ctx* ctx = tls->context;  // src: GUESS (medium)
+    Struct_1408ace00_ctx* ctx = tls->currentThread;  // src: GUESS (medium)
     Struct_1408ace00_mgr2* mgr = (ctx->controller)->unk20;  // src: GUESS (medium)
 
     // Pick the target: either a cached pointer or a handle to resolve.
@@ -136,7 +136,7 @@ void CombatBehaviorOrbitDistant::Enter() {
     if (targetHandle != 0) {
         BSPointerHandleManagerInterface_GetSmartPointer_676c0(&targetSrc.handle, &targetGuard.ref);
         targetRef = (Actor*)targetGuard.ref;
-        ctx = tls->context;
+        ctx = tls->currentThread;
     }
     targetGuard.ptr = (char*)targetRef;
 

@@ -5,7 +5,7 @@
 namespace {
 // Struct_140a7c770_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a7c770_p {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned char exceptionData[0x10];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     char* bufPtr;                        // 18  src: GUESS (low)
     unsigned char _pad_20[0x8];
@@ -22,7 +22,7 @@ extern "C" char DAT_1419b5980[];
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140a7c770(Struct_140a7c770_p* p) {
-    p->unk00 = Json_Exception_vftable;
+    p->vtbl = Json_Exception_vftable;
     unsigned long long cap = p->capacity;
     if (cap >= 0x10) {
         char* bufPtr = p->bufPtr;
@@ -37,6 +37,6 @@ extern "C" void sub_140a7c770(Struct_140a7c770_p* p) {
     p->length = 0;
     p->capacity = 0xF;
     ((char*)p)[0x18] = 0;
-    p->unk00 = std_exception_vftable;
+    p->vtbl = std_exception_vftable;
     crt_std_exception_destroy(&p->exceptionData);
 }

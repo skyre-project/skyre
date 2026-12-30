@@ -23,7 +23,7 @@ static_assert(sizeof(Struct_1405263a0_listNode) == 0x30, "Struct_1405263a0_listN
 namespace {
 // Struct_1405263a0_bhkObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405263a0_bhkObj {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned short allocatedSize;               // 08  src: GUESS (medium)
     unsigned char _pad_A[0x126];
     unsigned char waterUpdate[0x8];  // 130  src: SHAPE (embedded object: address only); name src: GUESS (medium)
@@ -50,7 +50,7 @@ namespace {
 // Struct_140526540_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140526540_a2 {
     unsigned char _pad_0[0x30];
-    float unk30;  // 30
+    float aabb;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140526540_a2) == 0x34, "Struct_140526540_a2 layout");
 }
@@ -202,7 +202,7 @@ BGSWaterCollisionManager__bhkAutoWater* BGSWaterCollisionManager__bhkAutoWater::
         BGSWaterCollisionManager_BGSWaterUpdateI_pHead = (char*)waterUpdate;
     }
 
-    bhkObj->unk00 = vtbl_1418e4698;
+    bhkObj->vtbl = vtbl_1418e4698;
     *(void**)waterUpdate = vtbl_1418e4718;
     this->SetReferencedObject((hkReferencedObject*)bhkObj);
     hkReferencedObject_RemoveReference((hkReferencedObject*)bhkObj);
@@ -227,7 +227,7 @@ void* BGSWaterCollisionManager__bhkAutoWater::Init_140526540(void* water__p) {
     SKD_FN(140526540);
     Struct_140526540_a2* water /* src: GUESS (medium) */ = (Struct_140526540_a2*)water__p;
     TagScope scope(0x34);
-    AutoWater* w = new AutoWater((const float*)&water->unk30);
+    AutoWater* w = new AutoWater((const float*)&water->aabb);
     this->SetReferencedObject((hkReferencedObject*)w);
     hkReferencedObject_RemoveReference((hkReferencedObject*)w);
     return ((void* (*)(void*, char*))(*(BGSWaterCollisionManager__bhkAutoWater_vtbl**)(this))->PostInit)(this, (char*)water);

@@ -33,7 +33,7 @@ extern "C" char sub_1403363d0(TESObjectREFR* self /* src: GUESS (low) */, Opaque
     ModuleTlsBlock** tlsBase = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium)  // TLS block of the current thread
     *outValue = murdererFlag;
     // per-thread debug flag at +0x600 gates the log call
-    if (tlsBase[tlsIndex]->unk600)
+    if (tlsBase[tlsIndex]->systemOutput)
         ConsoleLog_PrintLine(g_pConsoleLog, str_IsPlayerAMurdererF, murdererFlag);
     return 1;
 }

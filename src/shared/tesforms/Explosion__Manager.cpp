@@ -12,7 +12,7 @@
 namespace {
 // Struct_1407e3610_arr: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1407e3610_arr {
-    unsigned* unk00;  // 00
+    unsigned* entries;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407e3610_arr) == 0x8, "Struct_1407e3610_arr layout");
 }
@@ -63,7 +63,7 @@ void Explosion__Manager::Add(TESObjectREFR* obj /* src: GUESS (high) */) {
                 do {
                     if (found != -1) return;
                     found = i;
-                    if ((((Struct_1407e3610_arr*)arr)->unk00)[i] != id) found = -1;
+                    if ((((Struct_1407e3610_arr*)arr)->entries)[i] != id) found = -1;
                     i++;
                 } while (i < self->explosionCount);
                 if (found != -1) return;
@@ -76,7 +76,7 @@ void Explosion__Manager::Add(TESObjectREFR* obj /* src: GUESS (high) */) {
             f.owner = arr;
             unsigned idx = BSTArrayBase_AddUninitialized(&self->explosionCount, &f, self->explosionCapacity, 4);  // src: GUESS (low) insertion slot
             if (idx != 0xffffffffu)
-                (((Struct_1407e3610_arr*)arr)->unk00)[idx] = id;
+                (((Struct_1407e3610_arr*)arr)->entries)[idx] = id;
         }
     }
 }

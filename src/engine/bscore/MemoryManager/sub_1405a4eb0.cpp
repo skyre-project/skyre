@@ -9,7 +9,7 @@ namespace {
 // Struct_1405a4eb0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405a4eb0_self {
     unsigned char _pad_0[0x818];
-    unsigned char unk818[0x8];  // 818  src: SHAPE (embedded object: address only)
+    unsigned char distanceTable[0x8];  // 818  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405a4eb0_self) == 0x820, "Struct_1405a4eb0_self layout");
 }
@@ -133,7 +133,7 @@ extern "C" int sub_1405a4eb0(Struct_1405a4eb0* self /* src: GUESS (medium) */) {
                 bitBuffer = cb_after;
             }
 
-            unsigned int fast_dist = *(uint16_t*)((char*)((Struct_1405a4eb0_self*)self)->unk818 + 2 * (bitBuffer & 0x1FF));
+            unsigned int fast_dist = *(uint16_t*)((char*)((Struct_1405a4eb0_self*)self)->distanceTable + 2 * (bitBuffer & 0x1FF));
             int d;
             if (fast_dist) {
                 unsigned int dlen = fast_dist >> 9;
@@ -141,7 +141,7 @@ extern "C" int sub_1405a4eb0(Struct_1405a4eb0* self /* src: GUESS (medium) */) {
                 d = fast_dist & 0x1FF;
                 self->bitCount = nb - dlen;
             } else {
-                d = DecodeHuffmanSymbol_a7680(self, ((Struct_1405a4eb0_self*)self)->unk818);
+                d = DecodeHuffmanSymbol_a7680(self, ((Struct_1405a4eb0_self*)self)->distanceTable);
             }
 
             if (d < 0) {

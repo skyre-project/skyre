@@ -18,7 +18,7 @@ static_assert(sizeof(Struct_1412a8a80_a2) == 0x4C1, "Struct_1412a8a80_a2 layout"
 namespace {
 // Struct_1412a8a80_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412a8a80_v4 {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned char callback[0x10];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char inlineStorage[0x60];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char params[0x448];         // 78  src: SHAPE (embedded object: address only); name src: GUESS (medium)
@@ -50,7 +50,7 @@ struct DelPair {
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long* sub_1412a8a80(long long* out /* src: GUESS (medium) */, Struct_1412a8a80_a2* object /* src: GUESS (low) */) {
     Struct_1412a8a80_v4* newCallback = (Struct_1412a8a80_v4*)g_bnet_ModDetails_dtor_pItem(0x4C8);
-    newCallback->unk00 = vtbl_141ad7f90;
+    newCallback->vtbl = vtbl_141ad7f90;
     long long* dst = (long long*)&newCallback->callback;
     dst[0] = 0;
     dst[1] = 0;
@@ -80,7 +80,7 @@ extern "C" long long* sub_1412a8a80(long long* out /* src: GUESS (medium) */, St
     }
     bnet_CallbackParams_ctor_abaf0((char*)&newCallback->params, (char*)&object->params);
     newCallback->unk4C0 = object->unk4C0;
-    newCallback->unk00 = vtbl_141ad7fb0;
+    newCallback->vtbl = vtbl_141ad7fb0;
     out[0] = (long long)newCallback;
     out[1] = (long long)&bnet_DeleteObject_a9060;
     return out;

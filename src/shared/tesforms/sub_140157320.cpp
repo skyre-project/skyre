@@ -14,7 +14,7 @@ namespace {
 // Struct_140157320_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140157320_self {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
+    void* listHead;                        // 08  src: GUESS (medium)
     void* bitmap;                        // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140157320_self) == 0x18, "Struct_140157320_self layout");
@@ -29,7 +29,7 @@ extern "C" void* sub_140157320(Struct_140157320_self* self /* src: GUESS (medium
     unsigned char mask = 1u << (id & 7);  // src: GUESS (medium)
     if (!(mask & (unsigned char)bitmap[byteIndex]))
         return 0;
-    Struct_140157320_node* node = (Struct_140157320_node*)self->unk08;  // src: GUESS (medium)
+    Struct_140157320_node* node = (Struct_140157320_node*)self->listHead;  // src: GUESS (medium)
     char* prev = 0;  // src: GUESS (medium)
     while (node) {
         // vfunc slot 1 returns the node's id

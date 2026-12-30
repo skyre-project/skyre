@@ -8,7 +8,7 @@ namespace {
 // Struct_140ac0c00_data_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140ac0c00_data_el {
     unsigned char _pad_0[0x10];
-    long long unk10;                    // 10
+    long long name;                    // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];         // 18
 };
 }
@@ -22,7 +22,7 @@ extern "C" long long sub_140ac0c00(hkTrackerScanSnapshot* scanSnapshot, hkTracke
     if (layout) {
         int calcMemberIndex = hkScanReportUtil_calcMemberIndex(scanSnapshot, (hkTrackerTypeLayout*)layout, block, childBlock);
         if (calcMemberIndex >= 0)
-            return ((Struct_140ac0c00_data_el*)layout->members.data)[calcMemberIndex].unk10;
+            return ((Struct_140ac0c00_data_el*)layout->members.data)[calcMemberIndex].name;
     }
     return 0;
 }

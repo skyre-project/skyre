@@ -7,7 +7,7 @@ namespace {
 // Struct_140cc37f0_v: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140cc37f0_v {
     unsigned char _pad_0[0x58];
-    void* unk58;  // 58
+    void* heap;  // 58  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cc37f0_v) == 0x60, "Struct_140cc37f0_v layout");
 }
@@ -23,13 +23,13 @@ struct Opaque_140cc37f0_a2;  // src: SHAPE (opaque placeholder: the pointer is o
 extern "C" long long sub_140cc37f0(Opaque_140cc37f0_a1* bodyA /* src: GUESS (medium) */, Opaque_140cc37f0_a2* bodyB /* src: GUESS (medium) */, void* input /* src: GUESS (medium) */, void* mgr /* src: GUESS (medium) */) {
     if (mgr) {
         Struct_140cc37f0_v* v = (Struct_140cc37f0_v*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        char* obj = (char*)(*(void***)&v->unk58);
+        char* obj = (char*)(*(void***)&v->heap);
         hkpGskfAgent* p = (hkpGskfAgent*)(*(void* (**)(void*, unsigned int))(*(char**)obj + 8))(obj, 0x90);
         p->memSizeAndFlags = 0x90;
         return hkpGskfAgent_ctor(p, bodyA, bodyB, mgr);
     } else {
         Struct_140cc37f0_v* v = (Struct_140cc37f0_v*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        char* obj = (char*)(*(void***)&v->unk58);
+        char* obj = (char*)(*(void***)&v->heap);
         hkpGskfAgent* p = (hkpGskfAgent*)(*(void* (**)(void*, unsigned int))(*(char**)obj + 8))(obj, 0x40);
         p->memSizeAndFlags = 0x40;
         return hkpGskBaseAgent_ctor(p, bodyA, bodyB, 0);

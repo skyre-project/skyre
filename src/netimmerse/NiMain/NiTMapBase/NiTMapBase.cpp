@@ -12,7 +12,7 @@ namespace {
 // Struct_1402f80a0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402f80a0_this {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* buckets;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402f80a0_this) == 0x18, "Struct_1402f80a0_this layout");
 }
@@ -21,7 +21,7 @@ namespace {
 // Struct_1401d0b00_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401d0b00_self {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* buckets;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401d0b00_self) == 0x18, "Struct_1401d0b00_self layout");
 }
@@ -29,9 +29,9 @@ static_assert(sizeof(Struct_1401d0b00_self) == 0x18, "Struct_1401d0b00_self layo
 namespace {
 // Struct_140314860_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140314860_self {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    char* unk10;  // 10
+    char* buckets;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140314860_self) == 0x18, "Struct_140314860_self layout");
 }
@@ -39,9 +39,9 @@ static_assert(sizeof(Struct_140314860_self) == 0x18, "Struct_140314860_self layo
 namespace {
 // Struct_14038c4d0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14038c4d0_self {
-    char* unk00;  // 00
+    char* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    char* unk10;  // 10
+    char* buckets;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14038c4d0_self) == 0x18, "Struct_14038c4d0_self layout");
 }
@@ -49,7 +49,7 @@ static_assert(sizeof(Struct_14038c4d0_self) == 0x18, "Struct_14038c4d0_self layo
 namespace {
 // Struct_14052ee50_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14052ee50_self {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     char* unk10;  // 10
 };
@@ -59,7 +59,7 @@ static_assert(sizeof(Struct_14052ee50_self) == 0x18, "Struct_14052ee50_self layo
 namespace {
 // Struct_140769430_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140769430_self {
-    char* unk00;  // 00
+    char* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     char* unk10;  // 10
 };
@@ -69,7 +69,7 @@ static_assert(sizeof(Struct_140769430_self) == 0x18, "Struct_140769430_self layo
 namespace {
 // Struct_140ee9150_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ee9150_self {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     char* unk10;  // 10
 };
@@ -79,9 +79,9 @@ static_assert(sizeof(Struct_140ee9150_self) == 0x18, "Struct_140ee9150_self layo
 namespace {
 // Struct_140ee91b0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ee91b0_self {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    char* unk10;  // 10
+    char* buckets;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ee91b0_self) == 0x18, "Struct_140ee91b0_self layout");
 }
@@ -99,7 +99,7 @@ static_assert(sizeof(Struct_140f02a00_self) == 0x18, "Struct_140f02a00_self layo
 namespace {
 // Struct_140f7de50_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f7de50_self {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     char* unk10;  // 10
 };
@@ -109,7 +109,7 @@ static_assert(sizeof(Struct_140f7de50_self) == 0x18, "Struct_140f7de50_self layo
 namespace {
 // Struct_140feced0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140feced0_self {
-    char* unk00;  // 00
+    char* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     char* unk10;  // 10
 };
@@ -121,7 +121,7 @@ namespace {
 struct Struct_140fecf30_self {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    char* unk10;  // 10
+    char* buckets;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fecf30_self) == 0x18, "Struct_140fecf30_self layout");
 }
@@ -168,9 +168,9 @@ extern "C" char DAT_141824460[];
 namespace {
 // Struct_1402dc450_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402dc450_self {
-    char* unk00;  // 00
+    char* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    char* unk10;  // 10
+    char* buckets;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402dc450_self) == 0x18, "Struct_1402dc450_self layout");
 }
@@ -192,7 +192,7 @@ namespace {
 // Struct_140f02950_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f02950_self {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* buckets;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f02950_self) == 0x18, "Struct_140f02950_self layout");
 }
@@ -205,7 +205,7 @@ NiTMapBase* NiTMapBase::DeletingDtor_UInt64_UInt_TESFile(unsigned int freeSelf /
     try {
         *(void**)self = NiTMapBase_NiTPointerAllocator_int64_int_TESFile_Ptr_vftable;
         BSTHashMap_Clear_d1450((void**)self);
-        crt_NiFree(self->unk10);
+        crt_NiFree(self->buckets);
         // bit 0 of the flag means the deleting-dtor path also frees the 0x20-byte block
         if ((freeSelf & 1) != 0)
             operator_delete_sized(self, 0x20u);
@@ -248,7 +248,7 @@ void NiTMapBase::Destruct_1402f80a0() {
         *(void**)this = NiTMapBase_BSUntypedPointerHandle_20_6_vftable_3;
         NiTMap_RemoveAll_fbbf0((char*)this);
         // Free the owned member stored at +0x10.
-        crt_NiFree(((Struct_1402f80a0_this*)this)->unk10);
+        crt_NiFree(((Struct_1402f80a0_this*)this)->buckets);
     } catch (...) {
         throw;
     }
@@ -260,9 +260,9 @@ NiTMapBase* NiTMapBase::DeletingDtor_UInt64_UInt_TESObjectREFR(unsigned int free
     SKD_FN(140314860);
     Struct_140314860_self* self /* src: GUESS (medium) */ = (Struct_140314860_self*)this;
     try {
-        self->unk00 = NiTMapBase_NiTPointerAllocator_int64_int_BSSimpleList_TESObjectREFR_Ptr_Ptr_vftable;
+        self->vtbl = NiTMapBase_NiTPointerAllocator_int64_int_BSSimpleList_TESObjectREFR_Ptr_Ptr_vftable;
         NiTMapBase_RemoveAll_15600((char*)self);  // src: GUESS (low)
-        crt_NiFree(self->unk10);  // src: GUESS (low)
+        crt_NiFree(self->buckets);  // src: GUESS (low)
         if (freeSelf & 1)
             operator_delete_sized(self, 0x20);
     } catch (...) {
@@ -280,7 +280,7 @@ void NiTMapBase::Destruct_14038c360() {
         *(void**)this = NiTMapBase_DFALL_NiTMapItem_char_bool_char_bool_vftable;
         NiTPointerMap_RemoveAll_8c780((char*)this);
         // free the owned buffer at +0x10
-        crt_NiFree(((Struct_1402f80a0_this*)this)->unk10);
+        crt_NiFree(((Struct_1402f80a0_this*)this)->buckets);
     } catch (...) {
         throw;
     }
@@ -292,9 +292,9 @@ NiTMapBase* NiTMapBase::DeletingDtor_UChar(unsigned int deleteFlags /* src: GUES
     SKD_FN(14038c4d0);
     Struct_14038c4d0_self* self /* src: GUESS (high) */ = (Struct_14038c4d0_self*)this;
     try {
-        self->unk00 = NiTMapBase_DFALL_NiTMapItem_char_bool_char_bool_vftable;
+        self->vtbl = NiTMapBase_DFALL_NiTMapItem_char_bool_char_bool_vftable;
         NiTPointerMap_RemoveAll_8c780((char*)self);  // NiTPointerMap::RemoveAll (known name), clears the map entries
-        crt_NiFree(self->unk10);  // src: GUESS (low)
+        crt_NiFree(self->buckets);  // src: GUESS (low)
         // bit 0 of the flags requests freeing the 0x20-byte object
         if (deleteFlags & 1)
             operator_delete_sized(self, 0x20);
@@ -319,7 +319,7 @@ NiTMapBase* NiTMapBase::DeletingDtor_UInt64_Actor(unsigned int flags /* src: GUE
     SKD_FN(14052ee50);
     Struct_14052ee50_self* self = (Struct_14052ee50_self*)this;  // src: GUESS (medium) object the dtor works on
     // install this class's vtable (DAT_1418e5ea0) before releasing members
-    self->unk00 = NiTMapBase_6_WadingWaterData_Ptr_vftable;
+    self->vtbl = NiTMapBase_6_WadingWaterData_Ptr_vftable;
     {
         // the map is cleared first; the buffer at +0x10 is released when this scope ends
         MapBufferRelease14052ee50 buffer{(char*)self};
@@ -338,7 +338,7 @@ void NiTMapBase::Destruct_140768730() {
     try {
         *(void**)this = NiTMapBase_DFALL_NiTMapItem_int_char_int_char_vftable;
         this->RemoveAll();
-        crt_NiFree(((Struct_1402f80a0_this*)this)->unk10);
+        crt_NiFree(((Struct_1402f80a0_this*)this)->buckets);
     } catch (...) {
         throw;
     }
@@ -349,7 +349,7 @@ namespace {
 struct Teardown140769430 {
     Struct_140769430_self* self;
     explicit Teardown140769430(NiTMapBase* map) : self((Struct_140769430_self*)map) {
-        self->unk00 = NiTMapBase_DFALL_NiTMapItem_int_char_int_char_vftable;
+        self->vtbl = NiTMapBase_DFALL_NiTMapItem_int_char_int_char_vftable;
     }
     ~Teardown140769430() {
         ((NiTMapBase*)self)->RemoveAll();
@@ -378,7 +378,7 @@ namespace {
 struct Guard_140ee9150 {
     Struct_140ee9150_self* self;
     explicit Guard_140ee9150(Struct_140ee9150_self* obj) : self(obj) {
-        self->unk00 = NiTMapBase_NiTPointerAllocator_int64_char_Ptr_short_vftable;
+        self->vtbl = NiTMapBase_NiTPointerAllocator_int64_char_Ptr_short_vftable;
     }
     ~Guard_140ee9150() throw(...) {
         NiTMapBase_RemoveAll((char*)self);  // src: GUESS (low)
@@ -406,7 +406,7 @@ namespace {
 struct MapTeardown_140ee91b0 {
     Struct_140ee91b0_self* map;
     explicit MapTeardown_140ee91b0(Struct_140ee91b0_self* m) : map(m) {
-        map->unk00 = NiTMapBase_NiTPointerAllocator_int64_char_Ptr_NiObject_Ptr_cdeclPtr_void_vftable;
+        map->vtbl = NiTMapBase_NiTPointerAllocator_int64_char_Ptr_NiObject_Ptr_cdeclPtr_void_vftable;
     }
     ~MapTeardown_140ee91b0() throw(...) { NiTMapBase_RemoveAll_e9d50((char*)map); }
 };
@@ -422,7 +422,7 @@ NiTMapBase* NiTMapBase::DeletingDtor_UInt64_Char_NiObject__cdeclvoid(unsigned in
         // the vtable is cleared first; the entries are removed when this scope closes
         MapTeardown_140ee91b0 teardown(self);
     }
-    crt_NiFree(self->unk10);  // src: GUESS (low)
+    crt_NiFree(self->buckets);  // src: GUESS (low)
     // bit 0 requests freeing the object itself (0x20 bytes)
     if ((freeFlags & 1) != 0)
         operator_delete_sized(self, 0x20);
@@ -523,7 +523,7 @@ void* NiTMapBase::DeletingDtor_UInt64_Char_NiSequence(unsigned int flags /* src:
     SKD_FN(140f7de50);
     NiTMapBase* obj /* src: GUESS (medium) */ = this;
     Struct_140f7de50_self* self = (Struct_140f7de50_self*)obj;  // src: GUESS (low)
-    self->unk00 = NiTMapBase_NiTPointerAllocator_int64_char_Ptr_NiPointer_NiSequence_vftable;
+    self->vtbl = NiTMapBase_NiTPointerAllocator_int64_char_Ptr_NiPointer_NiSequence_vftable;
     // released when this scope ends, after the base destructor has run
     Release_140f7de50 release{self, flags};
     NiTMapBase_RemoveAll_7e130(obj);  // src: GUESS (low)
@@ -549,7 +549,7 @@ namespace {
 struct NiTMapBaseScope140feced0 {
     Struct_140feced0_self* obj;
     explicit NiTMapBaseScope140feced0(Struct_140feced0_self* o) : obj(o) {
-        obj->unk00 = NiTMapBase_NiTPointerAllocator_int64_int_bool_vftable;
+        obj->vtbl = NiTMapBase_NiTPointerAllocator_int64_int_bool_vftable;
     }
     ~NiTMapBaseScope140feced0() {
         crt_NiFree(obj->unk10);  // src: GUESS (low)
@@ -594,7 +594,7 @@ NiTMapBase* NiTMapBase::DeletingDtor_UInt64_NiNode(unsigned int flags /* src: GU
     SKD_FN(140fecf30);
     Struct_140fecf30_self* self /* src: GUESS (medium) */ = (Struct_140fecf30_self*)this;
     ((DtorBody_140fecf30*)this)->~DtorBody_140fecf30();
-    crt_NiFree(self->unk10);  // src: GUESS (low)
+    crt_NiFree(self->buckets);  // src: GUESS (low)
     // bit 0 of flags requests freeing the 0x20-byte block
     if (flags & 1)
         operator_delete_sized(self, 0x20);
@@ -647,9 +647,9 @@ void NiTMapBase::Destruct_1402dc450() {
     SKD_FN(1402dc450);
     Struct_1402dc450_self* self = (Struct_1402dc450_self*)this;
     try {
-        self->unk00 = NiTMapBase_Ptr_QUEUED_ATTACH_vftable;
+        self->vtbl = NiTMapBase_Ptr_QUEUED_ATTACH_vftable;
         NiTMapBase_RemoveAll_dcf20(self);
-        ((void (*)(const char* item /* src: GUESS (medium) */))crt_NiFree)(self->unk10);
+        ((void (*)(const char* item /* src: GUESS (medium) */))crt_NiFree)(self->buckets);
     } catch (...) {
         throw;
     }
@@ -729,7 +729,7 @@ void NiTMapBase::Destruct_140f02950() {
     try {
         *(void**)this = NiTMapBase_long_BSNiUpdateTracker_Ptr_vftable;
         ((long long (*)(void* self /* src: GUESS (high) */))NiTMapBase_RemoveAll_02af0)(this);
-        ((void (*)(const char* member /* src: GUESS (low) */))crt_NiFree)(((Struct_140f02950_self*)this)->unk10);
+        ((void (*)(const char* member /* src: GUESS (low) */))crt_NiFree)(((Struct_140f02950_self*)this)->buckets);
     } catch (...) {
         throw;
     }

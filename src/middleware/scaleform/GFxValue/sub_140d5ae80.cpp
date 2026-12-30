@@ -7,7 +7,7 @@
 namespace {
 // Struct_140d5ae80_unk38_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d5ae80_unk38_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char frame[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_8[0x8];
 };
 static_assert(sizeof(Struct_140d5ae80_unk38_el) == 0x10, "Struct_140d5ae80_unk38_el layout");
@@ -24,7 +24,7 @@ extern "C" void* sub_140d5ae80(GFxSpriteDef* p) {
     if (p->Playlist_Size) {
         unsigned long long k = 0;
         do {
-            GFxTimelineDef_Frame_DestroyTags(((Struct_140d5ae80_unk38_el*)p->Playlist)[k].unk00);
+            GFxTimelineDef_Frame_DestroyTags(((Struct_140d5ae80_unk38_el*)p->Playlist)[k].frame);
             k = ++i;
         } while ((unsigned long long)i < (unsigned long long)p->Playlist_Size);
     }

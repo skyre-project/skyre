@@ -8,7 +8,7 @@ struct BSScript__IVirtualMachine;
 namespace {
 // Struct_140a00690_nameRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a00690_nameRef {
-    void* unk00;  // 00
+    void* actorValueName;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a00690_nameRef) == 0x8, "Struct_140a00690_nameRef layout");
 }
@@ -20,9 +20,9 @@ extern "C" char DAT_1419952c0[];
 // body: MUDCRAB (skyrim_shared/actors/Actor_a00690.cpp)
 extern "C" float sub_140a00690(BSScript__Internal__VirtualMachine* self /* src: GUESS (medium) */, unsigned int id /* src: GUESS (medium) */, Actor* owner /* src: GUESS (low) */, Struct_140a00690_nameRef* nameRef /* src: GUESS (medium) */) {
     float result = 0.0f;
-    unsigned int avId = ActorValueList_LookupActorValueByName(nameRef->unk00);  // src: GUESS (medium)
+    unsigned int avId = ActorValueList_LookupActorValueByName(nameRef->actorValueName);  // src: GUESS (medium)
     if (avId == 0xA4) {
-        SkyrimScript_LogAVError(nameRef->unk00, DAT_1419952c0, self, id);
+        SkyrimScript_LogAVError(nameRef->actorValueName, DAT_1419952c0, self, id);
     } else {
         // ActorValueOwner subobject sits at Actor+0xB8; call its vfunc slot 3 (+0x18) with the resolved id
         ActorValueOwner& av = static_cast<ActorValueOwner&>(*owner);

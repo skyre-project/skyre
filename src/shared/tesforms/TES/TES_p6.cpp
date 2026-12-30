@@ -11,7 +11,7 @@ struct TESDataHandler;
 namespace {
 // Struct_1401a3a00_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401a3a00_slot {
-    void* unk00;  // 00
+    void* cell;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401a3a00_slot) == 0x8, "Struct_1401a3a00_slot layout");
 }
@@ -30,7 +30,7 @@ TESObjectCELL* TES::GetGridCellCell(int x, int y) {
     int iy = (int)(gridSize >> 1) - this->currentGridY + y;  // src: GUESS (medium)
     if (ix < (int)gridSize && iy < (int)gridSize && ix >= 0 && iy >= 0) {
         Struct_1401a3a00_slot* slot = (Struct_1401a3a00_slot*)GridCellArray_Get(this->gridCells, ix, iy);  // src: GUESS (medium)
-        if (slot->unk00) return (TESObjectCELL*)(slot->unk00);
+        if (slot->cell) return (TESObjectCELL*)(slot->cell);
     }
     TESObjectCELL* fallback = 0;  // src: GUESS (low)
     if (this->worldSpace)

@@ -9,7 +9,7 @@
 namespace {
 // Struct_140e28850_v2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e28850_v2 {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     unsigned char pathIterator[0x28];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
@@ -66,9 +66,9 @@ extern "C" void* sub_140e28850(void* self) {
     Struct_140e28850_v2* result = (Struct_140e28850_v2*)GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, self, 0xC0, &statId);
     if (!result)
         return 0;
-    result->unk00 = GRefCountImplCore_vftable;
+    result->vtbl = GRefCountImplCore_vftable;
     result->refCount = 1;
-    result->unk00 = DAT_141a3eb78;
+    result->vtbl = DAT_141a3eb78;
     GFxSwfPathData_PathsIterator_ctor(&result->pathIterator, self);
     result->edgesIterator = 0;
     result->edgeIndex = 0;

@@ -10,7 +10,7 @@ namespace {
 // Struct_1408e6e60_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408e6e60_ref {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408e6e60_ref) == 0xC, "Struct_1408e6e60_ref layout");
 }
@@ -60,9 +60,9 @@ extern "C" CombatPathBuilderOpen* sub_1408e6e60(Struct_1408e6e60_ref* ref /* src
     CombatPathBuilderOpen* result;  // src: GUESS (medium) return value: builder or null
     if (builder) {
         g.ownedRefA = (char*)ref;
-        if (ref) _InterlockedIncrement((volatile long*)&ref->unk08);
+        if (ref) _InterlockedIncrement((volatile long*)&ref->refCount);
         g.ownedRefB = (char*)ref;
-        if (ref) _InterlockedIncrement((volatile long*)&ref->unk08);
+        if (ref) _InterlockedIncrement((volatile long*)&ref->refCount);
         g.flags = 3;
         builder->Construct((void**)(&g.ownedRefB), (volatile long**)arg);
         *(void**)builder = CombatPathBuilderT_CombatPathBuilderOpen_CombatPathingGoalPolicyLocation_CombatPathin_vftable;  // vtable pointer store

@@ -6,7 +6,7 @@ namespace {
 // Struct_14133f250_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14133f250_p {
     unsigned char _pad_0[0x1A70];
-    long long unk1A70;  // 1A70
+    long long engine;  // 1A70  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14133f250_p) == 0x1A78, "Struct_14133f250_p layout");
 }
@@ -20,6 +20,6 @@ extern "C" long long* sub_14133f250(long long* out) {
     }
     bnet_GetGlobalContext();
     Struct_14133f250_p* p = (Struct_14133f250_p*)bnet_GetGlobalContext();
-    *out = p->unk1A70 + 0x6b0;
+    *out = p->engine + 0x6b0;
     return out;
 }

@@ -28,7 +28,7 @@ namespace {
 // Struct_141003e20_clone: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141003e20_clone {
     unsigned char _pad_0[0x48];
-    float unk48;  // 48
+    float localPosition;  // 48  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141003e20_clone) == 0x4C, "Struct_141003e20_clone layout");
 }
@@ -208,7 +208,7 @@ NiObject* BSLagBoneController::CreateClone(void* cloning__p /* src: GUESS (mediu
     clone->localPosition.x = this->localPosition.x;
     clone->localPosition.y = this->localPosition.y;
     clone->localPosition.z = this->localPosition.z;
-    _mm_storeu_ps(&((Struct_141003e20_clone*)clone)->unk48, _mm_loadu_ps(&((Struct_141003e20_clone*)this)->unk48));
+    _mm_storeu_ps(&((Struct_141003e20_clone*)clone)->localPosition, _mm_loadu_ps(&((Struct_141003e20_clone*)this)->localPosition));
     *(uint32_t*)&this->lastTime = 0xFF7FFFFF;  // source gets -FLT_MAX in lastTime (+0x28)
     *tlsTag = savedTag;
     return clone;
@@ -418,7 +418,7 @@ void BSLagBoneController::Update(void* arUpdateData /* name src: FO4_PDB */) {
     q[3] = q[3] * n;
 
     __m128 blended;
-    NiQuaternion_Slerp(&blended, t, q, &((Struct_141003e20_clone*)this)->unk48);
+    NiQuaternion_Slerp(&blended, t, q, &((Struct_141003e20_clone*)this)->localPosition);
     float r[4];
     _mm_storeu_ps(r, blended);
     const float scalarPart = r[0], q1 = r[1], q2 = r[2], q3 = r[3];
@@ -524,7 +524,7 @@ BSLagBoneController* BSLagBoneController::CreateObject() {
     // per-thread block looked up through the TLS index in DAT_14369a278
     ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)*(char**)((char*)__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium)
     // restores the previous tag value when the function returns
-    TlsTag tlsGuard((int*)&tlsBlock->allocTag, 0x3F);  // src: GUESS (medium)
+    TlsTag tlsGuard((int*)&tlsBlock->memContext, 0x3F);  // src: GUESS (medium)
     if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
     BSLagBoneController* allocated = (BSLagBoneController*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x70, 0, false);  // src: GUESS (medium)

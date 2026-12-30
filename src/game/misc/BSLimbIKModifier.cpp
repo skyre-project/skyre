@@ -299,7 +299,7 @@ extern "C" void crt_global_delete(void* block, unsigned int size);  // 141177a80
 namespace {
 // Struct_140bb9aa0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bb9aa0_self {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x40];
     unsigned char enable;  // 48  src: GUESS (medium)
     unsigned char _pad_49[0x7];
@@ -322,7 +322,7 @@ extern "C" char DAT_1419de6c8[];
 namespace {
 // Struct_140bb8750_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bb8750_self {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned int memSizeAndFlags;                 // 08  src: GUESS (low) (field of BSLimbIKModifier)
     unsigned char _pad_C[0x4];
     unsigned long long variableBindingSet;           // 10  src: GUESS (low) (field of BSLimbIKModifier)
@@ -681,9 +681,9 @@ void* BSLimbIKModifier::Construct_140bb9aa0(BSLimbIKModifier* mod /* name src: F
     SKD_FN(140bb9aa0);
     Struct_140bb9aa0_self* self /* src: GUESS (high) */ = (Struct_140bb9aa0_self*)this;
     hkbNode_ctor((hkbNode*)self, (const hkbNode*)mod);
-    self->unk00 = hkbModifier_vftable;
+    self->vtbl = hkbModifier_vftable;
     self->enable = mod->enable;
-    self->unk00 = BSLimbIKModifier_vftable;
+    self->vtbl = BSLimbIKModifier_vftable;
     self->limitAngleDegrees = *(uint32_t*)&mod->limitAngleDegrees;
     self->currentAngle = *(uint32_t*)&mod->currentAngle;
     self->startBoneIndex = mod->startBoneIndex;
@@ -706,13 +706,13 @@ char* BSLimbIKModifier::Construct_140bb8750() {
     self->unk20 = 0;
     self->unk24 = 0x80000000u;
     self->areBindablesCached = 0;
-    self->unk00 = hkbNode_vftable;  // base (hkbNode) vtable
+    self->vtbl = hkbNode_vftable;  // base (hkbNode) vtable
     self->userData = 0;
     hkStringPtr_ctor_a76c0(&self->name);  // src: GUESS (low)
     self->id = 0xFFFF;
     self->cloneState = 0;
     self->enable = 1;
-    self->unk00 = BSLimbIKModifier_vftable;  // BSLimbIKModifier vtable overrides base
+    self->vtbl = BSLimbIKModifier_vftable;  // BSLimbIKModifier vtable overrides base
     self->limitAngleDegrees = 0x42B40000ull;
     self->startBoneIndex = 0xFFFF;
     self->endBoneIndex = 0xFFFF;

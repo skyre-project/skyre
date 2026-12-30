@@ -15,7 +15,7 @@ static_assert(sizeof(Struct_141613d90_unk00) == 0x30, "Struct_141613d90_unk00 la
 namespace {
 // Struct_141613d90_obj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141613d90_obj {
-    Struct_141613d90_unk00* unk00;      // 00
+    Struct_141613d90_unk00* vtbl;      // 00  src: GUESS (medium)
     char isEnabled;                         // 08  src: GUESS (low)
     unsigned char _pad_9[0x7];
 };
@@ -60,10 +60,10 @@ extern "C" unsigned long long SearchResultsPage_SetFocusIndex(void* childOwner /
 
 extern "C" void** sub_141613d90(Struct_141613d90_self* self /* src: GUESS (high) */) {
     Struct_141613d90_obj* stateObjE0 = self->previousButton;  // src: GUESS (medium) (object at +0xE0)
-    if ((void**)stateObjE0->unk00 == (void**)UI_Button3_vftable) {
+    if ((void**)stateObjE0->vtbl == (void**)UI_Button3_vftable) {
         stateObjE0->isEnabled = 1;
     } else {
-        (*(void (**)(void*, bool))(stateObjE0->unk00)->unk28)(stateObjE0, true);
+        (*(void (**)(void*, bool))(stateObjE0->vtbl)->unk28)(stateObjE0, true);
     }
     Struct_141613d90_childObj* childObj = (Struct_141613d90_childObj*)self->childObj;  // src: GUESS (medium) (object at +0x68)
     float* valueSlot = &self->scrollPosition;  // src: GUESS (medium) (float slot at +0x80)
@@ -99,14 +99,14 @@ extern "C" void** sub_141613d90(Struct_141613d90_self* self /* src: GUESS (high)
 L11:
     if (!self->unk71) {
         Struct_141613d90_obj* obj = self->previousButton;  // src: GUESS (medium)
-        if ((void**)obj->unk00 == (void**)UI_Button3_vftable)
+        if ((void**)obj->vtbl == (void**)UI_Button3_vftable)
             obj->isEnabled = 0;
         else
-            (*(void (**)(void*, bool))(obj->unk00)->unk28)(obj, false);
+            (*(void (**)(void*, bool))(obj->vtbl)->unk28)(obj, false);
     }
 L14:
     Struct_141613d90_obj* obj2 = self->nextButton;  // src: GUESS (medium) (object at +0xD0)
-    void** vtbl = (void**)obj2->unk00;  // src: GUESS (medium) (vtable pointer)
+    void** vtbl = (void**)obj2->vtbl;  // src: GUESS (medium) (vtable pointer)
     if (vtbl == (void**)UI_Button3_vftable) {
         obj2->isEnabled = 1;
     } else {

@@ -29,7 +29,7 @@ namespace {
 // Struct_1407c8040_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407c8040_refObj {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1407c8040_refObj) == 0x10, "Struct_1407c8040_refObj layout");
@@ -44,7 +44,7 @@ void** BSResponse::Destruct() {
     SKD_FN(1407c8040);
     ((void**)this)[0] = BSResponse_BSFixedStringCI_Actor_BSFixedStringCI_DoNothingUnhandledPolicy_vftable;
     Struct_1407c8040_refObj* refObj = (Struct_1407c8040_refObj*)((void**)this)[8];  // src: GUESS (medium) refcounted object at +0x40
-    if (refObj && _InterlockedExchangeAdd((volatile long*)&refObj->unk08, -1) == 1)
+    if (refObj && _InterlockedExchangeAdd((volatile long*)&refObj->refCount, -1) == 1)
         ((PolymorphicObject*)refObj)->DeletingDtor(1);
     BSResource_ClearEntryArray_c8140((void**)this + 3);
     ((void**)this)[0] = DoNothingUnhandledPolicy_BSFixedStringCI_vftable;

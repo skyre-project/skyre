@@ -53,7 +53,7 @@ extern "C" bool sub_14033d1c0(TESObjectREFR* self /* src: GUESS (medium) */, uns
                 double res = deg;  // src: GUESS (high)
                 *outAngle = res;
                 ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[_tls_index];  // src: GUESS (low)
-                if (tls->unk600) {
+                if (tls->systemOutput) {
                     ConsoleLog_PrintLine(g_pConsoleLog, "GetPathingTargetAngleOffset: %c >> %0.2f", axis, res);
                 }
                 return true;

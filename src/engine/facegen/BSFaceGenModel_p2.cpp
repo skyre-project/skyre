@@ -30,7 +30,7 @@ namespace {
 // Struct_1404357a0_newNif: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404357a0_newNif {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404357a0_newNif) == 0xC, "Struct_1404357a0_newNif layout");
 }
@@ -39,7 +39,7 @@ namespace {
 // Struct_1404357a0_oldNif: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404357a0_oldNif {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404357a0_oldNif) == 0xC, "Struct_1404357a0_oldNif layout");
 }
@@ -270,9 +270,9 @@ bool BSFaceGenModel::LoadModelMesh(void* modelDB /* src: GUESS (medium) */, cons
                 Struct_1404357a0_newNif* newNif = (Struct_1404357a0_newNif*)nif.p;
                 if ((char*)oldNif != (char*)newNif) {
                     if (newNif)
-                        _InterlockedIncrement((volatile long*)&newNif->unk08);
+                        _InterlockedIncrement((volatile long*)&newNif->refCount);
                     d->nifRoot = newNif;
-                    if (oldNif && _InterlockedExchangeAdd((volatile long*)&oldNif->unk08, -1) == 1) {
+                    if (oldNif && _InterlockedExchangeAdd((volatile long*)&oldNif->refCount, -1) == 1) {
                         ((NiRefObject*)oldNif)->DeleteThis();
                     }
                 }

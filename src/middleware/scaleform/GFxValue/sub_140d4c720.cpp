@@ -27,7 +27,7 @@ static_assert(sizeof(Struct_140d4c720_unk08) == 0x30, "Struct_140d4c720_unk08 la
 namespace {
 // Struct_140d4c720_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d4c720_a2 {
-    Struct_140d4c720_unk00* unk00;  // 00
+    Struct_140d4c720_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x58];
     unsigned long long heapLimit;  // 60  src: GUESS (medium)
 };
@@ -39,7 +39,7 @@ extern "C" void GASRefCountCollector_ForceEmergencyCollect(void* self);  // 140d
 
 // locals: src: GUESS (confidence: high) (named from their use)
 extern "C" char sub_140d4c720(GVClass_141a2e128* self, Struct_140d4c720_a2* heap, unsigned long long overLimit) {
-    long long footprint = (*(long long (**)(void*))(heap->unk00)->unkA0)(heap);
+    long long footprint = (*(long long (**)(void*))(heap->vtbl)->unkA0)(heap);
     unsigned long long unk60 = heap->heapLimit;
     long long footprintBytes = footprint;
     float footprintNumber = footprint;
@@ -57,7 +57,7 @@ extern "C" char sub_140d4c720(GVClass_141a2e128* self, Struct_140d4c720_a2* heap
     if (footprintBytes - (long long)self->unk18 < (long long)heapFraction) {
         unsigned long long unk10 = self->userLimit;
         if (!unk10 || newLimit <= unk10) {
-            (*(void (**)(void*, unsigned long long))(heap->unk00)->unk30)(heap, newLimit);
+            (*(void (**)(void*, unsigned long long))(heap->vtbl)->unk30)(heap, newLimit);
             self->currentLimit = heap->heapLimit;
             return 1;
         }
@@ -69,7 +69,7 @@ extern "C" char sub_140d4c720(GVClass_141a2e128* self, Struct_140d4c720_a2* heap
         p = (GVClass_141a2e140*)self->unk08;
     }
     GASRefCountCollector_ForceEmergencyCollect(p->unk18);
-    long long footprintAfter = (*(long long (**)(void*))(heap->unk00)->unkA0)(heap);
+    long long footprintAfter = (*(long long (**)(void*))(heap->vtbl)->unkA0)(heap);
     unsigned long long userLimit = self->userLimit;
     self->unk18 = footprintAfter;
     if (userLimit && newLimit > userLimit) {
@@ -80,7 +80,7 @@ extern "C" char sub_140d4c720(GVClass_141a2e128* self, Struct_140d4c720_a2* heap
             unk20 = overLimit + unk60 + (unsigned long long)footprintAfter - (unsigned long long)footprintBytes;
             self->currentLimit = unk20;
         }
-        (*(void (**)(void*, unsigned long long))(heap->unk00)->unk30)(heap, unk20);
+        (*(void (**)(void*, unsigned long long))(heap->vtbl)->unk30)(heap, unk20);
         self->currentLimit = heap->heapLimit;
         return 1;
     }

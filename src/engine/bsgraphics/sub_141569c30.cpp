@@ -7,7 +7,7 @@
 namespace {
 // Struct_141569c30_out: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141569c30_out {
-    void* unk00;  // 00
+    void* iterator;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141569c30_out) == 0x8, "Struct_141569c30_out layout");
 }
@@ -21,8 +21,8 @@ extern "C" void* sub_141569c30(clib::BSTArray<void>* self, Struct_141569c30_out*
     BSTArrayBase_MoveItems(&self->size, self->data, index, count - moveCount, moveCount, 8);
     // Last slot released: result is null; otherwise point at the element at index.
     if ((*(int*)&self->size)-- == 1)
-        out->unk00 = 0;
+        out->iterator = 0;
     else
-        out->unk00 = &((unsigned long long*)self->data)[(unsigned int)index];
+        out->iterator = &((unsigned long long*)self->data)[(unsigned int)index];
     return out;
 }

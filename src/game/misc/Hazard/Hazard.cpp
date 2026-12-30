@@ -27,7 +27,7 @@ namespace {
 // Struct_1407eda30_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407eda30_self {
     unsigned char _pad_0[0xA0];
-    unsigned char unkA0[0x8];  // A0  src: SHAPE (embedded object: address only)
+    unsigned char hazardDBHandle[0x8];  // A0  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of Hazard)
 };
 static_assert(sizeof(Struct_1407eda30_self) == 0xA8, "Struct_1407eda30_self layout");
 }
@@ -36,7 +36,7 @@ namespace {
 // Struct_1407edf50_hazard: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407edf50_hazard {
     unsigned char _pad_0[0x40];
-    unsigned char unk40[0x8];  // 40  src: SHAPE (embedded object: address only)
+    unsigned char model[0x8];  // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407edf50_hazard) == 0x48, "Struct_1407edf50_hazard layout");
 }
@@ -44,9 +44,9 @@ static_assert(sizeof(Struct_1407edf50_hazard) == 0x48, "Struct_1407edf50_hazard 
 namespace {
 // Struct_1407ed880_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407ed880_self {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x18];
-    void* unk20;  // 20
+    void* hazardVtbl;  // 20  src: GUESS (medium)
     unsigned char _pad_28[0x8];
     void* unk30;                        // 30
     void* unk38;                        // 38
@@ -63,9 +63,9 @@ static_assert(sizeof(Struct_1407ed880_self) == 0xE0, "Struct_1407ed880_self layo
 namespace {
 // Struct_1407ed910_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407ed910_self {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x18];
-    void* unk20;  // 20
+    void* hazardVtbl;  // 20  src: GUESS (medium)
     unsigned char _pad_28[0x8];
     void* unk30;                        // 30
     void* unk38;                        // 38
@@ -83,7 +83,7 @@ namespace {
 // Struct_1407ee700_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407ee700_self {
     unsigned char _pad_0[0xAC];
-    unsigned int unkAC;  // AC
+    unsigned int age;  // AC  src: GUESS (low) (field of Hazard)
 };
 static_assert(sizeof(Struct_1407ee700_self) == 0xB0, "Struct_1407ee700_self layout");
 }
@@ -175,7 +175,7 @@ namespace {
 // Struct_1407ee770_resolvedRef: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407ee770_resolvedRef {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407ee770_resolvedRef) == 0x10, "Struct_1407ee770_resolvedRef layout");
 }
@@ -184,7 +184,7 @@ namespace {
 struct Struct_1407ee770_oldCached {
     long unk00;  // 00
     unsigned char _pad_4[0x4];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407ee770_oldCached) == 0xC, "Struct_1407ee770_oldCached layout");
 }
@@ -234,8 +234,8 @@ Hazard* Hazard::Construct_1407ed880() {
     SKD_FN(1407ed880);
     Struct_1407ed880_self* self = (Struct_1407ed880_self*)this;  // src: GUESS (medium)
     ((void* (*)(void*))TESObjectREFR_ctor)(self);
-    self->unk00 = Hazard_vftable;
-    self->unk20 = Hazard_vftable_BSHandleRefObject;
+    self->vtbl = Hazard_vftable;
+    self->hazardVtbl = Hazard_vftable_BSHandleRefObject;
     self->unk30 = Hazard_vftable_BSTEventSink;
     self->unk38 = Hazard_vftable_IAnimationGraphManagerHolder;
     // Clear the state block (0xA0-0xD8) before the -1 sentinel at 0xD0.
@@ -258,8 +258,8 @@ Hazard* Hazard::Construct_1407ed910(Struct_1407ed910* objRef /* src: GUESS (medi
     SKD_FN(1407ed910);
     Struct_1407ed910_self* self = (Struct_1407ed910_self*)this;
     TESObjectREFR_ctor(self, objRef, owner, pos);
-    self->unk00 = Hazard_vftable;
-    self->unk20 = Hazard_vftable_BSHandleRefObject;
+    self->vtbl = Hazard_vftable;
+    self->hazardVtbl = Hazard_vftable_BSHandleRefObject;
     self->unk30 = Hazard_vftable_BSTEventSink;
     self->unk38 = Hazard_vftable_IAnimationGraphManagerHolder;
     this->hazardDBHandle.entry = 0;
@@ -298,7 +298,7 @@ void** Hazard::Destruct_1407eda30() {
     NiRefObject* sharedBlock = (NiRefObject*)self[0x19];  // src: GUESS (medium) refcounted block at +0xC8
     if (sharedBlock && _InterlockedExchangeAdd((volatile long*)&sharedBlock->_refCount, -1) == 1)
         sharedBlock->DeleteThis();
-    NiPointer_Release_9adc0(((Struct_1407eda30_self*)self)->unkA0);
+    NiPointer_Release_9adc0(((Struct_1407eda30_self*)self)->hazardDBHandle);
     return ((TESObjectREFR*)self)->Destruct();
 }
 
@@ -307,9 +307,9 @@ void** Hazard::Destruct_1407eda30() {
 int Hazard::Initialize() {
     SKD_FN(1407edf50);
     ModuleTlsBlock* tls = (ModuleTlsBlock*)*(char**)((char*)__readgsqword(0x58) + (unsigned)g_tls_index * 8);  // src: GUESS (medium) (TLS slot base)
-    TagScope tagGuard((unsigned*)&tls->allocTag, 0x5e);  // src: GUESS (medium) (restores tag on exit)
+    TagScope tagGuard((unsigned*)&tls->memContext, 0x5e);  // src: GUESS (medium) (restores tag on exit)
     unsigned callInfo[3] = {0, 3, 0x1010001};  // src: GUESS (low) (opaque config words passed to callee)
-    TESModel* subObj = (TESModel*)((Struct_1407edf50_hazard*)this->hazard)->unk40;  // src: GUESS (medium) (sub-object at this+0xC0+0x40)
+    TESModel* subObj = (TESModel*)((Struct_1407edf50_hazard*)this->hazard)->model;  // src: GUESS (medium) (sub-object at this+0xC0+0x40)
     char* name = (char*)subObj->GetModel();  // src: GUESS (medium) (string returned by vfunc, passed as name)
     return BSModelDB_Request(name, &this->hazardDBHandle, callInfo, 0);
 }
@@ -452,7 +452,7 @@ BSEventNotifyControl Hazard::ProcessEvent(BSAnimationGraphEvent* a_event /* src:
     // Compare the event's first qword against the singleton's cached value at +0x450.
     unsigned long long expected = *(unsigned long long*)(&FixedStrings_GetSingleton()->endAnim);  // src: GUESS (medium)
     if (*((unsigned long long*)a_event) == expected)
-        self->unkAC |= 2u;  // flag bit 0x2 on the object
+        self->age |= 2u;  // flag bit 0x2 on the object
     return BSEventNotifyControl::kContinue;
 }
 
@@ -509,10 +509,10 @@ long long Hazard::AttachLight() {
             volatile Struct_1407ee770_oldCached* oldCached = (Struct_1407ee770_oldCached*)*(volatile long**)&self_->light;  // src: GUESS (medium)
             if ((long long)oldCached != resolvedRef) {
                 if (resolvedRef)
-                    _InterlockedIncrement((volatile long*)((Struct_1407ee770_resolvedRef*)resolvedRef)->unk08);  // take a ref on the new one
+                    _InterlockedIncrement((volatile long*)((Struct_1407ee770_resolvedRef*)resolvedRef)->refCount);  // take a ref on the new one
                 *(long long*)&self_->light = resolvedRef;
                 if (oldCached) {
-                    resolvedRef = (unsigned int)_InterlockedExchangeAdd((volatile long*)&oldCached->unk08, -1);  // release old
+                    resolvedRef = (unsigned int)_InterlockedExchangeAdd((volatile long*)&oldCached->refCount, -1);  // release old
                     if ((int)resolvedRef == 1)
                         return ((long long (*)(void*))(*(const NiRefObject_vtbl**)oldCached)->DeleteThis)((void*)oldCached);  // last ref: destroy
                 }

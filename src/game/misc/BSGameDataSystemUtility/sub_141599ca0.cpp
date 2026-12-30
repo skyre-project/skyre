@@ -8,7 +8,7 @@ namespace {
 struct Struct_141599ca0_self {
     unsigned char _pad_0[0x698];
     unsigned char addedSearchPaths[0x8];          // 698  src: SHAPE (embedded object: address only)
-    unsigned int unk6A0;                // 6A0
+    unsigned int capacity;                // 6A0  src: GUESS (medium)
     unsigned char _pad_6A4[0x4];
     unsigned int size;  // 6A8  src: GUESS (low)
     unsigned char _pad_6AC[0x4];
@@ -65,7 +65,7 @@ extern "C" void sub_141599ca0(Struct_141599ca0_self* self /* src: GUESS (high) *
     unsigned int idx;  // src: GUESS (medium) (insert index returned by grow helper)
     {
         IAllocatorFunctor fn(vtbl_1417e16e8, arr);  // src: GUESS (medium) (allocator functor over array)
-        idx = BSTArrayBase_AddUninitialized(&self->size, &fn, self->unk6A0, 8u);
+        idx = BSTArrayBase_AddUninitialized(&self->size, &fn, self->capacity, 8u);
     }
     if (idx != 0xFFFFFFFFu)
         BSFixedString_ctor_b1040(&(*arr)[idx], &str.data);

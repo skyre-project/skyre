@@ -8,7 +8,7 @@ namespace {
 // Struct_140981530_set: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140981530_set {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char table[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140981530_set) == 0x10, "Struct_140981530_set layout");
 }
@@ -16,7 +16,7 @@ static_assert(sizeof(Struct_140981530_set) == 0x10, "Struct_140981530_set layout
 namespace {
 // Struct_140981530_bucketEntry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140981530_bucketEntry {
-    unsigned long long unk00;  // 00
+    unsigned long long key;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned long long next;  // 10  src: GUESS (medium)
 };
@@ -42,7 +42,7 @@ extern "C" unsigned int sub_140981530(Struct_140981530* self /* src: GUESS (low)
     buckets = (char*)set->entries;
     // Walk the bucket chain looking for node; found means it is already in the set.
     if (buckets && (bucketEntry = (Struct_140981530_bucketEntry*)(buckets + 0x18ULL * (keyHash & (unsigned)(set->capacity - 1))), bucketEntry->next)) {
-        while (bucketEntry->unk00 != (unsigned long long)self) {
+        while (bucketEntry->key != (unsigned long long)self) {
             bucketEntry = (Struct_140981530_bucketEntry*)bucketEntry->next;
             if ((unsigned long long*)bucketEntry == (unsigned long long*)set->sentinel)
                 goto LABEL_5;
@@ -55,7 +55,7 @@ extern "C" unsigned int sub_140981530(Struct_140981530* self /* src: GUESS (low)
         *(unsigned char*)&keyHash = 1;
         keyVal = self;
         retVal = insertFlag;
-        BSScatterTable_Insert_46780(((Struct_140981530_set*)set)->unk08, &keyVal, &keyHash, &out);
+        BSScatterTable_Insert_46780(((Struct_140981530_set*)set)->table, &keyVal, &keyHash, &out);
         i = 0;
         if (retVal == 1) {
             while (i < self->unk20) {

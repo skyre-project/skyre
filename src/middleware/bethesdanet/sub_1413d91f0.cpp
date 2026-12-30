@@ -9,7 +9,7 @@ namespace {
 // Struct_1413d91f0_ptr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1413d91f0_ptr {
     unsigned char _pad_0[0x4C0];
-    unsigned long long unk4C0;  // 4C0
+    unsigned long long userID;  // 4C0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1413d91f0_ptr) == 0x4C8, "Struct_1413d91f0_ptr layout");
 }
@@ -18,7 +18,7 @@ namespace {
 // Struct_1413d91f0_mgr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413d91f0_mgr {
     unsigned char _pad_0[0x1A70];
-    char* unk1A70;  // 1A70
+    char* network;  // 1A70  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413d91f0_mgr) == 0x1A78, "Struct_1413d91f0_mgr layout");
 }
@@ -91,7 +91,7 @@ extern "C" long long* sub_1413d91f0(long long* out /* src: GUESS (medium) */, un
     } else {
         UniqueGuard g1;
         (*(void (**)(void*, UniqueGuard*))(*(uint64_t*)factory + 0x18))(factory, &g1);
-        ((Struct_1413d91f0_ptr*)g1.ptr)->unk4C0 = key;
+        ((Struct_1413d91f0_ptr*)g1.ptr)->userID = key;
         OutGuard og;
         bnet_UserRegistry_Find(&og.val, key);
         if (g_bnet_Catalog_NoSession == og.val.ptr) {
@@ -111,7 +111,7 @@ extern "C" long long* sub_1413d91f0(long long* out /* src: GUESS (medium) */, un
             pad[1] = 0;
             _ReadWriteBarrier();
             Struct_1413d91f0_mgr* mgr = (Struct_1413d91f0_mgr*)bnet_GetGlobalContext();
-            bnet_Network_StartRequest(mgr->unk1A70, out, &tg);
+            bnet_Network_StartRequest(mgr->network, out, &tg);
         }
     }
     return out;

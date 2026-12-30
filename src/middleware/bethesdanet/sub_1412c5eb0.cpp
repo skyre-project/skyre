@@ -11,7 +11,7 @@ namespace {
 // Struct_1412c5eb0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412c5eb0_a1 {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* platform;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412c5eb0_a1) == 0x10, "Struct_1412c5eb0_a1 layout");
 }
@@ -81,7 +81,7 @@ struct AllocTask {
 
 extern "C" long long sub_1412c5eb0(Struct_1412c5eb0_a1* a1, void* a2, void** src /* src: GUESS (medium) */) {
     long long result = -1;
-    if (BSPlatform_BSBethesdaPlatform_IsAvailable(a1->unk08)) {
+    if (BSPlatform_BSBethesdaPlatform_IsAvailable(a1->platform)) {
         CallbackBuf cb;
         cb.callable_vptr = vtbl_141ae0570;
         cb.callable_ptr = &cb.callable_vptr;

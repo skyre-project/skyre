@@ -8,7 +8,7 @@ namespace {
 // Struct_14086f910_cachedEntry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14086f910_cachedEntry {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char text[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14086f910_cachedEntry) == 0x10, "Struct_14086f910_cachedEntry layout");
 }
@@ -45,7 +45,7 @@ namespace {
 // Struct_14086f910_threadSlot: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14086f910_threadSlot {
     unsigned char _pad_0[0x6A0];
-    void* threadState;  // 6A0  src: GUESS (low)
+    void* currentThread;  // 6A0  // src: LE_MAP (CombatBehaviorController::pCurrentThread)
     unsigned char _pad_6A8[0x2360];
     int initThreadEpoch;  // 2A08  src: GUESS (medium)
     unsigned char _pad_2A0C[0x4];
@@ -67,13 +67,13 @@ extern "C" char DAT_141b58020[];
 extern "C" void sub_14086f910(unsigned int* index /* src: GUESS (medium) */, BGSSaveGameBuffer* buf /* src: GUESS (medium) */) {
     Opaque_14086f910_tlsBlock* tlsBlock = (Opaque_14086f910_tlsBlock*)__readgsqword(0x58);  // thread-local storage block from gs:[0x58] (src: GUESS (low))
     Struct_14086f910_threadSlot* threadSlot = (Struct_14086f910_threadSlot*)((char**)tlsBlock)[g_tls_index];  // per-thread slot indexed by TLS id (src: GUESS (low))
-    Struct_14086f910_threadState* threadState = (Struct_14086f910_threadState*)threadSlot->threadState;  // src: GUESS (low)
+    Struct_14086f910_threadState* threadState = (Struct_14086f910_threadState*)threadSlot->currentThread;  // src: GUESS (low)
     Struct_14086f910_stringTables* stringTables = threadState->stringTables;  // src: GUESS (low)
     Opaque_14086f910_cacheEntries* cacheEntries = (Opaque_14086f910_cacheEntries*)stringTables->cacheEntries;  // src: GUESS (low)
     Struct_14086f910_cachedEntry* cachedEntry = (Struct_14086f910_cachedEntry*)((char**)cacheEntries)[*index];  // cached string entry for this index (src: GUESS (low))
     char** strRef;  // src: GUESS (low)
     if (cachedEntry) {
-        strRef = (char**)&cachedEntry->unk08;
+        strRef = (char**)&cachedEntry->text;
     } else {
         // Lazy one-time init of the shared string, guarded by DAT_14219e548.
         strRef = &PathFollowerStatePlayIdle_LoadGame_static_BSFixedString;

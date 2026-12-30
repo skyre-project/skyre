@@ -11,7 +11,7 @@ namespace {
 // Struct_140913eb0_entryRecord: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140913eb0_entryRecord {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char itemInfo[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140913eb0_entryRecord) == 0x20, "Struct_140913eb0_entryRecord layout");
 }
@@ -80,7 +80,7 @@ extern "C" void sub_140913eb0(void* ctx /* src: GUESS (low) */, Struct_140913eb0
         for (i = 1; entry; ++i) {
             if (ContainerValidFunc_call(filter, entry)) {
                 Struct_140913eb0_entryRecord* entryRecord = (Struct_140913eb0_entryRecord*)Menu_AddListEntry(ctx, entry, &formId);  // src: GUESS (low) per-entry record
-                ItemList_WriteSoulLevel(entry, &entryRecord->unk18);
+                ItemList_WriteSoulLevel(entry, &entryRecord->itemInfo);
             } else {
                 InventoryEntryData_dtor(entry);
                 operator_delete_sized(entry, 0x18u);

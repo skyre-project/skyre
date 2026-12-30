@@ -18,7 +18,7 @@ namespace {
 // Struct_14037b7a0_target: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14037b7a0_target {
     unsigned char _pad_0[0x1A];
-    unsigned char unk1A;  // 1A
+    unsigned char formType;  // 1A  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14037b7a0_target) == 0x1B, "Struct_14037b7a0_target layout");
 }
@@ -67,7 +67,7 @@ extern "C" bool sub_14037b7a0(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, 
             // Fetch the VM interface, then ask it for the profile text of the target.
             void* vmInterface = (*(void* (**)(RefObj*))(*(char**)debugInterface + 0x168))(debugInterface);  // src: GUESS (medium)
             long long profileText = (*(long long (**)(void*, unsigned int, char*))(*(char**)vmInterface + 0x20))(
-                vmInterface, target->unk1A, (char*)target);  // src: GUESS (low)
+                vmInterface, target->formType, (char*)target);  // src: GUESS (low)
             SkyrimScript_Profiler_RegisterObjectForProfile(logger, profileText);
             if (_InterlockedExchangeAdd(&debugInterface->refCount, -1) == 1) {
                 ((PolymorphicObject*)guard.p)->DeletingDtor(1);

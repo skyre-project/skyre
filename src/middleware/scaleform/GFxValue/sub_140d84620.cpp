@@ -25,7 +25,7 @@ namespace {
 // Struct_140d84620_pathName: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140d84620_pathName {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 }
 
@@ -168,7 +168,7 @@ extern "C" void sub_140d84620(Struct_140d84620_fnCall* fn /* src: GUESS (high) *
     }
 
     GASValue_SetAsObject(fn->result, object);
-    if (--((Struct_140d84620_pathName*)pathName)->unk10 == 0)
+    if (--((Struct_140d84620_pathName*)pathName)->refCount == 0)
         GASStringNode_ReleaseNode(pathName);
     if (object) {
         unsigned int count = object->refCount;

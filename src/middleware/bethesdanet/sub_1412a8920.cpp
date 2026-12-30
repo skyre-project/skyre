@@ -5,7 +5,7 @@
 namespace {
 // Struct_1412a8920_rbx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412a8920_rbx {
-    char* unk00;                        // 00
+    char* vtbl;                        // 00  src: GUESS (medium)
     long long callable;                    // 08  src: GUESS (medium)
     long long destroyFn;                    // 10  src: GUESS (medium)
     unsigned char inlineStorage[0x60];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
@@ -43,7 +43,7 @@ extern "C" long long* sub_1412a8920(long long* out /* src: GUESS (medium) */, lo
     long long* movedPair;
     long long savedValue;
     Struct_1412a8920_rbx* rbx = (Struct_1412a8920_rbx*)g_bnet_ModDetails_dtor_pItem(0x4C8);
-    rbx->unk00 = bnet_detail_CallbackImpl_1_bool_bnet_HttpResponseInfo_vftable;
+    rbx->vtbl = bnet_detail_CallbackImpl_1_bool_bnet_HttpResponseInfo_vftable;
     if (source[1]) {
         void* r = (*(void* (**)(void*, void*, void*, unsigned, int))(*(char**)source[1] + 0x10))(
             (void*)source[1], &t12, &rbx->inlineStorage, 0x60, 0);
@@ -78,7 +78,7 @@ extern "C" long long* sub_1412a8920(long long* out /* src: GUESS (medium) */, lo
     rbx->unk4C0 = 0;
     rbx->unk78 = source[0xF];
     rbx->unk4B8 = source[0x97];
-    rbx->unk00 = bnet_Callback_bool_bnet_HttpResponseInfo_vftable;
+    rbx->vtbl = bnet_Callback_bool_bnet_HttpResponseInfo_vftable;
     out[0] = (long long)rbx;
     out[1] = (long long)bnet_DeleteObject_a9060;
     return out;

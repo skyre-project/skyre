@@ -94,7 +94,7 @@ namespace {
 // Struct_1407341d0_refCountedObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407341d0_refCountedObj {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1407341d0_refCountedObj) == 0x10, "Struct_1407341d0_refCountedObj layout");
@@ -238,7 +238,7 @@ void MiddleHighUtil::InitLoadGame_QueuedItems(void* listHead__p, BGSLoadGameBuff
             Struct_1407341d0_refCountedObj* refCountedObj = (Struct_1407341d0_refCountedObj*)listNode->refCountedObj;  // src: GUESS (medium)
             if (refCountedObj) {
                 // drop a reference; destroy the object when the count hits zero
-                if (_InterlockedExchangeAdd((volatile long*)&refCountedObj->unk08, -1) == 1)
+                if (_InterlockedExchangeAdd((volatile long*)&refCountedObj->refCount, -1) == 1)
                     ((PolymorphicObject*)refCountedObj)->DeletingDtor(1);
             }
             operator_delete_sized(listNode, 0x48);

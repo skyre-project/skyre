@@ -7,7 +7,7 @@ namespace {
 // Struct_1406302d0_data: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406302d0_data {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char map[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406302d0_data) == 0x20, "Struct_1406302d0_data layout");
 }
@@ -25,7 +25,7 @@ extern "C" __int64 sub_1406302d0(clib::BSTArray<void>* array /* src: GUESS (medi
         // Clearing the whole array: destroy every element, then reset the count.
         if (data) {
             if (size) {
-                char* elem = (char*)&data->unk18;  // src: GUESS (medium) first element field
+                char* elem = (char*)&data->map;  // src: GUESS (medium) first element field
                 size_t remaining = size;  // src: GUESS (medium) loop counter
                 do {
                     BSFixedString_Release(elem + 0x28);

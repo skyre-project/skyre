@@ -7,7 +7,7 @@ namespace {
 // Struct_140d76e10_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d76e10_v6 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d76e10_v6) == 0x14, "Struct_140d76e10_v6 layout");
 }
@@ -26,7 +26,7 @@ extern "C" GASIntervalTimer* sub_140d76e10(GASIntervalTimer* self, long long cha
     self->Character = weakProxy;
     Struct_140d76e10_v6* methodName = (Struct_140d76e10_v6*)*methodSlot;
     self->MethodName = (long long)methodName;
-    ++methodName->unk10;
+    ++methodName->refCount;
     self->Params = 0;
     self->unk38 = 0;
     self->unk40 = 0;

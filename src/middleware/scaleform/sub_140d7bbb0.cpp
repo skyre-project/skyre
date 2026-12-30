@@ -11,7 +11,7 @@ namespace {
 // Struct_140d7bbb0_uintptr_t: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140d7bbb0_uintptr_t {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08
+    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
 };
 }
 
@@ -21,7 +21,7 @@ extern "C" long long sub_140d7bbb0(void** self) {
     unsigned long long remaining = (unsigned long long)self[1];
     char* i = (char*)self[0] + (remaining << 4) - 16;
     for (; remaining; --remaining) {
-        if (_InterlockedExchangeAdd((volatile long*)&((Struct_140d7bbb0_uintptr_t*)(*(uintptr_t*)i & ~(uintptr_t)3))->unk08[0], -1) == 1)
+        if (_InterlockedExchangeAdd((volatile long*)&((Struct_140d7bbb0_uintptr_t*)(*(uintptr_t*)i & ~(uintptr_t)3))->refCount[0], -1) == 1)
             GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)(*(uintptr_t*)i & ~(uintptr_t)3));
         i -= 16;
     }

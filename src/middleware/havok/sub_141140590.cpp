@@ -10,7 +10,7 @@ namespace {
 // Struct_141140590_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141140590_a1 {
     unsigned char _pad_0[0x30];
-    void* unk30;  // 30
+    void* firstTriangle;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141140590_a1) == 0x38, "Struct_141140590_a1 layout");
 }
@@ -66,11 +66,11 @@ __forceinline void ArrData::push_back(const Elem& e) {
 
 extern "C" unsigned int sub_141140590(Struct_141140590_a1* mesh /* src: GUESS (medium) */) {
     unsigned int count = 0;
-    for (Node* n = (Node*)mesh->unk30; n; n = n->next) {
+    for (Node* n = (Node*)mesh->firstTriangle; n; n = n->next) {
         n->component = -1;
     }
 
-    Node* cur = (Node*)mesh->unk30;
+    Node* cur = (Node*)mesh->firstTriangle;
     ArrData stack;
     for (; cur; cur = cur->next) {
         if (cur->component == -1) {

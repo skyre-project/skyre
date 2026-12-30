@@ -10,12 +10,12 @@ namespace {
 // Struct_141534b80_cam: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141534b80_cam {
     unsigned char _pad_0[0x7C];
-    float unk7C;  // 7C
+    float rotation;  // 7C  src: GUESS (medium)
     unsigned char _pad_80[0x20];
     float camOffsetX;                        // A0  src: GUESS (low)
     float camOffsetY;                        // A4  src: GUESS (low)
     float camOffsetZ;                        // A8  src: GUESS (low)
-    float unkAC;                        // AC
+    float scale;                        // AC  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141534b80_cam) == 0xB0, "Struct_141534b80_cam layout");
 }
@@ -34,8 +34,8 @@ long long BSMultiIndexTriShapeUtils__DoProcessMultiIndexProjection::sub_141534b8
         float tmp[16];  // src: GUESS (medium)
         if (g_BSMultiIndexTriShapeUtils_DoProcessMultiIndexProjection_call_flag) {
             Struct_141534b80_cam* cam = (Struct_141534b80_cam*)this->root;  // src: GUESS (medium)
-            float* c = &cam->unk7C;  // src: GUESS (medium)
-            float inv = 1.0f / cam->unkAC;  // src: GUESS (medium)
+            float* c = &cam->rotation;  // src: GUESS (medium)
+            float inv = 1.0f / cam->scale;  // src: GUESS (medium)
             float camOffsetX = cam->camOffsetX;  // src: GUESS (low)
             float camOffsetY = cam->camOffsetY;  // src: GUESS (low)
             float camOffsetZ = cam->camOffsetZ;  // src: GUESS (low)

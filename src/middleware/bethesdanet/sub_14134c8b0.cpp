@@ -11,7 +11,7 @@ namespace {
 // Struct_14134c8b0_v7: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14134c8b0_v7 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char inlineBuffer[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14134c8b0_v7) == 0x28, "Struct_14134c8b0_v7 layout");
 }
@@ -20,7 +20,7 @@ namespace {
 // Struct_14134c8b0_rcp: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14134c8b0_rcp {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14134c8b0_rcp) == 0xC, "Struct_14134c8b0_rcp layout");
 }
@@ -67,7 +67,7 @@ extern "C" char* sub_14134c8b0(Struct_14134b2f0* self, unsigned long long* pair 
     bnet_Url_AppendPath((char*)urlBuffer, s1);
 
     unsigned long long* urlBegin = (unsigned long long*)url;
-    void* arg = (urlBegin[2] == urlBegin[0]) ? (void*)&url->unk20 : (void*)urlBegin[0];
+    void* arg = (urlBegin[2] == urlBegin[0]) ? (void*)&url->inlineBuffer : (void*)urlBegin[0];
     bnet_Request_ctor_d39a0(self, 0xA, arg, 0, 0, 0);
 
     self->unk00 = bnet_Mods_ContentMediaRequest_Base_vftable;
@@ -97,7 +97,7 @@ extern "C" char* sub_14134c8b0(Struct_14134b2f0* self, unsigned long long* pair 
     copy[1] = 0;
     Struct_14134c8b0_rcp* rcp = (Struct_14134c8b0_rcp*)pair[1];
     if (rcp)
-        _InterlockedIncrement((volatile long*)&rcp->unk08);
+        _InterlockedIncrement((volatile long*)&rcp->refCount);
     rcp = (Struct_14134c8b0_rcp*)pair[1];
     copy[0] = pair[0];
     copy[1] = (unsigned long long)rcp;

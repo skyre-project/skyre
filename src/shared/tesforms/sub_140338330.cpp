@@ -6,7 +6,7 @@ namespace {
 // Struct_140338330_candidate: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140338330_candidate {
     unsigned char _pad_0[0xF8];
-    void* unkF8;  // F8
+    void* aiProcess;  // F8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140338330_candidate) == 0x100, "Struct_140338330_candidate layout");
 }
@@ -19,7 +19,7 @@ extern "C" char sub_140338330(TESObjectREFR* self /* src: GUESS (medium) */, lon
         // byte at +0x1a must be 0x3e for the object to qualify
         if ((unsigned char)((char*)self)[0x1a] == 0x3e)
             candidate = (Struct_140338330_candidate*)self;
-        if (candidate && candidate->unkF8 && sub_14071fe80(candidate->unkF8))
+        if (candidate && candidate->aiProcess && sub_14071fe80(candidate->aiProcess))
             *((unsigned long long*)outValue) = 0x3ff0000000000000ULL;  // IEEE-754 bit pattern of double 1.0
     }
     return 1;

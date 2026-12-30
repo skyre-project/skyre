@@ -5,7 +5,7 @@ namespace {
 // Struct_1411c4960_raw: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411c4960_raw {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* entries;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
     int unk18;  // 18
     unsigned char _pad_1C[0x4];
@@ -19,7 +19,7 @@ extern "C" void BSScrapArrayAllocator_Deallocate(void* arr /* src: GUESS (medium
 extern "C" void sub_1411c4960(ScrapArray* self /* src: GUESS (medium) */) {
     try {
         Struct_1411c4960_raw* raw = (Struct_1411c4960_raw*)self;  // src: GUESS (low) byte view; no ScrapArray header yet, so raw offsets
-        if (raw->unk08) {
+        if (raw->entries) {
             BSScrapArrayAllocator_Deallocate(self);
             raw->unk18 = 0;
         }

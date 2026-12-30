@@ -50,7 +50,7 @@ namespace {
 // Struct_14048c740_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14048c740_entry {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char permutationA[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BGSProcedureTreeRandomExecState)
 };
 static_assert(sizeof(Struct_14048c740_entry) == 0x20, "Struct_14048c740_entry layout");
 }
@@ -224,7 +224,7 @@ char* BGSProcedureTreeRandom::GetTreeEntry() {
     u64 found = BSTScatterTable_Lookup_5d070((char*)mgr, (u64*)keyPtr);  // src: GUESS (medium) lookup result
     if (found)
         entry = (Struct_14048c740_entry*)((IBSTCreator*)found)->CreateImpl();
-    BSTArray_unsigned_int_BSTArrayHeapAllocator_SetSize((char*)&entry->unk18, this->children.size);  // src: GUESS (low)
+    BSTArray_unsigned_int_BSTArrayHeapAllocator_SetSize((char*)&entry->permutationA, this->children.size);  // src: GUESS (low)
     BGSProcedureTreeRandomExecState_CreateNewPermutation((char*)entry);  // src: GUESS (low)
     return (char*)entry;  // src: GUESS (low)
 }

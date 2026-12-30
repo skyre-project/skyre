@@ -9,7 +9,7 @@ namespace {
 // Struct_140b06f00_v3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b06f00_v3 {
     unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
+    unsigned short memSizeAndFlags;  // 08  src: GUESS (low) (field of hkbComputeRotationToTargetModifier)
 };
 static_assert(sizeof(Struct_140b06f00_v3) == 0xA, "Struct_140b06f00_v3 layout");
 }
@@ -23,6 +23,6 @@ extern "C" long long sub_140b06f00(long long mod /* src: GUESS (medium) */) {
     hkMemoryRouter* Value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     void** obj = (void**)Value->heap;
     Struct_140b06f00_v3* clone = (Struct_140b06f00_v3*)(char*)((hkMemoryAllocator*)obj)->blockAlloc(0xC0);
-    clone->unk08 = 0xC0;
+    clone->memSizeAndFlags = 0xC0;
     return hkbComputeRotationToTargetModifier_ctor(clone, mod);
 }

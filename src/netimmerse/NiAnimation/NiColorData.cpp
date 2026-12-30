@@ -60,7 +60,7 @@ namespace {
 // field names: those of NiColorData at the same offsets
 struct Struct_140f62040_self {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];           // 10
+    unsigned char numKeys[0x8];           // 10  src: GUESS (low) (field of NiColorData)
     long long keys;                    // 18
     int type;                          // 20
     unsigned char _pad_24[0x4];
@@ -288,7 +288,7 @@ long long NiColorData::GuaranteeKeysAtStartAndEnd(float startTime /* src: GUESS 
     Struct_140f62040_self* self /* src: GUESS (high) */ = (Struct_140f62040_self*)this;
     long long value = self->keys;  // src: GUESS (medium)
     int flags = self->type;  // src: GUESS (low)
-    NiAnimationKey_GuaranteeKeyAtStartAndEnd(3, flags, &value, &self->unk10, startTime, endTime);  // src: GUESS (low)
+    NiAnimationKey_GuaranteeKeyAtStartAndEnd(3, flags, &value, &self->numKeys, startTime, endTime);  // src: GUESS (low)
     self->keys = value;
     return value;  // src: GUESS (low)
 }

@@ -67,7 +67,7 @@ static_assert(sizeof(Struct_1415e9520_img68) == 0x90, "Struct_1415e9520_img68 la
 namespace {
 // Struct_1415e9520_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415e9520_self {
-    Struct_1415e9520_unk00* unk00;  // 00
+    Struct_1415e9520_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x4];
     float left;                        // 0C  src: GUESS (low) (field of DescriptionBox)
     float topEdge;                        // 10  src: GUESS (low)
@@ -252,7 +252,7 @@ extern "C" uint64_t sub_1415e9520(Struct_1415e9520_self* self /* src: GUESS (hig
     *(uint64_t*)&self->fadeEasing = 3;
     (*(uint64_t*)&self->brightnessElapsed) = 0;
 
-    (*(void (**)(char*))(self->unk00)->unk48)((char*)self);
+    (*(void (**)(char*))(self->vtbl)->unk48)((char*)self);
 
     uint32_t rect3 = rect[3];  // src: GUESS (low) rect components, read in reverse order
     uint32_t rect2 = rect[2];  // src: GUESS (low) rect components, read in reverse order

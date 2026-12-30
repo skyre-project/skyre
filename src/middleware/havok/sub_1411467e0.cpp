@@ -7,9 +7,9 @@
 namespace {
 // Struct_1411467e0_f: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411467e0_f {
-    void* unk00;  // 00
+    void* next;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x4C];
-    int unk54;  // 54
+    int tag;  // 54  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411467e0_f) == 0x58, "Struct_1411467e0_f layout");
 }
@@ -35,9 +35,9 @@ extern "C" void sub_1411467e0(hkgpMesh* mesh /* src: GUESS (medium) */, ArrData*
     if (cap < req)
         hkArrayUtil_reserve((void***)&hkContainerHeapAllocator_s_alloc, facesOut, req, 8);
 
-    for (Struct_1411467e0_f* f = (Struct_1411467e0_f*)mesh->firstFace; f; f = (Struct_1411467e0_f*)f->unk00) {
+    for (Struct_1411467e0_f* f = (Struct_1411467e0_f*)mesh->firstFace; f; f = (Struct_1411467e0_f*)f->next) {
         if (resetTag)
-            f->unk54 = -1;
+            f->tag = -1;
         facesOut->data[facesOut->size++] = f;
     }
 

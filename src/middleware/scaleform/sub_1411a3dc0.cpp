@@ -15,7 +15,7 @@ static_assert(sizeof(Struct_1411a3dc0_s_unk10) == 0x10, "Struct_1411a3dc0_s_unk1
 namespace {
 // Struct_1411a3dc0_s: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411a3dc0_s {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     Struct_1411a3dc0_s_unk10* prev;    // 10  src: GUESS (medium)
     void* next;                        // 18  src: GUESS (medium)
@@ -34,7 +34,7 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" void* sub_1411a3dc0(Struct_1411a3dc0_s* self) {
     Struct_1411a3dc0_s* s = self;
     void** ownedRows = (void**)s->ownedRows;
-    s->unk00 = DAT_141ab9528;
+    s->vtbl = DAT_141ab9528;
     if (ownedRows && s->ownsRows) {
         GMemoryHeap* g = GMemory_pGlobalHeap;
         g->vtbl->Free(g, *ownedRows);
@@ -47,6 +47,6 @@ extern "C" void* sub_1411a3dc0(Struct_1411a3dc0_s* self) {
         s->prev = 0;
         s->next = 0;
     }
-    s->unk00 = GRenderTarget_vftable;
+    s->vtbl = GRenderTarget_vftable;
     return GRenderTarget_vftable;
 }

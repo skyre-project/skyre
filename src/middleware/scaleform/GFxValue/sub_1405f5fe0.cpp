@@ -6,9 +6,9 @@ namespace {
 // Struct_1405f5fe0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405f5fe0_a1 {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long head;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405f5fe0_a1) == 0x20, "Struct_1405f5fe0_a1 layout");
 }
@@ -28,8 +28,8 @@ struct CSLock {
 
 // Locked list lookup by key at node+0x30; on match, calls sub_14010d710(node+0x20, src, 0).
 extern "C" void sub_1405f5fe0(Struct_1405f5fe0_a1* self /* src: GUESS (medium) */, long long request /* src: GUESS (low) */, const char* src /* src: GUESS (medium) */) {
-    CSLock g((char*)&self->unk18);
-    Struct_1405f3e70* unk08 = (Struct_1405f3e70*)self->unk08;
+    CSLock g((char*)&self->lock);
+    Struct_1405f3e70* unk08 = (Struct_1405f3e70*)self->head;
     if (unk08) {
         while ((long long)unk08->request != request) {
             unk08 = (Struct_1405f3e70*)unk08->next;

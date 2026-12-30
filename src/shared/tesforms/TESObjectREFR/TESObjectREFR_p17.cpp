@@ -26,14 +26,14 @@ namespace {
 // Struct_1402dfbd0_self: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1402dfbd0_self {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int formFlags;  // 10  src: GUESS (low) (field of Actor)
 };
 }
 namespace {
 // Struct_1402dfbd0_ownerCell: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402dfbd0_ownerCell {
     unsigned char _pad_0[0x40];
-    unsigned char unk40;  // 40
+    unsigned char cellFlags;  // 40  src: GUESS (low) (field of TESObjectCELL)
 };
 }
 struct TES;
@@ -63,7 +63,7 @@ unsigned long long TESObjectREFR::MoveToEditorLocation(TESObjectCELL* editReques
         GetLocationCellOrWorld((void*)editTarget, (long long*)&ownerCell, &ownerCellRaw);
         if (ownerCellRaw != 0) ownerCell = (Struct_1402dfbd0_ownerCell*)TESWorldSpace_GetCellFromWorldCoord(ownerCellRaw, position);
 
-        if (((((Struct_1402dfbd0_self*)((long long*)self))->unk10 >> 10 & 1) != 0) ||  // forced: flag bit 10 of formFlags
+        if (((((Struct_1402dfbd0_self*)((long long*)self))->formFlags >> 10 & 1) != 0) ||  // forced: flag bit 10 of formFlags
             (forceCommit != 0 && TESObjectREFR_GetRefRespawns(self) != 0) ||
             (ownerCell != 0 && TES_IsCellLoaded((long long)g_tes, (TESObjectCELL*)ownerCell, 0) != 0)) {
             TESObjectREFR_SetLocationOnReference(self, position);
@@ -76,7 +76,7 @@ unsigned long long TESObjectREFR::MoveToEditorLocation(TESObjectCELL* editReques
             }
             TESObjectCELL* srcCell;
             long long tgtCell;  // src: GUESS (medium) source vs. target cell for the move [retyped srcCell -> TESObjectCELL: GUESS (confidence: low), read off the code]
-            if (ownerCell == 0 || (ownerCell->unk40 & 1) == 0) {
+            if (ownerCell == 0 || (ownerCell->cellFlags & 1) == 0) {
                 srcCell = 0;
                 tgtCell = ownerCellRaw;
             } else {

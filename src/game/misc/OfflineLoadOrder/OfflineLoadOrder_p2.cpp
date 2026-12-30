@@ -35,7 +35,7 @@ namespace {
 // Struct_1415df6a0_unkA0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1415df6a0_unkA0 {
     unsigned char _pad_0[0xE1];
-    unsigned char unkE1;  // E1
+    unsigned char isEnabled;  // E1  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415df6a0_unkA0) == 0xE2, "Struct_1415df6a0_unkA0 layout");
 }
@@ -159,7 +159,7 @@ unsigned long long OfflineLoadOrder::ToggleSelectedMod() {
     Struct_1415df6a0* entry = (Struct_1415df6a0*)*(char**)((char*)owner->entries.data + 8 * (unsigned long long)index);  // src: GUESS (medium)
     if (entry) {
         if (index) {
-            const char* modAction = !((Struct_1415df6a0_unkA0*)entry->unkA0)->unkE1 ? "EnableMod" : "DisableMod";  // src: GUESS (medium)
+            const char* modAction = !((Struct_1415df6a0_unkA0*)entry->unkA0)->isEnabled ? "EnableMod" : "DisableMod";  // src: GUESS (medium)
             unsigned long long* strKey = StringInternMap_GetOrInsert(modAction);  // src: GUESS (medium)
             UI_bottomBar_SetButtonText((Struct_1415e56b0*)this->bottomBar, 3, (const char*)strKey);  // LoadOrder::SetModEntryText
             UI_bottomBar_ShowButton((char*)this->bottomBar, 2);  // MenuLayout_ClearChildFlag0x800

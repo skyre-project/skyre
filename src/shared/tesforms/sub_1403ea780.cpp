@@ -6,7 +6,7 @@ namespace {
 // Struct_1403ea780_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403ea780_self {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* entries;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
     int count;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
@@ -28,7 +28,7 @@ extern "C" unsigned sub_1403ea780(Struct_1403ea780_self* self /* src: GUESS (med
     do {
         if (foundIdx != 0xFFFFFFFFU)
             return foundIdx;
-        char* base = (char*)self->unk08;  // src: GUESS (medium) array base at +0x8
+        char* base = (char*)self->entries;  // src: GUESS (medium) array base at +0x8
         unsigned mid = low + ((high - (int)low) >> 1);  // src: GUESS (medium) midpoint, avoids overflow
         float key = *keyPtr;  // src: GUESS (medium) search key
         float elemKey = *(float*)(base + 0x10ULL * mid);  // src: GUESS (medium) 16-byte stride element key

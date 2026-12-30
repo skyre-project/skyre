@@ -11,8 +11,8 @@ namespace {
 // Struct_140c30e60_agentData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c30e60_agentData {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x18];          // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
+    unsigned char track[0x18];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char nextEntry[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c30e60_agentData) == 0x28, "Struct_140c30e60_agentData layout");
 }
@@ -44,7 +44,7 @@ extern "C" void* sub_140c30e60(const hkpAgent3ProcessInput* input, hkpAgentEntry
         if (IsEnabled(list, child)) keys[numKeys++] = child;
     keys[numKeys] = kEndOfKeys;
 
-    hkAgent1nMachine_Process((hkpAgent1nTrack*)&agentData->unk08, input, list, keys.items, output);
+    hkAgent1nMachine_Process((hkpAgent1nTrack*)&agentData->track, input, list, keys.items, output);
     havok::MarkTime("Et");
-    return &agentData->unk20;
+    return &agentData->nextEntry;
 }

@@ -78,8 +78,8 @@ extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 namespace {
 // Struct_1405e03e0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405e03e0_entry {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long texture;                    // 00  src: GUESS (medium)
+    long long target;                    // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405e03e0_entry) == 0x10, "Struct_1405e03e0_entry layout");
 }
@@ -182,8 +182,8 @@ void ShaderReferenceEffect::RequestTexture(TESTexture* request /* src: GUESS (lo
     // slot == 0xFFFFFFFF means the array insert did not happen
     if (slot != 0xFFFFFFFFu) {
         Struct_1405e03e0_entry* entry = &((Struct_1405e03e0_entry*)self->textureRequests.data)[(size_t)slot];  // src: GUESS (medium)
-        entry->unk00 = (long long)item.p;
-        entry->unk08 = (long long)target;
+        entry->texture = (long long)item.p;
+        entry->target = (long long)target;
         item.p = 0;
         ReleasePooledNodeRef(0);
     }

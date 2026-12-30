@@ -10,7 +10,7 @@
 namespace {
 // Struct_140ed42a0_AStream_d: the fields this code uses; src: SHAPE (8 accesses, class not known)
 struct Struct_140ed42a0_AStream_d {
-    char* unk00;  // 00
+    char* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x28];
     unsigned char unk30[0x20];          // 30
     char* unk50;                        // 50
@@ -26,7 +26,7 @@ static_assert(sizeof(Struct_140ed42a0_AStream_d) == 0x98, "Struct_140ed42a0_AStr
 namespace {
 // Struct_140ed42a0_Stream_d: the fields this code uses; src: SHAPE (7 accesses, class not known)
 struct Struct_140ed42a0_Stream_d {
-    char* unk00;  // 00
+    char* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x28];
     char* unk30;                        // 30
     unsigned long long unk38;           // 38
@@ -72,7 +72,7 @@ struct Stream {
         BSResource_LooseFileStreamBase_ctor(this, (char*)&((BSResource__LooseFileLocation*)owner)->prefix.data, &dir, &file);
         ((Struct_140ed42a0_Stream_d*)d)->unk38 = size;
         ((Struct_140ed42a0_Stream_d*)d)->unk40 = noCheck;
-        ((Struct_140ed42a0_Stream_d*)d)->unk00 = vtbl_141a453f8;
+        ((Struct_140ed42a0_Stream_d*)d)->vtbl = vtbl_141a453f8;
         ((Struct_140ed42a0_Stream_d*)d)->unk30 = vtbl_141a45408;
         ((Struct_140ed42a0_Stream_d*)d)->unk48 = owner;
         ((Struct_140ed42a0_Stream_d*)d)->unk50 = 0;
@@ -110,7 +110,7 @@ struct AStream {
         ((BSResource__AsyncStream*)iface)->flags = noCheck;
         *(const char**)iface = vtbl_141a43bc0;
         ((BSResource__AsyncStream*)iface)->minPacketSize = ((BSResource__Location*)owner)->DoGetMinimumAsyncPacketSize();  // class: GUESS (confidence: medium) (read, not recorded)
-        ((Struct_140ed42a0_AStream_d*)d)->unk00 = vtbl_141a45320;
+        ((Struct_140ed42a0_AStream_d*)d)->vtbl = vtbl_141a45320;
         *(const char**)iface = vtbl_141a45330;
         ((Struct_140ed42a0_AStream_d*)d)->unk90 = 0;
     }

@@ -8,7 +8,7 @@ namespace {
 // Struct_14042f150_node: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14042f150_node {
     unsigned char _pad_0[0xC];
-    unsigned char unk0C[0x4];  // 0C  src: SHAPE (embedded object: address only)
+    unsigned char stateAndRefCount[0x4];  // 0C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14042f150_node) == 0x10, "Struct_14042f150_node layout");
 }
@@ -39,7 +39,7 @@ extern "C" void sub_14042f150(Struct_14042fb00* node) {
         return;
 
     char* mgr = BSResource_EntryDB_BSFaceGenDB_pInstance;
-    volatile long* rc = (volatile long*)((Struct_14042f150_node*)node)->unk0C;
+    volatile long* rc = (volatile long*)((Struct_14042f150_node*)node)->stateAndRefCount;
     long cur = *rc;
 
     for (;;) {

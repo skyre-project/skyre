@@ -29,7 +29,7 @@ namespace {
 struct Struct_140b49a00_a3 {
     unsigned char _pad_0[0x8];
     int size;                          // 08  src: GUESS (medium)
-    int unk0C;                          // 0C
+    int capacityAndFlags;                          // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b49a00_a3) == 0x10, "Struct_140b49a00_a3 layout");
 }
@@ -106,7 +106,7 @@ extern "C" void sub_140b49a00(hkpTriSampledHeightFieldBvTreeShape* bvShape /* sr
         if (hi > h) okB = 0;
     }
     if (okA || okB) {
-        int cap = outList->unk0C & 0x3FFFFFFF;
+        int cap = outList->capacityAndFlags & 0x3FFFFFFF;
         if (cap < savedSize) {
             int n = 2 * cap;
             if (savedSize >= n) n = savedSize;

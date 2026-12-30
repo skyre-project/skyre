@@ -15,24 +15,24 @@
 namespace {
 // Struct_140b23f30_src_el: the fields this code uses; src: SHAPE (6 accesses, class not known)
 struct Struct_140b23f30_src_el {
-    unsigned char unk00[0x30];  // 00
+    unsigned char transform[0x30];  // 00  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_140b23f30_a0_el: the fields this code uses; src: SHAPE (6 accesses, class not known)
 struct Struct_140b23f30_a0_el {
-    unsigned char unk00[0x30];  // 00
+    unsigned char transform[0x30];  // 00  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_140b23f30_srcBits: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b23f30_srcBits {
-    void* unk00;                        // 00
+    void* words;                        // 00  src: GUESS (medium)
     int numWords;                          // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    int unk10;  // 10
+    int numBits;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140b23f30_srcBits) == 0x18, "Struct_140b23f30_srcBits layout");
@@ -165,11 +165,11 @@ extern "C" void sub_140b23f30(char* dst, void* unused, char* dstBits, Struct_140
     int bone = 0;  // ebx
     int base = 0;  // ecx: first bit of the current byte
     for (long long w = 0; w < numWords; ++w) {
-        const unsigned word = ((unsigned int*)srcBits->unk00)[w];
+        const unsigned word = ((unsigned int*)srcBits->words)[w];
         unsigned mask = 0xFF;
         for (long long k = 4; k != 0; --k, mask <<= 8) {
             const unsigned bits = mask & word;
-            if (base >= srcBits->unk10) continue;
+            if (base >= srcBits->numBits) continue;
             const int byteEnd = base + 8;
             const long long end = byteEnd;
             if (bits == mask) {

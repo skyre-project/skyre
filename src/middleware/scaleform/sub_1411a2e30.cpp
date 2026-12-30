@@ -8,7 +8,7 @@ namespace {
 // Struct_1411a2e30_p2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1411a2e30_p2 {
     unsigned char _pad_0[0x2C];
-    float unk2C;  // 2C
+    float gamma;  // 2C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411a2e30_p2) == 0x30, "Struct_1411a2e30_p2 layout");
 }
@@ -29,6 +29,6 @@ extern "C" void sub_1411a2e30(void* readContext /* src: GUESS (medium) */, Struc
     }
     info->validChunks |= 1;
     info->scaledGamma = g;
-    ((Struct_1411a2e30_p2*)info)->unk2C = (double)g / kDouble_100000;
+    ((Struct_1411a2e30_p2*)info)->gamma = (double)g / kDouble_100000;
     if (g == 0) png_warning_a16f0(readContext, str_SettingGamma0);
 }

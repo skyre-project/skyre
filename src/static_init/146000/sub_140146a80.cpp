@@ -7,7 +7,7 @@
 namespace {
 // Struct_140146a80_v1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140146a80_v1 {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned char _pad_8[0x12];
     unsigned char formType;                // 1A  src: GUESS (low) (field of BGSDualCastData)
     unsigned char _pad_1B[0x15];
@@ -36,7 +36,7 @@ extern "C" void* sub_140146a80() {
     Struct_140146a80_v1* dualCast = (Struct_140146a80_v1*)r;
     if (r) {
       TESBoundObject_ctor(r);
-      dualCast->unk00 = (void*)BGSDualCastData_vftable;
+      dualCast->vtbl = (void*)BGSDualCastData_vftable;
       dualCast->data = 0;
       dualCast->unk38 = 0;
       dualCast->unk40 = 0;

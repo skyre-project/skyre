@@ -51,7 +51,7 @@ namespace {
 // Struct_1410ae400_target: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410ae400_target {
     unsigned char _pad_0[0x68];
-    float unk68;  // 68
+    float scale;  // 68  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410ae400_target) == 0x6C, "Struct_1410ae400_target layout");
 }
@@ -298,7 +298,7 @@ void bhkConvexVerticesShape::CopyMembers_1410ae400(bhkConvexVerticesShape* conte
     SKD_FN(1410ae400);
     char flagOut;  // src: GUESS (medium) out-buffer passed to the vtable query
     Opaque_1410ae400_queryResult* queryResult = (Opaque_1410ae400_queryResult*)this->CreateCinfo((bool*)&flagOut);  // src: GUESS (low) vtbl+0x178 query
-    float scale = ((Struct_1410ae400_target*)target)->unk68;  // src: GUESS (low) field at +0x68 of target
+    float scale = ((Struct_1410ae400_target*)target)->scale;  // src: GUESS (low) field at +0x68 of target
     if (scale != kFloat_1_copy10)
         bhkConvexVerticesShape_ScaleVertices(queryResult, scale);
     this->bhkShape::CopyMembers(context, target);

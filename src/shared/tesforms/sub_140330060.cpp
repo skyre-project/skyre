@@ -29,7 +29,7 @@ extern "C" char sub_140330060(TESObjectREFR* self /* src: GUESS (medium) */, BGS
             *((unsigned long long*)outMatch) = 0x3FF0000000000000ULL;
     }
     ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)((void**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (low)
-    if (tlsBlock->unk600)
+    if (tlsBlock->systemOutput)
         ConsoleLog_PrintLine(g_pConsoleLog, str_GetInZoneF, *(double*)outMatch);
     return 1;
 }

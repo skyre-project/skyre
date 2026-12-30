@@ -9,8 +9,8 @@ namespace {
 // Struct_140ea0760_mask: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ea0760_mask {
     unsigned char _pad_0[0x1C];
-    unsigned int unk1C;                 // 1C
-    unsigned long long unk20;           // 20
+    unsigned int pitch;                 // 1C  src: GUESS (medium)
+    unsigned long long pixels;           // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ea0760_mask) == 0x28, "Struct_140ea0760_mask layout");
 }
@@ -21,8 +21,8 @@ extern "C" void sub_140ea0760(Struct_140ea0760* cache, Struct_140ea29b0* dst, un
         Struct_140ea0760_mask* mask = (Struct_140ea0760_mask*)cache->knockOutImage;
         unsigned char* d = (unsigned char*)((unsigned long long)((row + (unsigned)y) * dst->pitch) +
                                             (unsigned long long)x + (unsigned long long)dst->pixels);
-        unsigned char* s = (unsigned char*)((unsigned long long)(mask->unk1C * row) +
-                                            mask->unk20);
+        unsigned char* s = (unsigned char*)((unsigned long long)(mask->pitch * row) +
+                                            mask->pixels);
         for (unsigned i = 0; i < w; ++i) {
             d[i] = ((unsigned)d[i] * (0xffu - (unsigned)s[i]) + 0xffu) >> 8;
         }

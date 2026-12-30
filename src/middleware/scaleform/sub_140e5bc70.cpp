@@ -54,7 +54,7 @@ static_assert(sizeof(Struct_140e5bc70_p2) == 0x40, "Struct_140e5bc70_p2 layout")
 namespace {
 // Struct_140e5bc70_v13: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e5bc70_v13 {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     unsigned char name[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
@@ -116,9 +116,9 @@ extern "C" char sub_140e5bc70(GFxAmpMemItem* self, GFxAmpMemItem* other) {
             Struct_140e5bc70_v13* object = (Struct_140e5bc70_v13*)mm->vtbl->AllocAutoHeap_E(mm, self, 0x48, &statId);
             if (object) {
                 int unk20 = ((Struct_140e5bc70_i*)(((void**)(*(void**)&source->Children))[i]))->itemId;
-                object->unk00 = GRefCountImplCore_vftable;
+                object->vtbl = GRefCountImplCore_vftable;
                 object->refCount = 1;
-                object->unk00 = FunctionTable_BSScaleform_GFxObjectArray_dtor;
+                object->vtbl = FunctionTable_BSScaleform_GFxObjectArray_dtor;
                 GStringLH_ctor_fd1b0(&object->name);
                 object->byteCount = 0;
                 object->hasByteCount = 0;

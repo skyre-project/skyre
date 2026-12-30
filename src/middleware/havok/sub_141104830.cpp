@@ -7,7 +7,7 @@ namespace {
 // Struct_141104830_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141104830_a1 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char commandListeners[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_141104830_a1) == 0x18, "Struct_141104830_a1 layout");
 }
@@ -28,5 +28,5 @@ extern "C" void sub_141104830(Struct_141104830_a1* display /* src: GUESS (medium
     c.vt = hkbSimulationControlCommand_vftable;
     c.flags = 0x1ffff;
     c.kind = 3;
-    CallFunctionPointer_At8((char*)&display->unk10, (char*)&c);
+    CallFunctionPointer_At8((char*)&display->commandListeners, (char*)&c);
 }

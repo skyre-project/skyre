@@ -10,7 +10,7 @@ namespace {
 // Struct_140cfc900_data: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cfc900_data {
     unsigned char _pad_0[0xC];
-    unsigned char unk0C[0x4];  // 0C  src: SHAPE (embedded object: address only)
+    unsigned char chars[0x4];  // 0C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cfc900_data) == 0x10, "Struct_140cfc900_data layout");
 }
@@ -34,7 +34,7 @@ extern "C" void** sub_140cfc900(void** outStr /* src: GUESS (medium) */, const v
         *(size_t*)data = len;
     }
     _ReadWriteBarrier();
-    crt_memcpy(&data->unk0C, src, len);
+    crt_memcpy(&data->chars, src, len);
     *outStr = data;
     return outStr;  // src: GUESS (low)
 }

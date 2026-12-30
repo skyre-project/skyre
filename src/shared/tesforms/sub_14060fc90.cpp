@@ -13,7 +13,7 @@ namespace {
 // Struct_14060fc90_plugin: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14060fc90_plugin {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* fileHandle;  // 38  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14060fc90_plugin) == 0x40, "Struct_14060fc90_plugin layout");
 }
@@ -95,7 +95,7 @@ extern "C" int sub_14060fc90(const char* dirPath /* src: GUESS (high) */,
                         _makepath_s(dirName, 0x104, drive, dir, 0, 0);
                         PluginFile* plugin = new PluginFile(dirName, fileName);  // src: GUESS (medium) -- plugin file object
                         // Only process the plugin if it opened (+0x38 is a non-null handle).
-                        if (((Struct_14060fc90_plugin*)plugin)->unk38) {
+                        if (((Struct_14060fc90_plugin*)plugin)->fileHandle) {
                             TESFile_AddToDataHandler(plugin);
                             TESFile_SetChecked(plugin, true);
                         }

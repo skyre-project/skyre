@@ -7,8 +7,8 @@
 namespace {
 // Struct_14066cf00_pair: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14066cf00_pair {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long item;                    // 00  src: GUESS (low)
+    long long harvester;                    // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14066cf00_pair) == 0x10, "Struct_14066cf00_pair layout");
 }
@@ -23,8 +23,8 @@ BSEventNotifyControl HarvestToMiscStatHandler::ProcessEvent(void* pair__p) {
     _A0x76ca921f__HarvestToMiscStatHandler* self /* src: GUESS (low) */ = (_A0x76ca921f__HarvestToMiscStatHandler*)this;
     Struct_14066cf00_pair* pair /* src: GUESS (medium) */ = (Struct_14066cf00_pair*)pair__p;
     // Both slots must be set and pair[1] must match the global sentinel before flushing.
-    long long second = pair->unk08;  // src: GUESS (medium)
-    if (second && second == TESObjectREFR_pPlayerRefr && pair->unk00)
+    long long second = pair->harvester;  // src: GUESS (medium)
+    if (second && second == TESObjectREFR_pPlayerRefr && pair->item)
         MiscStatManager_Increment(TESTrackedEvents_strIngredientsHarvested, 0);
     return BSEventNotifyControl::kContinue;
 }

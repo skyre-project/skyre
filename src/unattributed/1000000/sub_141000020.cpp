@@ -7,7 +7,7 @@ namespace {
 // Struct_141000020_data: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141000020_data {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char boneName[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141000020_data) == 0x10, "Struct_141000020_data layout");
 }
@@ -31,7 +31,7 @@ extern "C" bool sub_141000020(Opaque_141000020_arr* arr /* src: GUESS (high) */,
         if (self->data) {
             unsigned count = self->size;  // src: GUESS (medium)
             if (count) {
-                char* elem = (char*)((Struct_141000020_data*)self->data)->unk08;  // src: GUESS (low)
+                char* elem = (char*)((Struct_141000020_data*)self->data)->boneName;  // src: GUESS (low)
                 unsigned remaining = count;  // src: GUESS (low)
                 do {
                     BSFixedString_Release(elem);

@@ -49,7 +49,7 @@ namespace {
 // Struct_QueuedMagicItem_this: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_QueuedMagicItem_this {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* queuedMagicItemVtbl;  // 38  src: GUESS (medium)
     unsigned char _pad_40[0x58];
     void* unk98;                        // 98
     char* unkA0;                        // A0
@@ -179,7 +179,7 @@ namespace {
 // Struct_140151140_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140151140_entry {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long baseEffect;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140151140_entry) == 0x18, "Struct_140151140_entry layout");
 }
@@ -188,7 +188,7 @@ namespace {
 // Struct_140151aa0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140151aa0_self {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* entries;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x8];
     unsigned int count;  // 28  src: GUESS (low)
     unsigned char _pad_2C[0x4];
@@ -272,7 +272,7 @@ struct QueuedMagicItem : Heap {
     QueuedMagicItem(char* owner /* src: GUESS (high) */, char* src /* src: GUESS (high) */) {
         AnimationSystemUtils_TESModelAndAnimationHandles_ctor(this, 0, 0);
         FLD<void*>(this, 0x00) = QueuedMagicItem_vftable;
-        ((Struct_QueuedMagicItem_this*)this)->unk38 = QueuedMagicItem_vftable_BSResource_IEntryDB_PostFlushNotify;
+        ((Struct_QueuedMagicItem_this*)this)->queuedMagicItemVtbl = QueuedMagicItem_vftable_BSResource_IEntryDB_PostFlushNotify;
         ((Struct_QueuedMagicItem_this*)this)->unk98 = owner;
         char* model = 0;  // src: GUESS (medium)
         if (src && ((Struct_QueuedMagicItem_a1*)src)->unkC8)
@@ -360,7 +360,7 @@ namespace {
 // Struct_140764a30_data: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140764a30_data {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;  // 04
+    unsigned int flags;  // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140764a30_data) == 0x8, "Struct_140764a30_data layout");
 }
@@ -388,7 +388,7 @@ struct Struct_140151420_entry {
     unsigned char _pad_0[0x10];
     Struct_140151420_entry* next;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x53];
-    unsigned char unk6B;  // 6B
+    unsigned char flags;  // 6B  src: GUESS (medium)
     unsigned char _pad_6C[0x4];
 };
 static_assert(sizeof(Struct_140151420_entry) == 0x70, "Struct_140151420_entry layout");
@@ -399,7 +399,7 @@ namespace {
 // Struct_1401515a0_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401515a0_target {
     unsigned char _pad_0[0x6B];
-    unsigned char unk6B;  // 6B
+    unsigned char flags;  // 6B  src: GUESS (medium)
     unsigned char _pad_6C[0x4];
 };
 static_assert(sizeof(Struct_1401515a0_target) == 0x70, "Struct_1401515a0_target layout");
@@ -467,7 +467,7 @@ namespace {
 // Struct_140151330_sub: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140151330_sub {
     unsigned char _pad_0[0x6B];
-    signed char unk6B;  // 6B
+    signed char flags;  // 6B  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140151330_sub) == 0x6C, "Struct_140151330_sub layout");
 }
@@ -475,7 +475,7 @@ namespace {
 // Struct_140151330_elem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140151330_elem {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* baseEffect;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140151330_elem) == 0x18, "Struct_140151330_elem layout");
 }
@@ -516,7 +516,7 @@ namespace {
 // Struct_1401514d0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401514d0_entry {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long baseEffect;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401514d0_entry) == 0x18, "Struct_1401514d0_entry layout");
 }
@@ -524,7 +524,7 @@ namespace {
 // Struct_1401514d0_inner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401514d0_inner {
     unsigned char _pad_0[0xC0];
-    unsigned int unkC0;  // C0
+    unsigned int archetype;  // C0  src: GUESS (medium)
     unsigned char _pad_C4[0x4];
 };
 static_assert(sizeof(Struct_1401514d0_inner) == 0xC8, "Struct_1401514d0_inner layout");
@@ -536,7 +536,7 @@ namespace {
 // Struct_1401516b0_item: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401516b0_item {
     unsigned char _pad_0[0x10];
-    Struct_1401516b0_sub* unk10;  // 10
+    Struct_1401516b0_sub* baseEffect;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401516b0_item) == 0x18, "Struct_1401516b0_item layout");
 }
@@ -583,7 +583,7 @@ namespace {
 // Struct_140151d70_ret: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140151d70_ret {
     unsigned char _pad_0[0x6B];
-    unsigned char unk6B[0x5];  // 6B  src: SHAPE (embedded object: address only)
+    unsigned char flags[0x5];  // 6B  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140151d70_ret) == 0x70, "Struct_140151d70_ret layout");
 }
@@ -891,7 +891,7 @@ void MagicItem::AddEffect(Effect* effect /* src: GUESS (medium) */) {
 loop: {
     Struct_140151140_entry* entry = (Struct_140151140_entry*)((char**)this->effects.data)[(size_t)i];  // src: GUESS (low)
     if (entry) {
-        unsigned long long m = entry->unk10;  // src: GUESS (low)
+        unsigned long long m = entry->baseEffect;  // src: GUESS (low)
         if (m == GetGlobal_4d670()) goto found;
     }
 }
@@ -934,7 +934,7 @@ bool MagicItem::HasKeyword_140151aa0(BGSKeyword* keyword /* src: GUESS (high) */
     unsigned hitIndex = 0xFFFFFFFFu;  // src: GUESS (medium)
     u64 count = self->count;  // src: GUESS (medium)
     if ((unsigned)count) {
-        long long* cur = (long long*)self->unk18;  // src: GUESS (medium)
+        long long* cur = (long long*)self->entries;  // src: GUESS (medium)
         long long* end = cur + count;  // src: GUESS (medium)
         if (cur != end) {
             while (((unsigned int (*)(void*, long long))(*(const MagicItemTraversalFunctor_vtbl**)&f)->operator__)(&f, *cur) == 1) {  // class: RECORDED (receiver seen in the original game)
@@ -1025,7 +1025,7 @@ int MagicItem::AddToActorIfSkillThresholdMet() {
     SKD_FN(140764a30);
     Struct_140764a30_data* data = (Struct_140764a30_data*)this->GetData1();  // src: GUESS (low)
     // flag 0x20000 at +4 of the data block gates the check
-    if (data->unk04 & 0x20000) {
+    if (data->flags & 0x20000) {
         unsigned skill = this->GetAssociatedSkill();  // src: GUESS (medium)
         // skill ids 6..0x17 are checked against the global's value
         if (skill - 6 > 0x11 ||
@@ -1100,7 +1100,7 @@ void MagicItem::HasEntryForObject(char* targetObj /* src: GUESS (medium) */) {
                 entry = entry->next;
                 if ((char*)entry == targetObj) {
                     found = false;
-                    if ((entry->unk6B & 1) == 0) found = true;
+                    if ((entry->flags & 1) == 0) found = true;
                 }
             }
             nextIndex = (unsigned int)index + 1;
@@ -1121,7 +1121,7 @@ bool MagicItem::HasAreaEffect() {
             if (entries[index] != 0) {
                 if (0 < EffectItem_GetArea(entries[index])) {
                     Struct_1401515a0_target* target = (Struct_1401515a0_target*)*(char**)(*(char**)((long long)this->effects.data + (unsigned long long)index * 8) + 0x10);  // src: GUESS (medium) target object at +0x10
-                    if ((target->unk6B & 1) == 0) return true;  // flag bit0 clear -> match
+                    if ((target->flags & 1) == 0) return true;  // flag bit0 clear -> match
                 }
             }
             index++;
@@ -1237,8 +1237,8 @@ bool MagicItem::IsDisabled() {
         do {
             Struct_140151330_elem* elem = (Struct_140151330_elem*)arr[i];
             if (elem) {
-                Struct_140151330_sub* sub = (Struct_140151330_sub*)elem->unk10;
-                if (sub->unk6B & 1)
+                Struct_140151330_sub* sub = (Struct_140151330_sub*)elem->baseEffect;
+                if (sub->flags & 1)
                     return true;
             }
             ++i;
@@ -1292,8 +1292,8 @@ bool MagicItem::HasEffect_1401514d0(uint32_t key) {
         do {
             Struct_1401514d0_entry* entry = (Struct_1401514d0_entry*)data[i];
             if (entry) {
-                Struct_1401514d0_inner* inner = (Struct_1401514d0_inner*)entry->unk10;
-                if ((const uint32_t)inner->unkC0 == key)
+                Struct_1401514d0_inner* inner = (Struct_1401514d0_inner*)entry->baseEffect;
+                if ((const uint32_t)inner->archetype == key)
                     return true;
             }
             ++i;
@@ -1316,7 +1316,7 @@ bool MagicItem::HasSummonedActorEffect() {
     while (true) {
         Struct_1401516b0_item* item = (Struct_1401516b0_item*)arr[i];
         if (item) {
-            Struct_1401516b0_sub* sub = item->unk10;
+            Struct_1401516b0_sub* sub = item->baseEffect;
             if (sub) {
                 int idx = sub->index;
                 if (table[idx].type == 0x2B)
@@ -1361,7 +1361,7 @@ long long MagicItem::CheckItemCost(Effect* apItem /* name src: FO4_PDB */, int a
     long long ret = (long long)apItem->baseEffect;  // src: GUESS (medium)
     int scoreInt = score;  // src: GUESS (medium)
     // Only consider unflagged candidates that beat the current best score.
-    if ((*((unsigned char*)((Struct_140151d70_ret*)ret)->unk6B) & 1) == 0 && scoreInt > *ariMaxCost) {
+    if ((*((unsigned char*)((Struct_140151d70_ret*)ret)->flags) & 1) == 0 && scoreInt > *ariMaxCost) {
         if (!abAreaOnly || (ret = ((int (*)(const Effect* param_1))EffectItem_GetArea)(apItem), (int)ret > 0)) {
             // Type match: formType 5 accepts any candidate; otherwise compare base form type at +0xDC (5 if no parent).
             if (aeDelivery == 5 ||

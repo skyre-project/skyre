@@ -29,7 +29,7 @@ struct Struct_NiParticlesData_color_el_2 {
 namespace {
 // Struct_140fa03b0_vertices_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140fa03b0_vertices_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char position[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_8[0x4];
 };
 static_assert(sizeof(Struct_140fa03b0_vertices_el) == 0xC, "Struct_140fa03b0_vertices_el layout");
@@ -277,7 +277,7 @@ void NiPSysEmitter::EmitParticles(float currentTime /* src: GUESS (medium) */, u
                 particle->age = age;
                 particle->lifeSpan = lifeSpan;
 
-                ((void (*)(char*, char*, char*))(*(const NiPSysEmitter_vtbl**)this)->ComputeInitialPositionAndVelocity)((char*)this, (char*)((Struct_140fa03b0_vertices_el*)vertices)[uIdx].unk00, (char*)particle);
+                ((void (*)(char*, char*, char*))(*(const NiPSysEmitter_vtbl**)this)->ComputeInitialPositionAndVelocity)((char*)this, (char*)((Struct_140fa03b0_vertices_el*)vertices)[uIdx].position, (char*)particle);
 
                 if (colors) {
                     _mm_storeu_ps((float*)&((Struct_NiParticlesData_color_el_2*)colors)[(uintptr_t)((unsigned int)uIdx * 2)], _mm_loadu_ps(&this->initialColorR));

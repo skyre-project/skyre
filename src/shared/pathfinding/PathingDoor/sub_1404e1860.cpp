@@ -20,7 +20,7 @@ namespace {
 // Struct_1404e1860_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404e1860_refObj {
     unsigned char _pad_0[0x40];
-    char* unk40;  // 40
+    char* baseObject;  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404e1860_refObj) == 0x48, "Struct_1404e1860_refObj layout");
 }
@@ -81,7 +81,7 @@ extern "C" __m128 sub_1404e1860(PathingDoor* self /* src: GUESS (high) */) {
     refObj = (Struct_1404e1860_refObj*)smartPtr;
     g.p = (char*)refObj;
     if (refObj) {
-        child = (Opaque_1404e1860_child*)refObj->unk40;
+        child = (Opaque_1404e1860_child*)refObj->baseObject;
         if (child) {
             if (TESObjectDOOR_TestFlagsBit1(child))
                 result = fDistanceFadeActorAutoLoadDoor;

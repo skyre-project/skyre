@@ -9,7 +9,7 @@ namespace {
 // Struct_140d5df40_rec: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d5df40_rec {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char eventId[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d5df40_rec) == 0x28, "Struct_140d5df40_rec layout");
 }
@@ -48,7 +48,7 @@ extern "C" __int64 sub_140d5df40(GFxSprite* sprite /* src: GUESS (medium) */) {
         if (old2)
             result = GRefCountNTSImpl_Release(old2);
         rec->unk18 = 0;
-        *(Rec16*)((Struct_140d5df40_rec*)rec)->unk20 = actionRecord;
+        *(Rec16*)((Struct_140d5df40_rec*)rec)->eventId = actionRecord;
     }
     return result;
 }

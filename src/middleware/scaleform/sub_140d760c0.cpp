@@ -7,8 +7,8 @@ namespace {
 // Struct_140d760c0_buffer: the part of the buffer this function reads; src: SHAPE (unk<offset>, class not known)
 struct Struct_140d760c0_buffer {
     unsigned char _pad_0[0x20];
-    int32_t unk20;                      // 20  // src: GUESS (confidence: low) (capacity)
-    int32_t unk24;                      // 24  // src: GUESS (confidence: low) (used count)
+    int32_t capacity;                      // 20  // src: GUESS (confidence: low) (capacity); name src: GUESS (low)
+    int32_t usedCount;                      // 24  // src: GUESS (confidence: low) (used count); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d760c0_buffer) == 0x28, "Struct_140d760c0_buffer layout");
 
@@ -26,6 +26,6 @@ extern "C" bool sub_140d760c0(Struct_140d760c0_owner* owner /* src: GUESS (high)
     Struct_140d760c0_buffer* buffer = owner->buffer;
     if (!buffer)
         return false;
-    const int32_t freeSpace = (int32_t)((uint32_t)buffer->unk20 - (uint32_t)buffer->unk24);
+    const int32_t freeSpace = (int32_t)((uint32_t)buffer->capacity - (uint32_t)buffer->usedCount);
     return freeSpace >= owner->requested;
 }

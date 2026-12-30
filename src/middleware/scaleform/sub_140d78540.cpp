@@ -10,7 +10,7 @@ namespace {
 // Struct_140d78540_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d78540_self {
     unsigned char _pad_0[0x6C];
-    unsigned char unk6C[0x4];  // 6C  src: SHAPE (embedded object: address only)
+    unsigned char builtinBuffer[0x4];  // 6C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d78540_self) == 0x70, "Struct_140d78540_self layout");
 }
@@ -64,8 +64,8 @@ extern "C" bool sub_140d78540(Struct_140d271d0* self, int need) {
         }
     } else {
         self->bufferSize = 0x200;
-        self->buffer = ((Struct_140d78540_self*)self)->unk6C;
-        memset(((Struct_140d78540_self*)self)->unk6C, 0, 0x200);
+        self->buffer = ((Struct_140d78540_self*)self)->builtinBuffer;
+        memset(((Struct_140d78540_self*)self)->builtinBuffer, 0, 0x200);
         self->filePosition += self->bufferSize;
         self->bufferedSize = self->bufferSize;
         ok = false;

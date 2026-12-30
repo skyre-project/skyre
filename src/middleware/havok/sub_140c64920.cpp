@@ -27,7 +27,7 @@ static_assert(sizeof(Struct_140c64920_tls) == 0x60, "Struct_140c64920_tls layout
 namespace {
 // Struct_140c64920_v7: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c64920_v7 {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     long long sizeAndRefCount;                    // 08  src: GUESS (low)
     void* world;                        // 10  src: GUESS (low)
     void* innerArray;                        // 18  src: GUESS (low)
@@ -71,7 +71,7 @@ extern "C" hkDataArrayImpl* /* src: LE_MAP */ sub_140c64920(hkDataArrayNative* s
         result->sizeAndRefCount = 0xFFFF;
         result->world = unk10;
         result->arraySize = unk3C;
-        result->unk00 = hkDataArrayNative_vftable;
+        result->vtbl = hkDataArrayNative_vftable;
         result->innerArray = unk18;
         result->elemSize = elemSize;
         result->memberType = memberType;
@@ -94,7 +94,7 @@ extern "C" hkDataArrayImpl* /* src: LE_MAP */ sub_140c64920(hkDataArrayNative* s
         result->world = unk10;
         *(long long*)&result->innerArray = innerArray;
         result->arraySize = unk20;
-        result->unk00 = hkDataArrayNative_vftable;
+        result->vtbl = hkDataArrayNative_vftable;
         *(long long*)&result->elemSize = 0;
         result->itemClass = 0;
         result->unk3C = 0;

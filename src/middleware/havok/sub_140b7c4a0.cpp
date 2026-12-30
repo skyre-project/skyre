@@ -6,7 +6,7 @@ namespace {
 // Struct_140b7c4a0_result: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b7c4a0_result {
     unsigned char _pad_0[0x38];
-    int unk38;  // 38
+    int previousStepResult;  // 38  src: GUESS (low) (field of hkpSimulation)
 };
 static_assert(sizeof(Struct_140b7c4a0_result) == 0x3C, "Struct_140b7c4a0_result layout");
 }
@@ -19,7 +19,7 @@ extern "C" unsigned long long sub_140b7c4a0(hkpWorld* world /* src: GUESS (mediu
     Struct_140b7c4a0_result* result = (Struct_140b7c4a0_result*)hkpWorld_GetMemoryWatchDog((char*)world);
     if (result) {
         result = (Struct_140b7c4a0_result*)world->simulation;
-        for (unsigned int i = 0xA; result->unk38; result = (Struct_140b7c4a0_result*)world->simulation) {
+        for (unsigned int i = 0xA; result->previousStepResult; result = (Struct_140b7c4a0_result*)world->simulation) {
             int t = i;
             i--;
             if (t <= 0)

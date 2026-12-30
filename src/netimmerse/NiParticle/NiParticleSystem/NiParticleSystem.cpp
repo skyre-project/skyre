@@ -263,7 +263,7 @@ struct NiCloningProcess;
 namespace {
 // Struct_140f99bf0_bucketEntry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140f99bf0_bucketEntry {
-    void* unk00;  // 00
+    void* key;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     void* next;  // 10  src: GUESS (medium)
 };
@@ -336,7 +336,7 @@ namespace {
 // Struct_140f99f40_self: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140f99f40_self {
     unsigned char _pad_0[0x192];
-    signed char unk192;  // 192
+    signed char isWorldspace;  // 192  src: GUESS (low) (field of NiParticleSystem)
 };
 static_assert(sizeof(Struct_140f99f40_self) == 0x193, "Struct_140f99f40_self layout");
 }
@@ -803,7 +803,7 @@ long long NiParticleSystem::ProcessClone(clib::BSTScatterTable* kCloning /* name
         Struct_140f99bf0_bucketEntry* bucketEntry = &((Struct_140f99bf0_bucketEntry*)bucketTable)[bucketIndex];  // src: GUESS (low)
         if (bucketEntry->next) {
             do {
-                if ((char*)bucketEntry->unk00 == (char*)this)
+                if ((char*)bucketEntry->key == (char*)this)
                     break;
                 bucketEntry = (Struct_140f99bf0_bucketEntry*)bucketEntry->next;
             } while ((char**)bucketEntry != (char**)kCloning->sentinel);
@@ -933,7 +933,7 @@ void NiParticleSystem::UpdateSystemTransform(NiUpdateData* data /* src: GUESS (l
     SKD_FN(140f99f40);
     NiAVObject* self = (NiAVObject*)this;
     // +0x192 is the flag byte of NiParticleSystem::isWorldspace; not a member of NiAVObject
-    if (((Struct_140f99f40_self*)self)->unk192) {
+    if (((Struct_140f99f40_self*)self)->isWorldspace) {
         // world transform starts at self->world; +0x24/+0x28/+0x2c is its translation, +0x2c-ish scale is at +0x30 of local
         ((NiTransform*)(&self->world))->translate.x = NiPoint3_ZERO;
         ((NiTransform*)(&self->world))->translate.y = g_HighProcessData_ctor_float;

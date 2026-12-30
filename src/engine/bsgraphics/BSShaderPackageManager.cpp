@@ -85,7 +85,7 @@ unsigned int BSShaderPackageManager::LoadPackage(const char* path /* src: GUESS 
             cbIdx = 0;
             if (recCount) {
                 ModuleTlsBlock** tlsarr = (ModuleTlsBlock**)__readgsqword(0x58);
-                int* slot = (int*)&tlsarr[g_tls_index]->allocTag;
+                int* slot = (int*)&tlsarr[g_tls_index]->memContext;
                 savedTls = *(unsigned int*)slot;
                 do {
                     savedTls = savedTls;

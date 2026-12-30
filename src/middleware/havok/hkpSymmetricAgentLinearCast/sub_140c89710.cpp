@@ -10,7 +10,7 @@ namespace {
 // Struct_140c89710_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c89710_self {
     unsigned char _pad_0[0x3020];
-    unsigned char unk3020[0x8];  // 3020  src: SHAPE (embedded object: address only)
+    unsigned char toiNormal[0x8];  // 3020  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c89710_self) == 0x3028, "Struct_140c89710_self layout");
 }
@@ -32,7 +32,7 @@ extern "C" char sub_140c89710(__int64 agent /* src: GUESS (medium) */, __int64 b
         } while ((char*)(cursor - 1) < (char*)self->firstFreeContactPoint);
     }
     if (time != self->toi.time) {
-        __m128* unk3020 = (__m128*)((Struct_140c89710_self*)self)->unk3020;
+        __m128* unk3020 = (__m128*)((Struct_140c89710_self*)self)->toiNormal;
         *unk3020 = _mm_xor_ps(*unk3020, kMask_SSS0);
         unsigned char lastVertex = self->toi.gskCache.dimA;
         ch = self->toi.gskCache.dimB;

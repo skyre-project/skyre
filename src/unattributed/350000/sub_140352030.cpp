@@ -12,7 +12,7 @@ namespace {
 // Struct_140352030_form: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140352030_form {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+    unsigned char soundCategory[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140352030_form) == 0x38, "Struct_140352030_form layout");
 }
@@ -35,7 +35,7 @@ extern "C" char sub_140352030(SCRIPT_PARAMETER* apParameters /* name src: FO4_PD
             } else {
                 fseconds = 60.0f;
             }
-            InitPointerHolder(buf, ((Struct_140352030_form*)form)->unk30);
+            InitPointerHolder(buf, ((Struct_140352030_form*)form)->soundCategory);
             BSSoundCategoryHandle_Pause(buf, (unsigned int)(int)(float)(fseconds * 1000.0f));
         }
     }

@@ -8,8 +8,8 @@ namespace {
 // Struct_1411ea080_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411ea080_self {
     unsigned char _pad_0[0x30];
-    void* unk30;                        // 30
-    void* unk38;                        // 38
+    void* bounds;                        // 30  src: GUESS (medium)
+    void* cell;                        // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411ea080_self) == 0x40, "Struct_1411ea080_self layout");
 }
@@ -18,12 +18,12 @@ extern "C" void BSCompressedNavmeshBounds_dtor(void* self);  // 1411ecb70: Relea
 extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
 
 extern "C" void sub_1411ea080(Struct_1411ea080_self* self /* src: GUESS (medium) */) {
-    Struct_1411ecb00* owned = (Struct_1411ecb00*)self->unk30;  // src: GUESS (medium)
+    Struct_1411ecb00* owned = (Struct_1411ecb00*)self->bounds;  // src: GUESS (medium)
     if (owned) {
         BSCompressedNavmeshBounds_dtor(owned);
         operator_delete_sized(owned, 0x30);
     }
-    PathingCell* refCounted = (PathingCell*)self->unk38;  // src: GUESS (medium) [retyped refCounted -> PathingCell: GUESS (confidence: medium), read off the code]
+    PathingCell* refCounted = (PathingCell*)self->cell;  // src: GUESS (medium) [retyped refCounted -> PathingCell: GUESS (confidence: medium), read off the code]
     if (refCounted) {
         // Last reference drops here: vtable[0] is the destructor/free slot.
         if (_InterlockedExchangeAdd((volatile long*)&refCounted->_refCount, -1) == 1)

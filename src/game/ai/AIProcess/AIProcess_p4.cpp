@@ -50,7 +50,7 @@ namespace {
 // Struct_1406f26e0_cachedEvent: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406f26e0_cachedEvent {
     unsigned char _pad_0[0x10];
-    float unk10;  // 10
+    float timestamp;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406f26e0_cachedEvent) == 0x14, "Struct_1406f26e0_cachedEvent layout");
 }
@@ -59,7 +59,7 @@ namespace {
 // Struct_1406f26e0_DAT_1420a44d0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406f26e0_DAT_1420a44d0 {
     unsigned char _pad_0[0x8];
-    float unk08;  // 08
+    float expireTime;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406f26e0_DAT_1420a44d0) == 0xC, "Struct_1406f26e0_DAT_1420a44d0 layout");
 }
@@ -77,7 +77,7 @@ namespace {
 // Struct_140732a80_curRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140732a80_curRef {
     unsigned char _pad_0[0x40];
-    char* unk40;  // 40
+    char* baseObject;  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140732a80_curRef) == 0x48, "Struct_140732a80_curRef layout");
 }
@@ -227,7 +227,7 @@ namespace {
 // Struct_1406ebf20_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406ebf20_refObj {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int formFlags;  // 10  src: GUESS (low) (field of TESObjectREFR)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1406ebf20_refObj) == 0x18, "Struct_1406ebf20_refObj layout");
@@ -348,7 +348,7 @@ void AIProcess::CheckForExpiredDetectionEvent() {
         DetectionEvent* cachedEvent = owner->actorsGeneratedDetectionEvent;  // src: GUESS (medium)
         if (cachedEvent) {
             // timestamp at +0x10 is compared against the setting's threshold
-            if (AITimer_fTimer - ((Struct_1406f26e0_cachedEvent*)cachedEvent)->unk10 > ((Struct_1406f26e0_DAT_1420a44d0*)Setting_fDetectionEventExpireTime)->unk08) {
+            if (AITimer_fTimer - ((Struct_1406f26e0_cachedEvent*)cachedEvent)->timestamp > ((Struct_1406f26e0_DAT_1420a44d0*)Setting_fDetectionEventExpireTime)->expireTime) {
                 owner->actorsGeneratedDetectionEvent = 0;
                 operator_delete_sized(cachedEvent, 0x18);
             }
@@ -759,7 +759,7 @@ char AIProcess::ProcessUseFurniture_MiddleHigh(Actor* target /* src: GUESS (low)
     curRef = (Struct_140732a80_curRef*)cachedRef;
     if (curRef) {
         unsigned wantedState = 7;  // src: GUESS (low) 3 or 7 depending on sub_14026e680
-        if (TESFurniture_CanSitOn(curRef->unk40))
+        if (TESFurniture_CanSitOn(curRef->baseObject))
             wantedState = 3;
         if (stateBits == wantedState)
             goto L18;
@@ -812,7 +812,7 @@ void AIProcess::ResetTarget(Actor* arg /* src: GUESS (low) */) {
             h.p = 0;
             ((void (*)(void*, void*))BSPointerHandleManagerInterface_GetSmartPointer)(lookupId, &h.p);
             Struct_1406ebf20_refObj* refObj = (Struct_1406ebf20_refObj*)h.p;  // src: GUESS (medium) resolved referenced object
-            if (refObj && !((refObj->unk10 >> 5) & 1) && lookupId[0] != (int)this->target) {
+            if (refObj && !((refObj->formFlags >> 5) & 1) && lookupId[0] != (int)this->target) {
                 if (this->middleHigh) {
                     int ownerId = lookupId[0];  // src: GUESS (low) copy passed by pointer to notify
                     AIProcess_SetTarget_MiddleHigh(this, arg, &ownerId);

@@ -58,7 +58,7 @@ BSAnimNotes* BSAnimNotes::Create() {
     SKD_FN(140f8acb0);
     // per-thread block; the allocation tag is set for the duration of the call
     ModuleTlsBlock* tls = (ModuleTlsBlock*)((void**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
-    TagScope tag((unsigned*)&tls->allocTag);  // src: GUESS (medium)
+    TagScope tag((unsigned*)&tls->memContext);  // src: GUESS (medium)
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     BSAnimNotes* obj = (BSAnimNotes*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);  // src: GUESS (high)

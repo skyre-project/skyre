@@ -16,7 +16,7 @@ namespace {
 struct Struct_14124ada0_self {
     unsigned int hdr;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];
-    unsigned char unk08[0x78];          // 08  src: SHAPE (embedded object: address only)
+    unsigned char entries[0x78];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned int count;                 // 80  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14124ada0_self) == 0x84, "Struct_14124ada0_self layout");
@@ -42,7 +42,7 @@ extern "C" unsigned int sub_14124ada0(Struct_14124ada0_self* self, unsigned n /*
             ZeroInitArrayRange_4ac80((unsigned*)self, self->count, n - self->count);
         } else if (n >= cnt) {
             unsigned k = n - cnt;  // src: GUESS (high) number of new elements to zero
-            char* base = (char*)&self->unk08;  // src: GUESS (medium) element storage base
+            char* base = (char*)&self->entries;  // src: GUESS (medium) element storage base
             if ((int)hdr >= 0)
                 base = *(char**)base;  // heap-allocated storage pointer
             Struct_14124ada0_p* p = (Struct_14124ada0_p*)(base + (size_t)cnt * 12);  // src: GUESS (medium) first new 12-byte slot

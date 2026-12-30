@@ -63,7 +63,7 @@ static_assert(sizeof(Struct_1404237c0_self_2) == 0x220, "Struct_1404237c0_self_2
 namespace {
 // Struct_140423010_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140423010_target {
-    int unk00;  // 00
+    int count;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];
 };
 static_assert(sizeof(Struct_140423010_target) == 0x8, "Struct_140423010_target layout");
@@ -230,7 +230,7 @@ char BSFaceGenAnimationData::Update(float delta /* src: GUESS (low) */) {
         return 0;
     // target object at +0x28 of the state; must be non-null with nonzero first dword
     Struct_140423010_target* target = (Struct_140423010_target*)*(char**)(*(char* volatile*)(&this->dialogueData) + 0x28);  // src: GUESS (medium)
-    if (!target || !target->unk00)
+    if (!target || !target->count)
         return 0;
     delta += this->phoneme1.timer;
     char result = sub_140243790(target, delta, this->phoneme1.values);  // src: GUESS (medium)

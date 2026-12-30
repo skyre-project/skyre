@@ -13,7 +13,7 @@ namespace {
 // Struct_140502bf0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140502bf0_obj {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140502bf0_obj) == 0x10, "Struct_140502bf0_obj layout");
@@ -23,7 +23,7 @@ namespace {
 // Struct_140503940_held: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140503940_held {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140503940_held) == 0x10, "Struct_140503940_held layout");
@@ -119,10 +119,10 @@ unsigned int AutoRegisterPathBuilderFactory::BuildPath_PathingRequestHide(void**
             Struct_140502bf0_obj* obj = (Struct_140502bf0_obj*)*(char**)slotPtr;  // src: GUESS (medium)
             void* objRef = obj;  // src: GUESS (medium)
             if (obj)
-                _InterlockedIncrement((volatile long*)&obj->unk08);
+                _InterlockedIncrement((volatile long*)&obj->refCount);
             result = PathBuilderHide_BuildHidePath(&objRef, outSlot);
             // drop the temporary reference taken above; release when it was the last one
-            if (obj && _InterlockedExchangeAdd((volatile long*)&obj->unk08, -1) == 1)
+            if (obj && _InterlockedExchangeAdd((volatile long*)&obj->refCount, -1) == 1)
                 ((PolymorphicObject*)obj)->DeletingDtor(1);
         } else {
             result = 0;
@@ -193,10 +193,10 @@ unsigned int AutoRegisterPathBuilderFactory::BuildPath_PathingRequestOptimalLoca
         Struct_140503940_held* held = (Struct_140503940_held*)*holder;  // src: GUESS (medium)
         char* heldRef = (char*)held;  // src: GUESS (medium)
         if (held)
-            _InterlockedIncrement((volatile long*)&held->unk08);
+            _InterlockedIncrement((volatile long*)&held->refCount);
         transferred = PathBuilderOptimalLocation_BuildOptimalLocationPath(&heldRef, outSlot);
         // drop the extra reference taken above; destroy when it was the last one
-        if (held && _InterlockedExchangeAdd((volatile long*)&held->unk08, -1) == 1)
+        if (held && _InterlockedExchangeAdd((volatile long*)&held->refCount, -1) == 1)
             ((PolymorphicObject*)held)->DeletingDtor(1);
     } else {
         transferred = 0;

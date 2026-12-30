@@ -10,7 +10,7 @@ namespace {
 // Struct_140c3c300_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c3c300_v4 {
     unsigned char _pad_0[0xA];
-    short unk0A;  // 0A
+    short referenceCount;  // 0A  src: GUESS (low) (field of hkResource)
 };
 static_assert(sizeof(Struct_140c3c300_v4) == 0xC, "Struct_140c3c300_v4 layout");
 }
@@ -28,7 +28,7 @@ extern "C" void** sub_140c3c300(hkLoader* self) {
         long long offset = 0;
         do {
             Struct_140c3c300_v4* resource = (Struct_140c3c300_v4*)*(char**)(offset + (long long)self->loadedData.data);
-            if (resource->unk0A == 1)
+            if (resource->referenceCount == 1)
                 ((hkResource*)resource)->callDestructors();
             ++index;
             offset += 8;

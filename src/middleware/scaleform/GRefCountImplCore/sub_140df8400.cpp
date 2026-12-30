@@ -62,7 +62,7 @@ static_assert(sizeof(Struct_140df8400_v4) == 0x80, "Struct_140df8400_v4 layout")
 namespace {
 // Struct_140df8400_v7: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140df8400_v7 {
-    Struct_140df8400_unk00* unk00;  // 00
+    Struct_140df8400_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];
     char unk18;  // 18
     unsigned char _pad_19[0x7];
@@ -141,7 +141,7 @@ extern "C" void sub_140df8400(GFxLoadProcess* self, unsigned int* rid, unsigned 
             r.flag = 1;
             r.a3 = pimage;
         }
-        char* createdImage = (char*)(*(void* (**)(void*, void*))(unk20->unk00)->unk08)(unk20, &r);
+        char* createdImage = (char*)(*(void* (**)(void*, void*))(unk20->vtbl)->unk08)(unk20, &r);
         void* resourceRecord = (*(void* (**)(void*, unsigned long long, void*))(*(char**)r.alloc + 0x50))(r.alloc, 0x38, 0);  // Alloc(size, info=0): retail xor r8d
         if (resourceRecord)
             imageResource = GFxImageResource_ctor(resourceRecord, createdImage, 1);

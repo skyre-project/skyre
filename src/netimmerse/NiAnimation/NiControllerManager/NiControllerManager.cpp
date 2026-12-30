@@ -74,7 +74,7 @@ namespace {
 // Struct_1402f9ea0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402f9ea0_this {
     unsigned char _pad_0[0x6C];
-    unsigned int unk6C;  // 6C
+    unsigned int activeSequenceCount;  // 6C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402f9ea0_this) == 0x70, "Struct_1402f9ea0_this layout");
 }
@@ -117,8 +117,8 @@ struct Opaque_140f523e0_cloneMgr;
 namespace {
 // Struct_1401da490_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401da490_entry {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long key;                    // 00  src: GUESS (medium)
+    long long sequence;                    // 08  src: GUESS (medium)
     Struct_1401da490_entry* next;      // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401da490_entry) == 0x18, "Struct_1401da490_entry layout");
@@ -294,8 +294,8 @@ NiControllerSequence* NiControllerManager::GetSequenceByName(void* key /* src: G
         Struct_1401da490_entry* entry = &((Struct_1401da490_entry*)buckets)[bucketIndex];  // src: GUESS (medium) (24-byte bucket)
         if (entry->next != 0) {
             do {
-                if (entry->unk00 == nameHandle.p) {
-                    result = (NiControllerSequence*)entry->unk08;
+                if (entry->key == nameHandle.p) {
+                    result = (NiControllerSequence*)entry->sequence;
                     break;
                 }
                 entry = entry->next;
@@ -310,7 +310,7 @@ NiControllerSequence* NiControllerManager::GetSequenceByName(void* key /* src: G
 long long NiControllerManager::SetAllGraphsFloatVar(float x /* src: GUESS (medium) */) {
     SKD_FN(1402f9ea0);
     long long lastResult;  // src: GUESS (medium)
-    for (unsigned int i = 0; i < ((Struct_1402f9ea0_this*)this)->unk6C; i++) {  // src: GUESS (medium)
+    for (unsigned int i = 0; i < ((Struct_1402f9ea0_this*)this)->activeSequenceCount; i++) {  // src: GUESS (medium)
         NiControllerSequence* element = (NiControllerSequence*)((char**)*(char**)&this->activeSequences)[i];  // src: GUESS (medium) [retyped element -> NiControllerSequence: GUESS (confidence: medium), read off the code]
         lastResult = ((long long (*)(void*, float, int))(*(const NiControllerSequence_vtbl**)element)->Deactivate)(element, x, 0);
     }
@@ -511,14 +511,14 @@ char NiControllerManager::Update(float* data /* src: GUESS (medium) */) {
     SKD_FN(140f4fe10);
     unsigned char ret = *(char*)&this->flags >> 3;  // src: GUESS (low) active-flag bit, reused as return value
     if ((ret & 1) != 0) {
-        for (unsigned idx = 0; idx < ((Struct_1402f9ea0_this*)this)->unk6C; idx = idx + 1) {  // src: GUESS (medium) loop index
+        for (unsigned idx = 0; idx < ((Struct_1402f9ea0_this*)this)->activeSequenceCount; idx = idx + 1) {  // src: GUESS (medium) loop index
             NiControllerSequence* entry = (NiControllerSequence*)((void**)this->activeSequences.unk00)[idx];  // src: GUESS (medium) entry in the array at +0x60
             ret = NiControllerSequence_Update(entry, *data, true);
             if (entry->state == 0) {
                 // swap-remove: move the last entry into this slot
-                --*(int*)&((Struct_1402f9ea0_this*)this)->unk6C;
+                --*(int*)&((Struct_1402f9ea0_this*)this)->activeSequenceCount;
                 void** arr = (void**)this->activeSequences.unk00;  // src: GUESS (medium) entry array base
-                Opaque_140f4fe10_last* last = (Opaque_140f4fe10_last*)arr[((Struct_1402f9ea0_this*)this)->unk6C];  // src: GUESS (medium) last entry
+                Opaque_140f4fe10_last* last = (Opaque_140f4fe10_last*)arr[((Struct_1402f9ea0_this*)this)->activeSequenceCount];  // src: GUESS (medium) last entry
                 arr[idx] = last;
                 ret = (unsigned char)(unsigned long long)last;
                 idx = idx - 1;

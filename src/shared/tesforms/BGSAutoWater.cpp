@@ -30,7 +30,7 @@ namespace {
 // Struct_1405210d0_AsNode: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1405210d0_AsNode {
     unsigned char _pad_0[0x124];
-    unsigned short unk124;  // 124
+    unsigned short childCount;  // 124  src: GUESS (medium)
 };
 }
 
@@ -78,7 +78,7 @@ namespace {
 // Struct_1405210d0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405210d0_node {
     unsigned char _pad_0[0x118];
-    void* unk118;  // 118
+    void* children;  // 118  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405210d0_node) == 0x120, "Struct_1405210d0_node layout");
 }
@@ -391,9 +391,9 @@ void BGSAutoWater::GeneratePlaceableWaterForCell(TESObjectCELL* cell /* src: GUE
 
     Struct_1405210d0_rootObject* rootObject;  // src: GUESS (low)
     if ((char*)cloneObj->AsNode() &&
-        ((Struct_1405210d0_AsNode*)(cloneObj->AsNode()))->unk124 != 0) {
+        ((Struct_1405210d0_AsNode*)(cloneObj->AsNode()))->childCount != 0) {
         Struct_1405210d0_node* node = (Struct_1405210d0_node*)(char*)cloneObj->AsNode();  // src: GUESS (medium)
-        rootObject = (Struct_1405210d0_rootObject*)*(void**)node->unk118;
+        rootObject = (Struct_1405210d0_rootObject*)*(void**)node->children;
     } else {
         rootObject = nullptr;
     }

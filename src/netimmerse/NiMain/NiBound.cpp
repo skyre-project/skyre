@@ -27,7 +27,7 @@ namespace {
 // Struct_140efede0_src: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140efede0_src {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* bounds;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x2];
     unsigned short count;  // 12  src: GUESS (low)
     unsigned char _pad_14[0x4];
@@ -338,7 +338,7 @@ __int64 NiBound::ComputeMinimalBound(void* src__p) {
     Struct_140efede0_src* src /* src: GUESS (medium) */ = (Struct_140efede0_src*)src__p;
     NiBound* dst = (NiBound*)dst__p;
     unsigned int index = 1;  // src: GUESS (medium)
-    unsigned int* srcData = *(unsigned int**)src->unk08;  // src: GUESS (medium)
+    unsigned int* srcData = *(unsigned int**)src->bounds;  // src: GUESS (medium)
     *(unsigned int*)dst = srcData[0];
     *(unsigned int*)&dst->center.y = srcData[1];
     *(unsigned int*)&dst->center.z = srcData[2];
@@ -347,7 +347,7 @@ __int64 NiBound::ComputeMinimalBound(void* src__p) {
     // Copy the first header, then call the helper for each remaining entry.
     if (src->count > 1u) {
         do {
-            dst->Merge((float*)((void**)src->unk08)[(size_t)index]);
+            dst->Merge((float*)((void**)src->bounds)[(size_t)index]);
             count = src->count;
             ++index;
         } while (index < (unsigned int)count);

@@ -12,7 +12,7 @@ struct Struct_1408f0eb0_obj;
 namespace {
 // Struct_1408f0eb0_objRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408f0eb0_objRef {
-    Struct_1408f0eb0_obj* unk00;  // 00
+    Struct_1408f0eb0_obj* request;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408f0eb0_objRef) == 0x8, "Struct_1408f0eb0_objRef layout");
 }
@@ -30,7 +30,7 @@ struct Holder {
 
 extern "C" void sub_1408f0eb0(Struct_1408f0eb0_objRef* objRef /* src: GUESS (medium) */, BGSSaveGameBuffer* owner /* src: GUESS (medium) */) {
     Holder h((char*)owner);  // src: GUESS (high)
-    char* obj = (char*)objRef->unk00;  // src: GUESS (medium)
+    char* obj = (char*)objRef->request;  // src: GUESS (medium)
     // Take a reference on the object while the callee uses it.
     if (obj)
         _InterlockedIncrement((volatile long*)(obj + 8));

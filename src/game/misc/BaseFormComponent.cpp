@@ -8,8 +8,8 @@ namespace {
 // Struct_14074ae00_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14074ae00_this {
     unsigned char _pad_0[0x3E8];
-    unsigned char unk3E8[0x1C0];        // 3E8  src: SHAPE (embedded object: address only)
-    unsigned char unk5A8[0x8];          // 5A8  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x1C0];        // 3E8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char questTargets[0x8];          // 5A8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14074ae00_this) == 0x5B0, "Struct_14074ae00_this layout");
 }
@@ -51,8 +51,8 @@ unsigned char BaseFormComponent::FindLocked(Opaque_14074ae00_first* first /* src
     SKD_FN(14074ae00);
     Holder releaser;  // src: GUESS (medium) scope guard that releases the lock
     Opaque_14074ae00_lockedRef* lockedRef;  // src: GUESS (medium) ref obtained under the lock
-    BSAutoLock_BSSpinLock_ctor(&lockedRef, ((Struct_14074ae00_this*)this)->unk3E8);
-    unsigned char found = sub_14076ac30(((Struct_14074ae00_this*)this)->unk5A8, first, second);  // src: GUESS (high)
+    BSAutoLock_BSSpinLock_ctor(&lockedRef, ((Struct_14074ae00_this*)this)->lock);
+    unsigned char found = sub_14076ac30(((Struct_14074ae00_this*)this)->questTargets, first, second);  // src: GUESS (high)
     releaser.p = (volatile long*)lockedRef;
     return found;  // src: GUESS (low)
 }

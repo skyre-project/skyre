@@ -16,13 +16,13 @@ extern "C" long long BSRenderPass_SetLights(BSRenderPass* self, unsigned char v,
 namespace {
 // Struct_141555390_sceneLights: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_141555390_sceneLights {
-    long long unk00;  // 00
+    long long light;  // 00  src: GUESS (medium)
 };
 }
 namespace {
 // Struct_141555390_sceneLights_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_141555390_sceneLights_b {
-    long long unk00;  // 00
+    long long light;  // 00  src: GUESS (medium)
 };
 }
 
@@ -86,7 +86,7 @@ void BSRenderPass::SetLights(unsigned char count /* src: GUESS (medium) */, char
         do {
             long long v = *(long long*)(src + off);  // src: GUESS (medium)
             off += 8;
-            ((Struct_141555390_sceneLights*)((char*)this->sceneLights + off))[-1].unk00 = v;
+            ((Struct_141555390_sceneLights*)((char*)this->sceneLights + off))[-1].light = v;
             --cnt;
         } while (cnt);
     }
@@ -96,7 +96,7 @@ void BSRenderPass::SetLights(unsigned char count /* src: GUESS (medium) */, char
         unsigned char remaining = 0x10 - count;  // src: GUESS (medium)
         do {
             fillOff += 8;
-            ((Struct_141555390_sceneLights_b*)((char*)this->sceneLights + fillOff))[-1].unk00 = 0;
+            ((Struct_141555390_sceneLights_b*)((char*)this->sceneLights + fillOff))[-1].light = 0;
             --remaining;
         } while (remaining);
     }

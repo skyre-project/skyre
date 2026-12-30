@@ -11,7 +11,7 @@ namespace {
 // Struct_140c8ad00_v5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c8ad00_v5 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char normal[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c8ad00_v5) == 0x18, "Struct_140c8ad00_v5 layout");
 }
@@ -20,7 +20,7 @@ namespace {
 // Struct_140c8ad00_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c8ad00_p {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+    unsigned char nextNormal[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c8ad00_p) == 0x38, "Struct_140c8ad00_p layout");
 }
@@ -34,12 +34,12 @@ extern "C" char sub_140c8ad00(long long a1, hkpCdBody* bodyB /* src: GUESS (medi
     float v6 = output->toi;
     unsigned char r = hkpTransformAgent_processCollision(a1, bodyA, bodyB, input, output);
     if ((uintptr_t)oldEnd < (uintptr_t)output->contactPointsEnd) {
-        __m128* p = (__m128*)&oldEnd->unk10;
+        __m128* p = (__m128*)&oldEnd->normal;
         do {
             __m128 x = *p;
             p[-1] = _mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(x, x, 0xFF), x), p[-1]);
             *p = _mm_xor_ps(*p, *(__m128*)kMask_SSS0);
-            p = (__m128*)((Struct_140c8ad00_p*)p)->unk30;
+            p = (__m128*)((Struct_140c8ad00_p*)p)->nextNormal;
             r = (unsigned char)(uintptr_t)((char*)p - 0x10);
         } while ((uintptr_t)((char*)p - 0x10) < (uintptr_t)output->contactPointsEnd);
     }

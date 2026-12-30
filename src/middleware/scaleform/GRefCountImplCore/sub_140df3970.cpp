@@ -11,7 +11,7 @@ namespace {
 // Struct_140df3970_unk38: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140df3970_unk38 {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* prev;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140df3970_unk38) == 0x10, "Struct_140df3970_unk38 layout");
 }
@@ -34,7 +34,7 @@ namespace {
 // Struct_140df3970_v7: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140df3970_v7 {
     void* reloadedLoadProcesses;                        // 00  src: GUESS (low)
-    void* unk08;                        // 08
+    void* prev;                        // 08  src: GUESS (medium)
     void* loadTask;                        // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140df3970_v7) == 0x18, "Struct_140df3970_v7 layout");
@@ -65,9 +65,9 @@ extern "C" void* sub_140df3970(Struct_140df3970_self* loadTask /* src: GUESS (me
     else
         loadProcesses = nullptr;
     void* reloadedLoadProcesses = loaderImpl->LoadProcesses;
-    loadProcesses->unk08 = &loaderImpl->LoadProcesses;
+    loadProcesses->prev = &loaderImpl->LoadProcesses;
     loadProcesses->reloadedLoadProcesses = reloadedLoadProcesses;
-    ((Struct_140df3970_unk38*)loaderImpl->LoadProcesses)->unk08 = loadProcesses;
+    ((Struct_140df3970_unk38*)loaderImpl->LoadProcesses)->prev = loadProcesses;
     loaderImpl->LoadProcesses = loadProcesses;
     LeaveCriticalSection((LPCRITICAL_SECTION)&loaderImpl->LoadProcessesLock_cs);
     return loadTask;

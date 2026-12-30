@@ -5,7 +5,7 @@ namespace {
 // Struct_140611ac0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140611ac0_entry {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];  // 28  src: SHAPE (embedded object: address only)
+    unsigned char version[0x8];  // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140611ac0_entry) == 0x30, "Struct_140611ac0_entry layout");
 }
@@ -29,7 +29,7 @@ extern "C" char sub_140611ac0(Rec* key /* src: GUESS (medium) */, Opaque_140611a
     Opaque_140611ac0_keyCopy* keyCopy = (Opaque_140611ac0_keyCopy*)BSPlatform_ContentId_ContentId_Copy(keyTemp, key);  // src: GUESS (low)
     Struct_140611ac0_entry* entry = (Struct_140611ac0_entry*)sub_140611980(keyCopy);  // src: GUESS (medium) lookup result
     if (entry) {
-        Rec_ctor_e7ac0(entrySub, &entry->unk28);
+        Rec_ctor_e7ac0(entrySub, &entry->version);
         char matched = IsVersionOlder(other, entrySub);  // src: GUESS (medium) compare result
         FreeBlockAndNull_Member08(entrySub);
         BSPlatform_ContentId_dtor(key);

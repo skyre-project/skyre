@@ -9,8 +9,8 @@
 namespace {
 // Struct_1410d3470_v9: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410d3470_v9 {
-    void* unk00;                        // 00
-    unsigned short unk08;               // 08
+    void* vtbl;                        // 00  src: GUESS (medium)
+    unsigned short allocSize;               // 08  src: GUESS (medium)
     unsigned char _pad_A[0x6];
 };
 static_assert(sizeof(Struct_1410d3470_v9) == 0x10, "Struct_1410d3470_v9 layout");
@@ -29,8 +29,8 @@ extern "C" void* sub_1410d3470(Opaque_1410d3470_a1* a1, Opaque_1410d3470_a2* bod
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* mgr = tls->heap;
     Struct_1410d3470_v9* result = (Struct_1410d3470_v9*)mgr->blockAlloc(0x28u);
-    result->unk08 = 0x28;
+    result->allocSize = 0x28;
     hkpHeightFieldAgent_ctor(result, bodyB, a1, input, contactMgr);
-    result->unk00 = hkpSymmetricAgent_hkpHeightFieldAgent_vftable;
+    result->vtbl = hkpSymmetricAgent_hkpHeightFieldAgent_vftable;
     return result;
 }

@@ -34,7 +34,7 @@ namespace {
 // Struct_1407c3c10_owner_p: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1407c3c10_owner_p {
     unsigned char _pad_0[0x38];
-    float unk38;  // 38
+    float timeStamp;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407c3c10_owner_p) == 0x3C, "Struct_1407c3c10_owner_p layout");
 }
@@ -43,7 +43,7 @@ namespace {
 // Struct_1407c4580_ownerRef_p: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1407c4580_ownerRef_p {
     unsigned char _pad_0[0xF8];
-    long long unkF8;  // F8
+    long long currentProcess;  // F8  src: GUESS (low) (field of Actor)
 };
 static_assert(sizeof(Struct_1407c4580_ownerRef_p) == 0x100, "Struct_1407c4580_ownerRef_p layout");
 }
@@ -52,7 +52,7 @@ namespace {
 // Struct_14071e230_aiProc: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14071e230_aiProc {
     unsigned char _pad_0[0x24];
-    unsigned char unk24;  // 24
+    unsigned char packType;  // 24  src: GUESS (medium)
     unsigned char _pad_25[0xED];
     unsigned char unk112;  // 112
 };
@@ -324,7 +324,7 @@ bool ActorKnowledge::ProcessInteraction() {
             AIProcess* procPtr = (AIProcess*)(*(char**)&ownerActor->currentProcess);  // src: GUESS (medium)
             if (!inCombat) {
                 Struct_14071e230_aiProc* aiProc = (Struct_14071e230_aiProc*)AIProcess_GetRunOncePackage((char*)procPtr);  // src: GUESS (medium)
-                if (!aiProc || aiProc->unk24 != 0x16 || aiProc->unk112 != 0 ||
+                if (!aiProc || aiProc->packType != 0x16 || aiProc->unk112 != 0 ||
                     Actor_GetActorAggression((char*)ownerActor) != 0 || Actor_GetActorConfidence(ownerActor) != 0) {
                     unsigned targetHandleCopy = this->target;  // src: GUESS (low)
                     Actor_InitiateAggroRadiusGuardPackage(ownerActor, &targetHandleCopy);
@@ -440,7 +440,7 @@ void ActorKnowledge::AddDetectionListener(char* listener /* src: GUESS (high) */
     char due = 0;  // src: GUESS (medium) (set once the hook path has been taken)
     if (hookLevel) {
         Rc owner((char*)this->detectionState);  // src: GUESS (medium) (keeps the owner's refcount held during the check)
-        if (owner.p && (AITimer_fTimer - ((Struct_1407c3c10_owner_p*)owner.p)->unk38) < fPriorityThresholds[2 * (long long)hookLevel + 1]) {
+        if (owner.p && (AITimer_fTimer - ((Struct_1407c3c10_owner_p*)owner.p)->timeStamp) < fPriorityThresholds[2 * (long long)hookLevel + 1]) {
             Rc me((char*)this);  // src: GUESS (medium) (holds this's refcount across the listener hook)
             hookLevel = ((DetectionListener*)listener)->DetectionUpdated(this);
             due = 1;
@@ -518,8 +518,8 @@ void ActorKnowledge::SetFloatAtF44IfUnsetAndNotifyProcess(unsigned newValue /* s
         RefG20 ownerRef;  // src: GUESS (medium) owner reference fetched from +0x14
         ownerRef.p = 0;
         BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&this->target, &ownerRef.p);
-        if (ownerRef.p != 0 && ((Struct_1407c4580_ownerRef_p*)ownerRef.p)->unkF8 != 0)
-            sub_1407265a0((void*)((Struct_1407c4580_ownerRef_p*)ownerRef.p)->unkF8);
+        if (ownerRef.p != 0 && ((Struct_1407c4580_ownerRef_p*)ownerRef.p)->currentProcess != 0)
+            sub_1407265a0((void*)((Struct_1407c4580_ownerRef_p*)ownerRef.p)->currentProcess);
     }
 }
 

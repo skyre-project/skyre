@@ -122,7 +122,7 @@ namespace {
 // Struct_14092fd90_callbackCtx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14092fd90_callbackCtx {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* movieView;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14092fd90_callbackCtx) == 0x18, "Struct_14092fd90_callbackCtx layout");
 }
@@ -132,7 +132,7 @@ struct Struct_14092fd90_callbackArgs {
     unsigned char _pad_0[0x18];
     unsigned long long callbackContext;  // 18  src: GUESS (low)
     unsigned char _pad_20[0x8];
-    unsigned long long unk28;  // 28
+    unsigned long long args;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14092fd90_callbackArgs) == 0x30, "Struct_14092fd90_callbackArgs layout");
 }
@@ -282,7 +282,7 @@ void GiftMenu::ZoomItemModel() {
     SKD_FN(14092fd90);
     Struct_14092fd90_callbackArgs* callbackArgs /* src: GUESS (medium) */ = (Struct_14092fd90_callbackArgs*)this;
     Struct_14092fd90_callbackCtx* callbackCtx = (Struct_14092fd90_callbackCtx*)callbackArgs->callbackContext;  // src: GUESS (low)
-    double fadeValue = *reinterpret_cast<double*>((uintptr_t)callbackArgs->unk28 + 0x10);  // src: GUESS (medium)
+    double fadeValue = *reinterpret_cast<double*>((uintptr_t)callbackArgs->args + 0x10);  // src: GUESS (medium)
     GFxValue_14092fd90 val(fadeValue);  // src: GUESS (medium)
 
     // Toggle fires only for the two fade states that match the current topic flags
@@ -296,7 +296,7 @@ void GiftMenu::ZoomItemModel() {
          Inventory3DManager_ToggleItemZoom(g_pInventory3DManager))) {
         Provider_14092fd90 response;
         ((void (*)(void* ctx, void* val, Provider_14092fd90* prov, void* unused))FxValue_AssignAndInvokeCall)(
-            callbackCtx->unk10,
+            callbackCtx->movieView,
             "ToggleMenuFade",
             &response,
             nullptr);

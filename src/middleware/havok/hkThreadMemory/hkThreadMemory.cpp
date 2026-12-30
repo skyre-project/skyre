@@ -12,7 +12,7 @@ namespace {
 // Struct_1410e11c0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410e11c0_self {
     unsigned char _pad_0[0x120];
-    int unk120;  // 120
+    int lastRowCount;  // 120  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410e11c0_self) == 0x124, "Struct_1410e11c0_self layout");
 }
@@ -31,8 +31,8 @@ namespace {
 // Struct_1410e1280_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410e1280_this {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0xF0];          // 30  src: SHAPE (embedded object: address only)
-    int unk120;                         // 120
+    unsigned char rowCounts[0xF0];          // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    int lastRowCount;                         // 120  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410e1280_this) == 0x124, "Struct_1410e1280_this layout");
 }
@@ -200,7 +200,7 @@ void* hkThreadMemory::ctor(void* memoryInstance /* name src: FO4_PDB */) {
 void hkThreadMemory::releaseCachedMemory() {
     SKD_FN(1410e11c0);
     Struct_1410e11c0_self* self = (Struct_1410e11c0_self*)this;
-    int* p = &self->unk120;
+    int* p = &self->lastRowCount;
     for (int i = 0x10; i >= 0; --i) {
         if (*p)
             hkThreadMemory_clearRow(self, i);
@@ -219,14 +219,14 @@ void hkThreadMemory::getMemoryStatistics_1410e1280(long long* stats) {
     stats[1] = -1;
     stats[2] = -1;
     const int* sz = &this->row_to_size_lut[1];
-    const char* fl = (char*)((Struct_1410e1280_this*)this)->unk30;
+    const char* fl = (char*)((Struct_1410e1280_this*)this)->rowCounts;
     for (long long k = 8; k; --k) {
         a += sz[-1] * *(const int*)(fl - 0x10);
         b += sz[0] * *(const int*)fl;
         sz += 2;
         fl += 0x20;
     }
-    int last = this->row_to_size_lut[16] * ((Struct_1410e1280_this*)this)->unk120;
+    int last = this->row_to_size_lut[16] * ((Struct_1410e1280_this*)this)->lastRowCount;
     stats[4] = -1;
     stats[5] = -1;
     stats[3] = b + a + last;

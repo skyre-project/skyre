@@ -7,7 +7,7 @@ namespace {
 // Struct_141129510_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of hkpMoppDefaultSplitter at the same offsets
 struct Struct_141129510_p {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
     unsigned long long splitSettings;           // 10  src: GUESS (medium)
@@ -27,7 +27,7 @@ extern "C" char vtbl_141a98ab0[];
 extern "C" void* sub_141129510(Struct_141129510_p* self) {
     Struct_141129510_p* p = self;
     p->unk08 = 0x1FFFF;
-    p->unk00 = vtbl_141a98ab0;
+    p->vtbl = vtbl_141a98ab0;
     p->freeInternalNodes = 0;
     p->freeInternalNodeCount = 0;
     p->freeTerminals = 0;

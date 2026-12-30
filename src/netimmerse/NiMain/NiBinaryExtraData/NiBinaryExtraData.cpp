@@ -215,7 +215,7 @@ NiBinaryExtraData* NiBinaryExtraData::Create() {
 NiBinaryExtraData* NiBinaryExtraData::Create_140f0fc30() {
     SKD_FN(140f0fc30);
     ModuleTlsBlock* tls = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium)
-    TagScope_140f0fc30 tag((volatile int*)&tls->allocTag);  // src: GUESS (medium)
+    TagScope_140f0fc30 tag((volatile int*)&tls->memContext);  // src: GUESS (medium)
     if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
     NiBinaryExtraData* mem = (NiBinaryExtraData*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x28, 0, false);  // src: GUESS (medium)

@@ -83,8 +83,8 @@ namespace {
 // Struct_140fc3840_worker: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fc3840_worker {
     unsigned char _pad_0[0x50];
-    void* unk50;                        // 50
-    void* unk58;                        // 58
+    void* workEvent;                        // 50  src: GUESS (medium)
+    void* semaphore;                        // 58  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fc3840_worker) == 0x60, "Struct_140fc3840_worker layout");
 }
@@ -259,7 +259,7 @@ namespace {
 // Struct_140fc3980_thread: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fc3980_thread {
     unsigned char _pad_0[0x50];
-    unsigned long long unk50;  // 50
+    unsigned long long workEvent;  // 50  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fc3980_thread) == 0x58, "Struct_140fc3980_thread layout");
 }
@@ -474,8 +474,8 @@ bool BSTaskManager::ShutdownWorkers() {
             if (totalCount != 0) {
                 do {
                     Struct_140fc3840_worker* worker = (Struct_140fc3840_worker*)((char**)this->workerThreads)[i];  // src: GUESS (medium) worker entry from array at +0x98
-                    SetEvent(worker->unk50);
-                    ReleaseSemaphore(worker->unk58, 1, 0);
+                    SetEvent(worker->workEvent);
+                    ReleaseSemaphore(worker->semaphore, 1, 0);
                     _InterlockedDecrement((long*)&this->pausedThreadCount);
                     unsigned k = (unsigned)i + 1;  // src: GUESS (high) next index
                     i = k;
@@ -612,5 +612,5 @@ int BSTaskManager::WakeWorkerThread() {
     SKD_FN(140fc3980);
     IOManager* self = (IOManager*)this;
     Struct_140fc3980_thread* thread = (Struct_140fc3980_thread*)*(char**)self->workerThreads;  // src: GUESS (medium)
-    return SetEvent((HANDLE)thread->unk50);
+    return SetEvent((HANDLE)thread->workEvent);
 }

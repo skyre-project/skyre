@@ -7,7 +7,7 @@ namespace {
 // Struct_14014f190_DAT_1420766cc: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14014f190_DAT_1420766cc {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;                 // 04
+    unsigned int freeCount;                 // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14014f190_DAT_1420766cc) == 0x8, "Struct_14014f190_DAT_1420766cc layout");
 }
@@ -17,7 +17,7 @@ extern "C" char DAT_1420766cc[];
 extern "C" char DAT_1420766e8[];
 
 extern "C" long long sub_14014f190(BGSSaveGameBuffer* self) {
-  unsigned pairCount = *(unsigned*)DAT_1420766cc - *(unsigned*)&((Struct_14014f190_DAT_1420766cc*)DAT_1420766cc)->unk04;
+  unsigned pairCount = *(unsigned*)DAT_1420766cc - *(unsigned*)&((Struct_14014f190_DAT_1420766cc*)DAT_1420766cc)->freeCount;
   BGSSaveGameBuffer_SaveDataEndian(self, &pairCount, 4, 4, 0);
   long long result = 0;
   unsigned long long* cursor = 0;

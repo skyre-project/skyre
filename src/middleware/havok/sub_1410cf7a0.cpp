@@ -34,7 +34,7 @@ static_assert(sizeof(Struct_1410cf7a0_v4) == 0x178, "Struct_1410cf7a0_v4 layout"
 namespace {
 // Struct_1410cf7a0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410cf7a0_a1 {
-    Struct_1410cf7a0_unk00* unk00;      // 00
+    Struct_1410cf7a0_unk00* vtbl;      // 00  src: GUESS (medium)
     long long constraintData;                    // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     Struct_1410cf7a0_unk18* bodyA;      // 18  src: GUESS (medium)
@@ -69,7 +69,7 @@ extern "C" void sub_1410cf7a0(Struct_1410cf7a0_a1* self /* src: GUESS (medium) *
     Vec4* pivotInA = (Vec4*)&dofBasisInA[3];
     __m128 dofBasisInB[4];
     Vec4* pivotInB = (Vec4*)&dofBasisInB[3];
-    (*(void (**)(void*))(self->unk00)->unk20)(self);
+    (*(void (**)(void*))(self->vtbl)->unk20)(self);
     hkpConstraintConstructionKit_begin((long long*)constructionKit, (void*)self->constraintData);
     Struct_1410cf7a0_v4* unk20 = self->bodyB;
     hkTransform_setMulInverseMul_a4460(dofBasisInA, (const __m128*)(self->bodyA)->unk170, bodyXform);

@@ -6,7 +6,7 @@ namespace {
 // Struct_1414062c0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414062c0_self {
     unsigned char _pad_0[0x218];
-    void* unk218;  // 218
+    void* depth;  // 218  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1414062c0_self) == 0x220, "Struct_1414062c0_self layout");
 }
@@ -17,7 +17,7 @@ extern "C" char DAT_141b588fc[];
 
 extern "C" void sub_1414062c0(void* object /* src: GUESS (low) */, char* text /* src: GUESS (medium) */) {
     Struct_1414062c0_self* self = (Struct_1414062c0_self*)object;
-    if (self->unk218 && text) {
+    if (self->depth && text) {
         if (!((char*)self)[0x220])
             bnet_impl_detail_FixedString_Append(object, str_Comma, 1);
         ((char*)self)[0x220] = 0;

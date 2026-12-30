@@ -265,7 +265,7 @@ static_assert(sizeof(Struct_14052dc00_unk00) == 0x40, "Struct_14052dc00_unk00 la
 namespace {
 // Struct_14052afb0_wobj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14052afb0_wobj {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned int _refCount;  // +08  src: GUESS (low) (field of TESWaterObject)
     unsigned char _pad_C[0x4];
     unsigned int planeNormalX;                 // 10  src: GUESS (low)
@@ -618,7 +618,7 @@ namespace {
 // Struct_14052c670_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14052c670_owner {
     unsigned char _pad_0[0x118];
-    char* unk118;  // 118
+    char* children;  // 118  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14052c670_owner) == 0x120, "Struct_14052c670_owner layout");
 }
@@ -626,7 +626,7 @@ namespace {
 // Struct_14052c670_parent: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14052c670_parent {
     unsigned char _pad_0[0x118];
-    char* unk118;  // 118
+    char* children;  // 118  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14052c670_parent) == 0x120, "Struct_14052c670_parent layout");
 }
@@ -1168,10 +1168,10 @@ char TESWaterSystem::AddWater(BSGeometry* sourceGeom /* src: GUESS (medium) */, 
         MemoryManager_OneTimeInit(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     wobj = (Struct_14052afb0_wobj*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x78, 0, 0);
     if (wobj) {
-        wobj->unk00 = vtbl_1417fffb8;
+        wobj->vtbl = vtbl_1417fffb8;
         *(unsigned*)&wobj->_refCount = 0;
         _InterlockedIncrement(&NiRefObject_ms_uiObjects);
-        wobj->unk00 = vtbl_1418e5e40;
+        wobj->vtbl = vtbl_1418e5e40;
         NiPlane_ctor_f7430(&wobj->planeNormalX);
         wobj->shape = 0;
         wobj->waterRippleObject = 0;
@@ -1897,10 +1897,10 @@ long long TESWaterSystem::GetWaterGeometry(TESObjectREFR* obj /* src: GUESS (low
     if (!owner) return 0;
     ++*(int*)&this->pad014;  // counter lives in the header's pad014 slot, kept as int for the same codegen
     if (!(*(long long (**)(char*))(*(char**)owner + 0x18))((char*)owner)) return 0;
-    Struct_14052c670_parent* parent = (Struct_14052c670_parent*)*(char**)(owner->unk118);  // src: GUESS (low) parent link at +0x118
+    Struct_14052c670_parent* parent = (Struct_14052c670_parent*)*(char**)(owner->children);  // src: GUESS (low) parent link at +0x118
     if (!parent) return 0;
     if (!(*(long long (**)(char*))(*(char**)parent + 0x18))((char*)parent)) return 0;
-    return *(long long*)(parent->unk118);
+    return *(long long*)(parent->children);
 }
 
 // sub_1405299b0  name: TESWaterSystem::UpdateWaterSystem  // src: LE_MAP (?UpdateWaterSystem@TESWaterSystem@@QAEXPAVBSCullingProcess@@@Z, matched within its source file (tools: small pool), confidence: medium: score 12.8, gap 8.3)

@@ -20,10 +20,10 @@ namespace {
 // Struct_140378e80_msg: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140378e80_msg {
     unsigned char _pad_0[0x18];
-    unsigned int unk18;  // 18
+    unsigned int refHandle;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
     void* stream;                        // 20  src: GUESS (low)
-    unsigned int unk28;                 // 28
+    unsigned int messageType;                 // 28  src: GUESS (low)
     unsigned char _pad_2C[0x4];
 };
 static_assert(sizeof(Struct_140378e80_msg) == 0x30, "Struct_140378e80_msg layout");
@@ -171,8 +171,8 @@ found_stream:
             CreateRefHandle(&tmp, apRefObject);
             handle = tmp;
         }
-        msg->unk18 = handle;
-        msg->unk28 = 2;
+        msg->refHandle = handle;
+        msg->messageType = 2;
         g_pUIMessageQueue->AddMessage(&g_pInterfaceStrings->console, 0, (IUIMessageData*)msg);
     } else {
         ConsoleLog_PrintLine(g_pConsoleLog, "Batch file could not be found/opened.");

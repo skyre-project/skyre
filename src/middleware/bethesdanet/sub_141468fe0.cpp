@@ -25,7 +25,7 @@ static_assert(sizeof(Struct_141468fe0_a1) == 0x2C0, "Struct_141468fe0_a1 layout"
 namespace {
 // Struct_141468fe0_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141468fe0_v4 {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned char callback[0x70];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned long long unk78;           // 78
     unsigned char _pad_80[0x8];
@@ -67,7 +67,7 @@ struct FuncMember {
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" uint64_t* sub_141468fe0(Struct_141468fe0_a1* self /* src: GUESS (medium) */, uint64_t* out /* src: GUESS (medium) */) {
     Struct_141468fe0_v4* newCallback = (Struct_141468fe0_v4*)g_bnet_ModDetails_dtor_pItem(0x2C0);
-    newCallback->unk00 = vtbl_141b1ca60;
+    newCallback->vtbl = vtbl_141b1ca60;
 
     FuncMember* dst_fn = (FuncMember*)&newCallback->callback;
     dst_fn->ptr = 0;
@@ -103,7 +103,7 @@ extern "C" uint64_t* sub_141468fe0(Struct_141468fe0_a1* self /* src: GUESS (medi
     FixedString_FixedString_Move_60320((long long*)&newCallback->unk90, (long long*)&self->unk90);
     newCallback->unk2B0 = self->unk2B0;
     newCallback->unk2B8 = self->unk2B8;
-    newCallback->unk00 = vtbl_141b1ca78;
+    newCallback->vtbl = vtbl_141b1ca78;
 
     out[0] = (uint64_t)newCallback;
     out[1] = (uint64_t)&bnet_DeleteObject_5cbb0;

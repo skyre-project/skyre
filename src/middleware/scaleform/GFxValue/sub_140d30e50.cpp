@@ -12,7 +12,7 @@
 namespace {
 // Struct_140d30e50_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d30e50_v6 {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
@@ -68,7 +68,7 @@ extern "C" void* sub_140d30e50(GFxASCharacter* self, char flags) {
         MgrCall60(*(void**)&oldGeomData->MainPassFilters);
         Struct_140d30e50_v6* unk20 = (Struct_140d30e50_v6*)(void*)oldGeomData->PrePassResult;
         if (unk20 && _InterlockedExchangeAdd((volatile long*)&unk20->refCount, -1) == 1)
-            (*(void (**)(void*, int))(unk20->unk00))(unk20, 1);
+            (*(void (**)(void*, int))(unk20->vtbl))(unk20, 1);
         MgrCall60(*(void**)&oldGeomData->Filters);
         MgrCall60(oldGeomData);
     }

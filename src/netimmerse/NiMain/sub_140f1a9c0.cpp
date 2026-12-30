@@ -6,9 +6,9 @@ namespace {
 // Struct_140f1a9c0_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f1a9c0_base {
     unsigned char _pad_0[0x12];
-    unsigned short unk12;  // 12
+    unsigned short sizes;  // 12  src: GUESS (low)
     unsigned char _pad_14[0x306C];
-    unsigned char unk3080[0x8];  // 3080  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x8];  // 3080  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f1a9c0_base) == 0x3088, "Struct_140f1a9c0_base layout");
 }
@@ -23,7 +23,7 @@ extern "C" unsigned __int64 sub_140f1a9c0(void) {
     Struct_140f1a9c0_base* base = (Struct_140f1a9c0_base*)g_GetOrCreateSingletonPool_ptr;  // src: GUESS (medium) global block that holds the lock and the table
     unsigned __int64 maxValue = 0;  // src: GUESS (high) running maximum returned to caller
     ptrdiff_t remaining = 0x201;  // src: GUESS (high) entry count, loop runs 0x201 times
-    unsigned short* entry = &base->unk12;  // src: GUESS (medium) first u16 field of the table
+    unsigned short* entry = &base->sizes;  // src: GUESS (medium) first u16 field of the table
     do {
         u64 prevMax = maxValue;  // src: GUESS (medium) max before this entry
         maxValue = *entry;
@@ -32,6 +32,6 @@ extern "C" unsigned __int64 sub_140f1a9c0(void) {
             maxValue = prevMax;
         --remaining;
     } while (remaining);
-    LeaveCriticalSection(&base->unk3080);
+    LeaveCriticalSection(&base->lock);
     return maxValue;  // src: GUESS (low)
 }

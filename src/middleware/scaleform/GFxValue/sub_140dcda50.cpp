@@ -8,7 +8,7 @@ namespace {
 // Struct_140dcda50_r: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dcda50_r {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140dcda50_r) == 0x18, "Struct_140dcda50_r layout");
@@ -26,9 +26,9 @@ extern "C" void sub_140dcda50(GASFnCall* self) {
         r = (Struct_140dcda50_r*)GASSharedObject_ctor(o, (char*)self->Env);
     GASValue_SetAsObject((char*)self->Result, (char*)r);
     if (r) {
-        int v = r->unk10;
+        int v = r->refCount;
         if (v & 0x3ffffff) {
-            r->unk10 = v - 1;
+            r->refCount = v - 1;
             GRefCountBaseGC_323_ReleaseInternal((char*)r);
         }
     }

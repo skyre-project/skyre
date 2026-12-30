@@ -6,7 +6,7 @@ namespace {
 // Struct_14012d6f0_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14012d6f0_p {
     unsigned char _pad_0[0x38];
-    void* unk38;                        // 38
+    void* target;                        // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14012d6f0_p) == 0x40, "Struct_14012d6f0_p layout");
 }
@@ -36,7 +36,7 @@ static inline void msvc_free_block(char* p, size_t n) {
 }
 
 extern "C" void sub_14012d6f0(Struct_14012d6f0_p* p) {
-    void* f = p->unk38;
+    void* f = p->target;
     if (!f) _Xbad_function_call();
     ((void (*)(void*))((*(void***)f)[2]))(f);
 }

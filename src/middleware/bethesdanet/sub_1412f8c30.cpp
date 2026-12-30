@@ -5,12 +5,12 @@
 namespace {
 // Struct_1412f8c30_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412f8c30_p {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];
     void* unk18;  // 18
     unsigned char _pad_20[0xC0];
     unsigned char lock[0x8];           // E0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    void* unkE8;                        // E8
+    void* producerConsumerQueueJobThreadSafeVtbl;                        // E8  src: GUESS (medium)
     int unkF0;                          // F0
     unsigned char _pad_F4[0x4];
     unsigned char jobShards[0x8];  // F8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
@@ -33,15 +33,15 @@ extern "C" char DAT_141ae6588[];
 extern "C" void* sub_1412f8c30(void* self) {
     Struct_1412f8c30_p* p = (Struct_1412f8c30_p*)self;
     bnet_TaskList_ctor(p);
-    p->unk00 = bnet_implComposite_ThreadSafe_vftable;
+    p->vtbl = bnet_implComposite_ThreadSafe_vftable;
     p->unk18 = bnet_implComposite_ThreadSafe_vftable_for_IJobCollection;
     bnet_SharedMutex_ctor(&p->lock);
-    p->unk00 = bnet_Composite_ThreadSafe_vftable;
+    p->vtbl = bnet_Composite_ThreadSafe_vftable;
     p->unk18 = bnet_Composite_ThreadSafe_vftable_for_IJobCollection;
-    p->unkE8 = bnet_ProducerConsumerQueue_Job_ThreadSafe_vftable;
+    p->producerConsumerQueueJobThreadSafeVtbl = bnet_ProducerConsumerQueue_Job_ThreadSafe_vftable;
     p->unkF0 = 0;
     EHVectorConstructorIterator(&p->jobShards, 0x40, 2, bnet_JobShard_ctor_f9660, bnet_JobShard_dtor_f9f20);
-    p->unk00 = DAT_141ae6538;
+    p->vtbl = DAT_141ae6538;
     p->unk18 = DAT_141ae6588;
     return self;
 }

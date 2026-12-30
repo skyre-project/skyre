@@ -11,7 +11,7 @@ namespace {
 // Struct_1410f4540_data: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410f4540_data {
     unsigned char _pad_0[0x160];
-    unsigned char unk160[0x8];  // 160  src: SHAPE (embedded object: address only)
+    unsigned char massProperties[0x8];  // 160  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410f4540_data) == 0x168, "Struct_1410f4540_data layout");
 }
@@ -38,5 +38,5 @@ extern "C" char* sub_1410f4540(hkgpConvexHull* self) {
             __debugbreak();
         hkOstream_dtor_aeed0(errorStream);
     }
-    return (char*)((Struct_1410f4540_data*)self->data)->unk160;
+    return (char*)((Struct_1410f4540_data*)self->data)->massProperties;
 }

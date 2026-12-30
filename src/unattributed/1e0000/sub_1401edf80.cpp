@@ -19,7 +19,7 @@ struct Opaque_1401edf80_child;
 namespace {
 // Struct_1401edf80_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401edf80_node {
-    Struct_1401edf80_unk00* unk00;  // 00
+    Struct_1401edf80_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned long long leafKey;  // 10  src: GUESS (low)
 };
@@ -49,7 +49,7 @@ extern "C" unsigned sub_1401edf80(Struct_1401edf80_node* node /* src: GUESS (med
         tls_index_tls5e4 = 0;
 
     if (node) {
-        Struct_1401edf80_group* group = (Struct_1401edf80_group*)(*(char* (**)(char*))(node->unk00)->unk18)((char*)node);  // src: GUESS (medium)
+        Struct_1401edf80_group* group = (Struct_1401edf80_group*)(*(char* (**)(char*))(node->vtbl)->unk18)((char*)node);  // src: GUESS (medium)
         if (group) {
             unsigned childCount = group->childCount;  // src: GUESS (medium)
             for (unsigned i = 0; i < childCount; ++i) {  // src: GUESS (high)
@@ -64,7 +64,7 @@ extern "C" unsigned sub_1401edf80(Struct_1401edf80_node* node /* src: GUESS (med
                 }
             }
         } else {
-            if ((*(char* (**)(char*))(node->unk00)->unk38)((char*)node)) {  // src: GUESS (medium)
+            if ((*(char* (**)(char*))(node->vtbl)->unk38)((char*)node)) {  // src: GUESS (medium)
                 unsigned leafIndex = tls_index_tls5e4;  // src: GUESS (medium)
                 if (node->leafKey == *key) {
                     tls_index_tls5e4 = 0;

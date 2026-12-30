@@ -27,7 +27,7 @@ extern "C" char sub_140330f20(TESObjectREFR* self /* src: GUESS (medium) */, Opa
     }
     // per-thread flag at +0x600 gates the debug log
     ModuleTlsBlock* threadData = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium) TLS block
-    if (threadData->unk600)
+    if (threadData->systemOutput)
         ConsoleLog_PrintLine(g_pConsoleLog, str_PlayerIsInVampireFeedActionF, feedValue);
     return 1;
 }

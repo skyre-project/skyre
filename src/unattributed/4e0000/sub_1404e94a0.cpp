@@ -7,7 +7,7 @@ namespace {
 // Struct_1404e94a0_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404e94a0_refObj {
     void* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1404e94a0_refObj) == 0x10, "Struct_1404e94a0_refObj layout");
@@ -26,7 +26,7 @@ extern "C" void sub_1404e94a0(int* self) {
         if (*count) {
             do {
                 Struct_1404e94a0_refObj* refObj = (Struct_1404e94a0_refObj*)*elem;  // src: GUESS (low) ref-counted object (rc at +8)
-                if (refObj && _InterlockedExchangeAdd((long*)&refObj->unk08, -1) == 1)
+                if (refObj && _InterlockedExchangeAdd((long*)&refObj->refCount, -1) == 1)
                     ((PolymorphicObject*)refObj)->DeletingDtor(1);
                 elem++;
                 remaining--;

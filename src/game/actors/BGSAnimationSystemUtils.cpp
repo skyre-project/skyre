@@ -27,7 +27,7 @@ static_assert(sizeof(Struct_1407d9890_rec_2) == 0x20, "Struct_1407d9890_rec_2 la
 namespace {
 // Struct_1407d9890_rec: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407d9890_rec {
-    char* unk00;                        // 00
+    char* vtbl;                        // 00  src: GUESS (medium)
     char* unk08;                        // 08
     unsigned char _pad_10[0x14];
     unsigned char entryCount[0x8];           // 24  src: SHAPE (embedded object: address only); name src: GUESS (low)
@@ -149,7 +149,7 @@ void BGSAnimationSystemUtils::InitSDM() {
 
     if (!g_pBSTObjectDictionary_2) {
         Struct_1407d9890_rec* rec = (Struct_1407d9890_rec*)g_BSTObjectDictionary_BSFixedStringCI_HandlerCreationMissPolicy_NoInitializationPolicy;  // src: GUESS (low)
-        rec->unk00 = BSTObjectDictionary_BSFixedStringCI_HandlerCreationMissPolicy_NoInitializationPolicy_vftable;
+        rec->vtbl = BSTObjectDictionary_BSFixedStringCI_HandlerCreationMissPolicy_NoInitializationPolicy_vftable;
         rec->unk08 = BSTObjectDictionary_BSFixedStringCI_HandlerCreationMissPolicy_NoInitializationPolicy_vftable_NoInitializationP;
         *(long long*)rec->entryCount = 0;
         rec->lockState = 0;
@@ -164,7 +164,7 @@ void BGSAnimationSystemUtils::InitSDM() {
         // Publish the record before the follow-up init so re-entrant lookups see it.
         Struct_1407d9890_rec* rec = (Struct_1407d9890_rec*)g_BSTObjectDictionary_BSFixedStringCI_ResponseDefinitionMissPolicy_PreloadResponsesIniti;  // src: GUESS (low)
         g_pBSTObjectDictionary = (char*)rec;
-        rec->unk00 = BSTObjectDictionary_BSFixedStringCI_ResponseDefinitionMissPolicy_PreloadResponsesIniti_vftable;
+        rec->vtbl = BSTObjectDictionary_BSFixedStringCI_ResponseDefinitionMissPolicy_PreloadResponsesIniti_vftable;
         rec->unk08 = BSTObjectDictionary_BSFixedStringCI_ResponseDefinitionMissPolicy_PreloadResponsesIniti_vftable_PreloadResponse;
         *(long long*)rec->entryCount = 0;
         rec->lockState = 0;

@@ -6,8 +6,8 @@
 namespace {
 // Struct_140472700_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140472700_entry {
-    unsigned long long unk00;           // 00
-    void* unk08;                        // 08
+    unsigned long long key;           // 00  src: GUESS (medium)
+    void* creator;                        // 08  src: GUESS (medium)
     void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140472700_entry) == 0x18, "Struct_140472700_entry layout");
@@ -27,12 +27,12 @@ extern "C" BGSProcedureTyped* sub_140472700(unsigned long long* key /* src: GUES
     Struct_140472700_entry* entry = &((Struct_140472700_entry*)buckets)[bucketIdx];  // src: GUESS (medium)
     if (!entry->next)
         return nullptr;
-    while (entry->unk00 != *key) {
+    while (entry->key != *key) {
         entry = (Struct_140472700_entry*)entry->next;
         if ((char*)entry == (char*)mgr->endMarker)
             return nullptr;
     }
-    BSTDerivedCreator* value = (BSTDerivedCreator*)entry->unk08;  // src: GUESS (medium)
+    BSTDerivedCreator* value = (BSTDerivedCreator*)entry->creator;  // src: GUESS (medium)
     if (value)
         return (BGSProcedureTyped*)value->CreateImpl();
     return nullptr;

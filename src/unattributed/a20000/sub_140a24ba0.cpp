@@ -10,7 +10,7 @@ namespace {
 // Struct_140a24ba0_setting: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a24ba0_setting {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int settingValue;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a24ba0_setting) == 0xC, "Struct_140a24ba0_setting layout");
 }
@@ -33,7 +33,7 @@ extern "C" unsigned int sub_140a24ba0(BSScript__Internal__VirtualMachine* self /
     if (lookup) {
         // type tag 3 means the setting holds an int; return its value directly
         if (Setting_DataType(lookup->name) == 3)
-            return setting->unk08;
+            return setting->settingValue;
         crt_sprintf_s_18990(Buffer, 0x400, str_GameSettingSIsNotAS, name, (const char*)str_int);
         self->PostErrorToLogger_2(Buffer, reportArg, 2);
     } else {

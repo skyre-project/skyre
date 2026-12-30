@@ -17,7 +17,7 @@ struct MemoryManager;
 namespace {
 // Struct_14099f5b0_eventBuf: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14099f5b0_eventBuf {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     int mapMarker;  // 10  src: GUESS (medium)
@@ -50,11 +50,11 @@ struct TagScope {
     char* p;  // src: GUESS (medium) TLS block pointer
     unsigned int old;  // src: GUESS (medium) previous tag value
     TagScope(char* tls /* src: GUESS (medium) */) : p(tls) {
-        old = ((ModuleTls*)tls)->allocTag;
-        ((ModuleTls*)tls)->allocTag = 0x46;
+        old = ((ModuleTls*)tls)->memContext;
+        ((ModuleTls*)tls)->memContext = 0x46;
     }
     ~TagScope() {
-        ((ModuleTls*)p)->allocTag = old;
+        ((ModuleTls*)p)->memContext = old;
     }
 };
 }
@@ -78,7 +78,7 @@ extern "C" __int64 sub_14099f5b0(FastTravelConfirmCallback* callback /* src: GUE
             Struct_14099f5b0_eventBuf* eventBuf = (Struct_14099f5b0_eventBuf*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);  // src: GUESS (low)
             if (eventBuf) {
                 eventBuf->refCount = 0;
-                eventBuf->unk00 = FadeThenFastTravelCallback_vftable;
+                eventBuf->vtbl = FadeThenFastTravelCallback_vftable;
                 eventBuf->mapMarker = self->mapMenu->mapMarker;
             } else {
                 eventBuf = 0;

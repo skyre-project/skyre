@@ -21,7 +21,7 @@ namespace {
 // Struct_14034e910_actor: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14034e910_actor {
     unsigned char _pad_0[0xB8];
-    unsigned char unkB8[0x8];  // B8  src: SHAPE (embedded object: address only)
+    unsigned char actorValueOwner[0x8];  // B8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14034e910_actor) == 0xC0, "Struct_14034e910_actor layout");
 }
@@ -53,7 +53,7 @@ extern "C" char sub_14034e910(SCRIPT_PARAMETER* self /* src: GUESS (low) params 
     if ((flags >> 14) & 1) {
         unsigned tlsIndex = g_tls_index;  // src: GUESS (low) TLS slot index
         ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[tlsIndex];  // src: GUESS (low) thread block
-        if (tlsBlock->unk600) {
+        if (tlsBlock->systemOutput) {
             ConsoleLog* logStream = (ConsoleLog*)g_pConsoleLog;  // src: GUESS (low) console log target
             char* avName = (char*)ActorValueList_GetActorValueEditorName((char*)(unsigned long long)(unsigned)avParam.idx);  // src: GUESS (medium) actor value name
             logStream->PrintLine(str_ActorValueSCannotBeModifiedInScriptsOrThe, avName);
@@ -71,7 +71,7 @@ extern "C" char sub_14034e910(SCRIPT_PARAMETER* self /* src: GUESS (low) params 
             __m128 t = _mm_and_ps(_mm_set_ss(dmg), _mm_castsi128_ps(_mm_set1_epi32(0x7FFFFFFF)));
             dmg = -_mm_cvtss_f32(t);
         }
-        char* avOwner = (char*)&actor->unkB8;  // src: GUESS (medium) ActorValueOwner subobject
+        char* avOwner = (char*)&actor->actorValueOwner;  // src: GUESS (medium) ActorValueOwner subobject
         // ActorValueOwner slot 6 ModActorValue(modifier=2 damage, av, value): av in r8, value in xmm3
         ((ActorValueOwner*)avOwner)->ModActorValue(2, avParam.idx, dmg);
     }

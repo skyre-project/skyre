@@ -9,7 +9,7 @@ namespace {
 // Struct_140da23b0_v5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140da23b0_v5 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long count;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140da23b0_v5) == 0x10, "Struct_140da23b0_v5 layout");
 }
@@ -27,7 +27,7 @@ extern "C" char sub_140da23b0(Struct_140d0fdd0* self /* src: GUESS (medium) */, 
     GASFunctionRefBase_ForEachChild_GC_159d0((char**)&self->unk88, (char*)collector);
     Struct_140da23b0_v5* nodeArray = (Struct_140da23b0_v5*)self->childObjects;
     if (nodeArray) {
-        unsigned long long n = nodeArray->unk08;
+        unsigned long long n = nodeArray->count;
         for (unsigned long long i = 0; i < n; ++i) {
             char** arr = *(char***)(self->childObjects);
             Struct_140d87100* childNode = (Struct_140d87100*)arr[i];

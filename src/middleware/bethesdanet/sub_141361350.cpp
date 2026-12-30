@@ -5,7 +5,7 @@
 namespace {
 // Struct_141361350_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141361350_self {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x21FB0];
     unsigned char jsonWriter[0x1070];     // 21FB8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     void* callback;                     // 23028  src: GUESS (medium)
@@ -32,7 +32,7 @@ extern "C" char* sub_141361350(Struct_141361350_self* self, char flags) {
         self->end = 0;
         self->capacityEnd = 0;
     }
-    self->unk00 = bnet_Mods_DownloadCollectionRequest_Base_vftable;
+    self->vtbl = bnet_Mods_DownloadCollectionRequest_Base_vftable;
     void (*f)(void*) = *(void (**)(void*))(&self->callbackDeleter);
     if (f)
         f(self->callback);

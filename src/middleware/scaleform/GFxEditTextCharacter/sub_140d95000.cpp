@@ -33,7 +33,7 @@ static_assert(sizeof(Struct_140d95000_root_unk118) == 0x188, "Struct_140d95000_r
 namespace {
 // Struct_140d95000_root: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d95000_root {
-    Struct_140d95000_unk00* unk00;  // 00
+    Struct_140d95000_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x110];
     Struct_140d95000_root_unk118* documentView;  // 118  src: GUESS (medium)
 };
@@ -77,7 +77,7 @@ extern "C" short sub_140d95000(GASFnCall* owner /* src: GUESS (low) */) {
                     char* object = (char*)root->documentView->unk180;  // src: GUESS (medium)
                     unsigned char negFlag = object ? (unsigned char)(((unsigned char)object[0x88] >> 7) & 1) : 0;  // src: GUESS (medium)
                     negFlag ^= 1;
-                    actionCode = (*(short (**)(void*, unsigned char))(root->unk00)->unk310)(root, negFlag);
+                    actionCode = (*(short (**)(void*, unsigned char))(root->vtbl)->unk310)(root, negFlag);
                 }
             }
         }

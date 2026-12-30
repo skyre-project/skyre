@@ -5,7 +5,7 @@
 namespace {
 // Struct_140df9dd0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140df9dd0_self {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     void* unk10;                        // 10
@@ -27,9 +27,9 @@ extern "C" void GString_ctor_fc9d0(void*);  // 140cfc9d0
 extern "C" void GFxFontManager_commonInit(void*);  // 140dfc5a0
 
 extern "C" void* sub_140df9dd0(Struct_140df9dd0_self* self, void* contextArg /* src: GUESS (medium) */, void* parentArg /* src: GUESS (medium) */) {
-    self->unk00 = vtbl_1418ef390;
+    self->vtbl = vtbl_1418ef390;
     self->refCount = 1;
-    self->unk00 = vtbl_141a3c438;
+    self->vtbl = vtbl_141a3c438;
     self->unk10 = 0;
     self->unk30 = 0;
     GString_ctor_fc9d0(&self->unk38);

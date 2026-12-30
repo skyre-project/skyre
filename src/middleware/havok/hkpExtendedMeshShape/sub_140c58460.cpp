@@ -17,7 +17,7 @@ namespace {
 // Struct_140c58460_v7: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140c58460_v7 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10
+    unsigned char max[0x8];  // 10  src: GUESS (medium)
 };
 }
 
@@ -58,7 +58,7 @@ extern "C" void sub_140c58460(hkpExtendedMeshShape* self) {
         hkpExtendedMeshShape_calcAabbExtents_581a0((char*)&((Struct_hkpExtendedMeshShape_trianglesSubparts_data_el*)extendedMeshShape->trianglesSubparts.data)[(long long)innerIndex], &childBox);
         minimum = _mm_min_ps(minimum, _mm_sub_ps(childBox, i));
         innerIndex++;
-        __m128 childMaximum = *(__m128*)&((Struct_140c58460_v7*)(&childBox))->unk10[0];
+        __m128 childMaximum = *(__m128*)&((Struct_140c58460_v7*)(&childBox))->max[0];
         maximum = _mm_max_ps(maximum, _mm_add_ps(childMaximum, i));
     }
     if (extendedMeshShape->shapesSubparts.size > 0) {
@@ -66,7 +66,7 @@ extern "C" void sub_140c58460(hkpExtendedMeshShape* self) {
             hkpExtendedMeshShape_calcAabbExtents_58390((char*)&((hkpExtendedMeshShape__ShapesSubpart*)extendedMeshShape->shapesSubparts.data)[(long long)index], &childBox);
             minimum = _mm_min_ps(minimum, childBox);
             index++;
-            __m128 childMaximum = *(__m128*)&((Struct_140c58460_v7*)(&childBox))->unk10[0];
+            __m128 childMaximum = *(__m128*)&((Struct_140c58460_v7*)(&childBox))->max[0];
             maximum = _mm_max_ps(maximum, childMaximum);
         } while ((int)index < extendedMeshShape->shapesSubparts.size);
     }

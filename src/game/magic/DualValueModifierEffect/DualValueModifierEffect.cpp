@@ -19,7 +19,7 @@ struct Struct_1405c6820_avOwner {
     unsigned char _pad_0[0xBC];
     float secondaryWeight;  // BC  src: GUESS (low)
     unsigned char _pad_C0[0x20];
-    int unkE0;  // E0
+    int secondActorValue;  // E0  src: GUESS (medium)
     unsigned char _pad_E4[0x4];
 };
 static_assert(sizeof(Struct_1405c6820_avOwner) == 0xE8, "Struct_1405c6820_avOwner layout");
@@ -62,7 +62,7 @@ DualValueModifierEffect* DualValueModifierEffect::Construct(Actor* ctorArg1 /* s
         *(char**)this = DualValueModifierEffect_vftable;
         avOwner = (Struct_1405c6820_avOwner*)ActiveEffect_QEffectSetting((char*)this);
         // AV index -1 at +0xE0 means no owning actor value: weight defaults to 0.
-        if (avOwner->unkE0 == -1)
+        if (avOwner->secondActorValue == -1)
             secondaryWeight = 0.0f;
         else
             secondaryWeight = avOwner->secondaryWeight;

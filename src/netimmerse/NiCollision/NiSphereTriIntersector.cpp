@@ -31,8 +31,8 @@ namespace {
 // Struct_140f49ec0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f49ec0_this {
     unsigned char _pad_0[0x70];
-    unsigned char unk70[0x4];           // 70  src: SHAPE (embedded object: address only)
-    unsigned char unk74[0x4];           // 74  src: SHAPE (embedded object: address only)
+    unsigned char coordU[0x4];           // 70  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char coordV[0x4];           // 74  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140f49ec0_this) == 0x78, "Struct_140f49ec0_this layout");
 }
@@ -115,7 +115,7 @@ float NiSphereTriIntersector::Pseudodistance(float* vecA /* src: GUESS (low) */,
     offset[1] = offY;
     offset[2] = offZ;
     _mm_storeu_ps(offset + 3, packedTail);
-    float proj = NiSqrDistance_Compute_4a0d0(center, offset, ((Struct_140f49ec0_this*)this)->unk70, ((Struct_140f49ec0_this*)this)->unk74);  // src: GUESS (low)
+    float proj = NiSqrDistance_Compute_4a0d0(center, offset, ((Struct_140f49ec0_this*)this)->coordU, ((Struct_140f49ec0_this*)this)->coordV);  // src: GUESS (low)
     return (proj * this->invRadiusSqr) - kFloat_1_copy10;
 }
 

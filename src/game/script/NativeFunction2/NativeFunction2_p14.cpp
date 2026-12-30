@@ -23,9 +23,9 @@ static_assert(sizeof(Struct_140a66680_argFrame) == 0x3C, "Struct_140a66680_argFr
 namespace {
 // Struct_140a11f90_varPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a11f90_varPtr {
-    unsigned int unk00;  // 00
+    unsigned int type;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    unsigned long long unk08;  // 08
+    unsigned long long boolValue;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a11f90_varPtr) == 0x10, "Struct_140a11f90_varPtr layout");
 }
@@ -42,9 +42,9 @@ struct Opaque_140a59ce0_tmpSrc;
 namespace {
 // Struct_140a11600_slot: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a11600_slot {
-    int unk00;  // 00
+    int type;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    unsigned long long unk08;  // 08
+    unsigned long long boolValue;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a11600_slot) == 0x10, "Struct_140a11600_slot layout");
 }
@@ -240,7 +240,7 @@ long long NativeFunction2::Invoke(unsigned* arg /* src: GUESS (low) */, void* ct
     }
     if (count > 1) {
         Struct_140a11600_slot* slot = (Struct_140a11600_slot*)BSScript_Stack_GetStackFrameVariable((char*)valueRef->parent, valueRef, (void*)1, idx);  // src: GUESS (medium)
-        int tag2 = slot->unk00;  // src: GUESS (medium)
+        int tag2 = slot->type;  // src: GUESS (medium)
         if ((unsigned)tag2 >= 0x10u) {
             bool wide2 = (unsigned)(tag2 - 0xB) <= 4u || (tag2 & 1) != 0;  // src: GUESS (low)
             tag2 = 1;
@@ -248,7 +248,7 @@ long long NativeFunction2::Invoke(unsigned* arg /* src: GUESS (low) */, void* ct
                 tag2 = 0xB;
         }
         if (tag2 == 5)
-            flag = slot->unk08 != 0;
+            flag = slot->boolValue != 0;
     }
     void (*callback)(void*, unsigned, long long, long long, bool) =  // src: GUESS (medium)
         (void (*)(void*, unsigned int, long long, long long, bool))owner->stub;
@@ -278,7 +278,7 @@ unsigned int NativeFunction2::MarshallAndDispatch_Actor_TESObjectREFRBool(int* c
     bool hasHandle = false;  // src: GUESS (low)
     if (frame->size > 1u) {
         Struct_140a11600_slot* entry = (Struct_140a11600_slot*)BSScript_Stack_GetStackFrameVariable((char*)frame->parent, frame, (void*)1, varIdx);  // src: GUESS (low)
-        int typeTag = entry->unk00;  // src: GUESS (low)
+        int typeTag = entry->type;  // src: GUESS (low)
         if (typeTag >= 0x10) {
             bool isSpecial = (unsigned)(typeTag - 0xB) <= 4u || (typeTag & 1) != 0;  // src: GUESS (low)
             typeTag = 1;
@@ -286,7 +286,7 @@ unsigned int NativeFunction2::MarshallAndDispatch_Actor_TESObjectREFRBool(int* c
                 typeTag = 0xB;
         }
         if (typeTag == 5)
-            hasHandle = entry->unk08 != 0;
+            hasHandle = entry->boolValue != 0;
     }
     void (*invoke)(void*, unsigned, void*, unsigned long long, bool) =  // src: GUESS (medium)
         *(void (**)(void*, unsigned, void*, unsigned long long, bool))(&this->stub);
@@ -314,8 +314,8 @@ bool NativeFunction2::MarshallAndDispatch_Actor_SpellItemBool_ToBool(unsigned* b
     bool boolArg;  // src: GUESS (medium)
     if (frame->count > 1) {
         Struct_140a11f90_varPtr* varPtr = (Struct_140a11f90_varPtr*)BSScript_Stack_GetStackFrameVariable(frame->v2, frame, (void*)1, argBase);  // src: GUESS (medium)
-        if (GetVarType(&varPtr->unk00) == 5)
-            boolArg = varPtr->unk08 != 0;
+        if (GetVarType(&varPtr->type) == 5)
+            boolArg = varPtr->boolValue != 0;
         else
             boolArg = false;
     } else {
@@ -385,14 +385,14 @@ unsigned int NativeFunction2::MarshallAndDispatch_TESObjectREFR_StringBool(int* 
     bool hasExtra = false;  // src: GUESS (low)
     if ((int)args->size > 1) {
         Struct_140a11600_slot* extraVariant = (Struct_140a11600_slot*)BSScript_Stack_GetStackFrameVariable((char*)args->parent, args, (void*)1, selector);  // src: GUESS (low)
-        int extraType = extraVariant->unk00;  // src: GUESS (low)
+        int extraType = extraVariant->type;  // src: GUESS (low)
         if ((unsigned)extraType >= 0x10u) {
             bool isSpecialType = (unsigned)(extraType - 0xB) <= 4 || (extraType & 1) != 0;  // src: GUESS (low)
             extraType = 1;
             if (isSpecialType) extraType = 0xB;
         }
         if (extraType == 5)
-            hasExtra = extraVariant->unk08 != 0;
+            hasExtra = extraVariant->boolValue != 0;
     }
     Fn callback = (Fn)this->stub;  // src: GUESS (medium)
     unsigned char success = 1;  // src: GUESS (medium)
@@ -429,7 +429,7 @@ char NativeFunction2::InvokeBoolFunction(int* node /* src: GUESS (low) */, long 
     }
     if (count > 1) {
         Struct_140a11600_slot* info = (Struct_140a11600_slot*)BSScript_Stack_GetStackFrameVariable((char*)args->parent, args, (void*)1, slot);  // src: GUESS (low)
-        int tag = info->unk00;  // src: GUESS (low)
+        int tag = info->type;  // src: GUESS (low)
         if ((unsigned)tag >= 0x10u) {
             bool inRange = (unsigned)(tag - 0xB) <= 4u || (tag & 1) != 0;  // src: GUESS (low)
             tag = 1;
@@ -437,7 +437,7 @@ char NativeFunction2::InvokeBoolFunction(int* node /* src: GUESS (low) */, long 
                 tag = 0xB;
         }
         if (tag == 5)
-            flag = info->unk08 != 0;
+            flag = info->boolValue != 0;
     }
     Fn fn = (Fn)this->stub;  // src: GUESS (medium)
     long long valid = BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable((unsigned*)node);  // src: GUESS (low)

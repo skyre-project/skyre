@@ -92,7 +92,7 @@ namespace {
 // Struct_1403ed000_form: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403ed000_form {
     unsigned char _pad_0[0x14];
-    unsigned int unk14;  // 14
+    unsigned int formId;  // 14  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403ed000_form) == 0x18, "Struct_1403ed000_form layout");
 }
@@ -398,7 +398,7 @@ void TESResponse::GetAudioFilename(char* dst /* src: GUESS (high) */, void* form
     if (form) {
         unsigned int count = response->responseID;  // src: GUESS (medium)
         if (count)
-            crt_sprintf_s_18990(dst, 0x104, "%08X_%u", form->unk14 & 0xFFFFFF, count);
+            crt_sprintf_s_18990(dst, 0x104, "%08X_%u", form->formId & 0xFFFFFF, count);
         else
             strcpy_s(dst, 0x104, "New Response");
     }

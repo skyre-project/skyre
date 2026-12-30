@@ -7,7 +7,7 @@ namespace {
 // Struct_14100f030_source: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14100f030_source {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* texture;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14100f030_source) == 0x18, "Struct_14100f030_source layout");
 }
@@ -15,7 +15,7 @@ extern "C" void* DAT_143331f30;
 
 extern "C" long long sub_14100f030(char* owner /* src: GUESS (low) */, unsigned int index /* src: GUESS (low) */, Struct_14100f030_source* source /* src: GUESS (low) */) {
     void* handle;  // src: GUESS (low)  out-param filled by the first vtable call
-    char* inner = (char*)source->unk10;  // src: GUESS (medium)
+    char* inner = (char*)source->texture;  // src: GUESS (medium)
     (*(void (**)(void*, void**))(*(char**)inner + 0x38))(inner, &handle);
     ((void (*)(void*, void*, void*))(*(ID3D11DeviceContext_vtbl**)BSGraphics_pContext)->CopyResource)(
         BSGraphics_pContext, handle, *(void**)(owner + (unsigned long long)index * 0x30 + 0xa58));

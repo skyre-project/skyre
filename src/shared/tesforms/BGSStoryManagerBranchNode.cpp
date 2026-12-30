@@ -86,7 +86,7 @@ namespace {
 // Struct_140535660_nextNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140535660_nextNode {
     unsigned char _pad_0[0x30];
-    void* unk30;  // 30
+    void* previousSibling;  // 30  src: GUESS (low) (field of BGSStoryManagerNodeBase)
 };
 }
 namespace {
@@ -301,7 +301,7 @@ __int64 BGSStoryManagerBranchNode::AddChild(BGSStoryManagerNodeBase* child /* sr
             ret = lastIdx;
             if ((int)insertIdx < (int)lastIdx) {
                 Struct_140535660_nextNode* nextNode = (Struct_140535660_nextNode*)((char**)children->items)[insertIdx + 1];  // src: GUESS (medium)
-                nextNode->unk30 = child;
+                nextNode->previousSibling = child;
                 ret = (__int64)children->items;
             }
             child->parent = (BGSStoryManagerBranchNode*)self;

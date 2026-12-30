@@ -16,9 +16,9 @@ namespace {
 // Struct_1410c3200_srcXform: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410c3200_srcXform {
     unsigned char _pad_0[0x10];
-    float unk10;  // 10
+    float rotation;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0xC];
-    float unk20;  // 20
+    float scale;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410c3200_srcXform) == 0x24, "Struct_1410c3200_srcXform layout");
 }
@@ -29,7 +29,7 @@ struct Opaque_1410c2af0_poseBase;
 namespace {
 // Struct_1410c2fa0_elem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410c2fa0_elem {
-    void* unk00;  // 00
+    void* elements;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
     unsigned int unk10;  // 10
     unsigned char _pad_14[0x4];
@@ -91,7 +91,7 @@ void bhkPoseArray::Destruct() {
                 void*** arr = (void***)this->poseA;  // src: GUESS (medium)
                 Struct_1410c2fa0_elem* elem = (Struct_1410c2fa0_elem*)arr[i];  // src: GUESS (medium)
                 if (elem) {
-                    if (elem->unk00) {
+                    if (elem->elements) {
                         BSTArrayHeapAllocator_Deallocate((void**)elem);
                         elem->unk10 = 0;
                     } else {
@@ -182,8 +182,8 @@ void bhkPoseArray::CreatePoseForRagdoll(char* dst /* src: GUESS (low) */, Struct
                     char* poseXforms = *((char***)this->poseA)[poseIdx];  // src: GUESS (low)
                     Struct_1410c3200_srcXform* srcXform = (Struct_1410c3200_srcXform*)(poseXforms + 0x30ULL * (boneIdx - 1));  // src: GUESS (low)
                     _mm_storeu_ps((float*)(out - 0x20), _mm_loadu_ps((const float*)srcXform));
-                    _mm_storeu_ps((float*)(out - 0x10), _mm_loadu_ps(&srcXform->unk10));
-                    _mm_storeu_ps((float*)out, _mm_loadu_ps(&srcXform->unk20));
+                    _mm_storeu_ps((float*)(out - 0x10), _mm_loadu_ps(&srcXform->rotation));
+                    _mm_storeu_ps((float*)out, _mm_loadu_ps(&srcXform->scale));
                 }
             }
             offset += 0x10;

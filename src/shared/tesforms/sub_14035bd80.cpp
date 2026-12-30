@@ -50,7 +50,7 @@ extern "C" char sub_14035bd80(SCRIPT_PARAMETER* apParameters /* name src: FO4_PD
         BGSOpenCloseForm_SetOpenState(apRefObject, isOpen, 1);
     }
     ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];
-    if (tls->unk600) {
+    if (tls->systemOutput) {
         ConsoleLog_PrintLine(g_pConsoleLog, str_SetDefaultOpenF, openFlag);
     }
     return 1;

@@ -24,7 +24,7 @@ extern "C" char sub_14033b110(TESObjectREFR* self /* src: GUESS (medium) */, int
             if (sub_1406a1020(matched) & mask)
                 *((unsigned long long*)outValue) = 0x3ff0000000000000ULL;
             ModuleTlsBlock* tls = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (low) thread-local block
-            if (tls->unk600)
+            if (tls->systemOutput)
                 ConsoleLog_PrintLine(g_pConsoleLog, "IsFurnitureEntryType >> %0.2f", *(double*)outValue);
         }
     }

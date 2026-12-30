@@ -6,8 +6,8 @@ namespace {
 struct Struct_1407a1c10_rec {
     int flags;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];
-    unsigned char unk08[0x40];          // 08  src: SHAPE (embedded object: address only)
-    unsigned int unk48;                 // 48
+    unsigned char entries[0x40];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned int count;                 // 48  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407a1c10_rec) == 0x4C, "Struct_1407a1c10_rec layout");
 }
@@ -18,11 +18,11 @@ extern "C" void BSFixedString_Release(void*);  // 140eb1100
 extern "C" void sub_1407a1c10(Struct_1407a1c10_rec* rec /* src: GUESS (medium) */) {
     typedef void (*elem_fn)(void*);  // src: GUESS (low)
     int flags = rec->flags;  // src: GUESS (low)
-    void** elems = (void**)&rec->unk08;  // src: GUESS (medium)
+    void** elems = (void**)&rec->entries;  // src: GUESS (medium)
     void* head = elems;  // src: GUESS (low)
     if (flags >= 0)
         head = *elems;
-    unsigned* countPtr = &rec->unk48;  // src: GUESS (medium)
+    unsigned* countPtr = &rec->count;  // src: GUESS (medium)
     if (head) {
         if (flags >= 0)
             elems = (void**)*elems;

@@ -110,7 +110,7 @@ namespace {
 // Struct_14087ea10_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14087ea10_owner {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int threatId;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_14087ea10_owner) == 0x18, "Struct_14087ea10_owner layout");
@@ -142,7 +142,7 @@ namespace {
 // Struct_14087eab0_DAT_143254a78: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14087eab0_DAT_143254a78 {
     unsigned char _pad_0[0x28];
-    void* unk28;  // 28
+    void* threatMap;  // 28  src: GUESS (low) (field of CombatManager)
 };
 static_assert(sizeof(Struct_14087eab0_DAT_143254a78) == 0x30, "Struct_14087eab0_DAT_143254a78 layout");
 }
@@ -319,7 +319,7 @@ void CombatBehaviorDodgeThreat::SaveGame(BGSSaveGameBuffer* stream /* src: GUESS
     AITimer_SaveGame(((float*)&self->waitTimer), stream);
     AITimer_SaveGame(((float*)&self->checkThreatTimer), stream);
     Struct_14087ea10_owner* owner = (*(Struct_14087ea10_owner**)&self->threat);  // src: GUESS (medium) optional handle whose count is written
-    unsigned count = owner ? owner->unk10 : 0u;  // src: GUESS (medium) optional count, 0 when absent
+    unsigned count = owner ? owner->threatId : 0u;  // src: GUESS (medium) optional count, 0 when absent
     BGSSaveGameBuffer_SaveFormID_39a80(stream, count, 0u);
     Scope scope((void*)stream);  // src: GUESS (medium) scoped helper, released on exit
     ((Struct_14087ea10_scope_vtbl*)scope.d[0])->unk60(scope.d, ((unsigned char*)&self->pathingRequest));
@@ -337,7 +337,7 @@ void CombatBehaviorDodgeThreat::LoadGame(BGSLoadGameBuffer* src /* src: GUESS (m
     AITimer_LoadGame(&self->checkThreatTimer.startTime, src);
     int count = 0;  // src: GUESS (medium) out-param of sub_140637ab0
     src->ReadTag3(&count);
-    Opaque_14087eab0_cached* cached = (Opaque_14087eab0_cached*)CombatThreatMap_GetThreat(((Struct_14087eab0_DAT_143254a78*)pCombatManager)->unk28, count);  // src: GUESS (low)
+    Opaque_14087eab0_cached* cached = (Opaque_14087eab0_cached*)CombatThreatMap_GetThreat(((Struct_14087eab0_DAT_143254a78*)pCombatManager)->threatMap, count);  // src: GUESS (low)
     setRc((char*)&self->threat, cached);
     PathingStreamLoadGame_ctor((PathingStreamLoadGame*)&frame, src);
     (*(void (**)(void*, char*))((char*)frame.vt[0] + 0x68))(&frame, (char*)&self->pathingRequest);
@@ -359,7 +359,7 @@ void CombatBehaviorDodgeThreat::Exit() {
     char** slot = (char**)&holder->pathingRequest;  // src: GUESS (medium)
     if (*slot) {
         ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
-        Struct_14087e8b0_ctx* ctx = (Struct_14087e8b0_ctx*)tlsBase->unk6A0;  // src: GUESS (low)
+        Struct_14087e8b0_ctx* ctx = (Struct_14087e8b0_ctx*)tlsBase->currentThread;  // src: GUESS (low)
         if (ctx->status != 2) {
             Struct_14087e8b0_node* node = (ctx->controller)->unk20;  // src: GUESS (low)
             uint32_t handleId;  // src: GUESS (low)

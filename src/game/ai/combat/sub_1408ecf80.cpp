@@ -24,7 +24,7 @@ static_assert(sizeof(Struct_1408ecf80_desc) == 0x20, "Struct_1408ecf80_desc layo
 namespace {
 // Struct_1408ecf80_request: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408ecf80_request {
-    char* unk00;  // 00
+    char* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x30];
     long long unk38;  // 38
     unsigned char _pad_40[0x8];
@@ -104,7 +104,7 @@ extern "C" void* sub_1408ecf80(char* owner /* src: GUESS (low) */, char* desc /*
             CombatPath_ctor((CombatPath*)request, (Actor*)owner);  // src: GUESS (low)
             request->unk38 = 0;
             sub_1408eed80(&request->destinations, pathInit);  // src: GUESS (low)
-            request->unk00 = CombatPathT_CombatPathRequestMultiGoal_CombatPathDestinationRefs_vftable;
+            request->vtbl = CombatPathT_CombatPathRequestMultiGoal_CombatPathDestinationRefs_vftable;
         } else {
             request = 0;
         }

@@ -5,7 +5,7 @@ namespace {
 // Struct_140545070_record: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140545070_record {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int count;  // 10  src: GUESS (medium)
 };
 }
 // Walks a 0x18-stride record array in a container, releases each record, optionally finalizes, and zeroes the count.
@@ -31,9 +31,9 @@ extern "C" void sub_140545070(int* container /* src: GUESS (medium) */, char fin
             // release the owned buffer first, then clear the slot's count
             if (*(void**)record) {
                 BSTArrayHeapAllocator_Deallocate(record);
-                ((Struct_140545070_record*)record)->unk10 = 0;
+                ((Struct_140545070_record*)record)->count = 0;
             }
-            BSTArrayBase_dtor_e0ca0((char*)&((Struct_140545070_record*)record)->unk10);
+            BSTArrayBase_dtor_e0ca0((char*)&((Struct_140545070_record*)record)->count);
             BSTArrayHeapAllocator_dtor(record);
             record += 0x18;
             --remaining;

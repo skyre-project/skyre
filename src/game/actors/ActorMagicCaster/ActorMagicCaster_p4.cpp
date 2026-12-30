@@ -34,7 +34,7 @@ namespace {
 // Struct_1405c08e0_actorBase_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1405c08e0_actorBase_h {
     unsigned char _pad_0[0x1C8];
-    unsigned char unk1C8[0x8];  // 1C8
+    unsigned char selectedSpells[0x8];  // 1C8  src: GUESS (low) (field of Actor)
 };
 }
 
@@ -49,7 +49,7 @@ struct Struct_1405c0cd0_ownerActor_h {
 namespace {
 // Struct_1405c0760_DAT_1420b485c_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1405c0760_DAT_1420b485c_el {
-    unsigned int unk00;                 // 00
+    unsigned int actionIndex;                 // 00  src: GUESS (medium)
     unsigned char _pad_4[0xC];          // 04
 };
 }
@@ -58,7 +58,7 @@ namespace {
 // Struct_1405c08e0_GetAVEffect: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1405c08e0_GetAVEffect {
     unsigned char _pad_0[0x88];
-    char* unk88;  // 88
+    char* light;  // 88  src: GUESS (medium)
 };
 }
 
@@ -225,8 +225,8 @@ void ActorMagicCaster::FailCast(int failReason /* src: GUESS (low) */) {
     }
     int castingSourceId = this->castingSource;  // src: GUESS (medium) (casting source enum at +0xF4)
     Actor* casterActor = this->GetCasterAsActor();  // src: GUESS (medium) (vslot 0x60 is GetCasterAsActor)
-    if ((unsigned)(castingSourceId - 3) > 1 && *(unsigned*)&((Struct_1405c0760_DAT_1420b485c_el*)g_ActorMagicCaster_data)[(long long)castingSourceId].unk00 != 0x174)
-        SourceActionMap_DoAction(casterActor, *(int*)&((Struct_1405c0760_DAT_1420b485c_el*)g_ActorMagicCaster_data)[(long long)castingSourceId].unk00);
+    if ((unsigned)(castingSourceId - 3) > 1 && *(unsigned*)&((Struct_1405c0760_DAT_1420b485c_el*)g_ActorMagicCaster_data)[(long long)castingSourceId].actionIndex != 0x174)
+        SourceActionMap_DoAction(casterActor, *(int*)&((Struct_1405c0760_DAT_1420b485c_el*)g_ActorMagicCaster_data)[(long long)castingSourceId].actionIndex);
     this->SetCurrentSpell(0);
     this->flags &= 0xfffffffcu;
 }
@@ -244,8 +244,8 @@ void ActorMagicCaster::Activate() {
         if (Actor_GetCurrentProcessType(casterActor) == 0) {
             int slotIndex = this->castingSource;  // src: GUESS (low)
             Actor* actorBase = this->GetCasterAsActor();  // src: GUESS (low)
-            MagicItem* slotItem = (MagicItem*)(((void**)((Struct_1405c08e0_actorBase_h*)actorBase)->unk1C8)[(long long)slotIndex]);  // src: GUESS (low)
-            if (slotItem) lightSource = (TESObjectLIGH*)((Struct_1405c08e0_GetAVEffect*)(slotItem->MagicItem::GetAVEffect()))->unk88;
+            MagicItem* slotItem = (MagicItem*)(((void**)((Struct_1405c08e0_actorBase_h*)actorBase)->selectedSpells)[(long long)slotIndex]);  // src: GUESS (low)
+            if (slotItem) lightSource = (TESObjectLIGH*)((Struct_1405c08e0_GetAVEffect*)(slotItem->MagicItem::GetAVEffect()))->light;
             if (lightSource) {
                 NiNode* magicNode = this->GetMagicNode();  // src: GUESS (medium)
                 Actor* caster = this->GetCasterAsActor();  // src: GUESS (medium)

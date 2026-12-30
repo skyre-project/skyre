@@ -30,7 +30,7 @@ namespace {
 // Struct_140bf9120_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bf9120_base {
     unsigned char _pad_0[0x40];
-    unsigned char unk40[0x8];  // 40  src: SHAPE (embedded object: address only)
+    unsigned char jobQueues[0x8];  // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bf9120_base) == 0x48, "Struct_140bf9120_base layout");
 }
@@ -45,7 +45,7 @@ struct Struct_140bf9120_self {
     int cpuCustomQueuesBegin;                          // 48
     int cpuTypesQueuesBegin;                          // 4C
     unsigned char _pad_50[0x9];
-    unsigned char unk59[0xB];           // 59
+    unsigned char queueIndex[0xB];           // 59  src: GUESS (medium)
     int numCustomJobs;                          // 64
 };
 static_assert(sizeof(Struct_140bf9120_self) == 0x68, "Struct_140bf9120_self layout");
@@ -109,12 +109,12 @@ void hkJobQueue::setQueueCapacityForJobType(int idx, int newCap) {
     Struct_140bf9120_base* base = (Struct_140bf9120_base*)((char* (*)(void*, void*))hkJobQueue_lockQueue)(self, scratch);
 
     int targetIdx = self->cpuTypesQueuesBegin + idx;
-    RingBuf* rings = (RingBuf*)&base->unk40;
+    RingBuf* rings = (RingBuf*)&base->jobQueues;
     hkQueue_hkJobQueue_JobQueueEntry_setCapacity(&rings[targetIdx], newCap);
 
     int i = 0;
     if (self->numCustomJobs > 0) {
-        unsigned char* pSlot = (unsigned char*)&self->unk59;
+        unsigned char* pSlot = (unsigned char*)&self->queueIndex;
         do {
             RingBuf* rb = &rings[*pSlot];
             int cap = rb->cap;

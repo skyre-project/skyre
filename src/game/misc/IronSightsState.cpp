@@ -59,7 +59,7 @@ namespace {
 // Struct_1408f7970_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408f7970_p {
     unsigned char _pad_0[0x7C];
-    float unk7C;  // 7C
+    float worldRotation;  // 7C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408f7970_p) == 0x80, "Struct_1408f7970_p layout");
 }
@@ -69,7 +69,7 @@ namespace {
 // Struct_1408f79a0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408f79a0_p {
     unsigned char _pad_0[0xA0];
-    unsigned char unkA0[0x8];  // A0  src: SHAPE (embedded object: address only)
+    unsigned char worldTranslate[0x8];  // A0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408f79a0_p) == 0xA8, "Struct_1408f79a0_p layout");
 }
@@ -156,7 +156,7 @@ void IronSightsState::GetRotation_1408f7970(float* object /* src: GUESS (low) */
     SKD_FN(1408f7970);
     Struct_1408f7970_p* p = (Struct_1408f7970_p*)(*(char**)&this->cameraObject);
     if (p) {
-        NiQuaternion_FromRotation(object, &p->unk7C);
+        NiQuaternion_FromRotation(object, &p->worldRotation);
     } else {
         _mm_storeu_ps(object, NiQuaternion_IDENTITY);
     }
@@ -168,7 +168,7 @@ void IronSightsState::GetTranslation_1408f79a0(float* outTranslation /* src: GUE
     SKD_FN(1408f79a0);
     Struct_1408f79a0_p* p = (Struct_1408f79a0_p*)(*(char**)&this->cameraObject);
     if (p) {
-        *(Vec3*)outTranslation = *(const Vec3*)p->unkA0;
+        *(Vec3*)outTranslation = *(const Vec3*)p->worldTranslate;
     } else {
         outTranslation[0] = NiPoint3_ZERO;
         outTranslation[1] = g_HighProcessData_ctor_float;

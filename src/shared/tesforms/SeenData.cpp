@@ -11,7 +11,7 @@ namespace {
 // Struct_140666480_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140666480_this {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char seenBits[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140666480_this) == 0x10, "Struct_140666480_this layout");
 }
@@ -34,7 +34,7 @@ bool SeenData::UpdateSeenData(float* aCoord /* name src: FO4_PDB */, float* aSee
             // bitset is stored as 32-bit words after the 8-byte header
             u64 wordIndex = cellIndex >> 5;  // src: GUESS (medium)
             unsigned int bitMask = 1u << (cellIndex - (unsigned int)(wordIndex << 5));  // src: GUESS (medium)
-            unsigned int wordValue = ((unsigned int*)(((Struct_140666480_this*)this)->unk08))[wordIndex];  // src: GUESS (medium)
+            unsigned int wordValue = ((unsigned int*)(((Struct_140666480_this*)this)->seenBits))[wordIndex];  // src: GUESS (medium)
             if (!(wordValue & bitMask)) {
                 float cellZ, cellX, cellY;  // src: GUESS (low)
                 if (cellIndex >= cellCount) {
@@ -52,7 +52,7 @@ bool SeenData::UpdateSeenData(float* aCoord /* name src: FO4_PDB */, float* aSee
                 float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss((dy * dy + dx * dx) + dz * dz)));  // src: GUESS (low)
                 if (dist >= fSeenDataUpdateRadius)
                     goto LABEL_10;
-                ((unsigned int*)(((Struct_140666480_this*)this)->unk08))[wordIndex] = bitMask | wordValue;
+                ((unsigned int*)(((Struct_140666480_this*)this)->seenBits))[wordIndex] = bitMask | wordValue;
                 cellCount = SeenData_iTotalBitCount;
                 cellSpacing = SeenData_fPosSize;
             }

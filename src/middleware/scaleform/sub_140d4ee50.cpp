@@ -23,7 +23,7 @@ namespace {
 // Struct_140d4ee50_a2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d4ee50_a2 {
     unsigned char _pad_0[0x78];
-    unsigned char unk78[0x8];  // 78  src: SHAPE (embedded object: address only)
+    unsigned char targetValue[0x8];  // 78  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d4ee50_a2) == 0x80, "Struct_140d4ee50_a2 layout");
 }
@@ -67,7 +67,7 @@ extern "C" unsigned long long sub_140d4ee50(GFxMovieRoot* self, Struct_140d3f930
         long long* unk98 = (long long*)pentry->xmlLoader;
         void* copy = movieCtx;
         long long loaderVtable = *unk98;
-        long long targetObject = GASValue_ToObject((char*)((Struct_140d4ee50_a2*)pentry)->unk78, (long long*)movieCtx);
+        long long targetObject = GASValue_ToObject((char*)((Struct_140d4ee50_a2*)pentry)->targetValue, (long long*)movieCtx);
         (*(void (**)(long long*, void*, long long))(loaderVtable + 0x10))(unk98, copy, targetObject);
         if (relref(builtUrl) == 1)
             relcall(builtUrl);

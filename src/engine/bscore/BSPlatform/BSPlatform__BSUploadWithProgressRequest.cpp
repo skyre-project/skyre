@@ -11,8 +11,8 @@ namespace {
 // Struct_1412b3ae0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412b3ae0_self {
     unsigned char _pad_0[0x88];
-    unsigned long long unk88;           // 88
-    unsigned long long unk90;           // 90
+    unsigned long long totalBytes;           // 88  src: GUESS (medium)
+    unsigned long long currentBytes;           // 90  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412b3ae0_self) == 0x98, "Struct_1412b3ae0_self layout");
 }
@@ -44,9 +44,9 @@ void BSPlatform__BSUploadWithProgressRequest::sub_1412b3ac0() {
 float BSPlatform__BSUploadWithProgressRequest::GetProgress() {
     SKD_FN(1412b3ae0);
     const Struct_1412b3ae0_self* self = (const Struct_1412b3ae0_self*)this;
-    const uint64_t total = (uint64_t)self->unk88;
+    const uint64_t total = (uint64_t)self->totalBytes;
     if (total) {
-        const uint64_t current = (uint64_t)self->unk90;
+        const uint64_t current = (uint64_t)self->currentBytes;
         if (current < total) {
             const float fraction = (float)current / (float)total;
             return fraction < 0.95f ? fraction : 0.95f;

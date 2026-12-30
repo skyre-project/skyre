@@ -21,7 +21,7 @@ namespace {
 // Struct_1406f0800_1406f0800: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1406f0800_1406f0800 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20
+    unsigned char handleRefObject[0x8];  // 20  src: GUESS (medium)
 };
 }
 struct TESForm;
@@ -58,7 +58,7 @@ extern "C" bool sub_1406f0800(AIProcess* self /* src: GUESS (high) */, Actor* ac
     if (!target && src) {
         char* o = (char*)new TempRef();  // src: GUESS (medium)
         if (o) {
-            _InterlockedIncrement(&((HRef*)&((Struct_1406f0800_1406f0800*)o)->unk20[0])->rc);
+            _InterlockedIncrement(&((HRef*)&((Struct_1406f0800_1406f0800*)o)->handleRefObject[0])->rc);
             ref.p = o;
         }
         TESForm_SetTemporary((TESForm*)ref.p);

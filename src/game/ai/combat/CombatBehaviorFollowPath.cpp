@@ -10,7 +10,7 @@ namespace {
 // Struct_1408bc1b0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408bc1b0_p {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408bc1b0_p) == 0x10, "Struct_1408bc1b0_p layout");
 }
@@ -21,7 +21,7 @@ namespace {
 struct Struct_1408bc2d0_oldRef {
     long unk00;  // 00
     unsigned char _pad_4[0x4];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408bc2d0_oldRef) == 0xC, "Struct_1408bc2d0_oldRef layout");
 }
@@ -35,7 +35,7 @@ void** CombatBehaviorFollowPath::Construct_1408bc1b0(void* volatile* src) {
     dst->path = *src;
     Opaque_1408bc1b0_p* p = (Opaque_1408bc1b0_p*)*src;
     if (p) {
-        _InterlockedIncrement((volatile long*)((Struct_1408bc1b0_p*)p)->unk08);
+        _InterlockedIncrement((volatile long*)((Struct_1408bc1b0_p*)p)->refCount);
     }
     dst->path = p;
     return (void**)dst;
@@ -53,7 +53,7 @@ void* CombatBehaviorFollowPath::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS
             _InterlockedIncrement((volatile long*)&newRef->_refCount);
         slot->path = newRef;
         if (oldRef) {
-            unsigned int oldCount = _InterlockedExchangeAdd((volatile long*)&oldRef->unk08, 0xFFFFFFFF);  // src: GUESS (medium)
+            unsigned int oldCount = _InterlockedExchangeAdd((volatile long*)&oldRef->refCount, 0xFFFFFFFF);  // src: GUESS (medium)
             newRef = (CombatProjectileAimController*)(uintptr_t)oldCount;
             // Last reference released: call the object's release slot.
             if (oldCount == 1)

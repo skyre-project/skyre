@@ -33,7 +33,7 @@ namespace {
 // Struct_1408d5500_ref: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408d5500_ref {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408d5500_ref) == 0x10, "Struct_1408d5500_ref layout");
 }
@@ -42,7 +42,7 @@ namespace {
 // Struct_1408d5500_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408d5500_this {
     unsigned char _pad_0[0x48];
-    unsigned char unk48[0x8];  // 48  src: SHAPE (embedded object: address only)
+    unsigned char searchPolicy[0x8];  // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408d5500_this) == 0x50, "Struct_1408d5500_this layout");
 }
@@ -89,7 +89,7 @@ static_assert(sizeof(Struct_1408d5880_request) == 0x128, "Struct_1408d5880_reque
 namespace {
 // Struct_1408d5af0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408d5af0_self {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x38];
     void* sharedRef;  // 40  src: GUESS (low)
 };
@@ -159,11 +159,11 @@ void CombatPathT_Generic_FindCover_Standard_None::SaveGame_1408d5500(BGSSaveGame
         _InterlockedIncrement((volatile long*)(refObj + 8));
     (*(void (**)(void*, void*))((char*)helper[0] + 0x60))(helper, &ref);
     void** refPtr = (void**)ref;  // src: GUESS (medium) (same object viewed as a vtable holder)
-    if (ref && _InterlockedExchangeAdd((volatile long*)ref->unk08, -1) == 1)
+    if (ref && _InterlockedExchangeAdd((volatile long*)ref->refCount, -1) == 1)
         ((PolymorphicObject*)refPtr)->DeletingDtor(1);
     PathingStreamSaveGame_dtor(helper);
     CombatObject_Save(buf, (VObj*)*(void**)&this->unk40);
-    CombatPathingSearchPolicyStandard_SaveGame((Struct_14089b3c0*)((Struct_1408d5500_this*)this)->unk48, buf);
+    CombatPathingSearchPolicyStandard_SaveGame((Struct_14089b3c0*)((Struct_1408d5500_this*)this)->searchPolicy, buf);
 }
 // sub_1408d55b0  name: CombatPathT<CombatPathRequestGeneric<CombatPathingGoalPolicyFindCover,CombatPathingSearchPolicyStandard>,CombatPathDestinationNone>::LoadGame  // src: LE_MAP (by vtable slot, confidence: high: slot 0x4 of CombatObject; the LE vtable of the class has the same number of slots and this function there; 48 of 48 other sourced functions in this slot have the name)
 // sub_1408d55b0: refresh refcounted slots +0x38/+0x40 of self from two getters; conditional sub_1408d8fd0 on state 6.
@@ -201,7 +201,7 @@ __int64 CombatPathT_Generic_FindCover_Standard_None::LoadGame_1408d55b0(BGSLoadG
         if (oldRef && _InterlockedExchangeAdd((volatile long*)&oldRef->_refCount, -1) == 1)
             oldRef->DeleteThis();
     }
-    long long result = ((long long (*)(char* self, BGSLoadGameBuffer* r))CombatPathingSearchPolicyStandard_LoadGame)((char*)((Struct_1408d5500_this*)this)->unk48, loadBuf);  // src: GUESS (medium)
+    long long result = ((long long (*)(char* self, BGSLoadGameBuffer* r))CombatPathingSearchPolicyStandard_LoadGame)((char*)((Struct_1408d5500_this*)this)->searchPolicy, loadBuf);  // src: GUESS (medium)
     if ((int)this->state == 6)
         CombatPath_Queue((CombatPath*)this);
     return result;
@@ -341,7 +341,7 @@ void* CombatPathT_Generic_FindCover_Standard_None::Destruct_1408d5af0(char freeM
     SKD_FN(1408d5af0);
     Struct_1408d5af0_self* self = (Struct_1408d5af0_self*)this;  // src: GUESS (high) same object as ((void*)this)
     // reset vptr to this class's vtable before releasing members
-    self->unk00 = CombatPathT_CombatPathingGoalPolicyFindCover_CombatPathingSearchPolicyStandard_vftable;
+    self->vtbl = CombatPathT_CombatPathingGoalPolicyFindCover_CombatPathingSearchPolicyStandard_vftable;
     // CombatPath::Stop: stop the path before the base destructor runs
     ((CombatPath*)self)->Stop();
     // refcounted member at +0x40: drop one ref, destroy when it hits zero

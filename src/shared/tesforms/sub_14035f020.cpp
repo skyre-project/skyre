@@ -27,7 +27,7 @@ extern "C" unsigned int sub_14035f020(SCRIPT_PARAMETER* self /* src: GUESS (low)
     unsigned char calleeResult = IsInDangerousWater_Condition(form, 0, 0, valueOut);  // src: GUESS (medium)
     // TLS block for the current thread; flag at +0x600 gates the log
     ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
-    if (tlsBlock->unk600)
+    if (tlsBlock->systemOutput)
         ConsoleLog_PrintLine(g_pConsoleLog, str_ActorIsInLavaF, *valueOut);
     return (unsigned int)(unsigned char)(calleeResult);
 }

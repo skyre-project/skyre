@@ -7,7 +7,7 @@ namespace {
 // Struct_141051b10_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141051b10_node {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long userData;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141051b10_node) == 0x18, "Struct_141051b10_node layout");
 }
@@ -37,7 +37,7 @@ extern "C" __int64 sub_141051b10(hkpCdBody* self /* src: GUESS (medium) */) {
             __int64 result = (__int64)holder->getContainer();  // src: GUESS (medium)
             if (result) {
                 Struct_141051b10_node* node = (Struct_141051b10_node*)(result - 0x20);  // src: GUESS (low)
-                if (node) return node->unk10;
+                if (node) return node->userData;
             }
         }
     }

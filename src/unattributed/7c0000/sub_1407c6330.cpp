@@ -9,7 +9,7 @@ namespace {
 // Struct_1407c6330_objPtr: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1407c6330_objPtr {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08
+    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
 };
 }
 
@@ -17,7 +17,7 @@ namespace {
 // Struct_1407c6330_parentSlot: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1407c6330_parentSlot {
     unsigned char _pad_0[0x44];
-    float unk44;  // 44
+    float queuedTime;  // 44  src: GUESS (medium)
 };
 }
 
@@ -52,7 +52,7 @@ extern "C" bool sub_1407c6330(clib::BSTArray<void>* heap /* src: GUESS (high) */
         heapData[slotIdx] = *objPtr;
         unsigned long long refObj = *objPtr;  // src: GUESS (medium) object being pushed
         if (refObj)
-            _InterlockedIncrement((volatile long*)&((Struct_1407c6330_objPtr*)refObj)->unk08[0]);  // AddRef on the pushed object
+            _InterlockedIncrement((volatile long*)&((Struct_1407c6330_objPtr*)refObj)->refCount[0]);  // AddRef on the pushed object
         heapData[slotIdx] = refObj;
         if (slotIdx) {
             unsigned curIdx = slotIdx;  // src: GUESS (medium) current position while sifting up
@@ -68,7 +68,7 @@ extern "C" bool sub_1407c6330(clib::BSTArray<void>* heap /* src: GUESS (high) */
                 unsigned parentIdx = (curIdx - 1) >> 1;  // src: GUESS (high) binary heap parent index
                 unsigned long long* arr = (unsigned long long*)heap->data;  // src: GUESS (medium) element array
                 u64* parentSlot = arr + parentIdx;  // src: GUESS (medium) parent entry
-                if (((Struct_1407c6330_parentSlot*)(*parentSlot))->unk44 <= ((ActorKnowledge*)moved)->detectionQueuedTimeStamp.timeStamp)
+                if (((Struct_1407c6330_parentSlot*)(*parentSlot))->queuedTime <= ((ActorKnowledge*)moved)->detectionQueuedTimeStamp.timeStamp)
                     break;
                 u64* curSlot = arr + curIdx;  // src: GUESS (medium) current entry
                 if (!curSlot) {

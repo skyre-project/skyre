@@ -8,7 +8,7 @@ struct Opaque_14043dd90_newData;
 namespace {
 // Struct_14043df90_srcObj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14043df90_srcObj {
-    void* unk00;  // 00
+    void* elements;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];
     unsigned int width;                 // 18  src: GUESS (low)
     unsigned int height;                 // 1C  src: GUESS (low)
@@ -28,7 +28,7 @@ extern "C" Struct_14043b4d0* sub_14043df90(Struct_14043b4d0* self /* src: GUESS 
         // resize the element buffer to width * height before copying
         ResizeUInt32Vector(self, height * width, self);  // src: GUESS (low)
         Opaque_14043dd90_newData* dstData = (Opaque_14043dd90_newData*)self->valuesBegin;  // src: GUESS (medium)
-        void* srcData = srcObj->unk00;  // src: GUESS (medium)
+        void* srcData = srcObj->elements;  // src: GUESS (medium)
         // byte count = rows * cols * 4 (32-bit elements)
         unsigned long long byteCount = (unsigned long long)(self->columnCount * self->rowCount) << 2;  // src: GUESS (medium)
         crt_memcpy(dstData, srcData, byteCount);

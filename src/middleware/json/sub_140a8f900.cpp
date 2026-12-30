@@ -9,7 +9,7 @@
 namespace {
 // Struct_140a8f900_target: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a8f900_target {
-    void* unk00;                        // 00
+    void* entryMap;                        // 00  src: GUESS (low)
     unsigned char type;                // 08  src: GUESS (low)
     unsigned char _pad_9[0x7];
 };
@@ -178,7 +178,7 @@ extern "C" bool sub_140a8f900(Json__CharReaderBuilder* builder /* src: GUESS (me
     } else if (type <= 5) {
         resSize = 0;
     } else if (type == 6) {
-        uint64_t* mapPtr = static_cast<uint64_t*>(target->unk00);
+        uint64_t* mapPtr = static_cast<uint64_t*>(target->entryMap);
         if (mapPtr[1] != 0) {
             TreeNode* n = reinterpret_cast<TreeNode*>(mapPtr[0]);
             if (n->is_nil) {
@@ -205,7 +205,7 @@ extern "C" bool sub_140a8f900(Json__CharReaderBuilder* builder /* src: GUESS (me
             }
         }
     } else if (type == 7) {
-        uint64_t* mapPtr = static_cast<uint64_t*>(target->unk00);
+        uint64_t* mapPtr = static_cast<uint64_t*>(target->entryMap);
         resSize = mapPtr[1];
     } else {
         _wassert(L"false", L"e:\\skyrim10\\sdk10\\jsoncpp\\src\\lib_json\\jsoncpp.cpp", 0xCBBu);

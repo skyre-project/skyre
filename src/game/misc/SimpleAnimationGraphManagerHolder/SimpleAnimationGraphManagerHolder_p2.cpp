@@ -17,9 +17,9 @@
 namespace {
 // Struct_140556360_newTask: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140556360_newTask {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned char refCount[0x30];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of SimpleAnimationGraphManagerLoadingTask)
-    void* unk38;                        // 38
+    void* simpleAnimationGraphManagerLoadingTaskVtbl;                        // 38  src: GUESS (medium)
     unsigned char _pad_40[0x290];
     void* holder;  // 2D0  src: GUESS (medium)
 };
@@ -80,8 +80,8 @@ bool SimpleAnimationGraphManagerHolder::CreateBackgroundSimpleManager(void* unus
         Struct_140556360_newTask* newTask = (Struct_140556360_newTask*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x2D8, 0, 0);  // src: GUESS (medium) (new loading task object)
         if (newTask) {
             IAnimationGraphManagerLoadingTask_ctor_54b90(newTask, g.p[0], priority);
-            newTask->unk00 = SimpleAnimationGraphManagerLoadingTask_vftable;
-            newTask->unk38 = SimpleAnimationGraphManagerLoadingTask_vftable_BSResource_IEntryDB_PostFlushNotify;
+            newTask->vtbl = SimpleAnimationGraphManagerLoadingTask_vftable;
+            newTask->simpleAnimationGraphManagerLoadingTaskVtbl = SimpleAnimationGraphManagerLoadingTask_vftable_BSResource_IEntryDB_PostFlushNotify;
             newTask->holder = this;
         } else {
             newTask = nullptr;

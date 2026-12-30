@@ -27,7 +27,7 @@ namespace {
 // Struct_14150d120_ref: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14150d120_ref {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08
+    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
 };
 }
 
@@ -340,7 +340,7 @@ void ShadowSceneNode::RemoveLight(unsigned long long* ref /* src: GUESS (medium)
             u64* slot = &((unsigned long long*)this->lightQueueRemove.data)[(unsigned long long)idx];  // src: GUESS (medium) element slot
             *slot = *ref;
             unsigned long long o = *ref;  // src: GUESS (medium) counted object pointer
-            if (o) _InterlockedIncrement((long*)&((Struct_14150d120_ref*)o)->unk08[0]);
+            if (o) _InterlockedIncrement((long*)&((Struct_14150d120_ref*)o)->refCount[0]);
             *slot = o;
         }
     }

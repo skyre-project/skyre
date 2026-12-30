@@ -17,7 +17,7 @@ namespace {
 // Struct_1404f80b0_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404f80b0_refObj {
     unsigned char _pad_0[0x80];
-    int unk80;  // 80
+    int refCount;  // 80  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404f80b0_refObj) == 0x84, "Struct_1404f80b0_refObj layout");
 }
@@ -26,7 +26,7 @@ namespace {
 // Struct_1404f81e0_newRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404f81e0_newRef {
     unsigned char _pad_0[0x80];
-    int unk80;  // 80
+    int refCount;  // 80  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404f81e0_newRef) == 0x84, "Struct_1404f81e0_newRef layout");
 }
@@ -36,7 +36,7 @@ namespace {
 struct Struct_1404f81e0_oldRef {
     char* unk00;  // 00
     unsigned char _pad_8[0x78];
-    int unk80;  // 80
+    int refCount;  // 80  src: GUESS (medium)
     unsigned char _pad_84[0x4];
 };
 static_assert(sizeof(Struct_1404f81e0_oldRef) == 0x88, "Struct_1404f81e0_oldRef layout");
@@ -46,8 +46,8 @@ namespace {
 // Struct_1404f8430_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404f8430_p {
     unsigned char _pad_0[0x4];
-    unsigned char unk04[0x4];           // 04  src: SHAPE (embedded object: address only)
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
+    unsigned char y[0x4];           // 04  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char z[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404f8430_p) == 0x10, "Struct_1404f8430_p layout");
 }
@@ -57,7 +57,7 @@ namespace {
 struct Struct_1404f8790_refObj {
     void* unk00;  // 00
     unsigned char _pad_8[0x78];
-    int unk80;  // 80
+    int refCount;  // 80  src: GUESS (medium)
     unsigned char _pad_84[0x4];
 };
 static_assert(sizeof(Struct_1404f8790_refObj) == 0x88, "Struct_1404f8790_refObj layout");
@@ -89,7 +89,7 @@ PathingRequestLOS* PathingRequestLOS::Construct(PathingRequestLOS* src /* src: G
     this->losGridMap = src->losGridMap;
     Struct_1404f80b0_refObj* refObj = (Struct_1404f80b0_refObj*)src->losGridMap;  // src: GUESS (low)
     if (refObj)
-        _InterlockedIncrement((volatile long*)&refObj->unk80);
+        _InterlockedIncrement((volatile long*)&refObj->refCount);
     BSTArrayHeapAllocator_ctor((char*)&this->ignoreLocations);
     BSTArrayBase_ctor((char*)&this->ignoreLocations.size);
     this->ignoreLocationRadius = src->ignoreLocationRadius;
@@ -116,9 +116,9 @@ long long PathingRequestLOS::CopyTo(PathingRequestLOS* apDest /* name src: FO4_P
     Struct_1404f81e0_oldRef* oldRef = (Struct_1404f81e0_oldRef*)apDest->losGridMap;  // src: GUESS (medium)
     if ((char*)newRef != (char*)oldRef) {
         if (newRef)
-            _InterlockedIncrement((volatile long*)&newRef->unk80);
+            _InterlockedIncrement((volatile long*)&newRef->refCount);
         apDest->losGridMap = newRef;
-        if (oldRef && _InterlockedExchangeAdd((volatile long*)&oldRef->unk80, -1) == 1)
+        if (oldRef && _InterlockedExchangeAdd((volatile long*)&oldRef->refCount, -1) == 1)
             ((PolymorphicObject*)oldRef)->DeletingDtor(1);
     }
     BSTArray_CopyTo_f8520(&apDest->ignoreLocations, &this->ignoreLocations);
@@ -185,8 +185,8 @@ __int64 PathingRequestLOS::Load(BSPathingStreamRead* ser /* src: FO4_PDB */ /* s
         do {
             Struct_1404f8430_p* p = (Struct_1404f8430_p*)((char*)(*(void**)&this->ignoreLocations) + 12 * i);  // src: GUESS (medium)
             ser->DoRead_1(p);
-            ser->DoRead_1(&p->unk04);
-            ser->DoRead_1(&p->unk08);
+            ser->DoRead_1(&p->y);
+            ser->DoRead_1(&p->z);
             i++;
         } while (i < count);
     }
@@ -209,7 +209,7 @@ PathingRequestLOS* PathingRequestLOS::DeletingDtor(unsigned int flags /* src: GU
     }
     ((void (*)(void*))BSTArrayHeapAllocator_dtor)(&this->ignoreLocations);
     Struct_1404f8790_refObj* refObj = (Struct_1404f8790_refObj*)this->losGridMap;  // src: GUESS (medium)
-    if (refObj && _InterlockedExchangeAdd((volatile long*)&refObj->unk80, -1) == 1) {
+    if (refObj && _InterlockedExchangeAdd((volatile long*)&refObj->refCount, -1) == 1) {
         void** vt = (void**)refObj->unk00;  // src: GUESS (high)
         ((PolymorphicObject*)refObj)->DeletingDtor(1);
     }

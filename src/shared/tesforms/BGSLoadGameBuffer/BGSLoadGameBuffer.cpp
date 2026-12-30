@@ -24,7 +24,7 @@ namespace {
 // Struct_1406379f0_a1: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1406379f0_a1 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10
+    unsigned char bufferCapacity[0x8];  // 10  src: GUESS (low)
 };
 }
 
@@ -136,7 +136,7 @@ struct Opaque_1407dac80_extra;
 namespace {
 // Struct_1406e4030_p0: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406e4030_p0 {
-    unsigned char unk00;  // 00
+    unsigned char key;  // 00  src: GUESS (low)
     unsigned char _pad_1[0x7];
 };
 static_assert(sizeof(Struct_1406e4030_p0) == 0x8, "Struct_1406e4030_p0 layout");
@@ -650,7 +650,7 @@ void BGSLoadGameBuffer::sub_1406e4030(unsigned long long* outTable /* src: GUESS
         unsigned char* data = A.data;  // src: GUESS (medium)
         Struct_1406e4030_p0* firstEntry = (Struct_1406e4030_p0*)A.data;  // src: GUESS (low)
         for (;;) {
-            unsigned char pivot = firstEntry->unk00;  // src: GUESS (medium)
+            unsigned char pivot = firstEntry->key;  // src: GUESS (medium)
             bool restart = false;  // src: GUESS (medium)
             do {
                 if (data[hi] <= pivot) {
@@ -773,7 +773,7 @@ void BGSLoadGameBuffer::sub_1406e4460(unsigned long long* outArray /* src: GUESS
         unsigned char* sortData = sortedIds.data;  // src: GUESS (medium)
         Struct_1406e4030_p0* pivotPtr = (Struct_1406e4030_p0*)sortedIds.data;  // src: GUESS (medium)
         for (;;) {
-            unsigned char pivotVal = pivotPtr->unk00;  // src: GUESS (medium)
+            unsigned char pivotVal = pivotPtr->key;  // src: GUESS (medium)
             bool swapped = false;  // src: GUESS (medium)
             do {
                 if (sortData[hi] <= pivotVal) {
@@ -877,7 +877,7 @@ void BGSLoadGameBuffer::SetBuffer(char* src /* src: GUESS (medium) */, int value
     SKD_FN(1406379f0);
     // 16 bytes from src land on buffer+unk10; 8 bytes from src+0x10 land on bufferCapacity+unk1C
     _mm_storeu_ps((float*)&this->buffer, _mm_loadu_ps((const float*)src));
-    _mm_store_sd((double*)&this->bufferCapacity, _mm_load_sd((const double*)&((Struct_1406379f0_a1*)src)->unk10[0]));
+    _mm_store_sd((double*)&this->bufferCapacity, _mm_load_sd((const double*)&((Struct_1406379f0_a1*)src)->bufferCapacity[0]));
     this->bufferSize = value;
     this->bufferPosition = position;
 }

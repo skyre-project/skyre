@@ -11,7 +11,7 @@ namespace {
 // Struct_1405e8af0_temp: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405e8af0_temp {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+    unsigned char soundCategory[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405e8af0_temp) == 0x38, "Struct_1405e8af0_temp layout");
 }
@@ -36,7 +36,7 @@ extern "C" void sub_1405e8af0() {
         TESForm* temp = BGSDefaultObjectManager_GetDefaultObject(0x92);  // src: GUESS (medium)
         if (temp) {
             char tmp[16];
-            InitPointerHolder(tmp, ((Struct_1405e8af0_temp*)temp)->unk30);
+            InitPointerHolder(tmp, ((Struct_1405e8af0_temp*)temp)->soundCategory);
             BSSoundCategoryHandle_SetFrequency(tmp, scaled);
         }
         g_Main_UpdateScaledSettingValue_float = scaled;

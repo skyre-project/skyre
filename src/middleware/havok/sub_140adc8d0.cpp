@@ -8,9 +8,9 @@ namespace {
 // Struct_140adc8d0_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140adc8d0_a1 {
     unsigned char _pad_0[0x40];
-    float unk40;  // 40
+    float duration;  // 40  src: GUESS (medium)
     unsigned char _pad_44[0x8];
-    signed char unk4C;  // 4C
+    signed char syncPointCount;  // 4C  src: GUESS (medium)
     unsigned char _pad_4D[0x3];
 };
 static_assert(sizeof(Struct_140adc8d0_a1) == 0x50, "Struct_140adc8d0_a1 layout");
@@ -31,8 +31,8 @@ struct Ent {
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" int sub_140adc8d0(char* syncInfo /* src: GUESS (medium) */, Req* req /* src: GUESS (medium) */, float* localTime /* src: GUESS (low) */) {
     Ent* tab = (Ent*)syncInfo;
-#define COUNT (((Struct_140adc8d0_a1*)syncInfo)->unk4C)
-#define CYC (((Struct_140adc8d0_a1*)syncInfo)->unk40)
+#define COUNT (((Struct_140adc8d0_a1*)syncInfo)->syncPointCount)
+#define CYC (((Struct_140adc8d0_a1*)syncInfo)->duration)
     int k0 = req->k0;
     int k1 = req->k1;
     int i = 0;

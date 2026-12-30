@@ -11,7 +11,7 @@ namespace {
 // Struct_1407b3bc0_state: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407b3bc0_state {
     unsigned char _pad_0[0x27];
-    char unk27;  // 27
+    char isHoldingPOV;  // 27  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1407b3bc0_state) == 0x28, "Struct_1407b3bc0_state layout");
 }
@@ -56,7 +56,7 @@ char TogglePOVHandler::ProcessButton(ButtonEvent* timing__p /* src: GUESS (low) 
 LABEL_9:
     held = 0;
 LABEL_10:
-    ((Struct_1407b3bc0_state*)state)->unk27 = held;
+    ((Struct_1407b3bc0_state*)state)->isHoldingPOV = held;
     if (timing->value == 0.0f && timing->heldDownSecs >= 0.0f)
         *(char*)&this->pressRegistered = 0;
     return held;  // src: GUESS (low)

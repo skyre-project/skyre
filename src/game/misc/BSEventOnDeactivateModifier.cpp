@@ -12,7 +12,7 @@
 namespace {
 // Struct_140bb74e0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bb74e0_self {
-    char* unk00;  // 00
+    char* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x30];
     unsigned char name[0x8];  // 38  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BSEventOnDeactivateModifier)
 };
@@ -23,9 +23,9 @@ namespace {
 // Struct_140bb75c0_mapper: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bb75c0_mapper {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* idArray;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char idMap[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bb75c0_mapper) == 0x28, "Struct_140bb75c0_mapper layout");
 }
@@ -89,13 +89,13 @@ BSEventOnDeactivateModifier* BSEventOnDeactivateModifier::Construct_140bb74e0() 
     this->cachedBindables.size = 0;
     this->cachedBindables.capacityAndFlags = 0x80000000u;
     *(char*)&this->areBindablesCached = 0;
-    self->unk00 = hkbNode_vftable;
+    self->vtbl = hkbNode_vftable;
     this->userData = 0;
     hkStringPtr_ctor_a76c0((char*)&self->name);  // src: GUESS (low)
     this->id = 0xFFFF;
     this->cloneState = 0;
     *(char*)&this->enable = 1;
-    self->unk00 = BSEventOnDeactivateModifier_vftable;
+    self->vtbl = BSEventOnDeactivateModifier_vftable;
     this->eventId = -1;
     this->eventPayload = nullptr;
     this->userData |= 3;
@@ -140,10 +140,10 @@ void BSEventOnDeactivateModifier::Deactivate(Struct_140bb75c0* arContext /* name
     if (mapper) {
         if (rb->useTable) {
             if (idx >= 0) {
-                idx = ((int32_t*)(mapper->unk10))[idx];
+                idx = ((int32_t*)(mapper->idArray))[idx];
             }
         } else if (idx >= 0) {
-            idx = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(&mapper->unk20, idx + 1, ~0ULL);
+            idx = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(&mapper->idMap, idx + 1, ~0ULL);
         }
     }
 

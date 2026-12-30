@@ -8,7 +8,7 @@ namespace {
 // Struct_14109fa50_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14109fa50_self {
     unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
+    unsigned short memSize;  // 08  src: GUESS (low)
     unsigned char _pad_A[0x6];
 };
 static_assert(sizeof(Struct_14109fa50_self) == 0x10, "Struct_14109fa50_self layout");
@@ -26,7 +26,7 @@ extern "C" __declspec(dllimport) void* TlsGetValue(unsigned long);
 extern "C" unsigned int DAT_14325a844;
 
 extern "C" __int64 sub_14109fa50(Struct_14109fa50_self* self /* src: GUESS (low) */, unsigned int defaultArg /* src: GUESS (medium) */) {
-    unsigned int word = self->unk08;  // src: GUESS (medium) word at +0x08
+    unsigned int word = self->memSize;  // src: GUESS (medium) word at +0x08
     try {
         hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);  // src: GUESS (medium) thread-local state block
         char* obj = (char*)tls->heap;  // src: GUESS (medium) per-thread current object

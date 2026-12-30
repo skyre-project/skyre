@@ -7,7 +7,7 @@ namespace {
 // Struct_140d7d450_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d7d450_self {
     unsigned char _pad_0[0x10];
-    void* unk10;                        // 10
+    void* resource;                        // 10  src: GUESS (medium)
     void* unk18;                        // 18
 };
 static_assert(sizeof(Struct_140d7d450_self) == 0x20, "Struct_140d7d450_self layout");
@@ -23,7 +23,7 @@ extern "C" void* sub_140d7d450(void** weakHolder /* src: GUESS (medium) */, unsi
     void* unk18 = self->unk18;
     if (unk18)
         RefCountImpl_Release(unk18);
-    void* unk10 = self->unk10;
+    void* unk10 = self->resource;
     if (unk10)
         GFxResource_Release_07fb0((void**)unk10);
     GRefCountImplCore_dtor_f3100(weakHolder);

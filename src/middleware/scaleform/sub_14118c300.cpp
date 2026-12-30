@@ -10,7 +10,7 @@ namespace {
 // Struct_14118c300_a1_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14118c300_a1_h {
     unsigned char _pad_0[0xE8];
-    unsigned char unkE8[0x8];  // E8
+    unsigned char inputLayouts[0x8];  // E8  src: GUESS (medium)
 };
 }
 
@@ -33,7 +33,7 @@ namespace {
 // Struct_14118c300_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14118c300_a1 {
     unsigned char _pad_0[0x110];
-    unsigned char unk110[0x8];  // 110  src: SHAPE (embedded object: address only)
+    unsigned char filterInputLayout[0x8];  // 110  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14118c300_a1) == 0x118, "Struct_14118c300_a1 layout");
 }
@@ -79,7 +79,7 @@ extern "C" char sub_14118c300(char* a1) {
         if (!DAT_1433407c0[index - 1]) goto L9;
         {
             long long layoutIndex = 2LL * *cursor;
-            vertexShaderSlot = (Q*)&((Struct_14118c300_a1_el*)((Struct_14118c300_a1_h*)a1)->unkE8)[*cursor];
+            vertexShaderSlot = (Q*)&((Struct_14118c300_a1_el*)((Struct_14118c300_a1_h*)a1)->inputLayouts)[*cursor];
             if (*srcCursor) goto L9;
             unsigned idx = index - 1;
             shaderCode = DAT_141aafa48[idx];
@@ -117,7 +117,7 @@ L19:
                 Q filterCodeSize = DAT_141aafaa0[innerIndex];
                 Q filterCode = DAT_1420d36b0[innerIndex];
                 if (!((Fn5)VT(0x60))(DEV, filterCode, filterCodeSize, 0, filterShaderSlot) &&
-                    (*(Q*)((Struct_14118c300_a1*)a1)->unk110 ||
+                    (*(Q*)((Struct_14118c300_a1*)a1)->filterInputLayout ||
                      !((Fn6)VT(0x58))(DEV, DAT_1420d3640[0], ((unsigned*)DAT_1420d3640)[2], filterCode, filterCodeSize, a1 + 0x110))) {
                     // fall to the next slot
                 } else {

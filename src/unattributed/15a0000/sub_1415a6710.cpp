@@ -13,7 +13,7 @@ static_assert(sizeof(Struct_1415a6710_cur) == 0x38, "Struct_1415a6710_cur layout
 namespace {
 // Struct_1415a6710_elems: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415a6710_elems {
-    void* unk00;  // 00
+    void* entries;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415a6710_elems) == 0x8, "Struct_1415a6710_elems layout");
 }
@@ -67,7 +67,7 @@ struct Elem : Base {
 
 extern "C" void sub_1415a6710(Struct_1415a6710_elems* elems /* src: GUESS (medium) */, unsigned first /* src: GUESS (medium) */, unsigned count /* src: GUESS (high) */) {
     if (count == 0) return;
-    Elem* cur = (Elem*)((unsigned long long)first * 48 + (unsigned long long)elems->unk00);  // src: GUESS (medium)
+    Elem* cur = (Elem*)((unsigned long long)first * 48 + (unsigned long long)elems->entries);  // src: GUESS (medium)
     u64 remaining = count;  // src: GUESS (high)
     do {
         cur->~Elem();

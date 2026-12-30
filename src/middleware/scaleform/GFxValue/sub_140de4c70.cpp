@@ -5,7 +5,7 @@ namespace {
 // Struct_140de4c70_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140de4c70_self {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int intValue;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140de4c70_self) == 0xC, "Struct_140de4c70_self layout");
 }
@@ -16,5 +16,5 @@ extern "C" void sub_140de4c70(Struct_140de4c70_self* self, int v) {
         GASValue_DropRefs((unsigned char*)self);
     }
     ((unsigned char*)self)[0] = 4;
-    self->unk08 = v;
+    self->intValue = v;
 }

@@ -22,7 +22,7 @@ static_assert(sizeof(Struct_140bcf690_bucket) == 0x20, "Struct_140bcf690_bucket 
 namespace {
 // Struct_140bcf690_e: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bcf690_e {
-    unsigned long long unk00;           // 00
+    unsigned long long key;           // 00  src: GUESS (medium)
     unsigned int eventIndex;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     unsigned long long next;  // 10  src: GUESS (medium)
@@ -60,7 +60,7 @@ extern "C" bool sub_140bcf690(BShkbAnimationGraph* self, unsigned long long* eve
             if (bucket) {
                 Struct_140bcf690_e* e = &((Struct_140bcf690_e*)bucket)[(keyHash & (unsigned)(d->eventIdMapCapacity - 1))];
                 if (e->next) {
-                    while (e->unk00 != *eventKey) {
+                    while (e->key != *eventKey) {
                         e = (Struct_140bcf690_e*)e->next;
                         if ((unsigned long long)e == (unsigned long long)d->eventIdMapSentinel)
                             return handled;

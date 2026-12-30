@@ -43,7 +43,7 @@ namespace {
 // Struct_1410b2670_body: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410b2670_body {
     unsigned char _pad_0[0x44];
-    unsigned char unk44;  // 44
+    unsigned char weldingType;  // 44  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410b2670_body) == 0x45, "Struct_1410b2670_body layout");
 }
@@ -93,7 +93,7 @@ namespace {
 // Struct_1410b2610_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410b2610_target {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* moppCode;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410b2610_target) == 0x18, "Struct_1410b2610_target layout");
 }
@@ -153,7 +153,7 @@ static_assert(sizeof(Struct_1410b2b60_p2) == 0x78, "Struct_1410b2b60_p2 layout")
 namespace {
 // Struct_1410b2d60_scaledShape: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410b2d60_scaledShape {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned short memSize;               // 08  src: GUESS (medium)
     unsigned char _pad_A[0x66];
     void* moppCode;  // 70  src: GUESS (low)
@@ -274,10 +274,10 @@ struct TagScope_1410b2d60 {
     unsigned old;  // src: GUESS (low)
     TagScope_1410b2d60() {
         base = *(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);
-        old = ((ModuleTls*)base)->allocTag;
-        ((ModuleTls*)base)->allocTag = 0x39;
+        old = ((ModuleTls*)base)->memContext;
+        ((ModuleTls*)base)->memContext = 0x39;
     }
-    ~TagScope_1410b2d60() { ((ModuleTls*)base)->allocTag = old; }
+    ~TagScope_1410b2d60() { ((ModuleTls*)base)->memContext = old; }
 };
 }
 namespace {
@@ -412,7 +412,7 @@ long long bhkMoppBvTreeShape::LoadBinary(BSStream* input /* src: GUESS (low) */)
     Struct_1410b2610_target* target = (Struct_1410b2610_target*)this->CreateCinfo(&vtblOut);  // src: GUESS (medium) object returned by vslot 0x178
     Opaque_1410b2610_outValue* outValue = nullptr;  // src: GUESS (medium) out-value of sub_141094b10, stored into target+0x10
     long long callResult = hkpMoppCode_Load(input, (void**)&outValue);  // src: GUESS (medium) return value passed through
-    target->unk10 = outValue;
+    target->moppCode = outValue;
     return callResult;  // src: GUESS (low)
 }
 
@@ -425,7 +425,7 @@ void bhkMoppBvTreeShape::LinkObject(BSStream* param2 /* src: GUESS (low) */) {
     if (refObj) {
         hkpTriSampledHeightFieldCollection* body = (hkpTriSampledHeightFieldCollection*)*(char**)&((hkpMoppBvTreeShape*)refObj)->child.childShape;  // src: GUESS (low) body/owner at +0x58
         if (body) {
-            if ((int)body->type == 0x10 && (((Struct_1410b2670_body*)body)->unk44) == 6) {
+            if ((int)body->type == 0x10 && (((Struct_1410b2670_body*)body)->weldingType) == 6) {
                 hkpMeshWeldingUtility_computeWeldingInfo(body, (hkpTriSampledHeightFieldBvTreeShape*)refObj, 0, true, false);
                 Struct_141068740* parent = (Struct_141068740*)body->userData;  // src: GUESS (low) parent of body
                 Struct_1410b2670_flagOwner* flagOwner = (Struct_1410b2670_flagOwner*)parent->unk28;  // src: GUESS (low) holds flag at +0xf0
@@ -608,12 +608,12 @@ long long bhkMoppBvTreeShape::Init(void* input /* src: GUESS (medium) */) {
     Struct_1410b2d60_scaledShape* scaledShape = (Struct_1410b2d60_scaledShape*)alloc2->blockAlloc(0x80u);  // src: GUESS (medium)
     scaledShape->memSize = 0x80;
     hkpMoppBvTreeShape_ctor_41320(scaledShape, rec->ownerNode, codeBuf);
-    scaledShape->unk00 = hkScaledMoppBvTreeShape_vftable;
+    scaledShape->vtbl = hkScaledMoppBvTreeShape_vftable;
     scaledShape->moppCode = moppCode;
     if (moppCode) moppCode->AddReference();
 
     hkpShape* ownerNode = (hkpShape*)rec->ownerNode;  // src: GUESS (medium)
-    if (ownerNode && (int)ownerNode->type == 0x10 && ((Struct_1410b2670_body*)ownerNode)->unk44 == 6) {
+    if (ownerNode && (int)ownerNode->type == 0x10 && ((Struct_1410b2670_body*)ownerNode)->weldingType == 6) {
         hkpMeshWeldingUtility_computeWeldingInfo((hkpTriSampledHeightFieldCollection*)ownerNode, (hkpTriSampledHeightFieldBvTreeShape*)scaledShape, 0, true, false);
         Struct_141068740* rigidBody = (Struct_141068740*)ownerNode->userData;  // src: GUESS (low)
         Struct_1410b2670_flagOwner* subObj = (Struct_1410b2670_flagOwner*)rigidBody->unk28;  // src: GUESS (low)
@@ -745,7 +745,7 @@ void bhkMoppBvTreeShape::Destruct_1402b4e20() {
     try {
         // Per-thread slot used as a tag while the teardown runs.
         ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[(unsigned)(*(int*)&g_tls_index)];  // src: GUESS (medium)
-        int* tag = (int*)&tls->allocTag;  // src: GUESS (medium)
+        int* tag = (int*)&tls->memContext;  // src: GUESS (medium)
         int saved = *tag;  // src: GUESS (medium)
         *tag = 0x6c;
         char** slot = (char**)&((Struct_1402b4e20_obj_3*)obj)->refSlots;  // src: GUESS (medium)

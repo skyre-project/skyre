@@ -10,7 +10,7 @@ namespace {
 struct Struct_1410487f0_entry {
     unsigned long threadID;  // 00
     unsigned char _pad_4[0x4];
-    void* unk08;  // 08
+    void* havokThread;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410487f0_entry) == 0x10, "Struct_1410487f0_entry layout");
 }
@@ -43,8 +43,8 @@ void bhkOnExitCallback::operator()() {
         Struct_1410487f0_entry* entry = (Struct_1410487f0_entry*)g_InitStaticCriticalSectionAndTable_data_2;  // src: GUESS (medium)
         for (int index = 0; index < g_InitStaticCriticalSectionAndTable_count; ++index, ++entry) {  // src: GUESS (high)
             if (GetCurrentThreadId() == entry->threadID) {
-                HavokThread_QuitMemory(entry->unk08);
-                Struct_1410a1030* obj = (Struct_1410a1030*)entry->unk08;  // src: GUESS (medium)
+                HavokThread_QuitMemory(entry->havokThread);
+                Struct_1410a1030* obj = (Struct_1410a1030*)entry->havokThread;  // src: GUESS (medium)
                 if (obj) {
                     HavokThread_dtor(obj);
                     operator_delete_sized(obj, 0x258);

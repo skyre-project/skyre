@@ -21,7 +21,7 @@ namespace {
 // Struct_140914af0_candidate: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140914af0_candidate {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int formId;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140914af0_candidate) == 0x18, "Struct_140914af0_candidate layout");
@@ -31,7 +31,7 @@ namespace {
 // Struct_140914af0_requiredKey: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140914af0_requiredKey {
     unsigned char _pad_0[0x14];
-    unsigned int unk14;  // 14
+    unsigned int formId;  // 14  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140914af0_requiredKey) == 0x18, "Struct_140914af0_requiredKey layout");
 }
@@ -151,7 +151,7 @@ extern "C" bool sub_140914af0(FilterParams* filter /* src: GUESS (medium) */, En
         if (requiredKey) {
             while (node && node->item) {
                 Struct_140914af0_candidate* candidate /* src: GUESS (medium) */ = (Struct_140914af0_candidate*)BaseExtraList_GetExtraByType_0x8e((char*)node->item);
-                if (candidate && candidate->unk10 == requiredKey->unk14) {
+                if (candidate && candidate->formId == requiredKey->formId) {
                     void* item = node->item;
                     int16_t itemCount /* src: GUESS (medium) */ = ExtraDataList_GetCount_648f0(item);
                     SimpleListNode* head = entry->extraList;

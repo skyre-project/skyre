@@ -43,7 +43,7 @@ namespace {
 // Struct_TagGuard_TlsBlk: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_TagGuard_TlsBlk {
     unsigned char _pad_0[0x768];
-    int unk768;  // 768
+    int memContext;  // 768  // src: LE_MAP (etMemContextS)
 };
 }
 extern "C" char vtbl_14191c1e0[];
@@ -97,11 +97,11 @@ struct TagGuard {
     int saved;
     TagGuard() {
         ModuleTls* tb = (ModuleTls*)TlsBlk();
-        saved = tb->allocTag;
-        tb->allocTag = 0x72;
+        saved = tb->memContext;
+        tb->memContext = 0x72;
     }
     ~TagGuard() {
-        ((Struct_TagGuard_TlsBlk*)(TlsBlk()))->unk768 = saved;
+        ((Struct_TagGuard_TlsBlk*)(TlsBlk()))->memContext = saved;
     }
 };
 }

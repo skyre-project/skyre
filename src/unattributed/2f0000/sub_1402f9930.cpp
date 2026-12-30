@@ -7,7 +7,7 @@ namespace {
 // Struct_1402f9930_a0: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 1 accesses, class not known)
 struct Struct_1402f9930_a0 {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long capacity;  // 08  src: GUESS (medium)
 };
 }
 
@@ -24,7 +24,7 @@ extern "C" void sub_1402f9930(long long* self, s64* val) {
     {
         // (fix 2026-10-27 functor sweep: retail {vtbl_1417e16e8, array} pair instead of an invented C++ functor)
         AllocFunctor fn = {vtbl_1417e16e8, self};  // src: GUESS (medium) (allocator functor passed to the grow call)
-        idx = BSTArrayBase_AddUninitialized(self + 2, &fn, ((Struct_1402f9930_a0*)self)->unk08, 8);
+        idx = BSTArrayBase_AddUninitialized(self + 2, &fn, ((Struct_1402f9930_a0*)self)->capacity, 8);
     }
     if (idx != 0xffffffffu) {
         s64* d = &((s64*)(*self))[(unsigned long long)idx];  // src: GUESS (medium) (element slot address)

@@ -12,7 +12,7 @@ namespace {
 // Struct_140c79a50_tls: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c79a50_tls {
     unsigned char _pad_0[0x58];
-    char* unk58;  // 58
+    char* heap;  // 58  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c79a50_tls) == 0x60, "Struct_140c79a50_tls layout");
 }
@@ -29,14 +29,14 @@ struct Opaque_140c79a50_a2;  // src: SHAPE (opaque placeholder: the pointer is o
 extern "C" void* sub_140c79a50(Opaque_140c79a50_a1* bodyA, Opaque_140c79a50_a2* bodyB, void* input, hkpSimpleConstraintContactMgr* mgr) {
     if (mgr) {
         Struct_140c79a50_tls* tls = (Struct_140c79a50_tls*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        hkpPredGskfAgent* predGskfAgent = (hkpPredGskfAgent*)((hkMemoryAllocator*)tls->unk58)->blockAlloc(0x90);
+        hkpPredGskfAgent* predGskfAgent = (hkpPredGskfAgent*)((hkMemoryAllocator*)tls->heap)->blockAlloc(0x90);
         predGskfAgent->memSizeAndFlags = 0x90;
         hkpGskfAgent_ctor(predGskfAgent, bodyA, bodyB, mgr);
         *(void**)predGskfAgent = hkpPredGskfAgent_vftable;
         return predGskfAgent;
     } else {
         Struct_140c79a50_tls* tls = (Struct_140c79a50_tls*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        hkpGskBaseAgent* memory = (hkpGskBaseAgent*)((hkMemoryAllocator*)tls->unk58)->blockAlloc(0x40);
+        hkpGskBaseAgent* memory = (hkpGskBaseAgent*)((hkMemoryAllocator*)tls->heap)->blockAlloc(0x40);
         memory->memSizeAndFlags = 0x40;
         return hkpGskBaseAgent_ctor(memory, bodyA, bodyB, 0);
     }

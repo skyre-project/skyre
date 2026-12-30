@@ -14,7 +14,7 @@ static_assert(sizeof(Struct_140fffea0_unk00_el) == 0x10, "Struct_140fffea0_unk00
 namespace {
 // Struct_140fffea0_records: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fffea0_records {
-    Struct_140fffea0_unk00_el* unk00;  // 00
+    Struct_140fffea0_unk00_el* entries;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fffea0_records) == 0x8, "Struct_140fffea0_records layout");
 }
@@ -26,7 +26,7 @@ extern "C" char DAT_141b58020[];
 extern "C" char** sub_140fffea0(Struct_140fffea0_records* records /* src: GUESS (medium) */, unsigned index /* src: GUESS (medium) */, unsigned count /* src: GUESS (medium) */) {
     char** lastResult;  // src: GUESS (medium)
     if (count) {
-        char* record = (char*)(records->unk00)[index].unk00;  // src: GUESS (medium)
+        char* record = (char*)(records->entries)[index].unk00;  // src: GUESS (medium)
         u64 remaining = count;  // src: GUESS (medium)
         do {
             *(int*)record = 0;

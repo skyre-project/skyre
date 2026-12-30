@@ -35,7 +35,7 @@ namespace {
 // Struct_140fc7ca0_ret: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140fc7ca0_ret {
     unsigned char _pad_0[0x38];
-    unsigned int unk38;  // 38
+    unsigned int childCount;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fc7ca0_ret) == 0x3C, "Struct_140fc7ca0_ret layout");
 }
@@ -119,7 +119,7 @@ namespace {
 // Struct_140fc7a50_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fc7a50_self {
     unsigned char _pad_0[0x30];
-    unsigned int unk30;  // 30
+    unsigned int additionalParents;  // 30  src: GUESS (low) (field of QueuedFile)
     unsigned char _pad_34[0x4];
 };
 static_assert(sizeof(Struct_140fc7a50_self) == 0x38, "Struct_140fc7a50_self layout");
@@ -205,7 +205,7 @@ long long QueuedFile::Cancel(int previousState /* src: GUESS (medium) */, Opaque
     } else {
         ret = this->children;
         if (ret) {
-            unsigned int numChildren = ((Struct_140fc7ca0_ret*)ret)->unk38;  // child count of the array header (src: GUESS (low))
+            unsigned int numChildren = ((Struct_140fc7ca0_ret*)ret)->childCount;  // child count of the array header (src: GUESS (low))
             if (numChildren) {
                 u64 remaining = numChildren;
                 do {
@@ -396,6 +396,6 @@ unsigned int QueuedFile::BeginQueuing() {
 bool QueuedFile::QQueueing() {
     SKD_FN(140fc7a50);
     const Struct_140fc7a50_self* self /* src: GUESS (medium) */ = (const Struct_140fc7a50_self*)this;
-    int field = *(const volatile int*)&self->unk30;  // src: GUESS (high)
+    int field = *(const volatile int*)&self->additionalParents;  // src: GUESS (high)
     return field == 1;  // src: GUESS (low)
 }

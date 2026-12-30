@@ -42,7 +42,7 @@ namespace {
 // Struct_140cd5300_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cd5300_ref {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int _refCount;  // 08  src: GUESS (low) (field of NiRefObject)
 };
 static_assert(sizeof(Struct_140cd5300_ref) == 0xC, "Struct_140cd5300_ref layout");
 }
@@ -380,10 +380,10 @@ char* BSGameSound::Destruct_140cd5300(char flags /* src: GUESS (medium) */) {
     Struct_140cd5300_ref* ref = (Struct_140cd5300_ref*)self->ref;  // src: GUESS (medium)
     if (ref) {
         long long refCopy = (long long)ref;  // src: GUESS (medium)
-        _InterlockedIncrement((volatile long*)&ref->unk08);
+        _InterlockedIncrement((volatile long*)&ref->_refCount);
         QueueNiRefObjectForDeferredRelease(&refCopy);
         long long held = refCopy;  // src: GUESS (medium)
-        if (held && _InterlockedExchangeAdd((volatile long*)&((Struct_140cd5300_ref*)held)->unk08, -1) == 1)
+        if (held && _InterlockedExchangeAdd((volatile long*)&((Struct_140cd5300_ref*)held)->_refCount, -1) == 1)
             ((NiRefObject*)held)->DeleteThis();
         NiRefObject* current = (NiRefObject*)self->ref;  // src: GUESS (medium)
         if (current) {

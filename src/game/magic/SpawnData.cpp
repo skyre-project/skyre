@@ -9,7 +9,7 @@ namespace {
 // Struct_1407ecf20_typeDesc: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1407ecf20_typeDesc {
     unsigned char _pad_0[0x14];
-    unsigned int unk14;  // 14
+    unsigned int flags;  // 14  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407ecf20_typeDesc) == 0x18, "Struct_1407ecf20_typeDesc layout");
 }
@@ -26,9 +26,9 @@ void SpawnData::InheritAndScale(SpellItem* source /* src: GUESS (low) */, Effect
     SpawnData* self = this;
     if (self->hazard == 0 || source == 0) return;
     Struct_1407ecf20_typeDesc* typeDesc = (Struct_1407ecf20_typeDesc*)BGSHazard_GetData(self->hazard);  // src: GUESS (medium)
-    if (Bit_(typeDesc->unk14, 1)) self->duration = (float)(int)source->MagicItem::GetLongestDuration();
+    if (Bit_(typeDesc->flags, 1)) self->duration = (float)(int)source->MagicItem::GetLongestDuration();
     typeDesc = (Struct_1407ecf20_typeDesc*)BGSHazard_GetData(self->hazard);
-    if (Bit_(typeDesc->unk14, 3)) self->area = (float)(int)source->MagicItem::GetLargestArea();
+    if (Bit_(typeDesc->flags, 3)) self->area = (float)(int)source->MagicItem::GetLargestArea();
     if (scaleEnabled != 0 && effect != 0) {
         unsigned flags = (effect->data).flags;  // src: GUESS (medium)
         if (Bit_(flags, 22)) {

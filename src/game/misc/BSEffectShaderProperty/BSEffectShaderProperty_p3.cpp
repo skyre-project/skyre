@@ -45,7 +45,7 @@ static_assert(sizeof(Struct_14152aa80_src) == 0x8, "Struct_14152aa80_src layout"
 namespace {
 // Struct_14152aa80_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14152aa80_node {
-    Struct_14152aa80_unk00* unk00;  // 00
+    Struct_14152aa80_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x120];
     void* shaderProperty;  // 128  src: GUESS (medium)
 };
@@ -127,7 +127,7 @@ unsigned int BSEffectShaderProperty::UpdateMaterialDataRecursive(void* src__p) {
     unsigned int status = 0;  // src: GUESS (low)
     if (!node)
         return 0;
-    if ((*(char* (**)(void*))(node->unk00)->unk38)(node)) {
+    if ((*(char* (**)(void*))(node->vtbl)->unk38)(node)) {
         char* shaderObj = (char*)node->shaderProperty;  // src: GUESS (low)
         if (shaderObj) {
             // RTTI check: only refresh when the attached object is the expected shader type
@@ -144,7 +144,7 @@ unsigned int BSEffectShaderProperty::UpdateMaterialDataRecursive(void* src__p) {
             }
         }
     }
-    Struct_14152aa80_branch* branch = (Struct_14152aa80_branch*)(*(char* (**)(void*))(node->unk00)->unk18)(node);  // src: GUESS (low)
+    Struct_14152aa80_branch* branch = (Struct_14152aa80_branch*)(*(char* (**)(void*))(node->vtbl)->unk18)(node);  // src: GUESS (low)
     if (!branch)
         return 0;
     unsigned int childIndex = 0;  // src: GUESS (low)

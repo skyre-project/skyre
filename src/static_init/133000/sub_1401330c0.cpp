@@ -10,7 +10,7 @@ namespace {
 // Struct_1401330c0_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401330c0_v4 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
+    unsigned char controlBlock[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401330c0_v4) == 0x10, "Struct_1401330c0_v4 layout");
 }
@@ -28,7 +28,7 @@ extern "C" void* sub_1401330c0(LoadOrder* self, char flags) {
     if (entries) {
         unsigned int size = self->unkB0.size;
         if (size) {
-            void** unk08 = (void**)&entries->unk08;
+            void** unk08 = (void**)&entries->controlBlock;
             unsigned int remaining = size;
             do {
                 if (*unk08)

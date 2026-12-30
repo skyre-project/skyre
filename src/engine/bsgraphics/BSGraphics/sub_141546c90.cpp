@@ -10,7 +10,7 @@ namespace {
 // Struct_141546c90_DAT_14219e5c0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141546c90_DAT_14219e5c0 {
     unsigned char _pad_0[0x160];
-    unsigned int unk160;  // 160
+    unsigned int numPausesGame;  // 160  src: GUESS (low) (field of UI)
 };
 static_assert(sizeof(Struct_141546c90_DAT_14219e5c0) == 0x164, "Struct_141546c90_DAT_14219e5c0 layout");
 }
@@ -35,7 +35,7 @@ extern "C" NiCamera* sub_141546c90(__int64 unusedArg /* src: GUESS (low) */, __m
     float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(sumSq)));  // src: GUESS (medium)
     float falloffRaw = kFloat_1_copy10 - dist * kFloat_0p025;  // src: GUESS (medium)
     float falloff = (falloffRaw > 0.0f) ? falloffRaw : 0.0f;  // src: GUESS (medium)
-    if (!((Struct_141546c90_DAT_14219e5c0*)UI_pInstance)->unk160)
+    if (!((Struct_141546c90_DAT_14219e5c0*)UI_pInstance)->numPausesGame)
         fullValue = 0.0f;
     NiCamera* cam = g_pNiCamera;  // src: GUESS (medium)
     __m128 lanes0 = _mm_shuffle_ps(_mm_load_ss(&cam->viewFrustum.fNear), _mm_load_ss(&cam->viewFrustum.fNear), 0xE1);  // src: GUESS (low)

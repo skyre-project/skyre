@@ -8,7 +8,7 @@
 namespace {
 // Struct_1404a2180_outWeapon: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404a2180_outWeapon {
-    void* unk00;  // 00
+    void* weapon;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404a2180_outWeapon) == 0x8, "Struct_1404a2180_outWeapon layout");
 }
@@ -23,6 +23,6 @@ extern "C" bool sub_1404a2180(BGSLoadGameBuffer* editorID /* src: GUESS (medium)
     bool found = editorID->ReadTag3(&key);  // src: GUESS (low)
     TESForm* form = TESForm_GetFormByNumericID(key);  // src: GUESS (medium) -- TESForm::LookupByID
     // dynamic_cast from TESForm to TESObjectWEAP, via RTTI type descriptors
-    outWeapon->unk00 = RTDynamicCast_a97da(form, 0, TESForm_TypeDescriptor, TESObjectWEAP_TypeDescriptor, 0);
+    outWeapon->weapon = RTDynamicCast_a97da(form, 0, TESForm_TypeDescriptor, TESObjectWEAP_TypeDescriptor, 0);
     return found;  // src: GUESS (low)
 }

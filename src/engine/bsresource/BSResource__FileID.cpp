@@ -7,7 +7,7 @@ namespace {
 // Struct_140ed3d50_hashOut_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ed3d50_hashOut_2 {
     unsigned char _pad_0[0x4];
-    int unk04;  // 04
+    int extension;  // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ed3d50_hashOut_2) == 0x8, "Struct_140ed3d50_hashOut_2 layout");
 }
@@ -69,7 +69,7 @@ long long BSResource__FileID::FileID(char* path /* src: GUESS (medium) */) {
                 }
             }
         }
-        ((Struct_140ed3d50_hashOut_2*)hashOut)->unk04 = packed;
+        ((Struct_140ed3d50_hashOut_2*)hashOut)->extension = packed;
     }
     return (long long)hashOut;  // src: GUESS (low)
 }

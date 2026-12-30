@@ -12,7 +12,7 @@ struct Struct_140d702d0_a1 {
     unsigned char _pad_0[0x18];
     void* unk18;  // 18
     unsigned char _pad_20[0x3C];
-    unsigned char unk5C[0x4];  // 5C  src: SHAPE (embedded object: address only)
+    unsigned char textBuffer[0x4];  // 5C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d702d0_a1) == 0x60, "Struct_140d702d0_a1 layout");
 }
@@ -39,7 +39,7 @@ extern "C" GLongFormatter* sub_140d702d0(GLongFormatter* self, void* val /* src:
 
     (*(void**)self) = vtbl_141a2d0e0;
     (self->unk18) = vtbl_141a2d160;
-    char* buf = (char*)((Struct_140d702d0_a1*)self)->unk5C;
+    char* buf = (char*)((Struct_140d702d0_a1*)self)->textBuffer;
     self->textStart = buf;
     *(void**)&self->Value = val;
     *buf = 0;

@@ -5,7 +5,7 @@ namespace {
 // Struct_1411dcb80_container: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1411dcb80_container {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* nodes;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411dcb80_container) == 0x10, "Struct_1411dcb80_container layout");
 }
@@ -15,9 +15,9 @@ extern "C" void BSVirtualPathingNode_dtor(void* self);  // 141203690
 extern "C" unsigned long long sub_1411dcb80(Struct_1411dcb80_container* container /* src: GUESS (medium) */,
                                             unsigned int startIndex /* src: GUESS (medium) */,
                                             unsigned int count /* src: GUESS (medium) */) {
-    char* base = (char*)&container->unk08;  // src: GUESS (medium)
+    char* base = (char*)&container->nodes;  // src: GUESS (medium)
     if (*(int*)container >= 0)
-        base = container->unk08;
+        base = container->nodes;
     u64 ret = startIndex;  // src: GUESS (medium)
     char* elem = base + (unsigned long long)startIndex * 0x38;  // src: GUESS (medium)
     if (count) {

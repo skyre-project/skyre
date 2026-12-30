@@ -6,7 +6,7 @@
 namespace {
 // Struct_140ee9ca0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ee9ca0_node {
-    void* unk00;  // 00
+    void* next;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ee9ca0_node) == 0x8, "Struct_140ee9ca0_node layout");
 }
@@ -22,7 +22,7 @@ extern "C" long long sub_140ee9ca0(NiTStringTemplateMap* self /* src: GUESS (med
                 char* bucketArray = (char*)self->ppkHashTable;  // src: GUESS (medium)
                 Struct_140ee9ca0_node* node = (Struct_140ee9ca0_node*)((char**)bucketArray)[(unsigned long long)bucketIndex];  // src: GUESS (medium)
                 // unlink the head node of this bucket, then notify both vfuncs before it is dropped
-                ((char**)bucketArray)[(unsigned long long)bucketIndex] = (char*)node->unk00;
+                ((char**)bucketArray)[(unsigned long long)bucketIndex] = (char*)node->next;
                 ((void (*)(char*, char*))(*(NiTMapBase_vtbl**)self)->ClearValue)((char*)self, (char*)node);
                 ((void (*)(char*, char*))(*(NiTStringTemplateMap_vtbl**)self)->DeleteItem)((char*)self, (char*)node);
             }

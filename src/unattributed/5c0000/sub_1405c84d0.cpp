@@ -18,7 +18,7 @@ namespace {
 // Struct_1405c84d0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405c84d0_obj {
     unsigned char _pad_0[0x20];
-    Struct_1405c84d0_unk20* unk20;  // 20
+    Struct_1405c84d0_unk20* handleRefObject;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405c84d0_obj) == 0x28, "Struct_1405c84d0_obj layout");
 }
@@ -33,7 +33,7 @@ extern "C" long long sub_1405c84d0(s64* holder /* src: GUESS (medium) */) {
             newCount = (unsigned)_InterlockedExchangeAdd(refCount, -1) - 1;
             // Only every 1024th release reaches the slot-1 callback.
             if ((newCount & 0x3ff) == 0)
-                return ((long long (*)(void*))(*(const NiRefObject_vtbl**)&obj->unk20)->DeleteThis)(&obj->unk20);
+                return ((long long (*)(void*))(*(const NiRefObject_vtbl**)&obj->handleRefObject)->DeleteThis)(&obj->handleRefObject);
         }
     } catch (...) {
         throw;

@@ -77,7 +77,7 @@ namespace {
 // Struct_140721520_handle: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140721520_handle {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* rootNode;  // 08  src: GUESS (medium)
 };
 }
 
@@ -101,7 +101,7 @@ namespace {
 // Struct_140716360_targetRef: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140716360_targetRef {
     unsigned char _pad_0[0x1A];
-    signed char unk1A;  // 1A
+    signed char formType;  // 1A  src: GUESS (low) (field of TESObjectREFR)
 };
 static_assert(sizeof(Struct_140716360_targetRef) == 0x1B, "Struct_140716360_targetRef layout");
 }
@@ -134,7 +134,7 @@ namespace {
 // Struct_140715100_refHolder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140715100_refHolder {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140715100_refHolder) == 0xC, "Struct_140715100_refHolder layout");
 }
@@ -142,7 +142,7 @@ namespace {
 // Struct_140716360_combatTarget: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140716360_combatTarget {
     unsigned char _pad_0[0x108];
-    unsigned int unk108;  // 108
+    unsigned int myKiller;  // 108  src: GUESS (low) (field of Actor)
 };
 static_assert(sizeof(Struct_140716360_combatTarget) == 0x10C, "Struct_140716360_combatTarget layout");
 }
@@ -486,7 +486,7 @@ namespace {
 // Struct_1407217e0_oldRef: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407217e0_oldRef {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407217e0_oldRef) == 0x10, "Struct_1407217e0_oldRef layout");
 }
@@ -596,7 +596,7 @@ namespace {
 struct Struct_140727550_owner {
     unsigned char _pad_0[0x270];
     void* ownerObj;                       // 270  src: GUESS (low)
-    void* unk278;                       // 278
+    void* projectileClones;                       // 278  src: GUESS (low) (field of MiddleHighProcessData)
 };
 static_assert(sizeof(Struct_140727550_owner) == 0x280, "Struct_140727550_owner layout");
 }
@@ -1140,7 +1140,7 @@ void AIProcess::ProcessSurfaceOneHour_High(TESObjectREFR* apActor /* name src: F
     TESObjectCELL* cellBits = apActor->parentCell;  // src: GUESS (low) parent cell pointer as raw bits
     Actor_BuildRequest_a6330(apActor, &refHolder, pos, cellBits, apActor->GetWorldSpace(), kFloat_25, nullptr);
     PathingRequest* prevHolder = (PathingRequest*)refHolder;  // src: GUESS (low)
-    if (refHolder && _InterlockedExchangeAdd((volatile long*)&refHolder->unk08, -1) == 1)
+    if (refHolder && _InterlockedExchangeAdd((volatile long*)&refHolder->refCount, -1) == 1)
         ((void (*)(void*, int))(*(const PathingRequest_vtbl**)prevHolder)->__vecDelDtor)(prevHolder, 1);
     newObj->goal.zDelta = 25.0f;
     newObj->searchParameters.flags |= 2;
@@ -1181,7 +1181,7 @@ void AIProcess::ProcessGreetDead_High(Actor* actor /* src: GUESS (low) */) {
     if (!targetRef)
         goto L17;
     combatTarget = 0;
-    if (targetRef->unk1A == 0x3e)
+    if (targetRef->formType == 0x3e)
         combatTarget = (Struct_140716360_combatTarget*)targetRef;
     if (!combatTarget)
         goto L17;
@@ -1189,7 +1189,7 @@ void AIProcess::ProcessGreetDead_High(Actor* actor /* src: GUESS (low) */) {
     if (actor->GetDistanceSqFromReference((TESObjectREFR*)combatTarget, false, false) > rangeLimitSq * rangeLimitSq)
         goto L17;
     targetHandle = actor->GetHandle(&handleOut);
-    if (combatTarget->unk108 == *targetHandle)
+    if (combatTarget->myKiller == *targetHandle)
         goto L16;
     if (!AIProcess_GetCurrentActionComplete((char*)this)) {
         AIProcess_ProcessGreet_f45c0(process, actor, 7u, 0x4Cu, (long long)targetRef, 0, 0, 0, 0, 0);
@@ -1479,7 +1479,7 @@ NiAVObject* AIProcess::GetQuiverBone(void** handle /* src: GUESS (low) */) {
     FixedStrings* fixedStrings = FixedStrings_GetSingleton();  // src: GUESS (medium) FixedStrings singleton
     if (!this->middleHigh || !*handle)
         return nullptr;
-    return BSUtilities_GetObjectByName(*(Obj**)&((Struct_140721520_handle*)(*handle))->unk08, &fixedStrings->quiver, true);
+    return BSUtilities_GetObjectByName(*(Obj**)&((Struct_140721520_handle*)(*handle))->rootNode, &fixedStrings->quiver, true);
 }
 
 // sub_140721640  name: AIProcess::GetRightHandMagicNode  // src: GUESS (confidence: medium) (looks up npcRMagicNode; the quiver bone is 140721520)
@@ -1512,7 +1512,7 @@ bool AIProcess::GetAnimationGraphManager(void* refSlot__p) {
         refSlot->ref = 0;
     }
     // release old ref; vtbl slot 0 is the destroy call
-    if (oldRef && _InterlockedExchangeAdd((volatile long*)((Struct_1407217e0_oldRef*)oldRef)->unk08, -1) == 1)
+    if (oldRef && _InterlockedExchangeAdd((volatile long*)((Struct_1407217e0_oldRef*)oldRef)->refCount, -1) == 1)
         ((PolymorphicObject*)oldRef)->DeletingDtor(1);
     return refSlot->ref != 0;
 }
@@ -1698,7 +1698,7 @@ void* AIProcess::TryReserveProjectileClones() {
     // Offset 8 holds a pointer to a sub-object; the function returns it on early exit.
     Struct_140727550_owner* owner = (Struct_140727550_owner*)this->middleHigh;  // src: GUESS (medium)
     if (!owner) return owner;
-    if (owner->unk278) return owner;
+    if (owner->projectileClones) return owner;
     QueuedFile* ownerObj = (QueuedFile*)(owner->ownerObj);  // src: GUESS (low)
     if (!ownerObj) return owner;
     owner = (Struct_140727550_owner*)(unsigned long long)(unsigned char)QueuedFile_GetAllChildrenFinished(ownerObj);  // src: GUESS (low)

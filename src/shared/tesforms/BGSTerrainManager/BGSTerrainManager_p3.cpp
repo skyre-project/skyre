@@ -8,7 +8,7 @@ namespace {
 // Struct_140516500_hitCell: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140516500_hitCell {
     unsigned char _pad_0[0x40];
-    unsigned int unk40;  // 40
+    unsigned int nodeState;  // 40  src: GUESS (low) (field of BGSTerrainNode)
 };
 static_assert(sizeof(Struct_140516500_hitCell) == 0x44, "Struct_140516500_hitCell layout");
 }
@@ -59,7 +59,7 @@ unsigned long BGSTerrainManager::SetNeedsImmediateUpdate(int* cellX /* src: GUES
         if (slot != 0xffffffff) {
             ((long long*)this->immediateUpdates.data)[(unsigned long long)slot] = (long long)hitCell;
         }
-        hitCell->unk40 = hitCell->unk40 | 0x1000;
+        hitCell->nodeState = hitCell->nodeState | 0x1000;
     }
 
     unsigned long result = GetCurrentThreadId();  // src: GUESS (medium)

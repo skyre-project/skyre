@@ -13,7 +13,7 @@ namespace {
 // Struct_140b32da0_v10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b32da0_v10 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char externalId[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b32da0_v10) == 0x10, "Struct_140b32da0_v10 layout");
 }
@@ -32,7 +32,7 @@ extern "C" void sub_140b32da0(hkMemoryResourceHandle* self /* src: GUESS (medium
         }
         long long offset = 0x10LL * index;
         Struct_140b32da0_v10* ref = (Struct_140b32da0_v10*)((char*)self->references.data + offset);
-        hkStringPtr_dtor(&ref->unk08);
+        hkStringPtr_dtor(&ref->externalId);
         hkStringPtr_dtor(ref);
         long long newCount = --self->references.size;
         if ((int)newCount != index) {

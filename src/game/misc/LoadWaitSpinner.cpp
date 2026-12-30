@@ -23,7 +23,7 @@ namespace {
 // Struct_1405b9020_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405b9020_self {
     unsigned char _pad_0[0x30];
-    int unk30;  // 30
+    int requestCount;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405b9020_self) == 0x34, "Struct_1405b9020_self layout");
 }
@@ -32,7 +32,7 @@ namespace {
 // Struct_1405b9090_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405b9090_self {
     unsigned char _pad_0[0x28];
-    int unk28;  // 28
+    int requestCount;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405b9090_self) == 0x2C, "Struct_1405b9090_self layout");
 }
@@ -224,12 +224,12 @@ BSEventNotifyControl LoadWaitSpinner::ProcessEvent(const BSSystemEvent* event_ /
     int type;  // src: GUESS (medium)
     if ((event->eventType) == 5) {
         // refcount of self incremented; only the 0->1 transition dispatches
-        if (_InterlockedIncrement((volatile long*)&self->unk30) != 1)
+        if (_InterlockedIncrement((volatile long*)&self->requestCount) != 1)
             return BSEventNotifyControl::kContinue;
         type = 1;
     } else if ((event->eventType) == 6) {
         // refcount decremented; only the 1->0 transition dispatches
-        if (_InterlockedExchangeAdd((volatile long*)&self->unk30, -1) != 1)
+        if (_InterlockedExchangeAdd((volatile long*)&self->requestCount, -1) != 1)
             return BSEventNotifyControl::kContinue;
         type = 3;
     } else {
@@ -247,11 +247,11 @@ BSEventNotifyControl LoadWaitSpinner::ProcessEvent_b9090(Opaque_1405b9090_form* 
     int messageType;  // src: GUESS (medium)
     if (sub_140cfac60((char*)form) == 4) {
         // Ref count went 0 -> 1: announce the first reference
-        if (_InterlockedExchangeAdd((volatile long*)&self->unk28, 1) + 1 == 1) {
+        if (_InterlockedExchangeAdd((volatile long*)&self->requestCount, 1) + 1 == 1) {
             messageType = 1;
             goto LABEL_6;
         }
-    } else if (_InterlockedExchangeAdd((volatile long*)&self->unk28, -1) == 1) {
+    } else if (_InterlockedExchangeAdd((volatile long*)&self->requestCount, -1) == 1) {
         // Ref count went 1 -> 0: announce the last release
         messageType = 3;
     LABEL_6:

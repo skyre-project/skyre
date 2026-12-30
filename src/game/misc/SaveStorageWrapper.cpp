@@ -50,8 +50,8 @@ namespace {
 // Struct_14063a4d0_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14063a4d0_p {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+    unsigned char bufferStart[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char cursor[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14063a4d0_p) == 0x18, "Struct_14063a4d0_p layout");
 }
@@ -183,8 +183,8 @@ unsigned int SaveStorageWrapper::GetPosition_14063a4d0() {
     if ((const uint8_t)this->useStreamBuffer != 0) {
         const Struct_14063a4d0_p* p = (Struct_14063a4d0_p*)this->streamBuffer;
         if (p) {
-            return *(const unsigned int*)&p->unk10 -
-                   *(const unsigned int*)&p->unk08;
+            return *(const unsigned int*)&p->cursor -
+                   *(const unsigned int*)&p->bufferStart;
         }
     }
     const Struct_14063a310* q = this->file;

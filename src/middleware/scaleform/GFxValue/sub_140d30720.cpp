@@ -11,7 +11,7 @@
 namespace {
 // Struct_140d30720_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d30720_v4 {
-    char* unk00;                        // 00
+    char* vtbl;                        // 00  src: GUESS (medium)
     int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
@@ -81,7 +81,7 @@ extern "C" long long sub_140d30720(GVClass_141a29f00* self) {
         vcall60(GMemory_pGlobalHeap, unkF8->unk40);
         Struct_140d30720_v4* unk20 = (Struct_140d30720_v4*)unkF8->unk20;
         if (unk20 && _InterlockedExchangeAdd((volatile long*)&unk20->refCount, -1) == 1)
-            (*(void (**)(void*, int))(unk20->unk00))(unk20, 1);
+            (*(void (**)(void*, int))(unk20->vtbl))(unk20, 1);
         vcall60(GMemory_pGlobalHeap, unkF8->unk00);
         vcall60(GMemory_pGlobalHeap, unkF8);
     }

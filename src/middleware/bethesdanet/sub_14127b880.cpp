@@ -6,7 +6,7 @@ namespace {
 // Struct_14127b880_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14127b880_a1 {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* text;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14127b880_a1) == 0x10, "Struct_14127b880_a1 layout");
 }
@@ -20,7 +20,7 @@ extern "C" int sub_14127b880(Struct_14127b880_a1* self /* src: GUESS (medium) */
     BSString_Set_0d710((BSStr*)text, str_Empty_19, 0);
     if (!g_pBSPlatform_BSBethesdaPlatform || !g_pBSPlatform_BSBethesdaPlatform[0xa])
         return 3;
-    char* p = self->unk08;
+    char* p = self->text;
     if (p)
         rbx = p;
     BSString_Set_0d710((BSStr*)text, rbx, 0);

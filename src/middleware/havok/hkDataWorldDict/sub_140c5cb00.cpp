@@ -11,7 +11,7 @@ namespace {
 // Struct_140c5cb00_unkA8: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140c5cb00_unkA8 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int nextIndex;  // 08  src: GUESS (medium)
 };
 }
 
@@ -19,7 +19,7 @@ namespace {
 // Struct_140c5cb00_tbl: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140c5cb00_tbl {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int nextIndex;  // 08  src: GUESS (medium)
 };
 }
 
@@ -83,7 +83,7 @@ extern "C" void sub_140c5cb00(hkDataWorldDict* self, char** classRef, char* memb
             hkArrayUtil_reserveMore((void***)hkContainerTempAllocator_s_alloc, &arrays, 8);
         arrays.data[arrays.size] = *(void**)(tbl + o);
         arrays.size = arrays.size + 1;
-        idx = ((Struct_140c5cb00_unkA8*)((char*)tracker->arraysFromClass + o))->unk08;
+        idx = ((Struct_140c5cb00_unkA8*)((char*)tracker->arraysFromClass + o))->nextIndex;
     }
     idx = hkSerializeMultiMap_getFirstIndex_60ad0(&tracker->subclasses, klass);
     if (idx != -1) {
@@ -92,7 +92,7 @@ extern "C" void sub_140c5cb00(hkDataWorldDict* self, char** classRef, char* memb
             long long o = (long long)idx * 0x10;
             hkDataWorldDict_ObjectTracker_getTrackedStructArrays((char*)tracker, *(void**)(tbl + o), 1, &arrays);
             tbl = (char*)tracker->subclasses;
-            idx = ((Struct_140c5cb00_tbl*)((char*)tbl + o))->unk08;
+            idx = ((Struct_140c5cb00_tbl*)((char*)tbl + o))->nextIndex;
         } while (idx != -1);
     }
     for (int i = 0; i < arrays.size; ++i)

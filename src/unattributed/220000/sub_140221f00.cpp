@@ -94,11 +94,11 @@ struct TagScope {
     unsigned saved;  // src: GUESS (medium) previous tag value
     TagScope() {
         tls = (char*)((void**)__readgsqword(0x58))[g_tls_index];
-        saved = ((ModuleTls*)tls)->allocTag;
-        ((ModuleTls*)tls)->allocTag = 0x6d;
+        saved = ((ModuleTls*)tls)->memContext;
+        ((ModuleTls*)tls)->memContext = 0x6d;
     }
     ~TagScope() {
-        ((ModuleTls*)tls)->allocTag = saved;
+        ((ModuleTls*)tls)->memContext = saved;
     }
 };
 }

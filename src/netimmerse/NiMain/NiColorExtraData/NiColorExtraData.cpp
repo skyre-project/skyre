@@ -20,7 +20,7 @@ namespace {
 // Struct_140f10bf0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f10bf0_this {
     unsigned char _pad_0[0x24];
-    int unk24;  // 24
+    int alpha;  // 24  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f10bf0_this) == 0x28, "Struct_140f10bf0_this layout");
 }
@@ -74,7 +74,7 @@ namespace {
 // Struct_140f10af0_extra: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f10af0_extra {
     unsigned char _pad_0[0x24];
-    unsigned int unk24;  // 24
+    unsigned int alpha;  // 24  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f10af0_extra) == 0x28, "Struct_140f10af0_extra layout");
 }
@@ -141,7 +141,7 @@ NiColorExtraData* NiColorExtraData::Construct_140f10bf0(unsigned long long* rgb 
     this->colorAG = _mm_cvtss_f32(_mm_shuffle_ps(rgbVec, rgbVec, 0x55));
     *(int32_t*)&this->colorAB = blue;
     this->colorAR = _mm_cvtsi128_si32(_mm_castps_si128(rgbVec));
-    ((Struct_140f10bf0_this*)this)->unk24 = 0x3F800000;  // 1.0f alpha
+    ((Struct_140f10bf0_this*)this)->alpha = 0x3F800000;  // 1.0f alpha
     return this;
 }
 
@@ -184,7 +184,7 @@ NiColorExtraData* NiColorExtraData::CreateObject_140f10af0() {
         extra->colorAR = 0;  // NiColorA default (0,0,0,1) = 16 bytes at +0x18
         *(unsigned int*)&extra->colorAG = 0;
         *(unsigned int*)&extra->colorAB = 0;
-        ((Struct_140f10af0_extra*)extra)->unk24 = 0x3f800000;
+        ((Struct_140f10af0_extra*)extra)->alpha = 0x3f800000;
     }
     return extra;
 }

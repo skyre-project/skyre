@@ -7,7 +7,7 @@ namespace {
 // Struct_140d0cbf0_o: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d0cbf0_o {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d0cbf0_o) == 0x14, "Struct_140d0cbf0_o layout");
 }
@@ -23,8 +23,8 @@ extern "C" void sub_140d0cbf0(GASValue* self /* src: GUESS (medium) */, GASEnvir
     Struct_140d0cbf0_o* o = (Struct_140d0cbf0_o*)slot;
     self->T = 5;
     self->payload = o;
-    unsigned int r = o->unk10;
-    o->unk10 = r;
+    unsigned int r = o->refCount;
+    o->refCount = r;
     if (r == 0) {
         GASStringNode_ReleaseNode((Obj*)o);
         return;

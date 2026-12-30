@@ -7,7 +7,7 @@ namespace {
 // Struct_1413d32b0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413d32b0_a1 {
     unsigned char _pad_0[0x1378];
-    unsigned char unk1378[0x8];  // 1378  src: SHAPE (embedded object: address only)
+    unsigned char headers[0x8];  // 1378  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413d32b0_a1) == 0x1380, "Struct_1413d32b0_a1 layout");
 }
@@ -45,7 +45,7 @@ extern "C" void* sub_1413d32b0(Struct_1413d32b0_a1* self /* src: GUESS (medium) 
     b.n = 0;
     unsigned long long stringLength = bnet_StringLength(headerValue);
     FixedString_Assign_e6e40(&b, headerValue, stringLength + 1);
-    bnet_FixedVector_push_back_ea460(&self->unk1378, keyString);
+    bnet_FixedVector_push_back_ea460(&self->headers, keyString);
     void* result = g_bnet_ModDetails_dtor_ptr;
     if (b.p) {
         if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr) {

@@ -13,7 +13,7 @@ struct Opaque_14033fe50_arg3;
 namespace {
 // Struct_14033fe50_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14033fe50_node {
-    void* unk00;                        // 00
+    void* region;                        // 00  src: GUESS (medium)
     void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14033fe50_node) == 0x10, "Struct_14033fe50_node layout");
@@ -45,7 +45,7 @@ extern "C" char sub_14033fe50(TESObjectREFR* self /* src: GUESS (low) */, TESReg
                     node = (Struct_14033fe50_node*)(regionList + 1);
                     if (node) {
                         // linear scan of the list for target
-                        while (node->unk00 != target) {
+                        while (node->region != target) {
                             node = (Struct_14033fe50_node*)node->next;
                             if (!node)
                                 goto LABEL_11;

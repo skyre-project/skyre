@@ -17,7 +17,7 @@
 namespace {
 // Struct_1410a0070_hinge: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410a0070_hinge {
-    unsigned long long unk00;           // 00
+    unsigned long long vtbl;           // 00  src: GUESS (medium)
     unsigned long long unk08;           // 08
     int unk10;                          // 10
     unsigned char _pad_14[0x4];
@@ -130,7 +130,7 @@ void* bhkHingeConstraint::Destruct() {
 bhkHingeConstraint* bhkHingeConstraint::Create(void* param2 /* src: GUESS (low) */) {
     SKD_FN(14109ff70);
     ModuleTlsBlock** tls = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (low)
-    int* tagSlot = (int*)&tls[g_tls_index]->allocTag;  // src: GUESS (low)
+    int* tagSlot = (int*)&tls[g_tls_index]->memContext;  // src: GUESS (low)
     TagScope guard(tagSlot);  // src: GUESS (medium)
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
@@ -168,7 +168,7 @@ unsigned long long bhkHingeConstraint::GetOrCreateCinfo(bool* wasNull /* src: GU
         hinge->unk10 = 1;
         hinge->unk18 = 0;
         hinge->unk20 = 0;
-        *(void**)&hinge->unk00 = hkHingeConstraintCinfo_vftable;
+        *(void**)&hinge->vtbl = hkHingeConstraintCinfo_vftable;
         *(u64*)&this->serializable = (u64)&hinge->unk08;
         if (this->referencedObject) {
             hkConstraintCinfo* refTarget = (hkConstraintCinfo*)hinge;  // src: GUESS (low)
@@ -232,7 +232,7 @@ bhkHingeConstraint* bhkHingeConstraint::Create_1410a0220() {
     unsigned int tlsIndex = g_tls_index;  // src: GUESS (medium)
     ModuleTlsBlock** tls = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium)
     // per-thread flag at TLS slot + 0x768, set to 0x32 and restored on exit
-    int* tlsFlag = (int*)&tls[tlsIndex]->allocTag;  // src: GUESS (medium)
+    int* tlsFlag = (int*)&tls[tlsIndex]->memContext;  // src: GUESS (medium)
     int savedFlag = *tlsFlag;  // src: GUESS (medium)
     *tlsFlag = 0x32;
     TlsRestore guard = {tlsFlag, savedFlag};  // src: GUESS (medium)

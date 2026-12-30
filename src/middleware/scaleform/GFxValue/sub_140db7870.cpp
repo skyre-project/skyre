@@ -10,7 +10,7 @@ struct Struct_140db7870_a1 {
     unsigned char _pad_8[0x18];
     void* objectInterfaceVtable;  // 20
     unsigned char _pad_28[0x40];
-    void* unk68;                        // 68
+    void* gasPrototypeGASMathGASEnvironmentVtbl;                        // 68  src: GUESS (medium)
     void* unk70;                        // 70
     void* unk78;                        // 78
     char unk80;                         // 80
@@ -50,10 +50,10 @@ extern "C" void* sub_140db7870(Struct_140db7870_a1* self, void** stringContext /
     self->unkA0 = 0;
     self->__vftable = GASPrototype_GASMath_GASEnvironment_vftable;
     self->objectInterfaceVtable = GASPrototype_GASMath_GASEnvironment_vftable_20;
-    self->unk68 = GASPrototype_GASMath_GASEnvironment_vftable_68;
-    GASObject_SetConstMemberRaw((char*)&self->unk68, (char*)self, (long long**)stringContext, constructor);
+    self->gasPrototypeGASMathGASEnvironmentVtbl = GASPrototype_GASMath_GASEnvironment_vftable_68;
+    GASObject_SetConstMemberRaw((char*)&self->gasPrototypeGASMathGASEnvironmentVtbl, (char*)self, (long long**)stringContext, constructor);
     self->__vftable = DAT_141a343a0;
     self->objectInterfaceVtable = DAT_141a343e8;
-    self->unk68 = DAT_141a34490;
+    self->gasPrototypeGASMathGASEnvironmentVtbl = DAT_141a34490;
     return self;
 }

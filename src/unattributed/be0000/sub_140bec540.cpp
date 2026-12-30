@@ -11,7 +11,7 @@ struct BShkbAnimationGraph;
 namespace {
 // Struct_140bec540_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140bec540_data_el {
-    unsigned long long unk00;  // 00
+    unsigned long long variableName;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
 };
 static_assert(sizeof(Struct_140bec540_data_el) == 0x10, "Struct_140bec540_data_el layout");
@@ -75,7 +75,7 @@ extern "C" char sub_140bec540(Struct_140bca010* key /* src: GUESS (medium) */,
         if (count) {
             while (matchIdx == 0xFFFFFFFF) {
                 matchIdx = idx;
-                if (key->variableName != ((Struct_140bec540_data_el*)cache->data)[(unsigned long long)idx].unk00)
+                if (key->variableName != ((Struct_140bec540_data_el*)cache->data)[(unsigned long long)idx].variableName)
                     matchIdx = 0xFFFFFFFF;
                 idx = idx + 1;
                 if (idx >= count) {

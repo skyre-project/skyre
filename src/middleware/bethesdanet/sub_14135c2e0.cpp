@@ -20,7 +20,7 @@ static_assert(sizeof(Struct_14135c2e0_v10) == 0x10, "Struct_14135c2e0_v10 layout
 namespace {
 // Struct_14135c2e0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14135c2e0_a1 {
-    char* unk00;  // 00
+    char* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x21FB0];
     unsigned char jsonWriter[0x1070];     // 21FB8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     void* callback;                     // 23028  src: GUESS (medium)
@@ -96,7 +96,7 @@ extern "C" char* sub_14135c2e0(Struct_14135c2e0_a1* self, void** session /* src:
     if (url->capacityEnd == (void*)s)
         s = (char*)&url->inlineBuffer;
     bnet_Request_ctor_d39a0(self, 10, s, 0, 0, 0);
-    self->unk00 = bnet_Mods_GetUploadStatusRequest_Base_vftable;
+    self->vtbl = bnet_Mods_GetUploadStatusRequest_Base_vftable;
     JsonWriter_ctor_ffec0((char*)&self->jsonWriter);
     void* t0 = callback[0];
     void* t1 = callback[1];
@@ -113,7 +113,7 @@ extern "C" char* sub_14135c2e0(Struct_14135c2e0_a1* self, void** session /* src:
             ((void (*)(void*))g_bnet_ModDetails_dtor_ptr)(destination[0]);
         memset(destination, 0, 0x18);
     }
-    self->unk00 = DAT_141af5950;
+    self->vtbl = DAT_141af5950;
     bnet_Request_AddStandardHeaders(self);
     SP sessionToken;
     sessionToken.p = 0;

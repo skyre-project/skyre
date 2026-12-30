@@ -5,7 +5,7 @@ namespace {
 // Struct_14130e900_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14130e900_a1 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char capturedState[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_14130e900_a1) == 0x10, "Struct_14130e900_a1 layout");
 }
@@ -21,5 +21,5 @@ extern "C" long long sub_14130e900(Struct_14130e900_a1* self /* src: GUESS (medi
     v.hi = src->hi;
     src->lo = 0;
     src->hi = 0;
-    return sub_14130cce0(&self->unk08, &v);
+    return sub_14130cce0(&self->capturedState, &v);
 }

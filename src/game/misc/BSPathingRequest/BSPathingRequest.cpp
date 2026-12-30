@@ -66,7 +66,7 @@ namespace {
 // Struct_1411cbe20_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411cbe20_obj {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411cbe20_obj) == 0xC, "Struct_1411cbe20_obj layout");
 }
@@ -440,7 +440,7 @@ void BSPathingRequest::SetActorLockData(Struct_1411cbe20* src /* src: GUESS (hig
         if ((char*)obj != (char*)old) {
             // AddRef the new object before swapping it in, then release the old one.
             if (obj)
-                _InterlockedIncrement((volatile long*)&obj->unk08);
+                _InterlockedIncrement((volatile long*)&obj->refCount);
             *(char**)&this->actorAttributes.lockData = (char*)obj;
             if (old) {
                 if (_InterlockedExchangeAdd((volatile long*)&*(int*)&old->_refCount, -1) == 1)

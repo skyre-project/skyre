@@ -8,7 +8,7 @@
 namespace {
 // Struct_140600d60_pins_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140600d60_pins_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char pin[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_8[0x14];
 };
 static_assert(sizeof(Struct_140600d60_pins_el) == 0x1C, "Struct_140600d60_pins_el layout");
@@ -187,7 +187,7 @@ extern "C" void sub_140600d60(SimManager* sim /* src: GUESS (medium) */, float i
 
                                 for (uint32_t j = 0; j < item->numPins; ++j) {
                                     uint32_t* parts = reinterpret_cast<uint32_t*>(item->particles);
-                                    uint32_t* pin = reinterpret_cast<uint32_t*>((char*)((Struct_140600d60_pins_el*)item->pins)[(size_t)j].unk00);
+                                    uint32_t* pin = reinterpret_cast<uint32_t*>((char*)((Struct_140600d60_pins_el*)item->pins)[(size_t)j].pin);
                                     size_t pIdx = (size_t)pin[0] * 6;
                                     parts[pIdx + 0] = pin[1];
                                     parts[pIdx + 1] = pin[2];
@@ -238,7 +238,7 @@ extern "C" void sub_140600d60(SimManager* sim /* src: GUESS (medium) */, float i
 
                                         for (uint32_t m = 0; m < item->numPins; ++m) {
                                             uint32_t* parts = reinterpret_cast<uint32_t*>(item->particles);
-                                            uint32_t* pin = reinterpret_cast<uint32_t*>((char*)((Struct_140600d60_pins_el*)item->pins)[(size_t)m].unk00);
+                                            uint32_t* pin = reinterpret_cast<uint32_t*>((char*)((Struct_140600d60_pins_el*)item->pins)[(size_t)m].pin);
                                             size_t pIdx = (size_t)pin[0] * 6;
                                             parts[pIdx + 0] = pin[1];
                                             parts[pIdx + 1] = pin[2];

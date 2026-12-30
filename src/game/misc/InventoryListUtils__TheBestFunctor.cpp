@@ -13,7 +13,7 @@ namespace {
 // Struct_140942090_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140942090_unk00 {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* entryData;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140942090_unk00) == 0x10, "Struct_140942090_unk00 layout");
 }
@@ -62,7 +62,7 @@ void InventoryListUtils__TheBestFunctor::StoreBest(void* bestRef__p, StandardIte
     int candidateSub = 0;  // src: GUESS (medium) (secondary key of candidate)
 
     if (bestRef->best) {
-        InventoryEntryData* bestEntry = (InventoryEntryData*)*(char***)&((Struct_140942090_unk00*)bestRef->best)->unk08;  // src: GUESS (medium) (entry held by best slot)
+        InventoryEntryData* bestEntry = (InventoryEntryData*)*(char***)&((Struct_140942090_unk00*)bestRef->best)->entryData;  // src: GUESS (medium) (entry held by best slot)
         if (bestEntry) {
             uint8_t formType = bestEntry->object->formType;  // src: GUESS (medium) (form type byte)
             int rounded;  // src: GUESS (medium) (rounded value)

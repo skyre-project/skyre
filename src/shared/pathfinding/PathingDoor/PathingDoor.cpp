@@ -40,7 +40,7 @@ namespace {
 // Struct_1404e1630_ret: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1404e1630_ret {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int z;  // 08  src: GUESS (medium)
 };
 }
 
@@ -72,7 +72,7 @@ namespace {
 // Struct_1404e1120_refCountBlock: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404e1120_refCountBlock {
     unsigned char _pad_0[0x20];
-    char* unk20;  // 20
+    char* handleRefObject;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404e1120_refCountBlock) == 0x28, "Struct_1404e1120_refCountBlock layout");
 }
@@ -331,7 +331,7 @@ unsigned int PathingDoor::IsOpening_1404e1120() {
     if (target)
         typeOk = target->GetOpenState() == 2;
     if (refCountBlock && ((_InterlockedExchangeAdd((volatile long*)refCountBlock + 0xA, -1) - 1) & 0x3FF) == 0)
-        ((NiRefObject*)&refCountBlock->unk20)->DeleteThis();
+        ((NiRefObject*)&refCountBlock->handleRefObject)->DeleteThis();
     return (unsigned int)(bool)(typeOk);
 }
 
@@ -503,7 +503,7 @@ unsigned int PathingDoor::GetThisSideHeading(unsigned* outId /* src: GUESS (medi
     BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&handleVal, &target);
     HandleRef refGuard{target};  // src: GUESS (medium)
     if (target) {
-        *outId = ((Struct_1404e1630_ret*)(TESObjectREFR_GetLinkedDoorTeleportRotation(target)))->unk08;
+        *outId = ((Struct_1404e1630_ret*)(TESObjectREFR_GetLinkedDoorTeleportRotation(target)))->z;
         found = true;
     }
     return (unsigned int)(bool)(found);

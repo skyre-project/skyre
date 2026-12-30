@@ -29,7 +29,7 @@ extern "C" char sub_1403342c0(TESObjectREFR* self /* src: GUESS (low) */, TESGlo
     }
     // TLS slot holds a per-thread flag block; byte 0x600 gates the debug log
     ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium)
-    if (tlsBlock->unk600)
+    if (tlsBlock->systemOutput)
         ConsoleLog_PrintLine(g_pConsoleLog, str_GetGlobalValueF, value);
     return 1;
 }

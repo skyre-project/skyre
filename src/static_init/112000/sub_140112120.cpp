@@ -6,7 +6,7 @@
 namespace {
 // Struct_140112120_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140112120_a1 {
-    char* unk00;                        // 00
+    char* chars;                        // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned long long unk10;           // 10
     unsigned long long capacity;           // 18  src: GUESS (low)
@@ -20,7 +20,7 @@ extern "C" __declspec(dllimport) void _invalid_parameter_noinfo_noreturn(void);
 extern "C" void sub_140112120(Struct_140112120_a1* textBuffer /* src: GUESS (medium) */) {
     uint64_t cap = textBuffer->capacity;
     if (cap >= 0x10) {
-        char* p = textBuffer->unk00;
+        char* p = textBuffer->chars;
         if (cap + 1 >= 0x1000) {
             uint64_t h = *(uint64_t*)(p - 8);
             if ((uint64_t)(p - h - 8) > 0x1f)

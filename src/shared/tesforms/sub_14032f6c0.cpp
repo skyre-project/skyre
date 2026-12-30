@@ -18,7 +18,7 @@ namespace {
 // Struct_14032f6c0_v14: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14032f6c0_v14 {
     unsigned char _pad_0[0x19D];
-    signed char unk19D;  // 19D
+    signed char weaponType;  // 19D  src: GUESS (medium)
     unsigned char _pad_19E[0x2];
 };
 static_assert(sizeof(Struct_14032f6c0_v14) == 0x1A0, "Struct_14032f6c0_v14 layout");
@@ -178,7 +178,7 @@ extern "C" unsigned int sub_14032f6c0(TESObjectREFR* self /* src: GUESS (low) */
             Struct_14032f6c0_v14* unk48 = (Struct_14032f6c0_v14*)ctx->weapon;
             bool eq;
             if (unk48) {
-                int unk19D = unk48->unk19D;
+                int unk19D = unk48->weaponType;
                 int nextState = unk19D + 3;
                 if ((unsigned char)unk19D < 9u) {
                     nextState = unk19D;
@@ -216,7 +216,7 @@ extern "C" unsigned int sub_14032f6c0(TESObjectREFR* self /* src: GUESS (low) */
             Struct_14032f6c0_v14* unk48 = (Struct_14032f6c0_v14*)ctx->weapon;
             int casterType = ctx->actionType;  // src: GUESS (medium)
             if (casterType == 4) {
-                if (unk48 && (unsigned char)((unsigned char)unk48->unk19D - 7) <= 2u) {
+                if (unk48 && (unsigned char)((unsigned char)unk48->weaponType - 7) <= 2u) {
                     PlayerCharacter* p = (PlayerCharacter*)g_pPlayer;
                     TESAmmo* ammo = p->GetCurrentAmmo();
                     if (ammo) {

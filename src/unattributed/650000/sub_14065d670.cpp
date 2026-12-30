@@ -10,7 +10,7 @@ namespace {
 // Struct_14065d670_DAT_1432303b8: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14065d670_DAT_1432303b8 {
     unsigned char _pad_0[0x68];
-    unsigned char unk68[0x8];  // 68  src: SHAPE (embedded object: address only)
+    unsigned char positionEventSink[0x8];  // 68  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14065d670_DAT_1432303b8) == 0x70, "Struct_14065d670_DAT_1432303b8 layout");
 }
@@ -19,7 +19,7 @@ namespace {
 // Struct_14065d670_DAT_1421a36e0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14065d670_DAT_1421a36e0 {
     unsigned char _pad_0[0x1A0];
-    unsigned char unk1A0[0x8];  // 1A0  src: SHAPE (embedded object: address only)
+    unsigned char positionEventSink[0x8];  // 1A0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14065d670_DAT_1421a36e0) == 0x1A8, "Struct_14065d670_DAT_1421a36e0 layout");
 }
@@ -48,11 +48,11 @@ extern "C" void sub_14065d670() {
     BSTEventSource_PositionPlayerEvent_RegisterSink(g_pPlayer + 0x390, appMain);
     MovementAvoidBoxEventAdapter* entryPlus8 = (MovementAvoidBoxEventAdapter*)(MenuTopicManager_pInstance ? (char*)&MenuTopicManager_pInstance->unk08 : 0);  // src: GUESS (low) (global base + 8 entry)
     BSTEventSource_PositionPlayerEvent_RegisterSink(g_pPlayer + 0x390, entryPlus8);
-    MovementAvoidBoxEventAdapter* entryPlus68 = (MovementAvoidBoxEventAdapter*)(g_tes ? (char*)((Struct_14065d670_DAT_1432303b8*)g_tes)->unk68 : 0);  // src: GUESS (low) (global base + 0x68 entry)
+    MovementAvoidBoxEventAdapter* entryPlus68 = (MovementAvoidBoxEventAdapter*)(g_tes ? (char*)((Struct_14065d670_DAT_1432303b8*)g_tes)->positionEventSink : 0);  // src: GUESS (low) (global base + 0x68 entry)
     BSTEventSource_PositionPlayerEvent_RegisterSink(g_pPlayer + 0x390, entryPlus68);
     BSTEventSource_PositionPlayerEvent_RegisterSink(g_pPlayer + 0x390, g_PathManagerPositionPlayerAdapter);
     BSTEventSource_PositionPlayerEvent_RegisterSink(g_pPlayer + 0x390, g_CharacterCollisionMessagePlayerAdapter);
     BSTEventSource_PositionPlayerEvent_RegisterSink(g_pPlayer + 0x390, g_PlayerSleepWaitMovementControllerAdapter_5);
-    MovementAvoidBoxEventAdapter* entryPlus1a0 = (MovementAvoidBoxEventAdapter*)(GameVM_pInstance ? (char*)((Struct_14065d670_DAT_1421a36e0*)GameVM_pInstance)->unk1A0 : 0);  // src: GUESS (low) (global base + 0x1A0 entry)
+    MovementAvoidBoxEventAdapter* entryPlus1a0 = (MovementAvoidBoxEventAdapter*)(GameVM_pInstance ? (char*)((Struct_14065d670_DAT_1421a36e0*)GameVM_pInstance)->positionEventSink : 0);  // src: GUESS (low) (global base + 0x1A0 entry)
     BSTEventSource_PositionPlayerEvent_RegisterSink(g_pPlayer + 0x390, entryPlus1a0);
 }

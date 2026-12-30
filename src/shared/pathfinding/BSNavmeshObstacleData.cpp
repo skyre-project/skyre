@@ -53,7 +53,7 @@ static_assert(sizeof(Struct_1404cf4a0_this) == 0x9C, "Struct_1404cf4a0_this layo
 namespace {
 // Struct_1411f2630_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411f2630_self {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x98];
     unsigned char unkA0[0x8];  // A0  src: SHAPE (embedded object: address only)
 };
@@ -98,10 +98,10 @@ BSNavmeshObstacleData* BSNavmeshObstacleData::Construct() {
     SKD_FN(1411f2630);
     Struct_1411f2630_self* self /* src: GUESS (high) */ = (Struct_1411f2630_self*)this;
     try {
-        self->unk00 = NiRefObject_vftable;
+        self->vtbl = NiRefObject_vftable;
         this->_refCount = 0;
         _InterlockedIncrement(&NiRefObject_ms_uiObjects);
-        self->unk00 = BSNavmeshObstacleData_vftable;
+        self->vtbl = BSNavmeshObstacleData_vftable;
         this->obstacleArray = 0;
         this->rigidBody = nullptr;
         this->centerX = 0;

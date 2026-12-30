@@ -15,9 +15,9 @@ namespace {
 // Struct_1410b33b0_backend: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410b33b0_backend {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int position;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    void* unk10;  // 10
+    void* readFn;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410b33b0_backend) == 0x18, "Struct_1410b33b0_backend layout");
 }
@@ -25,7 +25,7 @@ extern "C" unsigned long long sub_1410b33b0(Struct_1410b33b0_self* self /* src: 
     Struct_1410b33b0_backend* backend = (Struct_1410b33b0_backend*)self->backend;  // src: GUESS (low) object at self+0x298, type unknown
     int size = 4;  // src: GUESS (medium) in/out byte count passed to callee
     unsigned int value;  // src: GUESS (medium) value read back by callee
-    backend->unk08 += (((int (*)(void*, unsigned int*, unsigned int, int*, int))backend->unk10))(backend, &value, 4, &size, 1);
+    backend->position += (((int (*)(void*, unsigned int*, unsigned int, int*, int))backend->readFn))(backend, &value, 4, &size, 1);
     *outQword = value;
     return value;  // src: GUESS (low)
 }

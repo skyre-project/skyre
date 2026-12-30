@@ -7,7 +7,7 @@ struct TESForm;
 namespace {
 // Struct_140765fc0_outPerk: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140765fc0_outPerk {
-    void* unk00;  // 00
+    void* perk;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140765fc0_outPerk) == 0x8, "Struct_140765fc0_outPerk layout");
 }
@@ -20,6 +20,6 @@ extern "C" bool sub_140765fc0(BGSLoadGameBuffer* key /* src: GUESS (low) */, Str
     uint32_t formKey = 0;  // src: GUESS (medium) -- filled by sub_140637ab0, then used as lookup key
     bool parsed = key->ReadTag3((int*)&formKey);  // src: GUESS (medium) -- success flag, returned
     TESForm* form = TESForm_GetFormByNumericID(formKey);  // src: GUESS (medium) -- looked-up form
-    outPerk->unk00 = RTDynamicCast_a97da(form, 0, desc_1420db9f8, desc_1420dc168, 0);
+    outPerk->perk = RTDynamicCast_a97da(form, 0, desc_1420db9f8, desc_1420dc168, 0);
     return parsed;  // src: GUESS (low)
 }

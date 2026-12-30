@@ -23,9 +23,9 @@ struct Struct_1409222d0_a1 {
     unsigned char unk48[0xB8];          // 48  src: SHAPE (embedded object: address only)
     void* ingredientEntries;                       // 100
     unsigned char _pad_108[0x8];
-    unsigned int unk110;  // 110
+    unsigned int ingredientCount;  // 110  src: GUESS (medium)
     unsigned char _pad_114[0x4];
-    int unk118;  // 118
+    int indexCapacity;  // 118  src: GUESS (low)
     unsigned char _pad_11C[0x4];
     char* idxBase;  // 120  src: GUESS (low)
     unsigned char _pad_128[0x8];
@@ -80,7 +80,7 @@ extern "C" void sub_1409222d0(Struct_1409222d0_a1* menu /* src: GUESS (medium) *
         if (i >= count)
             break;
         char* idxBase = (char*)&menu->idxBase;
-        if (menu->unk118 >= 0)
+        if (menu->indexCapacity >= 0)
             idxBase = menu->idxBase;
         unsigned int idx = ((unsigned int*)idxBase)[i];
         void*** items = (void***)menu->ingredientEntries;
@@ -100,7 +100,7 @@ extern "C" void sub_1409222d0(Struct_1409222d0_a1* menu /* src: GUESS (medium) *
         for (unsigned int i = 0; i < count; ++i) {
             void* target = saved[i];
             if (target) {
-                unsigned int total = menu->unk110;
+                unsigned int total = menu->ingredientCount;
                 if (total) {
                     void*** items = (void***)menu->ingredientEntries;
                     for (unsigned int j = 0; j < total; ++j) {

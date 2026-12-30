@@ -14,7 +14,7 @@ namespace {
 // Struct_14057bcb0_old: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14057bcb0_old {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14057bcb0_old) == 0xC, "Struct_14057bcb0_old layout");
 }
@@ -215,7 +215,7 @@ extern "C" void sub_14057bcb0(unsigned error /* src: GUESS (medium) */) {
             if (cb)
                 _InterlockedIncrement((volatile long*)&cb->_refCount);
             box->callback = cb;
-            if (old && _InterlockedExchangeAdd((volatile long*)&old->unk08, -1) == 1)
+            if (old && _InterlockedExchangeAdd((volatile long*)&old->refCount, -1) == 1)
                 (**(void (***)(char*, int))old)((char*)old, 1);
         }
         *(unsigned long long*)&box->menuDepth = 10;

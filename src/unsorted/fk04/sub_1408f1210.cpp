@@ -14,7 +14,7 @@ namespace {
 // Struct_1408f1210_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408f1210_a2 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int handle;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1408f1210_a2) == 0x18, "Struct_1408f1210_a2 layout");
@@ -79,7 +79,7 @@ __forceinline bool CallWithSmartPtr(char* self, SmartPtr tmp) {
 }  // namespace
 
 extern "C" bool sub_1408f1210(s64* request /* src: GUESS (low) */, Struct_1408f1210_a2* pathState /* src: GUESS (low) */) {
-    HandleRefPtr ref(pathState->unk10);
+    HandleRefPtr ref(pathState->handle);
     SmartPtr ptr(*(RefObject**)(*request + 0x118));
     BSPathingRequest_CopyTo((BSPathingRequest*)*request, (BSPathingRequest*)ptr.p);
     bool result = ref.p && CallWithSmartPtr(ref.p, ptr);

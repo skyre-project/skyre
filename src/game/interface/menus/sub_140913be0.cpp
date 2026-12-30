@@ -15,7 +15,7 @@ struct Struct_140913be0_self {
     unsigned char _pad_0[0x78];
     void* entries;  // 78  src: GUESS (low)
     unsigned char _pad_80[0x8];
-    unsigned int unk88;  // 88
+    unsigned int entryCount;  // 88  src: GUESS (medium)
     unsigned char _pad_8C[0x4];
 };
 static_assert(sizeof(Struct_140913be0_self) == 0x90, "Struct_140913be0_self layout");
@@ -50,7 +50,7 @@ extern "C" int sub_140913be0(Struct_140913be0_self* self) {
     if (heldRef && heldRef[0x1a] == 0x3e)
         target = (TESObjectREFR*)heldRef;
     unsigned index;  // src: GUESS (high) loop counter over self's array
-    for (index = 0; index < self->unk88; ++index) {
+    for (index = 0; index < self->entryCount; ++index) {
         char** entries = (char**)self->entries;  // src: GUESS (medium) entry array at self+0x78
         TESForm* entry = (TESForm*)entries[index];  // src: GUESS (medium) current entry
         if (entry && (char)entry->formType == 0x2e && target) {

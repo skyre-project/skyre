@@ -11,7 +11,7 @@ namespace {
 // Struct_140d0f5e0_v9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d0f5e0_v9 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d0f5e0_v9) == 0x14, "Struct_140d0f5e0_v9 layout");
 }
@@ -59,7 +59,7 @@ extern "C" int sub_140d0f5e0(GASFnCall* object /* src: GUESS (low) */) {
     resultValueAgain->boolValue = found;
     resultValueAgain->valueType = 2;
     Struct_140d0f5e0_v9* keyNode = (Struct_140d0f5e0_v9*)propertyName;
-    if (--keyNode->unk10 == 0)
+    if (--keyNode->refCount == 0)
         GASStringNode_ReleaseNode((Obj*)keyNode);
     return result;
 }

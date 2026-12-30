@@ -6,9 +6,9 @@ namespace {
 // Struct_1406476e0_d: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406476e0_d {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* modName;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    char* unk18;  // 18
+    char* fileName;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1406476e0_d) == 0x20, "Struct_1406476e0_d layout");
 }
@@ -98,11 +98,11 @@ extern "C" void sub_1406476e0(SrcObj* movieRef /* src: GUESS (low) */, void* out
     rec.b = ((unsigned*)ga.d)[1];
     rec.s1.a = 0;
     rec.s1.b = 0;
-    char* primaryName = ((Struct_1406476e0_d*)ga.d)->unk08;
+    char* primaryName = ((Struct_1406476e0_d*)ga.d)->modName;
     BSString_Set_0d710(&rec.s1, primaryName ? primaryName : str_Empty_19, 0);
     rec.s2.a = 0;
     rec.s2.b = 0;
-    char* secondaryName = ((Struct_1406476e0_d*)ga.d)->unk18;
+    char* secondaryName = ((Struct_1406476e0_d*)ga.d)->fileName;
     BSString_Set_0d710(&rec.s2, secondaryName ? secondaryName : str_Empty_19, 0);
     BuildManifestPath(&rec, r, outPath, a3);
 }

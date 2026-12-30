@@ -4,7 +4,7 @@ namespace {
 // Struct_14014b5b0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14014b5b0_a1 {
     unsigned char _pad_0[0x168];
-    unsigned char unk168[0x8];          // 168  src: SHAPE (embedded object: address only)
+    unsigned char effectSounds[0x8];          // 168  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14014b5b0_a1) == 0x170, "Struct_14014b5b0_a1 layout");
 }
@@ -20,7 +20,7 @@ struct Ent { int key; int pad; void* val; };
 }
 
 extern "C" void sub_14014b5b0(Struct_14014b5b0_a1* effectHost /* src: GUESS (low) */, int a2, void* entryTarget /* src: GUESS (low) */) {
-  Arr* arr = (Arr*)&effectHost->unk168;
+  Arr* arr = (Arr*)&effectHost->effectSounds;
   unsigned idx = 0;
   unsigned char found = 0;
   do {

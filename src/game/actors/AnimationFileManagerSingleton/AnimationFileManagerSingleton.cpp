@@ -16,7 +16,7 @@ namespace {
 // Struct_140be8940_a2: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140be8940_a2 {
     unsigned char _pad_0[0x58];
-    char* unk58;  // 58
+    char* cacheEntry;  // 58  src: GUESS (medium)
 };
 }
 
@@ -24,7 +24,7 @@ namespace {
 // Struct_140be8b30_context: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140be8b30_context {
     unsigned char _pad_0[0x58];
-    char* unk58;  // 58
+    char* cacheEntry;  // 58  src: GUESS (medium)
 };
 }
 
@@ -41,8 +41,8 @@ namespace {
 // Struct_140be87d0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140be87d0_this {
     unsigned char _pad_0[0x28];
-    unsigned long long unk28;           // 28
-    unsigned int unk30;                 // 30
+    unsigned long long currentKeyLow;           // 28  src: GUESS (medium)
+    unsigned int currentKeyHigh;                 // 30  src: GUESS (medium)
     unsigned char _pad_34[0x4];
 };
 static_assert(sizeof(Struct_140be87d0_this) == 0x38, "Struct_140be87d0_this layout");
@@ -52,8 +52,8 @@ namespace {
 // Struct_140beb220_manager: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140beb220_manager {
     unsigned char _pad_0[0x1F8];
-    unsigned char unk1F8[0x30];         // 1F8  src: SHAPE (embedded object: address only)
-    unsigned int unk228;                // 228
+    unsigned char entryQueue[0x30];         // 1F8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned int queueIndex;                // 228  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140beb220_manager) == 0x22C, "Struct_140beb220_manager layout");
 }
@@ -414,8 +414,8 @@ unsigned int AnimationFileManagerSingleton::Load(Opaque_140be87d0_hkbContext* hk
         res = true;
         clipGenerator->userData = (uint64_t)(int64_t)outVal;
         if (*(uint64_t*)&this->currentAnimation != 0 &&
-            entry.hi == ((Struct_140be87d0_this*)this)->unk30 &&
-            entry.lo == ((Struct_140be87d0_this*)this)->unk28) {
+            entry.hi == ((Struct_140be87d0_this*)this)->currentKeyHigh &&
+            entry.lo == ((Struct_140be87d0_this*)this)->currentKeyLow) {
             AnimationFileManagerSingleton_ProcessQueuedAnimations(this);
         }
         this->ReleaseAnimation((int*)&entry);
@@ -428,7 +428,7 @@ unsigned int AnimationFileManagerSingleton::Load(Opaque_140be87d0_hkbContext* hk
 void AnimationFileManagerSingleton::Unload(char** loadContext /* src: GUESS (medium) */, hkbClipGenerator* clipBinding /* src: GUESS (medium) */, BSSynchronizedClipGenerator* synchronizedClipGenerator) {
     SKD_FN(140be8940);
     TagScope_140be8940 tagGuard(0x3A);
-    Struct_140be8940_cacheEntry* cacheEntry = (Struct_140be8940_cacheEntry*)((Struct_140be8940_a2*)(*loadContext))->unk58;  // src: GUESS (low) context slot holding the animation cache entry
+    Struct_140be8940_cacheEntry* cacheEntry = (Struct_140be8940_cacheEntry*)((Struct_140be8940_a2*)(*loadContext))->cacheEntry;  // src: GUESS (low) context slot holding the animation cache entry
     if (cacheEntry) {
         BShkbAnimationGraph* owner = (BShkbAnimationGraph*)cacheEntry->bindingTarget;  // src: GUESS (low) owner object at entry+0x30
         if (owner) {
@@ -461,7 +461,7 @@ unsigned int AnimationFileManagerSingleton::SetupBindingForIndexImpl(char** cont
 void AnimationFileManagerSingleton::CleanUpBindingForIndexImpl(char** context /* src: GUESS (high) */, short animationBindingIndex /* src: GUESS (high) */) {
     SKD_FN(140be8b30);
     TagScope_140be8b30 tagGuard(0x3A);
-    Struct_140be8940_cacheEntry* owner = (Struct_140be8940_cacheEntry*)((Struct_140be8b30_context*)(*context))->unk58;  // src: GUESS (low)
+    Struct_140be8940_cacheEntry* owner = (Struct_140be8940_cacheEntry*)((Struct_140be8b30_context*)(*context))->cacheEntry;  // src: GUESS (low)
     if (owner) {
         BShkbAnimationGraph* bindingTarget = (BShkbAnimationGraph*)owner->bindingTarget;  // src: GUESS (low)
         if (bindingTarget) {
@@ -500,7 +500,7 @@ AnimationFileManagerSingleton* AnimationFileManagerSingleton::DeletingDtor(unsig
             }
             refCount = _InterlockedCompareExchange((volatile long*)&anim->refCount, 0x40000000, 0x30000001);
         } while (refCount != 0x30000001);
-        BSResource_EntryQueue_Push_c8620((char*)&manager->unk1F8, (long long)anim, manager->unk228 + 1);
+        BSResource_EntryQueue_Push_c8620((char*)&manager->entryQueue, (long long)anim, manager->queueIndex + 1);
     }
 done:
     g_pAnimationFileManagerSingleton = 0;

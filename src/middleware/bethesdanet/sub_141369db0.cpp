@@ -10,7 +10,7 @@ namespace {
 // Struct_141369db0_v7: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141369db0_v7 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char inlineBuffer[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141369db0_v7) == 0x28, "Struct_141369db0_v7 layout");
 }
@@ -39,7 +39,7 @@ extern "C" void* sub_141369db0(void* self, long long* session /* src: GUESS (low
     Struct_141369db0_v7* urlText = (Struct_141369db0_v7*)bnet_Mods_CuratedContentUrl(destination, query);
     long long unk20 = ((long long*)urlText)[0];
     if (((long long*)urlText)[2] == unk20)
-        unk20 = (long long)&urlText->unk20;
+        unk20 = (long long)&urlText->inlineBuffer;
     bnet_Mods_SearchCuratedListsRequest_Base_ctor(self, 0xA, (void*)unk20, 0, callback, false, false);
     if (destination[0]) {
         if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)

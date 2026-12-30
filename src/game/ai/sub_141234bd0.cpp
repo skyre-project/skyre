@@ -10,7 +10,7 @@ namespace {
 // Struct_141234bd0_outVec: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141234bd0_outVec {
     unsigned char _pad_0[0xC];
-    unsigned char unk0C[0x4];  // 0C  src: SHAPE (embedded object: address only)
+    unsigned char eulerAngles[0x4];  // 0C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141234bd0_outVec) == 0x10, "Struct_141234bd0_outVec layout");
 }
@@ -38,6 +38,6 @@ extern "C" bool sub_141234bd0(void* obj /* src: GUESS (low) */, IMovementSelectI
     outArgs[1] = argB;
     outQword = 0;
     ((IMovementState*)obj)->DoGetLocation((clib::NiPoint3*)outVec);
-    ((IMovementState*)outArgs[0])->DoGetEulerAngles((clib::NiPoint3*)((Struct_141234bd0_outVec*)outVec)->unk0C);
+    ((IMovementState*)outArgs[0])->DoGetEulerAngles((clib::NiPoint3*)((Struct_141234bd0_outVec*)outVec)->eulerAngles);
     return sub_141235850(outArgs, ctx, flags, extra);
 }

@@ -23,7 +23,7 @@ struct Struct_140e9e970_unk78_el {
 namespace {
 // Struct_140e9e970_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e9e970_obj {
-    char* unk00;                        // 00
+    char* vtbl;                        // 00  src: GUESS (medium)
     int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
@@ -132,12 +132,12 @@ extern "C" long long sub_140e9e970(Struct_140e9e970_a1* glyphCache /* src: GUESS
     if (releaseTexture) {
         Struct_140e9e970_v21* unk00 = (Struct_140e9e970_v21*)((Struct_140e9e970_a1_el*)glyphCache)[textureIndex].textureSlot;
         Struct_140e9e970_obj* obj = (Struct_140e9e970_obj*)unk00->texture;
-        (*(void (**)(void*, void*))(obj->unk00 + 0x58))(obj, &unk00->changeHandler);
+        (*(void (**)(void*, void*))(obj->vtbl + 0x58))(obj, &unk00->changeHandler);
         obj = (Struct_140e9e970_obj*)unk00->texture;
         result = (unsigned int)_InterlockedExchangeAdd((volatile long*)&obj->refCount, -1);
         if ((unsigned int)result == 1) {
             if (obj)
-                (*(void (**)(void*, int))(obj->unk00))(obj, 1);
+                (*(void (**)(void*, int))(obj->vtbl))(obj, 1);
         }
         unk00->texture = 0;
     }

@@ -63,8 +63,8 @@ static_assert(sizeof(Struct_140ff60a0_segmentData_el) == 0x14, "Struct_140ff60a0
 namespace {
 // Struct_140ff6330_segmentData_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ff6330_segmentData_el {
-    unsigned char unk00[0x4];           // 00  src: SHAPE (embedded object: address only)
-    unsigned char unk04[0x4];           // 04  src: SHAPE (embedded object: address only)
+    unsigned char startIndex[0x4];           // 00  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char triangleCount[0x4];           // 04  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char _pad_8[0xC];
 };
 static_assert(sizeof(Struct_140ff6330_segmentData_el) == 0x14, "Struct_140ff6330_segmentData_el layout");
@@ -84,9 +84,9 @@ static_assert(sizeof(Struct_140ff60a0_segmentData) == 0x14, "Struct_140ff60a0_se
 namespace {
 // Struct_140ff6550_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ff6550_self {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x168];
-    unsigned short unk170;  // 170
+    unsigned short needsSegmentUpdate;  // 170  src: GUESS (low) (field of BSSubIndexTriShape)
     unsigned char _pad_172[0x6];
 };
 static_assert(sizeof(Struct_140ff6550_self) == 0x178, "Struct_140ff6550_self layout");
@@ -340,11 +340,11 @@ void BSSubIndexTriShape::SaveBinary(NiStream* stream) {
         one = 1;
         *(int*)&flagStream->_absoluteCurrentPos += (((int (*)(void*, void*, unsigned int, int*, int))flagStream->_writeFn))(flagStream, &dataSize, 1, &one, 1);
         entryStream = stream->oStr;
-        entryWritten = (((int (*)(void*, char*, unsigned int, unsigned int*, int))entryStream->_writeFn))(entryStream, (char*)((Struct_140ff6330_segmentData_el*)this->segmentData)[(size_t)i].unk00, 4, &dataSize, 1);
+        entryWritten = (((int (*)(void*, char*, unsigned int, unsigned int*, int))entryStream->_writeFn))(entryStream, (char*)((Struct_140ff6330_segmentData_el*)this->segmentData)[(size_t)i].startIndex, 4, &dataSize, 1);
         dataSize = 4;
         *(int*)&entryStream->_absoluteCurrentPos += entryWritten;
         entryStreamTail = stream->oStr;
-        written = (((int (*)(void*, char*, unsigned int, unsigned int*, int))entryStreamTail->_writeFn))(entryStreamTail, (char*)((Struct_140ff6330_segmentData_el*)this->segmentData)[(size_t)i].unk04, 4, &dataSize, 1);
+        written = (((int (*)(void*, char*, unsigned int, unsigned int*, int))entryStreamTail->_writeFn))(entryStreamTail, (char*)((Struct_140ff6330_segmentData_el*)this->segmentData)[(size_t)i].triangleCount, 4, &dataSize, 1);
         *(int*)&entryStreamTail->_absoluteCurrentPos += written;
     }
     return;  // src: GUESS (low)
@@ -356,7 +356,7 @@ BSSubIndexTriShape* BSSubIndexTriShape::Construct_140ff6550(BSGraphicsBufferPair
     SKD_FN(140ff6550);
     Struct_140ff6550_self* self /* src: GUESS (high) */ = (Struct_140ff6550_self*)this;
     BSTriShape_ctor_f2200((char*)self, baseArg2, baseArg3, baseArg4, baseArg5);
-    self->unk00 = BSSubIndexTriShape_vftable;
+    self->vtbl = BSSubIndexTriShape_vftable;
     this->numSegments = count;
     u64 mulHi;  // src: GUESS (high)
     unsigned long long mulLo = _umul128(0x14ULL, count, &mulHi);  // src: GUESS (high)
@@ -366,7 +366,7 @@ BSSubIndexTriShape* BSSubIndexTriShape::Construct_140ff6550(BSGraphicsBufferPair
     if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
     *(void**)&this->segmentData = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, allocSize, 0, false);
-    self->unk170 = 1;
+    self->needsSegmentUpdate = 1;
     this->type = 8;
     return (BSSubIndexTriShape*)self;
 }

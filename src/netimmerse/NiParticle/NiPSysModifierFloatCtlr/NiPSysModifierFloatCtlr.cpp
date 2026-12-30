@@ -18,7 +18,7 @@ namespace {
 // Struct_140fc0970_newObj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140fc0970_newObj {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char _refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of NiFloatInterpolator)
 };
 static_assert(sizeof(Struct_140fc0970_newObj) == 0x10, "Struct_140fc0970_newObj layout");
 }
@@ -101,7 +101,7 @@ NiFloatInterpolator* NiPSysModifierFloatCtlr::LinkObject_140fc0970(NiStream* str
         volatile NiInterpolator* oldRef = this->interpolator;  // src: GUESS (medium)
         if ((volatile int*)oldRef != (volatile int*)newObj) {
             if (newObj)
-                _InterlockedIncrement((volatile long*)((Struct_140fc0970_newObj*)newObj)->unk08);
+                _InterlockedIncrement((volatile long*)((Struct_140fc0970_newObj*)newObj)->_refCount);
             this->interpolator = (NiBlendFloatInterpolator*)newObj;
             if (oldRef) {
                 // Drop our reference on the old object; destroy it when the count reaches 1.

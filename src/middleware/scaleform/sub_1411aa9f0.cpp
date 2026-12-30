@@ -9,7 +9,7 @@ namespace {
 // Struct_1411aa9f0_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1411aa9f0_a1 {
     unsigned char _pad_0[0x2E8];
-    unsigned char unk2E8[0x8];  // 2E8  src: SHAPE (embedded object: address only)
+    unsigned char transparentColor[0x8];  // 2E8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411aa9f0_a1) == 0x2F0, "Struct_1411aa9f0_a1 layout");
 }
@@ -100,7 +100,7 @@ extern "C" void sub_1411aa9f0(Struct_141196a30* png /* src: GUESS (medium) */, P
     }
 LABEL_23:
     if (!png_crc_finish(png, 0)) {
-        png_set_tRNS(png, info, alphaBuf, (u16)png->transparencyCount, ((Struct_1411aa9f0_a1*)png)->unk2E8);
+        png_set_tRNS(png, info, alphaBuf, (u16)png->transparencyCount, ((Struct_1411aa9f0_a1*)png)->transparentColor);
         return;
     }
     png->transparencyCount = 0;

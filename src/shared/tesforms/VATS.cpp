@@ -38,7 +38,7 @@ namespace {
 // Struct_140808920_radBufA: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140808920_radBufA {
     unsigned char _pad_0[0x4];
-    float unk04;  // 04
+    float y;  // 04  src: GUESS (medium)
 };
 }
 
@@ -46,7 +46,7 @@ namespace {
 // Struct_140808920_radBufB: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140808920_radBufB {
     unsigned char _pad_0[0x4];
-    float unk04;  // 04
+    float y;  // 04  src: GUESS (medium)
 };
 }
 namespace {
@@ -834,7 +834,7 @@ struct Struct_1408091c0_obj {
     unsigned char _pad_0[0x64];
     unsigned int unk64;  // 64
     unsigned char _pad_68[0x10];
-    float unk78;  // 78
+    float duration;  // 78  src: GUESS (low)
     unsigned char _pad_7C[0x4];
 };
 static_assert(sizeof(Struct_1408091c0_obj) == 0x80, "Struct_1408091c0_obj layout");
@@ -1224,13 +1224,13 @@ high: {
     int radiusBase = iVATSCameraHitDist;  // src: GUESS (medium) radius threshold global
     float distA = dist(target, trackA);  // src: GUESS (medium) distance to first tracked object
     char radBufA[12];  // src: GUESS (low)
-    if (distA >= (float)radiusBase + ((Struct_140808920_radBufA*)(((Actor*)target)->GetBoundMax((void*)radBufA)))->unk04) {  // class: GUESS (confidence: medium) (read, not recorded)
+    if (distA >= (float)radiusBase + ((Struct_140808920_radBufA*)(((Actor*)target)->GetBoundMax((void*)radBufA)))->y) {  // class: GUESS (confidence: medium) (read, not recorded)
         float* trackB = (float*)this->lastProjectile;  // src: GUESS (medium) second tracked object
         if (trackB) {
             int radiusBaseB = iVATSCameraHitDist;  // src: GUESS (low)
             float distB = dist(target, trackB);  // src: GUESS (medium) distance to second tracked object
             char radBufB[12];  // src: GUESS (low)
-            float thr = (float)radiusBaseB + ((Struct_140808920_radBufB*)(((Actor*)target)->GetBoundMax((void*)radBufB)))->unk04;  // src: GUESS (medium) keep threshold; class: GUESS (confidence: medium) (read, not recorded)
+            float thr = (float)radiusBaseB + ((Struct_140808920_radBufB*)(((Actor*)target)->GetBoundMax((void*)radBufB)))->y;  // src: GUESS (medium) keep threshold; class: GUESS (confidence: medium) (read, not recorded)
             int newState = eVATSCameraAction;  // src: GUESS (low) state to store
             if (thr > distB) newState = 2;
             eVATSCameraAction = newState;
@@ -1345,8 +1345,8 @@ char VATS::UseNextCamera() {
             }
             cameraShot = following->item;
             // keep the running maximum of the per-entry float
-            if (cameraShot && ((Struct_1408091c0_obj*)cameraShot)->unk78 > cameraTime)
-                cameraTime = ((Struct_1408091c0_obj*)cameraShot)->unk78;
+            if (cameraShot && ((Struct_1408091c0_obj*)cameraShot)->duration > cameraTime)
+                cameraTime = ((Struct_1408091c0_obj*)cameraShot)->duration;
             if (cameraShot && StartsInFirstPerson_1408091c0((Struct_1408091c0_obj*)cameraShot))
                 PlayerCamera_pInstance->ForceFirstPerson();
             return 1;

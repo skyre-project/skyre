@@ -45,7 +45,7 @@ namespace {
 // Struct_1401874d0_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401874d0_owner {
     unsigned char _pad_0[0x18];
-    unsigned int unk18;  // 18
+    unsigned int aliasID;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1401874d0_owner) == 0x20, "Struct_1401874d0_owner layout");
@@ -108,7 +108,7 @@ void BGSRefAliasInstanceData::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (med
     ((void (*)(char*, unsigned long long, unsigned))BGSSaveGameBuffer_SaveFormID_39b00)((char*)buf, pair->quest, 0);
     Struct_1401874d0_owner* owner = (Struct_1401874d0_owner*)pair->alias;  // src: GUESS (low) - object whose +0x18 is written
     if (owner)
-        value = owner->unk18;
+        value = owner->aliasID;
     else
         value = 0xFFFFFFFFu;  // -1 when there is no owner
     buf->SaveDataEndian(&value, 4);

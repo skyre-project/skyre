@@ -7,7 +7,7 @@ namespace {
 // Struct_1405addd0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405addd0_a1 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char contentId[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405addd0_a1) == 0x10, "Struct_1405addd0_a1 layout");
 }
@@ -25,6 +25,6 @@ extern "C" void* sub_1405addd0(Struct_1405addd0_a1* source /* src: GUESS (low) *
         ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
     closure = (void**)MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, 0x30, 0, 0);
     *closure = std_Func_impl_no_alloc_lambda_22f0981d1513a8d820276f9cffe90da2_void_vftable;
-    BSPlatform_ContentId_ContentId_Copy((Rec*)(closure + 1), (const Rec*)&source->unk08);
+    BSPlatform_ContentId_ContentId_Copy((Rec*)(closure + 1), (const Rec*)&source->contentId);
     return closure;
 }

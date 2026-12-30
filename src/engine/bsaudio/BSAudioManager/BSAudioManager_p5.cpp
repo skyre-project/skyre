@@ -177,7 +177,7 @@ namespace {
 // Struct_140ccbc20_valueObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ccbc20_valueObj {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int soundType;  // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ccbc20_valueObj) == 0x10, "Struct_140ccbc20_valueObj layout");
 }
@@ -186,7 +186,7 @@ namespace {
 // Struct_140ccbfd0_value: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ccbfd0_value {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int duration;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140ccbfd0_value) == 0x18, "Struct_140ccbfd0_value layout");
@@ -197,7 +197,7 @@ namespace {
 // Struct_140ccc950_value: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ccc950_value {
     unsigned char _pad_0[0x18];
-    unsigned int unk18;  // 18
+    unsigned int playbackPosition;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_140ccc950_value) == 0x20, "Struct_140ccc950_value layout");
@@ -580,7 +580,7 @@ static_assert(sizeof(Struct_140ccfbf0_match) == 0x58, "Struct_140ccfbf0_match la
 namespace {
 // Struct_140ccfbf0_bucket: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ccfbf0_bucket {
-    unsigned int unk00;  // 00
+    unsigned int soundID;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
     Struct_140ccfbf0_match* match;      // 08  src: GUESS (low)
     Struct_140ccfbf0_bucket* next;     // 10  src: GUESS (medium)
@@ -640,8 +640,8 @@ namespace {
 // Struct_140cca2f0_mgr2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cca2f0_mgr2 {
     unsigned char _pad_0[0x90];
-    unsigned char unk90[0x20];          // 90  src: SHAPE (embedded object: address only)
-    char* unkB0;                        // B0
+    unsigned char hashMap[0x20];          // 90  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    char* entries;                        // B0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cca2f0_mgr2) == 0xB8, "Struct_140cca2f0_mgr2 layout");
 }
@@ -1015,7 +1015,7 @@ unsigned int BSAudioManager::FindStateValue(unsigned int key /* src: GUESS (high
                             result = 0;
                             goto done;
                         }
-                        result = valueObj->unk0C;
+                        result = valueObj->soundType;
                         goto done;
                     }
                     entry = (Struct_140ccbb70_entry*)entry->next;
@@ -1091,7 +1091,7 @@ unsigned long long BSAudioManager::GetDuration(uint32_t key /* src: GUESS (mediu
                 Struct_140ccbfd0_value* value = (Struct_140ccbfd0_value*)node->sound;  // src: GUESS (medium)
                 if (!value)
                     break;
-                result = value->unk10;
+                result = value->duration;
                 goto done;
             }
             node = (Struct_140ccbb70_entry*)node->next;
@@ -1339,7 +1339,7 @@ unsigned BSAudioManager::GetPlaybackPosition(unsigned key /* src: GUESS (high) *
                     Struct_140ccc950_value* value = (Struct_140ccc950_value*)node->sound;  // src: GUESS (low)
                     if (!value)
                         break;
-                    result = value->unk18;
+                    result = value->playbackPosition;
                     break;
                 }
                 node = (Struct_140ccbb70_entry*)node->next;
@@ -1913,7 +1913,7 @@ long long BSAudioManager::StopSoundsForReference(Struct_140ccdc90* ctx /* src: G
                 bucket = &((Struct_140ccfbf0_bucket*)activeBase)[(hashOut & (this->activeSounds.capacity - 1))];
                 if (bucket->next != 0)  // retail 0x147: only the head bucket is tested for empty
                     for (;;) {
-                        if (bucket->unk00 == formId) {
+                        if (bucket->soundID == formId) {
                             match = bucket->match;
                             break;
                         }
@@ -2069,7 +2069,7 @@ int BSAudioManager::DeleteSound(unsigned int key /* src: GUESS (low) */) {
                 unsigned hash2;  // src: GUESS (medium)
                 ((void (*)(void* out, unsigned long long key))BSCRC32_CRC_4Bytes)(&hash2, (unsigned)itemKey);
                 volatile long** outRef = (volatile long**)&sp.p;  // src: GUESS (low)
-                if (((unsigned char (*)(void* a1, void* a2, unsigned int a3, void* a4, void* a5))BSTHashMap_RemoveAndGet_d10d0)(&mgr2->unk90, mgr2->unkB0, hash2, &itemKey, &outRef)) {
+                if (((unsigned char (*)(void* a1, void* a2, unsigned int a3, void* a4, void* a5))BSTHashMap_RemoveAndGet_d10d0)(&mgr2->hashMap, mgr2->entries, hash2, &itemKey, &outRef)) {
                     {
                         RefPtr tmp(sp.p);
                         ((unsigned long (*)(void* p))QueueNiRefObjectForDeferredRelease)(&tmp.p);

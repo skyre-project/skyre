@@ -114,7 +114,7 @@ namespace {
 // Struct_1402dd930_DAT_143223e18: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402dd930_DAT_143223e18 {
     unsigned char _pad_0[0x340];
-    unsigned int unk340;  // 340
+    unsigned int globalFlags;  // 340  src: GUESS (low) (field of BGSSaveLoadGame)
 };
 static_assert(sizeof(Struct_1402dd930_DAT_143223e18) == 0x344, "Struct_1402dd930_DAT_143223e18 layout");
 }
@@ -143,7 +143,7 @@ namespace {
 // Struct_1402e1430_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402e1430_this {
     unsigned char _pad_0[0x13];
-    unsigned char unk13;  // 13
+    unsigned char formFlagsHigh;  // 13  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1402e1430_this) == 0x14, "Struct_1402e1430_this layout");
 }
@@ -560,7 +560,7 @@ struct Job {
 namespace {
 // Struct_140345c50_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140345c50_node {
-    void* unk00;                        // 00
+    void* reference;                        // 00  src: GUESS (medium)
     void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140345c50_node) == 0x10, "Struct_140345c50_node layout");
@@ -605,7 +605,7 @@ namespace {
 // Struct_14071f720_entryA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14071f720_entryA {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int tagValue;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_14071f720_entryA) == 0x10, "Struct_14071f720_entryA layout");
@@ -637,7 +637,7 @@ namespace {
 // Struct_140755b40_holderObj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140755b40_holderObj {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* worldObject;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140755b40_holderObj) == 0x18, "Struct_140755b40_holderObj layout");
 }
@@ -731,10 +731,10 @@ namespace {
 // Struct_1402e0270_found: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402e0270_found {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x4];           // 18  src: SHAPE (embedded object: address only)
+    unsigned char isVoicePaused[0x4];           // 18  src: SHAPE (embedded object: address only); name src: GUESS (low)
     float fSubtitleSpeechDelay;                        // 1C  src: GUESS (low)
     unsigned char _pad_20[0x50];
-    unsigned char unk70[0x8];  // 70  src: SHAPE (embedded object: address only)
+    unsigned char extraList[0x8];  // 70  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402e0270_found) == 0x78, "Struct_1402e0270_found layout");
 }
@@ -797,7 +797,7 @@ namespace {
 // Struct_1402e6300_cls: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402e6300_cls {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* parent;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402e6300_cls) == 0x10, "Struct_1402e6300_cls layout");
 }
@@ -1056,7 +1056,7 @@ void TESObjectREFR::Predestroy() {
 
     if (this->loadedData) {
         ModuleTlsBlock* tls = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium) (TLS slot block)
-        unsigned* tag = &tls->allocTag;  // src: GUESS (medium) (TLS tag word)
+        unsigned* tag = &tls->memContext;  // src: GUESS (medium) (TLS tag word)
         unsigned saved = *tag;  // src: GUESS (medium) (old tag to restore)
         *tag = 0x34;
         TESObjectCELL* owner = this->parentCell;
@@ -1126,7 +1126,7 @@ void TESObjectREFR::Predestroy() {
     RefrInteraction_ClearInteraction((char*)this);
     if (g_pTESDataHandler && (this->formFlags & 0x400) == 0 && !TESDataHandler_GetClearingData(g_pTESDataHandler) &&
         TESDataHandler_IsFormIDCreated(g_pTESDataHandler, this->formID) && (this->formFlags & 0x4000) == 0 &&
-        (((Struct_1402dd930_DAT_143223e18*)pSaveLoadGame)->unk340 & 2) == 0) {
+        (((Struct_1402dd930_DAT_143223e18*)pSaveLoadGame)->globalFlags & 2) == 0) {
         BGSSaveLoadGame_RemoveChanges(pSaveLoadGame, (char*)this);
     }
     TESForm_SetDelete((char*)this, true);
@@ -1244,14 +1244,14 @@ void TESObjectREFR::InitItemImpl() {
         return;
 
     ModuleTlsBlock* tls = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium) (per-thread TLS block)
-    unsigned savedCnt = tls->unk774;  // src: GUESS (medium) (TLS word saved across the call)
+    unsigned savedCnt = tls->currentWarningContext;  // src: GUESS (medium) (TLS word saved across the call)
     {
         long v = _InterlockedIncrement(&g_TESDataHandler_CompileFiles_int);
         long w = g_TESDataHandler_CompileFiles_int;
         if (v < 0) w = 0;
         g_TESDataHandler_CompileFiles_int = w;
     }
-    tls->unk774 = 0;
+    tls->currentWarningContext = 0;
 
     TESBoundObject* base = this->data.objectReference;
     if (base && ((base->formFlags >> 5) & 1))
@@ -1396,8 +1396,8 @@ void TESObjectREFR::InitItemImpl() {
             BGSLocation_AddSpecialRef((char*)f, (char*)this);
     }
 
-    bool tlsWasClear = (*(unsigned char*)&tls->unk670 & 1) == 0;
-    tls->unk670 &= ~1u;
+    bool tlsWasClear = (*(unsigned char*)&tls->threadSpecificFlags & 1) == 0;
+    tls->threadSpecificFlags &= ~1u;
     char tmpD[4];
     Struct_1402dec90_act* act = 0;  // src: GUESS (low) (out-param of the form lookup)
     BSPointerHandleManagerInterface_GetSmartPointer_7ed00(this->GetEnableStateParent((int*)tmpD), &act);
@@ -1410,9 +1410,9 @@ void TESObjectREFR::InitItemImpl() {
     }
     this->PropagateFlag800ToChildren();
     if (tlsWasClear)
-        tls->unk670 &= ~1u;
+        tls->threadSpecificFlags &= ~1u;
     else
-        tls->unk670 |= 1u;
+        tls->threadSpecificFlags |= 1u;
 
     base = this->data.objectReference;
     if (!base || !base->IsMarker()) {
@@ -1436,7 +1436,7 @@ void TESObjectREFR::InitItemImpl() {
         if (v < 0) w = 0;
         g_TESDataHandler_CompileFiles_int = w;
     }
-    tls->unk774 = savedCnt;
+    tls->currentWarningContext = savedCnt;
     this->InitInventoryIfRequired(0);
     TESObjectREFR_RefreshInventoryScripts((char*)this);
     if ((char*)this == g_pPlayer)
@@ -1546,7 +1546,7 @@ void TESObjectREFR::FinishLoadGame(BGSLoadFormBuffer* changeBuf__p /* src: GUESS
         owner->AddActivatingRef(&id);
     }
 
-    if (((((Struct_1402dd930_DAT_143223e18*)pSaveLoadGame)->unk340 >> 1) & 1) == 0) {
+    if (((((Struct_1402dd930_DAT_143223e18*)pSaveLoadGame)->globalFlags >> 1) & 1) == 0) {
         if (this->formFlags & 0x820) {
             TESObjectREFR_TrySet3D(this, 0, false);
         } else if (!(char*)this->Get3D2()) {
@@ -1559,7 +1559,7 @@ void TESObjectREFR::FinishLoadGame(BGSLoadFormBuffer* changeBuf__p /* src: GUESS
         }
     }
 
-    if ((((Struct_1402dd930_DAT_143223e18*)pSaveLoadGame)->unk340 >> 1) & 1) {
+    if ((((Struct_1402dd930_DAT_143223e18*)pSaveLoadGame)->globalFlags >> 1) & 1) {
         if (IAnimationGraphManagerHolder_HasAnimationGraphManager((char*)&(*(void**)&static_cast<IAnimationGraphManagerHolder&>(*this)))) {
             if (((changeBuf->changeFlags >> 0x1c) & 1) == 0) {
                 TESForm_ForceChange((char*)this, 0x10000000u);
@@ -1606,7 +1606,7 @@ void TESObjectREFR::Revert(BGSLoadFormBuffer* apLoadGameBuffer /* name src: FO4_
     if (loadBuf->oldChangeFlags & mask)
         ExtraDataList_Revert((char*)&this->extraList, (char*)loadBuf);
 
-    if (haveExtra && (((Struct_1402e1430_this*)this)->unk13 & 1)) {
+    if (haveExtra && (((Struct_1402e1430_this*)this)->formFlagsHigh & 1)) {
         LOADED_REF_DATA* ci = this->loadedData;  // src: GUESS (medium)
         if (ci && ci->data3D) {
             char* owner = (char*)this->data.objectReference->GetModelComponent();  // src: GUESS (medium)
@@ -1829,7 +1829,7 @@ bool TESObjectREFR::Script_IsRegistered() {
     EnterCriticalSection(g_Script_AddPendingDisabledReference_data);  // guards the global list
     if (this) {
         Struct_140345c50_node* node = (Struct_140345c50_node*)g_Script_data_2;  // src: GUESS (medium)
-        while (node->unk00 != (void*)this) {
+        while (node->reference != (void*)this) {
             node = (Struct_140345c50_node*)node->next;
             if (!node)
                 goto done;
@@ -1966,7 +1966,7 @@ long long TESObjectREFR::PlayIdleWithTags(char useAltTag /* src: GUESS (low) */,
     if (idxA != 0xFFFFFFFFu) {
         Struct_14071f720_entryA* entryA = (Struct_14071f720_entryA*)(bufHdr.hi + ((unsigned long long)idxA << 4));  // src: GUESS (low)
         BSFixedString_ctor_b1040((void**)entryA, (void* const*)&handleA);  // src: GUESS (low)
-        entryA->unk08 = tagAVal;
+        entryA->tagValue = tagAVal;
     }
     void* handleB;  // src: GUESS (medium)
     FixedStrings* singletonB = FixedStrings_GetSingleton();  // FixedStrings singleton (src: GUESS (low))
@@ -1980,7 +1980,7 @@ long long TESObjectREFR::PlayIdleWithTags(char useAltTag /* src: GUESS (low) */,
     if (idxB != 0xFFFFFFFFu) {
         Struct_14071f720_entryA* entryB = (Struct_14071f720_entryA*)(bufHdr.hi + ((unsigned long long)idxB << 4));  // src: GUESS (low)
         BSFixedString_ctor_b1040((void**)entryB, (void* const*)&handleB);  // src: GUESS (low)
-        entryB->unk08 = tagBVal;
+        entryB->tagValue = tagBVal;
     }
     int flagVal = useAltTag ? 0x51 : 0x43;  // src: GUESS (medium)
     long long result = BGSAnimationSystemUtils_RequestAnimationSet_d9f90(this, &flagVal, &bufHdr, *flagsPtr, (unsigned)(((long long)this) == ((long long)TESObjectREFR_pPlayerRefr)) + 3, ctxA, (long long)ctxB, (long long)&ctxBase->lock, false);
@@ -2016,7 +2016,7 @@ TESObjectREFR* TESObjectREFR::GetRefNodeFromHandle() {
             Struct_140755b40_holderObj* holderObj = (Struct_140755b40_holderObj*)sub_1410661d0(refHandleObj);  // src: GUESS (low)
             NiAVObject* sceneNode = nullptr;  // src: GUESS (medium)
             if (holderObj) {
-                NiCollisionObject* colObj = bhkNiCollisionObject_Getbhk(holderObj->unk10);  // src: GUESS (medium)
+                NiCollisionObject* colObj = bhkNiCollisionObject_Getbhk(holderObj->worldObject);  // src: GUESS (medium)
                 if (colObj) {
                     sceneNode = colObj->sceneObject;
                 }
@@ -2107,11 +2107,11 @@ void* TESObjectREFR::SayToCallBack(unsigned formId /* src: GUESS (high) */, char
         // vtbl slot 0x2C (AsReference2) at offset 0x160
         found = (Struct_1402e0270_found*)(*(const TESForm_vtbl**)found)->AsReference2((TESForm*)found);
         if (found) {
-            found = (Struct_1402e0270_found*)ExtraDataList_GetExtraDataByType((char*)&found->unk70);  // src: GUESS (low)
+            found = (Struct_1402e0270_found*)ExtraDataList_GetExtraDataByType((char*)&found->extraList);  // src: GUESS (low)
             if (found) {
                 // flag set: mark byte at +0x18; otherwise store default float at +0x1C
                 if (flag)
-                    *(char*)&found->unk18 = 1;
+                    *(char*)&found->isVoicePaused = 1;
                 else
                     found->fSubtitleSpeechDelay = fSubtitleSpeechDelay;
             }
@@ -2206,7 +2206,7 @@ bool TESObjectREFR::HasAddonNodes(BSFadeNode* apNode /* name src: FO4_PDB */) {
         // Walk the class chain looking for the light RTTI; a match only counts if the child count is nonzero.
         for (Struct_1402e6300_cls* cls = (Struct_1402e6300_cls*)(char*)apNode->GetRTTI();  // src: GUESS (medium)
              cls;
-             cls = (Struct_1402e6300_cls*)cls->unk08) {
+             cls = (Struct_1402e6300_cls*)cls->parent) {
             if ((char*)cls == BSValueNode_ms_RTTI) {
                 if ((apNode->children.size) != 0) return true;
                 break;

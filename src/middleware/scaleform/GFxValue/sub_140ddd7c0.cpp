@@ -8,7 +8,7 @@ namespace {
 // Struct_140ddd7c0_p_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ddd7c0_p_2 {
     unsigned char _pad_0[0x108];
-    unsigned char unk108[0x8];  // 108  src: SHAPE (embedded object: address only)
+    unsigned char prototypeBase[0x8];  // 108  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ddd7c0_p_2) == 0x110, "Struct_140ddd7c0_p_2 layout");
 }
@@ -16,7 +16,7 @@ static_assert(sizeof(Struct_140ddd7c0_p_2) == 0x110, "Struct_140ddd7c0_p_2 layou
 namespace {
 // Struct_140ddd7c0_q: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ddd7c0_q {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ddd7c0_q) == 0x8, "Struct_140ddd7c0_q layout");
 }
@@ -45,8 +45,8 @@ extern "C" void* sub_140ddd7c0(Struct_140ddd7c0_p* self, char flags) {
     GASObject* p = (GASObject*)self;
     p->__vftable = GASPrototype_GASBitmapFilterObject_GASEnvironment_vftable;
     p->objectInterfaceVtable = GASPrototype_GASBitmapFilterObject_GASEnvironment_vftable_20;
-    Struct_140ddd7c0_q* q = (Struct_140ddd7c0_q*)((Struct_140ddd7c0_p_2*)p)->unk108;
-    q->unk00 = GASPrototype_GASBitmapFilterObject_vftable_108;
+    Struct_140ddd7c0_q* q = (Struct_140ddd7c0_q*)((Struct_140ddd7c0_p_2*)p)->prototypeBase;
+    q->vtbl = GASPrototype_GASBitmapFilterObject_vftable_108;
     GASPrototypeBase_dtor((Rec*)q);
     p->__vftable = GASBitmapFilterObject_vftable;
     p->objectInterfaceVtable = GASBitmapFilterObject_vftable_GASObjectInterface;

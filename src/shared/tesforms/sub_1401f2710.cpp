@@ -7,7 +7,7 @@
 namespace {
 // Struct_1401f2710_outShout: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401f2710_outShout {
-    void* unk00;  // 00
+    void* shout;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401f2710_outShout) == 0x8, "Struct_1401f2710_outShout layout");
 }
@@ -20,6 +20,6 @@ extern "C" bool sub_1401f2710(BGSLoadGameBuffer* name /* src: GUESS (medium) */,
     int key = 0;  // src: GUESS (medium) -- out-param of sub_140637ab0
     bool ok = name->ReadTag3(&key);  // src: GUESS (medium)
     TESForm* form = TESForm_GetFormByNumericID(key);  // src: GUESS (medium)
-    outShout->unk00 = RTDynamicCast_a97da(form, 0, TESForm_TypeDescriptor, TESShout_TypeDescriptor, 0);
+    outShout->shout = RTDynamicCast_a97da(form, 0, TESForm_TypeDescriptor, TESShout_TypeDescriptor, 0);
     return ok;  // src: GUESS (low)
 }

@@ -17,7 +17,7 @@ static_assert(sizeof(Struct_1412d0dc0_a1) == 0xCD9, "Struct_1412d0dc0_a1 layout"
 namespace {
 // Struct_1412d0dc0_v2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412d0dc0_v2 {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned char callback[0x70];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char params[0xC60];         // 78  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char unkCD8;               // CD8
@@ -46,7 +46,7 @@ struct TempHolder {
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_1412d0dc0(Struct_1412d0dc0_a1* source /* src: GUESS (medium) */) {
     Struct_1412d0dc0_v2* dest = (Struct_1412d0dc0_v2*)g_bnet_ModDetails_dtor_pItem(0xCE0);
-    dest->unk00 = vtbl_141ae1758;
+    dest->vtbl = vtbl_141ae1758;
     __int64* rsi = (__int64*)&dest->callback;
     rsi[0] = 0;
     rsi[1] = 0;
@@ -77,6 +77,6 @@ extern "C" void* sub_1412d0dc0(Struct_1412d0dc0_a1* source /* src: GUESS (medium
     }
     bnet_CallbackParams_CallbackParams_MoveText((char*)&dest->params, (char*)&source->params);
     dest->unkCD8 = source->unkCD8;
-    dest->unk00 = vtbl_141ae1778;
+    dest->vtbl = vtbl_141ae1778;
     return dest;
 }

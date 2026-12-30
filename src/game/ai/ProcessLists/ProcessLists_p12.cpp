@@ -14,7 +14,7 @@ namespace {
 // Struct_14077fe30_DAT_1420a0560: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14077fe30_DAT_1420a0560 {
     unsigned char _pad_0[0x8];
-    float unk08;  // 08
+    float multiplier;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14077fe30_DAT_1420a0560) == 0xC, "Struct_14077fe30_DAT_1420a0560 layout");
 }
@@ -23,7 +23,7 @@ namespace {
 // Struct_1407822b0_crime: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407822b0_crime {
     unsigned char _pad_0[0x4];
-    int unk04;  // 04
+    int crimeType;  // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407822b0_crime) == 0x8, "Struct_1407822b0_crime layout");
 }
@@ -81,7 +81,7 @@ unsigned* ProcessLists::GetOwnerIfStealingIsCrime(unsigned* out /* src: GUESS (h
             continue;
         float weight = TESWeightForm_GetFormWeight((char*)crime->stolenForm);  // src: GUESS (medium) the stolen form
         if (weight > 0.0f)
-            weight *= ((Struct_14077fe30_DAT_1420a0560*)Setting_fObjectWeightPickupDetectionMult)->unk08;
+            weight *= ((Struct_14077fe30_DAT_1420a0560*)Setting_fObjectWeightPickupDetectionMult)->multiplier;
         unsigned handle1 = crime->criminalHandle;  // src: GUESS (medium)
         Ref ref1;  // src: GUESS (low)
         BSPointerHandleManagerInterface_GetSmartPointer_676c0(&handle1, &ref1.p);
@@ -117,7 +117,7 @@ void ProcessLists::RemoveCrime(char* crime /* src: GUESS (high) */) {
     SKD_FN(1407822b0);
     if (!crime)
         return;
-    const int type = ((Struct_1407822b0_crime*)crime)->unk04;  // src: GUESS (high)
+    const int type = ((Struct_1407822b0_crime*)crime)->crimeType;  // src: GUESS (high)
     if ((unsigned)type > 7)
         return;
     Node* head = *(Node**)((char*)&this->globalCrimes[0] + 8LL * type);  // src: GUESS (high)

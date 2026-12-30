@@ -27,7 +27,7 @@ namespace {
 // Struct_14093ed30_elem: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14093ed30_elem {
     unsigned char _pad_0[0x28];
-    void* unk28;  // 28
+    void* model;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14093ed30_elem) == 0x30, "Struct_14093ed30_elem layout");
 }
@@ -344,10 +344,10 @@ void Inventory3DManager::FinishItemLoadTask() {
             NewInventoryMenuItemLoadTask* container = this->loadTask;  // src: GUESS (low)
             if ((int)container->resourceHandles < 0) {
                 Struct_14093ed30_elem* elem = (Struct_14093ed30_elem*)container->unk60.data;
-                cloned = (RefObject*)NiObject_Clone_dc850((void**)elem->unk28);
+                cloned = (RefObject*)NiObject_Clone_dc850((void**)elem->model);
             } else {
                 Struct_14093ed30_elem* elem = (Struct_14093ed30_elem*)*(char**)container->unk60.data;
-                cloned = (RefObject*)NiObject_Clone_dc850((void**)elem->unk28);
+                cloned = (RefObject*)NiObject_Clone_dc850((void**)elem->model);
             }
         } else {
             TESObjectREFR* owner = this->tempRef;  // src: GUESS (low)

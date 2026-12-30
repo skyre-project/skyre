@@ -4,7 +4,7 @@
 #include "global_names.h"
 
 namespace {
-// Struct_140993260_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140993260_a1: a record only this function uses, as far as it is known; src: SHAPE (the class is LocalMapMenu, field names from there)
 struct Struct_140993260_a1 {
     unsigned char _pad_0[0x302A0];
     unsigned char camera[0x130];      // 302A0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
@@ -12,7 +12,7 @@ struct Struct_140993260_a1 {
     int rootType;                       // 303D8  src: GUESS (medium)
     unsigned char _pad_303DC[0x4];
     char* rootObject;                     // 303E0  src: GUESS (medium)
-    long long unk303E8;                 // 303E8
+    long long movieView;                 // 303E8  src: GUESS (medium) (field of LocalMapMenu)
     unsigned char _pad_303F0[0xC];
     unsigned char isActive[0x4];  // 303FC  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
@@ -35,7 +35,7 @@ extern "C" void LocalMapMenu_RefreshLocalMarkers(char* self);  // 140994c20
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140993260(Struct_140993260_a1* markers /* src: GUESS (medium) */) {
     long long result;
-    if (markers->unk303E8) {
+    if (markers->movieView) {
         if (*(char*)&markers->isActive) {
             ((TESCamera*)&markers->camera)->Update();
             int objType = markers->rootType & 0x8F;

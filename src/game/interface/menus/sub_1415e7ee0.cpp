@@ -7,7 +7,7 @@ namespace {
 // Struct_1415e7ee0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415e7ee0_self {
     unsigned char _pad_0[0x58];
-    char unk58;  // 58
+    char isDone;  // 58  src: GUESS (low)
     unsigned char _pad_59[0xA7];
     void* callable;  // 100  src: GUESS (low)
 };
@@ -19,7 +19,7 @@ typedef void (*sub_1000000000000011a_fn)(void);
 
 extern "C" void* sub_1415e7ee0(Struct_1415e7ee0_self* self /* src: GUESS (high) */) {
     // flag at +0x58 is set before the callable is checked
-    self->unk58 = 1;
+    self->isDone = 1;
     char* callable = (char*)self->callable;  // src: GUESS (medium)
     if (!callable) {
         // empty std::function: raise bad_function_call

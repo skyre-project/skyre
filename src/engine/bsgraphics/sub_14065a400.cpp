@@ -17,7 +17,7 @@ namespace {
 // Struct_14065a400_DAT_1433d3e80: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14065a400_DAT_1433d3e80 {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* queuedObject;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14065a400_DAT_1433d3e80) == 0x10, "Struct_14065a400_DAT_1433d3e80 layout");
 }
@@ -26,7 +26,7 @@ namespace {
 // Struct_14065a400_DAT_143230778: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14065a400_DAT_143230778 {
     unsigned char _pad_0[0xC0];
-    unsigned char unkC0[0x8];  // C0  src: SHAPE (embedded object: address only)
+    unsigned char movementState[0x8];  // C0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14065a400_DAT_143230778) == 0xC8, "Struct_14065a400_DAT_143230778 layout");
 }
@@ -48,7 +48,7 @@ extern "C" void sub_14065a400() {
     if (g_ProcessPendingHandleQueue_BSTArrayBase && g_pElem) {
         // Release one reference on each queued object, then clear the queue.
         unsigned int idx = 0;  // src: GUESS (high)
-        char** slot = &((Struct_14065a400_DAT_1433d3e80*)g_pElem)->unk08;  // src: GUESS (medium)
+        char** slot = &((Struct_14065a400_DAT_1433d3e80*)g_pElem)->queuedObject;  // src: GUESS (medium)
         do {
             NiRefObject* queuedObj = (NiRefObject*)*slot;  // src: GUESS (medium)
             if (queuedObj && _InterlockedExchangeAdd((volatile long*)&queuedObj->_refCount, -1) == 1)
@@ -72,7 +72,7 @@ extern "C" void sub_14065a400() {
                 void* p;
                 int n;
             } range = {0, 0};  // src: GUESS (low)
-            IMovementState_GetDirectionVector((IMovementState*)((Struct_14065a400_DAT_143230778*)g_pPlayer)->unkC0, &range, true);
+            IMovementState_GetDirectionVector((IMovementState*)((Struct_14065a400_DAT_143230778*)g_pPlayer)->movementState, &range, true);
             if (g_Main_DrawWorld_Init_BSTArrayBase) {
                 char* cur = (char*)g_Main_DrawWorld_Init_BSTArrayHeapAllocator;  // src: GUESS (medium)
                 char* end = (char*)ARRAY_ELEMENT(Struct_g_Main_DrawWorld_Init_BSTArrayHeapAllocator_el, cur, (unsigned)g_Main_DrawWorld_Init_BSTArrayBase);  // src: GUESS (medium)

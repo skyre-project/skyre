@@ -20,7 +20,7 @@ static_assert(sizeof(Struct_1405f9000_self) == 0x50, "Struct_1405f9000_self layo
 namespace {
 // Struct_1405f9000_request: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405f9000_request {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     int useCount;                          // 08  src: GUESS (medium)
     int weakCount;                          // 0C  src: GUESS (medium)
     int requestId;                          // 10  src: GUESS (low)
@@ -84,7 +84,7 @@ extern "C" void sub_1405f9000(Struct_1405f9000_self* self /* src: GUESS (medium)
     if (response) {
         response->useCount = 1;  // refcount
         response->weakCount = 1;  // weak/secondary refcount
-        response->unk00 = std_Ref_count_obj_BNETRequester_EntitlementListRequestResponse_vftable;  // vtable
+        response->vtbl = std_Ref_count_obj_BNETRequester_EntitlementListRequestResponse_vftable;  // vtable
         response->requestId = *(int*)srcInfo;
         response->name = 0;
         response->unk20 = 0;

@@ -6,9 +6,9 @@ namespace {
 // Struct_141327fe0_ptr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141327fe0_ptr {
     unsigned char _pad_0[0x78];
-    unsigned long long unk78;  // 78
+    unsigned long long operation;  // 78  src: GUESS (low)
     unsigned char _pad_80[0x218];
-    unsigned long long unk298;  // 298
+    unsigned long long errorCode;  // 298  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141327fe0_ptr) == 0x2A0, "Struct_141327fe0_ptr layout");
 }
@@ -42,8 +42,8 @@ extern "C" long long* bnet_GetCallbackQueue(long long* out);  // 14133f250
 
 extern "C" Proxy* sub_141327fe0(Proxy* self /* src: GUESS (medium) */, UP* owned /* src: GUESS (low) */) {
     bnet_AsyncOperationProxy_AsyncOperationProxy_Failed(self, (void*)0x3000000000000ULL);
-    ((Struct_141327fe0_ptr*)owned->ptr)->unk298 = 0x3000000000000ULL;
-    ((Struct_141327fe0_ptr*)owned->ptr)->unk78 = self->p1;
+    ((Struct_141327fe0_ptr*)owned->ptr)->errorCode = 0x3000000000000ULL;
+    ((Struct_141327fe0_ptr*)owned->ptr)->operation = self->p1;
     UP local_up(owned);
     long long tmp;
     char** mgr = (char**)bnet_GetCallbackQueue(&tmp);

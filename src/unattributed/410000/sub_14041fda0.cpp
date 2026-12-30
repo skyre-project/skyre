@@ -8,7 +8,7 @@ namespace {
 // Struct_14041fda0_refr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14041fda0_refr {
     unsigned char _pad_0[0x190];
-    int unk190;  // 190
+    int weaponSkill;  // 190  src: GUESS (medium)
     unsigned char _pad_194[0x4];
 };
 static_assert(sizeof(Struct_14041fda0_refr) == 0x198, "Struct_14041fda0_refr layout");
@@ -47,7 +47,7 @@ extern "C" float sub_14041fda0(
     bool flagB /* src: GUESS (low) */,
     bool flagC /* src: GUESS (low) */,
     bool flagD /* src: GUESS (low) */) {
-    int idx = refr ? refr->unk190 : -1;  // src: GUESS (medium) index stored at 0x190
+    int idx = refr ? refr->weaponSkill : -1;  // src: GUESS (medium) index stored at 0x190
     if (idx == -1) {
         return 0.0f;
     }

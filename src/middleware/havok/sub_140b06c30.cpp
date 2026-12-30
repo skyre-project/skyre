@@ -11,8 +11,8 @@ struct Struct_140b06c30_mod {
     unsigned char _pad_0[0x48];
     unsigned char enable;  // 48  src: GUESS (medium)
     unsigned char _pad_49[0x7];
-    unsigned char unk50[0x10];          // 50  src: SHAPE (embedded object: address only)
-    unsigned char unk60[0x10];          // 60  src: SHAPE (embedded object: address only)
+    unsigned char rotationOut[0x10];          // 50  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char axis[0x10];          // 60  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned int angleDegrees;                 // 70  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b06c30_mod) == 0x74, "Struct_140b06c30_mod layout");
@@ -27,8 +27,8 @@ extern "C" void* sub_140b06c30(hkbComputeRotationFromAxisAngleModifier* self /* 
     (*(void**)self) = hkbModifier_vftable;
     *(unsigned char*)&self->enable = mod->enable;
     (*(void**)self) = hkbComputeRotationFromAxisAngleModifier_vftable;
-    (*(__m128*)(unsigned char*)&self->rotationOut) = *(__m128*)mod->unk50;
-    (*(__m128*)(unsigned char*)&self->axis) = *(__m128*)mod->unk60;
+    (*(__m128*)(unsigned char*)&self->rotationOut) = *(__m128*)mod->rotationOut;
+    (*(__m128*)(unsigned char*)&self->axis) = *(__m128*)mod->axis;
     *(unsigned int*)&self->angleDegrees = mod->angleDegrees;
     return self;
 }

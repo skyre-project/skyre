@@ -37,7 +37,7 @@ namespace {
 // Struct_14104ee70_14104ee70: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14104ee70_14104ee70 {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* world;  // 10  src: GUESS (medium)
 };
 }
 
@@ -45,7 +45,7 @@ namespace {
 // Struct_14104a570_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14104a570_this {
     unsigned char _pad_0[0x980];
-    void* unk980;  // 980
+    void* pendingRemovals;  // 980  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14104a570_this) == 0x988, "Struct_14104a570_this layout");
 }
@@ -64,7 +64,7 @@ namespace {
 // Struct_14104ee70_ent: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14104ee70_ent {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* world;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14104ee70_ent) == 0x18, "Struct_14104ee70_ent layout");
 }
@@ -346,7 +346,7 @@ namespace {
 // Struct_14104ccb0_form: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14104ccb0_form {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char flags[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14104ccb0_form) == 0x20, "Struct_14104ccb0_form layout");
 }
@@ -358,7 +358,7 @@ namespace {
 // Struct_14104d260_rec: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14104d260_rec {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char flags[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14104d260_rec) == 0x20, "Struct_14104d260_rec layout");
 }
@@ -537,7 +537,7 @@ char bhkWorld::Remove(hkpWorldObject* worldObject /* src: GUESS (medium) */) {
     if (this->pendingRemoveEntityCount >= kMaxPendingRemovals)
         this->ReleasePendingObjects(true);
     worldObject->AddReference();
-    hkpWorldObject** pendingRemovals = (hkpWorldObject**)&((Struct_14104a570_this*)this)->unk980;
+    hkpWorldObject** pendingRemovals = (hkpWorldObject**)&((Struct_14104a570_this*)this)->pendingRemovals;
     pendingRemovals[this->pendingRemoveEntityCount] = worldObject;
     ++this->pendingRemoveEntityCount;
     return true;
@@ -587,7 +587,7 @@ void bhkWorld::AddBatchedActions() {
     for (i = 0; i < count; ++i) {
         Struct_14104ee70_slot* slot = (Struct_14104ee70_slot*)((char**)&this->pendingActions[0] + i);  // src: GUESS (medium) entry slot
         Struct_14104ee70_ent* ent = (Struct_14104ee70_ent*)slot->ent;  // src: GUESS (medium) physics entity
-        if (ent && !ent->unk10) {
+        if (ent && !ent->world) {
             HkPtrArray list;  // src: GUESS (high) hkArray of partners
             list.data = 0;
             list.size = 0;
@@ -597,7 +597,7 @@ void bhkWorld::AddBatchedActions() {
             char** p = list.data;  // src: GUESS (low) partner cursor
             for (int j = 0; j < list.size; ++j, ++p) {  // src: GUESS (high) loop index
                 if (!all) break;
-                all = ((Struct_14104ee70_14104ee70*)(*p))->unk10 == (char*)world;
+                all = ((Struct_14104ee70_14104ee70*)(*p))->world == (char*)world;
             }
             if (all) hkpWorld_addAction(world, slot->ent);
             list.size = 0;
@@ -672,7 +672,7 @@ char bhkWorld::Enable(NiAVObject* obj /* src: GUESS (low) */, unsigned char tagV
     if (!skipCheck) {
         // form must exist and have flag bit 0x2 set at +0x18
         NiExtraData* form = (NiExtraData*)NiObjectNET_GetTypedExtraData((NiNode*)obj);  // src: GUESS (medium)
-        if (!form || (*((char*)((Struct_14104ccb0_form*)form)->unk18) & 2) == 0)
+        if (!form || (*((char*)((Struct_14104ccb0_form*)form)->flags) & 2) == 0)
             return 0;
     }
     // tag record handed to the visitor by address
@@ -695,7 +695,7 @@ char bhkWorld::SetFriction(NiNode* obj /* src: GUESS (medium) */, float value /*
         return 0;
     if (!skipCheck) {
         NiExtraData* rec = (NiExtraData*)((BSXFlags * (*)(NiNode * obj /* src: GUESS (low) */)) NiObjectNET_GetTypedExtraData)(obj);  // src: GUESS (low)
-        if (!rec || (*((char*)((Struct_14104d260_rec*)rec)->unk18) & 2) == 0)
+        if (!rec || (*((char*)((Struct_14104d260_rec*)rec)->flags) & 2) == 0)
             return 0;
     }
     VisRec s;

@@ -9,7 +9,7 @@ namespace {
 // Struct_140db59f0_s: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140db59f0_s {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long count;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140db59f0_s) == 0x10, "Struct_140db59f0_s layout");
 }
@@ -24,7 +24,7 @@ extern "C" void sub_140db59f0(Struct_140d84db0* gcObject /* src: GUESS (medium) 
     GASFunctionRefBase_ForEachChild_GC_159d0((char**)&gcObject->innerConstructor, (char*)collector);
     Struct_140db59f0_s* s = (Struct_140db59f0_s*)gcObject->interfaces;
     if (s) {
-        unsigned long long n = s->unk08;
+        unsigned long long n = s->count;
         for (unsigned long long i = 0; i < n; ++i) {
             char* st = gcObject->interfaces;
             char** arr = *(char***)st;

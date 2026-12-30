@@ -7,7 +7,7 @@ namespace {
 // Struct_140f45ad0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f45ad0_self {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char radius[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140f45ad0_self) == 0x20, "Struct_140f45ad0_self layout");
 }
@@ -17,7 +17,7 @@ extern "C" int sub_140f45ad0(Struct_140f45ad0_self* self /* src: GUESS (low) */,
     sub_140f4ea70(self, ctx);
     NiBinaryStream* dispatch = ctx->oStr;  // object whose vtable slot +0x18 is called (src: GUESS (low))
     int count = 4;  // passed by pointer to the callee (src: GUESS (low))
-    int delta = (((int (*)(void*, void*, int, int*, int))dispatch->_writeFn))(dispatch, self->unk18, 4, &count, 1);  // src: GUESS (medium)
+    int delta = (((int (*)(void*, void*, int, int*, int))dispatch->_writeFn))(dispatch, self->radius, 4, &count, 1);  // src: GUESS (medium)
     *(int*)&dispatch->_absoluteCurrentPos += delta;  // accumulate the callee's result into the dispatch object
     return delta;  // src: GUESS (low)
 }

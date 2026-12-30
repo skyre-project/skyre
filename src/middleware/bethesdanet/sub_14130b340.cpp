@@ -6,7 +6,7 @@
 namespace {
 // Struct_14130b340_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14130b340_self {
-    char* unk00;                        // 00
+    char* vtbl;                        // 00  src: GUESS (medium)
     long long callable;                    // 08  src: GUESS (medium)
     long long destroyFn;                    // 10  src: GUESS (medium)
     unsigned char inlineStorage[0x60];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
@@ -50,7 +50,7 @@ extern "C" __int64* sub_14130b340(__int64* out /* src: GUESS (medium) */, __int6
     __int64* r;
     unsigned char flags;
     Struct_14130b340_self* self = (Struct_14130b340_self*)g_bnet_ModDetails_dtor_pItem(0x4d0);
-    self->unk00 = bnet_detail_CallbackImpl_1_SessionAuthResult_vftable;
+    self->vtbl = bnet_detail_CallbackImpl_1_SessionAuthResult_vftable;
     __int64 callable = source[1];
     __int64 copied;
     if (callable) {
@@ -86,7 +86,7 @@ extern "C" __int64* sub_14130b340(__int64* out /* src: GUESS (medium) */, __int6
     self->unk4C8 = 0;
     self->unk78 = source[0xF];
     self->unk4C0 = source[0x98];
-    self->unk00 = bnet_Callback_SessionAuthResult_vftable;
+    self->vtbl = bnet_Callback_SessionAuthResult_vftable;
     *out = (__int64)self;
     out[1] = (__int64)bnet_DeleteObject_0b720;
     return out;

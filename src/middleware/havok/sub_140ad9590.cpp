@@ -10,7 +10,7 @@ namespace {
 // Struct_140ad9590_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ad9590_a1 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char characters[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of hkbWorld)
 };
 static_assert(sizeof(Struct_140ad9590_a1) == 0x28, "Struct_140ad9590_a1 layout");
 }
@@ -29,7 +29,7 @@ extern "C" void** DAT_1420bce08;
 
 extern "C" void sub_140ad9590(Struct_140ad7a00* a1, hkbCharacter* character /* src: GUESS (high) */, bool activate /* src: GUESS (high) */) {
     character->AddReference();
-    ArrData* arr = (ArrData*)((Struct_140ad9590_a1*)a1)->unk20;
+    ArrData* arr = (ArrData*)((Struct_140ad9590_a1*)a1)->characters;
     if (arr->size == (arr->capAndFlags & 0x3FFFFFFF)) {
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, arr, 8);
     }

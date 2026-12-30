@@ -7,7 +7,7 @@
 namespace {
 // Struct_140b65b50_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b65b50_self {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     int memSizeAndFlags;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     long long userData;  // 10  src: GUESS (medium)
@@ -32,7 +32,7 @@ extern "C" void QuantizeFloatToByte(void*, float*);  // 140aa4190
 extern "C" float DAT_141b5be28;
 extern "C" void* sub_140b65b50(Struct_140b65b50_self* self) {
     float one = kFloat_1_copy10;
-    self->unk00 = vtbl_1419f2a20;
+    self->vtbl = vtbl_1419f2a20;
     self->memSizeAndFlags = 0x1ffff;
     self->userData = 0;
     self->unk20 = 3;

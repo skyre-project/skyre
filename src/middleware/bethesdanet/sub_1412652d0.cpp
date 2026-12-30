@@ -7,7 +7,7 @@ namespace {
 // Struct_1412652d0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1412652d0_p {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* controlBlock;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412652d0_p) == 0x10, "Struct_1412652d0_p layout");
 }
@@ -17,7 +17,7 @@ extern "C" __int64 sub_1412652d0(__int64 rangeStart /* src: GUESS (medium) */, _
     if (rangeStart != rangeEnd) {
         Struct_1412652d0_p* p = (Struct_1412652d0_p*)rangeStart;
         do {
-            volatile long* ctl = *(volatile long**)&p->unk08;
+            volatile long* ctl = *(volatile long**)&p->controlBlock;
             if (ctl) {
                 result = (unsigned int)_InterlockedExchangeAdd(ctl + 2, -1);
                 if ((int)result == 1) {

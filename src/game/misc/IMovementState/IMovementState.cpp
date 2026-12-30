@@ -24,7 +24,7 @@ namespace {
 // Struct_1411d6760_out: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1411d6760_out {
     unsigned char _pad_0[0x10];
-    float unk10;  // 10
+    float minSpeed;  // 10  src: GUESS (medium)
 };
 }
 
@@ -88,7 +88,7 @@ namespace {
 // Struct_1411d67b0_words: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1411d67b0_words {
     unsigned char _pad_0[0x14];
-    float unk14;  // 14
+    float maxSpeed;  // 14  src: GUESS (medium)
 };
 }
 namespace {
@@ -221,7 +221,7 @@ float IMovementState::GetMinSpeed() {
     // vtable slot +0x40 fills 'out'; a zero return means failure
     if (!((unsigned char (*)(void*, void*))((const IMovementState_vtbl*)vtable)->DoGetCurrentMaxSpeeds)(this, &out))
         return 0.0f;
-    return ((Struct_1411d6760_out*)(&out))->unk10;
+    return ((Struct_1411d6760_out*)(&out))->minSpeed;
 }
 
 // sub_1411d6800  name: IMovementState::GetCurrentWalkRunPercent  // src: LE_MAP (?GetCurrentWalkRunPercent@IMovementState@@QBE_NAAM0@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
@@ -486,7 +486,7 @@ float IMovementState::GetMaxSpeed() {
     outBuf.tail = 0;
     if (!((unsigned char (*)(void*, void*))(*(IMovementState_vtbl**)(self))->DoGetCurrentMaxSpeeds)(self, outBuf.words))
         return 0.0f;
-    return ((Struct_1411d67b0_words*)outBuf.words)->unk14;
+    return ((Struct_1411d67b0_words*)outBuf.words)->maxSpeed;
 }
 
 // sub_1411d69f0  name: IMovementState::CanStrafe  // src: LE_MAP (?CanStrafe@IMovementState@@QBE_NXZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)

@@ -6,7 +6,7 @@
 namespace {
 // Struct_140e13ca0_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e13ca0_p {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];
     void* unk18;  // 18
     unsigned char _pad_20[0x28];
@@ -25,7 +25,7 @@ extern "C" void crt_global_delete();  // 141177a80
 // Scalar deleting destructor: close handle, base dtor, conditional free.
 extern "C" void* sub_140e13ca0(void* self, char flags) {
     Struct_140e13ca0_p* p = (Struct_140e13ca0_p*)self;
-    p->unk00 = GThread_vftable;
+    p->vtbl = GThread_vftable;
     p->unk18 = GThread_vftable_GAcquireInterface;
     void* h = p->threadHandle;
     if (h)

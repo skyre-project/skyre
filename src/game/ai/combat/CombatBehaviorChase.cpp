@@ -294,7 +294,7 @@ extern "C" CombatProjectileAimController* ReadTaggedObject_55090(BGSLoadGameBuff
 void CombatBehaviorChase::Enter() {
     SKD_FN(140897b80);
     ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[_tls_index];  // src: GUESS (medium)
-    Struct_140897b80_combatCtx* combatCtx = (Struct_140897b80_combatCtx*)tlsBase->unk6A0;  // src: GUESS (medium)
+    Struct_140897b80_combatCtx* combatCtx = (Struct_140897b80_combatCtx*)tlsBase->currentThread;  // src: GUESS (medium)
     CombatController* state1 = (combatCtx->behaviorController)->unk20;  // src: GUESS (low)
 
     struct {
@@ -316,7 +316,7 @@ void CombatBehaviorChase::Enter() {
     if (h1.handle != 0) {
         BSPointerHandleManagerInterface_GetSmartPointer_676c0(&h1.handle, &pair1.ref);
         h1.ptr = pair1.ref;
-        combatCtx = (Struct_140897b80_combatCtx*)tlsBase->unk6A0;
+        combatCtx = (Struct_140897b80_combatCtx*)tlsBase->currentThread;
     }
     pair1.ptr = h1.ptr;
 
@@ -335,7 +335,7 @@ void CombatBehaviorChase::Enter() {
     if (h2.handle != 0) {
         BSPointerHandleManagerInterface_GetSmartPointer_676c0(&h2.handle, &pair2.ref);
         h2.ptr = pair2.ref;
-        combatCtx = (Struct_140897b80_combatCtx*)tlsBase->unk6A0;
+        combatCtx = (Struct_140897b80_combatCtx*)tlsBase->currentThread;
     }
     pair2.ptr = h2.ptr;
 
@@ -350,7 +350,7 @@ void CombatBehaviorChase::Enter() {
         CombatTargetMapUtilities_ReserveCurrentLocation((float*)pair1.ptr, targetPtr, &foundPath.ptr)) {
         // A path was found within range: swap it into the current context's slot.
         RefObject* newPath = (RefObject*)foundPath.ptr;  // src: GUESS (medium)
-        char* curCtx = (char*)tlsBase->unk6A0;  // src: GUESS (medium)
+        char* curCtx = (char*)tlsBase->currentThread;  // src: GUESS (medium)
         struct {
             char** base;
             uint32_t offset;
@@ -362,7 +362,7 @@ void CombatBehaviorChase::Enter() {
             dstSlot = (RefObject**)(*slotInfo.base + slotInfo.offset);
         }
         AssignRef(dstSlot, newPath);
-        CombatBehaviorThread_Ascend((char*)tlsBase->unk6A0);
+        CombatBehaviorThread_Ascend((char*)tlsBase->currentThread);
     } else {
         // No direct path: build the approach controllers and a new path request.
         CombatTargetLocationSearch* mem1 = (CombatTargetLocationSearch*)MMAlloc(0x78);  // src: GUESS (medium)
@@ -408,7 +408,7 @@ void CombatBehaviorChase::Enter() {
         CombatApproachTargetSpeedController* mem3 = (CombatApproachTargetSpeedController*)MMAlloc(0x30);  // src: GUESS (medium)
         if (mem3) {
             float extra = fCombatFlankingStalkRange;  // src: GUESS (low)
-            Struct_140897b80_curCtx* curCtx = (Struct_140897b80_curCtx*)tlsBase->unk6A0;  // src: GUESS (medium)
+            Struct_140897b80_curCtx* curCtx = (Struct_140897b80_curCtx*)tlsBase->currentThread;  // src: GUESS (medium)
             uint32_t handleVal = ((Struct_140897b80_unk20*)(((Struct_140897b80_unk158_2*)curCtx->behaviorController)->combatController))->targetHandle;  // src: GUESS (low)
             *(void***)mem3 = vtbl_1417fffb8;
             mem3->_refCount = 0;

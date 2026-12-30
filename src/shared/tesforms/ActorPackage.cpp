@@ -22,7 +22,7 @@ namespace {
 // Struct_1406e08a0_refObj_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406e08a0_refObj_2 {
     unsigned char _pad_0[0xDC];
-    unsigned char unkDC[0x4];  // DC  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x4];  // DC  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESPackage)
 };
 static_assert(sizeof(Struct_1406e08a0_refObj_2) == 0xE0, "Struct_1406e08a0_refObj_2 layout");
 }
@@ -30,7 +30,7 @@ namespace {
 // Struct_1406e08a0_refObj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406e08a0_refObj {
     unsigned char _pad_0[0x1A];
-    unsigned char unk1A;  // 1A
+    unsigned char formType;  // 1A  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406e08a0_refObj) == 0x1B, "Struct_1406e08a0_refObj layout");
 }
@@ -105,7 +105,7 @@ namespace {
 // Struct_1406e0e60_ownedRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406e0e60_ownedRef {
     unsigned char _pad_0[0xDC];
-    int unkDC;  // DC
+    int refCount;  // DC  src: GUESS (low) (field of TESPackage)
 };
 static_assert(sizeof(Struct_1406e0e60_ownedRef) == 0xE0, "Struct_1406e0e60_ownedRef layout");
 }
@@ -141,11 +141,11 @@ void ActorPackage::LoadGame(BGSLoadGameBuffer* loadBuffer /* src: GUESS (medium)
         }
     } else {
         Struct_1406e08a0_refObj* refObj = (Struct_1406e08a0_refObj*)TESForm_GetFormByNumericID(rawFormId);  // src: GUESS (low)
-        if (!refObj || refObj->unk1A != 0x4F)
+        if (!refObj || refObj->formType != 0x4F)
             refObj = nullptr;
         ((Struct_1406e01d0*)this)->package = refObj;
         if (refObj)
-            _InterlockedIncrement((volatile long*)((Struct_1406e08a0_refObj_2*)refObj)->unkDC);
+            _InterlockedIncrement((volatile long*)((Struct_1406e08a0_refObj_2*)refObj)->refCount);
     }
 
     signed char cpackDataType /* name src: FO4_PDB */ = -1;  // name was: kindOrNone (GUESS medium) -1 means no secondary handler is stored
@@ -333,7 +333,7 @@ void ActorPackage::ClearPackage(BGSTypedItem* obj /* src: GUESS (medium) */, voi
             ownedRef = (Struct_1406e0e60_ownedRef*)self->package;
         }
         // Last reference: destroy the object after the gate check.
-        if (_InterlockedExchangeAdd((long*)&ownedRef->unkDC, -1) == 1) {
+        if (_InterlockedExchangeAdd((long*)&ownedRef->refCount, -1) == 1) {
             if (TESPackage_GetIsCreated(self->package)) {
                 void** refObj = (void**)self->package;  // src: GUESS (medium) -- object to destroy
                 self->package = 0;

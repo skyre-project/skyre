@@ -13,7 +13,7 @@ namespace {
 // Struct_14098e180_node: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14098e180_node {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* text;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14098e180_node) == 0x18, "Struct_14098e180_node layout");
 }
@@ -72,6 +72,6 @@ extern "C" void sub_14098e180(const char* src) {
     TagScope scope(0x46);
     Struct_14098e180_node* node = (Struct_14098e180_node*)BSTCreateFactoryManager_BSFixedString_IUIMessageData_16_Create(&g_pInterfaceStrings->bsUIMessageData);
     BSStr* s = new BSStr(src);
-    node->unk10 = s;
+    node->text = s;
     g_pUIMessageQueue->AddMessage(&g_pInterfaceStrings->dialogueMenu, 1, (IUIMessageData*)node);
 }

@@ -5,12 +5,12 @@ namespace {
 // Struct_141461e50_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141461e50_self {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* controlBlock;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141461e50_self) == 0x10, "Struct_141461e50_self layout");
 }
 extern "C" void sub_141461e50(Struct_141461e50_self* self) {
-    volatile long* p = (volatile long*)self->unk08;
+    volatile long* p = (volatile long*)self->controlBlock;
     if (p) {
         if (_InterlockedExchangeAdd(p + 2, -1) == 1) {
             (**(void (***)(volatile long*))p)(p);

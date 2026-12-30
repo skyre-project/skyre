@@ -5,7 +5,7 @@ namespace {
 // Struct_141186ab0_a_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141186ab0_a_2 {
     unsigned char _pad_0[0xC];
-    unsigned char unk0C[0x4];  // 0C  src: SHAPE (embedded object: address only)
+    unsigned char passes[0x4];  // 0C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141186ab0_a_2) == 0x10, "Struct_141186ab0_a_2 layout");
 }
@@ -31,7 +31,7 @@ extern "C" char* sub_141186ab0(Struct_141186ab0_a* a) {
     a->blurX = 0x40a00000u;
     a->mode = 0u;
     a->blurY = 0x40a00000u;
-    *(unsigned long long*)((Struct_141186ab0_a_2*)a)->unk0C = 1ull;
+    *(unsigned long long*)((Struct_141186ab0_a_2*)a)->passes = 1ull;
     a->offsetY = 0u;
     a->strength = 0x3f800000u;
     GRenderer_Cxform_ctor((char*)&a->colorTransform);

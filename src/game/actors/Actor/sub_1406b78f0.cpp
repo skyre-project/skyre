@@ -10,7 +10,7 @@ struct TESObjectARMA;
 namespace {
 // Struct_1406b78f0_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1406b78f0_list {
-    void* unk00;  // 00
+    void* armorAddons;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
@@ -25,7 +25,7 @@ extern "C" long long sub_1406b78f0(Struct_1406b78f0_list* list /* src: GUESS (lo
     unsigned count = list->count;  // src: GUESS (medium) entry count at +0x10
     if (!count)
         return 1;
-    void** cur = (void**)list->unk00;  // src: GUESS (medium) entry array at +0
+    void** cur = (void**)list->armorAddons;  // src: GUESS (medium) entry array at +0
     void** end = cur + count;  // src: GUESS (medium) one past last entry
     if (cur == end)
         return 1;

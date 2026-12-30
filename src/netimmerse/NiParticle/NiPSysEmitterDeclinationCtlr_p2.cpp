@@ -31,7 +31,7 @@ struct TagScope {
 NiPSysEmitterDeclinationCtlr* NiPSysEmitterDeclinationCtlr::CreateClone_140fadee0() {
     SKD_FN(140fadee0);
     ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium) (per-thread block from TLS index)
-    TagScope tag((unsigned*)&tls->allocTag);
+    TagScope tag((unsigned*)&tls->memContext);
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     void** ctlr = (void**)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x60ull, 0u, false);  // src: GUESS (medium) (raw 0x60-byte allocation)

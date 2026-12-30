@@ -6,7 +6,7 @@ namespace {
 // Struct_14108a260_refHolder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14108a260_refHolder {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14108a260_refHolder) == 0xC, "Struct_14108a260_refHolder layout");
 }
@@ -31,7 +31,7 @@ extern "C" void sub_14108a260(bhkBvTreeShape* self /* src: GUESS (high) */) {
             if (ownerBase) {
                 Struct_14108a260_refHolder* refHolder = (Struct_14108a260_refHolder*)ownerBase->refHolder;  // src: GUESS (low)
                 if (refHolder)
-                    _InterlockedIncrement((volatile long*)&refHolder->unk08);
+                    _InterlockedIncrement((volatile long*)&refHolder->refCount);
             }
         }
     }

@@ -11,7 +11,7 @@ struct BSPlatform__BSUserContent;
 namespace {
 // Struct_140584230_recs: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140584230_recs {
-    void* unk00;  // 00
+    void* entries;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned int recCount;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
@@ -39,12 +39,12 @@ extern "C" bool sub_140584230(BSPlatformNamedEntryMap* owner /* src: GUESS (medi
         if (self->entryCount) {
             if (recCount) {
                 do {
-                    sub_1405843a0(owner, (char*)recs->unk00 + 0x2A8LL * idx++);
+                    sub_1405843a0(owner, (char*)recs->entries + 0x2A8LL * idx++);
                 } while (idx < recs->recCount);
             }
         } else if (recCount) {
             do {
-                BSPlatform__BSUserContent* elem = &((BSPlatform__BSUserContent*)recs->unk00)[idx];  // src: GUESS (medium)
+                BSPlatform__BSUserContent* elem = &((BSPlatform__BSUserContent*)recs->entries)[idx];  // src: GUESS (medium)
                 if (BSPlatform_BSUserContent_IsDownloaded(elem) || elem->isBundle)
                     BSTArray_AppendAndInitElement(&self->creations, elem);
                 ++idx;

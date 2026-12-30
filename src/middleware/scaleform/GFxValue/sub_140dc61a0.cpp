@@ -11,7 +11,7 @@ namespace {
 // Struct_140dc61a0_unkF0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140dc61a0_unkF0 {
     unsigned char _pad_0[0x558];
-    char unk558;  // 558
+    char hasExtensions;  // 558  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140dc61a0_unkF0) == 0x559, "Struct_140dc61a0_unkF0 layout");
 }
@@ -26,7 +26,7 @@ extern "C" char GASObject_SetMember(char* owner, GASEnvironment* environment, vo
 
 // locals: src: GUESS (confidence: high) (named from their use)
 extern "C" char sub_140dc61a0(char* self, GASEnvironment* environment, void** name, GASValue* value, GASPropFlags* flags) {
-    if (((Struct_140dc61a0_unkF0*)(*(int64_t*)&environment->StringContext_pContext))->unk558 != 1)
+    if (((Struct_140dc61a0_unkF0*)(*(int64_t*)&environment->StringContext_pContext))->hasExtensions != 1)
         return GASObject_SetMember(self, environment, name, (char*)value, (char*)flags);
 
     GFxMovieRoot* object = (GFxMovieRoot*)GASEnvironment_GetMovieRoot((char*)environment);

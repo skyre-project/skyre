@@ -123,7 +123,7 @@ bool DisarmEffect::CheckTarget_1405c5b10(MagicTargetRefHandle* holder /* src: GU
 DisarmEffect* DisarmEffect::Instantiate_1405c5b90(TESObjectREFR* ctorArg1 /* src: GUESS (low) */, MagicItem* ctorArg2 /* src: GUESS (low) */, Struct_1405baa30* ctorArg3 /* src: GUESS (low) */) {
     SKD_FN(1405c5b90);
     ModuleTlsBlock* base = (ModuleTlsBlock*)*((char**)__readgsqword(0x58) + g_tls_index);  // src: GUESS (medium) per-thread base
-    volatile unsigned* tag = &base->allocTag;  // src: GUESS (medium) TLS tag slot
+    volatile unsigned* tag = &base->memContext;  // src: GUESS (medium) TLS tag slot
     TagScope ts(tag, 0x5F);  // src: GUESS (medium) RAII restore of tag
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);

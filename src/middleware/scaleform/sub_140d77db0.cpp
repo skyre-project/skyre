@@ -5,7 +5,7 @@ namespace {
 // Struct_140d77db0_o: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d77db0_o {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140d77db0_o) == 0x18, "Struct_140d77db0_o layout");
@@ -17,7 +17,7 @@ extern "C" void sub_140d77db0(void** nodeSlots /* src: GUESS (high) */) {
     int n = 0x9d;
     do {
         Struct_140d77db0_o* o = (Struct_140d77db0_o*)*nodeSlots;
-        if (--o->unk10 == 0)
+        if (--o->refCount == 0)
             GASStringNode_ReleaseNode((Obj*)o);
         *nodeSlots++ = 0;
         --n;

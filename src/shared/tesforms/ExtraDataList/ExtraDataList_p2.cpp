@@ -33,7 +33,7 @@ namespace {
 // Struct_14015f7f0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14015f7f0_node {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* lightData;  // 10  src: GUESS (low) (field of ExtraLight)
 };
 static_assert(sizeof(Struct_14015f7f0_node) == 0x18, "Struct_14015f7f0_node layout");
 }
@@ -131,8 +131,8 @@ namespace {
 // Struct_1401652a0_keyObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401652a0_keyObj {
     unsigned char _pad_0[0x50];
-    unsigned char unk50[0x8];           // 50  src: SHAPE (embedded object: address only)
-    int unk58;                          // 58
+    unsigned char packSched[0x8];           // 50  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESPackage)
+    int duration;                          // 58  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401652a0_keyObj) == 0x5C, "Struct_1401652a0_keyObj layout");
 }
@@ -148,12 +148,12 @@ namespace {
 // Struct_140165bb0_attach: a record only this function uses (ExtraAttachRef as seen here; the class header clashes with h4_common's BSExtraData); fields as it accesses them (unk<offset>), size is the known prefix; src: SHAPE (class not known)
 struct Struct_140165bb0_attach {
     unsigned char _pad_0[0x10];
-    RefHandle unk10;  // 10  ObjectRefHandle
+    RefHandle attachRef;  // 10  ObjectRefHandle  src: GUESS (medium)
 };
 // Struct_140165bb0_missing: a record only this function uses (ExtraMissingRefIDs as seen here; form id at +0x24); fields as it accesses them (unk<offset>), size is the known prefix; src: SHAPE (class not known)
 struct Struct_140165bb0_missing {
     unsigned char _pad_0[0x24];
-    int unk24;  // 24  form id
+    int formID;  // 24  form id  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140165bb0_missing) == 0x28, "Struct_140165bb0_missing layout");
 }
@@ -164,7 +164,7 @@ namespace {
 // Struct_14016fec0_e: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14016fec0_e {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char animation[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14016fec0_e) == 0x18, "Struct_14016fec0_e layout");
 }
@@ -207,28 +207,28 @@ namespace {
 // Struct_140172130_extra: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140172130_extra {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int horse;  // 10  src: GUESS (medium)
 };
 }
 namespace {
 // Struct_140172410_extra: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140172410_extra {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int forcedTarget;  // 10  src: GUESS (medium)
 };
 }
 namespace {
 // Struct_140173310_record: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140173310_record {
     unsigned char _pad_0[0x1A];
-    unsigned char unk1A;  // 1A
+    unsigned char removeOnUnequip;  // 1A  src: GUESS (medium)
 };
 }
 namespace {
 // Struct_140173800_extra: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140173800_extra {
     unsigned char _pad_0[0x28];
-    void* unk28;  // 28
+    void* grassTask;  // 28  src: GUESS (medium)
 };
 }
 // Opaque_140173800_out__p: an object the code only passes on; src: SHAPE (class not known)
@@ -419,7 +419,7 @@ char* ExtraDataList::SetLightPtr(Struct_14015f7f0* val /* src: GUESS (medium) */
     AutoLock lock(&this->_lock);  // src: GUESS (medium) -- lock at +0x18
     Struct_14015f7f0_node* node = (Struct_14015f7f0_node*)BaseExtraList_GetExtraByType(this, 0x29);  // src: GUESS (medium) -- entry for key 0x29
     if (node != 0) {
-        s64* old = (s64*)node->unk10;  // src: GUESS (medium) -- old ref-counted payload
+        s64* old = (s64*)node->lightData;  // src: GUESS (medium) -- old ref-counted payload
         if (old != 0) {
             long long* q = (long long*)(*old);  // src: GUESS (medium) -- payload's refcounted object
             if (q != 0) {
@@ -427,7 +427,7 @@ char* ExtraDataList::SetLightPtr(Struct_14015f7f0* val /* src: GUESS (medium) */
             }
             operator_delete_sized(old, 0x10);
         }
-        node->unk10 = val;
+        node->lightData = val;
     } else {
         if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         void* volatile spill;  // src: GUESS (low) -- keeps allocation result live across the call
@@ -586,7 +586,7 @@ void ExtraDataList::CheckRemoveRunOnceDayPackage(char flag /* src: GUESS (medium
         if (entry->key) {
             Struct_1401652a0_keyObj* keyObj = (Struct_1401652a0_keyObj*)entry->key;  // src: GUESS (medium)
             // timer at +0x50 plus the int at +0x58 against the 21.0 cutoff
-            expired = PackageSchedule_GetPackageStartTime((char*)&keyObj->unk50) + (float)keyObj->unk58 >= 21.0f;
+            expired = PackageSchedule_GetPackageStartTime((char*)&keyObj->packSched) + (float)keyObj->duration >= 21.0f;
         }
         if (entry->flag == flag && !expired) {
             node = node->next;
@@ -610,12 +610,12 @@ void ExtraDataList::GetAttachRef(void* outRef__p) {
     outRef->reset();
     Struct_140165bb0_attach* extra = (Struct_140165bb0_attach*)BaseExtraList_GetExtraByType(this, 0xac);  // src: GUESS (medium) (extra type 0xAC = ExtraAttachRef)
     if (!extra) return;
-    RefHandle* handle = &extra->unk10;  // src: COMMONLIB (ExtraAttachRef::attachRef, an ObjectRefHandle)
+    RefHandle* handle = &extra->attachRef;  // src: COMMONLIB (ExtraAttachRef::attachRef, an ObjectRefHandle)
     BSPointerHandleManagerInterface_GetSmartPointer(handle, outRef);
     if (outRef->p) return;
     if (!ListHasType((char*)this, 0xb3)) return;
     Struct_140165bb0_missing* extraRefId = (Struct_140165bb0_missing*)BaseExtraList_GetExtraByType(this, 0xb3);  // src: GUESS (medium) (extra type 0xB3 = ExtraMissingRefIDs)
-    TESForm* form = TESForm_GetFormByNumericID(extraRefId->unk24);  // src: GUESS (high)
+    TESForm* form = TESForm_GetFormByNumericID(extraRefId->formID);  // src: GUESS (high)
     TESObjectREFR* refr = 0;  // src: GUESS (medium)
     if (form) refr = (*(TESForm_vtbl**)form)->AsReference2(form);
     BSTSmartPointer_TESObjectREFR_assign(outRef, (char*)refr);
@@ -636,7 +636,7 @@ bool ExtraDataList::RestoreSavedAnimation(TESObjectREFR* out /* src: GUESS (low)
     bool found;  // src: GUESS (high) (result flag returned to caller)
     Struct_14016fec0_e* e = (Struct_14016fec0_e*)BaseExtraList_GetExtraByType(this, 0x41);  // src: GUESS (medium) (entry for extra type 0x41)
     if (e) {
-        BGSLoadGameSubBuffer_LoadAnimation(&e->unk10, out);
+        BGSLoadGameSubBuffer_LoadAnimation(&e->animation, out);
         BaseExtraList_RemoveExtraByType(this, 0x41);
         found = true;
     } else {
@@ -687,7 +687,7 @@ int* ExtraDataList::GetHorse(int* out /* src: GUESS (medium) */) {
     BaseExtraList* self = (BaseExtraList*)this;
     Struct_140172130_extra* extra = (Struct_140172130_extra*)self->GetExtraByType(0x7b);  // src: GUESS (medium)
     // Missing extra data falls back to the default global instead of a null read.
-    const int* valuePtr = extra ? (const int*)&extra->unk10 : &BSUntypedPointerHandle_16_10_hNull;  // src: GUESS (medium)
+    const int* valuePtr = extra ? (const int*)&extra->horse : &BSUntypedPointerHandle_16_10_hNull;  // src: GUESS (medium)
     *out = *valuePtr;
     return out;
 }
@@ -697,7 +697,7 @@ int* ExtraDataList::GetForcedTarget(int* out /* src: GUESS (high) */) {
     SKD_FN(140172410);
     BaseExtraList* self = (BaseExtraList*)this;
     Struct_140172410_extra* extra = (Struct_140172410_extra*)self->GetExtraByType(0x9d);  // src: GUESS (medium) extra entry of type 0x9d, null if absent
-    const int* valuePtr = extra ? (const int*)&extra->unk10 : &BSUntypedPointerHandle_16_10_hNull;  // src: GUESS (medium) falls back to default global
+    const int* valuePtr = extra ? (const int*)&extra->forcedTarget : &BSUntypedPointerHandle_16_10_hNull;  // src: GUESS (medium) falls back to default global
     *out = *valuePtr;
     return out;
 }
@@ -708,7 +708,7 @@ unsigned char ExtraDataList::GetRemoveEnchantmentOnUnequip() {
     BaseExtraList* self = (BaseExtraList*)this;
     Struct_140173310_record* record = (Struct_140173310_record*)self->GetExtraByType(0x9b);  // src: GUESS (medium) keyed record returned by lookup
     if (record != nullptr) {
-        return record->unk1A;
+        return record->removeOnUnequip;
     }
     return 0;
 }
@@ -721,7 +721,7 @@ void ExtraDataList::GetAddGrassTask(void* out__p__p) {
     Ptr* out /* src: GUESS (high) */ = (Ptr*)out__p;
     // lookup of extra type 0xa7 in the list; null when not present
     Struct_140173800_extra* extra = (Struct_140173800_extra*)self->GetExtraByType(0xa7);  // src: GUESS (medium)
-    *out = extra ? Ptr((Ref*)extra->unk28) : Ptr();
+    *out = extra ? Ptr((Ref*)extra->grassTask) : Ptr();
 }
 
 // sub_140179260  name: ExtraDataList::FinishLoadGame  // src: FO4_PDB (ExtraDataList::FinishLoadGame, callerprop (fixpoint) sim 0.86)

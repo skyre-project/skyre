@@ -9,7 +9,7 @@ namespace {
 struct Struct_14024a230_table {
     long long name;  // 00
     unsigned char _pad_8[0x8];
-    int unk10;  // 10
+    int statValue;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0xC];
 };
 }
@@ -33,8 +33,8 @@ int MiscStatManager::ModVal_4a230(s64* key /* src: GUESS (medium) */, int delta 
     if (bMiscStatsInitialized) {
         for (unsigned int index /* src: GUESS (high) */ = 0; index < g_MiscStatManager_KillSDM_BSTArrayBase; ++index) {  // src: GUESS (high)
             if (((Struct_14024a230_table*)MiscStatsA)[index].name == (long long)*key) {
-                ((Struct_14024a230_table*)MiscStatsA)[index].unk10 += delta;
-                result = ((Struct_14024a230_table*)MiscStatsA)[index].unk10;
+                ((Struct_14024a230_table*)MiscStatsA)[index].statValue += delta;
+                result = ((Struct_14024a230_table*)MiscStatsA)[index].statValue;
                 index = g_MiscStatManager_KillSDM_BSTArrayBase;  // the name is found, end the search
             }
         }

@@ -27,9 +27,9 @@ namespace {
 struct Struct_140f64090_base2 {
     float minOut;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x10];
-    int unk14;  // 14
+    int keyCounts;  // 14  src: GUESS (medium)
     unsigned char _pad_18[0x18];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+    unsigned char keyArrays[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f64090_base2) == 0x38, "Struct_140f64090_base2 layout");
 }
@@ -110,8 +110,8 @@ namespace {
 struct TagScope {
     char* p;
     int old;
-    TagScope(char* t /* src: GUESS (low) */) : p(t), old(((ModuleTls*)t)->allocTag) { ((ModuleTls*)t)->allocTag = 0x3f; }
-    ~TagScope() { ((ModuleTls*)p)->allocTag = old; }
+    TagScope(char* t /* src: GUESS (low) */) : p(t), old(((ModuleTls*)t)->memContext) { ((ModuleTls*)t)->memContext = 0x3f; }
+    ~TagScope() { ((ModuleTls*)p)->memContext = old; }
 };
 }
 extern "C" void NiKeyBasedInterpolator_LoadBinary();  // 140f6e5b0
@@ -673,9 +673,9 @@ char NiTransformInterpolator::GetActiveTimeRange(float* minOut /* src: GUESS (me
     }
     if (count2) {
         if (type2 == 4) {
-            float** ptrs = (float**)&base2->unk30;  // src: GUESS (medium)
+            float** ptrs = (float**)&base2->keyArrays;  // src: GUESS (medium)
             long long i = 0;  // src: GUESS (medium)
-            int* counts = &base2->unk14;  // src: GUESS (medium)
+            int* counts = &base2->keyCounts;  // src: GUESS (medium)
             s64 remaining = 3;  // src: GUESS (medium)
             do {
                 int n = *counts;  // src: GUESS (medium)
@@ -799,7 +799,7 @@ NiTransformInterpolator* NiTransformInterpolator::CreateObject() {
     SKD_FN(140f63620);
     ModuleTlsBlock* tls = (ModuleTlsBlock*)*((char**)__readgsqword(0x58) + (*(unsigned*)&g_tls_index));  // src: GUESS (medium)
     // Tag the per-thread slot at +0x768 for the duration of the allocation.
-    TagScope_140f63620 tag((unsigned*)&tls->allocTag);  // src: GUESS (medium)
+    TagScope_140f63620 tag((unsigned*)&tls->memContext);  // src: GUESS (medium)
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     NiTransformInterpolator* obj = (NiTransformInterpolator*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x48u, 0, false);  // src: GUESS (medium)

@@ -5,7 +5,7 @@ namespace {
 // Struct_14048ea90_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14048ea90_arr {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long entries;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
     int unk18;  // 18
     unsigned char _pad_1C[0x4];
@@ -18,7 +18,7 @@ extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);  // 140ce11f0
 
 extern "C" void sub_14048ea90(Struct_14048ea90_arr* arr /* src: GUESS (medium) */) {
     try {
-        if (arr->unk08) {
+        if (arr->entries) {
             BSScrapArrayAllocator_Deallocate(arr);
             arr->unk18 = 0;
         }

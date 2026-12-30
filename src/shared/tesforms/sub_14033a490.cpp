@@ -19,7 +19,7 @@ extern "C" char sub_14033a490(TESObjectREFR* self, BGSLocation* location /* src:
         *(unsigned long long*)outValue = 0x3ff0000000000000ULL;
     // per-thread data block, looked up through the TLS index
     ModuleTlsBlock* threadData = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);
-    if (threadData->unk600)
+    if (threadData->systemOutput)
         ConsoleLog_PrintLine(g_pConsoleLog, "GetInCurrentLocation >> %0.2f", *outValue);
     return 1;
 }

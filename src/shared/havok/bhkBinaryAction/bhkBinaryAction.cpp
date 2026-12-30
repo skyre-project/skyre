@@ -53,7 +53,7 @@ namespace {
 // Struct_1410edc80_refObj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410edc80_refObj {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* entityB;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410edc80_refObj) == 0x40, "Struct_1410edc80_refObj layout");
 }
@@ -62,7 +62,7 @@ namespace {
 // Struct_1410edd40_world: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410edd40_world {
     unsigned char _pad_0[0x430];
-    char* unk430;  // 430
+    char* userData;  // 430  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410edd40_world) == 0x438, "Struct_1410edd40_world layout");
 }
@@ -71,7 +71,7 @@ namespace {
 // Struct_1410edd40_refObj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410edd40_refObj {
     unsigned char _pad_0[0x38];
-    long long unk38;  // 38
+    long long entityB;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410edd40_refObj) == 0x40, "Struct_1410edd40_refObj layout");
 }
@@ -120,9 +120,9 @@ namespace {
 // Struct_1410ed920_inner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410ed920_inner {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* userData;  // 18  src: GUESS (low)
     unsigned char _pad_20[0x18];
-    void* unk38;  // 38
+    void* entityB;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410ed920_inner) == 0x40, "Struct_1410ed920_inner layout");
 }
@@ -255,9 +255,9 @@ __int64 bhkBinaryAction::Deactivate(NiStream* stream /* src: GUESS (low) */) {
     SKD_FN(1410ed920);
     Struct_1410ed920_inner* inner = (Struct_1410ed920_inner*)this->referencedObject;  // src: GUESS (medium) referencedObject at 0x10
     if (inner)
-        inner = (Struct_1410ed920_inner*)inner->unk38;
+        inner = (Struct_1410ed920_inner*)inner->entityB;
     if (inner) {
-        char* obj = (char*)inner->unk18;  // src: GUESS (medium) object at 0x18
+        char* obj = (char*)inner->userData;  // src: GUESS (medium) object at 0x18
         if (obj)
             (*(void (**)(void*))(*(char**)obj + 0xD0))(obj);
     }
@@ -392,7 +392,7 @@ unsigned int bhkBinaryAction::UpdateWorldMembership(bhkWorld* target /* src: GUE
             // no target: RemoveFromCurrentWorld (vtbl slot 0x2A)
             this->RemoveFromCurrentWorld();
         } else {
-            Struct_1410ed970_secondMid* innerObj = (Struct_1410ed970_secondMid*)((Struct_1410edc80_refObj*)refObj)->unk38;  // src: GUESS (medium) (inner object at +0x38)
+            Struct_1410ed970_secondMid* innerObj = (Struct_1410ed970_secondMid*)((Struct_1410edc80_refObj*)refObj)->entityB;  // src: GUESS (medium) (inner object at +0x38)
             if (!innerObj) {
                 res = bhkAction_MoveToWorld(this, target);
             } else {
@@ -415,12 +415,12 @@ unsigned int bhkBinaryAction::RemoveFromWorld() {
     hkpWorld* world = this->GetWorld1();  // src: GUESS (medium)
     __int64 refField38 = 0;  // src: GUESS (low)
     // offset 0x430 lies just past the known hkpWorld prefix (ends at 0x430), so it stays a raw offset
-    bhkSerializable* worldData = (bhkSerializable*)(world ? ((Struct_1410edd40_world*)world)->unk430 : nullptr);  // src: GUESS (low)
+    bhkSerializable* worldData = (bhkSerializable*)(world ? ((Struct_1410edd40_world*)world)->userData : nullptr);  // src: GUESS (low)
     if (worldData) {
         res = bhkAction_RemoveFromCurrentWorld(this);
         hkReferencedObject* refObj = this->referencedObject;  // src: GUESS (medium)
         if (refObj) {
-            refField38 = ((Struct_1410edd40_refObj*)refObj)->unk38;
+            refField38 = ((Struct_1410edd40_refObj*)refObj)->entityB;
         }
         if (refField38 == bhkWorld_GetFixedhkpRigidBody(worldData)) {
             hkReferencedObject* refObjAgain = this->referencedObject;  // src: GUESS (low)

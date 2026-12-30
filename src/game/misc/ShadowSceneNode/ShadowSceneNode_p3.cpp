@@ -99,7 +99,7 @@ namespace {
 // Struct_14150f710_rec: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14150f710_rec {
     unsigned char _pad_0[0x48];
-    char* unk48;  // 48
+    char* light;  // 48  src: GUESS (low) (field of BSLight)
 };
 static_assert(sizeof(Struct_14150f710_rec) == 0x50, "Struct_14150f710_rec layout");
 }
@@ -108,9 +108,9 @@ namespace {
 // Struct_1415120a0_node: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1415120a0_node {
     unsigned char _pad_0[0x118];
-    char* unk118;  // 118
+    char* children;  // 118  src: GUESS (medium)
     unsigned char _pad_120[0x2];
-    unsigned short unk122;  // 122
+    unsigned short childCount;  // 122  src: GUESS (medium)
     unsigned char _pad_124[0x4];
 };
 static_assert(sizeof(Struct_1415120a0_node) == 0x128, "Struct_1415120a0_node layout");
@@ -568,7 +568,7 @@ void ShadowSceneNode::EnqueueLightLocked(BSLight* light /* src: GUESS (medium) *
         // lightQueueLock guards the lightQueueUpdate light queue
         Guard g(&this->lightQueueLock);  // src: GUESS (medium)
         ModuleTlsBlock** tls = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium)
-        int* tlsFlag = (int*)&tls[g_tls_index]->allocTag;  // src: GUESS (medium)
+        int* tlsFlag = (int*)&tls[g_tls_index]->memContext;  // src: GUESS (medium)
         int savedFlag = *tlsFlag;  // src: GUESS (medium)
         // TLS tag 0x41 is held while the array push runs (BSTArray_PushRefPtr)
         *tlsFlag = 0x41;
@@ -804,7 +804,7 @@ BSLight* ShadowSceneNode::FindLightRecord(NiPointLight* niLight /* src: GUESS (m
             if (cur == end)
                 break;
             Struct_14150f710_rec* rec = (Struct_14150f710_rec*)*cur;  // src: GUESS (medium)
-            if (rec && rec->unk48 == (char*)niLight)
+            if (rec && rec->light == (char*)niLight)
                 return (BSLight*)rec;  // src: GUESS (low)
             ++cur;
         }
@@ -817,7 +817,7 @@ BSLight* ShadowSceneNode::FindLightRecord(NiPointLight* niLight /* src: GUESS (m
             if (cur == end)
                 break;
             Struct_14150f710_rec* rec = (Struct_14150f710_rec*)*cur;  // src: GUESS (medium)
-            if (rec && rec->unk48 == (char*)niLight)
+            if (rec && rec->light == (char*)niLight)
                 return (BSLight*)rec;  // src: GUESS (low)
             ++cur;
         }
@@ -1015,12 +1015,12 @@ void ShadowSceneNode::UnlinkChildLights_11ff0(NiNode* node /* src: GUESS (medium
 // sub_1415120a0: recursive node traversal updating flag bit at +0xF4 on matching children
 void ShadowSceneNode::SetLightFlagRecursive(char* node, bool setFlag, bool notify) {
     SKD_FN(1415120a0);
-    uint16_t count = ((Struct_1415120a0_node*)node)->unk122;  // src: GUESS (medium) child-array length
+    uint16_t count = ((Struct_1415120a0_node*)node)->childCount;  // src: GUESS (medium) child-array length
     if (count) {
         size_t offset = 0;  // src: GUESS (medium) byte offset into child array
         size_t rem = count;  // src: GUESS (medium) children left to visit
         do {
-            NiAVObject* child = (NiAVObject*)*(char**)(((Struct_1415120a0_node*)node)->unk118 + offset);  // src: GUESS (medium) child object
+            NiAVObject* child = (NiAVObject*)*(char**)(((Struct_1415120a0_node*)node)->children + offset);  // src: GUESS (medium) child object
             if (child) {
                 Struct_1415120a0_rtti* rtti = (Struct_1415120a0_rtti*)child->GetRTTI();  // src: GUESS (medium) child's RTTI chain
                 bool matched = false;  // src: GUESS (high) set when target RTTI found in chain

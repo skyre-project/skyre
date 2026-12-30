@@ -7,7 +7,7 @@ namespace {
 // Struct_140c601c0_result_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140c601c0_result_el {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* memberValue;  // 08  src: GUESS (medium)
 };
 }
 
@@ -15,7 +15,7 @@ namespace {
 // Struct_140c601c0_buf: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c601c0_buf {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int memberIndex;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c601c0_buf) == 0xC, "Struct_140c601c0_buf layout");
 }
@@ -29,6 +29,6 @@ extern "C" long long sub_140c601c0(hkDataObjectDict* self /* src: LE_MAP */, Opa
     char buf[16];
     hkDataObjectDict_writeAccess(self, buf, handle, 8);
     long long result = (long long)self->memberEntries;
-    ((Struct_140c601c0_result_el*)result)[(long long)((Struct_140c601c0_buf*)buf)->unk08].unk08 = value;
+    ((Struct_140c601c0_result_el*)result)[(long long)((Struct_140c601c0_buf*)buf)->memberIndex].memberValue = value;
     return result;
 }

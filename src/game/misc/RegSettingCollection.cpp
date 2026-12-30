@@ -15,7 +15,7 @@ namespace {
 // Struct_140ffada0_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ffada0_entry {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* name;  // 10  src: GUESS (low) (field of Setting)
 };
 static_assert(sizeof(Struct_140ffada0_entry) == 0x18, "Struct_140ffada0_entry layout");
 }
@@ -65,7 +65,7 @@ RegSettingCollection* RegSettingCollection::DeletingDtor(unsigned int deleteFlag
 unsigned int RegSettingCollection::WriteSetting(char* entry /* src: GUESS (medium) */) {
     SKD_FN(140ffada0);
     HKEY* self /* src: GUESS (medium) */ = (HKEY*)this;
-    Struct_140fc2530* valueName = (Struct_140fc2530*)((Struct_140ffada0_entry*)entry)->unk10;  // src: GUESS (medium)
+    Struct_140fc2530* valueName = (Struct_140fc2530*)((Struct_140ffada0_entry*)entry)->name;  // src: GUESS (medium)
     bool result = false;  // src: GUESS (medium)
     if (valueName) {
         HKEY key = self[0x22];  // src: GUESS (medium)

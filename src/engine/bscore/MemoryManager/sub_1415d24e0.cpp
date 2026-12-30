@@ -30,7 +30,7 @@ static_assert(sizeof(Struct_1415d24e0_unk00) == 0x48, "Struct_1415d24e0_unk00 la
 namespace {
 // Struct_1415d24e0_subWidget: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415d24e0_subWidget {
-    Struct_1415d24e0_unk00* unk00;  // 00
+    Struct_1415d24e0_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x4];
     float posX;                        // 0C  src: GUESS (low)
     unsigned int posY;                 // 10  src: GUESS (low)
@@ -148,12 +148,12 @@ extern "C" void sub_1415d24e0(Opaque_1415d24e0_self* self /* src: GUESS (low) */
     rect[0] = posX;
     rect[2] = posX + kFloat_70;
     // direct field write when the widget is the known UI_image3 vtable, otherwise virtual call slot +0x40
-    if ((void**)subWidget->unk00 == (void**)UI_image3_vftable) {
+    if ((void**)subWidget->vtbl == (void**)UI_image3_vftable) {
         subWidget->posX = posX;
         subWidget->endX = posX + kFloat_70;
         subWidget->posY = 0x40A00000u;
         subWidget->endY = 0x42960000u;
     } else {
-        (*(void (**)(void*, float*))(subWidget->unk00)->unk40)(subWidget, rect);
+        (*(void (**)(void*, float*))(subWidget->vtbl)->unk40)(subWidget, rect);
     }
 }

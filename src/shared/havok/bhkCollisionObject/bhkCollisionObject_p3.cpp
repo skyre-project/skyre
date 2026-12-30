@@ -8,7 +8,7 @@ namespace {
 // Struct_14104daa0_info: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14104daa0_info {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int collisionGroup;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14104daa0_info) == 0x14, "Struct_14104daa0_info layout");
 }
@@ -26,7 +26,7 @@ unsigned long long bhkCollisionObject::SetCollisionGroup(char* info /* src: GUES
     bhkWorldObject* world = this->body;  // src: GUESS (medium)
     if (!world)
         return (unsigned long long)world;
-    return bhkWorldObject_SetCollisionGroup((bhkRefObject*)world, ((Struct_14104daa0_info*)info)->unk10);
+    return bhkWorldObject_SetCollisionGroup((bhkRefObject*)world, ((Struct_14104daa0_info*)info)->collisionGroup);
 }
 
 // sub_14104dd50  name: bhkCollisionObject::SetFilterFlagFromSource  // src: GUESS (confidence: low) (forwards body at this+0x20 and a bool from a2+0x10 to a bit-0x4000 filter setter; name is a guess)
@@ -40,5 +40,5 @@ unsigned long long bhkCollisionObject::SetFilterFlagFromSource(char* source /* s
     bhkWorldObject* body = this->body;
     if (!body)
         return (unsigned long long)body;
-    return bhkWorldObject_EnableCollision((bhkRefObject*)body, ((Struct_14104daa0_info*)source)->unk10 != 0);
+    return bhkWorldObject_EnableCollision((bhkRefObject*)body, ((Struct_14104daa0_info*)source)->collisionGroup != 0);
 }

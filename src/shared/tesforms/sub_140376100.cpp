@@ -23,7 +23,7 @@ namespace {
 // Struct_140376100_v18: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140376100_v18 {
     unsigned char _pad_0[0x10];
-    Struct_140376100_v18_unk10* unk10;  // 10
+    Struct_140376100_v18_unk10* cachedModel;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140376100_v18) == 0x18, "Struct_140376100_v18 layout");
 }
@@ -182,7 +182,7 @@ extern "C" bool sub_140376100(SCRIPT_PARAMETER* self /* src: GUESS (high) */, SC
                 if (streamPtr) {
                     Struct_140376100_v18* cacheEntry = (Struct_140376100_v18*)cur->val;
                     if (cacheEntry) {
-                        int count = cacheEntry->unk10->unk08 - 1;
+                        int count = cacheEntry->cachedModel->unk08 - 1;
                         crt_sprintf_s_18990(line, 0x208u, "\t%3d\t%s\r\n", count, cur->key);
                         NiBinaryStream_PutS(streamPtr, line);
                     }

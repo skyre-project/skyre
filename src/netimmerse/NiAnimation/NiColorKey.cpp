@@ -30,8 +30,8 @@ extern "C" InterpFn DAT_14331e0d0[];
 namespace {
 // Struct_140f6f310_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f6f310_arr {
-    float unk00;                        // 00
-    unsigned char unk04[0x4];           // 04  src: SHAPE (embedded object: address only)
+    float time;                        // 00  src: GUESS (medium)
+    unsigned char color[0x4];           // 04  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f6f310_arr) == 0x8, "Struct_140f6f310_arr layout");
 }
@@ -118,8 +118,8 @@ void* NiColorKey::GenInterpDefault(void* out__p, float key /* src: GUESS (high) 
     Struct_140f6f310_arr* arr /* src: GUESS (medium) */ = (Struct_140f6f310_arr*)arr__p;
     if (count) {
         // Key below the first record: return the first record's value.
-        if (key < arr->unk00) {
-            _mm_storeu_si128((__m128i*)out, _mm_loadu_si128((__m128i*)&arr->unk04));
+        if (key < arr->time) {
+            _mm_storeu_si128((__m128i*)out, _mm_loadu_si128((__m128i*)&arr->color));
             return out;
         } else {
             unsigned lastOffset = stride * (count - 1);  // src: GUESS (medium)

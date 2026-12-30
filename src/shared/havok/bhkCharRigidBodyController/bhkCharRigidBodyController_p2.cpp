@@ -58,7 +58,7 @@ namespace {
 // Struct_14109b030_ret: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14109b030_ret {
     unsigned char _pad_0[0x1A0];
-    unsigned char unk1A0[0x8];  // 1A0  src: SHAPE (embedded object: address only)
+    unsigned char position[0x8];  // 1A0  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_14109b030_ret) == 0x1A8, "Struct_14109b030_ret layout");
 }
@@ -334,7 +334,7 @@ void bhkCharRigidBodyController::GetTransformImpl(void* outTransform__p) {
         ret = (Struct_14109b030_ret*)hkpCharacterRigidBody_getRigidBody((char*)charBody);  // src: GUESS (low)
     else
         ret = 0;
-    _mm_storeu_si128(outTransform + 3, _mm_loadu_si128((__m128i*)&ret->unk1A0));
+    _mm_storeu_si128(outTransform + 3, _mm_loadu_si128((__m128i*)&ret->position));
     ahkpCharacterRigidBody* charBodyAlt = this->charRigidBodyCharRigidObject;  // src: GUESS (medium)  // re-read of the same member, kept as in the original
     if (charBodyAlt) {
         ret = (Struct_14109b030_ret*)hkpCharacterRigidBody_getRigidBody((char*)charBodyAlt);  // src: GUESS (low)

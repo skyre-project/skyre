@@ -14,7 +14,7 @@ static_assert(sizeof(Struct_140f02af0_unk00) == 0x38, "Struct_140f02af0_unk00 la
 namespace {
 // Struct_140f02af0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140f02af0_self {
-    Struct_140f02af0_unk00* unk00;      // 00
+    Struct_140f02af0_unk00* vtbl;      // 00  src: GUESS (medium)
     unsigned int bucketCount;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     void* buckets;                        // 10  src: GUESS (medium)
@@ -35,8 +35,8 @@ extern "C" long long sub_140f02af0(Struct_140f02af0_self* obj /* src: GUESS (med
                 char* array = (char*)self->buckets;  // src: GUESS (medium)
                 s64* entry = (s64*)*(char**)(array + (unsigned long long)idx * 8);  // src: GUESS (medium)
                 *(long long*)(array + (unsigned long long)idx * 8) = *entry;
-                (*(void (**)(void*, void*))(self->unk00)->unk20)(self, entry);
-                (*(void (**)(void*, void*))(self->unk00)->unk30)(self, entry);
+                (*(void (**)(void*, void*))(self->vtbl)->unk20)(self, entry);
+                (*(void (**)(void*, void*))(self->vtbl)->unk30)(self, entry);
             }
             idx = idx + 1;
         } while (idx < self->bucketCount);

@@ -12,7 +12,7 @@ namespace {
 // Struct_140ec71d0_ctxBuf: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ec71d0_ctxBuf {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char inlineBuffer[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ec71d0_ctxBuf) == 0x28, "Struct_140ec71d0_ctxBuf layout");
 }
@@ -81,7 +81,7 @@ int BSResource__CompressedArchiveStream::AllocateDecompressBuffer(int baseOffset
     Lz4DecompressState* ctxBuf = (Lz4DecompressState*)this->data;  // src: GUESS (medium) buffer chosen above
     LZ4F_createDecompressionContext(ctxBuf, 0x64);
     int bufOffset = baseOffset + (int)this->currentOffset;  // src: GUESS (low) offset into stream state
-    ctxBuf->buffer = ((Struct_140ec71d0_ctxBuf*)ctxBuf)->unk20;
+    ctxBuf->buffer = ((Struct_140ec71d0_ctxBuf*)ctxBuf)->inlineBuffer;
     ctxBuf->bufferCapacity = size32;
     ctxBuf->endOffset = bufOffset;
     *(long long*)&ctxBuf->bufferOffset = 0;

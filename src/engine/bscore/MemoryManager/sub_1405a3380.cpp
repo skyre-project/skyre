@@ -11,7 +11,7 @@ namespace {
 // Struct_1405a3380_huffAc: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405a3380_huffAc {
     unsigned char _pad_0[0x62C];
-    unsigned int unk62C;  // 62C
+    unsigned int maxCode;  // 62C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405a3380_huffAc) == 0x630, "Struct_1405a3380_huffAc layout");
 }
@@ -129,7 +129,7 @@ extern "C" int sub_1405a3380(
                 int new_bits;  // src: GUESS (medium)
                 if (hk == 0xFF) {
                     unsigned int temp = bitBuffer >> 16;  // src: GUESS (medium)
-                    unsigned int* maxcode = &huffAc->unk62C;  // src: GUESS (medium)
+                    unsigned int* maxcode = &huffAc->maxCode;  // src: GUESS (medium)
                     int i = 10;  // src: GUESS (medium)
                     s64 j = 10;  // src: GUESS (medium)
                     while (temp >= *maxcode) {

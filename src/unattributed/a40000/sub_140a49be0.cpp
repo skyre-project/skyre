@@ -18,7 +18,7 @@ struct Struct_Ref_p {
 namespace {
 // Struct_140a49be0_functor: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a49be0_functor {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     int refCount;                          // 08  src: GUESS (medium)
     int stackID;                          // 0C  src: GUESS (low)
     unsigned int refHandle;                 // 10  src: GUESS (medium)
@@ -59,7 +59,7 @@ extern "C" bool sub_140a49be0(BSScript__Internal__VirtualMachine* self /* src: G
         unsigned* srcOut = src->GetHandle(&srcValue);  // src: GUESS (medium)
         functor->refCount = 0;
         functor->stackID = key;
-        functor->unk00 = SkyrimScript_SetScaleFunctor_vftable;
+        functor->vtbl = SkyrimScript_SetScaleFunctor_vftable;
         functor->refHandle = *srcOut;
         functor->scale = scale;
         functor->virtualMachine = self;

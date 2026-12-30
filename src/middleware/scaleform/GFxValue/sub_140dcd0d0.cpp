@@ -7,7 +7,7 @@ namespace {
 // Struct_140dcd0d0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dcd0d0_self {
     unsigned char _pad_0[0x78];
-    unsigned char unk78[0x8];  // 78  src: SHAPE (embedded object: address only)
+    unsigned char prototypeBase[0x8];  // 78  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dcd0d0_self) == 0x80, "Struct_140dcd0d0_self layout");
 }
@@ -25,7 +25,7 @@ extern "C" void* sub_140dcd0d0(Struct_140dcd0d0_self* self, char flag) {
     void** p = (void**)self;
     *p = GASPrototype_GASSharedObject_GASEnvironment_vftable;
     p[4] = GASPrototype_GASSharedObject_GASEnvironment_vftable_20;
-    void** m = (void**)&self->unk78;
+    void** m = (void**)&self->prototypeBase;
     *m = GASPrototype_GASSharedObject_GASEnvironment_vftable_78;
     GASPrototypeBase_dtor((Rec*)m);
     GASSharedObject_dtor(self);

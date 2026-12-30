@@ -10,8 +10,8 @@ struct MemoryManager;
 namespace {
 // Struct_1405fba10_out: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405fba10_out {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long pointee;           // 00  src: GUESS (medium)
+    unsigned long long controlBlock;           // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405fba10_out) == 0x10, "Struct_1405fba10_out layout");
 }
@@ -137,7 +137,7 @@ extern "C" uint64_t* sub_1405fba10(Struct_1405fba10_out* out /* src: GUESS (medi
                                    const uint32_t* value /* src: GUESS (low) */,
                                    const SrcArray* srcArr /* src: GUESS (medium) */) {
     RefCountObj* obj = new RefCountObj(flags, name, value, srcArr);  // src: GUESS (medium) (control block object)
-    out->unk00 = (uint64_t)(&obj->f10);
-    out->unk08 = (uint64_t)obj;
+    out->pointee = (uint64_t)(&obj->f10);
+    out->controlBlock = (uint64_t)obj;
     return (uint64_t*)out;  // src: GUESS (low)
 }

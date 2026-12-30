@@ -8,7 +8,7 @@ namespace {
 // Struct_1404f09e0_arTraversalData: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404f09e0_arTraversalData {
     unsigned char _pad_0[0x50];
-    float unk50;  // 50
+    float cost;  // 50  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404f09e0_arTraversalData) == 0x54, "Struct_1404f09e0_arTraversalData layout");
 }
@@ -31,5 +31,5 @@ bool BSNavmeshSearchMaxCostFilters::CanCrossEdge(char* arTraversalData /* name s
     if (!this->BSNavmeshSearchFilters::CanCrossEdge(arTraversalData, arfInOutCost))
         return false;
     // Accept only when candidate's +0x50 value plus *cost is under the max-cost limit.
-    return (((Struct_1404f09e0_arTraversalData*)arTraversalData)->unk50 + *arfInOutCost) < this->maxCostFilter;
+    return (((Struct_1404f09e0_arTraversalData*)arTraversalData)->cost + *arfInOutCost) < this->maxCostFilter;
 }

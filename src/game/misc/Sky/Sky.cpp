@@ -152,7 +152,7 @@ namespace {
 // Struct_140414780_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140414780_entry {
     unsigned char _pad_0[0x28];
-    void* unk28;  // 28
+    void* modelRoot;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140414780_entry) == 0x30, "Struct_140414780_entry layout");
 }
@@ -161,7 +161,7 @@ namespace {
 // Struct_140414cf0_weatherBits: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140414cf0_weatherBits {
     unsigned char _pad_0[0x672];
-    unsigned char unk672;  // 672
+    unsigned char lightningColorBlue;  // 672  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140414cf0_weatherBits) == 0x673, "Struct_140414cf0_weatherBits layout");
 }
@@ -200,7 +200,7 @@ namespace {
 // Struct_140414780_req: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140414780_req {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int flags;  // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140414780_req) == 0x10, "Struct_140414780_req layout");
 }
@@ -2043,8 +2043,8 @@ void Sky::UpdateAurora() {
                     BSModelDB_Request(name, &this->auroraModel, &params, 1);
                     req = (Struct_140414780_req*)this->auroraModel.entry;
                 }
-                if (req && (((req->unk0C & 0x70000000u) + 0xD0000000u) & 0xEFFFFFFFu) == 0) {
-                    NiPointer sp((NiRefObject_tu*)((Struct_140414780_entry*)this->auroraModel.entry)->unk28);
+                if (req && (((req->flags & 0x70000000u) + 0xD0000000u) & 0xEFFFFFFFu) == 0) {
+                    NiPointer sp((NiRefObject_tu*)((Struct_140414780_entry*)this->auroraModel.entry)->modelRoot);
                     if (sp.p) {
                         NiRefObject_tu* old = (NiRefObject_tu*)this->auroraRoot;
                         if (old != sp.p) {
@@ -2110,7 +2110,7 @@ __int64 Sky::UpdateWindowReflections(float dt /* src: GUESS (medium) */, __int64
     Sky* self /* src: GUESS (high) */ = this;
     unsigned tlsIndex = g_tls_index;  // src: GUESS (medium)
     ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[tlsIndex];  // src: GUESS (medium)
-    TlsTagScope tag((unsigned*)&tlsBase->allocTag, 0x5d);
+    TlsTagScope tag((unsigned*)&tlsBase->memContext, 0x5d);
     unsigned char prevFlag = 0;  // src: GUESS (medium)
     Struct_140414b00_ret* ret = (Struct_140414b00_ret*)TESWaterSystem_pInstance;  // src: GUESS (low)
     if (!ret->unkB8) {
@@ -2201,7 +2201,7 @@ long long Sky::SetColor(float* color /* src: GUESS (medium) */, unsigned char* m
         color[1] = limitG;
     }
     long long weatherBits = (long long)this->currentWeather;  // src: GUESS (low)
-    float limitB = (float)((Struct_140414cf0_weatherBits*)weatherBits)->unk672 * 0.0039215689f;  // src: GUESS (medium)
+    float limitB = (float)((Struct_140414cf0_weatherBits*)weatherBits)->lightningColorBlue * 0.0039215689f;  // src: GUESS (medium)
     if (bBoosted <= limitB) {
         if (bBoosted < 0.0f)
             color[2] = 0.0f;

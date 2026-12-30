@@ -11,8 +11,8 @@ namespace {
 // Struct_140da1a10_v4: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140da1a10_v4 {
     unsigned char _pad_0[0x10];
-    float unk10;                        // 10
-    float unk14;                        // 14
+    float translateX;                        // 10  src: GUESS (low)
+    float translateY;                        // 14  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140da1a10_v4) == 0x18, "Struct_140da1a10_v4 layout");
 }
@@ -48,9 +48,9 @@ extern "C" long long sub_140da1a10(GASFnCall* fnCall) {
         char matrixStorage[24];
         Struct_140da1a10_v4* matrixTwips = (Struct_140da1a10_v4*)GASMatrixObject_GetMatrixTwips((char*)matrixObject, matrixStorage, fnCall->Env);
         Hdr h;
-        float unk14 = matrixTwips->unk14;
+        float unk14 = matrixTwips->translateY;
         h.v6 = *(Q16*)matrixTwips;
-        h.v7 = matrixTwips->unk10;
+        h.v7 = matrixTwips->translateX;
         h.v8 = unk14;
         GMatrix2D_SetInverse(matrixTwips, (float*)&h.v6);
         return GASMatrixObject_SetMatrix((char*)matrixObject, fnCall->Env, matrixTwips);

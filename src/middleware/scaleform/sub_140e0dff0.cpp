@@ -13,7 +13,7 @@ namespace {
 // Struct_140e0dff0_xFFFFFFFFFFFFFFFCull: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140e0dff0_xFFFFFFFFFFFFFFFCull {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08
+    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
 };
 }
 
@@ -83,7 +83,7 @@ extern "C" long long sub_140e0dff0(GFxLoadProcess* object /* src: GUESS (low) */
                              str_Empty_19, r15w, 0, 0, 1);
     if (!r.ok && r.p)
         GFxResource_Release_07fb0((void**)r.p);
-    long result = _InterlockedExchangeAdd((volatile long*)&((Struct_140e0dff0_xFFFFFFFFFFFFFFFCull*)(fileString & 0xFFFFFFFFFFFFFFFCull))->unk08[0], -1);
+    long result = _InterlockedExchangeAdd((volatile long*)&((Struct_140e0dff0_xFFFFFFFFFFFFFFFCull*)(fileString & 0xFFFFFFFFFFFFFFFCull))->refCount[0], -1);
     if (result == 1) {
         GMemoryHeap* obj = GMemory_pGlobalHeap;
         return ((long long (*)(void*, void*))obj->vtbl->Free)(obj, (void*)(fileString & 0xFFFFFFFFFFFFFFFCull));

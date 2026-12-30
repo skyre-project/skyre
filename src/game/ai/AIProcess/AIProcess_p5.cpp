@@ -69,7 +69,7 @@ namespace {
 // Struct_1406eaf60_data: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1406eaf60_data {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* equipSlot;  // 08  src: GUESS (medium)
 };
 }
 
@@ -97,7 +97,7 @@ namespace {
 // Struct_140727bf0_list: the fields this code uses; src: SHAPE (class not known)
 struct Struct_140727bf0_list {
     unsigned char _pad_0[0x98];
-    unsigned int unk98;  // 98
+    unsigned int deadDetectCount;  // 98  src: GUESS (medium)
 };
 }
 namespace {
@@ -266,7 +266,7 @@ namespace {
 // Struct_1406e8e30_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406e8e30_p {
     unsigned char _pad_0[0x60];
-    long long unk60;  // 60
+    long long parentCell;  // 60  src: GUESS (low) (field of TESObjectREFR)
 };
 static_assert(sizeof(Struct_1406e8e30_p) == 0x68, "Struct_1406e8e30_p layout");
 }
@@ -292,7 +292,7 @@ namespace {
 // Struct_1406eaa30_block: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406eaa30_block {
     unsigned char _pad_0[0x24];
-    unsigned int unk24;  // 24
+    unsigned int packageFlags;  // 24  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406eaa30_block) == 0x28, "Struct_1406eaa30_block layout");
 }
@@ -303,7 +303,7 @@ namespace {
 // Struct_1406ed650_v20: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406ed650_v20 {
     unsigned char _pad_0[0x1A];
-    unsigned char unk1A;  // 1A
+    unsigned char formType;  // 1A  src: GUESS (low) (field of TESObjectREFR)
 };
 static_assert(sizeof(Struct_1406ed650_v20) == 0x1B, "Struct_1406ed650_v20 layout");
 }
@@ -576,7 +576,7 @@ namespace {
 // Struct_1406f3110_arr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406f3110_arr {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* entries;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406f3110_arr) == 0x10, "Struct_1406f3110_arr layout");
 }
@@ -600,8 +600,8 @@ namespace {
 // Struct_1406f3d30_tempObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406f3d30_tempObj {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
-    int unk28;                          // 28
+    unsigned char handleRefObject[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    int refCount;                          // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406f3d30_tempObj) == 0x2C, "Struct_1406f3d30_tempObj layout");
 }
@@ -839,7 +839,7 @@ namespace {
 // Struct_140732c80_procSub: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140732c80_procSub {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char packageDataList[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140732c80_procSub) == 0x10, "Struct_140732c80_procSub layout");
 }
@@ -1311,7 +1311,7 @@ TESObjectCELL* AIProcess::GetCurrentDestinationCell(TESObjectREFR* refr /* src: 
         case 0x1D:
         LABEL_12:
             if (actorPtr.p)
-                result = ((Struct_1406e8e30_p*)actorPtr.p)->unk60;
+                result = ((Struct_1406e8e30_p*)actorPtr.p)->parentCell;
             else
                 goto LABEL_19;
             break;
@@ -1328,7 +1328,7 @@ TESObjectCELL* AIProcess::GetCurrentDestinationCell(TESObjectREFR* refr /* src: 
                 NiPointerActor targetPtr;  // src: GUESS (low)
                 BSPointerHandleManagerInterface_GetSmartPointer_7ed00((unsigned*)handleRef, &targetPtr.p);
                 if (targetPtr.p) {
-                    result = ((Struct_1406e8e30_p*)targetPtr.p)->unk60;
+                    result = ((Struct_1406e8e30_p*)targetPtr.p)->parentCell;
                 }
             }
             break;
@@ -1434,7 +1434,7 @@ void AIProcess::UpdatePackageBit20Flag(Actor* actor /* src: GUESS (medium) */, T
     Struct_1406eaa30_block* running = (Struct_1406eaa30_block*)(this->currentPackage.package ? (char*)&this->currentPackage : nullptr);  // src: GUESS (medium)
     bool isSet = false;  // src: GUESS (medium)
     if (running)
-        isSet = HasBit_1406eaa30(running->unk24, 0x14);
+        isSet = HasBit_1406eaa30(running->packageFlags, 0x14);
     else if (package)
         isSet = HasBit_1406eaa30(package->packData.packFlags, 0x14);
     if (isSet) {
@@ -1474,7 +1474,7 @@ TESBoundObject* AIProcess::GetEquippedItem(BGSEquipSlot* key /* src: GUESS (medi
         do {
             // Stop scanning once a match has been recorded.
             if (matchIndex != 0xffffffffu) goto done;
-            if (BGSEquipSlot_CheckForSlotConflict(((Struct_1406eaf60_data*)((char*)this->equippedForms.data + offset))->unk08, key) != 0) matchIndex = index;
+            if (BGSEquipSlot_CheckForSlotConflict(((Struct_1406eaf60_data*)((char*)this->equippedForms.data + offset))->equipSlot, key) != 0) matchIndex = index;
             index = index + 1;
             offset = offset + 0x10;
         } while (index < entryCount);
@@ -1554,7 +1554,7 @@ bool AIProcess::ProcessActivate_Low(Actor* subjectActor /* src: GUESS (low) */, 
             RefGuard acquireGuard(acquireHandle);
             Struct_1406ed650_v20* acquireItem = (Struct_1406ed650_v20*)acquireGuard.p;
             typedef bool (*VFunc4C8)(char*, int);
-            if (!acquireItem || (*(VFunc4C8*)(*(uintptr_t*)acquireItem + 0x4C8))((char*)acquireItem, 0) || acquireItem->unk1A != 0x3E) {
+            if (!acquireItem || (*(VFunc4C8*)(*(uintptr_t*)acquireItem + 0x4C8))((char*)acquireItem, 0) || acquireItem->formType != 0x3E) {
                 AIPackageProcedureSlot* slotNode = (AIPackageProcedureSlot*)self_->acquireObject;
                 slotData = (Opaque_1406ed650_v32*)slotNode->data;
                 slotCount = slotNode->procedureType;
@@ -2070,9 +2070,9 @@ void AIProcess::QueueAnimationAction(unsigned* srcValue /* src: GUESS (high) */)
             if (index != 0xFFFFFFFFu) {
                 unsigned* data;  // src: GUESS (medium) (inline vs heap storage)
                 if ((*(unsigned*)arr & 0x80000000u) == 0)
-                    data = (unsigned int*)arr->unk08;
+                    data = (unsigned int*)arr->entries;
                 else
-                    data = (unsigned int*)&arr->unk08;
+                    data = (unsigned int*)&arr->entries;
                 data[index] = *srcValue;
             }
         }
@@ -2180,8 +2180,8 @@ char AIProcess::CheckIfThereSomeoneTalkWith(unsigned int* actorRef /* src: GUESS
             }
         }
         if (tempObj) {
-            NiRefObject* tempBase = (NiRefObject*)&tempObj->unk20;  // src: GUESS (low) embedded object at +0x20
-            long rc = _InterlockedExchangeAdd((volatile long*)&tempObj->unk28, -1) - 1;
+            NiRefObject* tempBase = (NiRefObject*)&tempObj->handleRefObject;  // src: GUESS (low) embedded object at +0x20
+            long rc = _InterlockedExchangeAdd((volatile long*)&tempObj->refCount, -1) - 1;
             if ((rc & 0x3FF) == 0)
                 tempBase->DeleteThis();
         }
@@ -2456,7 +2456,7 @@ bool AIProcess::GetReactedToDeadBody(int* key /* src: GUESS (medium) */) {
                 matchIndex = index;
                 if (((int*)list->deadDetectList.data)[index] != *key) matchIndex = -1;
                 index = nextIndex;
-            } while (nextIndex < ((Struct_140727bf0_list*)list)->unk98);
+            } while (nextIndex < ((Struct_140727bf0_list*)list)->deadDetectCount);
             if (matchIndex != -1) return true;
         }
     }
@@ -2504,7 +2504,7 @@ void AIProcess::InitiateCombatInterruptOverridePackage_MiddleHigh(Actor* actor /
                 CreateRefHandle(&handle, targetRef);
             }
             unsigned handleCopy = handle;  // src: GUESS (medium) value passed by pointer below
-            BGSPackageDataList_RemapInterruptData(&procSub->unk08, 4, 4, &handleCopy);
+            BGSPackageDataList_RemapInterruptData(&procSub->packageDataList, 4, 4, &handleCopy);
         }
     }
 }

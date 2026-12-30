@@ -10,7 +10,7 @@ namespace {
 // Struct_1412c4c60_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412c4c60_a1 {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* platform;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412c4c60_a1) == 0x10, "Struct_1412c4c60_a1 layout");
 }
@@ -108,7 +108,7 @@ extern "C" long long sub_1412c4c60(Struct_1412c4c60_a1* owner /* src: GUESS (med
     FuncArgGuard g5{src};
     StrArgGuard g2{rec};
     long long res = -1;
-    if (BSPlatform_BSBethesdaPlatform_IsAvailable(owner->unk08)) {
+    if (BSPlatform_BSBethesdaPlatform_IsAvailable(owner->platform)) {
         const char* params[5];
         params[0] = nullptr;
         params[1] = nullptr;

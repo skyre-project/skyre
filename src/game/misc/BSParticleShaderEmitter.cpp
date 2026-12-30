@@ -57,7 +57,7 @@ namespace {
 // Struct_141534ef0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141534ef0_self {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+    unsigned char particles[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141534ef0_self) == 0x38, "Struct_141534ef0_self layout");
 }
@@ -185,7 +185,7 @@ void BSParticleShaderEmitter::InitParticleData() {
     float rangeX = maxX - minX;  // src: GUESS (low)
     float rangeY = maxY - minY;  // src: GUESS (low)
 
-    ParticleEntry* entry = (ParticleEntry*)((Struct_141534ef0_self*)self)->unk30;  // src: GUESS (medium)
+    ParticleEntry* entry = (ParticleEntry*)((Struct_141534ef0_self*)self)->particles;  // src: GUESS (medium)
     for (int i = 0; i < 0x4E; ++i, ++entry) {  // src: GUESS (medium)
         entry->x = 0x7F7FFFFFu;
         entry->y = 0x7F7FFFFFu;

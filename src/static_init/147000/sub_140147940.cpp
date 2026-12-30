@@ -7,7 +7,7 @@ namespace {
 // Struct_140147940_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140147940_a1 {
     unsigned char _pad_0[0x10];
-    char* unk10;                        // 10
+    char* buckets;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140147940_a1) == 0x18, "Struct_140147940_a1 layout");
 }
@@ -20,7 +20,7 @@ extern "C" void* sub_140147940(NiTMapBase* self /* src: GUESS (medium) */, int f
   try {
     *(void**)self = (void*)NiTMapBase_DFALL_NiTMapItem_char_const_ptr64_Setting_ptr64_char_const_ptr64_Setting_ptr64_vftable;
     BSTHashMap_Clear_49b10((char*)self);
-    crt_NiFree(((Struct_140147940_a1*)self)->unk10);
+    crt_NiFree(((Struct_140147940_a1*)self)->buckets);
     if ((freeFlag & 1) != 0)
       operator_delete_sized((char*)self, 0x20);
     return ((char*)self);

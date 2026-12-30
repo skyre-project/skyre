@@ -22,7 +22,7 @@ struct TagScope {
 // Sets TLS tag 0x46, allocates via vtable slot 0x50 of the global, post-processes, restores tag.
 extern "C" void* sub_14099fa50() {
     ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)((void**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
-    TagScope tagGuard((unsigned*)&tlsBase->allocTag);  // src: GUESS (medium) (tag slot at +0x768 restored on exit)
+    TagScope tagGuard((unsigned*)&tlsBase->memContext);  // src: GUESS (medium) (tag slot at +0x768 restored on exit)
     GMemoryHeap* factory = GMemory_pGlobalHeap;  // src: GUESS (medium)
     MapMenu* result = (MapMenu*)((void* (*)(void*, unsigned, int))factory->vtbl->Alloc_A)(factory, 0x30598, 0);  // src: GUESS (medium)
     if (result)

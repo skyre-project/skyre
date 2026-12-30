@@ -8,7 +8,7 @@
 namespace {
 // Struct_140928b60_unk100_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140928b60_unk100_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char entry[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_8[0x28];
 };
 static_assert(sizeof(Struct_140928b60_unk100_el) == 0x30, "Struct_140928b60_unk100_el layout");
@@ -102,7 +102,7 @@ extern "C" void sub_140928b60(Struct_140925440* subMenu /* src: GUESS (medium) *
         unsigned int idx = subMenu->unk150;
         Entry48* entryRecord;
         if (idx < subMenu->unk110) {
-            entryRecord = (Entry48*)((Struct_140928b60_unk100_el*)subMenu->unk100)[idx].unk00;
+            entryRecord = (Entry48*)((Struct_140928b60_unk100_el*)subMenu->unk100)[idx].entry;
         } else {
             entryRecord = nullptr;
         }

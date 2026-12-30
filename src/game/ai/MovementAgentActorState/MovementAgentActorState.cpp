@@ -50,7 +50,7 @@ namespace {
 // Struct_1411cad90_this: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1411cad90_this {
     unsigned char unk00[0x10];          // 00
-    char* unk10;                        // 10
+    char* movementState;                        // 10  src: GUESS (medium)
     unsigned char _pad_18[0x10];        // 18
 };
 }
@@ -78,7 +78,7 @@ namespace {
 struct Struct_1411cad40_self {
     unsigned char _pad_0[0x8];
     unsigned char unk08[0x38];          // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk40[0x8];           // 40  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x8];           // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411cad40_self) == 0x48, "Struct_1411cad40_self layout");
 }
@@ -400,7 +400,7 @@ char* MovementAgentActorState::GetLockedSubobject() {
     IMovementQueryState* self = (IMovementQueryState*)(void*)this;
     char* lockObj;  // src: GUESS (confidence: medium)
     try {
-        lockObj = (char*)((Struct_1411cad40_self*)self)->unk40;
+        lockObj = (char*)((Struct_1411cad40_self*)self)->lock;
         BSReadWriteLock_LockForRead((unsigned*)lockObj);
         if (lockObj)
             BSReadWriteLock_UnlockForRead(lockObj);
@@ -418,7 +418,7 @@ bool MovementAgentActorState::IsMovementBlocked() {
     Opaque_1411cad90_candidate* candidate = (Opaque_1411cad90_candidate*)((char* (*)(char*))(*(MovementAgentActorState_vtbl**)this)->GetAgentType)((char*)this);  // src: GUESS (low)
     if (!BSPathingFaceTarget_HasFaceTarget((char*)candidate))
         return true;
-    if (((bool (*)(char* a))::IMovementState_CanStrafe)(((Struct_1411cad90_this*)this)[-1].unk10))  // a field 0x18 BEFORE this (the method runs on a sub-object; owner layout unknown)
+    if (((bool (*)(char* a))::IMovementState_CanStrafe)(((Struct_1411cad90_this*)this)[-1].movementState))  // a field 0x18 BEFORE this (the method runs on a sub-object; owner layout unknown)
         return false;
     return self->priority == 0;
 }

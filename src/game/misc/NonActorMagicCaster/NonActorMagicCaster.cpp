@@ -23,7 +23,7 @@ namespace {
 // Struct_1405d9820_a0: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1405d9820_a0 {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* nonActorMagicCasterVtbl;  // 10  src: GUESS (medium)
 };
 }
 
@@ -80,7 +80,7 @@ namespace {
 // Struct_1405d91e0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405d91e0_self {
     unsigned char _pad_0[0x48];
-    void* unk48;  // 48
+    void* casterObject;  // 48  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405d91e0_self) == 0x50, "Struct_1405d91e0_self layout");
 }
@@ -90,7 +90,7 @@ static_assert(sizeof(Struct_1405d91e0_self) == 0x50, "Struct_1405d91e0_self layo
 namespace {
 // Struct_1405d90c0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405d90c0_self {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x20];
     void* unk28;  // 28
     unsigned char _pad_30[0x18];
@@ -287,7 +287,7 @@ long long NonActorMagicCaster::LoadGame_1405d90c0(BGSLoadGameBuffer* buf) {
 long long NonActorMagicCaster::GetMagicNode_1405d91e0() {
     SKD_FN(1405d91e0);
     Struct_1405d91e0_self* self /* src: GUESS (high) */ = (Struct_1405d91e0_self*)this;
-    TESObjectREFR* holder = (TESObjectREFR*)self->unk48;  // src: GUESS (low)
+    TESObjectREFR* holder = (TESObjectREFR*)self->casterObject;  // src: GUESS (low)
     if (!holder)
         return 0;
     if (!holder->Get3D2())
@@ -305,7 +305,7 @@ long long NonActorMagicCaster::GetMagicNode_1405d91e0() {
             }
         }
     }
-    NiAVObject* lookupObj = ((TESObjectREFR*)self->unk48)->Get3D2();  // src: GUESS (low)
+    NiAVObject* lookupObj = ((TESObjectREFR*)self->casterObject)->Get3D2();  // src: GUESS (low)
     NiNode* magicNode = BSUtilities_GetObjectByName((Obj*)lookupObj, g_NonActorMagicCaster_GetMagicNode_data, true);  // src: GUESS (medium)
     if (magicNode)
         return (long long)magicNode->AsNode();
@@ -328,7 +328,7 @@ NonActorMagicCaster* NonActorMagicCaster::DeletingDtor(unsigned int deleteFlag /
     NonActorMagicCaster* self /* src: GUESS (high) */ = this;
     void** slots = (void**)self;  // src: GUESS (medium) vtable-pointer slots of the object
     slots[0] = NonActorMagicCaster_vftable;
-    ((Struct_1405d9820_a0*)slots)->unk10 = NonActorMagicCaster_vftable_MagicCaster;
+    ((Struct_1405d9820_a0*)slots)->nonActorMagicCasterVtbl = NonActorMagicCaster_vftable_MagicCaster;
     NonActorMagicCaster_RemoveTargetRef(((void*)NonActorMagicCaster_Manager_pInstance), ((NonActorMagicCaster*)slots)->casterObject);
     MagicCaster_dtor_ca050(&static_cast<MagicCaster&>(*self));  // src: GUESS (low)
     slots[0] = BSExtraData_vftable;

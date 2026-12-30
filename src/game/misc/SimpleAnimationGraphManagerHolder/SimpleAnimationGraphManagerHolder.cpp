@@ -16,7 +16,7 @@ namespace {
 // Struct_140556610_oldMgr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140556610_oldMgr {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140556610_oldMgr) == 0x10, "Struct_140556610_oldMgr layout");
@@ -26,7 +26,7 @@ namespace {
 // Struct_1405566c0_oldGraph: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405566c0_oldGraph {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405566c0_oldGraph) == 0x10, "Struct_1405566c0_oldGraph layout");
 }
@@ -126,7 +126,7 @@ bool SimpleAnimationGraphManagerHolder::GetAnimationGraphManagerImpl(void* arspA
             _InterlockedIncrement((volatile long*)&curMgr->_refCount);
         a_out->ptr = curMgr;
         // release the old manager; destroy it when the last reference goes
-        if (oldMgr && _InterlockedExchangeAdd((volatile long*)&oldMgr->unk08, -1) == 1)
+        if (oldMgr && _InterlockedExchangeAdd((volatile long*)&oldMgr->refCount, -1) == 1)
             ((PolymorphicObject*)oldMgr)->DeletingDtor(1);
     }
     return a_out->ptr != nullptr;
@@ -166,7 +166,7 @@ bool SimpleAnimationGraphManagerHolder::ConstructAnimationGraph(void* out__p /* 
                 _InterlockedIncrement((volatile long*)&graph->_refCount);
             out->ptr = graph;
             // release the previous reference; last owner destroys it
-            if (oldGraph && _InterlockedExchangeAdd((volatile long*)((Struct_1405566c0_oldGraph*)oldGraph)->unk08, -1) == 1)
+            if (oldGraph && _InterlockedExchangeAdd((volatile long*)((Struct_1405566c0_oldGraph*)oldGraph)->refCount, -1) == 1)
                 ((PolymorphicObject*)oldGraph)->DeletingDtor(1);
         }
         return out->ptr != 0;

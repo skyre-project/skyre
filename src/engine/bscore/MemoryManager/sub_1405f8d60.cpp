@@ -18,7 +18,7 @@ static_assert(sizeof(Struct_1405f8d60_refObj) == 0xC, "Struct_1405f8d60_refObj l
 namespace {
 // Struct_1405f8d60_released: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405f8d60_released {
-    char* unk00;  // 00
+    char* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x4];
     int weakCount;  // 0C  src: GUESS (medium)
 };
@@ -91,8 +91,8 @@ extern "C" void sub_1405f8d60(Struct_1405f8d60_self* self /* src: GUESS (medium)
     BNETRequester_QueueResponse(&self->responseQueue, &copy);
     if (refObj && _InterlockedExchangeAdd((volatile long*)&refObj->refCount, -1) == 1) {
         Struct_1405f8d60_released* released = (Struct_1405f8d60_released*)*(char**)((char*)&rec + 8);  // src: GUESS (low)
-        (*(void (**)(void*))(released->unk00))(released);
+        (*(void (**)(void*))(released->vtbl))(released);
         if (_InterlockedExchangeAdd((volatile long*)&released->weakCount, -1) == 1)
-            (*(void (**)(void*))(released->unk00 + 8))(released);
+            (*(void (**)(void*))(released->vtbl + 8))(released);
     }
 }

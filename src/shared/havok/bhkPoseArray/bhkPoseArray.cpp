@@ -55,7 +55,7 @@ static_assert(sizeof(Struct_1410c2700_v22) == 0x18, "Struct_1410c2700_v22 layout
 namespace {
 // Struct_1410c2af0_poseEntry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410c2af0_poseEntry {
-    void* unk00;  // 00
+    void* transforms;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     int recordCount;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
@@ -367,7 +367,7 @@ long long bhkPoseArray::SaveBinary_1410c2af0(NiStream* stream /* src: GUESS (hig
         result = (((int (*)(void*, int*, int, int*, int))poseStream->_writeFn))(poseStream, &recordCount, 4, &countValue, 1);
         *(int*)&poseStream->_absoluteCurrentPos += (int)result;
         for (k = 0; k < (unsigned int)poseEntry->recordCount; k++)
-            result = sub_141094d30(stream, (char*)poseEntry->unk00 + 0x30 * k);
+            result = sub_141094d30(stream, (char*)poseEntry->transforms + 0x30 * k);
     }
     return result;
 }
@@ -392,7 +392,7 @@ bhkPoseArray* bhkPoseArray::Create() {
     SKD_FN(1410c2c30);
     unsigned tlsIndex = g_tls_index;  // src: GUESS (high) (index into TLS slot table)
     ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)*(char**)((char*)__readgsqword(0x58) + (unsigned long long)tlsIndex * 8);  // src: GUESS (medium) (per-thread data block)
-    TagScope_1410c2c30 tagGuard((unsigned*)&tlsBlock->allocTag, 0x3d);  // src: GUESS (medium) (restores previous tag on exit)
+    TagScope_1410c2c30 tagGuard((unsigned*)&tlsBlock->memContext, 0x3d);  // src: GUESS (medium) (restores previous tag on exit)
     if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
     bhkPoseArray* pose = (bhkPoseArray*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x30, 0, 0);  // src: GUESS (medium) (0x30-byte allocation)

@@ -16,7 +16,7 @@ namespace {
 // Struct_141047ba0_world: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_141047ba0_world {
     unsigned char _pad_0[0x430];
-    void* unk430;  // 430
+    void* userData;  // 430  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141047ba0_world) == 0x438, "Struct_141047ba0_world layout");
 }
@@ -25,7 +25,7 @@ namespace {
 // Struct_141047b20_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141047b20_obj {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char collidable[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141047b20_obj) == 0x28, "Struct_141047b20_obj layout");
 }
@@ -34,7 +34,7 @@ namespace {
 // Struct_141048570_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141048570_ref {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char collidableShape[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141048570_ref) == 0x28, "Struct_141048570_ref layout");
 }
@@ -43,7 +43,7 @@ namespace {
 // Struct_141048570_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141048570_target {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* userData;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141048570_target) == 0x18, "Struct_141048570_target layout");
 }
@@ -74,7 +74,7 @@ HavokCollidableRecord* bhkWorldObject::GetCollidable() {
         if (p && p->userData) { T_(bhkWorld_LockForWrite((*(void**)&p->userData))); }
         _ReadWriteBarrier();
         if (p && p->userData) { T_(bhkWorld_UnlockForWrite((*(void**)&p->userData))); }
-        return (HavokCollidableRecord*)&obj->unk20;
+        return (HavokCollidableRecord*)&obj->collidable;
     }
     return nullptr;
 }
@@ -89,7 +89,7 @@ void bhkWorldObject::UpdateCFilter() {
     if (world == 0)
         linked = 0;
     else
-        linked = (bhkWorld*)(((Struct_141047ba0_world*)world)->unk430);  // src: GUESS (low)
+        linked = (bhkWorld*)(((Struct_141047ba0_world*)world)->userData);  // src: GUESS (low)
     if (linked != 0) bhkWorld_UpdateCollisionFilter(linked, this);  // src: GUESS (low)
 }
 
@@ -100,11 +100,11 @@ unsigned bhkWorldObject::ReleaseReferencedObject() {
     TagScope_141048570 tag;  // src: GUESS (medium) (RAII guard that restores the TLS tag on exit)
     // referencedObject at +0x10; the +0x20 offset is into the referenced object, so keep it byte-addressed
     Struct_141048570_ref* ref = (Struct_141048570_ref*)this->referencedObject;  // src: GUESS (medium)
-    char* refSlot = ref ? (char*)&ref->unk20 : 0;  // src: GUESS (low)
+    char* refSlot = ref ? (char*)&ref->collidableShape : 0;  // src: GUESS (low)
     if (refSlot) {
         Struct_141048570_target* target = (Struct_141048570_target*)*(char**)refSlot;  // src: GUESS (low)
         if (target) {
-            NiRefObject* object = (NiRefObject*)target->unk10;  // src: GUESS (low)
+            NiRefObject* object = (NiRefObject*)target->userData;  // src: GUESS (low)
             if (object) {
                 // last reference dropped: call the object's virtual destructor (slot 1)
                 if (_InterlockedExchangeAdd((volatile long*)&object->_refCount, -1) == 1)

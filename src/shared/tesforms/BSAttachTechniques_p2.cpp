@@ -9,8 +9,8 @@
 namespace {
 // Struct_140fe0290_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140fe0290_entry {
-    unsigned long long unk00;           // 00
-    void* unk08;                        // 08
+    unsigned long long key;           // 00  src: GUESS (medium)
+    void* technique;                        // 08  src: GUESS (medium)
     void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fe0290_entry) == 0x18, "Struct_140fe0290_entry layout");
@@ -36,12 +36,12 @@ char BSAttachTechniques::Register(clib::BSFixedString* key /* src: GUESS (high) 
         // bucket index = hash & (capacity - 1); entries are 0x18 bytes, chained at +0x10
         Struct_140fe0290_entry* entry = &((Struct_140fe0290_entry*)g_BSAttachTechniques_ptr_2)[((unsigned long long)hash & (unsigned long long)(g_BSAttachTechniques_qword - 1))];  // src: GUESS (medium)
         if (entry->next) {
-            while (entry->unk00 != (unsigned long long)key->data) {
+            while (entry->key != (unsigned long long)key->data) {
                 entry = (Struct_140fe0290_entry*)entry->next;
                 if ((char*)entry == g_BSAttachTechniques_ptr)
                     goto LABEL_8;
             }
-            if (entry->unk08)
+            if (entry->technique)
                 return 0;
         }
     }

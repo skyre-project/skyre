@@ -15,7 +15,7 @@ static_assert(sizeof(Struct_140d36330_result) == 0x10, "Struct_140d36330_result 
 namespace {
 // Struct_140d36330_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d36330_self {
-    long long unk00;  // 00
+    long long vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8E];
     unsigned short characterFlags;  // 96  src: GUESS (medium)
     unsigned char _pad_98[0x38];
@@ -30,7 +30,7 @@ extern "C" void GFxMovieRoot_ResetFocusForChar(void*, void*);  // 140d50680
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" __int64 sub_140d36330(Struct_140d36330_self* object /* src: GUESS (low) */) {
     Struct_140d36330_self* self = object;
-    __int64 unk00 = object->unk00;
+    __int64 unk00 = object->vtbl;
     self->characterFlags |= 0x100;
     GFxMovieRoot* movieRoot = (GFxMovieRoot*)(*(void* (**)(void*))(unk00 + 0xa8))(object);
     GFxASCharacter_RemoveFromPlaylist(object, movieRoot);
@@ -39,7 +39,7 @@ extern "C" __int64 sub_140d36330(Struct_140d36330_self* object /* src: GUESS (lo
     unsigned short unk96 = self->characterFlags | 0x100;
     self->characterFlags = unk96;
     if (unk96 & 2) {
-        void* topRoot = (*(void* (**)(void*))(object->unk00 + 0xa8))(object);
+        void* topRoot = (*(void* (**)(void*))(object->vtbl + 0xa8))(object);
         GFxMovieRoot_RemoveTopmostLevelCharacter(topRoot, object);
         unk96 = self->characterFlags;
     }
@@ -58,7 +58,7 @@ extern "C" __int64 sub_140d36330(Struct_140d36330_self* object /* src: GUESS (lo
         eventType = 4;
         eventKey = 0xFF000000;
         eventFlags = 0;
-        __int64 characterVtable = object->unk00;
+        __int64 characterVtable = object->vtbl;
         (*(void (**)(void*, void*))(characterVtable + 0x100))(object, &eventType);
         self->characterFlags |= 0x10;
     }

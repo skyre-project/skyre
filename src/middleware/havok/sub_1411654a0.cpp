@@ -7,7 +7,7 @@ namespace {
 // Struct_1411654a0_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1411654a0_a1 {
     unsigned char _pad_0[0x20];
-    void* unk20;  // 20
+    void* tree;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1411654a0_a1) == 0x28, "Struct_1411654a0_a1 layout");
 }
@@ -19,5 +19,5 @@ struct Opaque_1411654a0_a3;  // src: SHAPE (opaque placeholder: the pointer is o
 extern "C" long long sub_1411654a0(__m128* gskInput /* src: GUESS (medium) */, Opaque_1411654a0_a2* origin /* src: GUESS (medium) */, Opaque_1411654a0_a3* direction /* src: GUESS (medium) */, float value0 /* src: GUESS (low) */, float value1 /* src: GUESS (low) */, float tolerance /* src: GUESS (medium) */, long long collector /* src: GUESS (medium) */) {
     __m128 pathStart = gskInput[3];
     __m128 pathDirection = _mm_sub_ps(gskInput[4], gskInput[3]);
-    return hkKdTree_CastRay(*(void**)gskInput, *(void**)gskInput, ((Struct_1411654a0_a1*)gskInput)->unk20, &pathDirection, &pathStart, origin, direction, value0, value1, tolerance, collector);
+    return hkKdTree_CastRay(*(void**)gskInput, *(void**)gskInput, ((Struct_1411654a0_a1*)gskInput)->tree, &pathDirection, &pathStart, origin, direction, value0, value1, tolerance, collector);
 }

@@ -75,7 +75,7 @@ struct TagScope {
 extern "C" long long sub_14059ec00(Struct_14059ec00_self* self /* src: GUESS (medium) */, bool rebuild /* src: GUESS (medium) */) {
     long long ret;  // src: GUESS (medium)
     ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)*(char**)((char*)__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (low)
-    TagScope tag((int*)&tlsBlock->allocTag);  // src: GUESS (low)
+    TagScope tag((int*)&tlsBlock->memContext);  // src: GUESS (low)
     Struct_14059ec00_table* table = (Struct_14059ec00_table*)self->table;  // src: GUESS (medium)
     unsigned count = table->count;  // src: GUESS (medium)
     unsigned long long newTable = 0;  // src: GUESS (medium)

@@ -6,10 +6,10 @@ namespace {
 // Struct_140d077d0_a0: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140d077d0_a0 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08
+    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
 };
 }
 
 extern "C" long sub_140d077d0(const char* obj) {
-    return _InterlockedExchangeAdd((volatile long*)&((Struct_140d077d0_a0*)obj)->unk08[0], 1);
+    return _InterlockedExchangeAdd((volatile long*)&((Struct_140d077d0_a0*)obj)->refCount[0], 1);
 }

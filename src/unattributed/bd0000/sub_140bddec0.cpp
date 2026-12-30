@@ -6,8 +6,8 @@
 namespace {
 // Struct_140bddec0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bddec0_node {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long key;           // 00  src: GUESS (medium)
+    unsigned long long refObject;           // 08  src: GUESS (medium)
     unsigned long long next;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bddec0_node) == 0x18, "Struct_140bddec0_node layout");
@@ -26,11 +26,11 @@ extern "C" unsigned char sub_140bddec0(clib::BSTScatterTable* self, u64* key /* 
         unsigned long long bucketIdx = (self->capacity - 1u) & hash;  // src: GUESS (medium)
         Struct_140bddec0_node* node = &((Struct_140bddec0_node*)table)[bucketIdx];
         if (node->next != 0) {
-            while (node->unk00 != *key) {
+            while (node->key != *key) {
                 node = (Struct_140bddec0_node*)node->next;
                 if ((unsigned long long*)node == (unsigned long long*)self->sentinel) return 0;
             }
-            int* value = (int*)node->unk08;  // src: GUESS (medium)
+            int* value = (int*)node->refObject;  // src: GUESS (medium)
             int* oldValue = *out;  // src: GUESS (medium)
             if (value != oldValue) {
                 // addref the new value before releasing the old one

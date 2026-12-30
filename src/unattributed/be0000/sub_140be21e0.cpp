@@ -10,7 +10,7 @@ namespace {
 struct Struct_140be21e0_self {
     void* records;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140be21e0_self) == 0x18, "Struct_140be21e0_self layout");
@@ -52,7 +52,7 @@ extern "C" unsigned int sub_140be21e0(Struct_140be21e0_self* self, Opaque_140be2
         }
             if (rightScan)
                 sub_140be21e0(self, ctx, left, rightScan - 1);
-            result = self->unk10 - 1;
+            result = self->count - 1;
             if (rightScan >= result)
                 break;
             left = rightScan + 1;

@@ -25,7 +25,7 @@ namespace {
 // Struct_140ec5cf0_buffer: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140ec5cf0_buffer {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int flags;  // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ec5cf0_buffer) == 0x10, "Struct_140ec5cf0_buffer layout");
 }
@@ -210,7 +210,7 @@ extern "C" BSResourceRecord* sub_140ec5cf0(BSResourceRecord* record /* src: GUES
 
     void* const memory = MMAlloc(0x58);
     sub_140eca340(&record->buffer, memory ? BSResource_ArchiveInfo_ctor(memory, archive) : nullptr);
-    const auto flags = [&]() -> unsigned& { return ((Struct_140ec5cf0_buffer*)record->buffer)->unk0C; };
+    const auto flags = [&]() -> unsigned& { return ((Struct_140ec5cf0_buffer*)record->buffer)->flags; };
     enum : unsigned { kIsListed = 1 << 4,
                       kIsBigEndian = 1 << 8 };  // src: GUESS (low)
     if (!(flags() & kIsListed) && IsListed(name)) flags() |= kIsListed;

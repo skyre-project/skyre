@@ -6,7 +6,7 @@ namespace {
 // Struct_140ab1cd0_node: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140ab1cd0_node {
     unsigned char _pad_0[0x14];
-    int unk14;  // 14
+    int interfaceCount;  // 14  src: GUESS (medium)
 };
 }
 extern "C" void* hkClass_getParent_b16d0(void*);  // 140ab16d0
@@ -16,6 +16,6 @@ extern "C" bool* sub_140ab1cd0(char* node, bool* out) {
         node = n;
         n = (char*)hkClass_getParent_b16d0(n);
     }
-    *out = ((Struct_140ab1cd0_node*)node)->unk14 != 0;
+    *out = ((Struct_140ab1cd0_node*)node)->interfaceCount != 0;
     return out;
 }

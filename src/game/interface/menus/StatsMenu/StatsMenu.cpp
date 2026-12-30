@@ -238,7 +238,7 @@ namespace {
 struct Struct_14097eef0_p {
     unsigned char _pad_0[0x8];
     unsigned char unk08[0x18];          // 08  src: SHAPE (embedded object: address only)
-    int unk20;                          // 20
+    int refCount;                          // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14097eef0_p) == 0x24, "Struct_14097eef0_p layout");
 }
@@ -247,7 +247,7 @@ namespace {
 // Struct_140975ff0_v13: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140975ff0_v13 {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+    unsigned char soundCategory[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140975ff0_v13) == 0x38, "Struct_140975ff0_v13 layout");
 }
@@ -256,7 +256,7 @@ namespace {
 // Struct_140975ff0_v14: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140975ff0_v14 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char musicType[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140975ff0_v14) == 0x28, "Struct_140975ff0_v14 layout");
 }
@@ -312,7 +312,7 @@ static_assert(sizeof(Struct_140978580_v85) == 0xB0, "Struct_140978580_v85 layout
 namespace {
 // Struct_140978580_v45: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140978580_v45 {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned int refCount;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     void* menu;  // 10  src: GUESS (medium)
@@ -323,7 +323,7 @@ static_assert(sizeof(Struct_140978580_v45) == 0x18, "Struct_140978580_v45 layout
 namespace {
 // Struct_14097eef0_targetArr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14097eef0_targetArr {
-    void* unk00;                        // 00
+    void* entries;                        // 00  src: GUESS (medium)
     unsigned int capacity;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     unsigned int size;  // 10  src: GUESS (low)
@@ -335,7 +335,7 @@ static_assert(sizeof(Struct_14097eef0_targetArr) == 0x18, "Struct_14097eef0_targ
 namespace {
 // Struct_140978580_v12: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140978580_v12 {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned int refCount;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     void* menu;                        // 10  src: GUESS (medium)
@@ -1857,13 +1857,13 @@ StatsMenu* StatsMenu::Construct() {
 
     TESForm* muteMusicForm = BGSDefaultObjectManager_GetDefaultObject(0x8F);
     if (muteMusicForm) {
-        InitPointerHolder((char*)&tmp_slot, (char*)((Struct_140975ff0_v13*)muteMusicForm)->unk30);
+        InitPointerHolder((char*)&tmp_slot, (char*)((Struct_140975ff0_v13*)muteMusicForm)->soundCategory);
         BSSoundCategoryHandle_Pause(&tmp_slot, uiMuteMusicPauseTime);
     }
 
     TESForm* musicEventForm = BGSDefaultObjectManager_GetDefaultObject(0x90);
     EventArgs eargs;
-    eargs.ptr = musicEventForm ? ((char*)((Struct_140975ff0_v14*)musicEventForm)->unk20) : nullptr;
+    eargs.ptr = musicEventForm ? ((char*)((Struct_140975ff0_v14*)musicEventForm)->musicType) : nullptr;
     eargs.val = 0;
 
     BSMusicManager* mgr = g_pBSMusicManager;
@@ -2033,7 +2033,7 @@ char StatsMenu::ProcessButton(float* inputEvent /* src: GUESS (medium) */) {
                     if (memory) {
                         unsigned int unk1C = StatsMenu_GetTreeActorValue(menuBase, *(unsigned int*)&this->treeLines[15].state);
                         memory->refCount = 0;
-                        memory->unk00 = vtbl_1419803d8;
+                        memory->vtbl = vtbl_1419803d8;
                         memory->menu = menuBase;
                         memory->unk18 = 1;
                         memory->actorValue = unk1C;
@@ -2183,7 +2183,7 @@ char StatsMenu::ProcessButton(float* inputEvent /* src: GUESS (medium) */) {
                     Opaque_140978580_v34* starEntry = (Opaque_140978580_v34*)*starIt;
                     Opaque_140978580_v34* starRef = starEntry;
                     if (starEntry) {
-                        _InterlockedIncrement((volatile long*)((Struct_140975ff0_v14*)starEntry)->unk20);
+                        _InterlockedIncrement((volatile long*)((Struct_140975ff0_v14*)starEntry)->musicType);
                     }
                     StatsStarSelectorPC& selRef = sel;
                     if ((*(unsigned int(__fastcall**)(StatsStarSelectorPC*, void**))(*(uintptr_t*)selRef.vftable))(&selRef, (void**)&starRef) != 1) {
@@ -2294,7 +2294,7 @@ char StatsMenu::ProcessButton(float* inputEvent /* src: GUESS (medium) */) {
                 Struct_140978580_v45* memory = (Struct_140978580_v45*)MemoryManager_Allocate_0b9f0(0x18);
                 if (memory) {
                     memory->refCount = 0;
-                    memory->unk00 = vtbl_1419803c0;
+                    memory->vtbl = vtbl_1419803c0;
                     memory->menu = menuBase;
                 } else {
                     memory = nullptr;
@@ -2747,11 +2747,11 @@ void StatsMenu::AddConstellationStage() {
                             idx = BSTArrayBase_AddUninitialized(&targetArr->size, &gf, targetArr->capacity, 8);
                         }
                         if (idx != 0xFFFFFFFF) {
-                            char** dst = (char**)targetArr->unk00;
+                            char** dst = (char**)targetArr->entries;
                             dst[idx] = *cur;
                             Struct_14097eef0_p* p = (Struct_14097eef0_p*)*cur;
                             if (p) {
-                                _InterlockedIncrement((volatile long*)&p->unk20);
+                                _InterlockedIncrement((volatile long*)&p->refCount);
                             }
                         }
                     }
@@ -2777,7 +2777,7 @@ void StatsMenu::UpdatePerkText(char perkOnly /* src: GUESS (low) */) {
                     Opaque_14097fa20_item* item = (Opaque_14097fa20_item*)*p;  // src: GUESS (medium)
                     Opaque_14097fa20_item* local_item = item;  // src: GUESS (medium)
                     if (item) {
-                        _InterlockedIncrement((volatile long*)((Struct_140975ff0_v14*)item)->unk20);
+                        _InterlockedIncrement((volatile long*)((Struct_140975ff0_v14*)item)->musicType);
                     }
                     UpdateStarText& vref = visitor;  // src: GUESS (medium)
                     if (((unsigned int (*)(UpdateStarText*, void**))(*(const _A0xd9af04ff__pdateStarText_vtbl**)&vref)->operator_)(&vref, (void**)&local_item) != 1) {

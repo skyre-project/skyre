@@ -7,7 +7,7 @@ namespace {
 // Struct_1409f0c30_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409f0c30_owner {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char refCounted[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409f0c30_owner) == 0x28, "Struct_1409f0c30_owner layout");
 }
@@ -16,7 +16,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 extern "C" _A0x025735f6__SingleActorArgument* sub_1409f0c30(_A0x025735f6__SingleActorArgument* self /* src: GUESS (high) */, char deleteSelf /* src: GUESS (medium) */) {
     Struct_1409f0c30_owner* owner = (Struct_1409f0c30_owner*)self->actor;  // src: GUESS (low)
     if (owner) {
-        NiRefObject* inner = (NiRefObject*)&owner->unk20;  // src: GUESS (low)
+        NiRefObject* inner = (NiRefObject*)&owner->refCounted;  // src: GUESS (low)
         // Last reference released: drop the inner object.
         // Count lives at +8 of inner; the 0x3FF mask is kept as-is from the original code.
         if ((_InterlockedDecrement((volatile long*)&inner->_refCount) & 0x3FF) == 0)

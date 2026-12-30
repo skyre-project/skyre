@@ -19,7 +19,7 @@ namespace {
 // Struct_1405c9030_buf: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405c9030_buf {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];  // 28  src: SHAPE (embedded object: address only)
+    unsigned char formData[0x8];  // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405c9030_buf) == 0x30, "Struct_1405c9030_buf layout");
 }
@@ -28,7 +28,7 @@ namespace {
 // Struct_1405c8f50_apLoadGameBuffer: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405c8f50_apLoadGameBuffer {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];  // 28  src: SHAPE (embedded object: address only)
+    unsigned char formData[0x8];  // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405c8f50_apLoadGameBuffer) == 0x30, "Struct_1405c8f50_apLoadGameBuffer layout");
 }
@@ -75,7 +75,7 @@ InvisibilityEffect* InvisibilityEffect::Construct(Actor* apCaster /* name src: F
 // sub_1405c8f50: clamp-blend a float via two interface vcalls, then tail-dispatch vfunc +0x618 on the sub-object.
 unsigned long long InvisibilityEffect::FinishLoadGame(BGSLoadGameBuffer* apLoadGameBuffer /* name src: FO4_PDB */) {
     SKD_FN(1405c8f50);
-    Actor* target = BGSLoadFormData_GetActor((char*)((Struct_1405c8f50_apLoadGameBuffer*)apLoadGameBuffer)->unk28);  // src: GUESS (medium)
+    Actor* target = BGSLoadFormData_GetActor((char*)((Struct_1405c8f50_apLoadGameBuffer*)apLoadGameBuffer)->formData);  // src: GUESS (medium)
     this->ActiveEffect::FinishLoadGame(apLoadGameBuffer);
     float one = kFloat_1_copy10;  // src: GUESS (medium)
     target->SetAlpha(one);
@@ -98,7 +98,7 @@ unsigned long long InvisibilityEffect::FinishLoadGame(BGSLoadGameBuffer* apLoadG
 void InvisibilityEffect::Revert(BGSLoadGameBuffer* apLoadGameBuffer /* name src: FO4_PDB */) {
     SKD_FN(1405c9030);
     Struct_1405c9030_buf* buf = (Struct_1405c9030_buf*)apLoadGameBuffer;
-    Actor* actor = BGSLoadFormData_GetActor((char*)&buf->unk28);  // src: GUESS (medium)
+    Actor* actor = BGSLoadFormData_GetActor((char*)&buf->formData);  // src: GUESS (medium)
     ActiveEffect_Revert((char*)this);
     // vtbl slot 0C3 (+0x618) is SetRefraction(bool enable, float refraction)
     return (void)(((long long (*)(Actor*, bool, float))(*(const Actor_vtbl**)(actor))->SetRefraction)(actor, true, 0.0f));  // retail +0x2f: xorps xmm2,xmm2

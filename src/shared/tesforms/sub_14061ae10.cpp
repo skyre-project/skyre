@@ -6,7 +6,7 @@ namespace {
 // Struct_14061ae10_childArray: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14061ae10_childArray {
     unsigned char _pad_0[0x40];
-    unsigned char unk40[0x28];          // 40  src: SHAPE (embedded object: address only)
+    unsigned char children[0x28];          // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     int count;                          // 68  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14061ae10_childArray) == 0x6C, "Struct_14061ae10_childArray layout");
@@ -30,7 +30,7 @@ extern "C" void* sub_14061ae10(Struct_14061a820* self /* src: GUESS (medium) */)
     if (childArray) {
         int count = childArray->count;  // src: GUESS (medium)
         if (count) {
-            char** entry = (char**)&childArray->unk40;  // src: GUESS (medium)
+            char** entry = (char**)&childArray->children;  // src: GUESS (medium)
             // sub_14061a820 is ReleaseTreeNodeRecursive: release each entry, then the last one.
             do {
                 ReleaseTreeNodeRecursive(self, entry, (long long)&scratch, true);

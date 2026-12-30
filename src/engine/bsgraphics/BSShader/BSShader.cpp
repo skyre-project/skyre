@@ -72,10 +72,10 @@ struct TagScope {
     char* base;  // src: GUESS (medium)
     unsigned old;  // src: GUESS (medium)
     explicit TagScope(char* b /* src: GUESS (medium) */) : base(b) {
-        old = ((ModuleTls*)b)->allocTag;
-        ((ModuleTls*)b)->allocTag = 0x1A;
+        old = ((ModuleTls*)b)->memContext;
+        ((ModuleTls*)b)->memContext = 0x1A;
     }
-    ~TagScope() { ((ModuleTls*)base)->allocTag = old; }
+    ~TagScope() { ((ModuleTls*)base)->memContext = old; }
 };
 }
 extern "C" void BSSkin_Instance_UpdateBoneMatrices(NiSkinInstance* a, void* b);  // 141015800
@@ -121,7 +121,7 @@ namespace {
 // Struct_141578f50_stream: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_141578f50_stream {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10
+    unsigned char isValid[0x8];  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141578f50_stream) == 0x18, "Struct_141578f50_stream layout");
 }
@@ -384,7 +384,7 @@ void BSShader::LoadShaders_78f50(BSIStream* stream /* src: GUESS (medium) */) {
     unsigned firstCount = 0;  // src: GUESS (medium) count read from stream, first loop bound
     unsigned secondCount = 0;  // src: GUESS (medium) count read from stream, second loop bound
     char flag;  // src: GUESS (low) out-param for the handlers
-    if (*(((Struct_141578f50_stream*)stream)->unk10)) {
+    if (*(((Struct_141578f50_stream*)stream)->isValid)) {
         BSIOStreamTraits_Read(&stream->resourceStream, &firstCount, 4);
         BSIOStreamTraits_Read(&stream->resourceStream, &secondCount, 4);
         for (unsigned i = 0; i < firstCount; ++i) {

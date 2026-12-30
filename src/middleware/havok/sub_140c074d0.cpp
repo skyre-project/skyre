@@ -6,7 +6,7 @@ namespace {
 // Struct_140c074d0_a0: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140c074d0_a0 {
     unsigned char _pad_0[0x2];
-    unsigned char unk02;  // 02
+    unsigned char trackOffset;  // 02  src: GUESS (low)
 };
 }
 
@@ -17,7 +17,7 @@ extern "C" long long sub_140c074d0(uint16_t* agentSet /* src: GUESS (low) */, lo
     typedef long long (*Fn)(long long, long long, long long, long long);
     while (*((uint32_t*)agentSet + 4) != 0) {
         uint32_t idx = *((uint32_t*)agentSet + 4) - 1;
-        uint32_t off = (uint32_t)*agentSet - 0x50u * (uint32_t)((Struct_140c074d0_a0*)agentSet)->unk02;
+        uint32_t off = (uint32_t)*agentSet - 0x50u * (uint32_t)((Struct_140c074d0_a0*)agentSet)->trackOffset;
         long long ptr = ((long long*)(*((uint64_t*)agentSet + 1)))[(int32_t)idx] + (uint64_t)off;
         result = ((Fn)(void*)hkAgentNnMachine_DestroyAgent)((long long)agentSet, ptr, a2, a3);
     }

@@ -14,7 +14,7 @@ namespace {
 // Struct_140a51630_heldObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a51630_heldObj {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140a51630_heldObj) == 0x10, "Struct_140a51630_heldObj layout");
@@ -126,7 +126,7 @@ unsigned long long* SkyrimScript___A0xa72c052e__TetherFunctor::BindCartAndHorse(
 SkyrimScript___A0xa72c052e__TetherFunctor* SkyrimScript___A0xa72c052e__TetherFunctor::Destruct_140a51630(unsigned int flags /* src: GUESS (low) */) {
     SKD_FN(140a51630);
     Struct_140a51630_heldObj* heldObj = (Struct_140a51630_heldObj*)this->virtualMachine;  // src: GUESS (medium) held object at +0x18
-    if (heldObj && _InterlockedExchangeAdd((volatile long*)&heldObj->unk08, -1) == 1)  // src: GUESS (medium) refcount at +8, last reference releases it
+    if (heldObj && _InterlockedExchangeAdd((volatile long*)&heldObj->refCount, -1) == 1)  // src: GUESS (medium) refcount at +8, last reference releases it
         ((PolymorphicObject*)heldObj)->DeletingDtor(1);
     SkyrimScript_DelayFunctor_dtor_b2650((void**)this);  // src: GUESS (low) base class destructor
     if (flags & 1)

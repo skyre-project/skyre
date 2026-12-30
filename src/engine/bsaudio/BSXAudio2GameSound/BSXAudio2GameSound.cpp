@@ -30,7 +30,7 @@ namespace {
 // Struct_140cd95f0_BSAudioManager_GetSingleton_ca610: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140cd95f0_BSAudioManager_GetSingleton_ca610 {
     unsigned char _pad_0[0x138];
-    char* unk138;  // 138
+    char* lipAudioInterface;  // 138  src: GUESS (medium)
 };
 }
 
@@ -45,7 +45,7 @@ namespace {
 // Struct_140cd9b60_DAT_143273b30: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140cd9b60_DAT_143273b30 {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18
+    unsigned char position[0x8];  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cd9b60_DAT_143273b30) == 0x20, "Struct_140cd9b60_DAT_143273b30 layout");
 }
@@ -54,7 +54,7 @@ namespace {
 // Struct_140cd90c0_o: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cd90c0_o {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140cd90c0_o) == 0x10, "Struct_140cd90c0_o layout");
@@ -64,7 +64,7 @@ namespace {
 // Struct_140cd90c0_o2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cd90c0_o2 {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140cd90c0_o2) == 0x10, "Struct_140cd90c0_o2 layout");
@@ -140,7 +140,7 @@ namespace {
 // Struct_140cda120_voiceState: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140cda120_voiceState {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int buffersQueued;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cda120_voiceState) == 0xC, "Struct_140cda120_voiceState layout");
 }
@@ -197,7 +197,7 @@ static_assert(sizeof(Struct_140cd8e00_curvePoints) == 0x30, "Struct_140cd8e00_cu
 namespace {
 // Struct_140cd9220_q: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cd9220_q {
-    void* unk00;  // 00
+    void* text;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cd9220_q) == 0x8, "Struct_140cd9220_q layout");
 }
@@ -517,7 +517,7 @@ void BSXAudio2GameSound::Destruct() {
     ((QW*)voice)[0] = (QW)BSXAudio2GameSound_vftable;
     ((QW*)voice)[0x19] = (QW)BSXAudio2GameSound_vftable_IXAudio2VoiceCallback;
     ModuleTlsBlock** tlsarr = (ModuleTlsBlock**)__readgsqword(0x58);
-    int* tag = (int*)&tlsarr[g_tls_index]->allocTag;
+    int* tag = (int*)&tlsarr[g_tls_index]->memContext;
     int saved = *tag;
     *tag = 0x2c;
     --g_BSXAudio2GameSound_count;
@@ -529,7 +529,7 @@ void BSXAudio2GameSound::Destruct() {
     Struct_140cd90c0_o* o = (Struct_140cd90c0_o*)voice->src;
     if (o) {
         voice->src = 0;
-        if (_InterlockedExchangeAdd((volatile long*)&o->unk08, -1) == 1)
+        if (_InterlockedExchangeAdd((volatile long*)&o->refCount, -1) == 1)
             ((PolymorphicObject*)o)->DeletingDtor(1);
     }
     Opaque_140cd90c0_q* q = (Opaque_140cd90c0_q*)voice->dspSettings.pMatrixCoefficients;
@@ -546,7 +546,7 @@ void BSXAudio2GameSound::Destruct() {
     } while (n);
     *tag = saved;
     Struct_140cd90c0_o2* srcRef = (Struct_140cd90c0_o2*)voice->src;
-    if (srcRef && _InterlockedExchangeAdd((volatile long*)&srcRef->unk08, -1) == 1)
+    if (srcRef && _InterlockedExchangeAdd((volatile long*)&srcRef->refCount, -1) == 1)
         ((PolymorphicObject*)srcRef)->DeletingDtor(1);
     voice->BSGameSound::Destruct();
 }
@@ -557,7 +557,7 @@ unsigned long long BSXAudio2GameSound::SyncOpen_140cd9220() {
     SKD_FN(140cd9220);
     unsigned long long idx = g_tls_index;  // src: GUESS (medium) (TLS slot index)
     ModuleTlsBlock* tls = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + idx * 8);  // src: GUESS (medium) (per-thread TLS block)
-    TagScope tag((int*)&tls->allocTag, 0x2C);  // src: GUESS (low) (restores the tag slot on exit)
+    TagScope tag((int*)&tls->memContext, 0x2C);  // src: GUESS (low) (restores the tag slot on exit)
     unsigned char playFlag = 0;  // src: GUESS (low) (passed as 'on' to sub_140cd53d0)
     this->flags |= 0x1000u;
     if (MemoryManager_Instance_uiinitFence != 2)
@@ -582,7 +582,7 @@ unsigned long long BSXAudio2GameSound::SyncOpen_140cd9220() {
             this->soundType |= 0x80u;
     } else if (byte_1420cc908) {
         Struct_140cd9220_q* q = (Struct_140cd9220_q*)BSFixedString_QEmptyString();  // src: GUESS (low) (static string lookup for the log message)
-        DebugPrint_Stripped_c9850(0x14, str_UnableToOpenAudioFileS, q->unk00);
+        DebugPrint_Stripped_c9850(0x14, str_UnableToOpenAudioFileS, q->text);
     }
     return BSGameSound_OpenResult(this, playFlag);
 }
@@ -591,7 +591,7 @@ unsigned long long BSXAudio2GameSound::SyncOpen_140cd9220() {
 unsigned int BSXAudio2GameSound::StartAsyncOpen_140cd9380() {
     SKD_FN(140cd9380);
     ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (high) (per-thread block from gs:0x58)
-    TagScope_140cd9380 tag((int*)&tls->allocTag);  // src: GUESS (medium) (scoped tag written at TLS+0x768)
+    TagScope_140cd9380 tag((int*)&tls->memContext);  // src: GUESS (medium) (scoped tag written at TLS+0x768)
     unsigned char linked = 0;  // src: GUESS (medium) (return flag, set when handle is linked)
 
     if (MemoryManager_Instance_uiinitFence != 2)
@@ -656,7 +656,7 @@ unsigned long long BSXAudio2GameSound::FinishAsyncOpen_140cd9510() {
     } else if (bShowMissingAudioWarnings_MESSAGES) {
         // error report: fetch the name slot for the failure message
         Struct_140cd9220_q* nameSlot = (Struct_140cd9220_q*)((void** (*)(void* self))BSFixedString_QEmptyString)(this);  // src: GUESS (low) error-report helper result
-        ((long long (*)(unsigned int, const char*, unsigned long long))DebugPrint_Stripped_c9850)(0x14, str_UnableToOpenAudioFileS, (unsigned long long)nameSlot->unk00);
+        ((long long (*)(unsigned int, const char*, unsigned long long))DebugPrint_Stripped_c9850)(0x14, str_UnableToOpenAudioFileS, (unsigned long long)nameSlot->text);
     }
     return BSGameSound_OpenResult(this, on);
 }
@@ -667,7 +667,7 @@ unsigned long long BSXAudio2GameSound::HandleExternalOpen_140cd95f0() {
     SKD_FN(140cd95f0);
     unsigned tlsIndex = g_tls_index;  // src: GUESS (medium)
     ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)*((char**)__readgsqword(0x58) + tlsIndex);  // src: GUESS (medium)
-    TagScope tag((int*)&tlsBase->allocTag, 0x2C);
+    TagScope tag((int*)&tlsBase->memContext, 0x2C);
 
     unsigned char loaded = 0;  // src: GUESS (medium)
     BSXAudio2DataSrc* newSrc = 0;  // src: GUESS (medium) [retyped newSrc -> BSXAudio2DataSrc: GUESS (confidence: medium), read off the code]
@@ -676,7 +676,7 @@ unsigned long long BSXAudio2GameSound::HandleExternalOpen_140cd95f0() {
     char* logObj;  // src: GUESS (low)
     const char* logFmt;  // src: GUESS (low)
 
-    LipSynchAnimDB__LipAudioInterface* requestHandle = (LipSynchAnimDB__LipAudioInterface*)((Struct_140cd95f0_BSAudioManager_GetSingleton_ca610*)(BSAudioManager_GetSingleton_ca610()))->unk138;  // src: GUESS (low) [retyped requestHandle -> LipSynchAnimDB__LipAudioInterface: GUESS (confidence: medium), read off the code]
+    LipSynchAnimDB__LipAudioInterface* requestHandle = (LipSynchAnimDB__LipAudioInterface*)((Struct_140cd95f0_BSAudioManager_GetSingleton_ca610*)(BSAudioManager_GetSingleton_ca610()))->lipAudioInterface;  // src: GUESS (low) [retyped requestHandle -> LipSynchAnimDB__LipAudioInterface: GUESS (confidence: medium), read off the code]
     if (requestHandle) {
         openResult = requestHandle->Request((BSResource__ID*)&this->resourceID, &sourceInfo);
         if (!openResult) {
@@ -909,7 +909,7 @@ void BSXAudio2GameSound::UpdateEmitterPosition() {
     using namespace emitter_update;
     if (!this->Is3DSound() && !this->Is2DRadiusSound()) return;
     if (!this->sourceVoice || !(this->flags & kPositionSet)) return;
-    const Point listener = *(const Point*)((Struct_140cd9b60_DAT_143273b30*)BSXAudio2GameSound_pXAudioListener)->unk18;  // X3DAUDIO_LISTENER::Position
+    const Point listener = *(const Point*)((Struct_140cd9b60_DAT_143273b30*)BSXAudio2GameSound_pXAudioListener)->position;  // X3DAUDIO_LISTENER::Position
     Point& position = *(Point*)this->emitter.Position;
     const Point start = position;
     Point nearest = start;
@@ -955,7 +955,7 @@ unsigned int BSXAudio2GameSound::Update_140cda120() {
         alignas(8) unsigned char voiceState[0x18];  // src: GUESS (high) (XAUDIO2_VOICE_STATE buffer; GetState writes 0x14 bytes)
         ((void (*)(void*, void*))(*(IXAudio2SourceVoice_vtbl**)voice)->GetState)(voice, voiceState);
         BSXAudio2DataSrc* srcRaw = this->src;  // src: GUESS (medium) (source data object)
-        unsigned int queuedNow = ((Struct_140cda120_voiceState*)voiceState)->unk08;  // src: GUESS (high) (BuffersQueued field)
+        unsigned int queuedNow = ((Struct_140cda120_voiceState*)voiceState)->buffersQueued;  // src: GUESS (high) (BuffersQueued field)
         this->buffersQueued = queuedNow;
         if (srcRaw && !((srcRaw->flags >> 25) & 1)) {
             unsigned int f = this->flags;  // src: GUESS (high) (flags word snapshot)
@@ -1131,7 +1131,7 @@ void BSXAudio2GameSound::PlayImpl() {
         if ((this->Is2DRadiusSound() || this->Is3DSound()) &&
             !test_bit(this->flags, 0x14)) {
             Struct_140cd9220_q* slot = (Struct_140cd9220_q*)((void* (*)(void* self))BSFixedString_QEmptyString)(this);  // src: GUESS (low)
-            ((void (*)(unsigned int a1, const char* a2, ...))DebugPrint_Stripped_c9850)(0x14, str_SoundOutputSetToAttenuateOverDistanceButNo, slot->unk00);
+            ((void (*)(unsigned int a1, const char* a2, ...))DebugPrint_Stripped_c9850)(0x14, str_SoundOutputSetToAttenuateOverDistanceButNo, slot->text);
         }
         if (this->buffersQueued == 0)
             this->InitialSubmit();

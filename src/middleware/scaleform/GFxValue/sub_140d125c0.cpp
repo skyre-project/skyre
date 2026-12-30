@@ -7,8 +7,8 @@
 namespace {
 // Struct_140d125c0_v4: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d125c0_v4 {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* userData;                        // 00  src: GUESS (low)
+    void* handler;                        // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d125c0_v4) == 0x10, "Struct_140d125c0_v4 layout");
 }
@@ -31,10 +31,10 @@ extern "C" long long sub_140d125c0(Struct_140d125c0* self) {
     }
     unk28 = (Struct_140d125c0_v4*)self->unk28;
     if (unk28) {
-        unk08 = (char*)unk28->unk08;
+        unk08 = (char*)unk28->handler;
         if (unk08) {
             sub_140cf8160(unk08, 0, 0, 0);
-            (*(void (**)(void*, void*, void*))(*(char**)unk08 + 8))(unk08, unk28->unk00, &self->unk20);
+            (*(void (**)(void*, void*, void*))(*(char**)unk08 + 8))(unk08, unk28->userData, &self->unk20);
             unk28 = (Struct_140d125c0_v4*)self->unk28;
         }
         return ((long long (*)(void*, void*))GMemory_pGlobalHeap->vtbl->Free)(GMemory_pGlobalHeap, unk28);

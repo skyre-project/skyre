@@ -18,7 +18,7 @@ namespace {
 // Struct_1401e2170_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401e2170_entry {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int count;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401e2170_entry) == 0xC, "Struct_1401e2170_entry layout");
 }
@@ -129,7 +129,7 @@ namespace {
 // Struct_1401e2690_arr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of TESFileArray at the same offsets
 struct Struct_1401e2690_arr {
-    void* unk00;                        // 00
+    void* files;                        // 00  src: GUESS (medium)
     unsigned int numElements;                 // 08
     unsigned char _pad_C[0x4];
 };
@@ -165,7 +165,7 @@ char** TESFileArray::Add(char* item /* src: GUESS (medium) */) {
     do {
         if ((unsigned)regIdx >= g_TESForm_ReleaseGlobalFormArray_BSTArrayBase) break;
         Struct_1401e2170_entry* entry = (Struct_1401e2170_entry*)TESFileContainer_GetMaster_ArrayA[regIdx];  // src: GUESS (medium)
-        int entryCount = entry->unk08 - 1;  // src: GUESS (low)
+        int entryCount = entry->count - 1;  // src: GUESS (low)
         bool eq = (unsigned)entryCount == count;  // src: GUESS (low)
         u64 x = 0;  // src: GUESS (low)
         if (eq) {
@@ -420,7 +420,7 @@ unsigned TESFileArray::IndexInArray_e2690(TESFile* key /* src: GUESS (medium) */
     SKD_FN(1401e2690);
     Struct_1401e2690_arr* arr /* src: GUESS (medium) */ = (Struct_1401e2690_arr*)this;
     unsigned i = 0;  // src: GUESS (high) loop index
-    while (i < arr->numElements && ((void**)arr->unk00)[i] != key) {
+    while (i < arr->numElements && ((void**)arr->files)[i] != key) {
         ++i;
     }
     return i;

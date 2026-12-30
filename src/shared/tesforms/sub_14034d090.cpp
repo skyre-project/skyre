@@ -32,7 +32,7 @@ struct Struct_14034d090_item {
     unsigned char _pad_1B[0x5];
     void* unk20;  // 20
     unsigned char _pad_28[0x8];
-    unsigned int unk30;  // 30
+    unsigned int leveledList;  // 30  src: GUESS (medium)
     unsigned char _pad_34[0x4];
 };
 static_assert(sizeof(Struct_14034d090_item) == 0x38, "Struct_14034d090_item layout");
@@ -101,7 +101,7 @@ extern "C" bool sub_14034d090(SCRIPT_PARAMETER* self, SCRIPT_FUNCTION__ScriptDat
     }
     unsigned char type = item->type;
     if (type == 0x35) {
-        TESLeveledList_CalculateCurrentFormList((TESLeveledList*)&item->unk30, level, count, &arr, 0, 1);
+        TESLeveledList_CalculateCurrentFormList((TESLeveledList*)&item->leveledList, level, count, &arr, 0, 1);
     } else if (type == 0x5b) {
         if (count) {
             char** it = ((BGSListForm*)item)->forms.size ? (char**)((BGSListForm*)item)->forms.data : 0;

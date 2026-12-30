@@ -40,7 +40,7 @@ namespace {
 // Struct_140486000_arContext: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140486000_arContext {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long packageData;  // 10  src: GUESS (low)
 };
 }
 
@@ -48,7 +48,7 @@ namespace {
 // Struct_140485e10_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140485e10_unk00 {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* packageData;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140485e10_unk00) == 0x18, "Struct_140485e10_unk00 layout");
 }
@@ -296,7 +296,7 @@ void BGSProcedureSit::InitExecState(Struct_140485e10* arContext /* name src: FO4
     SKD_FN(140485e10);
     Struct_140485a50_st* slot = (Struct_140485a50_st*)arContext->execState;  // src: GUESS (medium) (second element of the pair, holds a link at +8)
     if (!slot->furnitureTarget) {
-        char* found = (char*)BGSProcedureBase_ParameterArray_GetParam((char*)&this->parameters, 0, (Struct_14044bcd0*)((Struct_140485e10_unk00*)arContext->unk00)->unk10);  // src: GUESS (medium) (lookup result, offset back by 8 when stored)
+        char* found = (char*)BGSProcedureBase_ParameterArray_GetParam((char*)&this->parameters, 0, (Struct_14044bcd0*)((Struct_140485e10_unk00*)arContext->unk00)->packageData);  // src: GUESS (medium) (lookup result, offset back by 8 when stored)
         if (found) {
             slot->isAlternateMode = 0;
             slot->furnitureTarget = found - 8;
@@ -382,7 +382,7 @@ __int64 BGSProcedureSit::Process(__int64* arContext /* name src: FO4_PDB */) {
     BGSProcedureSitSleepExecState* cursor = (BGSProcedureSitSleepExecState*)((BGSProcessContext*)arContext)->execState;  // src: GUESS (medium) (record pointer taken from ctx[1])
     __int64 lookup;  // src: GUESS (low)
     if (!cursor->furniture) {
-        lookup = BGSProcedureBase_ParameterArray_GetParam((char*)&this->parameters, 0, (Struct_14044bcd0*)((Struct_140486000_arContext*)arContext[0])->unk10);
+        lookup = BGSProcedureBase_ParameterArray_GetParam((char*)&this->parameters, 0, (Struct_14044bcd0*)((Struct_140486000_arContext*)arContext[0])->packageData);
         if (lookup)
             lookup -= 8;
         *(long long*)&cursor->furniture = lookup;

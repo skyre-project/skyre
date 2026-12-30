@@ -8,7 +8,7 @@ struct TESForm;
 namespace {
 // Struct_1404194d0_outObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404194d0_outObj {
-    void* unk00;  // 00
+    void* weather;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404194d0_outObj) == 0x8, "Struct_1404194d0_outObj layout");
 }
@@ -21,6 +21,6 @@ extern "C" bool sub_1404194d0(BGSLoadGameBuffer* str /* src: GUESS (medium) */, 
     bool parsed = str->ReadTag3((int*)&formID);  // src: GUESS (medium)
     TESForm* form = TESForm_GetFormByNumericID(formID);  // src: GUESS (medium)
     // RTDynamicCast from TESForm to the target type described by the two DAT_ type descriptors
-    outObj->unk00 = RTDynamicCast_a97da(form, 0, TESForm_TypeDescriptor, TESWeather_TypeDescriptor, 0);
+    outObj->weather = RTDynamicCast_a97da(form, 0, TESForm_TypeDescriptor, TESWeather_TypeDescriptor, 0);
     return parsed;  // src: GUESS (low)
 }

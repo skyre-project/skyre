@@ -10,7 +10,7 @@ namespace {
 // Struct_1413a2730_s: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413a2730_s {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char inlineBuffer[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413a2730_s) == 0x28, "Struct_1413a2730_s layout");
 }
@@ -85,7 +85,7 @@ extern "C" char* sub_1413a2730(Struct_14134dc00* self, SharedPtr* sessionPair /*
     Struct_1413a2730_s* s = (Struct_1413a2730_s*)JsonText_FromString(tmp, text);
     const void* str = ((void**)s)[0];
     if (((void**)s)[2] == ((void**)s)[0])
-        str = &s->unk20;
+        str = &s->inlineBuffer;
     FixedString_Append_8b8d0(json, str);
     void* t0 = *(void**)tmp;
     if (t0 && g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)

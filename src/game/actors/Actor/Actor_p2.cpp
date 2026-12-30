@@ -338,7 +338,7 @@ namespace {
 // Struct_1406d33d0_q: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406d33d0_q {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406d33d0_q) == 0x20, "Struct_1406d33d0_q layout");
 }
@@ -815,7 +815,7 @@ struct TESDataHandler;
 // Struct_1406cb980_obj: a record only this function uses (the object whose flag word at +0x28 bit 2 marks a power attack); fields as it accesses them (unk<offset>); src: SHAPE (class not known)
 struct Struct_1406cb980_obj {
     unsigned char _pad_0[0x28];
-    unsigned int unk28;  // 28  flags
+    unsigned int flags;  // 28  flags  src: GUESS (medium)
 };
 
 // Opaque_1406b21b0_hitData: an object the code only passes on; src: SHAPE (class not known)
@@ -949,7 +949,7 @@ namespace {
 // Struct_1406d43e0_extraInfo: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406d43e0_extraInfo {
     unsigned char _pad_0[0x10];
-    float unk10;  // 10
+    float refractionPower;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1406d43e0_extraInfo) == 0x18, "Struct_1406d43e0_extraInfo layout");
@@ -994,9 +994,9 @@ namespace {
 // Struct_1406b0340_mgr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1406b0340_mgr {
     unsigned char _pad_0[0x510];
-    void* unk510;  // 510
+    void* beastRaceKeyword;  // 510  src: GUESS (medium)
     unsigned char _pad_518[0x746];
-    char unkC5E;  // C5E
+    char isInitialized;  // C5E  src: GUESS (low)
     unsigned char _pad_C5F[0x1];
 };
 static_assert(sizeof(Struct_1406b0340_mgr) == 0xC60, "Struct_1406b0340_mgr layout");
@@ -5445,7 +5445,7 @@ bool Actor::InitializeAnimationGraphVariables(char** graphHandle /* src: GUESS (
         return false;
 
     Struct_1406b0340_mgr* mgr = (Struct_1406b0340_mgr*)BGSDefaultObjectManager_func();  // src: GUESS (medium) default object manager
-    BGSKeyword* raceForm = (BGSKeyword*)(mgr->unkC5E ? mgr->unk510 : nullptr);  // src: GUESS (low) race from manager
+    BGSKeyword* raceForm = (BGSKeyword*)(mgr->isInitialized ? mgr->beastRaceKeyword : nullptr);  // src: GUESS (low) race from manager
 
     // one-time init of the IsBeastRace graph-variable key
     if (Actor_InitializeAnimationGraphVariables_guard > boot_tls2a08) {
@@ -6047,7 +6047,7 @@ bool Actor::IsPowerAttacking() {
         slot = (Struct_1406cb980_obj**)AIProcess_GetAttackData(process);
     else
         slot = (Struct_1406cb980_obj**)g_Actor_pNiRefObject;
-    if (*slot && (((*slot)->unk28 >> 2) & 1))
+    if (*slot && (((*slot)->flags >> 2) & 1))
         return true;
     return false;
 }
@@ -6146,7 +6146,7 @@ char Actor::GetMountedBy(void* target /* src: GUESS (low) */) {
         char c;  // src: GUESS (medium) result of the locked check on extraList
         Struct_1406d33d0_q* q = (Struct_1406d33d0_q*)&this->extraList;  // src: GUESS (low) points at the extra data block
         {
-            Lk_1406d33d0 lk((char*)&q->unk18);  // src: GUESS (high) lock guard over this+0x88
+            Lk_1406d33d0 lk((char*)&q->lock);  // src: GUESS (high) lock guard over this+0x88
             c = BaseExtraList_HasExtra((BaseExtraList*)q, 0xa9);
         }
         if (c) {
@@ -6171,7 +6171,7 @@ long long Actor::UpdateAlpha() {
     if (extraListPtr && getp140164140(extraListPtr)) {
         char* vtblPtr = *(char**)this;  // src: GUESS (medium) (vtable pointer)
         Struct_1406d43e0_extraInfo* extraInfo = (Struct_1406d43e0_extraInfo*)getp140164140(extraListPtr);  // src: GUESS (low) (ExtraDataList lookup result)
-        float f = extraInfo->unk10;  // src: GUESS (low) (float read from lookup result)
+        float f = extraInfo->refractionPower;  // src: GUESS (low) (float read from lookup result)
         return ((long long (*)(void*, bool, float))((const Actor_vtbl*)vtblPtr)->SetRefraction)(this, true, f);
     }
     // sampled value from the sub-object at 0xb8, method slot 1 with id 0x36

@@ -11,9 +11,9 @@ struct Struct_14132a7c0_ctx {
     unsigned char _pad_0[0xD9D0];
     char* sessId;  // D9D0  src: GUESS (low)
     unsigned char _pad_D9D8[0x8];
-    char* unkD9E0;  // D9E0
+    char* capacityEnd;  // D9E0  src: GUESS (medium)
     unsigned char _pad_D9E8[0x8];
-    unsigned char unkD9F0[0x8];  // D9F0  src: SHAPE (embedded object: address only)
+    unsigned char inlineBuffer[0x8];  // D9F0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14132a7c0_ctx) == 0xD9F8, "Struct_14132a7c0_ctx layout");
 }
@@ -183,8 +183,8 @@ extern "C" void* sub_14132a7c0(void* out /* src: GUESS (medium) */, unsigned lon
 
     Struct_14132a7c0_ctx* ctx = (Struct_14132a7c0_ctx*)*(unsigned long long*)(bnet_GetGlobalContext() + 0x1a70);
     const char* sessId = ctx->sessId;
-    if ((const char*)ctx->unkD9E0 == sessId) {
-        sessId = (const char*)&ctx->unkD9F0;
+    if ((const char*)ctx->capacityEnd == sessId) {
+        sessId = (const char*)&ctx->inlineBuffer;
     }
 
     JsonWriter_BeginMember((char*)&jb);

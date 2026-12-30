@@ -9,7 +9,7 @@ namespace {
 // Struct_1412f6510_t: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412f6510_t {
     unsigned char _pad_0[0x1A70];
-    char* unk1A70;  // 1A70
+    char* network;  // 1A70  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412f6510_t) == 0x1A78, "Struct_1412f6510_t layout");
 }
@@ -41,7 +41,7 @@ extern "C" void* sub_1412f6510(char* self /* src: GUESS (medium) */, long long e
     o.p = bnet_SessionRequest_ctor_81470(mem, event, text, severity, copy);
     o.d = (void (*)(void*))bnet_DeleteObject_ede90;
     Struct_1412f6510_t* t = (Struct_1412f6510_t*)bnet_GetGlobalContext();
-    bnet_Network_StartRequest(t->unk1A70, self, &o);
+    bnet_Network_StartRequest(t->network, self, &o);
     if (o.d) o.d(o.p);
     o.p = 0;
     return self;

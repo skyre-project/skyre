@@ -10,7 +10,7 @@ namespace {
 // Struct_140b3a200_i: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b3a200_i {
     unsigned char _pad_0[0x18];
-    char* unk18;  // 18
+    char* parent;  // 18  src: GUESS (low) (field of hkpCdBody)
 };
 static_assert(sizeof(Struct_140b3a200_i) == 0x20, "Struct_140b3a200_i layout");
 }
@@ -19,7 +19,7 @@ namespace {
 // Struct_140b3a200_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b3a200_v4 {
     unsigned char _pad_0[0x18];
-    char* unk18;  // 18
+    char* parent;  // 18  src: GUESS (low) (field of hkpCdBody)
 };
 static_assert(sizeof(Struct_140b3a200_v4) == 0x20, "Struct_140b3a200_v4 layout");
 }
@@ -35,7 +35,7 @@ extern "C" void sub_140b3a200(hkpClosestRayHitCollector* self, char* body, hkpSh
         self->rayHit.shapeKey = castCollectorOutput->shapeKey;
         self->rayHit.pad = (unsigned int)castCollectorOutput->pad;
         hkpRayHitCollector_shapeKeysFromCdBody((char*)&self->rayHit.shapeKeys[0], 8, body);
-        for (Struct_140b3a200_i* i = (Struct_140b3a200_i*)curBody->unk18; i; i = (Struct_140b3a200_i*)i->unk18)
+        for (Struct_140b3a200_i* i = (Struct_140b3a200_i*)curBody->parent; i; i = (Struct_140b3a200_i*)i->parent)
             curBody = (Struct_140b3a200_v4*)(char*)i;
         *(char**)&self->rayHit.rootCollidable = (char*)curBody;
         *(unsigned int*)&self->earlyOutHitFraction = *(unsigned int*)&castCollectorOutput->hitFraction;

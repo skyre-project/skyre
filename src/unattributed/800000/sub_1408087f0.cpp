@@ -9,17 +9,17 @@ namespace {
 // Struct_1408087f0_container: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408087f0_container {
     unsigned char _pad_0[0x8];
-    Struct_1408087f0_begin* unk08;  // 08
+    Struct_1408087f0_begin* entries;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int count;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1408087f0_container) == 0x20, "Struct_1408087f0_container layout");
 }
 extern "C" unsigned long long sub_1408087f0(Struct_1408087f0_container* container /* src: GUESS (medium) */, char* visitor /* src: GUESS (medium) */) {
-    unsigned long long status = container->unk18;  // src: GUESS (medium) count at +0x18
+    unsigned long long status = container->count;  // src: GUESS (medium) count at +0x18
     if ((unsigned int)status) {
-        void** begin = (void**)container->unk08;  // src: GUESS (medium) element array at +0x8
+        void** begin = (void**)container->entries;  // src: GUESS (medium) element array at +0x8
         void** end = begin + status;  // src: GUESS (medium) one past last element
         for (; begin != end; ++begin) {
             // visitor's vtable slot 1 is called per element; loop stops on any result other than 1

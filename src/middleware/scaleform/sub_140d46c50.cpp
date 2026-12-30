@@ -38,7 +38,7 @@ static_assert(sizeof(Struct_140d46c50_v2_el) == 0x18, "Struct_140d46c50_v2_el la
 namespace {
 // Struct_140d46c50_v12: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d46c50_v12 {
-    Struct_140d46c50_unk00* unk00;  // 00
+    Struct_140d46c50_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8E];
     char characterFlags;  // 96  src: GUESS (low)
     unsigned char _pad_97[0x1];
@@ -134,16 +134,16 @@ extern "C" long long sub_140d46c50(Struct_140d46c50_a1* self /* src: GUESS (medi
         if (unk10 && !(unk10->characterFlags & 0x10)) {
             switch (unk00->actionType) {
             case 1:
-                (*(void (**)(void*, long long))(unk10->unk00)->unk298)(unk10, unk00->actionBuffer);
+                (*(void (**)(void*, long long))(unk10->vtbl)->unk298)(unk10, unk00->actionBuffer);
                 break;
             case 2:
-                (*(void (**)(void*, void*))(unk10->unk00)->unk2A0)(unk10, &unk00->eventId);
+                (*(void (**)(void*, void*))(unk10->vtbl)->unk2A0)(unk10, &unk00->eventId);
                 break;
             case 3:
-                (*(void (**)(void*, void*, void*))(unk10->unk00)->unk2A8)(unk10, &unk00->function, &unk00->params);
+                (*(void (**)(void*, void*, void*))(unk10->vtbl)->unk2A8)(unk10, &unk00->function, &unk00->params);
                 break;
             case 4:
-                (*(void (**)(void*, long long, void*))(unk10->unk00)->unk2B0)(unk10, unk00->cFunction, &unk00->params);
+                (*(void (**)(void*, long long, void*))(unk10->vtbl)->unk2B0)(unk10, unk00->cFunction, &unk00->params);
                 break;
             default:
                 break;

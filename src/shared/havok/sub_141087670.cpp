@@ -13,7 +13,7 @@ static_assert(sizeof(Struct_141087670_unk00) == 0x148, "Struct_141087670_unk00 l
 namespace {
 // Struct_141087670_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141087670_self {
-    Struct_141087670_unk00* unk00;  // 00
+    Struct_141087670_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     void* target;  // 10  src: GUESS (medium)
 };
@@ -45,7 +45,7 @@ extern "C" void sub_141087670(Struct_141087670_self* self /* src: GUESS (medium)
     char* target = (char*)self->target;  // src: GUESS (medium)
     if (target) {
         // Guard brackets the calls below; its ctor/dtor bracket the target's lock state.
-        char* guardObj = (*(char* (**)(char*))(self->unk00)->unk140)((char*)self);  // src: GUESS (medium)
+        char* guardObj = (*(char* (**)(char*))(self->vtbl)->unk140)((char*)self);  // src: GUESS (medium)
         Guard g(guardObj);  // src: GUESS (low)
         (*(void (**)(char*))(*(char**)target + 0x58))(target);
         (*(void (**)(char*, char*, int))(*(char**)target + 0x90))(target, arg, 0);

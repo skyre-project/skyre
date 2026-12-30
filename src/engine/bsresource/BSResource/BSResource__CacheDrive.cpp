@@ -16,7 +16,7 @@ namespace {
 struct Struct_140ed7f20_refHolder {
     char* unk00;  // 00
     unsigned char _pad_8[0x48];
-    int unk50;  // 50
+    int refCount;  // 50  src: GUESS (medium)
     unsigned char _pad_54[0x4];
 };
 static_assert(sizeof(Struct_140ed7f20_refHolder) == 0x58, "Struct_140ed7f20_refHolder layout");
@@ -105,7 +105,7 @@ namespace {
 struct Struct_140ed82a0_ref {
     char* unk00;  // 00
     unsigned char _pad_8[0x48];
-    int unk50;  // 50
+    int refCount;  // 50  src: GUESS (medium)
     unsigned char _pad_54[0x4];
 };
 static_assert(sizeof(Struct_140ed82a0_ref) == 0x58, "Struct_140ed82a0_ref layout");
@@ -136,7 +136,7 @@ extern "C" void BSThread_Close(void* obj);  // 140ce4190
 namespace {
 // Struct_140ed9ed0_outEntry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ed9ed0_outEntry {
-    void* unk00;  // 00
+    void* partition;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ed9ed0_outEntry) == 0x8, "Struct_140ed9ed0_outEntry layout");
 }
@@ -171,7 +171,7 @@ void BSResource__CacheDrive::Destruct_140ed7f20() {
     try {
         *(void**)this = BSResource_CacheDrive_vftable;
         Struct_140ed7f20_refHolder* refHolder = (Struct_140ed7f20_refHolder*)this->impl;  // src: GUESS (medium) refcounted object at +0x10
-        if (refHolder && _InterlockedExchangeAdd((volatile long*)&refHolder->unk50, -1) == 1)
+        if (refHolder && _InterlockedExchangeAdd((volatile long*)&refHolder->refCount, -1) == 1)
             ((PolymorphicObject*)refHolder)->DeletingDtor(1);
         *(void**)this = BSResource_Location_vftable;
         if (*((char*)&this->mounted))
@@ -359,7 +359,7 @@ void BSResource__CacheDrive::Exit() {
             Struct_140ed82a0_ref* ref = (Struct_140ed82a0_ref*)holder->impl;  // src: GUESS (medium)
             if (ref) {
                 holder->impl = 0;
-                if (_InterlockedExchangeAdd((volatile long*)&ref->unk50, -1) == 1)  // last reference
+                if (_InterlockedExchangeAdd((volatile long*)&ref->refCount, -1) == 1)  // last reference
                     ((PolymorphicObject*)ref)->DeletingDtor(1);
             }
         } else {  // otherwise wait for the pending work to finish, then destroy
@@ -399,7 +399,7 @@ long long BSResource__CacheDrive::CreateStreamInternal(void* filter__p, long lon
             bool flagArg = false;  // src: GUESS (low)
             status = (*(int (**)(void*, void*, long long, char*, bool))(*(char**)entry + 0x18))(entry, filter, ctx, &outFlag, flagArg);
             if (!status)
-                outEntry->unk00 = entry;
+                outEntry->partition = entry;
         } else {
             status = 2;
         }

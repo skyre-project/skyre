@@ -7,8 +7,8 @@ namespace {
 // Struct_1415d8bc0_br: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1415d8bc0_br {
     unsigned char _pad_0[0x34];
-    unsigned char unk34[0x7E4];         // 34  src: SHAPE (embedded object: address only)
-    unsigned char unk818[0x8];          // 818  src: SHAPE (embedded object: address only)
+    unsigned char literalTable[0x7E4];         // 34  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char distanceTable[0x8];          // 818  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415d8bc0_br) == 0x820, "Struct_1415d8bc0_br layout");
 }
@@ -182,8 +182,8 @@ extern "C" int sub_1415d8bc0(BR* br /* src: GUESS (medium) */) {
     idx += run;
   } while (idx < total);
   if (idx == total &&
-      BuildHuffmanDecodeTable_d9650(((Struct_1415d8bc0_br*)br)->unk34, lens, hlit) != 0 &&
-      BuildHuffmanDecodeTable_d9650(((Struct_1415d8bc0_br*)br)->unk818, lens + hlit, hdist) != 0)
+      BuildHuffmanDecodeTable_d9650(((Struct_1415d8bc0_br*)br)->literalTable, lens, hlit) != 0 &&
+      BuildHuffmanDecodeTable_d9650(((Struct_1415d8bc0_br*)br)->distanceTable, lens + hlit, hdist) != 0)
     return 1;
   return 0;
 }

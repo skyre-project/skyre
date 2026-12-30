@@ -15,9 +15,9 @@ namespace {
 // Struct_1414a6a50_b: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1414a6a50_b {
     unsigned char _pad_0[0x78];
-    unsigned int unk78;  // 78
+    unsigned int localCount;  // 78  src: GUESS (medium)
     unsigned char _pad_7C[0x2C];
-    unsigned int unkA8;  // A8
+    unsigned int instructionCount;  // A8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414a6a50_b) == 0xAC, "Struct_1414a6a50_b layout");
 }
@@ -66,13 +66,13 @@ extern "C" unsigned char sub_1414a6a50(BSScript__CompiledScriptLoader* self, con
     if (readOk) {
         char msg[0x400];  // src: GUESS (medium) warning text buffer
         if (tmp.b[0x10]) {
-            if (((Struct_1414a6a50_b*)tmp.b)->unk78 > 0) {
+            if (((Struct_1414a6a50_b*)tmp.b)->localCount > 0) {
                 crt_sprintf_s_18990(msg, 0x400, "Native function\"%s\" cannot have locals", *name);
                 SkyrimScript__Store* store2 = self->scriptStore;  // src: GUESS (low) store reloaded for name lookup
                 const char** scriptName2 = (const char**)store2->StoreName();  // src: GUESS (low) script name
                 BSScript_ErrorLogger_PostError_99f20(self->errorHandler, *scriptName2, msg, 2);
             }
-            if (((Struct_1414a6a50_b*)tmp.b)->unkA8 > 0) {
+            if (((Struct_1414a6a50_b*)tmp.b)->instructionCount > 0) {
                 crt_sprintf_s_18990(msg, 0x400, "Native function \"%s\" cannot have code", *name);
                 SkyrimScript__Store* store2 = self->scriptStore;  // src: GUESS (low) store reloaded for name lookup
                 const char** scriptName2 = (const char**)store2->StoreName();  // src: GUESS (low) script name

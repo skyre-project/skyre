@@ -16,7 +16,7 @@ namespace {
 // Struct_1415822b0_owner: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1415822b0_owner {
     unsigned char _pad_0[0x30];
-    void* unk30;  // 30
+    void* buffer;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415822b0_owner) == 0x38, "Struct_1415822b0_owner layout");
 }
@@ -58,7 +58,7 @@ namespace {
 // Struct_141582730_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141582730_a2 {
     unsigned char _pad_0[0x48];
-    Struct_141582730_v4* unk48;  // 48
+    Struct_141582730_v4* rendererTexture;  // 48  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141582730_a2) == 0x50, "Struct_141582730_a2 layout");
 }
@@ -86,7 +86,7 @@ void BSShaderResourceManager::sub_1415822b0(char* owner /* src: GUESS (low) */, 
     SKD_FN(1415822b0);
     unsigned long long count64 = count;  // src: GUESS (medium)
     // Free the previous buffer stored at owner+0x30 before reallocating.
-    Opaque_1415822b0_newBuf* oldBuf = (Opaque_1415822b0_newBuf*)((Struct_1415822b0_owner*)owner)->unk30;  // src: GUESS (high)
+    Opaque_1415822b0_newBuf* oldBuf = (Opaque_1415822b0_newBuf*)((Struct_1415822b0_owner*)owner)->buffer;  // src: GUESS (high)
     if (oldBuf) {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
@@ -99,7 +99,7 @@ void BSShaderResourceManager::sub_1415822b0(char* owner /* src: GUESS (low) */, 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     Opaque_1415822b0_newBuf* newBuf = (Opaque_1415822b0_newBuf*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, allocSize, 0, 0);  // src: GUESS (high)
-    ((Struct_1415822b0_owner*)owner)->unk30 = newBuf;
+    ((Struct_1415822b0_owner*)owner)->buffer = newBuf;
     crt_memcpy_s_0c240(newBuf, 2 * count64, src, 2 * count64);
 }
 
@@ -108,7 +108,7 @@ void BSShaderResourceManager::sub_1415822b0(char* owner /* src: GUESS (low) */, 
 void BSShaderResourceManager::sub_141582390(char* obj /* src: GUESS (medium) */, const void* src /* src: GUESS (medium) */, unsigned int count /* src: GUESS (medium) */) {
     SKD_FN(141582390);
     unsigned long long count64 = count;  // src: GUESS (medium)
-    Opaque_141582390_newBuf* oldBuf = (Opaque_141582390_newBuf*)((Struct_1415822b0_owner*)obj)->unk30;  // src: GUESS (medium)
+    Opaque_141582390_newBuf* oldBuf = (Opaque_141582390_newBuf*)((Struct_1415822b0_owner*)obj)->buffer;  // src: GUESS (medium)
     if (oldBuf) {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
@@ -120,7 +120,7 @@ void BSShaderResourceManager::sub_141582390(char* obj /* src: GUESS (medium) */,
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     Opaque_141582390_newBuf* newBuf = (Opaque_141582390_newBuf*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, allocSize, 0, false);  // src: GUESS (medium)
-    ((Struct_1415822b0_owner*)obj)->unk30 = newBuf;
+    ((Struct_1415822b0_owner*)obj)->buffer = newBuf;
     crt_memcpy_s_0c240(newBuf, 2 * count64, src, 2 * count64);
 }
 
@@ -201,7 +201,7 @@ BSShaderResourceManager* BSShaderResourceManager::DeletingDtor(unsigned int flag
 long long BSShaderResourceManager::GetTextureWidthHeight_141582730(void* shaderInfo__p, int* out /* src: GUESS (medium) */, int* outHeight /* src: GUESS (medium) */) {
     SKD_FN(141582730);
     Struct_141582730_a2* shaderInfo /* src: GUESS (medium) */ = (Struct_141582730_a2*)shaderInfo__p;
-    Struct_141582730_v4* unk48 = shaderInfo->unk48;
+    Struct_141582730_v4* unk48 = shaderInfo->rendererTexture;
     if (unk48)
         return sub_14100f230(BSGraphics_gRenderer, unk48, out, outHeight);
     *out = 0;

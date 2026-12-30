@@ -101,7 +101,7 @@ namespace {
 // Struct_140fe11c0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140fe11c0_self {
     unsigned char _pad_0[0x80];
-    unsigned char unk80[0x8];  // 80  src: SHAPE (embedded object: address only)
+    unsigned char objects[0x8];  // 80  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BSPSysArrayEmitter)
 };
 static_assert(sizeof(Struct_140fe11c0_self) == 0x88, "Struct_140fe11c0_self layout");
 }
@@ -130,7 +130,7 @@ static_assert(sizeof(Struct_140fe1390_self) == 0x88, "Struct_140fe1390_self layo
 namespace {
 // Struct_140fe1390_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fe1390_arr {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned long long storage;           // 08  src: GUESS (medium)
     int capacityAndSize;                          // 10  src: GUESS (low)
     int countAndGrowth;                          // 14  src: GUESS (low)
@@ -370,7 +370,7 @@ void* BSPSysArrayEmitter::SetupArray() {
     SKD_FN(140fe11c0);
     NiPSysVolumeEmitter* self /* src: GUESS (high) */ = (NiPSysVolumeEmitter*)this;
     NiNode* found = 0;  // src: GUESS (low)
-    ReleaseRefCountedEntries_e1df0(((Struct_140fe11c0_self*)self)->unk80);
+    ReleaseRefCountedEntries_e1df0(((Struct_140fe11c0_self*)self)->objects);
     NiNode* obj = self->emitterObj;  // src: GUESS (medium) (field at 0x70, run-time NiNode)
     if (obj) {
         NiNode* child = obj->AsNode();  // src: GUESS (low) (vtbl slot 3, AsNode-like)
@@ -409,7 +409,7 @@ __int64 BSPSysArrayEmitter::Construct_140fe1390() {
     arr->capacityAndSize = 0;
     arr->countAndGrowth = 0x10000;
     arr->storage = 0;
-    arr->unk00 = NiTPrimitiveArray_NiPointer_NiAVObject_vftable;
+    arr->vtbl = NiTPrimitiveArray_NiPointer_NiAVObject_vftable;
     return obj;  // src: GUESS (low)
 }
 

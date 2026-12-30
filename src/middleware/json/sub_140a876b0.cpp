@@ -6,7 +6,7 @@ namespace {
 // Struct_140a876b0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a876b0_a1 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08;  // 08
+    unsigned char type;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a876b0_a1) == 0x9, "Struct_140a876b0_a1 layout");
 }
@@ -19,7 +19,7 @@ extern "C" char sub_140a876b0(Struct_140a876b0_a1* self /* src: GUESS (high) */)
         return 1;
     if (Json_Value_isUInt64(self))
         return 1;
-    if (self->unk08 == 3)
+    if (self->type == 3)
         return 1;
     if (Json_Value_isInt64(self))
         return 1;

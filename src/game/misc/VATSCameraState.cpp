@@ -13,8 +13,8 @@ namespace {
 // Struct_1408ffac0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408ffac0_p {
     unsigned char _pad_0[0x48];
-    unsigned char unk48[0x24];          // 48  src: SHAPE (embedded object: address only)
-    unsigned char unk6C[0x4];           // 6C  src: SHAPE (embedded object: address only)
+    unsigned char local[0x24];          // 48  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of NiNode)
+    unsigned char translation[0x4];           // 6C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408ffac0_p) == 0x70, "Struct_1408ffac0_p layout");
 }
@@ -135,11 +135,11 @@ void VATSCameraState::Update() {
         mat.entry[1][2] = yzProduct - wxProduct;
         mat.entry[2][2] = 1.0f - (yyProduct + xxProduct);
 
-        *(NiMatrix3*)((Struct_1408ffac0_p*)guard.p)->unk48 = mat;
+        *(NiMatrix3*)((Struct_1408ffac0_p*)guard.p)->local = mat;
 
         PlayerCamera_ApplyCameraCaster((char*)this->camera, &pos, 0);
 
-        NiPoint3* dstPos = (NiPoint3*)((Struct_1408ffac0_p*)guard.p)->unk6C;  // src: GUESS (medium) (destination position inside node)
+        NiPoint3* dstPos = (NiPoint3*)((Struct_1408ffac0_p*)guard.p)->translation;  // src: GUESS (medium) (destination position inside node)
         dstPos->x = pos.x;
         dstPos->y = pos.y;
         dstPos->z = pos.z;

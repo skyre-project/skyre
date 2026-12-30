@@ -14,7 +14,7 @@ namespace {
 // Struct_140285cf0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140285cf0_self {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refHandle;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140285cf0_self) == 0x14, "Struct_140285cf0_self layout");
 }
@@ -23,7 +23,7 @@ namespace {
 // Struct_140285cf0_v: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140285cf0_v {
     unsigned char _pad_0[0x28];
-    unsigned int unk28;  // 28
+    unsigned int refCount;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140285cf0_v) == 0x2C, "Struct_140285cf0_v layout");
 }
@@ -53,7 +53,7 @@ extern "C" char sub_140285cf0(_A0x228dd50f__AutoDoorFadeCallback* self /* src: G
     Actor* handleOut;  // src: GUESS (medium) — out slot for BSPointerHandle::get
     int decrement = -1;  // refcount decrement operand (src: GUESS (low))
     guard.v = 0;
-    value = BSPointerHandleManagerInterface_GetSmartPointer(&((Struct_140285cf0_self*)self)->unk10, &guard.v);
+    value = BSPointerHandleManagerInterface_GetSmartPointer(&((Struct_140285cf0_self*)self)->refHandle, &guard.v);
     if (guard.v && (g_pPlayer->actorState1.lifeState & 0x1e00000) == 0) {
         unsigned* handleObj = (unsigned*)g_pPlayer->QLastRiddenMount(&scratch);  // src: GUESS (low) — object fetched via vtbl 0x8a0
         handleOut = 0;
@@ -61,7 +61,7 @@ extern "C" char sub_140285cf0(_A0x228dd50f__AutoDoorFadeCallback* self /* src: G
         Actor* handleRef = handleOut;  // src: GUESS (medium) — refcounted handle object
         g_pPlayer->PlaceMountAtClosestMountMarker(handleRef);
         PlayerCharacter* global = g_pPlayer;  // src: GUESS (medium) — global object receiving the cached value
-        if ((((Struct_140285cf0_v*)guard.v)->unk28 & 0x3ff) != 0) {
+        if ((((Struct_140285cf0_v*)guard.v)->refCount & 0x3ff) != 0) {
             CreateRefHandle(&newHandle, (TESObjectREFR*)guard.v);
             value = newHandle;
         } else {

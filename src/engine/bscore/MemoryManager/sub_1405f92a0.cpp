@@ -33,7 +33,7 @@ static_assert(sizeof(Struct_1405f92a0_request) == 0x28, "Struct_1405f92a0_reques
 namespace {
 // Struct_1405f92a0_response: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405f92a0_response {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     int useCount;                          // 08  src: GUESS (medium)
     int weakCount;                          // 0C  src: GUESS (medium)
     int requestId;                          // 10  src: GUESS (low)
@@ -100,7 +100,7 @@ extern "C" void sub_1405f92a0(Struct_1405f92a0_queue* queue /* src: GUESS (mediu
     if (response) {
         response->useCount = 1;
         response->weakCount = 1;
-        response->unk00 = std_Ref_count_obj_BNETRequester_ModRequestResponse_vftable;
+        response->vtbl = std_Ref_count_obj_BNETRequester_ModRequestResponse_vftable;
         response->requestId = request->requestId;
         response->name = 0;
         response->unk20 = 0;

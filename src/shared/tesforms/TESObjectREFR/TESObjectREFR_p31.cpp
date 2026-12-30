@@ -62,7 +62,7 @@ namespace {
 struct Struct_1402f6800_newLink {
     unsigned char _pad_0[0x8];
     void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* havokObject;                        // 10  src: GUESS (medium)
 };
 }
 
@@ -70,7 +70,7 @@ namespace {
 // Struct_140303010_nextRef: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140303010_nextRef {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];  // 28
+    unsigned char refCount[0x8];  // 28  src: GUESS (medium)
 };
 }
 
@@ -78,8 +78,8 @@ namespace {
 // Struct_140174460_GetParentCell_tls: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140174460_GetParentCell_tls {
     unsigned char _pad_0[0x5F0];
-    char* unk5F0;                       // 5F0
-    char* unk5F8;                       // 5F8
+    char* backgroundLoading3D;                       // 5F0  // src: LE_MAP (TESObjectREFR::pBackgroundLoading3D)
+    char* backgroundLoadingRef;                       // 5F8  // src: LE_MAP (TESObjectREFR::pBackgroundLoadingRef)
 };
 static_assert(sizeof(Struct_140174460_GetParentCell_tls) == 0x600, "Struct_140174460_GetParentCell_tls layout");
 }
@@ -97,7 +97,7 @@ namespace {
 // Struct_140303010_initialRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140303010_initialRef {
     unsigned char _pad_0[0x28];
-    int unk28;  // 28
+    int refCount;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140303010_initialRef) == 0x2C, "Struct_140303010_initialRef layout");
 }
@@ -130,7 +130,7 @@ namespace {
 // Struct_140300270_result: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140300270_result {
     unsigned char _pad_0[0x1A];
-    unsigned char unk1A[0x6];  // 1A  src: SHAPE (embedded object: address only)
+    unsigned char formType[0x6];  // 1A  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140300270_result) == 0x20, "Struct_140300270_result layout");
 }
@@ -139,7 +139,7 @@ namespace {
 // Struct_140300270_target: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140300270_target {
     unsigned char _pad_0[0x540];
-    float unk540;  // 540
+    float shadowBiasScale;  // 540  src: GUESS (low) (field of BSShadowLight)
 };
 static_assert(sizeof(Struct_140300270_target) == 0x544, "Struct_140300270_target layout");
 }
@@ -271,8 +271,8 @@ extern "C" unsigned DAT_14369a278;
 namespace {
 __forceinline char* GetParentCell(TESObjectREFR* self) {
     Struct_140174460_GetParentCell_tls* tls = (Struct_140174460_GetParentCell_tls*)((char**)__readgsqword(0x58))[g_tls_index];
-    if ((char*)self == tls->unk5F8)
-        return tls->unk5F0;
+    if ((char*)self == tls->backgroundLoadingRef)
+        return tls->backgroundLoading3D;
     LOADED_REF_DATA* x = (LOADED_REF_DATA*)self->loadedData;
     if (!x)
         return 0;
@@ -294,11 +294,11 @@ namespace {
 // Struct_1402fdbf0_targetAlias: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402fdbf0_targetAlias {
     unsigned char _pad_0[0x10];
-    unsigned short unk10;  // 10
+    unsigned short flags;  // 10  src: GUESS (low) (field of NiControllerManager)
     unsigned char _pad_12[0x3E];
     void* seqArray;  // 50  src: GUESS (low)
     unsigned char _pad_58[0x2];
-    unsigned short unk5A;  // 5A
+    unsigned short sequenceCount;  // 5A  src: GUESS (medium)
     unsigned char _pad_5C[0x4];
 };
 static_assert(sizeof(Struct_1402fdbf0_targetAlias) == 0x60, "Struct_1402fdbf0_targetAlias layout");
@@ -643,7 +643,7 @@ void* TESObjectREFR::GetOrCreateHavokLink(bhkWorldObject* source /* src: GUESS (
         if (newLink) {
             ((Struct_1402f6800_newLink*)newLink)->unk08 = 0;
             newLink[0] = HavokLink_vftable;
-            ((Struct_1402f6800_newLink*)newLink)->unk10 = source;
+            ((Struct_1402f6800_newLink*)newLink)->havokObject = source;
             if (source)
                 _InterlockedIncrement((volatile long*)&source->_refCount);
         }
@@ -695,11 +695,11 @@ __int64 TESObjectREFR::UpdateAnimation_Controllers() {
                         }
                     }
                     ++idx;
-                } while (idx < targetAlias->unk5A);
+                } while (idx < targetAlias->sequenceCount);
                 if (!remaining) {
                 LABEL_16:
                     // No entries left pending: clear the list's flag 0x8.
-                    targetAlias->unk10 &= 0xFFF7;
+                    targetAlias->flags &= 0xFFF7;
                 }
             }
         }
@@ -766,7 +766,7 @@ Struct_1402ddd00* TESObjectREFR::SetLightDimmer(float value /* src: GUESS (mediu
     TESObjectREFR* obj = this;  // src: GUESS (medium)
     Struct_1402ddd00* result = (Struct_1402ddd00*)obj->data.objectReference;
     // 0x1f at offset 0x1a of the base form is the kLight form type.
-    if (*((unsigned char*)((Struct_140300270_result*)result)->unk1A) == 0x1f) {
+    if (*((unsigned char*)((Struct_140300270_result*)result)->formType) == 0x1f) {
         BaseExtraList* subobj = (BaseExtraList*)&obj->extraList;  // src: GUESS (low)
         ((void (*)(void*, float))TESObjectREFR_SetLightScale)(subobj, value);
         result = ExtraDataList_GetLight(subobj);
@@ -779,7 +779,7 @@ Struct_1402ddd00* TESObjectREFR::SetLightDimmer(float value /* src: GUESS (mediu
                     result = (Struct_1402ddd00*)(size_t)isValid;
                     // Only write the value back when the light's virtual check accepts it.
                     if (isValid)
-                        ((Struct_140300270_target*)target)->unk540 = value;
+                        ((Struct_140300270_target*)target)->shadowBiasScale = value;
                 }
             }
         }
@@ -813,7 +813,7 @@ uint8_t TESObjectREFR::CheckEnableParentLoop() {
         Struct_140303010_initialRef* initialRef = nullptr;
         BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&parentHandle, (char**)&initialRef);
         if (initialRef) {
-            _InterlockedIncrement((volatile long*)&initialRef->unk28);
+            _InterlockedIncrement((volatile long*)&initialRef->refCount);
         }
 
         char* cur = (char*)initialRef;
@@ -854,7 +854,7 @@ uint8_t TESObjectREFR::CheckEnableParentLoop() {
                         if (cur != nr) {
                             char* oldCur = cur;
                             if (nr) {
-                                _InterlockedIncrement((volatile long*)&((Struct_140303010_nextRef*)nr)->unk28[0]);
+                                _InterlockedIncrement((volatile long*)&((Struct_140303010_nextRef*)nr)->refCount[0]);
                                 nr = nextRef;
                             }
                             cur = nr;

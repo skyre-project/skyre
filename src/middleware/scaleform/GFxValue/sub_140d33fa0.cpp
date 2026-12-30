@@ -33,7 +33,7 @@ static_assert(sizeof(Struct_140d33fa0_v3) == 0x80, "Struct_140d33fa0_v3 layout")
 namespace {
 // Struct_140d33fa0_v2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d33fa0_v2 {
-    Struct_140d33fa0_unk00* unk00;  // 00
+    Struct_140d33fa0_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x28];
     Struct_140d33fa0_v3* parent;  // 30  src: GUESS (medium)
     unsigned char _pad_38[0x40];
@@ -47,9 +47,9 @@ extern "C" GMatrix3D* sub_140d33fa0(GFxCharacter* self, char checkAncestors) {
         while (checkAncestors) {
             Struct_140d33fa0_v3* unk30 = curSelf->parent;
             if (!unk30) {
-                char* r = (char*)(*(long long (**)(void*))(curSelf->unk00)->unkA8)(curSelf);
+                char* r = (char*)(*(long long (**)(void*))(curSelf->vtbl)->unkA8)(curSelf);
                 if (r)
-                    return (GMatrix3D*)(((Struct_140d33fa0_curSelf*)((*(long long (**)(void*))(curSelf->unk00)->unkA8)(curSelf)))->perspectiveMatrix);
+                    return (GMatrix3D*)(((Struct_140d33fa0_curSelf*)((*(long long (**)(void*))(curSelf->vtbl)->unkA8)(curSelf)))->perspectiveMatrix);
                 return (GMatrix3D*)r;
             }
             curSelf = (Struct_140d33fa0_v2*)unk30;

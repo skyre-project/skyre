@@ -13,9 +13,9 @@ namespace {
 // Struct_14095d040_DAT_143258210: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14095d040_DAT_143258210 {
     unsigned char _pad_0[0x38];
-    unsigned int unk38;  // 38
+    unsigned int warningType;  // 38  src: GUESS (medium)
     unsigned char _pad_3C[0xC];
-    unsigned int unk48;  // 48
+    unsigned int menuDepth;  // 48  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14095d040_DAT_143258210) == 0x4C, "Struct_14095d040_DAT_143258210 layout");
 }
@@ -151,7 +151,7 @@ extern "C" void sub_14095d040() {
         }
 
         BSTArray_AppendStringSlot((long long*)(g_MainMenu_dtor_57fd0_ptr + 0x20), str_DOWNLOAD);
-        ((Struct_14095d040_DAT_143258210*)g_MainMenu_dtor_57fd0_ptr)->unk38 = 0x19;
+        ((Struct_14095d040_DAT_143258210*)g_MainMenu_dtor_57fd0_ptr)->warningType = 0x19;
 
         PurchasedDLCDialogCallback* cb = new PurchasedDLCDialogCallback();
         Struct_14095d040* d = (Struct_14095d040*)g_MainMenu_dtor_57fd0_ptr;
@@ -166,7 +166,7 @@ extern "C" void sub_14095d040() {
             }
         }
 
-        ((Struct_14095d040_DAT_143258210*)g_MainMenu_dtor_57fd0_ptr)->unk48 = 10;
+        ((Struct_14095d040_DAT_143258210*)g_MainMenu_dtor_57fd0_ptr)->menuDepth = 10;
         MessageBoxMenu_QueueMessage((long long)g_MainMenu_dtor_57fd0_ptr);
     }
 }

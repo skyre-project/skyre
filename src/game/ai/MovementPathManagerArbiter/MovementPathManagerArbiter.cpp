@@ -112,7 +112,7 @@ namespace {
 // Struct_1411d31c0_subObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411d31c0_subObj {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char arraySize[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411d31c0_subObj) == 0x18, "Struct_1411d31c0_subObj layout");
 }
@@ -158,7 +158,7 @@ namespace {
 // Struct_1411d31c0_refObj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1411d31c0_refObj {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char messageCount[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1411d31c0_refObj) == 0x28, "Struct_1411d31c0_refObj layout");
 }
@@ -176,9 +176,9 @@ namespace {
 // Struct_1411d4590_base: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1411d4590_base {
     unsigned char _pad_0[0x28];
-    int unk28;  // 28
+    int state;  // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x4];
-    long long unk30;  // 30
+    long long request;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411d4590_base) == 0x38, "Struct_1411d4590_base layout");
 }
@@ -692,9 +692,9 @@ namespace {
 // Struct_1411d42a0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411d42a0_a1 {
     unsigned char _pad_0[0x28];
-    unsigned int unk28;  // 28
+    unsigned int requestState;  // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x4];
-    unsigned long long unk30;  // 30
+    unsigned long long requestHandle;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411d42a0_a1) == 0x38, "Struct_1411d42a0_a1 layout");
 }
@@ -704,7 +704,7 @@ namespace {
 // Struct_1411d47c0_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411d47c0_refObj {
     unsigned char _pad_0[0x80];
-    unsigned int unk80;  // 80
+    unsigned int pathNodeCount;  // 80  src: GUESS (low)
     unsigned char _pad_84[0x24];
     unsigned char unkA8;  // A8
     unsigned char _pad_A9[0x7];
@@ -768,7 +768,7 @@ MovementPathManagerArbiter* MovementPathManagerArbiter::Construct() {
         (*(void**)&static_cast<IMovementQueryPathingState&>(*this)) = MovementPathManagerArbiter_vftable_IMovementQueryPathingState;
         Struct_1411d31c0_subObj* subObj = (Struct_1411d31c0_subObj*)&this->agentsA;  // src: GUESS (medium) // embedded sub-object at 0x28, initialised in place
         BSTArrayHeapAllocator_ctor((char*)subObj);
-        BSTArrayBase_ctor((char*)&subObj->unk10);
+        BSTArrayBase_ctor((char*)&subObj->arraySize);
         this->registerInterface = nullptr;
         this->state = 0;
         this->request = 0;
@@ -782,7 +782,7 @@ MovementPathManagerArbiter* MovementPathManagerArbiter::Construct() {
                 refObj = (Struct_1411d31c0*)allocated;
                 refObj->unk00 = 0;
                 refObj->messages = 0x80000000u;
-                BSTArrayBase_ctor((char*)((Struct_1411d31c0_refObj*)refObj)->unk20);
+                BSTArrayBase_ctor((char*)((Struct_1411d31c0_refObj*)refObj)->messageCount);
                 refObj->unk28 = 0;
             } else {
                 refObj = 0;
@@ -1378,7 +1378,7 @@ unsigned int MovementPathManagerArbiter::IsPathValid_1411d4590() {
     BSReadWriteLock_LockForRead(rwLock);
     LockRelease_1411d4590 g(rwLock);
     // 64-bit read of +0x30 is kept as-is; the header types that field as 32-bit.
-    bool stateMatch = ((Struct_1411d4590_base*)base)->unk30 && ((Struct_1411d4590_base*)base)->unk28 == 2;  // src: GUESS (low)
+    bool stateMatch = ((Struct_1411d4590_base*)base)->request && ((Struct_1411d4590_base*)base)->state == 2;  // src: GUESS (low)
     return (unsigned int)(bool)(stateMatch);
 }
 
@@ -1461,8 +1461,8 @@ MovementPathManagerArbiter* MovementPathManagerArbiter::DeletingDtor(unsigned in
 uint32_t MovementPathManagerArbiter::GetRequestState_1411d42a0(const u64* requestHandle /* src: GUESS (medium) */) {
     SKD_FN(1411d42a0);
     Struct_1411d42a0_a1* object /* src: GUESS (low) */ = (Struct_1411d42a0_a1*)this;
-    if (object->unk30 == (const uint64_t)(*requestHandle))
-        return object->unk28;
+    if (object->requestHandle == (const uint64_t)(*requestHandle))
+        return object->requestState;
     return 0xFFFFFFFF;
 }
 
@@ -1488,7 +1488,7 @@ void MovementPathManagerArbiter::UpdateBuildingPath() {
                 MovementPathManagerArbiter_ClearPath(this, true);
             } else {
                 Struct_1411d47c0_refObj* refObj = (Struct_1411d47c0_refObj*)g.p;  // src: GUESS (medium) object held by g
-                if (refObj->unkA8 == 0 || refObj->unk80 < 2u) {
+                if (refObj->unkA8 == 0 || refObj->pathNodeCount < 2u) {
                     MovementPathManagerArbiter_ClearPath(this, true);
                 } else {
                     this->SetCurrentPath(&g.p);

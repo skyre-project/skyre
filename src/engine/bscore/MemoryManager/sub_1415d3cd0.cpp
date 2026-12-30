@@ -6,7 +6,7 @@ namespace {
 // Struct_1415d3cd0_DAT_14369acf8: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1415d3cd0_DAT_14369acf8 {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* controlBlock;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415d3cd0_DAT_14369acf8) == 0x10, "Struct_1415d3cd0_DAT_14369acf8 layout");
 }
@@ -28,7 +28,7 @@ extern "C" void sub_1415d3cd0() {
         unsigned int entryCount = g_MemoryManager_Shutdown_bb9b0_BSTArrayBase;  // src: GUESS (medium) number of entries in table
         if (entryCount) {
             // Each entry is 16 bytes; the callback pointer sits at offset 8.
-            void** slot = &((Struct_1415d3cd0_DAT_14369acf8*)g_Marketplace_RegisterEventHandlers_BSTArrayHeapAllocator)->unk08;  // src: GUESS (medium) first entry callback slot
+            void** slot = &((Struct_1415d3cd0_DAT_14369acf8*)g_Marketplace_RegisterEventHandlers_BSTArrayHeapAllocator)->controlBlock;  // src: GUESS (medium) first entry callback slot
             unsigned int remaining = entryCount;  // src: GUESS (high) loop counter
             do {
                 if (*slot)

@@ -90,7 +90,7 @@
 namespace {
 // Struct_140743c10_slot: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140743c10_slot {
-    long long unk00;  // 00
+    long long heldWeapon;  // 00  src: GUESS (medium)
 };
 }
 
@@ -398,7 +398,7 @@ namespace {
 // Struct_1407466e0_currentState: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407466e0_currentState {
     unsigned char _pad_0[0x18];
-    unsigned int unk18;  // 18
+    unsigned int id;  // 18  src: GUESS (low) (field of TESCameraState)
 };
 static_assert(sizeof(Struct_1407466e0_currentState) == 0x1C, "Struct_1407466e0_currentState layout");
 }
@@ -478,7 +478,7 @@ extern "C" int* AIProcess_GetFollowTarget(void*, void*);  // 1406e9720
 namespace {
 // Struct_14074aeb0_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14074aeb0_data_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char objective[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_8[0x8];
 };
 static_assert(sizeof(Struct_14074aeb0_data_el) == 0x10, "Struct_14074aeb0_data_el layout");
@@ -618,9 +618,9 @@ namespace {
 // Struct_14074cbb0_classData: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14074cbb0_classData {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* entries;  // 18  src: GUESS (low)
     unsigned char _pad_20[0x8];
-    unsigned int unk28;  // 28
+    unsigned int entryCount;  // 28  src: GUESS (low)
     unsigned char _pad_2C[0x4];
 };
 static_assert(sizeof(Struct_14074cbb0_classData) == 0x30, "Struct_14074cbb0_classData layout");
@@ -651,7 +651,7 @@ namespace {
 // Struct_140755560_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140755560_list {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* followers;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
     unsigned int count;  // 20  src: GUESS (low)
     unsigned char _pad_24[0x4];
@@ -1067,7 +1067,7 @@ namespace {
 // Struct_140758740_object: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140758740_object {
     unsigned char _pad_0[0x34];
-    float unk34;  // 34
+    float settingValue;  // 34  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140758740_object) == 0x38, "Struct_140758740_object layout");
 }
@@ -1081,7 +1081,7 @@ namespace {
 // Struct_140759490_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140759490_entry {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char crimeGoldValues[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140759490_entry) == 0x10, "Struct_140759490_entry layout");
 }
@@ -1093,8 +1093,8 @@ struct Node {
 namespace {
 // Struct_1407595e0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1407595e0_entry {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long key;           // 00  src: GUESS (medium)
+    unsigned long long itemValue;           // 08  src: GUESS (medium)
     void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407595e0_entry) == 0x18, "Struct_1407595e0_entry layout");
@@ -1102,8 +1102,8 @@ static_assert(sizeof(Struct_1407595e0_entry) == 0x18, "Struct_1407595e0_entry la
 namespace {
 // Struct_140759680_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140759680_entry {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long key;           // 00  src: GUESS (medium)
+    unsigned long long itemValue;           // 08  src: GUESS (medium)
     unsigned long long next;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140759680_entry) == 0x18, "Struct_140759680_entry layout");
@@ -1111,8 +1111,8 @@ static_assert(sizeof(Struct_140759680_entry) == 0x18, "Struct_140759680_entry la
 namespace {
 // Struct_140759720_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140759720_node {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long key;           // 00  src: GUESS (medium)
+    unsigned long long itemValue;           // 08  src: GUESS (medium)
     unsigned long long next;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140759720_node) == 0x18, "Struct_140759720_node layout");
@@ -1122,8 +1122,8 @@ namespace {
 // Struct_14075a180_smartPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14075a180_smartPtr {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
-    int unk28;                          // 28
+    unsigned char handleRefObject[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    int refCount;                          // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14075a180_smartPtr) == 0x2C, "Struct_14075a180_smartPtr layout");
 }
@@ -1147,8 +1147,8 @@ extern "C" int DAT_1420a8ea0;
 namespace {
 // Struct_14075aec0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14075aec0_node {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long faction;           // 00  src: GUESS (medium)
+    unsigned long long friendshipCounts;           // 08  src: GUESS (medium)
     unsigned long long next;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14075aec0_node) == 0x18, "Struct_14075aec0_node layout");
@@ -1233,7 +1233,7 @@ struct TESDataHandler;
 namespace {
 // Struct_14075f510_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14075f510_entry {
-    unsigned int unk00;  // 00
+    unsigned int cellKey;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
     void* cell;                        // 08  src: GUESS (low)
     void* next;                        // 10  src: GUESS (medium)
@@ -1298,7 +1298,7 @@ namespace {
 // Struct_1407620c0_record: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407620c0_record {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long timestamp;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407620c0_record) == 0x10, "Struct_1407620c0_record layout");
 }
@@ -1318,8 +1318,8 @@ namespace {
 // Struct_140762b20_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140762b20_refObj {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
-    int unk28;                          // 28
+    unsigned char handleRefObject[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    int refCount;                          // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140762b20_refObj) == 0x2C, "Struct_140762b20_refObj layout");
 }
@@ -1403,7 +1403,7 @@ namespace {
 // Struct_1407b07f0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407b07f0_self {
     unsigned char _pad_0[0x24];
-    float unk24;  // 24
+    float directionX;  // 24  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1407b07f0_self) == 0x28, "Struct_1407b07f0_self layout");
 }
@@ -1544,11 +1544,11 @@ char PlayerCharacter::ReleaseHeldObjects() {
     int slotsLeft = 10;  // src: GUESS (high) (loop count of 10 slot pairs)
     do {
         // each pair holds a primary (+0x0) and secondary (+0x8) held object; both are detached
-        TESObjectWEAP* heldPrimary = (TESObjectWEAP*)*(__int64*)&((Struct_140743c10_slot*)slot)[-1].unk00;  // src: GUESS (medium)
+        TESObjectWEAP* heldPrimary = (TESObjectWEAP*)*(__int64*)&((Struct_140743c10_slot*)slot)[-1].heldWeapon;  // src: GUESS (medium)
         if (heldPrimary) {
             self->AttachWeapon(heldPrimary, false);
             result = 1;
-            *(__int64*)&((Struct_140743c10_slot*)slot)[-1].unk00 = 0;
+            *(__int64*)&((Struct_140743c10_slot*)slot)[-1].heldWeapon = 0;
         }
         if (*(__int64*)slot) {
             TESObjectWEAP* heldSecondary = (TESObjectWEAP*)(*(__int64*)slot);  // src: GUESS (medium)
@@ -2028,7 +2028,7 @@ void PlayerCharacter::UpdateHeadingBlend() {
             } else {
                 bool stateTypeOk = false;  // src: GUESS (low)
                 if (currentState)
-                    stateTypeOk = currentState->unk18 >= 9u;
+                    stateTypeOk = currentState->id >= 9u;
                 if (stateTypeOk) {
                     struct {
                         float f;
@@ -2222,7 +2222,7 @@ __int64 PlayerCharacter::RemoveQuestObjectives(__int64 key /* src: GUESS (medium
     for (;;) {
         char* arrayEnd;  // src: GUESS (medium) (one past last element)
         if ((unsigned int)liveCount) {
-            arrayEnd = (char*)((Struct_14074aeb0_data_el*)this->objectives.data)[(unsigned __int64)(unsigned int)liveCount].unk00;
+            arrayEnd = (char*)((Struct_14074aeb0_data_el*)this->objectives.data)[(unsigned __int64)(unsigned int)liveCount].objective;
         } else {
             arrayEnd = 0;
             liveCount = 0;
@@ -2244,7 +2244,7 @@ __int64 PlayerCharacter::RemoveQuestObjectives(__int64 key /* src: GUESS (medium
                 liveCount = (unsigned int)--*elemCount;
             }
             if ((unsigned int)liveCount) {
-                cursor = (char*)((Struct_14074aeb0_data_el*)this->objectives.data)[(unsigned __int64)(unsigned int)eraseIdx].unk00;
+                cursor = (char*)((Struct_14074aeb0_data_el*)this->objectives.data)[(unsigned __int64)(unsigned int)eraseIdx].objective;
             } else {
                 liveCount = 0;
                 cursor = 0;
@@ -2623,8 +2623,8 @@ bool PlayerCharacter::GetCanForceGreet() {
 unsigned* PlayerCharacter::QPlayerMarkerTrackingRef(unsigned* outValue /* src: GUESS (high) */) {
     SKD_FN(14074cbb0);
     Struct_14074cbb0_classData* classData = (Struct_14074cbb0_classData*)(*(TESClass**)&this->playerMarkerPath);  // src: GUESS (low)
-    if (classData && classData->unk28) {
-        s64* slot = (s64*)classData->unk18;  // src: GUESS (low)
+    if (classData && classData->entryCount) {
+        s64* slot = (s64*)classData->entries;  // src: GUESS (low)
         TESObjectREFR* ref = (TESObjectREFR*)(*slot);  // src: GUESS (medium)
         if (!ref || (ref->_refCount & 0x3ff) != 0) {
             unsigned handle;  // src: GUESS (medium)
@@ -2719,7 +2719,7 @@ bool PlayerCharacter::IsPlayerFollower(TESObjectREFR* form /* src: GUESS (medium
             unsigned i = 0;  // src: GUESS (medium)
             for (;;) {
                 if (i >= count) break;
-                char* arr = (char*)list->unk10;  // src: GUESS (medium)
+                char* arr = (char*)list->followers;  // src: GUESS (medium)
                 found = *(int*)(arr + (unsigned long long)i * 8) == target;
                 unsigned long long j = i;  // src: GUESS (low)
                 i++;
@@ -2863,7 +2863,7 @@ float PlayerCharacter::GetCachedFloatSetting() {
     SKD_FN(140758740);
     Struct_140758740_object* object = (Struct_140758740_object*)BGSDefaultObjectManager_GetDefaultObject(0x2A);  // src: GUESS (low) raw byte view; +0x34 has no header member
     if (object)
-        return object->unk34;
+        return object->settingValue;
     return *(float*)kFloat_4;
 }
 
@@ -2927,7 +2927,7 @@ unsigned PlayerCharacter::GetViolentAccumulatedCrimeGoldValue(unsigned long long
                 entry = (Node*)entry->next;
                 if ((unsigned long long)entry == (unsigned long long)this->crimeGoldMap.sentinel) return result.d[3];
             }
-            result.v = _mm_loadu_si128((__m128i*)((Struct_140759490_entry*)entry)->unk08);
+            result.v = _mm_loadu_si128((__m128i*)((Struct_140759490_entry*)entry)->crimeGoldValues);
         }
     }
     return result.d[3];
@@ -2947,12 +2947,12 @@ unsigned int PlayerCharacter::GetStolenItemValueNoCrime(unsigned long long key) 
             Struct_1407595e0_entry* entry = (Struct_1407595e0_entry*)(bucketBase + bucketIndex * 0x18);  // src: GUESS (medium) (bucket slot, 0x18 bytes each)
             if (entry->next) {
                 // Walk the chain until the key matches or we hit the table's sentinel node.
-                while (entry->unk00 != key) {
+                while (entry->key != key) {
                     entry = (Struct_1407595e0_entry*)entry->next;
                     if ((char*)entry == (char*)this->stolenItemValueMap.sentinel)
                         return 0;
                 }
-                return entry->unk08;
+                return entry->itemValue;
             }
         }
     }
@@ -2979,12 +2979,12 @@ unsigned long long PlayerCharacter::GetStolenItemValueCrime(unsigned long long k
     Struct_140759680_entry* entry = (Struct_140759680_entry*)(buckets + bucketIndex * 3);  // src: GUESS (medium) chain node {key, value, next}
     if (!entry->next)
         return result.hi;
-    while (entry->unk00 != key) {
+    while (entry->key != key) {
         entry = (Struct_140759680_entry*)entry->next;
         if ((unsigned long long*)entry == (unsigned long long*)this->stolenItemValueMap.sentinel)
             return result.hi;
     }
-    return entry->unk08 >> 32;
+    return entry->itemValue >> 32;
 }
 
 // sub_140759720  name: PlayerCharacter::SetStolenItemValueNoCrime  // src: FO4_PDB (PlayerCharacter::SetStolenItemValueNoCrime, obj order: same position between paired neighbours, sim 0.80)
@@ -3002,12 +3002,12 @@ void PlayerCharacter::SetStolenItemValueNoCrime(unsigned long long key /* src: G
             unsigned long long bucketIdx = keyHash & (this->stolenItemValueMap.capacity - 1);  // src: GUESS (medium)
             node = (Struct_140759720_node*)(buckets + 3 * bucketIdx);
             if (node->next) {
-                while (node->unk00 != key) {
+                while (node->key != key) {
                     node = (Struct_140759720_node*)node->next;
                     if ((unsigned long long*)node == (unsigned long long*)this->stolenItemValueMap.sentinel)
                         goto L8;
                 }
-                value = node->unk08;
+                value = node->itemValue;
             }
         }
     L8:
@@ -3068,8 +3068,8 @@ char PlayerCharacter::GoToInteriorPrison() {
                     static_cast<BSHandleRefObject&>(*loadedPtr).DeleteThis();
             }
             if (smartPtr) {
-                NiRefObject* smartPtrInner = (NiRefObject*)&smartPtr->unk20;  // src: GUESS (low)
-                volatile long* smartPtrRefCount = (volatile long*)&smartPtr->unk28;  // src: GUESS (low)
+                NiRefObject* smartPtrInner = (NiRefObject*)&smartPtr->handleRefObject;  // src: GUESS (low)
+                volatile long* smartPtrRefCount = (volatile long*)&smartPtr->refCount;  // src: GUESS (low)
                 if ((((_InterlockedExchangeAdd(smartPtrRefCount, -1))-1) & 0x3FF) == 0)
                     ((NiRefObject*)smartPtrInner)->DeleteThis();
             }
@@ -3111,12 +3111,12 @@ void PlayerCharacter::IncrementKeyedCounter(TESFaction* key /* src: GUESS (mediu
             if (table) {
                 Struct_14075aec0_node* node = (Struct_14075aec0_node*)(table + 0x18 * (unsigned long long)(hash & (this->factionOwnerFriendsMap.capacity - 1)));  // src: GUESS (low)
                 if (node->next) {
-                    while (node->unk00 != (unsigned long long)key) {
+                    while (node->faction != (unsigned long long)key) {
                         node = (Struct_14075aec0_node*)node->next;
                         if ((unsigned long long*)node == (unsigned long long*)this->factionOwnerFriendsMap.sentinel)
                             goto LABEL_9;
                     }
-                    valueSlot[0] = node->unk08;
+                    valueSlot[0] = node->friendshipCounts;
                 }
             }
         LABEL_9:
@@ -3323,7 +3323,7 @@ void PlayerCharacter::PositionPlayerExterior(float* inPos /* src: GUESS (low) */
             if (entry->next != nullptr) {
                 char* sentinel = (char*)worldSpace->cellMap.sentinel;
                 do {
-                    if (entry->unk00 == key) {
+                    if (entry->cellKey == key) {
                         cell = (TESObjectCELL*)entry->cell;
                         break;
                     }
@@ -3551,7 +3551,7 @@ void PlayerCharacter::SaveTimedRecords(BGSSaveGameBuffer* outBuf /* src: GUESS (
                 recordBase = (char*)self->sourceFiles.array;
             Struct_1407620c0_record* record = (Struct_1407620c0_record*)(recordBase + offset);  // src: GUESS (medium)
             ((Fn5)BGSSaveGameBuffer_SaveDataEndian)((char*)outBuf, record, 4u, 4u, 0u);
-            delta = (unsigned long long)GetTickCount() - record->unk08;
+            delta = (unsigned long long)GetTickCount() - record->timestamp;
             ((Fn5)BGSSaveGameBuffer_SaveDataEndian)((char*)outBuf, &delta, 8u, 8u, 0u);
             offset += 0x10;
             --remaining;
@@ -3640,9 +3640,9 @@ long long PlayerCharacter::SetFlyingMountPatrolLocation(char flag /* src: GUESS 
             }
             result = (long long)refObj;
             if (refObj) {
-                NiRefObject* releaseTarget = (NiRefObject*)&refObj->unk20;  // src: GUESS (low)
+                NiRefObject* releaseTarget = (NiRefObject*)&refObj->handleRefObject;  // src: GUESS (low)
                 // drop one reference; release the object when the count reaches a multiple of 0x400
-                unsigned int remaining = _InterlockedExchangeAdd((volatile long*)&refObj->unk28, -1) - 1;  // src: GUESS (low)
+                unsigned int remaining = _InterlockedExchangeAdd((volatile long*)&refObj->refCount, -1) - 1;  // src: GUESS (low)
                 result = remaining;
                 if ((remaining & 0x3FF) == 0)
                     return ((long long (*)(void*))(*(const NiRefObject_vtbl**)releaseTarget)->DeleteThis)(releaseTarget);
@@ -3780,7 +3780,7 @@ void PlayerCharacter::ReleaseCachedRef() {
 void PlayerCharacter::UpdateMovementHeading() {
     SKD_FN(1407b07f0);
     TESObjectREFR* self /* src: GUESS (high) */ = this;
-    float x = ((Struct_1407b07f0_self*)self)->unk24;  // src: GUESS (medium)
+    float x = ((Struct_1407b07f0_self*)self)->directionX;  // src: GUESS (medium)
     // Only recompute the heading when the pair differs from the cached global pair.
     if (x != *(float*)NiPoint2_ZERO || *(float*)g_PlayerControls_Ctor_float != (*(float*)&self->_refCount)) {
         float heading = atan2f_a996c(x, (*(float*)&self->_refCount));  // src: GUESS (medium)

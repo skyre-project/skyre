@@ -205,7 +205,7 @@ TESWeather* TESClimate::MakeDefault() {
     SKD_FN(1402a5c30);
     unsigned tlsIndex = g_tls_index;  // src: GUESS (medium)
     ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[tlsIndex];  // src: GUESS (medium)
-    volatile int* tlsGuard = (volatile int*)&tlsBase->allocTag;  // src: GUESS (low)
+    volatile int* tlsGuard = (volatile int*)&tlsBase->memContext;  // src: GUESS (low)
     int savedGuard = *tlsGuard;  // src: GUESS (low)
     *tlsGuard = 0x65;
     BSFixedString_write((u64*)(&this->skyObjects[0].textureName.data), "Sky\\Sun.dds");

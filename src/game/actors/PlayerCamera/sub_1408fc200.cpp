@@ -7,7 +7,7 @@ namespace {
 // Struct_1408fc200_item: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408fc200_item {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408fc200_item) == 0xC, "Struct_1408fc200_item layout");
 }
@@ -46,7 +46,7 @@ extern "C" unsigned sub_1408fc200(Struct_1408fc200_smallArr* smallArr /* src: GU
         else
             dataPtr = smallArr->dataPtr;  // src: GUESS (low)
         *(char**)(dataPtr + (unsigned long long)slotIndex * 8) = (char*)item;
-        if (item != 0) _InterlockedIncrement((long*)&item->unk08);
+        if (item != 0) _InterlockedIncrement((long*)&item->refCount);
     }
     return slotIndex;  // src: GUESS (low)
 }

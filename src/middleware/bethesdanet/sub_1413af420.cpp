@@ -6,9 +6,9 @@ namespace {
 // Struct_1413af420_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413af420_a1 {
     unsigned char _pad_0[0x28];
-    float unk28;  // 28
+    float progress;  // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x4];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413af420_a1) == 0x38, "Struct_1413af420_a1 layout");
 }
@@ -25,7 +25,7 @@ struct LockRelease {
 };
 }
 extern "C" float sub_1413af420(Struct_1413af420_a1* self /* src: GUESS (medium) */) {
-    char* lk = (char*)&self->unk30;
+    char* lk = (char*)&self->lock;
     if (lk) ((void (*)(void*))bnet_SharedMutex_lock)(lk);
     LockRelease g{lk};
     float v;
@@ -33,7 +33,7 @@ extern "C" float sub_1413af420(Struct_1413af420_a1* self /* src: GUESS (medium) 
         v = kFloat_1_copy10;
     } else {
         v = kFloat_0p99;
-        float x = self->unk28;
+        float x = self->progress;
         if (!(x > v)) v = x;
     }
     return v;

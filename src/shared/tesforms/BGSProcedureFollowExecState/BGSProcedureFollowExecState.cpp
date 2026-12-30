@@ -81,7 +81,7 @@ namespace {
 // Struct_140470370_apLoadGameBuffer: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140470370_apLoadGameBuffer {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];  // 28  src: SHAPE (embedded object: address only)
+    unsigned char formData[0x8];  // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140470370_apLoadGameBuffer) == 0x30, "Struct_140470370_apLoadGameBuffer layout");
 }
@@ -666,7 +666,7 @@ unsigned int BGSProcedureFollowExecState::InitLoadGame(Struct_140470370* apLoadG
     SKD_FN(140470370);
     unsigned long long result = (unsigned char)(apLoadGameBuffer->unk48 >> 5);  // result: flag bit, or looked-up actor
     if (!(apLoadGameBuffer->unk48 & 0x20)) {
-        result = (unsigned long long)BGSLoadFormData_GetActor((char*)((Struct_140470370_apLoadGameBuffer*)apLoadGameBuffer)->unk28);
+        result = (unsigned long long)BGSLoadFormData_GetActor((char*)((Struct_140470370_apLoadGameBuffer*)apLoadGameBuffer)->formData);
         if (result) {
             // Actor::currentProcess sits at +0xF8
             AIProcess* process = ((Actor*)result)->currentProcess;  // src: GUESS (medium)

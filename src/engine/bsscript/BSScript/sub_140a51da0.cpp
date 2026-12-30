@@ -16,7 +16,7 @@ namespace {
 // Struct_140a51da0_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a51da0_v8 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long name;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a51da0_v8) == 0x10, "Struct_140a51da0_v8 layout");
 }
@@ -133,8 +133,8 @@ extern "C" unsigned long long* sub_140a51da0(unsigned long long* object /* src: 
     FormRef fref;
     char* policyOwner = (char*)scriptIVirtualMachine->GetObjectHandlePolicy1();
     void* actorHandle = (*(void* (**)(char*, unsigned int, long long))(*(char**)policyOwner + 0x20))(policyOwner, 0x3E, (long long)actor);
-    if (!scriptIVirtualMachine->FindBoundObject((uint64_t)actorHandle, (const char*)(handleRecord->unk08), &fref.p)) {
-        if (!scriptIVirtualMachine->CreateObject2(&handleRecord->unk08, &fref.p)) {
+    if (!scriptIVirtualMachine->FindBoundObject((uint64_t)actorHandle, (const char*)(handleRecord->name), &fref.p)) {
+        if (!scriptIVirtualMachine->CreateObject2(&handleRecord->name, &fref.p)) {
             goto LABEL_26;
         }
         if (!fref.p) {

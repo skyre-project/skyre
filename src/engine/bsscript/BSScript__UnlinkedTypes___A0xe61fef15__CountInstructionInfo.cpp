@@ -8,7 +8,7 @@ namespace {
 // Struct_1414dbac0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1414dbac0_self {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int fixupCount;  // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414dbac0_self) == 0x10, "Struct_1414dbac0_self layout");
 }
@@ -48,7 +48,7 @@ int BSScript__UnlinkedTypes___A0xe61fef15__CountInstructionInfo::sub_1414dbac0(i
     case 0x14:
     case 0x15:
     case 0x16:
-        ++(((Struct_1414dbac0_self*)self)->unk0C);
+        ++(((Struct_1414dbac0_self*)self)->fixupCount);
         self->numOutputArgs = count - 1;
         break;
     case 0x17:

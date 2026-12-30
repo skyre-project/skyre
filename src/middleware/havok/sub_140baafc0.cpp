@@ -7,7 +7,7 @@ namespace {
 // Struct_140baafc0_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140baafc0_a1 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char selectedEntities[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140baafc0_a1) == 0x10, "Struct_140baafc0_a1 layout");
 }
@@ -24,7 +24,7 @@ struct Obj_sub_140baafc0 {
 };
 }
 extern "C" void* sub_140baafc0(Obj_sub_140baafc0* self /* src: GUESS (medium) */, char flags /* src: GUESS (medium) */) {
-    hkMapBase_clearAndDeallocate_a66b0((unsigned long long*)((Struct_140baafc0_a1*)self)->unk08, (Alloc140aa66b0*)hkContainerHeapAllocator_s_alloc);
+    hkMapBase_clearAndDeallocate_a66b0((unsigned long long*)((Struct_140baafc0_a1*)self)->selectedEntities, (Alloc140aa66b0*)hkContainerHeapAllocator_s_alloc);
     hkMapBase_dtor();
     self->__vftable = hkpSaveContactPointsUtil_EntitySelector_vftable;
     if ((flags & 1) != 0)

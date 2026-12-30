@@ -28,7 +28,7 @@ namespace {
 // Struct_14049e030_this: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14049e030_this {
     unsigned char _pad_0[0x78];
-    long long unk78;  // 78
+    long long produceItem;  // 78  src: GUESS (low)
 };
 }
 
@@ -132,7 +132,7 @@ int TESPackage::GetObjectTypeFromForm(TESBoundObject* self) {
         case 0x21:
         case 0x31: return 8;
         case 0x26:
-            if (((Struct_14049e030_this*)self)->unk78 != 0) return 9;
+            if (((Struct_14049e030_this*)self)->produceItem != 0) return 9;
             break;
         case 0x27: return 9;
         case 0x28: return 0xa;

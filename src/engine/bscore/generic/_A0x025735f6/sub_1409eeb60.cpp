@@ -27,7 +27,7 @@ extern "C" unsigned long long* BSScript_Internal_VirtualMachine_GetPropertyValue
 
 extern "C" char sub_1409eeb60(_A0x025735f6__PerkFragmentArguments* self /* src: GUESS (medium) */, Struct_1409eeb60_dst* dst /* src: GUESS (medium) */) {
     ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium) TLS block base
-    int* tlsTag = (int*)&tlsBase->allocTag;  // src: GUESS (medium) thread tag slot
+    int* tlsTag = (int*)&tlsBase->memContext;  // src: GUESS (medium) thread tag slot
     int savedTag = *tlsTag;  // src: GUESS (high) saved to restore on exit
     *tlsTag = 0x14;
     BSTArray_T_SetSize(dst, 2);

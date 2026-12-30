@@ -98,7 +98,7 @@ struct Opaque_14160fea0_tmpAlloc;
 namespace {
 // Struct_14160fea0_img: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14160fea0_img {
-    Struct_14160fea0_unk00* unk00;  // 00
+    Struct_14160fea0_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x4];
     unsigned int imgL;                 // 0C  src: GUESS (medium)
     float imgT;                        // 10  src: GUESS (low)
@@ -410,13 +410,13 @@ set_tex:
     float imgB = imgTBase + imgH;
 
     float imgRect[4] = {80.0f, imgT, imgR, imgB};
-    if (img->unk00 == (void*)vtbl_141b5acd8) {
+    if (img->vtbl == (void*)vtbl_141b5acd8) {
         img->imgL = 0x42a00000;
         img->imgT = imgT;
         img->imgR = imgR;
         img->imgB = imgB;
     } else {
-        (*(void (**)(char*, float*))((char*)(img->unk00)->unk40))((char*)img, imgRect);
+        (*(void (**)(char*, float*))((char*)(img->vtbl)->unk40))((char*)img, imgRect);
     }
 
     PushChild((char*)dialog, (void*)dialog->imageWidget, (void**)&homeA1);

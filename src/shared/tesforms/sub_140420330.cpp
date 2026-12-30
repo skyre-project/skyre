@@ -38,7 +38,7 @@ struct Struct_140420330_weapon {
     unsigned char _pad_180[0x10];
     int attackType;  // 190  src: GUESS (low)
     unsigned char _pad_194[0x4];
-    unsigned char unk198;  // 198
+    unsigned char flags;  // 198  src: GUESS (medium)
     unsigned char _pad_199[0x4];
     unsigned char weaponType;  // 19D  src: GUESS (low)
     unsigned char _pad_19E[0x2];
@@ -123,7 +123,7 @@ extern "C" float sub_140420330(
             goto LABEL_61D;
         }
         if ((uint8_t)(weaponType - 7) > 2 || (((uint8_t)(weaponType - 7)) & 0xFD) == 0) {
-            if ((((uint8_t)(weaponType - 7)) & 0xFD) == 0 && ((weapon->unk198 >> 5) & 1) != 0 && distance > weapon->rangeBase) {
+            if ((((uint8_t)(weaponType - 7)) & 0xFD) == 0 && ((weapon->flags >> 5) & 1) != 0 && distance > weapon->rangeBase) {
                 return 0.0f;
             }
             float reach = tanf((fVATSRangeSpreadUncertainty + fVATSSpreadMult) * 0.017453292f) * distance;  // src: GUESS (low)

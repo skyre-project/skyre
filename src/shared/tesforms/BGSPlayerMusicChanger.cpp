@@ -25,7 +25,7 @@ namespace {
 // Struct_140737360_newCell: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140737360_newCell {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char musicType[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140737360_newCell) == 0x28, "Struct_140737360_newCell layout");
 }
@@ -34,7 +34,7 @@ namespace {
 // Struct_140737360_oldCell: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140737360_oldCell {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char musicType[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140737360_oldCell) == 0x28, "Struct_140737360_oldCell layout");
 }
@@ -89,8 +89,8 @@ struct EventArg {
 namespace {
 // Struct_1405eb1e0_DAT_143211a20: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405eb1e0_DAT_143211a20 {
-    char* unk00;                        // 00
-    char* unk08;                        // 08
+    char* vtbl;                        // 00  src: GUESS (medium)
+    char* bgsPlayerMusicChangerVtbl;                        // 08  src: GUESS (medium)
     unsigned char _pad_10[0x48];
     long long unk58;                    // 58
     unsigned char unk60;                // 60
@@ -153,7 +153,7 @@ BSEventNotifyControl BGSPlayerMusicChanger::ProcessEvent(BGSActorCellEvent* hand
                         using slf_v10_t1 = int;
                         slf_v10_t1& oldFlag = *reinterpret_cast<slf_v10_t1*>(slf_v10 + 0x8 + 0x8);
                         static_assert(sizeof(slf_v10_t1) <= 0x4, "splitlocal_fix: oldFlag overruns its retail slot");
-                        oldPayload = (char*)&oldCell->unk20;
+                        oldPayload = (char*)&oldCell->musicType;
                         oldFlag = 1;
                         BSTEventSource_SendEvent_44ca0((char*)&this->musicEventSource, &oldPayload);
                     }
@@ -166,7 +166,7 @@ BSEventNotifyControl BGSPlayerMusicChanger::ProcessEvent(BGSActorCellEvent* hand
                         using slf_v12_t1 = int;
                         slf_v12_t1& newFlag = *reinterpret_cast<slf_v12_t1*>(slf_v12 + 0x8 + 0x8);
                         static_assert(sizeof(slf_v12_t1) <= 0x4, "splitlocal_fix: newFlag overruns its retail slot");
-                        newPayload = (char*)&newCell->unk20;
+                        newPayload = (char*)&newCell->musicType;
                         newFlag = 0;
                         BSTEventSource_SendEvent_44ca0((char*)&this->musicEventSource, &newPayload);
                     }
@@ -229,8 +229,8 @@ long long* BGSPlayerMusicChanger::GetSingleton() {
         BSTArrayBase_ctor(BGSSaveLoadGlobalData_LoadLocationData_static_BSTArrayBase_3);
         ((Struct_1405eb1e0_DAT_143211a20*)g_BGSPlayerMusicChanger)->unk58 = 0;
         ((Struct_1405eb1e0_DAT_143211a20*)g_BGSPlayerMusicChanger)->unk60 = 0;
-        ((Struct_1405eb1e0_DAT_143211a20*)g_BGSPlayerMusicChanger)->unk00 = BGSPlayerMusicChanger_vftable;
-        ((Struct_1405eb1e0_DAT_143211a20*)g_BGSPlayerMusicChanger)->unk08 = BGSPlayerMusicChanger_vftable_BSTEventSink;
+        ((Struct_1405eb1e0_DAT_143211a20*)g_BGSPlayerMusicChanger)->vtbl = BGSPlayerMusicChanger_vftable;
+        ((Struct_1405eb1e0_DAT_143211a20*)g_BGSPlayerMusicChanger)->bgsPlayerMusicChangerVtbl = BGSPlayerMusicChanger_vftable_BSTEventSink;
         ((BGSPlayerMusicChanger*)g_BGSPlayerMusicChanger)->player = nullptr;
         ((Struct_1405eb1e0_DAT_143211a20*)g_BGSPlayerMusicChanger)->lastCellMusic = 0;
         crt_atexit(sub_141792620);

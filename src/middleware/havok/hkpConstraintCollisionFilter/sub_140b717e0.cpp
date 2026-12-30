@@ -8,7 +8,7 @@ namespace {
 struct Struct_140b717e0_p {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    void* unk10;                        // 10
+    void* hkpConstraintCollisionFilterVtbl;                        // 10  src: GUESS (medium)
     void* unk18;                        // 18
     void* unk20;                        // 20
     void* unk28;                        // 28
@@ -31,7 +31,7 @@ extern "C" void* sub_140b717e0(hkpConstraintCollisionFilter* self, Opaque_140b71
     hkpConstraintCollisionFilter_ctor_709c0(self, config);
     p->type = 6;
     (*(void**)p) = hkpConstraintCollisionFilter_vftable;
-    ((Struct_140b717e0_p*)p)->unk10 = hkpConstraintCollisionFilter_vftable_10;
+    ((Struct_140b717e0_p*)p)->hkpConstraintCollisionFilterVtbl = hkpConstraintCollisionFilter_vftable_10;
     ((Struct_140b717e0_p*)p)->unk18 = hkpConstraintCollisionFilter_vftable_18;
     ((Struct_140b717e0_p*)p)->unk20 = hkpConstraintCollisionFilter_vftable_20;
     ((Struct_140b717e0_p*)p)->unk28 = hkpConstraintCollisionFilter_vftable_28;

@@ -14,7 +14,7 @@ static_assert(sizeof(Struct_1415e4130_out) == 0x10, "Struct_1415e4130_out layout
 namespace {
 // Struct_1415e4130_refCountBlock: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415e4130_refCountBlock {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     int useCount;                          // 08  src: GUESS (medium)
     int weakCount;                          // 0C  src: GUESS (medium)
     int unk10;                          // 10
@@ -40,7 +40,7 @@ extern "C" void** sub_1415e4130(Struct_1415e4130_out* out /* src: GUESS (high) *
     if (refCountBlock) {
         refCountBlock->useCount = 1;
         refCountBlock->weakCount = 1;
-        refCountBlock->unk00 = std_Ref_count_obj_MarketplaceEvent_make_EventHandlerEnabler_vftable;
+        refCountBlock->vtbl = std_Ref_count_obj_MarketplaceEvent_make_EventHandlerEnabler_vftable;
         refCountBlock->callback = 0;
         refCountBlock->unk10 = 0;
         char* oldCtrl = *(char* volatile*)&refCountBlock->callback;  // src: GUESS (low) (pointer at +0x50 released below)

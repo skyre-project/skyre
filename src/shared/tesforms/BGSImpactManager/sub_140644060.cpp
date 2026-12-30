@@ -8,7 +8,7 @@ namespace {
 // Struct_140644060_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140644060_self {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int capacity;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140644060_self) == 0x14, "Struct_140644060_self layout");
 }
@@ -29,7 +29,7 @@ extern "C" unsigned sub_140644060(BGSImpactManager* self /* src: GUESS (medium) 
         AllocFunctor f = {(void**)BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable, self};  // src: GUESS (low) allocator functor for the reserve call
         // BSTArrayBase::ReserveSlot on the array at +0x18, capacity read from +0x10
         return BSTArrayBase_AddUninitialized(&self->lockOwnerThread, &f,
-                                             ((Struct_140644060_self*)self)->unk10, 8);
+                                             ((Struct_140644060_self*)self)->capacity, 8);
     } catch (...) {
         throw;
     }

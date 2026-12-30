@@ -8,9 +8,9 @@ namespace {
 // Struct_1402d45f0_navmesh: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402d45f0_navmesh {
     unsigned char _pad_0[0x14];
-    int unk14;  // 14
+    int formId;  // 14  src: GUESS (medium)
     unsigned char _pad_18[0x18];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402d45f0_navmesh) == 0x38, "Struct_1402d45f0_navmesh layout");
 }
@@ -46,11 +46,11 @@ extern "C" char** sub_1402d45f0(Struct_1402d45f0_navmeshArray* navmeshArray /* s
         do {
             Struct_1402d45f0_navmesh* navmesh = (Struct_1402d45f0_navmesh*)items[index];  // src: GUESS (medium) current entry
             // match on the form ID stored at +0x14
-            if (navmesh->unk14 == formId) {
+            if (navmesh->formId == formId) {
                 *out = (char*)navmesh;
                 if (navmesh)
                     // take a reference on the found navmesh (refcount at +0x30)
-                    _InterlockedIncrement((volatile long*)&navmesh->unk30);
+                    _InterlockedIncrement((volatile long*)&navmesh->refCount);
                 return out;
             }
             ++index;

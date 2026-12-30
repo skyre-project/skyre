@@ -11,7 +11,7 @@ namespace {
 // Struct_1413731a0_c: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413731a0_c {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413731a0_c) == 0xC, "Struct_1413731a0_c layout");
 }
@@ -64,7 +64,7 @@ extern "C" void* sub_1413731a0(Struct_14134dc00* self, void** sharedSession /* s
     bnet_Request_AddStandardHeaders(self);
     Struct_1413731a0_c* c = (Struct_1413731a0_c*)sharedSession[1];
     if (c)
-        _InterlockedIncrement((volatile long*)&c->unk08);
+        _InterlockedIncrement((volatile long*)&c->refCount);
     SP s48 = {sharedSession[0], sharedSession[1]};
     bnet_Request_AddSessionToken(self, s48, false);
     ((void (*)(void*))sub_1413d4070)(self);
@@ -72,7 +72,7 @@ extern "C" void* sub_1413731a0(Struct_14134dc00* self, void** sharedSession /* s
     bnet_Request_AddGameSessionHeader(self);
     c = (Struct_1413731a0_c*)sharedSession[1];
     if (c)
-        _InterlockedIncrement((volatile long*)&c->unk08);
+        _InterlockedIncrement((volatile long*)&c->refCount);
     SP s38 = {sharedSession[0], sharedSession[1]};
     bnet_Request_AddPersistentUserIdHeader(self, s38);
     bnet_Request_AddHeader_d4050(self, str_ApplicationJson);

@@ -57,7 +57,7 @@ namespace {
 // Struct_141613f90_hdr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141613f90_hdr {
     unsigned char _pad_0[0x30];
-    void* unk30;  // 30
+    void* sourceList;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141613f90_hdr) == 0x38, "Struct_141613f90_hdr layout");
 }
@@ -67,7 +67,7 @@ struct Opaque_1415c1cc0_extraArg;
 namespace {
 // Struct_141613eb0_target: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141613eb0_target {
-    Struct_141613eb0_unk00* unk00;  // 00
+    Struct_141613eb0_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x48];
     int targetType;  // 50  src: GUESS (low)
     unsigned char _pad_54[0x4];
@@ -376,7 +376,7 @@ unsigned long long SearchResultsPage::ProcessMenuEvent(unsigned int* event /* sr
         int targetType = target->targetType;  // src: GUESS (low) type tag compared to 8 / 9
         void* payload;  // src: GUESS (low) result of the per-type lookup
         if (targetType == 8) {
-            payload = (*(void* (**)(void*))(target->unk00)->unkE0)(target);
+            payload = (*(void* (**)(void*))(target->vtbl)->unkE0)(target);
         } else {
             if (targetType != 9) {
                 SendMarketplaceEvent_c1cc0(3, str_UIMenuOK, 0, 0);
@@ -419,7 +419,7 @@ void SearchResultsPage::HandleSelectionMessage(Struct_141613f90* msg /* src: GUE
         Struct_141613f90_hdr* hdr = (Struct_141613f90_hdr*)msg->unk00;  // src: GUESS (medium)
         if (hdr) {
             InfiniteList* target = this->resultList;  // src: GUESS (medium)
-            if ((char*)hdr->unk30 == (char*)target) {
+            if ((char*)hdr->sourceList == (char*)target) {
                 InfiniteList_SetFocusedIndex(target, msg->unk0C);
                 // re-read unk68: the call above may have changed it
                 InfiniteList* owner = this->resultList;  // src: GUESS (medium)

@@ -17,7 +17,7 @@ namespace {
 // Struct_141349740_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141349740_self {
     unsigned char _pad_0[0x1378];
-    unsigned char unk1378[0x8];  // 1378  src: SHAPE (embedded object: address only)
+    unsigned char headers[0x8];  // 1378  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141349740_self) == 0x1380, "Struct_141349740_self layout");
 }
@@ -69,5 +69,5 @@ struct Big {  // 0x1fc0 bytes: 3 pointers + counters + inline scratch buffer
 extern "C" void sub_141349740(Struct_141349740_self* self, void* /*unused*/, void** src) {
     Small small;
     Big big(src);
-    bnet_FixedVector_push_back_ea460(&self->unk1378, &small);
+    bnet_FixedVector_push_back_ea460(&self->headers, &small);
 }

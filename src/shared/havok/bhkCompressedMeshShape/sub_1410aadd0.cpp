@@ -9,7 +9,7 @@ struct Opaque_1410aadd0_payload;
 namespace {
 // Struct_1410aadd0_arr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410aadd0_arr {
-    void* unk00;                        // 00
+    void* elements;                        // 00  src: GUESS (medium)
     int count;                          // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
 };
@@ -23,7 +23,7 @@ extern "C" int sub_1410aadd0(NiStream* self, Struct_1410aadd0_arr* arr /* src: G
     int resultCount = count;  // src: GUESS (medium) (returned as 2*count+4)
     if (count > 0) {
         NiBinaryStream* out2 = self->oStr;  // src: GUESS (low) (same stream re-read)
-        Opaque_1410aadd0_payload* payload = (Opaque_1410aadd0_payload*)arr->unk00;  // src: GUESS (medium) (data pointer at +0)
+        Opaque_1410aadd0_payload* payload = (Opaque_1410aadd0_payload*)arr->elements;  // src: GUESS (medium) (data pointer at +0)
         elemSize = 2;
         *(int*)&out2->_absoluteCurrentPos += ((int (*)(char*, void*, unsigned, int*, int))out2->_writeFn)((char*)out2, payload, 2 * count, &elemSize, 1);
         resultCount = count;

@@ -10,7 +10,7 @@ namespace {
 // Struct_140c00dd0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c00dd0_p {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char nameMap[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c00dd0_p) == 0x28, "Struct_140c00dd0_p layout");
 }
@@ -50,7 +50,7 @@ extern "C" void* sub_140c00dd0(Struct_140c00dd0* self, Opaque_140c00dd0_src* src
     p->names = mem;
     p->unk10 = mem;
     p->nameCapacity = count | 0x80000000u;
-    hkCachedHashMap_ctor_b5560((void**)((Struct_140c00dd0_p*)p)->unk20);
+    hkCachedHashMap_ctor_b5560((void**)((Struct_140c00dd0_p*)p)->nameMap);
     hkLocalNamedMap_addPairs(self, src, count);
     return self;
 }

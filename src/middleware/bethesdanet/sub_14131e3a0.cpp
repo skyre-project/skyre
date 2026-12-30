@@ -9,7 +9,7 @@ namespace {
 // Struct_14131e3a0_v10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14131e3a0_v10 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14131e3a0_v10) == 0xC, "Struct_14131e3a0_v10 layout");
 }
@@ -31,7 +31,7 @@ extern "C" long long sub_14131e3a0(void** sharedSession /* src: GUESS (medium) *
     long long r9 = *parentRef ? *parentRef + 8 : 0;
     Pair pair = {0, 0};
     if (sessionBlock) {
-        _InterlockedIncrement((volatile long*)&sessionBlock->unk08);
+        _InterlockedIncrement((volatile long*)&sessionBlock->refCount);
         sessionBlock = (Struct_14131e3a0_v10*)sharedSession[1];
     }
     long long r8 = *serviceRef;

@@ -31,7 +31,7 @@ static_assert(sizeof(Struct_140215350_sceneInfo) == 0x30, "Struct_140215350_scen
 namespace {
 // Struct_140215350_sceneAlloc: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140215350_sceneAlloc {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     long long stats;                    // 08  src: GUESS (medium)
     long long unk10;                    // 10
     long long unk18;                    // 18
@@ -91,7 +91,7 @@ extern "C" long long sub_140215350(char* sceneSource /* src: GUESS (low) */, int
     Struct_140215350_sceneAlloc* sceneAlloc = (Struct_140215350_sceneAlloc*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, 0);  // src: GUESS (medium)
     Struct_140214180* sceneInfo;  // src: GUESS (medium)
     if (sceneAlloc) {
-        sceneAlloc->unk00 = BGSSceneInfo_vftable;
+        sceneAlloc->vtbl = BGSSceneInfo_vftable;
         sceneAlloc->stats = 0;
         sceneAlloc->unk10 = 0;
         sceneAlloc->unk18 = 0;

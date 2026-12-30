@@ -8,8 +8,8 @@
 namespace {
 // Struct_1401ecdc0_idPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401ecdc0_idPtr {
-    unsigned int unk00;                 // 00
-    unsigned int unk04;                 // 04
+    unsigned int textureSetID;                 // 00  src: GUESS (medium)
+    unsigned int textureIndex;                 // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401ecdc0_idPtr) == 0x8, "Struct_1401ecdc0_idPtr layout");
 }
@@ -44,8 +44,8 @@ bool TESModelTextureSwap::UnpackTextureSwapChunkData(unsigned* data /* src: GUES
                 Struct_1401ecdc0_idPtr* idPtr = (Struct_1401ecdc0_idPtr*)(nameBytes + nameLen);  // src: GUESS (medium)
                 bytesLeft -= nameLen;
                 if (bytesLeft < 4) return false;
-                unsigned value = idPtr->unk00;  // src: GUESS (medium)
-                cursor = &idPtr->unk04;
+                unsigned value = idPtr->textureSetID;  // src: GUESS (medium)
+                cursor = &idPtr->textureIndex;
                 bytesLeft -= 4;
                 if (version >= 0xF) {
                     if (bytesLeft < 4) return false;

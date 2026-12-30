@@ -8,7 +8,7 @@
 namespace {
 // Struct_1409e8510_recHolder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409e8510_recHolder {
-    void* unk00;  // 00
+    void* filter;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409e8510_recHolder) == 0x8, "Struct_1409e8510_recHolder layout");
 }
@@ -33,7 +33,7 @@ bool SkyrimVM__InventoryFilterSaveFunctor::sub_1409e8510(void* ctx__p, void* rec
         ok = (*(unsigned char (**)(void*, void*, void*))(*(char**)child + 0x10))(child, stream, ctx) != 0;
     }
     self->succeeded = ok;
-    unsigned* rec = (unsigned int*)recHolder->unk00;  // src: GUESS (medium) record whose lists are written below
+    unsigned* rec = (unsigned int*)recHolder->filter;  // src: GUESS (medium) record whose lists are written below
     if (rec) {
         if (ok) {
             BSMemStorage* out = (BSMemStorage*)self->saveStream;  // src: GUESS (medium) output stream

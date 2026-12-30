@@ -11,7 +11,7 @@ struct Struct_141033ae0_img {
     unsigned char _pad_0[0x18];
     unsigned long long rowPitch;  // 18  src: GUESS (low)
     unsigned char _pad_20[0x8];
-    void* unk28;  // 28
+    void* pixels;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141033ae0_img) == 0x30, "Struct_141033ae0_img layout");
 }
@@ -49,7 +49,7 @@ extern "C" int sub_141033ae0(const ImageEntry* entries /* src: GUESS (medium) */
             return 0x80004003;
         }
         // img+0x28 holds the destination pixel pointer
-        uint8_t* dst = (uint8_t*)img->unk28;  // src: GUESS (medium)
+        uint8_t* dst = (uint8_t*)img->pixels;  // src: GUESS (medium)
         if (!dst) {
             DirectX_ScratchImage_Release((MemoryManager*)outObj);  // ScratchImage::Release on failure
             return 0x80004003;

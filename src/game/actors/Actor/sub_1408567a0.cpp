@@ -10,7 +10,7 @@ namespace {
 // Struct_1408567a0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408567a0_entry {
     unsigned char _pad_0[0x18];
-    float unk18;  // 18
+    float timeStamp;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1408567a0_entry) == 0x20, "Struct_1408567a0_entry layout");
@@ -20,7 +20,7 @@ namespace {
 // Struct_1408567a0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408567a0_self {
     unsigned char _pad_0[0x80];
-    void* unk80;  // 80
+    void* entries;  // 80  src: GUESS (medium)
     unsigned char _pad_88[0x8];
     unsigned int count;  // 90  src: GUESS (low)
     unsigned char _pad_94[0x4];
@@ -43,9 +43,9 @@ extern "C" char sub_1408567a0(Struct_1408567a0_self* owner /* src: GUESS (low) *
     float removeLimit = kFloat_10;  // src: GUESS (low) removal threshold
     float keepLimit = kFloat_16384;  // src: GUESS (low) keep threshold
     for (;;) {
-        char* base = (char*)self->unk80;  // src: GUESS (medium) array base
+        char* base = (char*)self->entries;  // src: GUESS (medium) array base
         Struct_1408567a0_entry* entry = (Struct_1408567a0_entry*)(base + 0x20 * i);  // src: GUESS (medium) current element
-        if ((AITimer_fTimer - entry->unk18) > removeLimit) {
+        if ((AITimer_fTimer - entry->timeStamp) > removeLimit) {
             int n = 1;  // src: GUESS (medium) number of elements to move
             if (count - i == 1)
                 n = count - i - 1;

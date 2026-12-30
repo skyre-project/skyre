@@ -32,7 +32,7 @@ struct Opaque_1407b8cb0_manager;
 namespace {
 // Struct_1407b8920_nameRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407b8920_nameRef {
-    void* unk00;  // 00
+    void* name;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407b8920_nameRef) == 0x8, "Struct_1407b8920_nameRef layout");
 }
@@ -41,9 +41,9 @@ namespace {
 // Struct_1407b89e0_mgr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1407b89e0_mgr {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int capacity;  // 0C  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    void* unk18;  // 18
+    void* sentinel;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x1800];
     unsigned long long table;  // 1820  src: GUESS (low)
 };
@@ -159,7 +159,7 @@ void* CustomActorPackageData::SaveGame(BGSSaveGameBuffer* target /* src: GUESS (
         return ((void* (*)(char*, const char*, unsigned))BGSSaveGameBuffer_SaveString)((char*)target, str_Empty_19, 0);
     // retail 0x1407b898f: rdx = [rax] -- the vfunc returns a BSFixedString*, one deref gives the C string
     Struct_1407b8920_nameRef* nameRef = (Struct_1407b8920_nameRef*)((char* (*)(char*))(*(const IProcedureTreeExecState_vtbl**)handler)->QType)((char*)handler);  // src: GUESS (low)
-    target->SaveString((char*)nameRef->unk00);
+    target->SaveString((char*)nameRef->name);
     return (*(void* (**)(char*, char*, char*))(*(char**)this->procedureExecState + 0x30))((char*)this->procedureExecState, (char*)target, (char*)this);
 }
 
@@ -178,7 +178,7 @@ void CustomActorPackageData::LoadGame(BGSLoadGameBuffer* loadBuffer /* src: GUES
     unsigned long long tbl = mgr->table;  // src: GUESS (medium)
     Node* node;  // src: GUESS (medium)
     if (tbl) {
-        unsigned idx = (mgr->unk0C - 1) & slot;  // src: GUESS (medium)
+        unsigned idx = (mgr->capacity - 1) & slot;  // src: GUESS (medium)
         // retail 0x1407b8a48: lea rax,[rcx+rcx*2]; lea rcx,[rdx+rax*8] -> entry = tbl + idx*0x18 (one 24-byte Node).
         // Was `(Node*)tbl + idx * 3` (idx*72): any bucket past 0 read the wrong entry and walked garbage (crash
         // loading an NPC's custom package on the Riverwood route, 2026-11-07)
@@ -186,7 +186,7 @@ void CustomActorPackageData::LoadGame(BGSLoadGameBuffer* loadBuffer /* src: GUES
         if (node->next) {
             while (node->key != g.v) {
                 node = node->next;
-                if (node == (Node*)mgr->unk18)
+                if (node == (Node*)mgr->sentinel)
                     goto LABEL_8;
             }
             BSTDerivedCreator* handler = (BSTDerivedCreator*)node->val;  // src: GUESS (medium)

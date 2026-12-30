@@ -14,7 +14,7 @@ static_assert(sizeof(Struct_140d6dd20_head) == 0x10, "Struct_140d6dd20_head layo
 namespace {
 // Struct_140d6dd20_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d6dd20_self {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     unsigned char listHead[0x10];          // 10  src: GUESS (medium)
@@ -32,8 +32,8 @@ extern "C" char vtbl_141a2cb90[];
 extern "C" char* sub_140d6dd20(Struct_140d6dd20_self* self /* src: GUESS (medium) (ctor writes vtable and fields into it) */) {
     Struct_140d6dd20_head* head = (Struct_140d6dd20_head*)&self->listHead;  // src: GUESS (medium) (list sentinel at +0x10)
     // Base vtable is written first, then overwritten by the derived vtable.
-    self->unk00 = vtbl_1418ef390;
-    self->unk00 = vtbl_141a2cb90;
+    self->vtbl = vtbl_1418ef390;
+    self->vtbl = vtbl_141a2cb90;
     self->refCount = 1;
     char* headNode = head ? (char*)head - 8 : 0;  // src: GUESS (medium) (list node biased by -8)
     *(char**)(head) = headNode;

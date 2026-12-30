@@ -15,7 +15,7 @@ namespace {
 // Struct_1411394d0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411394d0_self {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* results;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1411394d0_self) == 0x10, "Struct_1411394d0_self layout");
 }
@@ -33,7 +33,7 @@ extern "C" void hkArrayUtil_reserveMore(void*** alloc, ArrData_1411394d0* d, int
 // retwiden.py: returns a zero-extended 32-bit value like retail (it sets the whole eax on every return path and this is a
 // virtual: its callers may test eax). The value in al is unchanged.
 extern "C" unsigned int sub_1411394d0(Struct_1411394d0_self* self, unsigned long long low /* src: GUESS (medium) */, unsigned long long high /* src: GUESS (medium) */) {
-    ArrData_1411394d0* arr = (ArrData_1411394d0*)self->unk08;
+    ArrData_1411394d0* arr = (ArrData_1411394d0*)self->results;
     Elem16_1411394d0 v;
     v.lo = low;
     v.hi = high;

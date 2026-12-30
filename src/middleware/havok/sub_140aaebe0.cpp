@@ -8,7 +8,7 @@ namespace {
 struct Struct_140aaebe0_self {
     unsigned char _pad_0[0x8];
     int length;                          // 08  src: GUESS (low)
-    unsigned int unk0C;                 // 0C
+    unsigned int capacityAndFlags;                 // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140aaebe0_self) == 0x10, "Struct_140aaebe0_self layout");
 }
@@ -19,7 +19,7 @@ struct Opaque_140aaebe0_ctx;  // src: SHAPE (opaque placeholder: the pointer is 
 extern "C" void sub_140aaebe0(Struct_140aaebe0_self* self, Opaque_140aaebe0_ctx* ctx, int pos, int cnt, char* src, int n) {
     int len = ((long long*)self)[1];
     long long ln = n;
-    unsigned int cap = self->unk0C & 0x3fffffff;
+    unsigned int cap = self->capacityAndFlags & 0x3fffffff;
     long long lp = pos;
     int newLen = (len - cnt) + n;
     if ((int)cap < newLen) {

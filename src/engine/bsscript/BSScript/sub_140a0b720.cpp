@@ -8,7 +8,7 @@ namespace {
 // Struct_140a0b720_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a0b720_owner {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long paramType;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a0b720_owner) == 0x10, "Struct_140a0b720_owner layout");
 }
@@ -28,7 +28,7 @@ extern "C" Struct_140a0b720* sub_140a0b720(Struct_140a0b720* self /* src: GUESS 
     *tlsTag = 0x14;
     self->unk28 = 0;
     Struct_140a0b720_owner* owner = (Struct_140a0b720_owner*)self->unk30;  // src: GUESS (low) sub-object pointer
-    owner->unk08 = *BSScript_TypeTraits_BGSPerk_QTypeInfo(&idSlot, (BSScript__IVirtualMachine*)*idSlot);
+    owner->paramType = *BSScript_TypeTraits_BGSPerk_QTypeInfo(&idSlot, (BSScript__IVirtualMachine*)*idSlot);
     *tlsTag = savedTag;
     return self;
 }

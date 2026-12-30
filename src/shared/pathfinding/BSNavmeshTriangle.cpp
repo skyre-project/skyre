@@ -6,7 +6,7 @@ namespace {
 // Struct_1411fdf90_codes: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1411fdf90_codes {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int flags;  // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411fdf90_codes) == 0x10, "Struct_1411fdf90_codes layout");
 }
@@ -27,5 +27,5 @@ long long BSNavmeshTriangle::Write(void* target /* src: GUESS (low) */) {
         (*(void (**)(void*, unsigned short))(*(char**)target + 0x30))(target, *cursor2++);
         --remaining2;
     } while (remaining2);
-    return (*(long long (**)(void*, unsigned int))(*(char**)target + 0x20))(target, codes->unk0C);
+    return (*(long long (**)(void*, unsigned int))(*(char**)target + 0x20))(target, codes->flags);
 }

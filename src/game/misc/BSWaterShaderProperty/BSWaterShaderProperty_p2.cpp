@@ -21,7 +21,7 @@ namespace {
 // Struct_14152d0a0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14152d0a0_entry {
     unsigned char _pad_0[0x18];
-    int unk18;  // 18
+    int passEnum;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_14152d0a0_entry) == 0x20, "Struct_14152d0a0_entry layout");
@@ -127,7 +127,7 @@ void* BSWaterShaderProperty::GetSimpleRenderPassArray(BSGeometry* obj) {
         flagKey = typeKey | 0x100;
     Struct_14152d0a0_entry* resolved = entry;  // src: GUESS (medium)
     int finalKey = flagKey + 0x5C000071;  // src: GUESS (medium)
-    if (entry && entry->unk18 != finalKey) {
+    if (entry && entry->passEnum != finalKey) {
         BSShaderProperty_RenderPassArray_Clear(entrySlot);  // src: GUESS (low)
         resolved = (Struct_14152d0a0_entry*)*entrySlot;
     }

@@ -15,7 +15,7 @@
 namespace {
 // Struct_14152b590_arrayData: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14152b590_arrayData {
-    unsigned long long unk00;  // 00
+    unsigned long long count;  // 00  src: GUESS (medium)
 };
 }
 
@@ -223,7 +223,7 @@ ImageSpaceShaderParam* ImageSpaceShaderParam::DeletingDtor(unsigned int flags /*
     Opaque_14152aeb0_vecData* arrayData = (Opaque_14152aeb0_vecData*)this->textures.data;  // src: GUESS (medium)
     if (arrayData) {
         unsigned long long* arrayHeader = (unsigned long long*)((char*)arrayData - 8);  // src: GUESS (medium)
-        CRT_EHVectorDestructorIterator(arrayData, 8, ((Struct_14152b590_arrayData*)arrayData)[-1].unk00, (void (*)(void*))NiPointer_Release_b29d0);
+        CRT_EHVectorDestructorIterator(arrayData, 8, ((Struct_14152b590_arrayData*)arrayData)[-1].count, (void (*)(void*))NiPointer_Release_b29d0);
         operator_delete_array_sized(arrayHeader, 8ULL * *arrayHeader + 8);
     }
     *(void**)this = ImageSpaceEffectParam_vftable;

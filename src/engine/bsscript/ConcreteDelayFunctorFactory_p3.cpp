@@ -12,7 +12,7 @@ struct MemoryManager;
 namespace {
 // Struct_140a35f40_functor: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a35f40_functor {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     long long refCount;                    // 08  src: GUESS (medium)
     int unk10;                          // 10
     char unk14;                         // 14
@@ -41,7 +41,7 @@ long long ConcreteDelayFunctorFactory::Create_SendPlayerToJailFunctor(char** slo
         // Refcount lives at +8; vtable pointer at +0 is set below.
         ret = 0;
         functor->refCount = 0;
-        functor->unk00 = SkyrimScript_SendPlayerToJailFunctor_vftable;
+        functor->vtbl = SkyrimScript_SendPlayerToJailFunctor_vftable;
         functor->unk10 = 0;
         functor->unk14 = 0;
         functor->unk18 = 0;
@@ -58,13 +58,13 @@ long long ConcreteDelayFunctorFactory::Create_SendPlayerToJailFunctor(char** slo
         if (oldObj) {
             ret = (unsigned int)_InterlockedExchangeAdd((volatile long*)&oldObj->refCount, -1);
             if ((int)ret == 1)
-                ret = (*(long long (**)(void*, long long))(oldObj->unk00))(oldObj, 1);
+                ret = (*(long long (**)(void*, long long))(oldObj->vtbl))(oldObj, 1);
         }
     }
     // Drop the temporary ref taken on the new object; destroy it if that was the last one.
     if (functor) {
         if (_InterlockedExchangeAdd((volatile long*)&functor->refCount, -1) == 1)
-            return (*(long long (**)(void*, long long))(functor->unk00))(functor, 1);
+            return (*(long long (**)(void*, long long))(functor->vtbl))(functor, 1);
     }
     return ret;  // src: GUESS (low)
 }

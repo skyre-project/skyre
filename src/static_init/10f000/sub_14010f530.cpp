@@ -8,9 +8,9 @@ namespace {
 // Struct_14010f530_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14010f530_a1 {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;                 // 08
+    unsigned int capacity;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14010f530_a1) == 0x18, "Struct_14010f530_a1 layout");
 }
@@ -32,5 +32,5 @@ struct AllocFunctor {
 
 extern "C" unsigned sub_14010f530(Struct_14010f530_a1* stringArray /* src: GUESS (medium) */) {
     AllocFunctor f(((char*)stringArray));
-    return BSTArrayBase_AddUninitialized((unsigned*)&stringArray->unk10, (IAllocatorFunctor*)&f, stringArray->unk08, 0x10);
+    return BSTArrayBase_AddUninitialized((unsigned*)&stringArray->count, (IAllocatorFunctor*)&f, stringArray->capacity, 0x10);
 }

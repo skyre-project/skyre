@@ -28,7 +28,7 @@ namespace {
 // Struct_1415179f0_container: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415179f0_container {
     unsigned char _pad_0[0x118];
-    void* unk118;  // 118
+    void* children;  // 118  src: GUESS (medium)
     unsigned char _pad_120[0x2];
     unsigned short count;  // 122  src: GUESS (low)
     unsigned char _pad_124[0x4];
@@ -62,7 +62,7 @@ extern "C" int sub_1415179f0(char* node /* src: GUESS (medium) */, s64* out_node
     do {
         if (matched == 1)
             return matched;  // src: GUESS (low)
-        result = sub_1415179f0(*(char**)(offset + (char*)container->unk118), out_node);
+        result = sub_1415179f0(*(char**)(offset + (char*)container->children), out_node);
         idx++;
         offset += 8;
         matched = result;

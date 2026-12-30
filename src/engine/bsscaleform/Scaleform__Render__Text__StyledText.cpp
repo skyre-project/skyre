@@ -75,7 +75,7 @@ namespace {
 // Struct_140e3dc20_a2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e3dc20_a2 {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char paragraphs[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e3dc20_a2) == 0x20, "Struct_140e3dc20_a2 layout");
 }
@@ -387,7 +387,7 @@ u64* Scaleform__Render__Text__StyledText::CopyStyledText(BSTask* dest /* src: GU
         }
     }
 
-    ParaArray* dstArr = (ParaArray*)((Struct_140e3dc20_a2*)dest)->unk18;
+    ParaArray* dstArr = (ParaArray*)((Struct_140e3dc20_a2*)dest)->paragraphs;
     int64_t dstSize = dstArr->size;
     s64 lastIdx = dstSize - 1;
     if (lastIdx >= 0 && lastIdx < (int32_t)dstSize) {

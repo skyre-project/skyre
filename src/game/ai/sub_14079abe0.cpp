@@ -9,7 +9,7 @@ namespace {
 // Struct_14079abe0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14079abe0_entry {
     void* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_14079abe0_entry) == 0x10, "Struct_14079abe0_entry layout");
@@ -19,19 +19,19 @@ namespace {
 // Struct_14079abe0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14079abe0_self {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* entries;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14079abe0_self) == 0x10, "Struct_14079abe0_self layout");
 }
 
 extern "C" void sub_14079abe0(Struct_14079abe0_self* self /* src: GUESS (high) */, unsigned int start /* src: GUESS (medium) */, unsigned int n /* src: GUESS (medium) */) {
     if (n == 0) return;
-    char** slot = (char**)self->unk08 + start;  // src: GUESS (medium)
+    char** slot = (char**)self->entries + start;  // src: GUESS (medium)
     do {
         Struct_14079abe0_entry* entry = (Struct_14079abe0_entry*)*slot;  // src: GUESS (medium)
         if (entry != 0) {
             // Atomic decrement of the refcount; the object is freed when the previous value was 1.
-            long prevCount = _InterlockedExchangeAdd((volatile long*)&entry->unk08, -1);  // src: GUESS (high)
+            long prevCount = _InterlockedExchangeAdd((volatile long*)&entry->refCount, -1);  // src: GUESS (high)
             if (prevCount == 1) ((PolymorphicObject*)entry)->DeletingDtor(1);
         }
         ++slot;

@@ -9,7 +9,7 @@ namespace {
 // Struct_140c7d920_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c7d920_self {
     unsigned char _pad_0[0x40];
-    unsigned char unk40[0x8];  // 40  src: SHAPE (embedded object: address only)
+    unsigned char cachedAabbMin[0x8];  // 40  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c7d920_self) == 0x48, "Struct_140c7d920_self layout");
 }
@@ -28,7 +28,7 @@ extern "C" hkpBvTreeAgent* sub_140c7d920(hkpBvTreeAgent* self, Opaque_140c7d920_
     self->collisionPartners.data = 0;
     self->collisionPartners.size = 0;
     self->collisionPartners.capacityAndFlags = 0x80000000u;
-    *(__m128*)((Struct_140c7d920_self*)self)->unk40 = v;
+    *(__m128*)((Struct_140c7d920_self*)self)->cachedAabbMin = v;
     *(__m128*)&self->cachedAabb = v;
     return self;
 }

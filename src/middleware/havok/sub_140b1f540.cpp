@@ -6,8 +6,8 @@ namespace {
 // Struct_140b1f540_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b1f540_self {
     unsigned char _pad_0[0x40];
-    void* unk40;                        // 40
-    void* unk48;                        // 48
+    void* lowerBounds;                        // 40  src: GUESS (medium)
+    void* upperBounds;                        // 48  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b1f540_self) == 0x50, "Struct_140b1f540_self layout");
 }
@@ -69,8 +69,8 @@ extern "C" void sub_140b1f540(Struct_140b1f540_self* self, Struct_140aff450* des
         L21:
             if ((fbits(v) & 0x7F800000u) != 0x7F800000u) {
                 if (flagClamp) {
-                    float lo = ((float*)self->unk40)[idx];
-                    float hi = ((float*)self->unk48)[idx];
+                    float lo = ((float*)self->lowerBounds)[idx];
+                    float hi = ((float*)self->upperBounds)[idx];
                     if (v < lo || v > hi) v = (v < lo) ? lo : hi;
                 }
                 *pf = v;

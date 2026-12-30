@@ -49,7 +49,7 @@ struct Struct_14101bbe0_child;
 namespace {
 // Struct_14101bbe0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14101bbe0_self {
-    Struct_14101bbe0_unk00* unk00;  // 00
+    Struct_14101bbe0_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];
     Struct_14101bbe0_child* controllers;  // 18  src: GUESS (medium)
 };
@@ -71,7 +71,7 @@ static_assert(sizeof(Struct_14101bbe0_child) == 0xC8, "Struct_14101bbe0_child la
 extern "C" char DAT_14331dd58[];
 
 extern "C" long long sub_14101bbe0(Struct_14101bbe0_self* self /* src: GUESS (high) */) {
-    long long hasOwner = (*(long long (**)(char*))(self->unk00)->unk28)((char*)self);  // src: GUESS (medium) virtual check at slot 5
+    long long hasOwner = (*(long long (**)(char*))(self->vtbl)->unk28)((char*)self);  // src: GUESS (medium) virtual check at slot 5
     Struct_14101bbe0_child* child = self->controllers;  // src: GUESS (medium) child object at +0x18
     if (hasOwner) {
         if (!child) return 0;

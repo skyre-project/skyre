@@ -16,7 +16,7 @@ namespace {
 // Struct_1407ab530_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407ab530_base {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407ab530_base) == 0x10, "Struct_1407ab530_base layout");
 }
@@ -44,7 +44,7 @@ namespace {
 // Struct_1407ab5c0_a1_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407ab5c0_a1_2 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char nodeFollowerSetup[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407ab5c0_a1_2) == 0x28, "Struct_1407ab5c0_a1_2 layout");
 }
@@ -138,7 +138,7 @@ __int64 MovementTweenerAgentNodeFollower::ResolveFormReference() {
         _InterlockedIncrement((volatile long*)&r->_refCount);
         this->actor = *((Actor*)r)->GetActorHandle(&out);
         Struct_1407ab530_base* base = (Struct_1407ab530_base*)&static_cast<BSHandleRefObject&>(*r);  // src: GUESS (medium)
-        long old = _InterlockedExchangeAdd((volatile long*)&base->unk08, -1);  // src: GUESS (medium)
+        long old = _InterlockedExchangeAdd((volatile long*)&base->refCount, -1);  // src: GUESS (medium)
         result = (unsigned)(old - 1);
         if (((unsigned)result & 0x3ff) == 0)
             return ((long long (*)(void*))(*(const NiRefObject_vtbl**)base)->DeleteThis)(base);
@@ -214,7 +214,7 @@ int64_t MovementTweenerAgentNodeFollower::RegisterWithController_1407ab5c0(Movem
     SKD_FN(1407ab5c0);
     MovementTweenerAgentNodeFollower* follower = this;
     follower->registerInterface = registrar;
-    return ((int64_t (*)(void*, void*, void*))(*(MovementControllerAI_vtbl**)registrar)->RegisterInterface)(registrar, ITweenerNodeFollowerSetup_TypeString, ((Struct_1407ab5c0_a1_2*)follower)->unk20);
+    return ((int64_t (*)(void*, void*, void*))(*(MovementControllerAI_vtbl**)registrar)->RegisterInterface)(registrar, ITweenerNodeFollowerSetup_TypeString, ((Struct_1407ab5c0_a1_2*)follower)->nodeFollowerSetup);
 }
 
 // sub_1407ab640  name: MovementTweenerAgentNodeFollower::GetAgentType  // src: LE_MAP (?GetAgentType@MovementTweenerAgentNodeFollower@@UBEABVBSFixedString@@XZ, matched by vtable slot 0x1 of MovementTweenerAgentNodeFollower)

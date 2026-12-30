@@ -13,7 +13,7 @@ static_assert(sizeof(Struct_1411dcb40_unk00_el) == 0x48, "Struct_1411dcb40_unk00
 namespace {
 // Struct_1411dcb40_records: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411dcb40_records {
-    Struct_1411dcb40_unk00_el* unk00;  // 00
+    Struct_1411dcb40_unk00_el* nodes;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411dcb40_records) == 0x8, "Struct_1411dcb40_records layout");
 }
@@ -23,7 +23,7 @@ extern "C" void BSPathingNode_dtor(void* self /* src: GUESS (medium) */);  // 14
 extern "C" void sub_1411dcb40(Struct_1411dcb40_records* records /* src: GUESS (medium) */, unsigned int first /* src: GUESS (medium) */, unsigned int count /* src: GUESS (medium) */) {
     if (count) {
         u64 remaining = count;  // src: GUESS (high) loop counter from count
-        char* rec = (char*)(records->unk00)[first].unk00;  // src: GUESS (medium) first record address
+        char* rec = (char*)(records->nodes)[first].unk00;  // src: GUESS (medium) first record address
         do {
             BSPathingNode_dtor(rec);
             rec += 0x48;

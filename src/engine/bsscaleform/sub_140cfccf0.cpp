@@ -10,7 +10,7 @@
 namespace {
 // Struct_140cfccf0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140cfccf0_self {
-    long long unk00;                    // 00
+    long long stringData;                    // 00  src: GUESS (medium)
     long long pheap;                    // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140cfccf0_self) == 0x10, "Struct_140cfccf0_self layout");
@@ -27,7 +27,7 @@ extern "C" long long* sub_140cfccf0(Struct_140cfccf0_self* self /* src: GUESS (m
     unsigned long long len2;  // src: GUESS (medium)
     long long buffer;  // src: GUESS (medium)
     // Start from the shared empty-string sentinel, then take a reference on it.
-    self->unk00 = (long long)Scaleform_String_NullData;
+    self->stringData = (long long)Scaleform_String_NullData;
     _InterlockedExchangeAdd(&g_GString_data, 1);
     srcLen = 0xFFFFFFFFFFFFFFFFULL;
     // strlen-style loops: each null pointer counts as length 0.
@@ -59,7 +59,7 @@ extern "C" long long* sub_140cfccf0(Struct_140cfccf0_self* self /* src: GUESS (m
     // Copy src into the tail of the buffer, after the 0xC-byte header and the two prefixes.
     crt_memcpy((char*)buffer + len2 + len1 + 0xC, pdata3, srcLen);
     // Store the buffer pointer with bit 1 set as a tag.
-    self->unk00 = buffer | 2;
+    self->stringData = buffer | 2;
     self->pheap = pheap;
     return (long long*)self;  // src: GUESS (low)
 }

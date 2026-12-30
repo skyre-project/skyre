@@ -6,7 +6,7 @@ namespace {
 // Struct_140eb3c60_resolved: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140eb3c60_resolved {
     unsigned char _pad_0[0x64];
-    unsigned char unk64[0x4];  // 64  src: SHAPE (embedded object: address only)
+    unsigned char path[0x4];  // 64  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140eb3c60_resolved) == 0x68, "Struct_140eb3c60_resolved layout");
 }
@@ -19,6 +19,6 @@ extern "C" char sub_140eb3c60(char* apFileName /* name src: FO4_PDB */, FILETIME
     *(unsigned long long*)arFileTime = 0;
     Struct_140eb3c60_resolved* resolved = (Struct_140eb3c60_resolved*)ArchiveManager_GetArchiveForFile(apFileName, 0xFFFF);  // src: GUESS (medium)
     if (resolved)
-        apFileName = (char*)&resolved->unk64;  // skip a fixed header on a hit
+        apFileName = (char*)&resolved->path;  // skip a fixed header on a hit
     return FileFinder_PlatformGetFileTime(apFileName, arFileTime);
 }

@@ -28,7 +28,7 @@ namespace {
 // Struct_140987240_base_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140987240_base_h {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20
+    unsigned char objects[0x8];  // 20  src: GUESS (low) (field of BGSDefaultObjectManager)
 };
 }
 extern "C" char DAT_141981508[];
@@ -207,7 +207,7 @@ done_search:
             }
         }
         if (((char*)base)[idx + 0xbc0] != 0) {
-            BGSMessage* handler = (BGSMessage*)((char**)((Struct_140987240_base_h*)base)->unk20)[idx];  // src: GUESS (low)
+            BGSMessage* handler = (BGSMessage*)((char**)((Struct_140987240_base_h*)base)->objects)[idx];  // src: GUESS (low)
             if (handler && (char)handler->formType == 0x69) {
                 g_TutorialMenu_OpenTutorialMenu_int = idx;
                 // hand the handler to the UI message queue (UIMessageQueue::PostMessage)

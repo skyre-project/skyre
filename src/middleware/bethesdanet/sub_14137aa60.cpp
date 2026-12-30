@@ -5,7 +5,7 @@ namespace {
 // Struct_14137aa60_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14137aa60_a1 {
     unsigned char _pad_0[0x168];
-    void* unk168;  // 168
+    void* request;  // 168  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14137aa60_a1) == 0x170, "Struct_14137aa60_a1 layout");
 }
@@ -29,7 +29,7 @@ struct Scope {
 extern "C" long long* sub_14137aa60(Struct_14137aa60_a1* self /* src: GUESS (medium) */, long long* out /* src: GUESS (medium) */, void* answer /* src: GUESS (medium) */) {
     Scope s(((char*)self));
     Ret r;
-    bnet_HttpRequest_FinishWithAnswer_74c20(self->unk168, &r, answer);
+    bnet_HttpRequest_FinishWithAnswer_74c20(self->request, &r, answer);
     long long v = r.v;
     r.v = 0;
     *out = v;

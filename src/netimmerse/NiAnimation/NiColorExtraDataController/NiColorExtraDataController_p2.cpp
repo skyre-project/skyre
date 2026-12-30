@@ -30,7 +30,7 @@ NiColorExtraDataController* NiColorExtraDataController::Create_140f7c3d0() {
     SKD_FN(140f7c3d0);
     unsigned tlsIndex = g_tls_index;  // src: GUESS (medium)
     ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[tlsIndex];  // src: GUESS (medium)
-    unsigned* tagSlot = &tlsBase->allocTag;  // src: GUESS (medium)
+    unsigned* tagSlot = &tlsBase->memContext;  // src: GUESS (medium)
     TagScope tagGuard(tagSlot, 0x3F);  // src: GUESS (low)
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);

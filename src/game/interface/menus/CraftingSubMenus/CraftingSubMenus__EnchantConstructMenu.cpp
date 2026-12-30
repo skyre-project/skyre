@@ -52,7 +52,7 @@ namespace {
 // Struct_140926150_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140926150_target {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char _lock[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of ExtraDataList)
 };
 static_assert(sizeof(Struct_140926150_target) == 0x20, "Struct_140926150_target layout");
 }
@@ -439,7 +439,7 @@ namespace {
 // Struct_140921de0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140921de0_entry {
     unsigned char _pad_0[0xC];
-    char unk0C;  // 0C
+    char flags;  // 0C  src: GUESS (medium)
     unsigned char _pad_D[0xB];
     void* form;  // 18  src: GUESS (low)
 };
@@ -498,7 +498,7 @@ namespace {
 // Struct_140926d40_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140926d40_entry {
     unsigned char _pad_0[0xC];
-    int unk0C;  // 0C
+    int filterFlag;  // 0C  src: GUESS (low)
     unsigned char _pad_10[0x10];
     int sliderMaxMagnitude;  // 20  src: GUESS (medium)
     unsigned char _pad_24[0x4];
@@ -764,7 +764,7 @@ void CraftingSubMenus__EnchantConstructMenu::RenameItem_Impl(char* node__p /* sr
             textData = 0;
         }
         {
-            LockGuard g /* src: GUESS (medium) */ ((char*)&target->unk18);
+            LockGuard g /* src: GUESS (medium) */ ((char*)&target->_lock);
             BaseExtraList_AddExtraData((char*)target, (char*)textData);
         }
     }
@@ -1016,7 +1016,7 @@ long long CraftingSubMenus__EnchantConstructMenu::DisenchantSelectedItem() {
     unsigned long long index = this->highlightIndex;  // src: GUESS (medium) current entry index
     if ((unsigned)index < this->listEntries.size) {
         Struct_140921de0_entry* entry = (Struct_140921de0_entry*)*(char**)((char*)this->listEntries.data + 8 * index);  // src: GUESS (medium) entry from array at 0x118
-        if (entry->unk0C & 0xa) {
+        if (entry->flags & 0xa) {
             InventoryEntryData* form = (InventoryEntryData*)entry->form;  // src: GUESS (medium) form stored in entry
             Struct_140921de0_target* target = (Struct_140921de0_target*)form->GetEnchantment();  // src: GUESS (medium) enchantment of form
             index = (unsigned long long)target;
@@ -1141,7 +1141,7 @@ long long CraftingSubMenus__EnchantConstructMenu::SliderClose() {
     if (self->_numArgs > 0) {
         if (!*(char*)((char*)self->_args + 0x10)) {
             Struct_140926d40_entry* entry = (Struct_140926d40_entry*)((char**)owner->listEntries)[owner->sliderEnchantmentIndex];  // src: GUESS (low) entry from owner's table indexed by +0x200
-            if (entry->unk0C == 0x10) {
+            if (entry->filterFlag == 0x10) {
                 // push owner's current value into the entry before refreshing
                 entry->sliderMaxMagnitude = owner->sliderMaxMagnitude;
                 CraftingSubMenus_EnchantConstructMenu_UpdateEnchantment(owner);

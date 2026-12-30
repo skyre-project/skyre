@@ -10,7 +10,7 @@ namespace {
 // Struct_140d8a300_v3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d8a300_v3 {
     unsigned char _pad_0[0x80];
-    unsigned char unk80[0x8];  // 80  src: SHAPE (embedded object: address only)
+    unsigned char documentView[0x8];  // 80  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d8a300_v3) == 0x88, "Struct_140d8a300_v3 layout");
 }
@@ -38,7 +38,7 @@ extern "C" void sub_140d8a300(GASFnCall* self /* src: GUESS (medium) */) {
     double r2 = GASValue_ToNumber((Val*)pointArg, (char*)(Struct_140d192f0*)self->Env);
     r2 = r2 * kDouble_20;
     r1 = r1 * kDouble_20;
-    char* unk80 = (char*)&textField->unk80;
+    char* unk80 = (char*)&textField->documentView;
     if (!textField)
         unk80 = (char*)0x118;
     int lineIndex = GFxTextDocView_GetLineIndexAtPoint(*(void**)unk80, r1, r2);

@@ -20,7 +20,7 @@ namespace {
 // Struct_140b97c10_v19: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b97c10_v19 {
     unsigned char _pad_0[0x38];
-    char* unk38;  // 38
+    char* shape;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b97c10_v19) == 0x40, "Struct_140b97c10_v19 layout");
 }
@@ -91,7 +91,7 @@ extern "C" unsigned char* sub_140b97c10(hkpHavokSnapshot__ConvertListener* self,
                 return result;
             result = (unsigned char*)*objectPtr;
             Struct_140b97c10_v19* meshUserData = (Struct_140b97c10_v19*)((void**)result)[2];
-            if (!meshUserData || meshUserData->unk38 != (char*)result)
+            if (!meshUserData || meshUserData->shape != (char*)result)
                 return result;
             result = nullptr;
             *objectPtr = nullptr;

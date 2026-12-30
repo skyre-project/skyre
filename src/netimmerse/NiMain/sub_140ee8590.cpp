@@ -5,16 +5,16 @@ namespace {
 // Struct_140ee8590_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ee8590_self {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int position;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    void* unk10;  // 10
+    void* readFn;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ee8590_self) == 0x18, "Struct_140ee8590_self layout");
 }
 extern "C" __int64 sub_140ee8590(Struct_140ee8590_self* self /* src: GUESS (high) */, __int64 context /* src: GUESS (low) */, int count /* src: GUESS (low) */) {
     int mode = 2;  // passed by pointer to the callee; value 2 on entry (src: GUESS (low))
-    __int64 delta = (((long long (*)(char*, long long, unsigned int, int*, int))self->unk10))(  // src: GUESS (low)
+    __int64 delta = (((long long (*)(char*, long long, unsigned int, int*, int))self->readFn))(  // src: GUESS (low)
         (char*)self, context, 2 * count, &mode, 1);
-    self->unk08 += (int)delta;  // accumulate the callee's result into the object's counter
+    self->position += (int)delta;  // accumulate the callee's result into the object's counter
     return delta;  // src: GUESS (low)
 }

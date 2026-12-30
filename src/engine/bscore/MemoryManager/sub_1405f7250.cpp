@@ -7,8 +7,8 @@ namespace {
 // Struct_1405f7250_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405f7250_self {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x28];          // 10  src: SHAPE (embedded object: address only)
-    int unk38;                          // 38
+    unsigned char lock[0x28];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    int requestCount;                          // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405f7250_self) == 0x3C, "Struct_1405f7250_self layout");
 }
@@ -37,9 +37,9 @@ extern "C" void sub_1405f7250(Struct_1405f7250_self* self /* src: GUESS (low) */
     Struct_1405f7250* allocation;  // src: GUESS (medium)
     {
         // Hold the object's lock across the call and the counter bump.
-        CsGuard g(reinterpret_cast<CRITICAL_SECTION*>((char*)&self->unk10));
+        CsGuard g(reinterpret_cast<CRITICAL_SECTION*>((char*)&self->lock));
         allocation = (Struct_1405f7250*)BNETRequestList_AppendRequest(key, (const char*)ctxA, ctxB, self);
-        ++self->unk38;
+        ++self->requestCount;
     }
     if (allocation)
         allocation->unk1C = value;

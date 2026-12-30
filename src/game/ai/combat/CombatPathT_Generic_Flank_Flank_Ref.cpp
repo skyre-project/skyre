@@ -69,7 +69,7 @@ namespace {
 // Struct_140894d50_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140894d50_p {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140894d50_p) == 0x10, "Struct_140894d50_p layout");
 }
@@ -77,7 +77,7 @@ static_assert(sizeof(Struct_140894d50_p) == 0x10, "Struct_140894d50_p layout");
 namespace {
 // Struct_140894dc0_request: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140894dc0_request {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned char refCount[0x110];         // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     void* unk118;                       // 118
     unsigned short unk120;              // 120
@@ -97,7 +97,7 @@ static_assert(sizeof(Struct_140894dc0_request) == 0x158, "Struct_140894dc0_reque
 namespace {
 // Struct_140894f20_newRequest: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140894f20_newRequest {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned char refCount[0x110];         // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     void* unk118;                       // 118
     unsigned short unk120;              // 120
@@ -298,7 +298,7 @@ unsigned int CombatPathT_Generic_Flank_Flank_Ref::ResolveDestinationRef() {
     RefGuard guard;  // src: GUESS (medium)
     guard.p = this->request;
     if (guard.p)
-        _InterlockedIncrement((volatile long*)((Struct_140894d50_p*)guard.p)->unk08);
+        _InterlockedIncrement((volatile long*)((Struct_140894d50_p*)guard.p)->refCount);
     bool ok = ((bool (*)(void* ctx /* src: GUESS (low) */, void* obj /* src: GUESS (low) */, void** outRef /* src: GUESS (medium) */))CombatPathManager_QueueRequest)(CombatPathManager_pInstance, this, &guard.p);  // src: GUESS (medium)
     return (unsigned int)(bool)(ok);  // src: GUESS (medium)
 }
@@ -316,7 +316,7 @@ long long CombatPathT_Generic_Flank_Flank_Ref::CreateCombatPathingRequest_140894
     request = (Struct_140894dc0_request*)newRequest;
     if (newRequest) {
         CombatPathingRequest_ctor_e4d90((void**)newRequest);
-        request->unk00 = CombatPathingRequestGeneric_CombatPathingRequestGeneric_CombatPathingGoalPolicyFlank_CombatPat_vftable;
+        request->vtbl = CombatPathingRequestGeneric_CombatPathingRequestGeneric_CombatPathingGoalPolicyFlank_CombatPat_vftable;
         request->unk118 = *(void**)&this->unk40;
         request->unk120 = this->unk48;
         request->unk128 = this->unk50;
@@ -363,7 +363,7 @@ void* CombatPathT_Generic_Flank_Flank_Ref::CloneRequest_140894f20() {
     if (clone) {
         Struct_140894f20_srcRequest* srcRequest = (Struct_140894f20_srcRequest*)this->request;  // src: GUESS (medium)
         clone->Construct_140887c50((CombatPathingRequest*)srcRequest);
-        newRequest->unk00 = CombatPathingRequestGeneric_CombatPathingRequestGeneric_CombatPathingGoalPolicyFlank_CombatPat_vftable;
+        newRequest->vtbl = CombatPathingRequestGeneric_CombatPathingRequestGeneric_CombatPathingGoalPolicyFlank_CombatPat_vftable;
         newRequest->unk118 = srcRequest->unk118;
         newRequest->unk120 = srcRequest->unk120;
         newRequest->unk128 = srcRequest->unk128;

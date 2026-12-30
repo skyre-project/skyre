@@ -8,7 +8,7 @@ namespace {
 // Struct_140e0b8d0_record: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e0b8d0_record {
     unsigned char _pad_0[0x9];
-    unsigned char unk09[0x7];  // 09  src: SHAPE (embedded object: address only)
+    unsigned char tagData[0x7];  // 09  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e0b8d0_record) == 0x10, "Struct_140e0b8d0_record layout");
 }
@@ -41,7 +41,7 @@ extern "C" long long sub_140e0b8d0(GFxSwfLoadContext* self /* src: GUESS (medium
         pool->nextFree = block + alignedSize;
     }
     Struct_140e0b8d0_record* record = (Struct_140e0b8d0_record*)sub_140d3f060(block);  // src: GUESS (medium)
-    GFxStream_ReadToBuffer(target, (char*)&record->unk09, size);
+    GFxStream_ReadToBuffer(target, (char*)&record->tagData, size);
     GFxPlaceObject_CheckForCxForm((char*)record, size);
     return BSScaleform_AppendArrayElement((long long)self, (char*)record);
 }

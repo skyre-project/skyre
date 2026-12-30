@@ -8,7 +8,7 @@ namespace {
 // Struct_140d782e0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d782e0_self {
     unsigned char _pad_0[0x40];
-    unsigned char unk40[0x8];  // 40  src: SHAPE (embedded object: address only)
+    unsigned char tagEndPositions[0x8];  // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d782e0_self) == 0x48, "Struct_140d782e0_self layout");
 }
@@ -55,7 +55,7 @@ extern "C" unsigned int sub_140d782e0(Struct_140d271d0* self, unsigned int* out 
     if ((self->unk18 & 1) != 0)
         GFxLogBase_LogParse_634c0((char*)self, str_TagTypeTagLengthOffset, result, tagLength, tagPosition);
     unsigned int idx = self->openTagCount;
-    ((unsigned int*)(((Struct_140d782e0_self*)self)->unk40))[(size_t)idx] = (unsigned int)tagLength + self->bufferPosition + (unsigned int)self->filePosition - (unsigned int)self->bufferedSize;
+    ((unsigned int*)(((Struct_140d782e0_self*)self)->tagEndPositions))[(size_t)idx] = (unsigned int)tagLength + self->bufferPosition + (unsigned int)self->filePosition - (unsigned int)self->bufferedSize;
     ++self->openTagCount;
     return result;
 }

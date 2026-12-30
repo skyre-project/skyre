@@ -18,7 +18,7 @@ static_assert(sizeof(Struct_140c64120_a1) == 0x40, "Struct_140c64120_a1 layout")
 namespace {
 // Struct_140c64120_v5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c64120_v5 {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     long long memSizeAndFlags;                    // 08  src: GUESS (medium)
     unsigned char contents[0x10];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     char* world;                        // 20  src: GUESS (medium)
@@ -30,7 +30,7 @@ namespace {
 // Struct_140c641a0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c641a0_a1 {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* registry;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c641a0_a1) == 0x18, "Struct_140c641a0_a1 layout");
 }
@@ -50,7 +50,7 @@ namespace {
 // Struct_140c644a0_v7: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c644a0_v7 {
     unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
+    unsigned short memSize;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c644a0_v7) == 0xA, "Struct_140c644a0_v7 layout");
 }
@@ -68,7 +68,7 @@ static_assert(sizeof(Struct_140c642b0_self) == 0x18, "Struct_140c642b0_self layo
 namespace {
 // Struct_140c643e0_v7: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c643e0_v7 {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     void* memSizeAndFlags;                        // 08  src: GUESS (medium)
     void* nativeClass;                        // 10  src: GUESS (medium)
     void* world;                        // 18  src: GUESS (medium)
@@ -113,7 +113,7 @@ char* hkDataWorldNative::getContents(char* buf /* src: GUESS (low) */) {
     hkMemoryAllocator* f = (hkMemoryAllocator*)(char*)tls->heap;
     Struct_140c64120_v5* dataObj = (Struct_140c64120_v5*)(char*)f->blockAlloc(0x28);
     dataObj->memSizeAndFlags = 0xFFFF;
-    dataObj->unk00 = hkDataObjectNative_vftable;
+    dataObj->vtbl = hkDataObjectNative_vftable;
     sub_140ab05b0((char*)&dataObj->contents, (char*)&self->contents);
     dataObj->world = (char*)self;
     hkRefPtr_ctor(buf, (char*)dataObj);
@@ -126,7 +126,7 @@ char* hkDataWorldNative::getContents(char* buf /* src: GUESS (low) */) {
 long long hkDataWorldNative::newObject(char* dataClass /* src: GUESS (medium) */) {
     SKD_FN(140c641a0);
     Struct_140c641a0_a1* self = (Struct_140c641a0_a1*)this;
-    char* unk10 = self->unk10;
+    char* unk10 = self->registry;
     char* vtableRegistry = *(char**)unk10;
     char* className = reinterpret_cast<char* (*)(char*)>(hkDataClass_getName)(dataClass);
     char* nativeClass = (*(char* (**)(char*, char*))(vtableRegistry + 0x20))(unk10, className);
@@ -206,7 +206,7 @@ void* hkDataWorldNative::findClass(void* name /* name src: FO4_PDB */) {
     void* alloc = value[0xB];
     Struct_140c643e0_v7* val = (Struct_140c643e0_v7*)(*(void* (**)(void*, int))(*(char**)alloc + 8))(alloc, 0x20);
     val->memSizeAndFlags = (void*)0xFFFF;
-    val->unk00 = hkDataClassNative_vftable;
+    val->vtbl = hkDataClassNative_vftable;
     val->nativeClass = loadedClass;
     val->world = self;
     hkCachedHashMap_insert_b5b10((Tab140ab5b10*)&self->loadedClasses, (const char*)name, val);
@@ -220,7 +220,7 @@ char* hkDataWorldNative::findObject(char* refOut /* src: GUESS (high) */, char* 
     SKD_FN(140c644a0);
     hkMemoryRouter* Value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Struct_140c644a0_v7* memory = (Struct_140c644a0_v7*)((hkMemoryAllocator*)(char*)Value->heap)->blockAlloc(0x28);
-    memory->unk08 = 0x28;
+    memory->memSize = 0x28;
     void* dataObjectNative = hkDataObjectNative_ctor((void**)memory, (void**)handle, (char*)this);
     hkRefPtr_ctor(refOut, (char*)dataObjectNative);
     return refOut;

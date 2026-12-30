@@ -21,7 +21,7 @@ static_assert(sizeof(Struct_140263330_self_2) == 0x28, "Struct_140263330_self_2 
 namespace {
 // Struct_140263330_self: a record only this function uses, as far as it is known; src: SHAPE (used as BGSLensFlareSprite by the code it comes from or goes to, field names from there)
 struct Struct_140263330_self {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x40];
     unsigned char spriteTexture[0x8];  // 48  src: SHAPE (embedded object: address only)
 };
@@ -64,7 +64,7 @@ struct Rec {
 BGSLensFlareSprite* BGSLensFlareSprite::Construct() {
     SKD_FN(140263330);
     Struct_140263330_self* self /* src: GUESS (high) */ = (Struct_140263330_self*)this;
-    self->unk00 = NiRefObject_vftable;
+    self->vtbl = NiRefObject_vftable;
     this->_refCount = 0;
     _InterlockedIncrement(&NiRefObject_ms_uiObjects);
     this->colorR = 0x3F800000;
@@ -78,7 +78,7 @@ BGSLensFlareSprite* BGSLensFlareSprite::Construct() {
     *(void**)&this->textureName = 0;
     this->loadedTexture = 0;
     // Vtable is set to the final class vtable only after the sub-object at +0x48 is built.
-    self->unk00 = BGSLensFlareSprite_vftable;
+    self->vtbl = BGSLensFlareSprite_vftable;
     try {
         // Construct the embedded sub-object; the catch only rethrows, so it is a no-op.
         TESTexture_ctor((TESTexture*)&self->spriteTexture);

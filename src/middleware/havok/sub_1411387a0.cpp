@@ -10,12 +10,12 @@ namespace {
 struct Struct_1411387a0_rayBundle {
     __m128 start[3];                    // 00  // src: GUESS (confidence: medium) (x, y, z lanes of the four "from" points)
     __m128 invDir[3];                   // 30  // src: GUESS (confidence: medium) (reciprocal of (to - from) per lane)
-    int unk60;                          // 60
+    int flags;                          // 60  src: GUESS (low)
     unsigned char _pad_64[0xC];
 };
 static_assert(sizeof(Struct_1411387a0_rayBundle) == 0x70, "Struct_1411387a0_rayBundle layout");
 static_assert(offsetof(Struct_1411387a0_rayBundle, invDir) == 0x30, "invDir offset");
-static_assert(offsetof(Struct_1411387a0_rayBundle, unk60) == 0x60, "unk60 offset");
+static_assert(offsetof(Struct_1411387a0_rayBundle, flags) == 0x60, "unk60 offset");
 
 // Puts the x, y and z components of four points into one lane vector each.
 static __forceinline void TransposeXYZ(__m128 p0, __m128 p1, __m128 p2, __m128 p3, __m128* xyz) {
@@ -42,7 +42,7 @@ extern "C" Struct_1411387a0_rayBundle* sub_1411387a0(Struct_1411387a0_rayBundle*
     const __m128 zeroResult = DAT_1419ba820;
     alignas(16) __m128 end[3];
 
-    out->unk60 = value;
+    out->flags = value;
     TransposeXYZ(*from0, *from1, *from2, *from3, out->start);
     TransposeXYZ(*to0, *to1, *to2, *to3, end);
 

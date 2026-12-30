@@ -9,7 +9,7 @@ namespace {
 // Struct_1410ede20_refBase: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410ede20_refBase {
     unsigned char _pad_0[0x30];
-    long long unk30;  // 30
+    long long entity;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410ede20_refBase) == 0x38, "Struct_1410ede20_refBase layout");
 }
@@ -28,7 +28,7 @@ extern "C" void sub_141093370(bhkRefObject* self, void* output);
 extern "C" void sub_1410ede20(bhkRefObject* self, Struct_141093370* outExtents /* src: GUESS (low) */) {
     sub_141093370(self, outExtents);
     Struct_1410ede20_refBase* refBase = (Struct_1410ede20_refBase*)self->referencedObject;  // src: GUESS (low)
-    outExtents->entity = refBase ? refBase->unk30 : 0;
+    outExtents->entity = refBase ? refBase->entity : 0;
     Struct_1410ede20_refObj* refObj = (Struct_1410ede20_refObj*)self->referencedObject;  // src: GUESS (low)
     if (refObj) {
         outExtents->unk10 = refObj->unk38;

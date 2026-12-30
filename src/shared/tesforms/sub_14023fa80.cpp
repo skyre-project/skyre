@@ -14,7 +14,7 @@ namespace {
 // Struct_14023fa80___vftable: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14023fa80___vftable {
     unsigned char _pad_0[0x14];
-    int unk14;  // 14
+    int formID;  // 14  src: GUESS (low) (field of BGSOutfit)
 };
 }
 
@@ -101,7 +101,7 @@ extern "C" int sub_14023fa80(Struct_14023fa80_entries* entries /* src: GUESS (me
                     InventoryEntryData* obj = (InventoryEntryData*)InventoryChanges_GetInventoryItem((InventoryChanges*)request->data, (TESBoundObject*)entry, 0);  // src: GUESS (medium) existing matching helper
                     int want;  // src: GUESS (low) expected value from request
                     if (!obj || !obj->extraLists || !InventoryEntryData_HasExtra(obj, 0x8e) ||
-                        (want = ((Struct_14023fa80___vftable*)request->__vftable)->unk14, sub_140228760(obj) != (unsigned)want)) {
+                        (want = ((Struct_14023fa80___vftable*)request->__vftable)->formID, sub_140228760(obj) != (unsigned)want)) {
                         if (MemoryManager_Instance_uiinitFence != 2)
                             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
                         BaseExtraList* m = (BaseExtraList*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);  // src: GUESS (medium) raw 0x20-byte block

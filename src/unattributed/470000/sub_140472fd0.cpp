@@ -10,7 +10,7 @@ struct Struct_140472fd0_bucket;
 namespace {
 // Struct_140472fd0_bucket: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140472fd0_bucket {
-    unsigned long long unk00;           // 00
+    unsigned long long key;           // 00  src: GUESS (medium)
     void* handler;                        // 08  src: GUESS (low)
     Struct_140472fd0_bucket* next;     // 10  src: GUESS (medium)
 };
@@ -33,7 +33,7 @@ extern "C" __int64 sub_140472fd0() {
         if (bucket->next) {
             Struct_140472fd0_bucket* cur = bucket;  // src: GUESS (medium) chain node walk
             ret = BGSProcedureTyped_kProcedureForceGreetParamTypes_ProcedureTypeName;
-            while (cur->unk00 != BGSProcedureTyped_kProcedureForceGreetParamTypes_ProcedureTypeName) {
+            while (cur->key != BGSProcedureTyped_kProcedureForceGreetParamTypes_ProcedureTypeName) {
                 cur = cur->next;
                 if ((char*)cur == (char*)mgr->endMarker)
                     return ret;  // src: GUESS (low)

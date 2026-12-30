@@ -9,7 +9,7 @@ namespace {
 // Struct_140338420_target_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140338420_target_2 {
     unsigned char _pad_0[0x204];
-    unsigned int unk204;  // 204
+    unsigned int stateFlags;  // 204  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140338420_target_2) == 0x208, "Struct_140338420_target_2 layout");
 }
@@ -40,7 +40,7 @@ extern "C" char sub_140338420(TESObjectREFR* self /* src: GUESS (medium) */, Opa
             // type byte 0x1A must be 0x3E for the object to qualify
             if (self->formType == 0x3E)
                 target = self;
-            if (target && ((((((Struct_140338420_target_2*)target)->unk204)) >> 1) & 1)) {
+            if (target && ((((((Struct_140338420_target_2*)target)->stateFlags)) >> 1) & 1)) {
                 BaseExtraList* sub = (BaseExtraList*)&target->extraList;  // src: GUESS (medium)
                 char* lock = (char*)&((ExtraDataList*)sub)->_lock;  // src: GUESS (medium)
                 BSReadWriteLock_LockForRead(lock);

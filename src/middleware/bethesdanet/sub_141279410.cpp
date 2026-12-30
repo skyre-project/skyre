@@ -7,7 +7,7 @@ namespace {
 // Struct_141279410_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141279410_p {
     unsigned char _pad_0[0x18];
-    long long unk18;  // 18
+    long long sortKey;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141279410_p) == 0x20, "Struct_141279410_p layout");
 }
@@ -47,8 +47,8 @@ extern "C" void sub_141279410(Elem* a, long long hole, long long top, Elem* valu
                 _InterlockedIncrement(&pc->use);
                 pc = pe->c;
             }
-            long long pkey = ((Struct_141279410_p*)pe->p)->unk18;
-            long long vkey = ((Struct_141279410_p*)value->p)->unk18;
+            long long pkey = ((Struct_141279410_p*)pe->p)->sortKey;
+            long long vkey = ((Struct_141279410_p*)value->p)->sortKey;
             relref(pc);
             relref(vc);
             if (pkey >= vkey)

@@ -11,7 +11,7 @@ struct Opaque_140242680_unused_a3;
 namespace {
 // Struct_140242680_out: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140242680_out {
-    void* unk00;  // 00
+    void* lipSynchAnim;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140242680_out) == 0x8, "Struct_140242680_out layout");
 }
@@ -36,5 +36,5 @@ void LipSynchAnimDB__DBTraits::Create(long long** src /* src: GUESS (medium) */,
     Opaque_140242680_unused_a3* unused_a3 /* src: GUESS (high) */ = (Opaque_140242680_unused_a3*)unused_a3__p;
     Struct_140242680_out* out /* src: GUESS (medium) */ = (Struct_140242680_out*)out__p;
     Guard g(src);
-    out->unk00 = LipSynchAnim_LoadFromStream(g.d);
+    out->lipSynchAnim = LipSynchAnim_LoadFromStream(g.d);
 }

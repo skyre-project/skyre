@@ -5,7 +5,7 @@ namespace {
 // Struct_1407a7a30_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407a7a30_a1 {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char unk30[0x8];           // 30  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1407a7a30_a1) == 0x38, "Struct_1407a7a30_a1 layout");
@@ -24,6 +24,6 @@ struct MemberGuard {
 }
 
 extern "C" char* sub_1407a7a30(Struct_1407a7a30_a1* state /* src: GUESS (low) */) {
-    MemberGuard g((char*)&state->unk28);
+    MemberGuard g((char*)&state->lock);
     return (char*)&state->unk30;
 }

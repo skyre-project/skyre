@@ -29,7 +29,7 @@ namespace {
 // Struct_140b57710_off: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140b57710_off {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long handle;  // 08  src: GUESS (medium)
 };
 }
 
@@ -50,7 +50,7 @@ namespace {
 // Struct_140b57710_e: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b57710_e {
     unsigned char _pad_0[0x5];
-    char unk05;  // 05
+    char ownerOffset;  // 05  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b57710_e) == 0x6, "Struct_140b57710_e layout");
 }
@@ -141,9 +141,9 @@ extern "C" void sub_140b57710(hkpWorld* self, hkpPhantom* phantom /* src: GUESS 
         int i = 0;
         if (0 < cnt) {
             do {
-                Struct_140b57710_e* e = (Struct_140b57710_e*)((Struct_140b57710_off*)((char*)off + a.data))->unk08;
+                Struct_140b57710_e* e = (Struct_140b57710_e*)((Struct_140b57710_off*)((char*)off + a.data))->handle;
                 if ((long long)e != (long long)&phantom->collidable.broadPhaseHandle.id) {
-                    hkWorld_updateFilterOnSinglePhantom(phantom, (void*)(e->unk05 + (long long)e), (long long)self->collisionFilter);
+                    hkWorld_updateFilterOnSinglePhantom(phantom, (void*)(e->ownerOffset + (long long)e), (long long)self->collisionFilter);
                     cnt = a.size;
                 }
                 i = i + 1;

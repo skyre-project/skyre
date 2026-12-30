@@ -13,7 +13,7 @@ namespace {
 // Struct_1410c7cc0_self: the part of an object this function uses; src: SHAPE (a view, used as bhkCharacterController by the code it comes from or goes to, field names from there)
 struct Struct_1410c7cc0_self {
     unsigned char _pad_0[0x1C0];
-    float unk1C0;  // 1C0
+    float surfaceVelocity;  // 1C0  src: GUESS (low)
     unsigned char _pad_1C4[0x80];
     float fallTime;  // 244
 };
@@ -97,7 +97,7 @@ void bhkCharacterStateInAir::Update(char* self__p /* src: GUESS (medium) */) {
         __m128 dir = bhkCharacterController_UpVecSC;
         ctx.f00 = _mm_loadu_ps((const float*)&self->forwardVec);
         __m128 v11_x = _mm_shuffle_ps(velocityModVec, velocityModVec, 0x00);
-        ctx.f50 = _mm_loadu_ps(&((Struct_1410c7cc0_self*)self)->unk1C0);
+        ctx.f50 = _mm_loadu_ps(&((Struct_1410c7cc0_self*)self)->surfaceVelocity);
         ctx.f64 = *(float*)&this->unk10;
         ctx.f10 = dir;
         ctx.f20 = dir;

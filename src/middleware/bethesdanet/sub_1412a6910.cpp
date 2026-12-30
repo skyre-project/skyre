@@ -9,7 +9,7 @@ namespace {
 // Struct_1412a6910_req: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412a6910_req {
     unsigned char _pad_0[0x80];
-    void* unk80;  // 80
+    void* callback;  // 80  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412a6910_req) == 0x88, "Struct_1412a6910_req layout");
 }
@@ -131,7 +131,7 @@ extern "C" void sub_1412a6910(char** owner /* src: GUESS (medium) */, char* oper
     }
 
     unsigned int count = arr.size;
-    void* fn = req->unk80;
+    void* fn = req->callback;
     if (fn) {
         char* keyCopy = operationId;
         int resCopy = res;

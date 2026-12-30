@@ -10,7 +10,7 @@ namespace {
 // Struct_140d91f90_unk118: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d91f90_unk118 {
     unsigned char _pad_0[0x180];
-    Struct_140d91f90_v1* unk180;  // 180
+    Struct_140d91f90_v1* editorKit;  // 180  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d91f90_unk118) == 0x188, "Struct_140d91f90_unk118 layout");
 }
@@ -19,17 +19,17 @@ namespace {
 // Struct_140d91f90_v1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d91f90_v1 {
     unsigned char _pad_0[0x28];
-    void* unk28;  // 28
+    void* compositionString;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d91f90_v1) == 0x30, "Struct_140d91f90_v1 layout");
 }
 extern "C" void GRefCountNTSImpl_Release(void* p);  // 140cf3270
 
 extern "C" long long sub_140d91f90(GFxEditTextCharacter* self) {
-    Struct_140d91f90_v1* unk180 = ((Struct_140d91f90_unk118*)self->textDocView)->unk180;
+    Struct_140d91f90_v1* unk180 = ((Struct_140d91f90_unk118*)self->textDocView)->editorKit;
     if (!unk180)
         return -1;
-    GFxTextCompositionString* unk28 = (GFxTextCompositionString*)unk180->unk28;
+    GFxTextCompositionString* unk28 = (GFxTextCompositionString*)unk180->compositionString;
     if (!unk28)
         return -1;
     ++unk28->RefCount;

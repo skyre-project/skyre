@@ -9,7 +9,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 namespace {
 // Struct_140182920_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140182920_self {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     long long next;                    // 08  src: GUESS (low) (field of ExtraDistantData)
     long long landNormal;                    // 10  src: GUESS (low) (field of ExtraDistantData)
     unsigned int distance;                 // 18  src: GUESS (low)
@@ -38,7 +38,7 @@ void* ExtraDistantData::Construct_140182920() {
     SKD_FN(140182920);
     Struct_140182920_self* self = (Struct_140182920_self*)this;
     self->distance = 0x3F7851ECu;
-    self->unk00 = vtbl_1417ed450;
+    self->vtbl = vtbl_1417ed450;
     self->next = 0;
     self->landNormal = 0;
     return self;

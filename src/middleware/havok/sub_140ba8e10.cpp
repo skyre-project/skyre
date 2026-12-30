@@ -6,7 +6,7 @@ namespace {
 // Struct_140ba8e10_v: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ba8e10_v {
     unsigned char _pad_0[0x28];
-    float unk28;  // 28
+    float existanceTime;  // 28  src: GUESS (low) (field of hkpGunProjectile)
 };
 static_assert(sizeof(Struct_140ba8e10_v) == 0x2C, "Struct_140ba8e10_v layout");
 }
@@ -28,7 +28,7 @@ extern "C" void sub_140ba8e10(hkpProjectileGun* self /* src: GUESS (high) */, fl
     for (long long i = 0; i < n; ++i) {
         char* arr = (char*)self->projectiles.data;
         Struct_140ba8e10_v* v = (Struct_140ba8e10_v*)((char**)arr)[i];
-        if (dt < v->unk28)
+        if (dt < v->existanceTime)
             hkpGunProjectile_destroy(v);
     }
 }

@@ -427,7 +427,7 @@ extern "C" long long bhkUnaryAction_SaveBinary(bhkUnaryAction* self /* src: GUES
 namespace {
 // Struct_1410bddf0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410bddf0_node {
-    unsigned long long unk00;           // 00
+    unsigned long long key;           // 00  src: GUESS (medium)
     void* bucket;                        // 08  src: GUESS (low)
     void* next;                        // 10  src: GUESS (medium)
 };
@@ -663,7 +663,7 @@ void bhkLiquidAction::Update(float dt /* src: GUESS (medium) */) {
 void* bhkLiquidAction::Clone(void* data /* src: GUESS (low) */) {
     SKD_FN(1410be910);
     ModuleTlsBlock** tls = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium)
-    int* tagSlot = (int*)&tls[g_tls_index]->allocTag;  // per-thread tag slot, scoped below (src: GUESS (low))
+    int* tagSlot = (int*)&tls[g_tls_index]->memContext;  // per-thread tag slot, scoped below (src: GUESS (low))
     TagScope guard(tagSlot, 0x31);  // src: GUESS (low)
     if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
@@ -804,7 +804,7 @@ unsigned long long* bhkLiquidAction::SetTargetObject(unsigned long long key /* s
     if (g_bhkLiquidAction_pScatterEntry_2) {
         node = &((Struct_1410bddf0_node*)g_bhkLiquidAction_pScatterEntry_2)[((unsigned long long)(g_bhkLiquidAction_int - 1) & (unsigned long long)*(unsigned*)&hashOut)];
         if (node->next) {
-            while (node->unk00 != key) {
+            while (node->key != key) {
                 node = (Struct_1410bddf0_node*)node->next;
                 if ((void*)node == g_bhkLiquidAction_pScatterEntry) goto miss;
             }
@@ -867,7 +867,7 @@ bhkLiquidAction* bhkLiquidAction::Create_1410bee10() {
     SKD_FN(1410bee10);
     // Per-thread block; the 0x768 slot is tagged for the duration of the allocation.
     ModuleTlsBlock* base = (ModuleTlsBlock*)*(void**)((char*)__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium)
-    TagScope_1410bee10 tagScope((unsigned*)&base->allocTag);  // src: GUESS (medium)
+    TagScope_1410bee10 tagScope((unsigned*)&base->memContext);  // src: GUESS (medium)
     // One-time init of the MM singleton, guarded by the DAT_14369ac98 state word.
     if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));

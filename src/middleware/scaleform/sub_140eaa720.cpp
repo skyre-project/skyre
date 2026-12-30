@@ -7,7 +7,7 @@
 namespace {
 // Struct_140eaa720_result: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140eaa720_result {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned int refCount;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     unsigned long long filePath;  // 10  src: GUESS (medium)
@@ -29,9 +29,9 @@ extern "C" GFile* sub_140eaa720(void* path /* src: GUESS (medium) */, int openMo
     Struct_140eaa720_result* result = (Struct_140eaa720_result*)GMemory_pGlobalHeap->vtbl->Alloc_A(GMemory_pGlobalHeap, 0x38, 0);
     Struct_140eaa720_result* fileRef = result;
     if (result) {
-        result->unk00 = GRefCountImplCore_vftable;
+        result->vtbl = GRefCountImplCore_vftable;
         result->refCount = 1;
-        result->unk00 = GFILEFile_vftable;
+        result->vtbl = GFILEFile_vftable;
         GString_ctor_fc640(&result->filePath, (unsigned long long*)path);
         fileRef->openMode = openMode;
         GFILEFile_init(fileRef);

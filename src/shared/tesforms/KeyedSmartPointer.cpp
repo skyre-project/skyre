@@ -7,7 +7,7 @@ namespace {
 // Struct_1411f52d0_oldRef: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1411f52d0_oldRef {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];  // 28  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411f52d0_oldRef) == 0x30, "Struct_1411f52d0_oldRef layout");
 }
@@ -15,7 +15,7 @@ namespace {
 // Struct_1411f52d0_newRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411f52d0_newRef {
     unsigned char _pad_0[0x28];
-    int unk28;  // 28
+    int refCount;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411f52d0_newRef) == 0x2C, "Struct_1411f52d0_newRef layout");
 }
@@ -36,9 +36,9 @@ void* KeyedSmartPointer::Construct_1411f52d0(void* src__p) {
     if (newRef != oldRef) {
         // take a reference on the new pointee before dropping the old one
         if (newRef)
-            _InterlockedIncrement((volatile long*)&newRef->unk28);
+            _InterlockedIncrement((volatile long*)&newRef->refCount);
         self->target = newRef;
-        if (oldRef && _InterlockedExchangeAdd((volatile long*)((Struct_1411f52d0_oldRef*)oldRef)->unk28, -1) == 1)
+        if (oldRef && _InterlockedExchangeAdd((volatile long*)((Struct_1411f52d0_oldRef*)oldRef)->refCount, -1) == 1)
             ((PolymorphicObject*)oldRef)->DeletingDtor(1);
     }
     return self;  // src: GUESS (low)

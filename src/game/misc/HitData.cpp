@@ -84,7 +84,7 @@ namespace {
 // Struct_1407efca0_VATSCommand: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1407efca0_VATSCommand {
     unsigned char _pad_0[0x8];
-    unsigned char unk08;  // 08
+    unsigned char shotCount;  // 08  src: GUESS (medium)
 };
 }
 
@@ -101,7 +101,7 @@ namespace {
 // Struct_1407efac0_ownerRef: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407efac0_ownerRef {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int refHandle;  // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407efac0_ownerRef) == 0x10, "Struct_1407efac0_ownerRef layout");
 }
@@ -131,7 +131,7 @@ namespace {
 // Struct_1407efac0_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407efac0_ref {
     unsigned char _pad_0[0x1A];
-    unsigned char unk1A;  // 1A
+    unsigned char formType;  // 1A  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407efac0_ref) == 0x1B, "Struct_1407efac0_ref layout");
 }
@@ -591,7 +591,7 @@ struct Rec {
 // sub_1407efac0: conditional lookup via sub_14017ebe0, dispatch to sub_1407efca0, then release the looked-up ref.
 void HitData::InitializeHitData(char* ownerRef /* src: GUESS (low) */) {
     SKD_FN(1407efac0);
-    if (ownerRef && ((Struct_1407efac0_ownerRef*)ownerRef)->unk0C) {
+    if (ownerRef && ((Struct_1407efac0_ownerRef*)ownerRef)->refHandle) {
         RefGuard guard;  // src: GUESS (medium)
         guard.p = 0;
         char* looked = 0;  // src: GUESS (medium)
@@ -603,7 +603,7 @@ void HitData::InitializeHitData(char* ownerRef /* src: GUESS (low) */) {
             PlayerCharacter* player = g_pPlayer;  // src: GUESS (low)
             Actor* target = 0;  // src: GUESS (medium)
             // Only form type 0x3E is passed through as the target.
-            if (ref->unk1A == 0x3E)
+            if (ref->formType == 0x3E)
                 target = (Actor*)ref;
             InventoryEntryData* weapon = player->currentProcess->GetCurrentWeapon(0);  // src: GUESS (medium)
             this->InitializeHitData((char*)player, target, (char**)weapon, false);
@@ -681,7 +681,7 @@ void HitData::InitializeHitData(char* aggr /* src: GUESS (high) attacker ref */,
         float d = ItemChange_GetModifiedAttackDamage(weapon, aggr ? &static_cast<ActorValueOwner&>(*(Actor*)aggr) : 0, m, bash);  // src: GUESS (medium) weapon base damage
         *dmg = d;
         if (power) {
-            unsigned char n = ((Struct_1407efca0_VATSCommand*)(*(char**)&this->VATSCommand))->unk08;  // src: GUESS (low) power attack level
+            unsigned char n = ((Struct_1407efca0_VATSCommand*)(*(char**)&this->VATSCommand))->shotCount;  // src: GUESS (low) power attack level
             if (n > 1) *dmg = (float)n * d;
         }
         if (!this->VATSCommand) goto scaled;

@@ -11,7 +11,7 @@ namespace {
 // Struct_140de0970_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140de0970_a1 {
     unsigned char _pad_0[0x6B];
-    unsigned char unk6B;  // 6B
+    unsigned char colorAlpha;  // 6B  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140de0970_a1) == 0x6C, "Struct_140de0970_a1 layout");
 }
@@ -25,7 +25,7 @@ extern "C" char sub_140de0970(GVClass_141a3a290* filterBase /* src: GUESS (mediu
     const char* name = **propName;
 
     if (strcmp(name, "alpha") == 0) {
-        uint8_t alpha = ((Struct_140de0970_a1*)filterBase)->unk6B;
+        uint8_t alpha = ((Struct_140de0970_a1*)filterBase)->colorAlpha;
         float val = alpha ? ((float)alpha / kFloat_255) : 0.0f;
         if (*(unsigned char*)valueSlot >= 5u)
             GASValue_DropRefs((unsigned char*)valueSlot);

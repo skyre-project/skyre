@@ -58,7 +58,7 @@ static_assert(sizeof(Struct_1406b8fa0_nodes) == 0x200, "Struct_1406b8fa0_nodes l
 namespace {
 // Struct_1406b8fa0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406b8fa0_self {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     int lock;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     unsigned char freeHead[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
@@ -74,7 +74,7 @@ static_assert(sizeof(Struct_1406b8fa0_self) == 0x3C8, "Struct_1406b8fa0_self lay
 namespace {
 // Struct_1406bc1d0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406bc1d0_obj {
-    char* unk00;  // 00
+    char* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];
     unsigned char entries[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
@@ -85,7 +85,7 @@ namespace {
 // Struct_1409ec060_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409ec060_self {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char pool[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409ec060_self) == 0x20, "Struct_1409ec060_self layout");
 }
@@ -248,7 +248,7 @@ BSTStaticFreeList* BSTStaticFreeList::ActorMovementMessageMap() {
 
     *lock = 0;
     *head = nullptr;
-    self->unk00 = vtbl_14191c5e0;
+    self->vtbl = vtbl_14191c5e0;
 
     Struct_1406b8fa0_nodes* nodes = (Struct_1406b8fa0_nodes*)&self->nodes;  // src: GUESS (high) — node pool starts at +0x18
     EHVectorConstructorIterator(nodes, 0x20, 0x10, (void(__cdecl*)(void*))sub_1406b8f90, EmptyFunction_ba8c0);
@@ -555,9 +555,9 @@ BSTStaticFreeList* BSTStaticFreeList::ActorMovementMessageMap() {
 void* BSTStaticFreeList::DeletingDtor_ActorMovementMessageMap(unsigned int flags) {
     SKD_FN(1406bc1d0);
     Struct_1406bc1d0_obj* obj = (Struct_1406bc1d0_obj*)this;  // src: GUESS (medium) (same object as self, byte view for field offsets)
-    obj->unk00 = BSTStaticFreeList_ActorMovementMessageMap_16_RawMessageHandlerWrapperType_16_vftable;
+    obj->vtbl = BSTStaticFreeList_ActorMovementMessageMap_16_RawMessageHandlerWrapperType_16_vftable;
     CRT_EHVectorDestructorIterator(&obj->entries, 0x20, 0x10, EmptyFunction_ba8c0);  // 16-element pool of 0x20-byte entries at +0x18 (src: GUESS (low))
-    obj->unk00 = BSTFreeList_ActorMovementMessageMap_16_RawMessageHandlerWrapperType_vftable;
+    obj->vtbl = BSTFreeList_ActorMovementMessageMap_16_RawMessageHandlerWrapperType_vftable;
     if (flags & 1)
         operator_delete_sized(obj, 0x218);  // flags bit 0: free the object
     return obj;  // src: GUESS (low)
@@ -573,7 +573,7 @@ BSTStaticFreeList* BSTStaticFreeList::Construct_1409ec060() {
         self->lock = 0;
         self->free = 0;
         *(void**)self = BSTStaticFreeList_DelayFunctor_BSTSmartPointerIntrusiveRefCount_512_vftable;
-        char* pool = (char*)((Struct_1409ec060_self*)self)->unk18;  // src: GUESS (medium) inline node storage starts at +0x18
+        char* pool = (char*)((Struct_1409ec060_self*)self)->pool;  // src: GUESS (medium) inline node storage starts at +0x18
         EHVectorConstructorIterator(pool, 0x10, 0x200, sub_1409ebf50, EmptyFunction_ec880);
         self->free = pool;
         // spin lock at +8 guards the free list
@@ -604,7 +604,7 @@ BSTStaticFreeList* BSTStaticFreeList::DeletingDtor_FunctionMessage(unsigned int 
     SKD_FN(1414c88f0);
     // first vtable: static free list; storage starts at +0x18
     *(char**)this = BSTStaticFreeList_BSScript_Internal_FunctionMessage_1024_vftable;
-    CRT_EHVectorDestructorIterator(((Struct_1409ec060_self*)this)->unk18, 0x20, 0x400, (void (*)(void*))EmptyFunction_c72b0);  // src: GUESS (low)
+    CRT_EHVectorDestructorIterator(((Struct_1409ec060_self*)this)->pool, 0x20, 0x400, (void (*)(void*))EmptyFunction_c72b0);  // src: GUESS (low)
     *(char**)this = BSTFreeList_BSScript_Internal_FunctionMessage_vftable;
     // bit 0 of the flag requests a delete of self
     if (freeAfterInit & 1)

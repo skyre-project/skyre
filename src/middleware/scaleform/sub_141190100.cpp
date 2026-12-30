@@ -8,7 +8,7 @@ namespace {
 // Struct_141190100_self_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_141190100_self_h {
     unsigned char _pad_0[0x148];
-    unsigned char unk148[0x8];  // 148
+    unsigned char vertexShaders[0x8];  // 148  src: GUESS (medium)
 };
 }
 
@@ -17,7 +17,7 @@ extern "C" void sub_141190100(GVClass_141ab7768* self, int index) {
     if (self->vertexShaderIndex != idx) {
         self->vertexShaderIndex = idx;
         void* target = self->deviceContext;
-        void* item = ((void**)((Struct_141190100_self_h*)self)->unk148)[(intptr_t)idx];
+        void* item = ((void**)((Struct_141190100_self_h*)self)->vertexShaders)[(intptr_t)idx];
         ((void (*)(void*, void*, uint64_t, uint64_t))(*(ID3D11DeviceContext_vtbl**)target)->VSSetShader)(target, item, 0, 0);
     }
 }

@@ -59,7 +59,7 @@ struct Struct_14121cd50_ownerSlot {
 namespace {
 // Struct_14121d090_self: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14121d090_self {
-    void* unk00;                        // 00
+    void* owner;                        // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];         // 08
 };
 }
@@ -285,9 +285,9 @@ namespace {
 // Struct_14121d070_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14121d070_a1 {
     unsigned char _pad_0[0x3C];
-    float unk3C;  // 3C
+    float elapsedTime;  // 3C  src: GUESS (low)
     unsigned char _pad_40[0x54];
-    float unk94;  // 94
+    float errorTimeThreshold;  // 94  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14121d070_a1) == 0x98, "Struct_14121d070_a1 layout");
 }
@@ -663,7 +663,7 @@ long long MovementPathManagerAgentStaticAvoider::Update() {
     outResult = 0;
     outFlag = 0;
     // self is the subobject at +0x18; the owning object sits 0x18 bytes before it
-    MovementPathManagerAgentStaticAvoider* owner = (MovementPathManagerAgentStaticAvoider*)((Struct_14121d090_self*)self)[-1].unk00;  // src: GUESS (medium)
+    MovementPathManagerAgentStaticAvoider* owner = (MovementPathManagerAgentStaticAvoider*)((Struct_14121d090_self*)self)[-1].owner;  // src: GUESS (medium)
     ((void (*)(void*, void*))(*(MovementPathManagerAgentStaticAvoider_vtbl**)(owner))->GetPipelineStageInterface)(owner, &outResult);
     float timeOffset = fTotalTimePadding_Pathfinding + outer->errorTimeThreshold;  // src: GUESS (low)
     long long status = sub_141250d90(&outer->sampleTrail[0], &outResult, timeOffset);  // src: GUESS (low)
@@ -828,7 +828,7 @@ void MovementPathManagerAgentStaticAvoider::ClearPath() {
 bool MovementPathManagerAgentStaticAvoider::GetHadTimeToFindErrors_14121d070() {
     SKD_FN(14121d070);
     Struct_14121d070_a1* avoider = (Struct_14121d070_a1*)this;
-    return (fTotalTimePadding_Pathfinding + avoider->unk94) < avoider->unk3C;
+    return (fTotalTimePadding_Pathfinding + avoider->errorTimeThreshold) < avoider->elapsedTime;
 }
 
 // sub_14121c750  name: MovementPathManagerAgentStaticAvoider::Init  // src: FO4_PDB (order: between 14121c720 and 14121c770; same size, bytes nearly identical, no other candidate close, 2 direct neighbours paired; FO4 size 12, here 12)

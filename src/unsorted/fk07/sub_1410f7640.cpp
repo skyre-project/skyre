@@ -9,7 +9,7 @@ namespace {
 // Struct_1410f7640_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410f7640_self {
     unsigned char _pad_0[0x28];
-    void* unk28;  // 28
+    void* vertexHead;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410f7640_self) == 0x30, "Struct_1410f7640_self layout");
 }
@@ -30,7 +30,7 @@ extern "C" int sub_1410f7640(Struct_1410f7640_self* self, const __m128* plane, f
     *(uint64_t*)counts = 0;
     *(uint64_t*)mm = 0;
 
-    for (VertexNode* node = (VertexNode*)self->unk28; node; node = node->next) {
+    for (VertexNode* node = (VertexNode*)self->vertexHead; node; node = node->next) {
         __m128 prod = _mm_mul_ps(node->pos, *plane);
         __m128 z = _mm_shuffle_ps(prod, prod, 0xAA);
         z = _mm_add_ss(z, _mm_set_ss(((const float*)plane)[3]));

@@ -11,7 +11,7 @@ struct NiPoint3;
 namespace {
 // Struct_141242160_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141242160_data_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char builder[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char _pad_8[0x40];
 };
 static_assert(sizeof(Struct_141242160_data_el) == 0x48, "Struct_141242160_data_el layout");
@@ -43,7 +43,7 @@ extern "C" unsigned sub_141242160(clib::BSScrapArray<void>* scrapOwner /* src: G
         valueCopy[0] = aP1[0];
         valueCopy[1] = aP1[1];
         valueCopy[2] = aP1[2];
-        BSPathBuilder_ctor_03cd0(((Struct_141242160_data_el*)scrapOwner->data)[(uintptr_t)slotIndex].unk00, tempObj, (const NiPoint3*)valueCopy);  // src: GUESS (low)
+        BSPathBuilder_ctor_03cd0(((Struct_141242160_data_el*)scrapOwner->data)[(uintptr_t)slotIndex].builder, tempObj, (const NiPoint3*)valueCopy);  // src: GUESS (low)
         BSPathingLocation_dtor_b6ab0(tempObj);
     }
     BSPathingLocation_dtor_b6ab0(aP0);

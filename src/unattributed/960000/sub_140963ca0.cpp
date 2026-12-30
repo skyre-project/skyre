@@ -6,15 +6,15 @@ namespace {
 // Struct_140963ca0_a: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140963ca0_a {
     unsigned char _pad_0[0x48];
-    int unk48;  // 48
+    int sortKey;  // 48  src: GUESS (medium)
     unsigned char _pad_4C[0x4];
 };
 static_assert(sizeof(Struct_140963ca0_a) == 0x50, "Struct_140963ca0_a layout");
 }
 
 extern "C" int sub_140963ca0(const Struct_140963ca0_a* a, const Struct_140963ca0_a* b) {
-    int pa = (const int)a->unk48;
-    int pb = (const int)b->unk48;
+    int pa = (const int)a->sortKey;
+    int pb = (const int)b->sortKey;
     return pa > pb ? 1 : pa < pb ? -1
                                  : 0;
 }

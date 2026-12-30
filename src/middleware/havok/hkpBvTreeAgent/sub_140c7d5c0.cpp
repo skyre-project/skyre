@@ -13,7 +13,7 @@ namespace {
 // Struct_140c7d5c0_b: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c7d5c0_b {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* agent;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c7d5c0_b) == 0x10, "Struct_140c7d5c0_b layout");
 }
@@ -23,7 +23,7 @@ extern "C" long long sub_140c7d5c0(hkpBvTreeAgent* self, long long flags /* src:
     Struct_140c7d5c0_b* b = (Struct_140c7d5c0_b*)p->collisionPartners.data;
     char* e = (char*)&((Struct_140c7d5c0_140c7d5c0_el*)b)[(long long)p->collisionPartners.size];
     for (; (char*)b != e; ++b) {
-        void* obj = b->unk08;
+        void* obj = b->agent;
         if (obj)
             (*(void (**)(void*, long long))(*(char**)obj + 0x38))(obj, flags);
     }

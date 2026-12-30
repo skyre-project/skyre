@@ -23,7 +23,7 @@ namespace {
 // Struct_140ec7160_src: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ec7160_src {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;                 // 10
+    unsigned int flags;                 // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ec7160_src) == 0x14, "Struct_140ec7160_src layout");
 }
@@ -101,7 +101,7 @@ namespace {
 // Struct_140ec7140_lz4State: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ec7140_lz4State {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;                 // 08
+    unsigned int endOffset;                 // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ec7140_lz4State) == 0xC, "Struct_140ec7140_lz4State layout");
 }
@@ -142,7 +142,7 @@ BSResource__CompressedArchiveStream* BSResource__CompressedArchiveStream::Compre
     BSResource_ArchiveStream_ctor_c6990(this, src);
     this->data = 0;
     *(void**)this = vtbl_141a43cf8;
-    unsigned add = ((Struct_140ec7160_src*)src)->unk10 & 0xff0u; // src: GUESS (medium) source mode bits
+    unsigned add = ((Struct_140ec7160_src*)src)->flags & 0xff0u; // src: GUESS (medium) source mode bits
     unsigned cur; // src: GUESS (medium) snapshot of flag word for CAS retry
     do {
         cur = *(volatile unsigned*)&this->flags;
@@ -404,7 +404,7 @@ unsigned BSResource__CompressedArchiveStream::GetRemainingSize() {
     Struct_140ec7140_lz4State* lz4State = (Struct_140ec7140_lz4State*)*(char**)&this->data;  // src: GUESS (medium)
     if (!lz4State)
         return this->totalSize;
-    return lz4State->unk08 - this->startOffset;
+    return lz4State->endOffset - this->startOffset;
 }
 
 // sub_140ec7af0  name: BSResource::CompressedArchiveStream::DoRead  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x6 of BSResource::Stream; 1 of 1 other sourced functions in this slot have the name)

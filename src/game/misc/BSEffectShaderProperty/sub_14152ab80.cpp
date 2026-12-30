@@ -10,7 +10,7 @@ namespace {
 // Struct_14152ab80_material_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14152ab80_material_2 {
     unsigned char _pad_0[0x54];
-    unsigned int unk54;  // 54
+    unsigned int alpha;  // 54  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14152ab80_material_2) == 0x58, "Struct_14152ab80_material_2 layout");
 }
@@ -50,7 +50,7 @@ namespace {
 // Struct_14152ab80_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14152ab80_node {
     unsigned char _pad_0[0x118];
-    void* unk118;  // 118
+    void* children;  // 118  src: GUESS (medium)
     unsigned char _pad_120[0x2];
     unsigned short childCount;  // 122  src: GUESS (low)
     unsigned char _pad_124[0x4];
@@ -75,7 +75,7 @@ extern "C" unsigned int sub_14152ab80(Struct_14152ab80_self* self /* src: GUESS 
                         prop->SetMaterial(material, true);
                         material = prop->material;
                     }
-                    (((Struct_14152ab80_material_2*)material)->unk54) = *value;
+                    (((Struct_14152ab80_material_2*)material)->alpha) = *value;
                 }
             }
         }
@@ -88,7 +88,7 @@ extern "C" unsigned int sub_14152ab80(Struct_14152ab80_self* self /* src: GUESS 
     if (childCount) {
         size_t childOffset /* src: GUESS (high) */ = 0;
         while (result != 1) {
-            result = sub_14152ab80((Struct_14152ab80_self*)(*(char**)((char*)node->unk118 + childOffset)), value);
+            result = sub_14152ab80((Struct_14152ab80_self*)(*(char**)((char*)node->children + childOffset)), value);
             ++i;
             childOffset += 8;
             if (i >= childCount)

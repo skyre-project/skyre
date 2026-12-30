@@ -9,7 +9,7 @@ namespace {
 // Struct_140551700_record: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140551700_record {
     unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
+    unsigned short byteSize;  // 08  src: GUESS (medium)
     unsigned char _pad_A[0x6];
 };
 static_assert(sizeof(Struct_140551700_record) == 0x10, "Struct_140551700_record layout");
@@ -28,7 +28,7 @@ extern "C" unsigned int DAT_14325a844;
 
 extern "C" long long sub_140551700(Struct_140551700_record* record /* src: GUESS (low) */, unsigned int key /* src: GUESS (low) */) {
     try {
-        unsigned int key16 = record->unk08;  // src: GUESS (medium) 16-bit key at +8
+        unsigned int key16 = record->byteSize;  // src: GUESS (medium) 16-bit key at +8
         hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);  // src: GUESS (medium) per-thread slot
         void* dispatcher = tls->heap;  // src: GUESS (medium) object stored at TLS +0x58
         if ((unsigned short)key16 != 0xFFFF)

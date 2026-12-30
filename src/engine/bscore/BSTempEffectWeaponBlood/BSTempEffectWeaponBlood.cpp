@@ -19,8 +19,8 @@ struct Struct_1404b5d00_unk10_el {
 namespace {
 // Struct_1404b5d00_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404b5d00_entry {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long key;                    // 00  src: GUESS (medium)
+    long long effect;                    // 08  src: GUESS (medium)
     long long next;                    // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404b5d00_entry) == 0x18, "Struct_1404b5d00_entry layout");
@@ -123,8 +123,8 @@ void BSTempEffectWeaponBlood::ClearEffectForWeapon() {
         if (entry->next != 0) {
             // walk the bucket chain; PTR_DAT_1420b2f78 is the end sentinel
             do {
-                if (entry->unk00 == (long long)this) {
-                    value = (BSTempEffectWeaponBlood*)entry->unk08;
+                if (entry->key == (long long)this) {
+                    value = (BSTempEffectWeaponBlood*)entry->effect;
                     if (value != 0) {
                         // hold a reference for the scope of this call
                         _InterlockedIncrement((volatile long*)&value->_refCount);

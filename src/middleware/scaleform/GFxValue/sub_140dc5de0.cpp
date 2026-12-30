@@ -23,7 +23,7 @@ static_assert(sizeof(Struct_140dc5de0_a2) == 0x558, "Struct_140dc5de0_a2 layout"
 namespace {
 // Struct_140dc5de0_v7: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140dc5de0_v7 {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned int contextRefs;  // 10  src: GUESS (low)
     unsigned char _pad_14[0xC];
@@ -115,7 +115,7 @@ extern "C" GASFunctionRef* sub_140dc5de0(GASFunctionRef* functionRef, Struct_140
     if (pthis) {
         prototype = (Struct_140dc5de0_v8*)GASGlobalContext_GetPrototype((char*)object, 1);
         GASObject_ctor_10ff0((Obj*)pthis, (void**)&stringContext);
-        pthis->unk00 = GASSelection_vftable;
+        pthis->vtbl = GASSelection_vftable;
         pthis->interfaceVtable = GASSelection_vftable_GASObjectInterface;
         if (pthis->prototype == 0) {
             *(unsigned char*)&flags = 3;
@@ -144,12 +144,12 @@ extern "C" GASFunctionRef* sub_140dc5de0(GASFunctionRef* functionRef, Struct_140
         pthis->unk88 = 0;
         pthis->unk90 = 0;
         pthis->unkA0 = 0;
-        pthis->unk00 = GASPrototype_GASSelection_GASEnvironment_vftable;
+        pthis->vtbl = GASPrototype_GASSelection_GASEnvironment_vftable;
         pthis->interfaceVtable = GASPrototype_GASSelection_GASEnvironment_vftable_20;
         pthis->membersVtable = GASPrototype_GASSelection_GASEnvironment_vftable_68;
         GASObject_SetConstMemberRaw((char*)&pthis->membersVtable, (char*)pthis, (long long**)&stringContext, functionRef);
         *(unsigned char*)&flagsOrObject = 1;
-        pthis->unk00 = DAT_141a36948;
+        pthis->vtbl = DAT_141a36948;
         pthis->interfaceVtable = DAT_141a36990;
         pthis->membersVtable = DAT_141a36a38;
         GASPrototypeBase_InitFunctionMembers((unsigned long long)&pthis->membersVtable, (long long)pthis, (long long*)&stringContext,

@@ -7,9 +7,9 @@ namespace {
 // Struct_140e59820_obj_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e59820_obj_2 {
     unsigned char _pad_0[0xC8];
-    void* unkC8;  // C8
+    void* functionStats;  // C8  src: GUESS (low)
     unsigned char _pad_D0[0x38];
-    void* unk108;  // 108
+    void* memoryItems;  // 108  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e59820_obj_2) == 0x110, "Struct_140e59820_obj_2 layout");
 }
@@ -192,14 +192,14 @@ extern "C" void* sub_140e59820(GFxAmpProfileFrame* self /* src: GUESS (medium) *
         }
     }
 
-    Arr10_32* listC8 = (Arr10_32*)(((Struct_140e59820_obj_2*)obj)->unkC8);  // src: GUESS (low)
+    Arr10_32* listC8 = (Arr10_32*)(((Struct_140e59820_obj_2*)obj)->functionStats);  // src: GUESS (low)
     for (uint64_t i = 0; i < listC8->size; ++i) {  // src: GUESS (medium)
         listC8->data[i].val10 /= divisor;
         listC8->data[i].val18 /= divisor;
     }
 
     // three sub-trees at +0x108, +0x110, +0x118; each has a counter and child items
-    SubTree* tree108 = (SubTree*)(((Struct_140e59820_obj_2*)obj)->unk108);  // src: GUESS (medium)
+    SubTree* tree108 = (SubTree*)(((Struct_140e59820_obj_2*)obj)->memoryItems);  // src: GUESS (medium)
     tree108->count /= divisor;
     for (uint64_t i = 0; i < tree108->size; ++i) {  // src: GUESS (medium)
         GFxAmpMemItem_operator(tree108->items[i], divisor);

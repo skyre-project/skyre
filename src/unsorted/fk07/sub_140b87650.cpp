@@ -34,7 +34,7 @@ static_assert(sizeof(Struct_140b87650_obj) == 0x108, "Struct_140b87650_obj layou
 namespace {
 // Struct_140b87650_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b87650_self {
-    Struct_140b87650_unk00* unk00;  // 00
+    Struct_140b87650_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned long long userData;  // 10  src: GUESS (medium)
 };
@@ -61,7 +61,7 @@ __forceinline void* hkAlloc(unsigned int nbytes) {
 }  // namespace
 
 extern "C" void* sub_140b87650(Struct_140b87650_self* self) {
-    int type = (*(int (**)(void*))(self->unk00)->unk58)(self);
+    int type = (*(int (**)(void*))(self->vtbl)->unk58)(self);
     switch (type) {
     case 2: {
         Struct_140b87650_obj* obj = (Struct_140b87650_obj*)hkpLimitedHingeConstraintData_ctor(hkAlloc(0x110));

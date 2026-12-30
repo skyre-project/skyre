@@ -67,7 +67,7 @@ extern "C" unsigned sub_1409b37f0(clib::SkyrimScript__FragmentSystem* self /* sr
                                   void* const* valueA /* src: GUESS (low) */,
                                   void* const* valueB /* src: GUESS (low) */) {
     ModuleTlsBlock** threadLocals = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium) TLS block table
-    TagScope tag((unsigned*)&threadLocals[g_tls_index]->allocTag);  // src: GUESS (medium) RAII tag set now, restored on return
+    TagScope tag((unsigned*)&threadLocals[g_tls_index]->memContext);  // src: GUESS (medium) RAII tag set now, restored on return
     BSRecursiveLock_Lock(&self->unk0A0, 0);
     Struct_1409b37f0_ref* ref = nullptr;  // src: GUESS (medium) pair holder filled by sub_1409b5d90
     SkyrimScript_FragmentSystem_GetOrCreateSceneFragments(self, flags, &ref);

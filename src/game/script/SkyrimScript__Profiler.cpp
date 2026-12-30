@@ -12,8 +12,8 @@ struct Opaque_1409c3f30_oldValue;
 namespace {
 // Struct_1409c3f30_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1409c3f30_entry {
-    unsigned long long unk00;           // 00
-    void* unk08;                        // 08
+    unsigned long long handle;           // 00  src: GUESS (medium)
+    void* log;                        // 08  src: GUESS (medium)
     void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409c3f30_entry) == 0x18, "Struct_1409c3f30_entry layout");
@@ -62,8 +62,8 @@ int SkyrimScript__Profiler::MoveEntryAndErase(unsigned long long key /* src: GUE
         Struct_1409c3f30_entry* entry = &((Struct_1409c3f30_entry*)entries)[(bucket & (unsigned)(this->objectLogs.capacity - 1))];  // src: GUESS (medium)
         if (entry->next != nullptr) {
             for (;;) {
-                if (entry->unk00 == key) {
-                    Opaque_1409c3f30_oldValue* oldValue = (Opaque_1409c3f30_oldValue*)entry->unk08;  // src: GUESS (medium)
+                if (entry->handle == key) {
+                    Opaque_1409c3f30_oldValue* oldValue = (Opaque_1409c3f30_oldValue*)entry->log;  // src: GUESS (medium)
                     if (oldValue)
                         BSTScatterTable_u64_u64_InsertOrAssign_c5050((char*)SCATTER_BODY(&this->objectLogs), &valueCopy, &oldValue, &discard);
                     result = BSTHashMap_Remove_c6150(&this->objectLogs, &keyCopy);

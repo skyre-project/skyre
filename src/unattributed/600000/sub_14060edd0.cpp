@@ -8,7 +8,7 @@ namespace {
 // Struct_14060edd0_oldEntry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14060edd0_oldEntry {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long handle;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14060edd0_oldEntry) == 0x10, "Struct_14060edd0_oldEntry layout");
 }
@@ -25,7 +25,7 @@ extern "C" long long sub_14060edd0(int slot /* src: GUESS (high) */, s64 entry /
     slotTable[slot] = entry;
     if (oldEntry) {
         // handle stored at +8 of the old entry is closed before the entry is released
-        CloseHandle((HANDLE)oldEntry->unk08);
+        CloseHandle((HANDLE)oldEntry->handle);
         BSFile_Release(oldEntry);
         return ((long long (*)(long long, int))operator_delete_sized)((long long)oldEntry, 0x18);
     }

@@ -93,7 +93,7 @@ void* BGSLocation::Destruct() {
 
         // Save the per-thread tag slot and set it for the duration of the teardown.
         ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[_tls_index];  // src: GUESS (medium)
-        unsigned* tagSlot = &tlsBlock->allocTag;  // src: GUESS (medium)
+        unsigned* tagSlot = &tlsBlock->memContext;  // src: GUESS (medium)
         unsigned oldTag = *tagSlot;  // src: GUESS (medium)
         *tagSlot = 0x6B;
 

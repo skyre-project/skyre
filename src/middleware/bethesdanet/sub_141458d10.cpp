@@ -5,7 +5,7 @@
 namespace {
 // Struct_141458d10_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141458d10_a1 {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned char entries[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
@@ -19,7 +19,7 @@ extern "C" char DAT_141b10480[];
 extern "C" void* sub_141458d10(Struct_141458d10_a1* self /* src: GUESS (medium) */, int flags /* src: GUESS (medium) */) {
     bnet_FixedVector_clear_59c40(&self->entries);
     std_vector_dtor_59ba0(&self->entries);
-    self->unk00 = bnet_CustomData_Value_vftable;
+    self->vtbl = bnet_CustomData_Value_vftable;
     if ((flags & 1) != 0)
         ((void (*)(void*, unsigned int))operator_delete_sized)(self, 0x2830);
     return self;

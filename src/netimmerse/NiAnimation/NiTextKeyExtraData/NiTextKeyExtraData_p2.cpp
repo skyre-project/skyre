@@ -17,7 +17,7 @@ namespace {
 // Struct_140f88980_mem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f88980_mem {
     unsigned long long count;           // 00  src: GUESS (low)
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
+    unsigned char keys[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f88980_mem) == 0x10, "Struct_140f88980_mem layout");
 }
@@ -26,7 +26,7 @@ namespace {
 // Struct_140f88980_keys: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f88980_keys {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char text[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f88980_keys) == 0x10, "Struct_140f88980_keys layout");
 }
@@ -60,7 +60,7 @@ void NiTextKeyExtraData::CopyMembers(NiTextKeyExtraData* dst /* src: GUESS (medi
         char* elems;  // src: GUESS (medium)
         if (mem) {
             mem->count = count;
-            elems = (char*)&mem->unk08;
+            elems = (char*)&mem->keys;
             EHVectorConstructorIterator(elems, 0x10, count, sub_140f88f40, (void(__cdecl*)(void*))BSFixedString_Release_AtOffset_0x8);
         } else {
             elems = 0;
@@ -70,7 +70,7 @@ void NiTextKeyExtraData::CopyMembers(NiTextKeyExtraData* dst /* src: GUESS (medi
             do {
                 unsigned long long byteOff = (unsigned long long)i << 4;  // src: GUESS (medium)
                 *(unsigned*)((char*)dst->keys + byteOff) = *(unsigned*)((char*)this->keys + byteOff);
-                BSFixedString_assign_AtOffset_0x8((char*)dst->keys + byteOff, (char*)((Struct_140f88980_keys*)this->keys)->unk08 + byteOff);
+                BSFixedString_assign_AtOffset_0x8((char*)dst->keys + byteOff, (char*)((Struct_140f88980_keys*)this->keys)->text + byteOff);
                 ++i;
             } while (i < this->numKeys);
         }

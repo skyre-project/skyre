@@ -7,7 +7,7 @@ namespace {
 // Struct_14057b270_table: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14057b270_table {
     unsigned char _pad_0[0x448];
-    int unk448;  // 448
+    int maxCodes;  // 448  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14057b270_table) == 0x44C, "Struct_14057b270_table layout");
 }
@@ -19,7 +19,7 @@ extern "C" __int64 sub_14057b270(Struct_140579950* reader /* src: GUESS (low) */
     unsigned bytesSwapped = ((nibblesSwapped >> 4) & 0xF0F) | ((nibblesSwapped & 0xF0F) << 4);  // src: GUESS (medium) (bit-reversal step 3)
     int reversed = ((bytesSwapped & 0xFF) << 8) | (bytesSwapped >> 8);  // src: GUESS (medium) (16-bit reversed window)
     int codeLen = 0xA;  // src: GUESS (medium) (search starts at length 10)
-    int* thresh = &table->unk448;  // src: GUESS (medium) (threshold array start)
+    int* thresh = &table->maxCodes;  // src: GUESS (medium) (threshold array start)
     if (reversed >= *thresh) {
         do {
             ++codeLen;

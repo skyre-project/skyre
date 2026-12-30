@@ -13,7 +13,7 @@ namespace {
 // Struct_1408871a0_owner: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408871a0_owner {
     unsigned char _pad_0[0x104];
-    unsigned char unk104;  // 104
+    unsigned char requestFlags;  // 104  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408871a0_owner) == 0x105, "Struct_1408871a0_owner layout");
 }
@@ -55,7 +55,7 @@ extern "C" CombatPathBuilderT* sub_1408871a0(PathingRequest* owner /* src: GUESS
     Struct_1408871a0_heldRef* heldRef;  // src: GUESS (medium) ref being released
     Struct_1408871a0_heldRef* lastRef;  // src: GUESS (medium) ref being released
 
-    if (((((Struct_1408871a0_owner*)owner)->unk104) & 1) != 0) {
+    if (((((Struct_1408871a0_owner*)owner)->requestFlags) & 1) != 0) {
         // one-time init of the memory manager slot before allocating
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);

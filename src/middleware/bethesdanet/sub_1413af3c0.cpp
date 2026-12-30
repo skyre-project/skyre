@@ -6,7 +6,7 @@ namespace {
 // Struct_1413af3c0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413af3c0_a1 {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* capturedState;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1413af3c0_a1) == 0x10, "Struct_1413af3c0_a1 layout");
 }
@@ -24,7 +24,7 @@ struct Holder {
 }
 
 extern "C" void** sub_1413af3c0(Struct_1413af3c0_a1* self /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */, void** buffer /* src: GUESS (medium) */, unsigned long long room /* src: GUESS (medium) */) {
-    void* p = self->unk08;
+    void* p = self->capturedState;
     Holder h;
     void** r = bnet_std_Functional_ctor_aee40(&h, &p, buffer, room);
     out[0] = r[0];

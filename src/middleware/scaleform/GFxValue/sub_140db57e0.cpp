@@ -10,7 +10,7 @@ namespace {
 // Struct_140db57e0_v11: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140db57e0_v11 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140db57e0_v11) == 0x14, "Struct_140db57e0_v11 layout");
 }
@@ -42,9 +42,9 @@ extern "C" void sub_140db57e0(GASFnCall* fnCall) {
         GASValue_DropRefs((unsigned char*)fnCall->Result);
     resultValue->T = 5;
     *(long long*)&resultValue->payload = (long long)unk08;
-    ++unk08->unk10;
+    ++unk08->refCount;
     Obj* resultNode = (Obj*)unk08;
-    if (--unk08->unk10 == 0)
+    if (--unk08->refCount == 0)
         GASStringNode_ReleaseNode(resultNode);
     GASValue_dtor(buffer);
 }

@@ -10,7 +10,7 @@ namespace {
 // Struct_140904400_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140904400_this {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char args[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140904400_this) == 0x10, "Struct_140904400_this layout");
 }
@@ -19,7 +19,7 @@ namespace {
 // Struct_1409043c0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409043c0_self {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char args[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409043c0_self) == 0x10, "Struct_1409043c0_self layout");
 }
@@ -28,7 +28,7 @@ namespace {
 // Struct_140904440_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140904440_self {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char args[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140904440_self) == 0x10, "Struct_140904440_self layout");
 }
@@ -37,7 +37,7 @@ namespace {
 // Struct_140904480_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140904480_self {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char args[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140904480_self) == 0x10, "Struct_140904480_self layout");
 }
@@ -46,7 +46,7 @@ namespace {
 // Struct_140981d40_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140981d40_self {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char args[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140981d40_self) == 0x10, "Struct_140981d40_self layout");
 }
@@ -55,7 +55,7 @@ namespace {
 // Struct_140981d80_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140981d80_self {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char args[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140981d80_self) == 0x10, "Struct_140981d80_self layout");
 }
@@ -63,7 +63,7 @@ static_assert(sizeof(Struct_140981d80_self) == 0x10, "Struct_140981d80_self layo
 namespace {
 // Struct_140972920_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140972920_self {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     void* values;                        // 08  src: GUESS (medium)
     void* valueCount;                        // 10  src: GUESS (medium)
 };
@@ -83,7 +83,7 @@ void** FxResponseArgsBase::Construct_1409043c0() {
     Struct_1409043c0_self* self = (Struct_1409043c0_self*)this;
     // Construct the 2-element array of 0x18-byte entries at +8; the wrapper rethrows unchanged.
     try {
-        CRT_EHVectorDestructorIterator(&self->unk08, 0x18, 2, GFxValue_Release);
+        CRT_EHVectorDestructorIterator(&self->args, 0x18, 2, GFxValue_Release);
     } catch (...) {
         throw;
     }
@@ -98,7 +98,7 @@ void** FxResponseArgsBase::Construct_140904400() {
     SKD_FN(140904400);
     try {
         // 3 elements of 0x18 bytes each, starting at +8
-        CRT_EHVectorDestructorIterator(((Struct_140904400_this*)this)->unk08, 0x18, 3, GFxValue_Release);
+        CRT_EHVectorDestructorIterator(((Struct_140904400_this*)this)->args, 0x18, 3, GFxValue_Release);
     } catch (...) {
         throw;
     }
@@ -113,7 +113,7 @@ void** FxResponseArgsBase::Construct_140904440() {
     Struct_140904440_self* self /* src: GUESS (high) */ = (Struct_140904440_self*)this;
     try {
         // array of 5 elements, stride 0x18, begins at +8
-        CRT_EHVectorDestructorIterator(&self->unk08, 0x18, 5, GFxValue_Release);
+        CRT_EHVectorDestructorIterator(&self->args, 0x18, 5, GFxValue_Release);
     } catch (...) {
         throw;
     }
@@ -127,7 +127,7 @@ void** FxResponseArgsBase::Construct_140904480() {
     SKD_FN(140904480);
     Struct_140904480_self* self = (Struct_140904480_self*)this;
     try {
-        CRT_EHVectorDestructorIterator(&self->unk08, 0x18, 1, GFxValue_Release);
+        CRT_EHVectorDestructorIterator(&self->args, 0x18, 1, GFxValue_Release);
     } catch (...) {
         throw;
     }
@@ -166,7 +166,7 @@ FxResponseArgsBase* FxResponseArgsBase::DeletingDtor(unsigned int flags) {
 void** FxResponseArgsBase::Construct_14094c990() {
     SKD_FN(14094c990);
     try {
-        CRT_EHVectorDestructorIterator(((Struct_140904400_this*)this)->unk08, 0x18, 4, (void (*)(void*))GFxValue_Release);
+        CRT_EHVectorDestructorIterator(((Struct_140904400_this*)this)->args, 0x18, 4, (void (*)(void*))GFxValue_Release);
     } catch (...) {
         throw;
     }
@@ -178,7 +178,7 @@ void** FxResponseArgsBase::Construct_14094c990() {
 void** FxResponseArgsBase::Construct_140950650() {
     SKD_FN(140950650);
     try {
-        CRT_EHVectorDestructorIterator(((Struct_140904400_this*)this)->unk08, 0x18, 7, GFxValue_Release);
+        CRT_EHVectorDestructorIterator(((Struct_140904400_this*)this)->args, 0x18, 7, GFxValue_Release);
     } catch (...) {
         throw;
     }
@@ -210,7 +210,7 @@ void** FxResponseArgsBase::Destruct_140972920() {
         ReleaseGFxValueArray((char*)self->values, (ptrdiff_t)self->valueCount);
         // Singleton vfunc at +0x60 releases the object held in self[1].
         GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, self->values);
-        self->unk00 = FxResponseArgsBase_vftable;
+        self->vtbl = FxResponseArgsBase_vftable;
         return (void**)FxResponseArgsBase_vftable;
     } catch (...) {
         throw;
@@ -223,7 +223,7 @@ void** FxResponseArgsBase::Construct_140981d40() {
     SKD_FN(140981d40);
     Struct_140981d40_self* self = (Struct_140981d40_self*)this;
     try {
-        CRT_EHVectorDestructorIterator(&self->unk08, 0x18, 9, GFxValue_Release);
+        CRT_EHVectorDestructorIterator(&self->args, 0x18, 9, GFxValue_Release);
     } catch (...) {
         throw;
     }
@@ -238,7 +238,7 @@ void** FxResponseArgsBase::Construct_140981d80() {
     Struct_140981d80_self* self = (Struct_140981d80_self*)this;
     try {
         // construct the 0xE-element item array at +8
-        CRT_EHVectorDestructorIterator(&self->unk08, 0x18, 0xE, (void (*)(void*))GFxValue_Release);
+        CRT_EHVectorDestructorIterator(&self->args, 0x18, 0xE, (void (*)(void*))GFxValue_Release);
     } catch (...) {
         throw;
     }
@@ -254,7 +254,7 @@ void** FxResponseArgsBase::Construct_1409a3080() {
     SKD_FN(1409a3080);
     try {
         // array of six 0x18-byte items starts at +8
-        CRT_EHVectorDestructorIterator(((Struct_140904400_this*)this)->unk08, 0x18, 6, GFxValue_Release);
+        CRT_EHVectorDestructorIterator(((Struct_140904400_this*)this)->args, 0x18, 6, GFxValue_Release);
     } catch (...) {
         throw;
     }

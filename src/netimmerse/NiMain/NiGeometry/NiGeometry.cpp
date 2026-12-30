@@ -56,8 +56,8 @@ namespace {
 // Struct_14101b640_triData: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14101b640_triData {
     unsigned char _pad_0[0x110];
-    unsigned char unk110[0x30];  // +110
-    void* unk140;  // 140
+    unsigned char bound[0x30];  // +110  src: GUESS (medium)
+    void* vertexBuffer;  // 140  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14101b640_triData) == 0x148, "Struct_14101b640_triData layout");
 }
@@ -244,7 +244,7 @@ static_assert(sizeof(Struct_140f0a970_unk00) == 0x1C0, "Struct_140f0a970_unk00 l
 namespace {
 // Struct_140f0a970_dst: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140f0a970_dst {
-    Struct_140f0a970_unk00* unk00;  // 00
+    Struct_140f0a970_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x110];
     void* retval;  // 118  src: GUESS (low)
 };
@@ -1007,8 +1007,8 @@ BSGeometry* NiGeometry::sub_14101b640(char* triData /* src: GUESS (low) (output 
                     triData = (char*)new TriDataObj((uint16_t)numVerts, (uint16_t)(numIndices / 3));
                 }
 
-                ((Struct_14101b640_triData*)triData)->unk140 = buf;
-                NiBound_ComputeFromData((float*)&((Struct_14101b640_triData*)triData)->unk110[0], numVerts, verts);
+                ((Struct_14101b640_triData*)triData)->vertexBuffer = buf;
+                NiBound_ComputeFromData((float*)&((Struct_14101b640_triData*)triData)->bound[0], numVerts, verts);
                 NiPSysMeshEmitter_AddGeometryEmitter(pairs->target, triData);
             }
             ++pairs;
@@ -1023,7 +1023,7 @@ __int64 NiGeometry::CopyMembers_140f0a970(void* pkDest__p, NiCloningProcess* kCl
     NiGeometry* src /* src: GUESS (medium) */ = this;
     Struct_140f0a970_dst* pkDest /* name src: FO4_PDB */ = (Struct_140f0a970_dst*)pkDest__p;
     __int64 retval = 0;  // src: GUESS (medium)
-    (*(void (**)(void*, void*))(pkDest->unk00)->unk1B8)(pkDest, src->spModelData);
+    (*(void (**)(void*, void*))(pkDest->vtbl)->unk1B8)(pkDest, src->spModelData);
     NiAVObject_CopyMembers((NiAVObject*)src, (NiAVObject*)pkDest, kCloning);
     NiObject* refSlot = (NiObject*)src->spEffectState;  // src: GUESS (medium)
     if (refSlot) {
@@ -1043,7 +1043,7 @@ __int64 NiGeometry::CopyMembers_140f0a970(void* pkDest__p, NiCloningProcess* kCl
     }
     NiObject* cacheObj = (NiObject*)src->spPropertyState;  // src: GUESS (medium)
     if (cacheObj) {
-        char* dstVtbl = (char*)pkDest->unk00;  // src: GUESS (medium)
+        char* dstVtbl = (char*)pkDest->vtbl;  // src: GUESS (medium)
         NiObject* resolved = cacheObj->CreateSharedClone((clib::BSTScatterTable*)kCloning);  // src: GUESS (medium)
         return ((long long (*)(void*, void*))((const NiGeometry_vtbl*)dstVtbl)->AttachProperty)(pkDest, resolved);
     }

@@ -15,8 +15,8 @@ struct Opaque_1401c8450_result;
 namespace {
 // Struct_1401c8450_names: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401c8450_names {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* archiveName;                        // 00  src: GUESS (medium)
+    void* archive;                        // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1401c8450_names) == 0x10, "Struct_1401c8450_names layout");
 }
@@ -47,8 +47,8 @@ extern "C" BSEventNotifyControl sub_1401c8450(_A0xd1728e2c__ArchiveRegistrationL
     while (_InterlockedCompareExchange(&g_ClearArchiveRegistrationListener_ProcessEvent_data_2, 1, 0))
         Sleep(0);
     _mm_mfence();
-    BSFixedString_ctor_b0f90(&fixedName, (char*)names->unk00);
-    hashed = (Opaque_1401c8450_hashed*)sub_140ec6680(names->unk08);
+    BSFixedString_ctor_b0f90(&fixedName, (char*)names->archiveName);
+    hashed = (Opaque_1401c8450_hashed*)sub_140ec6680(names->archive);
     HashTable_InsertOrUpdate(g_ClearArchiveRegistrationListener_ProcessEvent_data, &fixedName, hashed, &result);
     BSFixedString_Release(&fixedName);  // releases the name built above ([rsp+0x58])
     return BSEventNotifyControl::kContinue;

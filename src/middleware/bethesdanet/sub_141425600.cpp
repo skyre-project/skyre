@@ -5,7 +5,7 @@
 namespace {
 // Struct_141425600_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141425600_self {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];
     void* unk18;  // 18
     unsigned char _pad_20[0x20];
@@ -26,7 +26,7 @@ extern "C" void operator_delete_sized();  // 1415a743c
 extern "C" void bnet_Callback_dtor_03d50(void** self);  // 141303d50
 
 extern "C" void* sub_141425600(Struct_141425600_self* self, char flags /* src: GUESS (medium) */) {
-    self->unk00 = bnet_ListenOperation_vftable;
+    self->vtbl = bnet_ListenOperation_vftable;
     self->unk18 = bnet_ListenOperation_vftable_for_Observable;
     bnet_Subscription_Detach((char*)&self->unk18);
     std_shared_ptr_dtor_84e80((void**)&self->unk348);
@@ -34,7 +34,7 @@ extern "C" void* sub_141425600(Struct_141425600_self* self, char flags /* src: G
     bnet_Operation_dtor_03f90((void**)&self->operation);
     self->unk18 = bnet_impl_Observable_AsyncOperation_vftable;
     bnet_Subscription_Detach((char*)&self->unk18);
-    self->unk00 = bnet_Job_vftable;
+    self->vtbl = bnet_Job_vftable;
     if ((flags & 1) != 0)
         ((void (*)(char*, unsigned int))operator_delete_sized)((char*)self, 0x368);
     return self;

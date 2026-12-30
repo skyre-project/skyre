@@ -24,7 +24,7 @@ namespace {
 // Struct_1409b9760_obj_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409b9760_obj_2 {
     unsigned char _pad_0[0x70];
-    unsigned char unk70[0x8];  // 70  src: SHAPE (embedded object: address only)
+    unsigned char extraList[0x8];  // 70  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409b9760_obj_2) == 0x78, "Struct_1409b9760_obj_2 layout");
 }
@@ -57,7 +57,7 @@ namespace {
 // Struct_1409b9760_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409b9760_obj {
     unsigned char _pad_0[0x40];
-    char* unk40;  // 40
+    char* baseForm;  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409b9760_obj) == 0x48, "Struct_1409b9760_obj layout");
 }
@@ -66,7 +66,7 @@ namespace {
 // Struct_1409b9970_effTarget: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409b9970_effTarget {
     unsigned char _pad_0[0xA0];
-    unsigned char unkA0[0x8];  // A0  src: SHAPE (embedded object: address only)
+    unsigned char magicTarget[0x8];  // A0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409b9970_effTarget) == 0xA8, "Struct_1409b9970_effTarget layout");
 }
@@ -90,7 +90,7 @@ namespace {
 // Struct_1409b9900_record: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409b9900_record {
     unsigned char _pad_0[0x14];
-    unsigned int unk14;  // 14
+    unsigned int formID;  // 14  src: GUESS (low) (field of TESObjectREFR)
 };
 static_assert(sizeof(Struct_1409b9900_record) == 0x18, "Struct_1409b9900_record layout");
 }
@@ -455,9 +455,9 @@ unsigned __int64 SkyrimScript__HandlePolicy::GetBaseObjectHandle(unsigned __int6
         Struct_1409b9760_obj* obj = (Struct_1409b9760_obj*)this->GetObjectForHandle(0x3D, handle);  // src: GUESS (low)
         if (!obj)
             return defHandle;
-        target = ExtraDataList_GetLevCreaOriginalBase(((Struct_1409b9760_obj_2*)obj)->unk70);
+        target = ExtraDataList_GetLevCreaOriginalBase(((Struct_1409b9760_obj_2*)obj)->extraList);
         if (!target) {
-            target = (TESForm*)obj->unk40;
+            target = (TESForm*)obj->baseForm;
             if (!target)
                 return defHandle;
         }
@@ -503,7 +503,7 @@ long long SkyrimScript__HandlePolicy::ResolveHandle(unsigned long long handle /*
     if ((handle >> 48) & 1) {
         Struct_1409b9900_record* record = (Struct_1409b9900_record*)SkyrimScript_GetInventoryObjectRefr(handle >> 32, handle);  // src: GUESS (medium) record lookup result
         if (record)
-            return record->unk14 | 0xFFFF00000000ULL;
+            return record->formID | 0xFFFF00000000ULL;
         return fallback;  // src: GUESS (low)
     }
     return fallback;  // src: GUESS (low)
@@ -533,7 +533,7 @@ __int64 SkyrimScript__HandlePolicy::ResolveHandle_1409b9970(int tag /* src: GUES
                         visitor.vt = vtbl_14198aed8;
                         visitor.sw = sw;
                         visitor.tail = result;
-                        MagicTarget_VisitEffects(((Struct_1409b9970_effTarget*)effTarget)->unkA0, &visitor);
+                        MagicTarget_VisitEffects(((Struct_1409b9970_effTarget*)effTarget)->magicTarget, &visitor);
                         return visitor.tail;
                     }
                 }

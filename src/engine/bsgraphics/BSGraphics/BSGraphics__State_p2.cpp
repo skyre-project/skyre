@@ -86,7 +86,7 @@ namespace {
 // Struct_14100f720_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14100f720_obj {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long resourceView;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14100f720_obj) == 0x18, "Struct_14100f720_obj layout");
 }
@@ -273,7 +273,7 @@ unsigned BSGraphics__State::FillCameraTransformRecord(char* rec /* src: GUESS (m
 void BSGraphics__State::SetShaderResourceSlot(unsigned idx /* src: GUESS (medium) slot index into the render-state table */, void* obj__p) {
     SKD_FN(14100f720);
     Struct_14100f720_obj* obj /* src: GUESS (medium) source object whose +0x10 field is the slot value */ = (Struct_14100f720_obj*)obj__p;
-    u64 slotValue /* src: GUESS (high) value stored in the slot, 0 when obj is null */ = obj ? obj->unk10 : 0;
+    u64 slotValue /* src: GUESS (high) value stored in the slot, 0 when obj is null */ = obj ? obj->resourceView : 0;
     if (g_BSGraphics_State_SetShaderResourceSlot_data[idx] != slotValue) {
         g_BSGraphics_State_SetShaderResourceSlot_data[idx] = slotValue;
         // dirty bit for this slot, wrapped to 32 bits

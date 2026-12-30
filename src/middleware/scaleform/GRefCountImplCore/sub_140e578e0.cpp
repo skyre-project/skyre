@@ -5,7 +5,7 @@
 namespace {
 // Struct_140e578e0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e578e0_a1 {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     int unk10;  // 10
@@ -30,9 +30,9 @@ extern "C" char DAT_141a3fad0[];
 extern "C" void GStringLH_ctor_fd1b0(void*);  // 140cfd1b0
 
 extern "C" char* sub_140e578e0(Struct_140e578e0_a1* targetRecord /* src: GUESS (low) */) {
-    *(char* volatile*)&targetRecord->unk00 = GRefCountImplCore_vftable;
+    *(char* volatile*)&targetRecord->vtbl = GRefCountImplCore_vftable;
     targetRecord->refCount = 1;
-    targetRecord->unk00 = DAT_141a3fad0;
+    targetRecord->vtbl = DAT_141a3fad0;
     targetRecord->unk10 = 0;
     GStringLH_ctor_fd1b0(&targetRecord->unk18);
     GStringLH_ctor_fd1b0(&targetRecord->unk20);

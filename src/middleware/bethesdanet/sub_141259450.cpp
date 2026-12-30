@@ -5,14 +5,14 @@ namespace {
 // Struct_141259450_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141259450_a1 {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* callable;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141259450_a1) == 0x40, "Struct_141259450_a1 layout");
 }
 extern "C" void sub_141259450(Struct_141259450_a1* callbackHolder /* src: GUESS (high) */) {
-    void* v = callbackHolder->unk38;
+    void* v = callbackHolder->callable;
     if (v) {
         (*(void (**)(void*, bool))(*(char**)v + 0x20))(v, v != (void*)callbackHolder);
-        callbackHolder->unk38 = 0;
+        callbackHolder->callable = 0;
     }
 }

@@ -26,7 +26,7 @@ static_assert(sizeof(Struct_1406d8df0_entries_a_e68) == 0x18, "Struct_1406d8df0_
 // Struct_1406d8df0_entries_a: the arrays this code reads in it (one element each, the length is not known); src: SHAPE (class not known)
 struct Struct_1406d8df0_entries_a {
     unsigned char _pad_0[0x68];
-    Struct_1406d8df0_entries_a_e68 unk68[1];  // 68
+    Struct_1406d8df0_entries_a_e68 variations[1];  // 68  src: GUESS (medium)
 };
 }
 
@@ -44,7 +44,7 @@ char Actor::Shout(TESShout* entries /* src: GUESS (low) */, int index /* src: GU
                 if ((unsigned)index > 3)
                     entryHandle = 0;
                 else
-                    entryHandle = ((Struct_1406d8df0_entries_a*)entries)->unk68[(long long)index].unk00;
+                    entryHandle = ((Struct_1406d8df0_entries_a*)entries)->variations[(long long)index].unk00;
                 magicCaster = (Opaque_1406d8df0_magicCaster*)((long long* (*)(char*, int))(*(const Actor_vtbl**)(this))->GetMagicCaster)((char*)this, 2);
                 if (MagicCaster_CastSpell((MagicCaster*)magicCaster, (MagicItem*)entryHandle, target, 0))
                     return 1;

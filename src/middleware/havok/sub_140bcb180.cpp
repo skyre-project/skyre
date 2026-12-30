@@ -9,13 +9,13 @@ namespace {
 // field names: those of BShkbAnimationGraph at the same offsets
 struct Struct_140bcb180_a1 {
     unsigned char _pad_0[0xC0];
-    unsigned char unkC0;  // C0
+    unsigned char characterInstance;  // C0  src: GUESS (medium)
     unsigned char _pad_C1[0x147];
     void* behaviorGraph;  // 208
     unsigned char _pad_210[0x28];
     void* physicsWorld;  // 238
     unsigned char _pad_240[0x3];
-    char unk243;  // 243
+    char isEventsDisabled;  // 243  src: GUESS (low)
     unsigned char _pad_244[0x4];
 };
 static_assert(sizeof(Struct_140bcb180_a1) == 0x248, "Struct_140bcb180_a1 layout");
@@ -45,9 +45,9 @@ extern "C" void sub_140bcb180(Struct_140bcb180_a1* self /* src: GUESS (medium) *
     else
         worldInterface = 0;
     char buffer[96];
-    hkbContext_ctor(buffer, (char*)&self->unkC0, worldInterface, nullptr, 0ULL);
+    hkbContext_ctor(buffer, (char*)&self->characterInstance, worldInterface, nullptr, 0ULL);
     (*(void (**)(char*, char*, float))(*(char**)(self->behaviorGraph) + 0x28))((char*)self->behaviorGraph, buffer, timestep);
-    if (!self->unk243 && function)
+    if (!self->isEventsDisabled && function)
         function(payload);
     BShkbAnimationGraph_UseContextEventQueue((char*)self, (long long*)buffer, eventQueue);
 }

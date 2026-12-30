@@ -6,8 +6,8 @@ namespace {
 // Struct_141305590_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141305590_a1 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
-    void* unk10;                        // 10
+    unsigned char lock[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    void* session;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141305590_a1) == 0x18, "Struct_141305590_a1 layout");
 }
@@ -24,11 +24,11 @@ extern "C" const char* sub_141305590(void* self /* src: GUESS (medium) */) {
             if (p) ((void (*)(void*))bnet_SharedMutex_unlock_shared)(p);
         }
     };
-    void* lk = ((Struct_141305590_a1*)self)->unk08;
+    void* lk = ((Struct_141305590_a1*)self)->lock;
     Guard g;
     g.p = lk;
     if (lk) ((void (*)(void*))bnet_SharedMutex_lock_shared)(lk);
-    void* ptr = ((Struct_141305590_a1*)self)->unk10;
+    void* ptr = ((Struct_141305590_a1*)self)->session;
     const char* text;
     if (ptr)
         text = (const char*)bnet_Session_GetText_Locked_08c10(ptr);

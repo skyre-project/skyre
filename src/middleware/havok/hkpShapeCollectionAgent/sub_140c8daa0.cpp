@@ -22,7 +22,7 @@ namespace {
 // Struct_140c8daa0_v13: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c8daa0_v13 {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* agent;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c8daa0_v13) == 0x10, "Struct_140c8daa0_v13 layout");
 }
@@ -71,7 +71,7 @@ extern "C" void sub_140c8daa0(hkpShapeCollectionAgent* self, hkpCdBody* bodyA, l
         static_assert(sizeof(slf_v22_t1) <= 0x4, "splitlocal_fix: v23 overruns its retail slot");
         childBody = childShape;
         childKey = shapeKey;
-        void* obj = data->unk08;
+        void* obj = data->agent;
         (*(void (**)(void*, long long*, long long, long long, long long))(*(char**)obj + 0x20))(obj, &childBody, bodyB, input, pointDetails);
         --remaining;
         ++data;

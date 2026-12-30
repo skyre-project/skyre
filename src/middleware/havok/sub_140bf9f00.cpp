@@ -6,7 +6,7 @@
 namespace {
 // Struct_140bf9f00_a1_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140bf9f00_a1_el {
-    unsigned char unk00;                // 00
+    unsigned char queueId;                // 00  src: GUESS (medium)
     unsigned char _pad_1[0x7];          // 01
 };
 }
@@ -30,7 +30,7 @@ extern "C" int sub_140bf9f00(hkJobQueue* self /* src: GUESS (high) */, hkJob* jo
         unsigned char* p = &self->customJobs[0].jobSubType;
         do {
             if (job->jobType == p[-4] && job->jobSubType == *p)
-                return ((Struct_140bf9f00_a1_el*)&self->customJobs[0].queueId)[(long long)customIdx].unk00;
+                return ((Struct_140bf9f00_a1_el*)&self->customJobs[0].queueId)[(long long)customIdx].queueId;
             ++customIdx;
             ++i;
             p += 8;

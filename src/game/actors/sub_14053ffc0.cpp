@@ -9,7 +9,7 @@ namespace {
 // Struct_14053ffc0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14053ffc0_self {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char rotationKeys[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_14053ffc0_self) == 0x18, "Struct_14053ffc0_self layout");
 }
@@ -18,7 +18,7 @@ namespace {
 // Struct_14053ffc0_vec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14053ffc0_vec {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int keyCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14053ffc0_vec) == 0xC, "Struct_14053ffc0_vec layout");
 }
@@ -27,9 +27,9 @@ extern "C" char DAT_1420cf010[];
 extern "C" long long sub_140540360(void* vec, float key, void* out, void* scratch);
 
 extern "C" long long sub_14053ffc0(Struct_14053ffc0_self* self /* src: GUESS (medium) */, float key /* src: GUESS (medium) */, void* out /* src: GUESS (medium) */) {
-    Struct_14053ffc0_vec* vec = (Struct_14053ffc0_vec*)&self->unk10;  // src: GUESS (medium) small-vector header at +0x10
+    Struct_14053ffc0_vec* vec = (Struct_14053ffc0_vec*)&self->rotationKeys;  // src: GUESS (medium) small-vector header at +0x10
     unsigned int threshold = (unsigned char)(~*(unsigned char*)vec) & 1u;  // src: GUESS (low) inline-flag bit selects the threshold
-    if (vec->unk08 > threshold) {
+    if (vec->keyCount > threshold) {
         char scratch;  // src: GUESS (low) stack scratch, never read by callee
         return sub_140540360(vec, key, out, &scratch);
     }

@@ -8,7 +8,7 @@ namespace {
 // Struct_141199d60_png_ptr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141199d60_png_ptr {
     unsigned char _pad_0[0x158];
-    unsigned char unk158[0x8];  // 158  src: SHAPE (embedded object: address only)
+    unsigned char zstream[0x8];  // 158  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141199d60_png_ptr) == 0x160, "Struct_141199d60_png_ptr layout");
 }
@@ -23,7 +23,7 @@ struct JmpBufBlock {
 }
 
 extern "C" void sub_141199d60(Struct_1411991e0* png_ptr) {
-    deflateEnd((char*)((Struct_141199d60_png_ptr*)png_ptr)->unk158);
+    deflateEnd((char*)((Struct_141199d60_png_ptr*)png_ptr)->zstream);
     png_free((char*)png_ptr, png_ptr->unk1B0);
     png_free((char*)png_ptr, png_ptr->unk200);
     png_free((char*)png_ptr, png_ptr->unk1F8);

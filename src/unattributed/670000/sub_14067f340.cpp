@@ -16,12 +16,12 @@ namespace {
 // Struct_14067f340_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14067f340_self {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* owner;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14067f340_self) == 0x10, "Struct_14067f340_self layout");
 }
 extern "C" long long sub_14067f340(Struct_14067f340_self* self, BSTEventSource* arg) {
-    Struct_14067f340_owner* owner = (Struct_14067f340_owner*)self->unk08;  // src: GUESS (medium) object pointer stored at +8
+    Struct_14067f340_owner* owner = (Struct_14067f340_owner*)self->owner;  // src: GUESS (medium) object pointer stored at +8
     if (!owner) return 0;
     char* sub = (char*)&owner->unk30;  // src: GUESS (medium) embedded sub-object at +0x30
     typedef long long (*Fn)(char*, char*, long long);

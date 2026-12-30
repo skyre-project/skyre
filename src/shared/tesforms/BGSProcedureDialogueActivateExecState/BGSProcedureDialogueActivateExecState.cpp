@@ -48,7 +48,7 @@ namespace {
 // Struct_140464410_held: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140464410_held {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140464410_held) == 0x10, "Struct_140464410_held layout");
@@ -71,8 +71,8 @@ namespace {
 // Struct_140462fe0_held: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140462fe0_held {
     unsigned char _pad_0[0x20];
-    char* unk20;                        // 20
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
+    char* handleRefObject;                        // 20  src: GUESS (medium)
+    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140462fe0_held) == 0x30, "Struct_140462fe0_held layout");
 }
@@ -312,7 +312,7 @@ struct Struct_1404640a0_ctx {
     unsigned char _pad_0[0x8];
     char* waitLocation;  // 08  // src: FO4_PDB (confidence: high) (BGSProcedureDialogueActivateExecState::pWaitLocation)
     unsigned char _pad_10[0x10];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char actorToSpeakToHandle[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BGSProcedureDialogueActivateExecState)
 };
 static_assert(sizeof(Struct_1404640a0_ctx) == 0x28, "Struct_1404640a0_ctx layout");
 }
@@ -396,10 +396,10 @@ int BGSProcedureDialogueActivateExecState::RecycleChildren() {
     this->targetTriggerLocation = 0;
     this->dialogueExecState = 0;
     if (held) {
-        long refs = _InterlockedDecrement((volatile long*)&held->unk28);  // src: GUESS (medium)
+        long refs = _InterlockedDecrement((volatile long*)&held->refCount);  // src: GUESS (medium)
         ret = refs;
         if ((refs & 0x3ff) == 0)
-            ((NiRefObject*)&held->unk20)->DeleteThis();
+            ((NiRefObject*)&held->handleRefObject)->DeleteThis();
     }
     return ret;
 }
@@ -621,7 +621,7 @@ BGSProcedureDialogueActivateExecState* BGSProcedureDialogueActivateExecState::De
     BGSTopicSubtypeUnion_dtor((char*)&this->topicSelection[0]);
     Struct_140464410_held* held = (Struct_140464410_held*)this->pathRequest;  // src: GUESS (low) (refcounted object at +0x18)
     // drop one reference; the last owner runs the object's release slot
-    if (held && _InterlockedExchangeAdd((volatile long*)&held->unk08, -1) == 1)
+    if (held && _InterlockedExchangeAdd((volatile long*)&held->refCount, -1) == 1)
         ((PolymorphicObject*)held)->DeletingDtor(1);
     (*(void**)this) = IProcedureTreeExecState_vftable;
     if (deleteFlag & 1)
@@ -900,7 +900,7 @@ long long BGSProcedureDialogueActivateExecState::ProcessLow(Struct_14045c070* re
     long long retVal;  // src: GUESS (low)
     long long eventData[4];  // src: GUESS (low)
     if (actor->currentProcess) {
-        ((bool (*)(void* handle, void* out))BSPointerHandleManagerInterface_GetSmartPointer_8ff80)(&ctx->unk20, &found);
+        ((bool (*)(void* handle, void* out))BSPointerHandleManagerInterface_GetSmartPointer_8ff80)(&ctx->actorToSpeakToHandle, &found);
         obj = found;
         if (obj) {
             unsigned formFlags = obj->formFlags;  // src: GUESS (high)

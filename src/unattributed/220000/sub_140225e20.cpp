@@ -33,7 +33,7 @@ static_assert(sizeof(Struct_140225e20_owner) == 0x18, "Struct_140225e20_owner la
 namespace {
 // Struct_140225e20_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140225e20_node {
-    Struct_140225e20_unk00* unk00;  // 00
+    Struct_140225e20_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     Struct_140225e20_owner* parent;  // 10  src: GUESS (medium)
 };
@@ -63,7 +63,7 @@ extern "C" __int64 sub_140225e20(Struct_140225e20_node* node /* src: GUESS (medi
     __int64 found;  // src: GUESS (medium)
     unsigned int count;  // src: GUESS (medium)
     if ((flags & 1) != 0 && node) {
-        found = (*(__int64 (**)(void*))(node->unk00)->unk10)(node);
+        found = (*(__int64 (**)(void*))(node->vtbl)->unk10)(node);
         if (!found) goto L6;
         while ((char*)found != g_strWeaponObject) {
             found = ((Struct_140225e20_found*)found)->baseRtti;

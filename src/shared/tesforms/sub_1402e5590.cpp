@@ -8,7 +8,7 @@ struct Struct_1402e5590_form {
     unsigned char _pad_0[0x10];
     unsigned int flags;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x2C];
-    void* unk40;  // 40
+    void* baseForm;  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402e5590_form) == 0x48, "Struct_1402e5590_form layout");
 }
@@ -20,7 +20,7 @@ extern "C" bool sub_1402e5590(Struct_1402e5590_form* form /* src: GUESS (medium)
     unsigned flags = form->flags;  // src: GUESS (medium) flags at +0x10
     if (((flags >> 5) & 1) || (flags & 0x4020))
         return false;
-    TESObject* formData = (TESObject*)form->unk40;  // src: GUESS (low) pointer at +0x40 with vtable
+    TESObject* formData = (TESObject*)form->baseForm;  // src: GUESS (low) pointer at +0x40 with vtable
     unsigned char formType = (unsigned char)(char)formData->formType;  // src: GUESS (medium) type byte at +0x1a
     if (formType == 0x22) {
         if ((!formData || !formData->IsMarker()) && !TESForm_GetEditorIDLength(form))
@@ -28,6 +28,6 @@ extern "C" bool sub_1402e5590(Struct_1402e5590_form* form /* src: GUESS (medium)
     } else if ((unsigned char)(formType - 0x26) <= 1) {
         return false;
     }
-    TESObject* typedData = (TESObject*)form->unk40;  // src: GUESS (low) re-read of +0x40 pointer
+    TESObject* typedData = (TESObject*)form->baseForm;  // src: GUESS (low) re-read of +0x40 pointer
     return typedData && (char)typedData->formType == 0x18 && ((void* (*)(void*))(*(TESObject_vtbl**)typedData)->GetWaterType)(typedData) != 0;
 }

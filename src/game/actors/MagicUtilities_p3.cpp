@@ -23,8 +23,8 @@ namespace {
 // Struct_1405d5800_refHelper: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405d5800_refHelper {
     unsigned char _pad_0[0x20];
-    Struct_1405d5800_unk20* unk20;      // 20
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
+    Struct_1405d5800_unk20* handleRefObject;      // 20  src: GUESS (medium)
+    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405d5800_refHelper) == 0x30, "Struct_1405d5800_refHelper layout");
 }
@@ -160,8 +160,8 @@ bool MagicUtilities::CanBeReanimated(Actor* self /* src: GUESS (high) */) {
                   && (*(unsigned*)&self->actorState1 & 0x1E00000) != 0xE00000 && !self->IsLimbGone(1) && !refHelperCopy && !ExtraDataList_GetExtraFlag(&self->extraList, (uintptr_t)refHelperCopy + 2);  // src: GUESS (low)
     if (refHelperCopy) {
         // Drop the helper's reference; the last release runs its destructor slot.
-        if (((_InterlockedExchangeAdd((volatile long*)&refHelperCopy->unk28, -1) - 1) & 0x3FF) == 0)
-            ((NiRefObject*)&refHelperCopy->unk20)->DeleteThis();
+        if (((_InterlockedExchangeAdd((volatile long*)&refHelperCopy->refCount, -1) - 1) & 0x3FF) == 0)
+            ((NiRefObject*)&refHelperCopy->handleRefObject)->DeleteThis();
     }
     return result;
 }

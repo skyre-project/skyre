@@ -64,7 +64,7 @@ static_assert(sizeof(Struct_140dd0d50_v7) == 0x98, "Struct_140dd0d50_v7 layout")
 namespace {
 // Struct_140dd0d50_vbx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140dd0d50_vbx {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     long long unk08;                    // 08
     long long unk10;                    // 10
     unsigned char unk18;                // 18
@@ -174,13 +174,13 @@ extern "C" long long* sub_140dd0d50(Struct_140dd0d50_a1* src /* src: GUESS (medi
         vbx->unk38 = 0;
         pthis->__vftable = vtbl_141a37e20;
         pthis->objectInterfaceVtable = vtbl_141a37e68;
-        vbx->unk00 = vtbl_141a37f10;
+        vbx->vtbl = vtbl_141a37f10;
         GASObject_SetConstMemberRaw((char*)vbx, (char*)pthis, (long long**)&stringContext, src);
 
         *(unsigned char*)&flags = 6;
         pthis->__vftable = vtbl_141a37f18;
         pthis->objectInterfaceVtable = vtbl_141a37f60;
-        vbx->unk00 = vtbl_141a38008;
+        vbx->vtbl = vtbl_141a38008;
         GASPrototypeBase_InitFunctionMembers((unsigned long long)vbx, (long long)pthis, (long long*)&stringContext, DAT_141a37bf0, (unsigned long long)&flags);
 
         pthis->RefCount = (pthis->RefCount + 1) & 0x8FFFFFFFu;

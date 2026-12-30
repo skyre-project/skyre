@@ -14,9 +14,9 @@ namespace {
 // Struct_140e50940_task: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e50940_task {
     unsigned char _pad_0[0x48];
-    long long unk48;  // 48
+    long long entries;  // 48  src: GUESS (low)
     unsigned char _pad_50[0x80];
-    unsigned int unkD0;  // D0
+    unsigned int highlighterIds;  // D0  src: GUESS (medium)
     unsigned char _pad_D4[0x4];
 };
 static_assert(sizeof(Struct_140e50940_task) == 0xD8, "Struct_140e50940_task layout");
@@ -42,14 +42,14 @@ extern "C" void sub_140e50940(GVClass_141a3f438* task /* src: GUESS (high) */) {
     (*(void**)task) = GFxTextEditorKit_vftable;
     BSScaleformLoadedMovieRecord* handle = (BSScaleformLoadedMovieRecord*)Scaleform_Render_Text_DocView_CreateHighlighterManager(*(void**)((char*)(task->unk18) + 0x10));  // src: GUESS (low)
     // remove the 10 keys in the 0xD0 array from the loaded object
-    unsigned int* flagIter = &((Struct_140e50940_task*)task)->unkD0;  // src: GUESS (low)
+    unsigned int* flagIter = &((Struct_140e50940_task*)task)->highlighterIds;  // src: GUESS (low)
     s64 remaining = 10;  // src: GUESS (high)
     do {
         GFxTextHighlighter_FreeHighlighter(handle, *flagIter++);
         --remaining;
     } while (remaining);
     GFxTextParagraph_TextBuffer_Free(&(task->textBuffer), (task->allocator));
-    DestroyEntryArray(&((Struct_140e50940_task*)task)->unk48);
+    DestroyEntryArray(&((Struct_140e50940_task*)task)->entries);
     int* holder = (int*)task->unk40;  // src: GUESS (medium)
     if (holder) {
         // last reference dropped: destroy, then free through the global allocator vtable

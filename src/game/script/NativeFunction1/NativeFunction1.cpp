@@ -22,7 +22,7 @@ namespace {
 // Struct_1409fdac0_unk30: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409fdac0_unk30 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;           // 08
+    unsigned long long paramType;           // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409fdac0_unk30) == 0x10, "Struct_1409fdac0_unk30 layout");
 }
@@ -43,7 +43,7 @@ static_assert(sizeof(Struct_1409fdac0_self) == 0x58, "Struct_1409fdac0_self layo
 namespace {
 // Struct_140a0b670_self: a record only this function uses, as far as it is known; src: SHAPE (used as NativeFunction1 by the code it comes from or goes to, field names from there)
 struct Struct_140a0b670_self {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned char _pad_8[0x20];
     void* _retType;                        // 28
     char* ownerObj;                        // 30  src: GUESS (low)
@@ -54,10 +54,10 @@ static_assert(sizeof(Struct_140a0b670_self) == 0x38, "Struct_140a0b670_self layo
 namespace {
 // Struct_140a0b880_self: a record only this function uses, as far as it is known; src: SHAPE (used as NativeFunction1 by the code it comes from or goes to, field names from there)
 struct Struct_140a0b880_self {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned char _pad_8[0x20];
     void* _retType;                        // 28
-    char* unk30;                        // 30
+    char* paramDescriptors;                        // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a0b880_self) == 0x38, "Struct_140a0b880_self layout");
 }
@@ -65,10 +65,10 @@ static_assert(sizeof(Struct_140a0b880_self) == 0x38, "Struct_140a0b880_self layo
 namespace {
 // Struct_140a0bdf0_self: a record only this function uses, as far as it is known; src: SHAPE (used as NativeFunction1 by the code it comes from or goes to, field names from there)
 struct Struct_140a0bdf0_self {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned char _pad_8[0x20];
     unsigned long long _retType;           // 28
-    char* unk30;                        // 30
+    char* paramDescriptors;                        // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a0bdf0_self) == 0x38, "Struct_140a0bdf0_self layout");
 }
@@ -76,7 +76,7 @@ static_assert(sizeof(Struct_140a0bdf0_self) == 0x38, "Struct_140a0bdf0_self layo
 namespace {
 // Struct_140a298f0_base: a record only this function uses, as far as it is known; src: SHAPE (used as NativeFunction1 by the code it comes from or goes to, field names from there)
 struct Struct_140a298f0_base {
-    char* unk00;                        // 00
+    char* vtbl;                        // 00  src: GUESS (medium)
     unsigned char _pad_8[0x20];
     unsigned long long _retType;           // 28
     char* list;                        // 30  src: GUESS (low)
@@ -87,10 +87,10 @@ static_assert(sizeof(Struct_140a298f0_base) == 0x38, "Struct_140a298f0_base layo
 namespace {
 // Struct_140a29ab0_self: a record only this function uses, as far as it is known; src: SHAPE (used as NativeFunction1 by the code it comes from or goes to, field names from there)
 struct Struct_140a29ab0_self {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned char _pad_8[0x20];
     void* _retType;                        // 28
-    char* unk30;                        // 30
+    char* paramDescriptors;                        // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a29ab0_self) == 0x38, "Struct_140a29ab0_self layout");
 }
@@ -98,10 +98,10 @@ static_assert(sizeof(Struct_140a29ab0_self) == 0x38, "Struct_140a29ab0_self layo
 namespace {
 // Struct_140a540e0_self: a record only this function uses, as far as it is known; src: SHAPE (used as NativeFunction1 by the code it comes from or goes to, field names from there)
 struct Struct_140a540e0_self {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned char _pad_8[0x20];
     void* _retType;                        // 28
-    char* unk30;                        // 30
+    char* paramDescriptors;                        // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a540e0_self) == 0x38, "Struct_140a540e0_self layout");
 }
@@ -109,10 +109,10 @@ static_assert(sizeof(Struct_140a540e0_self) == 0x38, "Struct_140a540e0_self layo
 namespace {
 // Struct_140a542c0_self: a record only this function uses, as far as it is known; src: SHAPE (used as NativeFunction1 by the code it comes from or goes to, field names from there)
 struct Struct_140a542c0_self {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned char _pad_8[0x20];
     unsigned long long _retType;           // 28
-    char* unk30;                        // 30
+    char* paramDescriptors;                        // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a542c0_self) == 0x38, "Struct_140a542c0_self layout");
 }
@@ -121,7 +121,7 @@ namespace {
 // Struct_140a0b7d0_holder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a0b7d0_holder {
     unsigned char _pad_0[0x8];
-    long long unk08;                    // 08
+    long long paramType;                    // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a0b7d0_holder) == 0x10, "Struct_140a0b7d0_holder layout");
 }
@@ -288,7 +288,7 @@ void* NativeFunction1::Construct_1409fdac0(const char* name /* src: GUESS (low) 
                     typeRec = fallback;
                 }
             }
-            ((Struct_1409fdac0_unk30*)(*(char**)&self->_descTable))->unk08 = typeRec;
+            ((Struct_1409fdac0_unk30*)(*(char**)&self->_descTable))->paramType = typeRec;
         } catch (...) { core1_tlsAllocTag = savedTag; throw; }
         *tagSlot = savedTag;
     } catch (...) { BSScript_NF_util_NativeFunctionBase_dtor(base /* src: GUESS (low) */); throw; }
@@ -313,7 +313,7 @@ NativeFunction1* NativeFunction1::Construct_140a0b540(long long name /* src: GUE
     self_->unk28 = value;
     value = 0;
     *(unsigned*)&value = 2;
-    ((Struct_1409fdac0_unk30*)self_->unk30)->unk08 = value;
+    ((Struct_1409fdac0_unk30*)self_->unk30)->paramType = value;
     *tlsSlot = oldTlsValue;
     return object;  // src: GUESS (low)
 }
@@ -326,7 +326,7 @@ NativeFunction1* NativeFunction1::Construct_140a0b670(const char* name /* src: G
     SKD_FN(140a0b670);
     Struct_140a0b670_self* self = (Struct_140a0b670_self*)this;
   ((BSScript__NF_util__NativeFunctionBase*)self)->NativeFunctionBase_1414aa0f0(name, cls, false, 1);
-  self->unk00 = vtbl_141997e68;
+  self->vtbl = vtbl_141997e68;
   this->stub = target;
   TagScope tag(0x14);  // src: GUESS (medium) scoped alloc tag for the ctor body
   self->_retType = 0;
@@ -349,7 +349,7 @@ NativeFunction1* NativeFunction1::Construct_140a0b7d0(long long name /* src: GUE
     *tlsTag = 0x14;
     self_->unk28 = 0;
     Struct_140a0b7d0_holder* holder = (Struct_140a0b7d0_holder*)self_->unk30;  // src: GUESS (low)
-    holder->unk08 = *BSScript_TypeTraits_TESFaction_QTypeInfo((long long*)&argRef, *argRef);
+    holder->paramType = *BSScript_TypeTraits_TESFaction_QTypeInfo((long long*)&argRef, *argRef);
     *tlsTag = savedTag;
     return obj;  // src: GUESS (low)
 }
@@ -362,11 +362,11 @@ NativeFunction1* NativeFunction1::Construct_140a0b880(const char* name /* src: G
     SKD_FN(140a0b880);
     Struct_140a0b880_self* self = (Struct_140a0b880_self*)this;
   ((BSScript__NF_util__NativeFunctionBase*)self)->NativeFunctionBase_1414aa0f0(name, cls, false, 1);
-  self->unk00 = vtbl_1419988e8;
+  self->vtbl = vtbl_1419988e8;
   this->stub = target;
   TagScope_140a0b880 tag(0x14);  // src: GUESS (medium)
   self->_retType = 0;
-  Struct_140a0b670* owner /* src: GUESS (low) */ = (Struct_140a0b670*)self->unk30;
+  Struct_140a0b670* owner /* src: GUESS (low) */ = (Struct_140a0b670*)self->paramDescriptors;
   owner->second = *(void**)BSScript_TypeTraits_TESObjectREFR_QTypeInfo((long long*)&defaults, (BSScript__IVirtualMachine*)*(void**)defaults);
   return (NativeFunction1*)self;
 }
@@ -388,7 +388,7 @@ NativeFunction1* NativeFunction1::Construct_140a0b930(const char* fnName /* src:
         try {
             (*(uint64_t*)&self->_retType) = 0;
             Struct_140a0b7d0_holder* innerPtr = (Struct_140a0b7d0_holder*)(*(void**)&self->_descTable);  // src: GUESS (low) object held at +0x30
-            innerPtr->unk08 = *BSScript_TypeTraits_TESShout_QTypeInfo((long long*)&typeArg, (BSScript__IVirtualMachine*)*typeArg);
+            innerPtr->paramType = *BSScript_TypeTraits_TESShout_QTypeInfo((long long*)&typeArg, (BSScript__IVirtualMachine*)*typeArg);
         } catch (...) { core1_tlsAllocTag = oldTag; throw; }
         *tagSlot = oldTag;
     } catch (...) { BSScript_NF_util_NativeFunctionBase_dtor(obj /* src: GUESS (low) */); throw; }
@@ -414,7 +414,7 @@ NativeFunction1* NativeFunction1::Construct_140a0ba70(long long name /* src: GUE
     *(unsigned*)&typeInfo = 5;
     self_->unk28 = typeInfo;
     Struct_140a0b7d0_holder* inner /* src: GUESS (low) */ = (Struct_140a0b7d0_holder*)self_->unk30;
-    inner->unk08 = *BSScript_TypeTraits_Actor_QTypeInfo((long long*)&args, (BSScript__IVirtualMachine*)*args);
+    inner->paramType = *BSScript_TypeTraits_Actor_QTypeInfo((long long*)&args, (BSScript__IVirtualMachine*)*args);
     *tlsTag = oldTag;
     return thisObj;  // src: GUESS (low)
 }
@@ -472,7 +472,7 @@ NativeFunction1* NativeFunction1::Construct_140a0bd30(long long name /* src: GUE
     *(unsigned*)&tagValue = 5;
     (*(uint64_t*)&self->_retType) = tagValue;
     Struct_140a0b7d0_holder* inner = (Struct_140a0b7d0_holder*)(*(void**)&self->_descTable);  // src: GUESS (low)
-    inner->unk08 = *BSScript_TypeTraits_TESForm_QTypeInfo((long long*)&argPtr, (BSScript__IVirtualMachine*)*argPtr);
+    inner->paramType = *BSScript_TypeTraits_TESForm_QTypeInfo((long long*)&argPtr, (BSScript__IVirtualMachine*)*argPtr);
     *tlsTag = oldTag;
     return obj;  // src: GUESS (low)
 }
@@ -485,14 +485,14 @@ NativeFunction1* NativeFunction1::Construct_140a0bdf0(const char* name /* src: G
     SKD_FN(140a0bdf0);
     Struct_140a0bdf0_self* self = (Struct_140a0bdf0_self*)this;
   ((BSScript__NF_util__NativeFunctionBase*)self)->NativeFunctionBase_1414aa0f0(name, cls, false, 1);
-  self->unk00 = vtbl_141996068;
+  self->vtbl = vtbl_141996068;
   this->stub = target;
   TagScope_140a0bdf0 tag(0x14);  // src: GUESS (medium) (RAII guard for the TLS alloc tag)
   Slot_140a0bdf0 s;  // src: GUESS (low) (8-byte scratch slot)
   s.q = 0;
   *(volatile unsigned*)&s = 5;
   self->_retType = s.q;
-  Struct_140a0b670* dst = (Struct_140a0b670*)self->unk30;  // src: GUESS (low) (pointer loaded from the object)
+  Struct_140a0b670* dst = (Struct_140a0b670*)self->paramDescriptors;  // src: GUESS (low) (pointer loaded from the object)
   dst->second = *(void**)BSScript_TypeTraits_TESShout_QTypeInfo((long long*)&argSlot, (BSScript__IVirtualMachine*)*(void**)argSlot);
   return (NativeFunction1*)self;
 }
@@ -538,7 +538,7 @@ void* NativeFunction1::Construct_140a298f0(const char* name /* src: GUESS (mediu
     SKD_FN(140a298f0);
     Struct_140a298f0_base* base = (Struct_140a298f0_base*)this;  // src: GUESS (medium) object pointer used for field offsets
     ((BSScript__NF_util__NativeFunctionBase*)this)->NativeFunctionBase_1414aa0f0(name, cls, 1, 1);
-    base->unk00 = vtbl_1419a0518;
+    base->vtbl = vtbl_1419a0518;
     this->stub = owner;
     unsigned* tagSlot = &core1_tlsAllocTag;  // src: GUESS (medium) TLS alloc-tag slot
     volatile unsigned long long& tagTemp = *(volatile unsigned long long*)&((void*)this);  // src: GUESS (low) reuses the arg-1 home slot
@@ -565,7 +565,7 @@ NativeFunction1* NativeFunction1::Construct_140a29990(const char* name /* src: G
     (*(void**)self) = BSScript_NativeFunction1_BSScript_StaticFunctionTag_void_BSFixedString_Ref_vftable;  // vtable pointer
     ModuleTlsBlock** tlsBlock = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium) thread-local block
     self->stub = owner;
-    int* state = (int*)&tlsBlock[tlsIndex]->allocTag;  // src: GUESS (low) per-thread state flag
+    int* state = (int*)&tlsBlock[tlsIndex]->memContext;  // src: GUESS (low) per-thread state flag
     int savedState = *state;  // src: GUESS (low) previous flag value, restored at end
     *state = 0x14;
     (*(void**)&self->_retType) = nullptr;
@@ -585,11 +585,11 @@ NativeFunction1* NativeFunction1::Construct_140a29ab0(const char* name /* src: G
     SKD_FN(140a29ab0);
     Struct_140a29ab0_self* self = (Struct_140a29ab0_self*)this;
   ((BSScript__NF_util__NativeFunctionBase*)self)->NativeFunctionBase_1414aa0f0(name, cls, true, 1);
-  self->unk00 = vtbl_1419a0b18;
+  self->vtbl = vtbl_1419a0b18;
   this->stub = owner;
   TagScope_140a29ab0 tag(0x14);  // alloc-tag scope for the default-slot fill
   self->_retType = 0;
-  Struct_140a0b670* dst = (Struct_140a0b670*)self->unk30;  // src: GUESS (medium) pointer at +0x30 holding the slot target
+  Struct_140a0b670* dst = (Struct_140a0b670*)self->paramDescriptors;  // src: GUESS (medium) pointer at +0x30 holding the slot target
   dst->second = *(void**)BSScript_TypeTraits_Actor_QTypeInfo((long long*)&defaultSlot, (BSScript__IVirtualMachine*)*(void**)defaultSlot);
   return (NativeFunction1*)self;
 }
@@ -610,7 +610,7 @@ NativeFunction1* NativeFunction1::Construct_140a53f80(long long name /* src: GUE
     *tlsTag = 0x14;  // temporarily set the tag while building the inner object
     self_->unk28 = 0;
     Struct_140a0b7d0_holder* inner = (Struct_140a0b7d0_holder*)self_->unk30;  // src: GUESS (low)
-    inner->unk08 = *BSScript_TypeTraits_TESObjectREFR_QTypeInfo((long long*)&arg, (BSScript__IVirtualMachine*)*arg);
+    inner->paramType = *BSScript_TypeTraits_TESObjectREFR_QTypeInfo((long long*)&arg, (BSScript__IVirtualMachine*)*arg);
     *tlsTag = oldTag;  // restore the previous tag
     return nativeFunc;
 }
@@ -633,7 +633,7 @@ NativeFunction1* NativeFunction1::Construct_140a54030(const char* fnName /* src:
         try {
             self_->unk28 = 0;
             Struct_140a0b7d0_holder* payload = (Struct_140a0b7d0_holder*)self_->unk30;  // src: GUESS (low)
-            payload->unk08 = *BSScript_TypeTraits_Actor_QTypeInfo((long long*)&arg, (BSScript__IVirtualMachine*)*arg);
+            payload->paramType = *BSScript_TypeTraits_Actor_QTypeInfo((long long*)&arg, (BSScript__IVirtualMachine*)*arg);
         } catch (...) { core1_tlsAllocTag = oldTag; throw; }
         *tagSlot = oldTag;
     } catch (...) { BSScript_NF_util_NativeFunctionBase_dtor(thisObj /* src: GUESS (low) */); throw; }
@@ -648,11 +648,11 @@ NativeFunction1* NativeFunction1::Construct_140a540e0(const char* name /* src: G
     SKD_FN(140a540e0);
     Struct_140a540e0_self* self = (Struct_140a540e0_self*)this;
   ((BSScript__NF_util__NativeFunctionBase*)self)->NativeFunctionBase_1414aa0f0(name, cls, false, 1);
-  self->unk00 = vtbl_1419abd40;
+  self->vtbl = vtbl_1419abd40;
   this->stub = target;
   TagScope_140a540e0 tagScope(0x14);  // src: GUESS (medium)
   self->_retType = 0;
-  Struct_140a0b670* holder = (Struct_140a0b670*)self->unk30;  // src: GUESS (low)
+  Struct_140a0b670* holder = (Struct_140a0b670*)self->paramDescriptors;  // src: GUESS (low)
   holder->second = *(void**)BSScript_TypeTraits_TESForm_QTypeInfo((long long*)&lookupKey, (BSScript__IVirtualMachine*)*(void**)lookupKey);
   return (NativeFunction1*)self;
 }
@@ -665,14 +665,14 @@ NativeFunction1* NativeFunction1::Construct_140a542c0(const char* name /* src: G
     SKD_FN(140a542c0);
     Struct_140a542c0_self* self = (Struct_140a542c0_self*)this;
   ((BSScript__NF_util__NativeFunctionBase*)self)->NativeFunctionBase_1414aa0f0(name, cls, false, 1);
-  self->unk00 = vtbl_1419abec0;
+  self->vtbl = vtbl_1419abec0;
   this->stub = target;
   TagScope_140a542c0 tag(0x14);  // src: GUESS (medium)
   Slot_140a542c0 s;  // src: GUESS (low)
   s.q = 0;
   *(volatile unsigned*)&s = 5;
   self->_retType = s.q;
-  Struct_140a0b670* dst = (Struct_140a0b670*)self->unk30; // src: GUESS (medium)
+  Struct_140a0b670* dst = (Struct_140a0b670*)self->paramDescriptors; // src: GUESS (medium)
   dst->second = *(void**)BSScript_TypeTraits_TESObjectREFR_QTypeInfo((long long*)&ownerSlot, (BSScript__IVirtualMachine*)*(void**)ownerSlot);
   return (NativeFunction1*)self;
 }

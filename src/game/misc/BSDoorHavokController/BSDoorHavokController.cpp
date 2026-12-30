@@ -77,9 +77,9 @@ static_assert(sizeof(Struct_140737a70_unk00) == 0x148, "Struct_140737a70_unk00 l
 namespace {
 // Struct_140737a70_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140737a70_v6 {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    unsigned short unk10;  // 10
+    unsigned short flags;  // 10  src: GUESS (low) (field of BSDoorHavokController)
     unsigned char _pad_12[0x6];
 };
 static_assert(sizeof(Struct_140737a70_v6) == 0x18, "Struct_140737a70_v6 layout");
@@ -93,7 +93,7 @@ namespace {
 // Struct_140737d40_unlinked: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140737d40_unlinked {
     unsigned char _pad_0[0x8];
-    Struct_140737d40_unlinked* unk08;  // 08
+    Struct_140737d40_unlinked* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140737d40_unlinked) == 0x10, "Struct_140737d40_unlinked layout");
 }
@@ -263,13 +263,13 @@ void BSDoorHavokController::AttachController(TESObjectREFR* apDoor /* name src: 
     Struct_140737a70_v6* newController = (Struct_140737a70_v6*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x50, 0, false);  // src: GUESS (confidence: medium)
     if (newController) {
         NiTimeController_ctor((NiTimeController*)newController);
-        newController->unk00 = BSDoorHavokController_vftable;
+        newController->vtbl = BSDoorHavokController_vftable;
         ((char*)newController)[0x48] = 0;
     } else {
         newController = 0;
     }
     ((BSDoorHavokController*)newController)->SetTarget(node);
-    newController->unk10 |= 8;
+    newController->flags |= 8;
     ((char*)newController)[0x48] = 1;
 }
 
@@ -292,7 +292,7 @@ LABEL_1:
         if (g_BSDoorHavokController_pBSDoorPendingEntry) {
             // Unlink the tail node (LinkedList_ClearNodes), then free it, and restart the scan.
             unlinked = (Struct_140737d40_unlinked*)g_BSDoorHavokController_pBSDoorPendingEntry;
-            g_BSDoorHavokController_pBSDoorPendingEntry = unlinked->unk08;
+            g_BSDoorHavokController_pBSDoorPendingEntry = unlinked->next;
             DoorsToReenable = tail->item;
             tail->next = zeroLink;
             LinkedList_ClearNodes(unlinked);

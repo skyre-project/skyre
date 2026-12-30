@@ -68,7 +68,7 @@ struct Struct_140aea1b0_sub {
     unsigned char _pad_0[0x10];
     float endTimeOut;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x24];
-    char* unk38;  // 38
+    char* binding;  // 38  src: GUESS (low)
     unsigned char _pad_40[0x1C];
     float playbackSpeed;  // 5C
     unsigned char _pad_60[0x3C];
@@ -81,7 +81,7 @@ namespace {
 // Struct_140ae9b60_result: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ae9b60_result {
     unsigned char _pad_0[0x18];
-    int unk18;  // 18
+    int triggerCount;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ae9b60_result) == 0x1C, "Struct_140ae9b60_result layout");
 }
@@ -123,7 +123,7 @@ namespace {
 // Struct_140aea1b0_v15: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140aea1b0_v15 {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* animation;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140aea1b0_v15) == 0x20, "Struct_140aea1b0_v15 layout");
 }
@@ -276,7 +276,7 @@ char* hkbClipGenerator::ctor(hkbClipGenerator* clipGenerator) {
 long long hkbClipGenerator::processCyclicTriggers(float value0 /* src: GUESS (low) */, float endLocalTime, int loopCount /* src: GUESS (medium) */, long long eventQueue, long long context) {
     SKD_FN(140ae9b60);
     Struct_140ae9b60_result* result = (Struct_140ae9b60_result*)*(long long*)&this->triggers;
-    if (result && result->unk18 > 0) {
+    if (result && result->triggerCount > 0) {
         unsigned char ch = *(unsigned char*)&this->pingPongBackward;
         if (loopCount) {
             float r = hkbClipGenerator_getDurationLocalTime((char*)this);
@@ -508,8 +508,8 @@ void hkbClipGenerator::computeBeginAndEndLocalTime(float value /* src: GUESS (lo
     if (*(uint8_t*)&this->atEnd == 0) {
         Struct_140aea1b0_sub* sub = (Struct_140aea1b0_sub*)this->animationControl;
         float scaledTime = value * sub->playbackSpeed;
-        Struct_140aea1b0_v15* unk38 = (Struct_140aea1b0_v15*)sub->unk38;
-        if (unk38 && unk38->unk18) {
+        Struct_140aea1b0_v15* unk38 = (Struct_140aea1b0_v15*)sub->binding;
+        if (unk38 && unk38->animation) {
             ((hkaAnimationControl*)sub)->getFutureTime(value, endTimeOut, flagsOut);
         } else {
             *endTimeOut = sub->endTimeOut;

@@ -78,7 +78,7 @@ struct TagScope {
 extern "C" void* sub_141555a10() {
     // thread-local block; tag is set for the duration of the init and restored on exit
     ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)(unsigned)g_tls_index * 8);  // src: GUESS (medium)
-    TagScope tag((unsigned*)&tlsBase->allocTag);
+    TagScope tag((unsigned*)&tlsBase->memContext);
     Opaque_141555a10_lastSlot* lastSlot = 0;  // src: GUESS (medium)
     void** pools = (void**)g_BSRenderPass_DrainPendingRenderPtrs_data;  // src: GUESS (medium)
     u64 passes = 2;  // src: GUESS (medium)

@@ -29,7 +29,7 @@ namespace {
 // Struct_1406e7fc0_DAT_143223e18: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406e7fc0_DAT_143223e18 {
     unsigned char _pad_0[0x340];
-    unsigned int unk340;  // 340
+    unsigned int flags;  // 340  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1406e7fc0_DAT_143223e18) == 0x344, "Struct_1406e7fc0_DAT_143223e18 layout");
 }
@@ -433,7 +433,7 @@ void AIProcess::InitActorAnimPose(Actor* actor) {
                 unsigned char t = (char)proc->packData.packType;  // src: GUESS (medium) procedure type byte
                 if ((t == 0x1a || t == 0x27) &&
                     actor->Get3D2() &&
-                    (((Struct_1406e7fc0_DAT_143223e18*)pSaveLoadGame)->unk340 & 2) == 0)
+                    (((Struct_1406e7fc0_DAT_143223e18*)pSaveLoadGame)->flags & 2) == 0)
                     actor->StartFlight(2);
             }
             Visitor vis;  // src: GUESS (medium) procedure visitor passed to sub_1406e7dd0

@@ -14,7 +14,7 @@ namespace {
 // Struct_1403389c0_DAT_1431a5720: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403389c0_DAT_1431a5720 {
     unsigned char _pad_0[0x20];
-    unsigned int unk20;  // 20
+    unsigned int mode;  // 20  src: GUESS (low) (field of VATS)
 };
 static_assert(sizeof(Struct_1403389c0_DAT_1431a5720) == 0x24, "Struct_1403389c0_DAT_1431a5720 layout");
 }
@@ -31,7 +31,7 @@ extern "C" PlayerCharacter* DAT_143230778;
 
 extern "C" bool sub_1403389c0(TESObjectREFR* self /* src: GUESS (low) */, Opaque_1403389c0_a2* a2 /* src: GUESS (low) */, Opaque_1403389c0_a3* a3 /* src: GUESS (low) */, double* result /* src: GUESS (medium) */) {
     *result = 0.0;
-    if (((Struct_1403389c0_DAT_1431a5720*)VATS_pInstance)->unk20 != 0) {
+    if (((Struct_1403389c0_DAT_1431a5720*)VATS_pInstance)->mode != 0) {
         PlayerCamera* cameraState = PlayerCamera_pInstance;  // src: GUESS (medium)
         double value = 0.0;  // src: GUESS (medium)
         if (cameraState->currentState == cameraState->cameraStates[2]) {

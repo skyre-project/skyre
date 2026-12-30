@@ -27,7 +27,7 @@ namespace {
 // Struct_141517ce0_prop: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141517ce0_prop {
     unsigned char _pad_0[0x30];
-    unsigned short unk30;               // 30
+    unsigned short flags;               // 30  src: GUESS (low)
     unsigned char outVal;                // 32  src: GUESS (low)
     unsigned char _pad_33[0x5];
 };
@@ -43,7 +43,7 @@ extern "C" uint32_t sub_141517ce0(void* obj, uint16_t* outVal) {
     if (geom) {
         Struct_141517ce0_prop* prop = (Struct_141517ce0_prop*)geom->prop;
         if (prop) {
-            if ((uint8_t)(prop->unk30 >> 15)) {
+            if ((uint8_t)(prop->flags >> 15)) {
                 res = 1;
                 *outVal = prop->outVal;
             }

@@ -6,7 +6,7 @@ namespace {
 // Struct_1415447a0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415447a0_self {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* shader;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415447a0_self) == 0x10, "Struct_1415447a0_self layout");
 }
@@ -30,7 +30,7 @@ extern "C" void sub_1415447a0(Struct_1415447a0_self* self /* src: GUESS (medium)
     vec[1] = y;
     vec[2] = 0.0f;
     // sub_141565090 is BSImagespaceShader::Render; sub_1410155b0 is BSGraphics::Renderer::SetRenderTarget.
-    BSImagespaceShader_SetVectorConstant(self->unk08, vec);
+    BSImagespaceShader_SetVectorConstant(self->shader, vec);
     long long stateRecord;  // src: GUESS (medium)
     if (index == -1)
         stateRecord = 0;
@@ -44,6 +44,6 @@ extern "C" void sub_1415447a0(Struct_1415447a0_self* self /* src: GUESS (medium)
         g_BSGraphics_ExecuteImagespacePass_flag = 1;
     }
     BSGraphics_Renderer_SetRenderTarget(BSGraphics_gRenderTargetManager, 0, value, 3, 1);
-    BSImagespaceShader_Render_65090(self->unk08, 0);
+    BSImagespaceShader_Render_65090(self->shader, 0);
     BSGraphics_Renderer_SetRenderTarget(BSGraphics_gRenderTargetManager, 0, -1, 3, 1);
 }

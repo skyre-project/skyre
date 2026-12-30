@@ -397,11 +397,11 @@ namespace {
 // Struct_1402bf160_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402bf160_self {
     unsigned char _pad_0[0x40];
-    unsigned char unk40;  // 40
+    unsigned char cellFlags;  // 40  src: GUESS (low) (field of TESObjectCELL)
     unsigned char _pad_41[0x37];
     float waterHeight;  // 78  // src: FO4_PDB (confidence: medium) (TESObjectCELL::fWaterHeight)
     unsigned char _pad_7C[0xAC];
-    void* unk128;  // 128
+    void* worldSpace;  // 128  src: GUESS (low) (field of TESObjectCELL)
 };
 static_assert(sizeof(Struct_1402bf160_self) == 0x130, "Struct_1402bf160_self layout");
 }
@@ -487,7 +487,7 @@ namespace {
 // Struct_1402cb680_entry: a record only this function uses (one cell-grass entry); fields as it accesses them (unk<offset>), size is the known prefix; src: SHAPE (class not known)
 struct Struct_1402cb680_entry {
     unsigned char _pad_0[0x10];
-    BSMultiStreamInstanceTriShape* unk10;  // 10  the grass shape it belongs to
+    BSMultiStreamInstanceTriShape* grassShape;  // 10  the grass shape it belongs to  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402cb680_entry) == 0x18, "Struct_1402cb680_entry layout");
 }
@@ -522,7 +522,7 @@ namespace {
 // Struct_1402da010_subObject: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402da010_subObject {
     unsigned char _pad_0[0x100];
-    unsigned char unk100[0x8];  // 100  src: SHAPE (embedded object: address only)
+    unsigned char waterRefs[0x8];  // 100  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402da010_subObject) == 0x108, "Struct_1402da010_subObject layout");
 }
@@ -546,8 +546,8 @@ namespace {
 // Struct_1402dae30_entryObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402dae30_entryObj {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
-    int unk28;                          // 28
+    unsigned char handleRef[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    int refCount;                          // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402dae30_entryObj) == 0x2C, "Struct_1402dae30_entryObj layout");
 }
@@ -608,7 +608,7 @@ namespace {
 // Struct_1402c4690_v9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402c4690_v9 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char _listHead[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESRegionList)
 };
 static_assert(sizeof(Struct_1402c4690_v9) == 0x10, "Struct_1402c4690_v9 layout");
 }
@@ -1139,7 +1139,7 @@ bool TESObjectCELL::SetWaterHeight(float afWaterHeight /* name src: FO4_PDB */) 
     Struct_1402bf160_self* self /* src: GUESS (medium) */ = (Struct_1402bf160_self*)this;
     bool proximityHit;  // src: GUESS (medium)
     TESWorldSpace* target;  // src: GUESS (medium)
-    if ((self->unk40 & 1) == 0 && (target = (TESWorldSpace*)self->unk128) != 0) {
+    if ((self->cellFlags & 1) == 0 && (target = (TESWorldSpace*)self->worldSpace) != 0) {
         float targetDist = TESWorldSpace_GetDefaultWaterHeight((char*)target);  // src: GUESS (medium)
         bool withinEpsilon;  // src: GUESS (medium)
         if (targetDist <= afWaterHeight)
@@ -1335,7 +1335,7 @@ char* TESObjectCELL::GetGrassData(BSMultiStreamInstanceTriShape* key /* src: GUE
     Struct_1402cb680_entry** items = (Struct_1402cb680_entry**)container->data;  // src: GUESS (medium)
     do {
         Struct_1402cb680_entry* entry = items[index];  // src: GUESS (medium)
-        if (entry->unk10 == key)
+        if (entry->grassShape == key)
             return (char*)entry;  // src: GUESS (low)
         index++;
     } while (index < count);
@@ -1373,10 +1373,10 @@ void TESObjectCELL::AddSkyActorRef(TESObjectREFR* key) {
 void TESObjectCELL::RemoveWaterRef(int* key /* src: GUESS (high) */) {
     SKD_FN(1402da010);
     ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (low)
-    TagScope_1402da010 tagScope((unsigned*)&tlsBlock->allocTag);  // src: GUESS (medium)
+    TagScope_1402da010 tagScope((unsigned*)&tlsBlock->memContext);  // src: GUESS (medium)
     Struct_1402da010_subObject* subObject = (Struct_1402da010_subObject*)(*(BGSLightingTemplate**)&this->loadedData);  // src: GUESS (low)
     if (subObject) {
-        LNode* idListHead = (LNode*)&subObject->unk100;  // src: GUESS (medium)
+        LNode* idListHead = (LNode*)&subObject->waterRefs;  // src: GUESS (medium)
         int keyValue = *key;  // src: GUESS (medium)
         if (keyValue) {
             LNode* secondNode = idListHead->next;  // src: GUESS (high)
@@ -1438,14 +1438,14 @@ unsigned TESObjectCELL::ProcessEntries() {
             Struct_1402dae30_entryObj* entryObj = (Struct_1402dae30_entryObj*)cursor->val;  // src: GUESS (medium) object held by the current bucket
             held = (char*)entryObj;
             if (entryObj)
-                _InterlockedIncrement((volatile long*)&entryObj->unk28);
+                _InterlockedIncrement((volatile long*)&entryObj->refCount);
             held = (char*)entryObj;
             if (entryObj) {
                 BGSLoadedReferenceCollection_AddReference(pLoadedReferenceCollection, (char*)entryObj);
                 entryObj = (Struct_1402dae30_entryObj*)held;
             }
             if (entryObj) {
-                NiRefObject* base = (NiRefObject*)&entryObj->unk20;  // src: GUESS (medium) refcount block inside the object
+                NiRefObject* base = (NiRefObject*)&entryObj->handleRef;  // src: GUESS (medium) refcount block inside the object
                 if (((_InterlockedExchangeAdd((volatile long*)&base->_refCount, -1) - 1) & 0x3FF) == 0) {
                     base->DeleteThis();
                 }
@@ -1517,7 +1517,7 @@ float TESObjectCELL::GetScaleBasedOnLocation(float* position /* src: GUESS (medi
         }
     }
 
-    EntryList* next = regionList ? (EntryList*)&regionList->unk08 : nullptr;
+    EntryList* next = regionList ? (EntryList*)&regionList->_listHead : nullptr;
     if ((*(unsigned char*)&this->cellFlags & 1) != 0 || !next)
         return 0.0f;
 

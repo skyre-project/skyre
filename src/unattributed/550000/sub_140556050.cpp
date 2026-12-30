@@ -14,7 +14,7 @@ static_assert(sizeof(Struct_140556050_obj) == 0x8, "Struct_140556050_obj layout"
 namespace {
 // Struct_140556050_flag: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140556050_flag {
-    unsigned char unk00;  // 00
+    unsigned char hasReset;  // 00  src: GUESS (low)
     unsigned char _pad_1[0x7];
 };
 static_assert(sizeof(Struct_140556050_flag) == 0x8, "Struct_140556050_flag layout");
@@ -23,15 +23,15 @@ static_assert(sizeof(Struct_140556050_flag) == 0x8, "Struct_140556050_flag layou
 namespace {
 // Struct_140556050_referenced: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140556050_referenced {
-    void** unk00;  // 00
+    void** ragdollDriver;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140556050_referenced) == 0x8, "Struct_140556050_referenced layout");
 }
 extern "C" unsigned long long sub_140556050(Struct_140556050_flag* flag /* src: GUESS (medium) */, Struct_140556050_referenced* referenced /* src: GUESS (medium) */) {
-    Struct_140556050_obj* obj = (Struct_140556050_obj*)referenced->unk00;  // src: GUESS (medium) referenced object pointer
+    Struct_140556050_obj* obj = (Struct_140556050_obj*)referenced->ragdollDriver;  // src: GUESS (medium) referenced object pointer
     if (obj != 0) {
         ((BSIRagdollDriver*)obj)->ResetRagdoll();
-        flag->unk00 = 1;
+        flag->hasReset = 1;
     }
     return 1;
 }

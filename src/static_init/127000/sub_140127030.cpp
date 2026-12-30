@@ -7,7 +7,7 @@ namespace {
 // Struct_140127030_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140127030_a1 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+    unsigned char texture[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140127030_a1) == 0x18, "Struct_140127030_a1 layout");
 }
@@ -24,7 +24,7 @@ extern "C" __int64* sub_140127030(Struct_140127030_a1* cell /* src: GUESS (mediu
     if (MemoryManager_Instance_uiinitFence != 2)
       MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     MemoryManager_Instance_cbuffer.Deallocate((void*)innerBuffer, false);
-    ReleaseMenuTexture((void**)&cell->unk10);
+    ReleaseMenuTexture((void**)&cell->texture);
     operator_delete_sized((__int64*)cell, 0x18);
   } catch (...) {
     throw;

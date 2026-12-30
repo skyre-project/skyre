@@ -284,9 +284,9 @@ namespace {
 // Struct_1401c85c0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401c85c0_a1 {
     unsigned char _pad_0[0xDC];
-    unsigned char unkDC;  // DC
+    unsigned char questFlags;  // DC  src: GUESS (medium)
     unsigned char _pad_DD[0x16B];
-    unsigned long long unk248;  // 248
+    unsigned long long promoteTask;  // 248  src: GUESS (low) (field of TESQuest)
 };
 static_assert(sizeof(Struct_1401c85c0_a1) == 0x250, "Struct_1401c85c0_a1 layout");
 }
@@ -423,7 +423,7 @@ void* TESQuest::GetObjectiveByIndex(int searchIndex /* src: GUESS (high) */) {
 bool TESQuest::QRunning() {
     SKD_FN(1401c85c0);
     const Struct_1401c85c0_a1* questRec = (const Struct_1401c85c0_a1*)this;
-    if (((const uint8_t)questRec->unkDC & 1) != 0 && !test_bit7((const char*)questRec) && (const uint64_t)questRec->unk248 == 0) {
+    if (((const uint8_t)questRec->questFlags & 1) != 0 && !test_bit7((const char*)questRec) && (const uint64_t)questRec->promoteTask == 0) {
         return true;
     }
     return false;

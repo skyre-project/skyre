@@ -11,7 +11,7 @@ namespace {
 // Struct_140e1e770_a2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e1e770_a2 {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* heap;  // 38  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e1e770_a2) == 0x40, "Struct_140e1e770_a2 layout");
 }
@@ -39,7 +39,7 @@ extern "C" unsigned short* sub_140e1e770(GFxFontData* self, Struct_140d271d0* ob
         o->vtbl->Free(o, self->Name);
         self->Name = 0;
     }
-    self->Name = GFxStream_ReadStringWithLength_79730(object, ((Struct_140e1e770_a2*)object)->unk38);
+    self->Name = GFxStream_ReadStringWithLength_79730(object, ((Struct_140e1e770_a2*)object)->heap);
     unsigned int unk4C = object->bufferPosition;
     int firstBytesLeft = object->bufferedSize - (int)unk4C;
     object->unusedBitCount = 0;

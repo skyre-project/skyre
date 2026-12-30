@@ -66,7 +66,7 @@ namespace {
 // Struct_1404acc30_DAT_1421a3df8: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404acc30_DAT_1421a3df8 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int decalNodeCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404acc30_DAT_1421a3df8) == 0x14, "Struct_1404acc30_DAT_1421a3df8 layout");
 }
@@ -410,7 +410,7 @@ bool BSTempEffectGeometryDecal::Update(float deltaTime /* src: GUESS (medium) */
                         if (node->children.size == 0) {
                             NiNode* parentOfNode = node->parent;  // src: GUESS (medium)
                             ((void (*)(void*, void*))(*(NiNode_vtbl**)parentOfNode)->DetachChild2)(parentOfNode, node);  // retail rdx = the child (DetachChild)
-                            --((Struct_1404acc30_DAT_1421a3df8*)BGSDecalManager_pInstance)->unk10;
+                            --((Struct_1404acc30_DAT_1421a3df8*)BGSDecalManager_pInstance)->decalNodeCount;
                         }
                     }
                 }
@@ -433,7 +433,7 @@ bool BSTempEffectGeometryDecal::Update(float deltaTime /* src: GUESS (medium) */
 unsigned int BSTempEffectGeometryDecal::Attach_1404acd50() {
     SKD_FN(1404acd50);
     ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)*(char**)((char*)__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (low)
-    TagScope_1404acd50 ts((unsigned*)&tlsBase->allocTag, 0x23);  // src: GUESS (low)
+    TagScope_1404acd50 ts((unsigned*)&tlsBase->memContext, 0x23);  // src: GUESS (low)
     NiNode* attachedParent = this->attachedGeometryParent;  // src: GUESS (medium)
     char* parentNode;  // src: GUESS (medium)
     NiAVObject* handle;  // src: GUESS (low)

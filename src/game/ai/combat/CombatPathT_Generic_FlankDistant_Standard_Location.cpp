@@ -57,7 +57,7 @@ static_assert(sizeof(Struct_140894220_request) == 0x140, "Struct_140894220_reque
 namespace {
 // Struct_140894340_request: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140894340_request {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned char refCount[0x110];         // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned int unk118;                // 118
     unsigned int unk11C;                // 11C
@@ -291,7 +291,7 @@ void* CombatPathT_Generic_FlankDistant_Standard_Location::CopyOnWriteRequest() {
     if (request) {
         Struct_140894340_source* source = (Struct_140894340_source*)this->request;  // src: GUESS (medium) current held request
         CombatPathingRequest_ctor_87c50(request, source);  // src: GUESS (low)
-        request->unk00 = CombatPathingRequestGeneric_CombatPathingRequestGeneric_CombatPathingGoalPolicyFlankDistant_Co_vftable;
+        request->vtbl = CombatPathingRequestGeneric_CombatPathingRequestGeneric_CombatPathingGoalPolicyFlankDistant_Co_vftable;
         request->unk118 = source->unk118;
         request->unk11C = source->unk11C;
         request->unk120 = source->unk120;

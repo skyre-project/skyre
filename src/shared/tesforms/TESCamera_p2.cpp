@@ -10,8 +10,8 @@ namespace {
 // Struct_140558c80_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140558c80_self {
     unsigned char _pad_0[0x14];
-    float unk14;                        // 14
-    float unk18;                        // 18
+    float translationY;                        // 14  src: GUESS (medium)
+    float translationZ;                        // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140558c80_self) == 0x1C, "Struct_140558c80_self layout");
 }
@@ -48,8 +48,8 @@ TESCamera* TESCamera::Construct_140558c80() {
     this->rotationInput.unk00 = *(float*)g_PlayerCamera_SetCameraRoot_float;
     this->rotationInput.unk04 = *(float*)g_MapMenu_UpdateEdgePan_float;
     *(float*)&this->translationInput = *(float*)g_TESCamera_ctor_float;
-    ((Struct_140558c80_self*)this)->unk14 = *(float*)g_TESCamera_ctor_float_2;
-    ((Struct_140558c80_self*)this)->unk18 = *(float*)g_TESCamera_ctor_float_3;
+    ((Struct_140558c80_self*)this)->translationY = *(float*)g_TESCamera_ctor_float_2;
+    ((Struct_140558c80_self*)this)->translationZ = *(float*)g_TESCamera_ctor_float_3;
     *(unsigned int*)&this->zoomInput = 0;
     this->cameraRoot = 0;
     this->currentState = 0;

@@ -14,7 +14,7 @@ namespace {
 // Struct_1410c4840_curShape: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410c4840_curShape {
     unsigned char _pad_0[0x20];
-    float unk20;  // 20
+    float radius;  // 20  src: GUESS (low) (field of hkpConvexVerticesShape)
 };
 static_assert(sizeof(Struct_1410c4840_curShape) == 0x24, "Struct_1410c4840_curShape layout");
 }
@@ -117,7 +117,7 @@ extern "C" char* sub_1410c4840(hkpConvexVerticesShape* shape /* src: GUESS (low)
                 }
 
                 sub_1410ee610(errStream);
-                *((float*)errStream + 1) = curShape->unk20;
+                *((float*)errStream + 1) = curShape->radius;
                 *(uint16_t*)errStream = 1;
 
                 hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);

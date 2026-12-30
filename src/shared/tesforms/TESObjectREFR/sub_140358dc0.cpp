@@ -46,7 +46,7 @@ extern "C" char sub_140358dc0(SCRIPT_PARAMETER* paramInfo /* src: GUESS (medium)
     }
     // per-thread block; byte at +0x600 is a debug-log enable flag
     ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (low)
-    if (tls->unk600) {
+    if (tls->systemOutput) {
         ConsoleLog* logger = (ConsoleLog*)g_pConsoleLog;  // src: GUESS (low)
         const char* refName = ((const char* (*)(char*))TESObjectREFR_GetBaseFullName)((char*)targetRef);  // src: GUESS (medium)
         logger->PrintLine(str_UnlockedS, refName);

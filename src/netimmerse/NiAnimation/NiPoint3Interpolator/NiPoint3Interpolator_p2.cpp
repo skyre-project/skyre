@@ -69,7 +69,7 @@ unsigned int NiPoint3Interpolator::CopyMembers(NiPoint3Interpolator* pkDest /* n
 NiPoint3Interpolator* NiPoint3Interpolator::CreateObject() {
     SKD_FN(140f84b50);
     ModuleTlsBlock* tls = (ModuleTlsBlock*)*(char**)((char*)__readgsqword(0x58) + (unsigned long long)*(unsigned*)g_tls_index * 8);  // src: GUESS (medium)
-    TagScope ts((unsigned*)&tls->allocTag, 0x3F);  // src: GUESS (low) (RAII restore of a TLS tag slot)
+    TagScope ts((unsigned*)&tls->memContext, 0x3F);  // src: GUESS (low) (RAII restore of a TLS tag slot)
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     NiPoint3Interpolator* interp = (NiPoint3Interpolator*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38ull, 0, false);  // src: GUESS (medium)
@@ -92,7 +92,7 @@ NiPoint3Interpolator* NiPoint3Interpolator::CreateObject() {
 NiPoint3Interpolator* NiPoint3Interpolator::CreateObject_140f851c0() {
     SKD_FN(140f851c0);
     ModuleTlsBlock* tls = (ModuleTlsBlock*)*(char**)((char*)__readgsqword(0x58) + (unsigned long long)*(unsigned*)g_tls_index * 8);  // src: GUESS (medium)
-    TagScope_140f851c0 ts((unsigned*)&tls->allocTag, 0x3F);  // src: GUESS (low)
+    TagScope_140f851c0 ts((unsigned*)&tls->memContext, 0x3F);  // src: GUESS (low)
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     NiPoint3Interpolator* interp = (NiPoint3Interpolator*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38ull, 0, false);  // src: GUESS (medium)

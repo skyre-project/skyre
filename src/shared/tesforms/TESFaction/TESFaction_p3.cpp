@@ -24,7 +24,7 @@ namespace {
 // Struct_1403b4bf0_cur: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1403b4bf0_cur {
     unsigned char _pad_0[0x5A];
-    unsigned char unk5A;  // 5A
+    unsigned char factionFlags;  // 5A  src: GUESS (medium)
 };
 }
 
@@ -32,7 +32,7 @@ namespace {
 // Struct_1403b5750_rankItem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403b5750_rankItem {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];            // 08  src: SHAPE (embedded object: address only)
+    unsigned char femaleTitle[0x8];            // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char textureInsignia[0x8];  // 10  src: SHAPE (embedded object: address only)  // src: FO4_PDB (confidence: medium) (RANK_DATA::TextureInsignia)
 };
 static_assert(sizeof(Struct_1403b5750_rankItem) == 0x18, "Struct_1403b5750_rankItem layout");
@@ -85,7 +85,7 @@ struct Struct_1403b5360_node;
 namespace {
 // Struct_1403b5360_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403b5360_node {
-    void* unk00;                        // 00
+    void* npc;                        // 00  src: GUESS (medium)
     unsigned int currentGold;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     Struct_1403b5360_node* next;  // 10  src: GUESS (medium)
@@ -132,8 +132,8 @@ extern "C" __declspec(dllimport) void __cdecl _invalid_parameter_noinfo(void);
 namespace {
 // Struct_1403b5480_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403b5480_node {
-    unsigned long long unk00;           // 00
-    unsigned int unk08;                 // 08
+    unsigned long long npc;           // 00  src: GUESS (medium)
+    unsigned int crimeGold;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     void* next;  // 10  src: GUESS (medium)
 };
@@ -145,7 +145,7 @@ extern "C" void ProcessLists_AlertGuardsToPlayerResistingArrest(void*, void*);  
 namespace {
 // Struct_1403b5750_nextNode: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403b5750_nextNode {
-    void* unk00;                        // 00
+    void* item;                        // 00  src: GUESS (medium)
     void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403b5750_nextNode) == 0x10, "Struct_1403b5750_nextNode layout");
@@ -307,7 +307,7 @@ namespace {
 // Struct_1403b49f0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403b49f0_self {
     unsigned char _pad_0[0xE0];
-    unsigned long long unkE0;  // E0
+    unsigned long long rankList;  // E0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403b49f0_self) == 0xE8, "Struct_1403b49f0_self layout");
 }
@@ -437,7 +437,7 @@ void TESFaction::ModCrimeGoldValue(TESBoundObject* key, int delta) {
         Struct_1403b5360_node* node = (Struct_1403b5360_node*)(buckets + bucketIdx * 0x18);  // src: GUESS (medium) current chain node
         if (*(unsigned long long*)(buckets + 0x10 + bucketIdx * 0x18) != 0) {
             do {
-                if (node->unk00 == key) {
+                if (node->npc == key) {
                     currentGold = node->currentGold;
                     break;
                 }
@@ -466,12 +466,12 @@ unsigned TESFaction::GetCrimeGoldValue(unsigned long long hashKey /* src: GUESS 
             unsigned long long idx = (unsigned long long)(rdi->capacity - 1) & (unsigned long long)hash;
             Struct_1403b5480_node* node = (Struct_1403b5480_node*)(rdx + idx * 24);
             if (node->next) {
-                while (node->unk00 != hashKey) {
+                while (node->npc != hashKey) {
                     node = (Struct_1403b5480_node*)node->next;
                     if ((char*)node == (char*)rdi->chainSentinel)
                         return 0;
                 }
-                return node->unk08;
+                return node->crimeGold;
             }
         }
     }
@@ -503,7 +503,7 @@ void TESFaction::ClearRankDataList() {
             if (rankItem) {
                 // TESTexture::~TESTexture on the texture member, then release two strings and free the block
                 TESTexture_dtor_f2a20((void**)&rankItem->textureInsignia);
-                BSFixedString_Release((clib::BSFixedString*)&rankItem->unk08);
+                BSFixedString_Release((clib::BSFixedString*)&rankItem->femaleTitle);
                 BSFixedString_Release((clib::BSFixedString*)rankItem);
                 operator_delete_sized(rankItem, 0x20);
                 nextNode = (Struct_1403b5750_nextNode*)this->rankData.next;
@@ -511,7 +511,7 @@ void TESFaction::ClearRankDataList() {
             if (nextNode) {
                 // unlink the node from the list, then free it
                 *(char**)&this->rankData.next = (char*)nextNode->next;
-                *(char**)&this->rankData.item = (char*)nextNode->unk00;
+                *(char**)&this->rankData.item = (char*)nextNode->item;
                 nextNode->next = 0;
                 BSSimpleList_RANK_DATA_RemoveAll(nextNode, 0, 0);
                 operator_delete_sized(nextNode, 0x10);
@@ -611,10 +611,10 @@ int TESFaction::ProcessReactions() {
     if (!this)
         return 1;
     Struct_1403b5750_nextNode* node = (Struct_1403b5750_nextNode*)&this->reactions;  // src: GUESS (medium) list cursor at reactions (+0x38)
-    if (!this->reactions.next && !node->unk00)
+    if (!this->reactions.next && !node->item)
         return 1;
     do {
-        Struct_1403b5b70_entry* entry = (Struct_1403b5b70_entry*)node->unk00;  // src: GUESS (medium) list entry
+        Struct_1403b5b70_entry* entry = (Struct_1403b5b70_entry*)node->item;  // src: GUESS (medium) list entry
         if (entry) {
             Struct_1403b5b70_obj* obj = (Struct_1403b5b70_obj*)entry->form;  // src: GUESS (medium) object held by entry
             if (obj) {
@@ -905,7 +905,7 @@ uint64_t* TESFaction::SetRankInsignia(int aiRank /* name src: FO4_PDB */, const 
     Struct_1403b49f0_self* self = (Struct_1403b49f0_self*)this;
     int index = 0;  // src: GUESS (medium) (running node counter)
     uint64_t* match = 0;  // src: GUESS (medium) (node whose index equals idx)
-    uint64_t* cursor = &self->unkE0;  // src: GUESS (medium) (list head at +0xE0)
+    uint64_t* cursor = &self->rankList;  // src: GUESS (medium) (list head at +0xE0)
     uint64_t next;  // src: GUESS (medium) (link to following node)
     if (cursor) {
         do {
@@ -954,7 +954,7 @@ bool TESFaction::GetIgnoringCrimeType(int index) {
         r = ((const uint32_t)this->data.flags >> 7) & 1;
         break;
     case 6:
-        r = ((Struct_1403b4bf0_cur*)this)->unk5A & 1;
+        r = ((Struct_1403b4bf0_cur*)this)->factionFlags & 1;
         break;
     default:
         break;

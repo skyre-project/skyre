@@ -8,7 +8,7 @@
 namespace {
 // Struct_140ec1970_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ec1970_slot {
-    void* unk00;  // 00
+    void* buffer;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ec1970_slot) == 0x8, "Struct_140ec1970_slot layout");
 }
@@ -21,11 +21,11 @@ extern "C" int DAT_14369ac98;
 extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 
 extern "C" void sub_140ec1970(Struct_140ec1970_slot* slot /* src: GUESS (medium) */) {
-    Opaque_140ec1970_block* block = (Opaque_140ec1970_block*)slot->unk00;  // src: GUESS (high) -- pointer owned through *slot
+    Opaque_140ec1970_block* block = (Opaque_140ec1970_block*)slot->buffer;  // src: GUESS (high) -- pointer owned through *slot
     if (block) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            block = (Opaque_140ec1970_block*)slot->unk00;
+            block = (Opaque_140ec1970_block*)slot->buffer;
         }
         ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0);  // src: GUESS (medium) -- heap from MemoryManager
         heap->Deallocate((unsigned long long)block);

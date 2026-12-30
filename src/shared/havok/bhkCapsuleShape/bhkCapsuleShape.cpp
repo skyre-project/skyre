@@ -34,7 +34,7 @@ namespace {
 // Struct_141088560_scaleCtx: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141088560_scaleCtx {
     unsigned char _pad_0[0x68];
-    float unk68;  // 68
+    float scale;  // 68  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141088560_scaleCtx) == 0x6C, "Struct_141088560_scaleCtx layout");
 }
@@ -91,7 +91,7 @@ namespace {
 // Struct_141088f50_refBase: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141088f50_refBase {
     unsigned char _pad_0[0x40];
-    unsigned char unk40[0x8];  // 40  src: SHAPE (embedded object: address only)
+    unsigned char vertexB[0x8];  // 40  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_141088f50_refBase) == 0x48, "Struct_141088f50_refBase layout");
 }
@@ -99,7 +99,7 @@ namespace {
 // Struct_141088f50_refBytes: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141088f50_refBytes {
     unsigned char _pad_0[0x30];
-    float unk30;  // 30
+    float vertexA;  // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141088f50_refBytes) == 0x34, "Struct_141088f50_refBytes layout");
 }
@@ -143,7 +143,7 @@ unsigned int bhkCapsuleShape::CopyMembers(bhkShape* extra /* src: GUESS (low) */
     SKD_FN(141088560);
     char out[0x10];  // src: GUESS (medium) scratch buffer passed to the vtbl getter
     __m128* mtx = (__m128*)this->CreateCinfo((bool*)out);  // src: GUESS (low) matrix rows
-    float scale = ((Struct_141088560_scaleCtx*)scaleCtx)->unk68;  // src: GUESS (medium) scale factor
+    float scale = ((Struct_141088560_scaleCtx*)scaleCtx)->scale;  // src: GUESS (medium) scale factor
     __m128 scaleVec = _mm_shuffle_ps(_mm_set_ss(scale), _mm_set_ss(scale), 0);  // src: GUESS (medium) broadcast scale
     if (scale != 1.0f) {
         mtx[1] = _mm_mul_ps(scaleVec, mtx[1]);
@@ -157,7 +157,7 @@ unsigned int bhkCapsuleShape::CopyMembers(bhkShape* extra /* src: GUESS (low) */
 bhkSerializable* bhkCapsuleShape::GetOrCreateSerializable(bool* out) {
     SKD_FN(1410885f0);
     ModuleTlsBlock* tls = (ModuleTlsBlock*)*(char**)((char*)__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium) (per-thread block base)
-    TagScope_1410885f0 tag((unsigned*)&tls->allocTag, 0x35);
+    TagScope_1410885f0 tag((unsigned*)&tls->memContext, 0x35);
     bhkSerializable* existing = this->serializable;  // src: GUESS (high) (value of this->serializable)
     *out = (existing == 0);
     if (!existing) {
@@ -327,7 +327,7 @@ void* bhkCapsuleShape::GetCapsuleData(float* outF /* src: GUESS (medium) */) {
     bhkRefObject* self /* src: GUESS (high) */ = (bhkRefObject*)this;  // src: GUESS (confidence: low) (read off the code: out -> float*)
     bhkConvexShape_GetCinfo(self, outF);
     Struct_141088f50_refBytes* refBytes = (Struct_141088f50_refBytes*)self->referencedObject;  // src: GUESS (medium)
-    float* srcA = refBytes ? (float*)&refBytes->unk30 : (float*)kVec4_Zero_copy2;  // src: GUESS (medium)
+    float* srcA = refBytes ? (float*)&refBytes->vertexA : (float*)kVec4_Zero_copy2;  // src: GUESS (medium)
     _mm_store_ss(outF + 4, _mm_load_ss(srcA + 0));
     _mm_store_ss(outF + 5, _mm_load_ss(srcA + 1));
     _mm_store_ss(outF + 6, _mm_load_ss(srcA + 2));
@@ -335,7 +335,7 @@ void* bhkCapsuleShape::GetCapsuleData(float* outF /* src: GUESS (medium) */) {
     char* result = kVec4_Zero_copy2;
     Struct_141088f50_refBase* refBase = (Struct_141088f50_refBase*)self->referencedObject;  // src: GUESS (medium)
     if (refBase)
-        result = (char*)&refBase->unk40;
+        result = (char*)&refBase->vertexB;
     float* srcB = (float*)result;  // src: GUESS (medium)
     _mm_store_ss(outF + 8, _mm_load_ss(srcB + 0));
     _mm_store_ss(outF + 9, _mm_load_ss(srcB + 1));

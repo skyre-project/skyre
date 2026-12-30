@@ -27,7 +27,7 @@ static_assert(sizeof(Struct_140432250_src) == 0x20, "Struct_140432250_src layout
 namespace {
 // Struct_140432250_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140432250_self {
-    Struct_140432250_unk00* unk00;      // 00
+    Struct_140432250_unk00* vtbl;      // 00  src: GUESS (medium)
     unsigned int keyframeType;                 // 08  src: GUESS (low)
     float weight;                        // 0C  src: GUESS (low)
     void* keyValues;                        // 10  src: GUESS (medium)
@@ -44,7 +44,7 @@ extern "C" char* sub_140432250(Struct_140432250_self* self /* src: GUESS (medium
             self->weight = value;
         self->isUpToDate = src->isUpToDate;
         // vfunc at +0x78 is resynced with the copied type id; the bool argument is passed as true
-        (*(void (**)(void*, unsigned, bool))(self->unk00)->unk78)(self, src->keyCount, true);
+        (*(void (**)(void*, unsigned, bool))(self->vtbl)->unk78)(self, src->keyCount, true);
         unsigned count = self->count;  // src: GUESS (medium)
         unsigned index = 0;  // src: GUESS (medium)
         if (count) {

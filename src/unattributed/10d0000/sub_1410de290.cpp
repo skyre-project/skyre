@@ -6,8 +6,8 @@ namespace {
 // Struct_1410de290_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410de290_self {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];           // 10
-    unsigned char unk18[0x18];          // 18
+    unsigned char entityListener[0x8];           // 10  src: GUESS (medium)
+    unsigned char phantomListener[0x18];          // 18  src: GUESS (medium)
     void* entries;                        // 30  src: GUESS (low)
     int entryCount;                          // 38  src: GUESS (low)
     unsigned char _pad_3C[0x4];
@@ -40,14 +40,14 @@ extern "C" void sub_1410de290(Struct_1410de290_self* self /* src: GUESS (medium)
     int entryCount = self->entryCount;  // src: GUESS (medium)
     for (int i = 0; i < entryCount; ++i) {
         char** entries = (char**)self->entries;  // src: GUESS (medium)
-        hkpEntity_removeEntityListener(entries[i], &self->unk10);
+        hkpEntity_removeEntityListener(entries[i], &self->entityListener);
     }
     self->entryCount = 0;
 
     int itemCount = self->itemCount;  // src: GUESS (medium)
     for (int i = 0; i < itemCount; ++i) {
         void** items = (void**)self->items;  // src: GUESS (medium)
-        hkpPhantom_removePhantomListener(items[i], &self->unk18);
+        hkpPhantom_removePhantomListener(items[i], &self->phantomListener);
     }
     self->itemCount = 0;
 }

@@ -67,8 +67,8 @@ namespace {
 // Struct_14085c1a0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14085c1a0_self {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x28];          // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk30[0x8];           // 30  src: SHAPE (embedded object: address only)
+    unsigned char reservations[0x28];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char lock[0x8];           // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14085c1a0_self) == 0x38, "Struct_14085c1a0_self layout");
 }
@@ -370,9 +370,9 @@ bool CombatTargetMap::FindTargetReservations(unsigned key /* src: GUESS (high) *
 CombatTargetLocation* CombatTargetMap::ReserveTarget(unsigned int key /* src: GUESS (high) */, int* srcVal /* src: GUESS (low) */, const float* scale /* src: GUESS (low) */) {
     SKD_FN(14085c1a0);
     clib::BSTScatterTable* self /* src: GUESS (medium) */ = (clib::BSTScatterTable*)this;
-    LockGuard guard((char*)((Struct_14085c1a0_self*)self)->unk30);  // src: GUESS (medium) lock held for the whole lookup
+    LockGuard guard((char*)((Struct_14085c1a0_self*)self)->lock);  // src: GUESS (medium) lock held for the whole lookup
 
-    clib::BSTScatterTableBody* table = (clib::BSTScatterTableBody*)((Struct_14085c1a0_self*)self)->unk08;  // src: GUESS (medium) scatter table base [retyped table -> clib::BSTScatterTableBody: GUESS (confidence: medium), read off the code]
+    clib::BSTScatterTableBody* table = (clib::BSTScatterTableBody*)((Struct_14085c1a0_self*)self)->reservations;  // src: GUESS (medium) scatter table base [retyped table -> clib::BSTScatterTableBody: GUESS (confidence: medium), read off the code]
     unsigned int hash;  // src: GUESS (medium) hash of key
     BSCRC32_CRC_4Bytes(&hash, key);
 

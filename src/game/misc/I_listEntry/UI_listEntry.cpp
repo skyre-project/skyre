@@ -223,9 +223,9 @@ struct UI_Text_full : UI_Text_members {
 namespace {
 // Struct_141622de0_out: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141622de0_out {
-    void* unk00;  // 00
+    void* hitElement;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0xC];
-    unsigned int unk14;  // 14
+    unsigned int kind;  // 14  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141622de0_out) == 0x18, "Struct_141622de0_out layout");
 }
@@ -643,8 +643,8 @@ bool UI_listEntry::HitTest(const float* pt, void* out__p) {
     float y = pt[1];
     if (y > this->bottom || y < this->top || x <= 20.0f)
         return false;
-    out->unk00 = this;
-    out->unk14 = this->kind;
+    out->hitElement = this;
+    out->kind = this->kind;
     return true;
 }
 

@@ -7,7 +7,7 @@ namespace {
 // Struct_140b64340_q: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b64340_q {
     unsigned char _pad_0[0x38];
-    long long unk38;  // 38
+    long long fixedRigidBody;  // 38  src: GUESS (low) (field of hkpWorld)
 };
 static_assert(sizeof(Struct_140b64340_q) == 0x40, "Struct_140b64340_q layout");
 }
@@ -16,7 +16,7 @@ namespace {
 // Struct_140b64340_x: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b64340_x {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long world;  // 10  src: GUESS (low) (field of hkpEntity)
 };
 static_assert(sizeof(Struct_140b64340_x) == 0x18, "Struct_140b64340_x layout");
 }
@@ -28,8 +28,8 @@ extern "C" void sub_140b64340(hkpConstraintInstance* self) {
         Struct_140b64340_x* x;
         Struct_140b64340_q* q;
         if (*p == 0 && (x = (Struct_140b64340_x*)((unsigned long long)self->entities[1] ^ (unsigned long long)self->entities[0])) != 0 &&
-            (q = (Struct_140b64340_q*)x->unk10) != 0) {
-            *p = q->unk38;
+            (q = (Struct_140b64340_q*)x->world) != 0) {
+            *p = q->fixedRigidBody;
             hkReferencedObject_AddReference((void*)*p);
         }
         p++;

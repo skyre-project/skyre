@@ -6,7 +6,7 @@ namespace {
 // Struct_141516680_table: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141516680_table {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* entries;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141516680_table) == 0x10, "Struct_141516680_table layout");
 }
@@ -19,7 +19,7 @@ extern "C" char DAT_14183ebf0[];
 extern "C" void sub_141516680(Opaque_141516680_table* table /* src: GUESS (medium) */, char* buffer /* src: GUESS (medium) */, unsigned int bufferSize /* src: GUESS (medium) */) {
     size_t capacity = bufferSize;  // src: GUESS (medium) copy of bufferSize, kept as size_t for strcat_s
     unsigned int entryIndex = 0;  // src: GUESS (high) loop counter bounded by 0x14
-    const char** entry = (const char**)&((Struct_141516680_table*)table)->unk08;  // src: GUESS (medium) points at each entry's value slot
+    const char** entry = (const char**)&((Struct_141516680_table*)table)->entries;  // src: GUESS (medium) points at each entry's value slot
     do {
         const char* key = entry[-1];  // src: GUESS (medium) key stored at entry start
         if (!key)

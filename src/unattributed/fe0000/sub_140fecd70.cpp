@@ -5,7 +5,7 @@
 namespace {
 // Struct_140fecd70_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fecd70_self {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     char* buckets;  // 10  src: GUESS (medium)
 };
@@ -18,9 +18,9 @@ extern "C" char DAT_141a6ec30[];
 
 extern "C" void sub_140fecd70(Struct_140fecd70_self* self /* src: GUESS (high) */) {
     try {
-        self->unk00 = NiTPointerMap_int_bool_vftable;
+        self->vtbl = NiTPointerMap_int_bool_vftable;
         NiTMapBase_RemoveAll_ed360(self);
-        self->unk00 = NiTMapBase_NiTPointerAllocator_int64_int_bool_vftable;
+        self->vtbl = NiTMapBase_NiTPointerAllocator_int64_int_bool_vftable;
         NiTMapBase_RemoveAll_ed360(self);
         crt_NiFree(self->buckets);
     } catch (...) {

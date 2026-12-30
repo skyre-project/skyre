@@ -16,7 +16,7 @@ namespace {
 // Struct_140250040_src: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140250040_src {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* grassList;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140250040_src) == 0x18, "Struct_140250040_src layout");
 }
@@ -92,7 +92,7 @@ TESRegionDataGrass* TESRegionDataGrass::Construct_140250040(char* src /* src: GU
         void* payload;  // src: GUESS (low)
         // virtual slot 3 on src returns a type code; 6 takes the list-building path
         if (((unsigned int (*)(char*))(*(TESRegionDataGrass_vtbl**)src)->GetType)(src) == 6) {
-            payload = TESRegionGrassObjectList_Copy((TESRegionGrassObjectList*)((Struct_140250040_src*)src)->unk10, 0);  // BuildGrassObjectList
+            payload = TESRegionGrassObjectList_Copy((TESRegionGrassObjectList*)((Struct_140250040_src*)src)->grassList, 0);  // BuildGrassObjectList
         } else {
             // one-time init of the memory manager before the first allocation
             if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)

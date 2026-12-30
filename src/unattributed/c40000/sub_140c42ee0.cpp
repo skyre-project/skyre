@@ -13,7 +13,7 @@ static_assert(sizeof(Struct_140c42ee0_elem) == 0x28, "Struct_140c42ee0_elem layo
 namespace {
 // Struct_140c42ee0_elemBase: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c42ee0_elemBase {
-    void* unk00;  // 00
+    void* entries;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c42ee0_elemBase) == 0x8, "Struct_140c42ee0_elemBase layout");
 }
@@ -54,7 +54,7 @@ struct Elem {
 
 extern "C" void sub_140c42ee0(Struct_140c42ee0_elemBase* elemBase /* src: GUESS (medium) */, unsigned first /* src: GUESS (medium) */, unsigned count /* src: GUESS (high) */) {
     if (count == 0) return;
-    Elem* elem = (Elem*)((unsigned long long)first * 32 + 8 + (unsigned long long)elemBase->unk00);  // src: GUESS (medium)
+    Elem* elem = (Elem*)((unsigned long long)first * 32 + 8 + (unsigned long long)elemBase->entries);  // src: GUESS (medium)
     u64 remaining = count;  // src: GUESS (medium)
     do {
         elem->~Elem();

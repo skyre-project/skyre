@@ -16,7 +16,7 @@
 namespace {
 // Struct_14132dae0_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14132dae0_data_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char contentId[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_8[0x20];
 };
 static_assert(sizeof(Struct_14132dae0_data_el) == 0x28, "Struct_14132dae0_data_el layout");
@@ -81,7 +81,7 @@ static_assert(sizeof(Struct_14132be60_objPtr) == 0x6E8, "Struct_14132be60_objPtr
 namespace {
 // Struct_14132b310_ctxHolder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14132b310_ctxHolder {
-    void* unk00;  // 00
+    void* manager;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14132b310_ctxHolder) == 0x8, "Struct_14132b310_ctxHolder layout");
 }
@@ -113,7 +113,7 @@ static_assert(sizeof(Struct_14132dae0_fnStorage) == 0x40, "Struct_14132dae0_fnSt
 namespace {
 // Struct_14132d640_cbBase: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14132d640_cbBase {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     void* callable;                        // 08  src: GUESS (medium)
     void* destroyCallable;                        // 10  src: GUESS (medium)
     void* callableStorage;                        // 18  src: GUESS (medium)
@@ -525,7 +525,7 @@ namespace {
 // Struct_14132d250_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14132d250_a3 {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* callbackImpl;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14132d250_a3) == 0x40, "Struct_14132d250_a3 layout");
 }
@@ -645,7 +645,7 @@ static_assert(sizeof(Struct_14132e070_req) == 0x338, "Struct_14132e070_req layou
 namespace {
 // Struct_14132e070_cb: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14132e070_cb {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     void* callable;                        // 08  src: GUESS (medium)
     void* destroyCallable;                        // 10  src: GUESS (medium)
     void* callableStorage;                        // 18  src: GUESS (medium)
@@ -759,7 +759,7 @@ long long BSPlatform__BSUserContentSearcherAgent::ListSubscribedContent(char* sr
         {
             CallbackObj cb((char*)this);  // src: GUESS (medium) (callback wrapping self)
             Struct_14132b310_ctxHolder* ctxHolder = (Struct_14132b310_ctxHolder*)(((void*** (*)())sub_1412b71c0)());  // src: GUESS (low) (dispatch context)
-            sub_1412e3b10(&res, ctxHolder->unk00, &req, &cb);
+            sub_1412e3b10(&res, ctxHolder->manager, &req, &cb);
         }
         result = res.f8;
         if (res.f8 != -1) {
@@ -1027,7 +1027,7 @@ long long BSPlatform__BSUserContentSearcherAgent::GetContent(char* urlSrc /* src
             cbBase->unk2C0 = 0;
             cbBase->unk4C0 = 0;
             cbBase->unk4C8 = 0;
-            cbBase->unk00 = bnet_Callback_bnet_UniquePtr_bnet_Mods_Content_bnet_HttpResponseInfo_vftable;
+            cbBase->vtbl = bnet_Callback_bnet_UniquePtr_bnet_Mods_Content_bnet_HttpResponseInfo_vftable;
             CbGuard guard(callbacks);  // src: GUESS (low)
             s64* instance = ((long long* (*)())sub_1412b71c0)();  // src: GUESS (medium) (service singleton)
             bnet_Mods_UploadContent(&result[0], *instance, &args, callbacks);
@@ -1091,7 +1091,7 @@ long long BSPlatform__BSUserContentSearcherAgent::GetContent_14132d840(char* req
             cbBase->unk2C0 = 0;
             cbBase->unk4C0 = 0;
             cbBase->unk4C8 = 0;
-            cbBase->unk00 = bnet_Callback_bnet_UniquePtr_bnet_Mods_Bundle_bnet_HttpResponseInfo_vftable;
+            cbBase->vtbl = bnet_Callback_bnet_UniquePtr_bnet_Mods_Bundle_bnet_HttpResponseInfo_vftable;
             CbGuard g(cbBlob);
             s64* inst = ((long long* (*)())sub_1412b71c0)();
             sub_1412e1440(&resp[0], *inst, &args, cbBlob);  // src: GUESS (low)
@@ -1173,7 +1173,7 @@ long long BSPlatform__BSUserContentSearcherAgent::SearchPlayerBundles(char* bund
 
         while (true) {
             unsigned int len = bundleList->size;
-            char* endPtr = len ? ((char*)((Struct_14132dae0_data_el*)bundleList->data)[len].unk00) : 0;
+            char* endPtr = len ? ((char*)((Struct_14132dae0_data_el*)bundleList->data)[len].contentId) : 0;
             if (cur == endPtr) {
                 break;
             }
@@ -1276,7 +1276,7 @@ long long BSPlatform__BSUserContentSearcherAgent::SearchPlayerBundles(char* bund
         Struct_14132b310_ctxHolder* mgrPtr = (Struct_14132b310_ctxHolder*)getMgr();
 
         SearchResult res;
-        bnet_Mods_SearchPlayerBundles(&res, mgrPtr->unk00, &req, &cb);
+        bnet_Mods_SearchPlayerBundles(&res, mgrPtr->manager, &req, &cb);
 
         if (cb.f618) {
             cb.f618(cb.f610);
@@ -1425,10 +1425,10 @@ int64_t BSPlatform__BSUserContentSearcherAgent::SearchPlayerContent_14132d250(in
         }
     }
 
-    char* p = (char*)owner->unk38;
+    char* p = (char*)owner->callbackImpl;
     if (p) {
         (*(void (**)(char*, bool))(*(uint64_t*)p + 0x20))(p, p != (char*)owner);
-        owner->unk38 = nullptr;
+        owner->callbackImpl = nullptr;
     }
     return result;
 }
@@ -1473,7 +1473,7 @@ uint64_t BSPlatform__BSUserContentSearcherAgent::ListAuthoredCollection(u64 done
         blk.cb[0x2C0] = 0;
         ((Struct_14132e070_cb*)blk.cb)->unk4C0 = 0;
         blk.cb[0x4C8] = 0;
-        ((Struct_14132e070_cb*)blk.cb)->unk00 = vtbl_141aef940;
+        ((Struct_14132e070_cb*)blk.cb)->vtbl = vtbl_141aef940;
 
         auto get_mgr = reinterpret_cast<void** (*)()>(&sub_1412b71c0);
         Struct_14132e070_mgr* mgr = (Struct_14132e070_mgr*)get_mgr();

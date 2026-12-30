@@ -7,7 +7,7 @@ struct Struct_140806a90_elem {
     int outKey;                          // 00  src: GUESS (low)
     char outFlag;                         // 04  src: GUESS (low)
     unsigned char _pad_5[0x13];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char hitData[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140806a90_elem) == 0x20, "Struct_140806a90_elem layout");
 }
@@ -33,7 +33,7 @@ extern "C" void sub_140806a90(Struct_140806a90_ptrArray* ptrArray /* src: GUESS 
         Struct_140806a90_elem* elem = (Struct_140806a90_elem*)((char**)ptrArray->dataPtr)[cnt - 1];  // src: GUESS (medium)
         *outKey = elem->outKey;
         *outFlag = elem->outFlag;
-        HitData_ctor_ef9e0(&elem->unk18);
+        HitData_ctor_ef9e0(&elem->hitData);
         operator_delete_sized(elem, 0xb8);
         int count = ptrArray->count;  // src: GUESS (medium)
         char* dataPtr = (char*)ptrArray->dataPtr;  // src: GUESS (medium)

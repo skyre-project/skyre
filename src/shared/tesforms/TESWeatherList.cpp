@@ -71,7 +71,7 @@ struct Opaque_1402a5f00_context;
 namespace {
 // Struct_14030a310_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14030a310_node {
-    long long unk00;                    // 00
+    long long weatherEntry;                    // 00  src: GUESS (medium)
     long long next;                    // 08  src: GUESS (medium)
 };
 }
@@ -353,7 +353,7 @@ __int64* TESWeatherList::FlushList() {
     Struct_14030a310_node* node = (Struct_14030a310_node*)self;  // src: GUESS (medium)
     __int64* ret = 0;  // src: GUESS (low)
     while (node) {
-        ret = ((FreeFn)operator_delete_sized)((void*)node->unk00, 0x18);
+        ret = ((FreeFn)operator_delete_sized)((void*)node->weatherEntry, 0x18);
         node = (Struct_14030a310_node*)node->next;
     }
     // Second list: detach each entry, release the current head, then free the entry.

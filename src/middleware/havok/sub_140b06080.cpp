@@ -8,7 +8,7 @@ namespace {
 // Struct_140b06080_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b06080_p {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char gravity[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of hkpWorld)
 };
 static_assert(sizeof(Struct_140b06080_p) == 0x28, "Struct_140b06080_p layout");
 }
@@ -23,7 +23,7 @@ extern "C" void* sub_140b06080(hkbCharacterControllerModifier* self /* src: GUES
         void* lockWorld = hkbContext_getWorld(context);
         hkpWorld_lock(lockWorld);
         Struct_140b06080_p* p = (Struct_140b06080_p*)hkbContext_getWorld(context);
-        __m128 v = *(__m128*)&p->unk20;
+        __m128 v = *(__m128*)&p->gravity;
         (*(__m128*)&self->gravity.x) = v;
         void* unlockWorld = hkbContext_getWorld(context);
         hkpWorld_unlock((char*)unlockWorld);

@@ -7,7 +7,7 @@ namespace {
 // Struct_1405f2420_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405f2420_self_2 {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char queueHead[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405f2420_self_2) == 0x20, "Struct_1405f2420_self_2 layout");
 }
@@ -57,7 +57,7 @@ extern "C" char* sub_1405f2420(Struct_1405f2420_self* self, unsigned flags /* sr
         Teardown td;  // src: GUESS (low) (scope guard for list teardown)
         td.o = (char*)self;
         if (self->unk48 == 0) {
-            QHead* h = (QHead*)((Struct_1405f2420_self_2*)self)->unk18;  // src: GUESS (medium) (pending-list head)
+            QHead* h = (QHead*)((Struct_1405f2420_self_2*)self)->queueHead;  // src: GUESS (medium) (pending-list head)
             if (h != 0) {
                 while (sub_1405ecf20(h) == 0) {
                     if (h->item != 0) delete h->item;

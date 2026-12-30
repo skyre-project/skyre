@@ -39,7 +39,7 @@ struct Struct_141117670_bytes {
     unsigned char _pad_0[0x14];
     int unk14;  // 14
     unsigned char _pad_18[0xC];
-    char unk24;  // 24
+    char isFixedSize;  // 24  src: GUESS (low)
     unsigned char _pad_25[0x3];
 };
 static_assert(sizeof(Struct_141117670_bytes) == 0x28, "Struct_141117670_bytes layout");
@@ -189,7 +189,7 @@ unsigned int hkpMoppCompiler::calculateRequiredBufferSize(void* arg /* src: GUES
     Struct_141117670_bytes* bytes = self;  // byte-offset view of self, for the +0x14 and +0x24 fields (src: GUESS (low))
     int entryIndex = (*(int (**)(void*))(*(char**)arg + 0x20))(arg) + bytes->unk14;  // src: GUESS (low)
     int scaleIndex = entryIndex;  // index used for the stride term, may be overridden by the flag (src: GUESS (low))
-    if (bytes->unk24)
+    if (bytes->isFixedSize)
         scaleIndex = 0x1000;
     return 0x108 * scaleIndex + 0x14 * entryIndex;
 }

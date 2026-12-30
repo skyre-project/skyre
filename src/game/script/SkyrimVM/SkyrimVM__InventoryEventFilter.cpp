@@ -11,7 +11,7 @@ namespace {
 // Struct_1409e8690_unk18: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409e8690_unk18 {
     unsigned char _pad_0[0x8958];
-    unsigned char unk8958[0x8];  // 8958  src: SHAPE (embedded object: address only)
+    unsigned char InventoryEventFilterMap[0x8];  // 8958  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of SkyrimVM)
 };
 static_assert(sizeof(Struct_1409e8690_unk18) == 0x8960, "Struct_1409e8690_unk18 layout");
 }
@@ -68,7 +68,7 @@ unsigned int SkyrimVM__InventoryEventFilter::InventoryEventFilterMap(unsigned lo
     bool res = true;  // src: GUESS (low) (result flag, true unless a handler ran and returned false)
     SpinLockGuard lockGuard((unsigned*)&((SkyrimVM*)this->skyrimVM)->InventoryEventFilterMapLock);  // src: GUESS (medium) (holds the map lock for the lookup)
     RefPtr item;  // src: GUESS (medium) (refcounted entry returned by the map find)
-    if (SkyrimVM_InventoryFilter_PassesFilter(((Struct_1409e8690_unk18*)this->skyrimVM)->unk8958, &handle, &item.ptr) && item.ptr) {
+    if (SkyrimVM_InventoryFilter_PassesFilter(((Struct_1409e8690_unk18*)this->skyrimVM)->InventoryEventFilterMap, &handle, &item.ptr) && item.ptr) {
         res = InventoryEventFilter_IsFormInFilterLists((char*)item.ptr, (TESForm*)this->itemBaseForm, (TESForm*)this->unk10) != 0;
     }
     return (unsigned int)(unsigned char)(res);

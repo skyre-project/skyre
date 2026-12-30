@@ -105,7 +105,7 @@ namespace {
 // Struct_14029c8f0_table: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14029c8f0_table {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14029c8f0_table) == 0x10, "Struct_14029c8f0_table layout");
 }
@@ -224,9 +224,9 @@ void BSTHashMap::Destruct_14029c8f0() {
         if (remaining) {
             do {
                 --remaining;
-                if (table->unk08 != zero) {
+                if (table->next != zero) {
                     BSTScatterTableKernel_NoOpFunctor_9d020(table, table);
-                    table->unk08 = zero;
+                    table->next = zero;
                 }
                 ++table;
             } while (remaining);

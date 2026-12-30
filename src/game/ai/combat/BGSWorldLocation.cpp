@@ -21,7 +21,7 @@ namespace {
 // Struct_1402a0e50_form: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1402a0e50_form {
     unsigned char _pad_0[0x1A];
-    signed char unk1A;  // 1A
+    signed char formType;  // 1A  src: GUESS (medium)
 };
 }
 
@@ -29,7 +29,7 @@ namespace {
 // Struct_1402a0ef0_a1_2: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1402a0ef0_a1_2 {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long locationSpace;  // 10  src: GUESS (medium)
 };
 }
 
@@ -37,7 +37,7 @@ namespace {
 // Struct_1402a0ef0_a1: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1402a0ef0_a1 {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long locationSpace;  // 10  src: GUESS (medium)
 };
 }
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);
@@ -54,7 +54,7 @@ namespace {
 // Struct_1402a0e50_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402a0e50_self {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long cellOrWorld;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402a0e50_self) == 0x18, "Struct_1402a0e50_self layout");
 }
@@ -169,9 +169,9 @@ bool BGSWorldLocation::GetCellOrWorld(void* out3C__p, void* out47__p) {
     const Struct_1402a0e50_self* self = (const Struct_1402a0e50_self*)this;
     Struct_1402a0e50_out3C* out3C = (Struct_1402a0e50_out3C*)out3C__p;
     Struct_1402a0e50_out3C* out47 = (Struct_1402a0e50_out3C*)out47__p;
-    void* form = (void* const)self->unk10;
+    void* form = (void* const)self->cellOrWorld;
     if (form) {
-        uint8_t formType = ((Struct_1402a0e50_form*)form)->unk1A;
+        uint8_t formType = ((Struct_1402a0e50_form*)form)->formType;
         if (formType == 0x47) {
             out47->form = form;
             out3C->form = nullptr;
@@ -204,7 +204,7 @@ float BGSWorldLocation::GetDistanceSquared(const float* pos2 /* src: GUESS (medi
     SKD_FN(1402a0ef0);
     const float* pos1 /* src: GUESS (medium) */ = (const float*)this;
     // Positions in different parents are not comparable; return the sentinel stored at DAT_1417ed6a8.
-    if (((Struct_1402a0ef0_a1_2*)pos1)->unk10 != ((Struct_1402a0ef0_a1*)pos2)->unk10)
+    if (((Struct_1402a0ef0_a1_2*)pos1)->locationSpace != ((Struct_1402a0ef0_a1*)pos2)->locationSpace)
         return *(float*)kFloat_Max;
     float dy = pos2[1] - pos1[1];  // src: GUESS (high)
     float dx = pos2[0] - pos1[0];  // src: GUESS (high)

@@ -18,7 +18,7 @@ namespace {
 // Struct_140a436b0_newRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a436b0_newRef {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a436b0_newRef) == 0xC, "Struct_140a436b0_newRef layout");
 }
@@ -27,7 +27,7 @@ namespace {
 // Struct_140a436b0_oldRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a436b0_oldRef {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a436b0_oldRef) == 0xC, "Struct_140a436b0_oldRef layout");
 }
@@ -131,9 +131,9 @@ unsigned int SkyrimScript___A0xa72c052e__DropObjectFunctor::Load(BSMemStorage* s
     Struct_140a436b0_newRef* newRef = (Struct_140a436b0_newRef*)*(char**)(*(char**)GameVM_pInstance + 0x210);  // src: GUESS (medium)
     if ((char*)newRef != (char*)oldRef) {
         if (newRef)
-            _InterlockedIncrement((volatile long*)&newRef->unk08);
+            _InterlockedIncrement((volatile long*)&newRef->refCount);
         this->vm = newRef;
-        if (oldRef && _InterlockedExchangeAdd((volatile long*)&oldRef->unk08, -1) == 1)
+        if (oldRef && _InterlockedExchangeAdd((volatile long*)&oldRef->refCount, -1) == 1)
             ((PolymorphicObject*)oldRef)->DeletingDtor(1);
     }
     return (unsigned int)(unsigned char)(ok);

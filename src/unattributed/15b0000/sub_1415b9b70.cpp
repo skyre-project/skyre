@@ -7,8 +7,8 @@ namespace {
 // Struct_1415b9b70_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415b9b70_self {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long clientSocket;           // 08  src: GUESS (medium)
+    unsigned long long listenSocket;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415b9b70_self) == 0x18, "Struct_1415b9b70_self layout");
 }
@@ -19,7 +19,7 @@ extern "C" unsigned int* BSSocketError_FromPlatformCode(void*, int);  // 1415b9c
 extern "C" int* sub_1415b9b70(Struct_1415b9b70_self* self /* src: GUESS (medium) */, int* out /* src: GUESS (medium) */) {
     alignas(8) char translated[4];  // src: GUESS (medium) (scratch dword that sub_1415b9ca0 fills)
     *out = BSSocketError_NONE;
-    self->unk08 = accept(self->unk10, 0, 0);
+    self->clientSocket = accept(self->listenSocket, 0, 0);
     int err = WSAGetLastError();  // src: GUESS (high)
     int result = *BSSocketError_FromPlatformCode(translated, err);  // src: GUESS (low)
     *out = result;

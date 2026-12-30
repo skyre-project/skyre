@@ -13,7 +13,7 @@ namespace {
 // Struct_140dabe60_unkF0: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140dabe60_unkF0 {
     unsigned char _pad_0[0x520];
-    void* unk520;  // 520
+    void* heap;  // 520  src: GUESS (medium)
 };
 }
 
@@ -91,7 +91,7 @@ extern "C" GASBitmapData* sub_140dabe60(GASEnvironment* environment /* src: GUES
                 Struct_140dabe60_r* r = (Struct_140dabe60_r*)GASEnvironment_GetMovieRoot((char*)environment);
                 uintptr_t stateBagValue = *(uintptr_t*)r->pStateBag;
                 void* stateBag = stateBagValue ? (void*)(stateBagValue + 0x10) : nullptr;
-                void* heapRef = ((Struct_140dabe60_unkF0*)(void*)environment->StringContext_pContext)->unk520;
+                void* heapRef = ((Struct_140dabe60_unkF0*)(void*)environment->StringContext_pContext)->heap;
                 RefObj* log = (*(RefObj * (__fastcall**)(void*, int))(*(uintptr_t*)stateBag + 0x18))(stateBag, 4);
                 RefObj* loader = (*(RefObj * (__fastcall**)(void*, int))(*(uintptr_t*)stateBag + 0x18))(stateBag, 5);
                 void** pimg = (void**)GFxLoaderImpl_LoadMovieImage((const char*)(unsigned char*)&srcNode->Data[0], loader, log, heapRef);
@@ -127,7 +127,7 @@ extern "C" GASBitmapData* sub_140dabe60(GASEnvironment* environment /* src: GUES
             void** res = resourceBinding.pResource;
             if (!res)
                 goto done;
-            void* heap = ((Struct_140dabe60_unkF0*)(void*)environment->StringContext_pContext)->unk520;
+            void* heap = ((Struct_140dabe60_unkF0*)(void*)environment->StringContext_pContext)->heap;
             void* mem = (*(void*(__fastcall**)(void*, size_t, size_t))(*(uintptr_t*)heap + 0x50))(heap, 0x78, 0);
             if (mem)
                 result = GASRectangleObject_GetProperties_ac1e0(mem, (char*)environment);

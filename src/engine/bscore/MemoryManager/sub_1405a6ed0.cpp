@@ -9,7 +9,7 @@ namespace {
 // Struct_1405a6ed0_vtable: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405a6ed0_vtable {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int componentCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405a6ed0_vtable) == 0xC, "Struct_1405a6ed0_vtable layout");
 }
@@ -54,7 +54,7 @@ extern "C" int sub_1405a6ed0(JPEGDecoder* jpeg /* src: GUESS (medium) */) {
     jpeg->scanComponentCount = numComps;
 
     // Scan must reference between 1 and 4 components that exist in the frame header.
-    if (numComps < 1 || numComps > 4 || (int)numComps > ((Struct_1405a6ed0_vtable*)jpeg->context)->unk08) {
+    if (numComps < 1 || numComps > 4 || (int)numComps > ((Struct_1405a6ed0_vtable*)jpeg->context)->componentCount) {
         g_LoadJpegImage_a01a0_ptr = "bad SOS component count";
         return 0;
     }
@@ -69,7 +69,7 @@ extern "C" int sub_1405a6ed0(JPEGDecoder* jpeg /* src: GUESS (medium) */) {
         int compId = get8((char*)jpeg->context);  // src: GUESS (medium)
         unsigned int packed = get8((char*)jpeg->context);  // src: GUESS (medium)
         int idx = 0;  // src: GUESS (medium)
-        int numImageComps = ((Struct_1405a6ed0_vtable*)jpeg->context)->unk08;  // src: GUESS (medium)
+        int numImageComps = ((Struct_1405a6ed0_vtable*)jpeg->context)->componentCount;  // src: GUESS (medium)
         for (; idx < numImageComps; ++idx) {
             if (comps[idx].id == compId)
                 break;

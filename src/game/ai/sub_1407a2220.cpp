@@ -5,7 +5,7 @@ namespace {
 // Struct_1407a2220_array: the fields this code uses; src: SHAPE (class not known)
 struct Struct_1407a2220_array {
     unsigned char _pad_0[0x8];
-    unsigned* unk08;  // 08
+    unsigned* entries;  // 08  src: GUESS (medium)
 };
 }
 struct IAllocatorFunctor;
@@ -33,7 +33,7 @@ extern "C" unsigned sub_1407a2220(unsigned* array /* src: GUESS (medium) */, voi
     if (index != 0xFFFFFFFF) {
         unsigned* elements;  // src: GUESS (medium) (heap or inline storage, chosen by flag bit 31)
         if ((array[0] & 0x80000000) == 0)
-            elements = ((Struct_1407a2220_array*)array)->unk08;
+            elements = ((Struct_1407a2220_array*)array)->entries;
         else
             elements = array + 2;
         BSFixedString_ctor_b1040(&elements[2 * index], (void*)item);

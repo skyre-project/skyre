@@ -102,7 +102,7 @@ namespace {
 // Struct_140514e00_unk1F8: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140514e00_unk1F8 {
     unsigned char _pad_0[0x30];
-    unsigned int unk30;  // 30
+    unsigned int stamp;  // 30  src: GUESS (medium)
 };
 }
 
@@ -270,7 +270,7 @@ namespace {
 // Struct_140246fe0_mgr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140246fe0_mgr {
     unsigned char _pad_0[0x1F8];
-    unsigned char unk1F8[0x8];  // 1F8  src: SHAPE (embedded object: address only)
+    unsigned char releaseQueue[0x8];  // 1F8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140246fe0_mgr) == 0x200, "Struct_140246fe0_mgr layout");
 }
@@ -557,7 +557,7 @@ namespace {
 // Struct_14042c0e0_outSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14042c0e0_outSlot {
     unsigned char _pad_0[0x28];
-    void* unk28;  // 28
+    void* faceGenNode;  // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14042c0e0_outSlot) == 0x30, "Struct_14042c0e0_outSlot layout");
 }
@@ -749,7 +749,7 @@ namespace {
 // Struct_140508cc0_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140508cc0_entry {
     unsigned char _pad_0[0x20];
-    void* unk20;  // 20
+    void* resource;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140508cc0_entry) == 0x28, "Struct_140508cc0_entry layout");
 }
@@ -1067,7 +1067,7 @@ namespace {
 // Struct_140512840_cache_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140512840_cache_2 {
     unsigned char _pad_0[0x1F8];
-    unsigned char unk1F8[0x8];  // 1F8  src: SHAPE (embedded object: address only)
+    unsigned char releaseQueue[0x8];  // 1F8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140512840_cache_2) == 0x200, "Struct_140512840_cache_2 layout");
 }
@@ -1082,7 +1082,7 @@ static_assert(sizeof(Struct_140512840_cache) == 0x22C, "Struct_140512840_cache l
 namespace {
 // Struct_140512840_handle: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140512840_handle {
-    void* unk00;  // 00
+    void* entry;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140512840_handle) == 0x8, "Struct_140512840_handle layout");
 }
@@ -1209,7 +1209,7 @@ namespace {
 // Struct_140514e00_mgr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140514e00_mgr {
     unsigned char _pad_0[0x1F8];
-    unsigned char unk1F8[0x8];  // 1F8  src: SHAPE (embedded object: address only)
+    unsigned char releaseQueue[0x8];  // 1F8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140514e00_mgr) == 0x200, "Struct_140514e00_mgr layout");
 }
@@ -1217,8 +1217,8 @@ namespace {
 // Struct_14051d820_globalObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14051d820_globalObj {
     unsigned char _pad_0[0xD0];
-    unsigned char unkD0[0x40];          // D0  src: SHAPE (embedded object: address only)
-    unsigned char unk110[0x8];          // 110  src: SHAPE (embedded object: address only)
+    unsigned char streamQueue[0x40];          // D0  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char entryMap[0x8];          // 110  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_14051d820_globalObj) == 0x118, "Struct_14051d820_globalObj layout");
 }
@@ -1504,7 +1504,7 @@ namespace {
 // Struct_140bc8780_manager: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bc8780_manager {
     unsigned char _pad_0[0x1F8];
-    unsigned char unk1F8[0x8];  // 1F8  src: SHAPE (embedded object: address only)
+    unsigned char releaseQueue[0x8];  // 1F8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bc8780_manager) == 0x200, "Struct_140bc8780_manager layout");
 }
@@ -1512,7 +1512,7 @@ namespace {
 // Struct_140bc8780_subsystem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bc8780_subsystem {
     unsigned char _pad_0[0x30];
-    unsigned int unk30;  // 30
+    unsigned int stamp;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bc8780_subsystem) == 0x34, "Struct_140bc8780_subsystem layout");
 }
@@ -2021,7 +2021,7 @@ namespace {
 // Struct_141177370_resMgr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141177370_resMgr {
     unsigned char _pad_0[0x1F8];
-    unsigned char unk1F8[0x8];  // 1F8  src: SHAPE (embedded object: address only)
+    unsigned char releaseQueue[0x8];  // 1F8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141177370_resMgr) == 0x200, "Struct_141177370_resMgr layout");
 }
@@ -2029,7 +2029,7 @@ namespace {
 // Struct_141177370_freeList: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141177370_freeList {
     unsigned char _pad_0[0x30];
-    unsigned int unk30;  // 30
+    unsigned int stamp;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141177370_freeList) == 0x34, "Struct_141177370_freeList layout");
 }
@@ -2222,7 +2222,7 @@ void BSResource::EntryRelease(Struct_1404231a0* entry /* src: GUESS (high) */) {
             // Final-release state: claim the entry for the queue before handing it off.
             current = _InterlockedCompareExchange(rc, 0x40000000L, expected);  // src: GUESS (medium) (value read back by the exchange)
             if (current == expected) {
-                Enqueue_140246fe0((Struct_140246fe0_unk1F8*)&mgr->unk1F8, entry);
+                Enqueue_140246fe0((Struct_140246fe0_unk1F8*)&mgr->releaseQueue, entry);
                 return;
             }
             done = false;
@@ -2435,12 +2435,12 @@ void BSResource::AssignResourceRef(void* ref /* src: GUESS (low) unused */, void
     TagScope_14042c0e0 tag(0x53);  // src: GUESS (medium) TLS tag held for the lookup
     StdString key(str_FRFG0001, 8);  // src: GUESS (medium) lookup key built from constant string
     RefObj* next = (RefObj*)LoadFaceGenNode(resourceMgr, resourceName, &key);  // src: GUESS (medium) newly looked-up resource
-    RefObj* prev = (RefObj*)outSlot->unk28;  // src: GUESS (medium) previously stored resource
+    RefObj* prev = (RefObj*)outSlot->faceGenNode;  // src: GUESS (medium) previously stored resource
     if (next != prev) {
         if (next) {
             _InterlockedIncrement(&next->rc);
         }
-        outSlot->unk28 = next;
+        outSlot->faceGenNode = next;
         if (prev && _InterlockedExchangeAdd(&prev->rc, -1) == 1) {
             delete prev;
         }
@@ -2589,9 +2589,9 @@ unsigned int BSResource::ResolveEntryRef(Struct_140507d00* ctx /* src: GUESS (lo
     unsigned int result = 1;  // src: GUESS (medium) // status code returned to caller, 0 on success
     Ptr cached;  // src: GUESS (medium) // expected value from the CAS
     Ptr loaded;  // src: GUESS (medium) // result of FindById or Load
-    Ptr current((RefObj_140508cc0*)entry->unk20);  // src: GUESS (medium) // slot value at entry+0x20
+    Ptr current((RefObj_140508cc0*)entry->resource);  // src: GUESS (medium) // slot value at entry+0x20
 
-    while (!((bool (*)(void* slot, void* newv, void* expected))BSTSmartPointer_CompareExchange_51e20)(&entry->unk20, &current.p, &cached.p) || !current.p) {
+    while (!((bool (*)(void* slot, void* newv, void* expected))BSTSmartPointer_CompareExchange_51e20)(&entry->resource, &current.p, &cached.p) || !current.p) {
         if (cached.p) {
             *outRef = cached;
             return 0;
@@ -2876,7 +2876,7 @@ struct Slot_140512840 {
 void BSResource::ReleaseEntryRef(void* handle__p) {
     SKD_FN(140512840);
     Struct_140512840_handle* handle /* src: GUESS (medium) */ = (Struct_140512840_handle*)handle__p;
-    char* entry = (char*)handle->unk00;  // src: GUESS (medium)
+    char* entry = (char*)handle->entry;  // src: GUESS (medium)
     if (!entry)
         return;
     Struct_140512840_cache_2* cache = (Struct_140512840_cache_2*)BSResource_EntryDB_BGSBtrDB_DB_pInstance;  // src: GUESS (medium)
@@ -2889,7 +2889,7 @@ void BSResource::ReleaseEntryRef(void* handle__p) {
             // last reference, cached: claim it and hand it back to the cache
             current = _InterlockedCompareExchange(state, 0x40000000, expected);
             if (current == expected) {
-                Slot_140512840* slot = (Slot_140512840*)&cache->unk1F8;
+                Slot_140512840* slot = (Slot_140512840*)&cache->releaseQueue;
                 BSResource_EntryQueue_Push_14ca0(slot, entry, slot->stamp + 1);
                 return;
             }
@@ -3085,8 +3085,8 @@ void BSResource::ReleaseEntryRef_140514e00(QueuedTerrainDowngradeLink* entry /* 
             current = _InterlockedCompareExchange(rc, 0x40000000L, expected);  // src: GUESS (medium) (value read back by CAS)
             if (current == expected) {
                 // queue the entry behind everything already counted
-                void* queue = &mgr->unk1F8;
-                ((void (*)(void* base /* src: GUESS (low) */, void* val /* src: GUESS (low) */, unsigned int count /* src: GUESS (low) */))BSResource_EntryQueue_Push_14ca0)(queue, entry, ((Struct_140514e00_unk1F8*)queue)->unk30 + 1);
+                void* queue = &mgr->releaseQueue;
+                ((void (*)(void* base /* src: GUESS (low) */, void* val /* src: GUESS (low) */, unsigned int count /* src: GUESS (low) */))BSResource_EntryQueue_Push_14ca0)(queue, entry, ((Struct_140514e00_unk1F8*)queue)->stamp + 1);
                 return;
             }
             done = false;
@@ -3108,9 +3108,9 @@ long long BSResource::LoadVisData(char* Source /* src: GUESS (high) */, long lon
     int pathEndLow = (int)(long long)pathEnd;  // src: GUESS (low)
     Struct_14051d820_globalObj* globalObj = (Struct_14051d820_globalObj*)g_pBSResource_EntryDB;  // src: GUESS (medium)
     Struct_140ec9c20* key = (Struct_140ec9c20*)BSResource_ID_ctor(strTemp, pathEnd);  // src: GUESS (low)
-    Struct_14051e690* entry = (Struct_14051e690*)BSResource_GetOrCreateEntry(&globalObj->unk110, key);  // src: GUESS (medium)
+    Struct_14051e690* entry = (Struct_14051e690*)BSResource_GetOrCreateEntry(&globalObj->entryMap, key);  // src: GUESS (medium)
     if (entry)
-        return sub_14051ef40((char*)&globalObj->unkD0, pathEndLow, entry, (long long*)outList, extra);
+        return sub_14051ef40((char*)&globalObj->streamQueue, pathEndLow, entry, (long long*)outList, extra);
     return 1;
 }
 
@@ -3473,9 +3473,9 @@ void BSResource::DecRefAndRelease(Struct_140bc6940* object /* src: GUESS (medium
             // Last reference: move state to 0x40000000 and hand off for teardown.
             current = _InterlockedCompareExchange(refCount, 0x40000000, expected);
             if (current == expected) {
-                Struct_140bc8780_subsystem* subsystem = (Struct_140bc8780_subsystem*)&manager->unk1F8;  // src: GUESS (low) subsystem inside manager
+                Struct_140bc8780_subsystem* subsystem = (Struct_140bc8780_subsystem*)&manager->releaseQueue;  // src: GUESS (low) subsystem inside manager
                 // Teardown handoff; sub_140bc8620 is AnimationFileManagerSingleton::QueueEntry.
-                BSResource_EntryQueue_Push_c8620(subsystem, object, subsystem->unk30 + 1);
+                BSResource_EntryQueue_Push_c8620(subsystem, object, subsystem->stamp + 1);
                 return;
             }
             done = false;
@@ -4287,8 +4287,8 @@ void BSResource::ReleaseNodeRef(Struct_1411760b0* node /* src: GUESS (medium) */
             // one ref, releasing: claim it, then hand the node to the free list
             current = _InterlockedCompareExchange(refCount, 0x40000000, expected);
             if (current == expected) {
-                Struct_141177370_freeList* freeList = (Struct_141177370_freeList*)&resMgr->unk1F8;  // src: GUESS (medium) free-list sub-object
-                unsigned int idx = freeList->unk30 + 1;  // src: GUESS (low) next slot index
+                Struct_141177370_freeList* freeList = (Struct_141177370_freeList*)&resMgr->releaseQueue;  // src: GUESS (medium) free-list sub-object
+                unsigned int idx = freeList->stamp + 1;  // src: GUESS (low) next slot index
                 BSResource_EntryQueue_Push_77120(freeList, node, idx);
                 return;
             }

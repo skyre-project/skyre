@@ -11,7 +11,7 @@ namespace {
 // Struct_140338d20_killer_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140338d20_killer_2 {
     unsigned char _pad_0[0xF8];
-    void* unkF8;  // F8
+    void* aiProcess;  // F8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140338d20_killer_2) == 0x100, "Struct_140338d20_killer_2 layout");
 }
@@ -49,7 +49,7 @@ extern "C" char sub_140338d20(TESObjectREFR* self /* src: GUESS (medium) */, BGS
         // Only objects with type byte 0x3e qualify as killer objects.
         if (((char*)self)[0x1a] == 0x3e)
             killer = self;
-        if (killer && (((Struct_140338d20_killer_2*)killer)->unkF8) && killer->IsDead(0) && target) {
+        if (killer && (((Struct_140338d20_killer_2*)killer)->aiProcess) && killer->IsDead(0) && target) {
             Struct_140338d20_info* info = (Struct_140338d20_info*)((char* (*)(char*))ExtraDataList_GetDismembermentExtra)((char*)&killer->extraList);  // src: GUESS (low)
             TESForm* form = (TESForm*)info->form;  // src: GUESS (low)
             // Match is a non-negative index into the formlist; report success as 1.0.

@@ -8,7 +8,7 @@ namespace {
 // Struct_140db82f0_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140db82f0_v8 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140db82f0_v8) == 0x18, "Struct_140db82f0_v8 layout");
@@ -51,7 +51,7 @@ extern "C" void sub_140db82f0(GASFnCall* fnCall) {
         GASValue_DropRefs(resultValue);
         *resultValue = 0;
         Struct_140db82f0_v8* eventNode = (Struct_140db82f0_v8*)eventName;
-        if ((eventNode->unk10)-- == 1)
+        if ((eventNode->refCount)-- == 1)
             GASStringNode_ReleaseNode((Obj*)eventNode);
     }
 }

@@ -369,7 +369,7 @@ NiFloatsExtraDataController* NiFloatsExtraDataController::Create() {
     SKD_FN(140f7cc40);
     // per-thread data block; the tag scope below lives at offset 0x768 in it
     ModuleTlsBlock* tls = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium)
-    TagScope_140f7cc40 ts((int*)&tls->allocTag);  // src: GUESS (low)
+    TagScope_140f7cc40 ts((int*)&tls->memContext);  // src: GUESS (low)
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     NiFloatsExtraDataController* obj = (NiFloatsExtraDataController*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x70, 0, 0);  // src: GUESS (medium)

@@ -21,7 +21,7 @@ namespace {
 // Struct_1404251b0_DAT_14219e5e0: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1404251b0_DAT_14219e5e0 {
     unsigned char _pad_0[0x58];
-    signed char unk58;  // 58
+    signed char isEyeTrackingEnabled;  // 58  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1404251b0_DAT_14219e5e0) == 0x59, "Struct_1404251b0_DAT_14219e5e0 layout");
 }
@@ -39,7 +39,7 @@ namespace {
 // Struct_140424410_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140424410_this {
     unsigned char _pad_0[0x215];
-    unsigned char unk215;  // 215
+    unsigned char isActive;  // 215  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140424410_this) == 0x216, "Struct_140424410_this layout");
 }
@@ -522,7 +522,7 @@ unsigned BSFaceGenAnimationData::ToggleCompositeEffect(char enable /* src: GUESS
                 _InterlockedDecrement((volatile long*)&lock[1]);
             }
         }
-        ((Struct_140424410_this*)this)->unk215 = 1;
+        ((Struct_140424410_this*)this)->isActive = 1;
     }
     this->changedLastUpdate = 1;
     return result;
@@ -558,7 +558,7 @@ void BSFaceGenAnimationData::ReleaseTransitionTargetKeyFrame() {
 // clamped angles at a1+0x1bc / +0x1c0.
 void BSFaceGenAnimationData::SetEyesLookAt(float heading /* src: GUESS (medium) */, float pitch /* src: GUESS (medium) */) {
     SKD_FN(1404251b0);
-    if (!((Struct_1404251b0_DAT_14219e5e0*)BSFaceGenManager_pInstance)->unk58)
+    if (!((Struct_1404251b0_DAT_14219e5e0*)BSFaceGenManager_pInstance)->isEyeTrackingEnabled)
         return;
     float headingLimit = fTrackEyeZ * kFloat_0p01745329;  // src: GUESS (medium)
     float pitchLimit = fTrackEyeXY * kFloat_0p01745329;  // src: GUESS (medium)

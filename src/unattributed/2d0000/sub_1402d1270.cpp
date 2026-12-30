@@ -10,7 +10,7 @@ namespace {
 // Struct_1402d1270_key: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402d1270_key {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char handleRefObject[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402d1270_key) == 0x28, "Struct_1402d1270_key layout");
 }
@@ -55,7 +55,7 @@ extern "C" void sub_1402d1270(Table* self) {
                     Struct_1402d1270_key* key = (Struct_1402d1270_key*)entry->key;  // src: GUESS (medium)
                     if (key) {
                         // refcount release at +8 of the object at key+0x20; destroy when low bits reach zero
-                        NiRefObject* refObj = (NiRefObject*)&key->unk20;  // src: GUESS (medium)
+                        NiRefObject* refObj = (NiRefObject*)&key->handleRefObject;  // src: GUESS (medium)
                         if (((_InterlockedExchangeAdd((volatile long*)&refObj->_refCount, -1) - 1) & 0x3FF) == 0) {
                             refObj->DeleteThis();
                         }

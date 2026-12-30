@@ -11,7 +11,7 @@ namespace {
 // Struct_1410ad2b0_refObj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410ad2b0_refObj {
     unsigned char _pad_0[0x30];
-    char* unk30;  // 30
+    char* childShape;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410ad2b0_refObj) == 0x38, "Struct_1410ad2b0_refObj layout");
 }
@@ -33,7 +33,7 @@ extern "C" unsigned int sub_1410ad2b0(bhkConvexTransformShape* self /* src: GUES
     TagScope g(tlsBase);
     hkReferencedObject* refObj = self->referencedObject;  // src: GUESS (medium)
     if (refObj) {
-        Struct_141090af0* inner = (Struct_141090af0*)((Struct_1410ad2b0_refObj*)refObj)->unk30;  // src: GUESS (low)
+        Struct_141090af0* inner = (Struct_141090af0*)((Struct_1410ad2b0_refObj*)refObj)->childShape;  // src: GUESS (low)
         if (inner) {
             NiRefObject* core = (NiRefObject*)inner->wrapper;  // src: GUESS (low)
             if (core) {

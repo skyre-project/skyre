@@ -46,7 +46,7 @@ namespace {
 // Struct_1408bb700_threadBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408bb700_threadBlock {
     unsigned char _pad_0[0x6A0];
-    Struct_1408bb700_threadState* threadState;  // 6A0  src: GUESS (low)
+    Struct_1408bb700_threadState* currentThread;  // 6A0  // src: LE_MAP (CombatBehaviorController::pCurrentThread)
 };
 static_assert(sizeof(Struct_1408bb700_threadBlock) == 0x6A8, "Struct_1408bb700_threadBlock layout");
 }
@@ -68,7 +68,7 @@ extern "C" void** sub_1408bb700(Struct_1408bb700_outSlot* outSlot /* src: GUESS 
     if (controller) {
         Opaque_1408bb700_tls* tls = (Opaque_1408bb700_tls*)__readgsqword(0x58);  // src: GUESS (medium)
         Struct_1408bb700_threadBlock* threadBlock = (Struct_1408bb700_threadBlock*)((char**)tls)[g_tls_index];  // src: GUESS (medium)
-        Struct_1408bb700_threadState* threadState = threadBlock->threadState;  // src: GUESS (low)
+        Struct_1408bb700_threadState* threadState = threadBlock->currentThread;  // src: GUESS (low)
         Struct_1408bb700_ownerState* ownerState = threadState->ownerState;  // src: GUESS (low)
         Opaque_1408bb700_aimTarget* aimTarget = (Opaque_1408bb700_aimTarget*)ownerState->aimTarget;  // src: GUESS (low)
         controller->Construct_140809ee0((CombatController*)aimTarget, flags);

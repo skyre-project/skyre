@@ -10,7 +10,7 @@ struct Opaque_140a00c10_a2;
 namespace {
 // Struct_140a00c10_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a00c10_slot {
-    void* unk00;  // 00
+    void* movementController;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a00c10_slot) == 0x8, "Struct_140a00c10_slot layout");
 }
@@ -20,7 +20,7 @@ extern "C" char sub_140a00c10(BSScript__Internal__VirtualMachine* self, Opaque_1
     if (!*(void**)Actor_QMovementControllerNPC(actor))
         return 0;
     Struct_140a00c10_slot* slot = (Struct_140a00c10_slot*)Actor_QMovementControllerNPC(actor);  // src: GUESS (medium) pointer slot returned by the lookup
-    void* obj = slot->unk00;  // src: GUESS (medium) object stored in the slot
+    void* obj = slot->movementController;  // src: GUESS (medium) object stored in the slot
     // vtable slot 0x78 (index 15) is called on the object
     return (*(char (**)(void*))(*(char**)obj + 0x78))(obj);
 }

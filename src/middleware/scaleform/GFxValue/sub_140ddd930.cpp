@@ -9,7 +9,7 @@ namespace {
 // Struct_140ddd930_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ddd930_self {
     unsigned char _pad_0[0x108];
-    unsigned char unk108[0x8];  // 108  src: SHAPE (embedded object: address only)
+    unsigned char prototypeBase[0x8];  // 108  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ddd930_self) == 0x110, "Struct_140ddd930_self layout");
 }
@@ -17,7 +17,7 @@ static_assert(sizeof(Struct_140ddd930_self) == 0x110, "Struct_140ddd930_self lay
 namespace {
 // Struct_140ddd930_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ddd930_v4 {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ddd930_v4) == 0x8, "Struct_140ddd930_v4 layout");
 }
@@ -39,8 +39,8 @@ extern "C" void crt_global_delete();  // 141177a80
 extern "C" GVClass_141a39b90* sub_140ddd930(GVClass_141a39b90* self, char flags) {
     *(char**)self = GASPrototype_GASBitmapFilterObject_GASEnvironment_vftable;
     self->unk20 = GASPrototype_GASBitmapFilterObject_GASEnvironment_vftable_20;
-    Struct_140ddd930_v4* secondaryBase = (Struct_140ddd930_v4*)((Struct_140ddd930_self*)self)->unk108;
-    secondaryBase->unk00 = GASPrototype_GASBitmapFilterObject_vftable_108;
+    Struct_140ddd930_v4* secondaryBase = (Struct_140ddd930_v4*)((Struct_140ddd930_self*)self)->prototypeBase;
+    secondaryBase->vtbl = GASPrototype_GASBitmapFilterObject_vftable_108;
     GASPrototypeBase_dtor((Rec*)secondaryBase);
     *(char**)self = GASBitmapFilterObject_vftable;
     self->unk20 = GASBitmapFilterObject_vftable_GASObjectInterface;

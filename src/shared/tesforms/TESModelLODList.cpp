@@ -10,7 +10,7 @@ namespace {
 // Struct_1401ec530_member8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401ec530_member8 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401ec530_member8) == 0x18, "Struct_1401ec530_member8 layout");
 }
@@ -55,7 +55,7 @@ TESModelLODList* TESModelLODList::Construct() {
         (*(void**)this) = TESModelLODList_vftable;  // vtable pointer store at offset 0x0
         Struct_1401ec530_member8* member8 = (Struct_1401ec530_member8*)&this->lodModels;  // src: GUESS (medium) sub-object at +0x8, constructed first
         BSTArrayHeapAllocator_ctor((char*)member8);
-        BSTArrayBase_ctor((char*)&member8->unk10);
+        BSTArrayBase_ctor((char*)&member8->count);
     } catch (...) {
         throw;
     }

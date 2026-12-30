@@ -95,7 +95,7 @@ namespace {
 // Struct_141611410_v14: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141611410_v14 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08;  // 08
+    unsigned char isVisible;  // 08  src: GUESS (medium)
     unsigned char _pad_9[0x5F];
     void* detailTitle;                        // 68  src: GUESS (low)
     void* detailBody;                        // 70  src: GUESS (low)
@@ -513,7 +513,7 @@ void SearchPage::Render() {
         u64 vtbl = *(u64*)detailPanel;
         void (*fn)(void*) = *(void (**)(void*))(vtbl + 0x10);
         if ((char*)vtbl == vtbl_141b5ba50) {
-            if (detailPanel->unk08 != 0) {
+            if (detailPanel->isVisible != 0) {
                 void* detailTitle = detailPanel->detailTitle;
                 (*(void (**)(void*))(*(u64*)detailTitle + 0x10))(detailTitle);
                 void* detailBody = detailPanel->detailBody;

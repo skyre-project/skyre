@@ -14,7 +14,7 @@ static_assert(sizeof(Struct_141267e50_v13) == 0xC, "Struct_141267e50_v13 layout"
 namespace {
 // Struct_141267e50_v22: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141267e50_v22 {
-    char* unk00;                        // 00
+    char* vtbl;                        // 00  src: GUESS (medium)
     unsigned char refCount[0x4];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     int weakCount;                          // 0C  src: GUESS (medium)
 };
@@ -103,9 +103,9 @@ extern "C" __int64 sub_141267e50(Elem* e, __int64 holeIndex /* src: GUESS (mediu
     if (oldBlock) {
         result = _InterlockedExchangeAdd((volatile long*)&oldBlock->refCount, -1);
         if ((int)result == 1) {
-            result = (*(__int64 (**)(void*))(oldBlock->unk00))(oldBlock);
+            result = (*(__int64 (**)(void*))(oldBlock->vtbl))(oldBlock);
             if (_InterlockedExchangeAdd((volatile long*)&oldBlock->weakCount, -1) == 1)
-                return (*(__int64 (**)(void*))(oldBlock->unk00 + 8))(oldBlock);
+                return (*(__int64 (**)(void*))(oldBlock->vtbl + 8))(oldBlock);
         }
     }
     return result;

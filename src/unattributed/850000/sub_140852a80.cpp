@@ -10,7 +10,7 @@ namespace {
 // Struct_140852a80_scatter: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140852a80_scatter {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x8];           // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     char* table;                        // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140852a80_scatter) == 0x28, "Struct_140852a80_scatter layout");
@@ -47,7 +47,7 @@ struct Entry {
 }  // namespace
 
 extern "C" void sub_140852a80(Struct_140852a80_scatter* scatter /* src: GUESS (low) */, uint32_t* bitIndex /* src: GUESS (medium) */, TESObjectREFR* ref /* src: GUESS (high) */) {
-    LockGuard guard((char*)&scatter->unk18);
+    LockGuard guard((char*)&scatter->lock);
     uint32_t key;  // src: GUESS (medium)
     if (!ref || (ref->_refCount & 0x3FF) != 0) {
         BSPointerHandleManager_GetHandle(&key, ref);

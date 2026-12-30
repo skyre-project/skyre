@@ -11,15 +11,15 @@ namespace {
 // Struct_140ee85f0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ee85f0_self {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int position;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0xC];
-    void* unk18;  // 18
+    void* writeFn;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ee85f0_self) == 0x20, "Struct_140ee85f0_self layout");
 }
 extern "C" int sub_140ee85f0(Struct_140ee85f0_self* self, Opaque_140ee85f0_context* context /* src: GUESS (low) */, Opaque_140ee85f0_input* input /* src: GUESS (low) */) {
     int flag = 1;  // src: GUESS (low) out-param passed by pointer
-    int result = (((int (*)(void*, void*, void*, int*, int))self->unk18))(self, context, input, &flag, 1);  // src: GUESS (medium)
-    self->unk08 += result;
+    int result = (((int (*)(void*, void*, void*, int*, int))self->writeFn))(self, context, input, &flag, 1);  // src: GUESS (medium)
+    self->position += result;
     return result;
 }

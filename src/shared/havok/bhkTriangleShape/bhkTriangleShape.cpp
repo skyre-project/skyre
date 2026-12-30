@@ -23,7 +23,7 @@ namespace {
 // Struct_1410b1df0_ctx: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410b1df0_ctx {
     unsigned char _pad_0[0x68];
-    float unk68;  // 68
+    float scale;  // 68  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410b1df0_ctx) == 0x6C, "Struct_1410b1df0_ctx layout");
 }
@@ -31,7 +31,7 @@ static_assert(sizeof(Struct_1410b1df0_ctx) == 0x6C, "Struct_1410b1df0_ctx layout
 namespace {
 // Struct_1410b2030_shape: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410b2030_shape {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned short memSizeAndFlags;               // 08  src: GUESS (low) (field of hkpTriangleShape)
     unsigned char _pad_A[0x6];
     unsigned long long userData;           // 10  src: GUESS (low) (field of hkpTriangleShape)
@@ -204,7 +204,7 @@ __int64 bhkTriangleShape::GetScaledTransform(bhkShape* unusedArg /* src: GUESS (
     char outFlag;  // src: GUESS (low)
     // vtbl slot 0x2F (Unk_2F) returns a block of four 16-byte vectors.
     __m128* block = (__m128*)this->CreateCinfo((bool*)&outFlag);  // src: GUESS (low)
-    float scale = ((Struct_1410b1df0_ctx*)ctx)->unk68;  // src: GUESS (high)
+    float scale = ((Struct_1410b1df0_ctx*)ctx)->scale;  // src: GUESS (high)
     __m128 scaleVec = _mm_shuffle_ps(_mm_set_ss(scale), _mm_set_ss(scale), 0);  // src: GUESS (medium)
     if (scale != 1.0f) {
         block[1] = _mm_mul_ps(scaleVec, block[1]);
@@ -268,7 +268,7 @@ __int64 bhkTriangleShape::Init(uint32_t* srcData /* src: GUESS (low) */) {
     shape->userData = 0;
     shape->type = 3;
     shape->radius = radius;
-    shape->unk00 = vtbl_1419ea130;
+    shape->vtbl = vtbl_1419ea130;
     _mm_storeu_ps((float*)&shape->vertexA, rowA);
     _mm_storeu_ps((float*)&shape->vertexB, rowB);
     _mm_storeu_ps((float*)&shape->vertexC, rowC);

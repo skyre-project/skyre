@@ -47,9 +47,9 @@ namespace {
 // Struct_140923090_msgBox: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140923090_msgBox {
     unsigned char _pad_0[0x38];
-    unsigned int unk38;  // 38
+    unsigned int warningType;  // 38  src: GUESS (low) (field of MessageBoxData)
     unsigned char _pad_3C[0xC];
-    unsigned int unk48;  // 48
+    unsigned int menuDepth;  // 48  src: GUESS (low) (field of MessageBoxData)
 };
 static_assert(sizeof(Struct_140923090_msgBox) == 0x4C, "Struct_140923090_msgBox layout");
 }
@@ -67,7 +67,7 @@ static_assert(sizeof(Struct_1409190e0_p138) == 0x20, "Struct_1409190e0_p138 layo
 namespace {
 // Struct_1409190e0_self: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of CraftingSubMenus::AlchemyMenu, field names from there)
 struct Struct_1409190e0_self {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     void* unk10;  // 10
     unsigned char _pad_18[0xE8];
@@ -431,7 +431,7 @@ CraftingSubMenus__AlchemyMenu* CraftingSubMenus__AlchemyMenu::AlchemyMenu(long l
         CraftingSubMenus_CraftingSubMenu_ctor((char*)self, initArgs, extra, (long long)&v);
     }
 
-    self->unk00 = vtbl_141973ff8;
+    self->vtbl = vtbl_141973ff8;
     self->unk10 = vtbl_141974040;
 
     Struct_1409190e0_p100* entryArray = (Struct_1409190e0_p100*)&self->ingredientEntries;  // src: GUESS (medium)
@@ -575,8 +575,8 @@ bool CraftingSubMenus__AlchemyMenu::ProcessUserEvent(void* event__p /* src: GUES
         BSTArray_AppendStringSlot(&(*(long long*)&((MessageBoxData*)msgBox)->buttonText.data), sNo);
         QuitCb* quitCb = new QuitCb(MenuPtr(self));  // src: GUESS (medium)
         BSTSmartPointer_IMessageBoxCallback_assign(&(*(void**)&((MessageBoxData*)msgBox)->callback), quitCb);
-        msgBox->unk38 = 0x19;
-        msgBox->unk48 = 4;
+        msgBox->warningType = 0x19;
+        msgBox->menuDepth = 4;
         MessageBoxMenu_QueueMessage((long long)msgBox);
         return 1;
     }

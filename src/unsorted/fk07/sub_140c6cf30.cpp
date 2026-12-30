@@ -9,7 +9,7 @@ namespace {
 // Struct_140c6cf30_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c6cf30_a1 {
     unsigned char _pad_0[0x78];
-    char* unk78;  // 78
+    char* classInfos;  // 78  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c6cf30_a1) == 0x80, "Struct_140c6cf30_a1 layout");
 }
@@ -114,7 +114,7 @@ extern "C" void sub_140c6cf30(char* object /* src: GUESS (low) */, Struct_140c5a
             char* p = hkDataObject_Value_asObject(dataValue, &dataArray);
             objHandle = _mm_loadu_si128(hkDataObject_getHandle((void**)p, &buffer));
             int idx = hkMapBase_getWithDefault_6bf10(object + 0x58, &objHandle, 0xFFFFFFFF);
-            Writer_writeMembersCommon(object, p, ((Struct_140c6cf30_a1*)object)->unk78 + 24LL * idx);
+            Writer_writeMembersCommon(object, p, ((Struct_140c6cf30_a1*)object)->classInfos + 24LL * idx);
             hkRefPtr_Release(&dataArray);
             break;
         }

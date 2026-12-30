@@ -33,7 +33,7 @@ static_assert(sizeof(Struct_140c5dbb0_tlsData) == 0x60, "Struct_140c5dbb0_tlsDat
 namespace {
 // Struct_140c63600_arr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c63600_arr {
-    void* unk00;                        // 00
+    void* elements;                        // 00  src: GUESS (medium)
     int count;                          // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
 };
@@ -43,7 +43,7 @@ static_assert(sizeof(Struct_140c63600_arr) == 0x10, "Struct_140c63600_arr layout
 namespace {
 // Struct_140c636e0_data: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c636e0_data {
-    long long unk00;                    // 00
+    long long elements;                    // 00  src: GUESS (medium)
     int count;                          // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
 };
@@ -205,7 +205,7 @@ int64_t BasicArrayImplementation::setSize_UChar(int newCount /* src: GUESS (medi
     }
     int64_t ret = arr->count;  // src: GUESS (low) (returns old count unless fill path runs)
     int fillCount = newCount - (int)ret;  // src: GUESS (medium) (number of new elements to zero)
-    Opaque_140c63600_elems* elems = (Opaque_140c63600_elems*)((char*)arr->unk00 + ret);  // src: GUESS (medium) (first new element, data ptr + old count)
+    Opaque_140c63600_elems* elems = (Opaque_140c63600_elems*)((char*)arr->elements + ret);  // src: GUESS (medium) (first new element, data ptr + old count)
     if (newCount - (int)ret > 0) {
         ret = 0;
         memset(elems, 0, fillCount);
@@ -256,10 +256,10 @@ long long BasicArrayImplementation::setSize_char(int newCount /* src: GUESS (med
         hkArrayUtil_reserve((void***)buffer, data, newCapacity, 8);
     }
     int fillCount = newCount - data->count;  // src: GUESS (medium) entries that need zeroing
-    long long result = data->unk00;  // src: GUESS (medium)
+    long long result = data->elements;  // src: GUESS (medium)
     if (fillCount > 0) {
         result = 0;
-        memset((void*)&((Struct_140c636e0_unk00_el*)data->unk00)[data->count], 0, 8LL * fillCount);
+        memset((void*)&((Struct_140c636e0_unk00_el*)data->elements)[data->count], 0, 8LL * fillCount);
     }
     data->count = newCount;
     return result;

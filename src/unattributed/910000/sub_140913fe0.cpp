@@ -11,7 +11,7 @@ namespace {
 // Struct_140913fe0_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140913fe0_ref {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char itemInfo[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140913fe0_ref) == 0x20, "Struct_140913fe0_ref layout");
 }
@@ -80,7 +80,7 @@ extern "C" void sub_140913fe0(ItemList* target /* src: GUESS (low) */, Inventory
             if (ContainerValidFunc_call(filter, *it)) {
                 // Entry passes the filter: refresh its attached data and keep it.
                 Struct_140913fe0_ref* ref = (Struct_140913fe0_ref*)Menu_AddListEntry(target, *it, &key);  // src: GUESS (medium)
-                ItemList_WriteSoulLevel(*it, &ref->unk18);
+                ItemList_WriteSoulLevel(*it, &ref->itemInfo);
                 it++;
                 count = sizeBlock[0];
                 base = (void**)entries[0];

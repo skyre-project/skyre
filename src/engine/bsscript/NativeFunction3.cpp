@@ -62,7 +62,7 @@ namespace {
 struct Struct_140a5b290_arg1Var {
     int typeTag;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];
-    unsigned long long unk08;  // 08
+    unsigned long long payload;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140a5b290_arg1Var) == 0x10, "Struct_140a5b290_arg1Var layout");
 }
@@ -933,7 +933,7 @@ char NativeFunction3::MarshallAndDispatch_TESObjectREFR_StringBoolFloat_ToBool(i
             typeTag = 1;
             if (isSpecial) typeTag = 0xB;
         }
-        arg1Bool = typeTag == 5 && arg1Var->unk08 != 0;
+        arg1Bool = typeTag == 5 && arg1Var->payload != 0;
         argCount = argList->size;
     }
     float arg2Float;  // src: GUESS (low)

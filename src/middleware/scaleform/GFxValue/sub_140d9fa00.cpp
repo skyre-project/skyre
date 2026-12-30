@@ -37,7 +37,7 @@ static_assert(sizeof(Struct_140d9fa00_unk00) == 0x48, "Struct_140d9fa00_unk00 la
 namespace {
 // Struct_140d9fa00_v3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d9fa00_v3 {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x2C];
     unsigned char colorTransform[0x8];  // 38  src: SHAPE (embedded object: address only); name src: GUESS (medium)
@@ -121,7 +121,7 @@ extern "C" void sub_140d9fa00(void** fnCall /* src: GUESS (medium) */) {
             float r = (float)(unsigned char)((unsigned)c >> 16);
             float g = (float)(unsigned char)((unsigned)c >> 8);
             float b = (float)(unsigned char)c;
-            Struct_140d9fa00_vt* vt = (Struct_140d9fa00_vt*)colorTarget->unk00;
+            Struct_140d9fa00_vt* vt = (Struct_140d9fa00_vt*)colorTarget->vtbl;
             float* p = (float*)&colorTarget->colorTransform;
             // retail rewrites both 16-byte lanes; the alpha terms (p[6], p[7]) keep their old values
             p[0] = 0;
@@ -131,7 +131,7 @@ extern "C" void sub_140d9fa00(void** fnCall /* src: GUESS (medium) */) {
             p[4] = 0;
             p[5] = b;
             (*(void (**)(void*))vt->unk08)(colorTarget);
-            (*(void (**)(void*, int))((Struct_140d9fa00_unk00*)colorTarget->unk00)->unk40)(colorTarget, 0);
+            (*(void (**)(void*, int))((Struct_140d9fa00_unk00*)colorTarget->vtbl)->unk40)(colorTarget, 0);
         }
         if (colorTarget)
             GRefCountNTSImpl_Release((char*)colorTarget);

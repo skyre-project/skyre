@@ -28,7 +28,7 @@ namespace {
 // Struct_140507880_outTarget: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140507880_outTarget {
     unsigned char _pad_0[0x28];
-    void* unk28;  // 28
+    void* block;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140507880_outTarget) == 0x30, "Struct_140507880_outTarget layout");
 }
@@ -115,7 +115,7 @@ static_assert(sizeof(Struct_140ece070_DAT_14331c330) == 0x38, "Struct_140ece070_
 namespace {
 // Struct_140ece070_dn: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ece070_dn {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     char unk08;                         // 08
     unsigned char _pad_9[0xF];
     unsigned long long firstNullStream;           // 18  src: GUESS (medium)
@@ -126,7 +126,7 @@ static_assert(sizeof(Struct_140ece070_dn) == 0x28, "Struct_140ece070_dn layout")
 namespace {
 // Struct_140ece070_tree: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ece070_tree {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     char unk08;                         // 08
     unsigned char _pad_9[0xF];
     unsigned char entries[0x10];          // 18  src: GUESS (low)
@@ -234,7 +234,7 @@ void BSResource::LoadDistantObjectBlock(void* unusedArg /* src: GUESS (high) */,
         BGSDistantObjectBlock* rawMem = (BGSDistantObjectBlock*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, false);  // src: GUESS (medium)
         if (rawMem)
             result = rawMem->Ctor((Opaque_140505220_terrainNode*)refs->owner, (NiStream*)&guard.s);  // src: GUESS (low)
-        outTarget->unk28 = result;
+        outTarget->block = result;
         result->doneLoading = 1;
 
         BSShaderResourceManager* manager = (BSShaderResourceManager*)IRendererResourceManager_pInstance;  // src: GUESS (medium)
@@ -286,7 +286,7 @@ char BSResource::Initialize(unsigned char rootFlag /* src: GUESS (low) */) {
         tree = (Struct_140ece070_tree*)g_BSResource_GlobalPaths;
         tree->unk08 = 0;
         g_pBSResource_Location_6 = tree;
-        tree->unk00 = vtbl_141a44cd8;
+        tree->vtbl = vtbl_141a44cd8;
         BSTArrayHeapAllocator_ctor(&tree->entries);
         BSTArrayBase_ctor(&tree->entryCount);
         tree->globalLocations = 0;
@@ -297,7 +297,7 @@ char BSResource::Initialize(unsigned char rootFlag /* src: GUESS (low) */) {
         Struct_140ece070_dn* dn = (Struct_140ece070_dn*)g_BSResource_DevNull;  // src: GUESS (medium) -- DevNull location
         dn->unk08 = 0;
         g_pBSResource_Location_5 = dn;
-        dn->unk00 = vtbl_141a44da8;
+        dn->vtbl = vtbl_141a44da8;
         dn->firstNullStream = 0;
         dn->secondNullStream = 0;
         NullStream* firstNullStream = new NullStream(0);  // src: GUESS (medium) -- kind 0 stream

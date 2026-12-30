@@ -13,7 +13,7 @@ namespace {
 // Struct_140da75e0_buf: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140da75e0_buf {
     unsigned char _pad_0[0xC];
-    unsigned char unk0C[0x4];  // 0C  src: SHAPE (embedded object: address only)
+    unsigned char chars[0x4];  // 0C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140da75e0_buf) == 0x10, "Struct_140da75e0_buf layout");
 }
@@ -122,7 +122,7 @@ void GASRectangleProto::ToString(GASFnCall* fnCall /* src: GUESS (medium) */) {
 
     Struct_140da75e0_buf* buf = (Struct_140da75e0_buf*)(s.data & ~3ULL);
     Struct_140d091b0* mgr = (Struct_140d091b0*)*(long long*)(*(long long*)((unsigned long long)fnCall->Env + 0xF0) + 0x4F8);  // src: GUESS (confidence: low) (read off the code: mgr -> Struct_140d091b0)
-    Obj* node = (Obj*)GASStringManager_CreateStringNode_0a130(mgr, &buf->unk0C, *(unsigned long long*)buf & 0x7FFFFFFFFFFFFFFFULL);
+    Obj* node = (Obj*)GASStringManager_CreateStringNode_0a130(mgr, &buf->chars, *(unsigned long long*)buf & 0x7FFFFFFFFFFFFFFFULL);
     ++node->refCount;
 
     Struct_140d0cd70* res = (Struct_140d0cd70*)fnCall->Result;

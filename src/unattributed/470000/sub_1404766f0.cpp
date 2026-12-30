@@ -11,7 +11,7 @@ struct Struct_1404766f0_entry;
 namespace {
 // Struct_1404766f0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404766f0_entry {
-    unsigned long long unk00;           // 00
+    unsigned long long key;           // 00  src: GUESS (medium)
     long long valueObj;                    // 08  src: GUESS (low)
     Struct_1404766f0_entry* next;      // 10  src: GUESS (medium)
 };
@@ -35,7 +35,7 @@ extern "C" long long sub_1404766f0(void) {
             Struct_1404766f0_entry* entry = (Struct_1404766f0_entry*)(bucketTable + bucketIndex * 8);  // src: GUESS (medium) chained node, key at +0, value at +8, next at +0x10
             vfuncResult = BGSProcedureTyped_kProcedureKeepAnEyeOnParamTypes_ProcedureTypeName;
             do {
-                if (entry->unk00 == (unsigned long long)vfuncResult)
+                if (entry->key == (unsigned long long)vfuncResult)
                     goto found;
                 entry = entry->next;
             } while ((char*)entry != (char*)self->endMarker);

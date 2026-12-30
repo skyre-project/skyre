@@ -25,7 +25,7 @@ namespace {
 // Struct_140f5e550_blendInterps: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140f5e550_blendInterps {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08
+    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
 };
 }
 
@@ -42,7 +42,7 @@ namespace {
 // Struct_140f5d900_object: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f5d900_object {
     unsigned char _pad_0[0x50];
-    char* unk50;  // 50
+    char* targets;  // 50  src: GUESS (low) (field of NiMultiTargetTransformController)
 };
 static_assert(sizeof(Struct_140f5d900_object) == 0x58, "Struct_140f5d900_object layout");
 }
@@ -60,7 +60,7 @@ namespace {
 // Struct_140f5e550_entryBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f5e550_entryBlock {
     unsigned long long count;           // 00  src: GUESS (low)
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
+    unsigned char entries[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f5e550_entryBlock) == 0x10, "Struct_140f5e550_entryBlock layout");
 }
@@ -269,7 +269,7 @@ bool NiMultiTargetTransformController::IsEqual(NiObject* object) {
     if (count) {
         do {
             unsigned long long byteOff = 8ULL * index;  // src: GUESS (medium)
-            char* otherTarget = *(char**)(byteOff + ((Struct_140f5d900_object*)object)->unk50);  // src: GUESS (medium)
+            char* otherTarget = *(char**)(byteOff + ((Struct_140f5d900_object*)object)->targets);  // src: GUESS (medium)
             char* myTarget = *(char**)(byteOff + (char*)this->targets);  // src: GUESS (medium)
             // both slots must be empty or both filled; a filled slot's target must pass the 0xE0 check
             if (myTarget) {
@@ -592,7 +592,7 @@ void NiMultiTargetTransformController::AllocateStorage(unsigned short numInterps
         NiBlendTransformInterpolator* entries;  // src: GUESS (medium)
         if (entryBlock) {
             entryBlock->count = count;
-            entries = (NiBlendTransformInterpolator*)&entryBlock->unk08;
+            entries = (NiBlendTransformInterpolator*)&entryBlock->entries;
             EHVectorConstructorIterator(entries, 0x48, count, NiBlendTransformInterpolator_ctor_67ea0, NiBlendInterpolator_dtor_5e730);
         } else {
             entries = 0;
@@ -600,7 +600,7 @@ void NiMultiTargetTransformController::AllocateStorage(unsigned short numInterps
         this->blendInterps = entries;
         u64 remaining = count;  // src: GUESS (medium)
         do {
-            _InterlockedIncrement((volatile long*)&((Struct_140f5e550_blendInterps*)((char*)this->blendInterps + byteOffset))->unk08[0]);
+            _InterlockedIncrement((volatile long*)&((Struct_140f5e550_blendInterps*)((char*)this->blendInterps + byteOffset))->refCount[0]);
             byteOffset += 0x48;
             --remaining;
         } while (remaining);

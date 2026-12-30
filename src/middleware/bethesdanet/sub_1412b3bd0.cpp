@@ -6,7 +6,7 @@ namespace {
 struct Struct_1412b3bd0_i {
     char* next;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    char* unk10;  // 10
+    char* right;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412b3bd0_i) == 0x18, "Struct_1412b3bd0_i layout");
 }
@@ -19,7 +19,7 @@ extern "C" long long sub_1412b3bd0(void* object /* src: GUESS (low) */, char* no
     Struct_1412b3bd0_i* i = (Struct_1412b3bd0_i*)node;
     long long result;
     for (; !((char*)i)[0x19]; prevNode = (char*)i) {
-        sub_1412b3bd0(object, i->unk10);
+        sub_1412b3bd0(object, i->right);
         i = (Struct_1412b3bd0_i*)i->next;
         result = ((long long (*)(void*, int))operator_delete_sized)(prevNode, 0x30);
     }

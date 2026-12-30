@@ -36,7 +36,7 @@ namespace {
 // Struct_1405efb90_infoObj: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1405efb90_infoObj {
     unsigned char _pad_0[0x1A];
-    signed char unk1A;  // 1A
+    signed char formType;  // 1A  src: GUESS (low) (field of TESObjectREFR)
     unsigned char _pad_1B[0x1];
     unsigned char unk1C[0x8];  // 1C
 };
@@ -49,7 +49,7 @@ namespace {
 // Struct_1405efb90_subData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405efb90_subData {
     unsigned char _pad_0[0x20];
-    unsigned int unk20;  // 20
+    unsigned int flags;  // 20  src: GUESS (low) (field of BGSDialogueBranch)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_1405efb90_subData) == 0x28, "Struct_1405efb90_subData layout");
@@ -113,11 +113,11 @@ void MenuTopicManager::ProcessCurrentTopic(char skipOwner /* src: GUESS (low) */
     refGuard.p = (char*)infoObj;
     if (selNode && infoObj) {
         refObj = nullptr;
-        if (infoObj->unk1A == 0x3e)
+        if (infoObj->formType == 0x3e)
             refObj = (Actor*)infoObj;
         {
             Struct_1405efb90_subData* subData = (Struct_1405efb90_subData*)((Struct_DialogueResponseNode_unk50*)selNode->topic)->unk38;
-            if (subData && (subData->unk20 & 4) != 0) {
+            if (subData && (subData->flags & 4) != 0) {
                 ((TESObjectREFR*)infoObj)->SetExclusiveBranch((BGSDialogueBranch*)subData);  // retail 0x1405efc22: rdx = v11 ([[rsi+0x50]+0x38]) still live; class: GUESS (confidence: medium) (read, not recorded)
                 self->isGreetingPlayer = 0;
             } else if (((TESObjectREFR*)infoObj)->GetExclusiveBranch() && !self->isGreetingPlayer) {

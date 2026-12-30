@@ -6,7 +6,7 @@
 namespace {
 // Struct_1408ef6b0_refCounted: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408ef6b0_refCounted {
-    char* unk00;                        // 00
+    char* vtbl;                        // 00  src: GUESS (medium)
     int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
@@ -32,7 +32,7 @@ extern "C" __int64 sub_1408ef6b0(s64* self /* src: GUESS (medium) */) {
         // drop one reference; the last release calls the object's vtbl[0]
         status = (unsigned)_InterlockedExchangeAdd((volatile long*)&refCounted->refCount, -1);
         if ((unsigned)status == 1)
-            return (*(__int64 (**)(void*, int))(refCounted->unk00))(refCounted, 1);
+            return (*(__int64 (**)(void*, int))(refCounted->vtbl))(refCounted, 1);
     }
     return status;  // src: GUESS (low)
 }

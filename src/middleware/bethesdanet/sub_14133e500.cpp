@@ -5,8 +5,8 @@
 namespace {
 // Struct_14133e500_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14133e500_self {
-    void* unk00;                        // 00
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
+    void* transport;                        // 00  src: GUESS (low)
+    unsigned char lock[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14133e500_self) == 0x10, "Struct_14133e500_self layout");
 }
@@ -25,14 +25,14 @@ struct CSGuard {
 
 extern "C" __int64 sub_14133e500(Struct_14133e500_self* self, __int64 bytes /* src: GUESS (low) */, __int64 size /* src: GUESS (low) */) {
     CSGuard g;
-    g.cs = (char*)&self->unk08;
+    g.cs = (char*)&self->lock;
     if (g.cs)
         ((void (*)(void*))&bnet_CriticalSection_Lock)(g.cs);
     __int64 r;
     if (((char*)self)[0x40]) {
         r = 0x2000000000016LL;
     } else {
-        void* obj = self->unk00;
+        void* obj = self->transport;
         if (obj && bytes && size) {
             ((char*)self)[0x40] = 1;
             r = (*(__int64 (**)(void*, __int64, __int64))(*(char**)obj))(obj, bytes, size);

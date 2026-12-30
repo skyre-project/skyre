@@ -8,7 +8,7 @@ namespace {
 // Struct_141254200_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141254200_a1 {
     unsigned char _pad_0[0xE0];
-    void* unkE0;  // E0
+    void* modsService;  // E0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141254200_a1) == 0xE8, "Struct_141254200_a1 layout");
 }
@@ -17,7 +17,7 @@ namespace {
 // Struct_141254200_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141254200_a3 {
     unsigned char _pad_0[0x38];
-    char* unk38;  // 38
+    char* function;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141254200_a3) == 0x40, "Struct_141254200_a3 layout");
 }
@@ -47,10 +47,10 @@ extern "C" long long sub_141254200(Struct_141254200_a1* self /* src: GUESS (medi
         typedef volatile long long v11_ff_t;
         v11_ff_t& copy = *reinterpret_cast<v11_ff_t*>(v10_ff + 0x38);
         copy = 0;
-        char* unk38 = callbackHolder->unk38;
+        char* unk38 = callbackHolder->function;
         if (unk38)
             copy = (*(long long (**)(void*, void*))(*(char**)unk38))(unk38, buffer);
-        result = BSPlatform_Mods_CreateContent(self->unkE0, contentKey, buffer);
+        result = BSPlatform_Mods_CreateContent(self->modsService, contentKey, buffer);
     }
     return result;
 }

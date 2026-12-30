@@ -13,7 +13,7 @@ namespace {
 // Struct_140b60d00_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b60d00_a3 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int size;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b60d00_a3) == 0xC, "Struct_140b60d00_a3 layout");
 }
@@ -41,7 +41,7 @@ extern "C" void sub_140b60d00(hkpWorld* world, hkpEntity* entity, Struct_140b60d
     b.count = 0;
     b.cap = 0x80000010u;
     int capacity = 0x80000010u;
-    if (actionsToBeMoved->unk08 > 0) {
+    if (actionsToBeMoved->size > 0) {
         long long offset = 0;
         do {
             hkpSimulationIsland* fixedIsland = world->fixedIsland;
@@ -71,7 +71,7 @@ extern "C" void sub_140b60d00(hkpWorld* world, hkpEntity* entity, Struct_140b60d
             }
             ++index;
             offset += 8;
-        } while (index < actionsToBeMoved->unk08);
+        } while (index < actionsToBeMoved->size);
         capacity = b.cap;
     }
     b.count = 0;

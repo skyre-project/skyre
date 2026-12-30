@@ -28,7 +28,7 @@ namespace {
 // Struct_1414cdd10_sigInfo: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414cdd10_sigInfo {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long arguments;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
     unsigned int expectedCount;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
@@ -166,7 +166,7 @@ extern "C" unsigned int sub_1414cdd10(
                 BSScript__IFunction* curIface = (BSScript__IFunction*)ifaceHolder->iface;  // src: GUESS (medium)
                 curIface->GetParam(idx, &scrap.ptr, &expectedType);
 
-                uint64_t passedType = *(uint64_t*)(offset + sigInfo->unk08);  // src: GUESS (medium)
+                uint64_t passedType = *(uint64_t*)(offset + sigInfo->arguments);  // src: GUESS (medium)
                 if (passedType != expectedType) {
                     if (GetRawType(passedType) != 0) {
                         char errMismatch[1024];
@@ -179,7 +179,7 @@ extern "C" unsigned int sub_1414cdd10(
                         if (objInfo.p) {
                             VariableCleanup var;
                             BSScript_Variable_FromObject_908f0(
-                                (long long*)&((Struct_1414cdd10_unk08_el*)sigInfo->unk08)[idx],
+                                (long long*)&((Struct_1414cdd10_unk08_el*)sigInfo->arguments)[idx],
                                 &var.p,
                                 &objInfo.p);
                         }

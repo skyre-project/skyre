@@ -27,7 +27,7 @@
 namespace {
 // Struct_14095b130_self: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_14095b130_self {
-    char* unk00;                        // 00
+    char* movieView;                        // 00  src: GUESS (medium)
     unsigned char _pad_8[0x28];         // 08
 };
 }
@@ -274,7 +274,7 @@ namespace {
 struct Struct_14095e790_menu {
     unsigned char _pad_0[0x40];
     char* __vftable_GFxFunctionHandler_;                        // 40
-    unsigned int unk48;                 // 48
+    unsigned int refCount;                 // 48  src: GUESS (medium)
     unsigned char _pad_4C[0x4];
 };
 static_assert(sizeof(Struct_14095e790_menu) == 0x50, "Struct_14095e790_menu layout");
@@ -315,10 +315,10 @@ struct TagScope {
     TagScope() {
         char** tlsp = (char**)__readgsqword(0x58);
         blk = tlsp[g_tls_index];
-        old = ((ModuleTls*)blk)->allocTag;
-        ((ModuleTls*)blk)->allocTag = 0x46;
+        old = ((ModuleTls*)blk)->memContext;
+        ((ModuleTls*)blk)->memContext = 0x46;
     }
-    ~TagScope() { ((ModuleTls*)blk)->allocTag = old; }
+    ~TagScope() { ((ModuleTls*)blk)->memContext = old; }
 };
 }
 extern "C" unsigned int GetGlobal_7b9b0(long long);  // 14057b9b0
@@ -440,10 +440,10 @@ long long MainMenu::Call(Struct_14095b130* params /* src: GUESS (medium) */) {
                 GFxValue_ObjectInterface_SetMember(*(void***)g_MainMenu_dtor_57fd0_data_2, *(char**)g_MainMenu_Call_ptr_2, str_UseSkipInsteadOfCancel, &tmpVal,
                                                    (*(unsigned*)g_MainMenu_dtor_57fd0_int_2 & 0x8F) == 8);
             }
-            char* menuObj = ((Struct_14095b130_self*)self)[-1].unk00;  // src: GUESS (medium) -- menu object at self-0x30
+            char* menuObj = ((Struct_14095b130_self*)self)[-1].movieView;  // src: GUESS (medium) -- menu object at self-0x30
             if (menuObj) {
                 RefCountImpl_AddRef(menuObj);
-                menuObj = ((Struct_14095b130_self*)self)[-1].unk00;
+                menuObj = ((Struct_14095b130_self*)self)[-1].movieView;
             }
             char* ownerArg = menuObj;  // src: GUESS (low)
             return SetMessageOfTheDayReceiver((char*)params->arguments, (void**)&ownerArg);
@@ -548,7 +548,7 @@ MainMenu* MainMenu::Create() {
         *(char**)&static_cast<BSTEventSinkT<BSSystemEvent>&>(*menu) = BSTEventSink_BSSystemEvent_vftable;
         *(char**)&static_cast<BSTEventSinkT<BSSaveDataEvent>&>(*menu) = BSTEventSink_BSSaveDataEvent_vftable;
         ((Struct_14095e790_menu*)menu)->__vftable_GFxFunctionHandler_ = GRefCountImplCore_vftable;
-        ((Struct_14095e790_menu*)menu)->unk48 = 1;
+        ((Struct_14095e790_menu*)menu)->refCount = 1;
         *(char**)menu = MainMenu_vftable;
         *(char**)&static_cast<BSTEventSinkT<BSSystemEvent>&>(*menu) = MainMenu_vftable_BSTEventSink;
         *(char**)&static_cast<BSTEventSinkT<BSSaveDataEvent>&>(*menu) = MainMenu_vftable_BSTEventSink_2;

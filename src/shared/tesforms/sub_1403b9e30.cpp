@@ -5,7 +5,7 @@ namespace {
 // Struct_1403b9e30_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403b9e30_self {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char nameMap[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403b9e30_self) == 0x10, "Struct_1403b9e30_self layout");
 }
@@ -14,17 +14,17 @@ static_assert(sizeof(Struct_1403b9e30_self) == 0x10, "Struct_1403b9e30_self layo
 namespace {
 // Struct_1403b9e30_keyRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403b9e30_keyRef {
-    void* unk00;  // 00
+    void* name;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403b9e30_keyRef) == 0x8, "Struct_1403b9e30_keyRef layout");
 }
 extern "C" unsigned char BSTHashMap_Find_bb040(void* map, void* key, void* out);  // 1403bb040
 
 extern "C" long long sub_1403b9e30(Struct_1403b9e30_self* self /* src: GUESS (low) */, Struct_1403b9e30_keyRef* keyRef /* src: GUESS (medium) */) {
-    char* key = (char*)keyRef->unk00;  // src: GUESS (medium)
+    char* key = (char*)keyRef->name;  // src: GUESS (medium)
     s64 result = 0;  // src: GUESS (medium)
     if (!key || !*key)
         return 0;
-    BSTHashMap_Find_bb040(&self->unk08, keyRef, &result);
+    BSTHashMap_Find_bb040(&self->nameMap, keyRef, &result);
     return result;
 }

@@ -13,7 +13,7 @@ static_assert(sizeof(Struct_141183550_owner) == 0x20, "Struct_141183550_owner la
 // Struct_141183550_flags: the part of the held object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141183550_flags {
     unsigned char _pad_0[0x1C6];
-    unsigned char unk1C6;  // 1C6  bit 0x40 is set or cleared here
+    unsigned char flags;  // 1C6  bit 0x40 is set or cleared here  src: GUESS (medium)
     unsigned char _pad_1C7[0x1];
 };
 static_assert(sizeof(Struct_141183550_flags) == 0x1C8, "Struct_141183550_flags layout");
@@ -22,8 +22,8 @@ static_assert(sizeof(Struct_141183550_flags) == 0x1C8, "Struct_141183550_flags l
 extern "C" void* sub_141183550(GFxDrawTextImpl* self /* src: GUESS (high) */, int enable /* src: GUESS (medium) */) {
     Struct_141183550_flags* target = (Struct_141183550_flags*)(unsigned char*)self->docView;
     if (enable == 1)
-        target->unk1C6 |= 0x40;
+        target->flags |= 0x40;
     else
-        target->unk1C6 &= ~0x40;
+        target->flags &= ~0x40;
     return target;
 }

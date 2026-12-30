@@ -46,14 +46,14 @@ namespace {
 // Struct_141146130_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141146130_a1 {
     unsigned char _pad_0[0x18];
-    Struct_141146130_p* unk18;  // 18
+    Struct_141146130_p* vertexHead;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141146130_a1) == 0x20, "Struct_141146130_a1 layout");
 }
 namespace {
 // Struct_141146130_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141146130_p {
-    Struct_141146130_p* unk00;  // 00
+    Struct_141146130_p* next;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x4C];
     unsigned int mark;  // 54  src: GUESS (low)
 };
@@ -149,6 +149,6 @@ int hkgpMesh::countParts() {
 void hkgpMesh::setVerticesTag_46130(uint32_t mark /* src: GUESS (low) */) {
     SKD_FN(141146130);
     Struct_141146130_a1* self = (Struct_141146130_a1*)this;
-    for (Struct_141146130_p* p = self->unk18; p; p = p->unk00)
+    for (Struct_141146130_p* p = self->vertexHead; p; p = p->next)
         p->mark = mark;
 }

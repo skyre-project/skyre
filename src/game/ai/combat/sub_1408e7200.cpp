@@ -6,7 +6,7 @@ namespace {
 // Struct_1408e7200_array: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408e7200_array {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* entries;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
     unsigned int count;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
@@ -25,7 +25,7 @@ extern "C" void sub_1408e7200(Struct_1408e7200_array* array /* src: GUESS (mediu
         if (last) {
             do {
                 // Swap element i with element last, walking inward from both ends.
-                MemSwapViaTemp((char*)array->unk08 + 0x20 * i, (char*)array->unk08 + 0x20 * last, swapTmp, 0x20);
+                MemSwapViaTemp((char*)array->entries + 0x20 * i, (char*)array->entries + 0x20 * last, swapTmp, 0x20);
                 i++;
                 last--;
             } while (i < last);

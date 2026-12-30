@@ -18,7 +18,7 @@ namespace {
 struct Struct_141093da0_s_2 {
     unsigned char _pad_0[0x30];
     unsigned char unk30[0x4];           // 30  src: SHAPE (embedded object: address only)
-    float unk34;                        // 34
+    float heightScale;                        // 34  src: GUESS (medium)
     unsigned char _pad_38[0x8];
     unsigned char unk40[0x10];          // 40  src: SHAPE (embedded object: address only)
     unsigned char unk50[0x8];           // 50  src: SHAPE (embedded object: address only)
@@ -48,7 +48,7 @@ namespace {
 // Struct_141093da0_input: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141093da0_input {
     void* sphere;                        // 00  src: GUESS (low)
-    int unk08;                          // 08
+    int numSpheres;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_141093da0_input) == 0x10, "Struct_141093da0_input layout");
@@ -77,7 +77,7 @@ __forceinline float sum3(__m128 v) {
 
 extern "C" void sub_141093da0(hkBSHeightFieldShape* self, Struct_141093da0_input* input, float* out) {
     hkBSHeightFieldShape* s = self;
-    int left = input->unk08 - 1;
+    int left = input->numSpheres - 1;
     float* sphere = (float*)input->sphere;
     if (left < 0)
         return;
@@ -140,7 +140,7 @@ extern "C" void sub_141093da0(hkBSHeightFieldShape* self, Struct_141093da0_input
             _mm_storeu_ps(out, n);
             float dist;
             if ((char)s->useProjectionBasedHeight == 0) {
-                dist = (((float*)&pos)[1] - h) * (((Struct_141093da0_s_2*)s)->unk34);
+                dist = (((float*)&pos)[1] - h) * (((Struct_141093da0_s_2*)s)->heightScale);
             } else {
                 __m128 base = _mm_unpacklo_ps(_mm_unpacklo_ps(_mm_set_ss(baseX), _mm_set_ss(fz)),
                                               _mm_unpacklo_ps(_mm_set_ss(baseH), _mm_setzero_ps()));

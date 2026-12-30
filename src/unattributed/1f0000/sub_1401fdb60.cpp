@@ -10,9 +10,9 @@ struct Struct_1401fdb60_node;
 namespace {
 // Struct_1401fdb60_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401fdb60_node {
-    unsigned int unk00;  // 00
+    unsigned int key;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    unsigned long long unk08;           // 08
+    unsigned long long item;           // 08  src: GUESS (low)
     Struct_1401fdb60_node* next;       // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401fdb60_node) == 0x18, "Struct_1401fdb60_node layout");
@@ -28,13 +28,13 @@ extern "C" unsigned char sub_1401fdb60(clib::BSTScatterTable* self /* src: GUESS
     if (buckets) {
         Struct_1401fdb60_node* node = &((Struct_1401fdb60_node*)buckets)[(hash & (unsigned)(self->capacity - 1))];  // src: GUESS (medium) current node; bucket count is a power of two
         if (node->next) {
-            while (node->unk00 != *key) {
+            while (node->key != *key) {
                 node = node->next;  // walk chain
                 if ((char*)node == (char*)self->sentinel)  // chain sentinel: key not present
                     return 0;
             }
             found = 1;
-            *out = node->unk08;
+            *out = node->item;
         }
     }
     return found;

@@ -7,7 +7,7 @@
 namespace {
 // Struct_141555be0_buffers: the fields this code uses; src: SHAPE (class not known)
 struct Struct_141555be0_buffers {
-    void* unk00;                        // 00
+    void* buffer;                        // 00  src: GUESS (medium)
     void* unk08;                        // 08
     unsigned char _pad_10[0x18];
 };
@@ -27,13 +27,13 @@ extern "C" void sub_141555be0(void) {
     void** entry = (void**)g_BSGraphics_ReleaseBufferPairTable_data;  // src: GUESS (low)
     s64 pass_count = 2;  // src: GUESS (medium) (do-while runs two passes)
     do {
-        Opaque_141555be0_first_ptr* first_ptr = (Opaque_141555be0_first_ptr*)RECORD_OF(Struct_141555be0_buffers, unk08, entry)->unk00;  // src: GUESS (low)
+        Opaque_141555be0_first_ptr* first_ptr = (Opaque_141555be0_first_ptr*)RECORD_OF(Struct_141555be0_buffers, unk08, entry)->buffer;  // src: GUESS (low)
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         MemoryManager_Instance_cbuffer.Deallocate(first_ptr, 0);
         bool was_ready = MemoryManager_Instance_uiinitFence == 2;  // src: GUESS (low)
         Opaque_141555be0_second_ptr* second_ptr = (Opaque_141555be0_second_ptr*)entry[0];  // src: GUESS (low)
-        RECORD_OF(Struct_141555be0_buffers, unk08, entry)->unk00 = nullptr;
+        RECORD_OF(Struct_141555be0_buffers, unk08, entry)->buffer = nullptr;
         if (!was_ready)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         MemoryManager_Instance_cbuffer.Deallocate(second_ptr, 0);

@@ -6,7 +6,7 @@ namespace {
 // Struct_140565530_block: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140565530_block {
     unsigned char _pad_0[0x4];
-    unsigned char unk04[0xC];           // 04  src: SHAPE (embedded object: address only)
+    unsigned char ray[0xC];           // 04  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     float range;                        // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140565530_block) == 0x14, "Struct_140565530_block layout");
@@ -15,5 +15,5 @@ extern "C" float GetSquaredDistancePointToRay(const void* point /* src: GUESS (m
 
 extern "C" bool sub_140565530(Struct_1405655d0* self /* src: GUESS (low) */, Struct_140565530_block* block /* src: GUESS (low) */) {
     float range = block->range;  // src: GUESS (medium)  // squared below, so the compare is range^2 > dist
-    return (range * range) > GetSquaredDistancePointToRay(self, &block->unk04);
+    return (range * range) > GetSquaredDistancePointToRay(self, &block->ray);
 }

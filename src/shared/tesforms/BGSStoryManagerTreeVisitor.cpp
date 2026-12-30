@@ -7,7 +7,7 @@ namespace {
 // Struct_1405351a0_subobj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405351a0_subobj {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int count;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405351a0_subobj) == 0x14, "Struct_1405351a0_subobj layout");
 }
@@ -26,8 +26,8 @@ void BGSStoryManagerTreeVisitor::Destruct() {
         Struct_1405351a0_subobj* subobj = (Struct_1405351a0_subobj*)((void**)this + 4);  // src: GUESS (low) member block at offset 0x20
         if (((void**)subobj)[0]) {
             BSTArrayHeapAllocator_Deallocate(subobj);
-            subobj->unk10 = 0;
-            BSTArrayBase_dtor_e0ca0(&subobj->unk10);
+            subobj->count = 0;
+            BSTArrayBase_dtor_e0ca0(&subobj->count);
         } else {
             BSTArrayBase_dtor_e0ca0((void**)this + 6);
         }

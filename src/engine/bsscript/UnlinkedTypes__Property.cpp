@@ -13,7 +13,7 @@ struct Struct_FreeFunction_fn {
 namespace {
 // Struct_1414dc9a0_self_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1414dc9a0_self_b {
-    void* unk00;  // 00
+    void* heap;  // 00  src: GUESS (medium)
 };
 }
 namespace {
@@ -66,7 +66,7 @@ char* UnlinkedTypes__Property::Destruct_1414dc9a0(char flags /* src: GUESS (high
         if (flags & 4)
             crt_global_delete(self, 0x38);  // sized free (src: GUESS (low))
         else
-            ScrapHeap_Deallocate(((Struct_1414dc9a0_self_b*)self)[-1].unk00, (char*)self - 8);  // ScrapHeap::Deallocate (src: GUESS (low))
+            ScrapHeap_Deallocate(((Struct_1414dc9a0_self_b*)self)[-1].heap, (char*)self - 8);  // ScrapHeap::Deallocate (src: GUESS (low))
     }
     return (char*)self;  // src: GUESS (low)
 }

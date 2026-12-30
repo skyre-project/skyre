@@ -13,7 +13,7 @@ extern "C" long long sub_1407b54f0(BSTEventSource*, long long);
 namespace {
 // Struct_1409a36d0_objRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409a36d0_objRef {
-    void* unk00;  // 00
+    void* spell;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409a36d0_objRef) == 0x8, "Struct_1409a36d0_objRef layout");
 }
@@ -37,7 +37,7 @@ BSEventNotifyControl FavoriteSpellHandler::ProcessEvent(void* objRef__p) {
     SKD_FN(1409a36d0);
     _A0x5c8159ce__FavoriteSpellHandler* self /* src: GUESS (medium) */ = (_A0x5c8159ce__FavoriteSpellHandler*)this;
     Struct_1409a36d0_objRef* objRef /* src: GUESS (medium) */ = (Struct_1409a36d0_objRef*)objRef__p;
-    unsigned int typeId = ((MagicItem*)(objRef->unk00))->GetSpellType();  // src: GUESS (low)
+    unsigned int typeId = ((MagicItem*)(objRef->spell))->GetSpellType();  // src: GUESS (low)
     if (typeId <= 0xD) {
         long typeMask = 0x221D;  // src: GUESS (medium) accepted type ids as bitmask
         if (_bittest(&typeMask, typeId)) {

@@ -339,7 +339,7 @@ namespace {
 // Struct_1402d00d0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402d00d0_self {
     unsigned char _pad_0[0x90];
-    unsigned char unk90[0x8];  // 90  src: SHAPE (embedded object: address only)
+    unsigned char references[0x8];  // 90  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1402d00d0_self) == 0x98, "Struct_1402d00d0_self layout");
 }
@@ -944,7 +944,7 @@ int TESObjectCELL::PurgeMatchingNiPointers(void* ctx /* src: GUESS (low) */) {
     }
     Captures caps = {&flag, &result, ctx, &list};  // src: GUESS (low) -- visitor capture block
     VisitorRef ref = {&caps};  // src: GUESS (low) -- by-reference visitor wrapper
-    TESObjectCELL_ProcessAddonNodesForRefs(((Struct_1402d00d0_self*)self)->unk90, &ref);
+    TESObjectCELL_ProcessAddonNodesForRefs(((Struct_1402d00d0_self*)self)->references, &ref);
     for (unsigned i = 0; i < list.base.size; ++i) {  // src: GUESS (high) -- index over list
         char** key = &list.data[i];  // src: GUESS (medium) -- slot holding the NiPointer to erase
         unsigned hash;  // src: GUESS (high) -- CRC32 output

@@ -19,8 +19,8 @@ static_assert(sizeof(Struct_140cd2320_listHead) == 0x8, "Struct_140cd2320_listHe
 namespace {
 // Struct_140cd2320_sentinel: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cd2320_sentinel {
-    Struct_140cd2320_sentinel* unk00;   // 00
-    Struct_140cd2320_sentinel* unk08;   // 08
+    Struct_140cd2320_sentinel* next;   // 00  src: GUESS (medium)
+    Struct_140cd2320_sentinel* prev;   // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cd2320_sentinel) == 0x10, "Struct_140cd2320_sentinel layout");
 }
@@ -28,8 +28,8 @@ static_assert(sizeof(Struct_140cd2320_sentinel) == 0x10, "Struct_140cd2320_senti
 namespace {
 // Struct_140cd2320_head: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140cd2320_head {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* next;                        // 00  src: GUESS (medium)
+    void* prev;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cd2320_head) == 0x10, "Struct_140cd2320_head layout");
 }
@@ -40,7 +40,7 @@ extern "C" int DAT_14369ac98;
 extern "C" void sub_140cd2320(Struct_140cd2320_listHead* listHead /* src: GUESS (medium) */) {
     Struct_140cd2320_head* head = (Struct_140cd2320_head*)listHead->sentinel;  // src: GUESS (medium)
     if (head) {
-        void** node = (void**)head->unk00;  // src: GUESS (medium)
+        void** node = (void**)head->next;  // src: GUESS (medium)
         if (node != (void**)head) {
             void** next;  // src: GUESS (medium)
             do {
@@ -53,7 +53,7 @@ extern "C" void sub_140cd2320(Struct_140cd2320_listHead* listHead /* src: GUESS 
                 head = (Struct_140cd2320_head*)listHead->sentinel;
             } while (next != (void**)listHead->sentinel);
         }
-        head->unk08 = head;
+        head->prev = head;
         *(void**)listHead->sentinel = listHead->sentinel;
         Struct_140cd2320_sentinel* sentinel = listHead->sentinel;  // src: GUESS (low)
         if (sentinel) {

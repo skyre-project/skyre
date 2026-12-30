@@ -7,7 +7,7 @@
 namespace {
 // Struct_14053d150_data: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14053d150_data {
-    void* unk00;  // 00
+    void* entries;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14053d150_data) == 0x8, "Struct_14053d150_data layout");
 }
@@ -30,7 +30,7 @@ extern "C" void sub_14053d150(clib::BSTArray<void>* arr, s64* val) {
     // 0xFFFFFFFF means the reserve/grow call failed, so nothing is stored.
     if (slot != 0xFFFFFFFFu) {
         Struct_14053d150_data* data = (Struct_14053d150_data*)arr;  // src: GUESS (medium)
-        s64* dst = &(((long long*)data->unk00))[slot];  // src: GUESS (medium)
+        s64* dst = &(((long long*)data->entries))[slot];  // src: GUESS (medium)
         *dst = *val;
     }
 }

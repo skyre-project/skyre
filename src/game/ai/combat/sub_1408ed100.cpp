@@ -11,7 +11,7 @@ namespace {
 // Struct_1408ed100_refCounted: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408ed100_refCounted {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1408ed100_refCounted) == 0x10, "Struct_1408ed100_refCounted layout");
@@ -21,7 +21,7 @@ namespace {
 // Struct_1408ed100_path: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408ed100_path {
     unsigned char _pad_0[0x58];
-    unsigned char unk58[0x8];  // 58  src: SHAPE (embedded object: address only)
+    unsigned char destination[0x8];  // 58  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408ed100_path) == 0x60, "Struct_1408ed100_path layout");
 }
@@ -93,7 +93,7 @@ extern "C" CombatPathT* sub_1408ed100(Actor* initSrc /* src: GUESS (low) */, Com
         cleanupFlags = 3;
         CombatPath_ctor((CombatPath*)path, initSrc);  // src: GUESS (low)
         sub_1408ef080(&path->request, pathOut);  // src: GUESS (low)
-        sub_1408eeb50(((Struct_1408ed100_path*)path)->unk58, goalsOut);  // src: GUESS (low)
+        sub_1408eeb50(((Struct_1408ed100_path*)path)->destination, goalsOut);  // src: GUESS (low)
         *(void**)path = CombatPathT_CombatPathRequestWeightedMultiGoal_CombatPathDestinationLocations_vftable;
     } else {
         path = 0;
@@ -107,7 +107,7 @@ extern "C" CombatPathT* sub_1408ed100(Actor* initSrc /* src: GUESS (low) */, Com
         }
         BSTArrayHeapAllocator_dtor();
         Struct_1408ed100_refCounted* refCounted = (Struct_1408ed100_refCounted*)pathRef;  // src: GUESS (medium)
-        if (refCounted && _InterlockedExchangeAdd((volatile long*)&refCounted->unk08, -1) == 1)
+        if (refCounted && _InterlockedExchangeAdd((volatile long*)&refCounted->refCount, -1) == 1)
             ((PolymorphicObject*)refCounted)->DeletingDtor(1);
     }
     if (cleanupFlags & 1) {

@@ -70,7 +70,7 @@ static_assert(sizeof(Struct_140b2cca0_elem) == 0x58, "Struct_140b2cca0_elem layo
 namespace {
 // Struct_140b2cca0_obj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b2cca0_obj {
-    Struct_140b2cca0_unk00* unk00;  // 00
+    Struct_140b2cca0_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x88];
     void* states;                        // 90  src: GUESS (medium)
     int subCount;                          // 98  src: GUESS (low)
@@ -127,7 +127,7 @@ extern "C" void sub_140b2cca0(Struct_140b2cca0_a1* graph /* src: GUESS (medium) 
             void* mgr = (*(void* (**)(void*))(*(char**)hkSingleton_hkBuiltinTypeRegistry_s_instance + 0x28))(hkSingleton_hkBuiltinTypeRegistry_s_instance);
             char* key = (*(char* (**)(void*, char*))(*(char**)mgr + 0x20))(mgr, (char*)obj);
             if (*hkClass_isSuperClass(DAT_14325dfb0, &superOut, key)) {
-                (*(void (**)(char*, char*))(obj->unk00)->unk58)((char*)obj, ctx.base);
+                (*(void (**)(char*, char*))(obj->vtbl)->unk58)((char*)obj, ctx.base);
             } else if (*hkClass_isSuperClass(hkbStateMachineClass, &stateOut, key)) {
                 int64_t subCount = obj->subCount;
                 for (int64_t i = 0; i < subCount; ++i) {

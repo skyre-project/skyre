@@ -6,7 +6,7 @@
 namespace {
 // Struct_141237ca0_src: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141237ca0_src {
-    void* unk00;                        // 00
+    void* navMesh;                        // 00  src: GUESS (medium)
     unsigned short triangle;               // 08  src: GUESS (medium)
     unsigned char _pad_A[0x6];
 };
@@ -26,7 +26,7 @@ char* BSNavmeshTriHandle::Construct_141237ca0(void* src__p) {
     SKD_FN(141237ca0);
     BSNavmeshTriHandle* dest /* src: GUESS (medium) */ = this;
     Struct_141237ca0_src* src /* src: GUESS (medium) */ = (Struct_141237ca0_src*)src__p;
-    dest->navMeshInfo = BSNavmesh_QNavmeshInfo((char*)src->unk00);  // src: GUESS (low)
+    dest->navMeshInfo = BSNavmesh_QNavmeshInfo((char*)src->navMesh);  // src: GUESS (low)
     dest->triangle = src->triangle;
     return (char*)dest;  // src: GUESS (low)
 }

@@ -6,7 +6,7 @@ namespace {
 // Struct_141485110_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141485110_a1 {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long receiveOperation;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141485110_a1) == 0x10, "Struct_141485110_a1 layout");
 }
@@ -40,7 +40,7 @@ extern "C" long long sub_141485110(Struct_141485110_a1* self /* src: GUESS (low)
     long long reasonText[70];
     FixedString_FixedString_Move_60320(reasonText, a2 + 0xC);
     reasonText[0x44] = a2[0x50];
-    long long result = bnet_SecureSocket_ReceiveOperation_OnDecrypted(self->unk08, &headerCopy);
+    long long result = bnet_SecureSocket_ReceiveOperation_OnDecrypted(self->receiveOperation, &headerCopy);
     guard.p = reasonText;
     if (reasonText[0] && g_bnet_ModDetails_dtor_pItem) {
         long long fn = g_bnet_ModDetails_dtor_ptr;

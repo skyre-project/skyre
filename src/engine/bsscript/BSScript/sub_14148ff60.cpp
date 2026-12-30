@@ -6,7 +6,7 @@ namespace {
 // Struct_14148ff60_pending: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14148ff60_pending {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x38];          // 30  src: SHAPE (embedded object: address only)
+    unsigned char children[0x38];          // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     int count;                          // 68  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14148ff60_pending) == 0x6C, "Struct_14148ff60_pending layout");
@@ -20,7 +20,7 @@ namespace {
 // Struct_14148ff60_freeHead: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14148ff60_freeHead {
     unsigned char _pad_0[0x30];
-    Struct_14148ff60_freeHead* unk30;  // 30
+    Struct_14148ff60_freeHead* next;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14148ff60_freeHead) == 0x38, "Struct_14148ff60_freeHead layout");
 }
@@ -34,7 +34,7 @@ extern "C" void sub_14148ff60(Struct_14148fc20* self /* src: GUESS (high) */) {
     if (pending) {
         int count = pending->count;  // src: GUESS (medium)
         if (count) {
-            char* cursor = (char*)&pending->unk30;  // src: GUESS (medium)
+            char* cursor = (char*)&pending->children;  // src: GUESS (medium)
             do {
                 BSTBTree_FreeSubtree(self, cursor, (long long)&scratch, true);
                 cursor += 8;
@@ -49,7 +49,7 @@ extern "C" void sub_14148ff60(Struct_14148fc20* self /* src: GUESS (high) */) {
     Struct_14148ff60_freeHead* freeHead = (Struct_14148ff60_freeHead*)*(char**)&self->freeHead;  // src: GUESS (medium)
     while (freeHead) {
         Struct_14148ff60_freeHead* freeItem = freeHead;  // src: GUESS (medium)
-        freeHead = freeHead->unk30;
+        freeHead = freeHead->next;
         DeallocateFromScrapHeap(self, freeItem);
     }
     self->unk08 = 0;

@@ -15,7 +15,7 @@ struct QueuedFile;
 namespace {
 // Struct_140bc5560_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bc5560_self {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x30];
     void* unk38;  // 38
     unsigned char _pad_40[0x40];
@@ -28,8 +28,8 @@ namespace {
 // Struct_140bc5800_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bc5800_base {
     unsigned char _pad_0[0x1F8];
-    unsigned char unk1F8[0x30];         // 1F8  src: SHAPE (embedded object: address only)
-    int unk228;                         // 228
+    unsigned char entryQueue[0x30];         // 1F8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    int selector;                         // 228  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140bc5800_base) == 0x22C, "Struct_140bc5800_base layout");
 }
@@ -97,11 +97,11 @@ BShkbHkxDB__QueuedHandles* BShkbHkxDB__QueuedHandles::QueuedHandles(void* ctorAr
     try {
         // base ctor runs first, then the derived vtables are installed over it
         BSQueuedResourceCollectionBase_ctor_c8380(self, (unsigned char)ctorArg2, ctorArg3);
-        self->unk00 = BSQueuedResourceCollection_BSResource_EntryDB_BShkbHkxDB_DBTraits_2_vftable;
+        self->vtbl = BSQueuedResourceCollection_BSResource_EntryDB_BShkbHkxDB_DBTraits_2_vftable;
         self->unk38 = BSQueuedResourceCollection_BSResource_EntryDB_BShkbHkxDB_DBTraits_2_vftable_BSResource_IEntryDB_PostFlushNotif;
         this->entryCapacity = 0x80000000u;
         BSTArrayBase_ctor(&self->handles);
-        self->unk00 = BShkbHkxDB_QueuedHandles_vftable;
+        self->vtbl = BShkbHkxDB_QueuedHandles_vftable;
         self->unk38 = BShkbHkxDB_QueuedHandles_vftable_BSResource_IEntryDB_PostFlushNotify;
         this->arg = 0;
         this->callback = 0;
@@ -189,7 +189,7 @@ LABEL_15:
             }
             refCount = _InterlockedCompareExchange((volatile long*)&resolved->refCount, 0x40000000, 0x30000001);
         } while (refCount != 0x30000001);
-        BSResource_EntryQueue_Push_c8620(&base->unk1F8, (void*)resolvedRef, base->unk228 + 1);
+        BSResource_EntryQueue_Push_c8620(&base->entryQueue, (void*)resolvedRef, base->selector + 1);
     }
 }
 

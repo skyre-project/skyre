@@ -15,8 +15,8 @@ namespace {
 // Struct_1417bc9f0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1417bc9f0_obj {
     Struct_1417bc9f0_unk00* unk00;                        // 00
-    unsigned char unk08[0x4];           // 08  src: SHAPE (embedded object: address only)
-    int unk0C;                          // 0C
+    unsigned char useCount[0x4];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    int weakCount;                          // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1417bc9f0_obj) == 0x10, "Struct_1417bc9f0_obj layout");
 }
@@ -26,10 +26,10 @@ extern "C" __int64 sub_1417bc9f0() {
   Struct_1417bc9f0_obj* obj = (Struct_1417bc9f0_obj*)DAT_143359b88;
   __int64 result = 0;
   if (obj) {
-    result = (unsigned int)_InterlockedExchangeAdd((volatile long*)&obj->unk08, -1);
+    result = (unsigned int)_InterlockedExchangeAdd((volatile long*)&obj->useCount, -1);
     if ((int)result == 1) {
       result = ((long long (*)(void *))(*(StdRefCountBase_vtbl**)obj)->Destroy)(obj);  // class: GUESS (confidence: low) (read, not recorded)
-      if (_InterlockedExchangeAdd((volatile long*)&obj->unk0C, -1) == 1)
+      if (_InterlockedExchangeAdd((volatile long*)&obj->weakCount, -1) == 1)
         return ((long long (*)(void *))(*(StdRefCountBase_vtbl**)obj)->DeleteThis)(obj);  // class: GUESS (confidence: low) (read, not recorded)
     }
   }

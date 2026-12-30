@@ -31,7 +31,7 @@ extern "C" char sub_14033b980(TESObjectREFR* self /* src: GUESS (medium) */, Opa
             *((unsigned long long*)result) = 0x3FF0000000000000ULL;  // 1.0
             // per-thread slot table from TEB; flag at +0x600 enables logging
             ModuleTlsBlock* tlsData = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[tlsIndex];  // src: GUESS (medium)
-            if (tlsData->unk600) {
+            if (tlsData->systemOutput) {
                 BGSScene* actorResult = actor->GetCurrentScene();  // src: GUESS (low)
                 ConsoleLog* scene = (ConsoleLog*)g_pConsoleLog;  // src: GUESS (low)
                 long long sceneValue = ((long long (*)(void*, ...))(*(BGSScene_vtbl**)actorResult)->GetFormEditorID)(actorResult);  // src: GUESS (low)

@@ -36,7 +36,7 @@ static_assert(sizeof(Struct_1415ed460_self) == 0x328, "Struct_1415ed460_self lay
 namespace {
 // Struct_1415ed460_ctrl: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415ed460_ctrl {
-    Struct_1415ed460_unk00* unk00;  // 00
+    Struct_1415ed460_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0xA8];
     void* imageSlot;  // B0  src: GUESS (medium)
 };
@@ -98,13 +98,13 @@ extern "C" bool sub_1415ed460(Struct_1415ed460_self* self /* src: GUESS (medium)
     range.z = 0;
     range.a = rangeMin;
     range.b = rangeMax;
-    (*(void (**)(void*, V12*))(ctrl->unk00)->unk40)(ctrl, &range);
+    (*(void (**)(void*, V12*))(ctrl->vtbl)->unk40)(ctrl, &range);
 
     _mm_storeu_ps((float*)&range, _mm_load_ps((const float*)kVec4_0_0_275_154));
-    (*(void (**)(void*, V12*))(ctrl->unk00)->unk40)(ctrl, &range);
+    (*(void (**)(void*, V12*))(ctrl->vtbl)->unk40)(ctrl, &range);
 
-    (*(void (**)(void*, float, float))(ctrl->unk00)->unk38)(ctrl, kFloat_1923, kFloat_1160);
-    (*(void (**)(void*))(ctrl->unk00)->unk10)(ctrl);
+    (*(void (**)(void*, float, float))(ctrl->vtbl)->unk38)(ctrl, kFloat_1923, kFloat_1160);
+    (*(void (**)(void*))(ctrl->vtbl)->unk10)(ctrl);
 
     (*(void (**)(void*))(self->messageText + 0x10))(&self->messageText);
     (*(void (**)(void*))(*(char**)self + 0x10))(self);

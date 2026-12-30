@@ -8,8 +8,8 @@ namespace {
 // Struct_140ced810_a0: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 2 accesses, class not known)
 struct Struct_140ced810_a0 {
     unsigned char _pad_0[0x28];
-    unsigned long long unk28;           // 28
-    unsigned long long unk30;           // 30
+    unsigned long long left;           // 28  src: GUESS (medium)
+    unsigned long long right;           // 30  src: GUESS (medium)
 };
 }
 typedef unsigned long long u64;
@@ -30,13 +30,13 @@ extern "C" u64* sub_140ced810(u64* node /* src: GUESS (medium) */, u64 size /* s
             if (size >= nodeSize) {
                 if (size > nodeSize) break;
             } else {
-                node = (u64*)((Struct_140ced810_a0*)node)->unk28;
+                node = (u64*)((Struct_140ced810_a0*)node)->left;
             }
         LABEL_10:
             if (!node) return best;
             continue;
         }
-        node = (u64*)((Struct_140ced810_a0*)node)->unk30;
+        node = (u64*)((Struct_140ced810_a0*)node)->right;
         goto LABEL_10;
     }
     return best;

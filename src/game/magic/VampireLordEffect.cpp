@@ -15,7 +15,7 @@ namespace {
 // Struct_1405c7ac0_target: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405c7ac0_target {
     unsigned char _pad_0[0x1A];
-    unsigned char unk1A;  // 1A
+    unsigned char formType;  // 1A  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405c7ac0_target) == 0x1B, "Struct_1405c7ac0_target layout");
 }
@@ -33,7 +33,7 @@ namespace {
 // Struct_1405c7ac0_lookupResult: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405c7ac0_lookupResult {
     unsigned char _pad_0[0x70];
-    Struct_1405c7ac0_target* unk70;  // 70
+    Struct_1405c7ac0_target* associatedForm;  // 70  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405c7ac0_lookupResult) == 0x78, "Struct_1405c7ac0_lookupResult layout");
 }
@@ -77,9 +77,9 @@ void VampireLordEffect::Start() {
         Struct_1405c7ac0_lookupResult* lookupResult = (Struct_1405c7ac0_lookupResult*)ActiveEffect_QEffectSetting(this);  // src: GUESS (low) (intermediate lookup result)
         if (lookupResult) {
             lookupResult = (Struct_1405c7ac0_lookupResult*)ActiveEffect_QEffectSetting(this);
-            target = lookupResult->unk70;
+            target = lookupResult->associatedForm;
         }
-        if (target && target->unk1A == 0xe)
+        if (target && target->formType == 0xe)
             refObj->PreloadRaceData((char*)target);
     }
     if (refObj) {

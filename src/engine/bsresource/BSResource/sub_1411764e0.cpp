@@ -16,7 +16,7 @@ namespace {
 // Struct_1411764e0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411764e0_self {
     unsigned char _pad_0[0xD0];
-    unsigned char unkD0[0x8];  // D0  src: SHAPE (embedded object: address only)
+    unsigned char database[0x8];  // D0  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1411764e0_self) == 0xD8, "Struct_1411764e0_self layout");
 }
@@ -24,7 +24,7 @@ extern "C" void sub_141174690(void*, void*, void*);
 // body: MUDCRAB (unmapped/support/Function_11764e0.cpp)
 extern "C" unsigned int sub_1411764e0(Struct_1411764e0_self* self /* src: GUESS (medium) */, s64 matchKey /* src: GUESS (low) */) {
     unsigned long long unused;
-    Struct_1411764e0_recordBase* recordBase = (Struct_1411764e0_recordBase*)&self->unkD0;  // src: GUESS (medium)
+    Struct_1411764e0_recordBase* recordBase = (Struct_1411764e0_recordBase*)&self->database;  // src: GUESS (medium)
     // sub_141174690 increments the count, which is returned
     struct {
         void* object;

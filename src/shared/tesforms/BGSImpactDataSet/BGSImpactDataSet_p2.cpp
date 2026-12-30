@@ -15,8 +15,8 @@ extern "C" void TESForm_dtor_e3350(TESForm* self);  // 1401e3350
 namespace {
 // Struct_14031e680_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14031e680_node {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long materialType;                    // 00  src: GUESS (medium)
+    long long impactData;                    // 08  src: GUESS (medium)
     long long next;                    // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14031e680_node) == 0x18, "Struct_14031e680_node layout");
@@ -50,11 +50,11 @@ BGSImpactData* BGSImpactDataSet::GetImpactData(BGSMaterialType* key /* src: GUES
         unsigned long long bucketIdx = (this->impactMap.capacity - 1U) & hash[0];  // src: GUESS (high)
         Struct_14031e680_node* node = &((Struct_14031e680_node*)buckets)[bucketIdx];  // src: GUESS (medium)
         if (node->next != 0) {
-            while (node->unk00 != (long long)key) {
+            while (node->materialType != (long long)key) {
                 node = (Struct_14031e680_node*)node->next;
                 if ((long long*)node == ((long long*)this->impactMap.sentinel)) return nullptr;
             }
-            value = (BGSImpactData*)node->unk08;
+            value = (BGSImpactData*)node->impactData;
         }
     }
     return value;

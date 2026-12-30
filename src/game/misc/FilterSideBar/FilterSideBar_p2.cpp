@@ -251,7 +251,7 @@ struct Free {
 namespace {
 // Struct_14161e830_elemA: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14161e830_elemA {
-    Struct_14161da80_vftable* unk00;  // 00
+    Struct_14161da80_vftable* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x4];
     unsigned char topLeft[0x8];           // 0C  src: GUESS (medium)
     unsigned int rightEdge;                 // 14  src: GUESS (medium)
@@ -263,7 +263,7 @@ static_assert(sizeof(Struct_14161e830_elemA) == 0x20, "Struct_14161e830_elemA la
 namespace {
 // Struct_14161e830_elemB: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14161e830_elemB {
-    Struct_14161da80_vftable* unk00;  // 00
+    Struct_14161da80_vftable* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x4];
     unsigned char topLeft[0x8];           // 0C  src: GUESS (medium)
     unsigned int rightEdge;                 // 14  src: GUESS (medium)
@@ -292,7 +292,7 @@ struct Rect_14161e830 {
 namespace {
 // Struct_14161eac0_scrollerBRaw: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14161eac0_scrollerBRaw {
-    Struct_14161eac0_unk00* unk00;      // 00
+    Struct_14161eac0_unk00* vtbl;      // 00  src: GUESS (medium)
     unsigned char isVisible;                // 08  src: GUESS (medium)
     unsigned char _pad_9[0x7];
 };
@@ -301,7 +301,7 @@ static_assert(sizeof(Struct_14161eac0_scrollerBRaw) == 0x10, "Struct_14161eac0_s
 namespace {
 // Struct_14161eac0_scrollerARaw: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14161eac0_scrollerARaw {
-    Struct_14161eac0_unk00* unk00;      // 00
+    Struct_14161eac0_unk00* vtbl;      // 00  src: GUESS (medium)
     unsigned char isVisible;                // 08  src: GUESS (medium)
     unsigned char _pad_9[0x3];
     float left;  // 0C  src: GUESS (medium)
@@ -733,24 +733,24 @@ void FilterSideBar::UpdateLayout_14161e830() {
         frame->frameMax = frameMax + offset;
 
         Struct_14161e830_elemA* elemA = (Struct_14161e830_elemA*)this->backgroundImage;  // src: GUESS (medium) first child element
-        if ((char*)elemA->unk00 == vtbl_141b59880) {
+        if ((char*)elemA->vtbl == vtbl_141b59880) {
             elemA->screenH = screenH;
             (*(uint64_t*)&elemA->topLeft) = 0;
             elemA->rightEdge = 0x45728000;
         } else {
-            (*(void (**)(void*, Rect_14161e830*))(elemA->unk00)->unk40)(elemA, &rect);
+            (*(void (**)(void*, Rect_14161e830*))(elemA->vtbl)->unk40)(elemA, &rect);
         }
 
         Struct_14161e830_elemB* elemB = (Struct_14161e830_elemB*)this->panelImage;  // src: GUESS (medium) second child element
         rect.w = 1050.0f;
         rect.h = screenH;
         rect.xy = 0;
-        if ((char*)elemB->unk00 == vtbl_141b59880) {
+        if ((char*)elemB->vtbl == vtbl_141b59880) {
             elemB->screenH = screenH;
             (*(uint64_t*)&elemB->topLeft) = 0;
             elemB->rightEdge = 0x44834000;
         } else {
-            (*(void (**)(void*, Rect_14161e830*))(elemB->unk00)->unk40)(elemB, &rect);
+            (*(void (**)(void*, Rect_14161e830*))(elemB->vtbl)->unk40)(elemB, &rect);
         }
 
         ((Struct_14161e830_unkB8*)this->panelImage)->isSliced = 1;
@@ -935,19 +935,19 @@ void* FilterSideBar::Construct_14161eac0(MenuPageHost* parent /* src: GUESS (hig
     this->upArrow = scrollerA;
     UIFrame_InitLayout((char*)scrollerA, 0);
     Struct_14161eac0_scrollerARaw* scrollerARaw = (Struct_14161eac0_scrollerARaw*)this->upArrow;  // src: GUESS (low)
-    if (scrollerARaw->unk00 == (void*)vtbl_141b59b80)
+    if (scrollerARaw->vtbl == (void*)vtbl_141b59b80)
         scrollerARaw->isVisible = 0;
     else
-        (*(void (**)(unsigned char*, unsigned int))(scrollerARaw->unk00)->unk28)((unsigned char*)scrollerARaw, false);
+        (*(void (**)(unsigned char*, unsigned int))(scrollerARaw->vtbl)->unk28)((unsigned char*)scrollerARaw, false);
 
     ObjScroller* scrollerB = new ObjScroller(((char*)this));  // src: GUESS (medium)
     this->downArrow = scrollerB;
     UIFrame_InitLayout((char*)scrollerB, 1);
     Struct_14161eac0_scrollerBRaw* scrollerBRaw = (Struct_14161eac0_scrollerBRaw*)this->downArrow;  // src: GUESS (low)
-    if (scrollerBRaw->unk00 == (void*)vtbl_141b59b80)
+    if (scrollerBRaw->vtbl == (void*)vtbl_141b59b80)
         scrollerBRaw->isVisible = 1;
     else
-        (*(void (**)(unsigned char*, unsigned int))(scrollerBRaw->unk00)->unk28)((unsigned char*)scrollerBRaw, true);
+        (*(void (**)(unsigned char*, unsigned int))(scrollerBRaw->vtbl)->unk28)((unsigned char*)scrollerBRaw, true);
 
     Struct_14161eac0_scrollerARaw* scrollerAChar = (Struct_14161eac0_scrollerARaw*)this->upArrow;  // src: GUESS (low)
     scrollerAChar->left += 10.0f;

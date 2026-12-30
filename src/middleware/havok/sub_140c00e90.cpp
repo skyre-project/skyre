@@ -8,7 +8,7 @@
 namespace {
 // Struct_140c00e90_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c00e90_p {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     long long sizeAndRefCount;                    // 08  src: GUESS (low)
     long long indices;                    // 10  src: GUESS (medium)
     long long indexCount;                    // 18  src: GUESS (low)
@@ -72,7 +72,7 @@ extern "C" char* sub_140c00e90(Struct_140c00e90_a* a, unsigned long long* keys, 
     p->indexCount = z;
     p->indexMap = z;
     p->mapCountAndMask = z;
-    p->unk00 = vtbl_1419e56d8;
+    p->vtbl = vtbl_1419e56d8;
     Struct_140c00e90_mp* mp = (Struct_140c00e90_mp*)&p->indexMap;
     *(unsigned int*)&p->sizeAndRefCount = 0x1ffff;
     arr->entries = 0;

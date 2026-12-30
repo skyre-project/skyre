@@ -8,8 +8,8 @@
 namespace {
 // Struct_14130ed40_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14130ed40_a2 {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* instance;                        // 00  src: GUESS (low)
+    void* deleter;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14130ed40_a2) == 0x10, "Struct_14130ed40_a2 layout");
 }
@@ -99,7 +99,7 @@ struct FullObj : BaseObj {
 
 extern "C" void** sub_14130ed40(char* source /* src: GUESS (low) */, Struct_14130ed40_a2* out /* src: GUESS (medium) */) {
     FullObj* obj = new FullObj(source);
-    out->unk00 = obj;
-    out->unk08 = (void*)&bnet_DeleteObject_0b720;
+    out->instance = obj;
+    out->deleter = (void*)&bnet_DeleteObject_0b720;
     return (void**)out;
 }

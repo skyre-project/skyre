@@ -83,7 +83,7 @@ namespace {
 // Struct_1407c2c20_this_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1407c2c20_this_el {
     unsigned char _pad_0[0x38];
-    unsigned char unk38[0x8];  // 38
+    unsigned char attachedNode[0x8];  // 38  src: GUESS (medium)
 };
 }
 
@@ -120,7 +120,7 @@ namespace {
 // Struct_1407c1430_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407c1430_obj {
     unsigned char _pad_0[0x1A];
-    char unk1A;  // 1A
+    char formType;  // 1A  src: GUESS (low) (field of TESObjectREFR)
 };
 static_assert(sizeof(Struct_1407c1430_obj) == 0x1B, "Struct_1407c1430_obj layout");
 }
@@ -146,7 +146,7 @@ namespace {
 // Struct_1407c2c20_entryRef: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407c2c20_entryRef {
     unsigned char _pad_0[0x30];
-    char* unk30;  // 30
+    char* parent;  // 30  src: GUESS (low) (field of NiAVObject)
 };
 static_assert(sizeof(Struct_1407c2c20_entryRef) == 0x38, "Struct_1407c2c20_entryRef layout");
 }
@@ -538,7 +538,7 @@ void SpectatorPackage::LookAtCombatants(Actor* other /* src: GUESS (medium) */, 
         if (obj != 0) {
             char* match = 0;  // src: GUESS (medium)
             // only objects of form type 0x3e are used as the look target
-            if (obj->unk1A == 0x3e) match = (char*)obj;
+            if (obj->formType == 0x3e) match = (char*)obj;
             if (match != 0) {
                 AIProcess_SetActionHeadtrackTarget((long long)other->currentProcess, match);
                 return;
@@ -856,13 +856,13 @@ void SpectatorPackage::ClearEntries(unsigned idx /* src: GUESS (medium) */, unsi
     SKD_FN(1407c2c20);
     if (count == 0) return;
     // 64-byte records start at this->base + 0x38; idx selects the first one
-    char** entrySlot = (char**)&((Struct_1407c2c20_this_el*)(*((char**)this)))[(unsigned long long)idx].unk38[0];  // src: GUESS (medium)
+    char** entrySlot = (char**)&((Struct_1407c2c20_this_el*)(*((char**)this)))[(unsigned long long)idx].attachedNode[0];  // src: GUESS (medium)
     unsigned long long remaining = count;  // src: GUESS (medium)
     do {
         NiRefObject* entryRef = (NiRefObject*)*entrySlot;  // src: GUESS (medium)
         if (entryRef != 0) {
             // the entry's owner is notified before its ref is dropped
-            NiNode* owner = (NiNode*)((Struct_1407c2c20_entryRef*)entryRef)->unk30;  // src: GUESS (medium)
+            NiNode* owner = (NiNode*)((Struct_1407c2c20_entryRef*)entryRef)->parent;  // src: GUESS (medium)
             if (owner != 0) {
                 owner->DetachChild2((NiAVObject*)entryRef);
                 entryRef = (NiRefObject*)*entrySlot;

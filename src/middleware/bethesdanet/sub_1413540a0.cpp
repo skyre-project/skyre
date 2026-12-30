@@ -10,7 +10,7 @@
 namespace {
 // Struct_1413540a0_v14: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413540a0_v14 {
-    char* unk00;                        // 00
+    char* vtbl;                        // 00  src: GUESS (medium)
     unsigned char refCount[0x4];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     int weakCount;                          // 0C  src: GUESS (medium)
 };
@@ -135,9 +135,9 @@ extern "C" void** sub_1413540a0(void** self, void** session /* src: GUESS (low) 
     Struct_1413540a0_v14* controlBlock = (Struct_1413540a0_v14*)session[1];
     if (controlBlock) {
         if (_InterlockedExchangeAdd((volatile long*)&controlBlock->refCount, -1) == 1) {
-            (*(void (**)(void*))(controlBlock->unk00))(controlBlock);
+            (*(void (**)(void*))(controlBlock->vtbl))(controlBlock);
             if (_InterlockedExchangeAdd((volatile long*)&controlBlock->weakCount, -1) == 1)
-                (*(void (**)(void*))(controlBlock->unk00 + 8))(controlBlock);
+                (*(void (**)(void*))(controlBlock->vtbl + 8))(controlBlock);
         }
     }
     return self;

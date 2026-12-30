@@ -19,7 +19,7 @@ namespace {
 // Struct_140b4cf50_v3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b4cf50_v3 {
     unsigned char _pad_0[0xF8];
-    unsigned int unkF8;  // F8
+    unsigned int lockCount;  // F8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b4cf50_v3) == 0xFC, "Struct_140b4cf50_v3 layout");
 }
@@ -32,7 +32,7 @@ extern "C" unsigned long DAT_14325a844;
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140b4cf50(Struct_140b4cf50_a1* entity /* src: GUESS (medium) */, const __m128* posIn /* src: GUESS (medium) */, const __m128* rotIn /* src: GUESS (medium) */) {
     Struct_140b4cf50_v3* worldRef = (Struct_140b4cf50_v3*)entity->worldRef;
-    if (!worldRef || worldRef->unkF8 == 0) {
+    if (!worldRef || worldRef->lockCount == 0) {
         hkpRigidBody_setPosition_4cef0((char*)entity, posIn, rotIn);
         return 0;
     }

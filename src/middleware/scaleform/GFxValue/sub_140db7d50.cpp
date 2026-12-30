@@ -29,7 +29,7 @@ static_assert(sizeof(Struct_140db7d50_a1) == 0x18, "Struct_140db7d50_a1 layout")
 namespace {
 // Struct_140db7d50_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140db7d50_p {
-    Struct_140db7d50_unk00* unk00;  // 00
+    Struct_140db7d50_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];
     int unk18;  // 18
     unsigned char _pad_1C[0x4];
@@ -56,7 +56,7 @@ extern "C" unsigned int sub_140db7d50(Struct_140db7d50_a1* proot) {
     if (p->unk18 != 0) {
         void* stringBuffer[2];
         GString_ctor_fc9d0(stringBuffer);
-        (*(void (**)(void*, const char*, void*))(p->unk00)->unk08)(p, str_random, stringBuffer);
+        (*(void (**)(void*, const char*, void*))(p->vtbl)->unk08)(p, str_random, stringBuffer);
         unsigned int result = strtoul((const char*)(((uintptr_t)stringBuffer[0] & 0xFFFFFFFFFFFFFFFCull) + 0xC), nullptr, 10);
         unsigned int randomValue = result;
         if (_InterlockedExchangeAdd((volatile long*)(((uintptr_t)stringBuffer[0] & 0xFFFFFFFFFFFFFFFCull) + 8), -1) == 1) {
@@ -69,7 +69,7 @@ extern "C" unsigned int sub_140db7d50(Struct_140db7d50_a1* proot) {
         void* streamBuffer[12];
         BSMemStream_ctor(streamBuffer, seedText);
         GLongFormatter_Convert(streamBuffer);
-        (*(void (**)(void*, const char*, void*))(p->unk00)->unk10)(p, str_random, streamBuffer[5]);
+        (*(void (**)(void*, const char*, void*))(p->vtbl)->unk10)(p, str_random, streamBuffer[5]);
         streamBuffer[3] = vftable_GString_InitStruct;
         sub_140d70770(streamBuffer);
         return seedText;

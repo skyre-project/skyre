@@ -34,14 +34,14 @@ static_assert(sizeof(OwnedPointer) == 0x10, "OwnedPointer layout");
 // Struct_14132ac30_session: the session object; src: SHAPE (only the field this function writes)
 struct Struct_14132ac30_session {
     unsigned char _pad_0[0x6C8];
-    unsigned long long unk6C8;  // 6C8  // src: GUESS (confidence: low) (account id of the session)
+    unsigned long long account;  // 6C8  // src: GUESS (confidence: low) (account id of the session); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14132ac30_session) == 0x6D0, "Struct_14132ac30_session layout");
 
 // Struct_14132ac30_engine: the engine global; src: SHAPE (only the field this function reads)
 struct Struct_14132ac30_engine {
     unsigned char _pad_0[0x1A70];
-    void* unk1A70;  // 1A70  // src: GUESS (confidence: low) (request queue)
+    void* requestQueue;  // 1A70  // src: GUESS (confidence: low) (request queue); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14132ac30_engine) == 0x1A78, "Struct_14132ac30_engine layout");
 
@@ -81,7 +81,7 @@ extern "C" void* sub_14132ac30(void* result /* src: GUESS (high) */, unsigned lo
     void** resolverVtbl = *(void***)resolver;
     ((void (*)(void*, OwnedPointer*))resolverVtbl[3])(resolver, &owned);
 
-    ((Struct_14132ac30_session*)owned.object)->unk6C8 = account;
+    ((Struct_14132ac30_session*)owned.object)->account = account;
 
     SharedHandle found;
     bnet_UserRegistry_Find(&found, account);
@@ -101,7 +101,7 @@ extern "C" void* sub_14132ac30(void* result /* src: GUESS (high) */, unsigned lo
         request.deleter = bnet_DeleteObject_ede90;
 
         Struct_14132ac30_engine* engine = (Struct_14132ac30_engine*)bnet_GetGlobalContext();
-        bnet_Network_StartRequest(engine->unk1A70, result, &request);
+        bnet_Network_StartRequest(engine->requestQueue, result, &request);
 
         ReleaseOwned(&request);
         request.object = nullptr;

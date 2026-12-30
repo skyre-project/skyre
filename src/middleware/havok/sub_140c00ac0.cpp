@@ -12,7 +12,7 @@ namespace {
 // Struct_140c00ac0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c00ac0_a2 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int count;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c00ac0_a2) == 0xC, "Struct_140c00ac0_a2 layout");
 }
@@ -22,6 +22,6 @@ extern "C" void sub_140c00760(void* a, char* b);
 struct Opaque_140c00ac0_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 extern "C" void sub_140c00ac0(Opaque_140c00ac0_a1* object /* src: GUESS (low) */, Struct_140c00ac0_a2* triples /* src: GUESS (medium) */) {
     hkaQuantizedAnimationBuilder_align_005d0(object, 4);
-    for (int i = 0; i < triples->unk08; ++i)
+    for (int i = 0; i < triples->count; ++i)
         sub_140c00760(object, (char*)&((Struct_140c00ac0_triples_el*)(*(char**)triples))[i]);
 }

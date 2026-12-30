@@ -173,7 +173,7 @@ namespace {
 // Struct_140164ee0_instance: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140164ee0_instance {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];  // 28  src: SHAPE (embedded object: address only)
+    unsigned char name[0x8];  // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140164ee0_instance) == 0x30, "Struct_140164ee0_instance layout");
 }
@@ -260,7 +260,7 @@ struct Struct_140167b80_extraData {
     unsigned char _pad_0[0x10];
     int storageFlag;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
-    unsigned char unk18[0x10];          // 18
+    unsigned char entries[0x10];          // 18  src: GUESS (medium)
     unsigned int entryCount;                 // 28  src: GUESS (low)
     unsigned char _pad_2C[0x4];
 };
@@ -397,7 +397,7 @@ void* BaseExtraList::GetDefaultActivateText() {
         if (lookupResult) {
             Struct_140164ee0_instance* instance = (Struct_140164ee0_instance*)lookupResult->message;  // src: GUESS (medium) // holder slot +0x10
             if (instance)
-                return &instance->unk28;
+                return &instance->name;
         }
         if (TESNPC_InitializeData_guard <= *(int*)(((char*)((void**)__readgsqword(0x58))[g_tls_index]) + 0x2a08))
             return g_BGSLocalizedString;
@@ -470,7 +470,7 @@ void BaseExtraList::BroadcastToLinkedTargets(TESObjectREFR* src /* src: GUESS (l
         unsigned int entryCount = extraData->entryCount;  // src: GUESS (high)
         if (entryCount) {
             int storageFlag = extraData->storageFlag;  // src: GUESS (low)
-            Entry* base = (Entry*)&extraData->unk18;  // src: GUESS (medium)
+            Entry* base = (Entry*)&extraData->entries;  // src: GUESS (medium)
             Entry* cur = base;  // src: GUESS (medium)
             if (storageFlag >= 0) {
                 // Sign bit set: entries are stored behind a pointer at base.

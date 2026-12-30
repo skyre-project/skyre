@@ -9,7 +9,7 @@ namespace {
 // Struct_140ce7c10_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ce7c10_self {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char text[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ce7c10_self) == 0x10, "Struct_140ce7c10_self layout");
 }
@@ -34,8 +34,8 @@ extern "C" void sub_140ce7c10(Struct_140ce7c10_self* self /* src: GUESS (medium)
         if (srcRef->text)
             text = (char*)srcRef->text;
         *(int*)self = -1;  // sentinel before the buffer is rebuilt
-        FormatString_27190(self->unk08, str_D_2, 0, 0);
-        BSString_Set_0d710(self->unk08, text, 0);
+        FormatString_27190(self->text, str_D_2, 0, 0);
+        BSString_Set_0d710(self->text, text, 0);
         *(int*)self = value;
         FreeBlockAndNull(srcRef);
     } catch (...) {

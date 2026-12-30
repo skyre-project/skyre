@@ -15,7 +15,7 @@ namespace {
 // Struct_140992270_holder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140992270_holder {
     unsigned char _pad_0[0x28];
-    int unk28;  // 28
+    int refCount;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140992270_holder) == 0x2C, "Struct_140992270_holder layout");
 }
@@ -53,7 +53,7 @@ extern "C" void sub_140992270(Struct_140992270_holder* holder /* src: GUESS (med
             *(void**)msg = UIMessageDataPtr_Actor_vftable;
             msg->actor = holder;
             // extra ref on the held object, owned by the message
-            _InterlockedIncrement((volatile long*)&holder->unk28);
+            _InterlockedIncrement((volatile long*)&holder->refCount);
             msg->actor = holder;
         }
         // UIMessageQueue::AddMessage

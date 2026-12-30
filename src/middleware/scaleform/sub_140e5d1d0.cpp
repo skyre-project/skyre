@@ -59,7 +59,7 @@ static_assert(sizeof(Struct_140e5d1d0_entry) == 0x18, "Struct_140e5d1d0_entry la
 namespace {
 // Struct_140e5d1d0_obj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e5d1d0_obj {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned int refCount;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     unsigned long long unk10;           // 10
@@ -138,9 +138,9 @@ extern "C" void sub_140e5d1d0(Struct_140e5d1d0_a1* stats /* src: GUESS (low) */,
             int allocInfo = 2;
             Struct_140e5d1d0_obj* obj = (Struct_140e5d1d0_obj*)(*(AllocFn*)(*(char**)GMemory_pGlobalHeap + 0x70))(GMemory_pGlobalHeap, stats, 0x28, &allocInfo);
             if (obj) {
-                obj->unk00 = vtbl_1418ef390;
+                obj->vtbl = vtbl_1418ef390;
                 obj->refCount = 1;
-                obj->unk00 = vtbl_141a3fa48;
+                obj->vtbl = vtbl_141a3fa48;
                 obj->unk10 = 0;
                 obj->unk18 = 0;
                 GStringLH_ctor_fd1b0(&obj->name);

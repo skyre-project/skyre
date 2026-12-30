@@ -11,7 +11,7 @@ struct Struct_140222340_entry {
     unsigned char _pad_0[0x10];
     int idxA;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    long long unk18;  // 18
+    long long clones;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x8];
     int idxB;  // 28  src: GUESS (low)
     unsigned char _pad_2C[0x14];
@@ -91,7 +91,7 @@ void BSClonePools::KillClones(BSFadeNode* key /* src: GUESS (medium) */, unsigne
         do {
             if (remaining <= entry->count)
                 break;
-            volatile long* refB = *(volatile long**)(entry->unk18 + 8LL * (unsigned)(entry->idxB - 1));  // src: GUESS (low)
+            volatile long* refB = *(volatile long**)(entry->clones + 8LL * (unsigned)(entry->idxB - 1));  // src: GUESS (low)
             if (refB && _InterlockedExchangeAdd(refB + 2, -1) == 1)
                 ((Rel)(*(const NiRefObject_vtbl**)refB)->DeleteThis)(refB);
             idxB = entry->idxB - 1;

@@ -8,7 +8,7 @@ namespace {
 // Struct_140b73660_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of hkpPointToPathConstraintData at the same offsets
 struct Struct_140b73660_a1 {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned int memSizeAndFlags;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     unsigned long long userData;           // 10  src: GUESS (medium)
@@ -45,7 +45,7 @@ extern "C" char* hkpBridgeConstraintAtom_init(char* a, char* b);  // 140b70360
 
 extern "C" char* sub_140b73660(Struct_140b73660_a1* self /* src: GUESS (high) */) {
     self->memSizeAndFlags = 0x1FFFF;
-    self->unk00 = hkpPointToPathConstraintData_vftable;
+    self->vtbl = hkpPointToPathConstraintData_vftable;
     self->userData = 0;
     self->bridgeAtom = 1;
     self->path = 0;

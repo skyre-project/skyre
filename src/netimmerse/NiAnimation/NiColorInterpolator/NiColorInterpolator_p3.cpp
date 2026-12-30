@@ -86,7 +86,7 @@ bool NiColorInterpolator::GetChannelPosed_140f629c0() {
 NiColorInterpolator* NiColorInterpolator::Create() {
     SKD_FN(140f62c40);
     ModuleTlsBlock* tls = (ModuleTlsBlock*)((void**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (low)
-    TagScope tag((unsigned*)&tls->allocTag, 0x3F);  // src: GUESS (medium)
+    TagScope tag((unsigned*)&tls->memContext, 0x3F);  // src: GUESS (medium)
     NiColorInterpolator* result;  // src: GUESS (low)
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);

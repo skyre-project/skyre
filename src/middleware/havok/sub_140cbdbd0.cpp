@@ -10,8 +10,8 @@ namespace {
 struct Struct_140cbdbd0_p {
     unsigned char _pad_0[0x10];
     void* variant;                        // 10  src: GUESS (low)
-    unsigned char unk18;                // 18
-    unsigned char unk19;                // 19
+    unsigned char isArray;                // 18  src: GUESS (low)
+    unsigned char isDeferred;                // 19  src: GUESS (low)
     unsigned char _pad_1A[0x6];
 };
 static_assert(sizeof(Struct_140cbdbd0_p) == 0x20, "Struct_140cbdbd0_p layout");
@@ -41,8 +41,8 @@ extern "C" unsigned char sub_140cbdbd0(ArrData* self /* src: GUESS (medium) */, 
         self->size = idx + 1;
         _mm_storeu_si128((__m128i*)p, handleVec);
         p->variant = variant;
-        p->unk19 = storeFlag != 0;
-        p->unk18 = 1;
+        p->isDeferred = storeFlag != 0;
+        p->isArray = 1;
         return storeFlag != 0;
     }
     return result;

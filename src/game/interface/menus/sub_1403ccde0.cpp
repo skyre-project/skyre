@@ -11,9 +11,9 @@ namespace {
 // Struct_1403ccde0_base_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403ccde0_base_2 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int sinkCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x34];
-    unsigned char unk48[0x8];  // 48  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x8];  // 48  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BSTEventSource)
 };
 static_assert(sizeof(Struct_1403ccde0_base_2) == 0x50, "Struct_1403ccde0_base_2 layout");
 }
@@ -80,7 +80,7 @@ extern "C" void sub_1403ccde0(MenuTopicManager* self, MenuTopicManager* item /* 
         return;
     itemCopy = item;
     LockGuard g;
-    BSAutoLock_BSSpinLock_ctor(&g.p, &(*(unsigned char(*)[8])((Struct_1403ccde0_base_2*)base)->unk48));
+    BSAutoLock_BSSpinLock_ctor(&g.p, &(*(unsigned char(*)[8])((Struct_1403ccde0_base_2*)base)->lock));
     if (((BSTEventSource*)base)->notifying) {
         arr = (void**)&(*(unsigned char(*)[16])(&base->selectedResponseNode));
         foundA = 0xFFFFFFFF;
@@ -100,7 +100,7 @@ extern "C" void sub_1403ccde0(MenuTopicManager* self, MenuTopicManager* item /* 
         }
     } else {
         foundB = 0xFFFFFFFF;
-        countB = (((Struct_1403ccde0_base_2*)base)->unk10);
+        countB = (((Struct_1403ccde0_base_2*)base)->sinkCount);
         iB = 0;
         if (countB) {
             while (foundB == 0xFFFFFFFF) {

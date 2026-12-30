@@ -17,7 +17,7 @@
 namespace {
 // Struct_140d3e830_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d3e830_a1 {
-    unsigned long long unk00;  // 00
+    unsigned long long vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x999];
     unsigned char unk9A1[0x2];          // 9A1  src: SHAPE (embedded object: address only)
     unsigned char backgroundAlpha;               // 9A3  src: GUESS (low)
@@ -77,7 +77,7 @@ static_assert(sizeof(Struct_140d3e830_v37) == 0x14, "Struct_140d3e830_v37 layout
 namespace {
 // Struct_140d3e830_v40: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d3e830_v40 {
-    unsigned long long unk00;           // 00
+    unsigned long long vtbl;           // 00  src: GUESS (medium)
     unsigned int refCount;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     unsigned long long unk10;           // 10
@@ -123,8 +123,8 @@ __forceinline void* HeapAlloc(void* heap, unsigned size) {
 
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" GFxMovieRoot* sub_140d3e830(GFxMovieRoot* self, Struct_140d51380* memContext /* src: GUESS (medium) */) {
-    (((Struct_140d3e830_a1*)self)->unk00) = (unsigned long long)vtbl_1418ef390;
-    (((Struct_140d3e830_a1*)self)->unk00) = (unsigned long long)vtbl_141a2ade8;
+    (((Struct_140d3e830_a1*)self)->vtbl) = (unsigned long long)vtbl_1418ef390;
+    (((Struct_140d3e830_a1*)self)->vtbl) = (unsigned long long)vtbl_141a2ade8;
     self->unk10 = vtbl_141a2b030;
     self->RefCount = 1;
     if (memContext)
@@ -365,9 +365,9 @@ extern "C" GFxMovieRoot* sub_140d3e830(GFxMovieRoot* self, Struct_140d51380* mem
     Struct_140d3e830_v40* newListener = (Struct_140d3e830_v40*)HeapAlloc(self->pHeap, 0x40);
     if (newListener) {
         GFxStateBagImpl* reloadedStateBag = self->pStateBag;
-        newListener->unk00 = (unsigned long long)vtbl_1418ef390;
+        newListener->vtbl = (unsigned long long)vtbl_1418ef390;
         newListener->refCount = 1;
-        newListener->unk00 = (unsigned long long)vtbl_141a2ac20;
+        newListener->vtbl = (unsigned long long)vtbl_141a2ac20;
         newListener->unk10 = (unsigned long long)vtbl_141a2ac28;
         unsigned long long listenerBase = (unsigned long long)&(unsigned long long)reloadedStateBag->unk10;
         newListener->unk18 = 0;

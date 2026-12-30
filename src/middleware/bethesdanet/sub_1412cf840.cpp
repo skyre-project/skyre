@@ -8,7 +8,7 @@
 namespace {
 // Struct_1412cf840_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412cf840_v4 {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     long long callable;                    // 08  src: GUESS (medium)
     long long callableDeleter;                    // 10  src: GUESS (medium)
     unsigned char callableStorage[0x60];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
@@ -49,7 +49,7 @@ struct Pair {
 
 extern "C" __int64* sub_1412cf840(__int64* dest /* src: GUESS (medium) */, __int64* source /* src: GUESS (medium) */) {
     Struct_1412cf840_v4* newCallback = (Struct_1412cf840_v4*)g_bnet_ModDetails_dtor_pItem(0xCE0);
-    newCallback->unk00 = bnet_detail_CallbackImpl_1_bnet_impl_FixedString_2048_1_1_bnet_impl_StdAllocator_char_bnet_HttpResponseInfo_vf;
+    newCallback->vtbl = bnet_detail_CallbackImpl_1_bnet_impl_FixedString_2048_1_1_bnet_impl_StdAllocator_char_bnet_HttpResponseInfo_vf;
     Pair tmp;
     Pair loc;
     unsigned char cleanupFlags;
@@ -93,7 +93,7 @@ extern "C" __int64* sub_1412cf840(__int64* dest /* src: GUESS (medium) */, __int
     newCallback->unkCD8 = 0;
     newCallback->unk78 = source[0xF];
     newCallback->unkCD0 = source[0x19A];
-    newCallback->unk00 = bnet_Callback_bnet_impl_FixedString_2048_1_1_bnet_impl_StdAllocator_char_bnet_HttpResponseInfo_vftable;
+    newCallback->vtbl = bnet_Callback_bnet_impl_FixedString_2048_1_1_bnet_impl_StdAllocator_char_bnet_HttpResponseInfo_vftable;
     *dest = (__int64)newCallback;
     dest[1] = (__int64)bnet_DeleteObject_d0580;
     return dest;

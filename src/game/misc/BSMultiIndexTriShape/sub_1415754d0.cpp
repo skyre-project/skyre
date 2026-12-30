@@ -5,7 +5,7 @@
 namespace {
 // Struct_1415754d0_refPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415754d0_refPtr {
-    void* unk00;  // 00
+    void* refObject;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415754d0_refPtr) == 0x8, "Struct_1415754d0_refPtr layout");
 }
@@ -16,7 +16,7 @@ extern "C" long long sub_1415754d0(Struct_1415754d0_refPtr* refPtr /* src: GUESS
     };
     long long prevCount = 0;  // src: GUESS (medium)
     try {
-        RefObj* obj = (RefObj*)refPtr->unk00;  // src: GUESS (medium)
+        RefObj* obj = (RefObj*)refPtr->refObject;  // src: GUESS (medium)
         if (obj) {
             // Drop one reference; when the count was 1 the object is released via vtbl slot 1.
             prevCount = (unsigned)_InterlockedExchangeAdd(&obj->rc, -1);

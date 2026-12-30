@@ -10,8 +10,8 @@ namespace {
 // Struct_140a1b620_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a1b620_refObj {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
-    int unk28;                          // 28
+    unsigned char handleRefObject[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    int refCount;                          // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a1b620_refObj) == 0x2C, "Struct_140a1b620_refObj layout");
 }
@@ -37,9 +37,9 @@ extern "C" void* sub_140a1b620(BSScript__Internal__VirtualMachine* self /* src: 
         BSPointerHandleManagerInterface_GetSmartPointer_7ed00(handle, &refObj);
         if (refObj) {
             referencedObject = (Opaque_140a1b620_refObj*)refObj;
-            char* refSub = (char*)&refObj->unk20;  // src: GUESS (low)
+            char* refSub = (char*)&refObj->handleRefObject;  // src: GUESS (low)
             // refcount at +0x28 of the object; last release calls the sub-object's vfunc
-            if ((_InterlockedDecrement((volatile long*)&refObj->unk28) & 0x3FF) == 0)
+            if ((_InterlockedDecrement((volatile long*)&refObj->refCount) & 0x3FF) == 0)
                 ((NiRefObject*)refSub)->DeleteThis();
         }
     }

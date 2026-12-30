@@ -29,11 +29,11 @@ struct TagScope {
     unsigned old;  // src: GUESS (high)
     TagScope() {
         base = (char*)*(void**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);
-        old = ((ModuleTls*)base)->allocTag;
-        ((ModuleTls*)base)->allocTag = 0x42;
+        old = ((ModuleTls*)base)->memContext;
+        ((ModuleTls*)base)->memContext = 0x42;
     }
     ~TagScope() {
-        ((ModuleTls*)base)->allocTag = old;
+        ((ModuleTls*)base)->memContext = old;
     }
 };
 }

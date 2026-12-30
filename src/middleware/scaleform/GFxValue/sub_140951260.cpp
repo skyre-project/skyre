@@ -7,16 +7,16 @@ namespace {
 // Struct_140951260_s: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140951260_s {
     unsigned char _pad_0[0x28];
-    void* unk28;  // 28
+    void* hotkeys;  // 28  src: GUESS (medium)
     unsigned char _pad_30[0x8];
-    unsigned int unk38;  // 38
+    unsigned int hotkeyCount;  // 38  src: GUESS (medium)
     unsigned char _pad_3C[0x4];
 };
 static_assert(sizeof(Struct_140951260_s) == 0x40, "Struct_140951260_s layout");
 }
 extern "C" char sub_140951260(Struct_140951260_s* self, Opaque_140951260_a2* form /* src: GUESS (medium) */) {
     Struct_140951260_s* s = self;
-    unsigned n = s->unk38;
+    unsigned n = s->hotkeyCount;
     unsigned i = 0;
     unsigned idx = 0xFFFFFFFF;
     if (n) {
@@ -25,7 +25,7 @@ extern "C" char sub_140951260(Struct_140951260_s* self, Opaque_140951260_a2* for
             if (idx != 0xFFFFFFFF) break;
             idx = cur;
             i++;
-            if (((void**)s->unk28)[cur] != form)
+            if (((void**)s->hotkeys)[cur] != form)
                 idx = 0xFFFFFFFF;
         } while (i < n);
     }

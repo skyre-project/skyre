@@ -45,7 +45,7 @@ namespace {
 // Struct_140156060_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140156060_self {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int rank;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     float scale;  // 10  src: GUESS (low)
 };
@@ -121,7 +121,7 @@ void ContainerItemExtra::AddToExtraDataList(ExtraDataList* a, TESBoundObject* b)
             if (kind != 0xB) {
                 if (kind == 0x2B && ((char**)self)[1] != nullptr) a->SetExtraPointer((TESObjectCELL*)((char**)self)[1]);
             } else {
-                if (self->unk08 != -1) ExtraDataList_SetRank(a, self->unk08);
+                if (self->rank != -1) ExtraDataList_SetRank(a, self->rank);
             }
         }
         if (b != nullptr && (b->formType == 0x1A || b->formType == 0x29)) {

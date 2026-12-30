@@ -9,7 +9,7 @@ namespace {
 // Struct_14104dea0_g: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14104dea0_g {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* writer;  // 10  src: GUESS (medium)
 };
 }
 
@@ -27,7 +27,7 @@ struct Guard {
 
 extern "C" bool sub_14104dea0(bhkSerializable* self /* src: GUESS (medium) */) {
     Guard g;
-    void* writer = ((Struct_14104dea0_g*)(&g))->unk10;
+    void* writer = ((Struct_14104dea0_g*)(&g))->writer;
     hkpWorld* dataClass = self->GetWorld1();
     char saveResult;
     hkpHavokSnapshot_save_97e50(&saveResult, dataClass, writer, 1, nullptr, false);

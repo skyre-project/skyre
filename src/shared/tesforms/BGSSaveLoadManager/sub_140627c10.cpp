@@ -17,7 +17,7 @@ static_assert(sizeof(Struct_140627c10_unk00) == 0x38, "Struct_140627c10_unk00 la
 namespace {
 // Struct_140627c10_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140627c10_self {
-    Struct_140627c10_unk00* unk00;  // 00
+    Struct_140627c10_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x50];
     int unk58;  // 58
     unsigned char _pad_5C[0x114];
@@ -102,7 +102,7 @@ extern "C" unsigned char sub_140627c10(Struct_140627c10_self* self /* src: GUESS
         BGSSaveLoadFileEntry_PopulateFileEntryData((BGSSaveLoadFileEntry*)&f);
         int rowCount = f.v16;  // src: GUESS (low)
         BGSSaveLoadFileEntry_PopulateFileEntryData((BGSSaveLoadFileEntry*)&f);
-        (*(void (**)(void*, unsigned, int))(self->unk00)->unk30)(self, slotFactor* rowCount* f.v17, kInt32_1);
+        (*(void (**)(void*, unsigned, int))(self->vtbl)->unk30)(self, slotFactor* rowCount* f.v17, kInt32_1);
         int saveSlot = self->unk58;  // src: GUESS (medium) (primary slot, falls back to 0x170)
         if (saveSlot == -1)
             saveSlot = self->unk170;

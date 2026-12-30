@@ -7,7 +7,7 @@ namespace {
 // Struct_140a68e60_rec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a68e60_rec {
     unsigned char _pad_0[0x78];
-    unsigned char unk78[0x8];  // 78  src: SHAPE (embedded object: address only)
+    unsigned char version[0x8];  // 78  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a68e60_rec) == 0x80, "Struct_140a68e60_rec layout");
 }
@@ -42,7 +42,7 @@ extern "C" unsigned* sub_140a68e60(char* table /* src: GUESS (medium) */, unsign
         rec = (Struct_140a68e60_rec*)FindNamedEntry((const char*)lookupCtx, table + 0x28);
     if (rec) {
         Scratch s;  // src: GUESS (medium)
-        Rec_ctor_e7ac0(&s.r, &rec->unk78);
+        Rec_ctor_e7ac0(&s.r, &rec->version);
         *outRec = s.r.id;
         const char* name = str_Empty_19;  // src: GUESS (medium) default string fallback
         if (s.r.s)

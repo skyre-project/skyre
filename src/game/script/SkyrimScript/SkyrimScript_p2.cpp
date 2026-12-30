@@ -136,7 +136,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long);
 namespace {
 // Struct_140a412e0_nativeFunc: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a412e0_nativeFunc {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x20];
     long long returnType;  // 28  src: GUESS (medium)
     unsigned char _pad_30[0x20];
@@ -305,7 +305,7 @@ long long SkyrimScript::BindTESObjectLIGHToScript(void** vmRef /* src: GUESS (me
     Struct_140a412e0_nativeFunc* nativeFunc = (Struct_140a412e0_nativeFunc*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (medium)
     if (nativeFunc) {
         ((void* (*)(void* self, const char* name, const char* cls, unsigned char isStatic, unsigned int np))BSScript_NF_util_NativeFunctionBase_ctor)(nativeFunc, str_GetWarmthRating, str_Light, 0, 0);
-        nativeFunc->unk00 = BSScript_NativeFunction0_TESObjectLIGH_float_vftable;
+        nativeFunc->vtbl = BSScript_NativeFunction0_TESObjectLIGH_float_vftable;
         nativeFunc->callback = (void*)&sub_140a412b0;
         int savedTag = *tlsTag;  // src: GUESS (low)
         nativeFunc->returnType = 4;

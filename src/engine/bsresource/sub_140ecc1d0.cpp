@@ -7,7 +7,7 @@ namespace {
 struct Struct_140ecc1d0_node {
     unsigned char _pad_0[0x258];
     long long extraWord;                   // 258  src: GUESS (low)
-    long long unk260;                   // 260
+    long long payload;                   // 260  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ecc1d0_node) == 0x268, "Struct_140ecc1d0_node layout");
 }
@@ -53,7 +53,7 @@ L29a:
     ((unsigned*)node)[1] = header[1];
     ((unsigned*)node)[2] = header[2];
     node->extraWord = extraWord;
-    node->unk260 = payload;
+    node->payload = payload;
     ((unsigned*)node)[0xff] = 1;
     // bump the node count stored at +0x1c
     self->flags = self->flags + 1;

@@ -9,7 +9,7 @@ namespace {
 // Struct_140ca3ca0_a2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ca3ca0_a2 {
     unsigned char _pad_0[0x78];
-    unsigned char unk78[0x8];  // 78  src: SHAPE (embedded object: address only)
+    unsigned char declarations[0x8];  // 78  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ca3ca0_a2) == 0x80, "Struct_140ca3ca0_a2 layout");
 }
@@ -84,7 +84,7 @@ __forceinline uint32_t GetElemByteSize(uint16_t type, const ElemDesc* desc) {
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_140ca3ca0(hkxVertexBuffer* dstBuf /* src: GUESS (low) */, Struct_140ca3b70* srcBuf /* src: GUESS (low) */, int srcStart /* src: GUESS (low) */, int dstStart /* src: GUESS (low) */) {
     ElemArray* dstDecls = (ElemArray*)&dstBuf->desc.decls.data;
-    ElemArray* srcDecls = (ElemArray*)((Struct_140ca3ca0_a2*)srcBuf)->unk78;
+    ElemArray* srcDecls = (ElemArray*)((Struct_140ca3ca0_a2*)srcBuf)->declarations;
     bool same = hkxVertexDescription_equals(dstDecls, srcDecls);
 
     int32_t counts[257];

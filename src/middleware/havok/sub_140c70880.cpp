@@ -10,7 +10,7 @@ namespace {
 // Struct_140c70880_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c70880_a1 {
     unsigned char _pad_0[0x48];
-    unsigned char unk48[0x8];  // 48  src: SHAPE (embedded object: address only)
+    unsigned char nameMap[0x8];  // 48  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c70880_a1) == 0x50, "Struct_140c70880_a1 layout");
 }
@@ -35,7 +35,7 @@ extern "C" void sub_140c70880(Struct_140c70880* self) {
     int unk34;
     int unk1C;
 
-    hkCachedHashMap_dtor_b55b0((char*)((Struct_140c70880_a1*)self)->unk48);
+    hkCachedHashMap_dtor_b55b0((char*)((Struct_140c70880_a1*)self)->nameMap);
     remaining = self->unk40 - 1;
     if (remaining >= 0) {
         p = (char*)&((unsigned long long*)self->unk38)[remaining];

@@ -8,7 +8,7 @@ namespace {
 struct Struct_140981b10_elem {
     char* unk00;  // 00
     unsigned char _pad_8[0x10];
-    int unk18;  // 18
+    int refCount;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_140981b10_elem) == 0x20, "Struct_140981b10_elem layout");
@@ -27,7 +27,7 @@ extern "C" void sub_140981b10(clib::BSTArray<void>* holder /* src: GUESS (medium
             do {
                 Struct_140981b10_elem* elem = (Struct_140981b10_elem*)*elems;  // src: GUESS (medium)
                 // Drop one reference; the last owner runs the element's destructor (vtbl slot 0).
-                if (elem && _InterlockedExchangeAdd((volatile long*)&elem->unk18, -1) == 1)
+                if (elem && _InterlockedExchangeAdd((volatile long*)&elem->refCount, -1) == 1)
                     ((PolymorphicObject*)elem)->DeletingDtor(1);
                 ++elems;
                 --remaining;

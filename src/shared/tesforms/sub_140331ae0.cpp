@@ -23,7 +23,7 @@ extern "C" char sub_140331ae0(TESObjectREFR* self /* src: GUESS (low) */, Opaque
         // Per-thread base from the TLS index; byte at 0x600 gates the log call.
         ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
         *outPercent = healthPercent;
-        if (tlsBase->unk600)
+        if (tlsBase->systemOutput)
             ConsoleLog_PrintLine(g_pConsoleLog, str_GetItemHealthPercentF, healthPercent);
     }
     return 1;

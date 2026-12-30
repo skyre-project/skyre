@@ -54,7 +54,7 @@ namespace {
 // Struct_1408c7be0_tlsBlock: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408c7be0_tlsBlock {
     unsigned char _pad_0[0x6A0];
-    char* combatThread;  // 6A0  src: GUESS (low)
+    char* currentThread;  // 6A0  // src: LE_MAP (CombatBehaviorController::pCurrentThread)
 };
 }
 // Opaque_1408c7be0_combatThread: an object the code only passes on; src: SHAPE (class not known)
@@ -270,7 +270,7 @@ void CombatBehaviorSearchLocation::Update() {
     int state = ((Struct_1408c7be0_unk00*)self->path)->state;  // src: GUESS (medium)
     if (state == 5) {
         Struct_1408c7be0_tlsBlock* tlsBlock = (Struct_1408c7be0_tlsBlock*)((uintptr_t*)__readgsqword(0x58))[g_tls_index];  // src: GUESS (low)
-        Opaque_1408c7be0_combatThread* combatThread = (Opaque_1408c7be0_combatThread*)tlsBlock->combatThread;  // src: GUESS (medium)
+        Opaque_1408c7be0_combatThread* combatThread = (Opaque_1408c7be0_combatThread*)tlsBlock->currentThread;  // src: GUESS (medium)
         CombatBehaviorThread_SetStatus((char*)combatThread, (char*)1);
         CombatBehaviorThread_Ascend((char*)combatThread);
         return;
@@ -281,7 +281,7 @@ void CombatBehaviorSearchLocation::Update() {
         }
         {
             Struct_1408c7be0_tlsBlock* tlsBlock = (Struct_1408c7be0_tlsBlock*)((uintptr_t*)__readgsqword(0x58))[g_tls_index];  // src: GUESS (low)
-            Struct_1408c7be0_ctx* ctx = (Struct_1408c7be0_ctx*)((Struct_1408c7be0_x158*)(((Struct_1408c7be0_unk6A0*)tlsBlock->combatThread)->controller))->context;  // src: GUESS (low)
+            Struct_1408c7be0_ctx* ctx = (Struct_1408c7be0_ctx*)((Struct_1408c7be0_x158*)(((Struct_1408c7be0_unk6A0*)tlsBlock->currentThread)->controller))->context;  // src: GUESS (low)
             TESObjectREFR* handleObj;  // src: GUESS (low) [retyped handleObj -> TESObjectREFR: GUESS (confidence: medium), read off the code]
             unsigned int handleId;  // src: GUESS (low)
             if (ctx->useActorPointers != 0) {
@@ -316,10 +316,10 @@ void CombatBehaviorSearchLocation::Update() {
         }
     }
     Struct_1408c7be0_tlsBlock* tlsBlock = (Struct_1408c7be0_tlsBlock*)((uintptr_t*)__readgsqword(0x58))[g_tls_index];  // src: GUESS (low)
-    Struct_1408c7be0_threadState* threadState = (Struct_1408c7be0_threadState*)*(uintptr_t*)&tlsBlock->combatThread;  // src: GUESS (low)
+    Struct_1408c7be0_threadState* threadState = (Struct_1408c7be0_threadState*)*(uintptr_t*)&tlsBlock->currentThread;  // src: GUESS (low)
     Opaque_1408c7be0_inner* inner = (Opaque_1408c7be0_inner*)*((Struct_1408c7be0_unk158*)threadState->controller)->context;  // src: GUESS (low)
     CombatGroup_InvestigatedSearchLocation((char*)inner, &self->searchLocation);
-    CombatBehaviorThread_Ascend(tlsBlock->combatThread);  // src: GUESS (low)
+    CombatBehaviorThread_Ascend(tlsBlock->currentThread);  // src: GUESS (low)
 }
 
 // sub_1408c7eb0  name: CombatBehaviorSearchLocation::CheckSearchLocationSeen  // src: FO4_PDB (order: between 1408c7380 and 1408c8990; bytes alike, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 149, here 144)

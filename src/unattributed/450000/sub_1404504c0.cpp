@@ -4,7 +4,7 @@
 namespace {
 // Struct_1404504c0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404504c0_self {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     void* name;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404504c0_self) == 0x10, "Struct_1404504c0_self layout");
@@ -19,10 +19,10 @@ extern "C" void** sub_1404504c0(Struct_1404504c0_self* self /* src: GUESS (high)
     // clear the low flag bits in the second field
     self->name = (void*)((unsigned long long)self->name & ~3ULL);
     // first vtable: base class stage
-    self->unk00 = BGSNamedPackageData_IPackageData_vftable;
+    self->vtbl = BGSNamedPackageData_IPackageData_vftable;
     // base stage releases the BSFixedString at self+1 (sub_140eb1100 = BSFixedString::Release)
     BSFixedString_Release(&self->name);
     // final vtable for this class
-    self->unk00 = IPackageData_vftable;
+    self->vtbl = IPackageData_vftable;
     return (void**)IPackageData_vftable;
 }

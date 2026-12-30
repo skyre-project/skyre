@@ -50,7 +50,7 @@ namespace {
 // Struct_1404a6380_record_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404a6380_record_2 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char value[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of PackageTarget)
 };
 static_assert(sizeof(Struct_1404a6380_record_2) == 0x18, "Struct_1404a6380_record_2 layout");
 }
@@ -76,7 +76,7 @@ namespace {
 // Struct_1404a64c0_record_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404a64c0_record_2 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char value[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of PackageTarget)
 };
 static_assert(sizeof(Struct_1404a64c0_record_2) == 0x18, "Struct_1404a64c0_record_2 layout");
 }
@@ -292,7 +292,7 @@ unsigned long long PackageTarget::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS 
     PackageTarget* record /* src: GUESS (medium) */ = this;
     unsigned long long tag;  // src: GUESS (medium) (value of record[0], returned)
     BGSSaveGameBuffer_SaveDataEndian(buf, record, 1, 1, 0);
-    BGSSaveGameBuffer_SaveDataEndian(buf, ((Struct_1404a6380_record_2*)record)->unk10, 4, 4, 0);
+    BGSSaveGameBuffer_SaveDataEndian(buf, ((Struct_1404a6380_record_2*)record)->value, 4, 4, 0);
     tag = ((unsigned char*)record)[0];
     switch (((unsigned char*)record)[0]) {
     case 0u: {
@@ -328,7 +328,7 @@ void PackageTarget::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medium) */
     unsigned formId;  // src: GUESS (medium) raw id read from stream
     int refHandle;  // src: GUESS (low) out value of CreateRefHandle
     stream->LoadDataEndian(record, 1);
-    stream->LoadDataEndian(((Struct_1404a64c0_record_2*)record)->unk10, 4);
+    stream->LoadDataEndian(((Struct_1404a64c0_record_2*)record)->value, 4);
     // tag 0: reference handle; tags 1/3: form pointer; tags 2/4/5: raw payload copied into slot +8
     switch (*(unsigned char*)record) {
     case 0: {

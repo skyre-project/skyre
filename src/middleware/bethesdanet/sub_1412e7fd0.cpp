@@ -10,7 +10,7 @@ namespace {
 // Struct_1412e7fd0_ptr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1412e7fd0_ptr {
     unsigned char _pad_0[0x4C0];
-    unsigned long long unk4C0;  // 4C0
+    unsigned long long userID;  // 4C0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1412e7fd0_ptr) == 0x4C8, "Struct_1412e7fd0_ptr layout");
 }
@@ -19,7 +19,7 @@ namespace {
 // Struct_1412e7fd0_ctx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412e7fd0_ctx {
     unsigned char _pad_0[0x1A70];
-    char* unk1A70;  // 1A70
+    char* network;  // 1A70  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412e7fd0_ctx) == 0x1A78, "Struct_1412e7fd0_ctx layout");
 }
@@ -107,7 +107,7 @@ extern "C" char* sub_1412e7fd0(char* object /* src: GUESS (low) */, unsigned lon
     } else {
         UniqueDel uniqueDel;
         (*(void* (**)(void*, UniqueDel*))(*(void***)factory + 3))(factory, &uniqueDel);
-        ((Struct_1412e7fd0_ptr*)uniqueDel.ptr)->unk4C0 = key;
+        ((Struct_1412e7fd0_ptr*)uniqueDel.ptr)->userID = key;
 
         Out v21_raw;
         bnet_UserRegistry_Find(&v21_raw, key);
@@ -128,7 +128,7 @@ extern "C" char* sub_1412e7fd0(char* object /* src: GUESS (low) */, unsigned lon
             void* obj = UGCCollectionRequest_ctor_6cc40(mem, &copy, pathSuffix, metadata, &uniqueDel);
             UniqueDel requestHolder(obj, (void (*)(void*))bnet_DeleteObject_d7980);
             Struct_1412e7fd0_ctx* ctx = (Struct_1412e7fd0_ctx*)bnet_GetGlobalContext();
-            bnet_Network_StartRequest(ctx->unk1A70, object, &requestHolder);
+            bnet_Network_StartRequest(ctx->network, object, &requestHolder);
         } else {
             if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkInternal, 4)) {
                 if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_LogCategory_BdkInternal) <= 4) {

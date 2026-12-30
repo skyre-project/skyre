@@ -45,7 +45,7 @@ namespace {
 // Struct_140dcaa70_a3: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140dcaa70_a3 {
     unsigned char _pad_0[0x3B];
-    unsigned char unk3B;  // 3B
+    unsigned char colorAlpha;  // 3B  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dcaa70_a3) == 0x3C, "Struct_140dcaa70_a3 layout");
 }
@@ -191,7 +191,7 @@ extern "C" void sub_140dcaa70(GASTextFormatObject* textFormatObject /* src: GUES
         bool present = (*(unsigned char*)&src->presentMask & 1) != 0;
         double v = 0;
         if (present)
-            v = (double)((Struct_140dcaa70_a3*)src)->unk3B * 100.0 / 255.0;
+            v = (double)((Struct_140dcaa70_a3*)src)->colorAlpha * 100.0 / 255.0;
         numProp((char*)textFormatObject, (long long*)strings, present, v, "alpha", 5, &defaultValue, &flagsDw);
     }
     GASValue_dtor(&defaultValue);

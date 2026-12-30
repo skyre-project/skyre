@@ -7,7 +7,7 @@
 namespace {
 // Struct_140d6fdf0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d6fdf0_a1 {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     void* pParentFmt;                        // 08  src: GUESS (low) (field of GLongFormatter)
     unsigned char IsConverted;                // 10  src: GUESS (low) (field of GLongFormatter)
     unsigned char _pad_11[0x7];
@@ -37,7 +37,7 @@ void* GLongFormatter::Construct_140d6fdf0(Struct_140e37ca0* owner /* src: GUESS 
     SKD_FN(140d6fdf0);
     Struct_140d6fdf0_a1* self = (Struct_140d6fdf0_a1*)this;
     self->pParentFmt = owner;
-    self->unk00 = vtbl_141a2cf60;
+    self->vtbl = vtbl_141a2cf60;
     self->IsConverted = 0;
     _ReadWriteBarrier();
 
@@ -52,7 +52,7 @@ void* GLongFormatter::Construct_140d6fdf0(Struct_140e37ca0* owner /* src: GUESS 
     self->unk34 &= 0xFCu;
     _ReadWriteBarrier();
 
-    self->unk00 = vtbl_141a2d0e0;
+    self->vtbl = vtbl_141a2d0e0;
     self->unk18 = vtbl_141a2d160;
     self->capacity = capacity;
     char* buf = (char*)&self->inlineBuffer;

@@ -56,9 +56,9 @@ namespace {
 // Struct_140cdd7e0_tls: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cdd7e0_tls {
     unsigned char _pad_0[0x6C0];
-    void* heap;  // 6C0  src: GUESS (low)
+    void* threadScrapHeap;  // 6C0  // src: FO4_PDB (pthreadScrapHeap)
     unsigned char _pad_6C8[0xA0];
-    unsigned int allocationTag;  // 768  src: GUESS (medium)
+    unsigned int memContext;  // 768  // src: LE_MAP (etMemContextS)
     unsigned char _pad_76C[0x4];
 };
 static_assert(sizeof(Struct_140cdd7e0_tls) == 0x770, "Struct_140cdd7e0_tls layout");
@@ -184,8 +184,8 @@ namespace {
 // Struct_140cdd4f0_tlsBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cdd4f0_tlsBlock {
     unsigned char _pad_0[0x6B4];
-    int unk6B4;                         // 6B4
-    unsigned int lastValue;                // 6B8  src: GUESS (low)
+    int inPMPCount;                         // 6B4  // src: FO4_PDB (uiinPMPCount)
+    unsigned int passNumber;                // 6B8  // src: FO4_PDB (uipassNumber)
     unsigned char _pad_6BC[0x4];
 };
 static_assert(sizeof(Struct_140cdd4f0_tlsBlock) == 0x6C0, "Struct_140cdd4f0_tlsBlock layout");
@@ -283,29 +283,29 @@ void MemoryManager::RegisterMemoryManager() {
 ScrapHeap* MemoryManager::GetThreadScrapHeap(const char* name) {
     SKD_FN(140cdd7e0);
     Struct_140cdd7e0_tls* tls = (Struct_140cdd7e0_tls*)*(char**)(__readgsqword(0x58) + 8ull * _tls_index);  // src: GUESS (medium)
-    ScrapHeap* heap = (ScrapHeap*)tls->heap;  // src: GUESS (medium)
+    ScrapHeap* heap = (ScrapHeap*)tls->threadScrapHeap;  // src: GUESS (medium)
     if (!heap) {
-        unsigned savedTag = tls->allocationTag;  // src: GUESS (medium)
-        tls->allocationTag = 0;
+        unsigned savedTag = tls->memContext;  // src: GUESS (medium)
+        tls->memContext = 0;
         Struct_140cdd7e0_obj* obj = (Struct_140cdd7e0_obj*)((Struct_140cdd7e0_tls_2*)tls)->scrapHeap;  // embedded ScrapHeap object  // src: GUESS (high)
         const char* nm = PTR_s_ScrapHeap_Thread_1420cc9a0;  // src: GUESS (medium)
         if (name) nm = name;
         unsigned ctorArg = Return0x4000000_3bce0();  // src: GUESS (low)
         ScrapHeap_ctor(obj, ctorArg, 0x20000, nm);
         obj->next = 0;
-        tls->heap = obj;
+        tls->threadScrapHeap = obj;
         long long head = (long long)this->threadScrapHeap;  // src: GUESS (medium)
         long long seen;  // src: GUESS (medium)
         do {
-            ((Struct_140cdd7e0_unk6C0*)tls->heap)->next = head;
+            ((Struct_140cdd7e0_unk6C0*)tls->threadScrapHeap)->next = head;
             seen = _InterlockedCompareExchange64((volatile long long*)&this->threadScrapHeap,
-                                                 (long long)tls->heap, head);
+                                                 (long long)tls->threadScrapHeap, head);
             bool retry = (seen != head);  // src: GUESS (high)
             head = seen;
             if (!retry) break;
         } while (true);
-        tls->allocationTag = savedTag;
-        heap = (ScrapHeap*)tls->heap;
+        tls->memContext = savedTag;
+        heap = (ScrapHeap*)tls->threadScrapHeap;
     }
     return heap;
 }
@@ -560,14 +560,14 @@ __int64 MemoryManager::AllocateCompactablePinned(__int64 a2 /* src: GUESS (low) 
         IMemoryStoreBase* owner = (IMemoryStoreBase*)self->unk28;  // src: GUESS (low)
         int token = 0;  // src: GUESS (low)
         BSTEventSource_SendEvent_dec60(GetPairs3Instance(), &token);
-        if (++tlsBlock->unk6B4 != 1)
-            lastValue = tlsBlock->lastValue;
+        if (++tlsBlock->inPMPCount != 1)
+            lastValue = tlsBlock->passNumber;
         int newValue = MemoryManager_ProcessMemoryProblemImpl(self, owner, lastValue, &guard);  // src: GUESS (low)
-        --tlsBlock->unk6B4;
-        tlsBlock->lastValue = newValue;
+        --tlsBlock->inPMPCount;
+        tlsBlock->passNumber = newValue;
         token = 1;
         BSTEventSource_SendEvent_dec60(GetPairs3Instance(), &token);
-        lastValue = tlsBlock->lastValue;
+        lastValue = tlsBlock->passNumber;
         result = CompactingStore_Compact((Struct_140ce4c40*)(self->unk438), 0, 0, a2, a3);
     } while (!result);
     return result;

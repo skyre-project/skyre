@@ -7,7 +7,7 @@ namespace {
 // Struct_140d12770_object_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140d12770_object_el {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x18];  // 18
+    unsigned char memberRecord[0x18];  // 18  src: GUESS (low)
 };
 }
 
@@ -15,7 +15,7 @@ namespace {
 // Struct_140d12770_rec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d12770_rec {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char memberValue[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d12770_rec) == 0x10, "Struct_140d12770_rec layout");
 }
@@ -26,11 +26,11 @@ extern "C" char sub_140d12770(void** object /* src: GUESS (low) */, GASString* s
     long long idx = GHashSetBase_GHashNode_GASString_GASMember_findIndex(object, string);
     if (idx < 0)
         return 0;
-    Struct_140d12770_rec* rec = (Struct_140d12770_rec*)&((Struct_140d12770_object_el*)(*object))[idx].unk18[0];
+    Struct_140d12770_rec* rec = (Struct_140d12770_rec*)&((Struct_140d12770_object_el*)(*object))[idx].memberRecord[0];
     if (!rec)
         return 0;
     if (out) {
-        GASValue_assign((unsigned char*)out, (unsigned char*)&rec->unk08);
+        GASValue_assign((unsigned char*)out, (unsigned char*)&rec->memberValue);
         ((unsigned char*)out)[1] = ((char*)rec)[9];
     }
     return 1;

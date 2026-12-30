@@ -7,7 +7,7 @@
 namespace {
 // Struct_1407ef460_hazardOut: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407ef460_hazardOut {
-    void* unk00;  // 00
+    void* hazard;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407ef460_hazardOut) == 0x8, "Struct_1407ef460_hazardOut layout");
 }
@@ -22,6 +22,6 @@ extern "C" bool sub_1407ef460(BGSLoadGameBuffer* keyText /* src: GUESS (medium) 
     int formKey = 0;  // src: GUESS (medium) -- out-param of sub_140637ab0
     bool found = keyText->ReadTag3(&formKey);  // src: GUESS (low)
     TESForm* form = TESForm_GetFormByNumericID(formKey);  // src: GUESS (medium) -- lookup result
-    hazardOut->unk00 = RTDynamicCast_a97da(form, 0, TESForm_TypeDescriptor, BGSHazard_TypeDescriptor, 0);
+    hazardOut->hazard = RTDynamicCast_a97da(form, 0, TESForm_TypeDescriptor, BGSHazard_TypeDescriptor, 0);
     return found;  // src: GUESS (low)
 }

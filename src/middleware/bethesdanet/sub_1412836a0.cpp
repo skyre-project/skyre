@@ -6,7 +6,7 @@
 namespace {
 // Struct_1412836a0_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412836a0_v4 {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     void* callable;                        // 08  src: GUESS (medium)
     void* destroyFn;                        // 10  src: GUESS (medium)
     unsigned char inlineStorage[0x60];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
@@ -35,7 +35,7 @@ extern "C" void* bnet_DeleteObject_7f100(void* p);  // 14127f100
 
 extern "C" void** sub_1412836a0(void** source /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */) {
     Struct_1412836a0_v4* newCallback = (Struct_1412836a0_v4*)g_bnet_ModDetails_dtor_pItem(0x4d0);
-    newCallback->unk00 = bnet_detail_CallbackImpl_1_bnet_UniquePtr_bnet_TitleStorage_DownloadData_bnet_HttpResponseInfo_vftable;
+    newCallback->vtbl = bnet_detail_CallbackImpl_1_bnet_UniquePtr_bnet_TitleStorage_DownloadData_bnet_HttpResponseInfo_vftable;
     void* callable = source[1];
     void* b1[2];
     void* b2[2];
@@ -74,7 +74,7 @@ extern "C" void** sub_1412836a0(void** source /* src: GUESS (medium) */, void** 
     newCallback->unk4C8 = 0;
     *(void**)&newCallback->unk78 = source[0xF];
     *(void**)&newCallback->unk4C0 = source[0x98];
-    newCallback->unk00 = bnet_Callback_bnet_UniquePtr_bnet_TitleStorage_DownloadData_bnet_HttpResponseInfo_vftable;
+    newCallback->vtbl = bnet_Callback_bnet_UniquePtr_bnet_TitleStorage_DownloadData_bnet_HttpResponseInfo_vftable;
     *out = newCallback;
     out[1] = (void*)bnet_DeleteObject_7f100;
     return out;

@@ -5,14 +5,14 @@
 namespace {
 // Struct_140ab83b0_obj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ab83b0_obj {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned int memSizeAndFlags;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    void* unk10;                        // 10
+    void* hkSocketReaderAdapterVtbl;                        // 10  src: GUESS (medium)
     unsigned int readerMemFlags;                 // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
     void* readerSocket;                        // 20  src: GUESS (medium)
-    void* unk28;                        // 28
+    void* hkSocketWriterAdapterVtbl;                        // 28  src: GUESS (medium)
     unsigned int writerMemFlags;                 // 30  src: GUESS (medium)
     unsigned char _pad_34[0x4];
     void* writerSocket;  // 38  src: GUESS (medium)
@@ -32,10 +32,10 @@ void* hkSocket::Construct_140ab83b0() {
     Struct_140ab83b0_obj* self /* src: GUESS (high) */ = (Struct_140ab83b0_obj*)this;
     Struct_140ab83b0_obj* obj = self;  // src: GUESS (medium) byte view of the object for field offsets
     obj->memSizeAndFlags = 0x1ffff;
-    obj->unk00 = hkSocket_vftable;
+    obj->vtbl = hkSocket_vftable;
     obj->readerMemFlags = 0x1ffff;
-    obj->unk10 = hkSocket_ReaderAdapter_vftable;
-    obj->unk28 = hkSocket_WriterAdapter_vftable;
+    obj->hkSocketReaderAdapterVtbl = hkSocket_ReaderAdapter_vftable;
+    obj->hkSocketWriterAdapterVtbl = hkSocket_WriterAdapter_vftable;
     obj->writerMemFlags = 0x1ffff;
     obj->readerSocket = self;
     obj->writerSocket = self;

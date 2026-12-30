@@ -131,7 +131,7 @@ namespace {
 // Struct_140f657d0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f657d0_p {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int keyCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f657d0_p) == 0x14, "Struct_140f657d0_p layout");
 }
@@ -139,7 +139,7 @@ namespace {
 // Struct_140f65800_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f65800_p {
     unsigned char _pad_0[0x20];
-    unsigned int unk20;  // 20
+    unsigned int keyType;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f65800_p) == 0x24, "Struct_140f65800_p layout");
 }
@@ -148,7 +148,7 @@ namespace {
 // Struct_140f65880_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f65880_p {
     unsigned char _pad_0[0x24];
-    unsigned char unk24;  // 24
+    unsigned char keyStride;  // 24  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f65880_p) == 0x25, "Struct_140f65880_p layout");
 }
@@ -698,11 +698,11 @@ uint32_t NiPathInterpolator::GetKeyCount(uint16_t slot) {
     if (!slot) {
         const Struct_140f657d0_p* p = (Struct_140f657d0_p*)this->pathData;
         if (p)
-            return p->unk10;
+            return p->keyCount;
     } else if (slot == 1) {
         const Struct_140f657d0_p* p = (Struct_140f657d0_p*)this->pctData;
         if (p)
-            return p->unk10;
+            return p->keyCount;
     }
     return 0;
 }
@@ -714,11 +714,11 @@ uint32_t NiPathInterpolator::GetKeyType_140f65800(uint16_t index) {
     if (!index) {
         const Struct_140f65800_p* p = (Struct_140f65800_p*)this->pathData;
         if (p)
-            return p->unk20;
+            return p->keyType;
     } else if (index == 1) {
         const Struct_140f65800_p* p = (Struct_140f65800_p*)this->pctData;
         if (p)
-            return p->unk20;
+            return p->keyType;
     }
     return 0;
 }
@@ -758,11 +758,11 @@ uint8_t NiPathInterpolator::GetKeyStride(uint16_t idx) {
     if (!idx) {
         const Struct_140f65880_p* p = (Struct_140f65880_p*)this->pathData;
         if (p)
-            return p->unk24;
+            return p->keyStride;
     } else if (idx == 1) {
         const Struct_140f65880_p* p = (Struct_140f65880_p*)this->pctData;
         if (p)
-            return p->unk24;
+            return p->keyStride;
     }
     return 0;
 }

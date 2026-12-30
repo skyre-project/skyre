@@ -9,7 +9,7 @@ namespace {
 // Struct_140dbc400_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140dbc400_p {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long numberValue;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dbc400_p) == 0x10, "Struct_140dbc400_p layout");
 }
@@ -26,7 +26,7 @@ extern "C" void sub_140dbc400(GASFnCall* fnCall) {
         Struct_140dbc400_p* p = (Struct_140dbc400_p*)fnCall->Result;
         if (*(unsigned char*)p >= 5u)
             GASValue_DropRefs((unsigned char*)p);
-        p->unk08 = 0;
+        p->numberValue = 0;
         *(unsigned char*)p = 3;
     } else {
         char* argumentSlot = GASFnCall_Arg((char*)fnCall, 0);
@@ -75,7 +75,7 @@ extern "C" void sub_140dbc400(GASFnCall* fnCall) {
         Struct_140dbc400_p* p = (Struct_140dbc400_p*)fnCall->Result;
         if (*(unsigned char*)p >= 5u)
             GASValue_DropRefs((unsigned char*)p);
-        *(double*)&p->unk08 = dayNumber * 86400000.0 + millisecondsInDay;
+        *(double*)&p->numberValue = dayNumber * 86400000.0 + millisecondsInDay;
         *(unsigned char*)p = 3;
     }
 }

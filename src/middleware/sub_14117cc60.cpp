@@ -9,7 +9,7 @@ namespace {
 // Struct_14117cc60_DAT_14333fdf0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14117cc60_DAT_14333fdf0 {
     unsigned char _pad_0[0x888];
-    unsigned char unk888[0x8];  // 888  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x8];  // 888  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14117cc60_DAT_14333fdf0) == 0x890, "Struct_14117cc60_DAT_14333fdf0 layout");
 }
@@ -32,7 +32,7 @@ struct Frame {
 extern "C" GMemoryHeap* sub_14117cc60(__m128i* frameSource /* src: GUESS (low) */) {
     if (!Scaleform_HeapPT_GlobalRoot)
         return nullptr;
-    CRITICAL_SECTION* cs = (CRITICAL_SECTION*)((Struct_14117cc60_DAT_14333fdf0*)Scaleform_HeapPT_GlobalRoot)->unk888;
+    CRITICAL_SECTION* cs = (CRITICAL_SECTION*)((Struct_14117cc60_DAT_14333fdf0*)Scaleform_HeapPT_GlobalRoot)->lock;
     EnterCriticalSection(cs);
     if (GMemory_pGlobalHeap) {
         LeaveCriticalSection(cs);

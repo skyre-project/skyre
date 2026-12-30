@@ -34,7 +34,7 @@ namespace {
 // Struct_140fda930_activeItem2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140fda930_activeItem2 {
     unsigned char _pad_0[0xF4];
-    unsigned int unkF4;                 // F4
+    unsigned int flags;                 // F4  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fda930_activeItem2) == 0xF8, "Struct_140fda930_activeItem2 layout");
 }
@@ -214,7 +214,7 @@ struct Struct_140fda6f0_self {
     unsigned char _pad_0[0x58];
     void* alwaysRenderChildren;                        // 58
     unsigned char _pad_60[0x8];
-    unsigned int unk68;                 // 68
+    unsigned int childCount;                 // 68  src: GUESS (medium)
     unsigned char _pad_6C[0x4];
 };
 static_assert(sizeof(Struct_140fda6f0_self) == 0x70, "Struct_140fda6f0_self layout");
@@ -673,7 +673,7 @@ unsigned long BSPortalGraph::ProcessQueue() {
                         _InterlockedIncrement(activeItem2 + 2);
                         if (activeItem2 == remTarget) {
                             BSTArray_RemoveRangeReleaseRefs(&this->alwaysRenderChildren, j, 1);
-                            ((Struct_140fda930_activeItem2*)activeItem2)->unkF4 &= ~1u;
+                            ((Struct_140fda930_activeItem2*)activeItem2)->flags &= ~1u;
                             if (_InterlockedExchangeAdd(activeItem2 + 2, -1) == 1)
                                 CallSlot<void>(&NiRefObject_vtbl::DeleteThis, (void*)activeItem2);
                             break;
@@ -853,7 +853,7 @@ NiNode* BSPortalGraph::GetAlwaysRenderObjectByName(Struct_14069e080* key /* src:
   NiNode* result = 0;  // src: GUESS (high) first non-null lookup result [retyped result -> NiNode: GUESS (confidence: low), read off the code]
   unsigned int index = 0;  // src: GUESS (high) loop index into the element array
   do {
-    if (index >= self->unk68)
+    if (index >= self->childCount)
       break;
     result = BSUtilities_GetObjectByName(*(Obj**)((char*)self->alwaysRenderChildren + 8 * index), key, true);
     index++;

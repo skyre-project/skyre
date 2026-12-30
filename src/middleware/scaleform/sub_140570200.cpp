@@ -6,7 +6,7 @@ namespace {
 // Struct_140570200_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140570200_p {
     unsigned char _pad_0[0x160];
-    unsigned char unk160[0x8];  // 160  src: SHAPE (embedded object: address only)
+    unsigned char imageLoader[0x8];  // 160  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140570200_p) == 0x168, "Struct_140570200_p layout");
 }
@@ -31,6 +31,6 @@ extern "C" long long sub_140570200(Struct_140570200_p* p) {
         ((char*)p)[0xfe] = 0;
     }
     ((void (*)(void*))sub_1405f3ce0)(g_pRequester);
-    ImageLoader_Clear(&p->unk160);
+    ImageLoader_Clear(&p->imageLoader);
     return ContentMenu_ResetLogin(p);
 }

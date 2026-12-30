@@ -102,7 +102,7 @@ namespace {
 // Struct_14157ed20_data: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_14157ed20_data {
     unsigned char _pad_0[0x54];
-    unsigned int unk54;  // 54
+    unsigned int shadowMapIndex;  // 54  src: GUESS (medium)
     unsigned char _pad_58[0x74];
     unsigned int unkCC;  // CC
 };
@@ -170,7 +170,7 @@ namespace {
 // Struct_14157e8f0_data: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14157e8f0_data {
     unsigned char _pad_0[0x54];
-    unsigned char unk54[0x78];          // 54  src: SHAPE (embedded object: address only)
+    unsigned char shadowMapIndex[0x78];          // 54  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char unkCC[0x4];           // CC  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_14157e8f0_data) == 0xD0, "Struct_14157e8f0_data layout");
@@ -180,7 +180,7 @@ namespace {
 // Struct_14157ea50_data: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14157ea50_data {
     unsigned char _pad_0[0x5C];
-    unsigned char unk5C[0x4];  // 5C  src: SHAPE (embedded object: address only)
+    unsigned char cullingPlanes[0x4];  // 5C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14157ea50_data) == 0x60, "Struct_14157ea50_data layout");
 }
@@ -471,7 +471,7 @@ __int64 BSShadowDirectionalLight::Destruct() {
     unsigned i = 1;
     for (; i < a->shadowMapCount; ++i) {
         long long off = 0xF0LL * i;
-        *(int*)(off + (char*)((Struct_14157e8f0_data*)a->shadowMapDataList.data)->unk54) = -1;
+        *(int*)(off + (char*)((Struct_14157e8f0_data*)a->shadowMapDataList.data)->shadowMapIndex) = -1;
         *(unsigned*)(off + (char*)((Struct_14157e8f0_data*)a->shadowMapDataList.data)->unkCC) = 0x3F800000u;
     }
     unsigned j = 0;
@@ -505,7 +505,7 @@ long long BSShadowDirectionalLight::TransformClipSpacePlanes(void* matrix1 /* sr
     // clipSpacePlanesReady is a one-shot flag: planes are transformed once per light
     if (!this->clipSpacePlanesReady) {
         for (uint32_t shadowMapIndex = 0; shadowMapIndex < this->shadowMapCount; ++shadowMapIndex)  // src: GUESS (high)
-            lastResult = TransformCullingPlanes(matrix1, matrix2, (char*)((Struct_14157ea50_data*)this->shadowMapDataList.data)->unk5C + 0xF0ULL * shadowMapIndex);  // src: GUESS (low)
+            lastResult = TransformCullingPlanes(matrix1, matrix2, (char*)((Struct_14157ea50_data*)this->shadowMapDataList.data)->cullingPlanes + 0xF0ULL * shadowMapIndex);  // src: GUESS (low)
         this->clipSpacePlanesReady = 1;
     }
     return lastResult;  // src: GUESS (low)
@@ -578,7 +578,7 @@ void BSShadowDirectionalLight::ReturnShadowmaps() {
     BSShadowLight* self /* src: GUESS (high) */ = (BSShadowLight*)this;
     for (unsigned i = 1; i < self->shadowMapCount; ++i) {
         u64 recordOff = (u64)i * 0xf0;  // src: GUESS (medium) (0xf0-byte record stride) [retyped recordOff -> u64: GUESS (confidence: low), read off the code]
-        ((Struct_14157ed20_data*)((char*)self->shadowMapDataList.data + recordOff))->unk54 = 0xffffffffu;
+        ((Struct_14157ed20_data*)((char*)self->shadowMapDataList.data + recordOff))->shadowMapIndex = 0xffffffffu;
         ((Struct_14157ed20_data*)((char*)self->shadowMapDataList.data + recordOff))->unkCC = 0x3f800000u;
     }
     BSShadowLight_ReturnShadowmaps(self);
@@ -670,7 +670,7 @@ void* BSShadowDirectionalLight::DeletingDtor(unsigned int flags /* src: GUESS (m
     (*(void**)this) = BSShadowDirectionalLight_vftable;
     for (unsigned i = 1; i < this->shadowMapCount; ++i) {  // src: GUESS (medium) shadow map index
         long long off = 0xF0LL * i;  // src: GUESS (low) per-entry stride
-        *(int*)(off + (char*)((Struct_14157e8f0_data*)this->shadowMapDataList.data)->unk54) = -1;
+        *(int*)(off + (char*)((Struct_14157e8f0_data*)this->shadowMapDataList.data)->shadowMapIndex) = -1;
         *(unsigned*)(off + (char*)((Struct_14157e8f0_data*)this->shadowMapDataList.data)->unkCC) = 0x3F800000u;
     }
     for (unsigned j = 0; j < this->fullFrustumCullingProcessArray.size; ++j) {  // src: GUESS (medium) loop over list entries

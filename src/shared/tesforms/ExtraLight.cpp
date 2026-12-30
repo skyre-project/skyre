@@ -10,7 +10,7 @@
 namespace {
 // Struct_1401809e0_holder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401809e0_holder {
-    void* unk00;  // 00
+    void* light;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1401809e0_holder) == 0x8, "Struct_1401809e0_holder layout");
 }
@@ -28,7 +28,7 @@ void** ExtraLight::Destruct() {
     ((void**)this)[0] = ExtraLight_vftable;
     holder = (Struct_1401809e0_holder*)((void**)this)[2];
     if (holder) {
-        refObj = (NiRefObject*)holder->unk00;
+        refObj = (NiRefObject*)holder->light;
         if (refObj) {
             // drop one reference; the last release runs the object's virtual destructor
             if (_InterlockedExchangeAdd((volatile long*)&refObj->_refCount, -1) == 1)

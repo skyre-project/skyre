@@ -5,13 +5,13 @@ namespace {
 // Struct_14057e7f0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14057e7f0_a1 {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* callback;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14057e7f0_a1) == 0x10, "Struct_14057e7f0_a1 layout");
 }
 extern "C" long long sub_14057e7f0(Struct_14057e7f0_a1* self /* src: GUESS (medium) */, unsigned int* keyArg /* src: GUESS (low) */, unsigned long long* payloadArg /* src: GUESS (low) */) {
     try {
-        return ((long long (*)(unsigned int, unsigned long long))(self->unk08))(*keyArg, *payloadArg);
+        return ((long long (*)(unsigned int, unsigned long long))(self->callback))(*keyArg, *payloadArg);
     } catch (...) {
         throw;
     }

@@ -10,7 +10,7 @@ namespace {
 // Struct_140ad80f0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ad80f0_self {
     unsigned char _pad_0[0x9D];
-    char unk9D;  // 9D
+    char isPoseLocalOwned;  // 9D  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ad80f0_self) == 0x9E, "Struct_140ad80f0_self layout");
 }
@@ -19,11 +19,11 @@ extern "C" unsigned long DAT_14325a844;
 extern "C" void hkMemoryAllocator_SizedHeaderFree(void* tlsRec, unsigned long long handle);  // 140aa3a70
 
 extern "C" void sub_140ad80f0(hkbCharacter* self) {
-    if (((Struct_140ad80f0_self*)self)->unk9D == 0)
+    if (((Struct_140ad80f0_self*)self)->isPoseLocalOwned == 0)
         return;
     unsigned long long uVar1 = *(unsigned long long*)&self->poseLocal;
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator_SizedHeaderFree(tls->heap, uVar1);
     *(unsigned long long*)&self->poseLocal = 0;
-    ((Struct_140ad80f0_self*)self)->unk9D = 0;
+    ((Struct_140ad80f0_self*)self)->isPoseLocalOwned = 0;
 }

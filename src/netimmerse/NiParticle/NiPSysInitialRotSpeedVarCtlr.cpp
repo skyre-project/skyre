@@ -62,7 +62,7 @@ static_assert(sizeof(Struct_140fb2a20_entry) == 0x18, "Struct_140fb2a20_entry la
 namespace {
 // Struct_140fb2a20_item: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140fb2a20_item {
-    Struct_140fb2a20_unk00* unk00;  // 00
+    Struct_140fb2a20_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     void* name;  // 10  src: GUESS (medium)
 };
@@ -102,7 +102,7 @@ void** NiPSysInitialRotSpeedVarCtlr::CreateClone(long long ctx /* src: GUESS (lo
     SKD_FN(140fb27e0);
     unsigned int tlsIndex = g_tls_index;  // src: GUESS (medium)
     ModuleTlsBlock** tlsBlock = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium)
-    unsigned int* tagSlot = &tlsBlock[tlsIndex]->allocTag;  // src: GUESS (medium)
+    unsigned int* tagSlot = &tlsBlock[tlsIndex]->memContext;  // src: GUESS (medium)
     TagScope tag(tagSlot);
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
@@ -159,7 +159,7 @@ bool NiPSysInitialRotSpeedVarCtlr::InterpTargetIsCorrectType(NiObjectNET* ctx /*
         if (!entry)
             goto L6;
     }
-    result = (Struct_140fb2a20_result*)(*(char* (**)(void*))(item->unk00)->unk10)(item);
+    result = (Struct_140fb2a20_result*)(*(char* (**)(void*))(item->vtbl)->unk10)(item);
     if (result) {
         while ((char*)result != NiPSysRotationModifier_ms_RTTI) {
             result = result->next;
@@ -189,7 +189,7 @@ NiPSysInitialRotSpeedVarCtlr* NiPSysInitialRotSpeedVarCtlr::CreateObject() {
     SKD_FN(140fb2910);
     unsigned int tlsIndex = g_tls_index;  // src: GUESS (medium) TLS slot index global
     ModuleTlsBlock** tlsBlock = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium) per-thread TLS array
-    unsigned int* tagSlot = &tlsBlock[tlsIndex]->allocTag;  // src: GUESS (medium) per-thread allocator tag
+    unsigned int* tagSlot = &tlsBlock[tlsIndex]->memContext;  // src: GUESS (medium) per-thread allocator tag
     // hold allocator tag 0x42 for the duration of this allocation
     TagScope_140fb2910 scope(tagSlot, 0x42);
     if (MemoryManager_Instance_uiinitFence != 2)

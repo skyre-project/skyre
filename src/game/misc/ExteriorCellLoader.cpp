@@ -27,7 +27,7 @@ struct Struct_1402a2940_entry {
 namespace {
 // Struct_1402a1d90_taskMem: a record only this function uses, as far as it is known; src: SHAPE (used as CellLoaderTask by the code it comes from or goes to, field names from there)
 struct Struct_1402a1d90_taskMem {
-    char* unk00;                        // 00
+    char* vtbl;                        // 00  src: GUESS (medium)
     unsigned int refCount;                 // 08  src: GUESS (medium)
     unsigned int unk0C;                 // 0C
     unsigned long long unk10;           // 10
@@ -113,7 +113,7 @@ namespace {
 // Struct_1402a16c0_entries: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402a16c0_entries {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char next[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402a16c0_entries) == 0x18, "Struct_1402a16c0_entries layout");
 }
@@ -247,7 +247,7 @@ namespace {
 // Struct_1402a1790_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402a1790_self {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char queuedCellMap[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402a1790_self) == 0x18, "Struct_1402a1790_self layout");
 }
@@ -259,14 +259,14 @@ namespace {
 // Struct_1402a19f0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402a19f0_entry {
     unsigned char _pad_0[0x14];
-    unsigned int unk14;  // 14
+    unsigned int formID;  // 14  src: GUESS (low) (field of TESObjectCELL)
 };
 static_assert(sizeof(Struct_1402a19f0_entry) == 0x18, "Struct_1402a19f0_entry layout");
 }
 namespace {
 // Struct_1402a19f0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402a19f0_node {
-    unsigned int unk00;  // 00
+    unsigned int key;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0xC];
     Struct_1402a19f0_node* next;  // 10  src: GUESS (medium)
 };
@@ -295,7 +295,7 @@ struct Struct_1402a1b90_node;
 namespace {
 // Struct_1402a1b90_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402a1b90_node {
-    unsigned int unk00;  // 00
+    unsigned int key;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0xC];
     Struct_1402a1b90_node* next;  // 10  src: GUESS (medium)
 };
@@ -374,13 +374,13 @@ void ExteriorCellLoader::QueueCellLoad(TESWorldSpace* worldSpace /* src: GUESS (
             CellLoaderTask* task = (CellLoaderTask*)taskMem;  // src: GUESS (medium) -- CellLoaderTask being queued
             CellLoaderTask* taskPtr = (CellLoaderTask*)taskMem;  // src: GUESS (low)
             if (taskMem) {
-                taskMem->unk00 = BSTask_vftable;
+                taskMem->vtbl = BSTask_vftable;
                 taskMem->refCount = 0;
                 taskMem->unk0C = 0;
                 taskMem->unk10 = 0;
                 _InterlockedIncrement(&g_QueuedReference_AttachDistant3D_data);
                 ((char*)&taskMem->unk10)[2] = 0;
-                taskMem->unk00 = CellLoaderTask_vftable;
+                taskMem->vtbl = CellLoaderTask_vftable;
                 taskMem->loader = (char*)this;
                 taskMem->world = (char*)worldSpace;
                 taskMem->cell = 0;
@@ -429,7 +429,7 @@ char* ExteriorCellLoader::Construct() {
     if (entries) {
         int remaining = table->queuedCellMap.capacity;  // src: GUESS (medium) entries left to zero
         if (remaining) {
-            char* cursor = (char*)((Struct_1402a16c0_entries*)entries)->unk10;  // src: GUESS (medium) walks each 0x18-byte entry
+            char* cursor = (char*)((Struct_1402a16c0_entries*)entries)->next;  // src: GUESS (medium) walks each 0x18-byte entry
             do {
                 *(unsigned long long*)cursor = 0;
                 cursor += 0x18;
@@ -613,7 +613,7 @@ void ExteriorCellLoader::Destruct_1402a1790() {
     SKD_FN(1402a1790);
     Struct_1402a1790_self* self /* src: GUESS (medium) */ = (Struct_1402a1790_self*)this;
     ((void (*)(void* self))ExteriorCellLoader_ClearData)(self);
-    BSScatterTable_Clear_a2c10(&self->unk10);
+    BSScatterTable_Clear_a2c10(&self->queuedCellMap);
 }
 
 // sub_1402a2680  name: ExteriorCellLoader::RemoveCell  // src: FO4_PDB (?RemoveCell@ExteriorCellLoader@@QEAAXI@Z, best candidate within its source file (tools: small pool), confidence: medium: score 16.3, 2.1 above the next one)
@@ -649,7 +649,7 @@ char ExteriorCellLoader::CellIsQueued_1402a19f0(void* entry__p) {
         return 0;
     BSReadWriteLock_LockForRead(table);
     UnlockGuard lockGuard(((char*)table));  // src: GUESS (high) RAII unlock on every return
-    unsigned key = entry->unk14;  // src: GUESS (medium) key read from entry+0x14
+    unsigned key = entry->formID;  // src: GUESS (medium) key read from entry+0x14
     unsigned hashValue;  // src: GUESS (medium) output of sub_140ce2570 hash of key
     ((void (*)(void* out, unsigned long long key))BSCRC32_CRC_4Bytes)(&hashValue, key);
     char* buckets = (char*)table->queuedCellMap.entries;  // src: GUESS (medium) bucket array base
@@ -660,7 +660,7 @@ char ExteriorCellLoader::CellIsQueued_1402a19f0(void* entry__p) {
         Struct_1402a19f0_node* node = (Struct_1402a19f0_node*)(buckets + 0x18 * bucketIdx);  // src: GUESS (medium) chain node, 0x18 stride
         bool atEnd = node->next == nullptr;  // src: GUESS (medium) chain terminator check
         while (!atEnd) {
-            if (node->unk00 == key) {
+            if (node->key == key) {
                 found = 1;
                 break;
             }
@@ -698,7 +698,7 @@ void ExteriorCellLoader::QueueCellLoad_1402a1b90(TESForm* cell /* src: GUESS (me
         unsigned long long bucketIdx = (unsigned long long)(queue->capacity - 1) & (unsigned long long)hash;  // src: GUESS (medium)
         node = (Struct_1402a1b90_node*)(buckets + bucketIdx * 0x18);
         if (node->next) {
-            while (node->unk00 != cellKey) {
+            while (node->key != cellKey) {
                 node = node->next;
                 if ((char*)node == (char*)queue->unk20)
                     goto LABEL_11;
@@ -710,7 +710,7 @@ void ExteriorCellLoader::QueueCellLoad_1402a1b90(TESForm* cell /* src: GUESS (me
     LABEL_11: {
         // Temporarily set a TLS slot to 0x6A around the task allocation; restored at the end.
         ModuleTlsBlock* tlsbase = (ModuleTlsBlock*)*(char**)((char*)__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium)
-        unsigned* tlsSlot = &tlsbase->allocTag;  // src: GUESS (medium)
+        unsigned* tlsSlot = &tlsbase->memContext;  // src: GUESS (medium)
         unsigned savedSlot = *tlsSlot;  // src: GUESS (low)
         *tlsSlot = 0x6A;
         if (MemoryManager_Instance_uiinitFence != 2)

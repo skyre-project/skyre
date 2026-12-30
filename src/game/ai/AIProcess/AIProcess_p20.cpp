@@ -78,7 +78,7 @@ namespace {
 // Struct_14070a780_targetRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14070a780_targetRef {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char handleRefObject[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14070a780_targetRef) == 0x28, "Struct_14070a780_targetRef layout");
 }
@@ -463,7 +463,7 @@ unsigned char AIProcess::ProcessGreet_High(Actor* actor /* src: GUESS (high) */,
     }
     if (currentAction) action_release((char*)currentAction);
     if (targetRef) {
-        NiRefObject* refCountBase = (NiRefObject*)&targetRef->unk20;  // src: GUESS (low)
+        NiRefObject* refCountBase = (NiRefObject*)&targetRef->handleRefObject;  // src: GUESS (low)
         if (((_InterlockedExchangeAdd((volatile long*)&refCountBase->_refCount, -1) - 1) & 0x3ff) == 0)
             refCountBase->DeleteThis();
     }

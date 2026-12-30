@@ -18,7 +18,7 @@ static_assert(sizeof(Struct_14140a260_a1) == 0x18, "Struct_14140a260_a1 layout")
 namespace {
 // Struct_14140a260_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14140a260_v4 {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
     unsigned long long number;  // 10  src: GUESS (medium)
@@ -34,9 +34,9 @@ extern "C" void* bnet_DeleteObject_08cf0(void* p);  // 141408cf0
 extern "C" void** sub_14140a260(Struct_14140a260_a1* self /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */) {
     try {
         Struct_14140a260_v4* memory = (Struct_14140a260_v4*)g_bnet_ModDetails_dtor_pItem(0x18);
-        memory->unk00 = bnet_CustomData_Value_vftable;
+        memory->vtbl = bnet_CustomData_Value_vftable;
         memory->unk08 = self->unk08;
-        memory->unk00 = bnet_CustomData_DoubleValue_vftable;
+        memory->vtbl = bnet_CustomData_DoubleValue_vftable;
         memory->number = self->number;
         out[0] = memory;
         out[1] = (void*)bnet_DeleteObject_08cf0;

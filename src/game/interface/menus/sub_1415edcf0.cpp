@@ -35,7 +35,7 @@ static_assert(sizeof(Struct_1415edcf0_subObj_unk58) == 0x78, "Struct_1415edcf0_s
 namespace {
 // Struct_1415edcf0_subObj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415edcf0_subObj {
-    Struct_1415edcf0_unk00* unk00;  // 00
+    Struct_1415edcf0_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x50];
     Struct_1415edcf0_subObj_unk58* bottomBar;  // 58  src: GUESS (medium)
     unsigned char _pad_60[0x8];
@@ -56,7 +56,7 @@ extern "C" long long sub_1415edcf0(Struct_1415edcf0_self* self /* src: GUESS (me
     LoadOrderBox* payload = (LoadOrderBox*)subObj->loadOrderBox;  // src: GUESS (low) value passed to sub_141603c60
     subObj->focusedPart = 0;
     LoadOrderBox_ResetSelection(payload);
-    (*(void (**)(void*))(subObj->unk00)->unk88)(subObj);
+    (*(void (**)(void*))(subObj->vtbl)->unk88)(subObj);
     UI_bottomBar_HideButton(subObj->bottomBar, (void*)2);
     UI_bottomBar_HideButton(subObj->bottomBar, nullptr);
     UI_bottomBar_HideButton(subObj->bottomBar, (void*)3);

@@ -91,7 +91,7 @@ namespace {
 // Struct_140fa4470_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140fa4470_p {
     unsigned char _pad_0[0x78];
-    float unk78;  // 78
+    float airFriction;  // 78  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fa4470_p) == 0x7C, "Struct_140fa4470_p layout");
 }
@@ -193,7 +193,7 @@ NiPSysAirFieldAirFrictionCtlr* NiPSysAirFieldAirFrictionCtlr::CreateObject() {
     SKD_FN(140fa42b0);
     unsigned idx = g_tls_index;  // src: GUESS (low) (TLS slot index)
     ModuleTlsBlock* tls = (ModuleTlsBlock*)((void**)__readgsqword(0x58))[idx];  // src: GUESS (medium) (thread-local storage block)
-    TagScope_140fa42b0 tag((unsigned*)&tls->allocTag, 0x42);  // src: GUESS (medium) (scoped TLS tag 0x42)
+    TagScope_140fa42b0 tag((unsigned*)&tls->memContext, 0x42);  // src: GUESS (medium) (scoped TLS tag 0x42)
     if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
     void** ctlr = (void**)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x60, 0, 0);  // src: GUESS (medium) (allocated controller object)
@@ -214,7 +214,7 @@ void NiPSysAirFieldAirFrictionCtlr::SetTargetFloatValue_140fa4470(float friction
     float v = friction > 0.0f ? friction : 0.0f;
     if (v > 1.0f)
         v = 1.0f;
-    p->unk78 = v;
+    p->airFriction = v;
 }
 
 // sub_140fa4490  name: NiPSysAirFieldAirFrictionCtlr::Create  // src: GUESS (confidence: medium) (allocates 0x60 bytes via MemoryManager, runs ctor, sets vtable, returns object or null)

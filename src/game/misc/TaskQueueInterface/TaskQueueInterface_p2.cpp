@@ -157,9 +157,9 @@ struct Opaque_140667ad0_queue;
 namespace {
 // Struct_140667b10_b: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140667b10_b {
-    unsigned int unk00;  // 00
+    unsigned int type;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    void* unk08;  // 08
+    void* node;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140667b10_b) == 0x10, "Struct_140667b10_b layout");
 }
@@ -184,7 +184,7 @@ namespace {
 // Struct_140667f90_source: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140667f90_source {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];  // 28  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140667f90_source) == 0x30, "Struct_140667f90_source layout");
 }
@@ -247,7 +247,7 @@ namespace {
 // Struct_140668380_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140668380_refObj {
     unsigned char _pad_0[0x28];
-    int unk28;  // 28
+    int refCount;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140668380_refObj) == 0x2C, "Struct_140668380_refObj layout");
 }
@@ -307,7 +307,7 @@ namespace {
 // Struct_1406687c0_refA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406687c0_refA {
     unsigned char _pad_0[0x28];
-    int unk28;  // 28
+    int refCount;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406687c0_refA) == 0x2C, "Struct_1406687c0_refA layout");
 }
@@ -376,7 +376,7 @@ namespace {
 // Struct_140668b10_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140668b10_obj {
     unsigned char _pad_0[0x28];
-    int unk28;  // 28
+    int refCount;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140668b10_obj) == 0x2C, "Struct_140668b10_obj layout");
 }
@@ -440,7 +440,7 @@ namespace {
 // Struct_140669550_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140669550_obj {
     unsigned char _pad_0[0x28];
-    int unk28;  // 28
+    int refCount;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140669550_obj) == 0x2C, "Struct_140669550_obj layout");
 }
@@ -663,10 +663,10 @@ void TaskQueueInterface::QueueNodeRemoveAllChildren(NiNode* obj) {
     void* disp = (void*)this;
     if (obj != 0) {
         Ev88 e;
-        ((Struct_140667b10_b*)e.b)->unk00 = 0x3e;
+        ((Struct_140667b10_b*)e.b)->type = 0x3e;
         // AddRef the object: the event holds a strong reference until it is consumed
         _InterlockedIncrement((long*)&obj->_refCount);
-        ((Struct_140667b10_b*)e.b)->unk08 = obj;
+        ((Struct_140667b10_b*)e.b)->node = obj;
         TaskQueueInterface_TryQueueTask(disp, &e);
     }
 }
@@ -743,7 +743,7 @@ void TaskQueueInterface::QueueUpdateDestructibleObject(TESObjectREFR* ref /* src
         r.b = flag;
         _InterlockedIncrement((volatile long*)&ref->_refCount);
         if (source)
-            _InterlockedIncrement((volatile long*)source->unk28);
+            _InterlockedIncrement((volatile long*)source->refCount);
         TaskQueueInterface_TryQueueTask(self, &r);
     }
 }
@@ -858,7 +858,7 @@ void TaskQueueInterface::QueueGetUpFromKnock(void* refObj__p) {
     rec.tag = 0xF;
     rec.ptr = (char*)refObj;
     // refcount at +0x28 is bumped atomically before the record is handed off
-    _InterlockedIncrement((volatile long*)&refObj->unk28);
+    _InterlockedIncrement((volatile long*)&refObj->refCount);
     TaskQueueInterface_TryQueueTask(self, &rec);
 }
 
@@ -978,7 +978,7 @@ void TaskQueueInterface::QueueHavokConstrainObjectsAndAdd(int flags /* src: GUES
     r.f10 = scale;
     r.b11 = mode;
     // record holds references; bump refcounts before the call
-    if (refA) _InterlockedIncrement((volatile long*)&refA->unk28);
+    if (refA) _InterlockedIncrement((volatile long*)&refA->refCount);
     if (refB) _InterlockedIncrement((volatile long*)&refB->_refCount);
     if (refC) _InterlockedIncrement((volatile long*)&refC->_refCount);
     if (refD) _InterlockedIncrement((volatile long*)&refD->_refCount);
@@ -1086,7 +1086,7 @@ void TaskQueueInterface::QueueObstacleDoorClose(void* obj__p) {
     rec.obj = (char*)obj;
     // Take a reference on the object before handing the record off.
     if (obj)
-        _InterlockedIncrement((volatile long*)&obj->unk28);
+        _InterlockedIncrement((volatile long*)&obj->refCount);
     TaskQueueInterface_TryQueueTask(self, &rec);
 }
 
@@ -1227,7 +1227,7 @@ void TaskQueueInterface::QueueSendRaceSwitchComplete(void* obj__p) {
     msg.tag = 0x59;
     msg.ptr = (char*)obj;
     if (obj)
-        _InterlockedIncrement((volatile long*)&obj->unk28);
+        _InterlockedIncrement((volatile long*)&obj->refCount);
     TaskQueueInterface_TryQueueTask(self, &msg);
 }
 

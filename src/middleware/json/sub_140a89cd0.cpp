@@ -11,7 +11,7 @@ namespace {
 // Struct_140a89cd0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a89cd0_a2 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long start;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a89cd0_a2) == 0x10, "Struct_140a89cd0_a2 layout");
 }
@@ -155,7 +155,7 @@ struct ErrorInfo {
 extern "C" bool sub_140a89cd0(Struct_140a88ca0* self /* src: GUESS (high) */, Struct_140a89cd0_a2* token /* src: GUESS (high) */) {
     JsonValueGuard guard(((unsigned long long*)self));
 
-    unsigned long long offset = token->unk08 - (unsigned long long)self->documentBegin;
+    unsigned long long offset = token->start - (unsigned long long)self->documentBegin;
     *(unsigned long long*)((char*)GetLastSegmentedElement(self) + 0x18) = offset;
 
     const unsigned char* cur = (const unsigned char*)self->unk80;

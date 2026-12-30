@@ -6,7 +6,7 @@ namespace {
 // Struct_1405225e0_array: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405225e0_array {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405225e0_array) == 0x14, "Struct_1405225e0_array layout");
 }
@@ -17,7 +17,7 @@ extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
 
 extern "C" void sub_1405225e0(volatile signed __int32*** array /* src: GUESS (high) */) {
     volatile signed __int32** elements = *array;  // src: GUESS (high)
-    unsigned int* count = &((Struct_1405225e0_array*)array)->unk10;  // src: GUESS (high)
+    unsigned int* count = &((Struct_1405225e0_array*)array)->count;  // src: GUESS (high)
     if (*array) {
         if (*count) {
             size_t remaining = *count;  // src: GUESS (medium)

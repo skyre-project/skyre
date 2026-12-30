@@ -12,7 +12,7 @@ namespace {
 // Struct_140b5c130_140b5c130: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140b5c130_140b5c130 {
     unsigned char _pad_0[0x130];
-    char* unk130;  // 130
+    char* simulationIsland;  // 130  src: GUESS (medium)
 };
 }
 
@@ -81,7 +81,7 @@ extern "C" __int64 sub_140b5c130(hkpWorld* self, hkpAction* action, hkpEntity* e
         char** p = (char**)arr.data;
         do {
             if (*p != (char*)entity) {
-                island = (hkpSimulationIsland*)((Struct_140b5c130_140b5c130*)(*p))->unk130;
+                island = (hkpSimulationIsland*)((Struct_140b5c130_140b5c130*)(*p))->simulationIsland;
                 if (island->storageIndex != 0xFFFF)
                     break;
             }

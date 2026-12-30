@@ -5,7 +5,7 @@
 namespace {
 // Struct_141342850_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141342850_p {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x21FB8];
     unsigned char callbackStorage[0x10];       // 21FC0  src: SHAPE (embedded object: address only); name src: GUESS (low)
     void* uploadData;                     // 21FD0  src: GUESS (medium)
@@ -20,7 +20,7 @@ extern "C" char DAT_141af10c0[];
 extern "C" void* sub_141342850(void* self, long long host /* src: GUESS (medium) */, unsigned short port /* src: GUESS (medium) */, void* path /* src: GUESS (medium) */, void* uploadData /* src: GUESS (medium) */, void* pathText /* src: GUESS (medium) */, void* callback /* src: GUESS (medium) */, char secure /* src: GUESS (medium) */, char useOctetStream /* src: GUESS (medium) */) {
     Struct_141342850_p* p = (Struct_141342850_p*)self;
     bnet_HttpTransportBase_ctor_dba50(self, 2, (void*)host, port, path, pathText, secure);
-    p->unk00 = bnet_UploadChunkRequest_vftable;
+    p->vtbl = bnet_UploadChunkRequest_vftable;
     (*(void (**)(void*, void*))(*(char**)callback + 0x18))(callback, &p->callbackStorage);
     p->uploadData = uploadData;
     if (useOctetStream)

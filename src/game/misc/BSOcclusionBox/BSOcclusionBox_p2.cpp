@@ -13,7 +13,7 @@ namespace {
 // Struct_140fe5cf0_planeSetPtr: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_140fe5cf0_planeSetPtr {
     unsigned char _pad_0[0x60];
-    int unk60;                          // 60
+    int activePlanes;                          // 60  src: GUESS (medium)
     int unk64;                          // 64
     unsigned char _pad_68[0x8];
 };
@@ -47,7 +47,7 @@ BSOcclusionBox* BSOcclusionBox::Construct_140fe5cf0() {
             planePtr += 0x10;
             --planeIdx;
         } while (planeIdx);
-        planeSetPtr->unk60 = 0x3f;
+        planeSetPtr->activePlanes = 0x3f;
         planeSetPtr->unk64 = 0x3f;
         ++planeSetPtr;
     } while (planeSet);

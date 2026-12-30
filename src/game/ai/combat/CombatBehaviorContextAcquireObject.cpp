@@ -18,7 +18,7 @@ namespace {
 struct Struct_140876280_oldRef {
     long unk00;  // 00
     unsigned char _pad_4[0x4];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140876280_oldRef) == 0xC, "Struct_140876280_oldRef layout");
 }
@@ -38,7 +38,7 @@ namespace {
 // Struct_140876240_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140876240_self {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char secondaryItem[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140876240_self) == 0x20, "Struct_140876240_self layout");
 }
@@ -60,7 +60,7 @@ void* CombatBehaviorContextAcquireObject::LoadGame(BGSLoadGameBuffer* stream /* 
         self->unk30 = newRef;
         if (oldRef) {
             // Drop the reference held on the previous object; free it when the count hits zero.
-            long rc = _InterlockedExchangeAdd((volatile long*)&oldRef->unk08, -1);  // src: GUESS (medium)
+            long rc = _InterlockedExchangeAdd((volatile long*)&oldRef->refCount, -1);  // src: GUESS (medium)
             newRef = (CombatProjectileAimController*)(unsigned long long)(unsigned int)rc;
             if (rc == 1)
                 return ((void* (*)(void*))(*(const NiRefObject_vtbl**)oldRef)->DeleteThis)((void*)oldRef);
@@ -101,6 +101,6 @@ void CombatBehaviorContextAcquireObject::SaveGame(BGSSaveGameBuffer* stream /* s
     SKD_FN(140876240);
     CombatTargetSaveRecord* self /* src: GUESS (medium) */ = (CombatTargetSaveRecord*)this;
     CombatBehaviorContextAcquireWeapon_SaveGame(self, stream);
-    CombatBehaviorContextAcquireWeapon_SaveGame((CombatTargetSaveRecord*)((Struct_140876240_self*)self)->unk18, stream);
+    CombatBehaviorContextAcquireWeapon_SaveGame((CombatTargetSaveRecord*)((Struct_140876240_self*)self)->secondaryItem, stream);
     CombatObject_Save(stream, self->target);
 }

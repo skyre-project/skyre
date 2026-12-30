@@ -9,7 +9,7 @@ namespace {
 // Struct_141087510_refObj: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_141087510_refObj {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* world;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141087510_refObj) == 0x18, "Struct_141087510_refObj layout");
 }
@@ -46,7 +46,7 @@ extern "C" void sub_141087510(bhkRefObject* self, Opaque_141087510_a* a, Opaque_
     // referencedObject is an hkReferencedObject; its first word is the vtable pointer
     void** refObj = (void**)self->referencedObject;  // src: GUESS (medium)
     if (refObj) {
-        LG g(((Struct_141087510_refObj*)refObj)->unk10);
+        LG g(((Struct_141087510_refObj*)refObj)->world);
         ((hkpShapePhantom*)refObj)->setPositionAndLinearCast(a, b, c, e);
     }
 }

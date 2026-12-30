@@ -14,7 +14,7 @@ namespace {
 // Struct_140e65120_a1_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e65120_a1_2 {
     unsigned char _pad_0[0x20];
-    unsigned long long unk20;  // 20
+    unsigned long long indexCount;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e65120_a1_2) == 0x28, "Struct_140e65120_a1_2 layout");
 }
@@ -33,7 +33,7 @@ extern "C" long long GArrayData_Resize_681c0(void* p, unsigned long long);  // 1
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140e65120(GFxMesh* mesh /* src: GUESS (medium) */, int styleIndex /* src: GUESS (medium) */, GTessellator* tessellator /* src: GUESS (medium) */) {
-    unsigned long long existingCount = (((Struct_140e65120_a1_2*)mesh)->unk20);
+    unsigned long long existingCount = (((Struct_140e65120_a1_2*)mesh)->indexCount);
     if (!existingCount) {
         ((*(int*)&mesh->Styles)) = styleIndex;
         mesh->StyleCount = 1;

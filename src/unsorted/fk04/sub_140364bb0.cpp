@@ -14,7 +14,7 @@ namespace {
 // Struct_140364bb0_chr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140364bb0_chr {
     unsigned char _pad_0[0xF8];
-    void* unkF8;  // F8
+    void* currentProcess;  // F8  src: GUESS (low) (field of Actor)
 };
 static_assert(sizeof(Struct_140364bb0_chr) == 0x100, "Struct_140364bb0_chr layout");
 }
@@ -41,7 +41,7 @@ extern "C" bool sub_140364bb0(SCRIPT_PARAMETER* params, SCRIPT_FUNCTION__ScriptD
                 chr = (Struct_140364bb0_chr*)form;
             }
             if (chr) {
-                Self* target = (Self*)chr->unkF8;
+                Self* target = (Self*)chr->currentProcess;
                 if (target) {
                     AIProcess_SetActorsDetectionEvent(target, (Actor*)chr, (const NiPoint3*)&ref->data.location.x, val, ref);  // src: GUESS (confidence: low) (read off the code: member none)
                 }

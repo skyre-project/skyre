@@ -21,7 +21,7 @@ namespace {
 struct Struct_1410eb7f0_next {
     unsigned char _pad_0[0xE08];
     Struct_1410eb7f0_prev* prev;      // E08  src: GUESS (medium)
-    Struct_1410eb7f0_next* unkE10;      // E10
+    Struct_1410eb7f0_next* next;      // E10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410eb7f0_next) == 0xE18, "Struct_1410eb7f0_next layout");
 }
@@ -40,7 +40,7 @@ namespace {
 struct Struct_1410eb7f0_node {
     unsigned char _pad_0[0xE08];
     void* prev;                       // E08  src: GUESS (low)
-    void* unkE10;                       // E10
+    void* next;                       // E10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410eb7f0_node) == 0xE18, "Struct_1410eb7f0_node layout");
 }
@@ -51,13 +51,13 @@ extern "C" void sub_1410eb7f0(Struct_1410eb7f0_listHead* listHead /* src: GUESS 
     while (listHead->next) {
         Struct_1410eb7f0_node* node = (Struct_1410eb7f0_node*)listHead->next;  // src: GUESS (medium)
         Struct_1410eb7f0_prev* prev = (Struct_1410eb7f0_prev*)node->prev;  // src: GUESS (medium)
-        char* next = (char*)node->unkE10;  // src: GUESS (medium)
+        char* next = (char*)node->next;  // src: GUESS (medium)
         // Relink: the predecessor (or the head) now points past the removed node.
         if (prev)
             *(char**)&prev->next = next;
         else
             *(void**)&listHead->next = next;
-        Struct_1410eb7f0_next* nextNode = (Struct_1410eb7f0_next*)node->unkE10;  // src: GUESS (medium)
+        Struct_1410eb7f0_next* nextNode = (Struct_1410eb7f0_next*)node->next;  // src: GUESS (medium)
         if (nextNode)
             *(char**)&nextNode->prev = (char*)node->prev;
         // Free the unlinked node through the global allocator (vtable slot 2, size 0xE20).

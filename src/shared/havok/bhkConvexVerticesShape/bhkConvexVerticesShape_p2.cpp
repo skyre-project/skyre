@@ -67,7 +67,7 @@ bhkConvexVerticesShape* bhkConvexVerticesShape::Construct_1410af440(char* shapeI
     (*(void**)this) = bhkConvexVerticesShape_vftable;
     {
         ModuleTlsBlock* tls = (ModuleTlsBlock*)((void**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium) per-thread block
-        TagScope g((unsigned*)&tls->allocTag, 0x35);  // src: GUESS (low) RAII guard restoring TLS slot
+        TagScope g((unsigned*)&tls->memContext, 0x35);  // src: GUESS (low) RAII guard restoring TLS slot
         Info info;  // src: GUESS (low) shape-info record passed to the shape factory
         info.a = ((Struct_1410af440_shapeInfo*)shapeInfo)->vertexCount;
         info.b = 0x10;

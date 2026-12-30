@@ -5,8 +5,8 @@ namespace {
 // Struct_14060cb20_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14060cb20_entry {
     unsigned char _pad_0[0x8];
-    long long unk08;                    // 08
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+    long long key;                    // 08  src: GUESS (medium)
+    unsigned char version[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14060cb20_entry) == 0x18, "Struct_14060cb20_entry layout");
 }
@@ -48,7 +48,7 @@ extern "C" long long sub_14060cb20(Struct_14060cb20_query* query /* src: GUESS (
         Struct_14060cb20_entry* entry;  // src: GUESS (high) matched element
         for (;;) {
             entry = (Struct_14060cb20_entry*)*(char**)(entries + 8 * (long long)entryIndex);
-            if (entry->unk08 == queryKey)
+            if (entry->key == queryKey)
                 break;
             entryIndex = entryIndex + 1;
             if (entryIndex >= count)
@@ -62,7 +62,7 @@ extern "C" long long sub_14060cb20(Struct_14060cb20_query* query /* src: GUESS (
             BSTArrayBase_MoveItems(countField, entries, entryIndex, entryIndex + 1, count - entryIndex - 1, 8);
             --*countField;
         }
-        FreeBlockAndNull_Member08(&entry->unk10);
+        FreeBlockAndNull_Member08(&entry->version);
         BSFixedString_Release(entry);
         return ((long long (*)(void*, unsigned int))operator_delete_sized)(entry, 0x28);
     }

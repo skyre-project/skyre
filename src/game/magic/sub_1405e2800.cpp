@@ -9,13 +9,13 @@ namespace {
 // Struct_1405e2800_DAT_1431a5720: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405e2800_DAT_1431a5720 {
     unsigned char _pad_0[0x80];
-    float unk80;  // 80
+    float magicTimeSlowdown;  // 80  src: GUESS (low) (field of VATS)
 };
 static_assert(sizeof(Struct_1405e2800_DAT_1431a5720) == 0x84, "Struct_1405e2800_DAT_1431a5720 layout");
 }
 extern "C" char* DAT_1431a5720;
 
 extern "C" bool sub_1405e2800(void) {
-    float fieldValue = ((Struct_1405e2800_DAT_1431a5720*)VATS_pInstance)->unk80;  // src: GUESS (low)
+    float fieldValue = ((Struct_1405e2800_DAT_1431a5720*)VATS_pInstance)->magicTimeSlowdown;  // src: GUESS (low)
     return !(fieldValue < 0.0f) && !(fieldValue > 0.0f);
 }

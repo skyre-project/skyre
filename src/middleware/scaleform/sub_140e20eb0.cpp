@@ -7,7 +7,7 @@ namespace {
 // Struct_140e20eb0_iterator: the path iterator this function builds on its stack; src: SHAPE (fields as used here; constructed by sub_140e24b00)
 struct Struct_140e20eb0_iterator {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[12];            // 28  // src: GUESS (confidence: medium) (path style data, hashed as one block)
+    unsigned char styles[12];            // 28  // src: GUESS (confidence: medium) (path style data, hashed as one block); name src: GUESS (low)
     signed char state;                  // 34  // src: GUESS (confidence: medium) (1 = end, 3 = skip, negative = edge record 0x84 line / 0x85 curve)
     unsigned char _pad_35[0xB];
     int x;                              // 40  // src: GUESS (confidence: high) (current pen x, moved by edge deltas)
@@ -73,7 +73,7 @@ extern "C" unsigned int sub_140e20eb0(Struct_140e20eb0_shape* shape /* src: GUES
     GFxSwfPathData_PathsIterator_ctor(&it, shape);
 
     while (it.state != 1) {
-        hash = HashBytes(it.unk28, 12, hash);
+        hash = HashBytes(it.styles, 12, hash);
         if (it.state >= 0 && it.state != 1) {
             do {
                 GFxSwfPathData_PathsIterator_ReadNext(&it);

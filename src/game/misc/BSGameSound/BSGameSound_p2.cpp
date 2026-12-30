@@ -12,7 +12,7 @@ namespace {
 // Struct_140cd5550_audioManager: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cd5550_audioManager {
     unsigned char _pad_0[0x170];
-    float unk170;  // 170
+    float masterVolume;  // 170  src: GUESS (low) (field of BSAudioManager)
     unsigned char _pad_174[0x4];
 };
 static_assert(sizeof(Struct_140cd5550_audioManager) == 0x178, "Struct_140cd5550_audioManager layout");
@@ -38,7 +38,7 @@ unsigned short BSGameSound::CalcEffectiveVolumeMillibels() {
 
     audioManager = (Struct_140cd5550_audioManager*)BSAudioManager_GetSingleton_ca610();
     category = this->category;
-    scaledVolume = audioManager->unk170 * this->volume;
+    scaledVolume = audioManager->masterVolume * this->volume;
     if (category)
         scaledVolume = scaledVolume * category->GetCategoryVolume();
     {

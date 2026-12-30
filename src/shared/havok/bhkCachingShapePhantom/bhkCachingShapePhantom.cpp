@@ -39,9 +39,9 @@ namespace {
 // Struct_141096850_shapeInfo: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141096850_shapeInfo {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* shape;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x20];
-    unsigned char unk30[0x8];  // 30
+    unsigned char transform[0x8];  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141096850_shapeInfo) == 0x38, "Struct_141096850_shapeInfo layout");
 }
@@ -286,10 +286,10 @@ long long bhkCachingShapePhantom::Init(char* shapeInfo /* src: GUESS (low) (a2 h
     mem->memSizeAndFlags = 0x1c0;
 
     __declspec(align(16)) float xf[16];  // src: GUESS (medium) (4x4 transform copy)
-    const float* src = (const float*)&((Struct_141096850_shapeInfo*)shapeInfo)->unk30[0];  // src: GUESS (medium) (source transform)
+    const float* src = (const float*)&((Struct_141096850_shapeInfo*)shapeInfo)->transform[0];  // src: GUESS (medium) (source transform)
     for (int i = 0; i < 16; ++i)  // src: GUESS (high) (copies 16 floats)
         xf[i] = src[i];
-    hkReferencedObject* shape = (hkReferencedObject*)hkpCachingShapePhantom_ctor((char*)mem, ((Struct_141096850_shapeInfo*)shapeInfo)->unk08, (char*)xf, *(int*)shapeInfo);  // src: GUESS (medium) (constructed phantom)
+    hkReferencedObject* shape = (hkReferencedObject*)hkpCachingShapePhantom_ctor((char*)mem, ((Struct_141096850_shapeInfo*)shapeInfo)->shape, (char*)xf, *(int*)shapeInfo);  // src: GUESS (medium) (constructed phantom)
     this->SetReferencedObject(shape);
     hkReferencedObject_RemoveReference((RefObj*)shape);
     long long result = ((long long (*)(void*, void*))(*(const bhkCachingShapePhantom_vtbl**)this)->PostInit)(this, shapeInfo);  // src: GUESS (medium) (forwarded result)
@@ -331,7 +331,7 @@ bhkCachingShapePhantom* bhkCachingShapePhantom::Create_141096440() {
     SKD_FN(141096440);
     unsigned tlsIndex = (*(int*)&g_tls_index);  // src: GUESS (medium) (TLS slot index)
     ModuleTlsBlock* threadData = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[tlsIndex];  // src: GUESS (medium) (per-thread data block)
-    TagScope_141096440 tag((volatile int*)&threadData->allocTag, 0x34);  // src: GUESS (low) (scoped TLS tag guard)
+    TagScope_141096440 tag((volatile int*)&threadData->memContext, 0x34);  // src: GUESS (low) (scoped TLS tag guard)
     if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
     bhkCachingShapePhantom* phantom = (bhkCachingShapePhantom*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x30, 0, false);  // src: GUESS (high) (0x30-byte size from call)

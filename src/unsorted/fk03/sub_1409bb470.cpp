@@ -7,7 +7,7 @@ namespace {
 // Struct_1409bb470_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1409bb470_a1 {
     unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
+    unsigned short uniqueID;  // 08  src: GUESS (medium)
     unsigned char _pad_A[0x6];
     void* effect;  // 10  src: GUESS (low)
 };
@@ -17,7 +17,7 @@ static_assert(sizeof(Struct_1409bb470_a1) == 0x18, "Struct_1409bb470_a1 layout")
 // retwiden.py: returns a zero-extended 32-bit value like retail (it sets the whole eax on every return path and this is a
 // virtual: its callers may test eax). The value in al is unchanged.
 extern "C" unsigned int sub_1409bb470(Struct_1409bb470_a1* holder /* src: GUESS (low) */, ActiveEffect* effect /* src: GUESS (low) */) {
-    if (effect && effect->usUniqueID == holder->unk08) {
+    if (effect && effect->usUniqueID == holder->uniqueID) {
         holder->effect = effect;
     }
     return (unsigned int)(bool)(holder->effect == nullptr);

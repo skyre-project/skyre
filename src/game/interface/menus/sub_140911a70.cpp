@@ -7,7 +7,7 @@ namespace {
 // Struct_140911a70_args: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140911a70_args {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* menu;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140911a70_args) == 0x20, "Struct_140911a70_args layout");
 }
@@ -15,5 +15,5 @@ extern "C" void ContainerMenu_TransferAllItems(void* menu /* src: GUESS (medium)
 
 extern "C" void sub_140911a70(Struct_140911a70_args* args /* src: GUESS (medium) */) {
     // The menu pointer sits at +0x18 of the callback args; the second argument is always true.
-    ContainerMenu_TransferAllItems(args->unk18, true);
+    ContainerMenu_TransferAllItems(args->menu, true);
 }

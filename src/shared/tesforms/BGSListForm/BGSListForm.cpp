@@ -26,7 +26,7 @@ namespace {
 // Struct_140320770_buf: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140320770_buf {
     unsigned char _pad_0[0x1B];
-    unsigned char unk1B[0x5];  // 1B  src: SHAPE (embedded object: address only)
+    unsigned char headerChangeFlags[0x5];  // 1B  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BGSSaveFormBuffer)
 };
 static_assert(sizeof(Struct_140320770_buf) == 0x20, "Struct_140320770_buf layout");
 }
@@ -397,7 +397,7 @@ void BGSListForm::AddScriptAddedForm(TESForm* form) {
 void BGSListForm::SaveGame(BGSSaveFormBuffer* buf) {
     SKD_FN(140320770);
     this->TESForm::SaveGame(buf);
-    if (*(int*)((Struct_140320770_buf*)buf)->unk1B < 0) {
+    if (*(int*)((Struct_140320770_buf*)buf)->headerChangeFlags < 0) {
         BGSSaveGameBuffer_SaveDataEndian(buf, &scriptAddedFormCount, 4, 4, 0);
         unsigned int** temp = (unsigned int**)scriptAddedTempForms;
         int staticAdded = scriptAddedFormCount;

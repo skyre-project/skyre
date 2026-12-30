@@ -37,7 +37,7 @@ namespace {
 // Struct_1405e4540_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405e4540_p {
     unsigned char _pad_0[0xF8];
-    void* unkF8;  // F8
+    void* currentProcess;  // F8  src: GUESS (low) (field of Actor)
 };
 static_assert(sizeof(Struct_1405e4540_p) == 0x100, "Struct_1405e4540_p layout");
 }
@@ -54,7 +54,7 @@ static_assert(sizeof(Struct_1405e3540_lockState) == 0x8, "Struct_1405e3540_lockS
 namespace {
 // Struct_1405e3540_actor: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405e3540_actor {
-    Struct_1405e3540_unk00* unk00;  // 00
+    Struct_1405e3540_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned int formFlags;  // 10  src: GUESS (low) (field of Actor)
     unsigned char _pad_14[0xE4];
@@ -269,7 +269,7 @@ int SummonCreatureEffect::Finish_1405e3540() {
                 _mm_sfence();
             }
             actor = (Actor*)actorRaw;
-            (*(void (**)(void*, unsigned long long, unsigned long long))(actorRaw->unk00)->unk360)(actorRaw, 0, 0);
+            (*(void (**)(void*, unsigned long long, unsigned long long))(actorRaw->vtbl)->unk360)(actorRaw, 0, 0);
             _mm_lfence();
             if (lockState->threadId == GetCurrentThreadId()) {
                 if (lockState->lockCount == 1) {
@@ -482,12 +482,12 @@ int SummonCreatureEffect::FinishLoadGame_1405e4540(BGSLoadGameBuffer* buf /* src
         if (targetActor)
             this->summonVisualPlaced = 0;
         if (holder.p) {
-            AIProcess* f8Value = (AIProcess*)((Struct_1405e4540_p*)holder.p)->unkF8;  // src: GUESS (low) field at +0xF8 of the held ref
+            AIProcess* f8Value = (AIProcess*)((Struct_1405e4540_p*)holder.p)->currentProcess;  // src: GUESS (low) field at +0xF8 of the held ref
             if (f8Value) {
                 // Target's refcount low bits gate the handle path; otherwise use the global handle.
                 if (!targetActor || (targetActor->_refCount & 0x3ff) != 0) {
                     BSPointerHandleManager_GetHandle(&refHandle, targetActor);
-                    result = AIProcess_SetCommandingActor((AIProcess*)(((Struct_1405e4540_p*)holder.p)->unkF8), (int*)&refHandle, holder.p, this);
+                    result = AIProcess_SetCommandingActor((AIProcess*)(((Struct_1405e4540_p*)holder.p)->currentProcess), (int*)&refHandle, holder.p, this);
                 } else {
                     refHandle = BSUntypedPointerHandle_16_10_hNull;
                     result = AIProcess_SetCommandingActor(f8Value, (int*)&refHandle, holder.p, this);
@@ -525,8 +525,8 @@ SummonCreatureEffect* SummonCreatureEffect::Instantiate(TESObjectREFR* apCaster 
     SKD_FN(1405e3050);
     unsigned tlsSlotIndex = (*(unsigned int*)&g_tls_index);  // src: GUESS (medium)
     ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)tlsSlotIndex * 8);  // src: GUESS (medium)
-    unsigned oldTag = tlsBlock->allocTag;  // src: GUESS (medium)
-    tlsBlock->allocTag = 0x5F;
+    unsigned oldTag = tlsBlock->memContext;  // src: GUESS (medium)
+    tlsBlock->memContext = 0x5F;
     TagRestore tagGuard = {(char*)tlsBlock, oldTag};  // src: GUESS (high)
     if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));

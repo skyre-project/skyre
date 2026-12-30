@@ -8,7 +8,7 @@ namespace {
 // Struct_140c50c20_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c50c20_data_el {
     unsigned char _pad_0[0xC];
-    unsigned char unk0C[0x4];  // 0C  src: SHAPE (embedded object: address only)
+    unsigned char capacityAndFlags[0x4];  // 0C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c50c20_data_el) == 0x10, "Struct_140c50c20_data_el layout");
 }
@@ -30,7 +30,7 @@ extern "C" void* sub_140c50c20(hkaMeshBinding* self) {
     int lastIndex = self->mappings.size - 1;
     long long remaining = lastIndex;
     if (lastIndex >= 0) {
-        int* unk0C = (int*)((Struct_140c50c20_data_el*)self->mappings.data)[remaining].unk0C;
+        int* unk0C = (int*)((Struct_140c50c20_data_el*)self->mappings.data)[remaining].capacityAndFlags;
         do {
             int storageFlags = *unk0C;
             unk0C[-1] = 0;

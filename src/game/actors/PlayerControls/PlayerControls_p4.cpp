@@ -34,7 +34,7 @@ namespace {
 // Struct_1407ae910_cursor: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1407ae910_cursor {
     unsigned char _pad_0[0x11];
-    signed char unk11;  // 11
+    signed char triggerReleaseEvent;  // 11  src: GUESS (low) (field of HeldStateHandler)
 };
 }
 
@@ -51,7 +51,7 @@ namespace {
 // Struct_1407afd10_item: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407afd10_item {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int settingValue;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
 };
@@ -63,7 +63,7 @@ namespace {
 struct Struct_1407ae910_entry {
     void* unk00;  // 00
     unsigned char _pad_8[0x9];
-    char unk11;  // 11
+    char triggerReleaseEvent;  // 11  src: GUESS (low) (field of HeldStateHandler)
     unsigned char _pad_12[0x6];
 };
 static_assert(sizeof(Struct_1407ae910_entry) == 0x18, "Struct_1407ae910_entry layout");
@@ -130,8 +130,8 @@ namespace {
 // Struct_1407af9b0_handler: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1407af9b0_handler {
     unsigned char _pad_0[0x10];
-    unsigned char unk10;                // 10
-    unsigned char unk11;                // 11
+    unsigned char heldStateActive;                // 10  src: GUESS (low) (field of HeldStateHandler)
+    unsigned char triggerReleaseEvent;                // 11  src: GUESS (low) (field of HeldStateHandler)
     unsigned char _pad_12[0x6];
 };
 static_assert(sizeof(Struct_1407af9b0_handler) == 0x18, "Struct_1407af9b0_handler layout");
@@ -430,9 +430,9 @@ void PlayerControls::ForceReleaseHeldStateHandlers() {
         if (this->heldStateHandlers.size != 0) end = ((char**)this->heldStateHandlers.data) + this->heldStateHandlers.size;
         if (cursor == end) break;
         Struct_1407ae910_entry* entry = (Struct_1407ae910_entry*)*cursor;  // src: GUESS (medium) current handler
-        if (entry->unk11 != 0) {
+        if (entry->triggerReleaseEvent != 0) {
             ((void (*)(void*, int))(*(const HeldStateHandler_vtbl**)entry)->SetHeldStateActive_8)(entry, 0);  // class: RECORDED (memory, call not seen)
-            ((Struct_1407ae910_cursor*)(*cursor))->unk11 = 0;
+            ((Struct_1407ae910_cursor*)(*cursor))->triggerReleaseEvent = 0;
             ((void (*)(void*, void*, void*))(*(const HeldStateHandler_vtbl**)(*cursor))->SetHeldStateActive)(*cursor, &ev, &this->data);  // class: RECORDED (memory, call not seen)
         }
         ++cursor;
@@ -547,8 +547,8 @@ long long PlayerControls::LoadGame(BGSLoadGameBuffer* reader /* src: GUESS (high
             if (ret == end)
                 break;
             Struct_1407af9b0_handler* handler = (Struct_1407af9b0_handler*)*(char**)ret;  // src: GUESS (medium) current held-state record
-            if (handler->unk10)
-                handler->unk11 = 1;
+            if (handler->heldStateActive)
+                handler->triggerReleaseEvent = 1;
             ret += 8;
         }
     }
@@ -647,11 +647,11 @@ void PlayerControls::InitLerpGraph(int aeGraphID /* name src: FO4_PDB */) {
             bool found;  // src: GUESS (medium) set by Find
             char* coll = Collection();  // src: GUESS (medium) settings collection
             Struct_1407afd10_item* item = (Struct_1407afd10_item*)Find(coll, found);  // src: GUESS (medium) matched setting
-            if (found && item) xGraph[2 * index] = item->unk08;
+            if (found && item) xGraph[2 * index] = item->settingValue;
             crt_sprintf_s_18990(g_PlayerControls_InitLerpGraph_data, 0x200, "f%sGraphY%d:Controls", graphName, index);
             coll = Collection();
             item = (Struct_1407afd10_item*)Find(coll, found);
-            if (found && item) xGraph[2 * index + 1] = item->unk08;
+            if (found && item) xGraph[2 * index + 1] = item->settingValue;
             ++index;
         } while (index < *(unsigned*)(((char*)this) + countOffset));
     }

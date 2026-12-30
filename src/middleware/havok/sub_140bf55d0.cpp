@@ -9,7 +9,7 @@ namespace {
 // Struct_140bf55d0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bf55d0_self {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x10];          // 10  src: SHAPE (embedded object: address only)
+    unsigned char rotationAxis[0x10];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
     short bone;                        // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140bf55d0_self) == 0x22, "Struct_140bf55d0_self layout");
@@ -76,6 +76,6 @@ extern "C" void sub_140bf55d0(Struct_140bf55d0_self* self, __m128* poseA, __m128
     out[2] = scratch[2];
 
     float angle;  // retail reuses the home slot of the 5th argument
-    hkQuaternion_ComputeRelativeRotationAngle(out + 1, (__m128*)&self->unk10, &qAbuf, &angle);
-    hkQuaternion_setAxisAngle(out + 1, &self->unk10, angle);
+    hkQuaternion_ComputeRelativeRotationAngle(out + 1, (__m128*)&self->rotationAxis, &qAbuf, &angle);
+    hkQuaternion_setAxisAngle(out + 1, &self->rotationAxis, angle);
 }

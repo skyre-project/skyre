@@ -11,7 +11,7 @@ namespace {
 // Struct_1402c28f0_c: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402c28f0_c {
     unsigned char _pad_0[0x20];
-    void* unk20;  // 20
+    void* handleRef;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402c28f0_c) == 0x28, "Struct_1402c28f0_c layout");
 }
@@ -283,7 +283,7 @@ bool TESObjectCELL::EnumReferencesCloseToPointFromInterior(void* node__p, void* 
                     if (!TESObjectCELL_EnumReferencesCloseToPointFromInterior((QNode*)DoorTeleportData_GetTeleportCell(x), (Opaque_1402c28f0_from*)s, d, to, fmax, cb, ctx)) stop = true;
                 }
                 if (c) {
-                    void** sub = &((Struct_1402c28f0_c*)c)->unk20;
+                    void** sub = &((Struct_1402c28f0_c*)c)->handleRef;
                     if (((_InterlockedExchangeAdd(&c->rc, -1) - 1) & 0x3ff) == 0)
                         ((void (*)(void*))(*(const NiRefObject_vtbl**)sub)->DeleteThis)(sub);
                 }

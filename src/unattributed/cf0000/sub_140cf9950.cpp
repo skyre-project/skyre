@@ -6,7 +6,7 @@ namespace {
 // Struct_140cf9950_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140cf9950_self {
     unsigned char _pad_0[0x60];
-    long long unk60;  // 60
+    long long devices;  // 60  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cf9950_self) == 0x68, "Struct_140cf9950_self layout");
 }
@@ -17,7 +17,7 @@ extern "C" BSWin32KeyboardDevice* BSInputDeviceFactory_CreateInputDevice(unsigne
 
 extern "C" long long sub_140cf9950(Opaque_140cf9950_self* self /* src: GUESS (medium) */) {
     unsigned int index = 0;  // src: GUESS (high)
-    long long* slot = &((Struct_140cf9950_self*)self)->unk60;  // src: GUESS (medium)
+    long long* slot = &((Struct_140cf9950_self*)self)->devices;  // src: GUESS (medium)
     long long device;  // src: GUESS (medium)
     do {
         device = (long long)BSInputDeviceFactory_CreateInputDevice(index);  // src: GUESS (low)

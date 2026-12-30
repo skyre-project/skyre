@@ -8,7 +8,7 @@ namespace {
 // Struct_140422c70_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140422c70_a1 {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char inlineEntries[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140422c70_a1) == 0x20, "Struct_140422c70_a1 layout");
 }
@@ -33,7 +33,7 @@ extern "C" unsigned long long sub_140422c70(Struct_1404229c0* self /* src: GUESS
     if (!unk04)
         result = 0x20;
     self->capacity = (unsigned)result;
-    Node* unk18 = (Node*)((Struct_140422c70_a1*)self)->unk18;
+    Node* unk18 = (Node*)((Struct_140422c70_a1*)self)->inlineEntries;
     self->freeCount = (unsigned)result;
     self->entries = unk18;
     self->lastFree = result;

@@ -11,7 +11,7 @@ namespace {
 // Struct_1407f6b00_loc: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407f6b00_loc {
     unsigned char _pad_0[0xE4];
-    unsigned char unkE4[0x4];  // E4  src: SHAPE (embedded object: address only)
+    unsigned char worldBound[0x4];  // E4  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of NiAVObject)
 };
 static_assert(sizeof(Struct_1407f6b00_loc) == 0xE8, "Struct_1407f6b00_loc layout");
 }
@@ -20,7 +20,7 @@ namespace {
 // Struct_1407f6b00_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407f6b00_ref {
     unsigned char _pad_0[0x54];
-    unsigned char unk54[0x4];  // 54  src: SHAPE (embedded object: address only)
+    unsigned char position[0x4];  // 54  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407f6b00_ref) == 0x58, "Struct_1407f6b00_ref layout");
 }
@@ -72,7 +72,7 @@ extern "C" int sub_1407f6b00(unsigned* handle /* src: GUESS (medium) */, Actor* 
         }
         if (NiPoint3_ZERO == outPos[0] && g_HighProcessData_ctor_float == outPos[1] && g_HighProcessData_ctor_float_2 == outPos[2] && ref) {
             Struct_1407f6b00_loc* loc = (Struct_1407f6b00_loc*)((TESObjectREFR*)ref)->Get3D2();  // src: GUESS (low)
-            unsigned* srcPos = (unsigned*)(loc ? (char*)&loc->unkE4 : (char*)&ref->unk54);  // src: GUESS (medium)
+            unsigned* srcPos = (unsigned*)(loc ? (char*)&loc->worldBound : (char*)&ref->position);  // src: GUESS (medium)
             unsigned* dst = (unsigned*)outPos;  // src: GUESS (medium)
             dst[0] = srcPos[0];
             dst[1] = srcPos[1];

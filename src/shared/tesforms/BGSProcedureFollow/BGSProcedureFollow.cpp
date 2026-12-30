@@ -30,7 +30,7 @@ namespace {
 // Struct_14046ea80_owner: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14046ea80_owner {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* packageData;  // 10  src: GUESS (low)
 };
 }
 
@@ -253,7 +253,7 @@ bool BGSProcedureFollow::ValidateExecState(BGSProcedureFollowExecState* obj /* s
 // sub_14046ea80  name: BGSProcedureFollow::InitActorLocation  // src: FO4_PDB (order: between 14046e9d0 and 14046ead0; same size, bytes alike, no other candidate close, 2 direct neighbours paired; FO4 size 60, here 60)
 char* BGSProcedureFollow::InitActorLocation(void** owner /* src: GUESS (low) */, BGSVisitProceduresInitActorLocation* out /* src: GUESS (low) */) {
     SKD_FN(14046ea80);
-    char* found = (char*)BGSProcedureBase_ParameterArray_GetParam((char*)&this->parameters, 0, (Struct_14044bcd0*)((Struct_14046ea80_owner*)(*owner))->unk10);  // src: GUESS (medium)
+    char* found = (char*)BGSProcedureBase_ParameterArray_GetParam((char*)&this->parameters, 0, (Struct_14044bcd0*)((Struct_14046ea80_owner*)(*owner))->packageData);  // src: GUESS (medium)
     // found - 8 is the entry base; a found value of 8 means the base is null
     if (found) {
         if (found != (char*)8)

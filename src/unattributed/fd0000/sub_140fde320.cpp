@@ -5,7 +5,7 @@ namespace {
 // Struct_140fde320_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fde320_self {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* name;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140fde320_self) == 0x18, "Struct_140fde320_self layout");
 }
@@ -13,7 +13,7 @@ static_assert(sizeof(Struct_140fde320_self) == 0x18, "Struct_140fde320_self layo
 extern "C" const char* crt_strstr_a97e6(const char* s, const char* sub);  // 1415a97e6
 
 extern "C" long long sub_140fde320(Struct_140fde320_self* self /* src: GUESS (low) */) {
-    const char* str = (const char*)self->unk10;  // src: GUESS (medium)
+    const char* str = (const char*)self->name;  // src: GUESS (medium)
     if (str)
         crt_strstr_a97e6(str, "_:");
     return 0;

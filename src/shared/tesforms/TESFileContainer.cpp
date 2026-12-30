@@ -7,7 +7,7 @@ struct TESFile;
 namespace {
 // Struct_1401e2bb0_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401e2bb0_list {
-    void* unk00;                        // 00
+    void* files;                        // 00  src: GUESS (medium)
     int numElements;                    // 08  // src: FO4_PDB (confidence: medium) (BSStaticArray<TESFile *>::uiNumElements)
     unsigned char _pad_C[0x4];
 };
@@ -26,7 +26,7 @@ unsigned long long TESFileContainer::GetMaster(char flag /* src: GUESS (low) */)
     unsigned int index = 0;  // src: GUESS (high) loop index
     if (list->numElements != 0) {
         do {
-            void* entry = (((void**)list->unk00))[index];  // src: GUESS (medium) list element
+            void* entry = (((void**)list->files))[index];  // src: GUESS (medium) list element
             if (entry != 0 && TESFile_GetMaster((TESFile*)entry) != 0) {
                 result = (unsigned long long)entry;
                 if (flag != 0) return result;

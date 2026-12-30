@@ -37,7 +37,7 @@ struct Struct_140f084c0_ctx_b {
 namespace {
 // Struct_140f090f0_partitionData: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140f090f0_partitionData {
-    unsigned long long unk00;  // 00
+    unsigned long long count;  // 00  src: GUESS (medium)
 };
 }
 
@@ -531,7 +531,7 @@ NiSkinPartition* NiSkinPartition::DeletingDtor(unsigned int flags /* src: GUESS 
     if (partitionData) {
         // element count is stored in the 8-byte header just before the data
         unsigned long long* allocHeader = (unsigned long long*)(partitionData - 8);  // src: GUESS (medium)
-        CRT_EHVectorDestructorIterator(partitionData, 0x50, ((Struct_140f090f0_partitionData*)partitionData)[-1].unk00, NiSkinPartition_Partition_ReleaseBuffers);
+        CRT_EHVectorDestructorIterator(partitionData, 0x50, ((Struct_140f090f0_partitionData*)partitionData)[-1].count, NiSkinPartition_Partition_ReleaseBuffers);
         operator_delete_array_sized(allocHeader, 0x50ULL * *allocHeader + 8);
     }
     (*(void**)this) = NiRefObject_vftable;

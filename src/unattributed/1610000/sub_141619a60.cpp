@@ -35,7 +35,7 @@ static_assert(sizeof(Struct_141619a60_vtbl) == 0xB8, "Struct_141619a60_vtbl layo
 namespace {
 // Struct_141619a60_owner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141619a60_owner {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x4];
     float left;                        // 0C  src: GUESS (medium)
     float top;                        // 10  src: GUESS (medium)
@@ -63,7 +63,7 @@ extern "C" long long sub_141619a60(Struct_141619a60_outRect* outRect /* src: GUE
     rectOut[1] = top;
     rectOut[2] = right;
     rectOut[3] = bottom;
-    Struct_141619a60_vtbl* vtbl = (Struct_141619a60_vtbl*)owner->unk00;  // src: GUESS (medium)
+    Struct_141619a60_vtbl* vtbl = (Struct_141619a60_vtbl*)owner->vtbl;  // src: GUESS (medium)
     if ((char*)vtbl == Sizing_mpBoxSizer_vftable) {
         // owner has the expected vtable: store the rect in its fields, then notify via slot 0x b0
         owner->left = left;
@@ -75,5 +75,5 @@ extern "C" long long sub_141619a60(Struct_141619a60_outRect* outRect /* src: GUE
         (((void (*)(void*, void*))vtbl->unk40))(owner, rectOut);
     }
     owner = (Struct_141619a60_owner*)*(char**)outRect;
-    return (*(long long (**)(void*, float))((Struct_141619a60_unk00*)owner->unk00)->unk18)(owner, 0.01f);
+    return (*(long long (**)(void*, float))((Struct_141619a60_unk00*)owner->vtbl)->unk18)(owner, 0.01f);
 }

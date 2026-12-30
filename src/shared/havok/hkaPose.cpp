@@ -213,7 +213,7 @@ namespace {
 // Struct_140aa0650_unk00: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140aa0650_unk00 {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* parentIndices;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140aa0650_unk00) == 0x20, "Struct_140aa0650_unk00 layout");
 }
@@ -506,7 +506,7 @@ void* hkaPose::calculateBoneModelSpace(int idx /* src: GUESS (high) */) {
     s64 bone = targetBone;  // src: GUESS (medium)
     // Walk up while the bone is dirty; stop at the root (parent == -1) and resolve it directly.
     while (boneFlags[bone] & 2) {
-        short* parentIdx = (short*)((Struct_140aa0650_unk00*)self->skeleton)->unk18;  // src: GUESS (medium)
+        short* parentIdx = (short*)((Struct_140aa0650_unk00*)self->skeleton)->parentIndices;  // src: GUESS (medium)
         short parentBone = parentIdx[bone];  // src: GUESS (medium)
         if (parentBone == -1) {
             Xf* s = &localPose[(int)bone];  // src: GUESS (low)
@@ -523,7 +523,7 @@ void* hkaPose::calculateBoneModelSpace(int idx /* src: GUESS (high) */) {
     // Compose pending bones from the topmost dirty one down to the target.
     for (long long i = (int)bone + 1; i <= targetBone; ++i) {  // src: GUESS (medium)
         if (!(boneFlags[i] & 8)) continue;
-        short* parentIdx = (short*)((Struct_140aa0650_unk00*)self->skeleton)->unk18;  // src: GUESS (medium)
+        short* parentIdx = (short*)((Struct_140aa0650_unk00*)self->skeleton)->parentIndices;  // src: GUESS (medium)
         Xf* pw = &worldPose[parentIdx[i]];  // src: GUESS (medium)
         __m128 a = localPose[i].pos;  // src: GUESS (low)
         __m128 q = pw->rot;  // src: GUESS (low)

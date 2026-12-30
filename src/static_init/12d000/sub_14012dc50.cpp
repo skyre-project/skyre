@@ -5,7 +5,7 @@
 namespace {
 // Struct_14012dc50_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14012dc50_self {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned char _pad_8[0x50];
     char* begin;                        // 58  src: GUESS (medium)
     char* end;                        // 60  src: GUESS (medium)
@@ -20,7 +20,7 @@ extern "C" __declspec(dllimport) void _invalid_parameter_noinfo_noreturn();
 
 extern "C" void sub_14012dc50(void* p) {
     Struct_14012dc50_self* self = (Struct_14012dc50_self*)p;
-    self->unk00 = (void*)TagField_vftable;
+    self->vtbl = (void*)TagField_vftable;
     self->end = self->begin;
     char* v = self->begin;
     if (v) {

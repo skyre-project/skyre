@@ -27,7 +27,7 @@ namespace {
 struct Struct_141296fb0_a1 {
     unsigned char _pad_0[0x98];
     void* noteId;                        // 98  src: GUESS (low)
-    unsigned short unkA0;               // A0
+    unsigned short hasReleaseNote;               // A0  src: GUESS (low)
     unsigned char _pad_A2[0x6];
 };
 static_assert(sizeof(Struct_141296fb0_a1) == 0xA8, "Struct_141296fb0_a1 layout");
@@ -196,7 +196,7 @@ extern "C" uint64_t sub_141296fb0(Struct_141296fb0_a1* mod /* src: GUESS (low) *
         CallbackFrame cb;
         RetTemp retTemp;
 
-        if (mod->unkA0 == 0) {
+        if (mod->hasReleaseNote == 0) {
             payload.q0 = 0;
             payload.x10 = _mm_setzero_si128();
             payload.c20 = 0;

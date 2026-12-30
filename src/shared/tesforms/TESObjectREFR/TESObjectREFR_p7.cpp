@@ -235,7 +235,7 @@ static_assert(sizeof(Struct_1402edbb0_grp) == 0x128, "Struct_1402edbb0_grp layou
 namespace {
 // Struct_1402edbb0_phantom: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402edbb0_phantom {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned int refCount;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     unsigned long long unk10;           // 10
@@ -371,9 +371,9 @@ void TESObjectREFR::InitHavokForWaterfall() {
                     phantom->refCount = 0x1ffff;
                     phantom->unk10 = 0;
                     phantom->shapeType = 0x1e;
-                    phantom->unk00 = hkpPhantomCallbackShape_vftable;
+                    phantom->vtbl = hkpPhantomCallbackShape_vftable;
                     BGSWaterCollisionManager_ctor(&phantom->collisionManager);
-                    phantom->unk00 = BGSWaterCollisionManager_bhkWaterfall_vftable;
+                    phantom->vtbl = BGSWaterCollisionManager_bhkWaterfall_vftable;
                     phantom->collisionManager = BGSWaterCollisionManager_bhkWaterfall_vftable_BGSWaterCollisionManager_BGSWaterUpdateI;
                     ExtraDataList_SetWaterData(&this->extraList, phantom);
 

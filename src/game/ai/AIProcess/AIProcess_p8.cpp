@@ -82,7 +82,7 @@ namespace {
 // Struct_1407214c0_ref: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1407214c0_ref {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* rootNode;  // 08  src: GUESS (medium)
 };
 }
 
@@ -106,7 +106,7 @@ namespace {
 // Struct_1406f1190_x1b8: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1406f1190_x1b8 {
     unsigned char _pad_0[0x60];
-    void* unk60;  // 60
+    void* animationRequest;  // 60  src: GUESS (medium)
 };
 }
 
@@ -455,7 +455,7 @@ void AIProcess::RemoveQueuedItemWithDeletedExtra(Actor* actor, void* extra__p) {
 NiNode* AIProcess::GetHeldItemNode(char** ref) {
     SKD_FN(1407214c0);
     FixedStrings* fixedStrings = FixedStrings_GetSingleton();  // src: GUESS (medium) (FixedStrings singleton, per known-name list)
-    if (this->middleHigh != nullptr && *ref != 0) return BSUtilities_GetObjectByName(((Struct_1407214c0_ref*)(*ref))->unk08, &fixedStrings->shield, true);
+    if (this->middleHigh != nullptr && *ref != 0) return BSUtilities_GetObjectByName(((Struct_1407214c0_ref*)(*ref))->rootNode, &fixedStrings->shield, true);
     return nullptr;
 }
 
@@ -650,10 +650,10 @@ void AIProcess::ClearPendingIdleAnimationData() {
     if (this->middleHigh == nullptr) return;  // no owner, nothing to clear
     SpinG guard;  // src: GUESS (high)
     BSAutoLock_BSSpinLock_ctor(&guard.l, (char*)&this->middleHigh->lock.owningThread);
-    Opaque_1406f1190_pendingItem* pendingItem = (Opaque_1406f1190_pendingItem*)(((Struct_1406f1190_x1b8*)(*(char**)&this->middleHigh->subGraphHandles.data))->unk60);  // src: GUESS (medium)
+    Opaque_1406f1190_pendingItem* pendingItem = (Opaque_1406f1190_pendingItem*)(((Struct_1406f1190_x1b8*)(*(char**)&this->middleHigh->subGraphHandles.data))->animationRequest);  // src: GUESS (medium)
     if (pendingItem) {
         AnimationFileManagerSingleton_CancelRequest(g_pAnimationFileManagerSingleton, pendingItem);
-        ((Struct_1406f1190_x1b8*)(*(char**)&this->middleHigh->subGraphHandles.data))->unk60 = 0;
+        ((Struct_1406f1190_x1b8*)(*(char**)&this->middleHigh->subGraphHandles.data))->animationRequest = 0;
     }
     HighProcessData* highData = this->high;  // src: GUESS (medium)
     if (highData) {

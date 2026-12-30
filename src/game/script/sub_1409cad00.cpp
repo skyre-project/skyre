@@ -8,7 +8,7 @@ namespace {
 // Struct_1409cad00_entries: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409cad00_entries {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char reference[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409cad00_entries) == 0x10, "Struct_1409cad00_entries layout");
 }
@@ -17,7 +17,7 @@ namespace {
 // Struct_1409cad00_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409cad00_ref {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1409cad00_ref) == 0x10, "Struct_1409cad00_ref layout");
@@ -44,12 +44,12 @@ extern "C" void sub_1409cad00(Struct_1409cad00_self* self) noexcept {
     if (entries) {
         unsigned count = self->count;  // src: GUESS (medium) entry count at self+0x10
         if (count) {
-            char* entry = (char*)&entries->unk08;  // src: GUESS (medium) 16-byte entries, refptr at +8
+            char* entry = (char*)&entries->reference;  // src: GUESS (medium) 16-byte entries, refptr at +8
             unsigned long long remaining = count;  // src: GUESS (high) loop counter
             do {
                 Struct_1409cad00_ref* ref = (Struct_1409cad00_ref*)*(char**)entry;  // src: GUESS (medium) ref-counted object
                 // drop one reference; free when it was the last one
-                if (ref && _InterlockedExchangeAdd((volatile long*)&ref->unk08, -1) == 1)
+                if (ref && _InterlockedExchangeAdd((volatile long*)&ref->refCount, -1) == 1)
                     ((PolymorphicObject*)ref)->DeletingDtor(1);
                 entry += 16;
                 remaining--;

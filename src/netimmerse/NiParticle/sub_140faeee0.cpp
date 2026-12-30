@@ -31,7 +31,7 @@ struct TagScope {
 extern "C" NiPSysEmitterPlanarAngleCtlr* sub_140faeee0() {
     ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
     // Tag the thread-local slot at +0x768 for the duration of the call; restored on scope exit.
-    TagScope tag((unsigned*)&tlsBlock->allocTag, 0x42);
+    TagScope tag((unsigned*)&tlsBlock->memContext, 0x42);
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     // sub_140cde250 is MemoryManager::GetThreadScrapHeap: allocates 0x60 bytes.

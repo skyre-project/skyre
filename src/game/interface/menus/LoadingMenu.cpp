@@ -27,7 +27,7 @@ namespace {
 struct Struct_14094b680_payload {
     unsigned char _pad_0[0x10];
     long long currentLocation;                    // 10  src: GUESS (medium)
-    char unk18;                         // 18
+    char isLoadingIntoInterior;                         // 18  src: GUESS (medium)
     unsigned char _pad_19[0x7];
 };
 static_assert(sizeof(Struct_14094b680_payload) == 0x20, "Struct_14094b680_payload layout");
@@ -235,7 +235,7 @@ int LoadingMenu::ProcessMessage_14094b680(UIMessage* request /* src: GUESS (medi
         if (payload && *(long long*)request == ((long long)g_pInterfaceStrings->loadingMenu.data) && !this->loadScreenShown && (this->root.type & 0x8fu) - 6 <= 2u) {
             if (UI_GetMenuOpen_69530(UI_pInstance, &g_pInterfaceStrings->mistMenu)) {
                 *(long long*)&this->currentLocation = payload->currentLocation;
-                *((char*)&this->loadingIntoInterior) = payload->unk18;
+                *((char*)&this->loadingIntoInterior) = payload->isLoadingIntoInterior;
                 this->PopulateLoadScreens();
                 GFxValue_ObjectInterface_Invoke((void**)this->root.objectInterface, (char*)this->root.value, 0, str_FadeInMenu, 0, 0,
                                                 (this->root.type & 0x8f) == 8);

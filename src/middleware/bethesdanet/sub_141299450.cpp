@@ -23,7 +23,7 @@ static_assert(sizeof(Struct_141299450_a1) == 0x4C0, "Struct_141299450_a1 layout"
 namespace {
 // Struct_141299450_v2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141299450_v2 {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned char callable[0x70];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned long long unk78;           // 78
     unsigned char _pad_80[0x8];
@@ -81,7 +81,7 @@ struct Func {
 
 extern "C" void* sub_141299450(Struct_141299450_a1* self /* src: GUESS (medium) */) {
     Struct_141299450_v2* result = (Struct_141299450_v2*)g_bnet_ModDetails_dtor_pItem(0x4c8);
-    result->unk00 = vtbl_141ad4908;
+    result->vtbl = vtbl_141ad4908;
     Func* fn = (Func*)&result->callable;
     VObj* unk08 = (VObj*)self->callable;
     new (fn) Func(unk08 ? unk08->clone(fn->storage, 0x60) : Ptr());
@@ -98,6 +98,6 @@ extern "C" void* sub_141299450(Struct_141299450_a1* self /* src: GUESS (medium) 
     _ReadWriteBarrier();
     result->unk78 = self->unk78;
     result->unk4B8 = self->unk4B8;
-    result->unk00 = vtbl_141ad4928;
+    result->vtbl = vtbl_141ad4928;
     return result;
 }

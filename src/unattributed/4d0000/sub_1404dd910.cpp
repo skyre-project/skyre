@@ -25,7 +25,7 @@ struct Struct_1404dd910_node {
     unsigned char _pad_0[0x18];
     void* childArray;  // 18  src: GUESS (low)
     unsigned char _pad_20[0x2];
-    unsigned short unk22;  // 22
+    unsigned short childCount;  // 22  src: GUESS (medium)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_1404dd910_node) == 0x28, "Struct_1404dd910_node layout");
@@ -47,7 +47,7 @@ extern "C" bool sub_1404dd910(Struct_1404dd910_node* node /* src: GUESS (medium)
     if (node && BSTArray_PushBackIfAbsent(ctxC, node) == 1) {
         unsigned short index = 0;  // src: GUESS (high)
         do {
-            if (index >= node->unk22)
+            if (index >= node->childCount)
                 break;
             char* childArray = (char*)node->childArray;  // src: GUESS (medium)
             unsigned int childId;  // src: GUESS (medium)

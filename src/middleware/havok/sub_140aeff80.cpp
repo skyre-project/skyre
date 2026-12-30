@@ -7,7 +7,7 @@
 namespace {
 // Struct_140aeff80_rootObject_el: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_140aeff80_rootObject_el {
-    unsigned char unk00[0x4];  // 00
+    unsigned char component[0x4];  // 00  src: GUESS (medium)
 };
 }
 

@@ -17,7 +17,7 @@ namespace {
 // Struct_140541390_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140541390_base {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char clipGeneratorData[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140541390_base) == 0x20, "Struct_140541390_base layout");
 }
@@ -390,7 +390,7 @@ void* AnimationClipDataSingleton::DeletingDtor(unsigned int flags /* src: GUESS 
     Struct_140541390_base* base = (Struct_140541390_base*)this;  // src: GUESS (medium) (byte-offset view of the same object, for the +8 / +0x18 subobjects)
     (*(void**)(this)) = AnimationClipDataSingleton_vftable;
     BSTArray_BSFixedString_dtor(&this->emptyFilenames);  // src: GUESS (low) (retail: add rcx,0x40 -- the BSTArray at +0x40)
-    AnimationClipDataSingleton_dtor_410e0(&base->unk18);  // src: GUESS (low)
+    AnimationClipDataSingleton_dtor_410e0(&base->clipGeneratorData);  // src: GUESS (low)
     (*(long long*)&g_pAnimationClipDataSingleton) = 0;
     if (flags & 1)
         operator_delete_sized(base, 0x58);

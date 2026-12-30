@@ -9,7 +9,7 @@ namespace {
 // Struct_140e536d0_lineBuffer: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e536d0_lineBuffer {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* styledText;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e536d0_lineBuffer) == 0x18, "Struct_140e536d0_lineBuffer layout");
 }
@@ -22,7 +22,7 @@ extern "C" char GFxTextDocView_SetSelection(GFxTextDocView*, unsigned long long,
 extern "C" char sub_140e536d0(ScaleformTextEditState* self /* src: GUESS (medium) */, unsigned long long cursor /* src: GUESS (medium) */, bool notify /* src: GUESS (medium) */) {
     unsigned long long pos = cursor;  // src: GUESS (medium) -- working copy of the cursor
     if (cursor != 0xFFFFFFFFFFFFFFFFULL) {
-        unsigned long long limit = StyledText_GetTextLength(((Struct_140e536d0_lineBuffer*)self->lineBuffer)->unk10);  // src: GUESS (medium) -- upper bound from owner
+        unsigned long long limit = StyledText_GetTextLength(((Struct_140e536d0_lineBuffer*)self->lineBuffer)->styledText);  // src: GUESS (medium) -- upper bound from owner
         unsigned short flags = self->stateFlags;  // src: GUESS (medium)
         if (pos > limit)
             pos = limit;

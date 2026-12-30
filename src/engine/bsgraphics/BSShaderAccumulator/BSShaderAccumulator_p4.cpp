@@ -13,7 +13,7 @@ namespace {
 // Struct_14151edd0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14151edd0_node {
     unsigned char _pad_0[0x28];
-    Struct_14151edd0_node* unk28;  // 28
+    Struct_14151edd0_node* next;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14151edd0_node) == 0x30, "Struct_14151edd0_node layout");
 }
@@ -21,7 +21,7 @@ static_assert(sizeof(Struct_14151edd0_node) == 0x30, "Struct_14151edd0_node layo
 namespace {
 // Struct_14151edd0_renderPasses: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14151edd0_renderPasses {
-    Struct_14151edd0_node* unk00;  // 00
+    Struct_14151edd0_node* head;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14151edd0_renderPasses) == 0x8, "Struct_14151edd0_renderPasses layout");
 }
@@ -35,10 +35,10 @@ char BSShaderAccumulator::RenderOcclusionPasses(BSGeometry* geometry /* src: GUE
     Struct_14151edd0_renderPasses* renderPasses = (Struct_14151edd0_renderPasses*)property->GetRenderPasses_Occlusion(geometry, this->renderMode, this);  // src: GUESS (medium)
     if (!renderPasses)
         return 1;
-    Struct_14151edd0_node* node = renderPasses->unk00;  // src: GUESS (medium) list head
+    Struct_14151edd0_node* node = renderPasses->head;  // src: GUESS (medium) list head
     while (node) {
         BSBatchRenderer_RegisterPassGeometryGroup(this->batchRenderer, node, 0xE, 0);
-        node = node->unk28;  // next link of the pass list
+        node = node->next;  // next link of the pass list
     }
     return 1;
 }

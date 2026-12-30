@@ -29,7 +29,7 @@ static_assert(sizeof(Struct_1405f7d50_request) == 0x10, "Struct_1405f7d50_reques
 namespace {
 // Struct_1405f7d50_block: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405f7d50_block {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     int refCount;                          // 08  src: GUESS (medium)
     int weakCount;                          // 0C  src: GUESS (medium)
     int requestCode;                          // 10  src: GUESS (medium)
@@ -71,7 +71,7 @@ extern "C" long long sub_1405f7d50(void* owner /* src: GUESS (low) */, Struct_14
     if (block) {
         block->refCount = 1;
         block->weakCount = 1;
-        block->unk00 = std_Ref_count_obj_BNETRequester_RequestResponse_vftable;
+        block->vtbl = std_Ref_count_obj_BNETRequester_RequestResponse_vftable;
         block->requestCode = request->requestCode;
         block->name = 0;
         block->nameLength = 0;
@@ -94,9 +94,9 @@ extern "C" long long sub_1405f7d50(void* owner /* src: GUESS (low) */, Struct_14
     if (block) {
         ret = (unsigned)_InterlockedExchangeAdd((volatile long*)&block->refCount, -1);
         if ((int)ret == 1) {
-            ret = (*(long long (**)(void*))(block->unk00))(block);
+            ret = (*(long long (**)(void*))(block->vtbl))(block);
             if (_InterlockedExchangeAdd((volatile long*)&block->weakCount, -1) == 1)
-                return (*(long long (**)(void*))((Struct_1405f7d50_unk00*)block->unk00)->unk08)(block);
+                return (*(long long (**)(void*))((Struct_1405f7d50_unk00*)block->vtbl)->unk08)(block);
         }
     }
     return ret;  // src: GUESS (low)

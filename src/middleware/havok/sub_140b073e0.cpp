@@ -9,8 +9,8 @@ namespace {
 // Struct_140b073e0_v4: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b073e0_v4 {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;                 // 08
-    unsigned int unk0C;                 // 0C
+    unsigned int size;                 // 08  src: GUESS (medium)
+    unsigned int capacityAndFlags;                 // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b073e0_v4) == 0x10, "Struct_140b073e0_v4 layout");
 }
@@ -21,14 +21,14 @@ extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int el
 extern "C" void sub_140b073e0(hkbModifierWrapper* self, char flags /* src: GUESS (high) */, char** outArr /* src: GUESS (high) */) {
     if ((flags & 2) == 0) {
         Struct_140b073e0_v4* object = (Struct_140b073e0_v4*)*outArr;
-        int e = object->unk0C & 0x3FFFFFFF;
+        int e = object->capacityAndFlags & 0x3FFFFFFF;
         if (e < 1) {
             e = e + e;
             int c = 1;
             if (e > c) c = e;
             hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)object, c, 0x10);
         }
-        object->unk08 = 1;
+        object->size = 1;
         *(char**)(*(char**)*outArr) = (char*)self->modifier;
     }
 }

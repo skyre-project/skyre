@@ -71,7 +71,7 @@ namespace {
 // Struct_140f7e1e0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of NiTStringTemplateMap at the same offsets
 struct Struct_140f7e1e0_self {
-    Struct_140f7e1e0_unk00* unk00;  // 00
+    Struct_140f7e1e0_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     long long ppkHashTable;                    // 10
     int allocator;                          // 18
@@ -87,11 +87,11 @@ extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 
 extern "C" long long sub_140f7e1e0(Struct_140f7e1e0_self* self /* src: GUESS (medium) */, Opaque_140f7dc10_inner* key /* src: GUESS (medium) */, Struct_140f7e1e0_valueRef* valueRef /* src: GUESS (medium) */) {
-    long long bucketOffset = 8LL * (long long)(*(unsigned (**)(char*))(self->unk00)->unk08)((char*)self);  // src: GUESS (low)
+    long long bucketOffset = 8LL * (long long)(*(unsigned (**)(char*))(self->vtbl)->unk08)((char*)self);  // src: GUESS (low)
     Struct_140f7e1e0_newNode* node = (Struct_140f7e1e0_newNode*)*(char***)(self->ppkHashTable + bucketOffset);  // src: GUESS (low)
     long long returnValue = 0;  // src: GUESS (low)
     if (node) {
-        while (!(*(unsigned char (**)(char*, void*, char*))(self->unk00)->unk10)((char*)self, key, (char*)node->key)) {
+        while (!(*(unsigned char (**)(char*, void*, char*))(self->vtbl)->unk10)((char*)self, key, (char*)node->key)) {
             node = (Struct_140f7e1e0_newNode*)node->next;
             if (!node)
                 goto LABEL_4;
@@ -132,7 +132,7 @@ extern "C" long long sub_140f7e1e0(Struct_140f7e1e0_self* self /* src: GUESS (me
         if (refVal)
             _InterlockedIncrement((volatile long*)&refVal->refCount);
         refHolder = (char*)refVal;
-        (*(void (**)(char*, char**, void*, char**))(self->unk00)->unk18)((char*)self, (char**)newNode, key, &refHolder);
+        (*(void (**)(char*, char**, void*, char**))(self->vtbl)->unk18)((char*)self, (char**)newNode, key, &refHolder);
         newNode->next = *(char**)(self->ppkHashTable + bucketOffset);
         returnValue = self->ppkHashTable;
         *(char**)(returnValue + bucketOffset) = (char*)newNode;

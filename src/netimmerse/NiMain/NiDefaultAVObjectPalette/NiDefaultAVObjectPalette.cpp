@@ -28,7 +28,7 @@ namespace {
 // Struct_140f00a10_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f00a10_base {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char paletteMap[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f00a10_base) == 0x20, "Struct_140f00a10_base layout");
 }
@@ -36,7 +36,7 @@ static_assert(sizeof(Struct_140f00a10_base) == 0x20, "Struct_140f00a10_base layo
 namespace {
 // Struct_140effe40_entries_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140effe40_entries_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char key[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_8[0x10];
 };
 static_assert(sizeof(Struct_140effe40_entries_el) == 0x18, "Struct_140effe40_entries_el layout");
@@ -297,7 +297,7 @@ char NiDefaultAVObjectPalette::IsEqual_140effe40(NiObject* object) {
             else
                 cursor += 3;
         } while (!found);
-        endCursor = (char**)entries[capacity].unk00;
+        endCursor = (char**)entries[capacity].key;
     } else {
         endCursor = nullptr;
     }
@@ -361,7 +361,7 @@ void* NiDefaultAVObjectPalette::DeletingDtor(unsigned int flags /* src: GUESS (m
     SKD_FN(140f00a10);
     Struct_140f00a10_base* base = (Struct_140f00a10_base*)this;  // src: GUESS (medium) raw byte view of the object for offset writes
     (*(void**)this) = NiDefaultAVObjectPalette_vftable;
-    BSTScatterTableBase_dtor_00830(&base->unk18);  // 0x18 = embedded paletteMap member (src: GUESS (low))
+    BSTScatterTableBase_dtor_00830(&base->paletteMap);  // 0x18 = embedded paletteMap member (src: GUESS (low))
     (*(void**)this) = NiRefObject_vftable;
     _InterlockedDecrement(&NiRefObject_ms_uiObjects);
     if (flags & 1)

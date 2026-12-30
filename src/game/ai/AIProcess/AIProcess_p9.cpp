@@ -36,7 +36,7 @@ namespace {
 // Struct_140721400_handleRef: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140721400_handleRef {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* rootNode;  // 08  src: GUESS (medium)
 };
 }
 
@@ -116,7 +116,7 @@ namespace {
 // Struct_1407265c0_handle: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407265c0_handle {
     unsigned char _pad_0[0xD0];
-    char* unkD0;  // D0
+    char* equipType;  // D0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407265c0_handle) == 0xD8, "Struct_1407265c0_handle layout");
 }
@@ -340,7 +340,7 @@ NiNode* AIProcess::GetAttachmentNode(void** handleRef /* src: GUESS (low) */) {
     if (owner) {
         if ((*handleRef) == nullptr) return (NiNode*)owner->weaponNode;
         FixedStrings* fixedStrings = FixedStrings_GetSingleton();  // src: GUESS (medium) FixedStrings singleton
-        return BSUtilities_GetObjectByName(((Struct_140721400_handleRef*)(*(char**)handleRef))->unk08, &fixedStrings->weapon, true);
+        return BSUtilities_GetObjectByName(((Struct_140721400_handleRef*)(*(char**)handleRef))->rootNode, &fixedStrings->weapon, true);
     }
     return nullptr;
 }
@@ -554,7 +554,7 @@ void AIProcess::ComputeShouldUseTorch(Actor* actor /* src: GUESS (medium) */) {
         return;
     if ((actor->actorState2.weaponState & 0xe0u) >= 0x60 && (handle = (Struct_1407265c0_handle*)sub_14068ac40(actor)) != nullptr) {
         handle2 = (TESBoundObject*)handle;
-        BGSEquipSlot* key = (BGSEquipSlot*)(((BGSEquipType*)&handle->unkD0)->GetEquipSlot());  // class: GUESS (confidence: medium) (read, not recorded)
+        BGSEquipSlot* key = (BGSEquipSlot*)(((BGSEquipType*)&handle->equipType)->GetEquipSlot());  // class: GUESS (confidence: medium) (read, not recorded)
         if (this->GetEquippedItem(key))
             return;
     } else {

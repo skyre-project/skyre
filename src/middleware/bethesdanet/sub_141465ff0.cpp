@@ -6,9 +6,9 @@ namespace {
 // Struct_141465ff0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141465ff0_a1 {
     unsigned char _pad_0[0x11];
-    unsigned char unk11;  // 11
+    unsigned char isCancelled;  // 11  src: GUESS (low)
     unsigned char _pad_12[0xCE];
-    unsigned char unkE0[0x8];  // E0  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x8];  // E0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141465ff0_a1) == 0xE8, "Struct_141465ff0_a1 layout");
 }
@@ -27,9 +27,9 @@ struct ShGuard {
 
 extern "C" bool sub_141465ff0(Struct_141465ff0_a1* self /* src: GUESS (medium) */) {
     ShGuard g;
-    void* rbx = &self->unkE0;
+    void* rbx = &self->lock;
     g.p = rbx;
     if (rbx) ((void (*)(void*))bnet_SharedMutex_lock_shared)(rbx);
     bool isFinished = bnet_Task_IsFinished(self);
-    return isFinished && self->unk11;
+    return isFinished && self->isCancelled;
 }

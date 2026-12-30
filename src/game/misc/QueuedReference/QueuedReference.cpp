@@ -90,7 +90,7 @@ namespace {
 // Struct_140194880_unk2D0: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140194880_unk2D0 {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];  // 28
+    unsigned char refCount[0x8];  // 28  src: GUESS (medium)
 };
 }
 
@@ -98,7 +98,7 @@ namespace {
 // Struct_140194050_ref: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140194050_ref {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];  // 28
+    unsigned char refCount[0x8];  // 28  src: GUESS (medium)
 };
 }
 
@@ -132,7 +132,7 @@ static_assert(sizeof(Struct_140193680_unk40) == 0x1B, "Struct_140193680_unk40 la
 namespace {
 // Struct_1401944d0_collection: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401944d0_collection {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     void* queuedFile;                        // 08  src: GUESS (medium)
     void* owner;                        // 10  src: GUESS (medium)
     unsigned int queueIndex;                 // 18  src: GUESS (low)
@@ -166,7 +166,7 @@ namespace {
 // Struct_140194880_buf: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140194880_buf {
     unsigned char _pad_0[0x2D0];
-    long long unk2D0;  // 2D0
+    long long pendingTask;  // 2D0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140194880_buf) == 0x2D8, "Struct_140194880_buf layout");
 }
@@ -236,7 +236,7 @@ namespace {
 // Struct_140193270_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140193270_target {
     unsigned char _pad_0[0x40];
-    void* unk40;  // 40
+    void* baseForm;  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140193270_target) == 0x48, "Struct_140193270_target layout");
 }
@@ -431,7 +431,7 @@ char QueuedReference::Load3D() {
     if (target) {
         NiObject* outObj = nullptr;  // src: GUESS (medium)
         char buf[312];  // src: GUESS (low)
-        GetFarModelPath(buf, target->unk40);
+        GetFarModelPath(buf, target->baseForm);
         result = BSModelDB_Demand_c9560(buf, (char**)&outObj);
         if (result && outObj) {
             NiObject* clone = outObj->Clone();  // src: GUESS (high)
@@ -894,7 +894,7 @@ void QueuedReference::QueueAnimationData(long long* owner /* src: GUESS (medium)
         return;
 
     char collection[0x4d0];  // retail rsp+0x48..0x518: last dword store at +0x4c8  // src: GUESS (medium)
-    ((Struct_1401944d0_collection*)collection)->unk00 = vtbl_1417ef648;
+    ((Struct_1401944d0_collection*)collection)->vtbl = vtbl_1417ef648;
     ((Struct_1401944d0_collection*)collection)->queuedFile = 0;
     ((Struct_1401944d0_collection*)collection)->owner = this;
     ((Struct_1401944d0_collection*)collection)->queueIndex = (((QueuedReference*)((long long*)this))->taskKey >> 0x10) & 0xff;
@@ -1006,7 +1006,7 @@ void QueuedReference::QueueAnimationData(long long* owner /* src: GUESS (medium)
     }
     BSTArrayBase_dtor_e0ca0(&scrapArr.size);
 
-    ((Struct_1401944d0_collection*)collection)->unk00 = vtbl_1417ef648;
+    ((Struct_1401944d0_collection*)collection)->vtbl = vtbl_1417ef648;
     long long* obj = (long long*)((Struct_1401944d0_collection*)collection)->queuedFile;  // src: GUESS (medium)
     if (obj != 0) {
         QueuedFile_QueueMe(obj);  // retail 0x140194818: rcx = collection+8 ([rsp+0x50])
@@ -1059,9 +1059,9 @@ void QueuedReference::CreateAnimationGraph(long long* refHolder /* src: GUESS (l
                 }
             }
 
-            long long pendingTask = ((Struct_140194880_buf*)buf)->unk2D0;  // src: GUESS (low) refcounted temp handle
+            long long pendingTask = ((Struct_140194880_buf*)buf)->pendingTask;  // src: GUESS (low) refcounted temp handle
             if (pendingTask != 0) {
-                long prev = _InterlockedExchangeAdd((long*)&((Struct_140194880_unk2D0*)pendingTask)->unk28[0], -1);  // src: GUESS (medium) old refcount
+                long prev = _InterlockedExchangeAdd((long*)&((Struct_140194880_unk2D0*)pendingTask)->refCount[0], -1);  // src: GUESS (medium) old refcount
                 if (((prev - 1) & 0x3ff) == 0) {
                     long long base = pendingTask + 0x20;  // src: GUESS (low) embedded object to release
                     ((NiRefObject*)base)->DeleteThis();
@@ -1120,7 +1120,7 @@ long long QueuedReference::DoTaskFinishedWork(QueuedReference* self) {
     }
     if (result) {
         refHolder = result + 0x20;
-        result = (unsigned)_InterlockedDecrement((volatile long*)&((Struct_140194050_ref*)result)->unk28[0]);
+        result = (unsigned)_InterlockedDecrement((volatile long*)&((Struct_140194050_ref*)result)->refCount[0]);
         if ((result & 0x3FF) == 0)
             return ((long long (*)(long long))(*(const NiRefObject_vtbl**)refHolder)->DeleteThis)(refHolder);
     }

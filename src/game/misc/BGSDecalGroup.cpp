@@ -31,7 +31,7 @@ namespace {
 namespace {
 // Struct_140201670_ref: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140201670_ref {
-    Struct_140201670_unk00* unk00;      // 00
+    Struct_140201670_unk00* vtbl;      // 00  src: GUESS (medium)
     long refCount;                         // 08  src: GUESS (medium)
     unsigned char _pad_C[0x48];
     char isExcluded;  // 54  src: GUESS (low)
@@ -156,7 +156,7 @@ void BGSDecalGroup::SaveDecalGroup(BGSSaveGameBuffer* saveBuf /* src: GUESS (med
                 heldRef = ref;
                 if (!ref)
                     goto LABEL_11;
-                if ((char*)(*(void* (**)(void*))(ref->unk00)->unk10)(ref) == BSTempEffectSimpleDecal_ms_RTTI) {
+                if ((char*)(*(void* (**)(void*))(ref->vtbl)->unk10)(ref) == BSTempEffectSimpleDecal_ms_RTTI) {
                     heldRef = ref;
                     if (!ref || ref->isExcluded)
                         goto LABEL_11;

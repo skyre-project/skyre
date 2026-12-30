@@ -20,7 +20,7 @@ struct PathingRequest;
 namespace {
 // Struct_1404f2b30_outRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404f2b30_outRef {
-    void* unk00;  // 00
+    void* solution;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404f2b30_outRef) == 0x8, "Struct_1404f2b30_outRef layout");
 }
@@ -294,7 +294,7 @@ bool PathingRequestClosestGoal__PathBuilder::BuildPath(s64* pathRequest /* src: 
 
     bool found = (bestIdx != 0xFFFFFFFF);  // src: GUESS (high) true when a candidate was selected
     if (found) {
-        BSPathingSolution_CopyTo(vec.alloc.data + 0xB0ULL * bestIdx, outRef->unk00);
+        BSPathingSolution_CopyTo(vec.alloc.data + 0xB0ULL * bestIdx, outRef->solution);
         *(unsigned int*)(*pathRequest + 0x118) = bestIdx;
     }
 

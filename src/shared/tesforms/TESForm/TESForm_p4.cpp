@@ -77,7 +77,7 @@ struct Struct_1401e5860_table {
     unsigned char _pad_0[0xC];
     unsigned int capacity;  // 0C  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    void* unk18;  // 18
+    void* sentinel;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x8];
     void* slots;  // 28  src: GUESS (low)
 };
@@ -182,7 +182,7 @@ TESForm* TESForm::GetFormByNumericID(unsigned key /* src: GUESS (high) */) {
                         goto done;
                     }
                     slot = slot->next;
-                } while (slot != (Entry*)table->unk18);  // sentinel entry
+                } while (slot != (Entry*)table->sentinel);  // sentinel entry
             }
         }
     }

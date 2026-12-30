@@ -25,7 +25,7 @@ static_assert(sizeof(Struct_141465bf0_v5) == 0x18, "Struct_141465bf0_v5 layout")
 namespace {
 // Struct_141465bf0_v7: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141465bf0_v7 {
-    char* unk00;                        // 00
+    char* vtbl;                        // 00  src: GUESS (medium)
     int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
@@ -86,7 +86,7 @@ extern "C" unsigned long long sub_141465bf0(Struct_141465bf0_a1* subscription) {
         r = old - 1;
         if (old <= 1) {
             if (unk18) {
-                (*(void* (**)(void*, int))(unk18->unk00))(unk18, 0);
+                (*(void* (**)(void*, int))(unk18->vtbl))(unk18, 0);
                 if (g_bnet_ModDetails_dtor_pItem) {
                     void* f = g_bnet_ModDetails_dtor_ptr;
                     if (f) {

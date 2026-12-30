@@ -6,7 +6,7 @@
 namespace {
 // Struct_14143d090_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14143d090_self {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x21FB0];
     unsigned char jsonWriter[0x1070];     // 21FB8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned long long callback;        // 23028  src: GUESS (medium)
@@ -25,7 +25,7 @@ extern "C" char str_141af2028[];
 
 extern "C" void* sub_14143d090(Struct_14143d090_self* self, unsigned int service /* src: GUESS (low) */, void* path /* src: GUESS (low) */, int hasBody /* src: GUESS (low) */, unsigned long long* v /* src: GUESS (medium) */, unsigned char cacheable /* src: GUESS (low) */, unsigned char a7) {
     bnet_Request_ctor_d39a0(self, service, path, hasBody, cacheable, a7);
-    self->unk00 = bnet_Catalog_ListCategoryPathRequest_Base_vftable;
+    self->vtbl = bnet_Catalog_ListCategoryPathRequest_Base_vftable;
     JsonWriter_ctor_ffec0(&self->jsonWriter);
     self->callback = v[0];
     self->callbackDeleter = v[1];

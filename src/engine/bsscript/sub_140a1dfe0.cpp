@@ -19,7 +19,7 @@ struct MemoryManager;
 namespace {
 // Struct_140a1dfe0_removeFn: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a1dfe0_removeFn {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x20];
     long long unk28;                         // 28
     Struct_140a1dfe0_removeFn_unk30* unk30;  // 30
@@ -62,7 +62,7 @@ extern "C" long long sub_140a1dfe0(void** apVM /* name src: FO4_PDB */) {
     Struct_140a1dfe0_removeFn* applyFn = (Struct_140a1dfe0_removeFn*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (medium)
     if (applyFn) {
         BSScript_NF_util_NativeFunctionBase_ctor(applyFn, str_Apply, str_ShaderParticleGeometry, 0, 1);
-        applyFn->unk00 = vtbl_14199cdd8;
+        applyFn->vtbl = vtbl_14199cdd8;
         applyFn->nativeCallback = (void*)BGSShaderParticleGeometryData_Apply_Native;
         int savedTag = *tagSlot;  // src: GUESS (medium)
         *tagSlot = 0x14;
@@ -80,7 +80,7 @@ extern "C" long long sub_140a1dfe0(void** apVM /* name src: FO4_PDB */) {
     Struct_140a1dfe0_removeFn* removeFn = (Struct_140a1dfe0_removeFn*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (medium)
     if (removeFn) {
         BSScript_NF_util_NativeFunctionBase_ctor(removeFn, str_Remove, str_ShaderParticleGeometry, 0, 1);
-        removeFn->unk00 = vtbl_14199cdd8;
+        removeFn->vtbl = vtbl_14199cdd8;
         removeFn->nativeCallback = (void*)sub_140a1dfa0;
         int savedTag2 = *tagSlot;  // src: GUESS (medium)
         *tagSlot = 0x14;

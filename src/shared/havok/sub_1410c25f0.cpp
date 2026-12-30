@@ -9,7 +9,7 @@ namespace {
 // Struct_1410c25f0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410c25f0_entry {
     void* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1410c25f0_entry) == 0x10, "Struct_1410c25f0_entry layout");
@@ -33,7 +33,7 @@ extern "C" bool sub_1410c25f0(clib::BSTArray<void>* arr /* src: GUESS (high) */,
             for (unsigned long long i = n; i != 0; --i) {  // src: GUESS (medium) (loop counter over old elements)
                 Struct_1410c25f0_entry* entry = (Struct_1410c25f0_entry*)*elems;  // src: GUESS (medium) (NiPointer target)
                 // drop one reference; free the object when the count reaches zero
-                if (entry && _InterlockedExchangeAdd((volatile long*)&entry->unk08, -1) - 1 == 0) ((ReleaseFn)(*(const NiRefObject_vtbl**)((char*)entry))->DeleteThis)((char*)entry);
+                if (entry && _InterlockedExchangeAdd((volatile long*)&entry->refCount, -1) - 1 == 0) ((ReleaseFn)(*(const NiRefObject_vtbl**)((char*)entry))->DeleteThis)((char*)entry);
                 ++elems;
             }
         }

@@ -13,7 +13,7 @@ namespace {
 // Struct_1410b1e80_node: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410b1e80_node {
     unsigned char _pad_0[0x4];
-    float unk04;  // 04
+    float radius;  // 04  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410b1e80_node) == 0x8, "Struct_1410b1e80_node layout");
 }
@@ -51,7 +51,7 @@ bhkSerializable* bhkTriangleShape::GetOrCreateSerializable(bool* isNew /* src: G
         ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);  // src: GUESS (medium)
         u64* node = heap->Allocate(0x40, 0x10);  // src: GUESS (medium)
         *(unsigned*)node = 0;
-        ((Struct_1410b1e80_node*)node)->unk04 = g_bhkConvexVerticesShape_Create_af070_float;
+        ((Struct_1410b1e80_node*)node)->radius = g_bhkConvexVerticesShape_Create_af070_float;
         node[2] = 0;
         node[3] = 0;
         node[4] = 0;

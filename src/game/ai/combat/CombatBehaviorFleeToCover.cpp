@@ -24,7 +24,7 @@ namespace {
 // Struct_1408a05f0_g_tls_index: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1408a05f0_g_tls_index {
     unsigned char _pad_0[0x6A0];
-    char* combatThread;  // 6A0  src: GUESS (medium)
+    char* currentThread;  // 6A0  // src: LE_MAP (CombatBehaviorController::pCurrentThread)
 };
 }
 namespace {
@@ -282,7 +282,7 @@ void CombatBehaviorFleeToCover::Enter() {
     SKD_FN(1408a01f0);
     RefObj** coverNode = (RefObj**)this;
     ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[_tls_index];
-    Struct_1408a01f0_ctx* ctx = (Struct_1408a01f0_ctx*)*(char**)(*(char**)((char*)tls->unk6A0 + 0x158) + 0x20);
+    Struct_1408a01f0_ctx* ctx = (Struct_1408a01f0_ctx*)*(char**)(*(char**)((char*)tls->currentThread + 0x158) + 0x20);
 
     unsigned handleVal;
     char* ptrVal;
@@ -312,7 +312,7 @@ void CombatBehaviorFleeToCover::Enter() {
     float fMax = kFloat_Max;
     RefObj* obj1 = nullptr;
     if (mem88) {
-        char* ctx2 = *(char**)(*(char**)((char*)tls->unk6A0 + 0x158) + 0x20);
+        char* ctx2 = *(char**)(*(char**)((char*)tls->currentThread + 0x158) + 0x20);
         Temp813 tmp(ctx2, 1, fCombatFleeCoverMinDistance, fMax);
         obj1 = (RefObj*)mem88->Construct(tmp.buf);
     }
@@ -440,7 +440,7 @@ void CombatBehaviorFleeToCover::Update() {
         // States 1..3 are not handled here; only the TLS target is ascended.
         if ((unsigned int)(stateType - 1) > 2) {
             char** tlsBlock = (char**)__readgsqword(0x58);  // src: GUESS (medium)
-            Opaque_1408a05f0_obj* obj = (Opaque_1408a05f0_obj*)((Struct_1408a05f0_g_tls_index*)tlsBlock[g_tls_index])->combatThread;  // src: GUESS (medium)
+            Opaque_1408a05f0_obj* obj = (Opaque_1408a05f0_obj*)((Struct_1408a05f0_g_tls_index*)tlsBlock[g_tls_index])->currentThread;  // src: GUESS (medium)
             CombatBehaviorThread_Ascend(obj);
         }
     }

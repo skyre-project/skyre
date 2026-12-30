@@ -10,7 +10,7 @@ struct Struct_14146dc10_a1 {
     unsigned char _pad_0[0x180];
     unsigned long long unk180;  // 180
     unsigned char _pad_188[0x18];
-    unsigned char unk1A0[0x8];  // 1A0  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x8];  // 1A0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14146dc10_a1) == 0x1A8, "Struct_14146dc10_a1 layout");
 }
@@ -85,7 +85,7 @@ struct DeleterGuard {
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_14146dc10(Struct_14146dc10_a1* self /* src: GUESS (medium) */, void* out /* src: GUESS (medium) */, const __m128i* argument /* src: GUESS (medium) */) {
-    CsGuard lock((char*)&self->unk1A0);
+    CsGuard lock((char*)&self->lock);
 
     BigState st;
     st.f08 = self->unk180;

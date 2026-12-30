@@ -14,7 +14,7 @@ namespace {
 // Struct_140fc5de0_unk00: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140fc5de0_unk00 {
     unsigned char _pad_0[0x28];
-    void* unk28;  // 28
+    void* threadCount;  // 28  src: GUESS (low)
 };
 }
 
@@ -22,7 +22,7 @@ namespace {
 // Struct_140fc5de0_self: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140fc5de0_self {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* hazardPointers;  // 08  src: GUESS (medium)
 };
 }
 
@@ -52,9 +52,9 @@ struct Node {
 
 extern "C" void sub_140fc5de0(Struct_140fc49c0* self) {
     TagScopeP tag(4);  // src: GUESS (medium)
-    u32 n = **(u32**)&((Struct_140fc5de0_unk00*)(*(char**)self))->unk28 * 3;  // src: GUESS (medium)
+    u32 n = **(u32**)&((Struct_140fc5de0_unk00*)(*(char**)self))->threadCount * 3;  // src: GUESS (medium)
     Scrap buf((u64)n * 8);  // src: GUESS (medium)
-    crt_memcpy(buf.p, ((Struct_140fc5de0_self*)(*((char**)self)))->unk08, (u64)n * 8);
+    crt_memcpy(buf.p, ((Struct_140fc5de0_self*)(*((char**)self)))->hazardPointers, (u64)n * 8);
     Node* kept = 0;  // src: GUESS (medium)
     u32 count = 0;  // src: GUESS (medium)
     while (Node* nd = ((Node*)self->head)) {  // src: GUESS (medium)

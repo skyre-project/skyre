@@ -107,8 +107,8 @@ namespace {
 // Struct_1408dc6a0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408dc6a0_entry {
     unsigned char _pad_0[0x20];
-    Struct_1408dc6a0_unk20* unk20;      // 20
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
+    Struct_1408dc6a0_unk20* handleRefObject;      // 20  src: GUESS (medium)
+    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408dc6a0_entry) == 0x30, "Struct_1408dc6a0_entry layout");
 }
@@ -230,8 +230,8 @@ void CombatPathDestinationRefs::SaveGame(BGSSaveGameBuffer* stream /* src: GUESS
             buf->WriteTag3((unsigned long long)refObj);
             if (entry) {
                 // Last reference dropped: call the entry's release slot.
-                if ((_InterlockedDecrement((volatile long*)&entry->unk28) & 0x3FF) == 0)
-                    ((NiRefObject*)&entry->unk20)->DeleteThis();
+                if ((_InterlockedDecrement((volatile long*)&entry->refCount) & 0x3FF) == 0)
+                    ((NiRefObject*)&entry->handleRefObject)->DeleteThis();
             }
             buf->SaveDataEndian((const void*)(base + offset + 4), 4u);
             offset += 8;

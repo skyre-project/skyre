@@ -9,7 +9,7 @@ namespace {
 // Struct_140c28fa0_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c28fa0_a1 {
     unsigned char _pad_0[0x20];
-    char* unk20;  // 20
+    char* hkpShapeContainerVtbl;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c28fa0_a1) == 0x28, "Struct_140c28fa0_a1 layout");
 }
@@ -32,7 +32,7 @@ extern "C" void** sub_140c28fa0(hkpMeshShape* self) {
     }
     self->subparts.data = 0;
     self->subparts.capacityAndFlags = 0x80000000;
-    ((Struct_140c28fa0_a1*)self)->unk20 = hkpShapeContainer_vftable;
+    ((Struct_140c28fa0_a1*)self)->hkpShapeContainerVtbl = hkpShapeContainer_vftable;
     void* vt = hkBaseObject_vftable;
     *(void**)self = vt;
     return (void**)vt;

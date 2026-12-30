@@ -7,7 +7,7 @@ namespace {
 // Struct_1405fa6f0_DAT_1432049c0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405fa6f0_DAT_1432049c0 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char requestList[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405fa6f0_DAT_1432049c0) == 0x10, "Struct_1405fa6f0_DAT_1432049c0 layout");
 }
@@ -38,7 +38,7 @@ extern "C" void FreeBlockAndNull(OwnedText* text);  // 14010d6a0: frees the text
 extern "C" void sub_1405fa6f0(int id, void* key, void* context) {
     Record record;
     BSStringRecord_InitEmpty(&record);
-    if (BNETRequestList_Take(((Struct_1405fa6f0_DAT_1432049c0*)g_pRequester)->unk08, key, &record))
+    if (BNETRequestList_Take(((Struct_1405fa6f0_DAT_1432049c0*)g_pRequester)->requestList, key, &record))
         sub_1405f9440(g_pRequester, id, &record, context);
     FreeBlockAndNull(&record.second);
     FreeBlockAndNull(&record.first);

@@ -6,7 +6,7 @@
 namespace {
 // Struct_14030a040_outSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14030a040_outSlot {
-    void* unk00;  // 00
+    void* iterator;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14030a040_outSlot) == 0x8, "Struct_14030a040_outSlot layout");
 }
@@ -27,8 +27,8 @@ extern "C" void** sub_14030a040(clib::BSTArray<void>* self /* src: GUESS (medium
         count = --*(int*)&self->size;
     }
     if (count)
-        outSlot->unk00 = &((unsigned long long*)self->data)[(unsigned)index];
+        outSlot->iterator = &((unsigned long long*)self->data)[(unsigned)index];
     else
-        outSlot->unk00 = 0;
+        outSlot->iterator = 0;
     return (void**)outSlot;  // src: GUESS (low)
 }

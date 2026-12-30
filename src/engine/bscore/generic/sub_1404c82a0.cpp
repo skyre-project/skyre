@@ -20,9 +20,9 @@ static_assert(sizeof(Struct_1404c82a0_entry) == 0x48, "Struct_1404c82a0_entry la
 namespace {
 // Struct_1404c82a0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404c82a0_node {
-    unsigned int unk00;  // 00
+    unsigned int formID;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    long long unk08;                    // 08
+    long long navMeshInfo;                    // 08  src: GUESS (low)
     long long next;                    // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404c82a0_node) == 0x18, "Struct_1404c82a0_node layout");
@@ -58,8 +58,8 @@ extern "C" __int64 sub_1404c82a0(_A0xd3a8acba__ClearPrecomputedPathFlag* ctx /* 
             Struct_1404c82a0_node* node = (Struct_1404c82a0_node*)(nodes + 0x18LL * (bucket & (unsigned int)(mgr->infoMap.capacity - 1)));  // src: GUESS (medium)
             for (bool done = node->next == 0; !done;
                  done = ((__int64)node == (long long)mgr->infoMap.sentinel)) {  // src: GUESS (low)
-                if (node->unk00 == formId) {
-                    entry = (Struct_1404c82a0_entry*)node->unk08;
+                if (node->formID == formId) {
+                    entry = (Struct_1404c82a0_entry*)node->navMeshInfo;
                     break;
                 }
                 node = (Struct_1404c82a0_node*)node->next;

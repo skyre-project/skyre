@@ -5,7 +5,7 @@ namespace {
 // Struct_14010d970_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14010d970_self {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_14010d970_self) == 0x18, "Struct_14010d970_self layout");
 }
@@ -16,7 +16,7 @@ extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
 extern "C" void sub_14010d970(Struct_14010d970_self* self) {
   try {
     ClearRecordPool((void**)self, true);
-    BSTArrayBase_dtor_e0ca0((char*)&self->unk10);
+    BSTArrayBase_dtor_e0ca0((char*)&self->count);
   } catch (...) {
     throw;
   }

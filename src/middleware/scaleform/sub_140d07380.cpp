@@ -9,7 +9,7 @@ namespace {
 // Struct_140d07380_reloadedPinSet: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140d07380_reloadedPinSet {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long nextInChain;  // 10  src: GUESS (low)
 };
 }
 
@@ -17,7 +17,7 @@ namespace {
 // Struct_140d07380_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d07380_v4 {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long hashMask;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d07380_v4) == 0x10, "Struct_140d07380_v4 layout");
 }
@@ -38,10 +38,10 @@ extern "C" void** sub_140d07380(GFxResourceLib* self, char flags) {
     Struct_140d07380_v4* pinSet = (Struct_140d07380_v4*)self->PinSet;
     if (pinSet) {
         long long offset = 0;
-        long long remaining = pinSet->unk08 + 1;
+        long long remaining = pinSet->hashMask + 1;
         do {
             char* reloadedPinSet = (char*)self->PinSet;
-            if (((Struct_140d07380_reloadedPinSet*)((char*)reloadedPinSet + offset))->unk10 != -2)
+            if (((Struct_140d07380_reloadedPinSet*)((char*)reloadedPinSet + offset))->nextInChain != -2)
                 *(long long*)(reloadedPinSet + offset + 0x10) = -2;
             offset += 0x10;
             --remaining;

@@ -17,7 +17,7 @@ namespace {
 // Struct_141179d20_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141179d20_node {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* baseRTTI;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141179d20_node) == 0x10, "Struct_141179d20_node layout");
 }
@@ -42,7 +42,7 @@ extern "C" char sub_141179d20(DebugText* self /* src: GUESS (medium) */) {
     if (!hit) {
         char* child = *(char**)&self->printDataCount;  // src: GUESS (low)
         if (child) {
-            for (Struct_141179d20_node* node = (Struct_141179d20_node*)(*(void* (**)(void*))(*(char**)child + 0x10))(child); node; node = (Struct_141179d20_node*)node->unk08) {  // src: GUESS (low)
+            for (Struct_141179d20_node* node = (Struct_141179d20_node*)(*(void* (**)(void*))(*(char**)child + 0x10))(child); node; node = (Struct_141179d20_node*)node->baseRTTI) {  // src: GUESS (low)
                 if ((char*)node == NiNode_ms_RTTI)
                     break;
             }

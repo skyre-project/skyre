@@ -8,7 +8,7 @@ namespace {
 // Struct_1407a2420_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407a2420_self {
     unsigned char _pad_0[0x28];
-    unsigned int unk28;  // 28
+    unsigned int count;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407a2420_self) == 0x2C, "Struct_1407a2420_self layout");
 }
@@ -31,7 +31,7 @@ extern "C" unsigned sub_1407a2420(Struct_1407a2420_self* self /* src: GUESS (med
         functor.vt = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_32_vftable;
         functor.owner = self;
         unsigned cap = *(unsigned*)self & 0x7FFFFFFFu;  // src: GUESS (medium) low 31 bits of first dword
-        return BSTArrayBase_AddUninitialized(&self->unk28, &functor, cap, 8);
+        return BSTArrayBase_AddUninitialized(&self->count, &functor, cap, 8);
     } catch (...) {
         throw;
     }

@@ -50,7 +50,7 @@ struct TagScope_140f194a0 {
 void* NiTriStrips::Clone(void* kCloning /* name src: FO4_PDB */) {
     SKD_FN(140f19370);
     ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
-    int* tagSlot = (int*)&tlsBase->allocTag;  // src: GUESS (medium) TLS tag slot
+    int* tagSlot = (int*)&tlsBase->memContext;  // src: GUESS (medium) TLS tag slot
     TagScope tag(tagSlot);  // src: GUESS (low) RAII restore of the TLS tag
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
@@ -235,7 +235,7 @@ NiTriStrips* NiTriStrips::DeletingDtor(unsigned int deleteFlags /* src: GUESS (h
 NiTriStrips* NiTriStrips::CreateObject() {
     SKD_FN(140f194a0);
     ModuleTlsBlock* base = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[(*(int*)&g_tls_index)];  // src: GUESS (medium)
-    TagScope_140f194a0 tag((int*)&base->allocTag);  // src: GUESS (medium)
+    TagScope_140f194a0 tag((int*)&base->memContext);  // src: GUESS (medium)
     if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
     // MemoryManager::GetThreadScrapHeap

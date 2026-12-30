@@ -51,11 +51,11 @@ static_assert(sizeof(Struct_1405aafa0_functor) == 0x10, "Struct_1405aafa0_functo
 struct Struct_1405aafa0_content {
     void** vtbl;  // 00
     unsigned char _pad_8[0xD8];
-    Struct_1405aafa0_entry* unkE0;  // E0  // src: GUESS (confidence: medium) (entry array data)
+    Struct_1405aafa0_entry* contentIds;  // E0  // src: GUESS (confidence: medium) (entry array data); name src: GUESS (medium)
     unsigned char _pad_e8[0x8];
     unsigned int count;  // F0  // src: GUESS (confidence: medium) (entry count); name src: GUESS (low)
 };
-static_assert(offsetof(Struct_1405aafa0_content, unkE0) == 0xE0, "Struct_1405aafa0_content layout");
+static_assert(offsetof(Struct_1405aafa0_content, contentIds) == 0xE0, "Struct_1405aafa0_content layout");
 static_assert(offsetof(Struct_1405aafa0_content, count) == 0xF0, "Struct_1405aafa0_content layout");
 }
 
@@ -111,7 +111,7 @@ extern "C" void sub_1405aafa0(Opaque_1405aafa0_contentKey* key /* src: GUESS (hi
     if (content && ContentReady(content)) {
         unsigned int count = content->count;
         if (count) {
-            Struct_1405aafa0_entry* src = content->unkE0;
+            Struct_1405aafa0_entry* src = content->contentIds;
             Struct_1405aafa0_entry* end = src + count;
             for (; src != end; ++src) {
                 Struct_1405aafa0_entry local;

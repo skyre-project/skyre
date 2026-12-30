@@ -6,7 +6,7 @@
 namespace {
 // Struct_140e9ec10_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e9ec10_v6 {
-    char* unk00;                        // 00
+    char* vtbl;                        // 00  src: GUESS (medium)
     int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
@@ -62,7 +62,7 @@ extern "C" __int64 sub_140e9ec10(Struct_140e9ec10_a1* self) {
             (*(void (**)(void*, void*))(*(char**)unk58 + 0x58))(unk58, &e->changeHandler);
             Struct_140e9ec10_v6* texture = (Struct_140e9ec10_v6*)e->texture;
             if (_InterlockedExchangeAdd((volatile long*)&texture->refCount, -1) == 1 && texture)
-                (*(void (**)(void*, int))(texture->unk00))(texture, 1);
+                (*(void (**)(void*, int))(texture->vtbl))(texture, 1);
             e->texture = 0;
         }
         e->unk78 = 0;

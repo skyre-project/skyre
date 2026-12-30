@@ -24,7 +24,7 @@ namespace {
 // Struct_14036fbe0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14036fbe0_self {
     unsigned char _pad_0[0xC8];
-    unsigned int unkC8;  // C8
+    unsigned int stateFlags;  // C8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14036fbe0_self) == 0xCC, "Struct_14036fbe0_self layout");
 }
@@ -92,7 +92,7 @@ extern "C" bool sub_14036fbe0(SCRIPT_PARAMETER* params /* src: GUESS (high) */, 
                     if (target) {
                         FaceTargetData faceRequest;  // src: GUESS (medium) (mode plus target position)
                         // Flag bits 0x1c0000 select the facing mode
-                        unsigned int flags = ((Struct_14036fbe0_self*)self)->unkC8 & 0x1c0000;  // src: GUESS (medium)
+                        unsigned int flags = ((Struct_14036fbe0_self*)self)->stateFlags & 0x1c0000;  // src: GUESS (medium)
                         int mode = 3;  // src: GUESS (medium)
                         if (flags == 0 || flags == 0x140000) {
                             mode = 2;

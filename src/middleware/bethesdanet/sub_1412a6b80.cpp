@@ -18,7 +18,7 @@ static_assert(sizeof(Struct_1412a6b80_v6) == 0x18, "Struct_1412a6b80_v6 layout")
 namespace {
 // Struct_1412a6b80_v7: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412a6b80_v7 {
-    char* unk00;                        // 00
+    char* vtbl;                        // 00  src: GUESS (medium)
     unsigned char refCount[0x4];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     int weakCount;                          // 0C  src: GUESS (medium)
 };
@@ -28,7 +28,7 @@ static_assert(sizeof(Struct_1412a6b80_v7) == 0x10, "Struct_1412a6b80_v7 layout")
 namespace {
 // Struct_1412a6b80_v5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412a6b80_v5 {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     int refCount;                          // 08  src: GUESS (medium)
     int weakCount;                          // 0C  src: GUESS (medium)
     unsigned char authInfo[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
@@ -63,7 +63,7 @@ extern "C" void** sub_1412a6b80(char* object /* src: GUESS (low) */, void** auth
             if (newAuthInfo) {
                 newAuthInfo->refCount = 1;
                 newAuthInfo->weakCount = 1;
-                newAuthInfo->unk00 = std_Ref_count_obj_bnet_Account_SteamExternalAuthInfo_vftable;
+                newAuthInfo->vtbl = std_Ref_count_obj_bnet_Account_SteamExternalAuthInfo_vftable;
                 bnet_SteamExternalAuthInfo_ctor(&newAuthInfo->authInfo, ticket, size);
             } else {
                 authInfo = 0;
@@ -73,9 +73,9 @@ extern "C" void** sub_1412a6b80(char* object /* src: GUESS (low) */, void** auth
             authOut[1] = authInfo;
             if (controlBlock) {
                 if (_InterlockedExchangeAdd((volatile long*)&controlBlock->refCount, -1) == 1) {
-                    (*(void (**)(char*))(controlBlock->unk00))((char*)controlBlock);
+                    (*(void (**)(char*))(controlBlock->vtbl))((char*)controlBlock);
                     if (_InterlockedExchangeAdd((volatile long*)&controlBlock->weakCount, -1) == 1)
-                        (*(void (**)(char*))(controlBlock->unk00 + 8))((char*)controlBlock);
+                        (*(void (**)(char*))(controlBlock->vtbl + 8))((char*)controlBlock);
                 }
             }
         }

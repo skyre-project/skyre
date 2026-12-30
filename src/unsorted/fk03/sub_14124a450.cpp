@@ -12,16 +12,16 @@ struct Struct_14124a450_base_el {
 namespace {
 // Struct_14124a450_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14124a450_self {
-    int unk00;  // 00
+    int capacityAndFlags;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char entries[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14124a450_self) == 0x10, "Struct_14124a450_self layout");
 }
 
 extern "C" void* sub_14124a450(Struct_14124a450_self* self, unsigned int index) {
-    char* base = (char*)&self->unk08;
-    if (self->unk00 >= 0)
+    char* base = (char*)&self->entries;
+    if (self->capacityAndFlags >= 0)
         base = *(char**)base;
     return (char*)&((Struct_14124a450_base_el*)base)[index];
 }

@@ -7,7 +7,7 @@ namespace {
 // Struct_140d70ad0_e: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140d70ad0_e {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08
+    unsigned char stringRecord[0x8];  // 08  src: GUESS (low)
 };
 }
 
@@ -32,6 +32,6 @@ extern "C" void sub_140d70ad0(const char* self, u64 stringRecord /* src: GUESS (
     t.f = recordFlags;
     Elem24 e;
     e.tag = 2;
-    memcpy((char*)&((Struct_140d70ad0_e*)(&e))->unk08[0], &t, 16);
+    memcpy((char*)&((Struct_140d70ad0_e*)(&e))->stringRecord[0], &t, 16);
     GMsgFormat_AddFormatterRecord((unsigned long long*)(self + 0x40), &e);
 }

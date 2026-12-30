@@ -40,7 +40,7 @@ static_assert(sizeof(Struct_140cf3700_node) == 0x14, "Struct_140cf3700_node layo
 namespace {
 // Struct_140cf3700_obj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140cf3700_obj {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     void* stringNode;                        // 10  src: GUESS (medium)
@@ -136,10 +136,10 @@ extern "C" void sub_140cf3700(GFxMovieRoot* root /* src: GUESS (low) */, GASEnvi
         void** heap = (void**)root->pHeap;
         Struct_140cf3700_obj* obj = (Struct_140cf3700_obj*)(char*)((GMemoryHeap*)heap)->vtbl->Alloc_A((GMemoryHeap*)heap, 2ull * len + 0x1F, 0);
         tag->Type = 0x45;
-        obj->unk00 = GRefCountImplCore_vftable;
+        obj->vtbl = GRefCountImplCore_vftable;
         obj->stringNode = node;
         _ReadWriteBarrier();
-        obj->unk00 = DAT_141a235b0;
+        obj->vtbl = DAT_141a235b0;
         obj->refCount = 1;
         ++node->refCount;
         char* copy = (char*)&obj->wideText;

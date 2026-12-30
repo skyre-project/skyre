@@ -7,8 +7,8 @@
 namespace {
 // Struct_140ab3df0_block: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ab3df0_block {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* vtbl;                        // 00  src: GUESS (medium)
+    unsigned int sizeAndRefCount;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140ab3df0_block) == 0x10, "Struct_140ab3df0_block layout");
@@ -30,7 +30,7 @@ extern "C" void* sub_140ab3df0() {
     hkMemoryRouter* tlsBlock = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);  // src: GUESS (medium) thread-local block from TLS slot
     char* allocator = (char*)tlsBlock->heap;  // src: GUESS (medium) allocator stored at TLS+0x58
     Struct_140ab3df0_block* block = (Struct_140ab3df0_block*)((hkMemoryAllocator*)allocator)->blockAlloc(0x10);  // src: GUESS (medium) 0x10-byte block from allocator vfunc+8
-    block->unk08 = 0x1ffff;  // src: GUESS (medium) tag value stored at offset 8
-    block->unk00 = hkDummySingleton_vftable;  // src: GUESS (medium) vptr of hkDummySingleton
+    block->sizeAndRefCount = 0x1ffff;  // src: GUESS (medium) tag value stored at offset 8
+    block->vtbl = hkDummySingleton_vftable;  // src: GUESS (medium) vptr of hkDummySingleton
     return block;  // src: GUESS (low) freshly initialised hkDummySingleton
 }

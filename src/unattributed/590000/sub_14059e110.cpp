@@ -12,8 +12,8 @@ struct MemoryManager;
 namespace {
 // Struct_14059e110_header: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14059e110_header {
-    int unk00;                          // 00
-    int unk04;                          // 04
+    int width;                          // 00  src: GUESS (medium)
+    int height;                          // 04  src: GUESS (medium)
     void* buffer;                        // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14059e110_header) == 0x10, "Struct_14059e110_header layout");
@@ -31,8 +31,8 @@ extern "C" void* sub_14059e110(int w /* src: GUESS (medium) */, int h /* src: GU
     s64 i = 0;  // src: GUESS (medium) byte index for fill loop
     if (header) {
         header->buffer = 0;
-        header->unk00 = w;
-        header->unk04 = h;
+        header->width = w;
+        header->height = h;
         int size = 4 * h * w;  // src: GUESS (medium) byte count, 4 bytes per pixel
         if (size > 0) {
             if (MemoryManager_Instance_uiinitFence != 2)

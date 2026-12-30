@@ -8,8 +8,8 @@ namespace {
 // Struct_140cbdac0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cbdac0_a1 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0xC];           // 10  src: SHAPE (embedded object: address only)
-    int unk1C;                          // 1C
+    unsigned char allocations[0xC];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    int capacityAndFlags;                          // 1C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cbdac0_a1) == 0x20, "Struct_140cbdac0_a1 layout");
 }
@@ -36,8 +36,8 @@ extern "C" char DAT_1420bce00[];
 
 }  // namespace
 extern "C" __int64 sub_140cbdac0(Struct_140cbdac0_a1* self /* src: GUESS (medium) */, __int64 allocation /* src: GUESS (low) */, int size /* src: GUESS (low) */) {
-    ArrData* unk10 = (ArrData*)&self->unk10;
-    if (unk10->count == (self->unk1C & 0x3FFFFFFF))
+    ArrData* unk10 = (ArrData*)&self->allocations;
+    if (unk10->count == (self->capacityAndFlags & 0x3FFFFFFF))
         hkArrayUtil_reserveMore((void***)hkContainerTempAllocator_s_alloc, unk10, 0x10);
     Struct_140cbdac0_v6* allocationEntry = &unk10->data[(__int64)unk10->count];
     unsigned int result = unk10->count + 1;

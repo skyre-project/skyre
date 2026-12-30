@@ -237,9 +237,9 @@ namespace {
 // Struct_14104f0a0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14104f0a0_self {
     unsigned char _pad_0[0xC6EC];
-    unsigned int unkC6EC;  // C6EC
+    unsigned int pendingConstraintCount;  // C6EC  src: GUESS (low) (field of bhkWorld)
     unsigned char _pad_C6F0[0x4];
-    unsigned int unkC6F4;  // C6F4
+    unsigned int pendingAddEntityCount;  // C6F4  src: GUESS (low) (field of bhkWorld)
 };
 static_assert(sizeof(Struct_14104f0a0_self) == 0xC6F8, "Struct_14104f0a0_self layout");
 }
@@ -696,8 +696,8 @@ void bhkWorld::AddBatchedConstraints() {
     SKD_FN(14104f0a0);
     Owner* self = (Owner*)this;
     TagScope_14104f0a0 tag(0x32);  // src: GUESS (medium) (scopes the alloc tag for the flush)
-    unsigned& count = ((Struct_14104f0a0_self*)self)->unkC6EC;  // src: GUESS (medium) (pending entry count)
-    if (count && ((Struct_14104f0a0_self*)self)->unkC6F4 == 0) {
+    unsigned& count = ((Struct_14104f0a0_self*)self)->pendingConstraintCount;  // src: GUESS (medium) (pending entry count)
+    if (count && ((Struct_14104f0a0_self*)self)->pendingAddEntityCount == 0) {
         if (count >= 200) count = 200;
         hkpWorld* target = (hkpWorld*)(((bhkSerializable*)self)->GetWorld1());  // src: GUESS (medium) (release target from vfunc +0x138)
         if (target) {

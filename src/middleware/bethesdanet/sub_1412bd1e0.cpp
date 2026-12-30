@@ -10,7 +10,7 @@ namespace {
 // Struct_1412bd1e0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412bd1e0_a1 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char callable[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1412bd1e0_a1) == 0x10, "Struct_1412bd1e0_a1 layout");
 }
@@ -33,7 +33,7 @@ struct Holder {
 
 extern "C" void* sub_1412bd1e0(Struct_1412bd1e0_a1* self /* src: GUESS (medium) */, unsigned long long* out /* src: GUESS (medium) */, void* buffer /* src: GUESS (medium) */, unsigned long long room /* src: GUESS (medium) */) {
     Holder h;
-    Pair* p = (Pair*)bnet_std_Functional_ctor_baf20(&h, &self->unk08, buffer, room);
+    Pair* p = (Pair*)bnet_std_Functional_ctor_baf20(&h, &self->callable, buffer, room);
     out[0] = p->a;
     out[1] = p->b;
     p->a = 0;

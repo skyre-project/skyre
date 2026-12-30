@@ -8,7 +8,7 @@ namespace {
 // Struct_140916ba0_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140916ba0_obj {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140916ba0_obj) == 0x10, "Struct_140916ba0_obj layout");
 }
@@ -37,7 +37,7 @@ extern "C" unsigned sub_140916ba0(clib::BSTArray<void>* self, Opaque_140916ba0_o
     if (idx != 0xFFFFFFFF) {
         ((void**)self->data)[idx] = obj;
         if (obj)
-            _InterlockedIncrement((volatile long*)((Struct_140916ba0_obj*)obj)->unk08);  // refcount field at +8
+            _InterlockedIncrement((volatile long*)((Struct_140916ba0_obj*)obj)->refCount);  // refcount field at +8
     }
     return idx;
 }

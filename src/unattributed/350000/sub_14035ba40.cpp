@@ -9,7 +9,7 @@ namespace {
 // Struct_14035ba40_subObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14035ba40_subObj {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+    unsigned char actorData[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14035ba40_subObj) == 0x38, "Struct_14035ba40_subObj layout");
 }
@@ -25,7 +25,7 @@ extern "C" char sub_14035ba40() {
         // Actor::GetLevel(refr) is called through a cast; the result is bumped by one before use.
         unsigned short nextLevel = ((unsigned short (*)(char*))Actor_GetLevel)((char*)refr);  // src: GUESS (medium)
         nextLevel++;
-        TESActorBaseData_SetLevel((TESActorBaseData*)&subObj->unk30, (char*)(size_t)nextLevel);
+        TESActorBaseData_SetLevel((TESActorBaseData*)&subObj->actorData, (char*)(size_t)nextLevel);
     }
     return 1;
 }

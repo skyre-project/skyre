@@ -32,7 +32,7 @@ static_assert(sizeof(Struct_140e0cc70_a1) == 0x3F0, "Struct_140e0cc70_a1 layout"
 namespace {
 // Struct_140e0cc70_v11: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e0cc70_v11 {
-    Struct_140e0cc70_unk00* unk00;  // 00
+    Struct_140e0cc70_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x48];
     long long buttonScaleGrid;                    // 50  src: GUESS (low)
     long long spriteScaleGrid;                    // 58  src: GUESS (low)
@@ -96,7 +96,7 @@ extern "C" __int64 sub_140e0cc70(Struct_140e0cc70_a1* loadProcess /* src: GUESS 
     Struct_140e0cc70_v11* resource = out.obj;
     if (!resource)
         return result;
-    if (((*(int (**)(void*))(resource->unk00)->unk10)(resource) & 0xFF00) == 0x8400) {
+    if (((*(int (**)(void*))(resource->vtbl)->unk10)(resource) & 0xFF00) == 0x8400) {
         result = resource->buttonScaleGrid;
         if (!result) {
             key = 0x108;
@@ -104,7 +104,7 @@ extern "C" __int64 sub_140e0cc70(Struct_140e0cc70_a1* loadProcess /* src: GUESS 
             resource->buttonScaleGrid = result;
         }
     } else {
-        result = (*(int (**)(void*))(resource->unk00)->unk10)(resource) & 0xFF00;
+        result = (*(int (**)(void*))(resource->vtbl)->unk10)(resource) & 0xFF00;
         if ((int)result != 0x8100)
             goto LABEL_21;
         result = resource->spriteScaleGrid;

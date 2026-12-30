@@ -25,7 +25,7 @@ extern "C" __int64 sub_14089da50(void) {
         } s;  // src: GUESS (medium) base pointer and displacement pair
     } pair;  // src: GUESS (low) holds the 16-byte load of the two fields
     ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium) per-thread TLS block
-    Struct_14089da50_ctx* ctx = (Struct_14089da50_ctx*)tlsBlock->unk6A0;  // src: GUESS (low) context object from TLS block
+    Struct_14089da50_ctx* ctx = (Struct_14089da50_ctx*)tlsBlock->currentThread;  // src: GUESS (low) context object from TLS block
     pair.v = _mm_loadu_si128((__m128i*)&ctx->unk128);
     if (pair.s.base)
         return *(__int64*)pair.s.base + pair.s.disp;

@@ -52,7 +52,7 @@ namespace {
 // Struct_140276cc0_boundData: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140276cc0_boundData {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int boundMaxYZ;  // 08  src: GUESS (low)
 };
 }
 
@@ -60,7 +60,7 @@ namespace {
 // Struct_140276cc0_boundData_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140276cc0_boundData_b {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int boundMaxYZ;  // 08  src: GUESS (low)
 };
 }
 
@@ -1160,8 +1160,8 @@ uint32_t TESBoundObject::CopyBoundData(TESNPC* src) {
     TESNPC* self = (TESNPC*)this;
     // boundData starts at +0x20; the qword and the dword at +0x28 both sit inside it
     *(uint64_t*)&self->boundData = *(const uint64_t*)&src->boundData;
-    uint32_t copied = ((Struct_140276cc0_boundData*)(&src->boundData))->unk08;  // src: GUESS (medium) dword value that is copied and returned
-    ((Struct_140276cc0_boundData_b*)(&self->boundData))->unk08 = copied;
+    uint32_t copied = ((Struct_140276cc0_boundData*)(&src->boundData))->boundMaxYZ;  // src: GUESS (medium) dword value that is copied and returned
+    ((Struct_140276cc0_boundData_b*)(&self->boundData))->boundMaxYZ = copied;
     return copied;  // src: GUESS (low)
 }
 

@@ -23,7 +23,7 @@ namespace {
 // Struct_140fe2ff0_a2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140fe2ff0_a2 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char resourceStream[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BSIStream)
 };
 static_assert(sizeof(Struct_140fe2ff0_a2) == 0x10, "Struct_140fe2ff0_a2 layout");
 }
@@ -242,7 +242,7 @@ unsigned BSMultiStreamInstanceTriShape::AddGroup(Opaque_140fe2ff0_a2* stream /* 
     f.lo = 0;
     f.hi = 0;
     f.v15 = 0;
-    BSIOStreamTraits_Read((char*)((Struct_140fe2ff0_a2*)stream)->unk08, &f.lo, 0x24);
+    BSIOStreamTraits_Read((char*)((Struct_140fe2ff0_a2*)stream)->resourceStream, &f.lo, 0x24);
     if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
     BSMultiBoundAABB* mem = (BSMultiBoundAABB*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (medium)

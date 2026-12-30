@@ -23,7 +23,7 @@ namespace {
 // Struct_14033aad0_curRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14033aad0_curRef {
     unsigned char _pad_0[0x28];
-    int unk28;  // 28
+    int refCount;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14033aad0_curRef) == 0x2C, "Struct_14033aad0_curRef layout");
 }
@@ -32,9 +32,9 @@ namespace {
 // Struct_14033aad0_threadData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14033aad0_threadData {
     unsigned char _pad_0[0x600];
-    char unk600;  // 600
+    char systemOutput;  // 600  // src: LE_MAP (Script::m_bSystemOutput)
     unsigned char _pad_601[0x1F];
-    void* questObj;  // 620  src: GUESS (low)
+    void* scopeQuest;  // 620  // src: LE_MAP (Script::pScopeQuest)
 };
 static_assert(sizeof(Struct_14033aad0_threadData) == 0x628, "Struct_14033aad0_threadData layout");
 }
@@ -74,7 +74,7 @@ extern "C" bool sub_14033aad0(TESObjectREFR* self /* src: GUESS (medium) */, uns
     aliasRefHolder.p = 0;
     BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&globalHandle, &aliasRefHolder.p);
     Struct_14033aad0_threadData* threadData = (Struct_14033aad0_threadData*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (low)
-    TESQuest* questObj = (TESQuest*)threadData->questObj;  // src: GUESS (low)
+    TESQuest* questObj = (TESQuest*)threadData->scopeQuest;  // src: GUESS (low)
     if (questObj) {
         // Resolve the alias handle, then swap the held ref if the quest now points elsewhere.
         questObj->GetAliasedRef(refHandle, aliasId);
@@ -83,7 +83,7 @@ extern "C" bool sub_14033aad0(TESObjectREFR* self /* src: GUESS (medium) */, uns
         char* prevRef = aliasRefHolder.p;  // src: GUESS (medium)
         if (prevRef != (char*)curRef) {
             if (curRef)
-                _InterlockedIncrement((volatile long*)&curRef->unk28);
+                _InterlockedIncrement((volatile long*)&curRef->refCount);
             aliasRefHolder.p = (char*)curRef;
             if (prevRef)
                 release_ref(prevRef);
@@ -93,7 +93,7 @@ extern "C" bool sub_14033aad0(TESObjectREFR* self /* src: GUESS (medium) */, uns
     }
     if (CompareRefFilteredCurrentLocations(self, (TESObjectREFR*)aliasRefHolder.p, other))
         *((unsigned long long*)outResult) = 0x3FF0000000000000ULL;  // 1.0
-    if (threadData->unk600)
+    if (threadData->systemOutput)
         ConsoleLog_PrintLine(g_pConsoleLog, "IsInSameCurrentLocAsRefAlias >> %0.2f", *(double*)outResult);
     bool r = true;
     return r;

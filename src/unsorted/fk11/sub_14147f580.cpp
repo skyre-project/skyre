@@ -41,7 +41,7 @@ static_assert(sizeof(Struct_14147f580_pC0) == 0x40, "Struct_14147f580_pC0 layout
 namespace {
 // Struct_14147f580_mem: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14147f580_mem {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned long long unk08;           // 08
     unsigned short unk10;               // 10
     unsigned char _pad_12[0x6];
@@ -248,17 +248,17 @@ extern "C" void* sub_14147f580(
 
     mem->unk08 = 0;
     mem->unk10 = 0;
-    mem->unk00 = vtbl_141b20a08;
+    mem->vtbl = vtbl_141b20a08;
     mem->unk18 = 0;
     mem->totalSize = *sizePtr;
 
     new ((char*)&mem->lockedState) Sub28(&fn_ctx);
     void* lock_ptr = new ((char*)&mem->lock) Sub38();
 
-    mem->unk00 = vtbl_141b20a48;
+    mem->vtbl = vtbl_141b20a48;
     new ((char*)&mem->unk40) Sub40();
 
-    mem->unk00 = vtbl_141b20a88;
+    mem->vtbl = vtbl_141b20a88;
     mem->unk40 = vtbl_141b20ac8;
     mem->limitA = limitA;
     mem->limitB = limitB;

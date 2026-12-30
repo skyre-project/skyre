@@ -14,7 +14,7 @@ namespace {
 // Struct_140dbdfd0_unk118_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140dbdfd0_unk118_h {
     unsigned char _pad_0[0xA80];
-    unsigned char unkA80[0x8];  // A80
+    unsigned char keyboardStates[0x8];  // A80  src: GUESS (medium)
 };
 }
 
@@ -29,7 +29,7 @@ namespace {
 // Struct_140dbdfd0_v9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dbdfd0_v9 {
     unsigned char _pad_0[0x118];
-    unsigned char unk118[0x8];  // 118  src: SHAPE (embedded object: address only)
+    unsigned char movieRoot[0x8];  // 118  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dbdfd0_v9) == 0x120, "Struct_140dbdfd0_v9 layout");
 }
@@ -59,10 +59,10 @@ extern "C" void sub_140dbdfd0(GASFnCall* fnCall, GASFnCall* unusedArg /* src: GU
         if (keyboardIndex >= 4) {
             isBitSetAtOffset = 0;
         } else {
-            char* unk118 = (char*)&thisPtr->unk118;
+            char* unk118 = (char*)&thisPtr->movieRoot;
             if (!thisPtr)
                 unk118 = (char*)0x138;
-            char* keyboardState = (char*)ARRAY_ELEMENT(Struct_140dbdfd0_unk118_el, ((Struct_140dbdfd0_unk118_h*)(*(char**)unk118))->unkA80, keyboardIndex);
+            char* keyboardState = (char*)ARRAY_ELEMENT(Struct_140dbdfd0_unk118_el, ((Struct_140dbdfd0_unk118_h*)(*(char**)unk118))->keyboardStates, keyboardIndex);
             if (keyboardState)
                 isBitSetAtOffset = sub_140ded420(keyboardState, savedKeyCode);
             else

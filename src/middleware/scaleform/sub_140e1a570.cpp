@@ -7,7 +7,7 @@ namespace {
 // Struct_140e1a570_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e1a570_p {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* pages;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e1a570_p) == 0x20, "Struct_140e1a570_p layout");
 }
@@ -30,7 +30,7 @@ extern "C" float sub_140e1a570(GFxFontDataCompactedSwf* self, unsigned int glyph
     unsigned int tableOffset = self->glyphTableOffset + 8 * glyphIndex + 4;
     Out o;
     o.p = self->fontBytes;
-    char** t = (char**)((Struct_140e1a570_p*)o.p)->unk18;
+    char** t = (char**)((Struct_140e1a570_p*)o.p)->pages;
     unsigned int w = rd(t, tableOffset + 3);
     w = (w << 8) | rd(t, tableOffset + 2);
     w = (w << 8) | rd(t, tableOffset + 1);

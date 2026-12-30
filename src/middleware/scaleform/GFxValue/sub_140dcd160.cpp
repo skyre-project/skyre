@@ -7,7 +7,7 @@ namespace {
 // Struct_140dcd160_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dcd160_v4 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140dcd160_v4) == 0x18, "Struct_140dcd160_v4 layout");
@@ -20,9 +20,9 @@ extern "C" GVClass_141a37a48* sub_140dcd160(GVClass_141a37a48* self, char flags)
     *(void**)self = GASSharedObjectPtr_vftable;
     Struct_140dcd160_v4* unk08 = (Struct_140dcd160_v4*)self->unk08;
     if (unk08) {
-        unsigned unk10 = unk08->unk10;
+        unsigned unk10 = unk08->refCount;
         if (unk10 & 0x3ffffff) {
-            unk08->unk10 = unk10 - 1;
+            unk08->refCount = unk10 - 1;
             GRefCountBaseGC_323_ReleaseInternal((char*)unk08);
         }
     }

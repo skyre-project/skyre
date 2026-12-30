@@ -9,7 +9,7 @@ namespace {
 // Struct_140789c50_arr: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140789c50_arr {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long capacity;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140789c50_arr) == 0x10, "Struct_140789c50_arr layout");
 }
@@ -28,7 +28,7 @@ extern "C" void sub_140789c50(clib::BSTArray<void>* arr /* src: GUESS (medium) *
     f.arr = arr;
     unsigned idx;  // src: GUESS (medium)
     try {
-        idx = BSTArrayBase_AddUninitialized(&arr->size, &f, (int)((Struct_140789c50_arr*)arr)->unk08, 8);
+        idx = BSTArrayBase_AddUninitialized(&arr->size, &f, (int)((Struct_140789c50_arr*)arr)->capacity, 8);
     } catch (...) { throw; }
     if (idx != 0xffffffff) {
         ((long long*)arr->data)[(unsigned long long)idx] = (long long)obj;

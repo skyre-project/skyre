@@ -7,7 +7,7 @@ namespace {
 struct Struct_140e3e570_entry {
     unsigned char _pad_0[0x18];
     void* payloadRc;                        // 18  src: GUESS (low)
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
+    unsigned char entries[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e3e570_entry) == 0x28, "Struct_140e3e570_entry layout");
 }
@@ -32,7 +32,7 @@ extern "C" void sub_140e3e570(char* entries /* src: GUESS (medium) */, u64 count
     do {
         Struct_140e3e570_entry* entry = (Struct_140e3e570_entry*)*slot;  // src: GUESS (medium)
         if (entry) {
-            DestroyEntryArray(&entry->unk20);
+            DestroyEntryArray(&entry->entries);
             int* payloadRc = (int*)entry->payloadRc;  // src: GUESS (medium) refcount header of payload
             if (payloadRc != 0) {
                 *payloadRc = *payloadRc - 1;

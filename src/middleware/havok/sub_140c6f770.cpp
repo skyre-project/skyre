@@ -9,7 +9,7 @@ namespace {
 // Struct_140c6f770_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c6f770_a1 {
     unsigned char _pad_0[0x100];
-    unsigned char unk100[0x8];  // 100  src: SHAPE (embedded object: address only)
+    unsigned char blockNames[0x8];  // 100  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c6f770_a1) == 0x108, "Struct_140c6f770_a1 layout");
 }
@@ -30,7 +30,7 @@ extern "C" void* sub_140c6f770(Struct_140c6d970* self /* src: GUESS (medium) */)
     char nameStorage[24];
     void* text = hkXmlStreamParser_getBlockName(self, nameStorage);
     void* blockName = Reader_getString(self, text);
-    ArrData* unk100 = (ArrData*)((Struct_140c6f770_a1*)self)->unk100;
+    ArrData* unk100 = (ArrData*)((Struct_140c6f770_a1*)self)->blockNames;
     if (unk100->count == (int)(unk100->flags & 0x3fffffff))
         hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, unk100, 8);
     void** r = unk100->data;

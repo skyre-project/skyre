@@ -7,7 +7,7 @@ namespace {
 // Struct_140d5a280_p3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d5a280_p3 {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* binding;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d5a280_p3) == 0x20, "Struct_140d5a280_p3 layout");
 }
@@ -27,7 +27,7 @@ extern "C" void* sub_140d5a280(GFxFontHandle* t, Struct_140dfb620* fontManager /
     *(void**)&t->pSourceMovieDef = movie;
     *(long long*)((unsigned char*)&t->GlyphOffsetX) = 0;
     if (str) {
-        void* r = ((void* (*)(void*))(*(void***)resource->unk18)[0x78 / 8])(resource->unk18);
+        void* r = ((void* (*)(void*))(*(void***)resource->binding)[0x78 / 8])(resource->binding);
         if (GString_CompareNoCase(r, str)) BSFixedString_Set((unsigned*)t + 6, str);
     }
     return t;

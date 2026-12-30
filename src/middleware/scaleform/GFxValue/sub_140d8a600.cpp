@@ -15,7 +15,7 @@ namespace {
 // Struct_140d8a600_tf: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d8a600_tf {
     unsigned char _pad_0[0x80];
-    unsigned char unk80[0x8];  // 80  src: SHAPE (embedded object: address only)
+    unsigned char documentView[0x8];  // 80  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d8a600_tf) == 0x88, "Struct_140d8a600_tf layout");
 }
@@ -102,7 +102,7 @@ extern "C" void sub_140d8a600(GASFnCall* fnCall /* src: GUESS (medium) */) {
     Val* lineArgument = GASFnCall_Arg((char*)fnCall, 0);
     int lineIdx = GASValue_ToInt32(lineArgument, (char*)fnCall->Env);
     if (lineIdx >= 0) {
-        char* pDocAddr = tf ? (char*)&tf->unk80 : (char*)0x118;
+        char* pDocAddr = tf ? (char*)&tf->documentView : (char*)0x118;
         LineMetrics metrics;
         if (GFxTextDocView_GetLineMetrics(*(long long*)pDocAddr, lineIdx, (int*)&metrics)) {
             GASEnvironment* env = fnCall->Env;

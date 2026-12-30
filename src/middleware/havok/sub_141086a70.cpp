@@ -8,7 +8,7 @@ namespace {
 // Struct_141086a70_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141086a70_a1 {
     unsigned char _pad_0[0x98];
-    void* unk98;  // 98
+    void* mesh;  // 98  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141086a70_a1) == 0xA0, "Struct_141086a70_a1 layout");
 }
@@ -48,8 +48,8 @@ extern "C" void sub_141086a70(__m128* boxState /* src: GUESS (low) */, __m128* m
         maxB = kVec4_Neg3p40282e38_Neg3p40282e38_Neg3p40282e38_0;
         *boundsOut = minB;
         boundsOut[1] = maxB;
-        MeshData* mesh = (MeshData*)((Struct_141086a70_a1*)boxState)->unk98;
-        for (uint32_t i = 0; i < mesh->numVerts; mesh = (MeshData*)((Struct_141086a70_a1*)boxState)->unk98) {
+        MeshData* mesh = (MeshData*)((Struct_141086a70_a1*)boxState)->mesh;
+        for (uint32_t i = 0; i < mesh->numVerts; mesh = (MeshData*)((Struct_141086a70_a1*)boxState)->mesh) {
             float* v = mesh->verts + i * 3;
             __m128 pt;
             pt.m128_f32[0] = v[0];

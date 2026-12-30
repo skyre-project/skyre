@@ -32,7 +32,7 @@ extern "C" char sub_140367430(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, 
     unsigned tlsSlot = g_tls_index;  // src: GUESS (medium)
     ModuleTlsBlock* tlsData = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[tlsSlot];  // src: GUESS (medium)
     // TLS debug flag 0x600 gates the item-type log line
-    if (tlsData->unk600) {
+    if (tlsData->systemOutput) {
         ConsoleLog* logger = (ConsoleLog*)g_pConsoleLog;  // src: GUESS (low)
         void* itemTypeName = TESObjectREFR_GetBaseFullName(form);  // src: GUESS (medium)
         ConsoleLog_PrintLine(logger, "'%s' item type %.0f", itemTypeName, *outValue);

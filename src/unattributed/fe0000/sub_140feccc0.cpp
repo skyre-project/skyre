@@ -5,8 +5,8 @@
 namespace {
 // Struct_140feccc0_array: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140feccc0_array {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* vtbl;                        // 00  src: GUESS (medium)
+    void* entries;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140feccc0_array) == 0x10, "Struct_140feccc0_array layout");
 }
@@ -15,8 +15,8 @@ extern "C" char DAT_141a6e9f0[];
 
 extern "C" void sub_140feccc0(Struct_140feccc0_array* array /* src: GUESS (medium) */) {
     try {
-        array->unk00 = NiTArray_NiNode_Ptr_vftable;
-        crt_NiFree((char*)array->unk08);
+        array->vtbl = NiTArray_NiNode_Ptr_vftable;
+        crt_NiFree((char*)array->entries);
     } catch (...) {
         throw;
     }

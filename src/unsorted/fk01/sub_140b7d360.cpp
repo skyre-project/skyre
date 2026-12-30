@@ -8,9 +8,9 @@ namespace {
 // Struct_140b7d360_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b7d360_p {
     unsigned char _pad_0[0x6];
-    unsigned short unk06;  // 06
+    unsigned short numContactPoints;  // 06  src: GUESS (low)
     unsigned char _pad_8[0x2];
-    unsigned char unk0A;  // 0A
+    unsigned char stride;  // 0A  src: GUESS (medium)
     unsigned char _pad_B[0x1];
 };
 static_assert(sizeof(Struct_140b7d360_p) == 0xC, "Struct_140b7d360_p layout");
@@ -22,5 +22,5 @@ extern "C" hkpContactPointProperties* /* src: LE_MAP */ sub_140b7d360(hkpSimpleC
     if (v == 0xFF)
         return nullptr;
     Struct_140b7d360_p* p = (Struct_140b7d360_p*)contactManager->contactConstraintData.atom;
-    return (hkpContactPointProperties*)(&((char*)p)[32ULL * p->unk06 + 0x30] + (int16_t)v * (int)p->unk0A);
+    return (hkpContactPointProperties*)(&((char*)p)[32ULL * p->numContactPoints + 0x30] + (int16_t)v * (int)p->stride);
 }

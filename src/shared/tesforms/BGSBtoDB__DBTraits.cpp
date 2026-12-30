@@ -15,8 +15,8 @@ namespace {
 // Struct_1405048a0_owner: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405048a0_owner {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
-    unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
+    unsigned char diffuse[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char normal[0x8];           // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405048a0_owner) == 0x20, "Struct_1405048a0_owner layout");
 }
@@ -61,8 +61,8 @@ void BGSBtoDB__DBTraits::Create(void** streamSource /* src: GUESS (low) */, long
     stateBlock[0] = (long long)BSStream_vftable;
     stateBlock[0xC5] = 0;
     stateBlock[0xC4] = 0;
-    BSResource_WaitForStreamReady(((Struct_1405048a0_owner*)owner)->unk10, true);
-    BSResource_WaitForStreamReady(((Struct_1405048a0_owner*)owner)->unk18, true);
+    BSResource_WaitForStreamReady(((Struct_1405048a0_owner*)owner)->diffuse, true);
+    BSResource_WaitForStreamReady(((Struct_1405048a0_owner*)owner)->normal, true);
     if (((BSStream*)((NiStream*)stateBlock))->Load_140fd1530((const char*)path, (void**)resStream)) {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);

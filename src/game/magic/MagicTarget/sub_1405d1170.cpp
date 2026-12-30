@@ -8,7 +8,7 @@ struct EffectSetting;
 namespace {
 // Struct_1405d1170_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405d1170_node {
-    void* unk00;                        // 00
+    void* activeEffect;                        // 00  src: GUESS (medium)
     void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405d1170_node) == 0x10, "Struct_1405d1170_node layout");
@@ -23,9 +23,9 @@ extern "C" char* sub_1405d1170(char* container /* src: GUESS (medium) */, char* 
     node = (Struct_1405d1170_node*)result;
     if (result) {
         do {
-            if (!node->next && !node->unk00)
+            if (!node->next && !node->activeEffect)
                 break;
-            item = (ActiveEffect*)node->unk00;
+            item = (ActiveEffect*)node->activeEffect;
             matches = true;
             if (filter) {
                 if (!item->IsCaster(filter))

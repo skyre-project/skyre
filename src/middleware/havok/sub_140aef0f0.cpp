@@ -14,7 +14,7 @@ static_assert(sizeof(Struct_140aef0f0_unk00) == 0x38, "Struct_140aef0f0_unk00 la
 namespace {
 // Struct_140aef0f0_obj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140aef0f0_obj {
-    Struct_140aef0f0_unk00* unk00;  // 00
+    Struct_140aef0f0_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x40];
     char isEnabled;  // 48  src: GUESS (medium)
     unsigned char _pad_49[0x7];
@@ -36,7 +36,7 @@ extern "C" void sub_140aef0f0(void* a, Struct_140aef0f0_obj* obj, Rec* r, Opaque
         l.a = r->a;
         l.b = r->b;
         l.c = r->c;
-        (*(void (**)(void*, void*, Rec*))(obj->unk00)->unk30)(obj, a, &l);
+        (*(void (**)(void*, void*, Rec*))(obj->vtbl)->unk30)(obj, a, &l);
         return;
     }
     hkbModifierUtils_deactivateIfNeeded(a, obj, d);

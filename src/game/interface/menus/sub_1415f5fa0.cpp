@@ -22,7 +22,7 @@ static_assert(sizeof(Struct_1415f5fa0_unk00) == 0x48, "Struct_1415f5fa0_unk00 la
 namespace {
 // Struct_1415f5fa0_target: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415f5fa0_target {
-    Struct_1415f5fa0_unk00* unk00;  // 00
+    Struct_1415f5fa0_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0xA0];
     float fontSize;  // A8  src: GUESS (low) (field of UI_Text3)
     unsigned char _pad_AC[0x2C];
@@ -102,6 +102,6 @@ extern "C" long long* sub_1415f5fa0(s64* out /* src: GUESS (medium) */) {
     Struct_1415f5fa0_target* target3 = (Struct_1415f5fa0_target*)(*out);  // src: GUESS (low)
     rect = *(const Rect*)kVec4_1420_1730_1920_1820;
     // vtable slot +0x40 (index 8) called with a rect
-    (*(void (**)(void*, const Rect*))(target3->unk00)->unk40)(target3, &rect);
+    (*(void (**)(void*, const Rect*))(target3->vtbl)->unk40)(target3, &rect);
     return out;  // src: GUESS (low)
 }

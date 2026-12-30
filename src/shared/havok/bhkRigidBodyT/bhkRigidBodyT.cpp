@@ -19,7 +19,7 @@ namespace {
 // Struct_141080e60_srcHeldSlot: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_141080e60_srcHeldSlot {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* userData;  // 10  src: GUESS (medium)
 };
 }
 
@@ -36,7 +36,7 @@ namespace {
 // Struct_141081520_a0: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_141081520_a0 {
     unsigned char _pad_0[0x40];
-    unsigned char unk40[0x8];  // 40
+    unsigned char rotation[0x8];  // 40  src: GUESS (low) (field of bhkRigidBodyT)
 };
 }
 
@@ -53,7 +53,7 @@ namespace {
 // Struct_141080e60_srcHeld: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141080e60_srcHeld {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char collidableShape[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_141080e60_srcHeld) == 0x28, "Struct_141080e60_srcHeld layout");
 }
@@ -73,9 +73,9 @@ namespace {
 // Struct_141081250_object: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141081250_object {
     unsigned char _pad_0[0x50];
-    float unk50;  // 50
+    float translation;  // 50  src: GUESS (medium)
     unsigned char _pad_54[0xC];
-    float unk60;  // 60
+    float rotation;  // 60  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141081250_object) == 0x64, "Struct_141081250_object layout");
 }
@@ -84,7 +84,7 @@ namespace {
 // Struct_1410817a0_outTransform: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410817a0_outTransform {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+    unsigned char translation[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410817a0_outTransform) == 0x38, "Struct_1410817a0_outTransform layout");
 }
@@ -92,7 +92,7 @@ static_assert(sizeof(Struct_1410817a0_outTransform) == 0x38, "Struct_1410817a0_o
 namespace {
 // Struct_141081040_clone: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141081040_clone {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x18];
     unsigned short world;  // 20  src: GUESS (low) (field of bhkRigidBodyT)
     unsigned char _pad_22[0x6];
@@ -168,10 +168,10 @@ bhkRigidBodyT* bhkRigidBodyT::Construct(bhkRefObject* src /* src: GUESS (medium)
     heldObj = src->referencedObject;
     heldObj->AddReference();
     srcHeld = (Struct_141080e60_srcHeld*)src->referencedObject;
-    srcHeldSlot = (char*)&srcHeld->unk20;
+    srcHeldSlot = (char*)&srcHeld->collidableShape;
     if (!srcHeld)
         srcHeldSlot = 0;
-    if (srcHeldSlot && *(void**)srcHeldSlot && (innerObj = (NiRefObject*)((Struct_141080e60_srcHeldSlot*)(*(char**)srcHeldSlot))->unk10) != 0) {
+    if (srcHeldSlot && *(void**)srcHeldSlot && (innerObj = (NiRefObject*)((Struct_141080e60_srcHeldSlot*)(*(char**)srcHeldSlot))->userData) != 0) {
         refCounter = (volatile __int32*)&(*(unsigned char(*)[8])(&innerObj->_refCount));
         _InterlockedIncrement((volatile long*)refCounter);
     } else {
@@ -209,7 +209,7 @@ NiObject* bhkRigidBodyT::CreateClone(void* source__p /* src: GUESS (medium) */) 
     Struct_141081040_clone* clone = (Struct_141081040_clone*)mem;  // src: GUESS (medium)
     if (mem) {
         mem->Construct_14105c530();
-        clone->unk00 = bhkRigidBodyT_vftable;
+        clone->vtbl = bhkRigidBodyT_vftable;
         clone->world = 0;
         ++g_bhkRigidBodyT_count;
     } else {
@@ -249,8 +249,8 @@ void bhkRigidBodyT::SaveBinary(NiStream* stream /* src: GUESS (high) */) {
     unsigned char flag;  // src: GUESS (medium) out-param filled by vf2F, passed back to vf2B
     // vf2F returns the target object that receives the copied blocks
     Struct_141081250_object* object = (Struct_141081250_object*)this->CreateCinfo((bool*)&flag);  // src: GUESS (medium)
-    _mm_storeu_ps(&object->unk50, _mm_loadu_ps((float*)this->translation));
-    _mm_storeu_ps(&object->unk60, _mm_loadu_ps((float*)this->rotation));
+    _mm_storeu_ps(&object->translation, _mm_loadu_ps((float*)this->translation));
+    _mm_storeu_ps(&object->rotation, _mm_loadu_ps((float*)this->rotation));
     this->bhkRigidBody::SaveBinary(stream);
     return (void)(((long long (*)(void*, unsigned char))(*(const bhkRigidBodyT_vtbl**)this)->KillCinfo)(this, flag));
 }
@@ -353,7 +353,7 @@ void bhkRigidBodyT::SetPositionAndRotation(char* a_position /* src: GUESS (mediu
 char* bhkRigidBodyT::GetTransform(char* outTransform /* src: GUESS (medium) */) {
     SKD_FN(1410817a0);
     char quat[24];  // src: GUESS (medium) (filled by vf34, passed as second arg to sub_140aa3f40)
-    this->GetPosition(((Struct_1410817a0_outTransform*)outTransform)->unk30);
+    this->GetPosition(((Struct_1410817a0_outTransform*)outTransform)->translation);
     this->GetRotation(quat);
     hkRotation_set((float*)outTransform, (const float*)quat);  // src: GUESS (low)
     return outTransform;  // src: GUESS (low)
@@ -406,7 +406,7 @@ void bhkRigidBodyT::SetRotation_141081520(const float* newRotPtr /* src: GUESS (
     SKD_FN(141081520);
     bhkRigidBody* self = (bhkRigidBody*)this;
     __m128 newRot = _mm_loadu_ps(newRotPtr);
-    __m128 curRot = _mm_loadu_ps((const float*)&((Struct_141081520_a0*)self)->unk40[0]);
+    __m128 curRot = _mm_loadu_ps((const float*)&((Struct_141081520_a0*)self)->rotation[0]);
 
     __m128 crossTermA = _mm_mul_ps(_mm_shuffle_ps(curRot, curRot, 0xD2), _mm_shuffle_ps(newRot, newRot, 0xC9));
     __m128 crossTermB = _mm_mul_ps(_mm_shuffle_ps(curRot, curRot, 0xC9), _mm_shuffle_ps(newRot, newRot, 0xD2));
@@ -461,7 +461,7 @@ bhkRigidBodyT* bhkRigidBodyT::Create_141080f80() {
 bhkRigidBodyT* bhkRigidBodyT::Create_1410818a0() {
     SKD_FN(1410818a0);
     ModuleTlsBlock** tlsBlock = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium)
-    int* tagSlot = (int*)&tlsBlock[g_tls_index]->allocTag;  // src: GUESS (medium)
+    int* tagSlot = (int*)&tlsBlock[g_tls_index]->memContext;  // src: GUESS (medium)
     TagScope_1410818a0 tagGuard(tagSlot);  // src: GUESS (low)
     bhkRigidBodyT* obj;  // src: GUESS (high)
     if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)

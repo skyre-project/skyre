@@ -8,7 +8,7 @@ namespace {
 // Struct_140422e90_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140422e90_entry {
     unsigned char _pad_0[0xC];
-    float unk0C;  // 0C
+    float duration;  // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140422e90_entry) == 0x10, "Struct_140422e90_entry layout");
 }
@@ -69,7 +69,7 @@ extern "C" char sub_140422e90(BSFaceGenKeyframeMultiple* self, Struct_140422e90_
         if (entry) {
             char* keyframe = (char*)(*(void* (**)(char*))(*(char**)entry + 0x28))((char*)entry);  // src: GUESS (low)
             if (keyframe) {
-                accumTime = accumTime + entry->unk0C;
+                accumTime = accumTime + entry->duration;
                 BSFaceGenKeyframeList_Insert(accumTime, self, containerA3, keyframe);
                 (*(void (**)(char*, char*, float, bool, bool))(*(char**)keyframe + 0x18))(keyframe, (char*)entry, 1.0f, true, false);
             }

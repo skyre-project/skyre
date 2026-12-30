@@ -48,7 +48,7 @@ namespace {
 // Struct_1407ff590_storedHandle: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1407ff590_storedHandle {
     unsigned char _pad_0[0x2];
-    unsigned short unk02;  // 02
+    unsigned short systemGroup;  // 02  src: GUESS (medium)
 };
 }
 
@@ -56,7 +56,7 @@ namespace {
 // Struct_140800e00_data_objectReference: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140800e00_data_objectReference {
     unsigned char _pad_0[0x80];
-    unsigned int unk80;  // 80
+    unsigned int flags;  // 80  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140800e00_data_objectReference) == 0x84, "Struct_140800e00_data_objectReference layout");
 }
@@ -421,7 +421,7 @@ unsigned Projectile::GetCollisionGroup() {
         if (refr->formType == 0x3e)
             candidate = refr;
         if (candidate && !Actor_IsOnHorse((char*)candidate)) {
-            group = ((Struct_1407ff590_storedHandle*)(refr->GetCollisionFilter(&storedHandle)))->unk02;  // src: GUESS (low)
+            group = ((Struct_1407ff590_storedHandle*)(refr->GetCollisionFilter(&storedHandle)))->systemGroup;  // src: GUESS (low)
             goto LABEL_14;
         }
         if (rootObj) {
@@ -486,7 +486,7 @@ bool Projectile::HandleSpellCollision(TESObjectREFR* target /* src: GUESS (mediu
             float outValue = 0.0f;  // src: GUESS (low) (out value from sub_1406d7f70)
             handled = Actor_CheckWardPower((char*)actor, (char*)ownerActor, this->spell, &outValue, 0);  // src: GUESS (low)
             if (handled && ((int (*)(char*))(*(const MagicItem_vtbl**)((char*)this->spell))->GetCastingType)((char*)this->spell) != 2 &&  // class: GUESS (confidence: medium) (read, not recorded)
-                (((Struct_140800e00_data_objectReference*)this->data.objectReference)->unk80 & 0x7f0000) != 0x40000) {
+                (((Struct_140800e00_data_objectReference*)this->data.objectReference)->flags & 0x7f0000) != 0x40000) {
                 this->Kill();
             } else if (outValue > 0.0f) {
                 *hit = true;

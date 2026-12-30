@@ -4,7 +4,7 @@
 namespace {
 // Struct_140ed7840_lockHandle: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ed7840_lockHandle {
-    void* unk00;  // 00
+    void* lock;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ed7840_lockHandle) == 0x8, "Struct_140ed7840_lockHandle layout");
 }
@@ -13,5 +13,5 @@ extern "C" void BSReadWriteLock_UnlockForRead(void* p);  // 140ce3510
 
 // Scope-guard cleanup: releases the read lock only if it was actually taken.
 extern "C" void sub_140ed7840(Struct_140ed7840_lockHandle* lockHandle /* src: GUESS (low) */) {
-    if (lockHandle->unk00 != nullptr) BSReadWriteLock_UnlockForRead(lockHandle->unk00);
+    if (lockHandle->lock != nullptr) BSReadWriteLock_UnlockForRead(lockHandle->lock);
 }

@@ -6,7 +6,7 @@
 namespace {
 // Struct_141292df0_self: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of BSPlatform::BSBNETFile::download, field names from there)
 struct Struct_141292df0_self {
-    char* unk00;                        // 00
+    char* vtbl;                        // 00  src: GUESS (medium)
     unsigned char fileName[0x10];          // 08  src: SHAPE (embedded object: address only)
     unsigned char contentId[0x28];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char unk40[0x18];          // 40  src: SHAPE (embedded object: address only)
@@ -24,7 +24,7 @@ extern "C" void BSPlatform_ContentId_dtor(char* self);  // 14125ad10
 
 extern "C" void sub_141292df0(Struct_141292df0_self* self) {
     try {
-        self->unk00 = BSPlatform_BSBNETFile_download_vftable;
+        self->vtbl = BSPlatform_BSBNETFile_download_vftable;
         BSPlatform_BSBNETFile_download_Clear((char*)self);
         FreeBlockAndNull((void**)&self->unk70);
         FreeBlockAndNull((void**)&self->unk58);

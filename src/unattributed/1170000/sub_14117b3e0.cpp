@@ -12,10 +12,10 @@ struct Opaque_14117b3e0_child;
 namespace {
 // Struct_14117b3e0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14117b3e0_self {
-    unsigned long long unk00;  // 00
+    unsigned long long identifier;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
     unsigned long long tagged;           // 10  src: GUESS (low)
-    void* unk18;                        // 18
+    void* refObject;                        // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14117b3e0_self) == 0x20, "Struct_14117b3e0_self layout");
 }
@@ -26,7 +26,7 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" void sub_14117b3e0(Struct_14117b3e0_self* obj /* src: GUESS (high) */) {
     try {
         Struct_14117b3e0_self* self = obj;
-        Opaque_14117b3e0_child* child = (Opaque_14117b3e0_child*)self->unk18;  // src: GUESS (medium) (field at +0x18 passed to release helper)
+        Opaque_14117b3e0_child* child = (Opaque_14117b3e0_child*)self->refObject;  // src: GUESS (medium) (field at +0x18 passed to release helper)
         if (child)
             RefCountImpl_Release(child);
         uintptr_t tagged = self->tagged;  // src: GUESS (low) (low 2 bits masked off, so tagged)
@@ -37,7 +37,7 @@ extern "C" void sub_14117b3e0(Struct_14117b3e0_self* obj /* src: GUESS (high) */
             GMemoryHeap* allocator = GMemory_pGlobalHeap;  // src: GUESS (low) (global dispatched through vtable slot 0x60)
             allocator->vtbl->Free(allocator, (char*)rc - 8);
         }
-        self->unk00 = -2;
+        self->identifier = -2;
     } catch (...) {
         throw;
     }

@@ -23,8 +23,8 @@ namespace {
 // Struct_1407cf2a0_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407cf2a0_refObj {
     unsigned char _pad_0[0x20];
-    Struct_1407cf2a0_unk20* unk20;      // 20
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
+    Struct_1407cf2a0_unk20* handleRefObject;      // 20  src: GUESS (medium)
+    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407cf2a0_refObj) == 0x30, "Struct_1407cf2a0_refObj layout");
 }
@@ -49,9 +49,9 @@ char IdleDialogueExitHandler::executeHandler(Actor* ctx /* src: GUESS (low) */) 
             target->SetupSpecialIdle(ctx, 0x40, specialIdle, 1, 1, (long long)refObj);
         if (refObj) {
             // release the refcounted result; destroy when the count drops to zero
-            long old = _InterlockedExchangeAdd((volatile long*)&refObj->unk28, -1);
+            long old = _InterlockedExchangeAdd((volatile long*)&refObj->refCount, -1);
             if (((unsigned)(old - 1) & 0x3ff) == 0)
-                ((NiRefObject*)&refObj->unk20)->DeleteThis();
+                ((NiRefObject*)&refObj->handleRefObject)->DeleteThis();
         }
     }
     return 1;

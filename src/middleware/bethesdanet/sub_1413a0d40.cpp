@@ -10,7 +10,7 @@ namespace {
 // Struct_1413a0d40_c: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413a0d40_c {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413a0d40_c) == 0xC, "Struct_1413a0d40_c layout");
 }
@@ -59,7 +59,7 @@ extern "C" char* sub_1413a0d40(Struct_14134dc00* self, void** sessionPair /* src
     tokenSession[1] = 0;
     Struct_1413a0d40_c* c = (Struct_1413a0d40_c*)sessionPair[1];
     if (c) {
-        _InterlockedIncrement((volatile long*)&c->unk08);
+        _InterlockedIncrement((volatile long*)&c->refCount);
         c = (Struct_1413a0d40_c*)sessionPair[1];
     }
     tokenSession[0] = sessionPair[0];
@@ -73,7 +73,7 @@ extern "C" char* sub_1413a0d40(Struct_14134dc00* self, void** sessionPair /* src
     userSession[1] = 0;
     c = (Struct_1413a0d40_c*)sessionPair[1];
     if (c) {
-        _InterlockedIncrement((volatile long*)&c->unk08);
+        _InterlockedIncrement((volatile long*)&c->refCount);
         c = (Struct_1413a0d40_c*)sessionPair[1];
     }
     userSession[0] = sessionPair[0];

@@ -17,7 +17,7 @@ namespace {
 // Struct_1411e9b70_elem: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_1411e9b70_elem {
     unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
+    unsigned short index;  // 08  src: GUESS (low)
     unsigned char _pad_A[0x6];
 };
 static_assert(sizeof(Struct_1411e9b70_elem) == 0x10, "Struct_1411e9b70_elem layout");
@@ -26,7 +26,7 @@ extern "C" char* sub_1411e9b70(Struct_1411e9b70* arr /* src: GUESS (medium) arra
     Struct_1411e9b70_elem* elem = (Struct_1411e9b70_elem*)((Struct_1411e9b70_unk00_el*)arr->entries)[from].unk00;  // src: GUESS (medium) current element pointer
     for (u64 remaining = count; remaining; --remaining, ++elem) {  // src: GUESS (medium) elements left to construct
         *(unsigned long long*)elem = 0;
-        elem->unk08 = 0xffff;  // default-initialise the link's 16-bit field
+        elem->index = 0xffff;  // default-initialise the link's 16-bit field
     }
     return (char*)elem;  // src: GUESS (low)
 }

@@ -120,7 +120,7 @@ __forceinline void AddPersistent(TESObjectCELL* cell, TESObjectREFR* reference) 
     ExtraDataList_SetPersistentCell(&reference->extraList, cell);
     if (!IsInterior(cell) && cell->worldSpace)
         cell->worldSpace->AddToPersistentRefData(reference);
-    if (!ModuleTls()->unk5D8)
+    if (!ModuleTls()->constructingObject)
         cell->SetAltered(true);
 }
 
@@ -267,7 +267,7 @@ void TESObjectCELL::AddReference(TESObjectREFR* reference, unsigned char unk3) {
     AddToLoadedData(this, reference, handle);
     if (!(reference->formFlags & kDisabled) && reference->Get3D2() && !AsActor(reference))
         reference->InitHavok();
-    if (!ModuleTls()->unk5D8 && !(reference->formFlags & (kDeleted | kDisabled)))
+    if (!ModuleTls()->constructingObject && !(reference->formFlags & (kDeleted | kDisabled)))
         Update3D(this, reference, unk3 != 0);
 
     refhandle::ReferencePointer actor;

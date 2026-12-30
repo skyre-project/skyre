@@ -167,7 +167,7 @@ struct SelfObj {
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_1408bc3c0(SelfObj* self /* src: GUESS (high) */) {
     ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[_tls_index];  // src: GUESS (medium)
-    Struct_1408bc3c0_ctx0* ctx0 = (Struct_1408bc3c0_ctx0*)tls->unk6A0;
+    Struct_1408bc3c0_ctx0* ctx0 = (Struct_1408bc3c0_ctx0*)tls->currentThread;
     Struct_1408bc3c0_ctx20* ctx20 = (ctx0->controller)->unk20;
 
     RefObj8* newTarget = (RefObj8*)ctx20->combatArea;  // src: GUESS (medium)
@@ -184,7 +184,7 @@ extern "C" void sub_1408bc3c0(SelfObj* self /* src: GUESS (high) */) {
 
     RefObj8* curTarget = self->target;
     if (curTarget) {
-        Struct_1408bc3c0_c0* tlsBlock = (Struct_1408bc3c0_c0*)tls->unk6A0;
+        Struct_1408bc3c0_c0* tlsBlock = (Struct_1408bc3c0_c0*)tls->currentThread;
         Struct_1408bc3c0_c20* targetCtx = (Struct_1408bc3c0_c20*)((Struct_1408bc3c0_unk158_2*)tlsBlock->controller)->unk20;
         Actor* actor = nullptr;  // src: GUESS (medium) [retyped actor -> Actor: GUESS (confidence: medium), read off the code]
         unsigned int handle = 0;  // src: GUESS (medium)
@@ -252,7 +252,7 @@ extern "C" void sub_1408bc3c0(SelfObj* self /* src: GUESS (high) */) {
     }
 
     if (!self->path) {
-        char* tlsBlock = (char*)tls->unk6A0;
+        char* tlsBlock = (char*)tls->currentThread;
         CombatBehaviorThread_SetStatus(tlsBlock, (char*)1);
         CombatBehaviorThread_Ascend(tlsBlock);
     }

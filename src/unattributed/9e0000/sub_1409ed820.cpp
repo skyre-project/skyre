@@ -8,7 +8,7 @@ namespace {
 // Struct_1409ed820_holder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409ed820_holder {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char handleRefObject[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409ed820_holder) == 0x28, "Struct_1409ed820_holder layout");
 }
@@ -17,7 +17,7 @@ namespace {
 // Struct_1409ed820_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409ed820_owner {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* reference;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409ed820_owner) == 0x10, "Struct_1409ed820_owner layout");
 }
@@ -26,9 +26,9 @@ extern "C" void BSScript_IFunctionArguments_dtor(void* owner /* src: GUESS (medi
 
 extern "C" void sub_1409ed820(Struct_1409ed820_owner* owner /* src: GUESS (medium) */) {
     try {
-        Struct_1409ed820_holder* holder = (Struct_1409ed820_holder*)owner->unk08;  // src: GUESS (medium)
+        Struct_1409ed820_holder* holder = (Struct_1409ed820_holder*)owner->reference;  // src: GUESS (medium)
         if (holder) {
-            NiRefObject* refObj = (NiRefObject*)&holder->unk20;  // src: GUESS (medium)
+            NiRefObject* refObj = (NiRefObject*)&holder->handleRefObject;  // src: GUESS (medium)
             // Refcount lives at +8 of the sub-object; the old value decides when to call vtbl[1].
             long prevCount = _InterlockedExchangeAdd((volatile long*)&refObj->_refCount, -1);  // src: GUESS (medium)
             if (((unsigned)(prevCount - 1) & 0x3ff) == 0)

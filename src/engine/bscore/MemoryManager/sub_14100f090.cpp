@@ -12,9 +12,9 @@ namespace {
 // Struct_14100f090_sink: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14100f090_sink {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int totalSize;  // 08  src: GUESS (low)
     unsigned char _pad_C[0xC];
-    void* unk18;  // 18
+    void* write;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14100f090_sink) == 0x20, "Struct_14100f090_sink layout");
 }
@@ -56,8 +56,8 @@ extern "C" void sub_14100f090(Opaque_14100f090_unusedCtx* unusedCtx /* src: GUES
         do {
             int one = 1;  // src: GUESS (low)
             // sink vtable slot +0x18 called with (sink, offset, subIndex, &one, 1)
-            int delta = (((int (*)(char*, unsigned long long, unsigned int, int*, int))sink->unk18))((char*)sink, cursor, subIndex, &one, 1);  // src: GUESS (low)
-            sink->unk08 += delta;
+            int delta = (((int (*)(char*, unsigned long long, unsigned int, int*, int))sink->write))((char*)sink, cursor, subIndex, &one, 1);  // src: GUESS (low)
+            sink->totalSize += delta;
             cursor += step;
         } while (cursor < end);
     }

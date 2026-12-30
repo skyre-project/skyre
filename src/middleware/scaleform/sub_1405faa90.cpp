@@ -58,7 +58,7 @@ static_assert(sizeof(Struct_1405faa90_v16) == 0x10, "Struct_1405faa90_v16 layout
 namespace {
 // Struct_1405faa90_v18: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405faa90_v18 {
-    char* unk00;                        // 00
+    char* vtbl;                        // 00  src: GUESS (medium)
     int refCount;                          // 08  src: GUESS (medium)
     int weakCount;                          // 0C  src: GUESS (medium)
 };
@@ -189,9 +189,9 @@ extern "C" long long sub_1405faa90(int requestKind /* src: GUESS (low) */, void*
     if (callerBuffer) {
         result = (unsigned)_InterlockedExchangeAdd((volatile long*)&callerBuffer->refCount, -1);
         if ((unsigned)result == 1) {
-            result = (*(long long (**)(void*))(callerBuffer->unk00))(callerBuffer);
+            result = (*(long long (**)(void*))(callerBuffer->vtbl))(callerBuffer);
             if (_InterlockedExchangeAdd((volatile long*)&callerBuffer->weakCount, -1) == 1)
-                return (*(long long (**)(void*))(callerBuffer->unk00 + 8))(callerBuffer);
+                return (*(long long (**)(void*))(callerBuffer->vtbl + 8))(callerBuffer);
         }
     }
     return result;

@@ -6,7 +6,7 @@ namespace {
 // Struct_140aa4660_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140aa4660_a1 {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+    unsigned char translation[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140aa4660_a1) == 0x38, "Struct_140aa4660_a1 layout");
 }
@@ -16,7 +16,7 @@ extern "C" void* hkRotation_isOk(void* self, char* out);  // 140aa4140
 extern "C" char* sub_140aa4660(Struct_140aa4660_a1* self, char* out /* src: GUESS (medium) */) {
     char translationOk;
     char rotationOk;
-    if (*(char*)hkVector4_isOk3(&self->unk30, &translationOk) && *(char*)hkRotation_isOk(self, &rotationOk)) {
+    if (*(char*)hkVector4_isOk3(&self->translation, &translationOk) && *(char*)hkRotation_isOk(self, &rotationOk)) {
         *out = 1;
         return out;
     }

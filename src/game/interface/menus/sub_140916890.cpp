@@ -8,7 +8,7 @@ namespace {
 // Struct_140916890_msg: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140916890_msg {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* stringPart;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140916890_msg) == 0x18, "Struct_140916890_msg layout");
 }
@@ -70,7 +70,7 @@ extern "C" void sub_140916890(Opaque_140916890_arg0* arg0 /* src: GUESS (low) */
         Struct_140916890_msg* msg = (Struct_140916890_msg*)BSTCreateFactoryManager_BSFixedString_IUIMessageData_16_Create((unsigned long long*)&g_pInterfaceStrings->bsUIMessageData);  // src: GUESS (medium)
         BSFixedString_assign_b11e0((char**)((long long)msg + 0x18), (char**)g_strVirtualKeyboardDone);
         // 16-byte string object that holds the copied string.
-        msg->unk10 = new StringPart_916890(src);
+        msg->stringPart = new StringPart_916890(src);
         g_pUIMessageQueue->AddMessage(&g_pInterfaceStrings->craftingMenu, 0, (IUIMessageData*)msg);
     }
 }

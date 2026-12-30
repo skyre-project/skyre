@@ -17,7 +17,7 @@ namespace {
 // Struct_14012d4c0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14012d4c0_a2 {
     unsigned char _pad_0[0x38];
-    char* unk38;                        // 38
+    char* target;                        // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14012d4c0_a2) == 0x40, "Struct_14012d4c0_a2 layout");
 }
@@ -34,10 +34,10 @@ struct Tmp56 {
 extern "C" __int64 sub_14012d4c0(Struct_14012d4c0_a1* object /* src: GUESS (low) */, Struct_14012d4c0_a2* source /* src: GUESS (medium) */) {
     char* unk38 = object->ownTarget;
     if (unk38 != (char*)object) {
-        char* r = source->unk38;
+        char* r = source->target;
         if (r != (char*)source) {
             object->ownTarget = r;
-            source->unk38 = unk38;
+            source->target = unk38;
             return (__int64)r;
         }
     }

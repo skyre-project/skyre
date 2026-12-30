@@ -6,7 +6,7 @@ namespace {
 // Struct_140d3bd30_e: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d3bd30_e {
     unsigned char _pad_0[0x96];
-    unsigned short unk96;  // 96
+    unsigned short flags;  // 96  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d3bd30_e) == 0x98, "Struct_140d3bd30_e layout");
 }
@@ -18,9 +18,9 @@ extern "C" void sub_140d3bd30(GFxDisplayList* self) {
     if (p->DisplayObjectArray_Size) {
         do {
             Struct_140d3bd30_e* e = (Struct_140d3bd30_e*)((char**)p->DisplayObjectArray)[i];
-            unsigned short v = e->unk96;
+            unsigned short v = e->flags;
             if ((v & 0x40) != 0) {
-                e->unk96 = v & 0xFFBF;
+                e->flags = v & 0xFFBF;
                 if (GFxDisplayList_UnloadEntryAtIndex((Struct_140d3a5a0*)p, i))
                     --i;
             }

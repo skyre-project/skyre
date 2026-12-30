@@ -14,7 +14,7 @@ namespace {
 // Struct_140918ac0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140918ac0_a2 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140918ac0_a2) == 0x14, "Struct_140918ac0_a2 layout");
 }
@@ -50,7 +50,7 @@ extern "C" void sub_140918ac0(CraftingSubMenus__AlchemyMenu* menu /* src: GUESS 
         uint32_t i = 0;
         if (GFxValue_ObjectInterface_GetArraySize((char*)menu->entryList.objectInterface, (char*)menu->entryList.value) != 0) {
             do {
-                if (i >= arr->unk10)
+                if (i >= arr->count)
                     break;
                 {
                     GFxVal elem;

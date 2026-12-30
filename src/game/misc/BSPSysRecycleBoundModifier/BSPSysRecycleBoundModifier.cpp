@@ -30,7 +30,7 @@ namespace {
 // Struct_140fbf040_retval: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140fbf040_retval {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fbf040_retval) == 0x10, "Struct_140fbf040_retval layout");
 }
@@ -157,7 +157,7 @@ long long BSPSysRecycleBoundModifier::LinkObject_140fbf040(NiStream* stream /* s
     oldObj = this->bound;
     if ((long long)oldObj != retval) {
         if (retval)
-            _InterlockedIncrement((volatile long*)((Struct_140fbf040_retval*)retval)->unk08);
+            _InterlockedIncrement((volatile long*)((Struct_140fbf040_retval*)retval)->refCount);
         *(long long*)&this->bound = retval;
         if (oldObj) {
             retval = (unsigned int)_InterlockedExchangeAdd((volatile long*)&*(volatile int*)&oldObj->_refCount, -1);

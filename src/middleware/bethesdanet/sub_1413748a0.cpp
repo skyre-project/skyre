@@ -7,9 +7,9 @@
 namespace {
 // Struct_1413748a0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413748a0_obj {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x21FB8];
-    unsigned char unk21FC0[0x8];  // 21FC0  src: SHAPE (embedded object: address only)
+    unsigned char callback[0x8];  // 21FC0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413748a0_obj) == 0x21FC8, "Struct_1413748a0_obj layout");
 }
@@ -155,8 +155,8 @@ extern "C" void** sub_1413748a0(void** out /* src: GUESS (medium) */, long long 
     Struct_1413748a0_obj* obj = (Struct_1413748a0_obj*)g_bnet_ModDetails_dtor_pItem(0x21FD0);
     src.first = obj;
     bnet_HttpTransportBase_ctor_dba50(obj, 0, finalHost, port, finalPath, a3, 1);
-    obj->unk00 = vtbl_141afaba8;
-    (*(void (**)(void*, char*))(*(void***)callback + 3))(callback, (char*)&obj->unk21FC0);
+    obj->vtbl = vtbl_141afaba8;
+    (*(void (**)(void*, char*))(*(void***)callback + 3))(callback, (char*)&obj->callback);
 
     out[0] = obj;
     out[1] = (void*)bnet_DeleteObject_74580;

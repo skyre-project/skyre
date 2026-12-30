@@ -24,9 +24,9 @@ namespace {
 // Struct_140ed5580_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ed5580_this {
     unsigned char _pad_0[0x30];
-    void* unk30;  // 30
+    void* streamBaseVtbl;  // 30  src: GUESS (medium)
     unsigned char _pad_38[0x18];
-    void* unk50;  // 50
+    void* functor;  // 50  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ed5580_this) == 0x58, "Struct_140ed5580_this layout");
 }
@@ -45,7 +45,7 @@ namespace {
 struct Struct_140ed5510_child {
     Struct_140ed5510_unk00* unk00;  // 00
     unsigned char _pad_8[0x38];
-    unsigned int unk40;  // 40
+    unsigned int refCount;  // 40  src: GUESS (medium)
     unsigned char _pad_44[0x4];
 };
 static_assert(sizeof(Struct_140ed5510_child) == 0x48, "Struct_140ed5510_child layout");
@@ -92,12 +92,12 @@ void BSResource__StreamBase::Destruct_140ed5510() {
     Struct_140ed5510_child* child = (Struct_140ed5510_child*)((void**)this)[0xC];  // src: GUESS (medium)
     if (child) {
         // Atomic decrement of the child's packed refcount (step 0x1000); destroy when the high bits reach zero.
-        unsigned observed = child->unk40;  // src: GUESS (medium)
+        unsigned observed = child->refCount;  // src: GUESS (medium)
         unsigned expected, desired;  // src: GUESS (medium)
         do {
             expected = observed;
             desired = observed - 0x1000;
-            observed = _InterlockedCompareExchange((volatile long*)&child->unk40, desired, expected);
+            observed = _InterlockedCompareExchange((volatile long*)&child->refCount, desired, expected);
         } while (observed != expected);
         if ((desired & 0xFFFFF000u) == 0)
             ((PolymorphicObject*)child)->DeletingDtor(1);
@@ -112,8 +112,8 @@ void BSResource__StreamBase::Destruct_140ed5510() {
 void BSResource__StreamBase::LooseFileAsyncStream() {
     SKD_FN(140ed5580);
     (*(void**)this) = BSResource_LooseFileAsyncStream_vftable;  // vtable at +0 (header union member, same offset/width)
-    ((Struct_140ed5580_this*)this)->unk30 = BSResource_StreamBase_vftable;
-    void** functor = &((Struct_140ed5580_this*)this)->unk50;  // src: GUESS (medium) embedded functor member at +0x50
+    ((Struct_140ed5580_this*)this)->streamBaseVtbl = BSResource_StreamBase_vftable;
+    void** functor = &((Struct_140ed5580_this*)this)->functor;  // src: GUESS (medium) embedded functor member at +0x50
     *functor = BSResource_LooseFileAsyncBase_FunctorType_vftable;
     BSSystemFileAsyncFunctor_dtor(functor);
     LooseFileStreamBase_dtor_d5610(this);

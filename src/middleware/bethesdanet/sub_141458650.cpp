@@ -5,7 +5,7 @@
 namespace {
 // Struct_141458650_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141458650_p {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
     unsigned char entries[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
@@ -28,9 +28,9 @@ extern "C" char DAT_141b1a8b8[];
 extern "C" void bnet_FixedVector_bnet_CustomData_Entry_assign_Move(void*, void*);  // 141458a80
 
 extern "C" void* sub_141458650(Struct_141458650_p* p, Struct_141458650_s* s) {
-    p->unk00 = bnet_CustomData_Value_vftable;
+    p->vtbl = bnet_CustomData_Value_vftable;
     p->unk08 = s->unk08;
-    p->unk00 = bnet_CustomData_Container_vftable;
+    p->vtbl = bnet_CustomData_Container_vftable;
     void** q = (void**)&p->entries;
     q[0] = 0;
     q[1] = 0;

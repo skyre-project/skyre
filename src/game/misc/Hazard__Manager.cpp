@@ -17,7 +17,7 @@ namespace {
 // Struct_1407ed000_hdr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407ed000_hdr {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int capacity;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     unsigned int count;  // 10  src: GUESS (low)
 };
@@ -66,7 +66,7 @@ namespace {
 // Struct_1407ed3b0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407ed3b0_self {
     unsigned char _pad_0[0x4];
-    unsigned char unk04[0x4];  // 04  src: SHAPE (embedded object: address only)
+    unsigned char hazardLock[0x4];  // 04  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of Hazard__Manager)
 };
 static_assert(sizeof(Struct_1407ed3b0_self) == 0x8, "Struct_1407ed3b0_self layout");
 }
@@ -156,7 +156,7 @@ void Hazard__Manager::Add(TESObjectREFR* key /* src: GUESS (medium) -- object wh
             Functor f;  // src: GUESS (medium) -- functor passed to the array insert
             f.vtbl = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
             f.arr = hdr;
-            unsigned idx = BSTArrayBase_AddUninitialized(&hdr->count, &f, hdr->unk08, 4);  // src: GUESS (medium) -- index of the appended slot
+            unsigned idx = BSTArrayBase_AddUninitialized(&hdr->count, &f, hdr->capacity, 4);  // src: GUESS (medium) -- index of the appended slot
             if (idx != 0xFFFFFFFFu) ((int*)(*(char**)hdr))[idx] = id;
         }
     }
@@ -167,7 +167,7 @@ void Hazard__Manager::Add(TESObjectREFR* key /* src: GUESS (medium) -- object wh
 void Hazard__Manager::Update(float dt /* src: GUESS (medium) */) {
     SKD_FN(1407ed3b0);
     Struct_1407ed000* self /* src: GUESS (high) */ = (Struct_1407ed000*)this;
-    LockGuard guard((volatile unsigned long*)((Struct_1407ed3b0_self*)self)->unk04);
+    LockGuard guard((volatile unsigned long*)((Struct_1407ed3b0_self*)self)->hazardLock);
     unsigned int entryIdx = 0;  // src: GUESS (medium)
     if (self->handleCount > 0) {
         do {

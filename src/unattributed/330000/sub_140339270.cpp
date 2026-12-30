@@ -33,7 +33,7 @@ extern "C" char sub_140339270(TESObjectREFR* self /* src: GUESS (medium) */, Opa
         }
     }
     ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
-    if ((char)tls->unk600 != 0)
+    if ((char)tls->systemOutput != 0)
         ConsoleLog_PrintLine(g_pConsoleLog, str_GetEmotionF, emotionValue);
     return 1;
 }

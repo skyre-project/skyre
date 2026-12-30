@@ -6,7 +6,7 @@ namespace {
 // Struct_140222890_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140222890_self {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140222890_self) == 0x18, "Struct_140222890_self layout");
 }
@@ -22,12 +22,12 @@ extern "C" char* sub_140222890(Struct_140222890_self* self /* src: GUESS (high) 
     };
     try {
         BSTArrayHeapAllocator_ctor(self);
-        BSTArrayBase_ctor(&self->unk10);
+        BSTArrayBase_ctor(&self->count);
         Functor functor;  // src: GUESS (medium)
         functor.vt = (void**)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
         functor.self = (char*)self;
         // array init with align 8 via allocator functor
-        BSTArrayBase_InitialReserve(&self->unk10, &functor, n, 8);
+        BSTArrayBase_InitialReserve(&self->count, &functor, n, 8);
     } catch (...) {
         throw;
     }

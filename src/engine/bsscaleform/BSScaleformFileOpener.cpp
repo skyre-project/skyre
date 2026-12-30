@@ -28,9 +28,9 @@ namespace {
 // Struct_141174070_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141174070_self {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    int unk10;  // 10
+    int stateType;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141174070_self) == 0x14, "Struct_141174070_self layout");
 }
@@ -59,7 +59,7 @@ static_assert(sizeof(Struct_141174150_cacheData) == 0x18, "Struct_141174150_cach
 namespace {
 // Struct_141174150_memFile: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141174150_memFile {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     unsigned char filePath[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
@@ -136,9 +136,9 @@ struct TagScope_1411745e0 {
 BSScaleformFileOpener* BSScaleformFileOpener::Construct() {
     SKD_FN(141174070);
     Struct_141174070_self* self /* src: GUESS (high) */ = (Struct_141174070_self*)this;
-    self->unk10 = 0xa;
+    self->stateType = 0xa;
     *(void**)self = vtbl_1418ef390;
-    self->unk08 = 1;
+    self->refCount = 1;
     *(int*)g_BSScaleformFileOpener_ctor_flag = 0;
     *(void**)self = vtbl_141a9b450;
     return (BSScaleformFileOpener*)self;  // src: GUESS (low)
@@ -207,16 +207,16 @@ char* BSScaleformFileOpener::OpenFileEx(const char* path /* src: GUESS (high) */
             if (!cacheData->dataSize)
                 dataPtr = 0;
             char* srcName = (char*)cacheData->name;  // src: GUESS (low)
-            memFile->unk00 = vtbl_1418ef390;
+            memFile->vtbl = vtbl_1418ef390;
             memFile->refCount = 1;
-            memFile->unk00 = vtbl_141a9aed0;
+            memFile->vtbl = vtbl_141a9aed0;
             GString_ctor_fc860(&memFile->filePath, srcName);
             memFile->dataPtr = dataPtr;
             memFile->dataSize = dataSize;
             memFile->position = 0;
             bool valid = srcName && dataPtr && dataSize > 0;  // src: GUESS (low)
             memFile->valid = valid;
-            memFile->unk00 = vtbl_141a9b4b0;
+            memFile->vtbl = vtbl_141a9b4b0;
             memFile->cacheBuffer = cacheBuf;
             cacheEntry = 0;
             result = (char*)memFile;
@@ -285,6 +285,6 @@ void BSScaleformFileOpener::KillSDM() {
     BSResource_RemoveEntryByKey(g_BSScaleformFileOpener_InitSDM_int, &registrySlot);
     ModuleTlsBlock* base = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (low) TLS block base
     // Tag 0x47 is set for the call and restored when the guard leaves scope.
-    TagScope_1411745e0 tagGuard((unsigned*)&base->allocTag, 0x47);  // src: GUESS (medium) RAII tag guard
+    TagScope_1411745e0 tagGuard((unsigned*)&base->memContext, 0x47);  // src: GUESS (medium) RAII tag guard
     ((void (*)(void* param_1, char param_2))BSResource_FlushDeferredQueue)((*(void**)&BSResource_EntryDB_ScaleformFil_pInstance), 1);
 }

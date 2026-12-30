@@ -6,7 +6,7 @@
 namespace {
 // Struct_14156e310_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14156e310_a3 {
-    void* unk00;  // 00
+    void* text;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14156e310_a3) == 0x8, "Struct_14156e310_a3 layout");
 }
@@ -29,7 +29,7 @@ extern "C" char** sub_14156e310(char** out /* src: GUESS (medium) */, Opaque_141
             } while (str[len]);
             *(unsigned long long*)(str - 8) = len;
         }
-        NiString_Concatenate_6ca50(out, suffixHolder->unk00);  // src: GUESS (low)
+        NiString_Concatenate_6ca50(out, suffixHolder->text);  // src: GUESS (low)
     } catch (...) {
         throw;
     }

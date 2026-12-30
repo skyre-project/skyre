@@ -9,7 +9,7 @@ namespace {
 // Struct_1410a0350_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410a0350_self {
     unsigned char _pad_0[0x68];
-    unsigned char unk68[0x8];  // 68  src: SHAPE (embedded object: address only)
+    unsigned char constraintListener[0x8];  // 68  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410a0350_self) == 0x70, "Struct_1410a0350_self layout");
 }
@@ -23,7 +23,7 @@ struct Opaque_1410a0350_a2;  // src: SHAPE (opaque placeholder: the pointer is o
 struct Opaque_1410a0350_a3;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 extern "C" hkpSafeEaseConstraintsAction* sub_1410a0350(hkpSafeEaseConstraintsAction* self, Opaque_1410a0350_a2* ctorArgA /* src: GUESS (low) */, Opaque_1410a0350_a3* ctorArgB /* src: GUESS (low) */) {
     self->ctor(ctorArgA, ctorArgB);
-    void* listener = ((Struct_1410a0350_self*)self)->unk68;
+    void* listener = ((Struct_1410a0350_self*)self)->constraintListener;
     *(void**)self = vtbl_141a8aaa8;
     *(void**)listener = vtbl_141a8aaf0;
     int i = 0;

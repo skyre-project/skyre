@@ -7,7 +7,7 @@ namespace {
 // Struct_1412c9070_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412c9070_a1 {
     unsigned char _pad_0[0x38];
-    char* unk38;  // 38
+    char* callable;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412c9070_a1) == 0x40, "Struct_1412c9070_a1 layout");
 }
@@ -25,7 +25,7 @@ extern "C" void sub_1412c9070(Struct_1412c9070_a1* self /* src: GUESS (medium) *
         __int64 contentIdArg = va_arg(va1, __int64);
         int saved = a2;
         char* contentId = (char*)contentIdArg;
-        char* unk38 = self->unk38;
+        char* unk38 = self->callable;
         if (!unk38) {
             std_Xbad_function_call();
             return;

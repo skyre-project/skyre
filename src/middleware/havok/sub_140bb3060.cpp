@@ -4,7 +4,7 @@
 namespace {
 // Struct_140bb3060_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bb3060_a1 {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];
     unsigned long long entries;           // 18  src: GUESS (low)
     unsigned int count;                 // 20  src: GUESS (low)
@@ -27,10 +27,10 @@ extern "C" char* sub_140bb3060(Struct_140bb3060_a1* self /* src: GUESS (high) */
     self->entries = 0;
     self->count = 0;
     self->unk28 = 0;
-    self->unk00 = hkbNode_vftable;
+    self->vtbl = hkbNode_vftable;
     hkStringPtr_ctor_a77c0((char*)&self->name);
     self->unk30 |= 1ULL;
     self->unk40 = 0xFFFF;
-    self->unk00 = BSBoneSwitchGenerator_vftable;
+    self->vtbl = BSBoneSwitchGenerator_vftable;
     return (char*)self;
 }

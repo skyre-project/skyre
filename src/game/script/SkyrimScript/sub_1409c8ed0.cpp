@@ -13,7 +13,7 @@ namespace {
 // Struct_1409c8ed0_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409c8ed0_owner {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char entries[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409c8ed0_owner) == 0x18, "Struct_1409c8ed0_owner layout");
 }
@@ -22,7 +22,7 @@ namespace {
 // Struct_1409c8ed0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409c8ed0_p {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];  // 28  src: SHAPE (embedded object: address only)
+    unsigned char flagsById[0x8];  // 28  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409c8ed0_p) == 0x30, "Struct_1409c8ed0_p layout");
 }
@@ -181,7 +181,7 @@ extern "C" bool sub_1409c8ed0(Struct_1409c8ed0_owner* owner /* src: GUESS (mediu
                     ok = true;
                     bool boolVal = (byteVal != 0);  // src: GUESS (medium)
                     unsigned int dummyOut;
-                    BSTScatterTable_Insert_c5ad0(((Struct_1409c8ed0_p*)sp.p)->unk28, &innerKey, &boolVal, &dummyOut);
+                    BSTScatterTable_Insert_c5ad0(((Struct_1409c8ed0_p*)sp.p)->flagsById, &innerKey, &boolVal, &dummyOut);
                 } else {
                     ok = false;
                 }
@@ -190,7 +190,7 @@ extern "C" bool sub_1409c8ed0(Struct_1409c8ed0_owner* owner /* src: GUESS (mediu
             if (ok && stream->ReadU32(sp.p->f50)) {
                 ok = true;
                 unsigned int dummyOut2;
-                BSTScatterTable_Insert_ca680(&owner->unk10, &outerKey, &sp.p, &dummyOut2);
+                BSTScatterTable_Insert_ca680(&owner->entries, &outerKey, &sp.p, &dummyOut2);
                 continue;
             }
         fail_entry:

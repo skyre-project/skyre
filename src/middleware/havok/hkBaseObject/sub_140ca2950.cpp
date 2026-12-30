@@ -7,7 +7,7 @@
 namespace {
 // Struct_140ca2950_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ca2950_data_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char name[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char _pad_8[0x8];
 };
 static_assert(sizeof(Struct_140ca2950_data_el) == 0x10, "Struct_140ca2950_data_el layout");
@@ -19,7 +19,7 @@ extern "C" char DAT_141820b98[];
 extern "C" void** sub_140ca2950(hkxEnvironment* self) {
     int i = self->variables.size - 1;
     if (i >= 0) {
-        char* e = (char*)((Struct_140ca2950_data_el*)self->variables.data)[(long long)i].unk00;
+        char* e = (char*)((Struct_140ca2950_data_el*)self->variables.data)[(long long)i].name;
         do {
             hkStringPtr_dtor(e + 8);
             hkStringPtr_dtor(e);

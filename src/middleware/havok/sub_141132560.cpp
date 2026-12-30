@@ -8,7 +8,7 @@ namespace {
 // Struct_141132560_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141132560_a1 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char nodes[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141132560_a1) == 0x28, "Struct_141132560_a1 layout");
 }
@@ -37,7 +37,7 @@ __forceinline BvhNode* getNodeB(char* base, uint16_t idx) {
 }  // namespace
 
 extern "C" void sub_141132560(Struct_141131a70* bvh /* src: GUESS (medium) */, uint16_t curIdx /* src: GUESS (medium) */, uint16_t leafIdx /* src: GUESS (medium) */, uint16_t splitIdx /* src: GUESS (medium) */) {
-    char* tree = (char*)((Struct_141132560_a1*)bvh)->unk20;
+    char* tree = (char*)((Struct_141132560_a1*)bvh)->nodes;
     BvhNode* newLeaf = getNodeA(tree, leafIdx);
     BvhNode* newInternal = getNodeA(tree, splitIdx);
 

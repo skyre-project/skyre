@@ -12,9 +12,9 @@ namespace {
 // Struct_140426590_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140426590_cur {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* name;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x18];
-    Struct_140426590_cur* unk30;  // 30
+    Struct_140426590_cur* next;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140426590_cur) == 0x38, "Struct_140426590_cur layout");
 }
@@ -54,9 +54,9 @@ extern "C" char* sub_140426590(Opaque_140426590_unusedCtx* unusedCtx /* src: GUE
                     crt_Init_thread_footer(&StatsMenu_InitSkills_guard);
                 }
             }
-            if (!_stricmp((const char*)cur->unk10, g_strakDependent))
+            if (!_stricmp((const char*)cur->name, g_strakDependent))
                 break;
-            cur = cur->unk30;
+            cur = cur->next;
         } while (cur);
     }
     return (char*)cur;

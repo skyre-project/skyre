@@ -16,7 +16,7 @@
 namespace {
 // Struct_140bbb270_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bbb270_self {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x30];
     unsigned char name[0x38];          // 38  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BSPassByTargetTriggerModifier)
     float movementDirection;                        // 70  src: GUESS (medium)
@@ -124,13 +124,13 @@ BSPassByTargetTriggerModifier* BSPassByTargetTriggerModifier::Construct_140bbb27
     this->cachedBindables.capacityAndFlags = 0x80000000;
     *(char*)&this->areBindablesCached = 0;
     // first vtable is the base class; it is overwritten by the derived one below
-    self->unk00 = hkbNode_vftable;
+    self->vtbl = hkbNode_vftable;
     this->userData = 0;
     hkStringPtr_ctor_a76c0((char*)&self->name);  // src: GUESS (low)
     this->id = 0xffff;
     this->cloneState = 0;
     *(char*)&this->enable = 1;
-    self->unk00 = BSPassByTargetTriggerModifier_vftable;
+    self->vtbl = BSPassByTargetTriggerModifier_vftable;
     _mm_store_ps((float*)this->targetPosition, _mm_setzero_ps());
     *(int32_t*)&this->radius = 0;
     _mm_store_ps(&self->movementDirection, _mm_setzero_ps());

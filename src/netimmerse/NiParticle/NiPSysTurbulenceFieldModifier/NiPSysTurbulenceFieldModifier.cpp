@@ -16,7 +16,7 @@ namespace {
 // Struct_140fbb330_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140fbb330_this {
     unsigned char _pad_0[0x58];
-    unsigned int unk58;  // 58
+    unsigned int lastUpdateTime;  // 58  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140fbb330_this) == 0x5C, "Struct_140fbb330_this layout");
 }
@@ -33,7 +33,7 @@ static_assert(sizeof(Struct_140fbb920_found) == 0x38, "Struct_140fbb920_found la
 namespace {
 // Struct_140fbb920_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140fbb920_node {
-    unsigned long long unk00;           // 00
+    unsigned long long key;           // 00  src: GUESS (medium)
     unsigned long long valueOut;           // 08  src: GUESS (low)
     unsigned long long next;           // 10  src: GUESS (medium)
 };
@@ -63,7 +63,7 @@ namespace {
 // Struct_140fbb270_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140fbb270_obj {
     unsigned char _pad_0[0x58];
-    unsigned int unk58;  // 58
+    unsigned int lastUpdateTime;  // 58  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140fbb270_obj) == 0x5C, "Struct_140fbb270_obj layout");
 }
@@ -200,7 +200,7 @@ NiPSysTurbulenceFieldModifier* NiPSysTurbulenceFieldModifier::Construct_140fbb33
     NiPSysFieldModifier_ctor_c1110(this, name, param3, param4, param5, param6, param7);
     (*(void**)this) = NiPSysTurbulenceFieldModifier_vftable;
     // 0x58 has no named member in the header; kept as raw store
-    ((Struct_140fbb330_this*)this)->unk58 = 0xFF7FFFFFu;
+    ((Struct_140fbb330_this*)this)->lastUpdateTime = 0xFF7FFFFFu;
     this->frequency = frequency;
     if (frequency >= 0.000099999997f)
         this->frequencyUpdateTime = 1.0f / frequency;
@@ -224,7 +224,7 @@ unsigned long long NiPSysTurbulenceFieldModifier::ProcessClone(NiCloningProcess*
     if (buckets) {
         Struct_140fbb920_node* node = (Struct_140fbb920_node*)(buckets + 0x18ULL * (hash & (unsigned int)(kCloning->cloneMap.capacity - 1)));  // src: GUESS (medium) bucket node
         if (node->next) {
-            while (node->unk00 != (unsigned long long)this) {
+            while (node->key != (unsigned long long)this) {
                 node = (Struct_140fbb920_node*)node->next;
                 if ((unsigned long long*)node == (unsigned long long*)kCloning->cloneMap.sentinel)
                     goto LABEL_7;
@@ -239,7 +239,7 @@ LABEL_7:
         char* buckets2 = (char*)kCloning->cloneMap.entries;  // src: GUESS (medium) bucket array for unk30 key
         Struct_140fbb920_node* node2;  // src: GUESS (medium) bucket node for unk30 key
         if (buckets2 && (node2 = (Struct_140fbb920_node*)(buckets2 + 0x18ULL * (hash & (unsigned int)(kCloning->cloneMap.capacity - 1))), node2->next)) {
-            while (node2->unk00 != unk30Key) {
+            while (node2->key != unk30Key) {
                 node2 = (Struct_140fbb920_node*)node2->next;
                 if ((unsigned long long*)node2 == (unsigned long long*)kCloning->cloneMap.sentinel)
                     goto LABEL_12;
@@ -262,7 +262,7 @@ NiPSysTurbulenceFieldModifier* NiPSysTurbulenceFieldModifier::Construct_140fbba0
     // frequency and frequencyUpdateTime are written as raw bit patterns (0.0f and 10000.0f)
     *(uint32_t*)&this->frequency = 0;
     (*(void**)this) = NiPSysTurbulenceFieldModifier_vftable;
-    ((Struct_140fbb330_this*)this)->unk58 = 0xFF7FFFFF;
+    ((Struct_140fbb330_this*)this)->lastUpdateTime = 0xFF7FFFFF;
     this->frequencyUpdateTime = 10000.0f;
     return this;
 }
@@ -291,7 +291,7 @@ NiPSysTurbulenceFieldModifier* NiPSysTurbulenceFieldModifier::CreateObject() {
         (*(void**)obj) = NiPSysTurbulenceFieldModifier_vftable;
         // default field init; stored as raw bits (0, -FLT_MAX, 10000.0f)
         *(unsigned int*)&obj->frequency = 0;
-        ((Struct_140fbb270_obj*)obj)->unk58 = 0xFF7FFFFF;
+        ((Struct_140fbb270_obj*)obj)->lastUpdateTime = 0xFF7FFFFF;
         obj->frequencyUpdateTime = 10000.0f;
     } else {
         obj = nullptr;

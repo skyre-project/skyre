@@ -15,7 +15,7 @@ namespace {
 // Struct_140351940_actor: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140351940_actor {
     unsigned char _pad_0[0xA0];
-    void* unkA0;  // A0
+    void* magicTarget;  // A0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140351940_actor) == 0xA8, "Struct_140351940_actor layout");
 }
@@ -44,7 +44,7 @@ extern "C" bool sub_140351940(SCRIPT_PARAMETER* apParameters /* name src: FO4_PD
         if (!actor)
             return true;
         int id = BSUntypedPointerHandle_16_10_hNull;  // src: GUESS (low) key id passed by pointer
-        MagicTarget_Dispel_d0ed0((MagicTarget*)&((Struct_140351940_actor*)actor)->unkA0, (SpellItem*)outputs[0], &id, 0);
+        MagicTarget_Dispel_d0ed0((MagicTarget*)&((Struct_140351940_actor*)actor)->magicTarget, (SpellItem*)outputs[0], &id, 0);
         if (!MagicItem_HasScript(outputs[0], apScript))
             return true;
     }

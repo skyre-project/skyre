@@ -168,9 +168,9 @@ namespace {
 // Struct_140b4d460_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b4d460_a1 {
     unsigned char _pad_0[0x160];
-    char unk160;  // 160
+    char motionType;  // 160  src: GUESS (medium)
     unsigned char _pad_161[0x117];
-    unsigned long long unk278;  // 278
+    unsigned long long storedMotion;  // 278  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b4d460_a1) == 0x280, "Struct_140b4d460_a1 layout");
 }
@@ -425,8 +425,8 @@ NiCollisionObject* hkpRigidBody::Getbhk() {
 hkpMotion* hkpRigidBody::getStoredDynamicMotion() {
     SKD_FN(140b4d460);
     const Struct_140b4d460_a1* self = (const Struct_140b4d460_a1*)this;
-    uint8_t v = static_cast<uint8_t>((const char)self->unk160);
+    uint8_t v = static_cast<uint8_t>((const char)self->motionType);
     if (static_cast<uint8_t>(v - 4) > 1u)
         return nullptr;
-    return (hkpMotion*)self->unk278;
+    return (hkpMotion*)self->storedMotion;
 }

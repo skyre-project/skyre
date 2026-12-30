@@ -10,7 +10,7 @@ namespace {
 // Struct_140e3ca90_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e3ca90_self {
     unsigned char _pad_0[0x44];
-    short unk44;  // 44
+    short modCounter;  // 44  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e3ca90_self) == 0x46, "Struct_140e3ca90_self layout");
 }
@@ -43,7 +43,7 @@ extern "C" void sub_140e3ca90(u64* self, BSScaleformResourceTable* pallocator /*
     }
     short* termSlot = GFxTextParagraph_TextBuffer_CreatePosition(self, pallocator, count, 1);  // src: GUESS (medium)
     GRangeDataArray_GPtr_GArrayLH_GRangeData_2_GArrayDefaultPolicy_ExpandRange(self + 4, count, 1);
-    ((Struct_140e3ca90_self*)self)->unk44 = ((Struct_140e3ca90_self*)self)->unk44 + 1;
+    ((Struct_140e3ca90_self*)self)->modCounter = ((Struct_140e3ca90_self*)self)->modCounter + 1;
     if (termSlot != 0) {
         *termSlot = 0;
         if (self[5] == 0 && pdefTextFmt != 0) {

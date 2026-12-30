@@ -49,7 +49,7 @@ namespace {
 // Struct_1403f5d90_rigidEntity: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403f5d90_rigidEntity {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char collidable[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403f5d90_rigidEntity) == 0x28, "Struct_1403f5d90_rigidEntity layout");
 }
@@ -67,7 +67,7 @@ namespace {
 // Struct_1403f5fe0_hkCollidable: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403f5fe0_hkCollidable {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char collidable[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403f5fe0_hkCollidable) == 0x28, "Struct_1403f5fe0_hkCollidable layout");
 }
@@ -231,7 +231,7 @@ void BGSAcousticSpaceListener::entityRemovedCallback_1403f5d90(hkpEntity* entity
         // Player camera path: compare against the camera's rigid body collidable.
         bhkRigidBody* rigid = PlayerCamera_pInstance->rigidBody;  // src: GUESS (medium) PlayerCamera::rigidBody at 0x128
         Struct_1403f5d90_rigidEntity* rigidEntity = (Struct_1403f5d90_rigidEntity*)*(char**)&rigid->referencedObject;  // src: GUESS (low) entity pointer stored at +0x10 of the rigid body
-        char* rigidCollidable = (char*)&rigidEntity->unk20;  // src: GUESS (low) collidable subobject of that entity
+        char* rigidCollidable = (char*)&rigidEntity->collidable;  // src: GUESS (low) collidable subobject of that entity
         if (!rigidEntity)
             rigidCollidable = 0;
         matches = ((char*)collidable == rigidCollidable);
@@ -341,7 +341,7 @@ char BGSAcousticSpaceListener::ContactPointRemovedCallback(Struct_1403f5fe0* poi
     if (g_pPlayer->Is3rdPersonVisible()) {
         bhkRigidBody* body = PlayerCamera_pInstance->rigidBody;  // src: GUESS (low)
         Struct_1403f5fe0_hkCollidable* hkCollidable = (Struct_1403f5fe0_hkCollidable*)body->referencedObject;  // src: GUESS (low)
-        char* expectedCollidable = hkCollidable ? (char*)&hkCollidable->unk20 : 0;  // src: GUESS (low)
+        char* expectedCollidable = hkCollidable ? (char*)&hkCollidable->collidable : 0;  // src: GUESS (low)
         if ((char*)point->unk30 != expectedCollidable)
             return 0;
     } else if (TESHavokUtilities_FindCollidableRef((char*)point->unk30) != g_pPlayer) {

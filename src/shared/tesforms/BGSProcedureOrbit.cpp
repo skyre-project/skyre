@@ -31,7 +31,7 @@ namespace {
 // Struct_140477f70_arContext: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140477f70_arContext {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* execState;  // 08  src: GUESS (medium)
 };
 }
 
@@ -67,7 +67,7 @@ namespace {
 // Struct_140477f30_ret: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140477f30_ret {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char initInFlight[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140477f30_ret) == 0x20, "Struct_140477f30_ret layout");
 }
@@ -494,7 +494,7 @@ __int64 BGSProcedureOrbit::InitActorAnimPose(Struct_140477f30* arContext /* name
     if ((unsigned char)(__int64)ret) {
         // ctx[1] is the object whose flag byte is set on success
         ret = (Struct_140477f30_ret*)arContext->execState;
-        *(char*)&ret->unk18 = 1;
+        *(char*)&ret->initInFlight = 1;
     }
     return (__int64)ret;  // src: GUESS (low)
 }
@@ -505,7 +505,7 @@ __int64 BGSProcedureOrbit::Process(void** arContext /* name src: FO4_PDB */) {
     SKD_FN(140477f70);
     Actor* actor = (Actor*)*(char**)(*arContext);  // src: GUESS (medium)
     AIProcess* process = actor->currentProcess;  // src: GUESS (medium) process pointer checked below
-    IAIWorldLocation* target = ((PathRequestRecord*)((Struct_140477f70_arContext*)arContext)->unk08)->targetLocation;  // src: GUESS (low) object whose vtable slot 0x90 is queried
+    IAIWorldLocation* target = ((PathRequestRecord*)((Struct_140477f70_arContext*)arContext)->execState)->targetLocation;  // src: GUESS (low) object whose vtable slot 0x90 is queried
     __int64 dispatchResult;  // src: GUESS (low)
     if (!target || (dispatchResult = ((long long (*)(void*))(*(const IAIWorldLocation_vtbl**)target)->IsValid)(target), !(char)dispatchResult)) {
         dispatchResult = ((__int64 (*)(void*, void**))(*(const BGSProcedureOrbit_vtbl**)this)->InitExecState)(this, arContext);

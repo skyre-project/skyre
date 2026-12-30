@@ -9,8 +9,8 @@ namespace {
 struct Struct_1409e5250_self {
     unsigned char _pad_0[0x700];
     unsigned char unk700[0x8];          // 700  src: SHAPE (embedded object: address only)
-    unsigned char unk708[0x10];         // 708  src: SHAPE (embedded object: address only)
-    unsigned int unk718;                // 718
+    unsigned char entries[0x10];         // 708  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned int entryCount;                // 718  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409e5250_self) == 0x71C, "Struct_1409e5250_self layout");
 }
@@ -70,7 +70,7 @@ struct Ctx {
 // Writes a u32 (byte-swapped if flagged) under the lock at self+0x718, then runs the callback.
 extern "C" __int64 sub_1409e5250(Struct_1409e5250_self* self /* src: GUESS (high) */, Opaque_1409e5250_userData* userData /* src: GUESS (low) */, BSStorage* stream /* src: GUESS (medium) */) {
     LockScope g(((char*)self));
-    unsigned value = self->unk718;  // src: GUESS (high)
+    unsigned value = self->entryCount;  // src: GUESS (high)
     if (((char*)stream)[0xC]) {
         value = _byteswap_ulong(value);
     }
@@ -92,7 +92,7 @@ extern "C" __int64 sub_1409e5250(Struct_1409e5250_self* self /* src: GUESS (high
         cb.f = 1;
         cb.x = stream;
         cb.y = userData;
-        sub_1409ea660(&self->unk708, &cb);
+        sub_1409ea660(&self->entries, &cb);
         flag = cb.f;
     }
     return flag;  // src: GUESS (low)

@@ -8,7 +8,7 @@ namespace {
 // Struct_14131c020_c: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14131c020_c {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14131c020_c) == 0xC, "Struct_14131c020_c layout");
 }
@@ -17,7 +17,7 @@ namespace {
 // Struct_14131c020_d: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14131c020_d {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14131c020_d) == 0xC, "Struct_14131c020_d layout");
 }
@@ -40,7 +40,7 @@ extern "C" void** sub_14131c020(void** out /* src: GUESS (medium) */, long long*
     Pair pair = {0, 0};
     Struct_14131c020_c* c = (Struct_14131c020_c*)gameSessionRef[1];
     if (c) {
-        _InterlockedIncrement((volatile long*)&c->unk08);
+        _InterlockedIncrement((volatile long*)&c->refCount);
         c = (Struct_14131c020_c*)gameSessionRef[1];
     }
     pair.lo = gameSessionRef[0];
@@ -48,7 +48,7 @@ extern "C" void** sub_14131c020(void** out /* src: GUESS (medium) */, long long*
     Pair copy = {0, 0};
     Struct_14131c020_d* d = (Struct_14131c020_d*)sharedSession[1];
     if (d) {
-        _InterlockedIncrement((volatile long*)&d->unk08);
+        _InterlockedIncrement((volatile long*)&d->refCount);
         d = (Struct_14131c020_d*)sharedSession[1];
     }
     copy.lo = sharedSession[0];

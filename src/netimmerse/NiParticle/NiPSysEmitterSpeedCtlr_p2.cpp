@@ -32,7 +32,7 @@ NiPSysEmitterSpeedCtlr* NiPSysEmitterSpeedCtlr::CreateObject_140faf6e0() {
     SKD_FN(140faf6e0);
     // TLS block for this thread; the tag slot lives at +0x768
     ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)*(char**)((char*)__readgsqword(0x58) + (size_t)g_tls_index * 8);  // src: GUESS (medium)
-    int* tagSlot = (int*)&tlsBase->allocTag;  // src: GUESS (medium)
+    int* tagSlot = (int*)&tlsBase->memContext;  // src: GUESS (medium)
     TagScope tagGuard(tagSlot, 0x42);  // src: GUESS (medium)
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);

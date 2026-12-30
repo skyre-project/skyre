@@ -11,8 +11,8 @@ namespace {
 // Struct_14064f6f0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14064f6f0_self {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x10];          // 20  src: SHAPE (embedded object: address only)
-    unsigned int unk30;                 // 30
+    unsigned char forms[0x10];          // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned int formCount;                 // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14064f6f0_self) == 0x34, "Struct_14064f6f0_self layout");
 }
@@ -40,11 +40,11 @@ struct AllocFunctor {
 }  // namespace
 
 extern "C" int sub_14064f6f0(Struct_14064f6f0_self* self /* src: GUESS (high) (object owning the pending-object array at +0x20) */) {
-    unsigned* size = &self->unk30;  // src: GUESS (high) (array size field at +0x30)
+    unsigned* size = &self->formCount;  // src: GUESS (high) (array size field at +0x30)
     unsigned n = *size;  // src: GUESS (medium) (current element count)
     if (n == 0)
         return false;
-    HeapArray* arr = (HeapArray*)&self->unk20;  // src: GUESS (high) (array header at +0x20)
+    HeapArray* arr = (HeapArray*)&self->forms;  // src: GUESS (high) (array header at +0x20)
     void** data = arr->data;  // src: GUESS (high) (element storage)
     Deletable* obj = (Deletable*)data[n - 1];  // src: GUESS (medium) (last element popped)
     BSTArrayBase_MoveItems(size, data, n - 1, n, 0, 8);

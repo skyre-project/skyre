@@ -14,7 +14,7 @@ namespace {
 // Struct_1406af480_awakeRecord: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406af480_awakeRecord {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char soundDescriptor[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406af480_awakeRecord) == 0x28, "Struct_1406af480_awakeRecord layout");
 }
@@ -83,7 +83,7 @@ void Actor::UpdateAwakeSound(BSFadeNode* objToFollow /* src: GUESS (medium) */) 
         Opaque_1406af480_awakeRecord* awakeRecord = (Opaque_1406af480_awakeRecord*)(parentObj ? Lookup(parentObj, FS("enum_awake")) : 0);  // src: GUESS (medium) "enum_awake" record
         if (awakeRecord) {
             BSAudioManager* audioManager = (BSAudioManager*)BSAudioManager_GetSingleton_ca610();  // src: GUESS (high) BSAudioManager::GetSingleton
-            audioManager->GetSoundHandle((int*)&handle, ((Struct_1406af480_awakeRecord*)awakeRecord)->unk20, 0);
+            audioManager->GetSoundHandle((int*)&handle, ((Struct_1406af480_awakeRecord*)awakeRecord)->soundDescriptor, 0);
             ExtraDataList_SetCreatureAwakeSound(extraListPtr, &handle);
             BSSoundHandle_SetObjectToFollow(&handle, objToFollow);
             BSSoundHandle_SetPosition_c99c0(&handle, this->data.location.x, this->data.location.y, this->data.location.z);

@@ -13,7 +13,7 @@ struct BSIStateManagerModifier;
 namespace {
 // Struct_140bb2a00_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bb2a00_self {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x30];
     unsigned char name[0x8];  // 38  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BSIStateManagerModifier)
 };
@@ -24,7 +24,7 @@ namespace {
 // Struct_140bb2f50_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140bb2f50_self {
     unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
+    unsigned short memSizeAndFlags;  // 08  src: GUESS (low) (field of BSIStateManagerModifier)
 };
 static_assert(sizeof(Struct_140bb2f50_self) == 0xA, "Struct_140bb2f50_self layout");
 }
@@ -113,10 +113,10 @@ BSIStateManagerModifier* BSIStateManagerModifier::Construct_140bb2a00() {
     this->cachedBindables.size = 0;
     this->cachedBindables.capacityAndFlags = 0x80000000u;
     this->areBindablesCached = 0;
-    self->unk00 = hkbNode_vftable;
+    self->vtbl = hkbNode_vftable;
     hkStringPtr_ctor_a77c0(&self->name);  // src: GUESS (low)
     this->id = 0xFFFF;
-    self->unk00 = BSIStateManagerModifier_vftable;
+    self->vtbl = BSIStateManagerModifier_vftable;
     *(void**)&this->stateManagerStateListener = BSIStateManagerModifier_BSIStateManagerStateListener_vftable;
     this->unk70 = 0x1FFFF;
     this->myStateListenerPStateManager = 0;
@@ -150,7 +150,7 @@ BSIStateManagerModifier* BSIStateManagerModifier::DeletingDtor(unsigned int flag
         crt_global_delete(self, 0x80);
         return (BSIStateManagerModifier*)self;
     }
-    unsigned short rawId = ((Struct_140bb2f50_self*)self)->unk08;  // src: GUESS (low)
+    unsigned short rawId = ((Struct_140bb2f50_self*)self)->memSizeAndFlags;  // src: GUESS (low)
     unsigned int id;  // src: GUESS (medium)
     if (rawId == 0xFFFF)
         id = 0x80;

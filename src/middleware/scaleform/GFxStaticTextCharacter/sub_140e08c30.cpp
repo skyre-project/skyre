@@ -7,7 +7,7 @@ namespace {
 // Struct_140e08c30_object: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e08c30_object {
     unsigned char _pad_0[0x38];
-    unsigned char unk38[0x8];  // 38  src: SHAPE (embedded object: address only)
+    unsigned char drawingContext[0x8];  // 38  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e08c30_object) == 0x40, "Struct_140e08c30_object layout");
 }
@@ -36,7 +36,7 @@ extern "C" char* sub_140e08c30(GFxStaticTextCharacter* self /* src: GUESS (high)
         Struct_140e08c30_object* object = (Struct_140e08c30_object*)allocated;  // src: GUESS (medium)
         if (allocated) {
             sub_140e75ec0(allocated);
-            GFxDrawingContext_ctor(&object->unk38);  // src: GUESS (low)
+            GFxDrawingContext_ctor(&object->drawingContext);  // src: GUESS (low)
         } else {
             object = 0;
         }

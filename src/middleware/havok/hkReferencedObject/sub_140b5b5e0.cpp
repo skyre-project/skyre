@@ -34,7 +34,7 @@ static_assert(sizeof(Struct_140b5b5e0_unk00) == 0x28, "Struct_140b5b5e0_unk00 la
 namespace {
 // Struct_140b5b5e0_elem: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b5b5e0_elem {
-    Struct_140b5b5e0_unk00* unk00;  // 00
+    Struct_140b5b5e0_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     void* unk10;  // 10
 };
@@ -140,7 +140,7 @@ extern "C" void sub_140b5b5e0(hkpWorld* self /* src: GUESS (high) */) {
         do {
             char** arr = (char**)self->worldExtensions.data;
             Struct_140b5b5e0_elem* elem = (Struct_140b5b5e0_elem*)arr[i];
-            (*(void (**)(void*, char*))(elem->unk00)->unk20)(elem, (char*)self);
+            (*(void (**)(void*, char*))(elem->vtbl)->unk20)(elem, (char*)self);
             elem->unk10 = nullptr;
             hkReferencedObject_RemoveReference((RefObj*)elem);
             ++i;

@@ -8,7 +8,7 @@ namespace {
 struct Struct_1404279d0_charsPtr {
     char* next;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];
-    unsigned long long unk18;  // 18
+    unsigned long long capacity;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404279d0_charsPtr) == 0x20, "Struct_1404279d0_charsPtr layout");
 }
@@ -23,7 +23,7 @@ void* BSFaceGenDB__BaseData::BaseData(BSResourceFaceGenBinaryFile* sourceStr /* 
     BSFaceGenDB__BaseData* result /* src: GUESS (medium) */ = this;
     Struct_1404279d0_charsPtr* charsPtr = (Struct_1404279d0_charsPtr*)&sourceStr->fileName;  // src: GUESS (medium)
     result->refCount = 0;
-    if (charsPtr->unk18 >= 0x10u)
+    if (charsPtr->capacity >= 0x10u)
         charsPtr = (Struct_1404279d0_charsPtr*)charsPtr->next;  // capacity >= 0x10 means the chars live on the heap
     BSFixedString_ctor_b0f90(&result->name, (char*)charsPtr);
     return result;

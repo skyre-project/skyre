@@ -11,7 +11,7 @@ struct Struct_1411ab040_rowInfo {
     unsigned char _pad_0[0x4];
     unsigned int rowbytes;  // 04  src: GUESS (low)
     unsigned char _pad_8[0x3];
-    unsigned char unk0B;  // 0B
+    unsigned char pixelDepth;  // 0B  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1411ab040_rowInfo) == 0x10, "Struct_1411ab040_rowInfo layout");
@@ -25,7 +25,7 @@ extern "C" void png_warning_a16f0(PngReadContext* png, const char* msg);  // 141
 extern "C" void sub_1411ab040(PngReadContext* png /* src: GUESS (high) */, Struct_1411ab040_rowInfo* rowInfo /* src: GUESS (high) */, u8* row /* src: GUESS (high) */,
                               u8* prev /* src: GUESS (high) previous row */, int filter /* src: GUESS (high) */) {
     u32 rowbytes = (u32)rowInfo->rowbytes;  // src: GUESS (high)
-    u32 bpp = ((u32)(u8)rowInfo->unk0B + 7) >> 3;  // src: GUESS (high) bytes per pixel
+    u32 bpp = ((u32)(u8)rowInfo->pixelDepth + 7) >> 3;  // src: GUESS (high) bytes per pixel
     switch (filter) {
     case 0:
         return;

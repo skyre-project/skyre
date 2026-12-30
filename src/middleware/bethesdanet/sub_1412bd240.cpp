@@ -5,7 +5,7 @@ namespace {
 // Struct_1412bd240_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412bd240_self {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char callable[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1412bd240_self) == 0x10, "Struct_1412bd240_self layout");
 }
@@ -21,7 +21,7 @@ struct MoveGuard {
 }
 extern "C" void** sub_1412bd240(Struct_1412bd240_self* self, void** out, void* buffer /* src: GUESS (medium) */, unsigned long long room /* src: GUESS (medium) */) {
     MoveGuard g;
-    void** v = (void**)bnet_std_Functional_ctor_bafe0(&g, &self->unk08, buffer, room);
+    void** v = (void**)bnet_std_Functional_ctor_bafe0(&g, &self->callable, buffer, room);
     out[0] = v[0];
     out[1] = v[1];
     v[0] = 0;

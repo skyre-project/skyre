@@ -22,9 +22,9 @@ static_assert(sizeof(Struct_1409b4dd0_foundEntry) == 0x10, "Struct_1409b4dd0_fou
 namespace {
 // Struct_1409b4dd0_slot: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1409b4dd0_slot {
-    unsigned int unk00;  // 00
+    unsigned int key;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    void* unk08;                        // 08
+    void* entry;                        // 08  src: GUESS (medium)
     long long next;                    // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409b4dd0_slot) == 0x18, "Struct_1409b4dd0_slot layout");
@@ -85,8 +85,8 @@ extern "C" bool sub_1409b4dd0(Struct_1409b4dd0* self /* src: GUESS (medium) */, 
     if (bucketTable) {
         Struct_1409b4dd0_slot* slot = &((Struct_1409b4dd0_slot*)bucketTable)[(hash & (self->tableCapacity - 1))];  // src: GUESS (medium)
         for (bool done = (slot->next == 0); !done; done = ((__int64)slot == self->chainEnd)) {
-            if (slot->unk00 == key) {
-                volatile long* candidate = (volatile long*)slot->unk08;  // src: GUESS (medium)
+            if (slot->key == key) {
+                volatile long* candidate = (volatile long*)slot->entry;  // src: GUESS (medium)
                 if (candidate) {
                     foundEntry = (Struct_1409b4dd0_foundEntry*)candidate;
                     _InterlockedIncrement(candidate);

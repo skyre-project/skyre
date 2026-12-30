@@ -6,7 +6,7 @@ namespace {
 // Struct_1416047d0_a1_3: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1416047d0_a1_3 {
     unsigned char _pad_0[0x60];
-    void* unk60;  // 60
+    void* pageStack;  // 60  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1416047d0_a1_3) == 0x68, "Struct_1416047d0_a1_3 layout");
 }
@@ -15,7 +15,7 @@ namespace {
 // Struct_1416047d0_a1_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1416047d0_a1_2 {
     unsigned char _pad_0[0x68];
-    unsigned long long unk68;  // 68
+    unsigned long long items;  // 68  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1416047d0_a1_2) == 0x70, "Struct_1416047d0_a1_2 layout");
 }
@@ -52,10 +52,10 @@ extern "C" unsigned long long sub_1416047d0(Struct_1416047d0_a1_2* menu /* src: 
     Flag8 f;
     f.b = 1;
     SendMarketplaceEvent_c1cc0(0x1Bu, *(void**)&f, 0, 0);
-    Opaque_1416047d0_p* p = (Opaque_1416047d0_p*)std_vector_ctor_1cc90(buf, &menu->unk68);
+    Opaque_1416047d0_p* p = (Opaque_1416047d0_p*)std_vector_ctor_1cc90(buf, &menu->items);
     DispatchUIEventForItems(0, p, *(void**)&f);
 
-    const void** items = (const void**)(((Struct_1416047d0_a1_3*)menu)->unk60);
+    const void** items = (const void**)(((Struct_1416047d0_a1_3*)menu)->pageStack);
     const char* begin = (const char*)items[0];
     const char* end = (const char*)items[1];
     unsigned long long count = (end - begin) >> 2;

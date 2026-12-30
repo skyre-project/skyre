@@ -25,7 +25,7 @@ static_assert(sizeof(Struct_141619d30_slot) == 0x10, "Struct_141619d30_slot layo
 namespace {
 // Struct_141619d30_base: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141619d30_base {
-    Struct_141619d30_unk00* unk00;  // 00
+    Struct_141619d30_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x98];
     void* begin;                        // A0  src: GUESS (medium)
     unsigned long long end;           // A8  src: GUESS (medium)
@@ -37,7 +37,7 @@ extern "C" void* sub_141619d30(Struct_141619d30_base* self) {
     Struct_141619d30_base* base = self;  // src: GUESS (medium) byte view of self for field offsets
     void* entry = base->begin;  // src: GUESS (medium) entry pointed to by +0xa0
     if (*(int*)(*(char**)entry + 0x50) == 4) {
-        (*(void (**)(void*))(self->unk00)->unk68)(self);
+        (*(void (**)(void*))(self->vtbl)->unk68)(self);
         Struct_141619d30* slot = (Struct_141619d30*)base->begin;  // src: GUESS (medium) first element of the array at +0xa0
         if (slot->unk00) {
             ((PolymorphicObject*)slot->unk00)->DeletingDtor(1);

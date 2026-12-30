@@ -5,7 +5,7 @@
 namespace {
 // Struct_14014d510_rbx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14014d510_rbx {
-    void* unk00;                        // 00
+    void* form;                        // 00  src: GUESS (medium)
     char* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14014d510_rbx) == 0x10, "Struct_14014d510_rbx layout");
@@ -15,7 +15,7 @@ extern "C" __int64 sub_14014d510() {
     Struct_14014d510_rbx* rbx = (Struct_14014d510_rbx*)DAT_142076650;
     __int64 result;
     do {
-        void* obj = rbx->unk00;
+        void* obj = rbx->form;
         if (!obj)
             break;
         result = ((long long (*)(void *))(*(const TESForm_vtbl**)obj)->InitItemImpl)(obj);

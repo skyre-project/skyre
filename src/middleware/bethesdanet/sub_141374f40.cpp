@@ -6,9 +6,9 @@
 namespace {
 // Struct_141374f40_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141374f40_p {
-    char* unk00;  // 00
+    char* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];
-    char* unk18;  // 18
+    char* streamRequestVtbl;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x100];
     char* unk120;  // 120
     unsigned char _pad_128[0x20];
@@ -47,8 +47,8 @@ extern "C" void* sub_141374f40(void* self, void** request /* src: GUESS (low) */
     p->unk238 = 0;
     p->unk240 = 0;
     p->unk11E8 = 0;
-    p->unk00 = bnet_StreamRequest_vftable;
-    p->unk18 = bnet_StreamRequest_vftable_for_IJobCollection;
+    p->vtbl = bnet_StreamRequest_vftable;
+    p->streamRequestVtbl = bnet_StreamRequest_vftable_for_IJobCollection;
     p->unk120 = bnet_StreamRequest_vftable_for_Observable;
     p->unk148 = bnet_StreamRequest_vftable_for_ChunkWriter;
     return self;

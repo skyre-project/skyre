@@ -225,8 +225,8 @@ namespace {
 struct Struct_141533780_sample {
     unsigned char _pad_0[0xE4];
     unsigned int accum;                 // E4  src: GUESS (low)
-    unsigned int unkE8;                 // E8
-    unsigned int unkEC;                 // EC
+    unsigned int centerY;                 // E8  src: GUESS (low)
+    unsigned int centerZ;                 // EC  src: GUESS (low)
     float weight;                        // F0  src: GUESS (low)
     unsigned char _pad_F4[0x4];
 };
@@ -236,7 +236,7 @@ namespace {
 // Struct_1415335a0_first: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1415335a0_first {
     unsigned char _pad_0[0x18];
-    unsigned short unk18;  // 18
+    unsigned short emitterType;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415335a0_first) == 0x1A, "Struct_1415335a0_first layout");
 }
@@ -430,8 +430,8 @@ void BSParticleShaderProperty::UpdateGeometryBounds() {
                 haveFirst = true;
                 float weight = sample->weight;  // src: GUESS (low) (weight field of sample)
                 *(unsigned*)accum = sample->accum;
-                *(unsigned int*)&accum->center.y = sample->unkE8;
-                *(unsigned int*)&accum->center.z = sample->unkEC;
+                *(unsigned int*)&accum->center.y = sample->centerY;
+                *(unsigned int*)&accum->center.z = sample->centerZ;
                 accum->radius = weight;
             }
         }
@@ -490,7 +490,7 @@ void BSParticleShaderProperty::RemoveRefItemFromArray(void* item__p) {
     RefItem* cached = nullptr;  // src: GUESS (medium) cached sole remaining item
     if (--arr->size == 1) {
         RefItem* first = arr->data[0];  // src: GUESS (medium) remaining element
-        if ((uint16_t)(((Struct_1415335a0_first*)first)->unk18 - 3) <= 1u)
+        if ((uint16_t)(((Struct_1415335a0_first*)first)->emitterType - 3) <= 1u)
             cached = first;
     }
     *(RefItem**)&this->particleEmitter = cached;

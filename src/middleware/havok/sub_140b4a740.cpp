@@ -9,8 +9,8 @@ namespace {
 // Struct_140b4a740_v3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b4a740_v3 {
     unsigned char _pad_0[0x20];
-    int unk20;                          // 20
-    int unk24;                          // 24
+    int xRes;                          // 20  src: GUESS (low) (field of hkpSampledHeightFieldShape)
+    int zRes;                          // 24  src: GUESS (low) (field of hkpSampledHeightFieldShape)
 };
 static_assert(sizeof(Struct_140b4a740_v3) == 0x28, "Struct_140b4a740_v3 layout");
 }
@@ -23,7 +23,7 @@ extern "C" unsigned long long hkpTriSampledHeightFieldCollection_GetHeightfield(
 extern "C" void sub_140b4a740(hkpTriSampledHeightFieldCollection* self, int weldingType) {
     if (weldingType != 6) {
         Struct_140b4a740_v3* heightField = (Struct_140b4a740_v3*)hkpTriSampledHeightFieldCollection_GetHeightfield((char*)self);
-        int size = (2 * heightField->unk20 - 2) * (heightField->unk24 - 1);
+        int size = (2 * heightField->xRes - 2) * (heightField->zRes - 1);
         if ((self->weldingInfo.capacityAndFlags & 0x3fffffff) < size)
             hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&self->weldingInfo, size, 2);
         int capacity = self->weldingInfo.capacityAndFlags & 0x3fffffff;

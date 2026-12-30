@@ -85,7 +85,7 @@ namespace {
 // Struct_14049db00_teleportMarkerRef: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14049db00_teleportMarkerRef {
     unsigned char _pad_0[0x1A];
-    char unk1A;  // 1A
+    char formType;  // 1A  src: GUESS (low) (field of TESObjectREFR)
 };
 static_assert(sizeof(Struct_14049db00_teleportMarkerRef) == 0x1B, "Struct_14049db00_teleportMarkerRef layout");
 }
@@ -446,9 +446,9 @@ namespace {
 // Struct_140499a20_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140499a20_node {
     unsigned char _pad_0[0x24];
-    char unk24;  // 24
+    char packType;  // 24  src: GUESS (medium)
     unsigned char _pad_25[0x5];
-    char unk2A;  // 2A
+    char packageFlags;  // 2A  src: GUESS (medium)
     unsigned char _pad_2B[0xD];
     void* packLoc;  // 38  // src: FO4_PDB (confidence: high) (TESPackage::pPackLoc)
 };
@@ -774,7 +774,7 @@ void TESPackage::InitializeData() {
     this->packData.packType = 0xFF;
     ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
     // Gate: only set pack type 0x12 when the thread-local flag at +0x5D8 is clear
-    if (!tls->unk5D8)
+    if (!tls->constructingObject)
         this->SetPackType(0x12);
     bool result = ((bool (*)(char* a, char* b))TESDataHandler_IsFormIDCreated)((char*)g_pTESDataHandler, (char*)(unsigned long long)this->formID);  // src: GUESS (medium)
     if (result)
@@ -1777,7 +1777,7 @@ unsigned long TESPackage::InitializeChosenPackage(Actor* actor /* src: GUESS (me
                 long long tempRef = (long long)teleportMarkerRef;  // src: GUESS (medium)
                 if (teleportMarkerRef != 0) {
                     long long doorRef = 0;  // src: GUESS (low)
-                    if (teleportMarkerRef->unk1A == '>') doorRef = (long long)teleportMarkerRef;
+                    if (teleportMarkerRef->formType == '>') doorRef = (long long)teleportMarkerRef;
                     if (doorRef != 0) {
                         char resultBuf2[8];  // src: GUESS (low)
                         Opaque_14049db00_relinkTarget* relinkTarget = (Opaque_14049db00_relinkTarget*)((Actor*)actor)->GetActorHandle((unsigned*)resultBuf2);  // src: GUESS (low)
@@ -1909,7 +1909,7 @@ char TESPackage::IsReadyToRun(void* apActor__p) {
     Struct_140499a20_node* node /* src: GUESS (low) */ = (Struct_140499a20_node*)this;
     Opaque_140499a20_ctx* apActor /* name src: FO4_PDB */ = (Opaque_140499a20_ctx*)apActor__p;
     // type byte at +0x24 selects which child check applies
-    int typeDelta = (signed char)node->unk24 - 6;  // src: GUESS (medium)
+    int typeDelta = (signed char)node->packType - 6;  // src: GUESS (medium)
     Opaque_140499a20_child* child;  // src: GUESS (medium)
     if (typeDelta == 0) goto load;
     typeDelta -= 6;
@@ -1920,7 +1920,7 @@ load:
     goto call302;
 c12:
     // flag bit 0x40 skips the child type check
-    if (node->unk2A & 0x40) goto call302;
+    if (node->packageFlags & 0x40) goto call302;
     child = (Opaque_140499a20_child*)node->packLoc;
     if (!child) return 1;
     if (PackageLocation_GetLocType((char*)child) != 6) return 1;

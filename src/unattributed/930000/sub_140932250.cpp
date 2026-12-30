@@ -13,7 +13,7 @@ static_assert(sizeof(Struct_140932250_unk00_el) == 0x20, "Struct_140932250_unk00
 namespace {
 // Struct_140932250_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140932250_owner {
-    Struct_140932250_unk00_el* unk00;  // 00
+    Struct_140932250_unk00_el* entries;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140932250_owner) == 0x8, "Struct_140932250_owner layout");
 }
@@ -23,7 +23,7 @@ extern "C" void sub_140932250(Struct_140932250_owner* owner /* src: GUESS (low) 
     typedef void (*fn1_t)(void*);
     if (count) {
         // each entry is 0x20 bytes; both sub-objects at +8 and +0 are passed to sub_140eb1100 (BSFixedString::Release)
-        char* entry = (char*)(owner->unk00)[(uintptr_t)index].unk00;  // src: GUESS (medium)
+        char* entry = (char*)(owner->entries)[(uintptr_t)index].unk00;  // src: GUESS (medium)
         size_t remaining = count;  // src: GUESS (high)
         do {
             BSFixedString_Release(entry + 8);

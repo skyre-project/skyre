@@ -5,7 +5,7 @@ namespace {
 // Struct_140575690_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140575690_self {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140575690_self) == 0x18, "Struct_140575690_self layout");
 }
@@ -18,6 +18,6 @@ extern "C" void BSTArrayRecord0x40_Clear(void* self, bool flag);  // 140575e30
 
 extern "C" void sub_140575690(Opaque_140575690_self* self) {
     BSTArrayRecord0x40_Clear(self, true);
-    BSTArrayBase_dtor_e0ca0(((Struct_140575690_self*)self)->unk10);
+    BSTArrayBase_dtor_e0ca0(((Struct_140575690_self*)self)->count);
     BSTArrayHeapAllocator_dtor(self);
 }

@@ -11,7 +11,7 @@
 namespace {
 // Struct_140a445e0_functor: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a445e0_functor {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     int refCount;                          // 08  src: GUESS (medium)
     int flags;                          // 0C  src: GUESS (low)
     unsigned int refHandle;                 // 10  src: GUESS (medium)
@@ -49,7 +49,7 @@ extern "C" bool sub_140a445e0(BSScript__Internal__VirtualMachine* self /* src: G
         srcValue = srcRef->GetHandle(&value);
         functor->refCount = 0;
         functor->flags = flags;
-        functor->unk00 = SkyrimScript_ForceAddRemoveRagdollFunctor_vftable;
+        functor->vtbl = SkyrimScript_ForceAddRemoveRagdollFunctor_vftable;
         functor->refHandle = *srcValue;
         functor->virtualMachine = self;
         if (self)

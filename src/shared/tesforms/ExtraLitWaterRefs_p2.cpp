@@ -91,7 +91,7 @@ namespace {
 // Struct_140184980_rhs: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140184980_rhs {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char refs[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of ExtraLitWaterRefs)
 };
 static_assert(sizeof(Struct_140184980_rhs) == 0x18, "Struct_140184980_rhs layout");
 }
@@ -232,7 +232,7 @@ bool ExtraLitWaterRefs::IsNotEqual(BSExtraData* rhs) {
         if (cur->item)
             ++count1;
     }
-    ListNode* list2 = (ListNode*)((Struct_140184980_rhs*)rhs)->unk10;
+    ListNode* list2 = (ListNode*)((Struct_140184980_rhs*)rhs)->refs;
     for (ListNode* cur = list2; cur; cur = cur->next) {
         if (cur->item)
             ++count2;

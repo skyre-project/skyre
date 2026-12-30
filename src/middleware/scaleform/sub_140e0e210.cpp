@@ -8,7 +8,7 @@
 namespace {
 // Struct_140e0e210_v9: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e0e210_v9 {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     int baseImageId;  // 10  src: GUESS (medium)
@@ -43,8 +43,8 @@ extern "C" long long sub_140e0e210(char* object /* src: GUESS (low) */) {
     void* infoMemory = mm->vtbl->Alloc_A(mm, 0x30, 0);
     Struct_140e0e210_v9* subImageInfo = (Struct_140e0e210_v9*)infoMemory;
     if (infoMemory) {
-        *(void* volatile*)&subImageInfo->unk00 = (void*)GRefCountImplCore_vftable;
-        subImageInfo->unk00 = DAT_141a3cc90;
+        *(void* volatile*)&subImageInfo->vtbl = (void*)GRefCountImplCore_vftable;
+        subImageInfo->vtbl = DAT_141a3cc90;
         subImageInfo->refCount = 1;
         subImageInfo->unk18 = 0;
         *(long long*)&subImageInfo->rectTop = 0;

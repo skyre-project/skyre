@@ -8,7 +8,7 @@ namespace {
 // Struct_140811630_subObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140811630_subObj {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140811630_subObj) == 0x18, "Struct_140811630_subObj layout");
 }
@@ -38,7 +38,7 @@ extern "C" Struct_140811630* sub_140811630(Struct_140811630* self, const Struct_
         self->length = src->length;
         Struct_140811630_subObj* subObj = (Struct_140811630_subObj*)&self->unk58[0];  // src: GUESS (low) sub-object at +0x58
         BSTArrayHeapAllocator_ctor(subObj);
-        BSTArrayBase_ctor(&subObj->unk10);
+        BSTArrayBase_ctor(&subObj->count);
     } catch (...) {
         throw;
     }

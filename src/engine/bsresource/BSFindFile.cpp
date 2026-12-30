@@ -9,9 +9,9 @@ extern "C" void BSFindFile_Close(void*);
 namespace {
 // Struct_140ec0e20_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ec0e20_self {
-    unsigned long long unk00;  // 00
+    unsigned long long handle;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x244];
-    unsigned int unk24C;  // 24C
+    unsigned int result;  // 24C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ec0e20_self) == 0x250, "Struct_140ec0e20_self layout");
 }
@@ -34,7 +34,7 @@ void BSFindFile::Destruct_140ec0b30() {
 unsigned BSFindFile::Close() {
     SKD_FN(140ec0e20);
     Struct_140ec0e20_self* self = (Struct_140ec0e20_self*)this;
-    HANDLE h = (HANDLE)self->unk00;  // src: GUESS (high) (the find handle stored at offset 0)
+    HANDLE h = (HANDLE)self->handle;  // src: GUESS (high) (the find handle stored at offset 0)
     if (h != INVALID_HANDLE_VALUE) FindClose(h);
-    return self->unk24C;
+    return self->result;
 }

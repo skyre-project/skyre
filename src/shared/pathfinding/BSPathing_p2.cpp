@@ -83,10 +83,10 @@ struct TagScope_1411b94c0 {
         unsigned long long idx = g_tls_index;  // src: GUESS (low)
         char* t = (char*)__readgsqword(0x58);  // src: GUESS (low) TLS block
         p = ((char**)t)[idx];
-        old = ((ModuleTls*)p)->allocTag;
-        ((ModuleTls*)p)->allocTag = 0x4B;
+        old = ((ModuleTls*)p)->memContext;
+        ((ModuleTls*)p)->memContext = 0x4B;
     }
-    ~TagScope_1411b94c0() { ((ModuleTls*)p)->allocTag = old; }
+    ~TagScope_1411b94c0() { ((ModuleTls*)p)->memContext = old; }
 };
 }
 extern "C" bool BSPathing_ComputeApproximatePathingDistance(Pathing* self, float* startPos, float* endPos, long long a4, void* outDist, void* a6);  // 1411ba150
@@ -97,7 +97,7 @@ namespace {
 struct TlsTag {
     int* slot;  // src: GUESS (medium)
     int old;  // src: GUESS (medium)
-    TlsTag(char* blk /* src: GUESS (medium) */) : slot((int*)&((ModuleTls*)blk)->allocTag), old(((ModuleTls*)blk)->allocTag) { *slot = 0x4b; }
+    TlsTag(char* blk /* src: GUESS (medium) */) : slot((int*)&((ModuleTls*)blk)->memContext), old(((ModuleTls*)blk)->memContext) { *slot = 0x4b; }
     ~TlsTag() { *slot = old; }
 };
 }

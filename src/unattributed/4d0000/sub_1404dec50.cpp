@@ -10,7 +10,7 @@ namespace {
 // Struct_1404dec50_releaseRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404dec50_releaseRef {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1404dec50_releaseRef) == 0x10, "Struct_1404dec50_releaseRef layout");
@@ -20,7 +20,7 @@ namespace {
 // Struct_1404dec50_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404dec50_arr {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int capacity;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     unsigned int entryCount;  // 10  src: GUESS (low)
 };
@@ -60,7 +60,7 @@ extern "C" unsigned sub_1404dec50(void** arrayRef /* src: GUESS (medium) */, Str
         }
         if (foundIdx == 0xFFFFFFFF) {
             AllocF allocFunctor(BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable, (char*)arr);  // src: GUESS (medium) allocator functor for grow
-            unsigned slotIdx = BSTArrayBase_AddUninitialized(&arr->entryCount, &allocFunctor, arr->unk08, 8);  // src: GUESS (medium) index of inserted slot
+            unsigned slotIdx = BSTArrayBase_AddUninitialized(&arr->entryCount, &allocFunctor, arr->capacity, 8);  // src: GUESS (medium) index of inserted slot
             if (slotIdx != 0xFFFFFFFF) {
                 *(char**)(*(char**)arr + 8 * (size_t)slotIdx) = refObj;
                 if (refObj) _InterlockedIncrement((long*)(refObj + 8));
@@ -70,7 +70,7 @@ extern "C" unsigned sub_1404dec50(void** arrayRef /* src: GUESS (medium) */, Str
         releaseRef = (Struct_1404dec50_releaseRef*)refObj;
     }
 done:
-    if (releaseRef && _InterlockedExchangeAdd((long*)&releaseRef->unk08, -1) == 1)
+    if (releaseRef && _InterlockedExchangeAdd((long*)&releaseRef->refCount, -1) == 1)
         ((PolymorphicObject*)releaseRef)->DeletingDtor(1);
     return insertedFlag;  // src: GUESS (low)
 }

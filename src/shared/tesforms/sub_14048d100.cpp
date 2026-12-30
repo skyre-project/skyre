@@ -12,8 +12,8 @@ struct Opaque_14048d100_bucketEnd;
 namespace {
 // Struct_14048d100_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14048d100_node {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long key;           // 00  src: GUESS (medium)
+    unsigned long long creator;           // 08  src: GUESS (medium)
     unsigned long long next;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14048d100_node) == 0x18, "Struct_14048d100_node layout");
@@ -49,11 +49,11 @@ after_init:
         if (node->next) {
             unsigned long long key /* src: GUESS (medium) */ = *keyPtr;
             Opaque_14048d100_bucketEnd* bucketEnd /* src: GUESS (medium) */ = (Opaque_14048d100_bucketEnd*)BSTCreateFactoryManager_Create_static_pScatterEntry;
-            while (node->unk00 != key) {
+            while (node->key != key) {
                 node = (Struct_14048d100_node*)node->next;
                 if ((unsigned long long*)node == (unsigned long long*)bucketEnd) return nullptr;
             }
-            IBSTCreator* obj /* src: GUESS (medium) */ = (IBSTCreator*)node->unk08;
+            IBSTCreator* obj /* src: GUESS (medium) */ = (IBSTCreator*)node->creator;
             if (obj)
                 result = (BGSTypedItem*)((long long (*)(char*, unsigned long long, char*))(*(const IBSTCreator_vtbl**)obj)->CreateImpl)((char*)obj, key, (char*)bucketEnd);
         }

@@ -34,7 +34,7 @@ namespace {
 // Struct_1408ec0d0_previous: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408ec0d0_previous {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408ec0d0_previous) == 0x10, "Struct_1408ec0d0_previous layout");
 }
@@ -141,7 +141,7 @@ CombatPathingRequestAdapter* CombatPathT_Hover_None::UpdateRequestAdapter() {
     this->request = created;
     if (previous) {
         // drop the reference on the old object; release it when the count hits zero
-        if (_InterlockedExchangeAdd((volatile long*)((Struct_1408ec0d0_previous*)previous)->unk08, -1) == 1)
+        if (_InterlockedExchangeAdd((volatile long*)((Struct_1408ec0d0_previous*)previous)->refCount, -1) == 1)
             ((PolymorphicObject*)previous)->DeletingDtor(1);
         return (CombatPathingRequestAdapter*)(this->request);
     }
@@ -174,7 +174,7 @@ CombatPathT* CombatPathT_Hover_None::Construct_1408ee9d0(Actor* baseSrc /* src: 
         CombatPath_ctor(this, baseSrc);
         this->request = source->unk00;
         if (source->unk00)
-            _InterlockedIncrement((volatile long*)((Struct_1408ec0d0_previous*)source->unk00)->unk08);
+            _InterlockedIncrement((volatile long*)((Struct_1408ec0d0_previous*)source->unk00)->refCount);
         BSTArrayHeapAllocator_ctor((char*)&this->unk40);
         BSTArrayBase_ctor((char*)&this->hoverPointCount);
         void* allocFunctor[2];  // src: GUESS (medium) (vtable + owner pair passed as functor)

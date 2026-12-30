@@ -6,7 +6,7 @@ namespace {
 // Struct_141254db0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141254db0_a1 {
     unsigned char _pad_0[0xE0];
-    void* unkE0;  // E0
+    void* modsService;  // E0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141254db0_a1) == 0xE8, "Struct_141254db0_a1 layout");
 }
@@ -22,9 +22,9 @@ extern "C" unsigned int sub_141254db0(Struct_141254db0_a1* self /* src: GUESS (m
     unsigned int result;
     try {
         Rec tmp;
-        if (((char*)self)[9] && self->unkE0) {
+        if (((char*)self)[9] && self->modsService) {
             Rec* r = BSPlatform_ContentId_ContentId_Copy(&tmp, object);
-            result = BSPlatform_BSBethesdaPlatform_operation_AndWait_c3e80(self->unkE0, r);
+            result = BSPlatform_BSBethesdaPlatform_operation_AndWait_c3e80(self->modsService, r);
         } else {
             result = 4;
         }

@@ -7,7 +7,7 @@ namespace {
 struct Struct_1404d1ea0_array {
     char* unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404d1ea0_array) == 0x18, "Struct_1404d1ea0_array layout");
 }
@@ -17,7 +17,7 @@ struct Opaque_1404d1ea0_data;
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 
 extern "C" bool sub_1404d1ea0(Struct_1404d1ea0_array* array /* src: GUESS (medium) */, unsigned long long* key /* src: GUESS (medium) */) {
-    char* countPtr = (char*)&array->unk10;  // src: GUESS (medium) (count field at +0x10)
+    char* countPtr = (char*)&array->count;  // src: GUESS (medium) (count field at +0x10)
     unsigned int count = *(unsigned int*)countPtr;  // src: GUESS (medium)
     unsigned int i = 0;  // src: GUESS (high)
     unsigned int foundIdx = 0xFFFFFFFFu;  // src: GUESS (high) (0xFFFFFFFF = not found)

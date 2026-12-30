@@ -15,7 +15,7 @@ namespace {
 // Struct_141054930_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141054930_self {
     unsigned char _pad_0[0x40];
-    void* unk40;  // 40
+    void* collisionObject;  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141054930_self) == 0x48, "Struct_141054930_self layout");
 }
@@ -59,7 +59,7 @@ extern "C" unsigned int sub_141054930(bhkRefObject* self, unsigned int* rec);
 extern "C" unsigned int sub_141054930(bhkRefObject* self /* src: GUESS (high) */, unsigned int* rec /* src: GUESS (medium) */) {
     unsigned int result = 0;  // src: GUESS (medium)
     if (self == 0) return 0;
-    bhkRefObject* collObj = (bhkRefObject*)((Struct_141054930_self*)self)->unk40;  // src: GUESS (medium)
+    bhkRefObject* collObj = (bhkRefObject*)((Struct_141054930_self*)self)->collisionObject;  // src: GUESS (medium)
     if (collObj != 0) {
         Struct_141054930_rttiList* rttiList = (Struct_141054930_rttiList*)collObj->GetRTTI();  // src: GUESS (medium)
         bool found = false;  // src: GUESS (medium)

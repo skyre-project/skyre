@@ -7,7 +7,7 @@ namespace {
 struct Struct_140b7b000_self {
     unsigned char _pad_0[0x40];
     void* phantoms;                        // 40
-    int unk48;                          // 48
+    int phantomCount;                          // 48  src: GUESS (medium)
     unsigned char _pad_4C[0x4];
 };
 static_assert(sizeof(Struct_140b7b000_self) == 0x50, "Struct_140b7b000_self layout");
@@ -19,7 +19,7 @@ extern "C" __int64 sub_140b7b000(Struct_140b7b000_self* host /* src: GUESS (high
     __int64 idx = a2;
     __int64 off = idx * 8;
     hkReferencedObject_RemoveReference(*(void**)((char*)self->phantoms + off));
-    __int64 result = --self->unk48;
+    __int64 result = --self->phantomCount;
     if ((int)result != a2) {
         char* arr = (char*)self->phantoms;
         result = ((__int64*)arr)[result];

@@ -27,8 +27,8 @@ namespace {
 // Struct_14085edb0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14085edb0_this {
     unsigned char _pad_0[0x118];
-    unsigned char unk118[0x30];         // 118  src: SHAPE (embedded object: address only)
-    float unk148;                       // 148
+    unsigned char goalPolicy[0x30];         // 118  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    float searchPolicy;                       // 148  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14085edb0_this) == 0x14C, "Struct_14085edb0_this layout");
 }
@@ -39,7 +39,7 @@ struct Struct_14085eeb0_this {
     unsigned char _pad_0[0x138];
     void* unk138;  // 138
     unsigned char _pad_140[0x8];
-    unsigned char unk148[0x8];  // 148  src: SHAPE (embedded object: address only)
+    unsigned char searchPolicy[0x8];  // 148  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14085eeb0_this) == 0x150, "Struct_14085eeb0_this layout");
 }
@@ -58,7 +58,7 @@ namespace {
 struct Struct_14088bec0_this {
     unsigned char _pad_0[0x118];
     unsigned char goalData[0x10];       // 118  src: SHAPE (embedded object: address only)  // src: FO4_PDB (confidence: high) (CombatPathingRequestGeneric<CombatPathingGoalPolicyRetreat,CombatPathingSearchPolicyStandard>::GoalData)
-    unsigned char unk128[0x8];          // 128  src: SHAPE (embedded object: address only)
+    unsigned char searchPolicy[0x8];          // 128  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14088bec0_this) == 0x130, "Struct_14088bec0_this layout");
 }
@@ -67,8 +67,8 @@ namespace {
 // Struct_140890cb0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140890cb0_this {
     unsigned char _pad_0[0x118];
-    unsigned char unk118[0x48];         // 118  src: SHAPE (embedded object: address only)
-    float unk160;                       // 160
+    unsigned char goalPolicy[0x48];         // 118  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    float searchPolicy;                       // 160  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140890cb0_this) == 0x164, "Struct_140890cb0_this layout");
 }
@@ -105,7 +105,7 @@ struct Struct_140890e00_this {
     unsigned char _pad_0[0x118];
     void* unk118;  // 118
     unsigned char _pad_120[0x40];
-    unsigned char unk160[0x8];  // 160  src: SHAPE (embedded object: address only)
+    unsigned char searchPolicy[0x8];  // 160  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140890e00_this) == 0x168, "Struct_140890e00_this layout");
 }
@@ -114,8 +114,8 @@ namespace {
 // Struct_140890e80_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140890e80_this {
     unsigned char _pad_0[0x118];
-    unsigned char unk118[0x48];         // 118  src: SHAPE (embedded object: address only)
-    unsigned char unk160[0x8];          // 160  src: SHAPE (embedded object: address only)
+    unsigned char goalPolicy[0x48];         // 118  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char searchPolicy[0x8];          // 160  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140890e80_this) == 0x168, "Struct_140890e80_this layout");
 }
@@ -176,8 +176,8 @@ namespace {
 // Struct_140895120_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140895120_this {
     unsigned char _pad_0[0x118];
-    unsigned char unk118[0x38];         // 118  src: SHAPE (embedded object: address only)
-    unsigned char unk150[0x8];          // 150  src: SHAPE (embedded object: address only)
+    unsigned char goalPolicy[0x38];         // 118  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char searchPolicy[0x8];          // 150  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140895120_this) == 0x158, "Struct_140895120_this layout");
 }
@@ -236,7 +236,7 @@ namespace {
 struct Struct_1408a4a10_this {
     unsigned char _pad_0[0x118];
     unsigned char goalData[0x18];       // 118  src: SHAPE (embedded object: address only)  // src: FO4_PDB (confidence: high) (CombatPathingRequestGeneric<CombatPathingGoalPolicyFlee,CombatPathingSearchPolicyStandard>::GoalData)
-    unsigned char unk130[0x8];          // 130  src: SHAPE (embedded object: address only)
+    unsigned char searchPolicy[0x8];          // 130  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408a4a10_this) == 0x138, "Struct_1408a4a10_this layout");
 }
@@ -291,7 +291,7 @@ namespace {
 // Struct_1408c01c0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408c01c0_this {
     unsigned char _pad_0[0x130];
-    unsigned char unk130[0x8];  // 130  src: SHAPE (embedded object: address only)
+    unsigned char searchPolicy[0x8];  // 130  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408c01c0_this) == 0x138, "Struct_1408c01c0_this layout");
 }
@@ -312,7 +312,7 @@ namespace {
 struct Struct_1408ccd00_this {
     unsigned char _pad_0[0x118];
     unsigned char goalData[0x30];       // 118  src: SHAPE (embedded object: address only)  // src: FO4_PDB (confidence: medium) (CombatPathingRequestGeneric<CombatPathingGoalPolicySearchWander,CombatPathingSearchPolicyStandard>::GoalData)
-    unsigned char unk148[0x8];          // 148  src: SHAPE (embedded object: address only)
+    unsigned char searchPolicy[0x8];          // 148  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408ccd00_this) == 0x150, "Struct_1408ccd00_this layout");
 }
@@ -333,7 +333,7 @@ namespace {
 // Struct_1408cce30_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408cce30_this {
     unsigned char _pad_0[0x118];
-    unsigned char unk118[0x8];  // 118  src: SHAPE (embedded object: address only)
+    unsigned char goalPolicy[0x8];  // 118  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408cce30_this) == 0x120, "Struct_1408cce30_this layout");
 }
@@ -343,7 +343,7 @@ namespace {
 struct Struct_1408cd470_this {
     unsigned char _pad_0[0x118];
     unsigned char goalData[0x40];       // 118  src: SHAPE (embedded object: address only)  // src: FO4_PDB (confidence: high) (CombatPathingRequestGeneric<CombatPathingGoalPolicySearch,CombatPathingSearchPolicyStandard>::GoalData)
-    unsigned char unk158[0x8];          // 158  src: SHAPE (embedded object: address only)
+    unsigned char searchPolicy[0x8];          // 158  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408cd470_this) == 0x160, "Struct_1408cd470_this layout");
 }
@@ -353,7 +353,7 @@ namespace {
 struct Struct_1408cd510_dst {
     unsigned char _pad_0[0x118];
     unsigned char goalData[0x40];       // 118  src: SHAPE (embedded object: address only)  // src: FO4_PDB (confidence: medium) (CombatPathingRequestGeneric<CombatPathingGoalPolicySearch,CombatPathingSearchPolicyStandard>::GoalData)
-    float unk158;                       // 158
+    float searchPolicy;                       // 158  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408cd510_dst) == 0x15C, "Struct_1408cd510_dst layout");
 }
@@ -592,12 +592,12 @@ unsigned int CombatPathingRequestGeneric::SetupSearch_CombatPathingGoalPolicyFin
         unsigned flagA = CombatPathingGoalPolicyFindTargetLocation_GetClassType();  // src: GUESS (low)
         BSTArrayAllocatorFunctor* bound = (BSTArrayAllocatorFunctor*)(((void* (*)(void*, unsigned int))((const CombatNavmeshSearch_vtbl*)vt)->GetGoalPolicy)(obj, flagA));  // src: GUESS (low); class: GUESS (confidence: medium) (read, not recorded)
         if (bound)
-            bound->sub_140860ba0((char*)((Struct_14085edb0_this*)this)->unk118);
+            bound->sub_140860ba0((char*)((Struct_14085edb0_this*)this)->goalPolicy);
         vt = (Struct_14088c5d0_vt*)*obj;
         unsigned flagB = CombatNavmeshSearch_GetSearchPolicy();  // src: GUESS (low)
         float* vec = (float*)((void* (*)(void*, unsigned int))((const CombatNavmeshSearch_vtbl*)vt)->GetSearchPolicy)(obj, flagB);  // src: GUESS (low); class: GUESS (confidence: medium) (read, not recorded)
         if (vec)
-            _mm_storeu_ps(vec, _mm_loadu_ps(&((Struct_14085edb0_this*)this)->unk148));
+            _mm_storeu_ps(vec, _mm_loadu_ps(&((Struct_14085edb0_this*)this)->searchPolicy));
     }
     return (unsigned int)(bool)(ready);
 }
@@ -607,9 +607,9 @@ unsigned int CombatPathingRequestGeneric::SetupSearch_CombatPathingGoalPolicyFin
 long long CombatPathingRequestGeneric::CopyTo_CombatPathingGoalPolicyFindTargetLocation(CombatPathingRequestGeneric* dst /* src: GUESS (medium) */) {
     SKD_FN(14085ee50);
     this->CombatPathingRequest::CopyTo(dst);
-    long long result = (long long)sub_140860ba0((BSTArrayAllocatorFunctor*)((Struct_14085edb0_this*)dst)->unk118, (char*)((Struct_14085edb0_this*)this)->unk118);  // src: GUESS (medium) callee's return value
-    __m128 block = _mm_loadu_ps(&((Struct_14085edb0_this*)this)->unk148);  // src: GUESS (low) 16-byte block at +0x148
-    _mm_storeu_ps(&((Struct_14085edb0_this*)dst)->unk148, block);
+    long long result = (long long)sub_140860ba0((BSTArrayAllocatorFunctor*)((Struct_14085edb0_this*)dst)->goalPolicy, (char*)((Struct_14085edb0_this*)this)->goalPolicy);  // src: GUESS (medium) callee's return value
+    __m128 block = _mm_loadu_ps(&((Struct_14085edb0_this*)this)->searchPolicy);  // src: GUESS (low) 16-byte block at +0x148
+    _mm_storeu_ps(&((Struct_14085edb0_this*)dst)->searchPolicy, block);
     return result;
 }
 
@@ -619,7 +619,7 @@ void CombatPathingRequestGeneric::SaveGame_CombatPathingGoalPolicyFindTargetLoca
     SKD_FN(14085eeb0);
     this->CombatPathingRequest::SaveGame((BGSSaveGameBuffer*)stream);
     CombatObject_Save(stream, (VObj*)((Struct_14085eeb0_this*)this)->unk138);
-    CombatPathingSearchPolicyStandard_SaveGame((Struct_14089b3c0*)((Struct_14085eeb0_this*)this)->unk148, (BGSSaveGameBuffer*)stream);
+    CombatPathingSearchPolicyStandard_SaveGame((Struct_14089b3c0*)((Struct_14085eeb0_this*)this)->searchPolicy, (BGSSaveGameBuffer*)stream);
 }
 
 // sub_14085eef0  name: CombatPathingRequestGeneric<CombatPathingGoalPolicyFindTargetLocation,CombatPathingSearchPolicyStandard>::LoadGame  // src: LE_MAP (?LoadGame@?$CombatPathingRequestGeneric@VCombatPathingGoalPolicyFindTargetLocation@@VCombatPathingSearchPolicyStandard@@@@UAEXPAVBGSLoadGameBuffer@@@Z, matched by vtable slot 0xc of ?$CombatPathingRequestGeneric@VCombatPathingGoalPolicyFindTargetLocation@@VCombatPathingSearchPolicyStandard@@)
@@ -636,7 +636,7 @@ long long CombatPathingRequestGeneric::LoadGame_CombatPathingGoalPolicyFindTarge
         if (oldObj && _InterlockedExchangeAdd((volatile long*)&oldObj->_refCount, -1) == 1)  // drop the old reference, release on last
             oldObj->DeleteThis();
     }
-    return CombatPathingSearchPolicyStandard_LoadGame(((Struct_14085eeb0_this*)this)->unk148, stream);
+    return CombatPathingSearchPolicyStandard_LoadGame(((Struct_14085eeb0_this*)this)->searchPolicy, stream);
 }
 
 // sub_14085ef60  name: CombatPathingRequestGeneric<CombatPathingGoalPolicyFindTargetLocation,CombatPathingSearchPolicyStandard>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of BSPathingRequest; the LE vtable of the class has the same number of slots and this function there; 18 of 18 other sourced functions in this slot have the name)
@@ -708,7 +708,7 @@ void CombatPathingRequestGeneric::LoadGame_CombatPathingGoalPolicyRetreat(BGSLoa
     SKD_FN(14088bec0);
     this->CombatPathingRequest::LoadGame(ctx);
     CombatPathingGoalPolicyRetreat_LoadGame(((Struct_14088bec0_this*)this)->goalData, ctx);
-    CombatPathingSearchPolicyStandard_LoadGame(((Struct_14088bec0_this*)this)->unk128, ctx);
+    CombatPathingSearchPolicyStandard_LoadGame(((Struct_14088bec0_this*)this)->searchPolicy, ctx);
 }
 
 // sub_14088c290  name: CombatPathingRequestGeneric<CombatPathingGoalPolicyRetreat,CombatPathingSearchPolicyStandard>::SaveGame  // src: LE_MAP (?SaveGame@?$CombatPathingRequestGeneric@VCombatPathingGoalPolicyRetreat@@VCombatPathingSearchPolicyStandard@@@@UBEXPAVBGSSaveGameBuffer@@@Z, matched by vtable slot 0xb of ?$CombatPathingRequestGeneric@VCombatPathingGoalPolicyRetreat@@VCombatPathingSearchPolicyStandard@@)
@@ -717,7 +717,7 @@ long long CombatPathingRequestGeneric::SaveGame_CombatPathingGoalPolicyRetreat(B
     SKD_FN(14088c290);
     this->CombatPathingRequest::SaveGame(ctx);
     CombatPathingGoalPolicyRetreat_SaveGame(((Struct_14088bec0_this*)this)->goalData, ctx);
-    return ((long long (*)(void* sub, long long a2))CombatPathingSearchPolicyStandard_SaveGame)(((Struct_14088bec0_this*)this)->unk128, (long long)ctx);
+    return ((long long (*)(void* sub, long long a2))CombatPathingSearchPolicyStandard_SaveGame)(((Struct_14088bec0_this*)this)->searchPolicy, (long long)ctx);
 }
 
 // sub_14088c5d0  name: CombatPathingRequestGeneric<CombatPathingGoalPolicyRetreat,CombatPathingSearchPolicyStandard>::SetupSearch  // src: LE_MAP (?SetupSearch@?$CombatPathingRequestGeneric@VCombatPathingGoalPolicyRetreat@@VCombatPathingSearchPolicyStandard@@@@UAE_NPAVCombatNavmeshSearch@@@Z, matched by vtable slot 0x7 of ?$CombatPathingRequestGeneric@VCombatPathingGoalPolicyRetreat@@VCombatPathingSearchPolicyStandard@@)
@@ -755,12 +755,12 @@ unsigned int CombatPathingRequestGeneric::SetupSearch_CombatPathingGoalPolicyFin
         unsigned goalArg = CombatPathingGoalPolicyFindAttackLocation_GetClassType();  // src: GUESS (low)
         Opaque_140890cb0_goal* goal = (Opaque_140890cb0_goal*)(((void* (*)(void*, unsigned int))ownerVtbl->unk30))(owner, goalArg);  // src: GUESS (low)
         if (goal)
-            CombatNavmeshSearch_GetGoalPolicy(goal, ((Struct_140890cb0_this*)this)->unk118);  // src: GUESS (low)
+            CombatNavmeshSearch_GetGoalPolicy(goal, ((Struct_140890cb0_this*)this)->goalPolicy);  // src: GUESS (low)
         Struct_14088c5d0_vt* ownerVtbl2 = (Struct_14088c5d0_vt*)*owner;  // src: GUESS (low)
         unsigned resultArg = CombatNavmeshSearch_GetSearchPolicy();  // src: GUESS (low)
         Opaque_140890cb0_block* block = (Opaque_140890cb0_block*)(((void* (*)(void*, unsigned int))ownerVtbl2->unk38))(owner, resultArg);  // src: GUESS (low)
         if (block)
-            _mm_storeu_ps((float*)block, _mm_loadu_ps(&((Struct_140890cb0_this*)this)->unk160));
+            _mm_storeu_ps((float*)block, _mm_loadu_ps(&((Struct_140890cb0_this*)this)->searchPolicy));
     }
     return (unsigned int)(bool)(gateOpen);
 }
@@ -798,7 +798,7 @@ long long CombatPathingRequestGeneric::SaveGame_CombatPathingGoalPolicyFindAttac
     // write a 12-byte block, then a 4-byte block
     ((Put5)BGSSaveGameBuffer_SaveDataEndian)(stream, &this->unk120, 12, 4, 0);
     ((Put5)BGSSaveGameBuffer_SaveDataEndian)(stream, &this->unk12C, 4, 4, 0);
-    return ((long long (*)(void* self, void* stream))CombatPathingSearchPolicyStandard_SaveGame)(((Struct_140890e00_this*)this)->unk160, stream);
+    return ((long long (*)(void* self, void* stream))CombatPathingSearchPolicyStandard_SaveGame)(((Struct_140890e00_this*)this)->searchPolicy, stream);
 }
 
 // sub_140890e80  name: CombatPathingRequestGeneric<CombatPathingGoalPolicyFindAttackLocation,CombatPathingSearchPolicyStandard>::LoadGame  // src: LE_MAP (?LoadGame@?$CombatPathingRequestGeneric@VCombatPathingGoalPolicyFindAttackLocation@@VCombatPathingSearchPolicyStandard@@@@UAEXPAVBGSLoadGameBuffer@@@Z, matched by vtable slot 0xc of ?$CombatPathingRequestGeneric@VCombatPathingGoalPolicyFindAttackLocation@@VCombatPathingSearchPolicyStandard@@)
@@ -806,8 +806,8 @@ long long CombatPathingRequestGeneric::SaveGame_CombatPathingGoalPolicyFindAttac
 void CombatPathingRequestGeneric::LoadGame_CombatPathingGoalPolicyFindAttackLocation(BGSLoadGameBuffer* request /* src: GUESS (low) */) {
     SKD_FN(140890e80);
     this->CombatPathingRequest::LoadGame(request);
-    sub_14088f140(((Struct_140890e80_this*)this)->unk118, request);
-    CombatPathingSearchPolicyStandard_LoadGame(((Struct_140890e80_this*)this)->unk160, request);
+    sub_14088f140(((Struct_140890e80_this*)this)->goalPolicy, request);
+    CombatPathingSearchPolicyStandard_LoadGame(((Struct_140890e80_this*)this)->searchPolicy, request);
 }
 
 // sub_140890ec0  name: CombatPathingRequestGeneric<CombatPathingGoalPolicyFindAttackLocation,CombatPathingSearchPolicyStandard>::`scalar deleting destructor'  // src: LE_MAP (??_G?$CombatPathingRequestGeneric@VCombatPathingGoalPolicyFindAttackLocation@@VCombatPathingSearchPolicyStandard@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$CombatPathingRequestGeneric@VCombatPathingGoalPolicyFindAttackLocation@@VCombatPathingSearchPolicyStandard@@)
@@ -926,12 +926,12 @@ unsigned int CombatPathingRequestGeneric::RegisterSearchPolicies(char* self /* s
         unsigned int flankIdA = CombatPathingGoalPolicyFlank_GetClassType();  // src: GUESS (low)
         Opaque_140895120_handleA* handleA = (Opaque_140895120_handleA*)((void* (*)(void*, unsigned int))((const CombatPathingRequestGeneric_vtbl*)selfVtbl)->PrintDebugText)(self, flankIdA);  // src: GUESS (low)
         if (handleA)
-            CombatPathingGoalPolicyFlank_assign(handleA, ((Struct_140895120_this*)this)->unk118);
+            CombatPathingGoalPolicyFlank_assign(handleA, ((Struct_140895120_this*)this)->goalPolicy);
         Struct_14088c5d0_vt* vtblReload = (Struct_14088c5d0_vt*)*(char**)self;  // src: GUESS (medium)
         unsigned int flankIdB = CombatPathingSearchPolicyFlank_GetClassType();  // src: GUESS (low)
         Opaque_140895120_handleB* handleB = (Opaque_140895120_handleB*)((void* (*)(void*, unsigned int))((const CombatPathingRequestGeneric_vtbl*)vtblReload)->SetupSearch)(self, flankIdB);  // src: GUESS (low)
         if (handleB)
-            CombatPathingSearchPolicyFlank_assign(handleB, ((Struct_140895120_this*)this)->unk150);
+            CombatPathingSearchPolicyFlank_assign(handleB, ((Struct_140895120_this*)this)->searchPolicy);
     }
     return (unsigned int)(bool)(gateOk);
 }
@@ -1040,7 +1040,7 @@ void CombatPathingRequestGeneric::SaveGame_CombatPathingGoalPolicyFlee(BGSSaveGa
     SKD_FN(1408a4a10);
     this->CombatPathingRequest::SaveGame(context);
     CombatPathingGoalPolicyRetreat_SaveGame(((Struct_1408a4a10_this*)this)->goalData, context);
-    CombatPathingSearchPolicyStandard_SaveGame((Struct_14089b3c0*)((Struct_1408a4a10_this*)this)->unk130, context);
+    CombatPathingSearchPolicyStandard_SaveGame((Struct_14089b3c0*)((Struct_1408a4a10_this*)this)->searchPolicy, context);
 }
 
 // sub_1408a4a50  name: CombatPathingRequestGeneric<CombatPathingGoalPolicyFlee,CombatPathingSearchPolicyStandard>::LoadGame  // src: LE_MAP (?LoadGame@?$CombatPathingRequestGeneric@VCombatPathingGoalPolicyFlee@@VCombatPathingSearchPolicyStandard@@@@UAEXPAVBGSLoadGameBuffer@@@Z, matched by vtable slot 0xc of ?$CombatPathingRequestGeneric@VCombatPathingGoalPolicyFlee@@VCombatPathingSearchPolicyStandard@@)
@@ -1050,7 +1050,7 @@ __int64 CombatPathingRequestGeneric::LoadGame_CombatPathingGoalPolicyFlee(BGSLoa
     SKD_FN(1408a4a50);
     this->CombatPathingRequest::LoadGame(ctx);
     CombatPathingGoalPolicyRetreat_LoadGame(((Struct_1408a4a10_this*)this)->goalData, ctx);
-    return CombatPathingSearchPolicyStandard_LoadGame(((Struct_1408a4a10_this*)this)->unk130, ctx);
+    return CombatPathingSearchPolicyStandard_LoadGame(((Struct_1408a4a10_this*)this)->searchPolicy, ctx);
 }
 
 // sub_1408a4a90  name: CombatPathingRequestGeneric<CombatPathingGoalPolicyFlee,CombatPathingSearchPolicyStandard>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of BSPathingRequest; the LE vtable of the class has the same number of slots and this function there; 18 of 18 other sourced functions in this slot have the name)
@@ -1239,7 +1239,7 @@ void CombatPathingRequestGeneric::SaveGame_CombatPathingGoalPolicyExitWater(long
     SKD_FN(1408c01c0);
     // base class save first, then the 0x130 subobject
     this->CombatPathingRequest::SaveGame((BGSSaveGameBuffer*)context);
-    CombatPathingSearchPolicyStandard_SaveGame((Struct_14089b3c0*)((Struct_1408c01c0_this*)this)->unk130, (BGSSaveGameBuffer*)context);
+    CombatPathingSearchPolicyStandard_SaveGame((Struct_14089b3c0*)((Struct_1408c01c0_this*)this)->searchPolicy, (BGSSaveGameBuffer*)context);
 }
 
 // sub_1408c01f0  name: CombatPathingRequestGeneric<CombatPathingGoalPolicyExitWater,CombatPathingSearchPolicyStandard>::LoadGame  // src: LE_MAP (?LoadGame@?$CombatPathingRequestGeneric@VCombatPathingGoalPolicyExitWater@@VCombatPathingSearchPolicyStandard@@@@UAEXPAVBGSLoadGameBuffer@@@Z, matched by vtable slot 0xc of ?$CombatPathingRequestGeneric@VCombatPathingGoalPolicyExitWater@@VCombatPathingSearchPolicyStandard@@)
@@ -1247,7 +1247,7 @@ void CombatPathingRequestGeneric::SaveGame_CombatPathingGoalPolicyExitWater(long
 long long CombatPathingRequestGeneric::LoadGame_CombatPathingGoalPolicyExitWater(BGSLoadGameBuffer* arg /* src: GUESS (low) */) {
     SKD_FN(1408c01f0);
     this->CombatPathingRequest::LoadGame(arg);
-    return CombatPathingSearchPolicyStandard_LoadGame(((Struct_1408c01c0_this*)this)->unk130, arg);
+    return CombatPathingSearchPolicyStandard_LoadGame(((Struct_1408c01c0_this*)this)->searchPolicy, arg);
 }
 
 // sub_1408c0220  name: CombatPathingRequestGeneric<CombatPathingGoalPolicyExitWater,CombatPathingSearchPolicyStandard>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of BSPathingRequest; the LE vtable of the class has the same number of slots and this function there; 18 of 18 other sourced functions in this slot have the name)
@@ -1274,13 +1274,13 @@ unsigned int CombatPathingRequestGeneric::SetupSearch_CombatPathingGoalPolicyRet
         Opaque_1408c0970_first* first = (Opaque_1408c0970_first*)(((void* (*)(void*, unsigned int))vt->unk30))(obj, slotArg);  // src: GUESS (low)
         if (first)
             // this+0x118 lies past the end of the generated header (last known member ends at 0x118)
-            CombatPathingGoalPolicyReturnToCombatArea_assign(first, ((Struct_140895120_this*)this)->unk118);
+            CombatPathingGoalPolicyReturnToCombatArea_assign(first, ((Struct_140895120_this*)this)->goalPolicy);
         Struct_14088c5d0_vt* secondDispatch = (Struct_14088c5d0_vt*)*obj;
         unsigned secondArg = CombatNavmeshSearch_GetSearchPolicy();  // src: GUESS (low)
         Opaque_1408c0970_second* second = (Opaque_1408c0970_second*)(((void* (*)(void*, unsigned int))secondDispatch->unk38))(obj, secondArg);  // src: GUESS (low)
         if (second)
             // this+0x150 is also beyond the header's known layout; copied as a raw 16-byte block
-            _mm_storeu_si128((__m128i*)second, _mm_loadu_si128((__m128i*)((Struct_140895120_this*)this)->unk150));
+            _mm_storeu_si128((__m128i*)second, _mm_loadu_si128((__m128i*)((Struct_140895120_this*)this)->searchPolicy));
     }
     return (unsigned int)(bool)(hasResult);
 }
@@ -1314,8 +1314,8 @@ long long CombatPathingRequestGeneric::SaveGame_CombatPathingGoalPolicyReturnToC
 __int64 CombatPathingRequestGeneric::LoadGame_CombatPathingGoalPolicyReturnToCombatArea(BGSLoadGameBuffer* arg /* src: GUESS (low) */) {
     SKD_FN(1408c0ad0);
     this->CombatPathingRequest::LoadGame(arg);
-    sub_1408bd120(((Struct_140895120_this*)this)->unk118, arg);  // sub-object at +0x118
-    return CombatPathingSearchPolicyStandard_LoadGame(((Struct_140895120_this*)this)->unk150, arg);  // sub-object at +0x150, tail call
+    sub_1408bd120(((Struct_140895120_this*)this)->goalPolicy, arg);  // sub-object at +0x118
+    return CombatPathingSearchPolicyStandard_LoadGame(((Struct_140895120_this*)this)->searchPolicy, arg);  // sub-object at +0x150, tail call
 }
 
 namespace {
@@ -1369,12 +1369,12 @@ unsigned int CombatPathingRequestGeneric::SetupSearch_CombatPathingGoalPolicySea
         unsigned arg = CombatPathingGoalPolicySearchWander_GetClassType();  // src: GUESS (low)
         Opaque_1408ccc60_result* result = (Opaque_1408ccc60_result*)(((void* (*)(void*, unsigned int))vtbl->unk30))(obj, arg);  // src: GUESS (low)
         if (result)
-            CombatPathingGoalPolicySearchWander_assign(result, ((Struct_14085edb0_this*)this)->unk118);  // 0x118 is past the shared prefix struct; offset kept as-is
+            CombatPathingGoalPolicySearchWander_assign(result, ((Struct_14085edb0_this*)this)->goalPolicy);  // 0x118 is past the shared prefix struct; offset kept as-is
         Struct_14088c5d0_vt* vtbl2 = (Struct_14088c5d0_vt*)*obj;  // src: GUESS (medium)
         unsigned secondArg = CombatNavmeshSearch_GetSearchPolicy();  // src: GUESS (low)
         Opaque_1408ccc60_result2* result2 = (Opaque_1408ccc60_result2*)(((void* (*)(void*, unsigned int))vtbl2->unk38))(obj, secondArg);  // src: GUESS (low)
         if (result2)
-            _mm_storeu_ps((float*)result2, _mm_loadu_ps(&((Struct_14085edb0_this*)this)->unk148));  // 0x148 is past the prefix struct too
+            _mm_storeu_ps((float*)result2, _mm_loadu_ps(&((Struct_14085edb0_this*)this)->searchPolicy));  // 0x148 is past the prefix struct too
     }
     return (unsigned int)(bool)(gateOpen);
 }
@@ -1386,7 +1386,7 @@ __int64 CombatPathingRequestGeneric::CopyTo_CombatPathingGoalPolicySearchWander(
     this->CombatPathingRequest::CopyTo(dst);
     ret = (__int64)CombatPathingGoalPolicySearchWander_assign((char*)dst + 0x118, ((Struct_1408ccd00_this*)this)->goalData);  // src: GUESS (low)
     _mm_storeu_ps((float*)((char*)dst + 0x148),
-                     _mm_loadu_ps((const float*)((Struct_1408ccd00_this*)this)->unk148));
+                     _mm_loadu_ps((const float*)((Struct_1408ccd00_this*)this)->searchPolicy));
     return ret;  // src: GUESS (low)
 }
 
@@ -1409,7 +1409,7 @@ long long CombatPathingRequestGeneric::SaveGame_CombatPathingGoalPolicySearchWan
 CombatPathingRequestGeneric* CombatPathingRequestGeneric::DeletingDtor_CombatPathingGoalPolicySearchWander(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1408cce30);
     // Tear down the embedded sub-object at +0x118 first, then the base (CombatPathingRequest).
-    CombatPathingGoalPolicySearchWander_dtor(((Struct_1408cce30_this*)this)->unk118);  // src: GUESS (low)
+    CombatPathingGoalPolicySearchWander_dtor(((Struct_1408cce30_this*)this)->goalPolicy);  // src: GUESS (low)
     this->CombatPathingRequest::Destruct();  // src: GUESS (low)
     // Bit0 of flags requests freeing the object's storage (0x158 bytes).
     if ((flags & 1) != 0)
@@ -1436,7 +1436,7 @@ unsigned int CombatPathingRequestGeneric::SetupSearch_CombatPathingGoalPolicySea
         Opaque_1408cd470_result38* result38 = (Opaque_1408cd470_result38*)((void* (*)(void*, unsigned int))((const CombatNavmeshSearch_vtbl*)vtbl2)->GetSearchPolicy)(dispatch, searchPolicyArg);  // src: GUESS (low); class: RECORDED (receiver seen in the original game)
         // 16-byte copy of this+0x158 into the slot-0x38 result
         if (result38)
-            _mm_storeu_si128((__m128i*)result38, _mm_loadu_si128((__m128i const*)((Struct_1408cd470_this*)this)->unk158));
+            _mm_storeu_si128((__m128i*)result38, _mm_loadu_si128((__m128i const*)((Struct_1408cd470_this*)this)->searchPolicy));
     }
     return (unsigned int)(bool)(gated);
 }
@@ -1450,7 +1450,7 @@ long long CombatPathingRequestGeneric::CopyTo_CombatPathingGoalPolicySearch(Comb
     this->CombatPathingRequest::CopyTo(dst);
     helperResult = CombatPathingGoalPolicySearch_assign(((Struct_1408cd510_dst*)dst)->goalData, ((Struct_1408cd510_dst*)this)->goalData);  // src: GUESS (low)
     // 16-byte copy of the block at +0x158 from src into dst
-    _mm_storeu_ps(&((Struct_1408cd510_dst*)dst)->unk158, _mm_loadu_ps(&((Struct_1408cd510_dst*)this)->unk158));
+    _mm_storeu_ps(&((Struct_1408cd510_dst*)dst)->searchPolicy, _mm_loadu_ps(&((Struct_1408cd510_dst*)this)->searchPolicy));
     return helperResult;  // src: GUESS (low)
 }
 
@@ -1460,7 +1460,7 @@ void CombatPathingRequestGeneric::SaveGame_CombatPathingGoalPolicySearch(BGSSave
     SKD_FN(1408cd570);
     this->CombatPathingRequest::SaveGame(request);
     CombatPathingGoalPolicySearch_SaveGame(((Struct_1408cd470_this*)this)->goalData, request);
-    CombatPathingSearchPolicyStandard_SaveGame((Struct_14089b3c0*)((Struct_1408cd470_this*)this)->unk158, request);
+    CombatPathingSearchPolicyStandard_SaveGame((Struct_14089b3c0*)((Struct_1408cd470_this*)this)->searchPolicy, request);
 }
 
 // sub_1408cd5b0  name: CombatPathingRequestGeneric<CombatPathingGoalPolicySearch,CombatPathingSearchPolicyStandard>::LoadGame  // src: LE_MAP (?LoadGame@?$CombatPathingRequestGeneric@VCombatPathingGoalPolicySearch@@VCombatPathingSearchPolicyStandard@@@@UAEXPAVBGSLoadGameBuffer@@@Z, matched by vtable slot 0xc of ?$CombatPathingRequestGeneric@VCombatPathingGoalPolicySearch@@VCombatPathingSearchPolicyStandard@@)
@@ -1469,13 +1469,13 @@ long long CombatPathingRequestGeneric::LoadGame_CombatPathingGoalPolicySearch(BG
     SKD_FN(1408cd5b0);
     this->CombatPathingRequest::LoadGame(ctx);
     CombatPathingGoalPolicySearch_LoadGame(((Struct_1408cd470_this*)this)->goalData, ctx);
-    return CombatPathingSearchPolicyStandard_LoadGame(((Struct_1408cd470_this*)this)->unk158, ctx);
+    return CombatPathingSearchPolicyStandard_LoadGame(((Struct_1408cd470_this*)this)->searchPolicy, ctx);
 }
 
 // sub_1408cd5f0  name: CombatPathingRequestGeneric<CombatPathingGoalPolicySearch,CombatPathingSearchPolicyStandard>::`scalar deleting destructor'  // src: LE_MAP (??_G?$CombatPathingRequestGeneric@VCombatPathingGoalPolicySearch@@VCombatPathingSearchPolicyStandard@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$CombatPathingRequestGeneric@VCombatPathingGoalPolicySearch@@VCombatPathingSearchPolicyStandard@@)
 CombatPathingRequestGeneric* CombatPathingRequestGeneric::DeletingDtor_CombatPathingGoalPolicySearch(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(1408cd5f0);
-    CombatPathingGoalPolicySearch_dtor(((Struct_1408cce30_this*)this)->unk118);
+    CombatPathingGoalPolicySearch_dtor(((Struct_1408cce30_this*)this)->goalPolicy);
     this->CombatPathingRequest::Destruct();
     if ((flags & 1) != 0)
         operator_delete_sized(this, 0x168);

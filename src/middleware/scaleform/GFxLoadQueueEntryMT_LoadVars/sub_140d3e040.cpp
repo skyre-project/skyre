@@ -47,7 +47,7 @@ static_assert(sizeof(Struct_140d3e040_srcOwner) == 0x30, "Struct_140d3e040_srcOw
 namespace {
 // Struct_140d3e040_obj48: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d3e040_obj48 {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned int refCount;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     unsigned int taskType;                 // 10  src: GUESS (low)
@@ -120,11 +120,11 @@ extern "C" unsigned long long* sub_140d3e040(GFxLoadQueueEntryMT_LoadVars* self 
     if (block48) {
         Struct_140d3e040_obj48* obj48 = (Struct_140d3e040_obj48*)block48;  // src: GUESS (medium)
         void* prevSub = (void*)((unsigned long long*)self)[6];  // src: GUESS (medium)
-        obj48->unk00 = GRefCountImplCore_vftable;
-        *(void* volatile*)&obj48->unk00 = (void*)GFxTask_vftable;
+        obj48->vtbl = GRefCountImplCore_vftable;
+        *(void* volatile*)&obj48->vtbl = (void*)GFxTask_vftable;
         obj48->refCount = 1;
         obj48->taskType = 0x20001;
-        obj48->unk00 = DAT_141a2ad58;
+        obj48->vtbl = DAT_141a2ad58;
         obj48->unk14 = 0;
         if (prevSub)
             RefCountImpl_AddRef(prevSub);

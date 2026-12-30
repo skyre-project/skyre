@@ -107,8 +107,8 @@ namespace {
 // Struct_140608470_record: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140608470_record {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+    unsigned char altName[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char contentId[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140608470_record) == 0x18, "Struct_140608470_record layout");
 }
@@ -218,8 +218,8 @@ void InstalledContent::AddRecord(const char* name /* src: GUESS (medium) */, con
     if (record) {
         allocArgs[0] = BSPlatform_ContentId_ContentId_Copy(recCopy, src);
         BSFixedString_ctor_b0f90(record, name);
-        BSFixedString_ctor_b0f90(&record->unk08, name2);
-        BSPlatform_ContentId_ContentId_Copy(&record->unk10, allocArgs[0]);
+        BSFixedString_ctor_b0f90(&record->altName, name2);
+        BSPlatform_ContentId_ContentId_Copy(&record->contentId, allocArgs[0]);
         BSPlatform_ContentId_dtor(allocArgs[0]);
     } else {
         record = 0;

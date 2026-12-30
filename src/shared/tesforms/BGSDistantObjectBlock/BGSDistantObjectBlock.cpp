@@ -26,7 +26,7 @@ namespace {
 // Struct_140505220_newNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140505220_newNode {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int _refCount;  // 08  src: GUESS (low) (field of NiNode)
 };
 static_assert(sizeof(Struct_140505220_newNode) == 0xC, "Struct_140505220_newNode layout");
 }
@@ -180,7 +180,7 @@ BGSDistantObjectBlock* BGSDistantObjectBlock::Ctor(Opaque_140505220_terrainNode*
         NiNode* oldNode = this->node;  // src: GUESS (medium) (previously held node)
         if (((char*)oldNode) != (char*)newNode) {
             if (newNode)
-                _InterlockedIncrement((volatile long*)&newNode->unk08);
+                _InterlockedIncrement((volatile long*)&newNode->_refCount);
             *(char**)&this->node = (char*)newNode;
             if (oldNode && _InterlockedExchangeAdd((volatile long*)&oldNode->_refCount, -1) == 1)
                 oldNode->DeleteThis();

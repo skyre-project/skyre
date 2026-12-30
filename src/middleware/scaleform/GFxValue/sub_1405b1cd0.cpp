@@ -9,7 +9,7 @@ namespace {
 // Struct_1405b1cd0_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405b1cd0_a1 {
     unsigned char _pad_0[0xD0];
-    unsigned char unkD0[0x8];  // D0  src: SHAPE (embedded object: address only)
+    unsigned char contentId[0x8];  // D0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405b1cd0_a1) == 0xD8, "Struct_1405b1cd0_a1 layout");
 }
@@ -119,7 +119,7 @@ extern "C" void sub_1405b1cd0(Struct_1405b1bf0* modEntry /* src: GUESS (high) */
                 Rec tmpRec;
                 char tmpRec_room[0x30];
             };  // stackobj: retail rsp0-0x1b8 next 0x28 room 0x180; sub_140584b00 touches 0x24 through it
-            BSPlatform_ContentId_ContentId_Copy(&tmpRec, (const Rec*)((Struct_1405b1cd0_a1*)modEntry)->unkD0);
+            BSPlatform_ContentId_ContentId_Copy(&tmpRec, (const Rec*)((Struct_1405b1cd0_a1*)modEntry)->contentId);
             if ((uint8_t)sub_141256c10((char*)g_pBSPlatform_BSBethesdaPlatform, &tmpRec)) {
                 entry.SetMember("blacklisted", GFxValue(true));
             } else {
@@ -180,7 +180,7 @@ extern "C" void sub_1405b1cd0(Struct_1405b1bf0* modEntry /* src: GUESS (high) */
                 Rec tmpRec2;
                 char tmpRec2_room[0x30];
             };  // stackobj: retail rsp0-0x1b8 next 0x28 room 0x180; sub_140584b00 touches 0x24 through it
-            BSPlatform_ContentId_ContentId_Copy(&tmpRec2, (const Rec*)((Struct_1405b1cd0_a1*)modEntry)->unkD0);
+            BSPlatform_ContentId_ContentId_Copy(&tmpRec2, (const Rec*)((Struct_1405b1cd0_a1*)modEntry)->contentId);
             if (InstalledContent_HasEntry(g_pInstalledContent, (char*)&tmpRec2)) {
                 entry.SetMember("downloaded", GFxValue(true));
                 entry.SetMember("installed", GFxValue(true));

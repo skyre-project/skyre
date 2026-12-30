@@ -6,7 +6,7 @@ namespace {
 // Struct_14133a5c0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14133a5c0_a1 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char capturedState[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_14133a5c0_a1) == 0x10, "Struct_14133a5c0_a1 layout");
 }
@@ -16,5 +16,5 @@ extern "C" void* sub_14132f7e0(void* self, void* p);
 extern "C" void* sub_14133a5c0(Struct_14133a5c0_a1* self /* src: GUESS (medium) */, void* other /* src: GUESS (medium) */) {
     unsigned char paramsStorage[1112];
     void* callbackParams = bnet_CallbackParams_ctor_34ba0(paramsStorage, other);
-    return sub_14132f7e0(&self->unk08, callbackParams);
+    return sub_14132f7e0(&self->capturedState, callbackParams);
 }

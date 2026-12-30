@@ -10,7 +10,7 @@ namespace {
 // Struct_141563d10_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141563d10_self {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char materialTable[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141563d10_self) == 0x18, "Struct_141563d10_self layout");
 }
@@ -152,7 +152,7 @@ extern "C" Mat* sub_141563d10(Cache* self /* src: GUESS (medium) */, Mat* m /* s
         ((void (*)(Mat*, Mat*))((const BSShaderMaterial_vtbl*)result->vptr)->CopyMembers)(result, m);
         result->key = key;
         result->id = id;
-        BSScatterTable_Insert_641a0(((Struct_141563d10_self*)self)->unk10, &storedKey, &result, scratch);
+        BSScatterTable_Insert_641a0(((Struct_141563d10_self*)self)->materialTable, &storedKey, &result, scratch);
     }
 done:
     // hand the caller a reference

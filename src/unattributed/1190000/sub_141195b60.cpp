@@ -17,7 +17,7 @@ namespace {
 // Struct_141195b60_child: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141195b60_child {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char zstream[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141195b60_child) == 0x10, "Struct_141195b60_child layout");
 }
@@ -37,7 +37,7 @@ extern "C" void* sub_141195b60(void** self /* src: GUESS (medium) */, char flags
             ((void (*)(void*, int, int))(*(const GFile_vtbl**)child->sourceFile)->Seek)(child->sourceFile, remaining - child->unreadByteCount, 0);  // class: GUESS (confidence: medium) (read, not recorded)
             child = (Struct_141195ad0*)((Struct_Scaleform_vftable_with_ScalarDeletingDestructor_ReleaseMember*)self)->unk10;
         }
-        inflateEnd(((Struct_141195b60_child*)child)->unk08);
+        inflateEnd(((Struct_141195b60_child*)child)->zstream);
         Struct_141195ad0* holder = (Struct_141195ad0*)((Struct_Scaleform_vftable_with_ScalarDeletingDestructor_ReleaseMember*)self)->unk10;  // src: GUESS (low) reloaded member
         if (holder) {
             if (holder->sourceFile)

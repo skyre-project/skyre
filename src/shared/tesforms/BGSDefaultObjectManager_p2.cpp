@@ -7,9 +7,9 @@ namespace {
 // Struct_140269db0_defaultMgr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140269db0_defaultMgr {
     unsigned char _pad_0[0x118];
-    void* unk118;  // 118
+    void* combatStyle;  // 118  src: GUESS (medium)
     unsigned char _pad_120[0xABF];
-    char unkBDF;  // BDF
+    char hasCombatStyle;  // BDF  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140269db0_defaultMgr) == 0xBE0, "Struct_140269db0_defaultMgr layout");
 }
@@ -24,8 +24,8 @@ TESCombatStyle* BGSDefaultObjectManager::GetEnabledDefaultObjectPtr() {
     uint32_t flags = defaultForm->formFlags;  // src: GUESS (medium)
     if (((unsigned char)(flags >> 3) & 1) != 0) {
         Struct_140269db0_defaultMgr* defaultMgr = (Struct_140269db0_defaultMgr*)BGSDefaultObjectManager_func();  // src: GUESS (low)
-        if (defaultMgr->unkBDF != 0)
-            return (TESCombatStyle*)defaultMgr->unk118;
+        if (defaultMgr->hasCombatStyle != 0)
+            return (TESCombatStyle*)defaultMgr->combatStyle;
     }
     return nullptr;
 }

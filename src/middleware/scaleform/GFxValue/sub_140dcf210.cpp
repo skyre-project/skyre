@@ -16,7 +16,7 @@ namespace {
 // Struct_140dcf210_v3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dcf210_v3 {
     unsigned char _pad_0[0x68];
-    long long unk68;  // 68
+    long long snapshotData;  // 68  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dcf210_v3) == 0x70, "Struct_140dcf210_v3 layout");
 }
@@ -54,7 +54,7 @@ extern "C" void sub_140dcf210(GASFnCall* fnCall) {
             binclNewLines = 0;
         }
         long long selectedText;
-        GFxStaticTextSnapshotData_GetSelectedText(&snapshotObject->unk68, &selectedText, binclNewLines);
+        GFxStaticTextSnapshotData_GetSelectedText(&snapshotObject->snapshotData, &selectedText, binclNewLines);
 
         GASEnvironment* env = fnCall->Env;
         unsigned long long base = (unsigned long long)selectedText & ~3ULL;

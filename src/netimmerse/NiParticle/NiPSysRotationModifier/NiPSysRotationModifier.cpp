@@ -53,7 +53,7 @@ namespace {
 // Struct_140fb8f20_targetData_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140fb8f20_targetData_2 {
     unsigned char _pad_0[0x98];
-    void* unk98;  // 98
+    void* rotationSpeeds;  // 98  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fb8f20_targetData_2) == 0xA0, "Struct_140fb8f20_targetData_2 layout");
 }
@@ -337,7 +337,7 @@ void NiPSysRotationModifier::ApplyLegacyRotationSpeedToTarget(NiStream* kStream 
     if (kStream->nifMaxVersion < 0x14000002u) {
         // target's data block is not in a shown header, so its fields stay as raw offsets
         NiParticlesData* targetData = this->target->particleData;  // src: GUESS (low)
-        uint32_t* list = (uint32_t*)(((Struct_140fb8f20_targetData_2*)targetData)->unk98);  // src: GUESS (low) [retyped list -> uint32_t*: GUESS (confidence: low), read off the code]
+        uint32_t* list = (uint32_t*)(((Struct_140fb8f20_targetData_2*)targetData)->rotationSpeeds);  // src: GUESS (low) [retyped list -> uint32_t*: GUESS (confidence: low), read off the code]
         if (list) {
             uint16_t i = 0;  // src: GUESS (medium)
             if (i < targetData->active) {
@@ -415,7 +415,7 @@ NiPSysRotationModifier* NiPSysRotationModifier::CreateObject() {
 NiPSysRotationModifier* NiPSysRotationModifier::Create() {
     SKD_FN(140fb8ff0);
     ModuleTlsBlock* threadData = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium) per-thread data block
-    TagScope_140fb8ff0 tagScope((int*)&threadData->allocTag, 0x42);  // src: GUESS (medium) restores old tag on exit
+    TagScope_140fb8ff0 tagScope((int*)&threadData->memContext, 0x42);  // src: GUESS (medium) restores old tag on exit
     if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
     NiPSysRotationModifier* block = (NiPSysRotationModifier*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x50, 0, false);  // src: GUESS (medium) 0x50-byte allocation

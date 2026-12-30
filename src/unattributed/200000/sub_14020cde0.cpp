@@ -8,11 +8,11 @@ namespace {
 // Struct_14020cde0_a0: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 1 accesses, class not known)
 struct Struct_14020cde0_a0 {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long capacity;  // 08  src: GUESS (medium)
 };
 }
 extern "C" long long sub_14020cde0(long long* table /* src: GUESS (medium) */, unsigned* key /* src: GUESS (medium) */, long long* sentinel /* src: GUESS (medium) */) {
-    int n = ((Struct_14020cde0_a0*)table)->unk08;  // src: GUESS (low) probe count, reused as loop flag
+    int n = ((Struct_14020cde0_a0*)table)->capacity;  // src: GUESS (low) probe count, reused as loop flag
     long long result = 0;  // src: GUESS (medium) first free or matching slot
     unsigned mask = n - 1;  // src: GUESS (low) slot count minus one
     unsigned hash = key[0];  // src: GUESS (medium)

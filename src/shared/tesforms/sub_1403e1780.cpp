@@ -5,7 +5,7 @@ namespace {
 // Struct_1403e1780_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403e1780_self {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char itemList[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403e1780_self) == 0x10, "Struct_1403e1780_self layout");
 }
@@ -27,7 +27,7 @@ extern "C" void operator_delete_sized(void* memory /* src: GUESS (medium) */, un
 extern "C" void* BSSimpleList_TESQuestStageItem_RemoveAll(void** node /* src: GUESS (low) */, void* (*allocFn)(void*, unsigned long long)/* src: GUESS (low) */, unsigned long long arg3 /* src: GUESS (low) */);  // 140385470
 
 extern "C" void sub_1403e1780(Struct_1403e1780_self* self /* src: GUESS (medium) */) {
-    Struct_1403e1780_listHead* listHead = (Struct_1403e1780_listHead*)&self->unk08;  // src: GUESS (medium)
+    Struct_1403e1780_listHead* listHead = (Struct_1403e1780_listHead*)&self->itemList;  // src: GUESS (medium)
     if (listHead) {
         while (!sub_1403e24c0(listHead)) {
             Opaque_1403e1780_headNode* headNode = (Opaque_1403e1780_headNode*)listHead->headNode;  // src: GUESS (medium)

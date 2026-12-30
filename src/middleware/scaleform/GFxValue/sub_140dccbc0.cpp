@@ -9,7 +9,7 @@ namespace {
 // Struct_140dccbc0_entries: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140dccbc0_entries {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long nextInChain;  // 10  src: GUESS (low)
 };
 }
 extern "C" char DAT_141a23598[];
@@ -23,7 +23,7 @@ extern "C" void* sub_140dccbc0(GVClass_141a23598* self) {
         long long remaining = (long long)unk08->unk08 + 1;
         do {
             entries = (char*)self->unk08;
-            if (((Struct_140dccbc0_entries*)((char*)entries + offset))->unk10 != -2)
+            if (((Struct_140dccbc0_entries*)((char*)entries + offset))->nextInChain != -2)
                 *(long long*)(entries + offset + 0x10) = -2;
             offset += 0x18;
             --remaining;

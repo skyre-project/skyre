@@ -43,7 +43,7 @@ SimpleAnimationGraphManagerLoadingTask* SimpleAnimationGraphManagerLoadingTask::
 namespace {
 struct Struct_1405569a0_a {
     unsigned char _pad_0[0x2D0];
-    void*** unk2D0;  // 2D0
+    void*** loadingTask;  // 2D0  src: GUESS (low)
 };
 }
 
@@ -51,6 +51,6 @@ struct Struct_1405569a0_a {
 void SimpleAnimationGraphManagerLoadingTask::ReportTaskFinished() {
     SKD_FN(1405569a0);
     char* a = (char*)this;
-    void*** o = ((Struct_1405569a0_a*)a)->unk2D0;
+    void*** o = ((Struct_1405569a0_a*)a)->loadingTask;
     ((void (*)(void*))((const IAnimationGraphManagerLoadingTask_vtbl*)(*o))->GetGraphManagerToLoad)(o);  // class: GUESS (confidence: medium) (read, not recorded)
 }

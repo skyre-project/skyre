@@ -8,7 +8,7 @@ namespace {
 // Struct_140d40b00_uintptr_t: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140d40b00_uintptr_t {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08
+    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
 };
 }
 
@@ -16,7 +16,7 @@ namespace {
 // Struct_140d40b00_uintptr_t_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140d40b00_uintptr_t_b {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08
+    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
 };
 }
 // sub_140d40b00: teardown of a refcounted-member object (vptr reset, base dtor, optional free).
@@ -30,9 +30,9 @@ extern "C" GVClass_141a2aa40* sub_140d40b00(GVClass_141a2aa40* self, char flags 
     void* v = self->unk30;
     if (v)
         RefCountImpl_Release(v);
-    if (_InterlockedExchangeAdd((volatile long*)&((Struct_140d40b00_uintptr_t*)(self->url & ~(uintptr_t)3))->unk08[0], -1) == 1)
+    if (_InterlockedExchangeAdd((volatile long*)&((Struct_140d40b00_uintptr_t*)(self->url & ~(uintptr_t)3))->refCount[0], -1) == 1)
         GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)((uintptr_t)self->url & ~(uintptr_t)3));
-    if (_InterlockedExchangeAdd((volatile long*)&((Struct_140d40b00_uintptr_t_b*)(self->levelPath & ~(uintptr_t)3))->unk08[0], -1) == 1)
+    if (_InterlockedExchangeAdd((volatile long*)&((Struct_140d40b00_uintptr_t_b*)(self->levelPath & ~(uintptr_t)3))->refCount[0], -1) == 1)
         GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)((uintptr_t)self->levelPath & ~(uintptr_t)3));
     v = self->loadStates;
     if (v)

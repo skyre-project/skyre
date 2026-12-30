@@ -84,7 +84,7 @@ namespace {
 struct Struct_141620550_str {
     Struct_141620550_str* next;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];
-    unsigned long long unk18;  // 18
+    unsigned long long capacity;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141620550_str) == 0x20, "Struct_141620550_str layout");
 }
@@ -147,7 +147,7 @@ void LoadOrderEntry_CC::AddByteCounter(unsigned int delta /* src: GUESS (medium)
 const char* LoadOrderEntry_CC::GetInnerName() {
     SKD_FN(141620550);
     Struct_141620550_str* str = (Struct_141620550_str*)&this->descriptionText->plainText;
-    if (str->unk18 >= 0x10)
+    if (str->capacity >= 0x10)
         str = str->next;
     return (char*)str;
 }

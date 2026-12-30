@@ -9,7 +9,7 @@ namespace {
 // Struct_140a5a9a0_a6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a5a9a0_a6 {
     unsigned char _pad_0[0x38];
-    unsigned int unk38;  // 38
+    unsigned int argumentCount;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a5a9a0_a6) == 0x3C, "Struct_140a5a9a0_a6 layout");
 }
@@ -44,7 +44,7 @@ extern "C" bool sub_140a5a9a0(NativeFunction2* nativeFunction /* src: GUESS (med
     long long actor = BSScript_TypeTraits_TESForm_GetFromStackFrame((char*)frame, 0, base);
 
     unsigned intArgument;
-    if (frame->unk38 > 1u) {
+    if (frame->argumentCount > 1u) {
         int* var = (int*)BSScript_Stack_GetStackFrameVariable((BSScript__Stack*)*(char**)frame, frame, (void*)1, base);
         unsigned rawType = var[0];
         if (rawType >= 0x10u) {

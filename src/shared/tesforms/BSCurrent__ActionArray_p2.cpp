@@ -37,7 +37,7 @@ namespace {
 // Struct_140fcc2f0_cur: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140fcc2f0_cur {
     unsigned char _pad_0[0x2C];
-    float unk2C;  // 2C
+    float actionType;  // 2C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fcc2f0_cur) == 0x30, "Struct_140fcc2f0_cur layout");
 }
@@ -146,7 +146,7 @@ unsigned long long* BSCurrent__ActionArray::ActionArray_140fcc2f0(void* src__p, 
                 float f;
                 int i;
             } idx;  // src: GUESS (low)
-            idx.f = ((Struct_140fcc2f0_cur*)cur)->unk2C;
+            idx.f = ((Struct_140fcc2f0_cur*)cur)->actionType;
             u64 next = (unsigned long long)BSCurrent_Action_Size[idx.i] * 0x10 + cur;  // src: GUESS (medium)
             cur = 0;
             _ReadWriteBarrier();

@@ -9,7 +9,7 @@ namespace {
 // Struct_140521920_DAT_1433d3e60: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140521920_DAT_1433d3e60 {
     unsigned char _pad_0[0x48];
-    long long unk48;  // 48
+    long long rendererTexture;  // 48  src: GUESS (low) (field of NiSourceTexture)
 };
 static_assert(sizeof(Struct_140521920_DAT_1433d3e60) == 0x50, "Struct_140521920_DAT_1433d3e60 layout");
 }
@@ -68,6 +68,6 @@ extern "C" void sub_140521920(Opaque_140521920_owner* owner /* src: GUESS (low) 
             }
         }
         BSFixedString_Release(nameBuf);
-        ((Struct_140521920_DAT_1433d3e60*)g_pRefObj_9)->unk48 = handle;
+        ((Struct_140521920_DAT_1433d3e60*)g_pRefObj_9)->rendererTexture = handle;
     }
 }

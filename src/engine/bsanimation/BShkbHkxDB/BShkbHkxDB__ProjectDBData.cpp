@@ -130,7 +130,7 @@ extern "C" __int64 hkLoader_dtor_3c300(void* self);  // 140c3c300
 namespace {
 // Struct_140bc4cd0_arpHandleA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bc4cd0_arpHandleA {
-    void* unk00;                        // 00
+    void* handles;                        // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bc4cd0_arpHandleA) == 0x8, "Struct_140bc4cd0_arpHandleA layout");
 }
@@ -221,9 +221,9 @@ bool BShkbHkxDB__ProjectDBData::BeginPopulateHandles(void* arpHandleA__p) {
     Struct_140bc4cd0_arpHandleA* arpHandleA /* name src: FO4_PDB */ = (Struct_140bc4cd0_arpHandleA*)arpHandleA__p;
     bool claimed = _InterlockedCompareExchange((volatile long*)&this->loadedState, kStateClaimedbc4cd0, kStateFreebc4cd0) == kStateFreebc4cd0;  // src: GUESS (high)
     if (claimed) {
-        arpHandleA->unk00 = &this->handles;
+        arpHandleA->handles = &this->handles;
     } else {
-        arpHandleA->unk00 = 0;
+        arpHandleA->handles = 0;
         // Wait until the holder publishes state >= 2; back off to longer sleeps after many spins.
         SpinBackoff_140bc4cd0 backoff;
         while (*(volatile unsigned*)&this->loadedState < kStateReadybc4cd0)

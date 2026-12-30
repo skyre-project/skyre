@@ -28,7 +28,7 @@ static_assert(sizeof(Struct_140d1c500_o) == 0x20, "Struct_140d1c500_o layout");
 namespace {
 // Struct_140d1c500_v6: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d1c500_v6 {
-    Struct_140d1c500_unk00* unk00;  // 00
+    Struct_140d1c500_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned char stateBag[0x138];         // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     void* pLog;                       // 148  src: GUESS (medium)
@@ -53,7 +53,7 @@ extern "C" void* sub_140d1c500(Struct_140d1c500_o* self, void* character /* src:
     o->VerboseActionErrors = ~(unsigned char)f2 & 1;
     char r;
     if (suffix) {
-        void* t = (*(void* (**)(void*))(settings->unk00)->unk08)(settings);
+        void* t = (*(void* (**)(void*))(settings->vtbl)->unk08)(settings);
         const char* base = (const char*)o->LogSuffix;
         const unsigned char* p = (const unsigned char*)(*(void* (**)(void*))(*(char**)t + 0x60))(t);
         unsigned fl = settings->flags;

@@ -6,7 +6,7 @@ namespace {
 // Struct_140eb8b10_unk1B8_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140eb8b10_unk1B8_el {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long files;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140eb8b10_unk1B8_el) == 0x18, "Struct_140eb8b10_unk1B8_el layout");
 }
@@ -18,7 +18,7 @@ namespace {
 // Struct_140eb8b10_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140eb8b10_entry {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int offset;  // 0C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140eb8b10_entry) == 0x10, "Struct_140eb8b10_entry layout");
 }
@@ -33,7 +33,7 @@ extern "C" char sub_140eb8b10(Archive* self /* src: GUESS (high) */, Opaque_140e
     if (!Archive_FindFileInDirectory(self, folderIndex, hash, &outIndex, nullptr, 0))
         return 0;
     // entry = table at self+0x1b8 (0x18-byte stride) base, plus 16-byte record index
-    Struct_140eb8b10_entry* entry = (Struct_140eb8b10_entry*)(((Struct_140eb8b10_unk1B8_el*)self->directoryEntries)[folderIndex].unk10 + (outIndex << 4));  // src: GUESS (medium)
-    entry->unk0C &= 0x80000000;
+    Struct_140eb8b10_entry* entry = (Struct_140eb8b10_entry*)(((Struct_140eb8b10_unk1B8_el*)self->directoryEntries)[folderIndex].files + (outIndex << 4));  // src: GUESS (medium)
+    entry->offset &= 0x80000000;
     return 1;
 }

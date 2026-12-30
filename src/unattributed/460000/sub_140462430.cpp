@@ -6,8 +6,8 @@
 namespace {
 // Struct_140462430_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140462430_entry {
-    unsigned long long unk00;           // 00
-    void* unk08;                        // 08
+    unsigned long long key;           // 00  src: GUESS (medium)
+    void* creator;                        // 08  src: GUESS (low)
     void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140462430_entry) == 0x18, "Struct_140462430_entry layout");
@@ -29,12 +29,12 @@ extern "C" long long sub_140462430(void) {
         Struct_140462430_entry* entry = (Struct_140462430_entry*)(bucketTable + 0x18 * bucketIndex);  // src: GUESS (medium) first node of bucket, 0x18-byte stride
         if (entry->next) {
             result = BGSProcedureTyped_kProcedureDialogueParamTypes_ProcedureTypeName;
-            while (entry->unk00 != BGSProcedureTyped_kProcedureDialogueParamTypes_ProcedureTypeName) {
+            while (entry->key != BGSProcedureTyped_kProcedureDialogueParamTypes_ProcedureTypeName) {
                 entry = (Struct_140462430_entry*)entry->next;
                 if ((char*)entry == (char*)self->endMarker)
                     return result;
             }
-            char* object = (char*)entry->unk08;  // src: GUESS (medium) value stored in matching entry
+            char* object = (char*)entry->creator;  // src: GUESS (medium) value stored in matching entry
             if (object) {
                 result = (*(long long (**)(char*))(*(char**)object + 8))(object);
                 if (result)

@@ -10,9 +10,9 @@
 namespace {
 // Struct_140803d60_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140803d60_entry {
-    float unk00;  // 00
+    float deltaTime;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    void* unk08;  // 08
+    void* projectile;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140803d60_entry) == 0x10, "Struct_140803d60_entry layout");
 }
@@ -25,5 +25,5 @@ extern "C" void sub_140803d60(unsigned idx /* src: GUESS (high) */) {
         return;
     // 16-byte queue entry: float dt at +0, Projectile* at +8
     Struct_140803d60_entry* entry = (Struct_140803d60_entry*)(g_HealthDamageFunctor_QueueDamageEntry_data + ((unsigned long long)idx << 4));  // src: GUESS (high)
-    (((Projectile*)entry->unk08))->Update(entry->unk00);
+    (((Projectile*)entry->projectile))->Update(entry->deltaTime);
 }

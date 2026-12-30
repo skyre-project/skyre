@@ -6,7 +6,7 @@ namespace {
 // Struct_140132390_b: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140132390_b {
     unsigned char _pad_0[0x38];
-    char* unk38;                        // 38
+    char* target;                        // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140132390_b) == 0x40, "Struct_140132390_b layout");
 }
@@ -38,7 +38,7 @@ static inline void msvc_free_block(char* p, size_t n) {
 extern "C" void sub_140132390(char** v) {
     char* e = v[1];
     for (Struct_140132390_b* b = (Struct_140132390_b*)v[0]; (char*)b != e; ++b) {
-        char* o = b->unk38;
-        if (o) { vdel(o, o != (char*)b); *(void**)&b->unk38 = 0; }
+        char* o = b->target;
+        if (o) { vdel(o, o != (char*)b); *(void**)&b->target = 0; }
     }
 }

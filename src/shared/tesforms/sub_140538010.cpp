@@ -6,7 +6,7 @@ namespace {
 // Struct_140538010_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140538010_self {
     unsigned char _pad_0[0x48];
-    long long unk48;  // 48
+    long long entries;  // 48  src: GUESS (medium)
     unsigned char _pad_50[0x8];
     unsigned int count;  // 58  src: GUESS (low)
     unsigned char _pad_5C[0x4];
@@ -23,13 +23,13 @@ extern "C" long long sub_140538010(Struct_140538010_self* self /* src: GUESS (me
     if (count) {
         do {
             if (foundIdx != 0xFFFFFFFFu) break;
-            arrayData = self->unk48;
+            arrayData = self->entries;
             unsigned curIdx = index;  // src: GUESS (medium)
             index++;
             foundIdx = (((long long*)arrayData)[curIdx] != value) ? 0xFFFFFFFFu : curIdx;
         } while (index < count);
         if (foundIdx != 0xFFFFFFFFu) {
-            long long arrayBase = self->unk48;  // src: GUESS (medium)
+            long long arrayBase = self->entries;  // src: GUESS (medium)
             if (count == 1) {
                 // Singleton: just clear the count when the slot is populated.
                 if (arrayBase) self->count = 0;

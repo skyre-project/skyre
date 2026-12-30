@@ -10,7 +10,7 @@ namespace {
 struct Struct_14094c420_arr {
     void* dataI;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_14094c420_arr) == 0x18, "Struct_14094c420_arr layout");
@@ -71,7 +71,7 @@ extern "C" void sub_14094c420(Struct_14094c420_arr* arr /* src: GUESS (medium) *
             *slot = tmp2;
             if (j)
                 sub_14094c420(arr, ctxCur, first, j - 1);
-            if (j >= arr->unk10 - 1)
+            if (j >= arr->count - 1)
                 break;
             ctxCur = ctx;
             first = j + 1;

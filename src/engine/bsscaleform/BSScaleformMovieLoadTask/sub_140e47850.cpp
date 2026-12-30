@@ -11,7 +11,7 @@ namespace {
 struct Struct_140e47850_elem {
     unsigned char _pad_0[0x18];
     void* elemRef;                        // 18  src: GUESS (low)
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
+    unsigned char entries[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e47850_elem) == 0x28, "Struct_140e47850_elem layout");
 }
@@ -64,7 +64,7 @@ extern "C" void sub_140e47850(GFxStyledText* self /* src: GUESS (high) */) {
         do {
             Struct_140e47850_elem* elem = (Struct_140e47850_elem*)*elemPtr;  // src: GUESS (medium)
             if (elem) {
-                DestroyEntryArray(&elem->unk20);
+                DestroyEntryArray(&elem->entries);
                 int* elemRef = (int*)elem->elemRef;  // src: GUESS (medium)
                 if (elemRef) {
                     if ((*elemRef)-- == 1) {

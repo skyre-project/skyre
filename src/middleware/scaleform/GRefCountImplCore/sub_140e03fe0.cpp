@@ -9,7 +9,7 @@ namespace {
 // Struct_140e03fe0_unk68: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e03fe0_unk68 {
     unsigned char _pad_0[0x18];
-    char* unk18;  // 18
+    char* renderer;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e03fe0_unk68) == 0x20, "Struct_140e03fe0_unk68 layout");
 }
@@ -18,7 +18,7 @@ extern "C" long long GFxFillStyle_GetGradientFillTexture(unsigned char* self, lo
 extern "C" long long GFxFillStyle_GetImageFillTexture(GFxFillStyle* self, long long* out, GFxDisplayContext* a2, float scaleMultiplier, void* s9gImgAdjust);
 
 extern "C" long long sub_140e03fe0(GFxFillStyle* self, GFxDisplayContext* renderContext /* src: GUESS (low) */, float scaleMultiplier, GMatrix2D* s9gImgAdjust) {
-    char* obj = ((Struct_140e03fe0_unk68*)(void*)renderContext->pRenderConfig)->unk18;
+    char* obj = ((Struct_140e03fe0_unk68*)(void*)renderContext->pRenderConfig)->renderer;
     if (!self->Type) {
         int unk08 = *(int32_t*)&self->RawColor;
         return (*(long long (**)(void*, int*))(*(char**)obj + 0x118))(obj, &unk08);

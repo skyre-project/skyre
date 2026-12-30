@@ -15,7 +15,7 @@ namespace {
 // Struct_14034e800_actor: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14034e800_actor {
     unsigned char _pad_0[0xB8];
-    unsigned char unkB8[0x8];  // B8  src: SHAPE (embedded object: address only)
+    unsigned char actorValueOwner[0x8];  // B8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14034e800_actor) == 0xC0, "Struct_14034e800_actor layout");
 }
@@ -27,7 +27,7 @@ namespace {
 // Struct_14034e800_rec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14034e800_rec {
     unsigned char _pad_0[0x60];
-    unsigned int unk60;  // 60
+    unsigned int flags;  // 60  src: GUESS (low) (field of ActorValueInfo)
     unsigned char _pad_64[0x4];
 };
 static_assert(sizeof(Struct_14034e800_rec) == 0x68, "Struct_14034e800_rec layout");
@@ -54,15 +54,15 @@ extern "C" bool sub_14034e800(SCRIPT_PARAMETER* apParameters /* name src: FO4_PD
         if (actor) {
             Struct_14034e800_rec* rec = (Struct_14034e800_rec*)*(char**)((char*)g_ActorValueList_ctor_pTable + (long long)avInfo[0] * 8 + 8);  // src: GUESS (low)
             // skip the call when the actor value record has flag bit 14 set
-            if (!((unsigned char)(rec->unk60 >> 14) & 1)) {
-                char* obj = (char*)((Struct_14034e800_actor*)actor)->unkB8;  // src: GUESS (medium)
+            if (!((unsigned char)(rec->flags >> 14) & 1)) {
+                char* obj = (char*)((Struct_14034e800_actor*)actor)->actorValueOwner;  // src: GUESS (medium)
                 float f = *(float*)&avInfo[1];  // src: GUESS (medium)
                 (*(void (**)(void*, int, long long, float))(*(char**)obj + 0x30))(obj, 0, avInfo[0], f);
                 return true;
             }
             ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (low) thread-local base
             // warn only when the debug flag at tls+0x600 is set
-            if (tls->unk600) {
+            if (tls->systemOutput) {
                 ConsoleLog* warnSink = (ConsoleLog*)g_pConsoleLog;  // src: GUESS (low)
                 warnSink->PrintLine(str_ActorValueSCannotBeModifiedInScriptsOrThe, ActorValueList_GetActorValueEditorName((char*)(unsigned long long)(unsigned)avInfo[0]));
             }

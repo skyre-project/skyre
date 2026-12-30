@@ -8,7 +8,7 @@ namespace {
 struct Struct_140c4ecf0_a2 {
     unsigned char _pad_0[0x8];
     int index;                          // 08  src: GUESS (low)
-    unsigned int unk0C;                 // 0C
+    unsigned int capacityAndFlags;                 // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c4ecf0_a2) == 0x10, "Struct_140c4ecf0_a2 layout");
 }
@@ -21,7 +21,7 @@ extern "C" __int64 sub_140c4ecf0(int type /* src: GUESS (medium) */, Struct_140c
     unsigned* alignMask = (unsigned*)DAT_141a16128 + type;
     unsigned result = object->index;
     while ((result & *alignMask) != 0) {
-        if (object->index == (int)(object->unk0C & 0x3FFFFFFF))
+        if (object->index == (int)(object->capacityAndFlags & 0x3FFFFFFF))
             hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)object, 1);
         int idx = object->index;
         *(char*)(*(char**)object + idx) = 0;

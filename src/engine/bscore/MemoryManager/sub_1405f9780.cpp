@@ -18,7 +18,7 @@ static_assert(sizeof(Struct_1405f9780_owner) == 0x50, "Struct_1405f9780_owner la
 namespace {
 // Struct_1405f9780_req: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405f9780_req {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     int useCount;                          // 08  src: GUESS (medium)
     int weakCount;                          // 0C  src: GUESS (medium)
     int requestId;                          // 10  src: GUESS (low)
@@ -100,7 +100,7 @@ extern "C" void sub_1405f9780(Struct_1405f9780_owner* owner /* src: GUESS (low) 
     if (obj) {
         obj->useCount = 1;
         obj->weakCount = 1;
-        obj->unk00 = std_Ref_count_obj_BNETRequester_CreationListRequestResponse_vftable;
+        obj->vtbl = std_Ref_count_obj_BNETRequester_CreationListRequestResponse_vftable;
         pair.a = &obj->requestId;
         obj->requestId = srcDesc->requestId;
         obj->name = 0;

@@ -167,7 +167,7 @@ void* bhkAabbPhantom::Create(void* extra /* src: GUESS (low) */) {
     SKD_FN(1410833b0);
     unsigned int tlsIndex = g_tls_index;  // src: GUESS (medium)
     ModuleTlsBlock** tlsBlocks = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium)
-    int* tagSlot = (int*)&tlsBlocks[tlsIndex]->allocTag;  // src: GUESS (medium)
+    int* tagSlot = (int*)&tlsBlocks[tlsIndex]->memContext;  // src: GUESS (medium)
     TagGuard g(tagSlot, 0x34);  // src: GUESS (low) (RAII restore of TLS tag)
 
     if (MemoryManager_Instance_uiinitFence != 2)

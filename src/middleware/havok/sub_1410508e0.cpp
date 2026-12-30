@@ -18,7 +18,7 @@ namespace {
 // Struct_1410508e0_blk: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410508e0_blk {
     unsigned char _pad_0[0x768];
-    int memoryTag;  // 768  src: GUESS (low)
+    int memContext;  // 768  // src: LE_MAP (etMemContextS)
 };
 static_assert(sizeof(Struct_1410508e0_blk) == 0x76C, "Struct_1410508e0_blk layout");
 }
@@ -57,7 +57,7 @@ extern "C" void sub_1410508e0(Struct_1410508e0_self* memMgr /* src: GUESS (low) 
     if (self->threadCount < 0x10) {
         char** tls = (char**)__readgsqword(0x58);
         Struct_1410508e0_blk* blk = (Struct_1410508e0_blk*)tls[g_tls_index];
-        TagScope tag((int*)&blk->memoryTag, 0x2F);
+        TagScope tag((int*)&blk->memContext, 0x2F);
         long long r14 = 2LL * self->threadCount;
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_OneTimeInit(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);

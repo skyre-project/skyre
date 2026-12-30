@@ -11,7 +11,7 @@ namespace {
 // Struct_1411f6910_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1411f6910_self {
     unsigned char _pad_0[0x10C8];
-    unsigned char unk10C8[0x8];  // 10C8  src: SHAPE (embedded object: address only)
+    unsigned char pendingTasks[0x8];  // 10C8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411f6910_self) == 0x10D0, "Struct_1411f6910_self layout");
 }
@@ -108,7 +108,7 @@ struct MapEntry {
 void PathManagerImpl::FlushPendingEntries() {
     SKD_FN(1411f6910);
     Struct_140ec3aa0* self /* src: GUESS (high) */ = (Struct_140ec3aa0*)this;
-    PtrArr& pend = *(PtrArr*)((Struct_1411f6910_self*)self)->unk10C8;  // src: GUESS (medium) pending object list
+    PtrArr& pend = *(PtrArr*)((Struct_1411f6910_self*)self)->pendingTasks;  // src: GUESS (medium) pending object list
     {
         LockGuard recLock((char*)&self->unk08);  // src: GUESS (medium) recursive lock guard
         if (pend.data) {

@@ -19,7 +19,7 @@ namespace {
 // Struct_1405e4ee0_newArt3D: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405e4ee0_newArt3D {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405e4ee0_newArt3D) == 0xC, "Struct_1405e4ee0_newArt3D layout");
 }
@@ -28,7 +28,7 @@ namespace {
 // Struct_1405e4ee0_artObject: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405e4ee0_artObject {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+    unsigned char model[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405e4ee0_artObject) == 0x38, "Struct_1405e4ee0_artObject layout");
 }
@@ -63,7 +63,7 @@ bool SummonPlacementEffect::CheckArtReady() {
             return false;
         IAnimationGraphManagerHolder_ClearAnimationGraphManager(&static_cast<SimpleAnimationGraphManagerHolder&>(*this));
         BSFadeNode* taskArt3D = (BSFadeNode*)(*(void**)&this->cloneTask->entryCount);  // src: GUESS (medium)
-        TESModelTextureSwap* obj = (TESModelTextureSwap*)((Struct_1405e4ee0_artObject*)this->artObject)->unk30;  // src: GUESS (low)
+        TESModelTextureSwap* obj = (TESModelTextureSwap*)((Struct_1405e4ee0_artObject*)this->artObject)->model;  // src: GUESS (low)
         Opaque_1405e4ee0_artData* artData = (Opaque_1405e4ee0_artData*)((void* (*)(void*))(*(const TESModelTextureSwap_vtbl**)obj)->GetModel)(obj);  // src: GUESS (low)
         if (SimpleAnimationGraphManagerHolder_CreateBackgroundSimpleManager(&static_cast<SimpleAnimationGraphManagerHolder&>(*this), artData, taskArt3D, 0))
             return false;
@@ -72,7 +72,7 @@ bool SummonPlacementEffect::CheckArtReady() {
     Struct_1405e4ee0_newArt3D* newArt3D = (Struct_1405e4ee0_newArt3D*)(*(void**)&this->cloneTask->entryCount);  // src: GUESS (medium)
     if ((char*)oldArt3D != (char*)newArt3D) {
         if (newArt3D)
-            _InterlockedIncrement((volatile long*)&newArt3D->unk08);
+            _InterlockedIncrement((volatile long*)&newArt3D->refCount);
         this->artObject3D = (NiAVObject*)newArt3D;
         if (oldArt3D && _InterlockedExchangeAdd((volatile long*)&oldArt3D->_refCount, -1) == 1)
             oldArt3D->DeleteThis();

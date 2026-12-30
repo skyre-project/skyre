@@ -18,7 +18,7 @@ namespace {
 // Struct_141185f10_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141185f10_self {
     unsigned char _pad_0[0x38];
-    unsigned char unk38[0x8];  // 38  src: SHAPE (embedded object: address only)
+    unsigned char segments[0x8];  // 38  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141185f10_self) == 0x40, "Struct_141185f10_self layout");
 }
@@ -62,7 +62,7 @@ extern "C" char sub_141185f10(Struct_1411855b0* self /* src: GUESS (high) */, si
         u64 slot = GSysAllocMemoryMap_FindAllocatorSizeClassIndex(self, handle);  // src: GUESS (medium)
         u64 used = self->segmentCount;  // src: GUESS (medium)
         if (slot < used) {
-            crt_memmove(&((unsigned long long*)self)[3 * slot + 0xA], (char*)&((Struct_141185f10_unk38_el*)(((Struct_141185f10_self*)self)->unk38))[slot], 0x18 * (used - slot));
+            crt_memmove(&((unsigned long long*)self)[3 * slot + 0xA], (char*)&((Struct_141185f10_unk38_el*)(((Struct_141185f10_self*)self)->segments))[slot], 0x18 * (used - slot));
             used = self->segmentCount;
         }
         self->segmentCount = used + 1;

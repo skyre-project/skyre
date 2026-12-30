@@ -22,7 +22,7 @@ struct Opaque_140a45570_sink;
 namespace {
 // Struct_140a45570_req: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a45570_req {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned int refCount;                 // 08  src: GUESS (medium)
     unsigned int dropFlags;                 // 0C  src: GUESS (low)
     unsigned int sourceHandle;                 // 10  src: GUESS (medium)
@@ -83,7 +83,7 @@ extern "C" char sub_140a45570(BSScript__Internal__VirtualMachine* ctx /* src: GU
             unsigned* srcVal /* src: GUESS (low) */ = srcData->GetHandle(&srcHandle);
             req->refCount = 0;
             req->dropFlags = dropFlags;
-            req->unk00 = SkyrimScript_DropObjectFunctor_vftable;
+            req->vtbl = SkyrimScript_DropObjectFunctor_vftable;
             req->sourceHandle = *srcVal;
             req->formId = formId;
             req->count = count;

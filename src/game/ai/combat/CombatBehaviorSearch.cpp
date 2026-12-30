@@ -62,7 +62,7 @@ static_assert(sizeof(Struct_1408c69a0_unk158_2) == 0x28, "Struct_1408c69a0_unk15
 namespace {
 // Struct_1408c69a0_obj1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408c69a0_obj1 {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     int _refCount;                          // 08  src: GUESS (low) (field of CombatPath)
     unsigned char _pad_C[0x2C];
     unsigned char destination[0x8];  // 38  src: SHAPE (embedded object: address only); name src: GUESS (low)
@@ -371,8 +371,8 @@ struct BGSSaveGameBuffer;
 namespace {
 // Struct_1408c7380_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408c7380_self {
-    void* unk00;                        // 00
-    float unk08;                        // 08
+    void* path;                        // 00  src: GUESS (low)
+    float searchTimer;                        // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1408c7380_self) == 0x10, "Struct_1408c7380_self layout");
@@ -400,7 +400,7 @@ void CombatBehaviorSearch::Enter() {
     SKD_FN(1408c69a0);
     Struct_1408c7060* searchBase = (Struct_1408c7060*)this;
     ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[_tls_index];
-    Struct_1408c69a0_tls6a0* tls6a0 = (Struct_1408c69a0_tls6a0*)tls->unk6A0;
+    Struct_1408c69a0_tls6a0* tls6a0 = (Struct_1408c69a0_tls6a0*)tls->currentThread;
     // per-thread combat search context
     Struct_1408c69a0_searchCtx* searchCtx = (tls6a0->behaviorContext)->unk20;  // src: GUESS (low)
 
@@ -423,7 +423,7 @@ void CombatBehaviorSearch::Enter() {
     if (hpair.h != 0) {
         BSPointerHandleManagerInterface_GetSmartPointer_676c0(&hpair.h, &mainRef.p);
         targetRef = (Actor*)mainRef.p;
-        tls6a0 = (Struct_1408c69a0_tls6a0*)tls->unk6A0;
+        tls6a0 = (Struct_1408c69a0_tls6a0*)tls->currentThread;
     }
 
     Struct_1408c69a0* groupState = (Struct_1408c69a0*)*(char**)tls6a0->behaviorContext->unk20;
@@ -537,7 +537,7 @@ void CombatBehaviorSearch::Enter() {
                 }
                 VCombatPathDestinationNone_ctor((char*)&subObj->destination, tsi.area);
                 _mm_storeu_si128((__m128i*)&subObj->unk48, tsi.unk48);
-                obj1->unk00 = vtbl_141964e48;
+                obj1->vtbl = vtbl_141964e48;
             } else {
                 obj1 = nullptr;
             }
@@ -587,7 +587,7 @@ void CombatBehaviorSearch::Enter() {
                 }
                 PathingLockData* lockData = (PathingLockData*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x48, 0, false);
                 if (lockData != nullptr) {
-                    Struct_1408c69a0_t6a0* t6a0 = (Struct_1408c69a0_t6a0*)tls->unk6A0;
+                    Struct_1408c69a0_t6a0* t6a0 = (Struct_1408c69a0_t6a0*)tls->currentThread;
                     Struct_1408c69a0_tctx* tctx = (Struct_1408c69a0_tctx*)((Struct_1408c69a0_unk158_2*)t6a0->behaviorContext)->combatController;
                     unsigned int lockId = tctx->lockId;
                     lockData->Construct_1404e2480(&lockId, 1);
@@ -654,7 +654,7 @@ void CombatBehaviorSearch::Enter() {
         }
     } else {
         // no valid search target: reset the combat thread
-        char* t6a0 = (char*)tls->unk6A0;
+        char* t6a0 = (char*)tls->currentThread;
         CombatBehaviorThread_SetStatus(t6a0, (char*)1);
         CombatBehaviorThread_Ascend(t6a0);  // CombatBehaviorThread::Ascend
     }
@@ -767,8 +767,8 @@ void CombatBehaviorSearch::Update() {
 void CombatBehaviorSearch::SaveGame(BGSSaveGameBuffer* stream /* src: GUESS (medium) */) {
     SKD_FN(1408c7380);
     Struct_1408c7380_self* self /* src: GUESS (medium) */ = (Struct_1408c7380_self*)this;
-    CombatObject_Save(stream, self->unk00);
-    return AITimer_SaveGame(&self->unk08, stream);
+    CombatObject_Save(stream, self->path);
+    return AITimer_SaveGame(&self->searchTimer, stream);
 }
 
 // sub_1408c73c0  name: CombatBehaviorSearch::LoadGame  // src: FO4_PDB (order: between 1408c7380 and 1408c8990; bytes alike, no other candidate close, 2 direct neighbours paired; FO4 size 83, here 92)

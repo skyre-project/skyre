@@ -56,7 +56,7 @@ namespace {
 // Struct_140283f00_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140283f00_self {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];  // 28  src: SHAPE (embedded object: address only)
+    unsigned char doorFlags[0x8];  // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140283f00_self) == 0x30, "Struct_140283f00_self layout");
 }
@@ -258,7 +258,7 @@ namespace {
 // Struct_140283ad0_DAT_143230778: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140283ad0_DAT_143230778 {
     unsigned char _pad_0[0xBE8];
-    unsigned char unkBE8;  // BE8
+    unsigned char playerFlags;  // BE8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140283ad0_DAT_143230778) == 0xBE9, "Struct_140283ad0_DAT_143230778 layout");
 }
@@ -266,7 +266,7 @@ namespace {
 // Struct_140283ad0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140283ad0_entry {
     unsigned char _pad_0[0x40];
-    char* unk40;  // 40
+    char* baseForm;  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140283ad0_entry) == 0x48, "Struct_140283ad0_entry layout");
 }
@@ -285,10 +285,10 @@ struct TagScope_140283ad0 {
     char* base;
     unsigned old;
     __forceinline TagScope_140283ad0(char* b) : base(b) {
-        old = ((ModuleTls*)b)->allocTag;
-        ((ModuleTls*)b)->allocTag = 0x69;
+        old = ((ModuleTls*)b)->memContext;
+        ((ModuleTls*)b)->memContext = 0x69;
     }
-    __forceinline ~TagScope_140283ad0() { ((ModuleTls*)base)->allocTag = old; }
+    __forceinline ~TagScope_140283ad0() { ((ModuleTls*)base)->memContext = old; }
 };
 
 struct RefRel {
@@ -492,7 +492,7 @@ namespace {
 // Struct_140284370_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140284370_ref {
     unsigned char _pad_0[0x40];
-    Struct_140284370_ref_unk40* unk40;  // 40
+    Struct_140284370_ref_unk40* baseForm;  // 40  src: GUESS (medium)
     unsigned char _pad_48[0x18];
     void* parentCell;  // 60  // src: FO4_PDB (confidence: high) (TESObjectREFR::pParentCell)
 };
@@ -514,7 +514,7 @@ static_assert(sizeof(Struct_1402846b0_DAT_1431a5690) == 0x124, "Struct_1402846b0
 namespace {
 // Struct_1402846b0_payload: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402846b0_payload {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned int refCount;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     unsigned int outFlags;  // 10  src: GUESS (low)
@@ -643,8 +643,8 @@ namespace {
 // Struct_140285360_object: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140285360_object {
     unsigned char _pad_0[0x20];
-    Struct_140285360_unk20* unk20;      // 20
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
+    Struct_140285360_unk20* handleRef;      // 20  src: GUESS (medium)
+    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140285360_object) == 0x30, "Struct_140285360_object layout");
 }
@@ -656,7 +656,7 @@ struct Struct_140284a90_form {
     unsigned char _pad_0[0x1A];
     unsigned char formType;  // 1A  src: GUESS (low)
     unsigned char _pad_1B[0x25];
-    unsigned char unk40;  // 40
+    unsigned char cellFlags;  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140284a90_form) == 0x41, "Struct_140284a90_form layout");
 }
@@ -813,7 +813,7 @@ bool TESObjectDOOR::Load(TESFile* mod) {
 long long TESObjectDOOR::InitItemImpl_140282ea0() {
     SKD_FN(140282ea0);
     ModuleTlsBlock* tls = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium)
-    TagScope tag((unsigned*)&tls->allocTag, 0x65);  // TLS tag held for the whole teardown; src: GUESS (medium)
+    TagScope tag((unsigned*)&tls->memContext, 0x65);  // TLS tag held for the whole teardown; src: GUESS (medium)
     long long result = this->formFlags >> 3;  // src: GUESS (medium)
     if (!((unsigned char)(this->formFlags >> 3) & 1)) {
         BGSDestructibleObjectForm_ResolveDestructionStages((char*)&(*(void**)&static_cast<BGSDestructibleObjectForm&>(*this)), (char*)this);
@@ -1070,7 +1070,7 @@ void TESObjectDOOR::HandleOpen_140283f00(TESObjectREFR* target /* src: GUESS (me
             unsigned href /* name src: FO4_PDB */;  // name was: outValue (GUESS medium)
             TESObjectREFR_GetHandle_f60c0(target, &href);
             // self+0x28 bit 2 or player's process flag: take the direct path
-            if ((*(char*)&self->unk28 & 2) != 0 || AIProcess_GetFadeState((AIProcess*)(*(void**)&(g_pPlayer)->currentProcess))) {
+            if ((*(char*)&self->doorFlags & 2) != 0 || AIProcess_GetFadeState((AIProcess*)(*(void**)&(g_pPlayer)->currentProcess))) {
                 int intValue = href;  // src: GUESS (medium)
                 TESObjectDOOR_HandlePlayerTeleport((char*)self - 0x88, &intValue);
             } else {
@@ -1100,7 +1100,7 @@ void* TESObjectDOOR::Clone3D(TESObjectREFR* ref /* src: GUESS (high) */) {
     unsigned tlsIndex = (g_tls_index);  // src: GUESS (medium)
     ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)((void**)__readgsqword(0x58))[tlsIndex];  // src: GUESS (medium)
     // TLS tag 0x67 is held for the duration of this call and restored on exit
-    TagScope ts((unsigned*)&tlsBlock->allocTag, 0x67);
+    TagScope ts((unsigned*)&tlsBlock->memContext, 0x67);
 
     BSFadeNode* entry = (BSFadeNode*)TESBoundObject_Clone3D_77e00((char*)this, (char*)ref);  // src: GUESS (medium)
     if (entry) {
@@ -1299,7 +1299,7 @@ unsigned int TESObjectDOOR::HandlePlayerTeleport(unsigned* ahActivatedDoor /* na
     BSPointerHandleManagerInterface_GetSmartPointer(ahActivatedDoor, &found);
     Struct_140283ad0_entry* entry = (Struct_140283ad0_entry*)found;  // src: GUESS (medium)
     rr.p = (char*)entry;
-    if (entry && entry->unk40 == key) {
+    if (entry && entry->baseForm == key) {
         if (!g_pPlayer->GetInterior()) {
             TESWorldSpace* worldSpace = g_pPlayer->GetWorldSpace();  // src: GUESS (medium)
             if (!TESWorldSpace_CantTravelFrom((char*)worldSpace)) {
@@ -1307,7 +1307,7 @@ unsigned int TESObjectDOOR::HandlePlayerTeleport(unsigned* ahActivatedDoor /* na
                 AIProcess_SetDoorActivated((char*)g_pPlayer->currentProcess, (char*)&handleVal, 0);
             }
         }
-        ((Struct_140283ad0_DAT_143230778*)g_pPlayer)->unkBE8 |= 2;
+        ((Struct_140283ad0_DAT_143230778*)g_pPlayer)->playerFlags |= 2;
         sub_1407556a0((char*)g_pPlayer);
         Opaque_140283ad0_inner* inner = (Opaque_140283ad0_inner*)((char* (*)(char* a))TESObjectREFR_GetTeleport)((char*)entry);  // src: GUESS (low)
         PlayerCharacter* player;  // src: GUESS (medium)
@@ -1466,7 +1466,7 @@ char TESObjectDOOR::CanActorIgnoreLock(Struct_140267bf0* context /* src: GUESS (
     TESForm* ownerTarget;  // src: GUESS (low)
     long long targetHandle;  // src: GUESS (low)
     // Ref-level flag 0x2 short-circuits the check as allowed.
-    if ((ref->unk40->unkB0 & 2) != 0) return 1;
+    if ((ref->baseForm->unkB0 & 2) != 0) return 1;
     if (!actor || !context) return 0;
     ownerIdp = (Opaque_140284370_ownerIdp*)((void* (*)(char*))TESObjectREFR_GetTeleport)((char*)ref);
     if (!ownerIdp) return DoorLock_CanActorIgnoreDoorLock_679c0(context, actor, checkMode, checkSubMode);
@@ -1591,7 +1591,7 @@ long long TESObjectDOOR::AutoDoorCallback(BSFadeNode* refHandle /* src: GUESS (l
                                                 dispatchSlots[3] = (char*)payload;
                                                 if (payload) {
                                                     payload->refCount = 0;
-                                                    payload->unk00 = AutoDoorFadeCallback_vftable;
+                                                    payload->vtbl = AutoDoorFadeCallback_vftable;
                                                     payload->outFlags = outFlags;
                                                 } else {
                                                     payloadOrNull = 0;
@@ -1704,9 +1704,9 @@ void TESObjectDOOR::BreakTeleportLink(char* input /* src: GUESS (medium) */) {
     TESObjectREFR_RemoveTeleport(input);
     if (object) {
         // Refcount decrement; the release path runs when the count's low bits reach zero.
-        long newCount = _InterlockedExchangeAdd((volatile long*)&object->unk28, -1) - 1;  // src: GUESS (medium)
+        long newCount = _InterlockedExchangeAdd((volatile long*)&object->refCount, -1) - 1;  // src: GUESS (medium)
         if ((newCount & 0x3FF) == 0)
-            ((NiRefObject*)&object->unk20)->DeleteThis();
+            ((NiRefObject*)&object->handleRef)->DeleteThis();
     }
 }
 
@@ -1751,7 +1751,7 @@ bool TESObjectDOOR::HasRandomTeleport(void* form__p) {
         return false;
     uint8_t formType = form->formType;
     if (formType == 0x3C) {
-        if ((form->unk40 & 1) == 0)
+        if ((form->cellFlags & 1) == 0)
             return false;
     } else if (formType != 0x47) {
         return false;

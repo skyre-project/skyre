@@ -12,7 +12,7 @@ namespace {
 // Struct_140742270_refr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140742270_refr {
     unsigned char _pad_0[0xE8];
-    unsigned int unkE8;  // E8
+    unsigned int flags;  // E8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140742270_refr) == 0xEC, "Struct_140742270_refr layout");
 }
@@ -59,7 +59,7 @@ extern "C" void sub_140742270() {
                 TESObjectREFR* refr = 0;  // src: GUESS (medium) object resolved from the handle
                 BSPointerHandleManagerInterface_GetSmartPointer_8ff80(handles.a.data + index, &refr);
                 if (refr) {
-                    if (((Struct_140742270_refr*)refr)->unkE8 & 0x40000000) {
+                    if (((Struct_140742270_refr*)refr)->flags & 0x40000000) {
                         // flag set on the object: mark the global state and drop our ref
                         (*(unsigned char*)&g_pPlayer->playerFlags.aiControlledFromPos) |= 0x20;
                         // atomic release; the last ref goes through the holder's vtable slot 1

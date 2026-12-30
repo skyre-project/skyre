@@ -16,7 +16,7 @@ struct MemoryManager;
 namespace {
 // Struct_1408c6500_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408c6500_self {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x160];
     char* helper;  // 168  src: GUESS (low)
     unsigned char _pad_170[0x70];
@@ -65,7 +65,7 @@ void* CombatPathBuilderT::CreateSearch_CombatPathBuilderOpen_CombatPathingGoalPo
         self->searchPolicy = 0;
         self->unk228 = 0;
         self->unk22B = 0;
-        self->unk00 = CombatNavmeshSearchT_CombatNavmeshSearchT_CombatPathingGoalPolicySearchWander_CombatPat_vftable;
+        self->vtbl = CombatNavmeshSearchT_CombatNavmeshSearchT_CombatPathingGoalPolicySearchWander_CombatPat_vftable;
         CombatPathingRequestGeneric* helper = (CombatPathingRequestGeneric*)self->helper;  // src: GUESS (low) (sub-object at +0x168) [retyped helper -> CombatPathingRequestGeneric: GUESS (confidence: medium), read off the code]
         // Virtual call at slot 7; a false result marks state 2.
         if (!helper->SetupSearch((CombatNavmeshSearch*)self))

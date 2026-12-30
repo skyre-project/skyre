@@ -37,7 +37,7 @@ extern "C" char sub_14033d680(TESObjectREFR* self /* src: GUESS (high) */, Opaqu
                 double speed = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(speedSq)));  // src: GUESS (medium)
                 *outSpeed = speed;
                 // per-thread debug flag gates the verbose log
-                if (tls->unk600) {
+                if (tls->systemOutput) {
                     ConsoleLog_PrintLine(g_pConsoleLog, "GetPathingCurrentSpeed >> %0.2f", speed);
                     return 1;
                 }

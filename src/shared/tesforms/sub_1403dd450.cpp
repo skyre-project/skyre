@@ -7,7 +7,7 @@
 namespace {
 // Struct_1403dd450_outLocation: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403dd450_outLocation {
-    void* unk00;  // 00
+    void* location;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403dd450_outLocation) == 0x8, "Struct_1403dd450_outLocation layout");
 }
@@ -21,6 +21,6 @@ extern "C" bool sub_1403dd450(BGSLoadGameBuffer* name /* src: GUESS (medium) */,
     bool found = name->ReadTag3(&formKey);  // src: GUESS (medium)
     TESForm* form = TESForm_GetFormByNumericID((unsigned)formKey);  // src: GUESS (medium)
     // RTDynamicCast to BGSLocation; the result is written through the out pointer
-    outLocation->unk00 = RTDynamicCast_a97da(form, 0, TESForm_TypeDescriptor, BGSLocation_TypeDescriptor, 0);
+    outLocation->location = RTDynamicCast_a97da(form, 0, TESForm_TypeDescriptor, BGSLocation_TypeDescriptor, 0);
     return found;  // src: GUESS (low)
 }

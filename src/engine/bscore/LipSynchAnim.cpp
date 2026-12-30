@@ -131,9 +131,9 @@ namespace {
 namespace {
 // Struct_1402447f0_jobCtx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402447f0_jobCtx {
-    void* unk00;                        // 00
+    void* taskPool;                        // 00  src: GUESS (medium)
     void* handler;                        // 08  src: GUESS (low)
-    int unk10;                          // 10
+    int completedCount;                          // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1402447f0_jobCtx) == 0x18, "Struct_1402447f0_jobCtx layout");
@@ -427,11 +427,11 @@ void LipSynchAnim::Compress(void* ctx__p, long long extra /* src: GUESS (low) */
         while (job) {
             Struct_1402447f0_job* nextJob = (Struct_1402447f0_job*)job->nextJob;
             job->nextJob = 0;
-            BSTaskPool_ReleaseJob(ctx->unk00, (BSResourceEntry*)job);
+            BSTaskPool_ReleaseJob(ctx->taskPool, (BSResourceEntry*)job);
             LoadNotifyTarget* handler = (LoadNotifyTarget*)ctx->handler;  // src: GUESS (low)
             if (handler)
                 handler->Notify();
-            ++*(long*)&ctx->unk10;
+            ++*(long*)&ctx->completedCount;
             job = nextJob;
         }
     }

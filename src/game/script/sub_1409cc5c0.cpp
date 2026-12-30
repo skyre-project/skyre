@@ -7,7 +7,7 @@
 namespace {
 // Struct_1409cc5c0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409cc5c0_node {
-    unsigned int unk00;  // 00
+    unsigned int key;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
     unsigned long long unk08;           // 08
     char* next;                        // 10  src: GUESS (low)
@@ -56,7 +56,7 @@ extern "C" unsigned int sub_1409cc5c0(clib::BSTScatterTable* self, unsigned* key
         Struct_1409cc5c0_prev* prev = 0;  // src: GUESS (medium)
         for (;;) {
             char** link = &node->next;  // src: GUESS (low)
-            if (node->unk00 == *key)
+            if (node->key == *key)
                 break;
             prev = (Struct_1409cc5c0_prev*)node;
             node = (Struct_1409cc5c0_node*)*link;

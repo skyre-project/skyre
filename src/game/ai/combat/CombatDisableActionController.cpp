@@ -16,7 +16,7 @@ namespace {
 // Struct_1408c0bb0_refTarget_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408c0bb0_refTarget_2 {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];  // 28  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408c0bb0_refTarget_2) == 0x30, "Struct_1408c0bb0_refTarget_2 layout");
 }
@@ -25,7 +25,7 @@ namespace {
 // Struct_1408bcbc0_target: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408bcbc0_target {
     unsigned char _pad_0[0x204];
-    unsigned int unk204;  // 204
+    unsigned int boolFlags;  // 204  src: GUESS (low) (field of Actor)
 };
 static_assert(sizeof(Struct_1408bcbc0_target) == 0x208, "Struct_1408bcbc0_target layout");
 }
@@ -43,7 +43,7 @@ namespace {
 // Struct_1408c0bb0_refTarget: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408c0bb0_refTarget {
     unsigned char _pad_0[0x20];
-    char* unk20;  // 20
+    char* handleRefObject;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408c0bb0_refTarget) == 0x28, "Struct_1408c0bb0_refTarget layout");
 }
@@ -118,7 +118,7 @@ void** CombatDisableActionController::Destruct() {
     {
         // clear flag bits 20-21 on the resolved object
         if (target)
-            target->unk204 &= 0xFFCFFFFFu;
+            target->boolFlags &= 0xFFCFFFFFu;
         HandleRel releaser = {(char*)target};  // src: GUESS (low) scope guard for the handle
     }
     return NiRefObject_dtor_54f30(this);
@@ -176,12 +176,12 @@ CombatDisableActionController* CombatDisableActionController::DeletingDtor(unsig
     BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&this->actor, (char**)&target);
     Struct_1408c0bb0_refTarget* refTarget = (Struct_1408c0bb0_refTarget*)target;  // src: GUESS (low)
     if (target)
-        target->unk204 &= 0xffcfffffu;
+        target->boolFlags &= 0xffcfffffu;
     if (refTarget) {
         // Drop one reference; free through the object's vtable slot 1 when it reaches zero.
-        unsigned remaining = (unsigned)_InterlockedExchangeAdd((volatile long*)((Struct_1408c0bb0_refTarget_2*)refTarget)->unk28, -1) - 1u;  // src: GUESS (medium)
+        unsigned remaining = (unsigned)_InterlockedExchangeAdd((volatile long*)((Struct_1408c0bb0_refTarget_2*)refTarget)->refCount, -1) - 1u;  // src: GUESS (medium)
         if ((remaining & 0x3ffu) == 0)
-            ((NiRefObject*)&refTarget->unk20)->DeleteThis();
+            ((NiRefObject*)&refTarget->handleRefObject)->DeleteThis();
     }
     NiRefObject_dtor_54f30(this);
     if ((flags & 1) != 0)

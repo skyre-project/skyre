@@ -24,7 +24,7 @@
 namespace {
 // Struct_140398120_conditionData: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140398120_conditionData {
-    unsigned long long unk00;  // 00
+    unsigned long long count;  // 00  src: GUESS (medium)
 };
 }
 
@@ -40,7 +40,7 @@ namespace {
 // Struct_1403960d0_created: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403960d0_created {
     unsigned char _pad_0[0x28];
-    int unk28;  // 28
+    int refCount;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403960d0_created) == 0x2C, "Struct_1403960d0_created layout");
 }
@@ -195,7 +195,7 @@ unsigned int BGSEntryPointPerkEntry::CheckConditionFilters(unsigned int numArgs 
                     TESObjectREFR* old = (TESObjectREFR*)spTempConditionsRefG;  // src: GUESS (low)
                     if (((char*)old) != (char*)created) {
                         if (created) {
-                            _InterlockedIncrement((volatile long*)&created->unk28);
+                            _InterlockedIncrement((volatile long*)&created->refCount);
                         }
                         cur = (TESObjectREFR*)created;
                         spTempConditionsRefG = (char*)created;
@@ -392,7 +392,7 @@ BGSEntryPointPerkEntry* BGSEntryPointPerkEntry::DeletingDtor(unsigned int flags 
     char* conditionData = *(char**)(&this->conditions);  // src: GUESS (medium)
     if (conditionData) {
         unsigned long long* header = (unsigned long long*)(conditionData - 8);  // src: GUESS (medium)
-        CRT_EHVectorDestructorIterator(conditionData, 8, ((Struct_140398120_conditionData*)conditionData)[-1].unk00, (void (*)(void*))TESCondition_dtor);
+        CRT_EHVectorDestructorIterator(conditionData, 8, ((Struct_140398120_conditionData*)conditionData)[-1].count, (void (*)(void*))TESCondition_dtor);
         operator_delete_array_sized(header, 8 * *header + 8);
     }
     BGSEntryPointFunctionData* functionData = this->functionData;

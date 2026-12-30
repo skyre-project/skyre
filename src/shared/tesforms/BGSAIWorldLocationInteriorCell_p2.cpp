@@ -27,7 +27,7 @@
 namespace {
 // Struct_140447b30_name: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140447b30_name {
-    void* unk00;  // 00
+    void* typeName;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140447b30_name) == 0x8, "Struct_140447b30_name layout");
 }
@@ -129,7 +129,7 @@ namespace {
 // Struct_1404494c0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404494c0_obj {
     unsigned char _pad_0[0x10];
-    float unk10;  // 10
+    float location;  // 10  src: GUESS (medium)
 };
 }
 namespace {
@@ -558,7 +558,7 @@ void BGSAIWorldLocationInteriorCell::SaveLocation(BGSSaveGameBuffer* buffer /* s
     buffer->SaveDataEndian(&present, 1);  // BGSSaveGameBuffer::SaveDataEndian
     if (present) {
         Struct_140447b30_name* name = (Struct_140447b30_name*)((void* (*)(void*))(*(const BGSAIWorldLocationInteriorCell_vtbl**)this)->QType)(this);  // src: GUESS (low); class: GUESS (confidence: medium) (read, not recorded)
-        buffer->SaveString((char*)name->unk00);  // BGSSaveGameBuffer::SaveString
+        buffer->SaveString((char*)name->typeName);  // BGSSaveGameBuffer::SaveString
         this->SaveGame((BGSSaveFormBuffer*)buffer);
     }
 }
@@ -580,7 +580,7 @@ char* BGSAIWorldLocationInteriorCell::Allocate(TESObjectCELL* self) {
     zeroRot = 0;
     zeroPad = 0;
     // TESObjectCELL::DetermineCOCPlacement
-    self->DetermineCOCPlacement(&obj->unk10, (float*)&zeroRot);  // src: GUESS (low)
+    self->DetermineCOCPlacement(&obj->location, (float*)&zeroRot);  // src: GUESS (low)
     return (char*)obj;  // src: GUESS (low)
 }
 

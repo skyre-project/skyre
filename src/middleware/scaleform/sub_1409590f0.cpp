@@ -15,7 +15,7 @@ namespace {
 // Struct_1409590f0_DAT_1421a05c8: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409590f0_DAT_1421a05c8 {
     unsigned char _pad_0[0xA8];
-    unsigned char unkA8[0x8];  // A8  src: SHAPE (embedded object: address only)
+    unsigned char menuName[0x8];  // A8  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409590f0_DAT_1421a05c8) == 0xB0, "Struct_1409590f0_DAT_1421a05c8 layout");
 }
@@ -36,7 +36,7 @@ extern "C" void sub_1409590f0() {
         Main_DoBeforeNewOrLoad();
         Main_bGameSystemsShouldUpdate = 1;
     } else {
-        PostUIMessage(((Struct_1409590f0_DAT_1421a05c8*)g_pInterfaceStrings)->unkA8, 0, 0xD);
+        PostUIMessage(((Struct_1409590f0_DAT_1421a05c8*)g_pInterfaceStrings)->menuName, 0, 0xD);
         UISaveLoadManager_ResetSaveList(UISaveLoadManager_pInstance);
     }
 }

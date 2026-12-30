@@ -63,7 +63,7 @@ namespace {
 // Struct_1408366c0_p2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408366c0_p2 {
     unsigned char _pad_0[0x1B0];
-    float unk1B0;  // 1B0
+    float effectiveDistanceMin;  // 1B0  src: GUESS (low) (field of CombatInventory)
     unsigned char _pad_1B4[0x4];
 };
 static_assert(sizeof(Struct_1408366c0_p2) == 0x1B8, "Struct_1408366c0_p2 layout");
@@ -194,7 +194,7 @@ unsigned int CombatMagicCasterCloak::CheckStopCast_1408366c0(CombatController* c
     float scale = fBSUnitsPerFoot;
     float val = EffectItem_GetMagnitude(magicItem->effect);
     Struct_1408366c0_p2* combatInventory = (Struct_1408366c0_p2*)*(char**)&controller->inventory;
-    if (!((val * scale + fCombatMagicCloakDistanceMax) >= combatInventory->unk1B0))
+    if (!((val * scale + fCombatMagicCloakDistanceMax) >= combatInventory->effectiveDistanceMin))
         result = true;
     return (unsigned int)(bool)(result);
 }

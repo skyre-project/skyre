@@ -11,7 +11,7 @@ namespace {
 // Struct_14024dc20_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14024dc20_self {
     unsigned char _pad_0[0x18];
-    char* unk18;  // 18
+    char* next;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14024dc20_self) == 0x20, "Struct_14024dc20_self layout");
 }
@@ -20,7 +20,7 @@ namespace {
 // Struct_14024dc20_pool: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14024dc20_pool {
     unsigned char _pad_0[0x4F8];
-    unsigned int unk4F8;  // 4F8
+    unsigned int queueIndex;  // 4F8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14024dc20_pool) == 0x4FC, "Struct_14024dc20_pool layout");
 }
@@ -51,7 +51,7 @@ extern "C" void sub_14024dc20(NiRefObject* self /* src: GUESS (high) */) {
             if (old == exp) return;
         }
     }
-    Bucket* b = (Bucket*)pool + ((unsigned long long)((pool->unk4F8 + 0x1fu) & 0x1fu) + 0x15);  // src: GUESS (medium) target bucket
+    Bucket* b = (Bucket*)pool + ((unsigned long long)((pool->queueIndex + 0x1fu) & 0x1fu) + 0x15);  // src: GUESS (medium) target bucket
     bool got = _InterlockedCompareExchange(&b->lock, 1, 0) == 0;  // src: GUESS (high) spin lock acquired
     while (!got) {
         Sleep(0);
@@ -59,7 +59,7 @@ extern "C" void sub_14024dc20(NiRefObject* self /* src: GUESS (high) */) {
     }
     _mm_mfence();
     *(char**)b->tail = (char*)self;
-    b->tail = &((Struct_14024dc20_self*)self)->unk18;
+    b->tail = &((Struct_14024dc20_self*)self)->next;
     b->lock = 0;
     _mm_mfence();
 }

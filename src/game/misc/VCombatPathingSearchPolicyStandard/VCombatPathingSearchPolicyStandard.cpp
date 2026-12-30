@@ -7,7 +7,7 @@ namespace {
 // Struct_140860a70_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140860a70_refObj {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140860a70_refObj) == 0xC, "Struct_140860a70_refObj layout");
 }
@@ -52,7 +52,7 @@ void VCombatPathingSearchPolicyStandard::Destruct_140860a70() {
     BSPathingLocation_dtor_b6ab0(&self->unk08);
     Struct_140860a70_refObj* refObj = (Struct_140860a70_refObj*)self->unk00;  // src: GUESS (medium) refcounted pointer at +0
     if (refObj) {
-        if (_InterlockedExchangeAdd((volatile long*)&refObj->unk08, -1) == 1)
+        if (_InterlockedExchangeAdd((volatile long*)&refObj->refCount, -1) == 1)
             ((PolymorphicObject*)refObj)->DeletingDtor(1);
     }
 }

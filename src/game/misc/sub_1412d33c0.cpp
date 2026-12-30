@@ -11,7 +11,7 @@ struct Opaque_1412d33c0_res;
 namespace {
 // Struct_1412d33c0_clone: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1412d33c0_clone {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     __int64 storedCallback;                      // 08  src: GUESS (medium)
     unsigned char _pad_10[0x68];
     unsigned char params[0xC60];         // 78  src: GUESS (medium)
@@ -50,7 +50,7 @@ struct TempHolder {
 
 extern "C" __int64* sub_1412d33c0(Callback* self /* src: GUESS (medium) */, Struct_1412d33c0_out* out /* src: GUESS (medium) */) {
     Struct_1412d33c0_clone* clone = (Struct_1412d33c0_clone*)g_bnet_ModDetails_dtor_pItem(0xCE0);  // src: GUESS (medium) (new 0xCE0-byte object)
-    clone->unk00 = vtbl_141ae1758;
+    clone->vtbl = vtbl_141ae1758;
     __int64* dst = &clone->storedCallback;  // src: GUESS (medium) (embedded callback slot)
     dst[0] = 0;
     dst[1] = 0;
@@ -82,7 +82,7 @@ extern "C" __int64* sub_1412d33c0(Callback* self /* src: GUESS (medium) */, Stru
     }
     bnet_CallbackParams_CallbackParams_MoveText(&clone->params, &self->params);
     clone->unkCD8 = self->unkCD8;
-    clone->unk00 = vtbl_141ae1778;
+    clone->vtbl = vtbl_141ae1778;
     out->clone = (__int64)clone;
     out->deleter = (__int64)&bnet_DeleteObject_d0580;
     return (__int64*)out;  // src: GUESS (low)

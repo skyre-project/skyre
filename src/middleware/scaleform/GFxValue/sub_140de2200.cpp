@@ -10,7 +10,7 @@ namespace {
 // Struct_140de2200_unkF0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140de2200_unkF0 {
     unsigned char _pad_0[0x520];
-    char* unk520;  // 520
+    char* heap;  // 520  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140de2200_unkF0) == 0x528, "Struct_140de2200_unkF0 layout");
 }
@@ -32,7 +32,7 @@ extern "C" char DAT_141a3a6c0[];
 extern "C" GASObject* sub_140de2200(GASBlurFilterCtorFunction* a1, GASEnvironment* environment /* src: GUESS (medium) */) {
     (void)(void*)a1;
     GASEnvironment* p = environment;
-    char* mgr = ((Struct_140de2200_unkF0*)(*(int64_t*)&p->StringContext_pContext))->unk520;
+    char* mgr = ((Struct_140de2200_unkF0*)(*(int64_t*)&p->StringContext_pContext))->heap;
     void* result = (*(void* (**)(void*, unsigned int, unsigned int))(*(char**)mgr + 0x50))(mgr, 0x108, 0);
     void** filterObjPtr = (void**)result;
     if (result) {

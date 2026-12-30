@@ -12,14 +12,14 @@ namespace {
 // Struct_1407cc750_scaleTable_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1407cc750_scaleTable_h {
     unsigned char _pad_0[0x70];
-    unsigned char unk70[0x8];  // 70
+    unsigned char shoutWords[0x8];  // 70  src: GUESS (low)
 };
 }
 
 namespace {
 // Struct_1407cc750_scaleTable_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1407cc750_scaleTable_el {
-    float unk00;                        // 00
+    float recoveryTime;                        // 00  src: GUESS (medium)
     unsigned char _pad_4[0x14];         // 04
 };
 }
@@ -55,7 +55,7 @@ char VoiceSpellFireHandler::executeHandler(Actor* self /* src: GUESS (high) */) 
     if ((unsigned)scaleIndex > 3)
         scaleValue = 0.0f;
     else
-        scaleValue = ((Struct_1407cc750_scaleTable_el*)((Struct_1407cc750_scaleTable_h*)scaleTable)->unk70)[scaleIndex].unk00;
+        scaleValue = ((Struct_1407cc750_scaleTable_el*)((Struct_1407cc750_scaleTable_h*)scaleTable)->shoutWords)[scaleIndex].recoveryTime;
     float speedMult = static_cast<ActorValueOwner&>(*self).GetActorValue(0x56);  // src: GUESS (low) actor value 0x56 scale
     AIProcess_SetVoiceRecoveryTime(process, speedMult * scaleValue);  // src: GUESS (low)
     if (((char*)self) == TESObjectREFR_pPlayerRefr)  // src: GUESS (medium) player-only branch

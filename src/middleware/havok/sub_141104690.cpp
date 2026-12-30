@@ -6,7 +6,7 @@
 namespace {
 // Struct_141104690_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141104690_a1 {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     void* unk10;  // 10
     unsigned char _pad_18[0x8];
@@ -33,7 +33,7 @@ extern "C" char DAT_1420bce08[];
 
 // hkbBehaviorClient-style dtor: reset vptrs, release two pointer arrays via allocator vtable
 extern "C" void** sub_141104690(Struct_141104690_a1* self /* src: GUESS (high) */) {
-    self->unk00 = hkbBehaviorClient_vftable;
+    self->vtbl = hkbBehaviorClient_vftable;
     self->unk10 = hkbBehaviorClient_vftable_10;
     hkCachedHashMap_dtor_b55b0((char*)&self->secondaryMap);
     hkCachedHashMap_dtor_b55b0((char*)&self->primaryMap);
@@ -64,6 +64,6 @@ extern "C" void** sub_141104690(Struct_141104690_a1* self /* src: GUESS (high) *
     self->references = 0;
     self->referenceCapacity = 0x80000000;
     self->unk10 = hkRemoteObjectClientSideListener_vftable;
-    self->unk00 = hkBaseObject_vftable;
+    self->vtbl = hkBaseObject_vftable;
     return (void**)hkBaseObject_vftable;
 }

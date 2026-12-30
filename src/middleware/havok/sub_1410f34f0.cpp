@@ -10,7 +10,7 @@ namespace {
 // Struct_1410f34f0_data: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410f34f0_data {
     unsigned char _pad_0[0x68];
-    unsigned int unk68;  // 68
+    unsigned int numIndices;  // 68  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410f34f0_data) == 0x6C, "Struct_1410f34f0_data layout");
 }
@@ -37,5 +37,5 @@ extern "C" unsigned long long sub_1410f34f0(hkgpConvexHull* self) {
     if (((hkError*)hkSingleton_hkError_s_instance)->message(3, 0x79f9d886, buffer, str_PP4OtherDevRelClientsBethesdaTESV20102, 0x167))
         __debugbreak();
     hkOstream_dtor_aeed0(errorStream);
-    return ((Struct_1410f34f0_data*)self->data)->unk68;
+    return ((Struct_1410f34f0_data*)self->data)->numIndices;
 }

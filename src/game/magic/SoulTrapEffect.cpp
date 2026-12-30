@@ -30,7 +30,7 @@ namespace {
 // Struct_1405e2a10_helper_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405e2a10_helper_2 {
     unsigned char _pad_0[0x20];
-    void* unk20;  // 20
+    void* handleRefObject;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405e2a10_helper_2) == 0x28, "Struct_1405e2a10_helper_2 layout");
 }
@@ -134,7 +134,7 @@ long long SoulTrapEffect::Update() {
         unsigned old = _InterlockedExchangeAdd(&*(long*)&helper->_refCount, -1);
         result = (unsigned)(old - 1);
         if ((result & 0x3FF) == 0)
-            ((BSHandleRefObject*)&(((Struct_1405e2a10_helper_2*)helper)->unk20))->DeleteThis();
+            ((BSHandleRefObject*)&(((Struct_1405e2a10_helper_2*)helper)->handleRefObject))->DeleteThis();
     }
     return result;
 }
@@ -180,7 +180,7 @@ SoulTrapEffect* SoulTrapEffect::DeletingDtor(unsigned int deleteFlags /* src: GU
 SoulTrapEffect* SoulTrapEffect::Instantiate(TESObjectREFR* initArg1 /* src: GUESS (low) */, MagicItem* initArg2 /* src: GUESS (low) */, long long initArg3 /* src: GUESS (low) */) {
     SKD_FN(1405e2820);
     ModuleTlsBlock** tlsArr = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium) (TLS block array)
-    unsigned* tag = &tlsArr[g_tls_index]->allocTag;  // src: GUESS (medium) (per-thread tag slot)
+    unsigned* tag = &tlsArr[g_tls_index]->memContext;  // src: GUESS (medium) (per-thread tag slot)
     TagScope g(tag);  // src: GUESS (medium) (RAII restore of tag)
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);

@@ -22,7 +22,7 @@ namespace {
 // Struct_140272510_DAT_1431a5490: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140272510_DAT_1431a5490 {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* itemExtra;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140272510_DAT_1431a5490) == 0x18, "Struct_140272510_DAT_1431a5490 layout");
 }
@@ -44,7 +44,7 @@ static_assert(sizeof(Struct_140272cb0_next) == 0x10, "Struct_140272cb0_next layo
 namespace {
 // Struct_140272fa0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140272fa0_entry {
-    void* unk00;  // 00
+    void* form;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x2];
     unsigned short level;  // 0A  src: GUESS (low)
     unsigned char _pad_C[0x4];
@@ -257,7 +257,7 @@ bool TESLevSpell::Load(TESFile* mod) {
                     TagScope ts(0x65);
                     ExtraData* ed = new ExtraData();  // src: GUESS (medium) extra data attached to entry
                     ContainerItemExtra_Load((char*)ed, mod);
-                    ((Struct_140272510_DAT_1431a5490*)TESLevSpell_Load_plastload)->unk10 = ed;
+                    ((Struct_140272510_DAT_1431a5490*)TESLevSpell_Load_plastload)->itemExtra = ed;
                     TESLevSpell_Load_plastload = nullptr;
                 }
                 break;
@@ -420,7 +420,7 @@ void TESLevSpell::CalculateCurrentForm(int school /* src: GUESS (medium) */, uns
     if (this->numEntries != 0) {
         do {
             Struct_140272fa0_entry* entry = (Struct_140272fa0_entry*)(entries + (unsigned long long)entryIdx * 0x18);  // src: GUESS (medium)
-            s64* entryForm = (s64*)RTDynamicCast_a97da(entry->unk00, 0, desc_1420db9f8, desc_1420dba60, 0);  // src: GUESS (medium)
+            s64* entryForm = (s64*)RTDynamicCast_a97da(entry->form, 0, desc_1420db9f8, desc_1420dba60, 0);  // src: GUESS (medium)
             unsigned short level = entry->level;  // src: GUESS (medium)
             if (maxLevel < level) break;
             if (entryForm != 0) {

@@ -65,7 +65,7 @@ static_assert(sizeof(Struct_141201a60_arr) == 0x14, "Struct_141201a60_arr layout
 namespace {
 // Struct_141201a60_o: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141201a60_o {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned char seenTriangleList[0x18];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BSPathingLOSGridCell)
     long long navMeshInfo;                    // 28  src: GUESS (low) (field of BSPathingLOSGridCell)
@@ -201,7 +201,7 @@ namespace {
 // Struct_141201910_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141201910_obj {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_141201910_obj) == 0x10, "Struct_141201910_obj layout");
@@ -210,7 +210,7 @@ namespace {
 // Struct_141201910_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141201910_self {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* cells;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
     unsigned int limit;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
@@ -517,7 +517,7 @@ long long BSPathingLOSGrid::Read(char* loadGame /* src: GUESS (medium) */) {
             Struct_141201a60_o* o = (Struct_141201a60_o*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38, 0, 0);
             char* unk00 = (char*)o;
             if (o) {
-                o->unk00 = BSPathingLOSGridCell_vftable;
+                o->vtbl = BSPathingLOSGridCell_vftable;
                 Struct_141201a60_v15* grid = (Struct_141201a60_v15*)&o->seenTriangleList;
                 BSTArrayHeapAllocator_ctor((char*)grid);
                 BSTArrayBase_ctor((char*)&grid->count);
@@ -623,7 +623,7 @@ unsigned char BSPathingLOSGrid::SetLocationSeen(Struct_141201910* ref /* src: GU
             do {
                 unsigned int id = *(unsigned int*)((char*)arr.data + off);  // src: GUESS (medium) entry index
                 if (id < limit &&
-                    BSPathingLOSGridCell_SetLocationSeen(((void**)self->unk08)[(unsigned long long)id], ref, flag != 0)) {
+                    BSPathingLOSGridCell_SetLocationSeen(((void**)self->cells)[(unsigned long long)id], ref, flag != 0)) {
                     result = 1;
                 }
                 off += 4;
@@ -637,7 +637,7 @@ unsigned char BSPathingLOSGrid::SetLocationSeen(Struct_141201910* ref /* src: GU
         BSTArrayBase_dtor_e0ca0(&arr.n);
     }
     Struct_141201910_obj* obj = (Struct_141201910_obj*)resolved;  // src: GUESS (medium) refcounted object behind the handle
-    if (resolved && _InterlockedExchangeAdd((volatile long*)&obj->unk08, -1) == 1) {
+    if (resolved && _InterlockedExchangeAdd((volatile long*)&obj->refCount, -1) == 1) {
         ((PolymorphicObject*)obj)->DeletingDtor(1);
     }
     return result;

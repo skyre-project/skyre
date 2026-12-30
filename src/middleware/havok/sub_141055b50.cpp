@@ -24,7 +24,7 @@ static_assert(sizeof(Struct_141055b50_v4) == 0x18, "Struct_141055b50_v4 layout")
 namespace {
 // Struct_141055b50_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141055b50_a1 {
-    Struct_141055b50_unk00* unk00;  // 00
+    Struct_141055b50_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];
     void* controller;  // 18  src: GUESS (low)
     unsigned char _pad_20[0x20];
@@ -51,7 +51,7 @@ static_assert(sizeof(Struct_141055b50_v3) == 0x128, "Struct_141055b50_v3 layout"
 extern "C" bool NiTransform_IsIdentity(void* p);  // 140ef5c60
 extern "C" void sub_141055b50(Struct_141055b50_a1* object /* src: GUESS (low) */) {
     if (!object) return;
-    Struct_141055b50_v3* node = (Struct_141055b50_v3*)(*(void* (**)(void*))(object->unk00)->unk18)(object);
+    Struct_141055b50_v3* node = (Struct_141055b50_v3*)(*(void* (**)(void*))(object->vtbl)->unk18)(object);
     if (!node) return;
     node->flags &= 0xFFFFFDFFu;
     if (object->controller == 0) {

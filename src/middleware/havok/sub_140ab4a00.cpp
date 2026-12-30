@@ -9,9 +9,9 @@ namespace {
 // Struct_140ab4a00_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ab4a00_a1 {
     unsigned char _pad_0[0x60];
-    long long unk60;  // 60
+    long long addresses;  // 60  src: GUESS (medium)
     unsigned char _pad_68[0x8];
-    long long unk70;  // 70
+    long long parents;  // 70  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ab4a00_a1) == 0x78, "Struct_140ab4a00_a1 layout");
 }
@@ -33,11 +33,11 @@ extern "C" __int64 sub_140ab4a00(Struct_140ab4a00_a1* self, int id /* src: GUESS
     __int64 result;
     for (addrs->count = 0; id > 0; id = ((int*)result)[curId]) {
         curId = id;
-        address = (__int64*)(self->unk60) + id;
+        address = (__int64*)(self->addresses) + id;
         if (addrs->count == (int)(addrs->cap & 0x3fffffff))
             hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, addrs, 8);
         ((__int64*)addrs->data)[addrs->count++] = *address;
-        result = self->unk70;
+        result = self->parents;
     }
     return result;
 }

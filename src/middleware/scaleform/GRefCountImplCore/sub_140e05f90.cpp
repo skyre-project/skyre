@@ -26,9 +26,9 @@ namespace {
 // Struct_140e05f90_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e05f90_p {
     unsigned char _pad_0[0x12];
-    unsigned short unk12;  // 12
+    unsigned short recordCount;  // 12  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    void* unk18;  // 18
+    void* records;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e05f90_p) == 0x20, "Struct_140e05f90_p layout");
 }
@@ -94,8 +94,8 @@ extern "C" void sub_140e05f90(GFxLineStyle* self, Struct_140e05a40* object /* sr
             *(unsigned int*)&self->Color = (unsigned int)(unsigned long long)fillStyle->ref;
         } else if ((kind & 0x10) != 0) {
             Struct_140e05f90_p* p = (Struct_140e05f90_p*)fillStyle->ref;
-            if (p && p->unk12 > 0) {
-                Struct_140e05f90_arr* arr = (Struct_140e05f90_arr*)p->unk18;
+            if (p && p->recordCount > 0) {
+                Struct_140e05f90_arr* arr = (Struct_140e05f90_arr*)p->records;
                 *(unsigned int*)&self->Color = arr->color;
             }
         }

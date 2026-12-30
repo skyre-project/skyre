@@ -6,7 +6,7 @@ namespace {
 // Struct_1405f7d00_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405f7d00_self {
     void* unk00;                        // 00
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
+    unsigned char criticalSection[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405f7d00_self) == 0x10, "Struct_1405f7d00_self layout");
 }
@@ -18,6 +18,6 @@ void* BSCriticalSection::Construct_1405f7d00() {
     SKD_FN(1405f7d00);
     Struct_1405f7d00_self* self = (Struct_1405f7d00_self*)this;
     self->unk00 = 0;
-    InitializeCriticalSection(&self->unk08);
+    InitializeCriticalSection(&self->criticalSection);
     return self;
 }

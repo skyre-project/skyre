@@ -58,7 +58,7 @@ namespace {
 // Struct_1403b0550_buf: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403b0550_buf {
     unsigned char _pad_0[0x1B];
-    unsigned char unk1B[0x5];  // 1B  src: SHAPE (embedded object: address only)
+    unsigned char headerChangeFlags[0x5];  // 1B  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BGSSaveFormBuffer)
 };
 static_assert(sizeof(Struct_1403b0550_buf) == 0x20, "Struct_1403b0550_buf layout");
 }
@@ -235,7 +235,7 @@ void TESActorBase::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer /* name src: FO4
     TESActorBaseData_SaveGame((char*)&static_cast<TESActorBaseData&>(*this), (char*)buf);  // embedded actor base data
     TESSpellList_SaveGame((char*)&static_cast<TESSpellList&>(*this), (char*)buf);  // spell/effect list
     TESAIForm_SaveGame((char*)&static_cast<TESAIForm&>(*this), (char*)buf);  // AI form
-    if ((*(unsigned*)buf->unk1B >> 5) & 1) {  // save flag bit 5 gates the extra step
+    if ((*(unsigned*)buf->headerChangeFlags >> 5) & 1) {  // save flag bit 5 gates the extra step
         // virtual slot 5 on the embedded TESFullName sub-object (no header for it)
         const char* text = (const char*)(void*)static_cast<TESFullName&>(*this).GetFullName();  // src: GUESS (medium)
         BGSSaveGameBuffer_SaveString((char*)buf, text, 0);
@@ -257,7 +257,7 @@ long long TESActorBase::LoadGame(char* apLoadGameBuffer /* name src: FO4_PDB */)
         // Set a TLS flag around the name-set call, then restore it.
         unsigned tlsSlot = *(unsigned*)g_tls_index;  // src: GUESS (medium)
         ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)*(char**)((char*)__readgsqword(0x58) + (unsigned long long)tlsSlot * 8);  // src: GUESS (medium)
-        int* tlsFlag = (int*)&tlsBase->allocTag;  // src: GUESS (medium)
+        int* tlsFlag = (int*)&tlsBase->memContext;  // src: GUESS (medium)
         int savedFlag = *tlsFlag;  // src: GUESS (low)
         *tlsFlag = 0x65;
         result = UpdateTaggedString((char**)&this->fullName, text);

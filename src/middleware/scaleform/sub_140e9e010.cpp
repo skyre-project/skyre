@@ -8,7 +8,7 @@ namespace {
 // Struct_140e9e010_p_3: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e9e010_p_3 {
     unsigned char _pad_0[0x48];
-    void* unk48;  // 48
+    void* buffer;  // 48  src: GUESS (low)
     unsigned char _pad_50[0x10];
     unsigned char unk60[0x8];  // 60  src: SHAPE (embedded object: address only)
 };
@@ -49,7 +49,7 @@ extern "C" void sub_140e9e010(GFxGlyphFitter* rcx) {
     GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)p->LerpRampY);
     GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)p->LerpRampX);
     GArrayPagedBase_ClearAndRelease_9df80(((Struct_140e9e010_p_3*)p)->unk60);
-    GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (((Struct_140e9e010_p_3*)p)->unk48));
+    GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (((Struct_140e9e010_p_3*)p)->buffer));
     GArrayPagedBase_ClearAndRelease_9df80(&p->Vertices);
     return GArrayPagedBase_ClearAndRelease_9de60(&p->Contours);
 }

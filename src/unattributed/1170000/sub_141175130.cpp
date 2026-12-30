@@ -37,7 +37,7 @@ static_assert(sizeof(Struct_141175130_slot) == 0x18, "Struct_141175130_slot layo
 // Struct_141175130_queues: the request rings owned by the loader; src: SHAPE (class not known)
 struct Struct_141175130_queues {
     unsigned char _pad_0[0x40];
-    void* unk40;  // 40
+    void* buffer;  // 40  src: GUESS (low)
     unsigned char _pad_48[0x18];
     Struct_141175130_slot slots[8];     // 60   // src: GUESS (confidence: medium)
     unsigned int slotCursor;            // 120  // src: GUESS (confidence: medium)
@@ -109,6 +109,6 @@ extern "C" long long sub_141175130(Struct_141175130_queues* self /* src: GUESS (
     CRT_EHVectorDestructorIterator(self->pool, 0x10, 0x40, EmptyFunction_75410);
     CRT_EHVectorDestructorIterator(self->finished, 0x18, 2, EmptyFunction_753d0);
     CRT_EHVectorDestructorIterator(self->slots, 0x18, 8, EmptyFunction_753d0);
-    BSResource_DAP_Deallocate(self->unk40);
+    BSResource_DAP_Deallocate(self->buffer);
     return BSTHashMap_Clear_74f10(self);
 }

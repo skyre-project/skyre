@@ -7,7 +7,7 @@ namespace {
 // Struct_1403b1ca0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403b1ca0_obj {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* name;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403b1ca0_obj) == 0x18, "Struct_1403b1ca0_obj layout");
 }
@@ -20,7 +20,7 @@ extern "C" unsigned int sub_1403b1ca0(Struct_1403b1ca0_obj* obj /* src: GUESS (l
         return 0xFF;
     unsigned int index = 0;  // src: GUESS (high)
     const char** entry = (const char**)animGroupInfo;  // src: GUESS (medium)
-    while (_stricmp((const char*)obj->unk10, *entry)) {
+    while (_stricmp((const char*)obj->name, *entry)) {
         ++index;
         entry += 5;  // each table entry is 0x28 bytes
         if ((char*)entry >= g_ScriptCompiler_StandardCompile_data_2)

@@ -14,7 +14,7 @@ namespace {
 // Struct_140d0f2c0_nm: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d0f2c0_nm {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d0f2c0_nm) == 0x14, "Struct_140d0f2c0_nm layout");
 }
@@ -104,5 +104,5 @@ extern "C" void sub_140d0f2c0(GASFnCall* fnCall /* src: GUESS (medium) */) {
     }
     ReleasePair(handler, true);
     Struct_140d0f2c0_nm* nm = (Struct_140d0f2c0_nm*)nameKey;
-    if ((nm->unk10)-- == 1) GASStringNode_ReleaseNode(nm);
+    if ((nm->refCount)-- == 1) GASStringNode_ReleaseNode(nm);
 }

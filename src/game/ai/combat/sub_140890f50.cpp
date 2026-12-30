@@ -11,7 +11,7 @@ namespace {
 // Struct_140890f50_refSlot0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140890f50_refSlot0 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140890f50_refSlot0) == 0x10, "Struct_140890f50_refSlot0 layout");
 }
@@ -92,11 +92,11 @@ extern "C" CombatPathBuilderT* sub_140890f50(CombatPathingRequestGeneric* owner 
         if ((refFlags & 8) != 0) {
             refFlags &= ~8u;
             if (refSlot0) {
-                if (_InterlockedExchangeAdd((volatile long*)((Struct_140890f50_refSlot0*)refSlot0)->unk08, -1) == 1)
+                if (_InterlockedExchangeAdd((volatile long*)((Struct_140890f50_refSlot0*)refSlot0)->refCount, -1) == 1)
                     ((void (*)(void*, int))(*(const CombatPathingRequestGeneric_vtbl**)refSlot0)->__vecDelDtor)(refSlot0, 1);  // src: GUESS (confidence: low) (read off the code: vcall CombatPathingRequestGeneric)
             }
         }
-        if ((refFlags & 4) != 0 && refSlot1 && _InterlockedExchangeAdd((volatile long*)((Struct_140890f50_refSlot0*)refSlot1)->unk08, -1) == 1) {
+        if ((refFlags & 4) != 0 && refSlot1 && _InterlockedExchangeAdd((volatile long*)((Struct_140890f50_refSlot0*)refSlot1)->refCount, -1) == 1) {
             ((void (*)(void*, int))(*(const CombatPathingRequestGeneric_vtbl**)refSlot1)->__vecDelDtor)(refSlot1, 1);  // src: GUESS (confidence: low) (read off the code: vcall CombatPathingRequestGeneric)
         }
     }

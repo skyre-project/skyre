@@ -704,7 +704,7 @@ namespace {
 // Struct_1407836e0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407836e0_p {
     unsigned char _pad_0[0x28];
-    unsigned int unk28;  // 28
+    unsigned int refCount;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407836e0_p) == 0x2C, "Struct_1407836e0_p layout");
 }
@@ -1280,7 +1280,7 @@ namespace {
 // Struct_1408aef80_outArr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408aef80_outArr {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* entries;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408aef80_outArr) == 0x10, "Struct_1408aef80_outArr layout");
 }
@@ -2249,7 +2249,7 @@ void ProcessLists::NotifyHandleListeners(void* dispatcher__p) {
             do {
                 SmartPtr sp(*cur);  // src: GUESS (medium)
                 unsigned int handle;  // src: GUESS (medium)
-                if (!sp.p || (((Struct_1407836e0_p*)sp.p)->unk28 & 0x3FF) != 0) {
+                if (!sp.p || (((Struct_1407836e0_p*)sp.p)->refCount & 0x3FF) != 0) {
                     BSPointerHandleManager_GetHandle(&handle, (TESObjectREFR*)sp.p);
                 } else {
                     handle = BSUntypedPointerHandle_16_10_hNull;
@@ -2664,7 +2664,7 @@ void ProcessLists::ProcessLists_CollectRefsAboveBoundRadius(void* outArr__p) {
                     if (src) {
                         _InterlockedIncrement((volatile long*)(src + 0x28));
                     }
-                    char** data = (*(int*)outArr < 0) ? (char**)&outArr->unk08 : (char**)outArr->unk08;
+                    char** data = (*(int*)outArr < 0) ? (char**)&outArr->entries : (char**)outArr->entries;
                     new (&data[idx]) RefPtr_1408aef80;
                     data[idx] = src;
                     DecHandleRef(src);

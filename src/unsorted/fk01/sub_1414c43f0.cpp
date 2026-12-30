@@ -8,7 +8,7 @@ namespace {
 // Struct_1414c43f0_val: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414c43f0_val {
     unsigned char _pad_0[0x80];
-    unsigned int unk80;  // 80
+    unsigned int stackId;  // 80  src: GUESS (low)
     unsigned char _pad_84[0x4];
 };
 static_assert(sizeof(Struct_1414c43f0_val) == 0x88, "Struct_1414c43f0_val layout");
@@ -137,7 +137,7 @@ extern "C" bool sub_1414c43f0(Table* table, SaveContext* ctx) {
         result = true;
         Struct_1414c43f0_val* val = (Struct_1414c43f0_val*)cur->val;
         if (val) {
-            bool w = WriteUInt32(ctx, val->unk80);
+            bool w = WriteUInt32(ctx, val->stackId);
             bool ok = w && BSScript_Stack_SaveStack(cur->val, (BSStorage*)ctx->stream, ctx->unk10, ctx->logger, ctx->unk20);
             ctx->ok = ok;
             if (!ok) {

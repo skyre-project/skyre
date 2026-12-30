@@ -8,7 +8,7 @@
 namespace {
 // Struct_140d7ee50_v: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d7ee50_v {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned int refCount;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     unsigned char fileName[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
@@ -34,9 +34,9 @@ extern "C" unsigned long long* sub_140d7ee50(unsigned long long* object /* src: 
     GMemoryHeap* obj = GMemory_pGlobalHeap;
     v = (Struct_140d7ee50_v*)obj->vtbl->Alloc_A(obj, 0x38, 0);
     if (v) {
-        *(void* volatile*)&v->unk00 = (void*)GRefCountImplCore_vftable;
+        *(void* volatile*)&v->vtbl = (void*)GRefCountImplCore_vftable;
         v->refCount = 1;
-        v->unk00 = DAT_141a2e210;
+        v->vtbl = DAT_141a2e210;
         GString_ctor_fc9d0(&v->fileName);
         v->fileOpener = 0;
         v->heapOwner = 0;

@@ -15,7 +15,7 @@ static_assert(sizeof(Struct_140d3b010_e) == 0x28, "Struct_140d3b010_e layout");
 namespace {
 // Struct_140d3b010_v7: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d3b010_v7 {
-    char* unk00;  // 00
+    char* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x1C];
     int depth;  // 24  src: GUESS (medium)
     unsigned char _pad_28[0x4];
@@ -83,14 +83,14 @@ extern "C" void sub_140d3b010(GFxDisplayList* self, Struct_140d3b010_v5* positio
         Struct_140d3b010_v7* displayEntry = (Struct_140d3b010_v7*)((char**)self->DisplayObjectArray)[insertIndex];
         if (displayEntry->depth == unk54) {
             displayEntry->displayFlags &= 0xffbf;
-            if (!(*(unsigned char (**)(void*))(displayEntry->unk00 + 0x38))(displayEntry)) {
-                if (!(*(unsigned char (**)(void*))(displayEntry->unk00 + 0x30))(displayEntry))
+            if (!(*(unsigned char (**)(void*))(displayEntry->vtbl + 0x38))(displayEntry)) {
+                if (!(*(unsigned char (**)(void*))(displayEntry->vtbl + 0x30))(displayEntry))
                     return;
-                (*(void (**)(void*, unsigned char))(displayEntry->unk00 + 0x40))(displayEntry, 1);
+                (*(void (**)(void*, unsigned char))(displayEntry->vtbl + 0x40))(displayEntry, 1);
             }
             unsigned char unk5F = object->placeFlags;
             if (unk5F & 8) {
-                char* vt = displayEntry->unk00;
+                char* vt = displayEntry->vtbl;
                 _mm_storeu_ps((float*)&displayEntry->colorMultiply, _mm_loadu_ps(&object->colorMultiply));
                 _mm_storeu_ps((float*)&displayEntry->colorAdd, _mm_loadu_ps(&object->colorAdd));
                 (*(void (**)(void*))(vt + 8))(displayEntry);
@@ -106,11 +106,11 @@ extern "C" void sub_140d3b010(GFxDisplayList* self, Struct_140d3b010_v5* positio
                 unk5F = object->placeFlags;
             }
             if ((signed char)unk5F < 0) {
-                (*(void (**)(void*, unsigned char))(displayEntry->unk00 + 0x48))(displayEntry, object->blendMode);
+                (*(void (**)(void*, unsigned char))(displayEntry->vtbl + 0x48))(displayEntry, object->blendMode);
                 unk5F = object->placeFlags;
             }
             if (unk5F & 0x20) {
-                char* vt = displayEntry->unk00;
+                char* vt = displayEntry->vtbl;
                 void* r = GArray_GFxFilterDesc_ctor(savedTransform, object);
                 (*(void (**)(void*, void*))(vt + 0x60))(displayEntry, r);
             }

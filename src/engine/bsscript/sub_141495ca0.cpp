@@ -6,7 +6,7 @@ namespace {
 // Struct_141495ca0_right: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141495ca0_right {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* payload;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141495ca0_right) == 0x10, "Struct_141495ca0_right layout");
 }
@@ -43,9 +43,9 @@ extern "C" int sub_141495ca0(Struct_141492010* context /* src: GUESS (low) */, c
                 if (_stricmp(pivotKey, *left) <= 0) {
                     void* swapTmp[2];  // src: GUESS (medium)
                     BSFixedString_ctor_b1040(swapTmp, right);
-                    swapTmp[1] = right->unk08;
+                    swapTmp[1] = right->payload;
                     BSFixedString_assign_b11e0(right, left);
-                    right->unk08 = left[1];
+                    right->payload = left[1];
                     BSFixedString_assign_b11e0(left, swapTmp);
                     left[1] = (char*)swapTmp[1];
                     BSFixedString_Release(swapTmp);

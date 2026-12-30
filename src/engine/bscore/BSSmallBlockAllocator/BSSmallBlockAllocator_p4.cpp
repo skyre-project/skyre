@@ -75,7 +75,7 @@ namespace {
 // Struct_140cea9a0_bucket: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140cea9a0_bucket {
     unsigned char _pad_0[0x18];
-    unsigned int unk18;  // 18
+    unsigned int freeCount;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cea9a0_bucket) == 0x1C, "Struct_140cea9a0_bucket layout");
 }
@@ -375,7 +375,7 @@ void BSSmallBlockAllocator::RegisterUserPool(char* bucket /* src: GUESS (medium)
     SKD_FN(140cea9a0);
     CsGuard g((CRITICAL_SECTION*)&this->lock);  // allocator critical section at +0x1208
     Opaque_140cea9a0_mem* pbuffer /* name src: FO4_PDB */ = 0;  // name was: mem (GUESS medium)  chunk memory out-param for sub_140ceacc0
-    while (((Struct_140cea9a0_bucket*)bucket)->unk18 < want) {
+    while (((Struct_140cea9a0_bucket*)bucket)->freeCount < want) {
         Opaque_140cea9a0_page* page = (Opaque_140cea9a0_page*)this->AllocBlockPage((unsigned long long*)&pbuffer, true);  // src: GUESS (medium)
         if (!page) break;
         BSSmallBlockAllocatorUtil_Pool_AddPage(bucket + 8, page, pbuffer);

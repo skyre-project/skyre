@@ -10,7 +10,7 @@
 namespace {
 // Struct_140c62da0_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c62da0_arr {
-    char* unk00;                        // 00
+    char* elements;                        // 00  src: GUESS (medium)
     int count;                          // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
 };
@@ -77,5 +77,5 @@ void RealArrayImplementation::setAll(char* src /* src: GUESS (high) */, int coun
         hkArrayUtil_reserve(heap, arr, count, 4);
     }
     arr->count = newCount;
-    return hkString_memCpy(arr->unk00, src, (char*)(size_t)(unsigned)(4 * newCount));
+    return hkString_memCpy(arr->elements, src, (char*)(size_t)(unsigned)(4 * newCount));
 }

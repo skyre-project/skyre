@@ -16,7 +16,7 @@ namespace {
 // Struct_140ba7ca0_a2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ba7ca0_a2 {
     unsigned char _pad_0[0x22C];
-    float unk22C;  // 22C
+    float inverseMass;  // 22C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ba7ca0_a2) == 0x230, "Struct_140ba7ca0_a2 layout");
 }
@@ -56,7 +56,7 @@ namespace {
 // Struct_140ba7d20_elem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ba7d20_elem {
     unsigned char _pad_0[0x22C];
-    float unk22C;  // 22C
+    float inverseMass;  // 22C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ba7d20_elem) == 0x230, "Struct_140ba7d20_elem layout");
 }
@@ -221,7 +221,7 @@ void hkpGravityGun::takeObject(char* body /* src: GUESS (high) */) {
     int idx = this->grabbedBodies.size;
     ((char**)this->grabbedBodies.data)[idx] = body;
     (this->grabbedBodies.size)++;
-    volatile float t = ((Struct_140ba7ca0_a2*)body)->unk22C;
+    volatile float t = ((Struct_140ba7ca0_a2*)body)->inverseMass;
     float u = t * *(float*)kFloat_100;
     // retail tail-jumps with xmm1 = u: sub_140b4cdf0 forwards it into its vfunc 0x20 (was computed and dropped;
     // 2026-11-12, same as sub_140ba7d20)
@@ -246,7 +246,7 @@ void* hkpGravityGun::dropObject(int index /* src: GUESS (medium) */) {
             --count;
         } while (count);
     }
-    volatile float temp = elem->unk22C;
+    volatile float temp = elem->inverseMass;
     float dropSpeed = temp * kFloat_0p01_copy3;
     reinterpret_cast<void (*)(char*, float)>(&sub_140b4cdf0)((char*)elem, dropSpeed);
     hkReferencedObject_RemoveReference(reinterpret_cast<RefObj*>(elem));

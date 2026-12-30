@@ -6,7 +6,7 @@ namespace {
 // Struct_1401e08e0_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401e08e0_base {
     unsigned char _pad_0[0x768];
-    int unk768;  // 768
+    int memContext;  // 768  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401e08e0_base) == 0x76C, "Struct_1401e08e0_base layout");
 }
@@ -38,7 +38,7 @@ extern "C" void* sub_1401e08e0(Struct_1401e08e0_list* list /* src: GUESS (medium
     void* ret = (void*)__readgsqword(0x58);  // src: GUESS (medium)
     unsigned long long tlsIdx = _tls_index;  // src: GUESS (medium)
     Struct_1401e08e0_base* base = (Struct_1401e08e0_base*)((char**)ret)[tlsIdx];  // src: GUESS (low)
-    int* tlsFlagSlot = &base->unk768;  // src: GUESS (medium)
+    int* tlsFlagSlot = &base->memContext;  // src: GUESS (medium)
     int savedFlag = *tlsFlagSlot;  // src: GUESS (medium)
     *tlsFlagSlot = 0x65;
     if (item) {

@@ -9,7 +9,7 @@ namespace {
 // Struct_140152b30_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140152b30_self {
     unsigned char _pad_0[0x38];
-    unsigned char unk38[0x8];  // 38  src: SHAPE (embedded object: address only)
+    unsigned char postFlushNotify[0x8];  // 38  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140152b30_self) == 0x40, "Struct_140152b30_self layout");
 }
@@ -20,5 +20,5 @@ extern "C" void BSTaskPool_QueueDeferredJob(void* self, BSResource__IEntryDB__Po
 extern "C" void sub_140152b30(BSQueuedResourceCollection* self) {
     long long flags = self->taskKey;  // src: GUESS (low) (dword at +0x10, only bits 16-23 used)
     // sub_140ecd500 is BSTaskPool::QueueDeferredJob (known name, comment only)
-    BSTaskPool_QueueDeferredJob(BSResource_EntryDB_BSModelDB_D_pInstance, (BSResource__IEntryDB__PostFlushNotify*)((Struct_140152b30_self*)self)->unk38, (unsigned char)(flags >> 16));
+    BSTaskPool_QueueDeferredJob(BSResource_EntryDB_BSModelDB_D_pInstance, (BSResource__IEntryDB__PostFlushNotify*)((Struct_140152b30_self*)self)->postFlushNotify, (unsigned char)(flags >> 16));
 }

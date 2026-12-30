@@ -12,13 +12,13 @@ struct Struct_140abedb0_a1 {
     unsigned char _pad_9[0x7];
     unsigned char deletedMap[0x10];          // 10  src: SHAPE (embedded object: address only)
     unsigned char createdMap[0xC];           // 20  src: SHAPE (embedded object: address only)
-    int unk2C;                          // 2C
+    int createdMapHashMask;                          // 2C  src: GUESS (medium)
     void* classAllocFreeList_free;                        // 30
     unsigned char _pad_38[0x60];
     long long classAllocFreeList_numFreeElements;                    // 98
     void* classAllocMap;                        // A0
     unsigned char _pad_A8[0x4];
-    int unkAC;  // AC
+    int classAllocMapHashMask;  // AC  src: GUESS (medium)
     unsigned char _pad_B0[0x18];
     void* assertOnRemove;                        // C8
     unsigned char criticalSection[0x8];           // D0  src: SHAPE (embedded object: address only)
@@ -35,7 +35,7 @@ extern "C" unsigned long long hkMapBase_insert_a6a60(Map* m, void* alloc, unsign
 extern "C" void sub_140abedb0(Struct_140abedb0_a1* self, unsigned long long ptr /* name src: FO4_PDB */) {
     EnterCriticalSection((LPCRITICAL_SECTION)&self->criticalSection);
     unsigned long long index = hkMapBase_findKey((char*)&self->classAllocMap, ptr);
-    if ((int)index <= self->unkAC) {
+    if ((int)index <= self->classAllocMapHashMask) {
         unsigned long long* data = (unsigned long long*)self->classAllocMap;
         unsigned long long* freedNode = (unsigned long long*)data[(long long)(int)index * 2 + 1];
         unsigned long long unk30 = (unsigned long long)self->classAllocFreeList_free;
@@ -48,7 +48,7 @@ extern "C" void sub_140abedb0(Struct_140abedb0_a1* self, unsigned long long ptr 
     }
     if (self->trackingEnabled) {
         unsigned long long innerIndex = hkMapBase_findKey((char*)&self->createdMap, ptr);
-        if ((int)innerIndex > self->unk2C)
+        if ((int)innerIndex > self->createdMapHashMask)
             hkMapBase_insert_a6a60((Map*)&self->deletedMap, hkDefaultMemoryTrackerAllocator_s_allocator, ptr, 1);
         else
             hkMapBase_unsigned_long_long_unsigned_long_long_remove((long long*)&self->createdMap, innerIndex);

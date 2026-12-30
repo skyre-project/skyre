@@ -9,7 +9,7 @@ namespace {
 // Struct_141009b00_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141009b00_self_2 {
     unsigned char _pad_0[0x1C];
-    unsigned char unk1C[0x4];  // 1C  src: SHAPE (embedded object: address only)
+    unsigned char refreshRate[0x4];  // 1C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141009b00_self_2) == 0x20, "Struct_141009b00_self_2 layout");
 }
@@ -20,7 +20,7 @@ struct Struct_141009b00_self {
     unsigned char _pad_0[0x30];
     unsigned char appFullScreen;  // 30
     unsigned char _pad_31[0x27];
-    unsigned char unk58[0x18];          // 58  src: SHAPE (embedded object: address only)
+    unsigned char windowHandle[0x18];          // 58  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char swapChain[0x8];           // 70  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_141009b00_self) == 0x78, "Struct_141009b00_self layout");
@@ -73,7 +73,7 @@ extern "C" unsigned int sub_141009b00(Struct_141009b00_self* self /* src: GUESS 
     desc.tail7C = 0;
     // Fall back to the stored window when none was supplied.
     if (!hwnd) {
-        hwnd = *(HWND*)&self->unk58;
+        hwnd = *(HWND*)&self->windowHandle;
     }
     desc.OutputWindow = hwnd;
 
@@ -86,7 +86,7 @@ extern "C" unsigned int sub_141009b00(Struct_141009b00_self* self /* src: GUESS 
 
     desc.Width = rect.right;
     desc.Height = rect.bottom;
-    desc.RefreshRate = *(uint64_t*)((Struct_141009b00_self_2*)self)->unk1C;
+    desc.RefreshRate = *(uint64_t*)((Struct_141009b00_self_2*)self)->refreshRate;
     desc.BufferCount = 2;
     desc.Windowed = windowed;
     desc.Format = 0x1c;

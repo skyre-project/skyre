@@ -13,9 +13,9 @@ struct Opaque_1414dc790_staticStorage;
 namespace {
 // Struct_1414dc790_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1414dc790_self {
-    void* unk00;  // 00
+    void* entries;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x2];
-    unsigned short unk0A;  // 0A
+    unsigned short count;  // 0A  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1414dc790_self) == 0x10, "Struct_1414dc790_self layout");
@@ -43,8 +43,8 @@ extern "C" void* sub_1414dc790(Struct_1414dc790_self* container /* src: GUESS (m
     EhGuard g;  // src: GUESS (low)
     Struct_1414dc790_self* self = container;  // src: GUESS (medium)
     // Fast path: index is inside the populated array (count at +0xA, stride 16).
-    if (index < self->unk0A)
-        return (char*)self->unk00 + ((uint64_t)index << 4);
+    if (index < self->count)
+        return (char*)self->entries + ((uint64_t)index << 4);
     Opaque_1414dc790_staticStorage* staticStorage = (Opaque_1414dc790_staticStorage*)BSScript_Internal_StackIndexMap_GetIndex_static_BSFixedString;  // src: GUESS (low)
     // Per-thread slot lookup; used for the one-time init check below.
     ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)((void**)__readgsqword(0x58))[(unsigned int)g_tls_index];  // src: GUESS (medium)

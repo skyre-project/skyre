@@ -21,7 +21,7 @@ namespace {
 // Struct_14048bee0_offset: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_14048bee0_offset {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long execState;  // 08  src: GUESS (medium)
 };
 }
 
@@ -334,12 +334,12 @@ char BGSProcedureTreeSimultaneous::ValidateExecState(BGSProcedureTreeSimultaneou
                 if (!ret)
                     break;
                 long long entries = *(long long*)&arState->childInfoA;  // src: GUESS (medium) entry array base
-                if (((Struct_14048bee0_offset*)((char*)offset + entries))->unk08) {
+                if (((Struct_14048bee0_offset*)((char*)offset + entries))->execState) {
                     unsigned long long childIdx = *(unsigned*)(offset + entries);  // src: GUESS (medium) child index
                     ret = (unsigned)childIdx < this->childItems.size;
                     if ((unsigned)childIdx < this->childItems.size) {
                         IProcedureTreeItem* child = ((IProcedureTreeItem**)this->childItems.data)[childIdx];  // src: GUESS (medium) indexed child object
-                        ret = child->ValidateExecState((void**)(((Struct_14048bee0_offset*)((char*)offset + entries))->unk08));  // retail 0x14048bf1a: rdx = [entry+8] (tested non-null)
+                        ret = child->ValidateExecState((void**)(((Struct_14048bee0_offset*)((char*)offset + entries))->execState));  // retail 0x14048bf1a: rdx = [entry+8] (tested non-null)
                     }
                 }
                 ++index;

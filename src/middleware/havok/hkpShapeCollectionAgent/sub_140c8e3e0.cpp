@@ -6,7 +6,7 @@ namespace {
 // Struct_140c8e3e0_data: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140c8e3e0_data {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* agent;  // 08  src: GUESS (medium)
 };
 }
 extern "C" void sub_140c8e3e0(hkpShapeCollectionAgent* self, float scaleA /* src: GUESS (medium) */, float scaleB /* src: GUESS (medium) */, void* collectorOut /* src: GUESS (medium) */) {
@@ -14,7 +14,7 @@ extern "C" void sub_140c8e3e0(hkpShapeCollectionAgent* self, float scaleA /* src
     if (self->agents.size > 0) {
         long long off = 0;
         do {
-            char* obj = ((Struct_140c8e3e0_data*)((char*)self->agents.data + off))->unk08;
+            char* obj = ((Struct_140c8e3e0_data*)((char*)self->agents.data + off))->agent;
             (*(void (**)(void*, float, float, void*))(*(char**)obj + 0x50))(obj, scaleA, scaleB, collectorOut);
             ++i;
             off += 0x10;

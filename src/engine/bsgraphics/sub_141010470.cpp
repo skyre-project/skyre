@@ -11,7 +11,7 @@ namespace {
 // Struct_141010470_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141010470_owner {
     unsigned char _pad_0[0x60];
-    void* unk60;  // 60
+    void* buffer;  // 60  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141010470_owner) == 0x68, "Struct_141010470_owner layout");
 }
@@ -20,7 +20,7 @@ extern "C" int DAT_14369ac98;
 
 // Forwards to MemoryManager::Deallocate (known name from the call-name list).
 extern "C" void sub_141010470(Opaque_141010470_ctx* ctx /* src: GUESS (low) */, Struct_141010470_owner* owner /* src: GUESS (medium) */) {
-    char* handle = (char*)owner->unk60;  // src: GUESS (medium)
+    char* handle = (char*)owner->buffer;  // src: GUESS (medium)
     ((void (*)(void*))(*(IUnknown_vtbl**)handle)->Release)(handle);
     // Guard value 2 means the MemoryManager singleton is already initialised.
     if (MemoryManager_Instance_uiinitFence != 2)

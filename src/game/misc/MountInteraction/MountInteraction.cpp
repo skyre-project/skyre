@@ -43,8 +43,8 @@ namespace {
 // Struct_14073cb60_targetPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14073cb60_targetPtr {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
-    int unk28;                          // 28
+    unsigned char handleRefObject[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    int refCount;                          // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14073cb60_targetPtr) == 0x2C, "Struct_14073cb60_targetPtr layout");
 }
@@ -71,8 +71,8 @@ namespace {
 // Struct_14073cf80_auxPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14073cf80_auxPtr {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
-    int unk28;                          // 28
+    unsigned char handleRefObject[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    int refCount;                          // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14073cf80_auxPtr) == 0x2C, "Struct_14073cf80_auxPtr layout");
 }
@@ -100,7 +100,7 @@ namespace {
 // Struct_14073cad0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14073cad0_p {
     unsigned char _pad_0[0x204];
-    unsigned int unk204;  // 204
+    unsigned int boolFlags;  // 204  src: GUESS (low) (field of Actor)
 };
 static_assert(sizeof(Struct_14073cad0_p) == 0x208, "Struct_14073cad0_p layout");
 }
@@ -149,7 +149,7 @@ namespace {
 // Struct_14073d930_actor: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14073d930_actor {
     unsigned char _pad_0[0x40];
-    void* unk40;  // 40
+    void* baseForm;  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14073d930_actor) == 0x48, "Struct_14073d930_actor layout");
 }
@@ -382,7 +382,7 @@ unsigned int MountInteraction::IsMountTargetValid() {
     RefGuard guard;  // src: GUESS (medium)
     bool res;  // src: GUESS (medium)
     if (this->GetTargetAsActor((void**)&guard.p)) {
-        unsigned int flags = ((Struct_14073cad0_p*)guard.p)->unk204;  // src: GUESS (medium)
+        unsigned int flags = ((Struct_14073cad0_p*)guard.p)->boolFlags;  // src: GUESS (medium)
         if (((unsigned char)(flags >> 1) & 1) == 0) {
             res = false;
         } else if ((*(bool (**)(char*, void*))(*(char**)guard.p + 0x4C8))(guard.p, nullptr)) {
@@ -440,8 +440,8 @@ unsigned int MountInteraction::BeginInteractionImpl(char* callbackObj /* src: GU
             (*(void (**)(char*))(*(char**)releasee + 8))(releasee);
     }
     if (targetPtr) {
-        char* releasee = (char*)&targetPtr->unk20;  // src: GUESS (low) -- sub-object released via vtbl slot 1
-        if (((_InterlockedExchangeAdd((volatile long*)&targetPtr->unk28, -1) - 1) & 0x3FF) == 0)
+        char* releasee = (char*)&targetPtr->handleRefObject;  // src: GUESS (low) -- sub-object released via vtbl slot 1
+        if (((_InterlockedExchangeAdd((volatile long*)&targetPtr->refCount, -1) - 1) & 0x3FF) == 0)
             (*(void (**)(char*))(*(char**)releasee + 8))(releasee);
     }
     return result;
@@ -571,8 +571,8 @@ unsigned MountInteraction::ProcessMountRequest() {
         }
     }
     if (auxPtr) {
-        char* obj = (char*)&auxPtr->unk20;  // src: GUESS (medium) embedded object at +0x20
-        long prev = _InterlockedExchangeAdd((volatile long*)&auxPtr->unk28, neg);  // src: GUESS (medium) refcount before decrement
+        char* obj = (char*)&auxPtr->handleRefObject;  // src: GUESS (medium) embedded object at +0x20
+        long prev = _InterlockedExchangeAdd((volatile long*)&auxPtr->refCount, neg);  // src: GUESS (medium) refcount before decrement
         if (((prev - 1) & 0x3ff) == 0)
             (*(void (**)(void*))(*(char**)obj + 8))(obj);
     }
@@ -784,7 +784,7 @@ char MountInteraction::BeginMountState() {
             if (!Actor_DoesFly(actor)) {
                 if (!TESObjectREFR_IsAnOwner((long long)actor, (long long*)refr, 1, 0)) {
                     TESObjectREFR* actorBase = (TESObjectREFR*)actor;  // src: GUESS (low)
-                    TESObjectWEAP* baseForm = (TESObjectWEAP*)((Struct_14073d930_actor*)actor)->unk40;  // src: GUESS (low) (base form at +0x40)
+                    TESObjectWEAP* baseForm = (TESObjectWEAP*)((Struct_14073d930_actor*)actor)->baseForm;  // src: GUESS (low) (base form at +0x40)
                     TESForm* owner = TESObjectREFR_GetOwner(actor);  // src: GUESS (low)
                     Actor_StealAlarm(refr, actorBase, baseForm, 1, 0, owner, 0);  // src: GUESS (low)
                 }

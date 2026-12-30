@@ -7,7 +7,7 @@
 namespace {
 // Struct_14130ddf0_b: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14130ddf0_b {
-    char* unk00;                        // 00
+    char* vtbl;                        // 00  src: GUESS (medium)
     long long callable;                    // 08  src: GUESS (medium)
     long long destroyFn;                    // 10  src: GUESS (medium)
     unsigned char inlineStorage[0x60];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
@@ -45,7 +45,7 @@ extern "C" long long* sub_14130ddf0(long long* source /* src: GUESS (medium) */,
     Tmp t1;
     Tmp t2;
     Struct_14130ddf0_b* b = (Struct_14130ddf0_b*)g_bnet_ModDetails_dtor_pItem(0x508);
-    b->unk00 = bnet_detail_CallbackImpl_1_FixedString_40_vftable;
+    b->vtbl = bnet_detail_CallbackImpl_1_FixedString_40_vftable;
     long long* movedPair;
     int cleanupFlags;
     long long unk08;
@@ -88,7 +88,7 @@ extern "C" long long* sub_14130ddf0(long long* source /* src: GUESS (medium) */,
     ((char*)b)[0x500] = 0;
     b->unk78 = source[0xF];
     b->unk4F8 = source[0x9F];
-    b->unk00 = bnet_Callback_FixedString_40_vftable;
+    b->vtbl = bnet_Callback_FixedString_40_vftable;
     *(char**)out = (char*)b;
     out[1] = (long long)bnet_DeleteObject_0b6e0;
     return out;

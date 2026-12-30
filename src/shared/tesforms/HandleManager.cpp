@@ -9,7 +9,7 @@ namespace {
 // Struct_140227d10_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140227d10_entry {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* handleRef;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140227d10_entry) == 0x10, "Struct_140227d10_entry layout");
 }
@@ -36,7 +36,7 @@ void HandleManager::WarnForUndestroyedHandles() {
     do {
         // Flag bit 0x4000000 marks entries that need the callback.
         if ((*(unsigned*)entry & 0x4000000) != 0) {
-            char* payload = entry->unk08;  // src: GUESS (medium) pointer stored in record
+            char* payload = entry->handleRef;  // src: GUESS (medium) pointer stored in record
             void* obj = payload ? (void*)(payload - 0x20) : (void*)0;  // src: GUESS (medium) base object sits 0x20 before payload
             if (obj)
                 (*(void (**)(void*))(*(char**)obj + 0x190))(obj);

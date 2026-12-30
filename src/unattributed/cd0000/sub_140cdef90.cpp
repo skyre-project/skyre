@@ -8,7 +8,7 @@
 namespace {
 // Struct_140cdef90_b: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cdef90_b {
-    void* unk00;  // 00
+    void* entries;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
@@ -67,7 +67,7 @@ extern "C" void sub_140cdef90(BSTEventSource* owner /* src: GUESS (low) */, s64 
             Struct_140cdef90_b* b = (Struct_140cdef90_b*)&self->pendingRegisters;  // src: GUESS (medium) array selected by flag at +0x50
             unsigned cnt = b->count;  // src: GUESS (medium) element count
             if (cnt)
-                idx = findIdx((long long*)b->unk00, cnt, item);
+                idx = findIdx((long long*)b->entries, cnt, item);
             if (idx == 0xFFFFFFFFu)
                 BSTArray_Add_deba0((long long*)b, &itemCopy);
         } else {

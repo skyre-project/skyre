@@ -12,7 +12,7 @@ struct NiPSysModifier;
 namespace {
 // Struct_140fa6a70_v: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fa6a70_v {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x28];
     signed char spawnOnDeath;  // +30  src: GUESS (low) (field of NiPSysAgeDeathModifier)
     unsigned char _pad_31[0x7];
@@ -45,7 +45,7 @@ NiPSysAgeDeathModifier* NiPSysAgeDeathModifier::Create() {
     Struct_140fa6a70_v* v = (Struct_140fa6a70_v*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x40, 0, false);
     if (v) {
         NiPSysModifier_ctor_a12b0((NiPSysModifier*)v);
-        v->unk00 = NiPSysAgeDeathModifier_vftable;
+        v->vtbl = NiPSysAgeDeathModifier_vftable;
         v->spawnOnDeath = 0;
         v->pkSpawnModifier = 0;
         return (NiPSysAgeDeathModifier*)v;

@@ -6,8 +6,8 @@ namespace {
 // Struct_141305b50_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141305b50_self {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
-    void* unk10;                        // 10
+    unsigned char lock[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    void* session;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141305b50_self) == 0x18, "Struct_141305b50_self layout");
 }
@@ -30,8 +30,8 @@ struct SharedLockGuard {
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" bool sub_141305b50(Struct_141305b50_self* self) {
-    SharedLockGuard g((void*)&self->unk08);
-    void* obj = self->unk10;
+    SharedLockGuard g((void*)&self->lock);
+    void* obj = self->session;
     bool loggedIn = obj && bnet_Session_IsLoggedIn_Locked(obj);
     return loggedIn;
 }

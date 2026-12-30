@@ -33,7 +33,7 @@
 namespace {
 // Struct_14149e860_base_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14149e860_base_el {
-    long long unk00;                    // 00
+    long long page;                    // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];          // 08
 };
 }
@@ -60,7 +60,7 @@ namespace {
 // Struct_14149e860_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14149e860_this {
     unsigned char _pad_0[0x20];
-    void* unk20;  // 20
+    void* pages;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14149e860_this) == 0x28, "Struct_14149e860_this layout");
 }
@@ -614,16 +614,16 @@ void BSScript__Stack::Dtor() {
 // sub_14149e860  name: BSScript::Stack::GetStackFrameVariable  // src: COMMONLIB (CommonLibSSE-po3)
 // sub_14149e860 -- element-address getter on a small-buffer array: resolves (this,a,b,&idx,&adj) via
 // sub_1414a04e0 (which may rewrite idx and an adjustment), then returns
-//   *(char**)(data + idx*16) + 4 + adj,   data = (len >= 0) ? ((Struct_14149e860_this*)this)->unk20 : (this+0x20) (inline)
+//   *(char**)(data + idx*16) + 4 + adj,   data = (len >= 0) ? ((Struct_14149e860_this*)this)->pages : (this+0x20) (inline)
 long long BSScript__Stack::GetStackFrameVariable(void* argA /* src: GUESS (low) */, void* argB /* src: GUESS (low) */, unsigned idx /* src: GUESS (medium) */) {
     SKD_FN(14149e860);
     unsigned adj = 0;  // src: GUESS (medium)  -- adjustment that sub_1414a04e0 may modify
     BSScript_Stack_CalculateVariablePosition(this, argA, (int)argB, &idx, &adj);
     // inline small-buffer check: length >= 0 means the storage is heap-allocated
-    char* base = (char*)&((Struct_14149e860_this*)this)->unk20;  // src: GUESS (medium)
+    char* base = (char*)&((Struct_14149e860_this*)this)->pages;  // src: GUESS (medium)
     if ((*(int*)&this->pages) >= 0)
         base = *(char**)base;
-    return ((Struct_14149e860_base_el*)base)[(unsigned long long)idx].unk00 + 4 + adj;
+    return ((Struct_14149e860_base_el*)base)[(unsigned long long)idx].page + 4 + adj;
 }
 
 // sub_14149e2a0  name: BSScript::Stack::Stack  // src: FO4_PDB (order: between 14149d500 and 14149e420; bytes alike, no other candidate close, 2 direct neighbours paired; FO4 size 176, here 155)

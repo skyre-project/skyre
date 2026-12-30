@@ -23,7 +23,7 @@ static_assert(sizeof(Struct_1412bf900_a3) == 0x40, "Struct_1412bf900_a3 layout")
 namespace {
 // Struct_1412bf900_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412bf900_v8 {
-    char* unk00;                        // 00
+    char* vtbl;                        // 00  src: GUESS (medium)
     int refCount;                          // 08  src: GUESS (medium)
     int weakCount;                          // 0C  src: GUESS (medium)
 };
@@ -55,9 +55,9 @@ extern "C" unsigned long long sub_1412bf900(void* object /* src: GUESS (low) */,
         Struct_1412bf900_v8* controlBlock = out.rc;
         if (controlBlock) {
             if (_InterlockedExchangeAdd((volatile long*)&controlBlock->refCount, -1) == 1) {
-                (*(void (**)(void*))(controlBlock->unk00))(controlBlock);
+                (*(void (**)(void*))(controlBlock->vtbl))(controlBlock);
                 if (_InterlockedExchangeAdd((volatile long*)&controlBlock->weakCount, -1) == 1)
-                    (*(void (**)(void*))(controlBlock->unk00 + 8))(controlBlock);
+                    (*(void (**)(void*))(controlBlock->vtbl + 8))(controlBlock);
             }
         }
     }

@@ -52,7 +52,7 @@ namespace {
 // Struct_1408aa950_tls: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408aa950_tls {
     unsigned char _pad_0[0x6A0];
-    char* mgr;  // 6A0  src: GUESS (low)
+    char* currentThread;  // 6A0  // src: LE_MAP (CombatBehaviorController::pCurrentThread)
 };
 static_assert(sizeof(Struct_1408aa950_tls) == 0x6A8, "Struct_1408aa950_tls layout");
 }
@@ -318,14 +318,14 @@ void CombatBehaviorGroundAttack::Enter() {
     SKD_FN(1408aa950);
     if (unsigned_CombatBehaviorGroundAttack_uiActiveCount > 1 || unsigned_int_CombatBehaviorTrackedFlightAction_CombatBehaviorLand_uiActiveCount > 1) {
         Struct_1408aa950_tls* tls = (Struct_1408aa950_tls*)((char**)__readgsqword(0x58))[_tls_index];
-        char* mgr = tls->mgr;
+        char* mgr = tls->currentThread;
         CombatBehaviorThread_SetStatus(mgr, (char*)1);
         CombatBehaviorThread_Ascend(mgr);
         return;
     }
 
     Struct_1408aa950_tls* tls = (Struct_1408aa950_tls*)((char**)__readgsqword(0x58))[_tls_index];
-    Struct_1408aa950_mgr* mgr = (Struct_1408aa950_mgr*)tls->mgr;
+    Struct_1408aa950_mgr* mgr = (Struct_1408aa950_mgr*)tls->currentThread;
     Struct_1408aa950_ctx* ctx = (Struct_1408aa950_ctx*)((Struct_1408aa950_unk158*)mgr->behaviorController)->combatController;
 
     // first query handle: actor ref (inline ptr when handle is 0)
@@ -346,7 +346,7 @@ void CombatBehaviorGroundAttack::Enter() {
     if (actorHandle != 0) {
         BSPointerHandleManagerInterface_GetSmartPointer_676c0(&actorPair.h, &actorGuard.p);
         actor = (Actor*)actorGuard.p;
-        mgr = (Struct_1408aa950_mgr*)tls->mgr;
+        mgr = (Struct_1408aa950_mgr*)tls->currentThread;
     }
     Actor* actorSaved = actor;  // src: GUESS (medium)
 
@@ -376,7 +376,7 @@ void CombatBehaviorGroundAttack::Enter() {
     if (!actor->IsMountedBy(g_pPlayer) ||
         (pos[0] = NiPoint3_ZERO, pos[1] = g_HighProcessData_ctor_float, pos[2] = g_HighProcessData_ctor_float_2,
          PlayerCharacter_IsValidMountLandingSpot((char*)g_pPlayer, target, pos))) {
-        Struct_1408aa950_subctx* subctx = (Struct_1408aa950_subctx*)*(char**)(*(char**)(((Struct_1408aa950_unk6A0*)tls->mgr)->behaviorController + 0x20) + 0x10);
+        Struct_1408aa950_subctx* subctx = (Struct_1408aa950_subctx*)*(char**)(*(char**)(((Struct_1408aa950_unk6A0*)tls->currentThread)->behaviorController + 0x20) + 0x10);
         float xmm6_val = subctx->optimalRange;
         float xmm7_val = subctx->avoidRadius;
         float xmm8_val = actor->GetBoundRadius();
@@ -482,7 +482,7 @@ void CombatBehaviorGroundAttack::Update() {
     SKD_FN(1408aae50);
     CombatBehaviorGroundAttack* slot /* src: GUESS (low) */ = this;
     ModuleTlsBlock* tlsData = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[_tls_index];  // src: GUESS (medium)
-    Struct_1408aae50_manager* manager = (Struct_1408aae50_manager*)tlsData->unk6A0;  // src: GUESS (medium)
+    Struct_1408aae50_manager* manager = (Struct_1408aae50_manager*)tlsData->currentThread;  // src: GUESS (medium)
     Struct_1408aae50_refCtx* refCtx = manager->behaviorController->unk20;  // src: GUESS (medium)
 
     unsigned int handle1;  // src: GUESS (medium)
@@ -533,7 +533,7 @@ void CombatBehaviorGroundAttack::Update() {
                 slot->waitTimer.startTime = AITimer_fTimer;
                 slot->waitTimer.targetTime = res;
             } else if (flags == 2) {
-                CombatBehaviorThread_Ascend((char*)tlsData->unk6A0);
+                CombatBehaviorThread_Ascend((char*)tlsData->currentThread);
             }
         }
     } else {
@@ -549,7 +549,7 @@ void CombatBehaviorGroundAttack::Update() {
                 }
             }
         } else {
-            Struct_1408aae50_manager* manager2 = (Struct_1408aae50_manager*)tlsData->unk6A0;  // src: GUESS (medium)
+            Struct_1408aae50_manager* manager2 = (Struct_1408aae50_manager*)tlsData->currentThread;  // src: GUESS (medium)
             Struct_1408aae50_refCtx* refCtx2 = manager2->behaviorController->unk20;  // src: GUESS (medium)
             unsigned int handle2;  // src: GUESS (medium)
             TESObjectREFR* ptr2;  // src: GUESS (low) (the path target reference)
@@ -569,7 +569,7 @@ void CombatBehaviorGroundAttack::Update() {
             if (handle2 != 0) {
                 BSPointerHandleManagerInterface_GetSmartPointer_676c0(&pair2.handle, &guard2.ref);
                 ptr2 = (TESObjectREFR*)guard2.ref;
-                manager2 = (Struct_1408aae50_manager*)tlsData->unk6A0;
+                manager2 = (Struct_1408aae50_manager*)tlsData->currentThread;
             }
             guard2.ptr = (char*)ptr2;
 

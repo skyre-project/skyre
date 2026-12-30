@@ -28,9 +28,9 @@ static_assert(sizeof(Struct_14045c5b0_self) == 0x18, "Struct_14045c5b0_self layo
 namespace {
 // Struct_14045c600_buffer: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14045c600_buffer {
-    long long unk00;  // 00
+    long long elements;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_14045c600_buffer) == 0x18, "Struct_14045c600_buffer layout");
@@ -169,9 +169,9 @@ long long BGSProcedureBase__ParameterArray::SetParamByUID(unsigned int index /* 
     SKD_FN(14045c600);
     Struct_14045c600_buffer* buffer /* src: GUESS (medium) */ = (Struct_14045c600_buffer*)this;
     // grow the array when the index is at or past the stored count (uint at +16)
-    if (buffer->unk10 <= index)
+    if (buffer->count <= index)
         BSTArray_SetSize(buffer, index + 1);
-    long long base = buffer->unk00;  // src: GUESS (low)
+    long long base = buffer->elements;  // src: GUESS (low)
     ((unsigned char*)base)[8ull * index] = value;
     return base;  // src: GUESS (low)
 }

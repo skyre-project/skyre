@@ -57,7 +57,7 @@ namespace {
 // Struct_140889130_this: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_140889130_this {
     unsigned char _pad_0[0x38];
-    signed char unk38;  // 38
+    signed char failsIfFalse;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140889130_this) == 0x39, "Struct_140889130_this layout");
 }
@@ -224,7 +224,7 @@ namespace {
 // Struct_140878f10_threadBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140878f10_threadBlock {
     unsigned char _pad_0[0x6A0];
-    void* unk6A0;  // 6A0
+    void* currentThread;  // 6A0  // src: LE_MAP (CombatBehaviorController::pCurrentThread)
 };
 static_assert(sizeof(Struct_140878f10_threadBlock) == 0x6A8, "Struct_140878f10_threadBlock layout");
 }
@@ -546,7 +546,7 @@ void CombatBehaviorTreeConditionalNode::Enter(Struct_140889130* owner /* src: GU
     // retail +0x13 `call [rdi+0x28]`: a function pointer FIELD of the node (rdi = node), like +0x10 `call [rcx+0x30]`
     if ((*(FunctionPointer<bool(float)>*)((Struct_14087c7e0_this*)this)->unk28)(value))
         return CombatBehaviorThread_Descend((char*)owner, 0);
-    if (((Struct_140889130_this*)this)->unk38)
+    if (((Struct_140889130_this*)this)->failsIfFalse)
         owner->unk148 = 1;
     return CombatBehaviorThread_Ascend((char*)owner);
 }
@@ -741,7 +741,7 @@ void CombatBehaviorTreeConditionalNode::Enter(Struct_1408b0160* apThread /* name
         return CombatBehaviorThread_Descend((char*)apThread, 0);
     }
     // flag byte at +0x38 requests a flag on the thread before ascending
-    if (((Struct_140889130_this*)this)->unk38)
+    if (((Struct_140889130_this*)this)->failsIfFalse)
         apThread->unk148 = 1;
     return CombatBehaviorThread_Ascend((char*)apThread);
 }
@@ -762,7 +762,7 @@ void CombatBehaviorTreeConditionalNode::Enter(char* apThread /* name src: FO4_PD
     unsigned int tlsSlot = g_tls_index;  // src: GUESS (medium)
     ModuleTlsBlock** tlsBlocks = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium)
     Struct_140878f10_threadBlock* threadBlock = (Struct_140878f10_threadBlock*)tlsBlocks[tlsSlot];  // src: GUESS (medium)
-    Struct_1408b6b80_manager* manager = (Struct_1408b6b80_manager*)threadBlock->unk6A0;  // src: GUESS (low)
+    Struct_1408b6b80_manager* manager = (Struct_1408b6b80_manager*)threadBlock->currentThread;  // src: GUESS (low)
     __m128i loadedVec = _mm_loadu_si128((__m128i*)&manager->contextStack);  // src: GUESS (low)
     u64* ptrLo = (u64*)*(unsigned long long*)&loadedVec;  // src: GUESS (low)
     unsigned int hiDword = *((unsigned int*)&loadedVec + 2);  // src: GUESS (low)
@@ -826,7 +826,7 @@ void CombatBehaviorTreeConditionalNode::Enter(Struct_1408cf000* apThread /* name
         CombatBehaviorThread_Descend((char*)apThread, 0);
         return;
     }
-    if (((Struct_140889130_this*)this)->unk38)  // flag selects the reset path
+    if (((Struct_140889130_this*)this)->failsIfFalse)  // flag selects the reset path
         apThread->unk148 = 1;
     CombatBehaviorThread_Ascend((char*)apThread);
 }
@@ -866,7 +866,7 @@ void CombatBehaviorTreeConditionalNode::Evaluate_1408d1df0(Struct_1408d1df0* thr
     SKD_FN(1408d1df0);
     // Thread-local block lookup; the result is passed to the first hook.
     Struct_140878f10_threadBlock* threadLocal = (Struct_140878f10_threadBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
-    Struct_140878f10_unk6A0* tlsBlock = (Struct_140878f10_unk6A0*)threadLocal->unk6A0;  // src: GUESS (low)
+    Struct_140878f10_unk6A0* tlsBlock = (Struct_140878f10_unk6A0*)threadLocal->currentThread;  // src: GUESS (low)
     __m128i info = *(__m128i*)tlsBlock->unk128;  // src: GUESS (low)
     Struct_14087c7e0_list* base = (Struct_14087c7e0_list*)_mm_cvtsi128_si64(info);  // src: GUESS (low)
     unsigned int offset = _mm_extract_epi32(info, 2);  // src: GUESS (low)

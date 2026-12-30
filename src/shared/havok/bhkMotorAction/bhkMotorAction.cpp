@@ -208,7 +208,7 @@ bhkMotorAction* bhkMotorAction::Create(void* context /* src: GUESS (low) */) {
     SKD_FN(1410bf880);
     unsigned tlsIndex /* src: GUESS (medium) */ = g_tls_index;
     ModuleTlsBlock* tls = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)tlsIndex * 8);
-    int* tlsSlot /* src: GUESS (medium) */ = (int*)&tls->allocTag;
+    int* tlsSlot /* src: GUESS (medium) */ = (int*)&tls->memContext;
     int savedSlot /* src: GUESS (medium) */ = *tlsSlot;
     *tlsSlot = 0x31;
     TlsRestore guard /* src: GUESS (low) */ = {tlsSlot, savedSlot};

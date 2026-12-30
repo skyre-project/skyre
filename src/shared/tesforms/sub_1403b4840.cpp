@@ -7,7 +7,7 @@ namespace {
 // Struct_1403b4840_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403b4840_self {
     unsigned char _pad_0[0xE0];
-    unsigned char unkE0[0x8];  // E0  src: SHAPE (embedded object: address only)
+    unsigned char ranks[0x8];  // E0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403b4840_self) == 0xE8, "Struct_1403b4840_self layout");
 }
@@ -18,7 +18,7 @@ extern "C" char DAT_14185c0c8[];
 extern "C" char* sub_1403b4840(Struct_1403b4840_self* self /* src: GUESS (high) */, int index /* src: GUESS (high) */, int mode /* src: GUESS (medium) */) {
     int entryIndex = 0;  // src: GUESS (high)
     Struct_14020d100* matchedEntry = 0;  // src: GUESS (medium)
-    char*** listNode = (char***)&self->unkE0;  // src: GUESS (medium)
+    char*** listNode = (char***)&self->ranks;  // src: GUESS (medium)
     // walk the list until the requested index is found or the list ends
     if (listNode) {
         char** nextNode;  // src: GUESS (medium)

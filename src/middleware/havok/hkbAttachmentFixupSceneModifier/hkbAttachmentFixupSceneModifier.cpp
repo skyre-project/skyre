@@ -10,7 +10,7 @@ namespace {
 // Struct_140afea10_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140afea10_a1 {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* attachmentManager;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140afea10_a1) == 0x18, "Struct_140afea10_a1 layout");
 }
@@ -22,7 +22,7 @@ void hkbAttachmentFixupSceneModifier::modify_140afea10(void* sceneCharacters__p,
     SKD_FN(140afea10);
     Struct_140afea10_a1* self = (Struct_140afea10_a1*)this;
     Opaque_140afea10_a2* sceneCharacters = (Opaque_140afea10_a2*)sceneCharacters__p;
-    Opaque_140afea10_v3* unk10 = (Opaque_140afea10_v3*)self->unk10;
+    Opaque_140afea10_v3* unk10 = (Opaque_140afea10_v3*)self->attachmentManager;
     if (unk10 && timestep > 0.0f) {
         hkbAttachmentManager_update(unk10, timestep, sceneCharacters, 1);
     }

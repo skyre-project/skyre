@@ -6,7 +6,7 @@ namespace {
 // Struct_1413871d0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413871d0_a1 {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];  // 28  src: SHAPE (embedded object: address only)
+    unsigned char weakUser[0x8];  // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413871d0_a1) == 0x30, "Struct_1413871d0_a1 layout");
 }
@@ -29,7 +29,7 @@ struct SpOut {
 // virtual: its callers may test eax). The value in al is unchanged.
 extern "C" unsigned int sub_1413871d0(Struct_1413871d0_a1* self /* src: GUESS (medium) */) {
     SpOut out;
-    void** lockedUser = (void**)WeakPtr_Lock_132d0(&self->unk28, &out);
+    void** lockedUser = (void**)WeakPtr_Lock_132d0(&self->weakUser, &out);
     SpCtl* ctl = out.ctl;
     bool result = *lockedUser != 0;
     if (!ctl)

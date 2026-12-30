@@ -33,7 +33,7 @@ namespace {
 // Struct_1404f9730_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404f9730_obj {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404f9730_obj) == 0x10, "Struct_1404f9730_obj layout");
 }
@@ -42,7 +42,7 @@ namespace {
 // Struct_1404f9d50_guarded: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404f9d50_guarded {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1404f9d50_guarded) == 0x10, "Struct_1404f9d50_guarded layout");
@@ -72,7 +72,7 @@ namespace {
 // Struct_1404f9730_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404f9730_this {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char pathBuilder[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404f9730_this) == 0x10, "Struct_1404f9730_this layout");
 }
@@ -142,8 +142,8 @@ unsigned int AutoRegisterPathBuilderFactory::BuildPath_PathingRequestClosePoint(
     if (*holder && (typeId = ((BSPathingRequest*)(*holder))->GetType(), typeId == PathingRequestClosePoint_GetClassType())) {
         Struct_1404f9730_obj* obj = (Struct_1404f9730_obj*)*holder;  // src: GUESS (medium)
         localRef = (PathingQueryObject*)obj;
-        if (obj) _InterlockedIncrement((volatile long*)&obj->unk08);
-        handled = PathBuilderClosePointPath_BuildPath((char*)((Struct_1404f9730_this*)this)->unk08, (char**)&localRef, ownedRef);
+        if (obj) _InterlockedIncrement((volatile long*)&obj->refCount);
+        handled = PathBuilderClosePointPath_BuildPath((char*)((Struct_1404f9730_this*)this)->pathBuilder, (char**)&localRef, ownedRef);
         PathingRequestClosePoint* released = (PathingRequestClosePoint*)localRef;  // src: GUESS (medium) [retyped released -> PathingRequestClosePoint: GUESS (confidence: medium), read off the code]
         if (released && _InterlockedExchangeAdd((volatile long*)&released->_refCount, -1) == 1)
             ((PolymorphicObject*)released)->DeletingDtor(1);
@@ -184,7 +184,7 @@ unsigned int AutoRegisterPathBuilderFactory::BuildPath_PathingRequest(char** ppO
             _InterlockedIncrement((volatile long*)&held->_refCount);
         {
             RefGuard g((char**)&guarded, ref);  // src: GUESS (low)
-            if (guarded && _InterlockedExchangeAdd((volatile long*)&guarded->unk08, -1) == 1)
+            if (guarded && _InterlockedExchangeAdd((volatile long*)&guarded->refCount, -1) == 1)
                 ((PolymorphicObject*)guarded)->DeletingDtor(1);
             guardResult = g.get();
         }

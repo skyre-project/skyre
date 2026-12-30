@@ -6,7 +6,7 @@ namespace {
 // Struct_1411049a0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411049a0_self {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char commandListeners[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1411049a0_self) == 0x18, "Struct_1411049a0_self layout");
 }
@@ -31,5 +31,5 @@ extern "C" void sub_1411049a0(Struct_1411049a0_self* self, long long qwordArg /*
     c.w28 = 0x1ffff;
     c.b51 = 0;
     c.i48 = varIdx;
-    CallFunctionPointer_At8((char*)&self->unk10, (char*)&c);
+    CallFunctionPointer_At8((char*)&self->commandListeners, (char*)&c);
 }

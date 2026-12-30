@@ -37,7 +37,7 @@ static_assert(sizeof(Struct_141441770_v17) == 0x18, "Struct_141441770_v17 layout
 namespace {
 // Struct_141441770_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141441770_a1 {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x21FB0];
     unsigned char jsonWriter[0x1070];     // 21FB8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned long long callback;        // 23028  src: GUESS (medium)
@@ -178,7 +178,7 @@ extern "C" char* sub_141441770(Struct_141441770_a1* self, long long* session /* 
             urlText = url + 4;
         }
         bnet_Request_ctor_d39a0(self, 0x13, urlText, 0, 0, 0);
-        self->unk00 = vtbl_141b18628;
+        self->vtbl = vtbl_141b18628;
         JsonWriter_ctor_ffec0(&self->jsonWriter);
         self->callback = body[0];
         self->callbackDeleter = body[1];
@@ -190,7 +190,7 @@ extern "C" char* sub_141441770(Struct_141441770_a1* self, long long* session /* 
         bnet_Request_AddHeader_49740((char*)self, L"Accept", &jsonType);
     }
 
-    self->unk00 = vtbl_141b186b0;
+    self->vtbl = vtbl_141b186b0;
     self->language = bnet_User_GetLanguage_Locked((char*)session[0]);
     _mm_storeu_ps((float*)&self->pageRange, _mm_loadu_ps((const float*)&object->start_row));
     bnet_Request_AddStandardHeaders(self);

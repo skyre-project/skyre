@@ -11,7 +11,7 @@ namespace {
 // Struct_140647390_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140647390_self {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char pendingAdd[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140647390_self) == 0x20, "Struct_140647390_self layout");
 }
@@ -76,7 +76,7 @@ extern "C" void sub_140647390(Struct_1406471b0* self, void* item /* src: GUESS (
         unsigned idx = Find((Arr*)self, item);  // src: GUESS (high)
         if (idx != 0xFFFFFFFFu) ListenerSet_RemoveRange_47330(self, idx, 1);
     }
-    Arr* pendingAdd = (Arr*)((Struct_140647390_self*)self)->unk18;  // src: GUESS (medium)
+    Arr* pendingAdd = (Arr*)((Struct_140647390_self*)self)->pendingAdd;  // src: GUESS (medium)
     unsigned idx = Find(pendingAdd, item);  // src: GUESS (high)
     if (idx != 0xFFFFFFFFu) EraseOne(pendingAdd, idx);
 }

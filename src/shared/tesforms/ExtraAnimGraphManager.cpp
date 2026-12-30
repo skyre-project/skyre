@@ -12,7 +12,7 @@ namespace {
 // Struct_140180430_src: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140180430_src {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08
+    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
 };
 }
 
@@ -20,7 +20,7 @@ namespace {
 // Struct_140180460_oldObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140180460_oldObj {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140180460_oldObj) == 0x10, "Struct_140180460_oldObj layout");
@@ -43,7 +43,7 @@ ExtraAnimGraphManager* ExtraAnimGraphManager::Construct(void** src /* src: GUESS
     *(void**)this = vtbl_1417ed230;
     *(char**)&this->animGraphMgr = (char*)*src;
     if ((*src))
-        _InterlockedIncrement((volatile long*)&((Struct_140180430_src*)(*src))->unk08[0]);
+        _InterlockedIncrement((volatile long*)&((Struct_140180430_src*)(*src))->refCount[0]);
     return this;  // src: GUESS (low)
 }
 
@@ -58,7 +58,7 @@ bool ExtraAnimGraphManager::QAnimationGraphManager(void** arReturnedAnimGraphMgr
             _InterlockedIncrement((volatile long*)&newObj->_refCount);
         *arReturnedAnimGraphMgr = newObj;
         // Drop the old reference; the last release destroys the object via vtable slot 0.
-        if (oldObj && _InterlockedExchangeAdd((volatile long*)&oldObj->unk08, -1) == 1)
+        if (oldObj && _InterlockedExchangeAdd((volatile long*)&oldObj->refCount, -1) == 1)
             ((PolymorphicObject*)oldObj)->DeletingDtor(1);
     }
     return (*arReturnedAnimGraphMgr) != 0;

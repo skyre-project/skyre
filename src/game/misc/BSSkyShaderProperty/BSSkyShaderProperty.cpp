@@ -27,7 +27,7 @@ namespace {
 // Struct_141552f50_clone: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141552f50_clone {
     unsigned char _pad_0[0xB8];
-    int unkB8;  // B8
+    int fBlendValue;  // B8  src: GUESS (low) (field of BSSkyShaderProperty)
     unsigned char _pad_BC[0x4];
     int uiSkyObjectType;  // C0  src: GUESS (medium)
 };
@@ -39,7 +39,7 @@ namespace {
 struct Struct_141552f50_newRef {
     int unk00;  // 00
     unsigned char _pad_4[0x4];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141552f50_newRef) == 0xC, "Struct_141552f50_newRef layout");
 }
@@ -123,7 +123,7 @@ NiObject* BSSkyShaderProperty::CreateClone(NiCloningProcess* cloning__p /* src: 
         volatile Struct_141552f50_newRef* newRef = (Struct_141552f50_newRef*)*(volatile int**)((char*)slot + ((char*)clone - ((char*)this)));  // src: GUESS (medium)
         if (*slot != (char*)newRef) {
             if (newRef)
-                _InterlockedIncrement((volatile long*)&newRef->unk08);
+                _InterlockedIncrement((volatile long*)&newRef->refCount);
             *slot = (char*)newRef;
             if (oldRef && _InterlockedExchangeAdd((volatile long*)&oldRef->_refCount, -1) == 1)
                 oldRef->DeleteThis();
@@ -132,7 +132,7 @@ NiObject* BSSkyShaderProperty::CreateClone(NiCloningProcess* cloning__p /* src: 
         --remaining;
     } while (remaining);
     // tail dwords (0xB8, 0xC0) copied directly; no header member at 0xC0
-    clone->unkB8 = *(int*)&this->fBlendValue;
+    clone->fBlendValue = *(int*)&this->fBlendValue;
     clone->uiSkyObjectType = this->uiSkyObjectType;
     return (NiObject*)(clone);  // src: GUESS (low)
 }
@@ -394,7 +394,7 @@ NiSourceTexture* BSSkyShaderProperty::GetBaseTexture() {
 BSSkyShaderProperty* BSSkyShaderProperty::Create() {
     SKD_FN(1415537b0);
     ModuleTlsBlock** threadLocals = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium)
-    int* tagWord = (int*)&threadLocals[g_tls_index]->allocTag;  // src: GUESS (medium)
+    int* tagWord = (int*)&threadLocals[g_tls_index]->memContext;  // src: GUESS (medium)
     TagScope_1415537b0 tagGuard(tagWord);  // src: GUESS (medium) (RAII restore of tag word on exit)
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);

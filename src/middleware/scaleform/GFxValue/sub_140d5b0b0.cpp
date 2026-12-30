@@ -8,7 +8,7 @@ namespace {
 // Struct_140d5b0b0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d5b0b0_self {
     unsigned char _pad_0[0x78];
-    unsigned char unk78[0x8];  // 78  src: SHAPE (embedded object: address only)
+    unsigned char prototypeBase[0x8];  // 78  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d5b0b0_self) == 0x80, "Struct_140d5b0b0_self layout");
 }
@@ -24,7 +24,7 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" GVClass_141a2c020* sub_140d5b0b0(GVClass_141a2c020* self, unsigned char flags) {
     *(void**)self = DAT_141a2c020;
     self->unk20 = DAT_141a2c068;
-    char* sub = (char*)((Struct_140d5b0b0_self*)self)->unk78;
+    char* sub = (char*)((Struct_140d5b0b0_self*)self)->prototypeBase;
     *(void**)sub = DAT_141a2c110;
     GASPrototypeBase_dtor((Rec*)sub);
     int* rc = (int*)self->unk68;

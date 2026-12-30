@@ -18,7 +18,7 @@ namespace {
 // Struct_141485790_sub: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141485790_sub {
     unsigned char _pad_0[0x1028];
-    long long unk1028;  // 1028
+    long long decryptedLength;  // 1028  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141485790_sub) == 0x1030, "Struct_141485790_sub layout");
 }
@@ -27,7 +27,7 @@ namespace {
 // Struct_141485790_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141485790_v4 {
     unsigned char _pad_0[0x58];
-    char* unk58;  // 58
+    char* stream;  // 58  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141485790_v4) == 0x60, "Struct_141485790_v4 layout");
 }
@@ -113,8 +113,8 @@ extern "C" void sub_141485790(Struct_141485790_a1* self /* src: GUESS (medium) *
         }
         bnet_SecureSocket_ReportError_Decrypt(socketTask, rec.f18, s);
     } else {
-        Struct_141485790_sub* sub = (Struct_141485790_sub*)socketTask->unk58;
-        sub->unk1028 += ((long long*)&rec.f8)[1];
+        Struct_141485790_sub* sub = (Struct_141485790_sub*)socketTask->stream;
+        sub->decryptedLength += ((long long*)&rec.f8)[1];
         SecureSocketStream_DecryptMessage(socketTask);
     }
 }

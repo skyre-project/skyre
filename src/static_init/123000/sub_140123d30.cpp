@@ -9,7 +9,7 @@ namespace {
 // Struct_140123d30_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140123d30_v4 {
     unsigned char _pad_0[0x8];
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140123d30_v4) == 0xC, "Struct_140123d30_v4 layout");
 }
@@ -21,13 +21,13 @@ extern "C" volatile long* sub_140123d30(void* source /* src: GUESS (medium) */, 
     volatile long* unk08;
     volatile long* result;
     if (obj && (*(unsigned char (**)(void*, void*, int))(*(char**)obj + 8))(obj, typeKey, 1)) {
-        unk08 = (volatile long*)&curObj->unk08;
+        unk08 = (volatile long*)&curObj->refCount;
         _InterlockedExchangeAdd(unk08, 1);
         curObj = (Struct_140123d30_v4*)savedObj;
         result = savedObj;
     } else {
         result = 0;
-        unk08 = (volatile long*)&curObj->unk08;
+        unk08 = (volatile long*)&curObj->refCount;
     }
     if (curObj && _InterlockedExchangeAdd(unk08, -1) == 1)
         ((PolymorphicObject*)savedObj)->DeletingDtor(1);

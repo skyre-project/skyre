@@ -11,7 +11,7 @@
 namespace {
 // Struct_14129af40_copy: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14129af40_copy {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned char callable[0x10];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char callableStorage[0x60];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned long long unk78;           // 78
@@ -63,7 +63,7 @@ struct FnPair {
 
 extern "C" void** sub_14129af40(Struct_14129af40_self* self, void** out) {
     Struct_14129af40_copy* copy = (Struct_14129af40_copy*)g_bnet_ModDetails_dtor_pItem(0x4c8);
-    copy->unk00 = vtbl_141ad4908;
+    copy->vtbl = vtbl_141ad4908;
     long long* dstFn = (long long*)&copy->callable;
     dstFn[0] = 0;
     dstFn[1] = 0;
@@ -98,7 +98,7 @@ extern "C" void** sub_14129af40(Struct_14129af40_self* self, void** out) {
     FixedString_511_FixedString_Move((char*)&copy->secondText, (char*)&self->secondText);
     copy->unk4B8 = self->unk4B8;
     copy->unk4C0 = self->unk4C0;
-    copy->unk00 = vtbl_141ad4928;
+    copy->vtbl = vtbl_141ad4928;
     out[0] = copy;
     out[1] = (void*)&bnet_DeleteObject_99090;
     return out;

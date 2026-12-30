@@ -22,7 +22,7 @@ namespace {
 struct Struct_14035cd60_actorRef {
     Struct_14035cd60_unk00* unk00;  // 00
     unsigned char _pad_8[0xF0];
-    long long unkF8;  // F8
+    long long currentProcess;  // F8  src: GUESS (low) (field of Actor)
 };
 static_assert(sizeof(Struct_14035cd60_actorRef) == 0x100, "Struct_14035cd60_actorRef layout");
 }
@@ -43,7 +43,7 @@ extern "C" char sub_14035cd60(SCRIPT_PARAMETER* self /* src: GUESS (low) */, SCR
         if (refHandle) {
             Struct_14035cd60_actorRef* actorRef = (Struct_14035cd60_actorRef*)RTDynamicCast_a97da(refHandle, 0, (void*)TESObjectREFR_TypeDescriptor, (void*)Actor_TypeDescriptor, 0);  // src: GUESS (medium)
             if (actorRef) {
-                if (actorRef->unkF8) {
+                if (actorRef->currentProcess) {
                     if (!((Actor*)actorRef)->IsInCombat()) {
                         float fltArg = *(float*)kFloat_Neg1;  // src: GUESS (low) same value passed as both floats
                         ((Actor*)actorRef)->InitiateFlee(nullptr, false, false, true, (TESObjectCELL*)out1, (TESObjectREFR*)out2, fltArg, fltArg);

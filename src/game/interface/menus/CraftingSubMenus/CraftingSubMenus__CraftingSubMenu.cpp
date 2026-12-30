@@ -34,7 +34,7 @@ namespace {
 // Struct_14091abb0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14091abb0_self {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* craftingSubMenusCraftingSubMenuVtbl;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14091abb0_self) == 0x18, "Struct_14091abb0_self layout");
 }
@@ -162,7 +162,7 @@ namespace {
 // Struct_1409283d0_entryPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409283d0_entryPtr {
     unsigned char _pad_0[0x40];
-    void* unk40;  // 40
+    void* createdItem;  // 40  src: GUESS (low) (field of BGSConstructibleObject)
 };
 static_assert(sizeof(Struct_1409283d0_entryPtr) == 0x48, "Struct_1409283d0_entryPtr layout");
 }
@@ -272,7 +272,7 @@ CraftingSubMenus__CraftingSubMenu* CraftingSubMenus__CraftingSubMenu::CraftingSu
         *(void**)self = GRefCountImplCore_vftable;
         this->_refCount = 1;
         *(void**)self = CraftingSubMenus_CraftingSubMenu_vftable;
-        ((Struct_14091abb0_self*)self)->unk10 = CraftingSubMenus_CraftingSubMenu_vftable_BSTEventSink;
+        ((Struct_14091abb0_self*)self)->craftingSubMenusCraftingSubMenuVtbl = CraftingSubMenus_CraftingSubMenu_vftable_BSTEventSink;
         if (*movieRef)
             RefCountImpl_AddRef((void*)*movieRef);
         *(long long*)&this->view = *movieRef;
@@ -483,7 +483,7 @@ void CraftingSubMenus__CraftingSubMenu::UpdateItemInfo() {
     unsigned int idx = menu->currentIndex;
     if (idx < menu->recipes.size) {
         Struct_1409283d0_entryPtr* entryPtr = (Struct_1409283d0_entryPtr*)*(char**)((char*)menu->recipes.data + ((uintptr_t)idx << 4));
-        InvEntry tempEntry(entryPtr->unk40);
+        InvEntry tempEntry(entryPtr->createdItem);
 
         if (((menu->itemInfo.type & 0x8Fu) - 6u) <= 2u) {
             ((ItemCard*)((ItemCardUpdater*)menu->itemCard))->SetItem((void**)tempEntry.buf, false);

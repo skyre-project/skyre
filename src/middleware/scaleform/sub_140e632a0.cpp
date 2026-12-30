@@ -25,8 +25,8 @@ namespace {
 // Struct_140e632a0_rec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e632a0_rec {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;                 // 08
-    unsigned int unk0C;                 // 0C
+    unsigned int vertexCount;                 // 08  src: GUESS (medium)
+    unsigned int startIndex;                 // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e632a0_rec) == 0x10, "Struct_140e632a0_rec layout");
 }
@@ -41,9 +41,9 @@ inline float* ptAt(char* a1, unsigned int idx) {
 extern "C" void sub_140e632a0(GCompoundShape* shape /* src: GUESS (medium) */, float tol) {
     for (unsigned int i = 0; i < shape->Paths; ++i) {
         Struct_140e632a0_rec* rec = (Struct_140e632a0_rec*)&((Struct_140e632a0_i_el*)(((char**)shape->Paths_Pages)[(unsigned long long)(i >> 6)]))[(i & 0x3f)];
-        unsigned int n = rec->unk08;
+        unsigned int n = rec->vertexCount;
         if (n > 2) {
-            unsigned int start = rec->unk0C;
+            unsigned int start = rec->startIndex;
             unsigned int last = n - 1;
             float* firstPoint = ptAt((char*)shape, start);
             float cx = firstPoint[0];

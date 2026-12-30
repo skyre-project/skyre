@@ -42,7 +42,7 @@ namespace {
 // Struct_1408cc590_ref: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408cc590_ref {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408cc590_ref) == 0x10, "Struct_1408cc590_ref layout");
 }
@@ -69,7 +69,7 @@ static_assert(sizeof(Struct_1408cc910_newRequest) == 0x150, "Struct_1408cc910_ne
 namespace {
 // Struct_1408cca50_clone: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408cca50_clone {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned char refCount[0x110];         // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned int unk118;                // 118
     unsigned char _pad_11C[0x4];
@@ -98,8 +98,8 @@ namespace {
 // Struct_1408cc7c0_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408cc7c0_refObj {
     unsigned char _pad_0[0x20];
-    Struct_1408cc590_ref* unk20;        // 20
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
+    Struct_1408cc590_ref* handleRefObject;        // 20  src: GUESS (medium)
+    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408cc7c0_refObj) == 0x30, "Struct_1408cc7c0_refObj layout");
 }
@@ -171,9 +171,9 @@ void CombatPathT_Generic_SearchWander_Standard_None::SaveGame_1408cc590(BGSSaveG
         Scoped scope((char*)writer);  // src: GUESS (medium) RAII temp, dtor runs at block end
         Struct_1408cc590_ref* ref = (Struct_1408cc590_ref*)this->request;  // src: GUESS (medium) refcounted sub-object
         if (ref)
-            _InterlockedIncrement((volatile long*)ref->unk08);
+            _InterlockedIncrement((volatile long*)ref->refCount);
         (*(void (**)(void*, void*))(*(char**)scope.d + 0x60))(scope.d, &ref);
-        if (ref && _InterlockedExchangeAdd((volatile long*)ref->unk08, -1) == 1)
+        if (ref && _InterlockedExchangeAdd((volatile long*)ref->refCount, -1) == 1)
             ((PolymorphicObject*)ref)->DeletingDtor(1);
     }
     int value = (this->unk40);  // src: GUESS (low) int field passed by pointer
@@ -264,9 +264,9 @@ unsigned int CombatPathT_Generic_SearchWander_Standard_None::RefreshDestination(
         }
     }
     if (refObjCopy) {
-        long oldRefCount = _InterlockedExchangeAdd((volatile long*)&refObjCopy->unk28, -1);  // src: GUESS (medium)
+        long oldRefCount = _InterlockedExchangeAdd((volatile long*)&refObjCopy->refCount, -1);  // src: GUESS (medium)
         if (((oldRefCount - 1) & 0x3FF) == 0)
-            ((NiRefObject*)&refObjCopy->unk20)->DeleteThis();
+            ((NiRefObject*)&refObjCopy->handleRefObject)->DeleteThis();
     }
     return (unsigned int)(unsigned char)(result);
 }
@@ -277,7 +277,7 @@ unsigned int CombatPathT_Generic_SearchWander_Standard_None::ValidateDestination
     RcRef ref;  // src: GUESS (medium)
     ref.p = this->request;
     if (ref.p)
-        _InterlockedIncrement((volatile long*)((Struct_1408cc590_ref*)ref.p)->unk08);
+        _InterlockedIncrement((volatile long*)((Struct_1408cc590_ref*)ref.p)->refCount);
     bool ok = ((bool (*)(void* self, void* obj, void** out))CombatPathManager_QueueRequest)(CombatPathManager_pInstance, this, &ref.p);  // src: GUESS (medium)
     return (unsigned int)(bool)(ok);
 }
@@ -338,7 +338,7 @@ void* CombatPathT_Generic_SearchWander_Standard_None::CloneRequest_1408cca50() {
     if (clone) {
         src = (Struct_1408cca50_src*)this->request;
         CombatPathingRequest_ctor_87c50(clone, src);  // src: GUESS (low)
-        clone->unk00 = CombatPathingRequestGeneric_CombatPathingRequestGeneric_CombatPathingGoalPolicySearchWander_Co_vftable;
+        clone->vtbl = CombatPathingRequestGeneric_CombatPathingRequestGeneric_CombatPathingGoalPolicySearchWander_Co_vftable;
         // Copy the request fields; the two embedded refcounted pointers get an extra reference.
         clone->unk118 = src->unk118;
         clone->ref = src->ref;

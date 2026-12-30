@@ -11,9 +11,9 @@ namespace {
 // Struct_140c7b2b0_shapeContainer: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c7b2b0_shapeContainer {
     unsigned char _pad_0[0x20];
-    void* unk20;  // 20
+    void* boundingShape;  // 20  src: GUESS (medium)
     unsigned char _pad_28[0x8];
-    void* unk30;  // 30
+    void* childShape;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c7b2b0_shapeContainer) == 0x38, "Struct_140c7b2b0_shapeContainer layout");
 }
@@ -36,14 +36,14 @@ extern "C" void sub_140c7b2b0(hkpBvAgent* self /* src: GUESS (medium) */, hkpCdB
     CdBodyTemp temp;
     temp.parent = bodyA;
     temp.motion = motion;
-    temp.shape = shapeContainer->unk20;
+    temp.shape = shapeContainer->boundingShape;
     temp.shapeKey = 0xFFFFFFFF;
 
     bvAgent->updateShapeCollectionFilter((hkpCdBody*)&temp, bodyB, input, owner);
 
     hkpCollisionAgent* childAgent = self->childAgent;
     if (childAgent) {
-        temp.shape = shapeContainer->unk30;
+        temp.shape = shapeContainer->childShape;
         temp.shapeKey = 0;
         childAgent->updateShapeCollectionFilter((hkpCdBody*)&temp, bodyB, input, owner);
     }

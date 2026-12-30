@@ -9,7 +9,7 @@ namespace {
 // Struct_140600a30_DAT_143230530: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140600a30_DAT_143230530 {
     unsigned char _pad_0[0x11];
-    unsigned char unk11[0x7];  // 11  src: SHAPE (embedded object: address only)
+    unsigned char resetGame[0x7];  // 11  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of Main)
 };
 static_assert(sizeof(Struct_140600a30_DAT_143230530) == 0x18, "Struct_140600a30_DAT_143230530 layout");
 }
@@ -33,6 +33,6 @@ void BNETSystem__ModsChanged_ConfirmResetCallback::Run_140600a30(bool enable /* 
     void* unusedArg /* src: GUESS (low) */ = (void*)this;
     (void)unusedArg;
     if (!enable) {
-        *(uint16_t*)((Struct_140600a30_DAT_143230530*)appMain)->unk11 = 0x101;
+        *(uint16_t*)((Struct_140600a30_DAT_143230530*)appMain)->resetGame = 0x101;
     }
 }

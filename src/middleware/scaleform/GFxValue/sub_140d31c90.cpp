@@ -18,7 +18,7 @@ namespace {
 // Struct_140d31c90_d: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d31c90_d {
     unsigned char _pad_0[0xF0];
-    char* unkF0;  // F0
+    char* resourceName;  // F0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d31c90_d) == 0xF8, "Struct_140d31c90_d layout");
 }
@@ -60,7 +60,7 @@ extern "C" GFxCharacterHandle* sub_140d31c90(GFxASCharacter* p) {
             void* obj;
             if (mem) {
                 Struct_140d31c90_d* d = (Struct_140d31c90_d*)(*(VfGetSrc*)((char*)(*(void**)p) + 0xd8))(p);
-                obj = GFxCharacterHandle_ctor(mem, (char**)(d->unkF0 + 0x10), 0, 0);
+                obj = GFxCharacterHandle_ctor(mem, (char**)(d->resourceName + 0x10), 0, 0);
             } else {
                 obj = 0;
             }

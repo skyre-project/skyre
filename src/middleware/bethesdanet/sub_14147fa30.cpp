@@ -18,7 +18,7 @@ static_assert(sizeof(Struct_14147fa30_unk1098) == 0x80, "Struct_14147fa30_unk109
 namespace {
 // Struct_14147fa30_c: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14147fa30_c {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned long long unk08;           // 08
     unsigned short unk10;               // 10
     unsigned char _pad_12[0x6];
@@ -56,11 +56,11 @@ extern "C" void* sub_14147fa30(long long socket /* src: GUESS (low) */, long lon
                                __m128i* bufferArg /* src: GUESS (low) */, long long* timeoutPtr /* src: GUESS (medium) */, void* onDone /* src: GUESS (medium) */) {
     Struct_14147fa30_c* c = (Struct_14147fa30_c*)g_bnet_ModDetails_dtor_pItem(0x10D8);
     __m128i bufferCopy = *bufferArg;
-    c->unk00 = bnet_Job_vftable;
+    c->vtbl = bnet_Job_vftable;
     c->unk08 = 0;
     c->unk10 = 0;
     bnet_Subscription_ctor(&c->observable);
-    c->unk00 = bnet_SecureSocket_SendOp_vftable;
+    c->vtbl = bnet_SecureSocket_SendOp_vftable;
     c->observable = bnet_SecureSocket_SendOp_vftable_for_Observable;
     c->socket = socket;
     c->session = session;

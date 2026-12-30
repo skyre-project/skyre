@@ -14,7 +14,7 @@ static_assert(sizeof(Struct_141613ab0_unk00) == 0x30, "Struct_141613ab0_unk00 la
 namespace {
 // Struct_141613ab0_innerObj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141613ab0_innerObj {
-    Struct_141613ab0_unk00* unk00;      // 00
+    Struct_141613ab0_unk00* vtbl;      // 00  src: GUESS (medium)
     char isActive;                         // 08  src: GUESS (medium)
     unsigned char _pad_9[0x7];
 };
@@ -76,10 +76,10 @@ extern "C" void** sub_141613ab0(Struct_141613ab0_self* self /* src: GUESS (mediu
         self->isAnimating = 1;
     }
     Struct_141613ab0_innerObj* innerObj = self->innerObj;  // src: GUESS (low)
-    if ((char*)innerObj->unk00 == UI_Button3_vftable) {
+    if ((char*)innerObj->vtbl == UI_Button3_vftable) {
         innerObj->isActive = 1;
     } else {
-        (*(void (**)(void*, unsigned char))(innerObj->unk00)->unk28)(innerObj, 1);
+        (*(void (**)(void*, unsigned char))(innerObj->vtbl)->unk28)(innerObj, 1);
     }
     Struct_141613ab0_ownerObj* ownerObj = self->ownerObj;  // src: GUESS (low)
     void** vtable = (void**)ownerObj->unk00;  // src: GUESS (medium)

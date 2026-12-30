@@ -6,13 +6,13 @@
 namespace {
 // Struct_1410da160_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410da160_a1 {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x68];
     void* unk70;  // 70
     unsigned char _pad_78[0x8];
     void* unk80;  // 80
     unsigned char _pad_88[0x8];
-    void* unk90;  // 90
+    void* hkpBroadPhaseListenerVtbl;  // 90  src: GUESS (medium)
     unsigned char _pad_98[0x10];
     void* unkA8;                        // A8
     int unkB0;                          // B0
@@ -34,7 +34,7 @@ extern "C" char DAT_1420bce08[];
 extern "C" void hkpContinuousSimulation_dtor_d4220(char* self);  // 1410d4220
 
 extern "C" void sub_1410da160(Struct_1410da160_a1* self) {
-    self->unk00 = hkpMultiThreadedSimulation_vftable;
+    self->vtbl = hkpMultiThreadedSimulation_vftable;
     DeleteCriticalSection((LPCRITICAL_SECTION)&self->unk180);
     DeleteCriticalSection((LPCRITICAL_SECTION)&self->unk140);
     DeleteCriticalSection((LPCRITICAL_SECTION)&self->unkF0);
@@ -53,7 +53,7 @@ extern "C" void sub_1410da160(Struct_1410da160_a1* self) {
     }
     self->unkA8 = 0;
     self->unkB4 = 0x80000000u;
-    self->unk90 = hkpBroadPhaseListener_vftable;
+    self->hkpBroadPhaseListenerVtbl = hkpBroadPhaseListener_vftable;
     self->unk80 = hkpBroadPhaseListener_vftable;
     self->unk70 = hkpBroadPhaseListener_vftable;
     hkpContinuousSimulation_dtor_d4220((char*)self);

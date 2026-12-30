@@ -19,7 +19,7 @@ struct Struct_14012eb40_a1 {
     unsigned char _pad_0[0xB8];
     void* unkB8;                        // B8
     unsigned char _pad_C0[0xB0];
-    void* unk170;                       // 170
+    void* uiImageVtbl;                       // 170  src: GUESS (medium)
     unsigned char _pad_178[0xB0];
     unsigned char text[0x100];        // 228  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     char* entries;                       // 328  src: GUESS (medium)
@@ -57,8 +57,8 @@ extern "C" char* sub_14012eb40(UI_image* self /* src: GUESS (medium) */) {
         }
         ReleaseEntryArray_0bf00((char*)&((Struct_14012eb40_a1*)self)->entries);
         UI_Text_dtor_f4d50((char*)((Struct_14012eb40_a1*)self)->text);
-        ((Struct_14012eb40_a1*)self)->unk170 = (void*)UI_image_vftable;
-        ((UI_element*)&((Struct_14012eb40_a1*)self)->unk170)->UI_element::Destruct();
+        ((Struct_14012eb40_a1*)self)->uiImageVtbl = (void*)UI_image_vftable;
+        ((UI_element*)&((Struct_14012eb40_a1*)self)->uiImageVtbl)->UI_element::Destruct();
         ((Struct_14012eb40_a1*)self)->unkB8 = (void*)UI_image_vftable;
         ((UI_element*)&((Struct_14012eb40_a1*)self)->unkB8)->UI_element::Destruct();
         *(void**)self = (void*)UI_image_vftable;

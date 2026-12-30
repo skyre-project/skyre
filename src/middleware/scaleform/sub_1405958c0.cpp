@@ -8,7 +8,7 @@ namespace {
 // Struct_1405958c0_a2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405958c0_a2 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char requestName[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405958c0_a2) == 0x10, "Struct_1405958c0_a2 layout");
 }
@@ -31,7 +31,7 @@ extern "C" void FreeBlockAndNull(void** pp);  // 14010d6a0
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_1405958c0(void* unusedArg /* src: GUESS (low) */, Struct_1405958c0_a2* requestRec /* src: GUESS (medium) */) {
     void* what = 0;
-    void** unk08 = (void**)requestRec->unk08;
+    void** unk08 = (void**)requestRec->requestName;
     char* requestName = (char*)*unk08;
     char* requestNameText = requestName ? requestName : str_Empty_19;
     if (sub_141256710(g_pBSPlatform_BSBethesdaPlatform, requestNameText, &what)) {

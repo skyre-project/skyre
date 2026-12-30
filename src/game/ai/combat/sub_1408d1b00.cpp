@@ -54,7 +54,7 @@ namespace {
 // Struct_1408d1b00_threadCtx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408d1b00_threadCtx {
     unsigned char _pad_0[0x6A0];
-    Struct_1408d1b00_ctxB* ctxB;  // 6A0  src: GUESS (low)
+    Struct_1408d1b00_ctxB* currentThread;  // 6A0  // src: LE_MAP (CombatBehaviorController::pCurrentThread)
 };
 static_assert(sizeof(Struct_1408d1b00_threadCtx) == 0x6A8, "Struct_1408d1b00_threadCtx layout");
 }
@@ -105,7 +105,7 @@ extern "C" Struct_14055f110* sub_1408d1b00(void** base /* src: GUESS (low) */, S
     ByteBuffer_ReserveAdvance(base, entry, 0x28);  // src: GUESS (low)
     Struct_1408d1b00_target* target = (Struct_1408d1b00_target*)((char*)*base + entry->offset);  // src: GUESS (medium)
     Struct_1408d1b00_threadCtx* threadCtx = (Struct_1408d1b00_threadCtx*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
-    __m128i loaded = _mm_loadu_si128((__m128i*)((Struct_1408d1b00_unk6A0*)threadCtx->ctxB)->currentContext);  // src: GUESS (medium)
+    __m128i loaded = _mm_loadu_si128((__m128i*)((Struct_1408d1b00_unk6A0*)threadCtx->currentThread)->currentContext);  // src: GUESS (medium)
     unsigned key[6];  // src: GUESS (low)
     _mm_storeu_si128((__m128i*)key, loaded);
     Struct_1408d1b00_ctxC* heldRef = 0;  // src: GUESS (medium)
@@ -119,7 +119,7 @@ extern "C" Struct_14055f110* sub_1408d1b00(void** base /* src: GUESS (low) */, S
     CombatBehaviorContextMagic_ctor(target, node);
     target->shout = node->item;
     if (target->shoutState) {
-        Struct_1408d1b00_ctxB* ctxB = threadCtx->ctxB;  // src: GUESS (low)
+        Struct_1408d1b00_ctxB* ctxB = threadCtx->currentThread;  // src: GUESS (low)
         Struct_1408d1b00_ctxC* ctxC = ctxB->ctxC;  // src: GUESS (low)
         Struct_1408d1b00_src* src = (Struct_1408d1b00_src*)ctxC->combatController;  // src: GUESS (low)
         unsigned keyLo;  // src: GUESS (low)

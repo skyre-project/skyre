@@ -6,7 +6,7 @@
 namespace {
 // Struct_140972350_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140972350_list {
-    void* unk00;  // 00
+    void* headParts;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
@@ -20,7 +20,7 @@ extern "C" long long sub_140972350(Struct_140972350_list* list /* src: GUESS (lo
     unsigned count = list->count;  // src: GUESS (medium) count at +0x10 per header comment
     if (!count)
         return 1;
-    BGSHeadPart** cursor = (BGSHeadPart**)list->unk00;  // src: GUESS (medium) data array at +0 [retyped cursor -> BGSHeadPart: GUESS (confidence: low), read off the code]
+    BGSHeadPart** cursor = (BGSHeadPart**)list->headParts;  // src: GUESS (medium) data array at +0 [retyped cursor -> BGSHeadPart: GUESS (confidence: low), read off the code]
     BGSHeadPart** end = cursor + count;  // src: GUESS (medium) one past last element
     if (cursor == end)
         return 1;

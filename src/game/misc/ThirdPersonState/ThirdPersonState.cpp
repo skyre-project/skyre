@@ -35,8 +35,8 @@ namespace {
 // Struct_1408fe720_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408fe720_refObj {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
-    int unk28;                          // 28
+    unsigned char handleRefObject[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    int refCount;                          // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408fe720_refObj) == 0x2C, "Struct_1408fe720_refObj layout");
 }
@@ -54,7 +54,7 @@ namespace {
 // Struct_1408fe260_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408fe260_this {
     unsigned char _pad_0[0xC4];
-    float unkC4;  // C4
+    float animationTranslationY;  // C4  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408fe260_this) == 0xC8, "Struct_1408fe260_this layout");
 }
@@ -63,7 +63,7 @@ namespace {
 // Struct_1408fd390_cameraHandle: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408fd390_cameraHandle {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char handleRefObject[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408fd390_cameraHandle) == 0x28, "Struct_1408fd390_cameraHandle layout");
 }
@@ -254,7 +254,7 @@ void* ThirdPersonState::Begin_1408fd390() {
     }
     Actor* outObj = (Actor*)cameraHandle;  // src: GUESS (low)
     if (cameraHandle) {
-        BSHandleRefObject* refCountBase = (BSHandleRefObject*)&cameraHandle->unk20;  // src: GUESS (low) embedded refcounted sub-object
+        BSHandleRefObject* refCountBase = (BSHandleRefObject*)&cameraHandle->handleRefObject;  // src: GUESS (low) embedded refcounted sub-object
         if (((_InterlockedExchangeAdd((volatile long*)&refCountBase->_refCount, -1) - 1) & 0x3FF) == 0)
             return ((void* (*)(void*))(*(const BSHandleRefObject_vtbl**)refCountBase)->DeleteThis)(refCountBase);
     }
@@ -595,7 +595,7 @@ void ThirdPersonState::Revert(BGSLoadGameBuffer* buf) {
 
     _mm_storeu_ps((float*)&this->animationRotation, _mm_loadu_ps((float*)NiQuaternion_IDENTITY));
     *(float*)&this->animationTranslationX = NiPoint3_ZERO;
-    ((Struct_1408fe260_this*)this)->unkC4 = g_HighProcessData_ctor_float;
+    ((Struct_1408fe260_this*)this)->animationTranslationY = g_HighProcessData_ctor_float;
     this->animationTranslationZ = g_HighProcessData_ctor_float_2;
     *(int*)&this->animationBlend = 0;
     this->animationBlendRate = 0x3f800000;
@@ -627,8 +627,8 @@ long long ThirdPersonState::UpdateRotation() {
     }
     retVal = (unsigned long long)refObj;
     if (refObj) {
-        BSHandleRefObject* releaseObj = (BSHandleRefObject*)&refObj->unk20;  // src: GUESS (low) (sub-object whose release is called)
-        long prevCount = _InterlockedExchangeAdd((volatile long*)&refObj->unk28, -1);  // src: GUESS (medium) (refcount before decrement)
+        BSHandleRefObject* releaseObj = (BSHandleRefObject*)&refObj->handleRefObject;  // src: GUESS (low) (sub-object whose release is called)
+        long prevCount = _InterlockedExchangeAdd((volatile long*)&refObj->refCount, -1);  // src: GUESS (medium) (refcount before decrement)
         retVal = (unsigned)(prevCount - 1);
         if ((retVal & 0x3FF) == 0)
             return ((long long (*)(char*))(*(BSHandleRefObject_vtbl**)releaseObj)->DeleteThis)((char*)releaseObj);

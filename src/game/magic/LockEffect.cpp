@@ -83,7 +83,7 @@ LockEffect* LockEffect::Instantiate(TESObjectREFR* apCaster /* name src: FO4_PDB
     SKD_FN(1405c9d30);
     unsigned tlsIndex = g_tls_index;  // src: GUESS (medium) (TLS slot index global)
     ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)*(char**)((char*)__readgsqword(0x58) + (unsigned long long)tlsIndex * 8);  // src: GUESS (low) (per-thread block)
-    TagScope tag((unsigned*)&tlsBase->allocTag);  // sets thread tag 0x5F for the scope
+    TagScope tag((unsigned*)&tlsBase->memContext);  // sets thread tag 0x5F for the scope
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);  // one-time init of the allocator
     ActiveEffect* obj = (ActiveEffect*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x90ULL, 0u, false);  // src: GUESS (medium) (LockEffect instance)

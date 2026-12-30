@@ -121,8 +121,8 @@ extern "C" long long BSPrecisionTimer_GetTimer();  // 140ce43d0
 extern "C" long long sub_1407c5220(PathingRequestHeap* self /* src: GUESS (low) */) {
     unsigned int tlsIdx = _tls_index;
     ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[tlsIdx];
-    unsigned int oldTag = tlsBase->allocTag;
-    tlsBase->allocTag = 0x73;
+    unsigned int oldTag = tlsBase->memContext;
+    tlsBase->memContext = 0x73;
 
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
@@ -379,6 +379,6 @@ extern "C" long long sub_1407c5220(PathingRequestHeap* self /* src: GUESS (low) 
     ScrapHeap_ClearKeepPages((char*)scrapEnd);
 
     ModuleTlsBlock* tlsBaseEnd = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[tlsIdx];
-    tlsBaseEnd->allocTag = oldTag;
+    tlsBaseEnd->memContext = oldTag;
     return oldTag;
 }

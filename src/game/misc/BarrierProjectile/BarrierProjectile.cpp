@@ -60,7 +60,7 @@ struct Struct_1407debd0_self {
     unsigned char _pad_0[0x1E8];
     void* collisionData;  // 1E8
     unsigned char _pad_1F0[0x8];
-    unsigned char unk1F8[0x8];  // 1F8  src: SHAPE (embedded object: address only)
+    unsigned char collisionCount[0x8];  // 1F8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407debd0_self) == 0x200, "Struct_1407debd0_self layout");
 }
@@ -97,7 +97,7 @@ namespace {
 // Struct_1407dfc10_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407dfc10_this {
     unsigned char _pad_0[0x30];
-    void* unk30;  // 30
+    void* barrierProjectileVtbl;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407dfc10_this) == 0x38, "Struct_1407dfc10_this layout");
 }
@@ -356,7 +356,7 @@ namespace {
 // Struct_1407df690_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407df690_p {
     unsigned char _pad_0[0xF0];
-    float unkF0;  // F0
+    float lifetime;  // F0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407df690_p) == 0xF4, "Struct_1407df690_p layout");
 }
@@ -364,7 +364,7 @@ struct TESObjectREFR;
 namespace {
 // Struct_1407df980_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407df980_data_el {
-    unsigned int unk00;  // 00
+    unsigned int refHandle;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
 };
 static_assert(sizeof(Struct_1407df980_data_el) == 0x8, "Struct_1407df980_data_el layout");
@@ -397,7 +397,7 @@ namespace {
 // Struct_1407dfa20_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407dfa20_v8 {
     unsigned char _pad_0[0x10];
-    Struct_1407dfa20_v8_unk10* unk10;  // 10
+    Struct_1407dfa20_v8_unk10* baseEffect;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407dfa20_v8) == 0x18, "Struct_1407dfa20_v8 layout");
 }
@@ -490,7 +490,7 @@ long long BarrierProjectile::Destruct() {
             self_->collisionData.size = 0;
         }
         // Tear down the sub-objects at +0x1f8 and +0x1e8.
-        BSTArrayBase_dtor_e0ca0(((Struct_1407debd0_self*)self)->unk1F8);
+        BSTArrayBase_dtor_e0ca0(((Struct_1407debd0_self*)self)->collisionCount);
         BSTArrayHeapAllocator_dtor(&self->collisionData.data);
         // Tail call into the base destructor.
         return Projectile_dtor_f8e30(self);
@@ -760,7 +760,7 @@ BarrierProjectile* BarrierProjectile::DeletingDtor(unsigned int flags /* src: GU
     // Install this class's vtable and the base-class vtables at each subobject.
     (*(void**)this) = BarrierProjectile_vftable;
     *(void**)&static_cast<BSHandleRefObject&>(*this) = BarrierProjectile_vftable_BSHandleRefObject;
-    ((Struct_1407dfc10_this*)this)->unk30 = BarrierProjectile_vftable_BSTEventSink;
+    ((Struct_1407dfc10_this*)this)->barrierProjectileVtbl = BarrierProjectile_vftable_BSTEventSink;
     *(void**)(&static_cast<IAnimationGraphManagerHolder&>(*this)) = BarrierProjectile_vftable_IAnimationGraphManagerHolder;
     // Drain the collision list before tearing down the base.
     while ((int)this->collisionData.size != 0)
@@ -787,7 +787,7 @@ void BarrierProjectile::UpdateImpl_1407df690() {
     SKD_FN(1407df690);
     Projectile* self = (Projectile*)this;
     Struct_1407df690_p* p = (Struct_1407df690_p*)self->data.objectReference;
-    if (!(p->unkF0 > self->livingTime))
+    if (!(p->lifetime > self->livingTime))
         self->Kill();
 }
 #pragma float_control(pop)
@@ -812,7 +812,7 @@ long long BarrierProjectile::OnLeaveCollidable(long long collidable /* src: GUES
         do {
             if (found != 0xFFFFFFFF)
                 break;
-            found = (((Struct_1407df980_data_el*)this->collisionData.data)[(unsigned long long)index].unk00 == handle) ? index : found;
+            found = (((Struct_1407df980_data_el*)this->collisionData.data)[(unsigned long long)index].refHandle == handle) ? index : found;
             index++;
         } while (index < count);
     }
@@ -842,7 +842,7 @@ void BarrierProjectile::OnLeaveBarrier(unsigned int index /* src: GUESS (medium)
                 if (innerIndex < spell->effects.size) {
                     do {
                         Struct_1407dfa20_v8* effectItem = (Struct_1407dfa20_v8*)((char**)spell->effects.data)[(unsigned __int64)innerIndex];  // src: GUESS (confidence: medium)
-                        if ((unsigned char)(effectItem->unk10->unk68 >> 25) & 1) {
+                        if ((unsigned char)(effectItem->baseEffect->unk68 >> 25) & 1) {
                             Struct_1405d2d40* entry = (Struct_1405d2d40*)MagicTarget_FindEffect_d2d40((char*)magicTarget, (long long)spell, (long long)effectItem);
                             if (entry)
                                 entry->unk7C |= 0x80000000u;

@@ -8,8 +8,8 @@
 namespace {
 // Struct_14098f550_held_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14098f550_held_obj {
-    char* unk00;                        // 00
-    int unk08;                          // 08
+    char* vtbl;                        // 00  src: GUESS (medium)
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_14098f550_held_obj) == 0x10, "Struct_14098f550_held_obj layout");
@@ -51,9 +51,9 @@ extern "C" long long sub_14098f550() {
         long long reg_result = BGSSaveLoadManager_QueueRequest(pSaveLoadManager, &ref_holder);  // src: GUESS (low) registration return code
         Struct_14098f550_held_obj* held_obj = (Struct_14098f550_held_obj*)ref_holder;  // src: GUESS (medium) object handed to the registry slot
         if (held_obj) {
-            reg_result = _InterlockedExchangeAdd((volatile long*)&held_obj->unk08, -1);
+            reg_result = _InterlockedExchangeAdd((volatile long*)&held_obj->refCount, -1);
             if ((int)reg_result == 1)
-                return (*(long long (**)(void*, int))(held_obj->unk00))(held_obj, 1);
+                return (*(long long (**)(void*, int))(held_obj->vtbl))(held_obj, 1);
         }
         return reg_result;  // src: GUESS (low)
     } catch (...) {

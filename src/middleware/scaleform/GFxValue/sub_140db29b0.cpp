@@ -10,7 +10,7 @@ namespace {
 // Struct_140db29b0_unkF0: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140db29b0_unkF0 {
     unsigned char _pad_0[0x4F8];
-    long long unk4F8;  // 4F8
+    long long stringManager;  // 4F8  src: GUESS (medium)
 };
 }
 
@@ -18,7 +18,7 @@ namespace {
 // Struct_140db29b0_unk30: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140db29b0_unk30 {
     unsigned char _pad_0[0xF0];
-    char* unkF0;  // F0
+    char* globalContext;  // F0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140db29b0_unk30) == 0xF8, "Struct_140db29b0_unk30 layout");
 }
@@ -71,7 +71,7 @@ extern "C" void sub_140db29b0(Struct_140db29b0_a1* object /* src: GUESS (low) */
     if (bufferStorage[0])
         resultText = (char*)bufferStorage[0];
     GASStringNode* stringNode = (GASStringNode*)GASStringManager_CreateStringNode_0a130(
-        ((Struct_140db29b0_unkF0*)(((Struct_140db29b0_unk30*)object->Env)->unkF0))->unk4F8,
+        ((Struct_140db29b0_unkF0*)(((Struct_140db29b0_unk30*)object->Env)->globalContext))->stringManager,
         resultText, bufferStorage[1]);
     ++stringNode->RefCount;
     GASValue* unk08 = (GASValue*)object->Result;

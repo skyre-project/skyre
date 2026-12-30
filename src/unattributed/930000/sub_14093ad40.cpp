@@ -5,7 +5,7 @@ namespace {
 // Struct_14093ad40_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14093ad40_self {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_14093ad40_self) == 0x18, "Struct_14093ad40_self layout");
@@ -21,7 +21,7 @@ extern "C" void sub_14093ad40(Struct_14093ad40_self* self /* src: GUESS (medium)
             if (split)
                 sub_14093ad40(self, keys, i, split - 1);
             // stop once the split reaches the last valid index stored at self+0x10
-            if (split >= self->unk10 - 1)
+            if (split >= self->count - 1)
                 break;
             i = split + 1;
         } while (split + 1 < hi);

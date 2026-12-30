@@ -8,7 +8,7 @@ namespace {
 // Struct_1409402c0_elem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409402c0_elem {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* entry;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409402c0_elem) == 0x10, "Struct_1409402c0_elem layout");
 }
@@ -80,7 +80,7 @@ extern "C" void sub_1409402c0(SearchCtx* search /* src: GUESS (medium) */, void*
                 char** end = cur + num;
                 while (cur != end) {
                     Struct_1409402c0_elem* elem = (Struct_1409402c0_elem*)*cur;
-                    ContainerItemEntry* inner = (ContainerItemEntry*)elem->unk08;
+                    ContainerItemEntry* inner = (ContainerItemEntry*)elem->entry;
                     if (inner->boundObject == search->item) {
                         ExtraDataListNode* extraList = inner->extraList;
                         void* extra = extraList ? (void*)extraList->next : 0;

@@ -4,7 +4,7 @@
 namespace {
 // Struct_1404505a0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404505a0_self {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned long long name;           // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404505a0_self) == 0x10, "Struct_1404505a0_self layout");
@@ -15,8 +15,8 @@ extern "C" void BSFixedString_Release(void* str);  // 140eb1100: BSFixedString d
 
 extern "C" void** sub_1404505a0(Struct_1404505a0_self* self /* src: GUESS (medium) */) {
     self->name &= 0xFFFFFFFFFFFFFFFCull;  // clear the low 2 flag bits of the word at self+8
-    self->unk00 = BGSNamedPackageData_IPackageData_vftable;
+    self->vtbl = BGSNamedPackageData_IPackageData_vftable;
     BSFixedString_Release(&self->name);  // retail 0x1404505b8: rcx = self+8 (the name string)
-    self->unk00 = IPackageData_vftable;
+    self->vtbl = IPackageData_vftable;
     return (void**)IPackageData_vftable;
 }

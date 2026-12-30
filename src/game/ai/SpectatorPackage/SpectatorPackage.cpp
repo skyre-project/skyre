@@ -30,7 +30,7 @@ namespace {
 // Struct_1407c0a90_newp: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407c0a90_newp {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int _refCount;  // 08  src: GUESS (low) (field of NiRefObject)
 };
 static_assert(sizeof(Struct_1407c0a90_newp) == 0xC, "Struct_1407c0a90_newp layout");
 }
@@ -39,7 +39,7 @@ namespace {
 // Struct_1407c0a90_oldp: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407c0a90_oldp {
     void* unk00;                        // 00
-    int unk08;                          // 08
+    int _refCount;                          // 08  src: GUESS (low) (field of NiRefObject)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1407c0a90_oldp) == 0x10, "Struct_1407c0a90_oldp layout");
@@ -253,10 +253,10 @@ void SpectatorPackage::Copy(TESForm* apCopy /* name src: FO4_PDB */) {
         if ((char*)oldp != (char*)newp) {
             // Ref-counted pointer swap: add-ref the new target before releasing the old one.
             if (newp)
-                _InterlockedIncrement((volatile long*)&newp->unk08);
+                _InterlockedIncrement((volatile long*)&newp->_refCount);
             *(char**)(d + off + 0x38) = (char*)newp;
             if (oldp) {
-                if (_InterlockedExchangeAdd((volatile long*)&oldp->unk08, -1) == 1)
+                if (_InterlockedExchangeAdd((volatile long*)&oldp->_refCount, -1) == 1)
                     ((NiRefObject*)oldp)->DeleteThis();
             }
         }

@@ -221,7 +221,7 @@ NiBSPNode* NiBSPNode::Create() {
     // Per-thread table; the TLS slot holds the allocation tag for the duration of the call.
     ModuleTlsBlock** threadLocals = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium)
     unsigned tlsIndex = *(unsigned*)g_tls_index;  // src: GUESS (medium)
-    TagScope_140f103c0 tag((unsigned*)&threadLocals[tlsIndex]->allocTag, 0x3D);  // src: GUESS (medium)
+    TagScope_140f103c0 tag((unsigned*)&threadLocals[tlsIndex]->memContext, 0x3D);  // src: GUESS (medium)
     if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
     NiBSPNode* allocated = (NiBSPNode*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x148u, 0, false);  // src: GUESS (high)

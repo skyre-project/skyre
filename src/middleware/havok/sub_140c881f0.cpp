@@ -9,7 +9,7 @@
 namespace {
 // Struct_140c881f0_v7: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c881f0_v7 {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned short memSizeAndFlags;               // 08  src: GUESS (medium)
     unsigned short refCount;               // 0A  src: GUESS (medium)
     unsigned char _pad_C[0x4];
@@ -33,10 +33,10 @@ extern "C" void* sub_140c881f0(void* bodyA, void* bodyB, void* input, void* cont
     result->memSizeAndFlags = 0xFFFF;
     result->refCount = 1;
     result->contactMgr = contactMgr;
-    result->unk00 = hkpMultiSphereTriangleAgent_vftable;
+    result->vtbl = hkpMultiSphereTriangleAgent_vftable;
     result->contactPointIds = -1;
     result->moreContactPointIds = -1;
     hkpCollideTriangleUtil_setupClosestPointTriangleCache((char*)*(void**)bodyA + 0x30, &result->triangleCache);
-    result->unk00 = hkpSymmetricAgentLinearCast_hkpMultiSphereTriangleAgent_vftable;
+    result->vtbl = hkpSymmetricAgentLinearCast_hkpMultiSphereTriangleAgent_vftable;
     return result;
 }

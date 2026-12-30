@@ -8,7 +8,7 @@ namespace {
 // Struct_14071bf50_data: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14071bf50_data {
     unsigned char _pad_0[0x8];
-    char* unk08;                        // 08
+    char* knowledge;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14071bf50_data) == 0x10, "Struct_14071bf50_data layout");
 }
@@ -20,7 +20,7 @@ extern "C" void sub_14071bf50(clib::BSTArray<void>* holder /* src: GUESS (low) *
   unsigned* count = &holder->size;  // src: GUESS (medium)
   if (holder->data != 0) {
     if (*count != 0) {
-      char** cursor = &((Struct_14071bf50_data*)holder->data)->unk08;  // src: GUESS (medium)
+      char** cursor = &((Struct_14071bf50_data*)holder->data)->knowledge;  // src: GUESS (medium)
       unsigned long long remaining = *count;  // src: GUESS (medium)
       do {
         ActorKnowledge* entry = (ActorKnowledge*)*cursor;  // src: GUESS (medium) [retyped entry -> ActorKnowledge: GUESS (confidence: medium), read off the code]

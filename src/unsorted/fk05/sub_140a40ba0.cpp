@@ -11,7 +11,7 @@ namespace {
 // Struct_140a40ba0_v0: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a40ba0_v0 {
     unsigned char _pad_0[0x8];
-    float unk08;  // 08
+    float floatValue;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140a40ba0_v0) == 0x10, "Struct_140a40ba0_v0 layout");
@@ -79,7 +79,7 @@ extern "C" unsigned int sub_140a40ba0(NativeFunction2* nativeFunction /* src: GU
         unsigned int firstType = GetVarType((const unsigned int*)firstView);
         secondNumber = 0.0f;
         if (firstType == 4u) {
-            firstNumber = firstView->unk08;
+            firstNumber = firstView->floatValue;
             count = frame->size;
         } else {
             firstNumber = 0.0f;
@@ -93,7 +93,7 @@ extern "C" unsigned int sub_140a40ba0(NativeFunction2* nativeFunction /* src: GU
     if (count > 1u) {
         Struct_140a40ba0_v0* secondView = (Struct_140a40ba0_v0*)BSScript_Stack_GetStackFrameVariable((BSScript__Stack*)frame->parent, frame, (void*)1, frameIdx);
         if (GetVarType((const unsigned int*)secondView) == 4u)
-            secondNumber = secondView->unk08;
+            secondNumber = secondView->floatValue;
     }
 
     typedef void(__fastcall * CallbackFn)(long long, unsigned int, long long, float, float);

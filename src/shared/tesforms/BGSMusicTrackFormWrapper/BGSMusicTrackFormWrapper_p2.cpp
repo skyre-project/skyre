@@ -9,7 +9,7 @@
 namespace {
 // Struct_140327130_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140327130_entry {
-    unsigned int unk00;  // 00
+    unsigned int key;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
     void* listener;                        // 08  src: GUESS (low)
     void* next;                        // 10  src: GUESS (medium)
@@ -42,7 +42,7 @@ void BGSMusicTrackFormWrapper::Destruct() {
             unsigned long long bucketIdx = (unsigned long long)(listenerMap->listenerMapCapacity - 1) & (unsigned long long)hashKey;  // src: GUESS (medium)
             Struct_140327130_entry* entry = (Struct_140327130_entry*)(buckets + 0x18 * bucketIdx);  // src: GUESS (medium)
             for (bool isLastEntry = entry->next == 0; !isLastEntry; isLastEntry = ((char*)entry == (char*)listenerMap->trackTable)) {
-                if (entry->unk00 == trackId) {
+                if (entry->key == trackId) {
                     void* listener = entry->listener;  // src: GUESS (medium)
                     if (listener)
                         (*(void (**)(void*, void*))(*(char**)listener + 0x10))(listener, trackArg);

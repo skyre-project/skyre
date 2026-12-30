@@ -11,7 +11,7 @@ namespace {
 // Struct_1409eefb0_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409eefb0_base {
     unsigned char _pad_0[0x768];
-    int allocTag;  // 768  src: GUESS (medium)
+    int memContext;  // 768  // src: LE_MAP (etMemContextS)
 };
 static_assert(sizeof(Struct_1409eefb0_base) == 0x76C, "Struct_1409eefb0_base layout");
 }
@@ -45,7 +45,7 @@ struct VGuard {
 extern "C" char sub_1409eefb0(_A0x025735f6__SingleActorArgument* self /* src: GUESS (low) */, Struct_1409eefb0_out* out /* src: GUESS (low) */) {
     ModuleTlsBlock** tls = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium)
     Struct_1409eefb0_base* base = (Struct_1409eefb0_base*)tls[g_tls_index];  // src: GUESS (medium)
-    int* state = &base->allocTag;  // src: GUESS (medium) TLS state slot
+    int* state = &base->memContext;  // src: GUESS (medium) TLS state slot
     int prevState = *state;  // src: GUESS (medium)
     *state = 0x14;
     BSTArray_T_SetSize(out, 1);

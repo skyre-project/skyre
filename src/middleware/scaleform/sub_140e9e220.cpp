@@ -9,7 +9,7 @@ namespace {
 // Struct_140e9e220_a: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140e9e220_a {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long nextInChain;  // 10  src: GUESS (low)
 };
 }
 
@@ -41,7 +41,7 @@ extern "C" __int64 sub_140e9e220(GFxGlyphSlotQueue* self) {
         unsigned long long off = 0;
         do {
             char* a = (char*)self->GlyphHTable;
-            if (((Struct_140e9e220_a*)((char*)a + off))->unk10 != -2)
+            if (((Struct_140e9e220_a*)((char*)a + off))->nextInChain != -2)
                 *(long long*)(a + off + 0x10) = -2;
             off += 0x28;
             --n;

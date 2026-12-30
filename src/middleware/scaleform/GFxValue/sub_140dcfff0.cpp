@@ -7,7 +7,7 @@ namespace {
 // Struct_140dcfff0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140dcfff0_self {
     unsigned char _pad_0[0x68];
-    unsigned char unk68[0x8];  // 68  src: SHAPE (embedded object: address only)
+    unsigned char charRefs[0x8];  // 68  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dcfff0_self) == 0x70, "Struct_140dcfff0_self layout");
 }
@@ -22,7 +22,7 @@ extern "C" void crt_global_delete();  // 141177a80
 extern "C" GASStyleSheetObject* sub_140dcfff0(GASStyleSheetObject* self, char flags) {
     *(void**)self = GASTextSnapshotObject_vftable;
     self->objectInterface = GASTextSnapshotObject_vftable_GASObjectInterface;
-    GArray_GFxStaticTextSnapshotData_CharRef_dtor((char*)((Struct_140dcfff0_self*)self)->unk68);
+    GArray_GFxStaticTextSnapshotData_CharRef_dtor((char*)((Struct_140dcfff0_self*)self)->charRefs);
     GASObject_dtor((char*)self);
     if (flags & 1) {
         if (!(flags & 4)) {

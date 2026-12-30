@@ -5,7 +5,7 @@ namespace {
 // Struct_141387e90_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141387e90_a1 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long sharedState;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141387e90_a1) == 0x10, "Struct_141387e90_a1 layout");
 }
@@ -14,7 +14,7 @@ namespace {
 // Struct_141387e90_cs: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141387e90_cs {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141387e90_cs) == 0x18, "Struct_141387e90_cs layout");
 }
@@ -26,7 +26,7 @@ extern "C" unsigned long long* bnet_SharedState_Lock_87a70(unsigned long long* s
 extern "C" unsigned int sub_141387e90(Struct_141387e90_a1* self /* src: GUESS (medium) */) {
     unsigned long long out[2];
     unsigned char r;
-    bnet_SharedState_Lock_87a70(&self->unk08, out);
+    bnet_SharedState_Lock_87a70(&self->sharedState, out);
     char* obj = (char*)out[0];
     if (obj)
         r = (*(unsigned char (**)(void*))(*(char**)obj + 0x30))(obj);
@@ -34,6 +34,6 @@ extern "C" unsigned int sub_141387e90(Struct_141387e90_a1* self /* src: GUESS (m
         r = 0;
     Struct_141387e90_cs* cs = (Struct_141387e90_cs*)out[1];
     if (cs)
-        ((void (*)(void*))bnet_CriticalSection_Unlock)(&cs->unk10);
+        ((void (*)(void*))bnet_CriticalSection_Unlock)(&cs->lock);
     return (unsigned int)(unsigned char)(r);
 }

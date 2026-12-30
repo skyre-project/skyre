@@ -7,7 +7,7 @@ namespace {
 // Struct_141544880_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141544880_self {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* shader;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141544880_self) == 0x10, "Struct_141544880_self layout");
 }
@@ -29,7 +29,7 @@ extern "C" void sub_141544880(Struct_141544880_self* self /* src: GUESS (medium)
     vec[0] = x;
     vec[1] = y;
     vec[2] = 1.0f;
-    BSImagespaceShader_SetVectorConstant(self->unk08, vec);
+    BSImagespaceShader_SetVectorConstant(self->shader, vec);
 
     long long entry;  // src: GUESS (medium)
     if (tableIndex == -1)
@@ -46,6 +46,6 @@ extern "C" void sub_141544880(Struct_141544880_self* self /* src: GUESS (medium)
     }
 
     BSGraphics_Renderer_SetRenderTarget(BSGraphics_gRenderTargetManager, 0, value, 3, 1);
-    BSImagespaceShader_Render_65090(self->unk08, 0);
+    BSImagespaceShader_Render_65090(self->shader, 0);
     BSGraphics_Renderer_SetRenderTarget(BSGraphics_gRenderTargetManager, 0, -1, 3, 1);
 }

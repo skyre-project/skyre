@@ -38,7 +38,7 @@ struct Struct_14116c380_self {
     unsigned char _pad_0[0x8];
     void* entries;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char size[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14116c380_self) == 0x20, "Struct_14116c380_self layout");
 }
@@ -115,7 +115,7 @@ void ScrapArray::Clear_14116c380() {
     Struct_14116c380_self* self = (Struct_14116c380_self*)this;  // src: GUESS (high)
     try {
         void** entries = (void**)self->entries;  // src: GUESS (medium)
-        unsigned int* countPtr = (unsigned int*)&self->unk18;  // src: GUESS (medium)
+        unsigned int* countPtr = (unsigned int*)&self->size;  // src: GUESS (medium)
         if (entries) {
             if (*countPtr) {
                 unsigned int remaining = *countPtr;  // src: GUESS (medium)

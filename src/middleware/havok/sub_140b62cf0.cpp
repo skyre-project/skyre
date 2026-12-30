@@ -8,7 +8,7 @@ namespace {
 // Struct_140b62cf0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of hkpHingeConstraintData at the same offsets
 struct Struct_140b62cf0_a1 {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned int memSizeAndFlags;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     unsigned long long userData;  // 10  src: GUESS (medium)
@@ -47,7 +47,7 @@ extern "C" void hkpHingeConstraintData_Atoms_ctor(void* p);  // 140b63600
 
 extern "C" void* sub_140b62cf0(Struct_140b62cf0_a1* self /* src: GUESS (high) */) {
     self->memSizeAndFlags = 0x1FFFF;
-    self->unk00 = hkpHingeConstraintData_vftable;
+    self->vtbl = hkpHingeConstraintData_vftable;
     self->userData = 0;
     hkpHingeConstraintData_Atoms_ctor(&self->atoms);
     _mm_store_ps((float*)&self->diagonalXA, _mm_setzero_ps());

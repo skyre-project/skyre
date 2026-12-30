@@ -19,7 +19,7 @@ static_assert(sizeof(Struct_1410d4140_v5) == 0xA, "Struct_1410d4140_v5 layout");
 namespace {
 // Struct_1410d4140_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410d4140_a1 {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x18];
     unsigned char unk20;  // 20
     unsigned char _pad_21[0x1F];
@@ -48,7 +48,7 @@ extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int el
 
 extern "C" char* sub_1410d4140(Struct_1410d4140_a1* self, hkpWorld* world) {
     hkpSimulation_ctor((char*)self, (char*)world);
-    self->unk00 = hkpContinuousSimulation_vftable;
+    self->vtbl = hkpContinuousSimulation_vftable;
     self->toiEvents = 0;
     self->toiEventCount = 0;
     self->toiEventCapacity = 0x80000000;

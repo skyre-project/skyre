@@ -214,9 +214,9 @@ namespace {
 // Struct_1407fd020_hkpWorld: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407fd020_hkpWorld {
     unsigned char _pad_0[0x3F0];
-    float unk3F0;  // 3F0
+    float broadPhaseMin;  // 3F0  src: GUESS (medium)
     unsigned char _pad_3F4[0xC];
-    float unk400;  // 400
+    float broadPhaseMax;  // 400  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407fd020_hkpWorld) == 0x404, "Struct_1407fd020_hkpWorld layout");
 }
@@ -234,9 +234,9 @@ namespace {
 // Struct_1407f8850_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407f8850_this {
     unsigned char _pad_0[0x30];
-    void* unk30;  // 30
+    void* projectileVtbl;  // 30  src: GUESS (medium)
     unsigned char _pad_38[0x19E];
-    char unk1D6;  // 1D6
+    char flags;  // 1D6  src: GUESS (medium)
     unsigned char _pad_1D7[0x1];
 };
 static_assert(sizeof(Struct_1407f8850_this) == 0x1D8, "Struct_1407f8850_this layout");
@@ -246,7 +246,7 @@ namespace {
 // Struct_1407f8e30_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407f8e30_this {
     unsigned char _pad_0[0x30];
-    void* unk30;  // 30
+    void* projectileVtbl;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407f8e30_this) == 0x38, "Struct_1407f8e30_this layout");
 }
@@ -365,7 +365,7 @@ namespace {
 // Struct_1407fbcf0_buf: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407fbcf0_buf {
     unsigned char _pad_0[0x48];
-    unsigned char unk48;  // 48
+    unsigned char flags;  // 48  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407fbcf0_buf) == 0x49, "Struct_1407fbcf0_buf layout");
 }
@@ -374,7 +374,7 @@ namespace {
 // Struct_1407fbcf0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407fbcf0_this {
     unsigned char _pad_0[0x1D6];
-    char unk1D6;  // 1D6
+    char flags;  // 1D6  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407fbcf0_this) == 0x1D7, "Struct_1407fbcf0_this layout");
 }
@@ -506,7 +506,7 @@ namespace {
 // Struct_1407f9fc0_result: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407f9fc0_result {
     unsigned char _pad_0[0x28];
-    unsigned char unk28;  // 28
+    unsigned char flags;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407f9fc0_result) == 0x29, "Struct_1407f9fc0_result layout");
 }
@@ -1742,7 +1742,7 @@ Projectile* Projectile::Construct_1407f8850() {
     this->Construct(argUnused2, argUnused3, (Opaque_1402dd7d0_handleArg4*)argUnused4);
     (*(void**)this) = Projectile_vftable;
     *(void**)&static_cast<BSHandleRefObject&>(*this) = Projectile_vftable_BSHandleRefObject;
-    ((Struct_1407f8850_this*)this)->unk30 = Projectile_vftable_BSTEventSink;
+    ((Struct_1407f8850_this*)this)->projectileVtbl = Projectile_vftable_BSTEventSink;
     *(void**)(&static_cast<IAnimationGraphManagerHolder&>(*this)) = Projectile_vftable_IAnimationGraphManagerHolder;
     this->impacts.item = nullptr;
     this->impacts.next = nullptr;
@@ -1788,7 +1788,7 @@ Projectile* Projectile::Construct_1407f8850() {
     *(unsigned short*)&this->artRequested = 0;
     NiTransform_MakeIdentity((char*)&this->followOffset);
     // flag 0x1D6 bit0 clear => register and attach the new projectile
-    if (((unsigned char)(((Struct_1407f8850_this*)this)->unk1D6) & 1) == 0) {
+    if (((unsigned char)(((Struct_1407f8850_this*)this)->flags) & 1) == 0) {
         Projectile_AddUniqueHandleToHitList((Projectile__Manager*)Projectile_Manager_pInstance, this);
         Projectile_RequestArt(this);
         this->flags |= 0x10000u;
@@ -1814,7 +1814,7 @@ void Projectile::Destruct_1407f8e30() {
     SKD_FN(1407f8e30);
     *(void**)this = Projectile_vftable;
     *(void**)&static_cast<BSHandleRefObject&>(*this) = Projectile_vftable_BSHandleRefObject;
-    ((Struct_1407f8e30_this*)this)->unk30 = Projectile_vftable_BSTEventSink;
+    ((Struct_1407f8e30_this*)this)->projectileVtbl = Projectile_vftable_BSTEventSink;
     *(void**)(&static_cast<IAnimationGraphManagerHolder&>(*this)) = Projectile_vftable_IAnimationGraphManagerHolder;
     {
         TagScope outer(0x6d);  // src: GUESS (low)
@@ -1930,7 +1930,7 @@ void Projectile::Destruct_1407f8e30() {
 void* Projectile::InitHavok_1407f9fc0() {
     SKD_FN(1407f9fc0);
     Struct_1407f9fc0_result* result = (Struct_1407f9fc0_result*)this->loadedData;
-    if (!result || ((result->unk28) & 1) == 0) {
+    if (!result || ((result->flags) & 1) == 0) {
         TESObjectCELL* parentCell = this->parentCell;
         if (parentCell) {
             result = (Struct_1407f9fc0_result*)parentCell->GetbhkWorld();
@@ -1990,7 +1990,7 @@ void* Projectile::InitHavok_1407f9fc0() {
 
                 result = (Struct_1407f9fc0_result*)this->loadedData;
                 if (result)
-                    *(unsigned short*)&result->unk28 |= 1u;
+                    *(unsigned short*)&result->flags |= 1u;
             }
         }
     }
@@ -2475,7 +2475,7 @@ unsigned Projectile::Revert(char* buf /* src: GUESS (medium) */) {
     *(unsigned long long*)&((MagicItem*)this->explosion) = 0;
     *(unsigned long long*)&((void*)this->avEffect) = 0;
     this->scale = 1.0f;
-    if ((((((Struct_1407fbcf0_buf*)buf)->unk48) >> 2) & 1) != 0 && ((unsigned char)(((Struct_1407fbcf0_this*)this)->unk1D6) & 1) == 0) {
+    if ((((((Struct_1407fbcf0_buf*)buf)->flags) >> 2) & 1) != 0 && ((unsigned char)(((Struct_1407fbcf0_this*)this)->flags) & 1) == 0) {
         Projectile_AddUniqueHandleToHitList((Projectile__Manager*)(*(void**)&Projectile_Manager_pInstance), this);
         Projectile_RequestArt(this);
         this->flags |= 0x10000u;
@@ -2689,7 +2689,7 @@ char Projectile::RunTargetPick() {
     bhkWorld_ConvertHavokVectorToGameUnits(bhkWorld, center);
 
     Struct_1407fd020_hkpWorld* hkpWorld = (Struct_1407fd020_hkpWorld*)((bhkSerializable*)bhkWorld)->GetWorld1();
-    __m128 maxVec = _mm_loadu_ps(&hkpWorld->unk400);
+    __m128 maxVec = _mm_loadu_ps(&hkpWorld->broadPhaseMax);
     float scale = kFloat_69p99125;
 
     float maxX = _mm_cvtss_f32(_mm_shuffle_ps(maxVec, maxVec, 0)) * scale;
@@ -2697,7 +2697,7 @@ char Projectile::RunTargetPick() {
     float maxY = _mm_cvtss_f32(_mm_shuffle_ps(maxYVec, maxYVec, 0)) * scale;
     float maxZ = _mm_cvtss_f32(_mm_shuffle_ps(maxVec, maxVec, 0xAA)) * scale;
 
-    __m128 minVec = _mm_loadu_ps(&hkpWorld->unk3F0);
+    __m128 minVec = _mm_loadu_ps(&hkpWorld->broadPhaseMin);
     float minX = _mm_cvtss_f32(_mm_shuffle_ps(minVec, minVec, 0)) * scale;
     __m128 minYVec = _mm_shuffle_ps(minVec, minVec, 0x55);
     float minY = _mm_cvtss_f32(_mm_shuffle_ps(minYVec, minYVec, 0)) * scale;

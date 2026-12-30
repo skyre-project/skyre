@@ -9,9 +9,9 @@ namespace {
 // Struct_14063a670_file: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14063a670_file {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int position;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    void* unk10;  // 10
+    void* readFunction;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14063a670_file) == 0x18, "Struct_14063a670_file layout");
 }
@@ -36,7 +36,7 @@ uint32_t LoadStorageWrapper::Read(unsigned auiNumBytes /* name src: FO4_PDB */, 
     Struct_14063a670_file* file = (Struct_14063a670_file*)self->file;
     int flag = 1;  // src: GUESS (low) -- out-flag passed by pointer to the read callee
     // accumulate the callee's result into the file's counter at +8
-    file->unk08 += ((int (*)(void*, void*, unsigned, int*, int))file->unk10)(file, aucBytes, auiNumBytes, &flag, 1);
+    file->position += ((int (*)(void*, void*, unsigned, int*, int))file->readFunction)(file, aucBytes, auiNumBytes, &flag, 1);
     return 0;
 }
 

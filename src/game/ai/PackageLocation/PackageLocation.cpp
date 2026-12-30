@@ -54,7 +54,7 @@ namespace {
 // Struct_1404a44f0_ptr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404a44f0_ptr {
     unsigned char _pad_0[0x40];
-    unsigned char unk40;  // 40
+    unsigned char cellFlags;  // 40  src: GUESS (low) (field of TESObjectCELL)
 };
 static_assert(sizeof(Struct_1404a44f0_ptr) == 0x41, "Struct_1404a44f0_ptr layout");
 }
@@ -68,8 +68,8 @@ namespace {
 // Struct_1404a5300_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404a5300_obj {
     unsigned char _pad_0[0x20];
-    Struct_1404a5300_unk20* unk20;      // 20
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
+    Struct_1404a5300_unk20* handleRefObject;      // 20  src: GUESS (medium)
+    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404a5300_obj) == 0x30, "Struct_1404a5300_obj layout");
 }
@@ -224,7 +224,7 @@ struct Struct_1404a3630_a1 {
     unsigned char _pad_0[0x8];
     char locType;  // 08
     unsigned char _pad_9[0x7];
-    unsigned int unk10;  // 10
+    unsigned int interruptData;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1404a3630_a1) == 0x18, "Struct_1404a3630_a1 layout");
@@ -275,7 +275,7 @@ namespace {
 // Struct_1404a3d60_form: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404a3d60_form {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+    unsigned char actorBaseData[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404a3d60_form) == 0x38, "Struct_1404a3d60_form layout");
 }
@@ -687,7 +687,7 @@ unsigned int PackageLocation::IsRefAtLocation(char** params /* src: GUESS (low) 
             if (type == 1) {
                 Struct_1404a44f0_ptr* ptr = (Struct_1404a44f0_ptr*)(*(char**)&this->data);
                 if (ptr) {
-                    if ((ptr->unk40 & 1) != 0 && (char*)targetRef->parentCell == (char*)ptr) {
+                    if ((ptr->cellFlags & 1) != 0 && (char*)targetRef->parentCell == (char*)ptr) {
                         result = true;
                     } else {
                         result = false;
@@ -870,10 +870,10 @@ void PackageLocation::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer /* name src: 
         apSaveGameBuffer->WriteTag3((unsigned long long)resolved);
         if (obj) {
             // refcount decrement; release when it reaches zero
-            long old = _InterlockedExchangeAdd((volatile long*)&obj->unk28, -1);
+            long old = _InterlockedExchangeAdd((volatile long*)&obj->refCount, -1);
             unsigned r = old - 1;  // src: GUESS (medium)
             if ((r & 0x3ff) == 0)
-                ((NiRefObject*)&obj->unk20)->DeleteThis();
+                ((NiRefObject*)&obj->handleRefObject)->DeleteThis();
         }
         break;
     }
@@ -1011,7 +1011,7 @@ uint32_t PackageLocation::GetLocInterruptData() {
     SKD_FN(1404a3630);
     const Struct_1404a3630_a1* location = (const Struct_1404a3630_a1*)this;
     if ((const char)location->locType == 10)
-        return location->unk10;
+        return location->interruptData;
     return 0xFFFFFFFFu;
 }
 
@@ -1094,7 +1094,7 @@ bool PackageLocation::GetIsValidLocation(TESForm* form /* src: GUESS (high) */) 
             return (int)BGSListForm_GetItemIndex((BGSListForm*)filterForm, form) >= 0;
         if (filterType != 0x0B || form->formType != FormType::kNPC)
             return false;
-        return (signed char)TESActorBaseData_GetFactionRank((TESActorBaseData*)((Struct_1404a3d60_form*)form)->unk30, (const TESFaction*)filterForm, false) > -1;
+        return (signed char)TESActorBaseData_GetFactionRank((TESActorBaseData*)((Struct_1404a3d60_form*)form)->actorBaseData, (const TESFaction*)filterForm, false) > -1;
     }
     case 5:
         return form->formType == FormType::kLocationRefType;

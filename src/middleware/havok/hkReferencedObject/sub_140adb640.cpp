@@ -8,7 +8,7 @@ namespace {
 // Struct_140adb640_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140adb640_self {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int capacityAndFlags;  // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140adb640_self) == 0x10, "Struct_140adb640_self layout");
 }
@@ -64,11 +64,11 @@ extern "C" void sub_140adb640(hkReferencedObject* self) {
             i--;
         } while (i >= 0);
     }
-    int cap = ((Struct_140adb640_self*)self)->unk0C;
+    int cap = ((Struct_140adb640_self*)self)->capacityAndFlags;
     *(int*)&self->memSizeAndFlags = 0;
     if (cap >= 0)
         (*(void (**)(void*, void*, unsigned))(hkContainerHeapAllocator_s_alloc + 0x20))(&hkContainerHeapAllocator_s_alloc, (void*)((long long*)self)[0],
                                                                                         ((unsigned)cap & 0x3fffffff) << 3);
     ((long long*)self)[0] = 0;
-    ((Struct_140adb640_self*)self)->unk0C = 0x80000000;
+    ((Struct_140adb640_self*)self)->capacityAndFlags = 0x80000000;
 }

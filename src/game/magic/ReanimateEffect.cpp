@@ -393,7 +393,7 @@ ReanimateEffect* ReanimateEffect::Construct_1405dae00(MagicItem* spell /* src: G
     TESObjectREFR* caster /* src: GUESS (low) */ = (TESObjectREFR*)this;
     // per-thread TLS block; the tag slot is restored when the scope ends
     ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
-    int* tagSlot = (int*)&tlsBase->allocTag;  // src: GUESS (medium)
+    int* tagSlot = (int*)&tlsBase->memContext;  // src: GUESS (medium)
     TagScope tagScope(tagSlot);  // src: GUESS (medium)
     // lazy one-time init of the memory manager
     if (MemoryManager_Instance_uiinitFence != 2)

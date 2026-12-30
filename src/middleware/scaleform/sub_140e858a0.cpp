@@ -8,7 +8,7 @@ namespace {
 // Struct_140e858a0_p_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e858a0_p_2 {
     unsigned char _pad_0[0x74];
-    unsigned char unk74[0x4];  // 74  src: SHAPE (embedded object: address only)
+    unsigned char currCellY[0x4];  // 74  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e858a0_p_2) == 0x78, "Struct_140e858a0_p_2 layout");
 }
@@ -21,7 +21,7 @@ extern "C" __int64 sub_140e858a0(GRasterizer* p) {
     p->Cells_Size = 0;
     p->SortedYs_Size = 0;
     p->CurrCell_x = 0x7fffffff;
-    *(long long*)((Struct_140e858a0_p_2*)p)->unk74 = 0x7fffffff;
+    *(long long*)((Struct_140e858a0_p_2*)p)->currCellY = 0x7fffffff;
     p->CurrCell_Area = 0;
     p->MinX = 0x7fffffff;
     p->MinY = 0x7fffffff;

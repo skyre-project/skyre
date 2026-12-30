@@ -117,7 +117,7 @@ struct Opaque_140eb8300_key;
 namespace {
 // Struct_140eb8380_unk1B8_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140eb8380_unk1B8_el {
-    unsigned long long unk00;  // 00
+    unsigned long long nameHash;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];
 };
 static_assert(sizeof(Struct_140eb8380_unk1B8_el) == 0x18, "Struct_140eb8380_unk1B8_el layout");
@@ -129,7 +129,7 @@ struct Struct_140eb8500_rec {
     unsigned char _pad_0[0x8];
     unsigned int count;  // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    unsigned long long unk10;  // 10
+    unsigned long long fileEntries;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140eb8500_rec) == 0x18, "Struct_140eb8500_rec layout");
 }
@@ -173,7 +173,7 @@ namespace {
 // Struct_140eb8aa0_directories_1B8_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140eb8aa0_directories_1B8_el {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long fileEntries;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140eb8aa0_directories_1B8_el) == 0x18, "Struct_140eb8aa0_directories_1B8_el layout");
 }
@@ -183,7 +183,7 @@ namespace {
 // Struct_140eb8aa0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140eb8aa0_entry {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int sizeAndFlag;  // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140eb8aa0_entry) == 0x10, "Struct_140eb8aa0_entry layout");
 }
@@ -344,8 +344,8 @@ bool Archive::FindDirectory(u64* key /* src: GUESS (medium) */, u64* outIndex /*
     unsigned recordCount = self->directories;  // src: GUESS (high)
     bool found = false;
     if (cachedIndex < recordCount &&
-        *key >= ((Struct_140eb8380_unk1B8_el*)self->directoryEntries)[cachedIndex].unk00 &&
-        *key <= ((Struct_140eb8380_unk1B8_el*)self->directoryEntries)[cachedIndex].unk00) {
+        *key >= ((Struct_140eb8380_unk1B8_el*)self->directoryEntries)[cachedIndex].nameHash &&
+        *key <= ((Struct_140eb8380_unk1B8_el*)self->directoryEntries)[cachedIndex].nameHash) {
         *outIndex = cachedIndex;
         found = true;
     } else {
@@ -406,7 +406,7 @@ unsigned long long Archive::FindFileInDirectory(unsigned long long folder /* src
         unsigned loIdx;  // src: GUESS (medium)
         BSAFileEntry* entry;  // src: GUESS (high)
         if (!(hiIdx <= cached) &&
-            (entry = (BSAFileEntry*)(cached * 0x10 + rec->unk10), true) &&
+            (entry = (BSAFileEntry*)(cached * 0x10 + rec->fileEntries), true) &&
             !((anyCase == 0 && (unsigned char)(entry->sizeAndFlag >> 31) != (unsigned char)(flags >> 3 & 1)) ||
               (entry->sizeAndFlag & 0x7fffffff) == 0 ||
               (*hash < entry->nameHash || *hash != entry->nameHash))) {
@@ -423,7 +423,7 @@ unsigned long long Archive::FindFileInDirectory(unsigned long long folder /* src
             unsigned span = (unsigned)hiIdx - loIdx;  // src: GUESS (medium)
             unsigned midIdx = (span >> 1) + loIdx;  // src: GUESS (medium)
             unsigned long long midIdx64 = midIdx;  // src: GUESS (medium)
-            entry = (BSAFileEntry*)(midIdx64 * 0x10 + rec->unk10);
+            entry = (BSAFileEntry*)(midIdx64 * 0x10 + rec->fileEntries);
             if (*hash < entry->nameHash) {
                 hiIdx = midIdx64;
             } else {
@@ -483,8 +483,8 @@ bool Archive::InvalidateFile(ptrdiff_t idx /* src: GUESS (medium) */, void* look
     // sub_140eb8500 is BSAFile::FindFileByHash
     if (((char (*)(void*, long long, void*, void*, long long, bool))Archive_FindFileInDirectory)(this, idx, lookupKey, &slotIndex, 0, false)) {
         // table entries are 0x18 bytes; slot is a 16-byte-scaled offset into the backing store
-        Struct_140eb8aa0_entry* entry = (Struct_140eb8aa0_entry*)((slotIndex << 4) + ((Struct_140eb8aa0_directories_1B8_el*)this->directoryEntries)[idx].unk10);  // src: GUESS (medium)
-        entry->unk0C &= 0x80000000;
+        Struct_140eb8aa0_entry* entry = (Struct_140eb8aa0_entry*)((slotIndex << 4) + ((Struct_140eb8aa0_directories_1B8_el*)this->directoryEntries)[idx].fileEntries);  // src: GUESS (medium)
+        entry->sizeAndFlag &= 0x80000000;
         return true;
     }
     return false;

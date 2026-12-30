@@ -7,7 +7,7 @@
 namespace {
 // Struct_140383b70_holder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140383b70_holder {
-    void* unk00;  // 00
+    void* scriptObject;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140383b70_holder) == 0x8, "Struct_140383b70_holder layout");
 }
@@ -15,7 +15,7 @@ static_assert(sizeof(Struct_140383b70_holder) == 0x8, "Struct_140383b70_holder l
 extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" void sub_140383b70(Struct_140383b70_holder* holder /* src: GUESS (medium) */) noexcept {
-    BSScript__Object* obj = (BSScript__Object*)holder->unk00;  // src: GUESS (medium) -- object currently held
+    BSScript__Object* obj = (BSScript__Object*)holder->scriptObject;  // src: GUESS (medium) -- object currently held
     if (obj) {
         // Only tear down when the object's refcount drops to zero.
         if (!obj->DecRef()) {

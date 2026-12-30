@@ -91,7 +91,7 @@ extern "C" unsigned sub_1409b39a0(clib::SkyrimScript__FragmentSystem* self /* sr
                                   Opaque_1409b39a0_srcA* srcA /* src: GUESS (low) */,
                                   Opaque_1409b39a0_srcB* srcB /* src: GUESS (low) */) {
     ModuleTlsBlock* threadBlock = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
-    TagScope ts((unsigned*)&threadBlock->allocTag);
+    TagScope ts((unsigned*)&threadBlock->memContext);
     Struct_1409b39a0_lock* lock = (Struct_1409b39a0_lock*)&self->unk0A0;
     BSRecursiveLock_Lock((unsigned*)lock, 0);
     Opaque_1409b39a0_node* node = nullptr;  // src: GUESS (low)

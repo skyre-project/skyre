@@ -12,7 +12,7 @@ namespace {
 struct Struct_1411f82d0_prev {
     long long unk00;                    // 00
     long long unk08;                    // 08
-    long long unk10;                    // 10
+    long long next;                    // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411f82d0_prev) == 0x18, "Struct_1411f82d0_prev layout");
 }
@@ -42,7 +42,7 @@ extern "C" bool sub_1411f82d0(clib::BSTScatterTable* map /* src: GUESS (medium) 
                 long long* next = (long long*)*nextSlot;  // src: GUESS (medium) following entry
                 if (next == (long long*)map->sentinel) {
                     // match is the last entry in the chain
-                    if (prev != 0) prev->unk10 = (long long)*(long long**)&map->sentinel;
+                    if (prev != 0) prev->next = (long long)*(long long**)&map->sentinel;
                     long long* value = (long long*)entry[1];  // src: GUESS (medium) NiPointer target
                     *nextSlot = 0;
                     if (value != 0) {

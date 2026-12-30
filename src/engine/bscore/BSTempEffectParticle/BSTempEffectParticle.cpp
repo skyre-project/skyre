@@ -26,7 +26,7 @@ namespace {
 // Struct_1404af5c0_newRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404af5c0_newRef {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404af5c0_newRef) == 0xC, "Struct_1404af5c0_newRef layout");
 }
@@ -35,7 +35,7 @@ namespace {
 // Struct_1404af5c0_DAT_14219e5e8: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404af5c0_DAT_14219e5e8 {
     unsigned char _pad_0[0xB0];
-    void* unkB0;  // B0
+    void* backgroundProcessThread;  // B0  src: GUESS (low) (field of ModelLoader)
 };
 static_assert(sizeof(Struct_1404af5c0_DAT_14219e5e8) == 0xB8, "Struct_1404af5c0_DAT_14219e5e8 layout");
 }
@@ -483,13 +483,13 @@ bool BSTempEffectParticle::CheckAttachParticleObject() {
     if ((task->added) == 0) {
         if (task->modelHandle != nullptr && ((((((BSResourceEntry*)task->modelHandle)->refCount & 0x70000000) + 0xd0000000u) & 0xefffffffu) == 0)) {
             this->cloneTask->added = 1;
-            BackgroundProcessThread_QueueObjectToBucket(((Struct_1404af5c0_DAT_14219e5e8*)ModelLoader_pInstance)->unkB0, this->cloneTask);
+            BackgroundProcessThread_QueueObjectToBucket(((Struct_1404af5c0_DAT_14219e5e8*)ModelLoader_pInstance)->backgroundProcessThread, this->cloneTask);
         }
     } else if (task->taskState == 5) {
         NiAVObject* old = this->particleObject;  // src: GUESS (medium)
         Struct_1404af5c0_newRef* newRef = (Struct_1404af5c0_newRef*)*(char**)&task->clone;  // src: GUESS (medium)
         if ((char*)old != (char*)newRef) {
-            if (newRef) _InterlockedIncrement((volatile long*)&newRef->unk08);
+            if (newRef) _InterlockedIncrement((volatile long*)&newRef->refCount);
             *(char**)&this->particleObject = (char*)newRef;
             if (old) RelRef8((char*)old);
         }

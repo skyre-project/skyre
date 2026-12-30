@@ -10,7 +10,7 @@ struct Struct_1411ee200_a3 {
     unsigned char _pad_0[0x18];
     void* otherData;  // 18  src: GUESS (low)
     unsigned char _pad_20[0x8];
-    unsigned int unk28;  // 28
+    unsigned int excludedCount;  // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x4];
 };
 static_assert(sizeof(Struct_1411ee200_a3) == 0x30, "Struct_1411ee200_a3 layout");
@@ -93,7 +93,7 @@ extern "C" float sub_1411ee200(void* a1, const char* point /* src: GUESS (low) *
 
     uint32_t j = 0;
     Tri** data = arr.data;
-    if ((const uint32_t)excluded->unk28 > 0) {
+    if ((const uint32_t)excluded->excludedCount > 0) {
         do {
             Tri** otherData = (Tri**)excluded->otherData;
             int idx = -1;
@@ -119,7 +119,7 @@ extern "C" float sub_1411ee200(void* a1, const char* point /* src: GUESS (low) *
                 }
             }
             ++j;
-        } while (j < (const uint32_t)excluded->unk28);
+        } while (j < (const uint32_t)excluded->excludedCount);
     }
 
     total = -total;

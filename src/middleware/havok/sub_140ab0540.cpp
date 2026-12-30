@@ -7,7 +7,7 @@ namespace {
 // Struct_140ab0540_r: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ab0540_r {
     unsigned char _pad_0[0x1E];
-    unsigned short unk1E;  // 1E
+    unsigned short offset;  // 1E  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ab0540_r) == 0x20, "Struct_140ab0540_r layout");
 }
@@ -28,7 +28,7 @@ extern "C" long long sub_140ab0540(hkClassMemberAccessor* self, long long a2, hk
     Struct_140ab0540_r* r = (Struct_140ab0540_r*)hkClass_getMemberByName(object, memberName);
     *(long long*)&self->member = (long long)r;
     if (r) {
-        r = (Struct_140ab0540_r*)(a2 + r->unk1E);
+        r = (Struct_140ab0540_r*)(a2 + r->offset);
         self->address = r;
     }
     return (long long)r;

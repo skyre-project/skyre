@@ -15,7 +15,7 @@ namespace {
 // Struct_140779e30_actor_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140779e30_actor_2 {
     unsigned char _pad_0[0x28];
-    int unk28;  // 28
+    int refCount;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140779e30_actor_2) == 0x2C, "Struct_140779e30_actor_2 layout");
 }
@@ -33,7 +33,7 @@ namespace {
 // Struct_140779e30_ctrl: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140779e30_ctrl {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140779e30_ctrl) == 0xC, "Struct_140779e30_ctrl layout");
 }
@@ -42,7 +42,7 @@ namespace {
 // Struct_140779f00_ctrl: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140779f00_ctrl {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140779f00_ctrl) == 0xC, "Struct_140779f00_ctrl layout");
 }
@@ -51,7 +51,7 @@ namespace {
 // Struct_140779dd0_ref: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140779dd0_ref {
     unsigned char _pad_0[0xC0];
-    unsigned char unkC0[0x8];  // C0  src: SHAPE (embedded object: address only)
+    unsigned char movementInterface[0x8];  // C0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140779dd0_ref) == 0xC8, "Struct_140779dd0_ref layout");
 }
@@ -139,7 +139,7 @@ void* ProcessListMovementInterface::GetActorMovementInterface(unsigned int aID /
             return 0;
         // Pin the ref's refcount while the sub-object is in use.
         _InterlockedIncrement((volatile long*)&ref->_refCount);
-        char* subObject = (char*)((Struct_140779dd0_ref*)ref)->unkC0;  // src: GUESS (low)
+        char* subObject = (char*)((Struct_140779dd0_ref*)ref)->movementInterface;  // src: GUESS (low)
         long prevCount = _InterlockedExchangeAdd((volatile long*)&ref->_refCount, -1);  // src: GUESS (medium)
         // Last reference dropped: call the handle object's vfunc slot 1 (+0x20 vtable).
         if (((unsigned)(prevCount - 1) & 0x3FF) == 0)
@@ -157,11 +157,11 @@ void ProcessListMovementInterface::ForOneMovementController(unsigned int aID /* 
     TESForm* actor = TESForm_GetFormByNumericID(aID);  // src: GUESS (medium)
     if (actor && (char)actor->formType == 0x3E) {  // formType check
         ActorRefGuard formGuard{(char*)actor};  // src: GUESS (medium)
-        _InterlockedIncrement((volatile long*)&(((Struct_140779e30_actor_2*)actor)->unk28));
+        _InterlockedIncrement((volatile long*)&(((Struct_140779e30_actor_2*)actor)->refCount));
         Struct_140779e30_ctrlSlot* ctrlSlot = (Struct_140779e30_ctrlSlot*)Actor_QMovementControllerNPC((char*)actor);  // src: GUESS (medium)
         Struct_140779e30_ctrl* ctrl = (Struct_140779e30_ctrl*)ctrlSlot->ctrl;  // src: GUESS (medium)
         ControllerGuard ctrlGuard{(char*)ctrl};  // src: GUESS (medium)
-        volatile long* rc = (volatile long*)&ctrl->unk08;  // src: GUESS (medium)
+        volatile long* rc = (volatile long*)&ctrl->refCount;  // src: GUESS (medium)
         if (ctrl) {
             _InterlockedIncrement(rc);
             ctrl = (Struct_140779e30_ctrl*)ctrlGuard.p;
@@ -195,7 +195,7 @@ void ProcessListMovementInterface::ForEachMovementController(Opaque_140779f00_di
             ControllerGuard_140779f00 ctrlGuard{(char*)ctrl};  // src: GUESS (medium)
             if (ctrl) {
                 // Extra reference taken on the controller before dispatch
-                _InterlockedIncrement((volatile long*)&ctrl->unk08);
+                _InterlockedIncrement((volatile long*)&ctrl->refCount);
                 actorRef = actor;
                 ctrl = (Struct_140779f00_ctrl*)ctrlGuard.p;
             }

@@ -21,7 +21,7 @@ static_assert(sizeof(Struct_140533f40_self_2) == 0x28, "Struct_140533f40_self_2 
 namespace {
 // Struct_140533f40_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140533f40_self {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned char unk08[0x1C];          // 08  src: SHAPE (embedded object: address only)
     unsigned char _pad_24[0x4];
 };
@@ -59,7 +59,7 @@ BGSStoryManager* BGSStoryManager::BGSStoryEventManager_140533f40() {
     Struct_140533f40_self* self /* src: GUESS (high) */ = (Struct_140533f40_self*)this;
     char* base = (char*)&self->unk08;  // src: GUESS (medium)
     BGSStoryEventManager_pInstance = base ? base - 8 : 0;
-    self->unk00 = vtbl_1418e7558;
+    self->vtbl = vtbl_1418e7558;
     this->root = 0;
     *(unsigned long long*)((Struct_140533f40_self_2*)self)->unk24 = 0;
     this->eventBranchMap.good = 0;

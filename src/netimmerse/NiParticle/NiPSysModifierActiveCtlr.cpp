@@ -91,7 +91,7 @@ NiPSysModifierActiveCtlr* NiPSysModifierActiveCtlr::CreateClone(NiCloningProcess
     SKD_FN(140fb5500);
     unsigned tlsIndex = g_tls_index;  // src: GUESS (medium)
     ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + tlsIndex * 8);  // src: GUESS (medium)
-    unsigned* tagSlot = &tlsBase->allocTag;  // src: GUESS (medium)
+    unsigned* tagSlot = &tlsBase->memContext;  // src: GUESS (medium)
     TagScope tagGuard(tagSlot);  // src: GUESS (medium)
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);

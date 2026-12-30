@@ -10,9 +10,9 @@ namespace {
 // Struct_140bfc170_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140bfc170_obj {
     unsigned char _pad_0[0x30];
-    int unk30;  // 30
+    int boneCount;  // 30  src: GUESS (medium)
     unsigned char _pad_34[0x2C];
-    int unk60;  // 60
+    int floatSlotCount;  // 60  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140bfc170_obj) == 0x64, "Struct_140bfc170_obj layout");
 }
@@ -44,7 +44,7 @@ extern "C" __m128* hkaMirroredSkeleton_mirrorPairedBone(char* self, __m128* tran
 namespace {
 // Struct_140bfc670_boneInvariants_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140bfc670_boneInvariants_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char invariant[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_8[0x8];
 };
 static_assert(sizeof(Struct_140bfc670_boneInvariants_el) == 0x10, "Struct_140bfc670_boneInvariants_el layout");
@@ -71,7 +71,7 @@ long long hkaMirroredSkeleton::setAllBoneInvariantsFromReferencePose(void* world
     t.a3.size = 0;
     t.a3.cap = 0x80000000u;
 
-    int boneCount = ((Struct_140bfc170_obj*)t.obj)->unk30;
+    int boneCount = ((Struct_140bfc170_obj*)t.obj)->boneCount;
     int paddedCount = (boneCount + 3) & ~3;
     if (paddedCount > 0)
         hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, &t.a1, paddedCount, 0x30);
@@ -100,7 +100,7 @@ long long hkaMirroredSkeleton::setAllBoneInvariantsFromReferencePose(void* world
         hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, &t.a2, r8, 4);
     }
     t.a2.size = boneCount;
-    int transformCount = ((Struct_140bfc170_obj*)t.obj)->unk60;
+    int transformCount = ((Struct_140bfc170_obj*)t.obj)->floatSlotCount;
     int count = (transformCount + 3) & ~3;
     if ((int)(t.a3.cap & 0x3FFFFFFFu) < count)
         hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, &t.a3, count, 4);
@@ -136,7 +136,7 @@ void* hkaMirroredSkeleton::mirrorExtractedMotion(void* a2__p) {
 // sub_140bfc670: returns base[bone + 1] (16-byte stride) from the array pointer at +0x30
 void* hkaMirroredSkeleton::getBoneInvariant(int bone /* src: GUESS (low) */) {
     SKD_FN(140bfc670);
-    return ((Struct_140bfc670_boneInvariants_el*)this->boneInvariants)[bone + 1].unk00;
+    return ((Struct_140bfc670_boneInvariants_el*)this->boneInvariants)[bone + 1].invariant;
 }
 
 // sub_140bfc700  name: hkaMirroredSkeleton::getBonePair  // src: FO4_PDB (order: between 140bfc6e0 and 140bfc720; same size, bytes alike, no other candidate close, 2 direct neighbours paired; FO4 size 25, here 25)

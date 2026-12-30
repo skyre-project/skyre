@@ -17,7 +17,7 @@ namespace {
 // Struct_140f8e4e0_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f8e4e0_base {
     unsigned char _pad_0[0x1C];
-    unsigned char unk1C[0x4];  // 1C  src: SHAPE (embedded object: address only)
+    unsigned char outTangent[0x4];  // 1C  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140f8e4e0_base) == 0x20, "Struct_140f8e4e0_base layout");
 }
@@ -25,7 +25,7 @@ namespace {
 // Struct_140f8e4e0_block: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f8e4e0_block {
     unsigned long long elemCount;           // 00  src: GUESS (low)
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
+    unsigned char keys[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f8e4e0_block) == 0x10, "Struct_140f8e4e0_block layout");
 }
@@ -40,7 +40,7 @@ namespace {
 // Struct_140f8e630_records: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f8e630_records {
     unsigned char _pad_0[0x1C];
-    unsigned char unk1C[0x4];  // 1C  src: SHAPE (embedded object: address only)
+    unsigned char outTangent[0x4];  // 1C  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140f8e630_records) == 0x20, "Struct_140f8e630_records layout");
 }
@@ -110,13 +110,13 @@ void* NiBezPosKey::CreateFromStream(BSStream* self /* src: GUESS (medium) */, un
     Struct_140f8e4e0_base* base;  // src: GUESS (medium)
     if (block) {
         block->elemCount = elemCount;
-        base = (Struct_140f8e4e0_base*)&block->unk08;
+        base = (Struct_140f8e4e0_base*)&block->keys;
         EHVectorConstructorIterator(base, 0x40, elemCount, sub_140f8f240, EmptyFunction_8f270);  // src: GUESS (low)
     } else {
         base = 0;
     }
     if (count) {
-        char* elem = (char*)&base->unk1C;  // src: GUESS (medium)
+        char* elem = (char*)&base->outTangent;  // src: GUESS (medium)
         u64 remaining = elemCount;  // src: GUESS (medium)
         do {
             NiPosKey_LoadBinary(elem - 0x1c, self);
@@ -146,7 +146,7 @@ void NiBezPosKey::SaveToStream(NiStream* ctx /* src: GUESS (medium) */, void* re
     SKD_FN(140f8e630);
     Struct_140f8e630_records* records /* src: GUESS (medium) */ = (Struct_140f8e630_records*)records__p;
     if (count) {
-        char* cursor = (char*)&records->unk1C;  // first record field sits at +0x1c (src: GUESS (low))
+        char* cursor = (char*)&records->outTangent;  // first record field sits at +0x1c (src: GUESS (low))
         u64 remaining = count;  // src: GUESS (high)
         do {
             NiPosKey_SaveBinary((char*)ctx, cursor - 0x1c);  // src: GUESS (low)

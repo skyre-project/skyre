@@ -72,7 +72,7 @@ extern "C" unsigned char sub_140555160(void* self /* src: GUESS (medium) */, Opa
     if ((*(unsigned char (**)(void*, void**))(*(char**)self + 0x10))(self, (void**)&obj)) {
         Struct_140555160_owner* owner = (Struct_140555160_owner*)obj;  // src: GUESS (low)
         ModuleTlsBlock** tlsData = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium) TLS block
-        int* threadFlag = (int*)&tlsData[g_tls_index]->allocTag;  // src: GUESS (low)
+        int* threadFlag = (int*)&tlsData[g_tls_index]->memContext;  // src: GUESS (low)
         int savedFlag = *threadFlag;  // src: GUESS (medium) saved for restore
         *threadFlag = 0x3a;  // marks this scope as active
         {

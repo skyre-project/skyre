@@ -38,7 +38,7 @@ namespace {
 // Struct_14055dba0_threadData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14055dba0_threadData {
     unsigned char _pad_0[0x6A0];
-    Struct_14055dba0_unk6A0* unk6A0;  // 6A0
+    Struct_14055dba0_unk6A0* currentThread;  // 6A0  // src: LE_MAP (CombatBehaviorController::pCurrentThread)
 };
 static_assert(sizeof(Struct_14055dba0_threadData) == 0x6A8, "Struct_14055dba0_threadData layout");
 }
@@ -83,7 +83,7 @@ extern "C" unsigned char sub_14055dba0(Struct_14055dba0_outArg* outArg /* src: G
     // TLS slot array; the per-thread block is indexed by a global slot id
     ModuleTlsBlock** tlsArray = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium)
     Struct_14055dba0_threadData* threadData = (Struct_14055dba0_threadData*)tlsArray[g_tls_index];  // src: GUESS (medium)
-    Struct_14055dba0_obj* obj = (Struct_14055dba0_obj*)((Struct_14055dba0_unk158*)threadData->unk6A0->unk158)->unk20;  // src: GUESS (low)
+    Struct_14055dba0_obj* obj = (Struct_14055dba0_obj*)((Struct_14055dba0_unk158*)threadData->currentThread->unk158)->unk20;  // src: GUESS (low)
     HandleRef target;  // src: GUESS (medium)
     if (obj->isResolved) {
         target.p = (char*)obj->resolvedTarget;

@@ -24,7 +24,7 @@ namespace {
 // Struct_1408ec330_unk38: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408ec330_unk38 {
     unsigned char _pad_0[0x118];
-    char* unk118;  // 118
+    char* request;  // 118  src: GUESS (low) (field of CombatPathingRequestAdapter)
 };
 static_assert(sizeof(Struct_1408ec330_unk38) == 0x120, "Struct_1408ec330_unk38 layout");
 }
@@ -33,7 +33,7 @@ namespace {
 // Struct_1408ec400_oldObj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408ec400_oldObj {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408ec400_oldObj) == 0x10, "Struct_1408ec400_oldObj layout");
 }
@@ -94,7 +94,7 @@ void CombatPathT_FlyingAttack_None::LoadGame_1408ec2b0(BGSLoadGameBuffer* contex
 // locals: src: GUESS (confidence: medium) (named from their use)
 unsigned int CombatPathT_FlyingAttack_None::RequestPath() {
     SKD_FN(1408ec330);
-    BSPathingRequest* target = (BSPathingRequest*)(((Struct_1408ec330_unk38*)this->request)->unk118);  // src: GUESS (medium) (ref at [0x38]->[0x118])
+    BSPathingRequest* target = (BSPathingRequest*)(((Struct_1408ec330_unk38*)this->request)->request);  // src: GUESS (medium) (ref at [0x38]->[0x118])
     Hold3 g3((char*)target);  // src: GUESS (medium) (RAII hold on target)
     BSPathingRequest_CopyTo((long long)this->request, target);
     Hold7 holdGuard((char*)target);  // src: GUESS (medium) (RAII hold on target)
@@ -128,7 +128,7 @@ CombatPathingRequestAdapter* CombatPathT_FlyingAttack_None::InitPathingRequestAd
     this->request = built;
     if (oldObj) {
         // refcount drop; destroy old object when last reference goes away
-        if (_InterlockedExchangeAdd((volatile long*)((Struct_1408ec400_oldObj*)oldObj)->unk08, -1) == 1)
+        if (_InterlockedExchangeAdd((volatile long*)((Struct_1408ec400_oldObj*)oldObj)->refCount, -1) == 1)
             ((PolymorphicObject*)oldObj)->DeletingDtor(1);
         return (CombatPathingRequestAdapter*)(this->request);
     }

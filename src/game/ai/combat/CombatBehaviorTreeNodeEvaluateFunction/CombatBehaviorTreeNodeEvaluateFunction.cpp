@@ -13,7 +13,7 @@ namespace {
 // Struct_14087d8f0_tlsState: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14087d8f0_tlsState {
     unsigned char _pad_0[0x128];
-    unsigned char unk128[0x8];  // 128  src: SHAPE (embedded object: address only)
+    unsigned char currentContextPtr[0x8];  // 128  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of CombatBehaviorThread)
 };
 static_assert(sizeof(Struct_14087d8f0_tlsState) == 0x130, "Struct_14087d8f0_tlsState layout");
 }
@@ -22,7 +22,7 @@ namespace {
 // Struct_14087d8f0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14087d8f0_this {
     unsigned char _pad_0[0x28];
-    void* unk28;  // 28
+    void* evaluateFunction;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14087d8f0_this) == 0x30, "Struct_14087d8f0_this layout");
 }
@@ -31,7 +31,7 @@ namespace {
 // Struct_1408a8f50_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408a8f50_this {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];  // 28  src: SHAPE (embedded object: address only)
+    unsigned char evaluateFunction[0x8];  // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408a8f50_this) == 0x30, "Struct_1408a8f50_this layout");
 }
@@ -43,7 +43,7 @@ namespace {
 // Struct_14087d8f0_tlsBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14087d8f0_tlsBlock {
     unsigned char _pad_0[0x6A0];
-    Struct_14087d8f0_tlsState* tlsState;  // 6A0  src: GUESS (low)
+    Struct_14087d8f0_tlsState* currentThread;  // 6A0  // src: LE_MAP (CombatBehaviorController::pCurrentThread)
 };
 static_assert(sizeof(Struct_14087d8f0_tlsBlock) == 0x6A8, "Struct_14087d8f0_tlsBlock layout");
 }
@@ -122,12 +122,12 @@ void CombatBehaviorTreeNodeEvaluateFunction::Update_CombatBehaviorEquipContext(C
     long long stateBefore = (long long)thread->currentNode;  // snapshot to detect re-entry  // src: GUESS (high)
     unsigned int tlsIndex = g_tls_index;  // TLS slot index  // src: GUESS (low)
     Struct_14087d8f0_tlsBlock* tlsBlock = (Struct_14087d8f0_tlsBlock*)((char**)__readgsqword(0x58))[tlsIndex];  // src: GUESS (low)
-    Struct_14087d8f0_tlsState* tlsState = tlsBlock->tlsState;  // src: GUESS (low)
-    Pair16 range = *(Pair16*)tlsState->unk128;  // src: GUESS (low)
+    Struct_14087d8f0_tlsState* tlsState = tlsBlock->currentThread;  // src: GUESS (low)
+    Pair16 range = *(Pair16*)tlsState->currentContextPtr;  // src: GUESS (low)
     long long arg = 0;  // src: GUESS (low)
     if (range.p)
         arg = *(long long*)range.p + range.n;
-    bool ok = ((bool (*)(long long))(((Struct_14087d8f0_this*)this)->unk28))(arg);  // src: GUESS (low)
+    bool ok = ((bool (*)(long long))(((Struct_14087d8f0_this*)this)->evaluateFunction))(arg);  // src: GUESS (low)
     if (!ok)
         thread->status = 1;
     if (stateBefore == (long long)thread->currentNode)
@@ -191,13 +191,13 @@ void CombatBehaviorTreeNodeEvaluateFunction::Update_CombatBehaviorContextFlee(Co
     // this+0x28 holds the callback; context carries the snapshot key at +0x138
     unsigned long long before = (unsigned long long)context->currentNode;  // src: GUESS (medium) snapshot of context+0x138
     Struct_14087d8f0_tlsBlock* thread = (Struct_14087d8f0_tlsBlock*)*(char**)((char*)__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium) TLS block
-    TlsSlot slot = *(TlsSlot*)(thread->tlsState)->unk128;  // src: GUESS (medium) TLS slot record
+    TlsSlot slot = *(TlsSlot*)(thread->currentThread)->currentContextPtr;  // src: GUESS (medium) TLS slot record
     unsigned long long arg;  // src: GUESS (low) callback argument
     if (slot.p)
         arg = *(unsigned long long*)slot.p + slot.d;
     else
         arg = 0;
-    unsigned char ok = (*(FunctionPointer<unsigned char(unsigned long long)>*)((Struct_1408a8f50_this*)this)->unk28)(arg);  // src: GUESS (medium) callback result
+    unsigned char ok = (*(FunctionPointer<unsigned char(unsigned long long)>*)((Struct_1408a8f50_this*)this)->evaluateFunction)(arg);  // src: GUESS (medium) callback result
     if (!ok)
         context->status = 1;  // flag failure on the context
     if (before == (unsigned long long)context->currentNode)
@@ -211,7 +211,7 @@ long long CombatBehaviorTreeNodeEvaluateFunction::Update_1408a8fe0(CombatBehavio
     SKD_FN(1408a8fe0);
     long long cachedState = (long long)thread->currentNode;  // src: GUESS (medium)
     Opaque_1408a8fe0_combatState* combatState = (Opaque_1408a8fe0_combatState*)CombatBehaviorController_GetCurrentCombatState();  // src: GUESS (medium) (result of GetCurrentCombatState)
-    long long evalResult = (*(FunctionPointer<long long(void*)>*)((Struct_1408a8f50_this*)this)->unk28)(combatState);  // src: GUESS (medium)
+    long long evalResult = (*(FunctionPointer<long long(void*)>*)((Struct_1408a8f50_this*)this)->evaluateFunction)(combatState);  // src: GUESS (medium)
     if (!(char)evalResult)
         thread->status = 1;  // flag set when evaluation fails
     if (cachedState == (long long)thread->currentNode) {  // state unchanged, so reset via Ascend
@@ -228,7 +228,7 @@ long long CombatBehaviorTreeNodeEvaluateFunction::Update_CombatState_void_OpNot(
     // Snapshot the field at +0x138 so we can detect whether the callback changed it.
     CombatBehaviorTreeNode* prevTarget = ctx->currentNode;  // src: GUESS (medium)
     Opaque_1408a8fe0_combatState* combatState = (Opaque_1408a8fe0_combatState*)CombatBehaviorController_GetCurrentCombatState();  // src: GUESS (medium) (callee named GetCurrentCombatState)
-    unsigned char succeeded = (*(FunctionPointer<unsigned char(void*)>*)((Struct_1408a8f50_this*)this)->unk28)(combatState);  // src: GUESS (medium)
+    unsigned char succeeded = (*(FunctionPointer<unsigned char(void*)>*)((Struct_1408a8f50_this*)this)->evaluateFunction)(combatState);  // src: GUESS (medium)
     if (succeeded)
         ctx->status = 1;
     // If nothing replaced the field at +0x138, hand off to the ascend routine.
@@ -261,13 +261,13 @@ __int64 CombatBehaviorTreeNodeEvaluateFunction::Evaluate_1408d7a90(CombatBehavio
         } s;
     } record;  // src: GUESS (low)
     Struct_14087d8f0_tlsBlock* tlsBlock = (Struct_14087d8f0_tlsBlock*)*(char**)((char*)__readgsqword(0x58) + (unsigned __int64)g_tls_index * 8);  // src: GUESS (medium)
-    record.v = _mm_loadu_si128((__m128i*)(tlsBlock->tlsState)->unk128);  // TLS +0x6a0 holds a pointer
+    record.v = _mm_loadu_si128((__m128i*)(tlsBlock->currentThread)->currentContextPtr);  // TLS +0x6a0 holds a pointer
     __int64 arg;  // src: GUESS (medium)
     if (record.s.p)
         arg = *(__int64*)record.s.p + record.s.d;
     else
         arg = 0;
-    __int64 handled = (*(FunctionPointer<__int64(__int64)>*)((Struct_1408a8f50_this*)this)->unk28)(arg);  // src: GUESS (low)
+    __int64 handled = (*(FunctionPointer<__int64(__int64)>*)((Struct_1408a8f50_this*)this)->evaluateFunction)(arg);  // src: GUESS (low)
     if (!(char)handled)
         owner->status = 1;
     if ((char*)savedPtr == (char*)owner->currentNode) {

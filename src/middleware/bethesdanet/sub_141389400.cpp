@@ -17,7 +17,7 @@ static_assert(sizeof(Struct_141389400_c) == 0xC, "Struct_141389400_c layout");
 namespace {
 // Struct_141389400_w: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141389400_w {
-    char* unk00;                        // 00
+    char* vtbl;                        // 00  src: GUESS (medium)
     unsigned char useCount[0x4];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     int weakCount;                          // 0C  src: GUESS (medium)
 };
@@ -94,9 +94,9 @@ extern "C" void* sub_141389400(void* out /* src: GUESS (medium) */, Struct_14138
     Struct_141389400_w* w = (Struct_141389400_w*)object->sessionControl;
     if (w) {
         if (_InterlockedExchangeAdd((volatile long*)&w->useCount, -1) == 1) {
-            (*(void (**)(void*))(w->unk00))(w);
+            (*(void (**)(void*))(w->vtbl))(w);
             if (_InterlockedExchangeAdd((volatile long*)&w->weakCount, -1) == 1)
-                (*(void (**)(void*))(w->unk00 + 8))(w);
+                (*(void (**)(void*))(w->vtbl + 8))(w);
         }
     }
     return out;

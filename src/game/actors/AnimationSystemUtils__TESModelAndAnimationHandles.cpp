@@ -22,9 +22,9 @@ struct Struct_AnimationSystemUtils__TESModelAndAnimationHandles_unk60_el {
 namespace {
 // Struct_140151f40_arrayHeader: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140151f40_arrayHeader {
-    unsigned int unk00;  // 00
+    unsigned int capacity;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x24];
-    unsigned char unk28[0x8];  // 28
+    unsigned char entryCount[0x8];  // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140151f40_arrayHeader) == 0x30, "Struct_140151f40_arrayHeader layout");
 }
@@ -98,8 +98,8 @@ AnimationSystemUtils__TESModelAndAnimationHandles* AnimationSystemUtils__TESMode
     ((void**)this)[0] = vtbl_1417e2c48;
     this->__vftable_BSResource__IEntryDB__PostFlushNotify_ = vtbl_1417e2ce8;
     Struct_140151f40_arrayHeader* arrayHeader = (Struct_140151f40_arrayHeader*)&this->entryCapacity;  // src: GUESS (medium) array header at +0x58
-    arrayHeader->unk00 = 0x80000000u;
-    GUARD(BSTArrayBase_ctor(arrayHeader->unk28));  // allocator state at +0x80
+    arrayHeader->capacity = 0x80000000u;
+    GUARD(BSTArrayBase_ctor(arrayHeader->entryCount));  // allocator state at +0x80
     ((void**)this)[0] = vtbl_1417e32f8;
     this->__vftable_BSResource__IEntryDB__PostFlushNotify_ = vtbl_1417e3398;
     this->arg = nullptr;

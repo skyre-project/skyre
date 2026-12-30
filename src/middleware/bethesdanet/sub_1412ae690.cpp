@@ -29,7 +29,7 @@ static_assert(sizeof(Struct_1412ae690_a1) == 0x1E18, "Struct_1412ae690_a1 layout
 namespace {
 // Struct_1412ae690_rdi: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412ae690_rdi {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned char callable[0x70];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     long long params;                    // 78  src: GUESS (medium)
     unsigned char _pad_80[0x1D90];
@@ -61,7 +61,7 @@ struct UniqueFunc {
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void** sub_1412ae690(Struct_1412ae690_a1* source /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */) {
     Struct_1412ae690_rdi* rdi = (Struct_1412ae690_rdi*)g_bnet_ModDetails_dtor_pItem(0x1E20);
-    rdi->unk00 = vtbl_141ad8218;
+    rdi->vtbl = vtbl_141ad8218;
     Struct_1412ae690_r14* r14 = (Struct_1412ae690_r14*)&rdi->callable;
     void* rcx = source->callable;
     UniqueFunc tmp1;
@@ -100,7 +100,7 @@ extern "C" void** sub_1412ae690(Struct_1412ae690_a1* source /* src: GUESS (mediu
     rdi->unk1E18 = 0;
     rdi->params = source->unk78;
     rdi->unk1E10 = source->unk1E10;
-    rdi->unk00 = vtbl_141ad8238;
+    rdi->vtbl = vtbl_141ad8238;
     out[0] = rdi;
     out[1] = (void*)bnet_DeleteObject_a8ee0;
     return out;

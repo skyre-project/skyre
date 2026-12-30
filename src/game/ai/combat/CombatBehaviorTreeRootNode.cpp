@@ -12,7 +12,7 @@ namespace {
 // Struct_1408756c0_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408756c0_obj {
     unsigned char _pad_0[0x140];
-    unsigned long long unk140;  // 140
+    unsigned long long previousNode;  // 140  src: GUESS (low) (field of CombatBehaviorThread)
 };
 static_assert(sizeof(Struct_1408756c0_obj) == 0x148, "Struct_1408756c0_obj layout");
 }
@@ -21,7 +21,7 @@ namespace {
 // Struct_140875770_ctx: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140875770_ctx {
     unsigned char _pad_0[0x140];
-    long long unk140;  // 140
+    long long previousNode;  // 140  src: GUESS (low) (field of CombatBehaviorThread)
 };
 static_assert(sizeof(Struct_140875770_ctx) == 0x148, "Struct_140875770_ctx layout");
 }
@@ -60,7 +60,7 @@ CombatBehaviorTreeRootNode* CombatBehaviorTreeRootNode::DeletingDtor(unsigned in
 // Loads this->+0x140 into a local, calls sub_1408759b0(this,&local), then tail-calls sub_140872ff0(this,0).
 void CombatBehaviorTreeRootNode::Enter(char* obj /* src: GUESS (low) receives the +0x140 field */) {
     SKD_FN(1408756c0);
-    unsigned long long field140 = ((Struct_1408756c0_obj*)obj)->unk140;  // src: GUESS (medium) value copied from obj+0x140
+    unsigned long long field140 = ((Struct_1408756c0_obj*)obj)->previousNode;  // src: GUESS (medium) value copied from obj+0x140
     ByteBuffer_AppendQword(obj, &field140);
     CombatBehaviorThread_Descend(obj, 0);
 }
@@ -69,7 +69,7 @@ void CombatBehaviorTreeRootNode::Enter(char* obj /* src: GUESS (low) receives th
 // sub_140875770: copies qword at a2+0x140 to a local and forwards (a2, &local) to sub_1408759b0.
 int64_t CombatBehaviorTreeRootNode::LoadGame(void* ctx /* src: GUESS (low) */) {
     SKD_FN(140875770);
-    int64_t field140 = ((Struct_140875770_ctx*)ctx)->unk140;  // src: GUESS (high)
+    int64_t field140 = ((Struct_140875770_ctx*)ctx)->previousNode;  // src: GUESS (high)
     return ByteBuffer_AppendQword(ctx, &field140);
 }
 

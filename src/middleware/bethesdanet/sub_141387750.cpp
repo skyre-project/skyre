@@ -6,8 +6,8 @@ namespace {
 // Struct_141387750_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141387750_a1 {
     unsigned char _pad_0[0x11];
-    unsigned char unk11[0xCF];          // 11  src: SHAPE (embedded object: address only)
-    unsigned char unkE0[0x8];           // E0  src: SHAPE (embedded object: address only)
+    unsigned char isCancelled[0xCF];          // 11  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char lock[0x8];           // E0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141387750_a1) == 0xE8, "Struct_141387750_a1 layout");
 }
@@ -32,8 +32,8 @@ struct SrwShared {
 extern "C" bool sub_141387750(Struct_141387750_a1* self /* src: GUESS (medium) */) {
     bool finishedFlag;
     {
-        SrwShared g((char*)&self->unkE0);
+        SrwShared g((char*)&self->lock);
         finishedFlag = bnet_Task_IsFinished(self) != 0;
     }
-    return finishedFlag && *(char*)&self->unk11;
+    return finishedFlag && *(char*)&self->isCancelled;
 }

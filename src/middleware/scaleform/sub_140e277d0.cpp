@@ -6,12 +6,12 @@ namespace {
 // Struct_140e277d0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e277d0_self {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char shape[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e277d0_self) == 0x28, "Struct_140e277d0_self layout");
 }
 extern "C" void GFxShapeBase_Display_27610(char* self, void* a2, void* a3, void* a4);  // 140e27610
 
 extern "C" void sub_140e277d0(Struct_140e277d0_self* self, void* context /* src: GUESS (medium) */, void* a3, void* inst) {
-    GFxShapeBase_Display_27610((char*)&self->unk20, context, a3, inst);
+    GFxShapeBase_Display_27610((char*)&self->shape, context, a3, inst);
 }

@@ -7,7 +7,7 @@ namespace {
 // Struct_141104ec0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141104ec0_a1 {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+    unsigned char listeners[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141104ec0_a1) == 0x38, "Struct_141104ec0_a1 layout");
 }
@@ -24,7 +24,7 @@ extern "C" void hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize)
 
 }  // namespace
 extern "C" long long sub_141104ec0(Struct_141104ec0_a1* display /* src: GUESS (medium) */, long long listener /* src: GUESS (medium) */) {
-    ArrData* unk30 = (ArrData*)&display->unk30;
+    ArrData* unk30 = (ArrData*)&display->listeners;
     if (unk30->count == (int)(unk30->cap & 0x3fffffff))
         hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, unk30, 8);
     long long result = (long long)unk30->data;

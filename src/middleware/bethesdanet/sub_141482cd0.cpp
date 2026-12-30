@@ -5,7 +5,7 @@ namespace {
 // Struct_141482cd0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141482cd0_a1 {
     unsigned char _pad_0[0x60];
-    unsigned char unk60[0x8];  // 60  src: SHAPE (embedded object: address only)
+    unsigned char operation[0x8];  // 60  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141482cd0_a1) == 0x68, "Struct_141482cd0_a1 layout");
 }
@@ -13,5 +13,5 @@ extern "C" void bnet_AsyncOperationProxy_Cancel(void* p);  // 1412ed610
 
 extern "C" void sub_141482cd0(Struct_141482cd0_a1* self /* src: GUESS (high) */) {
     (*(void (**)(void*, unsigned long long))(*(char**)((char*)self - 0x18) + 0x28))((char*)self - 0x18, 0x200000000000BULL);
-    bnet_AsyncOperationProxy_Cancel(&self->unk60);
+    bnet_AsyncOperationProxy_Cancel(&self->operation);
 }

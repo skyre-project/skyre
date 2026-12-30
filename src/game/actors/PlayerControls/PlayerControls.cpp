@@ -37,7 +37,7 @@ namespace {
 // Struct_1407adfc0_a1: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1407adfc0_a1 {
     unsigned char _pad_0[0x8];
-    signed char unk08;  // 08
+    signed char isEnteringMenuMode;  // 08  src: GUESS (medium)
 };
 }
 
@@ -61,7 +61,7 @@ namespace {
 // Struct_1407ade90_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407ade90_self {
     unsigned char _pad_0[0x1C];
-    unsigned char unk1C[0x4];  // 1C  src: SHAPE (embedded object: address only)
+    unsigned char controlsData[0x4];  // 1C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407ade90_self) == 0x20, "Struct_1407ade90_self layout");
 }
@@ -266,7 +266,7 @@ namespace {
 // Struct_1407ae030_DAT_1431a5690: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407ae030_DAT_1431a5690 {
     unsigned char _pad_0[0x120];
-    unsigned int unk120;  // 120
+    unsigned int enabledControls;  // 120  src: GUESS (low) (field of ControlMap)
 };
 static_assert(sizeof(Struct_1407ae030_DAT_1431a5690) == 0x124, "Struct_1407ae030_DAT_1431a5690 layout");
 }
@@ -274,7 +274,7 @@ extern "C" char* Actor_GetMagicCasterAt(char* self, int flag);  // 1406d4d20
 namespace {
 // Struct_1407af240_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407af240_data_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char pendingChange[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_8[0x8];
 };
 static_assert(sizeof(Struct_1407af240_data_el) == 0x10, "Struct_1407af240_data_el layout");
@@ -350,8 +350,8 @@ namespace {
 // Struct_1407ae8b0_handler: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1407ae8b0_handler {
     unsigned char _pad_0[0x10];
-    char unk10;                         // 10
-    char unk11;                         // 11
+    char heldStateActive;                         // 10  src: GUESS (low) (field of HeldStateHandler)
+    char triggerReleaseEvent;                         // 11  src: GUESS (low) (field of HeldStateHandler)
     unsigned char _pad_12[0x6];
 };
 static_assert(sizeof(Struct_1407ae8b0_handler) == 0x18, "Struct_1407ae8b0_handler layout");
@@ -757,7 +757,7 @@ BSEventNotifyControl PlayerControls::ProcessEvent(MenuOpenCloseEvent* event /* s
             ev.val = 0;
             BSFixedString_assign_b11e0(&ev.str.data, (char**)&g_pUserEvents->forceRelease);
             AttackBlockHandler* obj = (AttackBlockHandler*)self->shoutHandler;  // src: GUESS (medium) handler object stored at +0x1b0 [retyped obj -> AttackBlockHandler: GUESS (confidence: medium), read off the code]
-            obj->ProcessButton((ButtonEvent*)&ev, (void*)&(*(unsigned char(*)[36])((Struct_1407ade90_self*)self)->unk1C));  // class: GUESS (confidence: medium) (read, not recorded)
+            obj->ProcessButton((ButtonEvent*)&ev, (void*)&(*(unsigned char(*)[36])((Struct_1407ade90_self*)self)->controlsData));  // class: GUESS (confidence: medium) (read, not recorded)
         }
         return BSEventNotifyControl::kContinue;
     } else {
@@ -773,7 +773,7 @@ BSEventNotifyControl PlayerControls::ProcessEvent(MenuOpenCloseEvent* event /* s
 BSEventNotifyControl PlayerControls::ProcessEvent(char* ctx /* src: GUESS (low) */) {
     SKD_FN(1407adfc0);
     Struct_1407adfc0_self* self /* src: GUESS (medium) */ = (Struct_1407adfc0_self*)this;
-    if (((Struct_1407adfc0_a1*)ctx)->unk08) {
+    if (((Struct_1407adfc0_a1*)ctx)->isEnteringMenuMode) {
         // self - 0x10 is the base of the enclosing object
         PlayerControls_SetupHeldStatesForForceRelease((char*)self - 0x10);
         LookHandler* child = (LookHandler*)self->actorArrayLock;  // src: GUESS (medium)
@@ -908,7 +908,7 @@ BSEventNotifyControl PlayerControls::ProcessEvent(TESFurnitureEvent* entry /* sr
 bool PlayerControls::IsFirstPersonViewAllowed() {
     SKD_FN(1407ae030);
     // global flag word at +0x120 must have bit 5 set
-    bool allClear = (((Struct_1407ae030_DAT_1431a5690*)(*(ControlMap**)&ControlMap_pInstance))->unk120 & 0x20) != 0;  // src: GUESS (medium)
+    bool allClear = (((Struct_1407ae030_DAT_1431a5690*)(*(ControlMap**)&ControlMap_pInstance))->enabledControls & 0x20) != 0;  // src: GUESS (medium)
     for (unsigned short byteIdx = 0; byteIdx < 2; ++byteIdx) {  // src: GUESS (low)
         if (!allClear) break;
         bool stillClear = false;  // src: GUESS (low)
@@ -1023,7 +1023,7 @@ void PlayerControls::RegisterHandler(PlayerInputHandler* item /* src: GUESS (med
         f.arr = recs;
         unsigned idx = BSTArrayBase_AddUninitialized(&recs->size, (IAllocatorFunctor*)&f, recs->cap, 0x10);  // src: GUESS (low)
         if (idx != 0xFFFFFFFF)
-            *(Rec*)((Struct_1407af240_data_el*)recs->data)[(size_t)idx].unk00 = r;
+            *(Rec*)((Struct_1407af240_data_el*)recs->data)[(size_t)idx].pendingChange = r;
     }
 }
 
@@ -1255,8 +1255,8 @@ void PlayerControls::SetupHeldStatesForForceRelease() {
         if (cursor == end)
             break;
         Struct_1407ae8b0_handler* handler = (Struct_1407ae8b0_handler*)*cursor;  // src: GUESS (medium)
-        if (handler->unk10)
-            handler->unk11 = 1;
+        if (handler->heldStateActive)
+            handler->triggerReleaseEvent = 1;
         ++cursor;
     }
 }

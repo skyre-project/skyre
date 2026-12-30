@@ -25,7 +25,7 @@ namespace {
 // Struct_141204030_srcRef: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_141204030_srcRef {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08
+    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
 };
 }
 
@@ -59,7 +59,7 @@ namespace {
 // Struct_141203f70_shared: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141203f70_shared {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141203f70_shared) == 0x10, "Struct_141203f70_shared layout");
 }
@@ -76,7 +76,7 @@ namespace {
 // Struct_1412040c0_newPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412040c0_newPtr {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412040c0_newPtr) == 0xC, "Struct_1412040c0_newPtr layout");
 }
@@ -85,7 +85,7 @@ namespace {
 // Struct_1412041b0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412041b0_obj {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412041b0_obj) == 0xC, "Struct_1412041b0_obj layout");
 }
@@ -93,7 +93,7 @@ namespace {
 // Struct_1412041b0_prev: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412041b0_prev {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1412041b0_prev) == 0x10, "Struct_1412041b0_prev layout");
@@ -164,7 +164,7 @@ Struct_1411b6600* BSPathingNode::Copy() {
     copy->actionAtNode = (MovementMessageActivateDoor*)src->actionAtNode;
     Opaque_141203c80_refPtr* shared = (Opaque_141203c80_refPtr*)src->actionAtNode;  // src: GUESS (low)
     if (shared)
-        _InterlockedIncrement((volatile long*)((Struct_141203f70_shared*)shared)->unk08);  // refcount at +8
+        _InterlockedIncrement((volatile long*)((Struct_141203f70_shared*)shared)->refCount);  // refcount at +8
     copy->tangentX = src->unk38;
     copy->tangentY = src->unk3C;
     copy->tangentZ = src->unk40;
@@ -181,7 +181,7 @@ void BSPathingNode::SetActionAtNode(s64* srcRef /* src: GUESS (medium) */) {
     if (newObj != oldObj) {
         // Take a reference on the new object before dropping the old one.
         if (newObj)
-            _InterlockedIncrement((volatile long*)&((Struct_141204030_srcRef*)newObj)->unk08[0]);
+            _InterlockedIncrement((volatile long*)&((Struct_141204030_srcRef*)newObj)->refCount[0]);
         self->unk30 = newObj;
         if (oldObj) {
             // Last reference released: call the object's vtbl slot 0 with flag 1.
@@ -221,7 +221,7 @@ long long BSPathingNode::SetTeleportDoor(Struct_1412040c0* src /* src: GUESS (me
         MovementMessageActivateDoor* oldPtr = self->unk30;  // src: GUESS (high) previous value of the slot being replaced
         if ((char*)newPtr != (char*)oldPtr) {
             if (newPtr)
-                _InterlockedIncrement((volatile long*)&newPtr->unk08);
+                _InterlockedIncrement((volatile long*)&newPtr->refCount);
             self->unk30 = (MovementMessageActivateDoor*)newPtr;
             // Release the old reference; destroy it when the count drops to zero.
             if (oldPtr && _InterlockedExchangeAdd((volatile long*)&oldPtr->_refCount, -1) == 1)
@@ -241,11 +241,11 @@ char BSPathingNode::GetActionAtNode(void* slot__p) {
         Struct_1412041b0_prev* prev = (Struct_1412041b0_prev*)slot->ptr;  // src: GUESS (medium) previously stored object
         if ((char*)obj != (char*)prev) {
             // refcount lives at +8 of the object
-            _InterlockedIncrement((volatile long*)&obj->unk08);
+            _InterlockedIncrement((volatile long*)&obj->refCount);
             slot->ptr = obj;
             if (prev) {
                 // drop the old reference; free via vtable slot 0 when it hits zero
-                if (_InterlockedExchangeAdd((volatile long*)&prev->unk08, -1) == 1)
+                if (_InterlockedExchangeAdd((volatile long*)&prev->refCount, -1) == 1)
                     ((PolymorphicObject*)prev)->DeletingDtor(1);
             }
         }

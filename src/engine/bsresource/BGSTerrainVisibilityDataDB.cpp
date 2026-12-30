@@ -9,8 +9,8 @@ namespace {
 // Struct_14051d750_root: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14051d750_root {
     unsigned char _pad_0[0xD0];
-    unsigned char unkD0[0x40];          // D0  src: SHAPE (embedded object: address only)
-    unsigned char unk110[0x8];          // 110  src: SHAPE (embedded object: address only)
+    unsigned char streamQueue[0x40];          // D0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char entryMap[0x8];          // 110  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_14051d750_root) == 0x118, "Struct_14051d750_root layout");
 }
@@ -34,10 +34,10 @@ int BGSTerrainVisibilityDataDB::Request(char* basePath /* src: GUESS (medium) */
     char* visPath = BSResource_PrepareName(visPathBuf, 0x104, basePath, "vis\\");  // src: GUESS (medium) "<base>vis\" string
     Struct_14051d750_root* root = (Struct_14051d750_root*)g_pBSResource_EntryDB;  // src: GUESS (low) global manager object
     Struct_140ec9c20* key = (Struct_140ec9c20*)BSResource_ID_ctor(keyBuf, visPath);  // src: GUESS (low) BSResource::ID built from path
-    Struct_14051e690* record = (Struct_14051e690*)BSResource_GetOrCreateEntry(&root->unk110, key);  // src: GUESS (low) entry lookup by key
+    Struct_14051e690* record = (Struct_14051e690*)BSResource_GetOrCreateEntry(&root->entryMap, key);  // src: GUESS (low) entry lookup by key
     if (!record)
         return 1;
-    int status = BSResource_StreamQueue_Enqueue(&root->unkD0, visPath, record, (void*)ctx, 1, out);  // src: GUESS (low) loader result
+    int status = BSResource_StreamQueue_Enqueue(&root->streamQueue, visPath, record, (void*)ctx, 1, out);  // src: GUESS (low) loader result
     if (status == 6) {
         BSResource_IEntryDB_QRequestQueuedCB_instance();  // status 6 hook, per the function's known behaviour
         return 6;

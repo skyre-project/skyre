@@ -20,7 +20,7 @@ namespace {
 struct Struct_1409cf210_request {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
-    void* unk08;  // 08
+    void* virtualMachine;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409cf210_request) == 0x10, "Struct_1409cf210_request layout");
 }
@@ -50,6 +50,6 @@ extern "C" bool sub_1409cf210(Struct_1409cf210_request* request /* src: GUESS (l
         g.ref = (char*)ref;
     }
     typedef int (*fn_t)(char*, unsigned);
-    bool result = cached == (char*)request->unk08 && !((fn_t)&BSStream_WriteUInt32)(target, request->unk00);  // src: GUESS (medium) match verdict
+    bool result = cached == (char*)request->virtualMachine && !((fn_t)&BSStream_WriteUInt32)(target, request->unk00);  // src: GUESS (medium) match verdict
     return result;
 }

@@ -21,7 +21,7 @@ namespace {
 // Struct_140939480_DAT_1432567b0_el_2: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140939480_DAT_1432567b0_el_2 {
     unsigned char _pad_0[0x40];
-    double unk40;                       // 40
+    double markerFrame;                       // 40  src: GUESS (medium)
     unsigned char _pad_48[0x18];        // 48
 };
 }
@@ -30,7 +30,7 @@ namespace {
 // Struct_14093a090_unk28: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14093a090_unk28 {
     unsigned char _pad_0[0x18];
-    long long unk18;  // 18
+    long long markerObject;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14093a090_unk28) == 0x20, "Struct_14093a090_unk28 layout");
 }
@@ -235,7 +235,7 @@ void FloatingQuestMarker::Update() {
             GFxValue* arr = (GFxValue*)(*(void**)&this->markerClips);  // src: GUESS (medium) GFxValue array of markers
             if ((arr[visibleIndex].type & 0x8F) == 8) {
                 GFxValue val(arr[visibleIndex]);  // src: GUESS (medium) copy of marker value
-                int frame = (int)(long long)((Struct_140939480_DAT_1432567b0_el_2*)g_FloatingQuestMarker_Update_pGFxValue)[(size_t)markerIndex].unk40;  // src: GUESS (medium) frame index from marker data
+                int frame = (int)(long long)((Struct_140939480_DAT_1432567b0_el_2*)g_FloatingQuestMarker_Update_pGFxValue)[(size_t)markerIndex].markerFrame;  // src: GUESS (medium) frame index from marker data
                 GFxValue_ObjectInterface_GotoAndPlay_f5dc0((void**)val.objManager, val.value, frame, 1);
 
                 GFxDisplayInfo dinfo;  // src: GUESS (medium) display info for update
@@ -278,7 +278,7 @@ void FloatingQuestMarker::Update() {
 long long* FloatingQuestMarker::RegisterHUDComponent(Struct_14093a090* ctx /* src: GUESS (low) */) {
     SKD_FN(14093a090);
     GFxValue_assign((long long*)&this->root, (long long*)ctx->unk28);
-    return GFxValue_assign((long long*)&this->markerObjectInterface, &((Struct_14093a090_unk28*)ctx->unk28)->unk18);
+    return GFxValue_assign((long long*)&this->markerObjectInterface, &((Struct_14093a090_unk28*)ctx->unk28)->markerObject);
 }
 
 // sub_14093bda0  name: FloatingQuestMarker::`scalar deleting destructor'  // src: LE_MAP (??_GFloatingQuestMarker@@UAEPAXI@Z, matched by vtable slot 0x0 of FloatingQuestMarker)

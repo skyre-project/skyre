@@ -13,7 +13,7 @@ namespace {
 // Struct_1407f7ab0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407f7ab0_self {
     unsigned char _pad_0[0x38];
-    unsigned char unk38[0x8];  // 38  src: SHAPE (embedded object: address only)
+    unsigned char pending[0x8];  // 38  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of Projectile__Manager)
 };
 static_assert(sizeof(Struct_1407f7ab0_self) == 0x40, "Struct_1407f7ab0_self layout");
 }
@@ -90,7 +90,7 @@ extern "C" void sub_1407f7ab0(Projectile__Manager* self /* src: GUESS (high) */,
     RecLockGuard lockGuard((char*)&self->projectileLock);  // recursive lock at self+0x50 (src: GUESS (low))
     HArr* listA = (HArr*)&self->unlimited;  // src: GUESS (medium) -- first handle list
     HArr* listB = (HArr*)&self->limited;  // src: GUESS (medium) -- second handle list
-    HArr* listC = (HArr*)((Struct_1407f7ab0_self*)self)->unk38;  // src: GUESS (medium) -- third handle list, append target
+    HArr* listC = (HArr*)((Struct_1407f7ab0_self*)self)->pending;  // src: GUESS (medium) -- third handle list, append target
     if (listA->contains(handle)) return;
     if (listB->contains(handle)) return;
     if (listC->contains(handle)) return;

@@ -11,7 +11,7 @@ namespace {
 // Struct_140d449e0_v18: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d449e0_v18 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d449e0_v18) == 0x14, "Struct_140d449e0_v18 layout");
 }
@@ -20,7 +20,7 @@ namespace {
 // Struct_140d449e0_v12: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d449e0_v12 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d449e0_v12) == 0x14, "Struct_140d449e0_v12 layout");
 }
@@ -40,10 +40,10 @@ extern "C" char sub_140d449e0(GFxMovieRoot* self, void* pathToObject, void* call
     void* presult[4];
     *(char*)presult = 0;
     Struct_140d449e0_v18* varname = (Struct_140d449e0_v18*)GASStringManager_CreateStringNode_09c80((void*)((GASGlobalContext*)((void*)baseEnv->StringContext_pContext))->StringManager, pathToObject);
-    ++varname->unk10;
+    ++varname->refCount;
     char variable = GASEnvironment_GetVariable(baseEnv, &varname, presult, nullptr, nullptr, nullptr, 0);
     Struct_140d449e0_v12* releaseVar = (Struct_140d449e0_v12*)varname;
-    if (--releaseVar->unk10 == 0)
+    if (--releaseVar->refCount == 0)
         GASStringNode_ReleaseNode((Obj*)releaseVar);
     char result = 0;
     if (variable) {

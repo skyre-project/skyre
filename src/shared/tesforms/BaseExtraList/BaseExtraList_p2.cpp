@@ -40,7 +40,7 @@ struct Struct_1401667d0_baseObj {
     unsigned char _pad_0[0x1A];
     unsigned char baseType;  // 1A  src: GUESS (low)
     unsigned char _pad_1B[0x182];
-    unsigned char unk19D;  // 19D
+    unsigned char weaponType;  // 19D  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1401667d0_baseObj) == 0x19E, "Struct_1401667d0_baseObj layout");
 }
@@ -67,7 +67,7 @@ namespace {
 // Struct_1401732b0_record: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401732b0_record {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long enchantment;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401732b0_record) == 0x18, "Struct_1401732b0_record layout");
 }
@@ -76,7 +76,7 @@ namespace {
 // Struct_1401732e0_record: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401732e0_record {
     unsigned char _pad_0[0x18];
-    unsigned short unk18;  // 18
+    unsigned short charge;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401732e0_record) == 0x1A, "Struct_1401732e0_record layout");
 }
@@ -103,7 +103,7 @@ namespace {
 // Struct_140173d00_extra: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140173d00_extra {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* target;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140173d00_extra) == 0x20, "Struct_140173d00_extra layout");
 }
@@ -297,7 +297,7 @@ namespace {
 // Struct_1401667d0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401667d0_p {
     unsigned char _pad_0[0x40];
-    char* unk40;  // 40
+    char* baseObject;  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401667d0_p) == 0x48, "Struct_1401667d0_p layout");
 }
@@ -408,7 +408,7 @@ unsigned long long BaseExtraList::GetKeyedRecordValue_1401732b0() {
     SKD_FN(1401732b0);
     Struct_1401732b0_record* record = (Struct_1401732b0_record*)this->GetExtraByType(0x9b);  // src: GUESS (low) (returned keyed record, shape only)
     if (record != nullptr) {
-        return record->unk10;
+        return record->enchantment;
     }
     return 0;
 }
@@ -420,7 +420,7 @@ unsigned int BaseExtraList::GetCharge() {
     SKD_FN(1401732e0);
     Struct_1401732e0_record* record = (Struct_1401732e0_record*)this->GetExtraByType(0x9b);  // src: GUESS (medium) (keyed record lookup, per header comment)
     if (record != nullptr) {
-        return (unsigned short)(record->unk18);
+        return (unsigned short)(record->charge);
     }
     return 0;
 }
@@ -430,7 +430,7 @@ unsigned int BaseExtraList::GetCharge() {
 void* BaseExtraList::GetExtraRefTarget() {
     SKD_FN(140173d00);
     Struct_140173d00_extra* extra = (Struct_140173d00_extra*)this->GetExtraByType(0xaa);  // src: GUESS (medium)
-    return (extra ? Ptr_140173d00(extra->unk18) : Ptr_140173d00()).p;
+    return (extra ? Ptr_140173d00(extra->target) : Ptr_140173d00()).p;
 }
 
 // sub_140173ee0  name: TESForm_GetKeyedRecordField  // src: GUESS (confidence: low) (looks up record by fixed key 0xaa, returns 8-byte field at +0x10 or 0)
@@ -439,7 +439,7 @@ unsigned long long BaseExtraList::sub_140173ee0() {
     SKD_FN(140173ee0);
     Struct_1401732b0_record* record = (Struct_1401732b0_record*)this->GetExtraByType(0xaa);  // src: GUESS (medium) keyed lookup result
     if (record != nullptr) {
-        return record->unk10;
+        return record->enchantment;
     }
     return 0;
 }
@@ -532,9 +532,9 @@ void BaseExtraList::GetFirstValidDroppedItem(void* out__p) {
             ((bool (*)(const HNode* handle, RefrPtr* out))BSPointerHandleManagerInterface_GetSmartPointer_7ed00)(node, &ref);
             if (ref.p) {
                 // ref+0x40 is the base object pointer (TESObjectREFR::data), type byte at +0x1a
-                Struct_1401667d0_baseObj* baseObj = (Struct_1401667d0_baseObj*)((Struct_1401667d0_p*)ref.p)->unk40;  // src: GUESS (medium)
+                Struct_1401667d0_baseObj* baseObj = (Struct_1401667d0_baseObj*)((Struct_1401667d0_p*)ref.p)->baseObject;  // src: GUESS (medium)
                 unsigned char baseType = baseObj->baseType;  // src: GUESS (medium)
-                if (baseType == 0x1a || baseType == 0x1f || (baseType == 0x29 && baseObj->unk19D == 8))
+                if (baseType == 0x1a || baseType == 0x1f || (baseType == 0x29 && baseObj->weaponType == 8))
                     found = ref;
                 node = node->next;
             } else {

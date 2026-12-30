@@ -104,7 +104,7 @@ struct ParamIter {
 extern "C" void sub_1408b9770() {
     // thread-local context slot, indexed by _tls_index
     ModuleTlsBlock* threadData = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[_tls_index];  // src: GUESS (medium)
-    void** ctxSlot = &threadData->unk6A0;  // src: GUESS (medium)
+    void** ctxSlot = &threadData->currentThread;  // src: GUESS (medium)
     Struct_1408b9770_ctx* ctx = (Struct_1408b9770_ctx*)*ctxSlot;  // src: GUESS (medium)
 
     // object reached through ctx+0x158 -> +0x20

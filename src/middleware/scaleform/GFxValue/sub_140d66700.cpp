@@ -10,7 +10,7 @@ namespace {
 // Struct_140d66700_unk280: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d66700_unk280 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char objectInterface[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d66700_unk280) == 0x28, "Struct_140d66700_unk280 layout");
 }
@@ -29,6 +29,6 @@ extern "C" char sub_140d66700(GFxSprite__GASObjectInterface* self, GASStringCont
         if (!GFxSprite_GetMovieClipASObject((char*)self - 0x98))
             return 0;
     }
-    char* obj = (char*)((Struct_140d66700_unk280*)self->unk280)->unk20;
+    char* obj = (char*)((Struct_140d66700_unk280*)self->unk280)->objectInterface;
     return (*(char (**)(void*, void*, void*, void*, void*))(*(char**)obj + 0x50))(obj, stringContext, name, value, flags);
 }

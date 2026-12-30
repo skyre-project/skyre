@@ -10,7 +10,7 @@ namespace {
 // Struct_141534760_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141534760_node {
     unsigned char _pad_0[0x118];
-    void* unk118;  // 118
+    void* children;  // 118  src: GUESS (medium)
     unsigned char _pad_120[0x2];
     unsigned short count;  // 122  src: GUESS (low)
     unsigned char _pad_124[0x4];
@@ -49,7 +49,7 @@ extern "C" int sub_141534760(char* self /* src: GUESS (medium) */, __int64 ctx /
         if (res == 1) {
             break;
         }
-        Opaque_141534760_child* child = (Opaque_141534760_child*)*(char**)((char*)node->unk118 + offset);  // src: GUESS (medium) child pointer array at 0x118
+        Opaque_141534760_child* child = (Opaque_141534760_child*)*(char**)((char*)node->children + offset);  // src: GUESS (medium) child pointer array at 0x118
         res = sub_141534760((char*)child, ctx);
         ++i;
         offset += 8;

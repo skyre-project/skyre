@@ -20,7 +20,7 @@ namespace {
 // Struct_1410d59b0_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410d59b0_a1 {
     unsigned char _pad_0[0x48];
-    int unk48;  // 48
+    int toiEventCount;  // 48  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410d59b0_a1) == 0x4C, "Struct_1410d59b0_a1 layout");
 }
@@ -65,7 +65,7 @@ extern "C" unsigned int sub_1410d59b0(hkpContinuousSimulation* self /* src: LE_M
         Rec(str_Et);
     }
     minTime = sub_140b6e8a0((float*)self);
-    if (!((Struct_1410d59b0_a1*)self)->unk48) {
+    if (!((Struct_1410d59b0_a1*)self)->toiEventCount) {
         Rec(str_Et);
         previousStepResult = 0;
         self->currentTime = minTime;

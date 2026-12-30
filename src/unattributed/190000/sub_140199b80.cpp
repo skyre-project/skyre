@@ -17,16 +17,16 @@ namespace {
 // Struct_140199b80_handler: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140199b80_handler {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int totalBytes;  // 08  src: GUESS (low)
     unsigned char _pad_C[0xC];
-    void* unk18;  // 18
+    void* writeFunc;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140199b80_handler) == 0x20, "Struct_140199b80_handler layout");
 }
 extern "C" int sub_140199b80(Struct_140199b80_self* self /* src: GUESS (medium) */, Opaque_140199b80_request* request /* src: GUESS (low) */) {
     Struct_140199b80_handler* handler = (Struct_140199b80_handler*)self->handler;  // src: GUESS (medium)
     int count = 4;  // src: GUESS (medium)
-    int result = (((int (*)(void*, void*, int, int*, int))handler->unk18))(handler, request, 4, &count, 1);  // src: GUESS (medium)
-    handler->unk08 += result;  // running total kept on the handler
+    int result = (((int (*)(void*, void*, int, int*, int))handler->writeFunc))(handler, request, 4, &count, 1);  // src: GUESS (medium)
+    handler->totalBytes += result;  // running total kept on the handler
     return result;
 }

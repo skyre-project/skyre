@@ -20,7 +20,7 @@ struct Struct_1404b7ee0_node {
     unsigned long long fileCRC;           // 00  src: GUESS (medium)
     unsigned int dirCRC;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x1C];
-    void* unk28;  // 28
+    void* modelRoot;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404b7ee0_node) == 0x30, "Struct_1404b7ee0_node layout");
 }
@@ -169,7 +169,7 @@ bool BSTerrainEffect::InitializeModel(char* request /* src: GUESS (medium) */) {
     Struct_1404b7ee0_node* node = (Struct_1404b7ee0_node*)nodeGuard.p;  // src: GUESS (medium)
     *(unsigned int*)&this->modelID.dirCRC = node->dirCRC;
     *(unsigned long long*)&this->modelID.fileCRC = node->fileCRC;
-    RefObj* child = (RefObj*)node->unk28;  // src: GUESS (medium)
+    RefObj* child = (RefObj*)node->modelRoot;  // src: GUESS (medium)
     if (child) {
         localRef = child;
         _InterlockedIncrement(&child->rc);

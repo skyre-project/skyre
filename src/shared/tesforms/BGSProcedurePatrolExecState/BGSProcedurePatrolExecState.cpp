@@ -53,7 +53,7 @@ static_assert(sizeof(Struct_14047bfa0_this) == 0x58, "Struct_14047bfa0_this layo
 namespace {
 // Struct_14047bbc0_embedded: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14047bbc0_embedded {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     void* unk08;                        // 08
     unsigned long long unk10;           // 10
     unsigned long long unk18;           // 18
@@ -191,13 +191,13 @@ BGSProcedurePatrolExecState* BGSProcedurePatrolExecState::Construct() {
     Struct_14047bbc0_embedded* embedded = (Struct_14047bbc0_embedded*)&this->furnTarget;  // src: GUESS (medium)
     *(volatile uint64_t*)&embedded->unk10 = 1;
     embedded->unk10 = 0;
-    embedded->unk00 = vtbl_1418c5d00;
+    embedded->vtbl = vtbl_1418c5d00;
     embedded->unk08 = vtbl_1418c5d70;
     embedded->unk18 = 0;
 
     void* t = new MM18();  // src: GUESS (medium)
     *(void**)&embedded->unk18 = t;
-    embedded->unk00 = vtbl_1418c5de0;
+    embedded->vtbl = vtbl_1418c5de0;
     embedded->unk08 = vtbl_1418c5e50;
 
     this->pathRequest = nullptr;

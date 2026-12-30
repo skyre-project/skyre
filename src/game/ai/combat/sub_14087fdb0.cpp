@@ -89,7 +89,7 @@ struct RelPtr128 {
 
 extern "C" void sub_14087fdb0(float* ascendTimers /* src: GUESS (medium) */) {
     ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[_tls_index];  // src: GUESS (medium)
-    Struct_14087fdb0_curCtx* threadCtx = (Struct_14087fdb0_curCtx*)tlsBase->unk6A0;  // src: GUESS (medium)
+    Struct_14087fdb0_curCtx* threadCtx = (Struct_14087fdb0_curCtx*)tlsBase->currentThread;  // src: GUESS (medium)
     Struct_14087fdb0_ascendOwner* ascendOwner = (threadCtx->controller)->unk20;  // src: GUESS (low)
 
     char* target;  // src: GUESS (low)
@@ -117,25 +117,25 @@ extern "C" void sub_14087fdb0(float* ascendTimers /* src: GUESS (medium) */) {
 
     // Timer slot [3] is the duration; zero means the ascend window has not started yet.
     if (ascendTimers[3] == 0.0f) {
-        CombatBehaviorThread_SetStatus(tlsBase->unk6A0, nullptr);
+        CombatBehaviorThread_SetStatus(tlsBase->currentThread, nullptr);
         ascendTimers[2] = AITimer_fTimer;
         ascendTimers[3] = 0.25f;
     }
 
     float now = AITimer_fTimer;  // src: GUESS (medium)
     if (now - ascendTimers[2] > ascendTimers[3]) {
-        CombatBehaviorThread_Descend(tlsBase->unk6A0, nullptr);
+        CombatBehaviorThread_Descend(tlsBase->currentThread, nullptr);
         *(unsigned int*)&ascendTimers[3] = 0;
     } else {
         if (now - ascendTimers[0] > ascendTimers[1] || CombatUtilities_IsStaggeredOrRecoiling((const Actor*)target)) {
-            Struct_14087fdb0_curCtx_2* curCtx = (Struct_14087fdb0_curCtx_2*)tlsBase->unk6A0;  // src: GUESS (medium)
+            Struct_14087fdb0_curCtx_2* curCtx = (Struct_14087fdb0_curCtx_2*)tlsBase->currentThread;  // src: GUESS (medium)
             RelPtr128 relPtr = *(RelPtr128*)curCtx->currentContextPtr;  // src: GUESS (low)
             char* arg = nullptr;  // src: GUESS (low)
             if (relPtr.base) {
                 arg = *relPtr.base + relPtr.offset;
             }
             if (CombatBehaviorContextBlock_CheckStopBlocking(arg)) {
-                CombatBehaviorThread_Ascend(tlsBase->unk6A0);
+                CombatBehaviorThread_Ascend(tlsBase->currentThread);
             }
         }
     }

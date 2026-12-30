@@ -7,8 +7,8 @@
 namespace {
 // Struct_14107ab30_alloc: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14107ab30_alloc {
-    void* unk00;                        // 00
-    int unk08;                          // 08
+    void* blockStart;                        // 00  src: GUESS (medium)
+    int count;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_14107ab30_alloc) == 0x10, "Struct_14107ab30_alloc layout");
@@ -32,8 +32,8 @@ extern "C" void* hkLifoAllocator_slowBlockFree(void* p, __int64 v, int n);  // 1
 
 extern "C" void* sub_14107ab30(Struct_14107ab30_alloc* allocator /* src: GUESS (low) */) {
     Struct_14107ab30_alloc* alloc = allocator;  // src: GUESS (medium) (bump allocator state)
-    char* cursor = (char*)alloc->unk00;  // src: GUESS (medium) (current bump top)
-    int size = (alloc->unk08 * 48 + 0x7F) & 0xFFFFFF80;  // src: GUESS (medium) (aligned request size)
+    char* cursor = (char*)alloc->blockStart;  // src: GUESS (medium) (current bump top)
+    int size = (alloc->count * 48 + 0x7F) & 0xFFFFFF80;  // src: GUESS (medium) (aligned request size)
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);  // src: GUESS (medium) (per-thread heap block)
     int alignedSize = (size + 0xF) & 0xFFFFFFF0;  // src: GUESS (medium) (16-byte aligned size)
     // Fall back to the slow path if the block is too small or not at the top of the region.

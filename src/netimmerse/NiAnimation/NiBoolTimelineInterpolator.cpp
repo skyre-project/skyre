@@ -49,7 +49,7 @@ namespace {
 // Struct_140f761f0_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f761f0_base {
     unsigned char _pad_0[0x768];
-    int unk768;  // 768
+    int memContext;  // 768  // src: LE_MAP (etMemContextS)
 };
 static_assert(sizeof(Struct_140f761f0_base) == 0x76C, "Struct_140f761f0_base layout");
 }
@@ -236,7 +236,7 @@ NiBoolTimelineInterpolator* NiBoolTimelineInterpolator::CreateObject() {
     SKD_FN(140f761f0);
     char* tls = (char*)__readgsqword(0x58);  // src: GUESS (high)
     Struct_140f761f0_base* base = (Struct_140f761f0_base*)*(char**)(tls + (unsigned long long)(unsigned)(*(int*)&g_tls_index) * 8);  // src: GUESS (medium)
-    TagScope_140f761f0 tg((int*)&base->unk768);  // src: GUESS (high)
+    TagScope_140f761f0 tg((int*)&base->memContext);  // src: GUESS (high)
     if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
     NiBoolTimelineInterpolator* obj = (NiBoolTimelineInterpolator*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x38, 0, false);  // src: GUESS (high)

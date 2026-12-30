@@ -13,7 +13,7 @@
 namespace {
 // Struct_1403adb90_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403adb90_this {
-    void* unk00;  // 00
+    void* startConditions;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403adb90_this) == 0x8, "Struct_1403adb90_this layout");
 }
@@ -240,5 +240,5 @@ unsigned BGSScene::GetReferencesSceneID(TESObjectREFR* key /* src: GUESS (medium
 void BGSScene::ClearLists() {
     SKD_FN(1403adb90);
     TESCondition_dtor((Node**)&this->sourceFiles);
-    return TESCondition_dtor((Node**)&((Struct_1403adb90_this*)this)->unk00);
+    return TESCondition_dtor((Node**)&((Struct_1403adb90_this*)this)->startConditions);
 }

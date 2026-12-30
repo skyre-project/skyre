@@ -16,7 +16,7 @@ namespace {
 // Struct_140bcae00_q: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bcae00_q {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* rigidBodies;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bcae00_q) == 0x18, "Struct_140bcae00_q layout");
 }
@@ -30,7 +30,7 @@ extern "C" bool sub_140bcae00(BShkbAnimationGraph* self) {
         q = 0;
     else
         q = (Struct_140bcae00_q*)hkbRagdollDriver_getRagdoll(self->characterInstance.unk30);
-    Struct_140bcae00_c* c = (Struct_140bcae00_c*)*(char**)q->unk10;
+    Struct_140bcae00_c* c = (Struct_140bcae00_c*)*(char**)q->rigidBodies;
     if (c == 0) return false;
     if (c->unk10 == 0) return false;
     return true;

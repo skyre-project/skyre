@@ -17,9 +17,9 @@ namespace {
 // Struct_1404c83b0_tlsObj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404c83b0_tlsObj {
     unsigned char _pad_0[0x750];
-    void* unk750;  // 750
+    void* roadMarker;  // 750  src: GUESS (medium)
     unsigned char _pad_758[0x54E];
-    char unkCA6;  // CA6
+    char hasRoadMarker;  // CA6  src: GUESS (low)
     unsigned char _pad_CA7[0x1];
 };
 static_assert(sizeof(Struct_1404c83b0_tlsObj) == 0xCA8, "Struct_1404c83b0_tlsObj layout");
@@ -170,8 +170,8 @@ void PrecomputedNavmeshInfoPathMap::PrecomputePathsFromRoadMarkers() {
     ctx.arr = &arr1.arr;
     BGSDefaultObjectManager_func();
     Struct_1404c83b0_tlsObj* tlsObj = (Struct_1404c83b0_tlsObj*)BGSDefaultObjectManager_func();  // src: GUESS (medium) (thread-local object, reads field at 0xCA6)
-    if (tlsObj->unkCA6) {
-        ctx.val = tlsObj->unk750;
+    if (tlsObj->hasRoadMarker) {
+        ctx.val = tlsObj->roadMarker;
     } else {
         ctx.val = nullptr;
     }

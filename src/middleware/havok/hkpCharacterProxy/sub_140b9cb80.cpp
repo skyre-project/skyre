@@ -16,7 +16,7 @@ struct Struct_140b9cb80_overlappingTriggerVolume {
 namespace {
 // Struct_140b9cb80_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b9cb80_a1 {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     void* entityListenerVtable;                        // 10  src: GUESS (medium)
     void* phantomListenerVtable;                        // 18  src: GUESS (medium)
@@ -47,7 +47,7 @@ extern "C" void** sub_140b9cb80(Struct_140b9cb80_a1* self) {
     int cap;
     void* tmp;
 
-    self->unk00 = hkpCharacterProxy_vftable;
+    self->vtbl = hkpCharacterProxy_vftable;
     index = 0;
     self->entityListenerVtable = hkpCharacterProxy_vftable_10;
     self->phantomListenerVtable = hkpCharacterProxy_vftable_18;
@@ -115,6 +115,6 @@ extern "C" void** sub_140b9cb80(Struct_140b9cb80_a1* self) {
 
     self->phantomListenerVtable = hkpPhantomListener_vftable;
     self->entityListenerVtable = hkpEntityListener_vftable;
-    self->unk00 = hkBaseObject_vftable;
+    self->vtbl = hkBaseObject_vftable;
     return (void**)hkBaseObject_vftable;
 }

@@ -425,7 +425,7 @@ namespace {
 // Struct_140856970_rec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140856970_rec {
     unsigned char _pad_0[0x18];
-    float unk18;  // 18
+    float timeStamp;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_140856970_rec) == 0x20, "Struct_140856970_rec layout");
@@ -504,7 +504,7 @@ namespace {
 // Struct_140857030_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140857030_self {
     unsigned char _pad_0[0x9];
-    char unk09;  // 09
+    char targetAllAroundLOS;  // 09  src: GUESS (low) (field of CombatState)
 };
 static_assert(sizeof(Struct_140857030_self) == 0xA, "Struct_140857030_self layout");
 }
@@ -744,7 +744,7 @@ namespace {
 // Struct_140856750_q: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140856750_q {
     unsigned char _pad_0[0x40];
-    unsigned int unk40;  // 40
+    unsigned int flags;  // 40  src: GUESS (medium)
     unsigned char _pad_44[0x4];
 };
 static_assert(sizeof(Struct_140856750_q) == 0x48, "Struct_140856750_q layout");
@@ -1138,7 +1138,7 @@ char CombatState::IsLocationUnreachable(void* pos__p, float radius /* src: GUESS
     while (1) {
         records = (char*)self->unreachableLocations;
         rec = (Struct_140856970_rec*)(records + ((unsigned __int64)index << 5));
-        if (((*(float*)&AITimer_fTimer) - rec->unk18) > 10.0f) {
+        if (((*(float*)&AITimer_fTimer) - rec->timeStamp) > 10.0f) {
             moveCount = 1;
             if (count - index == 1)
                 moveCount = count - index - 1;
@@ -1258,7 +1258,7 @@ char CombatState::UpdateDetection(Actor* target /* src: GUESS (medium) */, Detec
         if (self->unk07 != 0) {
             *(char*)&self->unk08 = record->hasLOS;
             char flag = record->has360LOS;  // src: GUESS (low) flag byte from record
-            ((Struct_140857030_self*)self)->unk09 = flag;
+            ((Struct_140857030_self*)self)->targetAllAroundLOS = flag;
             ret = (unsigned char)(char)record->losValue;
             self->unk0C = ret;
             if (flag) {
@@ -1624,7 +1624,7 @@ bool CombatState::CheckTargetEngaged() {
 
     Struct_140856750_p* p = (Struct_140856750_p*)castState->combatController;
     Struct_140856750_q* q = p->blackboard;
-    return (g_CombatMagicCaster_IsCastBlocked_int & q->unk40) > 0;
+    return (g_CombatMagicCaster_IsCastBlocked_int & q->flags) > 0;
 }
 
 // sub_1408568a0  name: CombatState::AppendRecord  // src: GUESS (confidence: low) (appends a 0x20-byte record to BSTArray at self+0x80 via ReserveSlot)

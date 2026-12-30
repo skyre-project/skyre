@@ -13,7 +13,7 @@ namespace {
 struct Struct_1414e86a0_obj {
     long long unk00;  // 00
     unsigned char _pad_8[0x120];
-    long long unk128;  // 128
+    long long shaderProperty;  // 128  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414e86a0_obj) == 0x130, "Struct_1414e86a0_obj layout");
 }
@@ -34,7 +34,7 @@ extern "C" void sub_1414e86a0(s64* ctxValue /* src: GUESS (medium) */, Struct_14
     if (obj != 0) {
         if (((NiObject*)obj)->AsGeometry() != 0) {  // class: RECORDED (receiver seen in the original game)
             // stamp the attached record at +0x128 (obj[0x25]) with the context value
-            if (obj->unk128 != 0) *(long long*)&((BSShaderProperty*)obj->unk128)->fadeNode = *ctxValue;
+            if (obj->shaderProperty != 0) *(long long*)&((BSShaderProperty*)obj->shaderProperty)->fadeNode = *ctxValue;
             char* target = (char*)((BSGeometry*)obj)->AsMultiIndexTriShape();  // src: GUESS (medium); class: RECORDED (receiver seen in the original game)
             if (target != 0) {
                 sub_1415754b0(target, *ctxValue);

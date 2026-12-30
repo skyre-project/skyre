@@ -29,7 +29,7 @@ extern "C" char sub_14033ffb0(TESObjectREFR* self /* src: GUESS (medium) */, Opa
     }
     // Per-thread slot lookup; the byte at +0x600 is a debug flag gating the log call.
     ModuleTlsBlock* tlsData = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
-    if (tlsData->unk600)
+    if (tlsData->systemOutput)
         ConsoleLog_PrintLine(g_pConsoleLog, str_GetLightLevelF, level);
     return 1;
 }

@@ -14,7 +14,7 @@ namespace {
 // Struct_140186370_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140186370_a2 {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long data;  // 10  src: GUESS (low) (field of ExtraOcclusionPlaneRefData)
 };
 static_assert(sizeof(Struct_140186370_a2) == 0x18, "Struct_140186370_a2 layout");
 }
@@ -49,7 +49,7 @@ unsigned int ExtraOcclusionPlaneRefData::IsNotEqual_140186370(void* a2__p) {
     SKD_FN(140186370);
     const Struct_140186370_a2* rhs = (const Struct_140186370_a2*)a2__p;
     const int32_t* lhsWords = (const int32_t* const)this->data;
-    const int32_t* rhsWords = (const int32_t* const)rhs->unk10;
+    const int32_t* rhsWords = (const int32_t* const)rhs->data;
     if (!lhsWords) {
         if (!rhsWords)
             return (unsigned int)(bool)(false);

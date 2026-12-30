@@ -40,7 +40,7 @@ namespace {
 // Struct_140bfeaf0_binding: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140bfeaf0_binding {
     unsigned char _pad_0[0x18];
-    char* unk18;  // 18
+    char* animation;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bfeaf0_binding) == 0x20, "Struct_140bfeaf0_binding layout");
 }
@@ -184,7 +184,7 @@ char* hkaQuantizedAnimation::ctor(char* binding /* name src: FO4_PDB */, char* s
 char* hkaQuantizedAnimation::ctor_feaf0(char* binding /* name src: FO4_PDB */, long long skeleton /* name src: FO4_PDB */, char* transformParamsPerTrack /* name src: FO4_PDB */, char* floatParamsPerTrack /* name src: FO4_PDB */) {
     SKD_FN(140bfeaf0);
     char builderState[56];
-    ((void (*)(char* a, char* b, int))hkaAnimation_ctor)((char*)this, ((Struct_140bfeaf0_binding*)binding)->unk18, skeleton);
+    ((void (*)(char* a, char* b, int))hkaAnimation_ctor)((char*)this, ((Struct_140bfeaf0_binding*)binding)->animation, skeleton);
     *(void**)this = hkaQuantizedAnimation_vftable;
     this->data.data = nullptr;
     this->data.size = 0;

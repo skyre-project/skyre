@@ -5,7 +5,7 @@
 namespace {
 // Struct_14038c2c0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14038c2c0_self {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     char* buckets;  // 10  src: GUESS (medium)
 };
@@ -18,9 +18,9 @@ extern "C" void crt_NiFree(const char* a);  // 140eaca30
 
 extern "C" void sub_14038c2c0(Struct_14038c2c0_self* self /* src: GUESS (high) */) {
     try {
-        self->unk00 = NiTMap_char_bool_vftable;
+        self->vtbl = NiTMap_char_bool_vftable;
         NiTPointerMap_RemoveAll_8c780(self);
-        self->unk00 = NiTMapBase_DFALL_NiTMapItem_char_bool_char_bool_vftable;
+        self->vtbl = NiTMapBase_DFALL_NiTMapItem_char_bool_char_bool_vftable;
         NiTPointerMap_RemoveAll_8c780(self);
         // +0x10 holds the bucket buffer, freed after both base dtors run
         crt_NiFree(self->buckets);

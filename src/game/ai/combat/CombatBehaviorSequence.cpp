@@ -27,7 +27,7 @@ namespace {
 // Struct_14086f9e0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14086f9e0_obj {
     unsigned char _pad_0[0x138];
-    void* unk138;  // 138
+    void* currentNode;  // 138  src: GUESS (low) (field of CombatBehaviorThread)
 };
 static_assert(sizeof(Struct_14086f9e0_obj) == 0x140, "Struct_14086f9e0_obj layout");
 }
@@ -35,7 +35,7 @@ namespace {
 // Struct_14086f9e0_tlsBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14086f9e0_tlsBlock {
     unsigned char _pad_0[0x6A0];
-    Struct_14086f9e0_obj* unk6A0;  // 6A0
+    Struct_14086f9e0_obj* currentThread;  // 6A0  // src: LE_MAP (CombatBehaviorController::pCurrentThread)
 };
 static_assert(sizeof(Struct_14086f9e0_tlsBlock) == 0x6A8, "Struct_14086f9e0_tlsBlock layout");
 }
@@ -81,8 +81,8 @@ long long CombatBehaviorSequence::LoadGame(BGSLoadGameBuffer* buf /* src: GUESS 
         char* tlsBase = (char*)__readgsqword(0x58);  // src: GUESS (medium) (TLS block base via gs:[0x58])
         unsigned long long tlsSlot = g_tls_index;  // src: GUESS (medium) (index into TLS array)
         Struct_14086f9e0_tlsBlock* tlsBlock = (Struct_14086f9e0_tlsBlock*)*(char**)(tlsBase + tlsSlot * 8);  // src: GUESS (medium) (per-thread block)
-        Struct_14086f9e0_obj* obj = tlsBlock->unk6A0;  // src: GUESS (low) (object held at block +0x6a0)
-        Opaque_14086f9e0_inner* inner = (Opaque_14086f9e0_inner*)obj->unk138;  // src: GUESS (low) (sub-object at +0x138)
+        Struct_14086f9e0_obj* obj = tlsBlock->currentThread;  // src: GUESS (low) (object held at block +0x6a0)
+        Opaque_14086f9e0_inner* inner = (Opaque_14086f9e0_inner*)obj->currentNode;  // src: GUESS (low) (sub-object at +0x138)
         Opaque_14086f9e0_outValue* outValue = 0;  // src: GUESS (medium) (stack out-slot shared by both helpers)
         buf->LoadStringA_140637c30(&outValue);
         *result = CombatBehaviorTreeNode_FindChildIndex(inner, &outValue);

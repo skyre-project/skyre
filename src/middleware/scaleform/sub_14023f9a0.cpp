@@ -6,9 +6,9 @@ namespace {
 // Struct_14023f9a0_v: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14023f9a0_v {
     unsigned char _pad_0[0x1A];
-    unsigned char unk1A;  // 1A
+    unsigned char formType;  // 1A  src: GUESS (medium)
     unsigned char _pad_1B[0x195];
-    unsigned char unk1B0[0x8];  // 1B0  src: SHAPE (embedded object: address only)
+    unsigned char bipedForm[0x8];  // 1B0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14023f9a0_v) == 0x1B8, "Struct_14023f9a0_v layout");
 }
@@ -18,7 +18,7 @@ extern "C" bool BGSBipedObjectForm_FillsBipedSlot(char* p, unsigned int v);  // 
 // virtual: its callers may test eax). The value in al is unchanged.
 extern "C" unsigned int sub_14023f9a0(_A0x3f954fdf__GetArmorInSlotFunctor* self, char** itemRef /* src: GUESS (medium) */) {
     Struct_14023f9a0_v* v = (Struct_14023f9a0_v*)*itemRef;
-    if (v->unk1A == 0x1A && BGSBipedObjectForm_FillsBipedSlot((char*)&v->unk1B0, self->unk08)) {
+    if (v->formType == 0x1A && BGSBipedObjectForm_FillsBipedSlot((char*)&v->bipedForm, self->unk08)) {
         self->unk10 = v;
     }
     return (unsigned int)(bool)(self->unk10 == nullptr);

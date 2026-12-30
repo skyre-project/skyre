@@ -88,8 +88,8 @@ namespace {
 // Struct_140829e10_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140829e10_self {
     unsigned char _pad_0[0x30];
-    float unk30;                        // 30
-    float unk34;                        // 34
+    float requiredMult;                        // 30  src: GUESS (low) (field of CombatInventoryResourceManager)
+    float regenTime;                        // 34  src: GUESS (low) (field of CombatInventoryResourceManager)
 };
 static_assert(sizeof(Struct_140829e10_self) == 0x38, "Struct_140829e10_self layout");
 }
@@ -231,8 +231,8 @@ char CombatInventoryResourceManager::DecayTargetRecord(CombatInventoryItem* targ
     if (target->GetResource(&index)) {
         Struct_140824bb0* record = (Struct_140824bb0*)CombatInventoryResourceManager_GetActorValueEntry(self, target, index);  // src: GUESS (medium)
         float value = record->remainingAmount;  // src: GUESS (medium)
-        if (delta * ((Struct_140829e10_self*)self)->unk30 >= value &&
-            delta >= record->maxAmount * ((Struct_140829e10_self*)self)->unk34)
+        if (delta * ((Struct_140829e10_self*)self)->requiredMult >= value &&
+            delta >= record->maxAmount * ((Struct_140829e10_self*)self)->regenTime)
             return 0;
         record->remainingAmount = value - delta;
     }

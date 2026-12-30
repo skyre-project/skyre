@@ -11,8 +11,8 @@ namespace {
 // Struct_14125a980_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14125a980_a1 {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* statusOut;                        // 08  src: GUESS (medium)
+    void* contentOut;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14125a980_a1) == 0x18, "Struct_14125a980_a1 layout");
 }
@@ -20,7 +20,7 @@ extern "C" char* BSPlatform_BSUserContent_assign(void* a1, void* a2);  // 14125f
 
 extern "C" void sub_14125a980(Struct_14125a980_a1* object /* src: GUESS (low) */, int* status /* src: GUESS (low) */, Opaque_14125a980_a3* unusedArg /* src: GUESS (low) */, Opaque_14125a980_a4* source /* src: GUESS (low) */) {
     int v = *status;
-    *(int*)object->unk08 = v;
+    *(int*)object->statusOut = v;
     if (!v)
-        BSPlatform_BSUserContent_assign(object->unk10, source);
+        BSPlatform_BSUserContent_assign(object->contentOut, source);
 }

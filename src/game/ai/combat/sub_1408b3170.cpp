@@ -8,7 +8,7 @@ namespace {
 // Struct_1408b3170_oldRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408b3170_oldRef {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408b3170_oldRef) == 0xC, "Struct_1408b3170_oldRef layout");
 }
@@ -33,7 +33,7 @@ extern "C" void* sub_1408b3170(Struct_1408b3170_slot* slot /* src: GUESS (medium
         slot->ref = newRef;
         if (oldRef) {
             // Drop the old reference; destroy the object when its count reaches zero.
-            newRef = (CombatProjectileAimController*)(unsigned long long)(unsigned)_InterlockedExchangeAdd((volatile long*)&oldRef->unk08, -1);
+            newRef = (CombatProjectileAimController*)(unsigned long long)(unsigned)_InterlockedExchangeAdd((volatile long*)&oldRef->refCount, -1);
             if ((unsigned)(unsigned long long)newRef == 1)
                 return ((void* (*)(void*))(*(const NiRefObject_vtbl**)oldRef)->DeleteThis)(oldRef);
         }

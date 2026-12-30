@@ -13,7 +13,7 @@ static_assert(sizeof(Struct_1404f3b00_unk00_el) == 0x30, "Struct_1404f3b00_unk00
 namespace {
 // Struct_1404f3b00_array: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404f3b00_array {
-    Struct_1404f3b00_unk00_el* unk00;  // 00
+    Struct_1404f3b00_unk00_el* entries;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404f3b00_array) == 0x8, "Struct_1404f3b00_array layout");
 }
@@ -25,7 +25,7 @@ extern "C" long long sub_1404f3b00(Struct_1404f3b00_array* array /* src: GUESS (
     long long lastResult;  // src: GUESS (high) returned at the end
     if (count) {
         u64 remainingCount = count;  // src: GUESS (medium)
-        char* entry = (char*)(array->unk00)[index].unk00;  // src: GUESS (medium) element stride 0x30
+        char* entry = (char*)(array->entries)[index].unk00;  // src: GUESS (medium) element stride 0x30
         do {
             lastResult = BSPathingLocation_ctor_b65c0(entry);  // src: GUESS (low)
             entry += 0x30;

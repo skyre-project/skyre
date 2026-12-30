@@ -30,7 +30,7 @@ namespace {
 // Struct_140fa30f0_newMeshes: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140fa30f0_newMeshes {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char _refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of NiNode)
 };
 static_assert(sizeof(Struct_140fa30f0_newMeshes) == 0x10, "Struct_140fa30f0_newMeshes layout");
 }
@@ -47,7 +47,7 @@ static_assert(sizeof(Struct_140fa34f0_meshAtIndex) == 0xC, "Struct_140fa34f0_mes
 namespace {
 // Struct_140fa3b50_embedded: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fa3b50_embedded {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned long long entries;           // 08  src: GUESS (low)
     unsigned int unk10;                 // 10
     unsigned int unk14;                 // 14
@@ -274,7 +274,7 @@ namespace {
 // Struct_140fa3690_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fa3690_entry {
     unsigned char _pad_0[0xF4];
-    unsigned int unkF4;  // F4
+    unsigned int flags;  // F4  src: GUESS (low) (field of NiAVObject)
 };
 static_assert(sizeof(Struct_140fa3690_entry) == 0xF8, "Struct_140fa3690_entry layout");
 }
@@ -419,9 +419,9 @@ namespace {
 // Struct_140fa3700_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fa3700_a1 {
     unsigned char _pad_0[0xC0];
-    void* unkC0;  // C0
+    void* pools;  // C0  src: GUESS (medium)
     unsigned char _pad_C8[0x2];
-    unsigned short unkCA;  // CA
+    unsigned short poolCount;  // CA  src: GUESS (medium)
     unsigned char _pad_CC[0x4];
 };
 static_assert(sizeof(Struct_140fa3700_a1) == 0xD0, "Struct_140fa3700_a1 layout");
@@ -514,7 +514,7 @@ long long NiMeshPSysData::SetParticleMeshes(NiStream* stream /* src: GUESS (medi
     if ((volatile long*)oldMeshes != (volatile long*)newMeshes) {
         // Take a reference on the new object before dropping the old one.
         if (newMeshes)
-            _InterlockedIncrement((volatile long*)((Struct_140fa30f0_newMeshes*)newMeshes)->unk08);
+            _InterlockedIncrement((volatile long*)((Struct_140fa30f0_newMeshes*)newMeshes)->_refCount);
         *(long long*)&this->particleMeshes = newMeshes;
         if (oldMeshes) {
             newMeshes = (unsigned int)_InterlockedExchangeAdd((volatile long*)&oldMeshes->_refCount, -1);
@@ -733,7 +733,7 @@ NiMeshPSysData* NiMeshPSysData::Construct() {
     embedded->unk10 = 0;
     embedded->unk14 = 0x10000;
     embedded->entries = 0;
-    embedded->unk00 = NiTPrimitiveArray_NiTObjectArray_NiPointer_NiAVObject_Ptr_vftable;
+    embedded->vtbl = NiTPrimitiveArray_NiTObjectArray_NiPointer_NiAVObject_Ptr_vftable;
     return this;
 }
 
@@ -844,7 +844,7 @@ int NiMeshPSysData::ResolveAddedParticles() {
             uint8_t** table = (uint8_t**)owner->children.data;
             Struct_140fa3690_entry* entry = (Struct_140fa3690_entry*)table[i];
             if (entry) {
-                entry->unkF4 &= ~1u;
+                entry->flags &= ~1u;
             }
             ++i;
         } while (static_cast<uint32_t>(i) <
@@ -942,7 +942,7 @@ NiMeshPSysData* NiMeshPSysData::Create() {
 void* NiMeshPSysData::GetPool(uint32_t index /* src: GUESS (medium) */) {
     SKD_FN(140fa3700);
     Struct_140fa3700_a1* meshData = (Struct_140fa3700_a1*)this;
-    if (index < meshData->unkCA)
-        return ((void**)meshData->unkC0)[index];
+    if (index < meshData->poolCount)
+        return ((void**)meshData->pools)[index];
     return nullptr;
 }

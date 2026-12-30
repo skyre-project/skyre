@@ -228,7 +228,7 @@ namespace {
 // Struct_1409847c0_it: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_1409847c0_it {
     unsigned char _pad_0[0x18];
-    float unk18;  // 18
+    float distanceSquared;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1409847c0_it) == 0x20, "Struct_1409847c0_it layout");
@@ -240,7 +240,7 @@ namespace {
 struct Struct_1409847c0_cur {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x14];
-    float unk18;  // 18
+    float distanceSquared;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1409847c0_cur) == 0x20, "Struct_1409847c0_cur layout");
@@ -600,9 +600,9 @@ void SubtitleManager::ApplyDistanceCheck() {
                 };  // stackobj: retail rsp0-0x70 next 0x18 room 0x38; sub_1402f0b70 touches 0x18 through it
                 const float* playerPos = (const float*)((TESObjectREFR*)g_pPlayer)->GetWorldLocation(pos1);
                 const float* speakerPos = (const float*)ptr->GetWorldLocation(pos2);
-                it->unk18 = BGSWorldLocation_GetDistanceSquared(speakerPos, playerPos);
+                it->distanceSquared = BGSWorldLocation_GetDistanceSquared(speakerPos, playerPos);
             } else {
-                *(unsigned int*)&it->unk18 = 0x7F7FFFFF;
+                *(unsigned int*)&it->distanceSquared = 0x7F7FFFFF;
             }
             ++it;
         }

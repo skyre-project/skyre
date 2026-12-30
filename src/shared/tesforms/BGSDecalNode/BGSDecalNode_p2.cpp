@@ -23,7 +23,7 @@ extern "C" void sub_140203750(void*, void*, bool);
 namespace {
 // Struct_1402033e0_decalArr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402033e0_decalArr {
-    void* unk00;  // 00
+    void* elements;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
@@ -64,12 +64,12 @@ long long* BGSDecalNode::RemoveDecal_1402033e0(long long val /* src: GUESS (medi
     s64 outVal;  // src: GUESS (low)
 
     *(unsigned int*)&erased = 0;
-    long long* cursor = (this->decals.size != 0) ? (long long*)decalArr->unk00 : nullptr;  // src: GUESS (high)
+    long long* cursor = (this->decals.size != 0) ? (long long*)decalArr->elements : nullptr;  // src: GUESS (high)
 
     for (int scanning = 1;;) {
         unsigned int count = decalArr->count;  // src: GUESS (medium)
         loopFlags |= 1;
-        long long* arrEnd = count ? ((long long*)decalArr->unk00 + count) : nullptr;  // src: GUESS (medium)
+        long long* arrEnd = count ? ((long long*)decalArr->elements + count) : nullptr;  // src: GUESS (medium)
         if (cursor == arrEnd || scanning != 1)
             break;
         loopFlags &= ~1u;

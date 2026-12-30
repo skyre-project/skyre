@@ -84,7 +84,7 @@ namespace {
 // Struct_140ee0680_nw: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ee0680_nw {
     unsigned char _pad_0[0x8];
-    int unk08;                          // 08
+    int _refCount;                          // 08  src: GUESS (low) (field of NiCollisionObject)
 };
 static_assert(sizeof(Struct_140ee0680_nw) == 0xC, "Struct_140ee0680_nw layout");
 }
@@ -124,7 +124,7 @@ namespace {
 // Struct_1402f7700_referenced: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402f7700_referenced {
     unsigned char _pad_0[0x4C];
-    unsigned int unk4C;                 // 4C
+    unsigned int filterInfo;                 // 4C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402f7700_referenced) == 0x50, "Struct_1402f7700_referenced layout");
 }
@@ -133,7 +133,7 @@ namespace {
 // Struct_1402f7700_query: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402f7700_query {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
+    void* foundRefObject;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402f7700_query) == 0x10, "Struct_1402f7700_query layout");
 }
@@ -142,7 +142,7 @@ namespace {
 // Struct_1404051e0_target: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404051e0_target {
     unsigned char _pad_0[0x160];
-    unsigned char unk160;               // 160
+    unsigned char motionType;               // 160  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1404051e0_target) == 0x161, "Struct_1404051e0_target layout");
 }
@@ -289,7 +289,7 @@ namespace {
 // Struct_1402d55d0_tlsBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402d55d0_tlsBlock {
     unsigned char _pad_0[0x768];
-    unsigned int tls;                // 768  src: GUESS (medium)
+    unsigned int memContext;                // 768  // src: LE_MAP (etMemContextS)
     unsigned char _pad_76C[0x4];
 };
 static_assert(sizeof(Struct_1402d55d0_tlsBlock) == 0x770, "Struct_1402d55d0_tlsBlock layout");
@@ -299,7 +299,7 @@ namespace {
 // Struct_1406b8be0_flagged: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406b8be0_flagged {
     unsigned char _pad_0[0x18];
-    unsigned short unk18;               // 18
+    unsigned short flags;               // 18  src: GUESS (low) (field of bhkNiCollisionObject)
     unsigned char _pad_1A[0x6];
 };
 static_assert(sizeof(Struct_1406b8be0_flagged) == 0x20, "Struct_1406b8be0_flagged layout");
@@ -385,7 +385,7 @@ namespace {
 struct Struct_140ee0a60_child {
     void* unk00;                        // 00
     unsigned char _pad_8[0x38];
-    void* unk40;                        // 40
+    void* next;                        // 40  src: GUESS (low) (field of NiTimeController)
 };
 static_assert(sizeof(Struct_140ee0a60_child) == 0x48, "Struct_140ee0a60_child layout");
 }
@@ -761,7 +761,7 @@ namespace {
 // Struct_140ee1080_node: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ee1080_node {
     unsigned char _pad_0[0x11];
-    unsigned char unk11[0x7];           // 11  src: SHAPE (embedded object: address only)
+    unsigned char flags[0x7];           // 11  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ee1080_node) == 0x18, "Struct_140ee1080_node layout");
 }
@@ -888,17 +888,17 @@ int NiAVObject::QueueParticleUpdate() {
     BSRecursiveLock_Lock((unsigned*)&g_ProcessDeferredDispatch_lock, 0);
     ModuleTlsBlock** tlsSlots = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (low)
     Struct_1402d55d0_tlsBlock* tlsBlock = (Struct_1402d55d0_tlsBlock*)tlsSlots[g_tls_index];  // src: GUESS (medium) (per-thread block from TLS index)
-    unsigned savedTls = tlsBlock->tls;  // src: GUESS (low) (per-thread guard word)
-    tlsBlock->tls = savedTls;
+    unsigned savedTls = tlsBlock->memContext;  // src: GUESS (low) (per-thread guard word)
+    tlsBlock->memContext = savedTls;
     unsigned count = g_ClearFormCaches_BSTArrayBase;  // src: GUESS (medium) (array element count)
     unsigned result = 0;  // src: GUESS (low) (return value, becomes thread id / result)
     if (count < 0xC8) {
         if (this) {
             _InterlockedIncrement((volatile long*)&this->_refCount);
-            savedTls = tlsBlock->tls;
+            savedTls = tlsBlock->memContext;
             count = g_ClearFormCaches_BSTArrayBase;
         }
-        tlsBlock->tls = savedTls;
+        tlsBlock->memContext = savedTls;
         unsigned foundIdx = 0xFFFFFFFF;  // src: GUESS (medium) (index of this in array, or -1)
         unsigned idx = 0;  // src: GUESS (medium) (scan index)
         if (count) {
@@ -1075,9 +1075,9 @@ unsigned long long NiAVObject::FindCollisionObjectByLayer(unsigned int* query /*
             hkReferencedObject* referenced = refObj->referencedObject;  // src: GUESS (low)
             unsigned int nodeWord = 0;  // src: GUESS (medium) -- +0x4c word of the referenced object
             if (referenced)
-                nodeWord = ((Struct_1402f7700_referenced*)referenced)->unk4C;
+                nodeWord = ((Struct_1402f7700_referenced*)referenced)->filterInfo;
             if (((nodeWord >> 8) & 0x1f) == query[0]) {
-                ((Struct_1402f7700_query*)query)->unk08 = refObj;
+                ((Struct_1402f7700_query*)query)->foundRefObject = refObj;
                 found = 1;
             }
         }
@@ -1146,7 +1146,7 @@ char NiAVObject::HasActiveCollisionInTree() {
             hkReferencedObject* target = refObj->referencedObject; // src: GUESS (low)
             if (target) {
                 // state byte at +0x160: 4 and 5 are skipped
-                if (((Struct_1404051e0_target*)target)->unk160 != 4 && ((Struct_1404051e0_target*)target)->unk160 != 5)
+                if (((Struct_1404051e0_target*)target)->motionType != 4 && ((Struct_1404051e0_target*)target)->motionType != 5)
                     return 1;
             }
         }
@@ -1219,7 +1219,7 @@ unsigned long long NiAVObject::ClearNodeFlagRecursive(void* ctx /* src: GUESS (l
   if (subObj != 0) {
     Struct_1406b8be0_flagged* flagged = (Struct_1406b8be0_flagged*)subObj->AsBhkNiCollisionObject();  // src: GUESS (low)
     // clear flag bit 0x400 in the returned object's flags word
-    if (flagged != 0) flagged->unk18 = flagged->unk18 & 0xfbff;
+    if (flagged != 0) flagged->flags = flagged->flags & 0xfbff;
   }
   Struct_1402241a0_node* node = (Struct_1402241a0_node*)this->AsNode();  // src: GUESS (low)
   if (node != 0) {
@@ -1361,7 +1361,7 @@ void NiAVObject::LinkObject(NiStream* stream) {
   Struct_140ee0680_nw* nw = (Struct_140ee0680_nw*)NiStream_GetObjectFromLinkID(stream);
   NiCollisionObject* old = this->collisionObject;
   if (((char*)old) != (char*)nw) {
-    if (nw) _InterlockedIncrement((volatile long*)&nw->unk08);
+    if (nw) _InterlockedIncrement((volatile long*)&nw->_refCount);
     *(char**)&this->collisionObject = (char*)nw;
     if (old) {
       if (_InterlockedExchangeAdd((volatile long*)&old->_refCount, -1) == 1)
@@ -1452,7 +1452,7 @@ void NiAVObject::SetSelectiveUpdateFlags(bool* needsUpdateOut /* src: GUESS (hig
     if (child) {
         // vfunc 0x148 is a match predicate on each child; stop at the first child that returns true
         while (!((unsigned char(*)(void*))((void**)child->unk00)[0x148 / 8])(child)) {
-            child = (Struct_140ee0a60_child*)child->unk40;
+            child = (Struct_140ee0a60_child*)child->next;
             if (!child) goto L4;
         }
         goto L6;
@@ -1853,7 +1853,7 @@ unsigned int NiAVObject::SetCollisionFlagRecursive(unsigned int* flagPtr /* src:
   NiCollisionObject* collision = self->collisionObject;  // src: GUESS (high) -- collision object at +0x40
   if (collision != 0) {
     Struct_1406b8be0_flagged* subObject = (Struct_1406b8be0_flagged*)collision->AsBhkNiCollisionObject();  // src: GUESS (medium) -- vt[18] result
-    if (subObject != 0) subObject->unk18 = subObject->unk18 | 0x40;
+    if (subObject != 0) subObject->flags = subObject->flags | 0x40;
   }
   result = *flagPtr;
   if (result == 2) return 0;
@@ -2200,7 +2200,7 @@ char NiAVObject::ShouldMandatoryUpdate() {
     while (node) {
         if (flagged)
             break;
-        flagged = *((unsigned char*)((Struct_140ee1080_node*)node)->unk11) & 1;
+        flagged = *((unsigned char*)((Struct_140ee1080_node*)node)->flags) & 1;
         node = node->next;
     }
     return flagged;

@@ -11,7 +11,7 @@ struct Struct_140467a20_node;
 namespace {
 // Struct_140467a20_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140467a20_node {
-    unsigned long long unk00;           // 00
+    unsigned long long key;           // 00  src: GUESS (medium)
     void* handler;                        // 08  src: GUESS (low)
     Struct_140467a20_node* next;       // 10  src: GUESS (medium)
 };
@@ -39,7 +39,7 @@ extern "C" long long sub_140467a20(void) {
     unsigned long long key = BGSProcedureTyped_BGSProcedureBase_kProcedureEscortParamTypes_ProcedureTypeName;  // src: GUESS (high)
     // Walk the chain until the key matches or the sentinel at self+0x18 is reached.
     do {
-        if (node->unk00 == key)
+        if (node->key == key)
             goto found;
         node = node->next;
     } while ((char*)node != (char*)self->endMarker);

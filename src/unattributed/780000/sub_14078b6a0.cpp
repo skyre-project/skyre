@@ -9,7 +9,7 @@ struct Struct_14078b6a0_self {
     unsigned char _pad_0[0x8];
     void* entries;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14078b6a0_self) == 0x20, "Struct_14078b6a0_self layout");
 }
@@ -22,7 +22,7 @@ extern "C" void BSScrapArrayAllocator_Deallocate(void* arr /* src: GUESS (low) *
 extern "C" void* sub_14078b6a0(Struct_14078b6a0_self* self /* src: GUESS (medium) */) {
     try {
         char** entries = (char**)self->entries;  // src: GUESS (medium)
-        unsigned* count = (unsigned*)&self->unk18;  // src: GUESS (medium)
+        unsigned* count = (unsigned*)&self->count;  // src: GUESS (medium)
         if (entries) {
             if (*count) {
                 unsigned remaining = *count;  // src: GUESS (medium)

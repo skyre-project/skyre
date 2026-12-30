@@ -40,7 +40,7 @@ namespace {
 struct Struct_140520ba0_prevOut {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140520ba0_prevOut) == 0x18, "Struct_140520ba0_prevOut layout");
@@ -64,13 +64,13 @@ extern "C" char sub_140520ba0(Struct_14051faa0* owner /* src: GUESS (medium) */,
         *outPtr = newOwned;
         if (prevOut) {
             // Drop the reference the out-pointer held; release when the count reaches zero.
-            long rc = prevOut->unk10;  // src: GUESS (low)
+            long rc = prevOut->refCount;  // src: GUESS (low)
             long expRc;  // src: GUESS (low)
             long newRc;  // src: GUESS (low)
             do {
                 expRc = rc;
                 newRc = rc - 0x1000;
-                rc = _InterlockedCompareExchange((volatile long*)&prevOut->unk10, rc - 0x1000, rc);
+                rc = _InterlockedCompareExchange((volatile long*)&prevOut->refCount, rc - 0x1000, rc);
             } while (rc != expRc);
             if ((newRc & 0xFFFFF000) == 0)
                 ((PolymorphicObject*)prevOut)->DeletingDtor(1);

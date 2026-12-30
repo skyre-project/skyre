@@ -74,7 +74,7 @@ BSEventNotifyControl PathManagerPositionPlayerAdapter::ProcessEvent(PositionPlay
     SKD_FN(140650a10);
     unsigned slot = g_tls_index;  // TLS slot index for this module (src: GUESS (low))
     ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)*((void**)__readgsqword(0x58) + slot);  // src: GUESS (low)
-    int* tagSlot = (int*)&tlsBase->allocTag;  // per-thread tag word, saved and restored by TagScope (src: GUESS (low))
+    int* tagSlot = (int*)&tlsBase->memContext;  // per-thread tag word, saved and restored by TagScope (src: GUESS (low))
     TagScope scope(tagSlot);  // src: GUESS (low)
     if (*((int*)cmd) == 1) {
         // command 1: mark the singleton's flag byte on
@@ -116,7 +116,7 @@ BSEventNotifyControl PathManagerPositionPlayerAdapter::HandleEvent() {
 BSEventNotifyControl PathManagerPositionPlayerAdapter::ProcessTESWaitStartEvent() {
     SKD_FN(140650b50);
     ModuleTlsBlock** threadLocals = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium)
-    int* tagField = (int*)&threadLocals[(*(int*)&g_tls_index)]->allocTag;  // src: GUESS (medium)
+    int* tagField = (int*)&threadLocals[(*(int*)&g_tls_index)]->memContext;  // src: GUESS (medium)
     TagScope_140650b50 tagGuard(tagField);  // src: GUESS (medium)
     Struct_140650a90* pathingMgr = (Struct_140650a90*)BSPathManager_GetSingleton();  // src: GUESS (medium) (known name PathingManager::GetSingleton)
     pathingMgr->isPaused = 1;

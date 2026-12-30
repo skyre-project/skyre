@@ -45,7 +45,7 @@ namespace {
 struct TagScope {
     int* slot;  // src: GUESS (low)
     int old;  // src: GUESS (low)
-    TagScope(char* tls /* src: GUESS (low) */) : slot((int*)&((ModuleTlsBlock*)tls)->allocTag), old(*slot) { *slot = 0x65; }
+    TagScope(char* tls /* src: GUESS (low) */) : slot((int*)&((ModuleTlsBlock*)tls)->memContext), old(*slot) { *slot = 0x65; }
     ~TagScope() { *slot = old; }
 };
 }

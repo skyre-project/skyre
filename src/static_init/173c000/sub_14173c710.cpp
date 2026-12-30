@@ -8,7 +8,7 @@ namespace {
 // Struct_14173c710_a0: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 1 accesses, class not known)
 struct Struct_14173c710_a0 {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
+    void* next;                        // 08  src: GUESS (medium)
 };
 }
 extern "C" char DAT_1417e1850[];
@@ -27,7 +27,7 @@ extern "C" void* sub_14173c710() {
             break;
         void* obj = *listCell;
         ((PolymorphicObject*)obj)->DeletingDtor(1);
-        listCell = (void**)((Struct_14173c710_a0*)listCell)->unk08;
+        listCell = (void**)((Struct_14173c710_a0*)listCell)->next;
     } while (listCell);
     for (void* i = DAT_142076658; i; DAT_142076658 = i) {
         void** p = (void**)i + 1;

@@ -7,7 +7,7 @@
 namespace {
 // Struct_140d1ef30_r: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d1ef30_r {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     void* pBuffer;                        // 10  src: GUESS (low) (field of GASActionBufferData)
@@ -26,8 +26,8 @@ extern "C" GASActionBufferData* sub_140d1ef30() {
     Struct_140d1ef30_r* r = (Struct_140d1ef30_r*)obj->vtbl->Alloc_A(obj, 0x28u, 0);
     if (!r)
         return nullptr;
-    r->unk00 = GRefCountImplCore_vftable;
-    r->unk00 = GASActionBufferData_vftable;
+    r->vtbl = GRefCountImplCore_vftable;
+    r->vtbl = GASActionBufferData_vftable;
     r->pBuffer = 0;
     r->BufferLen = 0;
     r->unk20 = 0;

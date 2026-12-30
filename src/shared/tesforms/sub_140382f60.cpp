@@ -8,7 +8,7 @@ namespace {
 // Struct_140382f60_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140382f60_self {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140382f60_self) == 0x18, "Struct_140382f60_self layout");
@@ -26,7 +26,7 @@ extern "C" void sub_140382f60(Struct_140382f60_self* self /* src: GUESS (low) */
                 // recurse into the left partition before advancing
                 sub_140382f60(self, data, cur, split - 1);
             // count at +0x10 bounds the walk
-            if (split >= self->unk10 - 1)
+            if (split >= self->count - 1)
                 break;
             cur = split + 1;
         } while (split + 1 < hi);

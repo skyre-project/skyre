@@ -7,8 +7,8 @@ namespace {
 // Struct_140b428c0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b428c0_a1 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x10];          // 10  src: SHAPE (embedded object: address only)
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
+    unsigned char indices[0x10];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char vertexCounts[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b428c0_a1) == 0x28, "Struct_140b428c0_a1 layout");
 }
@@ -25,7 +25,7 @@ extern "C" int hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);
 
 }  // namespace
 extern "C" void sub_140b428c0(Struct_140b428c0_a1* self /* src: GUESS (medium) */, const unsigned short* idxSrc /* src: GUESS (medium) */, int vertCount /* src: GUESS (medium) */) {
-    ArrData* countsArr = (ArrData*)&self->unk20;
+    ArrData* countsArr = (ArrData*)&self->vertexCounts;
     if (countsArr->size == (countsArr->cap & 0x3FFFFFFF)) {
         hkArrayUtil_reserveMore((void***)&hkContainerHeapAllocator_s_alloc, countsArr, 1);
     }
@@ -33,7 +33,7 @@ extern "C" void sub_140b428c0(Struct_140b428c0_a1* self /* src: GUESS (medium) *
     ++countsArr->size;
 
     if (vertCount > 0) {
-        ArrData* idxArr = (ArrData*)&self->unk10;
+        ArrData* idxArr = (ArrData*)&self->indices;
         long long count = (unsigned int)vertCount;
         do {
             unsigned short val = *idxSrc;

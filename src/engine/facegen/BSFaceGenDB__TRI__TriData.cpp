@@ -17,7 +17,7 @@ namespace {
 // Struct_140428120_sharedRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140428120_sharedRef {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140428120_sharedRef) == 0xC, "Struct_140428120_sharedRef layout");
 }
@@ -99,7 +99,7 @@ char* BSFaceGenDB__TRI__TriData::TriData(FutBinaryFileC* src /* src: GUESS (medi
     NiRefObject* oldRef = (NiRefObject*)self->morphData;  // src: GUESS (medium)
     if ((char*)oldRef != (char*)sharedRef) {
         if (sharedRef)
-            _InterlockedIncrement((volatile long*)&sharedRef->unk08);
+            _InterlockedIncrement((volatile long*)&sharedRef->refCount);
         *(char**)&self->morphData = (char*)sharedRef;
         if (oldRef && _InterlockedExchangeAdd((volatile long*)&oldRef->_refCount, -1) == 1)
             oldRef->DeleteThis();

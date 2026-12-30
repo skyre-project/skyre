@@ -8,7 +8,7 @@ namespace {
 // Struct_14094bb30_DAT_143230778: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14094bb30_DAT_143230778 {
     unsigned char _pad_0[0x9C0];
-    void* unk9C0;  // 9C0
+    void* skills;  // 9C0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14094bb30_DAT_143230778) == 0x9C8, "Struct_14094bb30_DAT_143230778 layout");
 }
@@ -78,7 +78,7 @@ extern "C" void sub_14094bb30(FxDelegateArgs* self) {
     if (g_noCreationsDownloadedCallback_Run_int == -1) {
         if (g_pPlayer) {
             level = Actor_GetLevel(g_pPlayer);
-            CharacterProgression_GetLevelInfo((unsigned int**)((Struct_14094bb30_DAT_143230778*)g_pPlayer)->unk9C0, &currentXp, &totalXp);
+            CharacterProgression_GetLevelInfo((unsigned int**)((Struct_14094bb30_DAT_143230778*)g_pPlayer)->skills, &currentXp, &totalXp);
         }
     } else {
         level = g_noCreationsDownloadedCallback_Run_int;

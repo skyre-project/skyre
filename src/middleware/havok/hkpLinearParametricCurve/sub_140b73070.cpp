@@ -13,7 +13,7 @@ namespace {
 // Struct_140b73070_curve: the part of the curve this function reads; src: SHAPE (class not known)
 struct Struct_140b73070_curve {
     unsigned char _pad_0[0x20];
-    __m128 unk20;  // 20  // src: GUESS (low) (vector crossed with the tangent when the tangent is not near the fixed axis)
+    __m128 upVector;  // 20  // src: GUESS (low) (vector crossed with the tangent when the tangent is not near the fixed axis); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b73070_curve) == 0x30, "Struct_140b73070_curve layout");
 
@@ -80,7 +80,7 @@ extern "C" long long sub_140b73070(Struct_140b73070_curve* self /* src: GUESS (h
         __m128 pickB = _mm_cmplt_ps(aLen, bLen);
         _mm_store_ps(&out->x, _mm_or_ps(_mm_and_ps(pickB, b), _mm_andnot_ps(pickB, a)));
     } else {
-        _mm_store_ps(&out->x, Cross(tangent, self->unk20));
+        _mm_store_ps(&out->x, Cross(tangent, self->upVector));
     }
 
     // Normalise the stored result; a zero vector stays zero.

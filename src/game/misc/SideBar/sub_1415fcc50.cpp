@@ -14,9 +14,9 @@ namespace {
 // Struct_1415fcc50_r: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415fcc50_r {
     unsigned char _pad_0[0xC];
-    float unk0C;  // 0C
+    float left;  // 0C  src: GUESS (low) (field of ArrowScroller)
     unsigned char _pad_10[0x4];
-    float unk14;  // 14
+    float right;  // 14  src: GUESS (low) (field of ArrowScroller)
 };
 static_assert(sizeof(Struct_1415fcc50_r) == 0x18, "Struct_1415fcc50_r layout");
 }
@@ -263,7 +263,7 @@ done3:
     sub_1415ebed0((char*)self->downArrow, (char*)&fn);
 
     Struct_1415fcc50_r* r = (Struct_1415fcc50_r*)self->upArrow;
-    r->unk0C += 10.0f;
-    r->unk14 += 10.0f;
+    r->left += 10.0f;
+    r->right += 10.0f;
     self->dividerRow = 9;
 }

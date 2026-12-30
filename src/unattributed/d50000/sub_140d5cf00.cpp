@@ -14,7 +14,7 @@ static_assert(sizeof(Struct_140d5cf00_unk00) == 0x40, "Struct_140d5cf00_unk00 la
 namespace {
 // Struct_140d5cf00_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d5cf00_self {
-    Struct_140d5cf00_unk00* unk00;  // 00
+    Struct_140d5cf00_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x54];
     int key;  // 5C  src: GUESS (low)
 };
@@ -45,7 +45,7 @@ static_assert(sizeof(Struct_140d5cf00_entry) == 0x68, "Struct_140d5cf00_entry la
 extern "C" void* GFxTimelineSnapshot_Add(Struct_140d5b7b0* a, int b);
 
 extern "C" void* sub_140d5cf00(Struct_140d5cf00_self* self, Struct_140d5b7b0* container /* src: GUESS (medium) */, int value /* src: GUESS (medium) */) {
-    (*(void (**)(void*, const char*))(self->unk00)->unk38)(self, "\n");
+    (*(void (**)(void*, const char*))(self->vtbl)->unk38)(self, "\n");
     long long remaining = container->entryCount;  // src: GUESS (medium) element count
     long long lo = 0;  // src: GUESS (high) binary-search base index
     int key = self->key;  // src: GUESS (high) key read from self+0x5c

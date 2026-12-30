@@ -11,7 +11,7 @@ namespace {
 // Struct_14093e9d0_child: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14093e9d0_child {
     unsigned char _pad_0[0x18];
-    float unk18;  // 18
+    float scale;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14093e9d0_child) == 0x1C, "Struct_14093e9d0_child layout");
 }
@@ -43,7 +43,7 @@ void Inventory3DManager::UpdateModelTransform(float** objPtr /* src: GUESS (medi
     }
     float extent = scaleFactor * this->itemScaleCopy;  // src: GUESS (low)
     if (child)
-        extent = extent * ((Struct_14093e9d0_child*)child)->unk18;
+        extent = extent * ((Struct_14093e9d0_child*)child)->scale;
     float aspect = (float)g_Main_Init_int / (float)g_Main_Init_int_2;  // src: GUESS (medium)
     if (aspect > kFloat_1p777778)
         extent = extent * (kFloat_1p777778 / aspect);

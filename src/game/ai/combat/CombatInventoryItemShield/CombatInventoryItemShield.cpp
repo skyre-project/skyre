@@ -102,7 +102,7 @@ namespace {
 // Struct_14082ddd0_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14082ddd0_target {
     unsigned char _pad_0[0xB8];
-    unsigned char unkB8[0x8];  // B8  src: SHAPE (embedded object: address only)
+    unsigned char actorValueOwner[0x8];  // B8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 }
 namespace {
@@ -305,7 +305,7 @@ float CombatInventoryItemShield::CalculateScore(CombatController* self, TESObjec
     }
     RelGuard tempRelease = {tempRef};  // src: GUESS (medium) scope guard releasing the temp ref
     float scale = (float)*(unsigned short*)&controller->armorRating * 0.01f;  // src: GUESS (medium) scale percent from controller
-    ActorValueOwner* subObj = (ActorValueOwner*)&target->unkB8;  // src: GUESS (medium) sub-object at +0xB8
+    ActorValueOwner* subObj = (ActorValueOwner*)&target->actorValueOwner;  // src: GUESS (medium) sub-object at +0xB8
     float rawValue = subObj->GetActorValue(9);  // src: GUESS (medium) vfunc +8 result
     return (rawValue * scale) * 0.01f;
 }

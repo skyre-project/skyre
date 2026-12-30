@@ -127,14 +127,14 @@ struct Struct_140733e40_cur {
     unsigned char _pad_0[0x8];
     void* refB;                        // 08  src: GUESS (low)
     void* refA;                        // 10  src: GUESS (low)
-    void* unk18;                        // 18
+    void* next;                        // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140733e40_cur) == 0x20, "Struct_140733e40_cur layout");
 }
 namespace {
 // Struct_140733f00_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140733f00_entry {
-    long long unk00;                    // 00
+    long long entries;                    // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned int unk10;                 // 10
     unsigned char _pad_14[0x4];
@@ -526,7 +526,7 @@ __int64 MiddleHighProcessData::ClearNodeList() {
     if (node) {
         do {
             Struct_140733e40_cur* cur = (Struct_140733e40_cur*)node;  // src: GUESS (medium) current list node
-            node = (char*)cur->unk18;  // src: GUESS (medium) next node
+            node = (char*)cur->next;  // src: GUESS (medium) next node
             NiRefObject* refA = (NiRefObject*)cur->refA;  // src: GUESS (low) refcounted member
             if (refA && _InterlockedExchangeAdd((volatile long*)&refA->_refCount, -1) == 1)
                 refA->DeleteThis();
@@ -557,7 +557,7 @@ void MiddleHighProcessData::ReleaseEntryTable() {
     do {
       table = (char*)this->perkData;
       Struct_140733f00_entry* entry = (Struct_140733f00_entry*)(table + offset);  // src: GUESS (medium) current 24-byte entry
-      if (entry->unk00 != 0) {
+      if (entry->entries != 0) {
         BSTArrayHeapAllocator_Deallocate(entry);
         entry->unk10 = 0;
         table = (char*)this->perkData;

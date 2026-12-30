@@ -74,7 +74,7 @@ static_assert(sizeof(Struct_1410a9ca0_ctx) == 0x6C, "Struct_1410a9ca0_ctx layout
 namespace {
 // Struct_1410a9e80_shape: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410a9e80_shape {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned short memSizeAndFlags;               // 08  src: GUESS (medium)
     unsigned char _pad_A[0x16];
     void* containerVtable;  // 20  src: GUESS (low)
@@ -138,7 +138,7 @@ namespace {
 // Struct_1410aa1e0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410aa1e0_entry {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;  // 04
+    unsigned int materialId;  // 04  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410aa1e0_entry) == 0x8, "Struct_1410aa1e0_entry layout");
 }
@@ -229,10 +229,10 @@ struct TagScope_1410a9d30 {
     char* p;  // src: GUESS (low)
     unsigned old;  // src: GUESS (low)
     TagScope_1410a9d30(char* b /* src: GUESS (low) */) : p(b) {
-        old = ((ModuleTls*)p)->allocTag;
-        ((ModuleTls*)p)->allocTag = 0x35;
+        old = ((ModuleTls*)p)->memContext;
+        ((ModuleTls*)p)->memContext = 0x35;
     }
-    ~TagScope_1410a9d30() { ((ModuleTls*)p)->allocTag = old; }
+    ~TagScope_1410a9d30() { ((ModuleTls*)p)->memContext = old; }
 };
 }
 extern "C" unsigned int DAT_14325a844;
@@ -485,7 +485,7 @@ void bhkCompressedMeshShape::Init_1410a9e80(char* input /* src: GUESS (low) */) 
     shape->memSizeAndFlags = 0x140;
 
     hkpCompressedMeshShape_ctor((char*)shape, 0x11, ((Struct_1410a9e80_input*)input)->radius);
-    shape->unk00 = vtbl_141a8b9e0;
+    shape->vtbl = vtbl_141a8b9e0;
     shape->containerVtable = vtbl_141a8ba50;
 
     RefObj* ref = (RefObj*)((Struct_1410a9e80_input*)input)->shapeData;  // src: GUESS (low) input+0x08 object ref
@@ -562,7 +562,7 @@ void bhkCompressedMeshShape::KillCinfo(char releaseSerializable /* src: GUESS (h
     SKD_FN(1410aa110);
     unsigned int tlsSlot = g_tls_index;  // src: GUESS (medium) TLS slot index
     ModuleTlsBlock* tlsBase = ((ModuleTlsBlock**)__readgsqword(0x58))[tlsSlot];  // src: GUESS (medium) per-thread block
-    TagScope_1410aa110 tagScope((int*)&tlsBase->allocTag);  // src: GUESS (low)
+    TagScope_1410aa110 tagScope((int*)&tlsBase->memContext);  // src: GUESS (low)
     if (releaseSerializable) {
         // raw read of the serializable pointer; the same 8-byte value is used for release and cleared after
         bhkSerializable* serializableRaw = this->serializable;  // src: GUESS (medium) raw serializable pointer
@@ -584,7 +584,7 @@ long long bhkCompressedMeshShape::QSubMaterial(int id /* src: GUESS (medium) */)
     hkReferencedObject* ref = this->referencedObject;  // src: GUESS (low)
     Struct_1410aa1e0_entry* entry;  // src: GUESS (medium) lookup result from sub_1410e60e0
     if (ref && id != -1 && (entry = (Struct_1410aa1e0_entry*)hkpCompressedMeshShape_GetElementFromKey(ref, id)) != 0)  // src: GUESS (low)
-        return entry->unk04;
+        return entry->materialId;
     return 0;
 }
 

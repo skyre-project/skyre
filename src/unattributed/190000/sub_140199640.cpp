@@ -8,7 +8,7 @@ namespace {
 // Struct_140199640_DAT_14219e5e8: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140199640_DAT_14219e5e8 {
     unsigned char _pad_0[0xB0];
-    char* unkB0;  // B0
+    char* backgroundProcessThread;  // B0  src: GUESS (low) (field of ModelLoader)
 };
 static_assert(sizeof(Struct_140199640_DAT_14219e5e8) == 0xB8, "Struct_140199640_DAT_14219e5e8 layout");
 }
@@ -17,7 +17,7 @@ extern "C" char* DAT_14219e5e8;
 extern "C" void SignalWorkerThread_At50(void* obj /* src: GUESS (medium) */);  // 140fc27b0
 
 extern "C" DWORD sub_140199640() {
-    BackgroundProcessThread* obj = (BackgroundProcessThread*)((Struct_140199640_DAT_14219e5e8*)ModelLoader_pInstance)->unkB0;  // src: GUESS (medium)
+    BackgroundProcessThread* obj = (BackgroundProcessThread*)((Struct_140199640_DAT_14219e5e8*)ModelLoader_pInstance)->backgroundProcessThread;  // src: GUESS (medium)
     DWORD ownerThreadId = obj->threadID;  // src: GUESS (medium)
     DWORD currentThreadId = GetCurrentThreadId();  // src: GUESS (high)
     if (ownerThreadId != currentThreadId) {

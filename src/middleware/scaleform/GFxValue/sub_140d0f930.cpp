@@ -8,7 +8,7 @@ namespace {
 // Struct_140d0f930_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d0f930_v8 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140d0f930_v8) == 0x18, "Struct_140d0f930_v8 layout");
@@ -36,7 +36,7 @@ extern "C" char sub_140d0f930(GASFnCall* fnCall) {
         *(uint8_t*)&object->payload = unk08;
         object->T = 2;
         Struct_140d0f930_v8* nameNode = (Struct_140d0f930_v8*)propertyName;
-        if ((nameNode->unk10)-- == 1)
+        if ((nameNode->refCount)-- == 1)
             GASStringNode_ReleaseNode((Obj*)nameNode);
         return result;
     }

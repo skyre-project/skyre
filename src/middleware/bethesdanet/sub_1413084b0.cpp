@@ -6,7 +6,7 @@ namespace {
 // Struct_1413084b0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413084b0_a1 {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413084b0_a1) == 0x20, "Struct_1413084b0_a1 layout");
 }
@@ -24,7 +24,7 @@ struct LockRelease {
 }
 
 extern "C" unsigned char sub_1413084b0(Struct_1413084b0_a1* self /* src: GUESS (medium) */) {
-    PSRWLOCK l = (PSRWLOCK)&self->unk18;
+    PSRWLOCK l = (PSRWLOCK)&self->lock;
     if (l) ((void (*)(PSRWLOCK))bnet_SharedMutex_lock)(l);
     LockRelease g{l};
     unsigned char r;

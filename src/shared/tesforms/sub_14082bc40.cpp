@@ -6,7 +6,7 @@
 namespace {
 // Struct_14082bc40_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14082bc40_self {
-    void* unk00;  // 00
+    void* entries;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14082bc40_self) == 0x8, "Struct_14082bc40_self layout");
 }
@@ -15,7 +15,7 @@ static_assert(sizeof(Struct_14082bc40_self) == 0x8, "Struct_14082bc40_self layou
 extern "C" void sub_14082bc40(Struct_14082bc40_self* self, unsigned int startIndex /* src: GUESS (medium) */, unsigned int count /* src: GUESS (medium) */) {
     if (!count)
         return;
-    char* ent = (char*)self->unk00 + ((unsigned long long)startIndex << 4);  // src: GUESS (medium) (current 16-byte entry)
+    char* ent = (char*)self->entries + ((unsigned long long)startIndex << 4);  // src: GUESS (medium) (current 16-byte entry)
     u64 n = count;  // src: GUESS (high) (loop counter, counts down to zero)
     do {
         NiRefObject* obj = (NiRefObject*)*(volatile long**)ent;  // src: GUESS (medium) (refcounted object stored in entry)

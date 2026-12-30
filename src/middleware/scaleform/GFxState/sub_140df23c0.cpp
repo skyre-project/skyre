@@ -6,7 +6,7 @@ namespace {
 // Struct_140df23c0_v3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140df23c0_v3 {
     unsigned char _pad_0[0x20];
-    void* unk20;  // 20
+    void* meshSet;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140df23c0_v3) == 0x28, "Struct_140df23c0_v3 layout");
 }
@@ -16,7 +16,7 @@ extern "C" void* sub_140df23c0(GFxMeshCache* self) {
     void* result = &self->CacheQueue;
     if ((char*)self->cacheQueueTail != (char*)&self->CacheQueue) {
         Struct_140df23c0_v3* cachedMeshSet = (Struct_140df23c0_v3*)self->cacheQueueTail;
-        char* p = (char*)cachedMeshSet->unk20;
+        char* p = (char*)cachedMeshSet->meshSet;
         result = p;
         if (!p[0x1d]) {
             result = GFxMeshCache_deleteMeshSet(self, cachedMeshSet);

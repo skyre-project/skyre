@@ -64,10 +64,10 @@ struct TagScope {
     char* tls;
     unsigned saved;
     TagScope(char* t) : tls(t) {
-        saved = ((ModuleTls*)t)->allocTag;
-        ((ModuleTls*)t)->allocTag = 0x5F;
+        saved = ((ModuleTls*)t)->memContext;
+        ((ModuleTls*)t)->memContext = 0x5F;
     }
-    ~TagScope() { ((ModuleTls*)tls)->allocTag = saved; }
+    ~TagScope() { ((ModuleTls*)tls)->memContext = saved; }
 };
 }
 

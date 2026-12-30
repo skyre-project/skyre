@@ -8,7 +8,7 @@ namespace {
 // Struct_140cfb640_record: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cfb640_record {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cfb640_record) == 0x18, "Struct_140cfb640_record layout");
 }
@@ -34,7 +34,7 @@ extern "C" unsigned long long sub_140cfb640(Struct_140cfb460* self, Opaque_140cf
         if (tail)
             *(char**)&tail->unk10 = (char*)record;
         *(char**)&self->eventTail = (char*)record;
-        record->unk10 = 0;
+        record->next = 0;
         ++self->kinectEventCount;
         return (unsigned long long)record;
     }

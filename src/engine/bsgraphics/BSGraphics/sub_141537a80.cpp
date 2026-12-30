@@ -11,7 +11,7 @@ namespace {
 // Struct_141537a80_DAT_143436240: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141537a80_DAT_143436240 {
     unsigned char _pad_0[0x160];
-    unsigned long long unk160;  // 160
+    unsigned long long shadowLightNumber;  // 160  src: GUESS (low) (field of BSShaderAccumulator)
 };
 static_assert(sizeof(Struct_141537a80_DAT_143436240) == 0x168, "Struct_141537a80_DAT_143436240 layout");
 }
@@ -37,9 +37,9 @@ extern "C" DWORD sub_141537a80() {
     unsigned tlsIndex = g_tls_index;  // src: GUESS (medium) TLS slot index
     ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned __int64)tlsIndex * 8);  // src: GUESS (medium) per-thread block
     // Scoped tag value 0x69 restored on exit.
-    TagScope tag((unsigned*)&tlsBlock->allocTag, 0x69);
+    TagScope tag((unsigned*)&tlsBlock->memContext, 0x69);
     g_pBSFadeNode_2->flags &= 0xfffffffeu;
     if (!g_BSShaderManager_RenderShadowAndFirstPersonPass_flag)
-        ((Struct_141537a80_DAT_143436240*)g_pBSShaderAccumulator_4)->unk160 = 0xFFFF;
+        ((Struct_141537a80_DAT_143436240*)g_pBSShaderAccumulator_4)->shadowLightNumber = 0xFFFF;
     return BSCullingProcess_ProcessNonRecurse(g_pBSGeometryListCullingProcess, g_pBSShaderAccumulator_4);
 }

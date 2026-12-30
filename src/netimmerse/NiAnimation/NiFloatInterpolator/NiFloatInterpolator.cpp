@@ -38,10 +38,10 @@ namespace {
 struct TagScope {
     char* p;  // src: GUESS (low) TLS thread-data block
     unsigned old;  // src: GUESS (low) saved tag value
-    TagScope() : p(((char**)__readgsqword(0x58))[g_tls_index]), old(((ModuleTls*)p)->allocTag) {
-        ((ModuleTls*)p)->allocTag = 0x3F;
+    TagScope() : p(((char**)__readgsqword(0x58))[g_tls_index]), old(((ModuleTls*)p)->memContext) {
+        ((ModuleTls*)p)->memContext = 0x3F;
     }
-    ~TagScope() { ((ModuleTls*)p)->allocTag = old; }
+    ~TagScope() { ((ModuleTls*)p)->memContext = old; }
 };
 }
 extern "C" void NiKeyBasedInterpolator_LoadBinary();  // 140f6e5b0

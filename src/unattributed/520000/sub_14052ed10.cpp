@@ -5,9 +5,9 @@
 namespace {
 // Struct_14052ed10_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14052ed10_self {
-    char* unk00;  // 00
+    char* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    char* unk10;  // 10
+    char* hashTable;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14052ed10_self) == 0x18, "Struct_14052ed10_self layout");
 }
@@ -18,9 +18,9 @@ extern "C" char DAT_1418e5ea0[];
 extern "C" void sub_14052ed10(Struct_14052ed10_self* self /* src: GUESS (high) */) {
     try {
         // Set the vftable first so the base dtor dispatches correctly.
-        self->unk00 = NiTMapBase_6_WadingWaterData_Ptr_vftable;
+        self->vtbl = NiTMapBase_6_WadingWaterData_Ptr_vftable;
         NiTPointerMap_RemoveAll_2f8d0(self);
-        crt_NiFree(self->unk10);
+        crt_NiFree(self->hashTable);
     } catch (...) {
         throw;
     }

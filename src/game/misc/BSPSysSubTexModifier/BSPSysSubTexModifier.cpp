@@ -344,7 +344,7 @@ BSPSysSubTexModifier* BSPSysSubTexModifier::CreateObject() {
     SKD_FN(1410032d0);
     unsigned tlsIndex = g_tls_index;  // src: GUESS (medium)
     ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[tlsIndex];  // src: GUESS (medium)
-    unsigned* slot = &tlsBlock->allocTag;  // src: GUESS (low)
+    unsigned* slot = &tlsBlock->memContext;  // src: GUESS (low)
     TagScope_1410032d0 tagGuard(slot);  // temporarily tags the thread-local slot while allocating (src: GUESS (low))
     if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
@@ -363,7 +363,7 @@ BSPSysSubTexModifier* BSPSysSubTexModifier::CreateObject() {
 BSPSysSubTexModifier* BSPSysSubTexModifier::Create() {
     SKD_FN(141003660);
     ModuleTlsBlock* base = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)(unsigned)(*(int*)&g_tls_index) * 8);  // src: GUESS (medium)
-    unsigned* slot = &base->allocTag;  // src: GUESS (medium)
+    unsigned* slot = &base->memContext;  // src: GUESS (medium)
     TagScope_141003660 g(slot, 0x3D);  // src: GUESS (low) // sets TLS tag, restored on scope exit
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);

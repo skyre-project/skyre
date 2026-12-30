@@ -8,7 +8,7 @@ namespace {
 // Struct_14110c450_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14110c450_a1 {
     unsigned char _pad_0[0x30];
-    unsigned int unk30;  // 30
+    unsigned int callbackRequest;  // 30  src: GUESS (medium)
     unsigned char _pad_34[0x4];
 };
 static_assert(sizeof(Struct_14110c450_a1) == 0x38, "Struct_14110c450_a1 layout");
@@ -24,5 +24,5 @@ void hkpDeferredConstraintOwner::addCallbackRequest_14110c450(hkpConstraintInsta
     if (v)
         v->callbackRequest |= (uint8_t)flagBits;
     else
-        self->unk30 |= flagBits;
+        self->callbackRequest |= flagBits;
 }

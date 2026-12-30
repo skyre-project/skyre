@@ -5,7 +5,7 @@ namespace {
 // Struct_1412ef440_t: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412ef440_t {
     unsigned char _pad_0[0x1A70];
-    char* unk1A70;  // 1A70
+    char* network;  // 1A70  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412ef440_t) == 0x1A78, "Struct_1412ef440_t layout");
 }
@@ -36,7 +36,7 @@ extern "C" void* sub_1412ef440(void* object /* src: GUESS (low) */, void* out /*
         Guard g;
         bnet_FileDownload_Start(object, &g, callback);
         Struct_1412ef440_t* t = (Struct_1412ef440_t*)bnet_GetGlobalContext();
-        bnet_Client_QueueTask_ee6b0(t->unk1A70, (void**)out, (void**)&g);
+        bnet_Client_QueueTask_ee6b0(t->network, (void**)out, (void**)&g);
         return out;
     }
 }

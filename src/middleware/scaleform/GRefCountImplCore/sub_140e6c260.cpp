@@ -8,7 +8,7 @@ namespace {
 // Struct_140e6c260_a2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e6c260_a2 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e6c260_a2) == 0x10, "Struct_140e6c260_a2 layout");
 }
@@ -24,7 +24,7 @@ extern "C" void* sub_140e6c260(GImageInfoBaseImpl* imageInfo /* src: GUESS (medi
     imageInfo->__vftable_10 = GImageInfoBaseImpl_vftable_GTexture_ChangeHandler;
     imageInfo->RefCount = 1;
     if (textureSource)
-        _InterlockedExchangeAdd((volatile long*)textureSource->unk08, 1);
+        _InterlockedExchangeAdd((volatile long*)textureSource->refCount, 1);
     *(volatile long**)&imageInfo->pTexture = (volatile long*)textureSource;
     if (textureSource) {
         (*(void (**)(void*, void*))(*(char**)textureSource + 0x50))((void*)textureSource, &imageInfo->__vftable_10);

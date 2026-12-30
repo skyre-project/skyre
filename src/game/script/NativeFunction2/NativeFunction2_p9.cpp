@@ -31,7 +31,7 @@ namespace {
 // Struct_140a59b80_argRef: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140a59b80_argRef {
     unsigned char _pad_0[0x38];
-    unsigned int unk38;  // 38
+    unsigned int argCount;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a59b80_argRef) == 0x3C, "Struct_140a59b80_argRef layout");
 }
@@ -39,9 +39,9 @@ static_assert(sizeof(Struct_140a59b80_argRef) == 0x3C, "Struct_140a59b80_argRef 
 namespace {
 // Struct_140a10fe0_pv: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a10fe0_pv {
-    int unk00;  // 00
+    int type;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    float unk08;  // 08
+    float floatValue;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a10fe0_pv) == 0xC, "Struct_140a10fe0_pv layout");
 }
@@ -244,7 +244,7 @@ long long NativeFunction2::Invoke(void* ctx /* src: GUESS (low) */, long long ha
     float floatArg = 0.0f;  // src: GUESS (medium)
     if (args->size > 1u) {
         Struct_140a10fe0_pv* pv = (Struct_140a10fe0_pv*)BSScript_Stack_GetStackFrameVariable((char*)args->parent, args, (void*)1, idx);  // src: GUESS (medium)
-        int tag = pv->unk00;  // src: GUESS (medium)
+        int tag = pv->type;  // src: GUESS (medium)
         // Tags >= 0x10 are normalised: 0xB..0xF and odd values map to 0xB, others to 1.
         if ((unsigned)tag >= 0x10) {
             bool flag = (unsigned)(tag - 0xB) <= 4u || (tag & 1) != 0;  // src: GUESS (low)
@@ -252,7 +252,7 @@ long long NativeFunction2::Invoke(void* ctx /* src: GUESS (low) */, long long ha
             if (flag) tag = 0xB;
         }
         if (tag == 4)
-            floatArg = pv->unk08;
+            floatArg = pv->floatValue;
     }
     void (*callback)(long long, unsigned, long long, void*, float) =  // src: GUESS (medium)
         *(void (**)(long long, unsigned, long long, void*, float))(&this->stub);
@@ -575,7 +575,7 @@ unsigned int NativeFunction2::MarshallAndDispatch_TESObjectREFR_StringFloat(int*
     SKD_FN(140a59b80);
     unsigned idx = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)*argRef, (unsigned long long)(argRef));  // src: GUESS (low)
     void* resolved;  // src: GUESS (low)
-    if (((Struct_140a59b80_argRef*)argRef)->unk38) {
+    if (((Struct_140a59b80_argRef*)argRef)->argCount) {
         long long handle = BSScript_Stack_GetStackFrameVariable((char*)*argRef, argRef, nullptr, idx);  // src: GUESS (low)
         resolved = BSScript_Variable_AsStringReference((Variant*)handle);
     } else {
@@ -583,7 +583,7 @@ unsigned int NativeFunction2::MarshallAndDispatch_TESObjectREFR_StringFloat(int*
     }
     Opaque_140a59b80_resolvedObj* resolvedObj = (Opaque_140a59b80_resolvedObj*)resolved;  // src: GUESS (low)
     float number;  // src: GUESS (low)
-    if (((Struct_140a59b80_argRef*)argRef)->unk38 > 1u) {
+    if (((Struct_140a59b80_argRef*)argRef)->argCount > 1u) {
         int* entry = (int*)BSScript_Stack_GetStackFrameVariable((char*)*argRef, argRef, (void*)1, idx);  // src: GUESS (low)
         int tag = *entry;  // src: GUESS (low)
         if ((unsigned)tag >= 0x10) {
@@ -629,7 +629,7 @@ unsigned int NativeFunction2::MarshallAndDispatch_TESObjectREFR_ActorFloat(unsig
     float arg1 = 0.0f;  // src: GUESS (medium)
 
     // second stack variable is the float argument; only read when present
-    if (((Struct_140a59b80_argRef*)frame)->unk38 > 1) {
+    if (((Struct_140a59b80_argRef*)frame)->argCount > 1) {
         Struct_140a121f0_valuePtr* argVar = (Struct_140a121f0_valuePtr*)BSScript_Stack_GetStackFrameVariable(*frame, frame, (void*)1, idx);  // src: GUESS (low)
         if (get_type((unsigned*)argVar) == 4) {
             arg1 = argVar->floatVal;

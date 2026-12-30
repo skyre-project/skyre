@@ -34,7 +34,7 @@ namespace {
 struct Struct_1408bd280_link {
     unsigned char _pad_0[0x8];
     void* linkMesh;                        // 08  src: GUESS (low)
-    unsigned short unk10;               // 10
+    unsigned short triangleIndex;               // 10  src: GUESS (medium)
     unsigned char _pad_12[0x6];
 };
 static_assert(sizeof(Struct_1408bd280_link) == 0x18, "Struct_1408bd280_link layout");
@@ -68,7 +68,7 @@ char CombatPathingGoalPolicyFindValidLocation::IsGoal(unsigned short* query /* s
         return 0;
     Struct_1408bd280_linkMesh* linkMesh = (Struct_1408bd280_linkMesh*)link->linkMesh;  // src: GUESS (low)
     char* linkRecs = (char*)linkMesh->linkRecs;  // src: GUESS (low)
-    if (*(unsigned int*)(linkRecs + link->unk10 * 0x10 + 0xC) & 0x200)
+    if (*(unsigned int*)(linkRecs + link->triangleIndex * 0x10 + 0xC) & 0x200)
         return 0;
     float* verts = (float*)mesh->verts;  // src: GUESS (medium)
     unsigned short ia = *(unsigned short*)(triRecs + triIdx * 0x10 + 0);  // src: GUESS (medium)

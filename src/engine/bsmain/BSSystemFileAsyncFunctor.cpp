@@ -11,7 +11,7 @@ namespace {
 // Struct_140ec09d0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ec09d0_self {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char status[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ec09d0_self) == 0x10, "Struct_140ec09d0_self layout");
 }
@@ -50,7 +50,7 @@ BSSystemFileAsyncFunctor* BSSystemFileAsyncFunctor::DeletingDtor(unsigned flags 
 bool BSSystemFileAsyncFunctor::Wait(bool abBlock /* name src: FO4_PDB */) {
     SKD_FN(140ec09d0);
     BSResourceAsyncRequest* self = (BSResourceAsyncRequest*)this;
-    volatile int* status = (volatile int*)((Struct_140ec09d0_self*)self)->unk08;  // src: GUESS (high) request status word at +8
+    volatile int* status = (volatile int*)((Struct_140ec09d0_self*)self)->status;  // src: GUESS (high) request status word at +8
     int status_val = *status;  // src: GUESS (medium) snapshot of status
     bool idle = status_val == 0;
     if (!status_val) return idle;

@@ -340,7 +340,7 @@ NiFloatsExtraData* NiFloatsExtraData::CreateObject_140f11520() throw(...) {
 NiFloatsExtraData* NiFloatsExtraData::Create_140f11890() {
     SKD_FN(140f11890);
     ModuleTlsBlock* blk = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];
-    unsigned* slot = &blk->allocTag;
+    unsigned* slot = &blk->memContext;
     TagScope_140f11890 g(slot, 0x3E);
     if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));

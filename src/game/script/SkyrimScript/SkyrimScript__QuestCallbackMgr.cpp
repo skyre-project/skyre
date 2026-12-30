@@ -530,8 +530,8 @@ namespace {
 // Struct_1409c66c0_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409c66c0_cur {
     unsigned char _pad_0[0x14];
-    unsigned int unk14;                 // 14
-    unsigned int unk18;                 // 18
+    unsigned int capacity;                 // 14  src: GUESS (low)
+    unsigned int freeCount;                 // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409c66c0_cur) == 0x1C, "Struct_1409c66c0_cur layout");
 }
@@ -887,7 +887,7 @@ BSEventNotifyControl SkyrimScript__QuestCallbackMgr::RemoveCallbackRecord(void* 
     if (found && entryOut) {
         // TLS state slot is set to tag 0x14 for the duration and restored on exit
         ModuleTlsBlock** tls = (ModuleTlsBlock**)__readgsqword(0x58);
-        int* tlsState = (int*)&tls[g_tls_index]->allocTag;  // src: GUESS (medium)
+        int* tlsState = (int*)&tls[g_tls_index]->memContext;  // src: GUESS (medium)
         int savedTlsState = *tlsState;  // src: GUESS (medium)
         *tlsState = 0x14;
         unsigned int flags = *((unsigned char*)((Struct_1409c6800_record*)record)->stageItem);  // src: GUESS (low)
@@ -1226,7 +1226,7 @@ void SkyrimScript__QuestCallbackMgr::RemoveEventHandler(unsigned key /* src: GUE
     if (found && cur) {
         TagScope_1409c66c0 tag(0x14);  // src: GUESS (low)
         RemoveEntryByValue((char*)cur, handler, context);
-        if (*(unsigned*)&cur->unk14 == *(unsigned*)&cur->unk18)
+        if (*(unsigned*)&cur->capacity == *(unsigned*)&cur->freeCount)
             ((bool (*)(void* a1, void* a2))BSTHashMap_Erase_cc6d0)(table, &key);
     }
 }

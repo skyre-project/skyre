@@ -8,7 +8,7 @@ struct TESForm;
 namespace {
 // Struct_1404b53a0_outCast: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404b53a0_outCast {
-    void* unk00;  // 00
+    void* geometryData;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404b53a0_outCast) == 0x8, "Struct_1404b53a0_outCast layout");
 }
@@ -23,6 +23,6 @@ extern "C" bool sub_1404b53a0(BGSLoadGameBuffer* keyStr /* src: GUESS (low) */, 
     bool found = keyStr->ReadTag3((int*)&formKey);  // src: GUESS (high)
     TESForm* form = TESForm_GetFormByNumericID(formKey);  // src: GUESS (medium)
     // RTDynamicCast of the resolved form; result kept as an untyped pointer
-    outCast->unk00 = RTDynamicCast_a97da(form, 0, TESForm_TypeDescriptor, BGSShaderParticleGeometryData_TypeDescriptor, 0);
+    outCast->geometryData = RTDynamicCast_a97da(form, 0, TESForm_TypeDescriptor, BGSShaderParticleGeometryData_TypeDescriptor, 0);
     return found;  // src: GUESS (low)
 }

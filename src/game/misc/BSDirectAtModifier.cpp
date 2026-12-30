@@ -66,7 +66,7 @@ namespace {
 // Struct_140bb6790_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bb6790_obj {
     unsigned char _pad_0[0x50];
-    Struct_140bb6790_obj_unk50* unk50;  // 50
+    Struct_140bb6790_obj_unk50* setup;  // 50  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140bb6790_obj) == 0x58, "Struct_140bb6790_obj layout");
 }
@@ -120,7 +120,7 @@ static_assert(sizeof(Struct_140bb6920_mod) == 0xC4, "Struct_140bb6920_mod layout
 namespace {
 // Struct_140bb6920_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bb6920_self {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x40];
     unsigned char isEnabled;  // 48  src: GUESS (medium)
     unsigned char _pad_49[0x7];
@@ -180,7 +180,7 @@ extern "C" void hkbNode_dtor_d1a70(Obj* self);  // 140ad1a70
 namespace {
 // Struct_140bb6570_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bb6570_self {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned int memSizeAndFlags;                 // 08  src: GUESS (low) (field of BSDirectAtModifier)
     unsigned char _pad_C[0x4];
     unsigned long long variableBindingSet;           // 10  src: GUESS (low) (field of BSDirectAtModifier)
@@ -268,7 +268,7 @@ void BSDirectAtModifier::Update(void** context /* name src: FO4_PDB */, float ti
     if (BSIDirectAtModifierSingleton_pInstanceS)
         ((BSIDirectAtModifierSingleton*)BSIDirectAtModifierSingleton_pInstanceS)->GetTargetInfoImpl((hkbContext*)context, &this->hasTarget, &this->targetLocation[0], this->userInfo);
     Struct_140bb6790_obj* character = (Struct_140bb6790_obj*)*context;  // src: GUESS (low)
-    Opaque_140bb6790_graph* graph = (Opaque_140bb6790_graph*)character->unk50->unk20;  // src: GUESS (medium)
+    Opaque_140bb6790_graph* graph = (Opaque_140bb6790_graph*)character->setup->unk20;  // src: GUESS (medium)
     if (graph) {
         short to = this->startBoneIndex;  // src: GUESS (medium)
         short from = this->endBoneIndex;  // src: GUESS (medium)
@@ -345,9 +345,9 @@ void* BSDirectAtModifier::Construct_140bb6920(Struct_140adbd30* mod /* name src:
     Struct_140bb6920_self* self /* src: GUESS (high) */ = (Struct_140bb6920_self*)this;
     hkbNode_ctor((void**)self, mod);
     // vtable for the base layer is written first, then the derived vtable replaces it
-    self->unk00 = hkbModifier_vftable;
+    self->vtbl = hkbModifier_vftable;
     self->isEnabled = mod->unk48;
-    self->unk00 = BSDirectAtModifier_vftable;
+    self->vtbl = BSDirectAtModifier_vftable;
     self->unk50 = mod->unk50;
     self->unk52 = mod->unk52;
     self->unk54 = mod->unk54;
@@ -409,13 +409,13 @@ char* BSDirectAtModifier::Construct_140bb6570() {
     self->unk20 = 0;
     self->unk24 = 0x80000000;
     self->areBindablesCached = 0;
-    self->unk00 = hkbNode_vftable;  // vtable pointer
+    self->vtbl = hkbNode_vftable;  // vtable pointer
     self->userData = 0;
     hkStringPtr_ctor_a76c0(&self->name);  // src: GUESS (low)
     self->id = 0xFFFF;
     self->cloneState = 0;
     self->enable = 1;
-    self->unk00 = BSDirectAtModifier_vftable;  // vtable pointer, replaces the first one
+    self->vtbl = BSDirectAtModifier_vftable;  // vtable pointer, replaces the first one
     self->directAtTarget = 1;
     self->sourceBoneIndex = 0xFFFF;
     self->startBoneIndex = 0xFFFF;

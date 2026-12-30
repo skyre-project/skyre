@@ -13,7 +13,7 @@ static_assert(sizeof(Struct_14082a170_unk00) == 0x50, "Struct_14082a170_unk00 la
 namespace {
 // Struct_14082a170_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14082a170_self {
-    Struct_14082a170_unk00* unk00;  // 00
+    Struct_14082a170_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x28];
     long long unk30;  // 30
 };
@@ -21,7 +21,7 @@ static_assert(sizeof(Struct_14082a170_self) == 0x38, "Struct_14082a170_self layo
 }
 extern "C" long long sub_14082a170(Struct_14082a170_self* self) {
     // Virtual slot 0x48 reports a state; only state 2 exposes the value at +0x30.
-    if ((*(unsigned (**)(void*))(self->unk00)->unk48)(self) == 2)
+    if ((*(unsigned (**)(void*))(self->vtbl)->unk48)(self) == 2)
         return self->unk30;
     return 0;
 }

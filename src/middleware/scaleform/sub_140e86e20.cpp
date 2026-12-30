@@ -7,7 +7,7 @@
 namespace {
 // Struct_140e86e20_result: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e86e20_result {
-    unsigned int unk00;  // 00
+    unsigned int formatId;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
 };
 static_assert(sizeof(Struct_140e86e20_result) == 0x8, "Struct_140e86e20_result layout");
@@ -21,7 +21,7 @@ extern "C" void* sub_140e86e20(GFxVertexArray* self, GFxVertexArray* source) {
     GFxVertexArray* B = source;
     unsigned int formatId = *(unsigned int*)A->pVertexDesc;
     Struct_140e86e20_result* result = (Struct_140e86e20_result*)B->pVertexDesc;
-    if (formatId == result->unk00) {
+    if (formatId == result->formatId) {
         if (formatId) {
             result = (Struct_140e86e20_result*)GFxVertexArray_Reserve(self, (*(unsigned int*)A) + (*(unsigned int*)B), 0);
             unsigned int newCount = (*(unsigned int*)A) + (*(unsigned int*)B);

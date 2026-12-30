@@ -11,7 +11,7 @@ namespace {
 // Struct_14098e650_queue: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14098e650_queue {
     unsigned char _pad_0[0x10];
-    char* unk10;                        // 10
+    char* eventName;                        // 10  src: GUESS (medium)
     char* unk18;                        // 18
 };
 static_assert(sizeof(Struct_14098e650_queue) == 0x20, "Struct_14098e650_queue layout");
@@ -43,7 +43,7 @@ struct TagScope {  // src: GUESS (medium)
 extern "C" void sub_14098e650(Opaque_14098e650_first* first /* src: GUESS (low) */, Opaque_14098e650_second* second /* src: GUESS (low) */) {
     TagScope tag((int*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x768), 0x46);  // src: GUESS (medium)
     IUIMessageData* queue = BSTCreateFactoryManager_BSFixedString_IUIMessageData_16_Create(&g_pInterfaceStrings->kinectUserEventData);  // src: GUESS (medium)
-    BSFixedString_assign_b11e0(&((Struct_14098e650_queue*)queue)->unk10, first);
+    BSFixedString_assign_b11e0(&((Struct_14098e650_queue*)queue)->eventName, first);
     BSFixedString_assign_b11e0(&((Struct_14098e650_queue*)queue)->unk18, second);
     g_pUIMessageQueue->AddMessage(&g_pInterfaceStrings->topMenu, 0xc, queue);
 }

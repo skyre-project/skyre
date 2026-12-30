@@ -9,7 +9,7 @@ namespace {
 // Struct_140cf2780_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140cf2780_self {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char linkedName[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140cf2780_self) == 0x20, "Struct_140cf2780_self layout");
 }
@@ -21,6 +21,6 @@ extern "C" void BSFixedString_Release(void* str);
 void ControlMap__LinkedMapping::Destruct_140cf2780() {
     SKD_FN(140cf2780);
     Opaque_140cf2780_self* self /* src: GUESS (low) */ = (Opaque_140cf2780_self*)this;
-    BSFixedString_Release(((Struct_140cf2780_self*)self)->unk18);
+    BSFixedString_Release(((Struct_140cf2780_self*)self)->linkedName);
     BSFixedString_Release(self);
 }

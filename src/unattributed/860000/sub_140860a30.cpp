@@ -6,7 +6,7 @@ namespace {
 // Struct_140860a30_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140860a30_self {
     unsigned char _pad_0[0x20];
-    void* unk20;  // 20
+    void* refObject;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140860a30_self) == 0x28, "Struct_140860a30_self layout");
 }
@@ -14,7 +14,7 @@ static_assert(sizeof(Struct_140860a30_self) == 0x28, "Struct_140860a30_self layo
 extern "C" long long sub_140860a30(Struct_140860a30_self* self /* src: GUESS (low) (object with refcounted member at +0x20) */) {
     long long releaseResult = 0;  // src: GUESS (medium) (xadd return value, becomes 0 or count)
     try {
-        volatile long* refObj = (volatile long*)self->unk20;  // src: GUESS (medium) (refcounted member at +0x20)
+        volatile long* refObj = (volatile long*)self->refObject;  // src: GUESS (medium) (refcounted member at +0x20)
         if (refObj) {
             releaseResult = (unsigned int)_InterlockedExchangeAdd(refObj + 2, -1);  // decrement refcount at +8
             if ((unsigned int)releaseResult == 1)

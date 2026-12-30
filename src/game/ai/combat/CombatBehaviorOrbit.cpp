@@ -46,7 +46,7 @@ namespace {
 // Struct_1408aa590_threadCtx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408aa590_threadCtx {
     unsigned char _pad_0[0x6A0];
-    Struct_1408aa590_aiCtx* aiContext;  // 6A0  src: GUESS (low)
+    Struct_1408aa590_aiCtx* currentThread;  // 6A0  // src: LE_MAP (CombatBehaviorController::pCurrentThread)
 };
 static_assert(sizeof(Struct_1408aa590_threadCtx) == 0x6A8, "Struct_1408aa590_threadCtx layout");
 }
@@ -125,7 +125,7 @@ namespace {
 // Struct_1408aa760_tls: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408aa760_tls {
     unsigned char _pad_0[0x6A0];
-    Struct_1408aa760_manager* manager;  // 6A0  src: GUESS (low)
+    Struct_1408aa760_manager* currentThread;  // 6A0  // src: LE_MAP (CombatBehaviorController::pCurrentThread)
 };
 static_assert(sizeof(Struct_1408aa760_tls) == 0x6A8, "Struct_1408aa760_tls layout");
 }
@@ -179,7 +179,7 @@ namespace {
 // Struct_1408aa8a0_self: a record only this function uses, as far as it is known; src: SHAPE (used as CombatBehaviorOrbit by the code it comes from or goes to, field names from there)
 struct Struct_1408aa8a0_self {
     void* path;                        // 00
-    float unk08;                        // 08
+    float orbitTimer;                        // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1408aa8a0_self) == 0x10, "Struct_1408aa8a0_self layout");
@@ -192,7 +192,7 @@ namespace {
 // Struct_1408aa8e0_self: a record only this function uses, as far as it is known; src: SHAPE (used as CombatBehaviorOrbit by the code it comes from or goes to, field names from there)
 struct Struct_1408aa8e0_self {
     void* path;                        // 00
-    float unk08;                        // 08
+    float orbitTimer;                        // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1408aa8e0_self) == 0x10, "Struct_1408aa8e0_self layout");
@@ -223,7 +223,7 @@ void CombatBehaviorOrbit::Enter() {
 
     char* tlsBase = (char*)__readgsqword(0x58);  // src: GUESS (medium)
     Struct_1408aa590_threadCtx* threadCtx = (Struct_1408aa590_threadCtx*)*(char**)(tlsBase + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium)
-    Struct_1408aa590_aiCtx* aiCtx = threadCtx->aiContext;  // src: GUESS (low)
+    Struct_1408aa590_aiCtx* aiCtx = threadCtx->currentThread;  // src: GUESS (low)
     Struct_1408aa590_ctxData* ctxData = (Struct_1408aa590_ctxData*)aiCtx->behaviorController->unk20;  // src: GUESS (low)
     if (ctxData->cacheCount) {
         handle1.b = ctxData->cachedAttacker;
@@ -239,7 +239,7 @@ void CombatBehaviorOrbit::Enter() {
     // path) -- only a looked-up reference is released at the end (cover3, 2026-11-22: ours used the empty lookup slot
     // -> null target / sub_1402f0b70(null) read 0x60 in the dragon fight)
     Actor* target = (Actor*)(handle1.a ? ref17.p : (char*)handle1.b);  // src: GUESS (low)
-    aiCtx = threadCtx->aiContext;
+    aiCtx = threadCtx->currentThread;
     Struct_1408aa590_ctxData* ctxData2 = (Struct_1408aa590_ctxData*)aiCtx->behaviorController->unk20;  // src: GUESS (low)
     if (ctxData2->cacheCount) {
         handle2.b = ctxData2->cachedTarget;
@@ -284,7 +284,7 @@ int CombatBehaviorOrbit::Update() {
         // threshold test on entry[2]/entry[3] gates the release path
         if (AITimer_fTimer - entry[2] > entry[3]) {
             Struct_1408aa760_tls* tls = (Struct_1408aa760_tls*)tls_block();  // src: GUESS (medium)
-            Struct_1408aa760_manager* manager = tls->manager;  // src: GUESS (medium)
+            Struct_1408aa760_manager* manager = tls->currentThread;  // src: GUESS (medium)
             Struct_1408aa760_ctx* ctx = (manager->controller)->unk20;  // src: GUESS (low)
             RelGuard g;  // src: GUESS (low) (scope guard releasing ref at exit)
             g.p = 0;
@@ -306,7 +306,7 @@ int CombatBehaviorOrbit::Update() {
             }
             result = Actor_IsMidAction(target);
             if (!result)
-                CombatBehaviorThread_Ascend(tls->manager);
+                CombatBehaviorThread_Ascend(tls->currentThread);
         }
     }
     return result;
@@ -340,7 +340,7 @@ void CombatBehaviorOrbit::SaveGame(BGSSaveGameBuffer* stream /* src: GUESS (medi
     SKD_FN(1408aa8a0);
     Struct_1408aa8a0_self* self = (Struct_1408aa8a0_self*)this;
     CombatObject_Save(stream, self->path);
-    AITimer_SaveGame(&self->unk08, stream);
+    AITimer_SaveGame(&self->orbitTimer, stream);
 }
 
 // sub_1408aa8e0  name: CombatBehaviorOrbit::LoadGame  // src: FO4_PDB (order: between 1408a92a0 and 1408acd10; bytes alike, no other candidate close, 2 direct neighbours paired; FO4 size 83, here 92)
@@ -358,5 +358,5 @@ void CombatBehaviorOrbit::LoadGame(BGSLoadGameBuffer* stream) {
         if (oldRef && _InterlockedExchangeAdd(&oldRef->rc, -1) == 1)
             ((NiRefObject*)oldRef)->DeleteThis();
     }
-    AITimer_LoadGame(&self->unk08, stream);
+    AITimer_LoadGame(&self->orbitTimer, stream);
 }

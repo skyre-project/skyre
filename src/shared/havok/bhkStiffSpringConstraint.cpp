@@ -17,7 +17,7 @@
 namespace {
 // Struct_1410bae80_cinfo: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410bae80_cinfo {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned long long unk08;           // 08
     int unk10;                          // 10
     unsigned char _pad_14[0x4];
@@ -156,7 +156,7 @@ bhkSerializable* bhkStiffSpringConstraint::GetOrCreateCinfo(bool* wasNull /* src
         cinfo->unk10 = 1;
         cinfo->unk18 = 0;
         cinfo->unk20 = 0;
-        cinfo->unk00 = hkStiffSpringConstraintCinfo_vftable;
+        cinfo->vtbl = hkStiffSpringConstraintCinfo_vftable;
         this->serializable = (bhkSerializable*)&cinfo->unk08;
         if (this->referencedObject) {
             u64 tail = (u64)&cinfo->unk08;  // src: GUESS (low)
@@ -171,7 +171,7 @@ bhkSerializable* bhkStiffSpringConstraint::GetOrCreateCinfo(bool* wasNull /* src
 void bhkStiffSpringConstraint::ReleaseSerializable(char doRelease /* src: GUESS (medium) */) {
     SKD_FN(1410baf70);
     ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (high)
-    TagScope_1410baf70 tag((int*)&tlsBase->allocTag);
+    TagScope_1410baf70 tag((int*)&tlsBase->memContext);
     if (doRelease) {
         char* serial = (char*)this->serializable;  // src: GUESS (medium)
         if (serial) {

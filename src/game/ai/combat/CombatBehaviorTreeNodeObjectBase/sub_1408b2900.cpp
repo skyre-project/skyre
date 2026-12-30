@@ -51,7 +51,7 @@ namespace {
 // Struct_1408b2900_thread: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408b2900_thread {
     unsigned char _pad_0[0x6A0];
-    Struct_1408b2900_unk6A0* combatThread;  // 6A0  src: GUESS (medium)
+    Struct_1408b2900_unk6A0* currentThread;  // 6A0  // src: LE_MAP (CombatBehaviorController::pCurrentThread)
 };
 static_assert(sizeof(Struct_1408b2900_thread) == 0x6A8, "Struct_1408b2900_thread layout");
 }
@@ -106,12 +106,12 @@ extern "C" int sub_1408b2900(CombatBehaviorTreeNodeObjectBase* ctx /* src: GUESS
     if ((unsigned int)(target->state - 1) > 2) {
         char** tls0 = (char**)__readgsqword(0x58);
         Struct_1408b2900_thread* thread0 = (Struct_1408b2900_thread*)tls0[g_tls_index];  // src: GUESS (medium)
-        return ((char (*)(char*))CombatBehaviorThread_Ascend)((char*)thread0->combatThread);
+        return ((char (*)(char*))CombatBehaviorThread_Ascend)((char*)thread0->currentThread);
     }
     if (*(float*)AITimer_fTimer - slot->timerStartTime > slot->timerDuration) {
         char** tls = (char**)__readgsqword(0x58);
         Struct_1408b2900_thread* thread = (Struct_1408b2900_thread*)tls[g_tls_index];  // src: GUESS (medium)
-        Struct_1408b2900_behavior* behavior = (Struct_1408b2900_behavior*)((Struct_1408b2900_unk158*)thread->combatThread->unk158)->combatController;  // src: GUESS (medium)
+        Struct_1408b2900_behavior* behavior = (Struct_1408b2900_behavior*)((Struct_1408b2900_unk158*)thread->currentThread->unk158)->combatController;  // src: GUESS (medium)
         Actor* handleObj;  // src: GUESS (low) [retyped handleObj -> Actor: GUESS (confidence: medium), read off the code]
         unsigned int handleId;  // src: GUESS (low)
         if (behavior->cacheCount) {
@@ -134,7 +134,7 @@ extern "C" int sub_1408b2900(CombatBehaviorTreeNodeObjectBase* ctx /* src: GUESS
         }
         char result = Actor_IsMidAction(handleObj);  // src: GUESS (medium)
         if (!result)
-            CombatBehaviorThread_Ascend(thread->combatThread);
+            CombatBehaviorThread_Ascend(thread->currentThread);
         return result;
     }
     return 0;

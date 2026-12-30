@@ -45,7 +45,7 @@ namespace {
 // Struct_140fc8b40_table: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fc8b40_table {
     unsigned char _pad_0[0x230];
-    void* unk230;  // 230
+    void* locationRoot;  // 230  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fc8b40_table) == 0x238, "Struct_140fc8b40_table layout");
 }
@@ -140,7 +140,7 @@ namespace {
 // Struct_140fc92c0_handle: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140fc92c0_handle {
     unsigned char _pad_0[0x28];
-    void* unk28;  // 28
+    void* model;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fc92c0_handle) == 0x30, "Struct_140fc92c0_handle layout");
 }
@@ -345,7 +345,7 @@ long long BSModelDB::InitSDM() {
         *(void**)g_BSResource_EntryDB_BSModelDB_DBTraits = BSResource_EntryDB_BSModelDB_DBTraits_vftable;
         BSResource_EntryDB_BSModelDB_D_pInstance = table;
     }
-    table->unk230 = held.p;
+    table->locationRoot = held.p;
     return BSResource_RegisterDBForExtension(*(unsigned*)g_BSModelDB_int, BSResource_EntryDB_BSModelDB_D_pInstance);
 }
 
@@ -460,7 +460,7 @@ int BSModelDB::Demand(char* modelDb /* src: GUESS (low) */, void* outOwner__p, l
     int status = BSModelDB_Demand_c8fe0(modelDb, &guard.handle, (const void*)lookupParam);  // src: GUESS (medium)
     if (status == 0) {
         RefObj* prevOwner = *outOwner;  // src: GUESS (medium)
-        RefObj* newOwner = (RefObj*)((Struct_140fc92c0_handle*)guard.handle)->unk28;  // src: GUESS (medium)
+        RefObj* newOwner = (RefObj*)((Struct_140fc92c0_handle*)guard.handle)->model;  // src: GUESS (medium)
         if (prevOwner != newOwner) {
             if (newOwner) {
                 _InterlockedIncrement(&newOwner->refCount);

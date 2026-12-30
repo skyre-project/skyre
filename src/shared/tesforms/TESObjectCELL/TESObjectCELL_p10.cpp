@@ -98,7 +98,7 @@ __forceinline ModuleTlsBlock* ThreadBlock() { return (ModuleTlsBlock*)((char**)_
 struct MemoryTag {
     unsigned* place;
     unsigned old;
-    __forceinline MemoryTag(ModuleTlsBlock* thread, unsigned tag) : place(&thread->allocTag), old(thread->allocTag) { *place = tag; }
+    __forceinline MemoryTag(ModuleTlsBlock* thread, unsigned tag) : place(&thread->memContext), old(thread->memContext) { *place = tag; }
     __forceinline ~MemoryTag() { *place = old; }
 };
 
@@ -111,13 +111,13 @@ __forceinline void NotBelowZero(long* counter, long reached) {
 struct InitScope {
     ModuleTlsBlock* thread;
     unsigned old;
-    __forceinline explicit InitScope(ModuleTlsBlock* itsThread) : thread(itsThread), old(itsThread->unk774) {
+    __forceinline explicit InitScope(ModuleTlsBlock* itsThread) : thread(itsThread), old(itsThread->currentWarningContext) {
         NotBelowZero(&g_TESDataHandler_CompileFiles_int, _InterlockedIncrement(&g_TESDataHandler_CompileFiles_int));
-        thread->unk774 = 0;
+        thread->currentWarningContext = 0;
     }
     __forceinline ~InitScope() {
         NotBelowZero(&g_TESDataHandler_CompileFiles_int, _InterlockedDecrement(&g_TESDataHandler_CompileFiles_int));
-        thread->unk774 = old;
+        thread->currentWarningContext = old;
     }
 };
 
@@ -230,12 +230,12 @@ void TESObjectCELL::InitItem(BGSLoadGameBuffer* buffer /* src: GUESS (medium) */
     }
 
     const unsigned kIsLoadingCell = 1 << 0;  // src: GUESS (medium)
-    const bool wasLoadingCell = (thread->unk670 & kIsLoadingCell) != 0;
-    thread->unk670 |= kIsLoadingCell;
+    const bool wasLoadingCell = (thread->threadSpecificFlags & kIsLoadingCell) != 0;
+    thread->threadSpecificFlags |= kIsLoadingCell;
     const unsigned kUnk1 = 1 << 1;  // BGSSaveLoadGame::globalFlags
     if (!(((const BGSSaveLoadGame*)pSaveLoadGame)->globalFlags & kUnk1)) {
         BGSSaveLoadGame_LoadCell(pSaveLoadGame, (char*)this, (char*)buffer);
-        thread->unk670 |= kIsLoadingCell;
+        thread->threadSpecificFlags |= kIsLoadingCell;
     }
     ((void (*)(clib::BSSpinLock*, unsigned))BSRecursiveLock_Lock)(&this->spinLock, 0);
     bstarray::ScrapArray<TESObjectREFR*> references;
@@ -244,9 +244,9 @@ void TESObjectCELL::InitItem(BGSLoadGameBuffer* buffer /* src: GUESS (medium) */
     LoadReferences(references, buffer);
     LoadNavMeshes(this, buffer);
     if (!wasLoadingCell)
-        thread->unk670 &= ~kIsLoadingCell;
+        thread->threadSpecificFlags &= ~kIsLoadingCell;
     else
-        thread->unk670 |= kIsLoadingCell;
+        thread->threadSpecificFlags |= kIsLoadingCell;
 }
 
 // sub_1402d9bd0  name: TESObjectCELL::AddActivatingRef  // src: LE_MAP (?AddActivatingRef@TESObjectCELL@@QAEXV?$BSPointerHandle@VTESObjectREFR@@V?$BSUntypedPointerHandle@$0BA@$09@@@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)

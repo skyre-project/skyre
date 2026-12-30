@@ -5,7 +5,7 @@ namespace {
 // Struct_140382b20_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140382b20_self {
     unsigned char _pad_0[0x48];
-    void* unk48;                        // 48
+    void* entries;                        // 48  src: GUESS (medium)
     unsigned int index;                 // 50  src: GUESS (low)
     unsigned char _pad_54[0x4];
 };
@@ -19,7 +19,7 @@ extern "C" int sub_140382b20(Struct_140382b20_self* self /* src: GUESS (medium) 
     unsigned int index = 0;  // src: GUESS (medium) loop counter over the element array
     for (; index < self->index; index = index + 1) {
         // A non-1 result aborts the loop by setting index to the count.
-        if (TopicClearSayOncesFunctor(((void**)self->unk48)[(unsigned long long)index]) != 1)
+        if (TopicClearSayOncesFunctor(((void**)self->entries)[(unsigned long long)index]) != 1)
             index = self->index;
     }
     return 1;

@@ -11,7 +11,7 @@ namespace {
 // Struct_140221b40_container: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140221b40_container {
     unsigned char _pad_0[0x118];
-    void* unk118;  // 118
+    void* children;  // 118  src: GUESS (medium)
     unsigned char _pad_120[0x2];
     unsigned short retval;  // 122  src: GUESS (low)
     unsigned char _pad_124[0x4];
@@ -34,7 +34,7 @@ extern "C" __int64 sub_140221b40(BSMultiTargetTreadTransfController* owner /* sr
         unsigned int index = 0;  // src: GUESS (medium)
         if (container->retval) {
             do {
-                sub_140221b40(owner, (NiAVObject*)(((char**)container->unk118)[(unsigned __int64)index]));
+                sub_140221b40(owner, (NiAVObject*)(((char**)container->children)[(unsigned __int64)index]));
                 retval = container->retval;
                 index++;
             } while (index < (unsigned int)retval);

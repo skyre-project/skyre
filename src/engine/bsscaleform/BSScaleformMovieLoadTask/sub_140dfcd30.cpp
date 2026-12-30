@@ -13,7 +13,7 @@ namespace {
 // Struct_140dfcd30_140dfcd30: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 2 accesses, class not known)
 struct Struct_140dfcd30_140dfcd30 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;           // 08
+    unsigned long long sizeMask;           // 08  src: GUESS (medium)
     unsigned char unk10[0x8];  // 10
 };
 }
@@ -34,8 +34,8 @@ extern "C" void sub_140dfcd30(u64** tablePtr /* src: GUESS (medium) */, Opaque_1
   if (t == 0) {
     newCount = 8;
   } else {
-    if ((u64)(t[0] * 5) <= ((Struct_140dfcd30_140dfcd30*)t)->unk08 * 4 + 4u) goto have;
-    newCount = ((Struct_140dfcd30_140dfcd30*)t)->unk08 * 2 + 2;
+    if ((u64)(t[0] * 5) <= ((Struct_140dfcd30_140dfcd30*)t)->sizeMask * 4 + 4u) goto have;
+    newCount = ((Struct_140dfcd30_140dfcd30*)t)->sizeMask * 2 + 2;
   }
   BSTHashMap_Resize_00b00(tablePtr, allocator, newCount);
 have:

@@ -43,7 +43,7 @@ namespace {
 // Struct_14106afd0_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14106afd0_base {
     unsigned char _pad_0[0x9E8];
-    unsigned int unk9E8;  // 9E8
+    unsigned int syncMode;  // 9E8  // src: LE_MAP (bhkNiCollisionObject::eSyncMode)
 };
 static_assert(sizeof(Struct_14106afd0_base) == 0x9EC, "Struct_14106afd0_base layout");
 }
@@ -61,9 +61,9 @@ namespace {
 // Struct_14106ad70_object: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14106ad70_object {
     unsigned char _pad_0[0x18];
-    unsigned short unk18;  // 18
+    unsigned short flags;  // 18  src: GUESS (low) (field of bhkNiCollisionObject)
     unsigned char _pad_1A[0x6];
-    void* unk20;  // 20
+    void* body;  // 20  src: GUESS (low) (field of bhkNiCollisionObject)
 };
 static_assert(sizeof(Struct_14106ad70_object) == 0x28, "Struct_14106ad70_object layout");
 }
@@ -72,7 +72,7 @@ namespace {
 // Struct_14106afd0_flagSource: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14106afd0_flagSource {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;  // 04
+    unsigned int flags;  // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14106afd0_flagSource) == 0x8, "Struct_14106afd0_flagSource layout");
 }
@@ -81,8 +81,8 @@ struct TESDataHandler;
 namespace {
 // Struct_14106aa10_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14106aa10_node {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* key;                        // 00  src: GUESS (medium)
+    void* clonedObject;                        // 08  src: GUESS (medium)
     void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14106aa10_node) == 0x18, "Struct_14106aa10_node layout");
@@ -162,7 +162,7 @@ const int kKeyframed = 4;
 const uint16_t kMovesReference = 4;  // bhkNiCollisionObject::flags
 
 unsigned int& ThreadFlags() {
-    return static_cast<ModuleTlsBlock*>(((void**)__readgsqword(0x58))[_tls_index])->unk670;
+    return static_cast<ModuleTlsBlock*>(((void**)__readgsqword(0x58))[_tls_index])->threadSpecificFlags;
 }
 
 // While it lives, moving the reference does not move its physics objects: they are where the movement comes from.
@@ -437,8 +437,8 @@ long long bhkNiCollisionObject::CloneBodyReference(bhkNiCollisionObject* dst /* 
             Struct_14106aa10_node* node = &((Struct_14106aa10_node*)buckets)[(hash & (unsigned)((int)cache->capacity - 1))];  // src: GUESS (low)
             bool atEnd = (node->next == nullptr);  // src: GUESS (low)
             while (!atEnd) {
-                if ((volatile long*)node->unk00 == (volatile long*)body) {
-                    found = (NiRefObject*)node->unk08;
+                if ((volatile long*)node->key == (volatile long*)body) {
+                    found = (NiRefObject*)node->clonedObject;
                     goto LABEL_9;
                 }
                 node = (Struct_14106aa10_node*)node->next;
@@ -535,13 +535,13 @@ bool bhkNiCollisionObject::IsEqual(NiObject* object) {
     char baseEqual = this->NiCollisionObject::IsEqual(object);  // src: GUESS (medium) (base NiCollisionObject::IsEqual result)
     if (baseEqual) {
         bhkWorldObject* body = this->body;
-        bhkWorldObject* otherBody = (bhkWorldObject*)((Struct_14106ad70_object*)object)->unk20;  // src: GUESS (medium) (same type as this->body)
+        bhkWorldObject* otherBody = (bhkWorldObject*)((Struct_14106ad70_object*)object)->body;  // src: GUESS (medium) (same type as this->body)
         char bodyEqual;  // src: GUESS (medium) (result of body comparison)
         if (body)
             bodyEqual = body->IsEqual(otherBody);
         else
             bodyEqual = otherBody == 0;
-        return bodyEqual & (((Struct_14106ad70_object*)object)->unk18 == *(unsigned short*)&this->flags);
+        return bodyEqual & (((Struct_14106ad70_object*)object)->flags == *(unsigned short*)&this->flags);
     }
     return baseEqual;  // src: GUESS (low)
 }
@@ -612,7 +612,7 @@ void bhkNiCollisionObject::UpdateWorldData(long long flagSource /* src: GUESS (l
     // flags word at +0x18 is accessed as 16 bits here, so the header's 32-bit field is not used
     unsigned short flagsWord = *(unsigned short*)&this->flags;  // src: GUESS (high) flags at +0x18
     unsigned short newFlags = flagsWord | 0x20;  // src: GUESS (medium) bit 0x20 is a state flag
-    unsigned long long flagBit = (((Struct_14106afd0_flagSource*)flagSource)->unk04 >> 13) & 1;  // src: GUESS (high) bit 13 of dword+4
+    unsigned long long flagBit = (((Struct_14106afd0_flagSource*)flagSource)->flags >> 13) & 1;  // src: GUESS (high) bit 13 of dword+4
     unsigned short clearedFlags = flagsWord & 0xFFDF;  // src: GUESS (medium) clears bit 0x20
     if (!flagBit)
         newFlags = clearedFlags;
@@ -621,7 +621,7 @@ void bhkNiCollisionObject::UpdateWorldData(long long flagSource /* src: GUESS (l
         // per-thread state block, used to gate the dispatch below
         char* tls = (char*)__readgsqword(0x58);  // src: GUESS (low) TEB thread-local storage pointer
         Struct_14106afd0_base* base = (Struct_14106afd0_base*)((char**)tls)[(unsigned long long)g_tls_index];  // src: GUESS (low) this thread's TLS block
-        unsigned int* threadState = &base->unk9E8;  // src: GUESS (medium) per-thread state slot
+        unsigned int* threadState = &base->syncMode;  // src: GUESS (medium) per-thread state slot
         if (*threadState != 3) {
             if ((newFlags & 0x40) != 0) {
                 if (*threadState != 2) {
@@ -847,7 +847,7 @@ bhkNiCollisionObject* bhkNiCollisionObject::Allocate() {
     // per-thread TLS block, indexed by the allocator's TLS slot
     ModuleTlsBlock* tls = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)(*(unsigned*)&g_tls_index) * 8);  // src: GUESS (medium)
     // temporarily tag the thread's slot 0x768 with 0x45 for the allocation
-    TagScope_14105d780 tagGuard((unsigned*)&tls->allocTag, 0x45);  // src: GUESS (medium)
+    TagScope_14105d780 tagGuard((unsigned*)&tls->memContext, 0x45);  // src: GUESS (medium)
     if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
     bhkCollisionObject* collObj = (bhkCollisionObject*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x28, 0, 0);  // src: GUESS (medium)

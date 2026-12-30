@@ -8,7 +8,7 @@ namespace {
 struct Struct_140ba5620_a1 {
     char* unk00;  // 00
     unsigned char _pad_8[0x8];
-    char* unk10;                        // 10
+    char* hkpConstrainedSystemFilterVtbl;                        // 10  src: GUESS (medium)
     char* unk18;                        // 18
     char* unk20;                        // 20
     char* unk28;                        // 28
@@ -30,7 +30,7 @@ extern "C" hkpConstrainedSystemFilter* sub_140ba5620(hkpConstrainedSystemFilter*
     hkpCollisionFilter_ctor((char*)self);
     *(char**)&self->otherFilter = a2;
     (*(char**)self) = hkpConstrainedSystemFilter_vftable;
-    ((Struct_140ba5620_a1*)self)->unk10 = hkpConstrainedSystemFilter_vftable_10;
+    ((Struct_140ba5620_a1*)self)->hkpConstrainedSystemFilterVtbl = hkpConstrainedSystemFilter_vftable_10;
     ((Struct_140ba5620_a1*)self)->unk18 = hkpConstrainedSystemFilter_vftable_18;
     ((Struct_140ba5620_a1*)self)->unk20 = hkpConstrainedSystemFilter_vftable_20;
     ((Struct_140ba5620_a1*)self)->unk28 = hkpConstrainedSystemFilter_vftable_28;

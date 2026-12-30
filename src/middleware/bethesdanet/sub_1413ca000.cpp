@@ -5,7 +5,7 @@ namespace {
 // Struct_1413ca000_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413ca000_self {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char capturedState[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1413ca000_self) == 0x10, "Struct_1413ca000_self layout");
 }
@@ -22,7 +22,7 @@ extern "C" void* sub_1413ca000(Struct_1413ca000_self* self, void** out, void** b
     Tmp t;
     void** v;
     try {
-        v = (void**)bnet_std_Functional_ctor_c9810(&t, &self->unk08, buffer, room);
+        v = (void**)bnet_std_Functional_ctor_c9810(&t, &self->capturedState, buffer, room);
         out[0] = v[0];
         out[1] = v[1];
         v[0] = 0;

@@ -7,7 +7,7 @@
 namespace {
 // Struct_14123e230_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14123e230_slot {
-    unsigned long long unk00;           // 00
+    unsigned long long entries;           // 00  src: GUESS (medium)
     unsigned int capacity;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
@@ -31,7 +31,7 @@ extern "C" long long sub_14123e230(clib::BSScrapArray<void>* self /* src: GUESS 
                                             self->capacity, 0x10u);
         if (idx != 0xFFFFFFFFu) {
             Struct_14123e230_slot* slot = &((Struct_14123e230_slot*)self->data)[(unsigned long long)idx];  // src: GUESS (low) destination element
-            slot->unk00 = (unsigned long long)element->data;
+            slot->entries = (unsigned long long)element->data;
             slot->capacity = element->capacity;
         }
     } catch (...) {

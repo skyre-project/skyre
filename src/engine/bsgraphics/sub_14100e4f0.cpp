@@ -6,7 +6,7 @@
 namespace {
 // Struct_14100e4f0_srcPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14100e4f0_srcPtr {
-    void* unk00;  // 00
+    void* resource;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14100e4f0_srcPtr) == 0x8, "Struct_14100e4f0_srcPtr layout");
 }
@@ -18,6 +18,6 @@ extern "C" void* DAT_143331f30;
 extern "C" bool sub_14100e4f0(Opaque_14100e4f0_a1* a1 /* src: GUESS (low) */, Struct_14100e4f0_srcPtr* srcPtr /* src: GUESS (medium) */, unsigned flags /* src: GUESS (low) */, long long extra /* src: GUESS (low) */) {
     if (!srcPtr) return false;
     void* obj = BSGraphics_pContext;  // src: GUESS (low) (global renderer object)
-    unsigned submitResult = ((unsigned int (*)(void*, void*, unsigned int, unsigned int, unsigned int, long long))(*(ID3D11DeviceContext_vtbl**)obj)->Map)(obj, srcPtr->unk00, 0u, flags, 0u, extra);  // src: GUESS (medium) (return code of vtbl[0x70])
+    unsigned submitResult = ((unsigned int (*)(void*, void*, unsigned int, unsigned int, unsigned int, long long))(*(ID3D11DeviceContext_vtbl**)obj)->Map)(obj, srcPtr->resource, 0u, flags, 0u, extra);  // src: GUESS (medium) (return code of vtbl[0x70])
     return submitResult == 0;  // src: GUESS (low)
 }

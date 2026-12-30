@@ -9,7 +9,7 @@ namespace {
 // Struct_14146c3c0_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14146c3c0_a1 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char inlineBuffer[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14146c3c0_a1) == 0x28, "Struct_14146c3c0_a1 layout");
 }
@@ -93,9 +93,9 @@ extern "C" void sub_14146c3c0(unsigned long long* dest /* src: GUESS (medium) */
     } else {
         size_t oldLen = dest[3];
         if (encodedCount > oldLen) {
-            memset((char*)((Struct_14146c3c0_a1*)dest)->unk20 + oldLen, 0, encodedCount - oldLen + 1);
+            memset((char*)((Struct_14146c3c0_a1*)dest)->inlineBuffer + oldLen, 0, encodedCount - oldLen + 1);
         } else {
-            *((char*)((Struct_14146c3c0_a1*)dest)->unk20 + encodedCount) = 0;
+            *((char*)((Struct_14146c3c0_a1*)dest)->inlineBuffer + encodedCount) = 0;
         }
     }
 

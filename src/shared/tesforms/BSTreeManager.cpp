@@ -527,7 +527,7 @@ namespace {
 struct TagScope_14043eb50 {
     unsigned* slot;  // src: GUESS (medium)
     unsigned old;  // src: GUESS (medium)
-    TagScope_14043eb50(char* tls /* src: GUESS (medium) */) : slot((unsigned*)&((ModuleTlsBlock*)tls)->allocTag), old(*slot) { *slot = 0x25; }
+    TagScope_14043eb50(char* tls /* src: GUESS (medium) */) : slot((unsigned*)&((ModuleTlsBlock*)tls)->memContext), old(*slot) { *slot = 0x25; }
     ~TagScope_14043eb50() { *slot = old; }
 };
 }

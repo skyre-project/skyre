@@ -16,7 +16,7 @@ namespace {
 // Struct_140cd7630_format: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cd7630_format {
     unsigned char _pad_0[0x2];
-    unsigned short unk02;  // 02
+    unsigned short channels;  // 02  src: GUESS (medium)
     unsigned char _pad_4[0x4];
 };
 static_assert(sizeof(Struct_140cd7630_format) == 0x8, "Struct_140cd7630_format layout");
@@ -188,7 +188,7 @@ extern "C" void* sub_140cd7630(BSXAudio2Audio* self /* src: GUESS (low) */, Stru
         if (createSourceVoice(xaudio, &voice, (uint64_t)format, static_cast<uint32_t>(voiceFlags) << 4, 2.0f, callbackCtx, &sendList, nullptr) >= 0) {
             __m128 zeroMatrix = _mm_setzero_ps();
             auto setOutputMatrix = ((void (*)(void*, uint64_t, uint32_t, uint32_t, const void*, uint32_t))(*(const IXAudio2Voice_vtbl**)voice)->SetOutputMatrix);  // class: GUESS (confidence: medium) (read, not recorded)
-            setOutputMatrix(voice, pReverbSend, format->unk02, 2, &zeroMatrix, 0);
+            setOutputMatrix(voice, pReverbSend, format->channels, 2, &zeroMatrix, 0);
 
             for (uint32_t i = 0; i < sendTargets->size; ++i) {
                 uint32_t elem = sendTargets->data()[i];
@@ -201,7 +201,7 @@ extern "C" void* sub_140cd7630(BSXAudio2Audio* self /* src: GUESS (low) */, Stru
 
                     u64 targetVoice = GetEntryVoice(elem);
                     auto setMat = ((void (*)(void*, uint64_t, uint32_t, uint32_t, const void*, uint32_t))(*(const IXAudio2Voice_vtbl**)voice)->SetOutputMatrix);  // class: GUESS (confidence: medium) (read, not recorded)
-                    setMat(voice, targetVoice, format->unk02, 2, &mat, 0);
+                    setMat(voice, targetVoice, format->channels, 2, &mat, 0);
                 }
             }
         }

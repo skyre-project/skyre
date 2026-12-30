@@ -8,7 +8,7 @@ namespace {
 // Struct_140d4a350_MovieLevels: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140d4a350_MovieLevels {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* sprite;  // 08  src: GUESS (medium)
 };
 }
 
@@ -48,7 +48,7 @@ extern "C" bool sub_140d4a350(GFxMovieRoot* movieRoot /* src: GUESS (medium) */,
 
     void* hitObj = nullptr;
     for (int64_t offset = (count << 4) - 0x10;; offset -= 0x10) {
-        char* entry = ((Struct_140d4a350_MovieLevels*)((char*)movieRoot->MovieLevels + offset))->unk08;
+        char* entry = ((Struct_140d4a350_MovieLevels*)((char*)movieRoot->MovieLevels + offset))->sprite;
 
         GFxMatrix2D_SetIdentity((unsigned long long*)mat2D);
         (*(void(__fastcall**)(char*, float*, float*))(*(char**)entry + 0x68))(entry, bounds, mat2D);

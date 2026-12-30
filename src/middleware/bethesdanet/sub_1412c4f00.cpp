@@ -10,7 +10,7 @@
 namespace {
 // Struct_1412c4f00_callable: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1412c4f00_callable {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x58];
     unsigned long long unk60;           // 60
     void* callable;                        // 68  src: GUESS (medium)
@@ -144,7 +144,7 @@ extern "C" uint64_t sub_1412c4f00(Struct_1412c4f00_a1* owner /* src: GUESS (medi
         BSPlatform_BNet_FillContentInfo(a2, content.raw);
 
         CallbackFrame cb;
-        ((Struct_1412c4f00_callable*)cb.callable)->unk00 = vtbl_141ae02f0;
+        ((Struct_1412c4f00_callable*)cb.callable)->vtbl = vtbl_141ae02f0;
         cb.callablePtr = cb.callable;
         cb.deleter = &DestroyObject_cbb20;
         ((Struct_1412c4f00_callable*)cb.callable)->unk60 = ~0ull;

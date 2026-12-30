@@ -18,7 +18,7 @@ extern "C" char sub_14033bf00(TESObjectREFR* self /* src: GUESS (low) */, s64 lo
     unsigned int tlsSlot = g_tls_index;  // src: GUESS (medium)
     ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[tlsSlot];  // src: GUESS (medium)
     *outValue = 0.0;
-    TESQuest* lookupRoot = (TESQuest*)tlsBase->unk620;  // src: GUESS (medium)
+    TESQuest* lookupRoot = (TESQuest*)tlsBase->scopeQuest;  // src: GUESS (medium)
     if (lookupRoot) {
         BGSLocation* loc = lookupRoot->GetAliasedLoc(lookupKey);  // src: GUESS (high)
         if (loc) {
@@ -27,7 +27,7 @@ extern "C" char sub_14033bf00(TESObjectREFR* self /* src: GUESS (low) */, s64 lo
                 float totalF = (float)(long long)(unsigned int)total;  // src: GUESS (medium)
                 double totalD = totalF;  // src: GUESS (medium)
                 *outValue = totalD;
-                if (tlsBase->unk600)
+                if (tlsBase->systemOutput)
                     ConsoleLog_PrintLine(g_pConsoleLog, str_LocAliveCountF, totalD);
             }
         }

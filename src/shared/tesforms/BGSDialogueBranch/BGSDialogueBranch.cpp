@@ -54,7 +54,7 @@ namespace {
 // Struct_14038ce30_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14038ce30_entry {
     unsigned char _pad_0[0x32];
-    unsigned short unk32;  // 32
+    unsigned short subtype;  // 32  src: GUESS (medium)
     unsigned char _pad_34[0x4];
 };
 static_assert(sizeof(Struct_14038ce30_entry) == 0x38, "Struct_14038ce30_entry layout");
@@ -231,7 +231,7 @@ unsigned char BGSDialogueBranch::GetContainsDialogueOfSubtype(int key /* src: GU
             if (index >= entries->entryCount)
                 break;
             Struct_14038ce30_entry* entry = (Struct_14038ce30_entry*)((void**)entries->entries)[index];  // src: GUESS (low)
-            if (entry->unk32 == key)
+            if (entry->subtype == key)
                 entryIndex = index + 1;
             index++;
         } while (!entryIndex);

@@ -47,7 +47,7 @@ static_assert(sizeof(Struct_140c7e590_a2) == 0x18, "Struct_140c7e590_a2 layout")
 namespace {
 // Struct_140c7e590_v9: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c7e590_v9 {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned short memSizeAndFlags;               // 08  src: GUESS (medium)
     unsigned char _pad_A[0x6];
 };
@@ -65,7 +65,7 @@ extern "C" void* sub_140c7e590(Struct_140c7e590_a1* bodyA, Struct_140c7e590_a2* 
         Struct_140c7e590_v9* result = (Struct_140c7e590_v9*)((hkMemoryAllocator*)(tls[0xB]))->blockAlloc(0x50);
         result->memSizeAndFlags = 0x50;
         hkpBvTreeAgent_ctor(result, mgr);
-        result->unk00 = hkpSymmetricAgent_hkpBvTreeAgent_vftable;
+        result->vtbl = hkpSymmetricAgent_hkpBvTreeAgent_vftable;
         return result;
     } else {
         void** tls = (void**)TlsGetValue(hkMemoryRouter_s_memoryRouter);

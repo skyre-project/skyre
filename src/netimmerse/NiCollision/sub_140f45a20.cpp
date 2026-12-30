@@ -5,7 +5,7 @@ namespace {
 // Struct_140f45a20_first: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f45a20_first {
     unsigned char _pad_0[0x18];
-    float unk18;  // 18
+    float radius;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_140f45a20_first) == 0x20, "Struct_140f45a20_first layout");
@@ -16,8 +16,8 @@ extern "C" bool NiSegment_IsEqual(void* a1, void* a2);  // 140f4e990
 extern "C" bool sub_140f45a20(Struct_140f45a20_first* first /* src: GUESS (low) */, Struct_140f45a20_first* second /* src: GUESS (low) */) {
     if (!NiSegment_IsEqual(first, second))
         return true;
-    float secondKey = second->unk18;  // src: GUESS (medium) float at +0x18
-    float firstKey = first->unk18;  // src: GUESS (medium) float at +0x18
+    float secondKey = second->radius;  // src: GUESS (medium) float at +0x18
+    float firstKey = first->radius;  // src: GUESS (medium) float at +0x18
     if (secondKey == firstKey)
         return false;
     return true;

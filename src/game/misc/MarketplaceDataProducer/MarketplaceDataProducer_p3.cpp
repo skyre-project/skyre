@@ -13,7 +13,7 @@ namespace {
 // Struct_140591c70_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140591c70_obj {
     unsigned char _pad_0[0x18];
-    unsigned int unk18;  // 18
+    unsigned int errorCode;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140591c70_obj) == 0x1C, "Struct_140591c70_obj layout");
 }
@@ -148,7 +148,7 @@ char MarketplaceDataProducer::sub_140591c70() {
             char handled = MarketplaceDataProducer_HandleEvent(this, &iterSp);  // src: GUESS (medium) (predicate result)
             unsigned int code = 0;  // src: GUESS (high) (0xBE and 0x99 are excluded codes)
             if (!handled) {
-                code = ((Struct_140591c70_obj*)mgrSp.obj)->unk18;
+                code = ((Struct_140591c70_obj*)mgrSp.obj)->errorCode;
                 if (code && code != 0xBE && code != 0x99) {
                     result = MarketplaceMenu_ShowError((void*)this->marketplaceMenu, code);
                     goto done;

@@ -16,7 +16,7 @@ namespace {
 // Struct_140e50d20_r: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e50d20_r {
     unsigned char _pad_0[0x4];
-    float unk04;  // 04
+    float top;  // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e50d20_r) == 0x8, "Struct_140e50d20_r layout");
 }
@@ -24,7 +24,7 @@ namespace {
 // Struct_140e50d20_r2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e50d20_r2 {
     unsigned char _pad_0[0xC];
-    float unk0C;  // 0C
+    float bottom;  // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e50d20_r2) == 0x10, "Struct_140e50d20_r2 layout");
 }
@@ -197,7 +197,7 @@ void GFxTextEditorKit::Advance(double now /* src: GUESS (high) */) {
         Struct_140e50d20_r* r = (Struct_140e50d20_r*)GFxTextDocView_GetViewRect(self->docView);
         float pos = self->unk70;
         Struct_140e4b740* docView = (Struct_140e4b740*)self->docView;
-        if (r->unk04 >= pos) {
+        if (r->top >= pos) {
             unsigned int idx = docView->firstVisibleLine;
             if (idx != 0) {
                 long long item = GFxTextDocView_GetCursorPosInLine(docView, idx - 1, pos);
@@ -207,7 +207,7 @@ void GFxTextEditorKit::Advance(double now /* src: GUESS (high) */) {
             }
         } else {
             Struct_140e50d20_r2* r2 = (Struct_140e50d20_r2*)GFxTextDocView_GetViewRect(docView);
-            if (pos >= r2->unk0C) {
+            if (pos >= r2->bottom) {
                 unsigned int next = GFxTextDocView_GetBottomVScroll((GFxTextDocView*)self->docView) + 1;
                 unsigned int count = GFxTextDocView_GetLinesCount((GFxTextDocView*)self->docView);
                 if (next < count) {

@@ -7,8 +7,8 @@ namespace {
 // Struct_140973680_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140973680_base {
     unsigned char _pad_0[0x1F8];
-    unsigned char unk1F8[0x30];         // 1F8  src: SHAPE (embedded object: address only)
-    int unk228;                         // 228
+    unsigned char releaseQueue[0x30];         // 1F8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    int stamp;                         // 228  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140973680_base) == 0x22C, "Struct_140973680_base layout");
 }
@@ -50,7 +50,7 @@ extern "C" void sub_140973680(clib::BSTArray<void>* arr /* src: GUESS (medium) *
                         }
                         refCount = _InterlockedCompareExchange((volatile long*)&obj->refCount, 0x40000000, 0x30000001);
                     } while (refCount != 0x30000001);
-                    BSResource_EntryQueue_Push_2ee60(&base->unk1F8, obj, base->unk228 + 1);
+                    BSResource_EntryQueue_Push_2ee60(&base->releaseQueue, obj, base->stamp + 1);
                 }
             LABEL_9:
                 ++entries;

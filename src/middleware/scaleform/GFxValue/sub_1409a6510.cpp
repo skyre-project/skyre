@@ -9,7 +9,7 @@ namespace {
 // Struct_1409a6510_GetSingleton: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1409a6510_GetSingleton {
     unsigned char _pad_0[0x210];
-    unsigned int unk210;  // 210
+    unsigned int userCount;  // 210  src: GUESS (low)
 };
 }
 
@@ -17,7 +17,7 @@ namespace {
 // Struct_1409a6510_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409a6510_self {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];  // 28  src: SHAPE (embedded object: address only)
+    unsigned char controlData[0x8];  // 28  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409a6510_self) == 0x30, "Struct_1409a6510_self layout");
 }
@@ -79,7 +79,7 @@ struct ControlData {
 
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_1409a6510(Struct_1409a6510_self* self) {
-    ControlData** pData = (ControlData**)&self->unk28;
+    ControlData** pData = (ControlData**)&self->controlData;
     GFxValue firstControl((*pData)->controls[0]);
     GFxValue secondControl((*pData)->controls[1]);
     GFxValue thirdControl((*pData)->controls[2]);
@@ -105,7 +105,7 @@ extern "C" void sub_1409a6510(Struct_1409a6510_self* self) {
 
     {
         GFxValue tmp;
-        bool b = !flag && *(uint32_t*)&((Struct_1409a6510_GetSingleton*)(BSWin32SaveDataSystemUtility::GetSingleton()))->unk210 != 0;
+        bool b = !flag && *(uint32_t*)&((Struct_1409a6510_GetSingleton*)(BSWin32SaveDataSystemUtility::GetSingleton()))->userCount != 0;
         tmp.SetBoolean(b);
         fourthControl.SetMember("disabled", &tmp);
         fifthControl.SetMember("disabled", &tmp);

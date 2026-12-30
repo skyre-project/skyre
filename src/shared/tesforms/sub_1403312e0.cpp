@@ -22,7 +22,7 @@ namespace {
 // Struct_1403312e0_playerBase: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403312e0_playerBase {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+    unsigned char actorBaseData[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403312e0_playerBase) == 0x38, "Struct_1403312e0_playerBase layout");
 }
@@ -89,7 +89,7 @@ extern "C" char sub_1403312e0(TESObjectREFR* subject /* src: GUESS (medium) */, 
                             break;
                         if (*factionIt) {
                             bool strictMatch = ((char*)g_pPlayer == (char*)player);  // src: GUESS (low) strict flag for the rank lookup
-                            if (TESActorBaseData_GetFactionRank((TESActorBaseData*)((Struct_1403312e0_playerBase*)playerBase)->unk30, (const TESFaction*)*factionIt, strictMatch) != 0xFF)
+                            if (TESActorBaseData_GetFactionRank((TESActorBaseData*)((Struct_1403312e0_playerBase*)playerBase)->actorBaseData, (const TESFaction*)*factionIt, strictMatch) != 0xFF)
                                 *outValue = 1.0;
                         }
                         factionIt += 2;
@@ -97,7 +97,7 @@ extern "C" char sub_1403312e0(TESObjectREFR* subject /* src: GUESS (medium) */, 
                 }
             }
             ModuleTlsBlock* threadState = (ModuleTlsBlock*)*(char**)((char*)__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium) thread-local state
-            if (threadState->unk600)
+            if (threadState->systemOutput)
                 ConsoleLog_PrintLine(g_pConsoleLog, "SameFaction >> %0.2f", score);
         }
     }

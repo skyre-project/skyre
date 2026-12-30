@@ -9,8 +9,8 @@ namespace {
 // Struct_140a00720_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a00720_obj {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
-    int unk28;                          // 28
+    unsigned char handleRefObject[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    int refCount;                          // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a00720_obj) == 0x2C, "Struct_140a00720_obj layout");
 }
@@ -25,8 +25,8 @@ extern "C" void* sub_140a00720(BSScript__Internal__VirtualMachine* ctx /* src: G
         Struct_140a00720_obj* obj = 0;  // src: GUESS (low) resolved object returned by BSPointerHandle::get
         BSPointerHandleManagerInterface_GetSmartPointer_676c0(&handle, &obj);
         if (obj) {
-            char* releaser = (char*)&obj->unk20;  // src: GUESS (medium) embedded object with vtable
-            long refCount = _InterlockedExchangeAdd((volatile long*)&obj->unk28, -1) - 1;  // src: GUESS (medium) refcount at +0x28
+            char* releaser = (char*)&obj->handleRefObject;  // src: GUESS (medium) embedded object with vtable
+            long refCount = _InterlockedExchangeAdd((volatile long*)&obj->refCount, -1) - 1;  // src: GUESS (medium) refcount at +0x28
             if ((refCount & 0x3ff) == 0)
                 ((NiRefObject*)releaser)->DeleteThis();
             return obj;

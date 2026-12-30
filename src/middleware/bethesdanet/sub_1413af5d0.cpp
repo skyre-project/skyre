@@ -6,7 +6,7 @@ namespace {
 // Struct_1413af5d0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413af5d0_a1 {
     unsigned char _pad_0[0x140];
-    unsigned char unk140[0x8];  // 140  src: SHAPE (embedded object: address only)
+    unsigned char weakUser[0x8];  // 140  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1413af5d0_a1) == 0x148, "Struct_1413af5d0_a1 layout");
 }
@@ -34,7 +34,7 @@ struct SP {
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_1413af5d0(Struct_1413af5d0_a1* thisAdj /* src: GUESS (medium) */, Holder* callbackHolder /* src: GUESS (medium) */) {
     SP sp;
-    void* sharedObject = *(void**)bnet_unknown_GetShared((char*)&thisAdj->unk140, &sp);
+    void* sharedObject = *(void**)bnet_unknown_GetShared((char*)&thisAdj->weakUser, &sp);
     Ctrl* c = sp.c;
     if (c) {
         if (_InterlockedExchangeAdd(&c->strong, -1) == 1) {

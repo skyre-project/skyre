@@ -22,7 +22,7 @@ namespace {
 // Struct_140252300_records: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140252300_records {
     unsigned char _pad_0[0x4];
-    short unk04;  // 04
+    short parentIndex;  // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140252300_records) == 0x6, "Struct_140252300_records layout");
 }
@@ -31,7 +31,7 @@ namespace {
 // Struct_140252550_entries: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140252550_entries {
     unsigned char _pad_0[0x4];
-    unsigned char unk04[0x4];  // 04  src: SHAPE (embedded object: address only)
+    unsigned char parentIndex[0x4];  // 04  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140252550_entries) == 0x8, "Struct_140252550_entries layout");
 }
@@ -40,7 +40,7 @@ namespace {
 // Struct_140252300_entryObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140252300_entryObj {
     unsigned char _pad_0[0x40];
-    void* unk40;  // 40
+    void* children;  // 40  src: GUESS (low) (field of TESRegionObject)
 };
 static_assert(sizeof(Struct_140252300_entryObj) == 0x48, "Struct_140252300_entryObj layout");
 }
@@ -175,7 +175,7 @@ char TESRegionDataObjects::LoadRegionDataObjectsOld(TESFile* apFile /* name src:
     crt_memset(objTable, 0, 4 * entryCount);
     unsigned entryIndex = 0;  // src: GUESS (high) loop counter
     TESRegionObject** slot = (TESRegionObject**)objTable;  // src: GUESS (high) current table slot
-    short* rec = &records->unk04;  // src: GUESS (high) current record cursor
+    short* rec = &records->parentIndex;  // src: GUESS (high) current record cursor
     do {
         short recordIndex = *rec;  // src: GUESS (medium) index into objTable
         Struct_140252300_entryObj* entryObj = 0;  // src: GUESS (medium) referenced object, may be null
@@ -191,7 +191,7 @@ char TESRegionDataObjects::LoadRegionDataObjectsOld(TESFile* apFile /* name src:
             *slot = newObj;
             if (newObj && ((unsigned long long (*)(TESRegionObject*))(*(TESRegionObject_vtbl**)newObj)->GetObjectA)(newObj)) {
                 if (entryObj) {
-                    TESRegionObjectList_Add((Struct_140258810*)(entryObj->unk40), *slot);
+                    TESRegionObjectList_Add((Struct_140258810*)(entryObj->children), *slot);
                 } else {
                     Struct_140258810* owner = (Struct_140258810*)(((unsigned long long (*)(char*))(*(const TESRegionDataObjects_vtbl**)this)->GetObjectList)((char*)this));  // src: GUESS (low) owner from this vtbl
                     TESRegionObjectList_Add(owner, *slot);
@@ -238,7 +238,7 @@ char TESRegionDataObjects::LoadRegionDataObjects(TESFile* file /* src: GUESS (me
     memset(indexTable, 0, 4 * entryCount);
     unsigned i = 0;  // src: GUESS (high)
     void** slot = (void**)indexTable;  // src: GUESS (medium)
-    char* idPtr = (char*)&entries->unk04;  // src: GUESS (medium)
+    char* idPtr = (char*)&entries->parentIndex;  // src: GUESS (medium)
     do {
         if (*(unsigned char*)&file->isBigEndian)
             sub_140257220((char*)entries + 0x34 * i);
@@ -258,7 +258,7 @@ char TESRegionDataObjects::LoadRegionDataObjects(TESFile* file /* src: GUESS (me
         *slot = rec;
         if (rec && ((char (*)(void*))(*(TESRegionObject_vtbl**)rec)->GetObjectA)(rec)) {
             if (parent) {
-                TESRegionObjectList_Add((Struct_140258810*)(parent->unk40), *slot);
+                TESRegionObjectList_Add((Struct_140258810*)(parent->children), *slot);
             } else {
                 Struct_140258810* target = (Struct_140258810*)(((void* (*)(void*))(*(const TESRegionDataObjects_vtbl**)this)->GetObjectList)(this));  // src: GUESS (low)
                 TESRegionObjectList_Add(target, *slot);

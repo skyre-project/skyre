@@ -9,7 +9,7 @@ namespace {
 // Struct_140d991e0_r: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d991e0_r {
     unsigned char _pad_0[0x25E0];
-    unsigned int unk25E0;  // 25E0
+    unsigned int flags;  // 25E0  src: GUESS (medium)
     unsigned char _pad_25E4[0x4];
 };
 static_assert(sizeof(Struct_140d991e0_r) == 0x25E8, "Struct_140d991e0_r layout");
@@ -24,6 +24,6 @@ extern "C" void sub_140d991e0(GFxEditTextCharacter* self, int64_t enable /* src:
         sub_140e534d0(c, enable, bitFourFlag);
         Struct_140d991e0_r* r = (Struct_140d991e0_r*)((void* (*)(void*))((const GFxEditTextCharacter_vtbl*)self->__vftable)->GetMovieRoot)(self);
         if (r)
-            r->unk25E0 |= 0x400u;
+            r->flags |= 0x400u;
     }
 }

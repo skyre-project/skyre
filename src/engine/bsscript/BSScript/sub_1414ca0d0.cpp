@@ -11,7 +11,7 @@ struct Struct_1414ca0d0_bucket;
 namespace {
 // Struct_1414ca0d0_bucket: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414ca0d0_bucket {
-    unsigned long long unk00;           // 00
+    unsigned long long key;           // 00  src: GUESS (medium)
     void* entryRefs;                        // 08  src: GUESS (low)
     Struct_1414ca0d0_bucket* next;     // 10  src: GUESS (medium)
 };
@@ -34,7 +34,7 @@ extern "C" unsigned char sub_1414ca0d0(clib::BSTScatterTable* self, u64* key /* 
         Struct_1414ca0d0_bucket* bucket = &((Struct_1414ca0d0_bucket*)buckets)[bucketIdx];  // src: GUESS (medium)
         if (bucket->next != nullptr) {
             Struct_1414ca0d0_bucket* node = bucket;  // src: GUESS (medium)
-            while (node->unk00 != (unsigned long long)*key) {
+            while (node->key != (unsigned long long)*key) {
                 node = node->next;
                 if ((char*)node == (char*)self->sentinel)
                     return 0;

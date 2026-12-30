@@ -7,9 +7,9 @@ namespace {
 struct Struct_1409ad830_self {
     unsigned char _pad_0[0x4];
     int count;                          // 04  src: GUESS (low)
-    unsigned int unk08;                 // 08
+    unsigned int stackId;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    void* unk10;  // 10
+    void* virtualMachine;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409ad830_self) == 0x18, "Struct_1409ad830_self layout");
 }
@@ -39,9 +39,9 @@ extern "C" void sub_1409ad830(Struct_1409ad830_self* self /* src: GUESS (high) *
     // counter at +4; the callback fires when it reaches zero
     int count = self->count;  // src: GUESS (medium)
     if (count == 0 || (--count, self->count = count, count == 0)) {
-        void* target = self->unk10;  // src: GUESS (medium)
+        void* target = self->virtualMachine;  // src: GUESS (medium)
         Variant variant(flag);  // src: GUESS (medium)
         (*(void (**)(void*, unsigned int, Variant*))(*(char**)target + 0x158))(
-            target, self->unk08, &variant);
+            target, self->stackId, &variant);
     }
 }

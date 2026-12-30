@@ -16,7 +16,7 @@ namespace {
 // Struct_140d94d30_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d94d30_p {
     unsigned char _pad_0[0x88];
-    unsigned char unk88;  // 88
+    unsigned char flags;  // 88  src: GUESS (medium)
     unsigned char _pad_89[0x7];
 };
 static_assert(sizeof(Struct_140d94d30_p) == 0x90, "Struct_140d94d30_p layout");
@@ -25,7 +25,7 @@ static_assert(sizeof(Struct_140d94d30_p) == 0x90, "Struct_140d94d30_p layout");
 extern "C" bool sub_140d94d30(const GFxEditTextCharacter* textField /* src: GUESS (medium) */) {
     const Struct_140d94d30_p* p = (Struct_140d94d30_p*)((Struct_140d94d30_unk118*)textField->textDocView)->unk180;
     if (p)
-        return ((const uint8_t)p->unk88) & 1;
+        return ((const uint8_t)p->flags) & 1;
     const Struct_140d8d660* q = (Struct_140d8d660*)textField->textDefinition;
     return (((const uint16_t)q->textFieldFlags) >> 3) & 1;
 }

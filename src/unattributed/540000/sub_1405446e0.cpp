@@ -6,7 +6,7 @@ namespace {
 // Struct_1405446e0_rec: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_1405446e0_rec {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* strings;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
 };
 static_assert(sizeof(Struct_1405446e0_rec) == 0x18, "Struct_1405446e0_rec layout");
@@ -28,7 +28,7 @@ extern "C" long long sub_1405446e0(clib::BSTArray<void>* recordHolder /* src: GU
         if (*count) {
             unsigned remaining = *count;  // src: GUESS (medium) (loop counter over records)
             do {
-                Opaque_1405446e0_payload* payload = (Opaque_1405446e0_payload*)rec->unk08;  // src: GUESS (medium) (per-record owned buffer)
+                Opaque_1405446e0_payload* payload = (Opaque_1405446e0_payload*)rec->strings;  // src: GUESS (medium) (per-record owned buffer)
                 if (payload) {
                     BSTSmallArray_Clear_44790(payload);
                     ((void (*)(void*, unsigned))operator_delete_sized)(payload, 0x18);

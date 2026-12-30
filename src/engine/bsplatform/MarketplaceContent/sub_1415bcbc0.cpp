@@ -5,7 +5,7 @@ namespace {
 // Struct_1415bcbc0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415bcbc0_self {
     unsigned char _pad_0[0x158];
-    unsigned char unk158[0x8];  // 158  src: SHAPE (embedded object: address only)
+    unsigned char strings[0x8];  // 158  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415bcbc0_self) == 0x160, "Struct_1415bcbc0_self layout");
 }
@@ -19,5 +19,5 @@ extern "C" bool BSTArray_BSString_assign(void* src, void* dst);  // 14010e100
 
 extern "C" bool sub_1415bcbc0(Struct_1415bcbc0_self* self /* src: GUESS (medium) */, Opaque_1415bcbc0_owner* owner /* src: GUESS (medium) */) {
     ScrapArray_Clear_0e050(owner, true);
-    return BSTArray_BSString_assign(&self->unk158, owner);
+    return BSTArray_BSString_assign(&self->strings, owner);
 }

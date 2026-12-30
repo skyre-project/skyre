@@ -175,7 +175,7 @@ namespace {
 // Struct_140432820_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140432820_self {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char modelMap[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BSFaceGenManager)
 };
 static_assert(sizeof(Struct_140432820_self) == 0x20, "Struct_140432820_self layout");
 }
@@ -407,7 +407,7 @@ namespace queue_head_parts {
 struct TagScope_140433ab0 {
     unsigned int& tag;
     unsigned int old;
-    __forceinline TagScope_140433ab0(ModuleTlsBlock& thread, unsigned int newTag) : tag(thread.allocTag), old(thread.allocTag) { tag = newTag; }
+    __forceinline TagScope_140433ab0(ModuleTlsBlock& thread, unsigned int newTag) : tag(thread.memContext), old(thread.memContext) { tag = newTag; }
     __forceinline ~TagScope_140433ab0() { tag = old; }
 };
 
@@ -523,7 +523,7 @@ struct HeadParts {  // BSScrapArray<BGSHeadPart*>
 __forceinline bool HasText(char* const& string) { return (unsigned int)BSFixedString_length(&string) != 0; }
 
 __forceinline void AddTexture(const ModuleTlsBlock& thread, AutoQueued<TextureHandles>& textures, const char* path) {
-    const unsigned int readLevel = thread.unk5D4;  // NITEXTURE_READ_LEVEL
+    const unsigned int readLevel = thread.textureReadLevel;  // NITEXTURE_READ_LEVEL
     char* const handles = *(char* const*)BSAutoQueuedResourceCollection_arrow_34850((char*)&textures);
     BSTextureDB_QueuedHandles_AddRequest_d6990(handles, path, true, 0, readLevel, 0);  // AddRequest
 }
@@ -824,7 +824,7 @@ void BSFaceGenManager::ClearModelCache() {
 void BSFaceGenManager::UnloadAllCachedModelMeshData() {
     SKD_FN(140432820);
     Opaque_140432820_self* self = (Opaque_140432820_self*)this;
-    BSFaceGenModelMap_UnloadAllMeshData(((Struct_140432820_self*)self)->unk18);
+    BSFaceGenModelMap_UnloadAllMeshData(((Struct_140432820_self*)self)->modelMap);
     BSFaceGenDB_FlushReleases(1);
 }
 
@@ -1025,7 +1025,7 @@ void BSFaceGenManager::QueueHeadParts(TESNPC* npc, unsigned int priority, Queued
     AutoQueued<ModelHandles> models(parent, priority);
     AutoQueued<TextureHandles> textures(parent, priority);
     AutoQueued<TriHandles> morphs(parent, priority);
-    const unsigned int readLevel = thread.unk5D4;
+    const unsigned int readLevel = thread.textureReadLevel;
     // Most heads are finished files. The player's changes, so it is put together from its parts.
     const unsigned int kPlayerBaseID = 7;
     const bool needsModels = !bUseFaceGenPreprocessedHeads_General || npc->formID == kPlayerBaseID;

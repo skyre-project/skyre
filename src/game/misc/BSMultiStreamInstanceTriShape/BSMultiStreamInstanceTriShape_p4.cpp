@@ -19,7 +19,7 @@ struct Struct_140fe3d60_entries_el {
 namespace {
 // Struct_140fe3d60_payload: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140fe3d60_payload {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x38];
     void* buffer;  // 40  src: GUESS (medium)
 };
@@ -35,9 +35,9 @@ extern "C" void BSTArrayBase_MoveItems(void*, void*, int, int, int, int);  // 14
 namespace {
 // Struct_140fe3e90_payload: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140fe3e90_payload {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x38];
-    void* unk40;  // 40
+    void* instanceBuffer;  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fe3e90_payload) == 0x48, "Struct_140fe3e90_payload layout");
 }
@@ -57,7 +57,7 @@ void BSMultiStreamInstanceTriShape::RemoveFromGroupAttachQueue(BSMultiStreamInst
                 if (payload != 0) {
                     // manager vfn 0xf8 releases the payload's sub-object before the payload is freed
                     ((void (*)(void*, void*))(*(const IRendererResourceManager_vtbl**)IRendererResourceManager_pInstance)->DestroySkinPartitionBuffer)(IRendererResourceManager_pInstance, payload->buffer);
-                    payload->unk00 = vtbl_1417fffb8;
+                    payload->vtbl = vtbl_1417fffb8;
                     _InterlockedDecrement(&NiRefObject_ms_uiObjects);
                     operator_delete_sized(payload, 0x58);
                     count = g_BSMultiStreamInstanceTriShape_BSTArrayBase;
@@ -88,8 +88,8 @@ void BSMultiStreamInstanceTriShape::RemoveFromGroupAttachQueue_140fe3e90(u64 key
             if (key == *(unsigned long long*)&((Struct_BSTArray_BSMultiStreamInstanceTriShape_GroupAttachQueue_el*)entries)[(unsigned long long)index].unk10) {
                 Struct_140fe3e90_payload* payload = (Struct_140fe3e90_payload*)((Struct_BSTArray_BSMultiStreamInstanceTriShape_GroupAttachQueue_el*)entries)[(unsigned long long)index].unk08;  // src: GUESS (medium) owned NiRefObject-derived object
                 if (payload != 0) {
-                    ((void (*)(void*, void*))(*(const IRendererResourceManager_vtbl**)IRendererResourceManager_pInstance)->DestroySkinPartitionBuffer)(IRendererResourceManager_pInstance, payload->unk40);
-                    payload->unk00 = vtbl_1417fffb8;
+                    ((void (*)(void*, void*))(*(const IRendererResourceManager_vtbl**)IRendererResourceManager_pInstance)->DestroySkinPartitionBuffer)(IRendererResourceManager_pInstance, payload->instanceBuffer);
+                    payload->vtbl = vtbl_1417fffb8;
                     _InterlockedDecrement(&NiRefObject_ms_uiObjects);
                     operator_delete_sized(payload, 0x58);
                     count = g_BSMultiStreamInstanceTriShape_BSTArrayBase;

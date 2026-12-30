@@ -9,7 +9,7 @@
 namespace {
 // Struct_140acb3d0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140acb3d0_a1 {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned int memSizeAndFlags;                 // 08  src: GUESS (low) (field of hkbBehaviorGraph)
     unsigned char _pad_C[0x4];
     long long variableBindingSet;                    // 10  src: GUESS (low) (field of hkbBehaviorGraph)
@@ -85,12 +85,12 @@ extern "C" char* sub_140acb3d0(Struct_140acb3d0_a1* self /* src: GUESS (medium) 
     self->unk20 = 0;
     self->unk24 = 0x80000000u;
     self->areBindablesCached = 0;
-    self->unk00 = hkbNode_vftable;
+    self->vtbl = hkbNode_vftable;
     self->userData = 0;
     hkStringPtr_ctor_a76c0((char*)&self->name);
     self->id = 0xFFFF;
     self->cloneState = 0;
-    self->unk00 = hkbBehaviorGraph_vftable;
+    self->vtbl = hkbBehaviorGraph_vftable;
     self->variableMode = 0;
     self->uniqueIDPool = 0;
     self->unk58 = 0;

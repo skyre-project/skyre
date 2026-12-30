@@ -8,7 +8,7 @@ namespace {
 // Struct_140441100_holder: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140441100_holder {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140441100_holder) == 0x14, "Struct_140441100_holder layout");
 }
@@ -20,7 +20,7 @@ extern "C" void BSTArrayHeapAllocator_dtor();  // 140ce0f30
 extern "C" void sub_140441100(volatile long*** holder /* src: GUESS (medium) */) {
     try {
         volatile long** entries = *holder;  // src: GUESS (medium)
-        unsigned* count = &((Struct_140441100_holder*)holder)->unk10;  // src: GUESS (medium)
+        unsigned* count = &((Struct_140441100_holder*)holder)->count;  // src: GUESS (medium)
         if (*holder) {
             if (*count) {
                 size_t remaining = *count;  // src: GUESS (medium)

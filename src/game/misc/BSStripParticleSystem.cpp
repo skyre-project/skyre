@@ -118,7 +118,7 @@ void* BSStripParticleSystem::CreateClone_140f9fa70(NiCloningProcess* cloningProc
 NiParticleSystem* BSStripParticleSystem::CreateObject() {
     SKD_FN(140f9fbb0);
     ModuleTlsBlock* tls = (ModuleTlsBlock*)((void**)__readgsqword(0x58))[g_tls_index];
-    TagScope_140f9fbb0 tag((unsigned*)&tls->allocTag, 0x42);
+    TagScope_140f9fbb0 tag((unsigned*)&tls->memContext, 0x42);
     if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
     NiParticleSystem* result = nullptr;

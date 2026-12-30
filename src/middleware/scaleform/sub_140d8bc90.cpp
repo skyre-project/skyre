@@ -13,17 +13,17 @@ struct Struct_140d8bc90_unk00_el {
 namespace {
 // Struct_140d8bc90_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d8bc90_a1 {
-    void* unk00;                        // 00
-    long long unk08;                    // 08
+    void* items;                        // 00  src: GUESS (medium)
+    long long itemCount;                    // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d8bc90_a1) == 0x10, "Struct_140d8bc90_a1 layout");
 }
 extern "C" long long sub_140d8bc90(Struct_140d8bc90_a1* self /* src: GUESS (medium) */, s64 searchKey /* src: GUESS (medium) */, unsigned int (*function /* src: GUESS (medium) */)(void*, long long)) {
-    s64 unk08 = self->unk08;
+    s64 unk08 = self->itemCount;
     s64 result = 0;
     while (unk08 > 0) {
         s64 half = unk08 >> 1;
-        if (function((char*)&((Struct_140d8bc90_unk00_el*)self->unk00)[(half + result)], searchKey)) {
+        if (function((char*)&((Struct_140d8bc90_unk00_el*)self->items)[(half + result)], searchKey)) {
             result += half + 1;
             unk08 += -1 - half;
         } else {

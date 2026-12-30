@@ -57,7 +57,7 @@ namespace {
 // Struct_14025bf70_listNode: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14025bf70_listNode {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* parentRtti;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14025bf70_listNode) == 0x10, "Struct_14025bf70_listNode layout");
 }
@@ -66,7 +66,7 @@ namespace {
 // Struct_140ee1330_n: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ee1330_n {
     unsigned char _pad_0[0x110];
-    unsigned char unk110[0x8];  // 110  src: SHAPE (embedded object: address only)
+    unsigned char children[0x8];  // 110  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of NiNode)
 };
 static_assert(sizeof(Struct_140ee1330_n) == 0x118, "Struct_140ee1330_n layout");
 }
@@ -75,7 +75,7 @@ namespace {
 // Struct_140ee1330_cl: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ee1330_cl {
     unsigned char _pad_0[0x38];
-    unsigned int unk38;  // 38
+    unsigned int parentIndex;  // 38  src: GUESS (low) (field of NiAVObject)
 };
 static_assert(sizeof(Struct_140ee1330_cl) == 0x3C, "Struct_140ee1330_cl layout");
 }
@@ -84,9 +84,9 @@ namespace {
 // Struct_140ee17b0_object: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ee17b0_object {
     unsigned char _pad_0[0x118];
-    char* unk118;  // 118
+    char* children;  // 118  src: GUESS (medium)
     unsigned char _pad_120[0x2];
-    unsigned short unk122;  // 122
+    unsigned short childCount;  // 122  src: GUESS (medium)
     unsigned char _pad_124[0x4];
 };
 static_assert(sizeof(Struct_140ee17b0_object) == 0x128, "Struct_140ee17b0_object layout");
@@ -131,7 +131,7 @@ namespace {
 struct Struct_140ee3330_k {
     unsigned char _pad_0[0x30];
     unsigned long long unk30;           // 30
-    unsigned int unk38;                 // 38
+    unsigned int parentIndex;                 // 38  src: GUESS (low) (field of NiAVObject)
     unsigned char _pad_3C[0x4];
 };
 static_assert(sizeof(Struct_140ee3330_k) == 0x40, "Struct_140ee3330_k layout");
@@ -141,8 +141,8 @@ namespace {
 // Struct_140ee2920_k: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ee2920_k {
     unsigned char _pad_0[0xE4];
-    unsigned char unkE4[0xC];           // E4  src: SHAPE (embedded object: address only)
-    unsigned int unkF0;                 // F0
+    unsigned char worldBound[0xC];           // E4  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of NiAVObject)
+    unsigned int boundRadius;                 // F0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ee2920_k) == 0xF4, "Struct_140ee2920_k layout");
 }
@@ -176,7 +176,7 @@ namespace {
 struct Struct_140ee2a40_child {
     void* unk00;  // 00
     unsigned char _pad_8[0xEC];
-    unsigned int unkF4;  // F4
+    unsigned int flags;  // F4  src: GUESS (low) (field of NiAVObject)
 };
 static_assert(sizeof(Struct_140ee2a40_child) == 0xF8, "Struct_140ee2a40_child layout");
 }
@@ -186,8 +186,8 @@ namespace {
 struct Struct_140ee2b70_sibling {
     void* unk00;  // 00
     unsigned char _pad_8[0xDC];
-    unsigned char unkE4[0xC];           // E4  src: SHAPE (embedded object: address only)
-    unsigned int unkF0;                 // F0
+    unsigned char worldBound[0xC];           // E4  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of NiAVObject)
+    unsigned int boundRadius;                 // F0  src: GUESS (low)
     unsigned char _pad_F4[0x4];
 };
 static_assert(sizeof(Struct_140ee2b70_sibling) == 0xF8, "Struct_140ee2b70_sibling layout");
@@ -491,7 +491,7 @@ void* NiNode::ProcessAddonNodeList() {
         void* listNode = this->GetRTTI();  // src: GUESS (low)
         if (listNode) {
             while (listNode != BSValueNode_ms_RTTI) {
-                listNode = ((Struct_14025bf70_listNode*)listNode)->unk08;
+                listNode = ((Struct_14025bf70_listNode*)listNode)->parentRtti;
                 if (!listNode) return nullptr;
             }
             // id is stored inline at self+0x12c; flag bit 0 at obj+0x7a gates the call
@@ -514,14 +514,14 @@ NiObject* NiNode::CreateClone(void* ctx /* src: GUESS (medium) clone context pas
     Node* n = new Node;  // src: GUESS (medium) newly cloned node
     unsigned i = 0;  // src: GUESS (high) child index loop counter
     s->CopyMembers((NiAVObject*)n, ctx);
-    NiTArray_NiPointer_NiTNewInterface_SetSize(((Struct_140ee1330_n*)n)->unk110, this->children.freeIdx);
+    NiTArray_NiPointer_NiTNewInterface_SetSize(((Struct_140ee1330_n*)n)->children, this->children.freeIdx);
     if (this->children.freeIdx) {
         do {
             NiAVObject* c = ((NiAVObject**)this->children.data)[(size_t)i];  // src: GUESS (medium) source child
             if (c) {
                 NiObject* cl = c->CreateClone(ctx);  // src: GUESS (medium) cloned child
                 ((void (*)(void*, unsigned int, void*))(*(const NiNode_vtbl**)n)->SetAt2)(n, i, cl);  // class: RECORDED (receiver seen in the original game)
-                ((Struct_140ee1330_cl*)cl)->unk38 = i;
+                ((Struct_140ee1330_cl*)cl)->parentIndex = i;
             }
             ++i;
         } while (i < this->children.freeIdx);
@@ -610,10 +610,10 @@ bool NiNode::IsEqual(NiObject* object /* src: GUESS (high) */) {
     SKD_FN(140ee17b0);
     if (!NiAVObject_IsEqual(this, object)) return false;
     unsigned n = this->children.freeIdx;  // src: GUESS (medium)
-    if (n != ((Struct_140ee17b0_object*)object)->unk122) return false;
+    if (n != ((Struct_140ee17b0_object*)object)->childCount) return false;
     for (unsigned i = 0; i < n; ++i) {
         NiAVObject* x = this->children.data[i];  // src: GUESS (medium)
-        NiObject* y = ((NiObject**)((Struct_140ee17b0_object*)object)->unk118)[i];  // src: GUESS (medium)
+        NiObject* y = ((NiObject**)((Struct_140ee17b0_object*)object)->children)[i];  // src: GUESS (medium)
         if (x) {
             // vtbl slot 0x1C (offset 0xE0) is IsEqual
             if (!y || !x->IsEqual(y)) return false;
@@ -895,8 +895,8 @@ void NiNode::UpdateWorldBound() {
         unsigned long long remaining = childCount - nextIdx;  // src: GUESS (medium) (iterations left)
         do {
             Struct_140ee2920_k* k = (Struct_140ee2920_k*)*(char**)((char*)this->children.data + byteOff);
-            if (k && k->unkF0)
-                NiBound_Merge(&this->worldBound, &k->unkE4);
+            if (k && k->boundRadius)
+                NiBound_Merge(&this->worldBound, &k->worldBound);
             byteOff += 8;
             --remaining;
         } while (remaining);
@@ -942,7 +942,7 @@ void NiNode::UpdateRigidDownwardPass(char* updateData /* src: GUESS (medium) */,
         do {
             Struct_140ee2a40_child* child = (Struct_140ee2a40_child*)*(char**)(byteOff + (char*)this->children.data);  // src: GUESS (medium)
             if (child) {
-                if (child->unkF4 & 2)
+                if (child->flags & 2)
                     ((VfnChild)((void**)child->unk00)[0x170 / 8])(child, updateData, childFlags);
             }
             byteOff += 8;
@@ -996,8 +996,8 @@ void NiNode::UpdateTransformAndBounds_140ee2b70(NiUpdateData* updateData /* src:
             if (sibling) {
                 ((void (*)(void*, void*))(*(const NiAVObject_vtbl**)sibling)->UpdateTransformAndBounds)(sibling, updateData);  // class: RECORDED (receiver seen in the original game)
                 if (!((this->flags >> 13) & 1)) {
-                    if (sibling->unkF0)
-                        NiBound_Merge(&this->worldBound, &sibling->unkE4);
+                    if (sibling->boundRadius)
+                        NiBound_Merge(&this->worldBound, &sibling->worldBound);
                 }
             }
             byteOff += 8;
@@ -1140,7 +1140,7 @@ NiNode* NiNode::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
                 if (k) {
                     // detach child: clear parent, set parent index to -1
                     k->unk30 = 0;
-                    k->unk38 = 0xffffffffu;
+                    k->parentIndex = 0xffffffffu;
                 }
                 ++i;
                 n = this->children.freeIdx;

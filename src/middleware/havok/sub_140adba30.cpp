@@ -9,7 +9,7 @@ namespace {
 // Struct_140adba30_e: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140adba30_e {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* variableBindingSet;  // 10  src: GUESS (medium)
 };
 }
 extern "C" void hkbBindable_cacheBindables(void*);  // 140adbb40
@@ -31,7 +31,7 @@ extern "C" int sub_140adba30(hkbStateMachine* self, Opaque_140adba30_arg* arg, b
             r = r | (c != 0);
             if (!only || c) {
                 char* e = F_(char*, ((char*)self->cachedBindables.data), off);
-                hkpPointToPathConstraintData_setInBodySpace((hkbVariableBindingSet*)(((Struct_140adba30_e*)e)->unk10), arg, only, e);
+                hkpPointToPathConstraintData_setInBodySpace((hkbVariableBindingSet*)(((Struct_140adba30_e*)e)->variableBindingSet), arg, only, e);
             }
             off += 0x10;
             n -= 1;

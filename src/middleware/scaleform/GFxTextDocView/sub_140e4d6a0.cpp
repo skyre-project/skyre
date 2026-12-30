@@ -5,7 +5,7 @@ namespace {
 // Struct_140e4d6a0_owner: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e4d6a0_owner {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long count;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e4d6a0_owner) == 0x10, "Struct_140e4d6a0_owner layout");
 }
@@ -30,7 +30,7 @@ extern "C" long long sub_140e4d6a0(GFxTextDocView* self /* src: GUESS (medium) *
     Scaleform_Render_Text_LineBuffer_FindLineByTextPos(&self->LineBuffer_Lines, &found, key);
     if (!found.owner)
         return 0xFFFFFFFFLL;
-    if ((unsigned long long)(unsigned int)found.index >= found.owner->unk08 || found.index < 0)
+    if ((unsigned long long)(unsigned int)found.index >= found.owner->count || found.index < 0)
         return 0xFFFFFFFFLL;
     return (long long)(unsigned int)found.index;
 }

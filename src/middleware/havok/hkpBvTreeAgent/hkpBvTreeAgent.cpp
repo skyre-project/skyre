@@ -7,7 +7,7 @@
 namespace {
 // Struct_140c7d960_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c7d960_data_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char partner[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char _pad_8[0x8];
 };
 static_assert(sizeof(Struct_140c7d960_data_el) == 0x10, "Struct_140c7d960_data_el layout");
@@ -17,7 +17,7 @@ namespace {
 // Struct_140c7d960_i: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c7d960_i {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* agent;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c7d960_i) == 0x10, "Struct_140c7d960_i layout");
 }
@@ -37,9 +37,9 @@ void hkpBvTreeAgent::calcContentStatistics_140c7d960(char* archive /* src: GUESS
             archive, 3, str_AgentPtrs, this->collisionPartners.data, this->collisionPartners.size << 4, allocatedSize);
     }
     Struct_140c7d960_i* i = (Struct_140c7d960_i*)this->collisionPartners.data;
-    char* end = (char*)((Struct_140c7d960_data_el*)this->collisionPartners.data)[(long long)this->collisionPartners.size].unk00;
+    char* end = (char*)((Struct_140c7d960_data_el*)this->collisionPartners.data)[(long long)this->collisionPartners.size].partner;
     for (; (char*)i != end; ++i) {
-        void* unk08 = i->unk08;
+        void* unk08 = i->agent;
         if (unk08)
             (*(void (**)(void*, const char*, void*, int))(*(char**)archive + 0x18))(archive, str_Agent, unk08, 0);
     }

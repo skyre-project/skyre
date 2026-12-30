@@ -189,7 +189,7 @@ namespace {
 // Struct_140889210_tlsBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140889210_tlsBlock {
     unsigned char _pad_0[0x6A0];
-    Struct_140889210_unk6A0* combatThread;  // 6A0  src: GUESS (medium)
+    Struct_140889210_unk6A0* currentThread;  // 6A0  // src: LE_MAP (CombatBehaviorController::pCurrentThread)
 };
 static_assert(sizeof(Struct_140889210_tlsBlock) == 0x6A8, "Struct_140889210_tlsBlock layout");
 }
@@ -216,7 +216,7 @@ namespace {
 // Struct_1408a7070_tlsBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408a7070_tlsBlock {
     unsigned char _pad_0[0x6A0];
-    Struct_1408a7070_mgr* mgr;  // 6A0  src: GUESS (low)
+    Struct_1408a7070_mgr* currentThread;  // 6A0  // src: LE_MAP (CombatBehaviorController::pCurrentThread)
 };
 static_assert(sizeof(Struct_1408a7070_tlsBlock) == 0x6A8, "Struct_1408a7070_tlsBlock layout");
 }
@@ -234,7 +234,7 @@ namespace {
 // Struct_1408c5c70_threadCtx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408c5c70_threadCtx {
     unsigned char _pad_0[0x6A0];
-    Struct_1408c5c70_runtimeRoot* runtimeRoot;  // 6A0  src: GUESS (low)
+    Struct_1408c5c70_runtimeRoot* currentThread;  // 6A0  // src: LE_MAP (CombatBehaviorController::pCurrentThread)
 };
 static_assert(sizeof(Struct_1408c5c70_threadCtx) == 0x6A8, "Struct_1408c5c70_threadCtx layout");
 }
@@ -496,7 +496,7 @@ void CombatBehaviorTreeCreateContextNode::Enter_CombatBehaviorContextCloseMoveme
     Struct_140878fa0_targetBase* slotPtr = (Struct_140878fa0_targetBase*)(s.base ? (char**)(*s.base + slotOff) : 0);  // src: GUESS (medium)
 
     Struct_140889210_tlsBlock* tlsBlock = (Struct_140889210_tlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium)
-    Struct_140889210_ctxObj* ctxObj = (Struct_140889210_ctxObj*)(tlsBlock->combatThread)->unk158;  // src: GUESS (low)
+    Struct_140889210_ctxObj* ctxObj = (Struct_140889210_ctxObj*)(tlsBlock->currentThread)->unk158;  // src: GUESS (low)
     char* node = (char*)new Node(ctxObj->context, 2, kFloat_Max, true);  // src: GUESS (medium)
 
     NiRefObject* oldNode = (NiRefObject*)slotPtr->buffer;  // src: GUESS (medium)
@@ -554,7 +554,7 @@ char CombatBehaviorTreeCreateContextNode::ExchangeTransform(char* self /* src: G
     Struct_140889210_tlsBlock* threadCtx = (Struct_140889210_tlsBlock*)tlsBase[tlsIndex];  // src: GUESS (medium)
     unsigned defaultVal = 0;  // src: GUESS (low)
     // AI state chain: threadCtx -> +0x6A0 -> +0x158 -> +0x20
-    Struct_140892440_aiState* aiState = (Struct_140892440_aiState*)((Struct_140892440_unk158*)threadCtx->combatThread->unk158)->combatController;  // src: GUESS (medium)
+    Struct_140892440_aiState* aiState = (Struct_140892440_aiState*)((Struct_140892440_unk158*)threadCtx->currentThread->unk158)->combatController;  // src: GUESS (medium)
     Struct_140892440_hashTable* hashTable = (Struct_140892440_hashTable*)aiState->hashTable;  // src: GUESS (low)
     unsigned hashValue;  // src: GUESS (low)
     BSCRC32_CRC_8Bytes(&hashValue, (unsigned long long)g_CombatBlackboardKey_AITimeStamp_2);
@@ -584,7 +584,7 @@ char CombatBehaviorTreeCreateContextNode::ExchangeTransform(char* self /* src: G
         }
     } else {
         // Idle path: reset the AI actor and ascend the combat behavior thread.
-        Opaque_140892440_actor* actor = (Opaque_140892440_actor*)threadCtx->combatThread;  // src: GUESS (medium)
+        Opaque_140892440_actor* actor = (Opaque_140892440_actor*)threadCtx->currentThread;  // src: GUESS (medium)
         CombatBehaviorThread_SetStatus((char*)actor, (char*)1);
         CombatBehaviorThread_Ascend((char*)actor);
         result = 0;
@@ -672,7 +672,7 @@ void CombatBehaviorTreeCreateContextNode::Enter_CombatBehaviorContextFlee(void* 
     Opaque_1408a7070_oldField* oldField = (Opaque_1408a7070_oldField*)self->unk138;  // src: GUESS (medium)
     Struct_1408a7070_tlsBlock* tlsBlock = (Struct_1408a7070_tlsBlock*)tebTls[tlsIndex];  // src: GUESS (low)
     *(__m128i*)((Struct_1408a7070_self*)self)->currentNodeRef = slotA;
-    Struct_1408a7070_mgr* mgr = tlsBlock->mgr;  // src: GUESS (low)
+    Struct_1408a7070_mgr* mgr = tlsBlock->currentThread;  // src: GUESS (low)
     Struct_140889210_ctxObj* ctxObj = mgr->ctxObj;  // src: GUESS (low)
     CombatController* rbNode = (CombatController*)ctxObj->context;  // src: GUESS (low)
     Struct_14080a650* flagPtr = (Struct_14080a650*)rbNode->state;  // src: GUESS (low)
@@ -747,7 +747,7 @@ long long CombatBehaviorTreeCreateContextNode::Enter_CombatBehaviorContextRanged
     if (created) {
         char* tlsBlock = (char*)__readgsqword(0x58);  // src: GUESS (low)
         Struct_1408c5c70_threadCtx* threadCtx = (Struct_1408c5c70_threadCtx*)((char**)tlsBlock)[(unsigned long long)(g_tls_index)];  // src: GUESS (low)
-        Struct_1408c5c70_runtimeRoot* runtimeRoot = threadCtx->runtimeRoot;  // src: GUESS (low)
+        Struct_1408c5c70_runtimeRoot* runtimeRoot = threadCtx->currentThread;  // src: GUESS (low)
         Struct_140889210_ctxObj* runtimeInner = runtimeRoot->runtimeInner;  // src: GUESS (low)
         Opaque_1408c5c70_param* param = (Opaque_1408c5c70_param*)runtimeInner->context;  // src: GUESS (low)
         unsigned fmaxBits = 0x7F7FFFFF;  // src: GUESS (medium)
@@ -847,7 +847,7 @@ long long CombatBehaviorTreeCreateContextNode::Enter_CombatBehaviorContextCover(
     _mm_storeu_si128((__m128i*)&((CombatBehaviorThread*)apThread)->currentContextPtr.stack, restored);
     cachedFloat = 0;
     Struct_140889210_tlsBlock* tlsCtx = (Struct_140889210_tlsBlock*)tlsBlock[tlsIndex];  // src: GUESS (medium) per-thread context
-    Struct_1408d6ab0_ctxInner* ctxInner = (Struct_1408d6ab0_ctxInner*)((Struct_140892440_unk158*)tlsCtx->combatThread->unk158)->combatController;  // src: GUESS (low)
+    Struct_1408d6ab0_ctxInner* ctxInner = (Struct_1408d6ab0_ctxInner*)((Struct_140892440_unk158*)tlsCtx->currentThread->unk158)->combatController;  // src: GUESS (low)
     Struct_1408d6ab0_table* table = ctxInner->table;  // src: GUESS (low) hash table
     BSCRC32_CRC_8Bytes((unsigned*)&hash, (unsigned long long)g_CombatBlackboardKey_AITimeStamp_3);
     Opaque_1408d6ab0_buckets* buckets = (Opaque_1408d6ab0_buckets*)table->buckets;  // src: GUESS (low) bucket array
@@ -868,7 +868,7 @@ long long CombatBehaviorTreeCreateContextNode::Enter_CombatBehaviorContextCover(
         cachedFloat = 0xFF7FFFFF;
     }
     if ((AITimer_fTimer - *valuePtr) < fCombatCoverSearchFailedDelay || ((&ctxInner->unk70) && ctxInner->unk70 == nullptr) || (result = ctxInner->unk70->unk3C & 0xC, (unsigned char)result != 0xC)) {
-        Opaque_1408d6ab0_ctx* ctx = (Opaque_1408d6ab0_ctx*)tlsCtx->combatThread;  // src: GUESS (medium) helper context
+        Opaque_1408d6ab0_ctx* ctx = (Opaque_1408d6ab0_ctx*)tlsCtx->currentThread;  // src: GUESS (medium) helper context
         CombatBehaviorThread_SetStatus((char*)ctx, (char*)1);
         CombatBehaviorThread_Ascend((char*)ctx);
     }

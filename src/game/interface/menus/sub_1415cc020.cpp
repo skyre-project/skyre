@@ -18,7 +18,7 @@ struct Opaque_1415cc020_mem;
 namespace {
 // Struct_1415cc020_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415cc020_self {
-    Struct_1415cc020_unk00* unk00;  // 00
+    Struct_1415cc020_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x4];
     unsigned char unk0C[0x8];           // 0C
     int wrapWidth;                          // 14  src: GUESS (low)
@@ -72,8 +72,8 @@ extern "C" void sub_1415cc020(Struct_1415cc020_self* self /* src: GUESS (high) *
     self->bottomBar = child;
     UI_bottomBar_Initialize(child, parent);
     // if the vtable is the default one, call the direct handler; otherwise dispatch virtually
-    if ((char*)self->unk00 == UI_detailsPage_vftable)
+    if ((char*)self->vtbl == UI_detailsPage_vftable)
         return CreationsMenu_RebuildBottomBar((UI_page*)self);
     else
-        return (*(void (**)(void*))(self->unk00)->unk88)(self);
+        return (*(void (**)(void*))(self->vtbl)->unk88)(self);
 }

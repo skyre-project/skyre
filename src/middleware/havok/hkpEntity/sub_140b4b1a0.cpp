@@ -8,7 +8,7 @@ namespace {
 // Struct_140b4b1a0_buf: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b4b1a0_buf {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* rigidBody;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b4b1a0_buf) == 0x10, "Struct_140b4b1a0_buf layout");
 }
@@ -22,6 +22,6 @@ extern "C" void sub_140b4b1a0(hkpRigidBody* body /* src: GUESS (high) */) {
     }
     char buf[16];
     buf[0] = 0x22;
-    ((Struct_140b4b1a0_buf*)buf)->unk08 = (char*)body;
+    ((Struct_140b4b1a0_buf*)buf)->rigidBody = (char*)body;
     ((void (*)(char*, char*))hkpWorld_queueOperation)((char*)v2, buf);
 }

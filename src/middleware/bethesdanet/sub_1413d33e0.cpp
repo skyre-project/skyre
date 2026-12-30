@@ -8,7 +8,7 @@ namespace {
 // Struct_1413d33e0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413d33e0_a1 {
     unsigned char _pad_0[0x1378];
-    unsigned char unk1378[0x8];  // 1378  src: SHAPE (embedded object: address only)
+    unsigned char headers[0x8];  // 1378  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413d33e0_a1) == 0x1380, "Struct_1413d33e0_a1 layout");
 }
@@ -81,5 +81,5 @@ struct Pair {
 
 extern "C" void sub_1413d33e0(Struct_1413d33e0_a1* self /* src: GUESS (medium) */, const SrcWStr* rec /* src: GUESS (low) */, const SrcWStr* headerValue /* src: GUESS (medium) */) {
     Pair p(rec, headerValue);
-    bnet_FixedVector_push_back_ea460((long long*)&self->unk1378, &p);
+    bnet_FixedVector_push_back_ea460((long long*)&self->headers, &p);
 }

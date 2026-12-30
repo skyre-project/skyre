@@ -1463,7 +1463,7 @@ namespace {
 // Struct_140687cd0_tls: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140687cd0_tls {
     unsigned char _pad_0[0x768];
-    unsigned int unk768;  // 768
+    unsigned int memContext;  // 768  // src: LE_MAP (etMemContextS)
     unsigned char _pad_76C[0x4];
 };
 }
@@ -2282,7 +2282,7 @@ static_assert(sizeof(Struct_14078c610_arspInteraction) == 0x8, "Struct_14078c610
 namespace {
 // Struct_14078c610_other: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14078c610_other {
-    Struct_14078c610_unk00* unk00;  // 00
+    Struct_14078c610_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     int otherHandle;                          // 10  src: GUESS (low)
     int refHandle;                          // 14  src: GUESS (low)
@@ -2349,7 +2349,7 @@ static_assert(sizeof(Struct_14078c850_self) == 0x20, "Struct_14078c850_self layo
 namespace {
 // Struct_14078c540_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14078c540_p {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char vtbl[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14078c540_p) == 0x8, "Struct_14078c540_p layout");
 }
@@ -2451,7 +2451,7 @@ bool RefrInteraction::sub_14078c610(void* arspInteraction__p) {
     Struct_14078c610_other* other = arspInteraction->interaction;  // src: GUESS (medium)
     if ((int)self->pad14 == other->refHandle &&
         (int)self->size == other->otherHandle) {
-        int otherResult = (*(int (**)(void*))(other->unk00)->unk18)(other);  // src: GUESS (low)
+        int otherResult = (*(int (**)(void*))(other->vtbl)->unk18)(other);  // src: GUESS (low)
         if ((*(int (**)(void*))((Struct_14078c610_unk00*)self->data)->unk18)(self) == otherResult)
             return true;
     }
@@ -2501,7 +2501,7 @@ MountInteraction* RefrInteraction::Construct_14078c540() {
     void* self = (void*)this;
     RefrInteraction* p = (RefrInteraction*)self;
     p->_refCount = 0;
-    *reinterpret_cast<void**>((char*)((Struct_14078c540_p*)p)->unk00) = vtbl_14192d890;
+    *reinterpret_cast<void**>((char*)((Struct_14078c540_p*)p)->vtbl) = vtbl_14192d890;
     p->actor = BSUntypedPointerHandle_16_10_hNull;
     _ReadWriteBarrier();
     p->targetRefr = BSUntypedPointerHandle_16_10_hNull;

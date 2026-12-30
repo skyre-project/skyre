@@ -26,7 +26,7 @@ namespace {
 // Struct_140961410_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140961410_p {
     unsigned char _pad_0[0x40];
-    Struct_140961410_ext* unk40;  // 40
+    Struct_140961410_ext* baseForm;  // 40  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140961410_p) == 0x48, "Struct_140961410_p layout");
 }
@@ -77,7 +77,7 @@ static_assert(sizeof(Struct_140961190_refInner) == 0xE8, "Struct_140961190_refIn
 namespace {
 // Struct_140961190_refKey2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140961190_refKey2 {
-    void* unk00;  // 00
+    void* eventName;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140961190_refKey2) == 0x8, "Struct_140961190_refKey2 layout");
 }
@@ -226,7 +226,7 @@ bool FavoritesHandler::TryProcessActivation(ButtonEvent* request__p /* src: GUES
 
     UserEvents* uiState = g_pUserEvents;  // src: GUESS (low)
     Struct_140961190_refKey2* refKey2 = (Struct_140961190_refKey2*)request->QUserEvent();  // src: GUESS (low)
-    if (refKey2->unk00 == (void*)uiState->favorites.data) {
+    if (refKey2->eventName == (void*)uiState->favorites.data) {
         g_pUIMessageQueue->AddMessage(&g_pInterfaceStrings->favoritesMenu, 1, nullptr);
     } else if (!beastFormFlag) {
         FavoritesMenu_UseHotkeyItem(stateCode, nullptr);
@@ -251,7 +251,7 @@ unsigned long long FavoritesHandler::ProcessKinect(Opaque_140961410_buttonEvent*
     BSPointerHandleManagerInterface_GetSmartPointer_7ed00(favHandle, &ref.p);
     bool blocked;  // src: GUESS (medium)
     Struct_140961410_ext* ext;  // src: GUESS (medium)
-    if (ref.p && (ext = ((Struct_140961410_p*)ref.p)->unk40) != 0 && ext->unkE0)
+    if (ref.p && (ext = ((Struct_140961410_p*)ref.p)->baseForm) != 0 && ext->unkE0)
         blocked = true;
     else
         blocked = false;

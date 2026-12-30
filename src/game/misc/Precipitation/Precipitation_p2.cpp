@@ -192,7 +192,7 @@ static_assert(sizeof(Struct_14040f470_actorData) == 0x30, "Struct_14040f470_acto
 namespace {
 // Struct_14040f470_outRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14040f470_outRef {
-    void* unk00;  // 00
+    void* geometry;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14040f470_outRef) == 0x8, "Struct_14040f470_outRef layout");
 }
@@ -708,7 +708,7 @@ long long Precipitation::CreatePrecip(void* outRef__p, BGSShaderParticleGeometry
     s64 helperResult = BGSShaderParticleGeometryData_CreateShaderGeometry(actorRef, scale, horizonParam, outRef);  // src: GUESS (low)
     NiNode* manager = (NiNode*)(*(void**)&Main_spWeatherRoot);  // src: GUESS (medium)
     if (manager) {
-        return ((long long (*)(void*, void*, bool))(*(const NiNode_vtbl**)(manager))->AttachChild)(manager, outRef->unk00, true);
+        return ((long long (*)(void*, void*, bool))(*(const NiNode_vtbl**)(manager))->AttachChild)(manager, outRef->geometry, true);
     }
     return helperResult;  // src: GUESS (low)
 }

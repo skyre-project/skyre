@@ -185,7 +185,7 @@ namespace {
 // Struct_1402df840_this: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1402df840_this {
     unsigned char _pad_0[0x28];
-    unsigned int unk28;                 // 28
+    unsigned int refCount;                 // 28  src: GUESS (medium)
 };
 }
 
@@ -242,7 +242,7 @@ namespace {
 // Struct_1402f58a0_collidable: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1402f58a0_collidable {
     unsigned char _pad_0[0x28];
-    signed char unk28;                  // 28
+    signed char ownerType;                  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402f58a0_collidable) == 0x29, "Struct_1402f58a0_collidable layout");
 }
@@ -251,8 +251,8 @@ namespace {
 // Struct_1402f3330_boundObj_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402f3330_boundObj_2 {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x58];          // 30  src: SHAPE (embedded object: address only)
-    unsigned char unk88[0x8];           // 88  src: SHAPE (embedded object: address only)
+    unsigned char containerForm[0x58];          // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char npcContainer[0x8];           // 88  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402f3330_boundObj_2) == 0x90, "Struct_1402f3330_boundObj_2 layout");
 }
@@ -261,7 +261,7 @@ namespace {
 // Struct_1402ffba0_actor_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402ffba0_actor_2 {
     unsigned char _pad_0[0xB8];
-    unsigned char unkB8[0x8];           // B8  src: SHAPE (embedded object: address only)
+    unsigned char actorValueOwner[0x8];           // B8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402ffba0_actor_2) == 0xC0, "Struct_1402ffba0_actor_2 layout");
 }
@@ -292,7 +292,7 @@ namespace {
 struct Struct_1402e9590_t {
     unsigned char _pad_0[0x68];
     unsigned char unk68[0x1C8];         // 68  src: SHAPE (embedded object: address only)
-    float unk230;                       // 230
+    float linearVelocity;                       // 230  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402e9590_t) == 0x234, "Struct_1402e9590_t layout");
 }
@@ -340,7 +340,7 @@ struct Struct_1402f4a50_list {
     int unk00;                          // 00
     unsigned char _pad_4[0x4];
     unsigned char unk08[0x10];          // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x8];           // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402f4a50_list) == 0x20, "Struct_1402f4a50_list layout");
 }
@@ -359,7 +359,7 @@ namespace {
 // Struct_140300640_ownerRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140300640_ownerRef {
     unsigned char _pad_0[0x70];
-    unsigned char unk70[0x8];           // 70  src: SHAPE (embedded object: address only)
+    unsigned char extraList[0x8];           // 70  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESObjectREFR)
 };
 static_assert(sizeof(Struct_140300640_ownerRef) == 0x78, "Struct_140300640_ownerRef layout");
 }
@@ -417,7 +417,7 @@ namespace {
 // Struct_1401d9d90_tagHolder: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401d9d90_tagHolder {
     unsigned char _pad_0[0x10];
-    char* unk10;                        // 10
+    char* sequenceName;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401d9d90_tagHolder) == 0x18, "Struct_1401d9d90_tagHolder layout");
 }
@@ -426,9 +426,9 @@ namespace {
 // Struct_1401da760_seqPrimary: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401da760_seqPrimary {
     unsigned char _pad_0[0x10];
-    void* unk10;                        // 10
+    void* sequenceName;                        // 10  src: GUESS (medium)
     unsigned char _pad_18[0x54];
-    unsigned int unk6C;                 // 6C
+    unsigned int offset;                 // 6C  src: GUESS (low) (field of NiControllerSequence)
 };
 static_assert(sizeof(Struct_1401da760_seqPrimary) == 0x70, "Struct_1401da760_seqPrimary layout");
 }
@@ -493,7 +493,7 @@ namespace {
 // Struct_1402e3bf0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402e3bf0_this {
     unsigned char _pad_0[0x12];
-    unsigned char unk12;                // 12
+    unsigned char formFlagsHigh;                // 12  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1402e3bf0_this) == 0x13, "Struct_1402e3bf0_this layout");
 }
@@ -536,7 +536,7 @@ namespace {
 // Struct_1402e7cc0_DAT_14219e5c0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402e7cc0_DAT_14219e5c0 {
     unsigned char _pad_0[0x160];
-    int unk160;                         // 160
+    int numPausesGame;                         // 160  src: GUESS (low) (field of UI)
 };
 static_assert(sizeof(Struct_1402e7cc0_DAT_14219e5c0) == 0x164, "Struct_1402e7cc0_DAT_14219e5c0 layout");
 }
@@ -545,8 +545,8 @@ namespace {
 // Struct_1402e8690_q: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402e8690_q {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x58];          // 30  src: SHAPE (embedded object: address only)
-    unsigned char unk88[0x8];           // 88  src: SHAPE (embedded object: address only)
+    unsigned char containerForm[0x58];          // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char npcContainer[0x8];           // 88  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402e8690_q) == 0x90, "Struct_1402e8690_q layout");
 }
@@ -555,7 +555,7 @@ namespace {
 // Struct_1402e9590_ref: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402e9590_ref {
     unsigned char _pad_0[0x160];
-    unsigned char unk160;               // 160
+    unsigned char motionType;               // 160  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402e9590_ref) == 0x161, "Struct_1402e9590_ref layout");
 }
@@ -673,7 +673,7 @@ namespace {
 // Struct_1402f1100_collision: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402f1100_collision {
     unsigned char _pad_0[0x20];
-    char* unk20;                        // 20
+    char* body;                        // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402f1100_collision) == 0x28, "Struct_1402f1100_collision layout");
 }
@@ -682,7 +682,7 @@ namespace {
 // Struct_1402f3b70_DAT_143230778: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402f3b70_DAT_143230778 {
     unsigned char _pad_0[0xAD8];
-    void* unkAD8;                       // AD8
+    void* currentLocation;                       // AD8  src: GUESS (low) (field of PlayerCharacter)
 };
 static_assert(sizeof(Struct_1402f3b70_DAT_143230778) == 0xAE0, "Struct_1402f3b70_DAT_143230778 layout");
 }
@@ -730,7 +730,7 @@ namespace {
 // Struct_1402ffae0_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402ffae0_entry {
     unsigned char _pad_0[0x10];
-    float unk10;                        // 10
+    float charge;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402ffae0_entry) == 0x14, "Struct_1402ffae0_entry layout");
 }
@@ -739,7 +739,7 @@ namespace {
 // Struct_1402ffba0_actor: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402ffba0_actor {
     unsigned char _pad_0[0xC8];
-    unsigned int unkC8;                 // C8
+    unsigned int actorStateFlags;                 // C8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402ffba0_actor) == 0xCC, "Struct_1402ffba0_actor layout");
 }
@@ -757,7 +757,7 @@ namespace {
 // Struct_140301630_objectReference: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140301630_objectReference {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x8];           // 30  src: SHAPE (embedded object: address only)
+    unsigned char actorBaseData[0x8];           // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140301630_objectReference) == 0x38, "Struct_140301630_objectReference layout");
 }
@@ -805,7 +805,7 @@ namespace {
 // Struct_1404420d0_object: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404420d0_object {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;                 // 08
+    unsigned int _refCount;                 // 08  src: GUESS (low) (field of BSHandleRefObject)
 };
 static_assert(sizeof(Struct_1404420d0_object) == 0xC, "Struct_1404420d0_object layout");
 }
@@ -823,9 +823,9 @@ namespace {
 // Struct_1405d54b0_owner: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405d54b0_owner {
     unsigned char _pad_0[0x4C];
-    int unk4C;                          // 4C
+    int collisionFilterInfo;                          // 4C  src: GUESS (medium)
     unsigned char _pad_50[0x110];
-    unsigned char unk160;               // 160
+    unsigned char motionType;               // 160  src: GUESS (medium)
     unsigned char _pad_161[0x3];
 };
 static_assert(sizeof(Struct_1405d54b0_owner) == 0x164, "Struct_1405d54b0_owner layout");
@@ -857,7 +857,7 @@ namespace {
 // Struct_1402e0870_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402e0870_owner {
     unsigned char _pad_0[0x30];
-    char* unk30;                        // 30
+    char* topic;                        // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402e0870_owner) == 0x38, "Struct_1402e0870_owner layout");
 }
@@ -866,7 +866,7 @@ namespace {
 // Struct_1402e77d0_ret: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402e77d0_ret {
     unsigned char _pad_0[0x30];
-    void* unk30;                        // 30
+    void* parent;                        // 30  src: GUESS (low) (field of NiAVObject)
 };
 static_assert(sizeof(Struct_1402e77d0_ret) == 0x38, "Struct_1402e77d0_ret layout");
 }
@@ -895,7 +895,7 @@ struct Struct_1402e8940_target {
     unsigned char _pad_0[0x14];
     unsigned int targetFormID;                 // 14  src: GUESS (low)
     unsigned char _pad_18[0x58];
-    unsigned char unk70[0x8];           // 70  src: SHAPE (embedded object: address only)
+    unsigned char extraList[0x8];           // 70  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESObjectREFR)
 };
 static_assert(sizeof(Struct_1402e8940_target) == 0x78, "Struct_1402e8940_target layout");
 }
@@ -903,9 +903,9 @@ static_assert(sizeof(Struct_1402e8940_target) == 0x78, "Struct_1402e8940_target 
 namespace {
 // Struct_1402e8dd0_allocated: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402e8dd0_allocated {
-    char* unk00;                        // 00
+    char* vtbl;                        // 00  src: GUESS (medium)
     long long next;                    // 08  src: GUESS (low) (field of NonActorMagicTarget)
-    char* unk10;                        // 10
+    char* nonActorMagicTargetVtbl;                        // 10  src: GUESS (medium)
     long long unk18;                    // 18
     signed char unk20;  // +20
     unsigned char _pad_21[0x7];
@@ -960,7 +960,7 @@ namespace {
 // Struct_1402ef180_chain: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402ef180_chain {
     unsigned char _pad_0[0x8];
-    Struct_1402ef180_chain* unk08;                        // 08
+    Struct_1402ef180_chain* parent;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402ef180_chain) == 0x10, "Struct_1402ef180_chain layout");
 }
@@ -979,8 +979,8 @@ namespace {
 // Struct_1402ff700_tempRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402ff700_tempRef {
     unsigned char _pad_0[0x20];
-    long long unk20;                    // 20
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
+    long long handleRef;                    // 20  src: GUESS (medium)
+    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402ff700_tempRef) == 0x30, "Struct_1402ff700_tempRef layout");
 }
@@ -989,7 +989,7 @@ namespace {
 // Struct_140300560_resolved: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140300560_resolved {
     unsigned char _pad_0[0x70];
-    unsigned char unk70[0x8];           // 70  src: SHAPE (embedded object: address only)
+    unsigned char extraList[0x8];           // 70  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESObjectREFR)
 };
 static_assert(sizeof(Struct_140300560_resolved) == 0x78, "Struct_140300560_resolved layout");
 }
@@ -1081,8 +1081,8 @@ namespace {
 struct Struct_1402e9340_holder {
     int unk00;                          // 00
     unsigned char _pad_4[0x1C];
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
-    int unk28;                          // 28
+    unsigned char handleRef[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    int refCount;                          // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402e9340_holder) == 0x2C, "Struct_1402e9340_holder layout");
 }
@@ -1288,7 +1288,7 @@ namespace {
 // Struct_1403340e0_tls: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403340e0_tls {
     unsigned char _pad_0[0x600];
-    unsigned char unk600;               // 600
+    unsigned char systemOutput;               // 600  // src: LE_MAP (Script::m_bSystemOutput)
     unsigned char _pad_601[0x7];
 };
 static_assert(sizeof(Struct_1403340e0_tls) == 0x608, "Struct_1403340e0_tls layout");
@@ -1329,8 +1329,8 @@ namespace {
 // Struct_1402dfd50_tlsBlock: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402dfd50_tlsBlock {
     unsigned char _pad_0[0x5F0];
-    void* transform;                       // 5F0  src: GUESS (low)
-    long long overrideRef;                   // 5F8  src: GUESS (medium)
+    void* backgroundLoading3D;                       // 5F0  // src: LE_MAP (TESObjectREFR::pBackgroundLoading3D)
+    long long backgroundLoadingRef;                   // 5F8  // src: LE_MAP (TESObjectREFR::pBackgroundLoadingRef)
 };
 static_assert(sizeof(Struct_1402dfd50_tlsBlock) == 0x600, "Struct_1402dfd50_tlsBlock layout");
 }
@@ -1383,8 +1383,8 @@ namespace {
 // Struct_1402eeec0_base: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402eeec0_base {
     unsigned char _pad_0[0x5F0];
-    void* lookupRoot;                       // 5F0  src: GUESS (low)
-    unsigned long long cachedRef;          // 5F8  src: GUESS (medium)
+    void* backgroundLoading3D;                       // 5F0  // src: LE_MAP (TESObjectREFR::pBackgroundLoading3D)
+    unsigned long long backgroundLoadingRef;          // 5F8  // src: LE_MAP (TESObjectREFR::pBackgroundLoadingRef)
 };
 static_assert(sizeof(Struct_1402eeec0_base) == 0x600, "Struct_1402eeec0_base layout");
 }
@@ -1393,8 +1393,8 @@ namespace {
 // Struct_1402eefc0_tlsCtx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402eefc0_tlsCtx {
     unsigned char _pad_0[0x5F0];
-    void* cachedRoot;                       // 5F0  src: GUESS (medium)
-    void* cachedRef;                       // 5F8  src: GUESS (medium)
+    void* backgroundLoading3D;                       // 5F0  // src: LE_MAP (TESObjectREFR::pBackgroundLoading3D)
+    void* backgroundLoadingRef;                       // 5F8  // src: LE_MAP (TESObjectREFR::pBackgroundLoadingRef)
 };
 static_assert(sizeof(Struct_1402eefc0_tlsCtx) == 0x600, "Struct_1402eefc0_tlsCtx layout");
 }
@@ -1521,7 +1521,7 @@ static_assert(sizeof(Struct_1402e9ee0_node) == 0x100, "Struct_1402e9ee0_node lay
 namespace {
 // Struct_1402ebd20_v50: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402ebd20_v50 {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned int refCount;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     long long unk10;                    // 10
@@ -1555,7 +1555,7 @@ static_assert(sizeof(Struct_1402eeec0_hit) == 0x30, "Struct_1402eeec0_hit layout
 namespace {
 // Struct_1402f08d0_pooled: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402f08d0_pooled {
-    unsigned long long unk00;           // 00
+    unsigned long long vtbl;           // 00  src: GUESS (medium)
     unsigned long long next;           // 08  src: GUESS (low) (field of ExtraTextDisplayData)
     unsigned long long displayName;           // 10  src: GUESS (low) (field of ExtraTextDisplayData)
     unsigned long long displayNameText;           // 18  src: GUESS (low) (field of ExtraTextDisplayData)
@@ -3054,7 +3054,7 @@ unsigned char TESObjectREFR::UpdateActivationCollision(char* tagHolder /* src: G
     SKD_FN(1401d9d90);
   unsigned char result = 0; // src: GUESS (high)
   if (this && tagHolder) {
-    char* text = ((Struct_1401d9d90_tagHolder*)tagHolder)->unk10; // src: GUESS (medium)
+    char* text = ((Struct_1401d9d90_tagHolder*)tagHolder)->sequenceName; // src: GUESS (medium)
     size_t i = 0; // src: GUESS (medium)
     while (1) {
       char c = text[i++]; // src: GUESS (low)
@@ -3118,12 +3118,12 @@ void TESObjectREFR::PlayAnimation_Impl(NiTimeController* ctrl /* src: GUESS (med
     pair.i = 1;
     NiAVObject_Update(this->Get3D2(), (NiUpdateData*)&pair);
     ((void (*)(void *, float, int))(*(const NiControllerSequence_vtbl**)seqSecondary)->Deactivate)(seqSecondary, 0.0f, 0);  // class: RECORDED (receiver seen in the original game)
-    this->SetLastFinishedSequence((Opaque_140162670_sequence*)((Struct_1401da760_seqPrimary*)seqPrimary)->unk10);
+    this->SetLastFinishedSequence((Opaque_140162670_sequence*)((Struct_1401da760_seqPrimary*)seqPrimary)->sequenceName);
     bhkNiCollisionObject_ResetSim(this->Get3D2(), true);
   } else {
     ((void (*)(void *, float, int))(*(const NiControllerSequence_vtbl**)seqSecondary)->Deactivate)(seqSecondary, 0.0f, 0);  // class: RECORDED (receiver seen in the original game)
     NiControllerSequence_Activate(seqPrimary, 0, 0, 1.0f, 0.0f, 0, 0);
-    ((Struct_1401da760_seqPrimary*)seqPrimary)->unk6C = 0xff7fffffu;
+    ((Struct_1401da760_seqPrimary*)seqPrimary)->offset = 0xff7fffffu;
   }
 }
 
@@ -3595,7 +3595,7 @@ void TESObjectREFR::AddLockChange() {
   }
   this->AddChange(0x1000);
   unsigned selfKeyBuf[2];  // src: GUESS (low)
-  if ((((Struct_1402df840_this*)((long long*)this))->unk28 & 0x3ff) == 0) selfKeyBuf[0] = BSUntypedPointerHandle_16_10_hNull;
+  if ((((Struct_1402df840_this*)((long long*)this))->refCount & 0x3ff) == 0) selfKeyBuf[0] = BSUntypedPointerHandle_16_10_hNull;
   else CreateRefHandle(selfKeyBuf, this);
   s64 selfCellHandle = 0;  // src: GUESS (low)
   BSPointerHandleManagerInterface_GetSmartPointer_7ed00(selfKeyBuf, &selfCellHandle);
@@ -3669,9 +3669,9 @@ __int64 TESObjectREFR::Update3DPosition(unsigned char warp /* src: GUESS (high) 
     Struct_1402dfd50_tlsBlock* tlsBlock = (Struct_1402dfd50_tlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (low)
     __int64 ret = 0x5F8;  // src: GUESS (medium)
     BSFadeNode* transform;  // src: GUESS (low) [retyped transform -> BSFadeNode: GUESS (confidence: medium), read off the code]
-    if (((__int64)this) == tlsBlock->overrideRef) {
+    if (((__int64)this) == tlsBlock->backgroundLoadingRef) {
         ret = 0x5F0;
-        transform = (BSFadeNode*)tlsBlock->transform;
+        transform = (BSFadeNode*)tlsBlock->backgroundLoading3D;
     } else {
         LOADED_REF_DATA* loadedBlock = this->loadedData;  // src: GUESS (low)
         if (!loadedBlock)
@@ -3756,7 +3756,7 @@ bool TESObjectREFR::SetDialogueWithPlayer(bool beginFlag /* src: GUESS (high) */
         if (!owner) {
             handle = BGSStoryTeller_GetRunningQuestTopicInfo(BGSStoryTeller_pInstance, 7, 0x4f, (char*)this, g_pPlayer, 0, 0);
         } else {
-            TESTopic* h = (TESTopic*)owner->unk30;  // src: GUESS (medium)
+            TESTopic* h = (TESTopic*)owner->topic;  // src: GUESS (medium)
             char flag = 0;  // src: GUESS (low)
             if (h)
                 handle = (long long)h->GetBestTopicInfo((uint8_t*)&flag, (Actor*)this, (Actor*)g_pPlayer, false, 0, 0);
@@ -4009,7 +4009,7 @@ void TESObjectREFR::SetVisibleOnMap(bool on /* src: GUESS (high) */) {
 // sub_1402e3bf0 -- TESObjectREFR: base form type 0x1f ? (byte +0x12 & 1) : 0.
 unsigned int TESObjectREFR::IsHeadingMarker_1402e3bf0() {
     SKD_FN(1402e3bf0);
-  if (this->data.objectReference->formType == 0x1f) return (unsigned int)(unsigned char)(((Struct_1402e3bf0_this*)this)->unk12 & 1);
+  if (this->data.objectReference->formType == 0x1f) return (unsigned int)(unsigned char)(((Struct_1402e3bf0_this*)this)->formFlagsHigh & 1);
   return 0;
 }
 
@@ -4531,7 +4531,7 @@ __int64 TESObjectREFR::UpdateRefLight() {
     Struct_1402e77d0_ret* ret;  // src: GUESS (low)  holds the 3D node, then the check result, then the light data
     ret = (Struct_1402e77d0_ret*)this->Get3D2();
     if (ret) {
-        ret = (Struct_1402e77d0_ret*)appMain->IsRoomVisible((char*)ret->unk30);  // src: GUESS (low)
+        ret = (Struct_1402e77d0_ret*)appMain->IsRoomVisible((char*)ret->parent);  // src: GUESS (low)
         if ((char)(__int64)ret) {
             ExtraDataList_GetLight((BaseExtraList*)&this->extraList);
             TESBoundObject* light = this->data.objectReference;  // src: GUESS (high)
@@ -4589,7 +4589,7 @@ unsigned int* TESObjectREFR::RemoveItem(unsigned int* outHandle /* src: GUESS (m
                     if (!equipEntry->HasMatchingExtraList()) {
                       long long* extraNode = (long long*)equipEntry->extraLists;  // src: GUESS (low)
                       BaseExtraList* extraValue = (BaseExtraList*)(extraNode ? *extraNode : 0);  // src: GUESS (low)
-                      ActorEquipManager_EquipObject_dc310(ActorEquipManager_pInstance, (long long)actorObj, *(long long*)equipEntry, extraValue, 1, 0, ((Struct_1402e7cc0_DAT_14219e5c0*)UI_pInstance)->unk160 == 0, 0, 1, 1);
+                      ActorEquipManager_EquipObject_dc310(ActorEquipManager_pInstance, (long long)actorObj, *(long long*)equipEntry, extraValue, 1, 0, ((Struct_1402e7cc0_DAT_14219e5c0*)UI_pInstance)->numPausesGame == 0, 0, 1, 1);
                     }
                   }
                 }
@@ -4682,8 +4682,8 @@ float TESObjectREFR::GetWeightInContainer() {
             TESContainer* container = 0;  // src: GUESS (low)
             if (q) {
                 unsigned char d = q->formType;
-                if (d == 0x1c) container = (TESContainer*)((Struct_1402e8690_q*)q)->unk30;
-                else if (d == 0x2b) container = (TESContainer*)((Struct_1402e8690_q*)q)->unk88;
+                if (d == 0x1c) container = (TESContainer*)((Struct_1402e8690_q*)q)->containerForm;
+                else if (d == 0x2b) container = (TESContainer*)((Struct_1402e8690_q*)q)->npcContainer;
             }
             weight = TESContainer_GetContainerWeight((char*)container);
         }
@@ -4767,7 +4767,7 @@ void TESObjectREFR::AddObjectToContainer(TESBoundObject* object /* src: GUESS (h
         CreateRefHandle(&key, this);
       else
         key = BSUntypedPointerHandle_16_10_hNull;
-      ExtraDataList_SetReferenceHandle(&target->unk70, &key);
+      ExtraDataList_SetReferenceHandle(&target->extraList, &key);
       if (dependants.data) {
         BSScrapArrayAllocator_Deallocate(&dependants);
         dependants.size.v = 0;
@@ -4876,8 +4876,8 @@ void* TESObjectREFR::GetMagicTarget() {
                 allocated->next = 0;
                 allocated->unk18 = 0;
                 allocated->unk20 = 0;
-                allocated->unk00 = NonActorMagicTarget_vftable;
-                allocated->unk10 = NonActorMagicTarget_vftable_MagicTarget;
+                allocated->vtbl = NonActorMagicTarget_vftable;
+                allocated->nonActorMagicTargetVtbl = NonActorMagicTarget_vftable_MagicTarget;
                 allocated->targetObject = (char*)this;
                 allocated->activeEffects = 0;
                 allocated->unk38 = 0;
@@ -4976,8 +4976,8 @@ unsigned int TESObjectREFR::DetachHavok() {
             BGSAcousticSpaceListener_QueueRemoval(listener, (long long*)&holder);
             listener->DequeueRemoval((void**)&holder, 1);
             if (holder) {
-                char* holderObj = (char*)&holder->unk20;  // src: GUESS (low) embedded object
-                int remaining = _InterlockedExchangeAdd((volatile long*)&holder->unk28, -1) - 1;  // src: GUESS (low)
+                char* holderObj = (char*)&holder->handleRef;  // src: GUESS (low) embedded object
+                int remaining = _InterlockedExchangeAdd((volatile long*)&holder->refCount, -1) - 1;  // src: GUESS (low)
                 if ((remaining & 0x3FF) == 0) {
                     ((void (*)(void*))(*(TESObjectREFR_vtbl**)holderObj)->InitializeDataComponent)(holderObj);
                 }
@@ -5071,7 +5071,7 @@ void TESObjectREFR::InitHavok() {
               if (colObj && (shape = (bhkRefObject*)bhkCollisionObject_func(colObj)) != nullptr) {
                 Struct_1402e9590_t* t = (Struct_1402e9590_t*)shape->referencedObject;
                 if (t)
-                  pos = _mm_loadu_ps(&t->unk230);
+                  pos = _mm_loadu_ps(&t->linearVelocity);
                 else
                   pos = _mm_loadu_ps(kVec4_Zero_copy2);
               } else {
@@ -5095,7 +5095,7 @@ void TESObjectREFR::InitHavok() {
                   if (shapeObj) {
                     Struct_1402e9590_ref* ref = (Struct_1402e9590_ref*)*(char**)&shapeObj->referencedObject;  // src: GUESS (medium)
                     if (ref) {
-                      int kind = ref->unk160;  // src: GUESS (medium)
+                      int kind = ref->motionType;  // src: GUESS (medium)
                       if (IsDynamicMotionType(&kind)) {
                         float offs[3];  // src: GUESS (medium)
                         offs[0] = g_BSCubeMapCamera_SetFace_float_6 * -1.0f;
@@ -6159,9 +6159,9 @@ void TESObjectREFR::InitHavokForPlaceableWater() {
         placeableWater->refCount = 0x1ffff;
         placeableWater->unk10 = 0;
         placeableWater->unk18 = 0x1e;
-        placeableWater->unk00 = vtbl_1418270b0;
+        placeableWater->vtbl = vtbl_1418270b0;
         BGSWaterCollisionManager_ctor(&placeableWater->collisionManager);
-        placeableWater->unk00 = vtbl_141827640;
+        placeableWater->vtbl = vtbl_141827640;
         placeableWater->collisionManager = vtbl_1418276b8;
         placeableWater->rigidBody = 0;
         placeableWater->unk68 = 0;
@@ -6275,8 +6275,8 @@ float* TESObjectREFR::GetBoundMin(float* outDelta /* src: GUESS (medium) */) {
     SKD_FN(1402eeec0);
     Struct_1402eeec0_base* base = (Struct_1402eeec0_base*)*(char**)((char*)__readgsqword(0x58) + (uint64_t)g_tls_index * 8);  // src: GUESS (low)
     NiAVObject* lookupRoot;  // src: GUESS (low)
-    if ((int64_t)this == (int64_t)base->cachedRef) {
-        lookupRoot = (NiAVObject*)base->lookupRoot;
+    if ((int64_t)this == (int64_t)base->backgroundLoadingRef) {
+        lookupRoot = (NiAVObject*)base->backgroundLoading3D;
     } else {
         LOADED_REF_DATA* loadedData = this->loadedData;
         if (!loadedData)
@@ -6316,8 +6316,8 @@ void* TESObjectREFR::GetBoundMax(void* outVec /* src: GUESS (high) */) {
     ModuleTlsBlock** tlsBlocks = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (low)
     Struct_1402eefc0_tlsCtx* tlsCtx = (Struct_1402eefc0_tlsCtx*)tlsBlocks[(g_tls_index)];  // src: GUESS (low)
     NiAVObject* cachedObj;  // src: GUESS (low)
-    if (((char*)this) == (char*)tlsCtx->cachedRef) {
-        cachedObj = (NiAVObject*)tlsCtx->cachedRoot;
+    if (((char*)this) == (char*)tlsCtx->backgroundLoadingRef) {
+        cachedObj = (NiAVObject*)tlsCtx->backgroundLoading3D;
     } else {
         LOADED_REF_DATA* loadedData = this->loadedData;  // src: GUESS (medium)
         if (!loadedData)
@@ -6362,7 +6362,7 @@ char TESObjectREFR::InitNonNPCAnimation(NiNode* nodeForAnim) {
     if (ctrl) {
         Struct_1402ef180_chain* chain = (Struct_1402ef180_chain*)CallSlot<char*>(&NiTimeController_vtbl::GetRTTI, ctrl);  // class: GUESS (confidence: medium) (read, not recorded)
         bool hit = false;                               // src: GUESS (medium) type-chain match flag
-        for (; chain; chain = chain->unk08) {
+        for (; chain; chain = chain->parent) {
             if ((char*)chain == NiControllerManager_ms_RTTI) { hit = true; break; }
         }
         if (hit) list = (NiControllerManager*)ctrl;
@@ -6701,7 +6701,7 @@ long long TESObjectREFR::GetDisplayFullName() {
             Struct_1402f08d0_pooled* pooled = (Struct_1402f08d0_pooled*)MemoryManager_Allocate_size_align_aligned(&(*(long long*)&MemoryManager_Instance_cbuffer), 0x38, 0, 0);  // src: GUESS (medium)
             if (pooled != 0) {
                 pooled->next = 0;
-                pooled->unk00 = (unsigned long long)ExtraTextDisplayData_vftable;
+                pooled->vtbl = (unsigned long long)ExtraTextDisplayData_vftable;
                 pooled->displayName = 0;
                 pooled->displayNameText = 0;
                 pooled->ownerQuest = 0;
@@ -6752,7 +6752,7 @@ char TESObjectREFR::GetLinearVelocity(void* velocity /* src: GUESS (high) */) {
         // NiAVObject::GetCollisionObject
         collision = (unsigned long long)((NiAVObject*)collision)->GetCollisionObject();
         if (collision) {
-            NiObject* body = (NiObject*)((Struct_1402f1100_collision*)collision)->unk20;  // src: GUESS (medium)
+            NiObject* body = (NiObject*)((Struct_1402f1100_collision*)collision)->body;  // src: GUESS (medium)
             if (body) {
                 Struct_1402f1100_hkClass* hkClass = (Struct_1402f1100_hkClass*)body->GetRTTI();  // src: GUESS (medium)
                 char isRigidBody = 0;  // src: GUESS (medium)
@@ -7305,9 +7305,9 @@ long long TESObjectREFR::ResetInventory(char isLeveledOnly /* src: GUESS (high) 
             char* container = 0;  // src: GUESS (medium) inventory data sub-object
             bool validType = true;  // src: GUESS (medium) form type is a known container type
             if (formType == 0x1c) {
-                container = (char*)&(*(unsigned char(*)[88])((Struct_1402f3330_boundObj_2*)boundObj)->unk30);
+                container = (char*)&(*(unsigned char(*)[88])((Struct_1402f3330_boundObj_2*)boundObj)->containerForm);
             } else if (formType == 0x2b) {
-                container = (char*)&(*(unsigned char(*)[8])((Struct_1402f3330_boundObj_2*)boundObj)->unk88);
+                container = (char*)&(*(unsigned char(*)[8])((Struct_1402f3330_boundObj_2*)boundObj)->npcContainer);
             } else {
                 validType = false;
             }
@@ -7444,7 +7444,7 @@ void* TESObjectREFR::SaveGameTest() {
 BGSLocation* TESObjectREFR::GetCurrentLocation() {
     SKD_FN(1402f3b70);
   // player (formID 0x14) uses the global player location
-  if ((int)this->formID == 0x14) return (BGSLocation*)(((Struct_1402f3b70_DAT_143230778*)g_pPlayer)->unkAD8);
+  if ((int)this->formID == 0x14) return (BGSLocation*)(((Struct_1402f3b70_DAT_143230778*)g_pPlayer)->currentLocation);
   TESObjectCELL* cell = this->parentCell;  // src: GUESS (medium)
   if (cell) return cell->GetLocation();
   // vtable slot 0x4b8 (= 0x97, GetSaveParentCell) yields the owning cell whose flags/sub-data are checked below
@@ -7598,7 +7598,7 @@ bool TESObjectREFR::IsCrimeToActivate() {
             bool force = false;  // src: GUESS (medium)
             if (!((player->boolFlags >> 1) & 1)) {
                 Struct_1402f4a50_list* list = (Struct_1402f4a50_list*)&player->extraList;  // src: GUESS (low)
-                char* lock = (char*)&list->unk18;  // src: GUESS (low)
+                char* lock = (char*)&list->lock;  // src: GUESS (low)
                 BSReadWriteLock_LockForRead((unsigned*)lock);
                 char b = BaseExtraList_HasExtra((BaseExtraList*)list, 0xa9);  // src: GUESS (low)
                 if (lock)
@@ -7645,7 +7645,7 @@ float TESObjectREFR::GetRelevantWaterHeight() {
 bool TESObjectREFR::ProcessInWater(char* collidable /* src: GUESS (high) */, float waterHeight /* src: GUESS (high) */, float deltaTime /* src: GUESS (high) */) {
     SKD_FN(1402f58a0);
     char* self;  // src: GUESS (medium)
-    if ((char)((Struct_1402f58a0_collidable*)collidable)->unk28 == 1)
+    if ((char)((Struct_1402f58a0_collidable*)collidable)->ownerType == 1)
         self = collidable + (signed char)collidable[0x20];
     else
         self = 0;
@@ -8399,9 +8399,9 @@ unsigned int TESObjectREFR::GetFirstFreeMarkerIndex(Actor* targetRef /* src: GUE
 
   if (tempRef != 0) {
     // release the temp reference; destroy when the low 10 bits of the count reach zero
-    int prevCount = _InterlockedExchangeAdd((long*)&tempRef->unk28, -1);  // src: GUESS (medium)
+    int prevCount = _InterlockedExchangeAdd((long*)&tempRef->refCount, -1);  // src: GUESS (medium)
     if (((prevCount - 1) & 0x3ff) == 0)
-      ((NiRefObject*)&tempRef->unk20)->DeleteThis();
+      ((NiRefObject*)&tempRef->handleRef)->DeleteThis();
   }
 done:
   if (lock != 0) BSReadWriteLock_UnlockForRead(lock);
@@ -8434,7 +8434,7 @@ void TESObjectREFR::SetCurrentCharge(float value /* src: GUESS (medium) */) {
             if (value == charge)
                 ExtraDataList_RemoveExtra((ExtraDataList*)&this->extraList, (ExtraPersistentCell*)entry, true);
             else
-                entry->unk10 = value;
+                entry->charge = value;
         } else if (value != charge) {
             ExtraDataList_SetCurrentCharge((char*)&this->extraList, value);
         }
@@ -8450,13 +8450,13 @@ float TESObjectREFR::GetHealth() {
   Struct_1402ffba0_actor* actor = 0;  // src: GUESS (medium) (set only when formType is actor character)
   if (this->formType == FormType::kActorCharacter) actor = (Struct_1402ffba0_actor*)this;
   if (actor) {
-    if ((actor->unkC8 & 0x1e00000) == 0xe00000) return kFloat_100;
-    return ((ActorValueOwner*)((Struct_1402ffba0_actor_2*)actor)->unkB8)->GetActorValue(0x18);  // src: GUESS (confidence: medium) (read off the code: vcall ActorValueOwner)
+    if ((actor->actorStateFlags & 0x1e00000) == 0xe00000) return kFloat_100;
+    return ((ActorValueOwner*)((Struct_1402ffba0_actor_2*)actor)->actorValueOwner)->GetActorValue(0x18);  // src: GUESS (confidence: medium) (read off the code: vcall ActorValueOwner)
   }
   char* healthForm = (char*)RTDynamicCast_a97da(this->data.objectReference, 0, desc_1420dba80, desc_1420dff60, 0);  // src: GUESS (high) (RTDynamicCast to TESHealthForm)
   if (!healthForm) return kFloat_Neg1;
   Struct_1402ffae0_entry* record = (Struct_1402ffae0_entry*)((void* (*)(void*, int))BaseExtraList_GetExtraByType)(&this->extraList, 0x25);  // src: GUESS (low) (0x25 record lookup via BaseExtraList::GetExtraByType)
-  if (record) return record->unk10;
+  if (record) return record->charge;
   unsigned count = ((unsigned (*)(void*))(*(const TESHealthForm_vtbl**)healthForm)->GetHealth)(healthForm);  // src: GUESS (medium) (virtual +0x20 count); class: GUESS (confidence: medium) (read, not recorded)
   return count;
 }
@@ -8503,7 +8503,7 @@ void* TESObjectREFR::GetOwnershipGlobal() {
         RelGuard g;  // src: GUESS (low)
         g.p = (char*)resolved;
         if (resolved)
-            result = (TESGlobal*)ExtraDataList_GetGlobal(&resolved->unk70);
+            result = (TESGlobal*)ExtraDataList_GetGlobal(&resolved->extraList);
     }
     if (result)
         return result;
@@ -8528,7 +8528,7 @@ int TESObjectREFR::GetOwnershipRank() {
         Struct_140300640_ownerRef* ownerRef = (Struct_140300640_ownerRef*)ownerPtr;  // src: GUESS (medium)
         if (ownerRef) {
             RefGuard_140300640 guard = { (char*)ownerRef };  // src: GUESS (low)
-            ownerId = ((ExtraDataList*)((TESObjectREFR*)&ownerRef->unk70))->GetRank_140164600();  // src: GUESS (low)
+            ownerId = ((ExtraDataList*)((TESObjectREFR*)&ownerRef->extraList))->GetRank_140164600();  // src: GUESS (low)
         }
         if (ownerId == -1) {
             BGSEncounterZone* encounterZone = self->GetEncounterZone();  // src: GUESS (medium)
@@ -8707,7 +8707,7 @@ bool TESObjectREFR::IsLeveledCreature() {
     // extraList sits at +0x70 of the reference
     if (ExtraDataList_HasLeveledCreatureExtra((char*)&this->extraList))
         return 1;
-    return TESActorBaseData_IsLeveledBase((char*)((Struct_140301630_objectReference*)this->data.objectReference)->unk30);
+    return TESActorBaseData_IsLeveledBase((char*)((Struct_140301630_objectReference*)this->data.objectReference)->actorBaseData);
 }
 
 // sub_140302bf0  name: TESObjectREFR::InitChildActivates  // src: COMMONLIB (CommonLibSSE-po3)
@@ -8918,7 +8918,7 @@ unsigned long TESObjectREFR::ResetRecordsByKey() {
         const unsigned int index = handle & kIndexMask;
         const HandleEntry* entry = (const HandleEntry*)BSPointerHandleManager_5_HandleEntries + index;
         const bool isValid = (entry->state & kEntryInUse) && (entry->state & kGenerationMask) == (handle & kGenerationMask) &&
-                             entry->object->unk08 >> kRefCountBits == index;
+                             entry->object->_refCount >> kRefCountBits == index;
         if (isValid && handle == ownHandle) {
             record->handle = BSUntypedPointerHandle_16_10_hNull;
             record->position[0] = NiPoint3_ZERO;
@@ -8990,10 +8990,10 @@ bool TESObjectREFR::HasCollidableBody() {
                         if (target) {
                             hkReferencedObject* owner = target->referencedObject;  // src: GUESS (low)
                             if (owner) {
-                                if ((unsigned char)(((Struct_1405d54b0_owner*)owner)->unk160 - 4) > 1u) {
+                                if ((unsigned char)(((Struct_1405d54b0_owner*)owner)->motionType - 4) > 1u) {
                                     int flags = 0;  // src: GUESS (low)
                                     if ((uintptr_t)owner != (uintptr_t)-0x20)
-                                        flags = ((Struct_1405d54b0_owner*)owner)->unk4C;
+                                        flags = ((Struct_1405d54b0_owner*)owner)->collisionFilterInfo;
                                     isCollidable = (unsigned)((flags & 0x7f) - 4) <= 1u;
                                 }
                             }

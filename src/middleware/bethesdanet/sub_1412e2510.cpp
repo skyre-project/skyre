@@ -8,7 +8,7 @@ namespace {
 // Struct_1412e2510_v13: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412e2510_v13 {
     unsigned char _pad_0[0x1A70];
-    char* unk1A70;  // 1A70
+    char* network;  // 1A70  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412e2510_v13) == 0x1A78, "Struct_1412e2510_v13 layout");
 }
@@ -78,7 +78,7 @@ extern "C" long long sub_1412e2510(long long self /* src: GUESS (medium) */, __i
             void* task = bnet_ListCuratedRequest_ctor(requestMem, 0x11, options, callback);
             ScopedTask scopedTask(task, bnet_DeleteObject_d7280);
             Struct_1412e2510_v13* globalContext = (Struct_1412e2510_v13*)bnet_GetGlobalContext();
-            bnet_Network_StartRequest(globalContext->unk1A70, (void*)self, &scopedTask);
+            bnet_Network_StartRequest(globalContext->network, (void*)self, &scopedTask);
         }
     }
     return self;

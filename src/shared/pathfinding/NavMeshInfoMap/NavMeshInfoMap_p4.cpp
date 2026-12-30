@@ -243,8 +243,8 @@ inline char* firstUsed(char* tbl, unsigned cap, char** limOut) {
 namespace {
 // Struct_1404c6b60_e: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404c6b60_e {
-    unsigned long long unk00;           // 00
-    void* unk08;                        // 08
+    unsigned long long key;           // 00  src: GUESS (medium)
+    void* info;                        // 08  src: GUESS (medium)
     void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404c6b60_e) == 0x18, "Struct_1404c6b60_e layout");
@@ -263,8 +263,8 @@ struct LockGuard {
 namespace {
 // Struct_1404c6c30_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404c6c30_node {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long key;                    // 00  src: GUESS (medium)
+    long long navMeshes;                    // 08  src: GUESS (medium)
     long long next;                    // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404c6c30_node) == 0x18, "Struct_1404c6c30_node layout");
@@ -528,8 +528,8 @@ Struct_1407b5a30* NavMeshInfoMap::GetCkNavMeshInfo(TESWorldSpace* worldSpace /* 
         if (buckets) {
             Struct_1404c6b60_e* e = &((Struct_1404c6b60_e*)buckets)[(idx & (this->ckNavMeshInfoMap.capacity - 1))];
             for (bool done = e->next == 0; !done; done = ((char*)e == (char*)this->ckNavMeshInfoMap.sentinel)) {
-                if (e->unk00 == key) {
-                    result = (Opaque_1404c6b60_result*)e->unk08;
+                if (e->key == key) {
+                    result = (Opaque_1404c6b60_result*)e->info;
                     break;
                 }
                 e = (Struct_1404c6b60_e*)e->next;
@@ -555,8 +555,8 @@ long long NavMeshInfoMap::FindCellNavMeshes(TESObjectCELL* cell /* src: GUESS (m
             Struct_1404c6c30_node* node = &((Struct_1404c6c30_node*)entries)[idx];  // src: GUESS (medium)
             bool done = node->next == 0;  // src: GUESS (low)
             for (; !done; done = (long long*)node == (long long*)this->ckNavMeshInfoMap.sentinel) {
-                if ((unsigned long long)node->unk00 == formKey) {
-                    result = node->unk08;
+                if ((unsigned long long)node->key == formKey) {
+                    result = node->navMeshes;
                     break;
                 }
                 node = (Struct_1404c6c30_node*)node->next;

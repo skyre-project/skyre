@@ -22,7 +22,7 @@ namespace {
 // Struct_1406827e0_DAT_143230778: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406827e0_DAT_143230778 {
     unsigned char _pad_0[0xBEC];
-    unsigned char unkBEC;  // BEC
+    unsigned char playerFlags;  // BEC  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1406827e0_DAT_143230778) == 0xBED, "Struct_1406827e0_DAT_143230778 layout");
 }
@@ -134,7 +134,7 @@ extern "C" void sub_1406827e0(Actor* self /* src: GUESS (medium) */, TESForm* of
 
     // Player-only gate: skip unless a flag is set on the player's state
     if (((char*)self) == TESObjectREFR_pPlayerRefr) {
-        if ((((Struct_1406827e0_DAT_143230778*)g_pPlayer)->unkBEC & 4) == 0)
+        if ((((Struct_1406827e0_DAT_143230778*)g_pPlayer)->playerFlags & 4) == 0)
             return;
     }
 

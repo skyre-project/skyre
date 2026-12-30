@@ -8,7 +8,7 @@ namespace {
 // Struct_140aa26b0_g: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140aa26b0_g {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];  // 28  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x8];  // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140aa26b0_g) == 0x30, "Struct_140aa26b0_g layout");
 }
@@ -35,7 +35,7 @@ void hkReferencedObject::AddReference() {
         if ((int)(long long)TlsGetValue(hkReferencedObjectLock_s_lockedAll) == 0x23df4554) {
             g->lockCount += 1;
         } else {
-            EnterCriticalSection((char*)((Struct_140aa26b0_g*)g)->unk28);
+            EnterCriticalSection((char*)((Struct_140aa26b0_g*)g)->lock);
             g->lockCount = 1;
             TlsSetValue(hkReferencedObjectLock_s_lockedAll, (void*)0x23df4554);
         }
@@ -43,7 +43,7 @@ void hkReferencedObject::AddReference() {
         g->lockCount -= 1;
         if (g->lockCount > 0) return;
         TlsSetValue(hkReferencedObjectLock_s_lockedAll, 0);
-        LeaveCriticalSection((char*)((Struct_140aa26b0_g*)g)->unk28);
+        LeaveCriticalSection((char*)((Struct_140aa26b0_g*)g)->lock);
         return;
     }
     *(short*)&this->referenceCount += 1;

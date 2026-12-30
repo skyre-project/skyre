@@ -9,7 +9,7 @@ namespace {
 // Struct_140be38a0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140be38a0_self {
     unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
+    unsigned short memSize;  // 08  src: GUESS (medium)
     unsigned char _pad_A[0x6];
 };
 static_assert(sizeof(Struct_140be38a0_self) == 0x10, "Struct_140be38a0_self layout");
@@ -29,7 +29,7 @@ extern "C" unsigned int DAT_14325a844;
 // Fetches TLS-stored object, calls its vtable slot 2 with (this, id-or-fallback).
 extern "C" long long sub_140be38a0(Struct_140be38a0_self* self, unsigned int fallback) {
     try {
-        unsigned int storedId = self->unk08;  // src: GUESS (medium) id read from self+8
+        unsigned int storedId = self->memSize;  // src: GUESS (medium) id read from self+8
         hkMemoryRouter* tlsData = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);  // src: GUESS (medium) per-thread block from TLS slot
         hkMemoryAllocator* handler = tlsData->heap;  // src: GUESS (low) object stored at TLS+0x58
         if ((unsigned short)storedId != 0xFFFF)

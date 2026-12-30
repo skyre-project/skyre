@@ -11,7 +11,7 @@ namespace {
 // Struct_140b87b20_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b87b20_a1 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char atoms[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of hkpBallAndSocketConstraintData)
 };
 static_assert(sizeof(Struct_140b87b20_a1) == 0x28, "Struct_140b87b20_a1 layout");
 }
@@ -22,7 +22,7 @@ namespace {
 // Struct_140b87b20_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b87b20_v4 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char atoms[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of hkpBallAndSocketConstraintData)
 };
 static_assert(sizeof(Struct_140b87b20_v4) == 0x28, "Struct_140b87b20_v4 layout");
 }
@@ -36,6 +36,6 @@ extern "C" void* sub_140b87b20(Struct_140b87b20_a1* src /* src: GUESS (high) */)
     hkpBallAndSocketConstraintData* memory = (hkpBallAndSocketConstraintData*)(char*)value->heap->blockAlloc(0x70);
     memory->memSizeAndFlags = 0x70;
     Struct_140b87b20_v4* socketConstraintData = (Struct_140b87b20_v4*)hkpBallAndSocketConstraintData_ctor((char*)memory);
-    hkString_memCpy((char*)&socketConstraintData->unk20, (char*)&src->unk20, (char*)0x50);
+    hkString_memCpy((char*)&socketConstraintData->atoms, (char*)&src->atoms, (char*)0x50);
     return socketConstraintData;
 }

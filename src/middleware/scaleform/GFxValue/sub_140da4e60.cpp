@@ -8,7 +8,7 @@ namespace {
 // Struct_140da4e60_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140da4e60_self {
     unsigned char _pad_0[0x88];
-    unsigned char unk88[0x8];  // 88  src: SHAPE (embedded object: address only)
+    unsigned char prototypeBase[0x8];  // 88  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140da4e60_self) == 0x90, "Struct_140da4e60_self layout");
 }
@@ -16,7 +16,7 @@ static_assert(sizeof(Struct_140da4e60_self) == 0x90, "Struct_140da4e60_self layo
 namespace {
 // Struct_140da4e60_m: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140da4e60_m {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140da4e60_m) == 0x8, "Struct_140da4e60_m layout");
 }
@@ -32,8 +32,8 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" GVClass_141a31458* sub_140da4e60(GVClass_141a31458* self, char flags) {
     *(void**)self = GASPrototype_GASColorTransformObject_GASEnvironment_vftable;
     self->unk20 = GASPrototype_GASColorTransformObject_vftable_20;
-    Struct_140da4e60_m* m = (Struct_140da4e60_m*)((Struct_140da4e60_self*)self)->unk88;
-    m->unk00 = GASPrototype_GASColorTransformObject_vftable_88;
+    Struct_140da4e60_m* m = (Struct_140da4e60_m*)((Struct_140da4e60_self*)self)->prototypeBase;
+    m->vtbl = GASPrototype_GASColorTransformObject_vftable_88;
     GASPrototypeBase_dtor((Rec*)m);
     GASObject_dtor((char*)self);
     if (flags & 1) {

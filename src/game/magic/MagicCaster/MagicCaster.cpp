@@ -84,7 +84,7 @@ static_assert(sizeof(Struct_1405cc430_rawNode) == 0x80, "Struct_1405cc430_rawNod
 namespace {
 // Struct_1405cd990_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405cd990_data_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char soundHandle[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_8[0x4];
 };
 static_assert(sizeof(Struct_1405cd990_data_el) == 0xC, "Struct_1405cd990_data_el layout");
@@ -94,7 +94,7 @@ namespace {
 // Struct_1405cab50_sourceRef: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405cab50_sourceRef {
     unsigned char _pad_0[0x28];
-    unsigned int unk28;  // 28
+    unsigned int refCount;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405cab50_sourceRef) == 0x2C, "Struct_1405cab50_sourceRef layout");
 }
@@ -172,7 +172,7 @@ namespace {
 // Struct_1405ca050_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405ca050_arr {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int count;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405ca050_arr) == 0x14, "Struct_1405ca050_arr layout");
 }
@@ -181,8 +181,8 @@ namespace {
 // Struct_1405ca670_resolvedRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405ca670_resolvedRef {
     unsigned char _pad_0[0x20];
-    char* unk20;                        // 20
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
+    char* handleRefObject;                        // 20  src: GUESS (medium)
+    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405ca670_resolvedRef) == 0x30, "Struct_1405ca670_resolvedRef layout");
 }
@@ -256,8 +256,8 @@ namespace {
 // Struct_1405cd440_refBits: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405cd440_refBits {
     unsigned char _pad_0[0x20];
-    Struct_1405cd440_unk20* unk20;      // 20
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
+    Struct_1405cd440_unk20* handleRefObject;      // 20  src: GUESS (medium)
+    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405cd440_refBits) == 0x30, "Struct_1405cd440_refBits layout");
 }
@@ -837,9 +837,9 @@ void MagicCaster::Destruct() {
     } while ((int)soundIndex <= 4);
     if (*(char**)arr) {
         BSTArrayHeapAllocator_Deallocate((clib::BSTArray<void>*)arr);
-        arr->unk10 = 0;
+        arr->count = 0;
     }
-    BSTArrayBase_dtor_e0ca0(&arr->unk10);
+    BSTArrayBase_dtor_e0ca0(&arr->count);
 }
 
 // sub_1405ca100  name: MagicCaster::Update  // src: LE_MAP (?Update@MagicCaster@@QAEXM@Z, matched within its source file (tools: small pool), confidence: high: second source: both programs; CommonLib: MagicCaster::UpdateImpl)
@@ -969,8 +969,8 @@ long long MagicCaster::FindTouchTarget() {
             result = (long long)touchResult->GetMagicTarget();
     }
     // release the reference held on resolvedRef
-    if (resolvedRef && (_InterlockedExchangeAdd((volatile long*)&resolvedRef->unk28, -1) - 1 & 0x3FF) == 0)
-        ((NiRefObject*)&resolvedRef->unk20)->DeleteThis();
+    if (resolvedRef && (_InterlockedExchangeAdd((volatile long*)&resolvedRef->refCount, -1) - 1 & 0x3FF) == 0)
+        ((NiRefObject*)&resolvedRef->handleRefObject)->DeleteThis();
     return result;
 }
 
@@ -1006,7 +1006,7 @@ long long MagicCaster::ProcessQuickRelease(long long* spell /* src: GUESS (mediu
         this->state = 0;
         this->SetCurrentSpellImpl((MagicItem*)spell);
         unsigned tag = BSUntypedPointerHandle_16_10_hNull;  // src: GUESS (medium)
-        if (sourceRef != 0 && (((Struct_1405cab50_sourceRef*)sourceRef)->unk28 & 0x3ff) != 0) {
+        if (sourceRef != 0 && (((Struct_1405cab50_sourceRef*)sourceRef)->refCount & 0x3ff) != 0) {
             CreateRefHandle(handle, (TESObjectREFR*)sourceRef);
             tag = handle[0];
         }
@@ -1320,8 +1320,8 @@ __int64 MagicCaster::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (high) */) {
     refObj = refBits;
     ((void (*)(char*, unsigned long long, unsigned))BGSSaveGameBuffer_SaveFormID_39b00)((char*)buf, (unsigned long long)refObj, 0);
     // release the refcount if this was the last reference
-    if (refObj && ((_InterlockedExchangeAdd((volatile long*)&refObj->unk28, -1) - 1) & 0x3ff) == 0)
-        ((NiRefObject*)&refObj->unk20)->DeleteThis();
+    if (refObj && ((_InterlockedExchangeAdd((volatile long*)&refObj->refCount, -1) - 1) & 0x3ff) == 0)
+        ((NiRefObject*)&refObj->handleRefObject)->DeleteThis();
     return ((__int64 (*)(char*, const void*, unsigned, unsigned, unsigned))BGSSaveGameBuffer_SaveDataEndian)((char*)buf, &this->projectileTimer, 4, 4, 0);
 }
 
@@ -1474,7 +1474,7 @@ void MagicCaster::PrepareSound(unsigned int aeID /* name src: FO4_PDB */, MagicI
     } else {
         entry = 0;
     }
-    int* handle = (int*)((Struct_1405cd990_data_el*)this->sounds.data)[index].unk00;  // src: GUESS (medium)
+    int* handle = (int*)((Struct_1405cd990_data_el*)this->sounds.data)[index].soundHandle;  // src: GUESS (medium)
     BSSoundHandle_NonForwardingRelease(handle);
     if (entry) {
         if (this->GetCasterStatsObject()) {
@@ -1668,8 +1668,8 @@ MagicCaster* MagicCaster::DeletingDtor(unsigned int flags /* src: GUESS (medium)
     *(void**)this = vtbl_1418f8780;
     // retail walks five handles whatever the array size is (and with a null data pointer too)
     for (int i /* src: GUESS (high) */ = 0; i <= 4; ++i) {
-        if (BSSoundHandle_IsValid((int*)((Struct_1405cd990_data_el*)this->sounds.data)[(long long)i].unk00))
-            BSSoundHandle_NonForwardingRelease((int*)((Struct_1405cd990_data_el*)this->sounds.data)[(long long)i].unk00);
+        if (BSSoundHandle_IsValid((int*)((Struct_1405cd990_data_el*)this->sounds.data)[(long long)i].soundHandle))
+            BSSoundHandle_NonForwardingRelease((int*)((Struct_1405cd990_data_el*)this->sounds.data)[(long long)i].soundHandle);
     }
     if (this->sounds.data) {
         BSTArrayHeapAllocator_Deallocate((clib::BSTArray<void>*)&this->sounds);

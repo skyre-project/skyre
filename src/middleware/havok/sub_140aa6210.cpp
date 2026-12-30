@@ -12,7 +12,7 @@ namespace {
 // Struct_140aa6210_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140aa6210_v4 {
     unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
+    unsigned short allocSize;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140aa6210_v4) == 0xA, "Struct_140aa6210_v4 layout");
 }
@@ -46,7 +46,7 @@ extern "C" hkStreamReader* /* src: LE_MAP */ sub_140aa6210(hkNativeFileSystem* a
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* mm = tls->heap;
     Struct_140aa6210_v4* stdioReader = (Struct_140aa6210_v4*)mm->blockAlloc(0x28);
-    stdioReader->unk08 = 0x28;
+    stdioReader->allocSize = 0x28;
 
     void* handle = off_1420BCEE8(path, &buf);
     void* rawReader = hkStdioStreamReader_ctor(stdioReader, handle);

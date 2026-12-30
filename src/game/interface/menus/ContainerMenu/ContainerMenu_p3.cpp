@@ -29,7 +29,7 @@ namespace {
 // Struct_1409116b0_itemEntry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409116b0_itemEntry {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* containerEntry;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409116b0_itemEntry) == 0x10, "Struct_1409116b0_itemEntry layout");
 }
@@ -82,7 +82,7 @@ void ContainerMenu::ItemTransfer(FxDelegateArgs* self /* src: GUESS (medium) */)
     if (menu) {
         Struct_1409116b0_itemEntry* itemEntry = (Struct_1409116b0_itemEntry*)ItemList_GetSelectedItem(menu->itemList);  // src: GUESS (low)
         if (itemEntry)
-            target = (ContainerItemEntry*)itemEntry->unk08;
+            target = (ContainerItemEntry*)itemEntry->containerEntry;
     }
     if (target) {
         Struct_140926900* transferData = (Struct_140926900*)*(char**)&self->_args;  // src: GUESS (low)

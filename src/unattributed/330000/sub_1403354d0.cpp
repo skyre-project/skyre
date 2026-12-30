@@ -21,7 +21,7 @@ extern "C" char sub_1403354d0(TESObjectREFR* self /* src: GUESS (low) */, Opaque
     ModuleTlsBlock** tls = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium)
     *out = 0;
     // flag byte at +0x600 in this thread's TLS block marks idle playback
-    if (tls[tlsIndex]->unk600)
+    if (tls[tlsIndex]->systemOutput)
         ConsoleLog_PrintLine(g_pConsoleLog, str_IsIdlePlayingF, 0.0);
     return 1;
 }

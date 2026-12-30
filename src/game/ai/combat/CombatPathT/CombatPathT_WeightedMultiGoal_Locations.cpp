@@ -23,7 +23,7 @@ namespace {
 // Struct_1408eb1f0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408eb1f0_p {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408eb1f0_p) == 0x10, "Struct_1408eb1f0_p layout");
 }
@@ -95,7 +95,7 @@ unsigned int CombatPathT_WeightedMultiGoal_Locations::TryResolveTarget() {
     RefHolder holder;  // src: GUESS (medium) holds the refcounted ref
     holder.p = this->request;
     if (holder.p)
-        _InterlockedIncrement((volatile long*)((Struct_1408eb1f0_p*)holder.p)->unk08);
+        _InterlockedIncrement((volatile long*)((Struct_1408eb1f0_p*)holder.p)->refCount);
     bool ok = ((bool (*)(void* g, void* self, void** out))CombatPathManager_QueueRequest)(CombatPathManager_pInstance, this, &holder.p);  // src: GUESS (low)
     return (unsigned int)(bool)(ok);
 }

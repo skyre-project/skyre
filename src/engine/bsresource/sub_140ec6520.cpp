@@ -7,7 +7,7 @@ namespace {
 // Struct_140ec6520_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ec6520_self {
     unsigned char _pad_0[0x30];
-    void* unk30;  // 30
+    void* names;  // 30  src: GUESS (medium)
     unsigned char _pad_38[0x10];
     void* unk48;  // 48
 };
@@ -15,7 +15,7 @@ static_assert(sizeof(Struct_140ec6520_self) == 0x50, "Struct_140ec6520_self layo
 }
 extern "C" char* sub_140ec6520(Struct_140ec6520_self* self, char* out /* src: GUESS (high) */, unsigned idx /* src: GUESS (high) */) {
     if (self->unk48) {
-        const char** entry = (const char**)((char*)self->unk30 + ((unsigned long long)idx << 4));  // src: GUESS (medium)
+        const char** entry = (const char**)((char*)self->names + ((unsigned long long)idx << 4));  // src: GUESS (medium)
         strcpy_s(out, 0x103, entry[0]);
         strcat_s(out, 0x103, "\\");
         strcat_s(out, 0x103, entry[1]);

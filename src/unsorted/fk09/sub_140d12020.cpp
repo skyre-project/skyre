@@ -12,7 +12,7 @@ struct Opaque_140d12020_a2;
 namespace {
 // Struct_140d12020_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d12020_a1 {
-    Struct_140d12020_p* unk00;  // 00
+    Struct_140d12020_p* table;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d12020_a1) == 0x8, "Struct_140d12020_a1 layout");
 }
@@ -29,7 +29,7 @@ static_assert(sizeof(Struct_140d12020_p) == 0x10, "Struct_140d12020_p layout");
 extern "C" void* GHashSetBase_setRawCapacity_14d00(void* a1, void* heapOwner, unsigned long long a3);  // 140d14d00
 
 extern "C" void* sub_140d12020(Struct_140d12020_a1* table /* src: GUESS (medium) */, Opaque_140d12020_a2* heapOwner /* src: GUESS (medium) */) {
-    Struct_140d12020_p* p = table->unk00;
+    Struct_140d12020_p* p = table->table;
     if (!p)
         return GHashSetBase_setRawCapacity_14d00(table, heapOwner, 8);
     unsigned long long cap = p->capacity;

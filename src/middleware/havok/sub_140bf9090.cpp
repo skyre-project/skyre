@@ -9,7 +9,7 @@ namespace {
 // Struct_140bf9090_queueData_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140bf9090_queueData_h {
     unsigned char _pad_0[0x36];
-    unsigned char unk36[0x8];  // 36
+    unsigned char numActiveThreads[0x8];  // 36  src: GUESS (low)
 };
 }
 
@@ -23,9 +23,9 @@ extern "C" void sub_140bf9090(hkJobQueue* self, int finishFlags /* src: GUESS (m
     char* queueData = hkJobQueue_lockQueue(self, buf, a3, a4);
     ((hkJobQueue__DynamicData*)((void*)s->data))->masterThreadFinishingFlags = finishFlags;
     long long idx = (signed char)s->cpuThreadIndexToSemaphoreIndex[0];
-    unsigned short flagCount = ((unsigned short*)((Struct_140bf9090_queueData_h*)queueData)->unk36)[idx];
+    unsigned short flagCount = ((unsigned short*)((Struct_140bf9090_queueData_h*)queueData)->numActiveThreads)[idx];
     if (flagCount) {
-        ((unsigned short*)((Struct_140bf9090_queueData_h*)queueData)->unk36)[idx] = flagCount - 1;
+        ((unsigned short*)((Struct_140bf9090_queueData_h*)queueData)->numActiveThreads)[idx] = flagCount - 1;
         ((void (*)(void*, int))hkSemaphoreBusyWait_release_Thunk)(*ARRAY_ELEMENT(void*, (&((hkJobQueue*)s)->queueSemaphores[0]), ((signed char)s->cpuThreadIndexToSemaphoreIndex[0])), 1);
     }
     ((void (*)(void*, void*))hkJobQueue_unlockQueue)(self, queueData);

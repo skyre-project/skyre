@@ -27,7 +27,7 @@ extern "C" char sub_140337850(TESObjectREFR* self /* src: GUESS (low) */, TESFor
         *result = 1.0;
     unsigned int tlsIndex = g_tls_index;  // src: GUESS (medium)
     ModuleTlsBlock* tlsData = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[tlsIndex];  // src: GUESS (medium)
-    if (tlsData->unk600) {
+    if (tlsData->systemOutput) {
         if (fabs(*result) <= 0.0001) {
             ConsoleLog* logger = (ConsoleLog*)g_pConsoleLog;  // src: GUESS (low)
             const char* formName = ownerForm->GetFullName();  // src: GUESS (medium)

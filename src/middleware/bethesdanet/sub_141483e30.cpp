@@ -5,7 +5,7 @@ namespace {
 // Struct_141483e30_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141483e30_a1 {
     unsigned char _pad_0[0x190];
-    long long unk190;  // 190
+    long long pendingCount;  // 190  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141483e30_a1) == 0x198, "Struct_141483e30_a1 layout");
 }
@@ -14,5 +14,5 @@ extern "C" bool bnet_Task_IsFinished(void* self);  // 141382d00
 extern "C" bool sub_141483e30(Struct_141483e30_a1* self /* src: GUESS (high) */) {
     if (!bnet_Task_IsFinished(self))
         return false;
-    return self->unk190 == 0;
+    return self->pendingCount == 0;
 }

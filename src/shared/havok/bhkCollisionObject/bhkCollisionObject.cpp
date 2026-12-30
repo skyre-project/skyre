@@ -23,8 +23,8 @@ namespace {
 // Struct_14105d420_refdBase: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14105d420_refdBase {
     unsigned char _pad_0[0x230];
-    unsigned char unk230[0x10];         // 230  src: SHAPE (embedded object: address only)
-    unsigned char unk240[0x8];          // 240  src: SHAPE (embedded object: address only)
+    unsigned char linearVelocity[0x10];         // 230  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char angularVelocity[0x8];          // 240  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14105d420_refdBase) == 0x248, "Struct_14105d420_refdBase layout");
 }
@@ -82,7 +82,7 @@ namespace {
 // Struct_14105d530_body2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14105d530_body2 {
     unsigned char _pad_0[0x160];
-    unsigned char unk160;  // 160
+    unsigned char motionType;  // 160  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14105d530_body2) == 0x161, "Struct_14105d530_body2 layout");
 }
@@ -137,7 +137,7 @@ namespace {
 // Struct_14105d300_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14105d300_owner {
     unsigned char _pad_0[0x20];
-    unsigned char unk20;  // 20
+    unsigned char world;  // 20  src: GUESS (low) (field of bhkRigidBody)
 };
 static_assert(sizeof(Struct_14105d300_owner) == 0x21, "Struct_14105d300_owner layout");
 }
@@ -643,7 +643,7 @@ void bhkCollisionObject::UpdateWorldData(long long worldData /* src: GUESS (low)
         found = node != 0;
     }
     Struct_14105d300_owner* owner = (Struct_14105d300_owner*)(found ? body : 0);  // src: GUESS (medium)
-    if (owner && (owner->unk20 & 0x40)) {
+    if (owner && (owner->world & 0x40)) {
         NiAVObject* sceneObject = (NiAVObject*)(*(long long*)&this->sceneObject);
         if (sceneObject) sceneObject->UpdateWorldLoc();
         return;
@@ -705,12 +705,12 @@ void bhkCollisionObject::ClearVelocities() {
         bhkWorldObject* refObj = (bhkWorldObject*)(found ? ((char*)body) : 0);  // src: GUESS (medium) body viewed as ref object
         if (refObj) {
             Struct_14105d420_refdBase* refdBase = (Struct_14105d420_refdBase*)refObj->referencedObject;  // src: GUESS (low) referenced object base
-            __m128* slotA = (__m128*)(refdBase ? (char*)&refdBase->unk230 : kVec4_Zero_copy2);  // src: GUESS (low) first slot at +0x230
+            __m128* slotA = (__m128*)(refdBase ? (char*)&refdBase->linearVelocity : kVec4_Zero_copy2);  // src: GUESS (low) first slot at +0x230
             if (rangeMask(*slotA) != 7) {
                 bhkRigidBody_SetLinearVelocity((char*)refObj, kVec4_Zero_copy2);
                 refdBase = (Struct_14105d420_refdBase*)refObj->referencedObject;
             }
-            char* slotB = refdBase ? (char*)&refdBase->unk240 : kVec4_Zero_copy2;  // src: GUESS (low) second slot at +0x240
+            char* slotB = refdBase ? (char*)&refdBase->angularVelocity : kVec4_Zero_copy2;  // src: GUESS (low) second slot at +0x240
             if (rangeMask(*(__m128*)slotB) != 7)
                 bhkRigidBody_SetAngularVelocity((char*)refObj, kVec4_Zero_copy2);
         }
@@ -764,7 +764,7 @@ L10: {
                 hkReferencedObject* body2 = target->referencedObject;  // src: GUESS (medium)
                 int level;  // src: GUESS (low)
                 if (body2)
-                    level = ((Struct_14105d530_body2*)body2)->unk160;
+                    level = ((Struct_14105d530_body2*)body2)->motionType;
                 else
                     level = 5;
                 levelArr[0] = level;
@@ -779,7 +779,7 @@ L10: {
                 if (update) {
                     hkReferencedObject* body3 = target->referencedObject;  // src: GUESS (medium)
                     if (body3)
-                        flag = ((Struct_14105d530_body2*)body3)->unk160;
+                        flag = ((Struct_14105d530_body2*)body3)->motionType;
                     levelArr[0] = flag;
                     result = IsDynamicMotionType(levelArr);
                     if (result)

@@ -7,7 +7,7 @@ namespace {
 // Struct_140a00860_slot: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140a00860_slot {
     unsigned char _pad_0[0x1A];
-    unsigned char unk1A;  // 1A
+    unsigned char formType;  // 1A  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a00860_slot) == 0x1B, "Struct_140a00860_slot layout");
 }
@@ -17,7 +17,7 @@ extern "C" long long sub_140a00860(BSScript__Internal__VirtualMachine* self /* s
     if (index < 4) {
         Struct_140a00860_slot* slot = (Struct_140a00860_slot*)*(long long*)(((char*)owner) + (long long)(int)index * 8 + 0x1C8);  // src: GUESS (high)
         if (slot) {
-            if (slot->unk1A == 0x16)
+            if (slot->formType == 0x16)
                 return (long long)slot;  // src: GUESS (low)
             return 0;
         }

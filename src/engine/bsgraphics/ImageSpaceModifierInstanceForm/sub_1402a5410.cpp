@@ -8,7 +8,7 @@ namespace {
 struct Struct_1402a5410_newObj {
     int unk00;  // 00
     unsigned char _pad_4[0x4];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402a5410_newObj) == 0xC, "Struct_1402a5410_newObj layout");
 }
@@ -19,7 +19,7 @@ extern "C" volatile signed __int32** sub_1402a5410(volatile signed __int32** dst
     if ((volatile signed __int32*)oldObj != *src) {
         // add-ref the new object before dropping the old one
         if (newObj)
-            _InterlockedIncrement((volatile long*)&newObj->unk08);
+            _InterlockedIncrement((volatile long*)&newObj->refCount);
         *dst = &newObj->unk00;
         // release the old object; vtbl slot 1 is the destructor-like DeleteThis
         if (oldObj && _InterlockedExchangeAdd((volatile long*)&oldObj->_refCount, 0xFFFFFFFF) == 1)

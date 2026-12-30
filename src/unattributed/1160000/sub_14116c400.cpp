@@ -6,7 +6,7 @@ namespace {
 // Struct_14116c400_array: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14116c400_array {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10
+    unsigned char count[0x8];  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14116c400_array) == 0x18, "Struct_14116c400_array layout");
 }
@@ -18,7 +18,7 @@ extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
 
 extern "C" void sub_14116c400(clib::BSTArray<void>* array /* src: GUESS (medium) */) {
     void** entries = (void**)array->data;  // src: GUESS (medium) array data pointer
-    unsigned* count = (unsigned*)((Struct_14116c400_array*)array)->unk10;  // src: GUESS (medium) element count at +0x10
+    unsigned* count = (unsigned*)((Struct_14116c400_array*)array)->count;  // src: GUESS (medium) element count at +0x10
     try {
         if (entries) {
             if (*count) {

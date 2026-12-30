@@ -7,7 +7,7 @@ namespace {
 // Struct_1408a7280_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408a7280_this {
     unsigned char _pad_0[0x28];
-    float unk28;                        // 28
+    float angle;                        // 28  src: GUESS (medium)
     unsigned char data2;                // 2C  // src: FO4_PDB (confidence: medium) (CombatBehaviorTreeNodeObject2<CombatBehaviorFaceAngle,float,bool>::Data2)
     unsigned char _pad_2D[0x3];
 };
@@ -56,5 +56,5 @@ long long CombatBehaviorTreeNodeObject2::Enter_CombatBehaviorFaceAngle(void** sr
     Out16 rec;  // src: GUESS (medium) 16-byte record filled by sub_14055f110
     ByteBuffer_ReserveAdvance(srcPtr, &rec, 0x10);
     Opaque_1408a7280_junk* junk;  // src: GUESS (low) unused local, kept for identical codegen
-    return CombatBehaviorFaceAngle_ctor((char*)(*srcPtr) + rec.v, ((Struct_1408a7280_this*)this)->unk28, ((Struct_1408a7280_this*)this)->data2);
+    return CombatBehaviorFaceAngle_ctor((char*)(*srcPtr) + rec.v, ((Struct_1408a7280_this*)this)->angle, ((Struct_1408a7280_this*)this)->data2);
 }

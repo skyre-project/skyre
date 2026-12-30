@@ -7,8 +7,8 @@ namespace {
 // Struct_140434e90_manager: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140434e90_manager {
     unsigned char _pad_0[0x1F8];
-    unsigned char unk1F8[0x30];         // 1F8  src: SHAPE (embedded object: address only)
-    int unk228;                         // 228
+    unsigned char releaseQueue[0x30];         // 1F8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    int queueGeneration;                         // 228  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140434e90_manager) == 0x22C, "Struct_140434e90_manager layout");
 }
@@ -41,7 +41,7 @@ void BSFaceGenModelMeshData::Destruct_140434e90() {
                 // claim the entry: 0x30000001 -> 0x40000000 and queue it
                 int observed = _InterlockedCompareExchange((volatile long*)&stateRef->state, 0x40000000, 0x30000001);  // src: GUESS (medium) value seen by the CAS
                 if (observed == 0x30000001) {
-                    BSResource_EntryQueue_Push_2ee60(&manager->unk1F8, stateRef, manager->unk228 + 1);
+                    BSResource_EntryQueue_Push_2ee60(&manager->releaseQueue, stateRef, manager->queueGeneration + 1);
                     break;
                 }
                 state = observed;

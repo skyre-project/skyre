@@ -83,7 +83,7 @@ namespace {
 // Struct_1403370f0_caster_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1403370f0_caster_h {
     unsigned char _pad_0[0x1C8];
-    unsigned char unk1C8[0x8];  // 1C8
+    unsigned char selectedSpells[0x8];  // 1C8  src: GUESS (medium)
 };
 }
 
@@ -91,7 +91,7 @@ namespace {
 // Struct_1403371d0_validSelf_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1403371d0_validSelf_h {
     unsigned char _pad_0[0x1C8];
-    unsigned char unk1C8[0x8];  // 1C8
+    unsigned char selectedSpells[0x8];  // 1C8  src: GUESS (medium)
 };
 }
 
@@ -99,7 +99,7 @@ namespace {
 // Struct_140337300_ref_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140337300_ref_h {
     unsigned char _pad_0[0x1C8];
-    unsigned char unk1C8[0x8];  // 1C8
+    unsigned char selectedSpells[0x8];  // 1C8  src: GUESS (medium)
 };
 }
 
@@ -107,7 +107,7 @@ namespace {
 // Struct_140334ee0_tlsBase: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140334ee0_tlsBase {
     unsigned char _pad_0[0x600];
-    signed char unk600;  // 600
+    signed char systemOutput;  // 600  // src: LE_MAP (Script::m_bSystemOutput)
 };
 }
 
@@ -115,7 +115,7 @@ namespace {
 // Struct_1403394e0_threadLocal: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1403394e0_threadLocal {
     unsigned char _pad_0[0x600];
-    signed char unk600;  // 600
+    signed char isEchoEnabled;  // 600  src: GUESS (medium)
 };
 }
 
@@ -123,7 +123,7 @@ namespace {
 // Struct_140332a40_tls: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_140332a40_tls {
     unsigned char _pad_0[0x600];
-    signed char unk600;  // 600
+    signed char systemOutput;  // 600  // src: LE_MAP (Script::m_bSystemOutput)
 };
 static_assert(sizeof(Struct_140332a40_tls) == 0x601, "Struct_140332a40_tls layout");
 }
@@ -132,7 +132,7 @@ namespace {
 // Struct_140330120_controller: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140330120_controller {
     unsigned char _pad_0[0x90];
-    float unk90;  // 90
+    float velocity;  // 90  src: GUESS (medium)
 };
 }
 extern "C" unsigned long long Actor_GetCharController(char* a);  // 140675310
@@ -147,7 +147,7 @@ namespace {
 // Struct_1403307b0_objectReference: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403307b0_objectReference {
     unsigned char _pad_0[0x38];
-    unsigned int unk38;  // 38
+    unsigned int flags;  // 38  src: GUESS (medium)
 };
 }
 // Opaque_1403307b0_unusedA: an object the code only passes on; src: SHAPE (class not known)
@@ -169,14 +169,14 @@ namespace {
 // Struct_140330ad0_actor: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140330ad0_actor {
     unsigned char _pad_0[0xB8];
-    char* unkB8;  // B8
+    char* actorValueOwner;  // B8  src: GUESS (medium)
 };
 }
 namespace {
 // Struct_140330ad0_tlsData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140330ad0_tlsData {
     unsigned char _pad_0[0x600];
-    unsigned char unk600;  // 600
+    unsigned char systemOutput;  // 600  // src: LE_MAP (Script::m_bSystemOutput)
     unsigned char _pad_601[0x7];
 };
 }
@@ -284,7 +284,7 @@ namespace {
 // Struct_1403358a0_pkg: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403358a0_pkg {
     unsigned char _pad_0[0xD8];
-    int unkD8;  // D8
+    int procedureType;  // D8  src: GUESS (medium)
     unsigned char _pad_DC[0x4];
 };
 }
@@ -303,7 +303,7 @@ namespace {
 // Struct_140335d70_linkedFormData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140335d70_linkedFormData {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int warningLevel;  // 10  src: GUESS (medium)
 };
 }
 // Opaque_140335d70_unusedA2: an object the code only passes on; src: SHAPE (class not known)
@@ -316,7 +316,7 @@ struct Struct_140335d70_baseForm {
     unsigned char _pad_0[0x24];
     char formType;  // 24  src: GUESS (low)
     unsigned char _pad_25[0xBF];
-    int unkE4;  // E4
+    int warningLevel;  // E4  src: GUESS (medium)
 };
 }
 namespace {
@@ -341,7 +341,7 @@ namespace {
 // Struct_1403367a0_actor: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403367a0_actor {
     unsigned char _pad_0[0xC0];
-    unsigned char unkC0[0x8];  // C0  src: SHAPE (embedded object: address only)
+    unsigned char actorState[0x8];  // C0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 }
 // Opaque_1403367a0_unused2: an object the code only passes on; src: SHAPE (class not known)
@@ -372,7 +372,7 @@ namespace {
 // Struct_140337300_slotObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140337300_slotObj {
     unsigned char _pad_0[0x40];
-    unsigned char unk40[0x8];  // 40  src: SHAPE (embedded object: address only)
+    unsigned char keywordForm[0x8];  // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 }
 extern "C" char DAT_141838890[];
@@ -386,7 +386,7 @@ namespace {
 // Struct_1403379c0_actor: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403379c0_actor {
     unsigned char _pad_0[0xC0];
-    unsigned char unkC0[0x8];  // C0  src: SHAPE (embedded object: address only)
+    unsigned char actorState[0x8];  // C0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 }
 extern "C" double DAT_141829418;
@@ -433,7 +433,7 @@ namespace {
 // Struct_14033a110_actorRef: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14033a110_actorRef {
     unsigned char _pad_0[0x206];
-    unsigned char unk206;  // 206
+    unsigned char flags;  // 206  src: GUESS (medium)
 };
 }
 // Opaque_14033a110_unusedArg2: an object the code only passes on; src: SHAPE (class not known)
@@ -509,9 +509,9 @@ namespace {
 // Struct_14033f8f0_weapon: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14033f8f0_weapon {
     unsigned char _pad_0[0x1A];
-    signed char unk1A;  // +1A
+    signed char formType;  // +1A  src: GUESS (medium)
     unsigned char _pad_1B[0x17D];
-    unsigned short unk198;  // 198
+    unsigned short flags;  // 198  src: GUESS (medium)
 };
 }
 // Opaque_14033f8f0_a3: an object the code only passes on; src: SHAPE (class not known)
@@ -530,7 +530,7 @@ namespace {
 struct Struct_1403508d0_controller {
     void* unk00;  // 00
     unsigned char _pad_8[0x1D8];
-    unsigned char unk1E0[0x8];  // 1E0  src: SHAPE (embedded object: address only)
+    unsigned char context[0x8];  // 1E0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 }
 extern "C" void NiAVObject_Update(NiAVObject* self, void* arg);  // 140ee0930
@@ -557,7 +557,7 @@ bool Script::GetVelocityConditionFunction(TESForm* self_140330120, char axis /* 
             // controller is the velocity block at +0x90 of the object returned by sub_140675310
             Struct_140330120_controller* controller = (Struct_140330120_controller*)Actor_GetCharController((char*)actor);  // src: GUESS (low)
             if (controller) {
-                __m128 velocity = _mm_loadu_ps(&controller->unk90);  // src: GUESS (medium)
+                __m128 velocity = _mm_loadu_ps(&controller->velocity);  // src: GUESS (medium)
                 float scale = kFloat_69p99125;  // src: GUESS (medium)
                 __m128 vy_shuf = _mm_shuffle_ps(velocity, velocity, 0x55);  // src: GUESS (low)
                 __m128 vx_shuf = _mm_shuffle_ps(velocity, velocity, 0x00);  // src: GUESS (low)
@@ -616,7 +616,7 @@ char Script::IsUniqueConditionFunction(TESForm* self_1403307b0, void* unusedA__p
         ref = self;
     *((long long*)outFlag) = 0;
     double arg = 0.0;  // src: GUESS (low) (passed as variadic argument to sub_14090f1b0)
-    if (ref && ((((Struct_1403307b0_objectReference*)ref->data.objectReference)->unk38) >> 5 & 1)) {
+    if (ref && ((((Struct_1403307b0_objectReference*)ref->data.objectReference)->flags) >> 5 & 1)) {
         arg = kDouble_1;
         *((long long*)outFlag) = 0x3ff0000000000000LL;
     }
@@ -641,7 +641,7 @@ char Script::GetActorValueConditionFunction(TESForm* self_1403308c0, unsigned in
     double value = static_cast<ActorValueOwner&>(*target).GetActorValue(actorValueId);  // src: GUESS (medium)
     ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[(g_tls_index)];  // src: GUESS (medium) thread-local data block
     *outValue = value;
-    if (tls->unk600) {  // debug logging enabled
+    if (tls->systemOutput) {  // debug logging enabled
         ConsoleLog* logObj = (ConsoleLog*)g_pConsoleLog;  // src: GUESS (medium)
         unsigned long long valueArg = ActorValueList_GetActorValueEditorName((char*)(unsigned long long)actorValueId);  // src: GUESS (medium)
         ConsoleLog_PrintLine(logObj, str_GetActorValueSF, valueArg, value);
@@ -686,12 +686,12 @@ char Script::GetBaseActorValueConditionFunction(TESForm* self_140330ad0, unsigne
         actor = (Struct_140330ad0_actor*)self;
     if (!actor)
         return 1;
-    float baseValue = ((ActorValueOwner*)&actor->unkB8)->GetBaseActorValue(actorValue);  // src: GUESS (medium)
+    float baseValue = ((ActorValueOwner*)&actor->actorValueOwner)->GetBaseActorValue(actorValue);  // src: GUESS (medium)
     Struct_140330ad0_tlsData* tlsData = (Struct_140330ad0_tlsData*)((char**)__readgsqword(0x58))[(g_tls_index)];  // src: GUESS (medium)
     double result = baseValue;  // src: GUESS (medium)
     *outValue = result;
     // only log when the TLS debug flag is enabled
-    if (tlsData->unk600) {
+    if (tlsData->systemOutput) {
         ConsoleLog* logger = (ConsoleLog*)g_pConsoleLog;  // src: GUESS (low)
         char* avName = (char*)ActorValueList_GetActorValueEditorName((char*)(unsigned long long)actorValue);  // src: GUESS (medium)
         ConsoleLog_PrintLine(logger, "GetBaseActorValue: %s >> %0.2f", avName, result);
@@ -722,7 +722,7 @@ char Script::GetDetectedConditionFunction(TESForm* self, Actor* refB /* src: GUE
     }
     // per-thread block; byte at 0x600 is the debug-log enable flag
     ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
-    if (tls->unk600)
+    if (tls->systemOutput)
         ConsoleLog_PrintLine((ConsoleLog*)g_pConsoleLog, str_GetDetectedIAndLightI, detectionLevel, refBLevel);
     return 1;
 }
@@ -785,7 +785,7 @@ LABEL_13: {
     // TLS slot holds the debug-log flag at +0x600
     unsigned int tlsIndex = (g_tls_index);  // src: GUESS (medium)
     ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)*(void**)(__readgsqword(0x58) + (unsigned long long)tlsIndex * 8);  // src: GUESS (medium)
-    if (tlsBase->unk600)
+    if (tlsBase->systemOutput)
         ((ConsoleLog*)g_pConsoleLog)->PrintLine(str_GetSleepingF, logValue);
 }
     return 1;
@@ -852,7 +852,7 @@ L10: {
     char* tlsArr = (char*)__readgsqword(0x58);  // src: GUESS (medium)
     Struct_140332a40_tls* tls = (Struct_140332a40_tls*)((char**)tlsArr)[(unsigned __int64)(*(unsigned long*)&g_tls_index)];  // src: GUESS (medium)
     // Debug logging only when the TLS debug flag is set and a target exists.
-    if (tls->unk600 && target) {
+    if (tls->systemOutput && target) {
         const char* logFmt = str_Empty_19;  // src: GUESS (medium)
         if (*outValue != 1.0) logFmt = str_NOT;
         ConsoleLog* logCtx = (ConsoleLog*)g_pConsoleLog;  // src: GUESS (medium)
@@ -946,7 +946,7 @@ char Script::GetKnockStateEnumConditionFunction(TESForm* self_140334ee0, void* a
     Opaque_140334ee0_tls* tls = (Opaque_140334ee0_tls*)__readgsqword(0x58);  // src: GUESS (low) thread-local block pointer
     char* tlsBase = (char*)((void**)tls)[(g_tls_index)];  // src: GUESS (low) per-thread data block
     // debug log gated by a flag in the per-thread block
-    if (((Struct_140334ee0_tlsBase*)tlsBase)->unk600)
+    if (((Struct_140334ee0_tlsBase*)tlsBase)->systemOutput)
         ((ConsoleLog*)g_pConsoleLog)->PrintLine("Get Knock State (Enum) >> %0.2f", knockState);
     return 1;
 }
@@ -970,7 +970,7 @@ char Script::GetAttackStateConditionFunction(TESForm* self_140334f70, void* unus
     }
     // per-thread block; byte at +0x600 is the debug flag
     ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)(g_tls_index) * 8);  // src: GUESS (medium)
-    if (tlsBlock->unk600)
+    if (tlsBlock->systemOutput)
         ((ConsoleLog*)g_pConsoleLog)->PrintLine(str_GetAttackStateF, attackState);
     return 1;
 }
@@ -1009,7 +1009,7 @@ char Script::GetWeaponAnimTypeConditionFunction(TESForm* self_140334ff0, void* p
     }
     char* tls = (char*)__readgsqword(0x58);
     Struct_140332a40_tls* base = (Struct_140332a40_tls*)((char**)tls)[(unsigned long long)(g_tls_index)];  // src: GUESS (low)
-    if (base->unk600)
+    if (base->systemOutput)
         ((ConsoleLog*)g_pConsoleLog)->PrintLine(str_GetWeaponAnimF, value);
     return 1;
 }
@@ -1067,7 +1067,7 @@ bool Script::GetCurrentAIPackageConditionFunction(TESForm* self, void* unusedArg
     }
     // per-thread debug flag at TLS offset 0x600; prints the value when set
     ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)(reinterpret_cast<char**>(__readgsqword(0x58))[_tls_index]);  // src: GUESS (medium)
-    if (tlsBase->unk600) {
+    if (tlsBase->systemOutput) {
         ((ConsoleLog*)g_pConsoleLog)->PrintLine("Current Process >> %0.2f", *outValue);  // src: GUESS (low)
     }
     return true;
@@ -1108,7 +1108,7 @@ char Script::IsGuardConditionFunction(TESForm* self_140335600, void* unusedArg2_
     }
     // TLS slot lookup; the flag byte at +0x600 gates the debug print
     ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[(g_tls_index)];  // src: GUESS (medium)
-    if (tlsBlock->unk600)
+    if (tlsBlock->systemOutput)
         ((ConsoleLog*)g_pConsoleLog)->PrintLine(str_IsGuardF, value);
     return 1;
 }
@@ -1129,7 +1129,7 @@ char Script::GetHealthPercentageConditionFunction(TESForm* self_140335710, void*
             ModuleTlsBlock* tlsData = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned __int64)(g_tls_index) * 8);  // src: GUESS (medium) per-thread block
             *outHealthPercent = healthPct;
             // tls byte 0x600 is the debug-log enable flag
-            if (tlsData->unk600)
+            if (tlsData->systemOutput)
                 ((ConsoleLog*)g_pConsoleLog)->PrintLine("GetHealthPercentage >> %0.2f", (double)healthPct);
         }
     }
@@ -1170,7 +1170,7 @@ char Script::GetWalkSpeedConditionFunction(TESForm* self, void* arg2__p, void* a
             ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)*((char**)__readgsqword(0x58) + (g_tls_index));  // src: GUESS (medium)
             *outSpeed = speed;
             // Debug log gated by a flag in the per-thread block.
-            if (tlsBlock->unk600)
+            if (tlsBlock->systemOutput)
                 ((ConsoleLog*)g_pConsoleLog)->PrintLine(str_GetWalkSpeedF, speed);
         }
     }
@@ -1192,7 +1192,7 @@ bool Script::GetCurrentAIProcedureConditionFunction(TESForm* self, void* a2, voi
             if (getPkg((char*)actor)) {
                 Struct_1403358a0_pkg* pkg = (Struct_1403358a0_pkg*)getPkg((char*)actor);  // src: GUESS (medium)
                 AIProcess* proc = (AIProcess*)actor->proc;  // src: GUESS (medium)
-                int idx1 = pkg->unkD8;  // src: GUESS (low)
+                int idx1 = pkg->procedureType;  // src: GUESS (low)
                 int idx2 = proc->GetProcedureIndexRunning();  // src: GUESS (low)
                 // Map the (table[idx1][idx2]) procedure code to the condition's return value
                 switch (Procedure_Action[idx1][idx2]) {
@@ -1287,7 +1287,7 @@ char Script::GetTrespassWarningLevelConditionFunction(TESForm* self, void* unuse
                 if (formType != 0xE) {
                     if (formType != 0x17)
                         goto done;
-                    valueVec = _mm_cvtsi32_si128(baseForm->unkE4);
+                    valueVec = _mm_cvtsi32_si128(baseForm->warningLevel);
                     *outValue = _mm_cvtsd_f64(_mm_cvtepi32_pd(valueVec));
                     goto done;
                 }
@@ -1296,7 +1296,7 @@ char Script::GetTrespassWarningLevelConditionFunction(TESForm* self, void* unuse
                     if (linkedRef) {
                         Struct_140335d70_linkedFormData* linkedFormData = (Struct_140335d70_linkedFormData*)linkedRef->GetInstanceDataThatIsRunning();  // src: GUESS (medium)
                         if (linkedFormData) {
-                            valueVec = _mm_cvtsi32_si128(linkedFormData->unk10);
+                            valueVec = _mm_cvtsi32_si128(linkedFormData->warningLevel);
                             *outValue = _mm_cvtsd_f64(_mm_cvtepi32_pd(valueVec));
                         }
                     }
@@ -1307,7 +1307,7 @@ char Script::GetTrespassWarningLevelConditionFunction(TESForm* self, void* unuse
 done: {
     // log only when the TLS debug flag is set
     ModuleTlsBlock* tlsData = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)(g_tls_index) * 8);  // src: GUESS (medium)
-    if (tlsData->unk600)
+    if (tlsData->systemOutput)
         ((ConsoleLog*)g_pConsoleLog)->PrintLine("Procedure >> %0.2f", *outValue);
 }
     return 1;
@@ -1357,7 +1357,7 @@ char Script::GetEquippedConditionFunction(TESForm* self_140336600, TESForm* cont
         }
     }
     ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[(g_tls_index)];  // src: GUESS (medium) thread-local storage base
-    if (tls->unk600)
+    if (tls->systemOutput)
         ((ConsoleLog*)g_pConsoleLog)->PrintLine(str_GetEquippedF, *result);
     return 1;
 }
@@ -1375,7 +1375,7 @@ char Script::IsSwimmingConditionFunction(TESForm* self_1403367a0, void* unused2_
     if (self) {
         if (self->formType == FormType::kActorCharacter)
             actor = (Struct_1403367a0_actor*)self;
-        if (actor && ActorState_DoGetMoveModeBits((char*)&actor->unkC0, (char*)0x400))
+        if (actor && ActorState_DoGetMoveModeBits((char*)&actor->actorState, (char*)0x400))
             *((unsigned long long*)outSwimFactor) = 0x3ff0000000000000ULL;
     }
     // TLS debug flag gates the "Is Swimming" log line
@@ -1450,7 +1450,7 @@ char Script::HasEquippedSpellConditionFunction(TESForm* self_140337060, unsigned
         *(unsigned long long*)result = 0x3FF0000000000000ULL;
     // per-thread data block; byte 0x600 is the debug logging flag
     ModuleTlsBlock* threadData = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[(g_tls_index)];  // src: GUESS (medium)
-    if (threadData->unk600)
+    if (threadData->systemOutput)
         ((ConsoleLog*)g_pConsoleLog)->PrintLine(str_HasEquippedSpellF, *result);
     return 1;
 }
@@ -1471,7 +1471,7 @@ char Script::GetCurrentCastingTypeConditionFunction(TESForm* self_1403370f0, uns
         Struct_1403370f0_magicCaster* magicCaster = (Struct_1403370f0_magicCaster*)((void* (*)(void*, unsigned int))(*(const TESObjectREFR_vtbl**)caster)->GetMagicCaster)(caster, castSource);  // src: GUESS (medium)
         castingType = magicCaster->castingType;
         if (!castingType)
-            castingType = ((void**)((Struct_1403370f0_caster_h*)caster)->unk1C8)[(long long)(int)castSource];
+            castingType = ((void**)((Struct_1403370f0_caster_h*)caster)->selectedSpells)[(long long)(int)castSource];
     }
     if (castSource > 3 || !castingType)
         return 0;
@@ -1479,7 +1479,7 @@ char Script::GetCurrentCastingTypeConditionFunction(TESForm* self_1403370f0, uns
     Struct_140330ad0_tlsData* tls = (Struct_140330ad0_tlsData*)*(char**)((char*)__readgsqword(0x58) + (unsigned long long)(g_tls_index) * 8);  // src: GUESS (medium)
     double value = castingValue;  // src: GUESS (medium)
     *outValue = value;
-    if (tls->unk600)
+    if (tls->systemOutput)
         ((ConsoleLog*)g_pConsoleLog)->PrintLine(str_GetCurrentCastingTypeF, value);
     return 1;
 }
@@ -1499,14 +1499,14 @@ char Script::GetCurrentDeliveryTypeConditionFunction(TESForm* self_1403371d0, un
         return 0;
     if (!validSelf)
         return 0;
-    MagicItem* slotObj = ((MagicItem**)((Struct_1403371d0_validSelf_h*)validSelf)->unk1C8)[(long long)(int)index];  // src: GUESS (medium)
+    MagicItem* slotObj = ((MagicItem**)((Struct_1403371d0_validSelf_h*)validSelf)->selectedSpells)[(long long)(int)index];  // src: GUESS (medium)
     if (!slotObj)
         return 0;
     float value = (float)(int)slotObj->GetDelivery();  // src: GUESS (medium)
     ModuleTlsBlock* tlsCtx = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[(g_tls_index)];  // src: GUESS (medium)
     *outValue = value;
     // TLS debug flag at +0x600 enables logging
-    if (tlsCtx->unk600)
+    if (tlsCtx->systemOutput)
         ((ConsoleLog*)g_pConsoleLog)->PrintLine("GetCurrentDeliveryType>> %0.2f", (double)value);
     return 1;
 }
@@ -1524,9 +1524,9 @@ char Script::CurrentSpellHasKeywordConditionFunction(TESForm* self_140337300, in
             ref = (char*)self;
         if (ref) {
             if (keyword) {
-                Struct_140337300_slotObj* slotObj = (Struct_140337300_slotObj*)*ARRAY_ELEMENT(char*, ((Struct_140337300_ref_h*)ref)->unk1C8, slotIndex);  // src: GUESS (low)
+                Struct_140337300_slotObj* slotObj = (Struct_140337300_slotObj*)*ARRAY_ELEMENT(char*, ((Struct_140337300_ref_h*)ref)->selectedSpells, slotIndex);  // src: GUESS (low)
                 if (slotObj) {
-                    BGSKeywordForm* obj = (BGSKeywordForm*)&slotObj->unk40;  // src: GUESS (low)
+                    BGSKeywordForm* obj = (BGSKeywordForm*)&slotObj->keywordForm;  // src: GUESS (low)
                     if (obj->HasKeyword(keyword))
                         *(unsigned long long*)result = 0x3FF0000000000000ULL;  // 1.0
                 }
@@ -1534,7 +1534,7 @@ char Script::CurrentSpellHasKeywordConditionFunction(TESForm* self_140337300, in
         }
     }
     ModuleTlsBlock* threadBlock = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[(g_tls_index)];  // src: GUESS (low)
-    if (threadBlock->unk600)
+    if (threadBlock->systemOutput)
         ((ConsoleLog*)g_pConsoleLog)->PrintLine(str_CurrentSpellHasKeywordF, *result);
     return 1;
 }
@@ -1567,7 +1567,7 @@ bool Script::IsSneakingConditionFunction(TESForm* self, void* unusedA /* src: GU
         actor = (Struct_1403379c0_actor*)refr;
 
     // Byte-offset flag checks at +0xC0 on the actor's state block.
-    if (ActorState_DoGetMoveModeBits((char*)&actor->unkC0, (char*)0x200) && !ActorState_DoGetMoveModeBits((char*)&actor->unkC0, (char*)0x400) && !Actor_IsOnHorse((char*)actor)) {
+    if (ActorState_DoGetMoveModeBits((char*)&actor->actorState, (char*)0x200) && !ActorState_DoGetMoveModeBits((char*)&actor->actorState, (char*)0x400) && !Actor_IsOnHorse((char*)actor)) {
         *outScore = 1.0;
     }
 
@@ -1637,7 +1637,7 @@ char Script::GetWantBlockingConditionFunction(TESForm* self, void* unused2__p, v
         *((unsigned long long*)outFlag) = 0x3FF0000000000000ULL;
     }
     ModuleTlsBlock* threadBlock = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[(g_tls_index)];  // src: GUESS (medium)
-    if (threadBlock->unk600) {  // debug logging enabled
+    if (threadBlock->systemOutput) {  // debug logging enabled
         ConsoleLog* logSink = (ConsoleLog*)g_pConsoleLog;  // src: GUESS (medium)
         double absValue = fabs(blockingValue);  // src: GUESS (low)
         const char* blockingLabel = str_Not;  // src: GUESS (medium)
@@ -1793,7 +1793,7 @@ char Script::HasPerkConditionFunction(TESForm* self_1403394e0, BGSPerk* perk /* 
             char* threadLocal = (char*)__readgsqword(0x58);  // src: GUESS (medium)
             char* tlsBlock = ((char**)threadLocal)[(unsigned long long)g_tls_index];  // src: GUESS (low)
             // debug trace when the per-thread flag at 0x600 is set
-            if (((Struct_1403394e0_threadLocal*)tlsBlock)->unk600)
+            if (((Struct_1403394e0_threadLocal*)tlsBlock)->isEchoEnabled)
                 ((ConsoleLog*)g_pConsoleLog)->PrintLine(str_PerkRankD, perkRank);
             if (perkRank)
                 *((unsigned long long*)rankOut) = 0x3FF0000000000000ULL;
@@ -1814,7 +1814,7 @@ char Script::IsCommandedActorConditionFunction(TESForm* self_14033a110, void* un
     if (self && self->formType == FormType::kActorCharacter)
         actorRef = (Struct_14033a110_actorRef*)self;
     double commandedValue = 0.0;  // src: GUESS (medium)
-    if (actorRef && (actorRef->unk206 & 1) != 0) {
+    if (actorRef && (actorRef->flags & 1) != 0) {
         commandedValue = 1.0;
         *((unsigned long long*)outBits) = 0x3FF0000000000000ULL;
     }
@@ -1842,7 +1842,7 @@ char Script::IsInFurnitureStateConditionFunction(TESForm* self_14033aff0, void* 
                 *((unsigned long long*)result) = 0x3FF0000000000000ULL;
             // per-thread TLS block; flag at 0x600 enables debug logging
             ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[(g_tls_index)];  // src: GUESS (medium)
-            if (tls->unk600)
+            if (tls->systemOutput)
                 ((ConsoleLog*)g_pConsoleLog)->PrintLine("IsInFurnitureState >> %0.2f", *(double*)result);
         }
     }
@@ -1866,7 +1866,7 @@ char Script::IsFurnitureAnimTypeConditionFunction(TESForm* self_14033b080, int a
                 *((unsigned long long*)result) = 0x3FF0000000000000ULL;
             // per-thread debug flag check, logs when set
             ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[(g_tls_index)];  // src: GUESS (medium)
-            if (tlsBlock->unk600)
+            if (tlsBlock->systemOutput)
                 ((ConsoleLog*)g_pConsoleLog)->PrintLine(str_IsFurnitureAnimTypeF, *(double*)result);
         }
     }
@@ -1895,7 +1895,7 @@ char Script::GetEquippedItemTypeConditionFunction(TESForm* self_14033b620, int h
         double itemTypeValue = (double)(short)handItemType;  // src: GUESS (medium)
         ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)(g_tls_index) * 8);  // src: GUESS (low)
         *result = itemTypeValue;
-        if (tlsBlock->unk600) {  // debug flag
+        if (tlsBlock->systemOutput) {  // debug flag
             ConsoleLog_PrintLine((ConsoleLog*)g_pConsoleLog, str_SHandItemTypeD,
                                  handSide == 0 ? str_Left : str_Right,
                                  (int)itemTypeValue);
@@ -1920,7 +1920,7 @@ char Script::GetRelationshipRankConditionFunction(TESForm* self_14033b740, Actor
                 ModuleTlsBlock* tlsData = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[(g_tls_index)];  // src: GUESS (low) per-thread debug block
                 double rankValue = BGSRelationship_iNumericValueForRelationShip[rankIndex];  // src: GUESS (medium)
                 *outRank = rankValue;
-                if (tlsData->unk600)
+                if (tlsData->systemOutput)
                     ConsoleLog_PrintLine((ConsoleLog*)g_pConsoleLog, "Relations Rank Is >> (%.0f) %s", rankValue, g_pszLover[rankIndex]);
             }
         }
@@ -1976,7 +1976,7 @@ char Script::GetMovementSpeedConditionFunction(TESForm* self_14033cfd0, void* un
             double speedD = speed;  // src: GUESS (medium)
             ModuleTlsBlock* tlsData = (ModuleTlsBlock*)((void**)__readgsqword(0x58))[(g_tls_index)];  // src: GUESS (low)
             *outSpeed = speedD;
-            if (tlsData->unk600) {
+            if (tlsData->systemOutput) {
                 ((ConsoleLog*)g_pConsoleLog)->PrintLine("GetMovementSpeed >> %0.2f", speedD);
                 return 1;
             }
@@ -2006,7 +2006,7 @@ char Script::IsDualCastingConditionFunction(TESForm* self, long long unkArg2 /* 
     Struct_140332a40_tls* tlsSlotData = (Struct_140332a40_tls*)((void**)tebTls)[(g_tls_index)];  // src: GUESS (medium) per-module TLS data
     *outValue = flag;
     // debug logging gated by a flag byte in the TLS data
-    if (tlsSlotData->unk600)
+    if (tlsSlotData->systemOutput)
         ((ConsoleLog*)g_pConsoleLog)->PrintLine(str_IsDualCastingF, flag);
     return 1;
 }
@@ -2031,7 +2031,7 @@ char Script::IsCastingConditionFunction(TESForm* self_14033dd80, long long unuse
         unsigned int idx = (g_tls_index);
         ModuleTlsBlock* blk = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[idx];
         *outValue = isCasting;
-        if (blk->unk600)
+        if (blk->systemOutput)
             ((ConsoleLog*)g_pConsoleLog)->PrintLine("IsCasting>> %0.2f", isCasting);
     }
     return 1;
@@ -2193,7 +2193,7 @@ char Script::IsStaggeredConditionFunction(TESForm* self, void* unk2__p, void* un
     }
     // per-thread debug flag decides whether the stagger line is logged
     Struct_140330ad0_tlsData* tlsBlock = (Struct_140330ad0_tlsData*)*(char**)(__readgsqword(0x58) + (unsigned long long)(g_tls_index) * 8);  // src: GUESS (medium)
-    if (tlsBlock->unk600)
+    if (tlsBlock->systemOutput)
         ((ConsoleLog*)g_pConsoleLog)->PrintLine("IsStaggered >> %0.2f", staggerScale);
     return 1;
 }
@@ -2217,12 +2217,12 @@ char Script::HasBoundWeaponEquippedConditionFunction(TESForm* self_14033f8f0, in
             else
                 weapon = (Struct_14033f8f0_weapon*)AIProcess_GetEquippedLeftHand((char*)handObj);
             // type 0x29 is the weapon form type; bit 13 at +0x198 is the bound flag
-            if (weapon && weapon->unk1A == 0x29 && ((weapon->unk198) >> 13 & 1))
+            if (weapon && weapon->formType == 0x29 && ((weapon->flags) >> 13 & 1))
                 *boundOut = 1.0;
         }
     }
     ModuleTlsBlock* tls = (ModuleTlsBlock*)((void**)__readgsqword(0x58))[(g_tls_index)];  // src: GUESS (low) (thread-local block)
-    if (tls->unk600) {
+    if (tls->systemOutput) {
         // debug log only when the TLS flag is set
         const char* logFormat = str_Not;  // src: GUESS (low) (format string, default)
         if (*boundOut != 0.0)
@@ -2280,7 +2280,7 @@ void Script::SetAngleBase(TESObjectREFR* self, char axis /* src: GUESS (high) */
     Opaque_1403508d0_actor* actor = (Opaque_1403508d0_actor*)RTDynamicCast_a97da(self, 0, desc_1420de278, desc_1420df628, 0);  // src: GUESS (medium) (dynamic cast result)
     if (actor != 0) {
         Struct_1403508d0_controller* controller = (Struct_1403508d0_controller*)((void* (*)(void* actor))Actor_GetCharController)(actor);  // src: GUESS (medium) (actor's controller)
-        if (controller != 0 && hkpCharacterContext_getState(&controller->unk1E0) != 4) {
+        if (controller != 0 && hkpCharacterContext_getState(&controller->context) != 4) {
             struct {
                 float x, y, z;
                 int w;

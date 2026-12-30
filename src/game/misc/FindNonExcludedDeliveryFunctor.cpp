@@ -9,7 +9,7 @@ namespace {
 // Struct_140153220_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140153220_a2 {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long baseEffect;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140153220_a2) == 0x18, "Struct_140153220_a2 layout");
 }
@@ -17,7 +17,7 @@ namespace {
 // Struct_140153220_inner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140153220_inner {
     unsigned char _pad_0[0xDC];
-    unsigned int unkDC;  // DC
+    unsigned int delivery;  // DC  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140153220_inner) == 0xE0, "Struct_140153220_inner layout");
 }
@@ -40,8 +40,8 @@ bool FindNonExcludedDeliveryFunctor::MatchCondition_140153220(void* a2__p) {
     SKD_FN(140153220);
     const Struct_140153220_a2* candidate = (const Struct_140153220_a2*)a2__p;
     if (candidate) {
-        const Struct_140153220_inner* inner = (Struct_140153220_inner*)candidate->unk10;
-        uint32_t val = inner ? (const uint32_t)inner->unkDC : 5u;
+        const Struct_140153220_inner* inner = (Struct_140153220_inner*)candidate->baseEffect;
+        uint32_t val = inner ? (const uint32_t)inner->delivery : 5u;
         if (val != *(const uint32_t*)((const char*)this + 0x18))
             return true;
     }

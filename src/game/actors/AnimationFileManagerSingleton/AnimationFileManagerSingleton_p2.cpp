@@ -59,7 +59,7 @@ namespace {
 // Struct_140be9260_globals: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140be9260_globals {
     unsigned char _pad_0[0x1F8];
-    unsigned char unk1F8[0x8];  // 1F8  src: SHAPE (embedded object: address only)
+    unsigned char entryQueue[0x8];  // 1F8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140be9260_globals) == 0x200, "Struct_140be9260_globals layout");
 }
@@ -86,7 +86,7 @@ namespace {
 // Struct_140be9260_mgr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140be9260_mgr {
     unsigned char _pad_0[0x30];
-    unsigned int unk30;  // 30
+    unsigned int queueIndex;  // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140be9260_mgr) == 0x34, "Struct_140be9260_mgr layout");
 }
@@ -341,9 +341,9 @@ namespace {
 // Struct_140be79c0_array: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140be79c0_array {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* entries;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int entryCount;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_140be79c0_array) == 0x20, "Struct_140be79c0_array layout");
@@ -743,8 +743,8 @@ bool AnimationFileManagerSingleton::ReleaseAnimation(int* key /* src: GUESS (med
                     if (curRc == 0x30000001) {
                         curRc = _InterlockedCompareExchange(pRc, 0x40000000, curRc);
                         if (curRc == 0x30000001) {
-                            Struct_140be9260_mgr* mgr = (Struct_140be9260_mgr*)&globals->unk1F8;
-                            BSResource_EntryQueue_Push_c8620((char*)mgr, refObj, mgr->unk30 + 1);
+                            Struct_140be9260_mgr* mgr = (Struct_140be9260_mgr*)&globals->entryQueue;
+                            BSResource_EntryQueue_Push_c8620((char*)mgr, refObj, mgr->queueIndex + 1);
                             break;
                         }
                     } else {
@@ -899,8 +899,8 @@ void AnimationFileManagerSingleton::ProcessEntryList(void* array__p) {
     Struct_140be79c0_array* array /* src: GUESS (medium) */ = (Struct_140be79c0_array*)array__p;
     ScopedLock lk(&this->lockA);
     // array+0x18 holds the count, array+0x8 holds the entry pointer table
-    for (unsigned i = 0; i < array->unk18; ++i) {
-        sub_140be8c20(this, (((void**)array->unk08))[i]);
+    for (unsigned i = 0; i < array->entryCount; ++i) {
+        sub_140be8c20(this, (((void**)array->entries))[i]);
     }
 }
 

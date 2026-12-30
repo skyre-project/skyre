@@ -17,7 +17,7 @@ namespace {
 // Struct_140879220_src: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140879220_src {
     unsigned char _pad_0[0x120];
-    unsigned int unk120;  // 120
+    unsigned int stackPos;  // 120  src: GUESS (low) (field of CombatBehaviorThread)
 };
 static_assert(sizeof(Struct_140879220_src) == 0x124, "Struct_140879220_src layout");
 }
@@ -50,5 +50,5 @@ char CombatBehaviorTreeNodeObject3::Enter(char* src /* src: GUESS (medium) */) {
     unsigned subOffset = ((Struct_14055f110*)buffer)->offset;  // src: GUESS (medium) offset read from buffer [retyped member Struct_14055f110: GUESS (confidence: low), read off the code]
     CombatBehaviorAcquireResource_ctor_71f40(*(char**)src + subOffset, ((Struct_140878b00_this*)this)->data1,
                                              this->data2, this->data3);
-    return CombatBehaviorAcquireResource_Enter(*(char**)src + ((Struct_140879220_src*)src)->unk120);
+    return CombatBehaviorAcquireResource_Enter(*(char**)src + ((Struct_140879220_src*)src)->stackPos);
 }

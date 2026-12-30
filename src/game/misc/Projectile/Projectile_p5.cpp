@@ -56,8 +56,8 @@ namespace {
 // Struct_1407fc140_ret: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407fc140_ret {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x88];          // 08  src: SHAPE (embedded object: address only)
-    void* unk90;                        // 90
+    unsigned char refCount[0x88];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    void* light;                        // 90  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407fc140_ret) == 0x98, "Struct_1407fc140_ret layout");
 }
@@ -77,7 +77,7 @@ namespace {
 // Struct_1407fe600_objectReference: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407fe600_objectReference {
     unsigned char _pad_0[0x88];
-    float unk88;  // 88
+    float speed;  // 88  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407fe600_objectReference) == 0x8C, "Struct_1407fe600_objectReference layout");
 }
@@ -321,7 +321,7 @@ namespace {
 // Struct_140802bc0_objectReference: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140802bc0_objectReference {
     unsigned char _pad_0[0xA4];
-    float unkA4;  // A4
+    float proximityRadius;  // A4  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140802bc0_objectReference) == 0xA8, "Struct_140802bc0_objectReference layout");
 }
@@ -329,7 +329,7 @@ namespace {
 // Struct_140802bc0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140802bc0_p {
     unsigned char _pad_0[0x1A];
-    unsigned char unk1A;  // 1A
+    unsigned char formType;  // 1A  src: GUESS (low) (field of TESObjectREFR)
 };
 static_assert(sizeof(Struct_140802bc0_p) == 0x1B, "Struct_140802bc0_p layout");
 }
@@ -484,7 +484,7 @@ static_assert(sizeof(Struct_1407f9e80_unk00) == 0x20, "Struct_1407f9e80_unk00 la
 namespace {
 // Struct_1407f9e80_v3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1407f9e80_v3 {
-    Struct_1407f9e80_unk00* unk00;  // 00
+    Struct_1407f9e80_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x70];
     float scale;  // 78  src: GUESS (medium)
     unsigned char _pad_7C[0x78];
@@ -517,7 +517,7 @@ namespace {
 // Struct_1407fadf0_DAT_143254a78: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407fadf0_DAT_143254a78 {
     unsigned char _pad_0[0x28];
-    char* unk28;  // 28
+    char* threatMap;  // 28  src: GUESS (low) (field of CombatManager)
 };
 static_assert(sizeof(Struct_1407fadf0_DAT_143254a78) == 0x30, "Struct_1407fadf0_DAT_143254a78 layout");
 }
@@ -554,7 +554,7 @@ namespace {
 // Struct_1407f9ae0_proj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407f9ae0_proj {
     unsigned char _pad_0[0x1D6];
-    unsigned char unk1D6;  // 1D6
+    unsigned char flags;  // 1D6  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407f9ae0_proj) == 0x1D7, "Struct_1407f9ae0_proj layout");
 }
@@ -562,7 +562,7 @@ namespace {
 // Struct_1407f9ae0_projectileBase: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407f9ae0_projectileBase {
     unsigned char _pad_0[0x80];
-    unsigned int unk80;  // 80
+    unsigned int flags;  // 80  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407f9ae0_projectileBase) == 0x84, "Struct_1407f9ae0_projectileBase layout");
 }
@@ -694,8 +694,8 @@ namespace {
 // Struct_1407fc640_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407fc640_p {
     unsigned char _pad_0[0x80];
-    unsigned int unk80;                 // 80
-    float unk84;                        // 84
+    unsigned int flags;                 // 80  src: GUESS (medium)
+    float gravity;                        // 84  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407fc640_p) == 0x88, "Struct_1407fc640_p layout");
 }
@@ -858,7 +858,7 @@ __int64 Projectile::AttachLight() {
     __int64 ret = (__int64)this->Get3D2();  // src: GUESS (low) (Get3D2 result, reused as return value)
     if (ret) {
         ret = (long long)this->data.objectReference;
-        Opaque_1407fc140_sourceNode* sourceNode = (Opaque_1407fc140_sourceNode*)*(long long**)&((Struct_1407fc140_ret*)ret)->unk90;  // src: GUESS (low) (first arg to refresh call)
+        Opaque_1407fc140_sourceNode* sourceNode = (Opaque_1407fc140_sourceNode*)*(long long**)&((Struct_1407fc140_ret*)ret)->light;  // src: GUESS (low) (first arg to refresh call)
         if (sourceNode) {
             ret = this->formFlags >> 5;
             if (((this->formFlags >> 5) & 1) == 0) {
@@ -867,7 +867,7 @@ __int64 Projectile::AttachLight() {
                 BSLight* oldLight = this->light;  // src: GUESS (medium) (previous light at +0x110, released below)
                 if (((char*)oldLight) != (char*)ret) {
                     if (ret)
-                        _InterlockedIncrement((volatile long*)((Struct_1407fc140_ret*)ret)->unk08);
+                        _InterlockedIncrement((volatile long*)((Struct_1407fc140_ret*)ret)->refCount);
                     *(__int64*)&this->light = ret;
                     if (oldLight) {
                         ret = (unsigned int)_InterlockedExchangeAdd((volatile long*)&oldLight->_refCount, 0xFFFFFFFF);
@@ -1053,7 +1053,7 @@ void Projectile::GetCollisionPosition(float* out /* src: GUESS (high) */) {
 // adds the world-offset vector from DAT_143230778's vfunc 0x430 to the x/y components.
 void Projectile::ComputeLinearVelocity() {
     SKD_FN(1407fe600);
-    float base = ((Struct_1407fe600_objectReference*)this->data.objectReference)->unk88;  // src: GUESS (medium) base speed from object
+    float base = ((Struct_1407fe600_objectReference*)this->data.objectReference)->speed;  // src: GUESS (medium) base speed from object
     float powerMult = this->GetPowerSpeedMult();  // src: GUESS (medium) vfunc 0x578 = GetPowerSpeedMult
     float t = powerMult * base;  // src: GUESS (low) scaled base speed
     float weaponMult = this->GetWeaponSpeedMult();  // src: GUESS (medium) vfunc 0x580 = GetWeaponSpeedMult
@@ -1265,7 +1265,7 @@ void Projectile::AimProjectile() {
 // sub_140802bc0: checks nearby actors and player for detection/interaction within radius
 unsigned char Projectile::CheckExplosionProximity() {
     SKD_FN(140802bc0);
-    float radius = ((Struct_140802bc0_objectReference*)this->data.objectReference)->unkA4;
+    float radius = ((Struct_140802bc0_objectReference*)this->data.objectReference)->proximityRadius;
     TESObjectCELL* cell = this->parentCell;
     if (cell && (*(unsigned char*)&cell->cellFlags & 1) == 0) {
         radius *= fMineExteriorRadiusMult;
@@ -1281,7 +1281,7 @@ unsigned char Projectile::CheckExplosionProximity() {
     ((bool (*)(unsigned* handle, char** out))BSPointerHandleManagerInterface_GetSmartPointer_7ed00)(&handle, &ownerRef.p);
 
     TESObjectREFR* actorRef = nullptr;  // src: GUESS (medium) owner ref when its type is actor (0x3E)
-    if (ownerRef.p && ((Struct_140802bc0_p*)ownerRef.p)->unk1A == 0x3E) {
+    if (ownerRef.p && ((Struct_140802bc0_p*)ownerRef.p)->formType == 0x3E) {
         actorRef = (TESObjectREFR*)ownerRef.p;
     }
     if (!actorRef) {
@@ -1413,10 +1413,10 @@ long long Projectile::Init3D() {
         *(int*)&modelObject->local.rotate.entry[2][2] = *(int*)((char*)&out + 0x20);
     }
     root->flags &= ~2u;
-    if ((*(long long (**)(char*))(root->unk00)->unk18)((char*)root)) {
-        fadeHost = (BSFadeNode*)(*(long long (**)(char*))(root->unk00)->unk18)((char*)root);
+    if ((*(long long (**)(char*))(root->vtbl)->unk18)((char*)root)) {
+        fadeHost = (BSFadeNode*)(*(long long (**)(char*))(root->vtbl)->unk18)((char*)root);
         if (TESObjectREFR_HasAddonFlags(fadeHost)) {
-            branchNode = (NiNode*)(*(long long (**)(char*))(root->unk00)->unk18)((char*)root);
+            branchNode = (NiNode*)(*(long long (**)(char*))(root->vtbl)->unk18)((char*)root);
             TESObjectREFR_AddMasterParticleAddonNodes((char*)branchNode);
         }
     }
@@ -1451,7 +1451,7 @@ void Projectile::UpdateInInventory() {
     if (((flags >> 10) & 1) != 0 && this->livingTime > fProjectileInventoryGrenadeFreakoutTime) {
         if (((flags >> 11) & 1) == 0) {
             this->flags = flags | 0x800u;
-            CombatThreatMap_AddThreat_64600(((Struct_1407fadf0_DAT_143254a78*)pCombatManager)->unk28, this);
+            CombatThreatMap_AddThreat_64600(((Struct_1407fadf0_DAT_143254a78*)pCombatManager)->threatMap, this);
 
             unsigned int handle = this->desiredTarget;  // src: GUESS (medium)
             RefGuard_1407fadf0 ref;  // src: GUESS (medium)
@@ -1559,7 +1559,7 @@ GrenadeProjectile* Projectile::SpawnProjectileInInventory(void* projectileBase__
     Ctx* cause = nullptr;  // src: GUESS (medium)
     GrenadeProjectile* proj = nullptr;  // src: GUESS (medium)
 
-    if (projectileBase && (projectileBase->unk80 & 0x7F0000) == 0x20000) {
+    if (projectileBase && (projectileBase->flags & 0x7F0000) == 0x20000) {
         {
             LaunchData launchData;  // src: GUESS (medium)
             launchData.projectileBase = (char*)projectileBase;
@@ -1606,7 +1606,7 @@ GrenadeProjectile* Projectile::SpawnProjectileInInventory(void* projectileBase__
             }
             proj->desiredTarget = handleVal;
 
-            if ((((Struct_1407f9ae0_proj*)proj)->unk1D6 & 1) == 0) {
+            if ((((Struct_1407f9ae0_proj*)proj)->flags & 1) == 0) {
                 ((void (*)(char* self, TESObjectREFR* ref))Projectile_AddUniqueHandleToHitList)((*(char**)&Projectile_Manager_pInstance), proj);
                 Projectile_RequestArt(proj);
                 proj->flags |= 0x10000u;
@@ -1691,10 +1691,10 @@ float Projectile::GetGravity() {
     SKD_FN(1407fc640);
     TESObjectREFR* self = (TESObjectREFR*)this;
     Struct_1407fc640_p* p = (Struct_1407fc640_p*)self->data.objectReference;
-    if (test_bit17(p->unk80)) {
+    if (test_bit17(p->flags)) {
         return 1.0f;
     }
-    return p->unk84;
+    return p->gravity;
 }
 
 // sub_1407fc980  name: Projectile::PickSceneGraph  // src: LE_MAP (?PickSceneGraph@Projectile@@SAPAVNiAVObject@@PAV2@ABVNiPoint3@@1AAM_N@Z, matched within its source file (tools: small pool), confidence: medium: score 10.6, gap 9.3)

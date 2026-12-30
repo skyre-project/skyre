@@ -42,14 +42,14 @@ struct Struct_p_a0_32 {
 namespace {
 // Struct_140407b30_this: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140407b30_this {
-    char* unk00;  // 00
+    char* listenerHead;  // 00  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_140407e40_self: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140407e40_self {
-    char* unk00;  // 00
+    char* zoneEntryHead;  // 00  src: GUESS (medium)
 };
 }
 
@@ -90,7 +90,7 @@ static_assert(sizeof(Struct_140407b30_node) == 0x18, "Struct_140407b30_node layo
 namespace {
 // Struct_140407fc0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140407fc0_entry {
-    char* unk00;                        // 00
+    char* vtbl;                        // 00  src: GUESS (medium)
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
     char* retVal;                        // 10  src: GUESS (low)
@@ -116,7 +116,7 @@ struct Struct_140407e40_listHead {
     unsigned char _pad_0[0x10];
     Struct_140407e40_listHead* next;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
-    unsigned int unk20;  // 20
+    unsigned int targetHandle;  // 20  src: GUESS (medium)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_140407e40_listHead) == 0x28, "Struct_140407e40_listHead layout");
@@ -363,7 +363,7 @@ long long TESTrapListener::ProcessListeners(float f /* src: GUESS (low) */) {
             node = (Struct_140407b30_node*)next;
         } while (next);
     }
-    Struct_140407b30_altNode* altNode = (Struct_140407b30_altNode*)((Struct_140407b30_this*)this)[-1].unk00;  // src: GUESS (low)
+    Struct_140407b30_altNode* altNode = (Struct_140407b30_altNode*)((Struct_140407b30_this*)this)[-1].listenerHead;  // src: GUESS (low)
     if (altNode) {
         do {
             next = altNode->next;
@@ -404,12 +404,12 @@ void TESTrapListener::entityRemovedCallback(char* record /* src: GUESS (medium) 
                 BGSZoneTargetListener_RemoveTarget((char*)self - 0x10, targetKey);
             } else {
                 unsigned* key = TESObjectREFR_GetHandle_f60c0(collidableRef, &keyScratch);  // src: GUESS (low)
-                Struct_140407e40_listHead* listHead = (Struct_140407e40_listHead*)((Struct_140407e40_self*)self)[-1].unk00;  // src: GUESS (low)
+                Struct_140407e40_listHead* listHead = (Struct_140407e40_listHead*)((Struct_140407e40_self*)self)[-1].zoneEntryHead;  // src: GUESS (low)
                 BGSZoneTargetListener* node = (BGSZoneTargetListener*)((char*)self - 0x10);  // src: GUESS (low)
                 unsigned int keyValue = *key;  // src: GUESS (low)
                 if (listHead) {
                     // walk the list until an entry with the same key is found
-                    while (listHead->unk20 != keyValue) {
+                    while (listHead->targetHandle != keyValue) {
                         listHead = listHead->next;
                         if (!listHead) {
                             BGSZoneTargetListener_RemoveZoneEntry(node, 0);
@@ -447,7 +447,7 @@ long long TESTrapListener::phantomAddedCallback(char* refr /* src: GUESS (low) *
             entry->handleSlot = handleSlot;
             entry->unk08 = 0;
             entry->retVal = 0;
-            entry->unk00 = TriggerEntry_vftable;
+            entry->vtbl = TriggerEntry_vftable;
             Struct_140407fc0_subList* subList /* src: GUESS (low) */ = (Struct_140407fc0_subList*)&entry->eventList;
             subList->unk28 = 0;
             subList->unk18 = 0;

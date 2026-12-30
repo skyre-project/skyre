@@ -28,9 +28,9 @@ namespace {
 // Struct_1410e0b90_region: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410e0b90_region {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int bufferStart;  // 08  src: GUESS (low) (field of hkSolverAllocator)
     unsigned char _pad_C[0x4];
-    int unk10;  // 10
+    int bufferEnd;  // 10  src: GUESS (low) (field of hkSolverAllocator)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1410e0b90_region) == 0x18, "Struct_1410e0b90_region layout");
@@ -70,5 +70,5 @@ void hkSolverAllocator::blockFree_1410e0930(void* buffer__p, int size /* src: GU
 bool hkSolverAllocator::canAllocSingleBlock(int size /* src: GUESS (medium) */) {
     SKD_FN(1410e0b90);
     Struct_1410e0b90_region* region /* src: GUESS (medium) */ = (Struct_1410e0b90_region*)this;
-    return size <= region->unk10 - region->unk08;
+    return size <= region->bufferEnd - region->bufferStart;
 }

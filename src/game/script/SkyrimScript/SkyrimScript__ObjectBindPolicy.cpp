@@ -61,7 +61,7 @@ namespace {
 // Struct_1409bbec0_elem: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409bbec0_elem {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* boundScript;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409bbec0_elem) == 0x10, "Struct_1409bbec0_elem layout");
 }
@@ -113,7 +113,7 @@ struct Opaque_1409bd1a0_guard;
 namespace {
 // Struct_1409bc830_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409bc830_node {
-    long long unk00;                    // 00
+    long long handle;                    // 00  src: GUESS (medium)
     Struct_1409bc830_node* next;       // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409bc830_node) == 0x10, "Struct_1409bc830_node layout");
@@ -132,7 +132,7 @@ namespace {
 // Struct_1409bcba0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409bcba0_node {
     unsigned char _pad_0[0x14];
-    unsigned int unk14;  // 14
+    unsigned int formID;  // 14  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409bcba0_node) == 0x18, "Struct_1409bcba0_node layout");
 }
@@ -165,7 +165,7 @@ namespace {
 // Struct_1409bcba0_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1409bcba0_list {
     unsigned char _pad_0[0x58];
-    void* unk58;  // 58
+    void* aliases;  // 58  src: GUESS (medium)
     unsigned char _pad_60[0x8];
     unsigned int count;  // 68  src: GUESS (low)
     unsigned char _pad_6C[0x4];
@@ -760,7 +760,7 @@ void SkyrimScript__ObjectBindPolicy::sub_1409bbec0(char* target /* src: GUESS (l
         if (arr.size) {
             u64 remaining = arr.size;  // src: GUESS (medium) elements left to release
             do {
-                BSScript_BoundScript_DecRef((int*)elem->unk08);
+                BSScript_BoundScript_DecRef((int*)elem->boundScript);
                 BSScript_BoundScript_DecRef(*(int**)elem);
                 ++elem;
                 --remaining;
@@ -795,7 +795,7 @@ int SkyrimScript__ObjectBindPolicy::RegisterBoundHandle(long long handleId /* sr
                     Struct_1409bc830_node* node = ARRAY_ELEMENT(Struct_1409bc830_node, bucket, (key[0] & (this->boundHandles.capacity - 1)));
                     if (node->next) {
                         do {
-                            if (node->unk00 == handleId) {
+                            if (node->handle == handleId) {
                                 found = true;
                                 break;
                             }
@@ -909,7 +909,7 @@ void SkyrimScript__ObjectBindPolicy::RemoveBinding(unsigned long long key /* src
     if (((BSScript__IObjectHandlePolicy*)registry)->HandleIsType(0, key)) {
         Struct_1409bcba0_node* node = (Struct_1409bcba0_node*)(char*)((BSScript__IObjectHandlePolicy*)registry)->GetObjectForHandle(0, key);  // src: GUESS (low)
         if (node) {
-            sub_1409b5670((char*)&GameVM_pInstance->fragmentSystem, node->unk14);
+            sub_1409b5670((char*)&GameVM_pInstance->fragmentSystem, node->formID);
         }
     }
 
@@ -918,7 +918,7 @@ void SkyrimScript__ObjectBindPolicy::RemoveBinding(unsigned long long key /* src
         if (list) {
             unsigned int count = list->count;  // src: GUESS (medium)
             if (count) {
-                unsigned long long* p = (unsigned long long*)list->unk58;
+                unsigned long long* p = (unsigned long long*)list->aliases;
                 unsigned long long* end = p + count;  // src: GUESS (medium)
                 for (; p != end; ++p) {
                     if (*p) {

@@ -11,7 +11,7 @@ namespace {
 // Struct_140c7f780_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c7f780_a3 {
     unsigned char _pad_0[0x20];
-    char* unk20;  // 20
+    char* shapeFilter;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c7f780_a3) == 0x28, "Struct_140c7f780_a3 layout");
 }
@@ -39,7 +39,7 @@ extern "C" hkpShapeCollectionAgent* sub_140c7f780(void* bodyA, void* bodyB, Stru
         goto tail50;
     }
     {
-        char* child = input->unk20;
+        char* child = input->shapeFilter;
         int r = (*(int (**)(void*, void*, void*, void*))(*(char**)child + 0x18))(child, bodyB, bodyA, input);
         if (r == 0 || r == 2) {
             rec = (hkpShapeCollectionAgent*)tls_alloc(0x50);

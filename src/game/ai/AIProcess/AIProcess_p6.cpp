@@ -84,7 +84,7 @@ namespace {
 // Struct_1406fec80_holder2_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1406fec80_holder2_b {
     unsigned char _pad_0[0x158];
-    signed char unk158;  // 158
+    signed char headTracked;  // 158  src: GUESS (medium)
 };
 }
 namespace {
@@ -124,7 +124,7 @@ namespace {
 // Struct_1406f5e80_high: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406f5e80_high {
     unsigned char _pad_0[0x2AC];
-    float unk2AC;  // 2AC
+    float procedureEvalTimer;  // 2AC  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406f5e80_high) == 0x2B0, "Struct_1406f5e80_high layout");
 }
@@ -154,7 +154,7 @@ namespace {
 // Struct_1406f70a0_pkg: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406f70a0_pkg {
     unsigned char _pad_0[0xE0];
-    unsigned int unkE0;  // E0
+    unsigned int targetHandle;  // E0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406f70a0_pkg) == 0xE4, "Struct_1406f70a0_pkg layout");
 }
@@ -384,7 +384,7 @@ namespace {
 // Struct_1406fc370_charTarget: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406fc370_charTarget {
     unsigned char _pad_0[0x204];
-    unsigned int unk204;  // 204
+    unsigned int boolFlags;  // 204  src: GUESS (low) (field of Actor)
 };
 static_assert(sizeof(Struct_1406fc370_charTarget) == 0x208, "Struct_1406fc370_charTarget layout");
 }
@@ -400,7 +400,7 @@ namespace {
 // Struct_1406fc370_eptr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406fc370_eptr {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int handleAndRefCount;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1406fc370_eptr) == 0x10, "Struct_1406fc370_eptr layout");
@@ -486,7 +486,7 @@ struct Opaque_1406f45c0_ctx;
 namespace {
 // Struct_1406fda00_threadSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406fda00_threadSlot {
-    void* unk00;  // 00
+    void* cellOwner;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406fda00_threadSlot) == 0x8, "Struct_1406fda00_threadSlot layout");
 }
@@ -613,7 +613,7 @@ namespace {
 // Struct_1406ffef0_highData_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406ffef0_highData_2 {
     unsigned char _pad_0[0x3FA];
-    unsigned short unk3FA;  // 3FA
+    unsigned short secondReplacedItemType;  // 3FA  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1406ffef0_highData_2) == 0x3FC, "Struct_1406ffef0_highData_2 layout");
 }
@@ -969,7 +969,7 @@ unsigned int AIProcess::CalculateMoveMode(Actor* ref /* src: GUESS (low) */, flo
 float AIProcess::GetProcedureEvalTimer() {
     SKD_FN(1406f5e80);
     HighProcessData* high = this->high;
-    return high ? ((Struct_1406f5e80_high*)high)->unk2AC : 0.0f;
+    return high ? ((Struct_1406f5e80_high*)high)->procedureEvalTimer : 0.0f;
 }
 
 // sub_1406f5ec0  name: AIProcess::FinishDying  // src: FO4_PDB (AIProcess::FinishDying, exact hash of the masked bytes, unique on both sides)
@@ -1142,7 +1142,7 @@ char AIProcess::IsTalking(Actor* target /* src: GUESS (medium) */) {
     if (!pkg || (char)pkg->packData.packType != 0x1C)
         return 0;
     TESObjectREFR* resolved = 0;  // src: GUESS (medium)
-    BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&((Struct_1406f70a0_pkg*)pkg)->unkE0, (char**)&resolved);
+    BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&((Struct_1406f70a0_pkg*)pkg)->targetHandle, (char**)&resolved);
     bool matches = ((char*)resolved == (char*)target);  // src: GUESS (high)
     if (resolved) {
         BSHandleRefObject* smartPtr = &static_cast<BSHandleRefObject&>(*resolved);  // src: GUESS (medium)
@@ -1208,7 +1208,7 @@ void AIProcess::FinishLoadGame(BGSLoadFormBuffer* loadBuffer /* src: GUESS (medi
                     goto do_2b7b0;
                 {
                     Struct_1406fc370_charTarget* charTarget = (Struct_1406fc370_charTarget*)((targetForm->formType == FormType::kActorCharacter) ? ((char*)targetForm) : nullptr);  // src: GUESS (medium)
-                    if (!charTarget || ((charTarget->unk204 >> 1) & 1) == 0) {
+                    if (!charTarget || ((charTarget->boolFlags >> 1) & 1) == 0) {
                         unsigned int hval = actor->cartHandle;
                         unsigned int idx = hval & 0xFFFFF;
                         unsigned int tag = hval & 0x3F00000;
@@ -1217,7 +1217,7 @@ void AIProcess::FinishLoadGame(BGSLoadFormBuffer* loadBuffer /* src: GUESS (medi
                         if (!_bittest((const long*)&entryHeader, 26) || (entryHeader & 0x3F00000) != tag)
                             goto do_2b7b0;
                         Struct_1406fc370_eptr* eptr = (Struct_1406fc370_eptr*)entry->eptr;
-                        if ((eptr->unk08 >> 11) != idx) {
+                        if ((eptr->handleAndRefCount >> 11) != idx) {
                         do_2b7b0:
                             AIProcess_SetupAnimationForSitSleep((char*)this, (char*)actor, (char*)targetForm);
                         }
@@ -1308,12 +1308,12 @@ void AIProcess::ProcessGuardWarn(Actor* target /* src: GUESS (low) */) {
         char* tlsArray = (char*)__readgsqword(0x58);  // TEB TLS array (src: GUESS (low))
         Struct_1406fda00_threadSlot* threadSlot = (Struct_1406fda00_threadSlot*)(*(char**)(tlsArray + (unsigned long long)g_tls_index * 8) + 0x658);  // src: GUESS (medium)
         // sub_1402be530 is TESObjectCELL::GetOwner; its result is parked in the thread slot for the callees
-        threadSlot->unk00 = TESObjectCELL_GetOwner((char*)g_pPlayer->parentCell);
+        threadSlot->cellOwner = TESObjectCELL_GetOwner((char*)g_pPlayer->parentCell);
         // flag set on the AIProcess context before the special idle is set up
         this->high->pickNewIdle = 1;
         this->SetupSpecialIdle(target, 0x60, 0, 1, 0, 0);  // AIProcess::SetupSpecialIdle
         AIProcess_ProcessGreet_f45c0(this, target, 3, 0x31, (long long)(g_pPlayer), 0, 0, 1, 1, 0);  // Actor::DispatchTopicEvent
-        threadSlot->unk00 = 0;  // clear the thread slot again
+        threadSlot->cellOwner = 0;  // clear the thread slot again
     }
 }
 
@@ -1625,7 +1625,7 @@ void AIProcess::ClearAllHeadTrackTargets() {
     do {
         if (activeHandle != (*(unsigned*)&BSUntypedPointerHandle_16_10_hNull))
             break;
-        if (((Struct_1406fec80_holder2_b*)((char*)holder2 + slotIdx))->unk158)
+        if (((Struct_1406fec80_holder2_b*)((char*)holder2 + slotIdx))->headTracked)
             activeHandle = *handleSlot;
         --handleSlot;
         --slotIdx;
@@ -1702,7 +1702,7 @@ HighProcessData* AIProcess::ResetEquippedHandIndices() {
     if (!highData) return nullptr;
     *(unsigned short*)&highData->replacedItemTypes = 0xffff;
     highData = this->high;
-    (((Struct_1406ffef0_highData_2*)highData)->unk3FA) = 0xffff;
+    (((Struct_1406ffef0_highData_2*)highData)->secondReplacedItemType) = 0xffff;
     return highData;
 }
 

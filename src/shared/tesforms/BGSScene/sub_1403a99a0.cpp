@@ -6,7 +6,7 @@
 namespace {
 // Struct_1403a99a0_ctx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403a99a0_ctx {
-    void* unk00;  // 00
+    void* loadBuffer;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403a99a0_ctx) == 0x8, "Struct_1403a99a0_ctx layout");
 }
@@ -16,8 +16,8 @@ extern "C" int sub_1403a99a0(Struct_1403a99a0_ctx* ctx /* src: GUESS (low) */, B
     if (((unsigned char*)self)[0x14] & 1) {
         if (!((unsigned char (*)(void*))(*(BGSScene_vtbl**)self)->ClearData)(self))
             ((unsigned char*)self)[0x14] |= 2;
-        self->FinishLoadGame((BGSLoadFormBuffer*)ctx->unk00);
+        self->FinishLoadGame((BGSLoadFormBuffer*)ctx->loadBuffer);
     }
-    self->CheckSaveGame(ctx->unk00);
+    self->CheckSaveGame(ctx->loadBuffer);
     return 1;
 }

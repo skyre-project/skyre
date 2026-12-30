@@ -17,16 +17,16 @@ namespace {
 // Struct_140f66f10_handler: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140f66f10_handler {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int position;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    void* unk10;  // 10
+    void* readFn;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f66f10_handler) == 0x18, "Struct_140f66f10_handler layout");
 }
 extern "C" int sub_140f66f10(Struct_140f66f10_obj* obj /* src: GUESS (low) */, Opaque_140f66f10_request* request /* src: GUESS (low) */) {
     Struct_140f66f10_handler* handler = (Struct_140f66f10_handler*)obj->handler;  // src: GUESS (medium)
     int mode = 2;  // src: GUESS (low)
-    int result = (((int (*)(void*, void*, int, int*, int))handler->unk10))(handler, request, 2, &mode, 1);  // src: GUESS (low)
-    handler->unk08 += result;  // accumulate the call result in the handler's counter
+    int result = (((int (*)(void*, void*, int, int*, int))handler->readFn))(handler, request, 2, &mode, 1);  // src: GUESS (low)
+    handler->position += result;  // accumulate the call result in the handler's counter
     return result;
 }

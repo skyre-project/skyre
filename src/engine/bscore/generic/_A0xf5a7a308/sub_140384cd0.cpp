@@ -8,7 +8,7 @@ namespace {
 // Struct_140384cd0_heldRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140384cd0_heldRef {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140384cd0_heldRef) == 0x10, "Struct_140384cd0_heldRef layout");
@@ -24,7 +24,7 @@ extern "C" _A0xf5a7a308__SetPapyrusVarFunctor* sub_140384cd0(_A0xf5a7a308__SetPa
     BSFixedString_Release(&self->unk10);
     Struct_140384cd0_heldRef* heldRef = (Struct_140384cd0_heldRef*)self->unk08;  // src: GUESS (low)
     // Drop one reference; destroy the held object when the count reaches zero.
-    if (heldRef && _InterlockedExchangeAdd((volatile long*)&heldRef->unk08, -1) == 1)
+    if (heldRef && _InterlockedExchangeAdd((volatile long*)&heldRef->refCount, -1) == 1)
         ((PolymorphicObject*)heldRef)->DeletingDtor(1);
     BSScript_IForEachScriptObjectFunctor_dtor(self);  // src: GUESS (low)
     // Bit 0 of flags requests a sized delete of the 0x30-byte object.

@@ -135,7 +135,7 @@ namespace {
 // Struct_140180880_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140180880_entry {
     unsigned char _pad_0[0x18];
-    unsigned char unk18;  // 18
+    unsigned char limb;  // 18  src: GUESS (medium)
     unsigned char _pad_19[0x2];
     unsigned char abRemoved;  // 1B  src: GUESS (low)
     unsigned char _pad_1C[0x4];
@@ -148,7 +148,7 @@ struct Struct_140180880_self {
     unsigned char _pad_0[0x20];
     void* dismemberedLimbs;  // 20
     unsigned char _pad_28[0x8];
-    unsigned int unk30;  // 30
+    unsigned int limbCount;  // 30  src: GUESS (medium)
     unsigned char _pad_34[0x4];
 };
 static_assert(sizeof(Struct_140180880_self) == 0x38, "Struct_140180880_self layout");
@@ -218,9 +218,9 @@ ExtraDismemberedLimbs* ExtraDismemberedLimbs::DeletingDtor(unsigned int flags) {
 void ExtraDismemberedLimbs::RemoveLimb(unsigned aeLimb /* name src: FO4_PDB */, unsigned char abRemoved /* name src: FO4_PDB */) {
     SKD_FN(140180880);
     Struct_140180880_self* self = (Struct_140180880_self*)this;
-    for (unsigned index = 0; index < self->unk30; index++) {  // src: GUESS (high)
+    for (unsigned index = 0; index < self->limbCount; index++) {  // src: GUESS (high)
         Struct_140180880_entry* entry = (Struct_140180880_entry*)((char**)self->dismemberedLimbs)[(unsigned long long)index];  // src: GUESS (medium)
-        if (entry != 0 && entry->unk18 == aeLimb) entry->abRemoved = abRemoved;
+        if (entry != 0 && entry->limb == aeLimb) entry->abRemoved = abRemoved;
     }
 }
 

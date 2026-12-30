@@ -7,7 +7,7 @@ namespace {
 // Struct_141387a70_ctrl: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141387a70_ctrl {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141387a70_ctrl) == 0x18, "Struct_141387a70_ctrl layout");
 }
@@ -16,7 +16,7 @@ namespace {
 // Struct_141387a70_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141387a70_v6 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141387a70_v6) == 0x18, "Struct_141387a70_v6 layout");
 }
@@ -39,11 +39,11 @@ extern "C" unsigned long long* sub_141387a70(unsigned long long* source /* src: 
         out[1] = 0;
         return out;
     }
-    CsGuard outer((char*)&ctrl->unk10);
+    CsGuard outer((char*)&ctrl->lock);
     Struct_141387a70_v6* lockState = (Struct_141387a70_v6*)source[1];
     unsigned long long object = 0;
     if (lockState) {
-        CsGuard inner((char*)&lockState->unk10);
+        CsGuard inner((char*)&lockState->lock);
         object = *source;
     }
     if (lockState && object) {

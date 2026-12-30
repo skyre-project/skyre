@@ -9,7 +9,7 @@
 namespace {
 // Struct_140c10af0_newEndPoints_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140c10af0_newEndPoints_el {
-    unsigned short unk00;               // 00
+    unsigned short coordinate;               // 00  src: GUESS (medium)
     unsigned char _pad_2[0x2];          // 02
 };
 }
@@ -18,7 +18,7 @@ namespace {
 // Struct_140c10af0_p22: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c10af0_p22 {
     unsigned char _pad_0[0x202];
-    unsigned short unk202;  // 202
+    unsigned short nodeIndex;  // 202  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c10af0_p22) == 0x204, "Struct_140c10af0_p22 layout");
 }
@@ -47,7 +47,7 @@ extern "C" __int64 sub_140c10af0(ArrData* self /* src: GUESS (medium) */, char* 
     }
     self->size = newSize;
     char* oldEnd = (char*)&((unsigned int*)self->data)[size];
-    unsigned short lastNewValue = ((Struct_140c10af0_newEndPoints_el*)newEndPoints)[(numNewEndPoints - 1)].unk00;
+    unsigned short lastNewValue = ((Struct_140c10af0_newEndPoints_el*)newEndPoints)[(numNewEndPoints - 1)].coordinate;
     char* writeEnd = (char*)&((unsigned int*)self->data)[newSize];
     _mm_prefetch(writeEnd - 4, 0);
     _mm_prefetch(writeEnd - 0x204, 0);
@@ -65,7 +65,7 @@ extern "C" __int64 sub_140c10af0(ArrData* self /* src: GUESS (medium) */, char* 
         do {
             *(int*)writeCursor = *(int*)readCursor;
             _mm_prefetch((char*)nodeCursor, 0);
-            *(unsigned short*)(nodeBase + hkp3AxisSweep_hkpBpNode_s_memberOffsets[2 * axis + (*(unsigned short*)readCursor & 1)] + 0x18LL * nodeCursor->unk202) = (unsigned)((unsigned)(uintptr_t)writeCursor - *(unsigned*)self) >> 2;
+            *(unsigned short*)(nodeBase + hkp3AxisSweep_hkpBpNode_s_memberOffsets[2 * axis + (*(unsigned short*)readCursor & 1)] + 0x18LL * nodeCursor->nodeIndex) = (unsigned)((unsigned)(uintptr_t)writeCursor - *(unsigned*)self) >> 2;
             _mm_prefetch((char*)nodeCursor, 0);
             readCursor -= 4;
             writeCursor -= 4;

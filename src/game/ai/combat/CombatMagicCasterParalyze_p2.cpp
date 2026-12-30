@@ -20,8 +20,8 @@ struct TESObjectREFR;
 namespace {
 // Struct_140837fd0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140837fd0_node {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* key;                        // 00  src: GUESS (medium)
+    unsigned int valueOffset;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     void* next;  // 10  src: GUESS (medium)
 };
@@ -121,8 +121,8 @@ bool CombatMagicCasterParalyze::CheckShouldEquip(CombatController* apCombatContr
         Struct_140837fd0_node* node = (Struct_140837fd0_node*)(buckets + 0x18ull * (hashKey & (lookupTable->capacity - 1)));  // src: GUESS (medium)
         if (node->next != nullptr) {
             for (;;) {
-                if (node->unk00 == (void*)MagicParalyzeRestrictionTimerKey) {
-                    thresholds = (float*)((char*)lookupTable->valueStorage + node->unk08);
+                if (node->key == (void*)MagicParalyzeRestrictionTimerKey) {
+                    thresholds = (float*)((char*)lookupTable->valueStorage + node->valueOffset);
                     break;
                 }
                 node = (Struct_140837fd0_node*)node->next;

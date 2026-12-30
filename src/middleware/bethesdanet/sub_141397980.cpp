@@ -8,7 +8,7 @@ namespace {
 // Struct_141397980_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141397980_p {
     unsigned char _pad_0[0x90];
-    unsigned char unk90[0x8];  // 90  src: SHAPE (embedded object: address only)
+    unsigned char errorText[0x8];  // 90  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_141397980_p) == 0x98, "Struct_141397980_p layout");
 }
@@ -41,7 +41,7 @@ extern "C" long long sub_141397980(long long unusedArg /* src: GUESS (low) */, c
     tmp.flag = 0;
     unsigned long long n = bnet_StringLength("WebSocket disconnected");
     FixedString_512_Append(tmp.d, (long long)"WebSocket disconnected", n);
-    FixedString_FixedString_Copy_91af0(((Struct_141397980_p*)pr.p)->unk90, &tmp);
+    FixedString_FixedString_Copy_91af0(((Struct_141397980_p*)pr.p)->errorText, &tmp);
     if (tmp.d[0] && *(long long*)g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)
         ((void (*)(long long))g_bnet_ModDetails_dtor_ptr)(tmp.d[0]);
     Pair out;

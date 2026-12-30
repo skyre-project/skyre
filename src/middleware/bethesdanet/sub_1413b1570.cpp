@@ -8,7 +8,7 @@ namespace {
 // Struct_1413b1570_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413b1570_a1 {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* capturedState;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1413b1570_a1) == 0x10, "Struct_1413b1570_a1 layout");
 }
@@ -23,7 +23,7 @@ extern "C" void** sub_1413b1570(Struct_1413b1570_a1* self /* src: GUESS (medium)
     void* unk08;
     void** functional;
     unk08 = out;
-    unk08 = self->unk08;
+    unk08 = self->capturedState;
     try {
         functional = bnet_std_Functional_ctor_b0fe0(&r, &unk08, buffer, room);
     } catch (...) {

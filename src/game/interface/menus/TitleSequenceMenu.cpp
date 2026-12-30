@@ -15,7 +15,7 @@ namespace {
 // Struct_140984f90_payload: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140984f90_payload {
     unsigned char _pad_0[0x18];
-    char* unk18;  // 18
+    char* clipName;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140984f90_payload) == 0x20, "Struct_140984f90_payload layout");
 }
@@ -78,7 +78,7 @@ long long TitleSequenceMenu::ProcessMessage(UIMessage* msg /* src: GUESS (medium
         return 2;
     out.a = 0;
     out.b = 0;
-    crt_sprintf_s_18990(path, 0x104, "_root.%s", (const char*)payload->unk18);
+    crt_sprintf_s_18990(path, 0x104, "_root.%s", (const char*)payload->clipName);
     unsigned i = 0;  // src: GUESS (low)
     // lowercase the formatted path in place, capped at 0x104 bytes
     if (path[0]) {

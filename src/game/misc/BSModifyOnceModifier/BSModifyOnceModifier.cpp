@@ -22,7 +22,7 @@ struct Struct_140bb40f0_unk00_el {
 namespace {
 // Struct_140bbad60_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bbad60_self {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x30];
     unsigned char name[0x8];  // 38  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
@@ -32,7 +32,7 @@ static_assert(sizeof(Struct_140bbad60_self) == 0x40, "Struct_140bbad60_self layo
 namespace {
 // Struct_140bbade0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bbade0_self {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x30];
     unsigned char name[0x8];  // 38  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
@@ -104,14 +104,14 @@ BSModifyOnceModifier* BSModifyOnceModifier::Construct_140bbad60() {
     this->cachedBindablesSize = 0;
     this->cachedBindablesCapacityAndFlags = 0x80000000u;
     this->areBindablesCached = 0;
-    self->unk00 = hkbNode_vftable;
+    self->vtbl = hkbNode_vftable;
     this->userData = 0;
     hkStringPtr_ctor_a76c0((char*)&self->name);  // src: GUESS (low)
     this->id = 0xFFFF;
     this->cloneState = 0;
     this->enable = 1;
     this->userData |= 3;
-    self->unk00 = BSModifyOnceModifier_vftable;
+    self->vtbl = BSModifyOnceModifier_vftable;
     this->onActivateModifier = nullptr;
     this->onDeactivateModifier = nullptr;
     return (BSModifyOnceModifier*)self;  // src: GUESS (low)
@@ -127,12 +127,12 @@ BSModifyOnceModifier* BSModifyOnceModifier::Construct_140bbade0() {
     this->cachedBindablesSize = 0;
     this->areBindablesCached = 0;
     // first vtable: base node class
-    self->unk00 = hkbNode_vftable;
+    self->vtbl = hkbNode_vftable;
     hkStringPtr_ctor_a77c0((char*)&self->name);  // src: GUESS (low)
     this->userData |= 3ULL;
     this->id = 0xFFFF;
     // final vtable: BSModifyOnceModifier
-    self->unk00 = BSModifyOnceModifier_vftable;
+    self->vtbl = BSModifyOnceModifier_vftable;
     return (BSModifyOnceModifier*)self;  // src: GUESS (low)
 }
 

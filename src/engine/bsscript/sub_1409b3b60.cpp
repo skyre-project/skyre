@@ -18,8 +18,8 @@ namespace {
 // Struct_1409b3b60_tbl: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409b3b60_tbl {
     unsigned char _pad_0[0x50];
-    unsigned char unk50[0x4];           // 50  src: SHAPE (embedded object: address only)
-    unsigned int unk54;                 // 54
+    unsigned char hashTable[0x4];           // 50  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned int capacity;                 // 54  src: GUESS (medium)
     unsigned char _pad_58[0x8];
     void* sentinel;  // 60  src: GUESS (low)
     unsigned char _pad_68[0x8];
@@ -160,7 +160,7 @@ extern "C" void sub_1409b3b60(clib::SkyrimScript__FragmentSystem* self /* src: G
 
         ScatterEntry* entries = (ScatterEntry*)tbl->entries;
         if (entries) {
-            unsigned mask = tbl->unk54 - 1;
+            unsigned mask = tbl->capacity - 1;
             ScatterEntry* cur = entries + (hash & mask);
             if (cur->next != nullptr) {
                 ScatterEntry* sentinel = (ScatterEntry*)tbl->sentinel;
@@ -195,7 +195,7 @@ extern "C" void sub_1409b3b60(clib::SkyrimScript__FragmentSystem* self /* src: G
                 raw = nullptr;
             }
             BSTSmartPointerIntrusiveRefCount_Release((char*)raw);
-            BSScatterTable_Insert_b6330(&tbl->unk50, &key, (void**)&entry.p, &dummyOut);
+            BSScatterTable_Insert_b6330(&tbl->hashTable, &key, (void**)&entry.p, &dummyOut);
         }
 
     have_entry:

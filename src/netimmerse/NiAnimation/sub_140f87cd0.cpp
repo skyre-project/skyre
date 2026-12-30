@@ -9,8 +9,8 @@ struct MemoryManager;
 namespace {
 // Struct_140f87cd0_block: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f87cd0_block {
-    unsigned long long unk00;           // 00
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
+    unsigned long long count;           // 00  src: GUESS (medium)
+    unsigned char elements[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f87cd0_block) == 0x10, "Struct_140f87cd0_block layout");
 }
@@ -35,8 +35,8 @@ extern "C" void* sub_140f87cd0(unsigned int count /* src: GUESS (medium) */) {
     Struct_140f87cd0_block* block = (Struct_140f87cd0_block*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, totalSize, 0, 0);  // src: GUESS (medium) raw allocation
     if (!block)
         return nullptr;
-    block->unk00 = n;
-    char* elements = (char*)&block->unk08;  // src: GUESS (high) first slot after count header
+    block->count = n;
+    char* elements = (char*)&block->elements;  // src: GUESS (high) first slot after count header
     EHVectorConstructorIterator(elements, 8, n, sub_140f879f0, NiPointer_NiTransformController_dtor);  // src: GUESS (low)
     return elements;  // src: GUESS (low)
 }

@@ -36,7 +36,7 @@ static_assert(sizeof(Struct_1409987e0_this) == 0x88, "Struct_1409987e0_this layo
 namespace {
 // Struct_140997330_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140997330_self {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x68];
     char* unk70;  // 70
 };
@@ -59,7 +59,7 @@ MapCameraStates__Transition* MapCameraStates__Transition::Destruct_140997330(cha
     // Drop one reference; when it was the last, call the object's slot-0 destructor.
     if (refObj && _InterlockedExchangeAdd((volatile long*)&refObj->refCount, -1) == 1)
         ((PolymorphicObject*)refObj)->DeletingDtor(1);
-    self->unk00 = TESCameraState_vftable;  // reset vptr to this class's vtable
+    self->vtbl = TESCameraState_vftable;  // reset vptr to this class's vtable
     if ((freeFlag & 1) != 0)  // scalar-deleting flag: free the 0x88-byte object
         operator_delete_sized(self, 0x88u);
     return (MapCameraStates__Transition*)self;

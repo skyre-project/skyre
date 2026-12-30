@@ -144,7 +144,7 @@ extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memory
 void CombatBehaviorBash::Enter() {
     SKD_FN(1408806e0);
     ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[_tls_index];  // src: GUESS (medium)
-    void** ctxSlot = &tlsBlock->unk6A0;  // src: GUESS (medium)
+    void** ctxSlot = &tlsBlock->currentThread;  // src: GUESS (medium)
     Struct_1408806e0_ctx* ctx = (Struct_1408806e0_ctx*)*ctxSlot;  // src: GUESS (low)
     Struct_1408806e0_actorState* actorState = ctx->behaviorController->unk20;  // src: GUESS (low)
 

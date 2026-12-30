@@ -15,7 +15,7 @@ static_assert(sizeof(Struct_141480fc0_unk190) == 0x80, "Struct_141480fc0_unk190 
 namespace {
 // Struct_141480fc0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141480fc0_self {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];
     void* jobCollectionVtable;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x100];
@@ -59,7 +59,7 @@ extern "C" void* sub_141480fc0(
     bnet_StepsOperation_ctor(self);
     bnet_Subscription_ctor(&self->observable);
 
-    self->unk00 = vtbl_141b20ca8;
+    self->vtbl = vtbl_141b20ca8;
     self->jobCollectionVtable = vtbl_141b20cf8;
     self->observable = vtbl_141b20d08;
 

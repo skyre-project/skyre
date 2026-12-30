@@ -5,7 +5,7 @@ namespace {
 // Struct_140cf04c0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cf04c0_self {
     unsigned char _pad_0[0x60];
-    long long unk60;  // 60
+    long long tables;  // 60  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cf04c0_self) == 0x68, "Struct_140cf04c0_self layout");
 }
@@ -26,7 +26,7 @@ extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 
 extern "C" void sub_140cf04c0(Struct_140cf04c0_self* self /* src: GUESS (medium) */, int index /* src: GUESS (medium) */) {
     s64 idx = index;  // src: GUESS (medium) widened copy of the entry index
-    long long* slotTable = &self->unk60;  // src: GUESS (medium) first of 18 table pointers
+    long long* slotTable = &self->tables;  // src: GUESS (medium) first of 18 table pointers
     s64 slotsLeft = 0x12;  // src: GUESS (high) 18 slots per the loop bound
     do {
         long long table = *slotTable;  // src: GUESS (medium) per-slot array of 0x18-byte entries

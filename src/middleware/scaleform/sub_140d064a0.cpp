@@ -10,7 +10,7 @@ namespace {
 // Struct_140d064a0_self_el: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_140d064a0_self_el {
     unsigned char unk00[0x10];          // 00
-    unsigned long long unk10;           // 10
+    unsigned long long nextInChain;           // 10  src: GUESS (low)
     unsigned char _pad_18[0x8];         // 18
 };
 }
@@ -40,7 +40,7 @@ extern "C" void sub_140d064a0(u64* self, u64* key) {
             slotIndex = *entry;
             if (*entry == 0xffffffffffffffffull)
                 return;
-            entry = (u64*)&((Struct_140d064a0_self_el*)(*self))[slotIndex].unk10;
+            entry = (u64*)&((Struct_140d064a0_self_el*)(*self))[slotIndex].nextInChain;
         }
         if (naturalIndex == slotIndex) {
             if (*entry != 0xffffffffffffffffull) {
@@ -53,7 +53,7 @@ extern "C" void sub_140d064a0(u64* self, u64* key) {
                 entry = nextEntry + 2;
             }
         } else {
-            *(u64*)&((Struct_140d064a0_self_el*)(*self))[previousIndex].unk10 = *entry;
+            *(u64*)&((Struct_140d064a0_self_el*)(*self))[previousIndex].nextInChain = *entry;
         }
         *entry = 0xfffffffffffffffeull;
         --*(u64*)*self;

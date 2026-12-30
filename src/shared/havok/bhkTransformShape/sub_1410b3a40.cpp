@@ -32,7 +32,7 @@ struct TagScope {
 // Allocates and constructs a bhkTransformShape (0x28 bytes) under a module-TLS tag scope; returns it or null.
 extern "C" bhkTransformShape* sub_1410b3a40() {
     ModuleTlsBlock** threadData = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium)
-    unsigned* tagSlot = &threadData[g_tls_index]->allocTag;  // src: GUESS (medium)
+    unsigned* tagSlot = &threadData[g_tls_index]->memContext;  // src: GUESS (medium)
     TagScope tag(tagSlot, 0x35);  // src: GUESS (medium) (restores the previous tag on scope exit)
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);

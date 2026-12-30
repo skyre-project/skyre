@@ -14,9 +14,9 @@ namespace {
 // Struct_140126900_f: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140126900_f {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;                 // 08
+    unsigned int fileSize;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10;                // 10
+    unsigned char flags;                // 10  src: GUESS (medium)
     unsigned char _pad_11[0x3];
 };
 static_assert(sizeof(Struct_140126900_f) == 0x14, "Struct_140126900_f layout");
@@ -99,13 +99,13 @@ extern "C" MarketNode* sub_140126900(int id, const char* name, MarketNode** list
                 break;
         }
         if (((int (*)(void*))(*(void***)file.f)[1])(file.f) == 0) {
-            unsigned long long size = *(unsigned*)&((Struct_140126900_f*)file.f)->unk08;
+            unsigned long long size = *(unsigned*)&((Struct_140126900_f*)file.f)->fileSize;
             if (size != 0) {
                 char* buf = (char*)MMAlloc(size);
                 if (buf != 0) {
                     unsigned long long got = 0;
                     void* parsed;
-                    if ((((Struct_140126900_f*)file.f)->unk10 & 1) == 0
+                    if ((((Struct_140126900_f*)file.f)->flags & 1) == 0
                         && ((int (*)(void*, void*, unsigned long long, unsigned long long*))
                                 (*(void***)file.f)[6])(file.f, buf, size, &got) == 0
                         && got == size

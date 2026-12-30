@@ -125,8 +125,8 @@ namespace {
 // Struct_1404ed3f0_record: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404ed3f0_record {
     unsigned char _pad_0[0x8];
-    char* unk08;                        // 08
-    unsigned short unk10;               // 10
+    char* navMesh;                        // 08  src: GUESS (medium)
+    unsigned short triangle;               // 10  src: GUESS (medium)
     unsigned char _pad_12[0x6];
 };
 static_assert(sizeof(Struct_1404ed3f0_record) == 0x18, "Struct_1404ed3f0_record layout");
@@ -513,8 +513,8 @@ __int64 NavMeshSearchFlee::SetNodeData(char* record /* src: GUESS (medium) */, c
     BSNavmesh* mesh = (BSNavmesh*)mesh__p;
     SKD_FN(1404ed3f0);
     NavMeshSearchFlee* sphere /* src: GUESS (low) */ = this;
-    ((Struct_1404ed3f0_record*)record)->unk08 = (char*)mesh;
-    ((Struct_1404ed3f0_record*)record)->unk10 = triIndex;
+    ((Struct_1404ed3f0_record*)record)->navMesh = (char*)mesh;
+    ((Struct_1404ed3f0_record*)record)->triangle = triIndex;
     char* verts = (char*)mesh->vertices.data;  // src: GUESS (medium)
     unsigned short* tri = (unsigned short*)&((clib::BSNavmeshTriangle*)mesh->triangles.data)[(unsigned __int64)triIndex];  // src: GUESS (medium)
     __int64 lastIndex = tri[2];  // src: GUESS (medium)

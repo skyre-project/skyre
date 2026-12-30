@@ -17,7 +17,7 @@ namespace {
 // Struct_140d956a0_unk118: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d956a0_unk118 {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* styledText;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d956a0_unk118) == 0x18, "Struct_140d956a0_unk118 layout");
 }
@@ -68,7 +68,7 @@ extern "C" char sub_140d956a0(GFxEditTextCharacter* self, const GFxEventId* even
             if ((unsigned char)GFxEditTextCharacter_IsUrlUnderMouseCursor(self, (unsigned int)(int)((const char*)eventId)[0xB], pt, 0)) {
                 unsigned long long idx = Scaleform_Render_Text_DocView_GetCharIndexAtPoint(self->textDocView, pt[0], pt[1]);
                 if (idx != ~0ULL) {
-                    unsigned long long* pDoc = (unsigned long long*)((Struct_140d956a0_unk118*)self->textDocView)->unk10;
+                    unsigned long long* pDoc = (unsigned long long*)((Struct_140d956a0_unk118*)self->textDocView)->styledText;
                     Struct_140d956a0_v20* textFormat;
                     if (GFxStyledText_GetTextAndParagraphFormat(pDoc, (unsigned long long*)&textFormat, nullptr, idx)) {
                         if (GFxTextFormat_IsUrlSet((char*)textFormat)) {

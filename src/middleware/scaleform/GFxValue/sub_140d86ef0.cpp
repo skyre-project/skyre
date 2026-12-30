@@ -13,7 +13,7 @@ namespace {
 // Struct_140d86ef0_xFFFFFFFFFFFFFFFCull: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140d86ef0_xFFFFFFFFFFFFFFFCull {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08
+    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
 };
 }
 
@@ -80,7 +80,7 @@ extern "C" long long sub_140d86ef0(GASFnCall* fnCall) {
 
     visitorStorage[0] = GASObjectInterface_MemberVisitor_vftable;
     result = (unsigned int)_InterlockedExchangeAdd(
-        (volatile long*)&((Struct_140d86ef0_xFFFFFFFFFFFFFFFCull*)(textBuffer & 0xFFFFFFFFFFFFFFFCull))->unk08[0], -1);
+        (volatile long*)&((Struct_140d86ef0_xFFFFFFFFFFFFFFFCull*)(textBuffer & 0xFFFFFFFFFFFFFFFCull))->refCount[0], -1);
     if ((int)result == 1) {
         GMemoryHeap* obj = GMemory_pGlobalHeap;
         return ((long long (*)(void*, void*))obj->vtbl->Free)(obj, (void*)(textBuffer & 0xFFFFFFFFFFFFFFFCull));

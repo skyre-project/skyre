@@ -14,7 +14,7 @@ static_assert(sizeof(Struct_140bd58f0_map) == 0x10, "Struct_140bd58f0_map layout
 namespace {
 // Struct_140bd58f0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bd58f0_node {
-    long long unk00;  // 00
+    long long key;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     long long next;  // 10  src: GUESS (medium)
 };
@@ -51,7 +51,7 @@ void AnimationStreamLoadGame::sub_140bd58f0(clib::BSTScatterTable* map /* src: G
                 Struct_140bd58f0_node* node = (Struct_140bd58f0_node*)((char*)map->entries + (unsigned long long)((map->capacity - 1u) & hash[0]) * 0x18);  // src: GUESS (medium)
                 if (node->next != 0) {
                     do {
-                        if (node->unk00 == key.v) break;
+                        if (node->key == key.v) break;
                         node = (Struct_140bd58f0_node*)node->next;
                     } while ((long long*)node != (long long*)map->sentinel);
                 }

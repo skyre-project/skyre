@@ -9,7 +9,7 @@
 namespace {
 // Struct_1410f9d70_mesh: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410f9d70_mesh {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned char unk10[0x18];          // 10  src: SHAPE (embedded object: address only)
     unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
@@ -20,7 +20,7 @@ static_assert(sizeof(Struct_1410f9d70_mesh) == 0x30, "Struct_1410f9d70_mesh layo
 namespace {
 // Struct_141151200_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141151200_base {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned char unk10[0x18];          // 10  src: SHAPE (embedded object: address only)
     unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
@@ -31,7 +31,7 @@ static_assert(sizeof(Struct_141151200_base) == 0x30, "Struct_141151200_base layo
 namespace {
 // Struct_1411512c0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411512c0_self {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned char unk10[0x18];          // 10  src: SHAPE (embedded object: address only)
     unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
@@ -126,12 +126,12 @@ long long hkgpAbstractMesh::Reset() {
 void* hkgpAbstractMesh::DeletingDtor_1410f9d70(unsigned int flags) {
     SKD_FN(1410f9d70);
     Struct_1410f9d70_mesh* mesh = (Struct_1410f9d70_mesh*)this;  // src: GUESS (medium) hkgpAbstractMesh instance
-    mesh->unk00 = hkgpAbstractMesh_hkgpConvexHullImpl_Triangle_hkContainerHeapAllocator_vftable;
+    mesh->vtbl = hkgpAbstractMesh_hkgpConvexHullImpl_Triangle_hkContainerHeapAllocator_vftable;
     hkgpAbstractMeshDefinitions_List_reset_00aa0(&mesh->unk28);  // src: GUESS (low)
     hkGeometryProcessing_PoolAllocator_dtor_f9b40(&mesh->unk28);  // src: GUESS (low)
     hkgpAbstractMeshDefinitions_List_reset_00b30(&mesh->unk10);  // src: GUESS (low)
     hkGeometryProcessing_PoolAllocator_dtor_f9bb0(&mesh->unk10);  // src: GUESS (low)
-    mesh->unk00 = hkBaseObject_vftable;
+    mesh->vtbl = hkBaseObject_vftable;
     if ((flags & 1) == 0)
         return mesh;  // src: GUESS (low)
     if ((flags & 4) != 0) {
@@ -159,12 +159,12 @@ long long hkgpAbstractMesh::Shutdown() {
 void* hkgpAbstractMesh::DeletingDtor_hkContainerHeapAllocator(unsigned int flags) {
     SKD_FN(141151200);
     Struct_141151200_base* base = (Struct_141151200_base*)this;  // src: GUESS (medium) object base, same pointer as self
-    base->unk00 = hkgpAbstractMesh_0_Triangle_hkContainerHeapAllocator_vftable;
+    base->vtbl = hkgpAbstractMesh_0_Triangle_hkContainerHeapAllocator_vftable;
     hkgpAbstractMeshDefinitions_List_reset_57fb0(&base->unk28);  // src: GUESS (low)
     hkGeometryProcessing_PoolAllocator_dtor_50ab0(&base->unk28);  // src: GUESS (low)
     hkgpAbstractMeshDefinitions_List_reset_580d0(&base->unk10);  // src: GUESS (low)
     hkGeometryProcessing_PoolAllocator_dtor_50b90(&base->unk10);  // src: GUESS (low)
-    base->unk00 = hkBaseObject_vftable;
+    base->vtbl = hkBaseObject_vftable;
     if ((flags & 1) == 0)
         return base;  // src: GUESS (low)
     if ((flags & 4) != 0) {
@@ -187,12 +187,12 @@ void* hkgpAbstractMesh::DeletingDtor_hkContainerHeapAllocator(unsigned int flags
 hkgpAbstractMesh* hkgpAbstractMesh::DeletingDtor_1411512c0(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1411512c0);
     Struct_1411512c0_self* self /* src: GUESS (high) */ = (Struct_1411512c0_self*)this;
-    self->unk00 = hkgpAbstractMesh_hkgpMeshBase_Triangle_hkContainerHeapAllocator_vftable;
+    self->vtbl = hkgpAbstractMesh_hkgpMeshBase_Triangle_hkContainerHeapAllocator_vftable;
     hkgpAbstractMeshDefinitions_List_reset_58040(&self->unk28);  // src: GUESS (low)
     hkGeometryProcessing_PoolAllocator_dtor_50b20(&self->unk28);  // src: GUESS (low)
     hkgpAbstractMeshDefinitions_List_reset_58160(&self->unk10);  // src: GUESS (low)
     hkGeometryProcessing_PoolAllocator_dtor_50c00(&self->unk10);  // src: GUESS (low)
-    self->unk00 = hkBaseObject_vftable;
+    self->vtbl = hkBaseObject_vftable;
     if ((flags & 1) == 0)
         return (hkgpAbstractMesh*)self;  // src: GUESS (low)
     if ((flags & 4) != 0) {

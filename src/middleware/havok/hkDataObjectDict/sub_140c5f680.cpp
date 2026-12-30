@@ -7,7 +7,7 @@ namespace {
 // Struct_140c5f680_unk18_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140c5f680_unk18_el {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long memberValue;  // 08  src: GUESS (medium)
 };
 }
 
@@ -20,5 +20,5 @@ extern "C" hkDataArrayImpl* /* src: FO4_PDB */ sub_140c5f680(hkDataObjectDict* s
         int idx;
     } v;
     hkDataObjectDict_readAccess(self, &v, handle, 0x10);
-    return (hkDataArrayImpl*)(((Struct_140c5f680_unk18_el*)((char*)self->memberEntries))[(long long)v.idx].unk08);
+    return (hkDataArrayImpl*)(((Struct_140c5f680_unk18_el*)((char*)self->memberEntries))[(long long)v.idx].memberValue);
 }

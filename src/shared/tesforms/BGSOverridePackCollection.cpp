@@ -15,7 +15,7 @@ struct Struct_1401dab00_castResult {
     void* spectatorOverRidePackList;                        // 08  src: GUESS (medium)
     void* observeCorpseOverRidePackList;                        // 10  src: GUESS (medium)
     void* guardWarnOverRidePackList;                        // 18  src: GUESS (medium)
-    void* unk20;                        // 20
+    void* enterCombatOverRidePackList;                        // 20  src: GUESS (low) (field of BGSOverridePackCollection)
 };
 static_assert(sizeof(Struct_1401dab00_castResult) == 0x28, "Struct_1401dab00_castResult layout");
 }
@@ -47,7 +47,7 @@ void BGSOverridePackCollection::CopyComponent(BaseFormComponent* rhs /* src: COM
         this->spectatorOverRidePackList = (BGSListForm*)castResult->spectatorOverRidePackList;
         this->observeCorpseOverRidePackList = (BGSListForm*)castResult->observeCorpseOverRidePackList;
         this->guardWarnOverRidePackList = (BGSListForm*)castResult->guardWarnOverRidePackList;
-        castResult = (Struct_1401dab00_castResult*)castResult->unk20;
+        castResult = (Struct_1401dab00_castResult*)castResult->enterCombatOverRidePackList;
         this->enterCombatOverRidePackList = (BGSListForm*)castResult;
     }
     return;  // src: GUESS (low)

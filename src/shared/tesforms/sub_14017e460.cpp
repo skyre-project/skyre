@@ -14,14 +14,14 @@ static_assert(sizeof(Struct_14017e460_unk00_el) == 0x18, "Struct_14017e460_unk00
 namespace {
 // Struct_14017e460_arrayRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14017e460_arrayRef {
-    Struct_14017e460_unk00_el* unk00;  // 00
+    Struct_14017e460_unk00_el* entries;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14017e460_arrayRef) == 0x8, "Struct_14017e460_arrayRef layout");
 }
 extern "C" void sub_14017e460(Struct_14017e460_arrayRef* arrayRef /* src: GUESS (medium) */, unsigned int firstIndex /* src: GUESS (high) */, unsigned int count /* src: GUESS (high) */) {
     try {
         if (count) {
-            unsigned long long* records = (unsigned long long*)(arrayRef->unk00)[firstIndex].unk00;  // src: GUESS (medium)
+            unsigned long long* records = (unsigned long long*)(arrayRef->entries)[firstIndex].unk00;  // src: GUESS (medium)
             s64 remaining = count;  // src: GUESS (medium)
             do {
                 records[0] = 0;

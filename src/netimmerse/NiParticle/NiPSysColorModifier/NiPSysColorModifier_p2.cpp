@@ -19,7 +19,7 @@ namespace {
 // Struct_140faa820_newRef: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140faa820_newRef {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char _refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of NiColorData)
 };
 static_assert(sizeof(Struct_140faa820_newRef) == 0x10, "Struct_140faa820_newRef layout");
 }
@@ -30,7 +30,7 @@ struct Struct_140faa820_current {
     unsigned char _pad_0[0x10];
     int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
-    void* unk18;  // 18
+    void* keys;  // 18  src: GUESS (low) (field of NiColorData)
     unsigned char _pad_20[0x4];
     unsigned char stride;  // 24  src: GUESS (low)
     unsigned char _pad_25[0x3];
@@ -86,7 +86,7 @@ __int64 NiPSysColorModifier::SetColorData(volatile long* newRef /* src: GUESS (m
     NiColorData* oldRef = this->colorData;  // src: GUESS (high)
     if ((volatile long*)oldRef != newRef) {
         if (newRef)
-            _InterlockedIncrement((volatile long*)((Struct_140faa820_newRef*)newRef)->unk08);
+            _InterlockedIncrement((volatile long*)((Struct_140faa820_newRef*)newRef)->_refCount);
         this->colorData = (NiColorData*)(newRef);
         if (oldRef && _InterlockedExchangeAdd((volatile long*)&oldRef->_refCount, -1) == 1)
             ((NiRefObject*)oldRef)->DeleteThis();
@@ -97,7 +97,7 @@ __int64 NiPSysColorModifier::SetColorData(volatile long* newRef /* src: GUESS (m
     if (current) {
         int count = current->count;  // src: GUESS (medium)
         unsigned char stride = current->stride;  // src: GUESS (low)
-        unsigned int* data = (unsigned int*)current->unk18;  // src: GUESS (low)
+        unsigned int* data = (unsigned int*)current->keys;  // src: GUESS (low)
         if (count) {
             *(unsigned int*)&this->loKeyTime = *data;
             *(unsigned int*)&this->hiKeyTime = *(unsigned int*)((char*)data + (unsigned int)stride * (unsigned int)(count - 1));

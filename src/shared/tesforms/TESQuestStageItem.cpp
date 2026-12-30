@@ -127,7 +127,7 @@ namespace {
 // Struct_1403e1b10_record: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403e1b10_record {
     unsigned char _pad_0[0x14];
-    unsigned char unk14;  // 14
+    unsigned char stageItemFlags;  // 14  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403e1b10_record) == 0x15, "Struct_1403e1b10_record layout");
 }
@@ -331,7 +331,7 @@ bool TESQuestStageItem::Load(TESFile* stream /* src: GUESS (medium) */) {
     if (!stream)
         return false;
     if (stream->GetCurrentSubRecordType() == 0x54445351)
-        stream->ReadData(&(((Struct_1403e1b10_record*)record)->unk14), 1u);
+        stream->ReadData(&(((Struct_1403e1b10_record*)record)->stageItemFlags), 1u);
     if (!stream->NextChunk())
         return false;
     if (stream->GetCurrentSubRecordType() != 0x304d414e)

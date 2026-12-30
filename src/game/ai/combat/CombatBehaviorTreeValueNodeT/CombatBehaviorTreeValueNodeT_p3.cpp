@@ -9,8 +9,8 @@ namespace {
 // Struct_1408b16e0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408b16e0_this {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x8];           // 30  src: SHAPE (embedded object: address only)
-    int unk38;                          // 38
+    unsigned char memberFunction[0x8];           // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    int expectedState;                          // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408b16e0_this) == 0x3C, "Struct_1408b16e0_this layout");
 }
@@ -37,6 +37,6 @@ unsigned int CombatBehaviorTreeValueNodeT::GetValue_UInt_Actor_void_FLY_STATE() 
     // no controller means no attacker to test, so pass null
     if (!controller)
         attackerRef = 0;
-    matches = (*(int (**)(void*))((Struct_1408b16e0_this*)this)->unk30)(attackerRef) == ((Struct_1408b16e0_this*)this)->unk38;
+    matches = (*(int (**)(void*))((Struct_1408b16e0_this*)this)->memberFunction)(attackerRef) == ((Struct_1408b16e0_this*)this)->expectedState;
     return matches;  // src: GUESS (low)
 }

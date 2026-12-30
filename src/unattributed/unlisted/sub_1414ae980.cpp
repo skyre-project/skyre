@@ -21,12 +21,12 @@ namespace {
 // Struct_1414ae980_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414ae980_arr {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* entries;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414ae980_arr) == 0x10, "Struct_1414ae980_arr layout");
 }
 extern "C" void* sub_1414ae980(Struct_1414ae980_arr* arr /* src: GUESS (medium) */, unsigned first /* src: GUESS (medium) */, unsigned count /* src: GUESS (medium) */) {
-    unsigned long long* entry = (unsigned long long*)&((Struct_1414ae980_unk08_el*)arr->unk08)[(unsigned long long)first];  // src: GUESS (medium)
+    unsigned long long* entry = (unsigned long long*)&((Struct_1414ae980_unk08_el*)arr->entries)[(unsigned long long)first];  // src: GUESS (medium)
     if (count) {
         u64 remaining = count;  // src: GUESS (high)
         do {

@@ -7,7 +7,7 @@ namespace {
 // Struct_1402169c0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402169c0_self {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* userDataMap;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     void* unk18;  // 18
 };
@@ -54,5 +54,5 @@ void TextureUseMap::Destruct_1402169c0() {
     // base-class teardown first
     BSTHashMap_Clear_16ca0(self);
     // the map member: its destructor chain resets the vtables, tears the table down and releases the block
-    ((Map_1402169c0*)&self->unk08)->~Map_1402169c0();
+    ((Map_1402169c0*)&self->userDataMap)->~Map_1402169c0();
 }

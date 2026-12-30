@@ -20,7 +20,7 @@ namespace {
 // Struct_14080b240_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14080b240_target {
     unsigned char _pad_0[0x54];
-    unsigned char unk54[0x4];  // 54  src: SHAPE (embedded object: address only)
+    unsigned char position[0x4];  // 54  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14080b240_target) == 0x58, "Struct_14080b240_target layout");
 }
@@ -246,7 +246,7 @@ unsigned int CombatMeleeAimController::CheckAim(Opaque_14080b240_arg2* arLocatio
         target = (Struct_14080b240_target*)resolved;
     }
     if (target)
-        ok = ((bool (*)(void*, void*, void*))(*(const CombatMeleeAimController_vtbl**)this)->CheckAim)(this, arLocation, &target->unk54);
+        ok = ((bool (*)(void*, void*, void*))(*(const CombatMeleeAimController_vtbl**)this)->CheckAim)(this, arLocation, &target->position);
     g.obj = held;
     return (unsigned int)(bool)(ok);
 }

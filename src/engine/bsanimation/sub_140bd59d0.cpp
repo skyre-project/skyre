@@ -15,7 +15,7 @@ static_assert(sizeof(Struct_140bd59d0_hashMap) == 0x10, "Struct_140bd59d0_hashMa
 namespace {
 // Struct_140bd59d0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bd59d0_node {
-    long long unk00;  // 00
+    long long key;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     long long next;  // 10  src: GUESS (medium)
 };
@@ -49,7 +49,7 @@ extern "C" void sub_140bd59d0(AnimationStreamLoadGame* self, clib::BSTScatterTab
                 Struct_140bd59d0_node* node = (Struct_140bd59d0_node*)((char*)hashMap->entries + (unsigned long long)((hashMap->capacity - 1u) & hash[0]) * 0x18);  // src: GUESS (medium)
                 if (node->next != 0) {
                     do {
-                        if (node->unk00 == key.v) break;
+                        if (node->key == key.v) break;
                         node = (Struct_140bd59d0_node*)node->next;
                     } while ((long long*)node != (long long*)hashMap->sentinel);
                 }

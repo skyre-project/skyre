@@ -209,7 +209,7 @@ namespace {
 // Struct_14105dd10_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of DecalCaster at the same offsets
 struct Struct_14105dd10_self {
-    Struct_14105dd10_unk00* unk00;  // 00
+    Struct_14105dd10_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];
     unsigned int hitCount;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x204];
@@ -377,7 +377,7 @@ unsigned int DecalCaster::Pick(char* other /* src: GUESS (low) */, float* pos /*
                 rootObj->radius = scale * 0.0142875f;
         }
     }
-    (*(void (**)(void*))(self->unk00)->unk10)(self);
+    (*(void (**)(void*))(self->vtbl)->unk10)(self);
     if (self->phantom && other) {
         ((void (*)(void* a, unsigned int b, unsigned long long))bhkCollisionFilter_SetLayerCollisionMask)(bhkCollisionFilter_pInstance, 0x2b, 0x26636);
         float offsetHk[8];  // src: GUESS (low)

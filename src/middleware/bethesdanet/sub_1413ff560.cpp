@@ -6,7 +6,7 @@ namespace {
 // Struct_1413ff560_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413ff560_a2 {
     unsigned char _pad_0[0xAC70];
-    unsigned char unkAC70[0x8];  // AC70  src: SHAPE (embedded object: address only)
+    unsigned char order[0x8];  // AC70  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413ff560_a2) == 0xAC78, "Struct_1413ff560_a2 layout");
 }
@@ -41,7 +41,7 @@ extern "C" void sub_1413ff560(char* json /* src: GUESS (low) */, Struct_1413ff56
     orderContext.a4 = object;
     orderContext.a3 = out;
     orderContext.name = "ConvertCuratedListBundleData";
-    if (!ReadJsonUInt64(&orderContext, "order", &bundle->unkAC70, 0, 0))
+    if (!ReadJsonUInt64(&orderContext, "order", &bundle->order, 0, 0))
         return;
     if (!((unsigned int (*)(char*, char*, char*))FindJsonMemberDefault)(json, "data", (char*)&dataNode)) {
         bnet_Mods_ConvertBundle(dataNode, (char*)bundle, out, object);

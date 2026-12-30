@@ -5,7 +5,7 @@ namespace {
 struct Struct_1405c2fa0_list {
     int flags;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
+    unsigned char entries[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     int count;                          // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405c2fa0_list) == 0x14, "Struct_1405c2fa0_list layout");
@@ -17,7 +17,7 @@ extern "C" void sub_1405c2fa0(Struct_1405c2fa0_list* list /* src: GUESS (medium)
     int count = list->count;  // src: GUESS (medium)
     int* countPtr = &list->count;  // src: GUESS (high)
     int flags = list->flags;  // src: GUESS (low)
-    char* dataPtr = (char*)&list->unk08;  // src: GUESS (medium)
+    char* dataPtr = (char*)&list->entries;  // src: GUESS (medium)
     if (removeCount == count) {
         // Removing everything: clear the count when the buffer is valid.
         if (flags >= 0)

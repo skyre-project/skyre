@@ -19,7 +19,7 @@ extern "C" char sub_14033ba40(TESObjectREFR* self /* src: GUESS (low) */, BGSLoc
             float value = (float)(unsigned int)refBase->GetRefTypeFlagValueCount(key, 0, 1, nullptr, 1, 0);  // src: GUESS (medium)
             ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (low)
             *outValue = value;
-            if (tls->unk600)
+            if (tls->systemOutput)
                 ConsoleLog_PrintLine(g_pConsoleLog, str_LocDeadCountF, (double)value);
         }
     }

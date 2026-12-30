@@ -93,8 +93,8 @@ static_assert(sizeof(Struct_140eeeed0_this) == 0x144, "Struct_140eeeed0_this lay
 namespace {
 // Struct_140ef0050_outB: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ef0050_outB {
-    int unk00;                          // 00
-    int unk04;                          // 04
+    int x;                          // 00  src: GUESS (medium)
+    int y;                          // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ef0050_outB) == 0x8, "Struct_140ef0050_outB layout");
 }
@@ -102,7 +102,7 @@ static_assert(sizeof(Struct_140ef0050_outB) == 0x8, "Struct_140ef0050_outB layou
 namespace {
 // Struct_140224660_tlsSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140224660_tlsSlot {
-    Struct_140224660_unk00* unk00;  // 00
+    Struct_140224660_unk00* threadData;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140224660_tlsSlot) == 0x8, "Struct_140224660_tlsSlot layout");
 }
@@ -293,7 +293,7 @@ char NiCamera::BoundInFrustum(long long cameraKey /* src: GUESS (low) */) {
     if (cameraKey) {
         // per-thread TLS block; the init counter gates the one-time plane setup
         Struct_140224660_tlsSlot* tlsSlot = (Struct_140224660_tlsSlot*)((char*)__readgsqword(0x58) + 8ull * _tls_index);  // src: GUESS (medium)
-        if (NiCamera_BoundInFrustum_guard > tlsSlot->unk00->initThreadEpoch)
+        if (NiCamera_BoundInFrustum_guard > tlsSlot->threadData->initThreadEpoch)
             goto do_init;
     back:
         // re-extract the frustum planes only when the cached key or generation changed
@@ -612,8 +612,8 @@ bool NiCamera::WindowPointToRay(int x /* src: GUESS (high) */, int y /* src: GUE
     outA[0] = partialX + this->world.rotate.entry[0][0];
     outA[2] = this->world.rotate.entry[2][0] + partialZ;
     NiPoint3_Unitize(outA);
-    ((Struct_140ef0050_outB*)outB)->unk00 = *(int*)&this->world.translate.x;
-    ((Struct_140ef0050_outB*)outB)->unk04 = *(int*)&this->world.translate.y;
+    ((Struct_140ef0050_outB*)outB)->x = *(int*)&this->world.translate.x;
+    ((Struct_140ef0050_outB*)outB)->y = *(int*)&this->world.translate.y;
     outB[2] = this->world.translate.z;
     return true;
 }

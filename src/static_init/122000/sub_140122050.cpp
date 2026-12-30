@@ -9,7 +9,7 @@ namespace {
 // Struct_140122050_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140122050_base {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
+    unsigned char controlBlock[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140122050_base) == 0x10, "Struct_140122050_base layout");
 }
@@ -29,7 +29,7 @@ extern "C" void* sub_140122050(OfflineLoadOrder* self, char freeFlag /* src: GUE
     if (base) {
         unsigned long long n = self->unk98.size;
         if (n) {
-            char* b = (char*)&base->unk08;
+            char* b = (char*)&base->controlBlock;
             do {
                 if (*(void**)b)
                     SharedPtrControlBlock_Decref(*(void**)b);

@@ -93,7 +93,7 @@ void ActorValueStorage::LoadGame(BGSLoadGameBuffer* ctx /* src: GUESS (low) */) 
     clib::ActorValueStorage* self /* src: GUESS (medium) */ = (clib::ActorValueStorage*)this;
     unsigned tlsIndex = g_tls_index;  // src: GUESS (medium) (global TLS slot index)
     ModuleTlsBlock** tlsArray = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium) (TLS block pointer from gs:[0x58])
-    unsigned* tagSlot = &tlsArray[tlsIndex]->allocTag;  // src: GUESS (medium) (per-thread tag field)
+    unsigned* tagSlot = &tlsArray[tlsIndex]->memContext;  // src: GUESS (medium) (per-thread tag field)
     unsigned savedTag = *tagSlot;  // src: GUESS (high) (saved so it can be restored)
     *tagSlot = 0x68;
     {

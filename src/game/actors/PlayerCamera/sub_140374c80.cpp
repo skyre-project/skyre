@@ -11,7 +11,7 @@ namespace {
 // Struct_140374c80_state: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140374c80_state {
     unsigned char _pad_0[0xF4];
-    unsigned int unkF4;  // F4
+    unsigned int flags;  // F4  src: GUESS (low) (field of NiAVObject)
 };
 static_assert(sizeof(Struct_140374c80_state) == 0xF8, "Struct_140374c80_state layout");
 }
@@ -46,12 +46,12 @@ extern "C" char sub_140374c80() {
             NiAVObject* altState = camera->Get3D1(true);  // src: GUESS (low)
             if ((((char*)altState)[0xf4] & 1) == 0) {
                 Struct_140374c80_state* state = (Struct_140374c80_state*)((char* (*)(char*, bool))(*(PlayerCharacter_vtbl**)camera)->Get3D1)((char*)camera, true);  // src: GUESS (low)
-                state->unkF4 |= 1u;
+                state->flags |= 1u;
                 if (dbgFlag())
                     ConsoleLog_PrintLine(g_pConsoleLog, "Normal 3rd person mode.");
             } else {
                 Struct_140374c80_state* state = (Struct_140374c80_state*)((char* (*)(char*, bool))(*(PlayerCharacter_vtbl**)camera)->Get3D1)((char*)camera, true);  // src: GUESS (low)
-                state->unkF4 &= ~1u;
+                state->flags &= ~1u;
                 if (dbgFlag())
                     ConsoleLog_PrintLine(g_pConsoleLog, "Showing 1st and 3rd person models.");
             }

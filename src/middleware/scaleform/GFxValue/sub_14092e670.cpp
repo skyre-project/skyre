@@ -8,7 +8,7 @@ namespace {
 // Struct_14092e670_a1: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14092e670_a1 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int count;  // 10  src: GUESS (medium)
 };
 }
 
@@ -85,7 +85,7 @@ extern "C" int sub_14092e670(void*** menuData /* src: GUESS (medium) */, TESForm
         val.SetString(form->GetFullName());
         obj.SetMember("text", &val);
 
-        int idx = ((Struct_14092e670_a1*)menuData[1])->unk10;
+        int idx = ((Struct_14092e670_a1*)menuData[1])->count;
         val.SetNumber(idx);
         obj.SetMember("index", &val);
 

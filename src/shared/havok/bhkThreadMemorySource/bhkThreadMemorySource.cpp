@@ -19,7 +19,7 @@ namespace {
 // Struct_1410e2560_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410e2560_self {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410e2560_self) == 0x10, "Struct_1410e2560_self layout");
 }
@@ -28,7 +28,7 @@ namespace {
 // Struct_1410e25d0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410e25d0_self {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410e25d0_self) == 0x10, "Struct_1410e25d0_self layout");
 }
@@ -390,7 +390,7 @@ __int64 bhkThreadMemorySource::Allocate(ptrdiff_t size /* src: GUESS (low) */) {
     SKD_FN(1410e2560);
     Struct_1410e2560_self* self /* src: GUESS (high) */ = (Struct_1410e2560_self*)this;
     CsGuard_1410e2560 g;  // src: GUESS (medium)
-    g.cs = (char*)&self->unk08;
+    g.cs = (char*)&self->lock;
     EnterCriticalSection((LPCRITICAL_SECTION)g.cs);
     __int64 tmp;  // src: GUESS (low)
     __int64 result = (__int64)bhkThreadMemorySource_AllocLargeBlock((bhkThreadMemorySource*)((char*)self - 8), size, (unsigned*)&tmp);  // src: GUESS (medium)
@@ -403,7 +403,7 @@ __int64 bhkThreadMemorySource::Allocate(ptrdiff_t size /* src: GUESS (low) */) {
 void bhkThreadMemorySource::Deallocate(void* ptr /* src: GUESS (medium) */) {
     SKD_FN(1410e25d0);
     Struct_1410e25d0_self* self = (Struct_1410e25d0_self*)this;
-    CRITICAL_SECTION* cs = (CRITICAL_SECTION*)&self->unk08;
+    CRITICAL_SECTION* cs = (CRITICAL_SECTION*)&self->lock;
     EnterCriticalSection(cs);
     CsGuard_1410e25d0 g{cs};
     bhkThreadMemorySource_BaseNonRowBlockFree((bhkThreadMemorySource*)((char*)self - 8), (char*)ptr);

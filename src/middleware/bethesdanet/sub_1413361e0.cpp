@@ -4,7 +4,7 @@
 namespace {
 // Struct_1413361e0_cb: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413361e0_cb {
-    char* unk00;                        // 00
+    char* vtbl;                        // 00  src: GUESS (medium)
     unsigned char useCount[0x4];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     int weakCount;                          // 0C  src: GUESS (medium)
 };
@@ -25,9 +25,9 @@ extern "C" void sub_1413361e0(Struct_1413361e0_self* self) {
     Struct_1413361e0_cb* cb = (Struct_1413361e0_cb*)self->callback;
     if (cb) {
         if (_InterlockedExchangeAdd((volatile long*)&cb->useCount, -1) == 1) {
-            (*(void (**)(void*))(cb->unk00))(cb);
+            (*(void (**)(void*))(cb->vtbl))(cb);
             if (_InterlockedExchangeAdd((volatile long*)&cb->weakCount, -1) == 1) {
-                (*(void (**)(void*))(cb->unk00 + 8))(cb);
+                (*(void (**)(void*))(cb->vtbl + 8))(cb);
             }
         }
     }

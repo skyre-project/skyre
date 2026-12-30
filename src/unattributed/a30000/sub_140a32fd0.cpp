@@ -24,7 +24,7 @@ struct SkyrimVM;
 namespace {
 // Struct_140a32fd0_functor: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a32fd0_functor {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     int refCount;                          // 08  src: GUESS (medium)
     int castFlags;                          // 0C  src: GUESS (low)
     void* spell;                        // 10  src: GUESS (low)
@@ -77,7 +77,7 @@ extern "C" bool sub_140a32fd0(char* owner /* src: GUESS (low) */,
         unsigned* valB = TESObjectREFR_GetHandle_f60c0((TESObjectREFR*)srcA, &tmpB);  // src: GUESS (low)
         functor->refCount = 0;
         functor->castFlags = castFlags;
-        functor->unk00 = SkyrimScript_CastFunctor_vftable;
+        functor->vtbl = SkyrimScript_CastFunctor_vftable;
         functor->spell = target;
         functor->sourceHandle = *valB;
         functor->targetHandle = *valC;

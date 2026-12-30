@@ -23,9 +23,9 @@ namespace {
 // Struct_1403e2be0_obj_v: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1403e2be0_obj_v {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int formFlags;  // 10  src: GUESS (low) (field of TESObjectREFR)
     unsigned char _pad_14[0x5C];
-    unsigned char unk70[0x8];  // 70
+    unsigned char extraList[0x8];  // 70  src: GUESS (low) (field of TESObjectREFR)
 };
 static_assert(sizeof(Struct_1403e2be0_obj_v) == 0x78, "Struct_1403e2be0_obj_v layout");
 }
@@ -46,7 +46,7 @@ namespace {
 // Struct_1403e2be0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403e2be0_obj {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int formFlags;  // 10  src: GUESS (low) (field of TESObjectREFR)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1403e2be0_obj) == 0x18, "Struct_1403e2be0_obj layout");
@@ -90,9 +90,9 @@ unsigned* TESQuestTarget::GetTargetRef(unsigned* out /* src: GUESS (medium) */, 
         RefGuard g;  // scope guard releasing the resolved ref on exit (src: GUESS (low))
         g.p = resolved;
         Struct_1403e2be0_obj_v* obj = (Struct_1403e2be0_obj_v*)resolved;  // src: GUESS (medium)
-        if (obj && Bit_(obj->unk10, 5)) {
+        if (obj && Bit_(obj->formFlags, 5)) {
             unsigned containerId;  // src: GUESS (low)
-            ExtraDataList_GetContainerReferenceHandle((BaseExtraList*)obj->unk70, &containerId);
+            ExtraDataList_GetContainerReferenceHandle((BaseExtraList*)obj->extraList, &containerId);
             Opaque_1403e2be0_b* b = 0;  // src: GUESS (low)
             {
                 BSPointerHandleManagerInterface_GetSmartPointer(&containerId, (Struct_14017be10*)&b);

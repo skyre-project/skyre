@@ -8,7 +8,7 @@ namespace {
 // Struct_140d55f80_v12: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d55f80_v12 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d55f80_v12) == 0xC, "Struct_140d55f80_v12 layout");
 }
@@ -17,7 +17,7 @@ namespace {
 // Struct_140d55f80_v13: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d55f80_v13 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d55f80_v13) == 0x14, "Struct_140d55f80_v13 layout");
 }
@@ -60,9 +60,9 @@ extern "C" void sub_140d55f80(GASFnCall* fnCall) {
             double depthNumber = GASValue_ToNumber((Val*)depthArgument, (char*)fnCall->Env);
             Struct_140d55f80_v12* clone = (Struct_140d55f80_v12*)GFxASCharacter_CloneDisplayObject(targetChar, &newname, (int)depthNumber + 0x4000, psource);
             if (clone)
-                ++clone->unk08;
+                ++clone->refCount;
             Struct_140d55f80_v13* newNameNode = (Struct_140d55f80_v13*)newname;
-            if (--newNameNode->unk10 == 0)
+            if (--newNameNode->refCount == 0)
                 GASStringNode_ReleaseNode((Obj*)newNameNode);
             if (GFxCharacter_GetVersion(targetChar) >= 6)
                 GASValue_SetAsCharacter((char*)fnCall->Result, (long long)clone);

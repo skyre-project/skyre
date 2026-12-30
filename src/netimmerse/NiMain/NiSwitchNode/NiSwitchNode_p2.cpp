@@ -11,9 +11,9 @@ namespace {
 // Struct_140eed350_pkDest: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140eed350_pkDest {
     unsigned char _pad_0[0x128];
-    unsigned short unk128;  // 128
+    unsigned short flags;  // 128  src: GUESS (medium)
     unsigned char _pad_12A[0x2];
-    unsigned int unk12C;  // 12C
+    unsigned int index;  // 12C  src: GUESS (low) (field of NiSwitchNode)
 };
 static_assert(sizeof(Struct_140eed350_pkDest) == 0x130, "Struct_140eed350_pkDest layout");
 }
@@ -21,7 +21,7 @@ extern "C" long long NiTArray_unsigned_int_NiTMallocInterface_unsigned_int_SetSi
 namespace {
 // Struct_140eed630_arr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140eed630_arr {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     void* items;                        // 08  src: GUESS (medium)
     int capacity;                          // 10  src: GUESS (low)
     int unk14;                          // 14
@@ -40,9 +40,9 @@ long long NiSwitchNode::CopyMembers(char* pkDest /* name src: FO4_PDB */, NiClon
     // 0x14A is past the NiSwitchNode layout in the header, so it stays a raw byte offset
     NiTArray_unsigned_int_NiTMallocInterface_unsigned_int_SetSize(pkDest + 0x138, this->childRevID.freeIdx);
     this->NiNode::CopyMembers((NiNode*)pkDest, kCloning);
-    ((Struct_140eed350_pkDest*)pkDest)->unk128 = this->flags_128;
+    ((Struct_140eed350_pkDest*)pkDest)->flags = this->flags_128;
     unsigned int idx = this->index;  // src: GUESS (medium)
-    ((Struct_140eed350_pkDest*)pkDest)->unk12C = idx;
+    ((Struct_140eed350_pkDest*)pkDest)->index = idx;
     return idx;  // src: GUESS (low)
 }
 
@@ -60,11 +60,11 @@ NiSwitchNode* NiSwitchNode::Construct() {
         this->revID = 1;
         // childRevID is a NiTArray<uint32_t>; initialised through raw offsets
         Struct_140eed630_arr* arr = (Struct_140eed630_arr*)&this->childRevID;  // src: GUESS (medium)
-        arr->unk00 = NiTArray_int_NiTMallocInterface_int_vftable;
+        arr->vtbl = NiTArray_int_NiTMallocInterface_int_vftable;
         arr->capacity = 1;
         arr->unk14 = 0x10000;
         arr->items = (void*)crt_NiMalloc(4);
-        arr->unk00 = NiTPrimitiveArray_int_vftable;
+        arr->vtbl = NiTPrimitiveArray_int_vftable;
         this->flags_128 |= 3;
     } catch (...) {
         throw;

@@ -59,7 +59,7 @@ static_assert(sizeof(Struct_140fb0220_owner) == 0x170, "Struct_140fb0220_owner l
 namespace {
 // Struct_140fb0220_candidate: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140fb0220_candidate {
-    Struct_140fb0220_unk00* unk00;  // 00
+    Struct_140fb0220_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     void* name;  // 10  src: GUESS (medium)
 };
@@ -105,7 +105,7 @@ void** NiPSysFieldMaxDistanceCtlr::CreateClone(NiCloningProcess* initData /* src
     SKD_FN(140faffe0);
     unsigned slotIndex = g_tls_index;  // src: GUESS (medium)
     ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[slotIndex];  // src: GUESS (medium)
-    int* tag = (int*)&tlsBase->allocTag;  // src: GUESS (medium)
+    int* tag = (int*)&tlsBase->memContext;  // src: GUESS (medium)
     TagScope tagGuard(tag);  // src: GUESS (low)
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
@@ -160,7 +160,7 @@ bool NiPSysFieldMaxDistanceCtlr::InterpTargetIsCorrectType(NiObjectNET* owner__p
         if (!node)
             return 0;
     }
-    Struct_140fb0220_cur* cur = (Struct_140fb0220_cur*)(*(void* (**)(void*))(candidate->unk00)->unk10)(candidate);  // src: GUESS (low)
+    Struct_140fb0220_cur* cur = (Struct_140fb0220_cur*)(*(void* (**)(void*))(candidate->vtbl)->unk10)(candidate);  // src: GUESS (low)
     if (!cur)
         return 0;
     while ((char*)cur != NiPSysFieldModifier_ms_RTTI) {

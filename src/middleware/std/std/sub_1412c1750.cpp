@@ -15,7 +15,7 @@ static_assert(sizeof(Struct_1412c1750_a2) == 0x40, "Struct_1412c1750_a2 layout")
 namespace {
 // Struct_1412c1750_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1412c1750_a1 {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     int useCount;                          // 08  src: GUESS (medium)
     int weakCount;                          // 0C  src: GUESS (medium)
     unsigned char handler[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
@@ -69,7 +69,7 @@ struct Guard {
 extern "C" char* sub_1412c1750(Struct_1412c1750_a1* self /* src: GUESS (medium) */, Struct_1412c1750_a2* handlerSource /* src: GUESS (low) */, int* tagCode /* src: GUESS (low) */, long long* pva /* src: GUESS (low) */, char** descSource /* src: GUESS (low) */) {
     self->useCount = 1;
     self->weakCount = 1;
-    self->unk00 = std_Ref_count_obj_BSPlatform_searchResultHandler_vftable;
+    self->vtbl = std_Ref_count_obj_BSPlatform_searchResultHandler_vftable;
     Struct_1412c1750_v8* unk10 = (Struct_1412c1750_v8*)&self->handler;
     char buf[56];
     Guard g;

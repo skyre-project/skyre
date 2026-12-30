@@ -9,7 +9,7 @@ namespace {
 struct Struct_140fcaa50_lockObj {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140fcaa50_lockObj) == 0x18, "Struct_140fcaa50_lockObj layout");
@@ -28,14 +28,14 @@ void* BSResource__ResourceHandle::Destruct_140fcaa50(char flags /* src: GUESS (m
         refPtr->DeleteThis();
     Struct_140fcaa50_lockObj* lockObj = (Struct_140fcaa50_lockObj*)self->unk20;  // src: GUESS (medium)
     if (lockObj) {
-        long observed = lockObj->unk10;  // src: GUESS (medium)
+        long observed = lockObj->refCount;  // src: GUESS (medium)
         long expected;  // src: GUESS (medium)
         long newValue;  // src: GUESS (medium)
         // CAS loop: decrement the reader count stored in the upper bits (step 0x1000)
         do {
             expected = observed;
             newValue = observed - 0x1000;
-            observed = _InterlockedCompareExchange((volatile long*)&lockObj->unk10, observed - 0x1000, observed);
+            observed = _InterlockedCompareExchange((volatile long*)&lockObj->refCount, observed - 0x1000, observed);
         } while (observed != expected);
         // low 12 bits of the packed count are zero: last reader released, drop the object
         if ((newValue & 0xFFFFF000) == 0)

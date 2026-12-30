@@ -14,7 +14,7 @@ namespace {
 struct Struct_140785040_obj {
     void* unk00;  // 00
     unsigned char _pad_8[0x30];
-    int unk38;  // 38
+    int target;  // 38  src: GUESS (low) (field of ReferenceEffect)
     unsigned char _pad_3C[0x4];
 };
 static_assert(sizeof(Struct_140785040_obj) == 0x40, "Struct_140785040_obj layout");
@@ -48,7 +48,7 @@ struct CritGuard {
 namespace {
 // Struct_14077a790_keyArray: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14077a790_keyArray {
-    void* unk00;  // 00
+    void* handles;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
@@ -82,7 +82,7 @@ void ProcessLists::SuspendReferenceTempEffects(int* key /* src: GUESS (medium) *
             void** end = (void**)(&((unsigned long long*)cur)[(unsigned long long)this->magicEffects.size]);  // src: GUESS (medium) (list end)
             for (; cur != end; ++cur) {
                 Struct_140785040_obj* obj = (Struct_140785040_obj*)*cur;  // src: GUESS (medium) (list element)
-                if (obj && (((int (*)(void*))(*(const BSTempEffect_vtbl**)obj)->GetType)(obj) == 9 || ((int (*)(void*))(*(const BSTempEffect_vtbl**)obj)->GetType)(obj) == 10) && obj->unk38 == id)
+                if (obj && (((int (*)(void*))(*(const BSTempEffect_vtbl**)obj)->GetType)(obj) == 9 || ((int (*)(void*))(*(const BSTempEffect_vtbl**)obj)->GetType)(obj) == 10) && obj->target == id)
                     ((ReferenceEffect*)obj)->Suspend();
             }
         }
@@ -107,7 +107,7 @@ void ProcessLists::AddReferenceUnique(unsigned* key /* src: GUESS (medium) */, i
                 // key already present in the array: nothing to append
                 if (foundIdx != -1) return;
                 foundIdx = i;
-                if (((unsigned*)keyArray->unk00)[i] != *key) foundIdx = -1;
+                if (((unsigned*)keyArray->handles)[i] != *key) foundIdx = -1;
                 unsigned ni = (unsigned)i + 1;  // src: GUESS (low)
                 i = ni;
             } while ((unsigned)i < keyArray->count);

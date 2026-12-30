@@ -13,7 +13,7 @@ namespace {
 struct Struct_140f8a7b0_src {
     unsigned char _pad_0[0x10];
     unsigned int type;                 // 10  src: GUESS (medium)
-    unsigned int unk14;                 // 14
+    unsigned int time;                 // 14  src: GUESS (low) (field of BSAnimNote)
 };
 static_assert(sizeof(Struct_140f8a7b0_src) == 0x18, "Struct_140f8a7b0_src layout");
 }
@@ -76,7 +76,7 @@ long long BSAnimNote::CopyMembers(BSAnimNote* pDest /* name src: FO4_PDB */, NiC
     Struct_140f8a7b0_src* src /* src: GUESS (low) */ = (Struct_140f8a7b0_src*)this;
     NiCloningProcess_AddCloneMapping(src, pDest, arCloneData);
     pDest->type = src->type;
-    unsigned int value = src->unk14;  // src: GUESS (medium)
+    unsigned int value = src->time;  // src: GUESS (medium)
     *(unsigned int*)&pDest->time = value;
     return value;  // src: GUESS (low)
 }

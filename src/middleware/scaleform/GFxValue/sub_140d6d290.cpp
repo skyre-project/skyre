@@ -7,7 +7,7 @@ namespace {
 // Struct_140d6d290_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d6d290_a1 {
     unsigned char _pad_0[0x70];
-    char* unk70;                        // 70
+    char* elements;                        // 70  src: GUESS (medium)
     long long count;                    // 78  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d6d290_a1) == 0x80, "Struct_140d6d290_a1 layout");
@@ -28,7 +28,7 @@ extern "C" void sub_140d6d290(Struct_140d6d290_a1* self /* src: GUESS (medium) *
         long long offset = start * 8;
         long long rem = n;
         do {
-            char* base = self->unk70;
+            char* base = self->elements;
             char* elem = *(char**)(base + offset);
             if (elem) {
                 GASValue_dtor(elem);
@@ -42,7 +42,7 @@ extern "C" void sub_140d6d290(Struct_140d6d290_a1* self /* src: GUESS (medium) *
     }
 
     int idx = start + n;
-    long long* arr = (long long*)&self->unk70;
+    long long* arr = (long long*)&self->elements;
     if (idx < (int)count) {
         long long srcOff = (long long)idx * 8;
         long long negByteDelta = (-n) * 8;

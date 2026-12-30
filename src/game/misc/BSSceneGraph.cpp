@@ -14,7 +14,7 @@
 namespace {
 // Struct_140ff4a30_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ff4a30_owner {
-    void* unk00;  // 00
+    void* entries;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ff4a30_owner) == 0x8, "Struct_140ff4a30_owner layout");
 }
@@ -175,7 +175,7 @@ void BSSceneGraph::Destruct() {
     }
     Struct_140ff4a30_owner* owner = (Struct_140ff4a30_owner*)this->visArray;  // src: GUESS (medium)
     if (owner) {
-        crt_NiFree((char*)owner->unk00);
+        crt_NiFree((char*)owner->entries);
         operator_delete_sized(owner, 0x18);
     }
     NiCamera* refObjAgain = this->camera;  // src: GUESS (medium)
@@ -249,7 +249,7 @@ BSSceneGraph* BSSceneGraph::DeletingDtor(unsigned int freeFlags /* src: GUESS (m
     // visible array (+0x130) is owned by this node and freed here
     Struct_140ff4a30_owner* visArray = (Struct_140ff4a30_owner*)this->visArray;  // src: GUESS (medium)
     if (visArray) {
-        crt_NiFree((char*)visArray->unk00);
+        crt_NiFree((char*)visArray->entries);
         operator_delete_sized(visArray, 0x18);
     }
     // re-read after the release pass, as the camera may have been cleared above

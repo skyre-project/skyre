@@ -8,7 +8,7 @@ namespace {
 // Struct_140e4fc20_range: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140e4fc20_range {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int count;  // 08  src: GUESS (medium)
 };
 }
 
@@ -31,7 +31,7 @@ extern "C" __int64 sub_140e4fc20(GFxTextDocView* self /* src: GUESS (medium) */,
     ret = range[0];
     if (range[0]) {
         if (range[1] >= 0) {
-            ret = ((Struct_140e4fc20_range*)range[0])->unk08;
+            ret = ((Struct_140e4fc20_range*)range[0])->count;
             if (range[1] < ret) {
                 ret = count - baseOffset;
                 if (count - baseOffset != 0xFFFFFFFFFFFFFFFFULL) {

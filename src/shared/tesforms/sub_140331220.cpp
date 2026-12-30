@@ -44,7 +44,7 @@ extern "C" char sub_140331220(TESObjectREFR* self /* src: GUESS (medium) */, Act
     }
     // read this thread's TLS slot to check the logging flag at 0x600
     ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)*(char**)((char*)__readgsqword(0x58) + (unsigned)_tls_index * 8);  // src: GUESS (medium)
-    if (tlsBlock->unk600)
+    if (tlsBlock->systemOutput)
         ConsoleLog_PrintLine(g_pConsoleLog, str_SameSexF, *(double*)result);
     return 1;
 }

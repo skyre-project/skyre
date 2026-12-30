@@ -6,8 +6,8 @@
 namespace {
 // Struct_140e6caa0_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e6caa0_v6 {
-    char* unk00;                        // 00
-    int unk08;                          // 08
+    char* vtbl;                        // 00  src: GUESS (medium)
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140e6caa0_v6) == 0x10, "Struct_140e6caa0_v6 layout");
@@ -24,10 +24,10 @@ extern "C" long long sub_140e6caa0(GImageInfo__GTexture__ChangeHandler* self, lo
         result = (*(long long (**)(void*, void*))(*(char**)unk08 + 0x58))(unk08, p);
         Struct_140e6caa0_v6* oldTexture = (Struct_140e6caa0_v6*)(*texturePtr);
         if (oldTexture) {
-            result = (unsigned int)_InterlockedExchangeAdd((volatile long*)&oldTexture->unk08, -1);
+            result = (unsigned int)_InterlockedExchangeAdd((volatile long*)&oldTexture->refCount, -1);
             if ((int)result == 1) {
                 if (oldTexture)
-                    (*(void (**)(void*, int))(oldTexture->unk00))(oldTexture, 1);
+                    (*(void (**)(void*, int))(oldTexture->vtbl))(oldTexture, 1);
             }
         }
         *texturePtr = 0;

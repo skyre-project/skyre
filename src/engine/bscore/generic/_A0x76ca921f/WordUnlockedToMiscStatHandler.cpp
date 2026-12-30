@@ -7,7 +7,7 @@
 namespace {
 // Struct_14066d6e0_notifyFlag: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14066d6e0_notifyFlag {
-    unsigned char unk00;  // 00
+    unsigned char isShoutComplete;  // 00  src: GUESS (low)
     unsigned char _pad_1[0x7];
 };
 static_assert(sizeof(Struct_14066d6e0_notifyFlag) == 0x8, "Struct_14066d6e0_notifyFlag layout");
@@ -24,7 +24,7 @@ BSEventNotifyControl WordUnlockedToMiscStatHandler::ProcessEvent(void* notifyFla
     _A0x76ca921f__ordUnlockedToMiscStatHandler* self /* src: GUESS (low) */ = (_A0x76ca921f__ordUnlockedToMiscStatHandler*)this;
     Struct_14066d6e0_notifyFlag* notifyFlag /* src: GUESS (medium) */ = (Struct_14066d6e0_notifyFlag*)notifyFlag__p;
     MiscStatManager_Increment(TESTrackedEvents_strWordsOfPowerUnlocked, 0);
-    if (notifyFlag->unk00)
+    if (notifyFlag->isShoutComplete)
         MiscStatManager_Increment(TESTrackedEvents_strShoutsUnlocked, 0);
     return BSEventNotifyControl::kContinue;
 }

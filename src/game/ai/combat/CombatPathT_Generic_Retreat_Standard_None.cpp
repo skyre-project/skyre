@@ -40,7 +40,7 @@ namespace {
 // Struct_14088c670_owner: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_14088c670_owner {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08
+    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
 };
 }
 
@@ -70,7 +70,7 @@ static_assert(sizeof(Struct_140888d30_request) == 0x130, "Struct_140888d30_reque
 namespace {
 // Struct_14088c950_copy: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14088c950_copy {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned char refCount[0x110];         // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     int unk118;                         // 118
     int unk11C;                         // 11C
@@ -356,7 +356,7 @@ unsigned int CombatPathT_Generic_Retreat_Standard_None::UpdateTargetRef() {
     if (ref_ptr) {
         owner = (char*)this->request;
         if (owner)
-            _InterlockedIncrement((volatile long*)&((Struct_14088c670_owner*)owner)->unk08[0]);
+            _InterlockedIncrement((volatile long*)&((Struct_14088c670_owner*)owner)->refCount[0]);
         has_ref = true;
         acquired = 1;
         if (Actor_SetPathfindingGoal_a56b0(ref_ptr, &owner))
@@ -369,7 +369,7 @@ unsigned int CombatPathT_Generic_Retreat_Standard_None::UpdateTargetRef() {
     if (has_ref) {
         if (owner) {
             // drop the extra count taken above; last release runs the object's vtbl dtor
-            if (_InterlockedExchangeAdd((volatile long*)&((Struct_14088c670_owner*)owner)->unk08[0], -1) == 1)
+            if (_InterlockedExchangeAdd((volatile long*)&((Struct_14088c670_owner*)owner)->refCount[0], -1) == 1)
                 ((PolymorphicObject*)owner)->DeletingDtor(1);
         }
     }
@@ -385,7 +385,7 @@ void* CombatPathT_Generic_Retreat_Standard_None::Clone() {
     if (copy) {
         Struct_14088c950_src* src = (Struct_14088c950_src*)this->request;  // src: GUESS (medium) current shared object
         CombatPathingRequest_ctor_87c50(copy, src);  // src: GUESS (low)
-        copy->unk00 = CombatPathingRequestGeneric_CombatPathingRequestGeneric_CombatPathingGoalPolicyRetreat_CombatP_vftable;
+        copy->vtbl = CombatPathingRequestGeneric_CombatPathingRequestGeneric_CombatPathingGoalPolicyRetreat_CombatP_vftable;
         copy->unk118 = src->unk118;
         copy->unk11C = src->unk11C;
         copy->unk120 = src->unk120;

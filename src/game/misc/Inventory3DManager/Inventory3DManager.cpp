@@ -40,7 +40,7 @@ namespace {
 // Struct_14093d990_g_pPlayer: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14093d990_g_pPlayer {
     unsigned char _pad_0[0x40];
-    void* unk40;  // 40
+    void* baseForm;  // 40  src: GUESS (medium)
 };
 }
 
@@ -48,7 +48,7 @@ namespace {
 // Struct_14093e360_models_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14093e360_models_el {
     unsigned char _pad_0[0x10];
-    char* unk10;                        // 10
+    char* model;                        // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];         // 18
 };
 }
@@ -57,7 +57,7 @@ namespace {
 // Struct_14093e430_ptr: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14093e430_ptr {
     unsigned char _pad_0[0x78];
-    float unk78;  // 78
+    float scale;  // 78  src: GUESS (medium)
 };
 }
 
@@ -65,7 +65,7 @@ namespace {
 // Struct_14093ec80_table_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14093ec80_table_el {
     unsigned char _pad_0[0x10];
-    char* unk10;                        // 10
+    char* model;                        // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];         // 18
 };
 }
@@ -85,7 +85,7 @@ namespace {
 // Struct_14093dae0_list_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14093dae0_list_el {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* model;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
 };
 static_assert(sizeof(Struct_14093dae0_list_el) == 0x20, "Struct_14093dae0_list_el layout");
@@ -240,7 +240,7 @@ namespace {
 // Struct_14093e360_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14093e360_node {
     unsigned char _pad_0[0xA0];
-    unsigned int unkA0;  // A0
+    unsigned int worldTranslate;  // A0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14093e360_node) == 0xA4, "Struct_14093e360_node layout");
 }
@@ -354,7 +354,7 @@ void* Inventory3DManager::Begin3D(unsigned handle /* src: GUESS (medium) */) {
         subObject = subObject->Construct(unusedArg1, unusedArg2, (Opaque_1402dd7d0_handleArg4*)unusedArg3);
     this->tempRef = subObject;  // attached sub-object, stored at +0x38
     ((TESForm*)subObject)->SetTemporary();
-    this->tempRef->SetOwner((TESForm*)((Struct_14093d990_g_pPlayer*)(*(char**)g_pPlayer))->unk40);
+    this->tempRef->SetOwner((TESForm*)((Struct_14093d990_g_pPlayer*)(*(char**)g_pPlayer))->baseForm);
     *(u64*)&this->zoomDistance = 0;  // src: GUESS (confidence: medium) (read off the code: member u64)
     *(char*)&this->enableUserInput = 1;
     return MenuControls_RegisterHandler(g_pMenuControls, (char*)this);
@@ -379,7 +379,7 @@ long long Inventory3DManager::Render() {
         else
             list = (Struct_14093dae0_list_el*)this->loadedModels.unk08;
         unsigned int count = this->loadedModelCount;  // src: GUESS (medium)
-        NiAVObject_Update((void**)list[(size_t)(count - 1)].unk10, &update);
+        NiAVObject_Update((void**)list[(size_t)(count - 1)].model, &update);
     }
     g_Inventory3DManager_Render_int = 1;
     return UI3DSceneManager_DrawUIElements(UI3DSceneManager_pInstance, this->currentLightScheme, 0, 0);
@@ -796,8 +796,8 @@ unsigned* Inventory3DManager::GetModelTranslate(unsigned* out /* src: GUESS (hig
         if (this->loadedModels.unk00 >= 0)
             models = *(char**)models;
         unsigned last = this->loadedModelCount - 1;  // src: GUESS (high)
-        Struct_14093e360_node* node = (Struct_14093e360_node*)((Struct_14093e360_models_el*)models)[(unsigned long long)last].unk10;  // src: GUESS (medium) 3D of the last model
-        unsigned* p = &node->unkA0;
+        Struct_14093e360_node* node = (Struct_14093e360_node*)((Struct_14093e360_models_el*)models)[(unsigned long long)last].model;  // src: GUESS (medium) 3D of the last model
+        unsigned* p = &node->worldTranslate;
         out[0] = p[0];
         out[1] = p[1];
         out[2] = p[2];
@@ -838,7 +838,7 @@ float Inventory3DManager::GetModelScale() {
             Entry_14093e430* base = this->loadedModels.unk00 < 0
                                         ? (Entry_14093e430*)(&this->loadedModels.unk08)
                                         : (Entry_14093e430*)this->loadedModels.unk08;
-            return ((Struct_14093e430_ptr*)(base[count - 1].ptr))->unk78;
+            return ((Struct_14093e430_ptr*)(base[count - 1].ptr))->scale;
         }
     }
     return 1.0f;
@@ -917,7 +917,7 @@ void Inventory3DManager::SetupItemForDisplay(TESForm* item /* src: GUESS (low) *
     if (this->loadedModels.unk00 >= 0)
         table = *(char**)table;
     unsigned lastIndex = this->loadedModelCount - 1;  // src: GUESS (medium)
-    BSFadeNode* entry = (BSFadeNode*)(((Struct_14093ec80_table_el*)table)[(unsigned long long)lastIndex].unk10);  // src: GUESS (medium)
+    BSFadeNode* entry = (BSFadeNode*)(((Struct_14093ec80_table_el*)table)[(unsigned long long)lastIndex].model);  // src: GUESS (medium)
     if (!entry)
         return;
     if (!item)

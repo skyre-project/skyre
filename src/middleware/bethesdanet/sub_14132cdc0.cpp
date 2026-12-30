@@ -11,7 +11,7 @@ namespace {
 // Struct_14132cdc0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14132cdc0_a1 {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* platform;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14132cdc0_a1) == 0x10, "Struct_14132cdc0_a1 layout");
 }
@@ -111,7 +111,7 @@ extern "C" long long sub_14132cdc0(Struct_14132cdc0_a1* self /* src: GUESS (medi
     IncomingFuncGuard in_guard{onResult};
     long long result = -1;
 
-    if (BSPlatform_BSBethesdaPlatform_IsAvailable(self->unk08)) {
+    if (BSPlatform_BSBethesdaPlatform_IsAvailable(self->platform)) {
         RequestObj req;
         bnet_Mods_SearchParams_SetDefaults((char*)&req);
 

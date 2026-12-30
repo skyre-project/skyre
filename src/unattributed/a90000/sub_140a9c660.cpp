@@ -9,7 +9,7 @@ namespace {
 // Struct_140a9c660_desc: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a9c660_desc {
     long long tree;                    // 00  src: GUESS (low)
-    int unk08;                          // 08
+    int maxCode;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     long long stat;  // 10  src: GUESS (low)
 };
@@ -71,7 +71,7 @@ extern "C" void sub_140a9c660(Struct_140a97980* s /* src: GUESS (high) */, Struc
         if (stree) *(int*)&s->staticBitLength -= stree[node].dl;
         hl = s->heapLength;
     }
-    desc->unk08 = max_code;
+    desc->maxCode = max_code;
     int heap_len = s->heapLength;  // src: GUESS (medium) heap length
     int pqidx = heap_len / 2;  // src: GUESS (medium) sift-down start index
     if (pqidx >= 1) {

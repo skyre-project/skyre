@@ -14,7 +14,7 @@ namespace {
 // Struct_140e44680_arr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e44680_arr {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int count;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e44680_arr) == 0xC, "Struct_140e44680_arr layout");
 }
@@ -42,7 +42,7 @@ extern "C" void sub_140e44680(char* self /* src: GUESS (high) */, Iter* it /* sr
     long long* arr = it->arr;  // src: GUESS (medium)
     if (arr) {
         int64_t idx = it->idx;  // src: GUESS (medium)
-        if (idx >= 0 && idx < ((Struct_140e44680_arr*)arr)->unk08) {
+        if (idx >= 0 && idx < ((Struct_140e44680_arr*)arr)->count) {
             if (arr[1] == 1) {
                 GArrayDataBase_ResizeNoConstruct(arr, arr, 0);
             } else {

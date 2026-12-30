@@ -6,7 +6,7 @@ namespace {
 // Struct_140128470_n: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140128470_n {
     unsigned char _pad_0[0x19];
-    char unk19;                         // 19
+    char isNil;                         // 19  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140128470_n) == 0x1A, "Struct_140128470_n layout");
 }
@@ -26,7 +26,7 @@ extern "C" unsigned long long* sub_140128470(long long* tree, unsigned long long
         best = n;
       }
       n = nx;
-    } while (((Struct_140128470_n*)n)->unk19 == 0);
+    } while (((Struct_140128470_n*)n)->isNil == 0);
     if (best != head && (unsigned long long)best[4] <= *key) return (unsigned long long*)(best + 5);
   }
   unsigned long long* slot = key;

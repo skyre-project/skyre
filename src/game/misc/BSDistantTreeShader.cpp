@@ -24,7 +24,7 @@ namespace {
 // Struct_141559470_geom: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141559470_geom {
     unsigned char _pad_0[0x7C];
-    float unk7C;  // 7C
+    float worldTransform;  // 7C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141559470_geom) == 0x80, "Struct_141559470_geom layout");
 }
@@ -206,7 +206,7 @@ long long BSDistantTreeShader::SetupGeometry(Struct_141559470* treeData /* src: 
         long long pData;
         unsigned rowPitch, depthPitch;
     } mapped;  // src: GUESS (high) D3D11_MAPPED_SUBRESOURCE layout
-    NiTransform_ToCameraRelativeMatrix(matA, &geom->unk7C);
+    NiTransform_ToCameraRelativeMatrix(matA, &geom->worldTransform);
     BSShaderProgramData* globals = (BSShaderProgramData*)BSGraphics_pDefaultContext;  // src: GUESS (low) global state block
     // the cache slot inside globals, kept as a reference: unk00 is the buffer, unk08 the mapped data
     Struct_141558fd0_psBufSlot& cache = *(Struct_141558fd0_psBufSlot*)&globals->perGeometryBuffer;  // src: GUESS (medium) cache slot inside globals
@@ -224,7 +224,7 @@ long long BSDistantTreeShader::SetupGeometry(Struct_141559470* treeData /* src: 
     g_BSGraphics_UpdateCameraState_float_3 = g_BSGraphics_State_UpdateCameraState_float_3;
     g_BSGraphics_UpdateCameraState_float_2 = g_BSGraphics_State_UpdateCameraState_float_2;
     char* rowDst = (char*)&((unsigned int*)cache.unk08)[globals->unk53];  // src: GUESS (medium) destination row in cached buffer
-    NiTransform_ToCameraRelativeMatrix(matB, &geom->unk7C);
+    NiTransform_ToCameraRelativeMatrix(matB, &geom->worldTransform);
     D3DXMatrixTranspose_a9c78(rowDst, matB);
     g_BSGraphics_UpdateCameraState_float = savedX;
     g_BSGraphics_UpdateCameraState_float_2 = savedY;

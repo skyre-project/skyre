@@ -6,7 +6,7 @@
 namespace {
 // Struct_141481a20_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141481a20_self {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];
     void* observable;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x48];
@@ -25,7 +25,7 @@ extern "C" void bnet_Subscription_Detach(char* self);  // 14130a840
 extern "C" void std_shared_ptr_dtor_84e80(void** self);  // 141284e80
 
 extern "C" void* sub_141481a20(Struct_141481a20_self* self) {
-    self->unk00 = DAT_141b20bd8;
+    self->vtbl = DAT_141b20bd8;
     self->observable = DAT_141b20c10;
     bnet_Subscription_Detach((char*)&self->observable);
     std_shared_ptr_dtor_84e80((void**)&self->sharedOwner);
@@ -35,6 +35,6 @@ extern "C" void* sub_141481a20(Struct_141481a20_self* self) {
     self->callback = 0;
     self->observable = bnet_impl_Observable_AsyncOperation_vftable;
     bnet_Subscription_Detach((char*)&self->observable);
-    self->unk00 = bnet_Job_vftable;
+    self->vtbl = bnet_Job_vftable;
     return bnet_Job_vftable;
 }

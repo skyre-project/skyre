@@ -3,7 +3,7 @@
 namespace {
 // Struct_1401b5660_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401b5660_self {
-    long long unk00;  // 00
+    long long entries;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     int numElems;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
@@ -20,6 +20,6 @@ extern "C" void sub_1401b5660(Struct_1401b5660_self* self /* src: GUESS (medium)
     if (tailCount < count)
         removeCount = tailCount;
     // Shift the tail down over the removed range; elements are 8 bytes.
-    BSTArrayBase_MoveItems(&self->numElems, (char*)self->unk00, index, numElems - (int)removeCount, removeCount, 8);
+    BSTArrayBase_MoveItems(&self->numElems, (char*)self->entries, index, numElems - (int)removeCount, removeCount, 8);
     self->numElems -= (int)count;
 }

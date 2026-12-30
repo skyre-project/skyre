@@ -7,7 +7,7 @@
 namespace {
 // Struct_140e9c000_o: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e9c000_o {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
@@ -24,8 +24,8 @@ extern "C" char sub_140e9c000(GSysFile* sysFile /* src: GUESS (medium) */) {
     (*(void (**)(void*))(*(char**)sysFile->pFile + 0x90))(sysFile->pFile);
     Struct_140e9c000_o* o = (Struct_140e9c000_o*)GMemory_pGlobalHeap->vtbl->Alloc_A(GMemory_pGlobalHeap, 0x10, 0);
     if (o) {
-        o->unk00 = GRefCountImplCore_vftable;
-        o->unk00 = GUnopenedFile_vftable;
+        o->vtbl = GRefCountImplCore_vftable;
+        o->vtbl = GUnopenedFile_vftable;
         o->refCount = 1;
     } else {
         o = 0;

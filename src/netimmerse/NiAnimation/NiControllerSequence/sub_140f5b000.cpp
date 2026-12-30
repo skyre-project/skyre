@@ -7,7 +7,7 @@
 namespace {
 // Struct_140f5b000_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f5b000_slot {
-    void* unk00;  // 00
+    void* refObject;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140f5b000_slot) == 0x8, "Struct_140f5b000_slot layout");
 }
@@ -19,7 +19,7 @@ extern "C" long long sub_140f5b000(Struct_140f5b000_slot* slot /* src: GUESS (me
             void** vt;
             volatile long rc;
         };  // src: GUESS (medium) (local refcounted object layout)
-        RcObj* obj = (RcObj*)slot->unk00;  // src: GUESS (medium)
+        RcObj* obj = (RcObj*)slot->refObject;  // src: GUESS (medium)
         if (obj) {
             prevRefCount = (unsigned int)_InterlockedExchangeAdd(&obj->rc, 0xFFFFFFFF);
             if ((int)prevRefCount == 1)

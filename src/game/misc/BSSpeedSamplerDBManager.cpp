@@ -47,7 +47,7 @@ namespace {
 // Struct_140bdde60_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bdde60_base {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char samplerMap[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140bdde60_base) == 0x20, "Struct_140bdde60_base layout");
 }
@@ -310,7 +310,7 @@ void* BSSpeedSamplerDBManager::DeletingDtor(unsigned int flag /* src: GUESS (med
     SKD_FN(140bdde60);
     Struct_140bdde60_base* base = (Struct_140bdde60_base*)this;  // src: GUESS (high) byte view for the sub-object at +0x18
     (*(void**)this) = BSSpeedSamplerDBManager_vftable;
-    BSTHashMap_Clear_ddd30(&base->unk18);  // src: GUESS (low)
+    BSTHashMap_Clear_ddd30(&base->samplerMap);  // src: GUESS (low)
     g_pBSSpeedSamplerDBManager = 0;
     (*(void**)this) = BSISpeedSamplerDB_vftable;
     if (flag & 1)

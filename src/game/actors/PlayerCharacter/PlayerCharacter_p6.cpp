@@ -74,7 +74,7 @@ static_assert(sizeof(Struct_140753580_hk) == 0x20, "Struct_140753580_hk layout")
 namespace {
 // Struct_14075c610_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14075c610_entry {
-    unsigned int unk00;  // 00
+    unsigned int formId;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0xC];
     Struct_14075c610_entry* next;  // 10  src: GUESS (medium)
 };
@@ -487,7 +487,7 @@ namespace {
 // Struct_140755a60_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140755a60_ref {
     unsigned char _pad_0[0x5C];
-    float unk5C;  // 5C
+    float positionZ;  // 5C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140755a60_ref) == 0x60, "Struct_140755a60_ref layout");
 }
@@ -714,7 +714,7 @@ unsigned long long PlayerCharacter::HasDroppedRefForForm(TESForm* form /* src: G
         if (chainHead) {
             Struct_14075c610_entry* entry = &((Struct_14075c610_entry*)chainHead)[((unsigned)hash & (this->currentSayOnceInfosMap.capacity - 1))];  // src: GUESS (medium)
             for (bool done = entry->next == nullptr; !done; done = (char*)entry == (char*)this->currentSayOnceInfosMap.sentinel) {  // src: GUESS (medium)
-                if (entry->unk00 == formId) {
+                if (entry->formId == formId) {
                     found = 1;
                     break;
                 }
@@ -819,7 +819,7 @@ bool PlayerCharacter::IsStandingOnFurniture() {
         if (refr) {
             _InterlockedIncrement((long*)&refr->_refCount);
             if (TESObjectREFR_IsFurniture_ffa40(refr))
-                below = (float)(refr->data.location.z + 20.0f) < ref->unk5C;
+                below = (float)(refr->data.location.z + 20.0f) < ref->positionZ;
         }
     }
     return below;  // src: GUESS (low)

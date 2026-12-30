@@ -5,7 +5,7 @@
 namespace {
 // Struct_140872550_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140872550_data_el {
-    unsigned int unk00;  // 00
+    unsigned int key;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0xC];
 };
 static_assert(sizeof(Struct_140872550_data_el) == 0x10, "Struct_140872550_data_el layout");
@@ -27,7 +27,7 @@ extern "C" unsigned int sub_140872550(clib::BSTArray<void>* self, unsigned int* 
         if (resultIdx != 0xFFFFFFFFu)
             return resultIdx;  // src: GUESS (low)
         unsigned int midIdx = loIdx + ((int)(hiIdx - loIdx) >> 1);  // src: GUESS (medium)
-        unsigned int entryKey = ((Struct_140872550_data_el*)self->data)[(unsigned long long)midIdx].unk00;  // src: GUESS (medium) key stored in 16-byte entry
+        unsigned int entryKey = ((Struct_140872550_data_el*)self->data)[(unsigned long long)midIdx].key;  // src: GUESS (medium) key stored in 16-byte entry
         if (*key > entryKey) {
             loIdx = midIdx + 1;
         } else if (*key >= entryKey) {

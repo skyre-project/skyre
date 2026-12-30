@@ -20,7 +20,7 @@ static_assert(sizeof(Struct_140799760_vftable) == 0x68, "Struct_140799760_vftabl
 namespace {
 // Struct_140799760_resolver: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140799760_resolver {
-    void* unk00;  // 00
+    void* controller;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140799760_resolver) == 0x8, "Struct_140799760_resolver layout");
 }
@@ -113,7 +113,7 @@ extern "C" void sub_140799760(Struct_140799760_resolver* resolver /* src: GUESS 
             }
 
             SmartPtr ref;  // src: GUESS (medium) resolved ref-counted object
-            if (!MovementControllerAI_GetMovementAgent(resolver->unk00, &key, &ref.p)) {
+            if (!MovementControllerAI_GetMovementAgent(resolver->controller, &key, &ref.p)) {
                 RefObj* resolved = nullptr;  // src: GUESS (low) object created on lookup miss
                 if (MovementControllerAI_LoadSet_guard_2 > boot_tls2a08) {
                     crt_Init_thread_header(&MovementControllerAI_LoadSet_guard_2);

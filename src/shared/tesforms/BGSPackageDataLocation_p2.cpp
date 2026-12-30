@@ -18,7 +18,7 @@ namespace {
 // Struct_14044f310_a0: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_14044f310_a0 {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* packageLocation;  // 10  src: GUESS (medium)
 };
 }
 
@@ -79,7 +79,7 @@ long long BGSPackageDataLocation::Assign(IPackageData* other /* src: GUESS (high
     if (result) {
         PackageLocation* other_data = (PackageLocation*)*(char**)&((BGSPackageDataLocation*)result)->packageLocation;  // src: GUESS (medium) (payload of the cast object)
         if (other_data) {
-            IPackageData* old_obj = *(IPackageData**)&((Struct_14044f310_a0*)this)->unk10;  // src: GUESS (medium) (previously held object)
+            IPackageData* old_obj = *(IPackageData**)&((Struct_14044f310_a0*)this)->packageLocation;  // src: GUESS (medium) (previously held object)
             if (old_obj)
                 old_obj->__vecDelDtor(1);  // slot 0: deleting dtor, frees old object
             if (MemoryManager_Instance_uiinitFence != 2)
@@ -87,7 +87,7 @@ long long BGSPackageDataLocation::Assign(IPackageData* other /* src: GUESS (high
             Opaque_14044f310_alloc* alloc = (Opaque_14044f310_alloc*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);  // src: GUESS (medium) (raw allocation)
             if (alloc)
                 new_obj = (PackageLocation*)PackageLocation_ctor_a3370((char*)alloc);
-            *(char**)&((Struct_14044f310_a0*)this)->unk10 = (char*)new_obj;
+            *(char**)&((Struct_14044f310_a0*)this)->packageLocation = (char*)new_obj;
             PackageLocation_Copy((char*)new_obj, other_data, 0);
             return 0;
         }

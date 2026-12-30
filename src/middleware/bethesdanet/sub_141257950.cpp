@@ -6,7 +6,7 @@ namespace {
 // Struct_141257950_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141257950_a1 {
     unsigned char _pad_0[0x9];
-    unsigned char unk09[0x7];  // 09  src: SHAPE (embedded object: address only)
+    unsigned char isInitialized[0x7];  // 09  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_141257950_a1) == 0x10, "Struct_141257950_a1 layout");
 }
@@ -30,7 +30,7 @@ struct Buf64 {  // (fix 2026-10-27 split-local: retail buf @rsp+0x28 size 0x40 a
 
 extern "C" long long sub_141257950(Struct_141257950_a1* self /* src: GUESS (medium) */, char* object /* src: GUESS (low) */, long long basePath /* src: GUESS (medium) */, Struct_141257950_a4* callback /* src: GUESS (low) */) {
     long long rdi = -1;
-    if (*(char*)&self->unk09) {
+    if (*(char*)&self->isInitialized) {
         Buf64 buf;
         volatile long long& copy = *reinterpret_cast<volatile long long*>(buf.d + 0x38);
         copy = 0;

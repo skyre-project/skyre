@@ -11,7 +11,7 @@ struct Struct_141446f80_a1 {
     unsigned char _pad_0[0x40];
     char* context;  // 40  src: GUESS (low)
     unsigned char _pad_48[0x14];
-    unsigned char unk5C;  // 5C
+    unsigned char isCancelled;  // 5C  src: GUESS (low)
     unsigned char _pad_5D[0x17];
     unsigned int err;  // 74  src: GUESS (low)
 };
@@ -71,7 +71,7 @@ extern "C" void sub_141446f80(Struct_141446f80_a1* request /* src: GUESS (medium
     if (((uint64_t*)asyncResult)[0] == 5) {
         uint32_t errorCode = asyncResult->err - 0x2EE4u;
         int retryMask = 0x16000801;
-        if (errorCode <= 0x1Cu && _bittest((const long*)&retryMask, errorCode) && request->unk5C == 0) {
+        if (errorCode <= 0x1Cu && _bittest((const long*)&retryMask, errorCode) && request->isCancelled == 0) {
             void* retry = Request_Retry((char*)request);
             if (retry) {
                 (*(void (**)(char*, void*))(*(uint64_t*)request + 0x28))((char*)request, retry);

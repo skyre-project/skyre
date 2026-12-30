@@ -7,7 +7,7 @@
 namespace {
 // Struct_1405bed00_dataPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405bed00_dataPtr {
-    void* unk00;  // 00
+    void* entries;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405bed00_dataPtr) == 0x8, "Struct_1405bed00_dataPtr layout");
 }
@@ -29,7 +29,7 @@ extern "C" void sub_1405bed00(clib::BSTArray<void>* arr, s64* val) {
     } catch (...) { throw; }
     if (slot != 0xFFFFFFFFu) {
         Struct_1405bed00_dataPtr* dataPtr = (Struct_1405bed00_dataPtr*)arr;  // src: GUESS (medium) array data pointer
-        s64* elem = &((long long*)dataPtr->unk00)[slot];  // src: GUESS (medium) element being written
+        s64* elem = &((long long*)dataPtr->entries)[slot];  // src: GUESS (medium) element being written
         *elem = *val;
     }
 }

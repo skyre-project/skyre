@@ -11,7 +11,7 @@ struct Struct_140d16170_a1 {
     unsigned char _pad_8[0x18];
     void* objectInterfaceVtable;  // 20
     unsigned char _pad_28[0x40];
-    void* unk68;  // 68
+    void* function;  // 68  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d16170_a1) == 0x70, "Struct_140d16170_a1 layout");
 }
@@ -31,7 +31,7 @@ extern "C" void** sub_140d16170(Struct_140d16170_a1* self, void** stringContext)
     GASObject_ctor_10ff0((Obj*)self, stringContext);
     self->__vftable = GASCFunctionObject_vftable;
     self->objectInterfaceVtable = GASCFunctionObject_vftable_GASObjectInterface;
-    self->unk68 = (void*)GASFunctionProto_GlobalCtor;
+    self->function = (void*)GASFunctionProto_GlobalCtor;
     unsigned long long protoObj = GASGlobalContext_GetPrototype((char*)*stringContext, 7);
     GASObject_Set_proto(&self->objectInterfaceVtable, (long long*)stringContext, (char*)protoObj);
     self->__vftable = DAT_141a28688;

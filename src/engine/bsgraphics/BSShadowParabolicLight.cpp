@@ -234,7 +234,7 @@ namespace {
 // Struct_141588dc0_data: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141588dc0_data {
     unsigned char _pad_0[0x144];
-    int unk144;  // 144
+    int shadowMapIndex;  // 144  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141588dc0_data) == 0x148, "Struct_141588dc0_data layout");
 }
@@ -758,7 +758,7 @@ BSShadowParabolicLight* BSShadowParabolicLight::DeletingDtor(unsigned int flags 
     bool needsFixup = (int)this->shadowMapCount == 2;  // src: GUESS (low)
     (*(void**)this) = BSShadowParabolicLight_vftable;
     if (needsFixup)
-        ((Struct_141588dc0_data*)this->shadowMapDataList.data)->unk144 = -1;  // reset sub-object field before base dtor
+        ((Struct_141588dc0_data*)this->shadowMapDataList.data)->shadowMapIndex = -1;  // reset sub-object field before base dtor
     this->Destruct_14155c590();  // src: GUESS (low)
     if (flags & 1)
         operator_delete_sized((char*)this, 0x560);  // bit 0: free the object (deleting dtor) (src: GUESS (low))

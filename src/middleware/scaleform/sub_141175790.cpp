@@ -11,7 +11,7 @@ namespace {
 // Struct_141175790_v5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141175790_v5 {
     unsigned char _pad_0[0x1F8];
-    unsigned char unk1F8[0x30];         // 1F8  src: SHAPE (embedded object: address only)
+    unsigned char entryQueue[0x30];         // 1F8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     int unk228;                         // 228
 };
 static_assert(sizeof(Struct_141175790_v5) == 0x22C, "Struct_141175790_v5 layout");
@@ -42,7 +42,7 @@ extern "C" void** sub_141175790(void** self, char flags) {
             }
             unk0C = _InterlockedCompareExchange((volatile long*)&node->stateAndRefCount, 0x40000000, 0x30000001);
         } while ((unsigned)unk0C != 0x30000001);
-        BSResource_EntryQueue_Push_77120((char*)&resourceManager->unk1F8, node, resourceManager->unk228 + 1, (unsigned)oldState);
+        BSResource_EntryQueue_Push_77120((char*)&resourceManager->entryQueue, node, resourceManager->unk228 + 1, (unsigned)oldState);
     }
 LABEL_6:
     if (_InterlockedExchangeAdd((volatile long*)(((uintptr_t)self[2] & ~(uintptr_t)3) + 8), -1) == 1) {

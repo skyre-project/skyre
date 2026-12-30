@@ -16,7 +16,7 @@ namespace {
 // Struct_140941680_a1_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140941680_a1_h {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x8];  // 30
+    unsigned char slotValues[0x8];  // 30  src: GUESS (medium)
 };
 }
 
@@ -147,7 +147,7 @@ extern "C" void sub_140941680(char* slotTable /* src: GUESS (medium) */, void** 
                 f.vtbl = vtbl_1417e1408;
                 if (idx != 0xFFFFFFFF)
                     seen.data[idx] = slots[i].form;
-                *valueOut -= ((int*)((Struct_140941680_a1_h*)slotTable)->unk30)[(unsigned long long)i];
+                *valueOut -= ((int*)((Struct_140941680_a1_h*)slotTable)->slotValues)[(unsigned long long)i];
             }
         }
         return;

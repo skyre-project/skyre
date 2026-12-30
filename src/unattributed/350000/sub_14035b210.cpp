@@ -66,7 +66,7 @@ extern "C" char sub_14035b210(SCRIPT_PARAMETER* self /* src: GUESS (low) */, SCR
     }
     // TLS debug flag gates the log line
     ModuleTlsBlock* threadData = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium)
-    if (threadData->unk600)
+    if (threadData->systemOutput)
         ConsoleLog_PrintLine(g_pConsoleLog, str_GetCombatTargetX, targetHandle);
     return 1;
 }

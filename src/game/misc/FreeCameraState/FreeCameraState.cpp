@@ -47,7 +47,7 @@ static_assert(sizeof(Struct_1408f6170_sourceObj) == 0x30, "Struct_1408f6170_sour
 namespace {
 // Struct_1408f6100_userEvent: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408f6100_userEvent {
-    void* unk00;  // 00
+    void* eventName;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408f6100_userEvent) == 0x8, "Struct_1408f6100_userEvent layout");
 }
@@ -241,7 +241,7 @@ void FreeCameraState::GetRotation(void* arRotation /* name src: FO4_PDB */) {
 unsigned int FreeCameraState::CanProcess(void* event /* src: COMMONLIB (CanProcess a_event) */) {
     SKD_FN(1408f6100);
     Struct_1408f6100_userEvent* userEvent = (Struct_1408f6100_userEvent*)(*(InputEvent_vtbl**)event)->QUserEvent((InputEvent*)event);  // src: COMMONLIB (InputEvent::QUserEvent, a BSFixedString)
-    void* vtbl = userEvent->unk00;  // src: GUESS (medium) the user-event string's data pointer, compared by address with the UserEvents names
+    void* vtbl = userEvent->eventName;  // src: GUESS (medium) the user-event string's data pointer, compared by address with the UserEvents names
     return (unsigned int)(bool)(vtbl == ((void*)g_pUserEvents->run.data) || vtbl == g_strCameraZUp || vtbl == g_strCameraZDown || vtbl == g_strWorldZUp || vtbl == g_strWorldZDown || vtbl == g_strLockToZPlane);
 }
 

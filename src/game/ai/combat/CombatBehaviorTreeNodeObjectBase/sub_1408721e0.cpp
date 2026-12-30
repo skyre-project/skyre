@@ -10,7 +10,7 @@ struct CombatBehaviorResource;
 namespace {
 // Struct_1408721e0_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408721e0_owner {
-    void* unk00;  // 00
+    void* resource;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408721e0_owner) == 0x8, "Struct_1408721e0_owner layout");
 }
@@ -30,12 +30,12 @@ struct PairElem {
 }
 
 extern "C" void sub_1408721e0(Struct_1408721e0_owner* owner /* src: GUESS (medium) */) {
-    CombatBehaviorResource* self = (CombatBehaviorResource*)(owner->unk00);  // src: GUESS (medium) object the function works on
+    CombatBehaviorResource* self = (CombatBehaviorResource*)(owner->resource);  // src: GUESS (medium) object the function works on
     unsigned int scanIdx = 0;  // src: GUESS (medium) loop index over pair array
     int matchIdx = -1;  // src: GUESS (medium) index of the entry holding the current context
     unsigned int count = self->threadArray.size;  // src: GUESS (medium) element count at +0x50
     ModuleTlsBlock* threadLocals = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[_tls_index];  // src: GUESS (medium) current thread's TLS block
-    char* curCtx = (char*)threadLocals->unk6A0;  // src: GUESS (medium) current TLS context
+    char* curCtx = (char*)threadLocals->currentThread;  // src: GUESS (medium) current TLS context
 
     if (count != 0) {
         do {

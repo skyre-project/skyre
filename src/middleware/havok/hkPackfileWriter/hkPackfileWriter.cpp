@@ -22,7 +22,7 @@ namespace {
 // Struct_140c590b0_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c590b0_data_el {
     unsigned char _pad_0[0x20];
-    unsigned int unk20;  // 20
+    unsigned int status;  // 20  src: GUESS (low)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_140c590b0_data_el) == 0x28, "Struct_140c590b0_data_el layout");
@@ -121,7 +121,7 @@ long long hkPackfileWriter::addImport(unsigned long long object /* name src: FO4
     SKD_FN(140c590b0);
     int slotIndex = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(&this->knownObjects, object, 0xFFFFFFFFFFFFFFFFull);
     if (slotIndex >= 0)
-        ((Struct_140c590b0_data_el*)this->pendingWrites.data)[(long long)slotIndex].unk20 = 0xFFFFFFFEu;
+        ((Struct_140c590b0_data_el*)this->pendingWrites.data)[(long long)slotIndex].status = 0xFFFFFFFEu;
     hkMapBase_insert_a6a60((Map*)&this->knownObjects, hkContainerHeapAllocator_s_alloc, object, 0xFFFFFFFFFFFFFFFEull);
     return hkMapBase_insert_a6a60((Map*)&this->imports, hkContainerHeapAllocator_s_alloc, object, id);
 }

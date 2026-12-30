@@ -21,7 +21,7 @@ void CombatBehaviorController::UpdateThread(Struct_140872dd0* obj /* src: GUESS 
     Struct_14086da20* self /* src: GUESS (high) */ = (Struct_14086da20*)this;
     if ((obj->unk150 & 3) != 0) return;
     ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)(unsigned long)_tls_index * 8);  // src: GUESS (medium)
-    void** currentSlot = &tlsBlock->unk6A0;  // src: GUESS (medium)
+    void** currentSlot = &tlsBlock->currentThread;  // src: GUESS (medium)
     Opaque_14086dd40_prevCurrent* prevCurrent = (Opaque_14086dd40_prevCurrent*)*currentSlot;  // src: GUESS (medium)
     *currentSlot = obj;
     do {

@@ -8,7 +8,7 @@
 namespace {
 // Struct_1402435c0_baseDirArg: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402435c0_baseDirArg {
-    void* unk00;  // 00
+    void* fileName;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402435c0_baseDirArg) == 0x8, "Struct_1402435c0_baseDirArg layout");
 }
@@ -37,8 +37,8 @@ struct StreamGuard {
 
 extern "C" bool sub_1402435c0(Struct_140243f50* sink /* src: GUESS (low) */, Struct_1402435c0_baseDirArg* baseDirArg /* src: GUESS (medium) */, unsigned int flags /* src: GUESS (low) */, bool a4 /* src: GUESS (low) */, bool a5 /* src: GUESS (low) */) {
     char* str = &str_Empty_19;  // src: GUESS (medium) default base directory when arg is null
-    if (baseDirArg->unk00)
-        str = (char*)baseDirArg->unk00;
+    if (baseDirArg->fileName)
+        str = (char*)baseDirArg->fileName;
 
     bool res = false;  // src: GUESS (medium) result of the transfer
     char dst[0x108];  // src: GUESS (high) path buffer, 0x104 size passed to join

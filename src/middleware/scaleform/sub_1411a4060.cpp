@@ -7,7 +7,7 @@ namespace {
 // Struct_1411a4060_unk10: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1411a4060_unk10 {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* prev;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411a4060_unk10) == 0x10, "Struct_1411a4060_unk10 layout");
 }
@@ -15,7 +15,7 @@ static_assert(sizeof(Struct_1411a4060_unk10) == 0x10, "Struct_1411a4060_unk10 la
 namespace {
 // Struct_1411a4060_v2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411a4060_v2 {
-    void* unk00;  // 00
+    void* buffer;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1411a4060_v2) == 0x8, "Struct_1411a4060_v2 layout");
 }
@@ -29,11 +29,11 @@ extern "C" GVClass_141ab94c8* sub_1411a4060(GVClass_141ab94c8* self, char flags)
     Struct_1411a4060_v2* unk30 = (Struct_1411a4060_v2*)self->unk30;
     *(void**)self = DAT_141ab94c8;
     if (unk30 && self->unk28) {
-        GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, unk30->unk00);
+        GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, unk30->buffer);
         GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, unk30);
     }
     if (self->prev) {
-        ((Struct_1411a4060_unk10*)self->unk10)->unk08 = self->prev;
+        ((Struct_1411a4060_unk10*)self->unk10)->prev = self->prev;
         *(void**)self->prev = self->unk10;
         self->unk10 = 0;
         self->prev = 0;

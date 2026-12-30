@@ -9,7 +9,7 @@ namespace {
 // Struct_140b4c020_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b4c020_a1 {
     unsigned char _pad_0[0x132];
-    unsigned char unk132[0x6];  // 132  src: SHAPE (embedded object: address only)
+    unsigned char gravityFactor[0x6];  // 132  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140b4c020_a1) == 0x138, "Struct_140b4c020_a1 layout");
 }
@@ -29,7 +29,7 @@ extern "C" hkpBoxMotion* sub_140b4c020(Struct_140b4c020_a1* self, int flag /* sr
     *(void**)self = vtbl_1419eb450;
     _ReadWriteBarrier();
     if (flag) {
-        setHalf((int16_t*)&(*(clib::hkHalf*)&self->unk132), kFloat_1_copy10);
+        setHalf((int16_t*)&(*(clib::hkHalf*)&self->gravityFactor), kFloat_1_copy10);
     }
     *(void**)self = vtbl_1419eb900;
     return (hkpBoxMotion*)self;

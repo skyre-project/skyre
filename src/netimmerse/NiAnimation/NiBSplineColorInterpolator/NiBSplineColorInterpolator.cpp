@@ -18,7 +18,7 @@ namespace {
 // Struct_140f77e20_clone: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f77e20_clone {
     unsigned char _pad_0[0x30];
-    float unk30;  // 30
+    float colorAValueR;  // 30  src: GUESS (low) (field of NiBSplineColorInterpolator)
 };
 static_assert(sizeof(Struct_140f77e20_clone) == 0x34, "Struct_140f77e20_clone layout");
 }
@@ -101,7 +101,7 @@ NiObject* NiBSplineColorInterpolator::CreateClone(void* cloning /* src: GUESS (m
     NiBSplineColorInterpolator_140f77e20* clone = new NiBSplineColorInterpolator_140f77e20();  // src: GUESS (medium)
     NiBSplineInterpolator_CopyMembers((char*)this, (char*)clone, cloning);
     // copy the 16-byte block at +0x30 of the source into the clone
-    _mm_storeu_ps(&((Struct_140f77e20_clone*)clone)->unk30, _mm_loadu_ps(&this->colorAValueR));
+    _mm_storeu_ps(&((Struct_140f77e20_clone*)clone)->colorAValueR, _mm_loadu_ps(&this->colorAValueR));
     clone->f40 = this->colorACPHandle;
     return (NiObject*)(clone);
 }

@@ -40,9 +40,9 @@ namespace {
 // Struct_1410194e0_listNode: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1410194e0_listNode {
     unsigned char _pad_0[0x40];
-    void* unk40;  // 40
+    void* next;  // 40  src: GUESS (medium)
     unsigned char _pad_48[0x78];
-    void* unkC0;  // C0
+    void* objectPalette;  // C0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410194e0_listNode) == 0xC8, "Struct_1410194e0_listNode layout");
 }
@@ -51,7 +51,7 @@ namespace {
 // Struct_140549600_record: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140549600_record {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char graphPath[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BSBehaviorGraphExtraData)
 };
 static_assert(sizeof(Struct_140549600_record) == 0x20, "Struct_140549600_record layout");
 }
@@ -60,7 +60,7 @@ namespace {
 // Struct_140eea3e0_c2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140eea3e0_c2 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140eea3e0_c2) == 0xC, "Struct_140eea3e0_c2 layout");
 }
@@ -69,7 +69,7 @@ namespace {
 // Struct_140eea3e0_nw: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140eea3e0_nw {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int _refCount;  // 08  src: GUESS (low) (field of NiTimeController)
 };
 static_assert(sizeof(Struct_140eea3e0_nw) == 0xC, "Struct_140eea3e0_nw layout");
 }
@@ -97,8 +97,8 @@ namespace {
 // Struct_140eea7b0_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140eea7b0_unk00 {
     unsigned char _pad_0[0xD0];
-    unsigned char unkD0[0x58];          // D0  src: SHAPE (embedded object: address only)
-    unsigned char unk128[0x8];          // 128  src: SHAPE (embedded object: address only)
+    unsigned char registerStreamables[0x58];          // D0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char isStreamable[0x8];          // 128  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140eea7b0_unk00) == 0x130, "Struct_140eea7b0_unk00 layout");
 }
@@ -107,7 +107,7 @@ namespace {
 // Struct_140eea9a0_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140eea9a0_unk00 {
     unsigned char _pad_0[0xE0];
-    unsigned char unkE0[0x8];  // E0  src: SHAPE (embedded object: address only)
+    unsigned char isEqual[0x8];  // E0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140eea9a0_unk00) == 0xE8, "Struct_140eea9a0_unk00 layout");
 }
@@ -125,7 +125,7 @@ namespace {
 // Struct_140eeb3a0_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140eeb3a0_cur {
     unsigned char _pad_0[0x40];
-    Struct_140eeb3a0_cur* unk40;  // 40
+    Struct_140eeb3a0_cur* next;  // 40  src: GUESS (low) (field of NiTimeController)
 };
 static_assert(sizeof(Struct_140eeb3a0_cur) == 0x48, "Struct_140eeb3a0_cur layout");
 }
@@ -427,7 +427,7 @@ char NiObjectNET::RetrieveBehaviorGraphDataFrom3D(void* unused /* src: GUESS (lo
     NiNode* self /* src: GUESS (low) */ = (NiNode*)this;
     Struct_140549600_record* record = (Struct_140549600_record*)self->GetExtraData((long long*)BSBehaviorGraphExtraData_TagS);  // src: GUESS (medium) record found in table
     if (record != 0) {
-        BSFixedString_assign_b11e0((char**)dest, (char**)&record->unk18);
+        BSFixedString_assign_b11e0((char**)dest, (char**)&record->graphPath);
         return 1;
     }
     return 0;
@@ -487,7 +487,7 @@ void NiObjectNET::CopyMembers(NiObjectNET* dst /* src: GUESS (medium) */, char* 
         if (child) {
             if ((char)((VF)(*(const NiExtraData_vtbl**)((char*)child))->IsCloneable)((char*)child)) {  // class: RECORDED (receiver seen in the original game)
                 Struct_140eea3e0_c2* clonedChild = (Struct_140eea3e0_c2*)((VF)(*(const NiObject_vtbl**)((char*)child))->CreateClone)((char*)child, (char*)ctx);  // src: GUESS (medium); class: RECORDED (receiver seen in the original game)
-                _InterlockedIncrement((volatile long*)&clonedChild->unk08);
+                _InterlockedIncrement((volatile long*)&clonedChild->refCount);
                 fn[0] = vtbl_1417efb40;
                 fn[1] = &s;
                 unsigned idx = BSTArrayBase_AddUninitialized(s.cap, fn, s.sz, 8);  // src: GUESS (low)
@@ -513,7 +513,7 @@ void NiObjectNET::CopyMembers(NiObjectNET* dst /* src: GUESS (medium) */, char* 
         Struct_140eea3e0_nw* nw = (Struct_140eea3e0_nw*)((VF)(*(const NiObject_vtbl**)extra)->CreateClone)(extra, (char*)ctx);  // src: GUESS (medium); class: RECORDED (receiver seen in the original game)
         NiTimeController* old = dst->controllers;  // src: GUESS (medium)
         if ((char*)old != (char*)nw) {
-            if (nw) _InterlockedIncrement((volatile long*)&nw->unk08);
+            if (nw) _InterlockedIncrement((volatile long*)&nw->_refCount);
             *(char**)&dst->controllers = (char*)nw;
             if (old && _InterlockedExchangeAdd((volatile long*)&old->_refCount, -1) == 1)
                 ((NiRefObject*)old)->DeleteThis();
@@ -575,8 +575,8 @@ bool NiObjectNET::RegisterStreamables(NiStream* stream) {
     if (!(*(const NiStream_vtbl**)(stream))->RegisterFixedString(stream, &this->name)) return false;
     for (unsigned short i = 0; i < this->extraDataSize; ++i) {  // src: GUESS (high) loop index over extra array
         Struct_140eea3e0_child* child = (Struct_140eea3e0_child*)((char**)this->extra)[i];  // src: GUESS (medium) extra-data entry
-        if (child && (char)(*(VF*)((Struct_140eea7b0_unk00*)child->unk00)->unk128)((char*)child))
-            (*(VF*)((Struct_140eea7b0_unk00*)child->unk00)->unkD0)((char*)child, (char*)stream);
+        if (child && (char)(*(VF*)((Struct_140eea7b0_unk00*)child->unk00)->isStreamable)((char*)child))
+            (*(VF*)((Struct_140eea7b0_unk00*)child->unk00)->registerStreamables)((char*)child, (char*)stream);
     }
     NiTimeController* controller = this->controllers;  // src: GUESS (medium) time controller link
     if (controller) (*(VF*)(*(char**)controller + 0xd0))(controller, (char*)stream);
@@ -662,7 +662,7 @@ bool NiObjectNET::IsEqual(NiObject* object) {
         for (unsigned short pairIdx = 0; pairIdx < count; ++pairIdx) {  // src: GUESS (medium)
             Struct_140eea3e0_child* selfChild = (Struct_140eea3e0_child*)*(char**)((char*)this->extra + 8ull * selfSel.buf[pairIdx]);  // src: GUESS (medium)
             Opaque_140eea9a0_objChild* objChild = (Opaque_140eea9a0_objChild*)*(char**)((*(char**)&((NiObjectNET*)object)->extra) + 8ull * objSel.buf[pairIdx]);  // src: GUESS (medium)
-            if (!(char)(*(VF*)((Struct_140eea9a0_unk00*)selfChild->unk00)->unkE0)((char*)selfChild, (char*)objChild)) {
+            if (!(char)(*(VF*)((Struct_140eea9a0_unk00*)selfChild->unk00)->isEqual)((char*)selfChild, (char*)objChild)) {
                 allEqual = false;
                 break;
             }
@@ -718,7 +718,7 @@ void NiObjectNET::RemoveController(NiTransformController* ctrlArg /* src: GUESS 
         NiTimeController* prev = head;  // src: GUESS (high) node before cur
         while ((char*)cur != (char*)ctrl) {
             prev = (NiTimeController*)cur;
-            cur = cur->unk40;
+            cur = cur->next;
             if (!cur) return;
         }
         HeldB guardB((char*)ctrl);  // src: GUESS (low) keeps ctrl alive during unlink
@@ -819,7 +819,7 @@ void NiObjectNET::sub_1410194e0(char flag /* src: GUESS (low) */) {
                     if (walk)
                         break;
                 LABEL_13:
-                    listNode = (NiObject*)((Struct_1410194e0_listNode*)listNode)->unk40;
+                    listNode = (NiObject*)((Struct_1410194e0_listNode*)listNode)->next;
                     if (!listNode)
                         goto LABEL_16;
                 }
@@ -829,7 +829,7 @@ void NiObjectNET::sub_1410194e0(char flag /* src: GUESS (low) */) {
                         goto LABEL_13;
                 }
             }
-            payload = (NiAVObjectPalette*)((Struct_1410194e0_listNode*)listNode)->unkC0;
+            payload = (NiAVObjectPalette*)((Struct_1410194e0_listNode*)listNode)->objectPalette;
         LABEL_16:
             sub_14101a9e0(self, scratchBuf, &outCount);
             node->ConvertChildGeometryToBSGeometry(scratchBuf, outCount, payload, flag);

@@ -7,7 +7,7 @@ namespace {
 // Struct_14118b5d0_self_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14118b5d0_self_h {
     unsigned char _pad_0[0x148];
-    unsigned char unk148[0x8];  // 148
+    unsigned char vertexShaders[0x8];  // 148  src: GUESS (medium)
 };
 }
 
@@ -28,7 +28,7 @@ extern "C" void sub_14118b5d0(GVClass_141ab7768* self /* src: GUESS (medium) */,
         if ((unsigned int)self->vertexShaderIndex != unk618) {
             void* unk498 = self->deviceContext;
             self->vertexShaderIndex = unk618;
-            ((void (*)(void*, void*, int, int))(*(ID3D11DeviceContext_vtbl**)unk498)->VSSetShader)(unk498, ((void**)((Struct_14118b5d0_self_h*)self)->unk148)[(unsigned long long)unk618], 0, 0);
+            ((void (*)(void*, void*, int, int))(*(ID3D11DeviceContext_vtbl**)unk498)->VSSetShader)(unk498, ((void**)((Struct_14118b5d0_self_h*)self)->vertexShaders)[(unsigned long long)unk618], 0, 0);
         }
         GRendererD3D1x_FillStyle_Apply(&self->unk858, self);
         GRendererD3D1xImpl_ApplyMatrix(self, &self->currentMatrix);

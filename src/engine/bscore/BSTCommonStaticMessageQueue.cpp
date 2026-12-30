@@ -33,7 +33,7 @@ struct Struct_1414c9ef0_src {
 namespace {
 // Struct_1414c9ce0_this_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1414c9ce0_this_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char stack[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_8[0x8];
 };
 static_assert(sizeof(Struct_1414c9ce0_this_el) == 0x10, "Struct_1414c9ce0_this_el layout");
@@ -259,7 +259,7 @@ unsigned int BSTCommonStaticMessageQueue::PopInternal_1414c9ce0(char* out /* src
     bool wasNonEmpty = count != 0;  // src: GUESS (medium) result flag
     if (!count)
         return 0;
-    Opaque_1414c9ce0_slot* slot = (Opaque_1414c9ce0_slot*)((Struct_1414c9ce0_this_el*)this)[((unsigned long long)((Struct_1411f7d70_this*)this)->readIndex + 1)].unk00;  // src: GUESS (medium) 16-byte slot after head
+    Opaque_1414c9ce0_slot* slot = (Opaque_1414c9ce0_slot*)((Struct_1414c9ce0_this_el*)this)[((unsigned long long)((Struct_1411f7d70_this*)this)->readIndex + 1)].stack;  // src: GUESS (medium) 16-byte slot after head
     BSScript_Stack_CopyAssign(out, (char*)slot);
     BSScript_Internal_SuspendedStack_dtor((char*)slot);
     unsigned newHead = (((Struct_1411f7d70_this*)this)->readIndex + 1) & 0x7f;  // src: GUESS (high) head wraps mod 0x80

@@ -6,7 +6,7 @@ namespace {
 struct Struct_14160f1c0_self {
     unsigned char _pad_0[0x58];
     long long recordBegin;                    // 58  src: GUESS (low)
-    long long unk60;                    // 60
+    long long recordEnd;                    // 60  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14160f1c0_self) == 0x68, "Struct_14160f1c0_self layout");
 }
@@ -16,7 +16,7 @@ extern "C" void UI_MarkdownText_SetLineFontSize(void* record /* src: GUESS (medi
 extern "C" unsigned long long sub_14160f1c0(Struct_14160f1c0_self* self /* src: GUESS (medium) */) {
     long long recordBegin = self->recordBegin;  // src: GUESS (medium)
     u64 index = 0;  // src: GUESS (medium)
-    long long byteSpan = self->unk60 - recordBegin;  // src: GUESS (medium)
+    long long byteSpan = self->recordEnd - recordBegin;  // src: GUESS (medium)
     unsigned long long flag = (unsigned long long)(byteSpan / 0x58) >> 63;  // src: GUESS (low)
     if (byteSpan / 0x58) {
         long long offset = 0;  // src: GUESS (medium)
@@ -36,7 +36,7 @@ extern "C" unsigned long long sub_14160f1c0(Struct_14160f1c0_self* self /* src: 
             }
             recordBegin = self->recordBegin;
             ++index;
-            byteSpan = self->unk60 - recordBegin;
+            byteSpan = self->recordEnd - recordBegin;
             offset += 0x58;
             flag = (unsigned long long)(byteSpan / 0x58) >> 63;
         } while (index < (unsigned long long)(byteSpan / 0x58));

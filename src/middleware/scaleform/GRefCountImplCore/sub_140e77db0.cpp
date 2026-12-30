@@ -16,7 +16,7 @@ static_assert(sizeof(Struct_140e77db0_self_2) == 0x30, "Struct_140e77db0_self_2 
 namespace {
 // Struct_140e77db0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e77db0_self {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     int unk10;  // 10
@@ -39,8 +39,8 @@ extern "C" void crt_security_check_cookie(unsigned long long cookie);  // 1415a8
 extern "C" void* sub_140e77db0(Struct_140e77db0_self* rendererState /* src: GUESS (medium) */, void* prenderer /* src: GUESS (medium) */, int rendererFlags /* src: GUESS (medium) */) {
     unsigned int renderCaps[4];
     Struct_140e77db0_self* self = rendererState;
-    *(void* volatile*)&self->unk00 = (void*)GRefCountImplCore_vftable;
-    self->unk00 = DAT_141a3fed0;
+    *(void* volatile*)&self->vtbl = (void*)GRefCountImplCore_vftable;
+    self->vtbl = DAT_141a3fed0;
     self->unk10 = 1;
     self->refCount = 1;
     self->prenderer = 0;

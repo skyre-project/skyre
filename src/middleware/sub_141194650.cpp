@@ -6,7 +6,7 @@ namespace {
 // Struct_141194650_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141194650_a1 {
     unsigned char _pad_0[0x38];
-    unsigned char unk38[0x8];  // 38  src: SHAPE (embedded object: address only)
+    unsigned char freeBin[0x8];  // 38  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141194650_a1) == 0x40, "Struct_141194650_a1 layout");
 }
@@ -23,5 +23,5 @@ extern "C" long long sub_141194650(GHeapAllocEngine* self, char* visitor) {
             (unk660->unk30 + 0xFFFull) & 0xFFFFFFFFFFFFF000ull);
         unk660 = unk660->next;
     }
-    return GHeapFreeBin_VisitUnused(((Struct_141194650_a1*)self)->unk38, visitor, self->Allocator_MinAlignShift, 0x85u);
+    return GHeapFreeBin_VisitUnused(((Struct_141194650_a1*)self)->freeBin, visitor, self->Allocator_MinAlignShift, 0x85u);
 }

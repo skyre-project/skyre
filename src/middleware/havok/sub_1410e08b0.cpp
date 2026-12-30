@@ -7,7 +7,7 @@ namespace {
 // Struct_1410e08b0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410e08b0_a1 {
     unsigned char _pad_0[0x440];
-    unsigned char unk440[0x8];  // 440  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x8];  // 440  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410e08b0_a1) == 0x448, "Struct_1410e08b0_a1 layout");
 }
@@ -17,6 +17,6 @@ extern "C" void hkMemoryAllocator_dtor_aa700(void** a);  // 140aaa700
 
 extern "C" void sub_1410e08b0(Struct_1410e08b0_a1* self /* src: GUESS (high) */) {
     *(void**)self = hkSolverAllocator_vftable;
-    DeleteCriticalSection((LPCRITICAL_SECTION)&self->unk440);
+    DeleteCriticalSection((LPCRITICAL_SECTION)&self->lock);
     hkMemoryAllocator_dtor_aa700((void**)self);
 }

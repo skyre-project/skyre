@@ -16,7 +16,7 @@ static_assert(sizeof(Struct_140183cb0_curNode) == 0x10, "Struct_140183cb0_curNod
 namespace {
 // Struct_140183cb0_dstList: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140183cb0_dstList {
-    long long unk00;  // 00
+    long long vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];
     long long nextNode;  // 18  src: GUESS (medium)
 };
@@ -30,7 +30,7 @@ extern "C" void sub_140183cb0(Struct_140183cb0_dstList* dstList /* src: GUESS (m
                               long long* srcList /* src: GUESS (medium) */) {
     TagScope tag(0x61);
 
-    int typeDst = (*(long long (**)(long long*))(dstList->unk00 + 8))((long long*)dstList);  // src: GUESS (medium)
+    int typeDst = (*(long long (**)(long long*))(dstList->vtbl + 8))((long long*)dstList);  // src: GUESS (medium)
     int typeSrc = (*(long long (**)(long long*))(*srcList + 8))(srcList);  // src: GUESS (medium)
     if (typeDst == typeSrc) {
         Struct_140183cb0_curNode* head = (Struct_140183cb0_curNode*)((long long*)dstList + 2);  // src: GUESS (medium) sentinel head of entry list

@@ -6,7 +6,7 @@ namespace {
 // the part of the object this function uses; src: SHAPE (unk<offset>)
 struct Struct_1411a5390_owner {
     unsigned char _pad_0[0x98];
-    unsigned char unk98[0x8];  // 98  the embedded object sub_1411b16a0 works on
+    unsigned char liteAllocator[0x8];  // 98  the embedded object sub_1411b16a0 works on  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411a5390_owner) == 0xA0, "Struct_1411a5390_owner layout");
 }
@@ -18,5 +18,5 @@ extern "C" long long sub_1411a5390(Struct_1411a5390_owner* owner /* src: GUESS (
                                    unsigned long long unused /* src: GUESS (high) (never read) */,
                                    unsigned flags /* src: GUESS (medium) (passed on as the callee's third argument) */) {
     (void)unused;
-    return GHeapAllocLite_VisitMem(owner->unk98, (long long)value, (int)flags);
+    return GHeapAllocLite_VisitMem(owner->liteAllocator, (long long)value, (int)flags);
 }

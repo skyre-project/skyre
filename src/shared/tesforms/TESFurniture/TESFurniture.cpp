@@ -255,7 +255,7 @@ namespace {
 // Struct_14026e790_markerB: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14026e790_markerB {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int markerFlags;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_14026e790_markerB) == 0x18, "Struct_14026e790_markerB layout");
@@ -869,7 +869,7 @@ char TESFurniture::UpdateMarkerFlags(void* markerRoot__p) {
                     } else {
                         BSFurnitureMarkerNode* entryB = (BSFurnitureMarkerNode*)((NiExtraData * (*)(char* self, long long* keyPtr)) NiObjectNET_GetExtraData)((char*)markerRoot, (long long*)g_strFRN);  // src: GUESS (low) marker entry list
                         Struct_14026e790_markerB* markerB;  // src: GUESS (low) marker record
-                        if (entryB && markerIndex < entryB->markersSize && (markerB = (Struct_14026e790_markerB*)BSFurnitureMarkerNode_GetMarker((char*)entryB, (char*)(size_t)markerIndex)) != 0 && (markerB->unk10 & 2) != 0) {
+                        if (entryB && markerIndex < entryB->markersSize && (markerB = (Struct_14026e790_markerB*)BSFurnitureMarkerNode_GetMarker((char*)entryB, (char*)(size_t)markerIndex)) != 0 && (markerB->markerFlags & 2) != 0) {
                             hasSpecialBit = 1;
                         } else {
                             BSFurnitureMarkerNode* entryC = (BSFurnitureMarkerNode*)((NiExtraData * (*)(char* self, long long* keyPtr)) NiObjectNET_GetExtraData)((char*)markerRoot, (long long*)g_strFRN);  // src: GUESS (low) marker entry list
@@ -877,7 +877,7 @@ char TESFurniture::UpdateMarkerFlags(void* markerRoot__p) {
                                 if (markerIndex < entryC->markersSize) {
                                     Struct_14026e790_markerB* markerC = (Struct_14026e790_markerB*)BSFurnitureMarkerNode_GetMarker((char*)entryC, (char*)(size_t)markerIndex);  // src: GUESS (low) marker record
                                     if (markerC) {
-                                        if ((markerC->unk10 & 4) != 0)
+                                        if ((markerC->markerFlags & 4) != 0)
                                             hasMarkerBit = 1;
                                     }
                                 }

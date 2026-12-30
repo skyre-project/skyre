@@ -12,8 +12,8 @@ namespace {
 // Struct_140b33980_newParent: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b33980_newParent {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x20];          // 10  src: SHAPE (embedded object: address only)
-    unsigned char unk30[0x8];           // 30  src: SHAPE (embedded object: address only)
+    unsigned char name[0x20];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char children[0x8];           // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b33980_newParent) == 0x38, "Struct_140b33980_newParent layout");
 }
@@ -45,7 +45,7 @@ extern "C" int sub_140b33980(hkMemoryResourceContainer* self, Struct_140b33980_n
             void* s = hkOstream_write_char_const((char*)stream, "Cannot parent '");
             s = hkOstream_write_hkStringPtr_const(s, &self->name);
             s = hkOstream_write_char_const((char*)s, "' to '");
-            s = hkOstream_write_hkStringPtr_const(s, &newParent->unk10);
+            s = hkOstream_write_hkStringPtr_const(s, &newParent->name);
             hkOstream_write_char_const((char*)s, "' as this would create a circular dependency ");
             ((hkError*)hkSingleton_hkError_s_instance)->message(1, 0xabba4554, buf, "ResourceDatabase\\hkResourceHandle.cpp", 0x198);
             hkOstream_dtor_aeed0(stream);
@@ -103,7 +103,7 @@ extern "C" int sub_140b33980(hkMemoryResourceContainer* self, Struct_140b33980_n
 
     // newParent->children.pushBack(this)
     self->AddReference();
-    ArrData* dstArr = (ArrData*)&newParent->unk30;
+    ArrData* dstArr = (ArrData*)&newParent->children;
     if (dstArr->size == (dstArr->capFlags & 0x3fffffff))
         hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, dstArr, 8);
     void** slot = dstArr->data + dstArr->size;

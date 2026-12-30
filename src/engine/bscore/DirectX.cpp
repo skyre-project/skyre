@@ -180,7 +180,7 @@ namespace {
 // Struct_141026a80_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141026a80_self {
     unsigned char _pad_0[0x28];
-    void* unk28;  // 28
+    void* pixels;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141026a80_self) == 0x30, "Struct_141026a80_self layout");
 }
@@ -522,7 +522,7 @@ static_assert(sizeof(Struct_14102fe40_other) == 0x30, "Struct_14102fe40_other la
 namespace {
 // Struct_14102ff70_result: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14102ff70_result {
-    long long unk00;  // 00
+    long long imageCount;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x40];
     long long images;  // 48  src: GUESS (low)
 };
@@ -1554,7 +1554,7 @@ unsigned int DirectX::SaveToWICFile(void* self__p, unsigned int mode /* src: GUE
     Opaque_141026a80_request* request /* src: GUESS (low) */ = (Opaque_141026a80_request*)request__p;
     RefGuard guard;  // src: GUESS (medium) releases acquired ref on every return path
     if (!request) return 0x80070057u;  // E_INVALIDARG
-    if (!self->unk28) return 0x80004003u;  // E_POINTER
+    if (!self->pixels) return 0x80004003u;  // E_POINTER
     void* iface = ((void* (*)())DirectX_GetWIC)();  // src: GUESS (medium) interface returned by global getter
     if (!iface) return 0x80004002u;  // E_NOINTERFACE
     unsigned int result = 0;  // src: GUESS (medium) HRESULT returned to caller
@@ -3437,7 +3437,7 @@ int DirectX::_ConvertFromR32G32B32A32_14102ff70(void* srcImages__p, size_t nimag
     if (hr < 0)
         return hr;
 
-    if (nimages != (size_t)result->unk00) {
+    if (nimages != (size_t)result->imageCount) {
         DirectX_ScratchImage_Release((MemoryManager*)result);
         return 0x80004005;
     }

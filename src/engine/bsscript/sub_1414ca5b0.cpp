@@ -7,7 +7,7 @@ namespace {
 // Struct_1414ca5b0_node: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1414ca5b0_node {
     unsigned char _pad_0[0x68];
-    unsigned int unk68;  // 68
+    unsigned int count;  // 68  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414ca5b0_node) == 0x6C, "Struct_1414ca5b0_node layout");
 }
@@ -19,7 +19,7 @@ extern "C" bool sub_1414ca5b0(Struct_141498fc0* self /* src: GUESS (medium) */, 
     bool found = false;  // src: GUESS (medium) lookup result
     for (;;) {
         // Each node stores a sorted key array at +4 with its count at +0x68.
-        unsigned int count = ((Struct_1414ca5b0_node*)node)->unk68;  // src: GUESS (medium) keys in node
+        unsigned int count = ((Struct_1414ca5b0_node*)node)->count;  // src: GUESS (medium) keys in node
         unsigned int lo = 0;  // src: GUESS (high) binary search low bound
         unsigned int hi = count;  // src: GUESS (high) binary search high bound
         if (count != 0) {

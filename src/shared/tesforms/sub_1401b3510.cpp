@@ -21,7 +21,7 @@ namespace {
 // Struct_1401b3510_owner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401b3510_owner {
     void* list;                        // 00  src: GUESS (low)
-    void* unk08;                        // 08
+    void* innerVisitor;                        // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1401b3510_owner) == 0x10, "Struct_1401b3510_owner layout");
 }
@@ -44,6 +44,6 @@ extern "C" unsigned long long sub_1401b3510(Struct_1401b3510_owner* owner /* src
         } while (idx < count);
     }
     // on a hit, defer to the sibling helper with the owner's second slot
-    if (found) return FindClosestReference_call(owner->unk08, entryRef);
+    if (found) return FindClosestReference_call(owner->innerVisitor, entryRef);
     return 1;
 }

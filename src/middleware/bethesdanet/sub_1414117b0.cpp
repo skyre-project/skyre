@@ -5,7 +5,7 @@ namespace {
 // Struct_1414117b0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414117b0_a2 {
     unsigned char _pad_0[0x960];
-    unsigned char unk960[0x8];  // 960  src: SHAPE (embedded object: address only)
+    unsigned char size[0x8];  // 960  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414117b0_a2) == 0x968, "Struct_1414117b0_a2 layout");
 }
@@ -17,5 +17,5 @@ extern "C" bool sub_1414117b0(long long json /* src: GUESS (low) */, Struct_1414
     v[1] = json;
     v[3] = request;
     v[0] = (long long)"ConvertEntryVideoFileDetails";
-    return (unsigned char)FindJsonMember_488d0(v, "size", &details->unk960, 0) != 0;
+    return (unsigned char)FindJsonMember_488d0(v, "size", &details->size, 0) != 0;
 }

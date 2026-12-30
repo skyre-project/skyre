@@ -361,7 +361,7 @@ namespace {
 // Struct_1401e0ea0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401e0ea0_entry {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* item;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401e0ea0_entry) == 0x10, "Struct_1401e0ea0_entry layout");
 }
@@ -471,7 +471,7 @@ namespace {
 // Struct_1402a17c0_entries: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402a17c0_entries {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402a17c0_entries) == 0x18, "Struct_1402a17c0_entries layout");
 }
@@ -502,7 +502,7 @@ namespace {
 // Struct_1402ef690_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402ef690_self {
     unsigned char _pad_0[0x70];
-    unsigned char unk70[0x8];  // 70  src: SHAPE (embedded object: address only)
+    unsigned char extraList[0x8];  // 70  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESObjectREFR)
 };
 static_assert(sizeof(Struct_1402ef690_self) == 0x78, "Struct_1402ef690_self layout");
 }
@@ -525,7 +525,7 @@ struct Struct_1403aca50_entry {
     unsigned char _pad_0[0x18];
     unsigned int unk18;  // 18
     unsigned char _pad_1C[0xD];
-    unsigned char unk29;  // 29
+    unsigned char isDone;  // 29  src: GUESS (low)
     unsigned char _pad_2A[0x6];
 };
 static_assert(sizeof(Struct_1403aca50_entry) == 0x30, "Struct_1403aca50_entry layout");
@@ -548,7 +548,7 @@ namespace {
 // Struct_1403c6570_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403c6570_self {
     unsigned char _pad_0[0x158];
-    char* unk158;  // 158
+    char* race;  // 158  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403c6570_self) == 0x160, "Struct_1403c6570_self layout");
 }
@@ -684,7 +684,7 @@ namespace {
 // Struct_1401e37d0_health: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401e37d0_health {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int healthOrWeight;  // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
 };
 }
@@ -748,7 +748,7 @@ struct Rd {
 namespace {
 // Struct_1401e5ae0_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401e5ae0_list {
-    void* unk00;                        // 00
+    void* files;                        // 00  src: GUESS (medium)
     int count;                          // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
 };
@@ -1034,7 +1034,7 @@ TESObjectARMO* TESForm::FindBestArmorInList(TESNPC* scoreContext /* src: GUESS (
         Struct_1401e0ea0_entry* entry = (Struct_1401e0ea0_entry*)((void**)this->sourceFiles.array)[(size_t)index];  // src: GUESS (medium)
         if (!entry)
             continue;
-        TESObjectARMO* armor = (TESObjectARMO*)RTDynamicCast_a97da(entry->unk08, 0, TESBoundObject_TypeDescriptor, TESObjectARMO_TypeDescriptor, 0);  // src: GUESS (medium)
+        TESObjectARMO* armor = (TESObjectARMO*)RTDynamicCast_a97da(entry->item, 0, TESBoundObject_TypeDescriptor, TESObjectARMO_TypeDescriptor, 0);  // src: GUESS (medium)
         if (!armor)
             continue;
         if (valueFilter == -1)
@@ -1341,7 +1341,7 @@ void TESForm::InitGlobalFormTable() {
             if (entries) {
                 int remaining = table->capacity;  // src: GUESS (medium)
                 if (remaining) {
-                    unsigned long long* entryKey = &((Struct_1402a17c0_entries*)entries)->unk10;  // src: GUESS (medium)
+                    unsigned long long* entryKey = &((Struct_1402a17c0_entries*)entries)->next;  // src: GUESS (medium)
                     do {
                         *entryKey = 0;
                         entryKey += 3;
@@ -1434,7 +1434,7 @@ void TESForm::BuildMapTexturePath(void* outPath__p) {
 // sub_1402ef690: allocate record via sub_140171280, optionally init it from sub_1401806a0, store fields, tail-call vtable slot 0x50.
 long long TESForm::AddChangeRecord(int slot /* src: GUESS (low) */, long long value /* src: GUESS (low) */, int a4 /* src: GUESS (low) */, int fallback /* src: GUESS (low) */, char flag /* src: GUESS (low) */) {
     SKD_FN(1402ef690);
-    Struct_1401806a0* record = ExtraDataList_AddDismembermentExtra((char*)((Struct_1402ef690_self*)this)->unk70);  // src: GUESS (low)
+    Struct_1401806a0* record = ExtraDataList_AddDismembermentExtra((char*)((Struct_1402ef690_self*)this)->extraList);  // src: GUESS (low)
     if (slot != -1)
         ExtraDismemberedLimbs_Dismember(record, (long long*)this, (unsigned long long)(unsigned int)slot, (unsigned long long)(unsigned char)flag);
     record->unk14 = a4;
@@ -1469,7 +1469,7 @@ void TESForm::MarkMatchingEntryFlag() {
     if (result) {
         Struct_1403aca50_entry** found = FindEntry_1403aca50(result, wanted);
         if (found && *found)
-            (*found)->unk29 = 1;
+            (*found)->isDone = 1;
     }
 }
 
@@ -1492,7 +1492,7 @@ void* TESForm::MarkFormSlotDirty() {
 // sub_1403c6570: returns a1->[0x158][idx] float (idx from sub_1403afeb0; 0.0 if idx>1; DAT_141b5be28 if no array).
 float TESForm::GetIndexedFloatValue() {
     SKD_FN(1403c6570);
-    char* floatArray = ((Struct_1403c6570_self*)this)->unk158;  // src: GUESS (medium)
+    char* floatArray = ((Struct_1403c6570_self*)this)->race;  // src: GUESS (medium)
     if (floatArray) {
         unsigned int idx = TESActorBase_GetSex(this);  // src: GUESS (medium)
         if (idx > 1)
@@ -2011,7 +2011,7 @@ void TESForm::LoadData(TESFile* rec /* src: GUESS (medium) */, char* dst /* src:
             used += 4;
             if (*(unsigned char*)&rec->isBigEndian)
                 v = _byteswap_ulong(v);
-            health->unk08 = v;
+            health->healthOrWeight = v;
         } else if (rec->currentform.formVersion < 0x11) {
             unsigned char t = self->formType;  // src: GUESS (medium) form type for the old-record skip
             if (t == 0x29 || t == 0x1a)
@@ -2024,7 +2024,7 @@ L576:
         used += 4;
         if (*(unsigned char*)&rec->isBigEndian)
             v = _byteswap_ulong(v);
-        weight->unk08 = v;
+        weight->healthOrWeight = v;
     }
     if (atk && used < size) {
         unsigned short w = *(unsigned short*)(buf + used);  // src: GUESS (medium) big-endian word from payload
@@ -2089,7 +2089,7 @@ TESFile* TESForm::GetFile(int n /* src: GUESS (medium) */) {
         return nullptr;
     if (n < 0 || n >= count)
         n = count - 1;  // out-of-range index clamps to the last entry
-    return (TESFile*)((((void**)list->unk00))[(unsigned)n]);
+    return (TESFile*)((((void**)list->files))[(unsigned)n]);
 }
 
 // sub_1401e5c10  name: TESForm::GetFormTypeFromFormString  // src: FO4_PDB (TESForm::GetFormTypeFromFormString, Diaphora partial match (Same nodes, edges, loops and strongly connected components, ratio 0.771), agrees with candidate rank 1)

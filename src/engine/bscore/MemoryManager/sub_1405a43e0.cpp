@@ -10,7 +10,7 @@ namespace {
 // Struct_1405a43e0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405a43e0_self {
     unsigned char _pad_0[0xB8];
-    long long unkB8;  // B8
+    long long readCursor;  // B8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405a43e0_self) == 0xC0, "Struct_1405a43e0_self layout");
 }
@@ -54,7 +54,7 @@ extern "C" long long sub_1405a43e0(MemoryManager* self /* src: GUESS (medium) */
     }
     imageTypeOk = ValidatePNGSignature(self);
     retval = 0;
-    ((Struct_1405a43e0_self*)self)->unkB8 = ((long long)self->heapsByContext[22]);
+    ((Struct_1405a43e0_self*)self)->readCursor = ((long long)self->heapsByContext[22]);
     if (!imageTypeOk) {
         errMsg = "unknown image type";
         goto L21;

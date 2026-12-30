@@ -8,7 +8,7 @@ namespace {
 // Struct_140c0eeb0_out: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c0eeb0_out {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+    unsigned char inlineStorage[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c0eeb0_out) == 0x38, "Struct_140c0eeb0_out layout");
 }
@@ -41,7 +41,7 @@ extern "C" void hkAlgorithm_quickSortRecursive_12350(int* p, int a, int b, unsig
 
 extern "C" int sub_140c0eeb0(hkp3AxisSweep* self, NodeList* nodes, Out3* out) {
     int cap = 2 * nodes->size + 2;
-    int* store = (int*)((Struct_140c0eeb0_out*)out)->unk30;
+    int* store = (int*)((Struct_140c0eeb0_out*)out)->inlineStorage;
     Arr* a0 = 0;
     Arr* a1 = 0;
     Arr* a2 = 0;

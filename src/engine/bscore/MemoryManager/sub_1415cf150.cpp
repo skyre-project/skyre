@@ -17,7 +17,7 @@ namespace {
 // Struct_1415cf150_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415cf150_obj {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* items;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415cf150_obj) == 0x10, "Struct_1415cf150_obj layout");
 }
@@ -56,7 +56,7 @@ extern "C" void sub_1415cf150(int code /* src: GUESS (high) */, Struct_1415cf150
         return;
     MarketplaceCategory_Clear(item);
     Struct_1415cf150_obj* obj = (Struct_1415cf150_obj*)ctx->unk00;  // src: GUESS (low)
-    Opaque_1415cf150_p* p = (Opaque_1415cf150_p*)obj->unk08;  // src: GUESS (low)
+    Opaque_1415cf150_p* p = (Opaque_1415cf150_p*)obj->items;  // src: GUESS (low)
     if (!p)
         return;
     MarketplaceCategory_AddItems(item, p, 0, true);

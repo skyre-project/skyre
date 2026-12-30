@@ -9,7 +9,7 @@ namespace {
 // Struct_1410cf530_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410cf530_v8 {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long constraint;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410cf530_v8) == 0x10, "Struct_1410cf530_v8 layout");
 }
@@ -41,7 +41,7 @@ extern "C" long long sub_1410cf530(char* newChild /* src: GUESS (medium) */, cha
         if (ofType) {
             hkConstraintCinfo_SetData((char*)ofType, newChild);
             (*(void (**)(char*, int, char*))(*(char**)ofType + 8))((char*)ofType, 0, a2);
-            unk08 = ofType->unk08;
+            unk08 = ofType->constraint;
             hkReferencedObject_AddReference((char*)unk08);
             (*(void (**)(char*, int))(*(char**)ofType))((char*)ofType, 1);
         }

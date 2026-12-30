@@ -914,7 +914,7 @@ void ActorEquipManager::ProcessEquipChange(Actor* actor /* src: GUESS (medium) *
         if (((bool (*)(BGSEquipSlot* p))BGSEquipSlot_IsHandedSlot)(target)) {
             ((void (*)(Actor* self, BGSEquipSlot* arg))Actor_StoreReplacedItemType)(actor, target);
             ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (low)
-            if (!tls->unk680) {
+            if (!tls->slotCurrentlyBeingReplaced) {
                 unsigned int actorFlags = actor->actorState2.weaponState;  // src: GUESS (low)
                 bool playAnim = (actorFlags & 0xe0) >= 0x60 || (actorFlags & 0xe0) == 0x40;  // src: GUESS (low)
                 actor->OnItemEquipped(playAnim);

@@ -10,7 +10,7 @@
 namespace {
 // Struct_140d06ac0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d06ac0_a1 {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned int refCount;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     void* ownerLib;                        // 10  src: GUESS (low)
@@ -44,9 +44,9 @@ struct ResReq {
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_140d06ac0(GFxResourceWeakLib* self, GFxResourceLib* ownerLib /* src: GUESS (medium) */) {
     Struct_140d06ac0_a1* weakLibBase = (Struct_140d06ac0_a1*)self;
-    weakLibBase->unk00 = GRefCountImplCore_vftable;
+    weakLibBase->vtbl = GRefCountImplCore_vftable;
     weakLibBase->refCount = 1;
-    weakLibBase->unk00 = GFxResourceWeakLib_vftable;
+    weakLibBase->vtbl = GFxResourceWeakLib_vftable;
     GLock_ctor(&weakLibBase->lock, 0);
     weakLibBase->unk40 = 0;
     weakLibBase->imageHeap = 0;

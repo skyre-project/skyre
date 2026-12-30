@@ -9,7 +9,7 @@ namespace {
 // Struct_1415e3d60_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415e3d60_node {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char handler[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415e3d60_node) == 0x18, "Struct_1415e3d60_node layout");
 }
@@ -55,7 +55,7 @@ extern "C" void sub_1415e3d60(int a1) {
     {
         FnObj fnObj((void*)sub_1415e3ad0);  // src: GUESS (low)
         node = (Struct_1415e3d60_node*)MakeNode(fnObj, 0xe);
-        nodePayload = &node->unk10;
+        nodePayload = &node->handler;
     }
     g_MemoryManager_InitAllocatorNodes_ptr = nodePayload;
     // Swap in the new node and release the previous one, if any

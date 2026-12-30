@@ -7,7 +7,7 @@ namespace {
 // Struct_140eaeed0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140eaeed0_self {
     unsigned char _pad_0[0x24];
-    unsigned int unk24;  // 24
+    unsigned int isSuspended;  // 24  src: GUESS (medium)
     unsigned char _pad_28[0x8];
     void* threadHandle;  // 30  src: GUESS (low)
 };
@@ -21,6 +21,6 @@ extern "C" int sub_140eaeed0(Struct_140eaeed0_self* self) {
     if (!threadHandle) return -1;
     int prevCount = (int)SuspendThread(threadHandle);  // src: GUESS (high) (previous suspend count per comment)
     // Only mark suspended when the call succeeded.
-    if (prevCount != -1) self->unk24 = 1;
+    if (prevCount != -1) self->isSuspended = 1;
     return prevCount;  // src: GUESS (low)
 }

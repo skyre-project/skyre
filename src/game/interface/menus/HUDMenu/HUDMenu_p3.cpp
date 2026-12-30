@@ -21,7 +21,7 @@ namespace {
 // Struct_14093be70_DAT_143204b30: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14093be70_DAT_143204b30 {
     unsigned char _pad_0[0x98];
-    unsigned char unk98[0x8];  // 98  src: SHAPE (embedded object: address only)
+    unsigned char gamepadEvents[0x8];  // 98  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14093be70_DAT_143204b30) == 0xA0, "Struct_14093be70_DAT_143204b30 layout");
 }
@@ -57,7 +57,7 @@ namespace {
 // Struct_1409361f0_threadData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409361f0_threadData {
     unsigned char _pad_0[0x768];
-    int memoryTag;  // 768  src: GUESS (medium)
+    int memContext;  // 768  // src: LE_MAP (etMemContextS)
     unsigned char _pad_76C[0x4];
 };
 static_assert(sizeof(Struct_1409361f0_threadData) == 0x770, "Struct_1409361f0_threadData layout");
@@ -93,7 +93,7 @@ HUDMenu* HUDMenu::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
         BSTArrayHeapAllocator_Deallocate(&this->objects);  // src: GUESS (low)
         this->objects.size = 0;
     }
-    BSTEventSource_BSRemoteGamepadEvent_UnregisterSink(((Struct_14093be70_DAT_143204b30*)g_Main_ctor_ptr)->unk98, &static_cast<BSTEventSinkT<BSRemoteGamepadEvent>&>(*this));  // src: GUESS (low)
+    BSTEventSource_BSRemoteGamepadEvent_UnregisterSink(((Struct_14093be70_DAT_143204b30*)g_Main_ctor_ptr)->gamepadEvents, &static_cast<BSTEventSinkT<BSRemoteGamepadEvent>&>(*this));  // src: GUESS (low)
     MenuEventSource_RemoveListener(&ControlMap_pInstance->sinks, &static_cast<BSTEventSinkT<UserEventEnabledEvent>&>(*this));  // src: GUESS (low)
     g_HUDMenu_dtor_33000_flag = 0;
     if ((this->root.type >> 6) & 1) {
@@ -180,21 +180,21 @@ long long HUDMenu::ReinitializeHUD() {
         // Per-thread block from the TLS slot; its +0x768 field holds the active tag.
         Struct_1409361f0_threadData* threadData = (Struct_1409361f0_threadData*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
         // Save the previous tag so it can be restored after both messages are posted.
-        int savedTag = threadData->memoryTag;  // src: GUESS (medium)
-        threadData->memoryTag = 0x46;
+        int savedTag = threadData->memContext;  // src: GUESS (medium)
+        threadData->memContext = 0x46;
         HUDData* entry = g_pUIMessageQueue->CreateUIMessageData((void**)(&g_pInterfaceStrings->hudData));  // src: GUESS (medium)
         if (entry) {
             entry->type = 0x20;
             g_pUIMessageQueue->AddMessage(&g_pInterfaceStrings->hudMenu, 0, entry);
         }
-        threadData->memoryTag = 0x46;
+        threadData->memContext = 0x46;
         entry = g_pUIMessageQueue->CreateUIMessageData((void**)(&g_pInterfaceStrings->hudData));
         returnValue = (long long)entry;
         if (entry) {
             entry->type = 0x22;
             g_pUIMessageQueue->AddMessage(&g_pInterfaceStrings->hudMenu, 0, entry);
         }
-        threadData->memoryTag = savedTag;
+        threadData->memContext = savedTag;
     }
     return returnValue;  // src: GUESS (low)
 }

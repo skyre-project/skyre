@@ -14,7 +14,7 @@ extern "C" char sub_140333260(TESObjectREFR* self /* src: GUESS (low) */, s64 un
     ModuleTlsBlock** tlsBlocks = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium) TLS block array
     *outValue = 0;
     // TLS flag at +0x600 gates the debug log
-    if (tlsBlocks[tlsIndex]->unk600)
+    if (tlsBlocks[tlsIndex]->systemOutput)
         ConsoleLog_PrintLine(g_pConsoleLog, "GetIsCreature >> %0.2f", 0.0);
     return 1;
 }

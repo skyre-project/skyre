@@ -15,7 +15,7 @@ struct Opaque_141295360_userField;
 namespace {
 // Struct_141295360_req: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141295360_req {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x40];
     unsigned char callback[0x40];          // 48  src: GUESS (medium)
     void* dlContext;                        // 88  src: GUESS (low)
@@ -447,7 +447,7 @@ uint64_t BSPlatform__BSBNETFile__marketplaceDownload::DownloadFile(const char* b
             Struct_141295360_req* req = (Struct_141295360_req*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x90, 0, false);
             if (req) {
                 ((BSPlatform__BSAsyncRequestBase*)req)->BSAsyncRequestBase((void**)&dr);
-                req->unk00 = vtbl_141ad16e8;
+                req->vtbl = vtbl_141ad16e8;
                 FuncBuf* dstFn = (FuncBuf*)&req->callback;
                 dstFn->impl = nullptr;
                 void* srcImpl = callback->impl;
@@ -464,7 +464,7 @@ uint64_t BSPlatform__BSBNETFile__marketplaceDownload::DownloadFile(const char* b
                         }
                     }
                 }
-                req->unk00 = vtbl_141ad3d70;
+                req->vtbl = vtbl_141ad3d70;
                 req->dlContext = dlCtx;
             } else {
                 req = nullptr;

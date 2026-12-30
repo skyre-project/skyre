@@ -37,7 +37,7 @@ namespace {
 // Struct_140c61120_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c61120_self {
     unsigned char _pad_0[0x28];
-    int unk28;  // 28
+    int elementSize;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c61120_self) == 0x2C, "Struct_140c61120_self layout");
 }
@@ -123,7 +123,7 @@ int VecArrayImplementation::getSize() {
 long long VecArrayImplementation::getType_140c61120() {
     SKD_FN(140c61120);
     ArrayOfTuplesImplementation* self = (ArrayOfTuplesImplementation*)this;
-    int elemSize = ((Struct_140c61120_self*)self)->unk28;  // src: GUESS (high)
+    int elemSize = ((Struct_140c61120_self*)self)->elementSize;  // src: GUESS (high)
     if (elemSize == 4)
         return 4;
     if (elemSize == 12)

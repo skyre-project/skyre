@@ -48,7 +48,7 @@ namespace {
 struct Struct_14117e640_reader {
     unsigned char _pad_0[0x200];
     void* readPosition;                 // 200  // src: FO4_PDB (confidence: high) (BSStreamParser<wchar_t>::pReadPosition)
-    void* unk208;                       // 208
+    void* stream;                       // 208  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14117e640_reader) == 0x210, "Struct_14117e640_reader layout");
 }
@@ -194,7 +194,7 @@ void BSScaleformTranslator::AddTranslations(void* reader__p) {
     WStr key = {0, 0, 0, 0};  // src: GUESS (medium)
     WStr val = {0, 0, 0, 0};  // src: GUESS (medium)
     reader->readPosition = reader;
-    char* stream = (char*)reader->unk208;  // src: GUESS (medium)
+    char* stream = (char*)reader->stream;  // src: GUESS (medium)
     if (((BSStreamParserData*)stream)->Begin()) {
         for (;;) {
             bool haveKey = false;  // src: GUESS (medium)
@@ -227,7 +227,7 @@ void BSScaleformTranslator::AddTranslations(void* reader__p) {
             continue;
         done_stream: {
             // close the stream reader before leaving the loop
-            BSStreamParserData* streamObj = (BSStreamParserData*)reader->unk208;  // src: GUESS (medium) [retyped vcall BSStreamParserData: GUESS (confidence: medium), read off the code]
+            BSStreamParserData* streamObj = (BSStreamParserData*)reader->stream;  // src: GUESS (medium) [retyped vcall BSStreamParserData: GUESS (confidence: medium), read off the code]
             streamObj->End();
             reader->readPosition = 0;
         } break;

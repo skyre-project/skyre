@@ -17,7 +17,7 @@ static_assert(sizeof(Struct_140b148a0_a_2) == 0xC0, "Struct_140b148a0_a_2 layout
 namespace {
 // Struct_140b148a0_a: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b148a0_a {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned int memSizeAndFlags;                 // 08  src: GUESS (low) (field of hkbProxyModifier)
     unsigned char _pad_C[0x4];
     long long variableBindingSet;                    // 10  src: GUESS (low) (field of hkbProxyModifier)
@@ -87,13 +87,13 @@ extern "C" char* sub_140b148a0(Struct_140b148a0_a* a) {
     a->unk20 = 0;
     a->unk24 = 0x80000000u;
     a->areBindablesCached = 0;
-    a->unk00 = hkbNode_vftable;
+    a->vtbl = hkbNode_vftable;
     a->userData = 0;
     hkStringPtr_ctor_a76c0((char*)&a->name);
     a->id = 0xFFFF;
     a->cloneState = 0;
     a->enable = 1;
-    a->unk00 = hkbProxyModifier_vftable;
+    a->vtbl = hkbProxyModifier_vftable;
     a->proxyInfo = 0x3F800000LL;
     a->unk58 = 0x3DCCCCCDu;
     a->unk70 = 0x3D4CCCCDu;

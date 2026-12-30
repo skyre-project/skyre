@@ -45,7 +45,7 @@ namespace {
 // Struct_141204570_aspRequest: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_141204570_aspRequest {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08
+    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
 };
 }
 
@@ -69,7 +69,7 @@ namespace {
 // Struct_1412055e0_data_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1412055e0_data_el {
     unsigned char unk00[0x8];           // 00
-    unsigned char unk08;                // 08
+    unsigned char isLoaded;                // 08  src: GUESS (medium)
     unsigned char _pad_9[0x3];          // 09
 };
 }
@@ -113,7 +113,7 @@ namespace {
 // Struct_1412055e0_rec: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1412055e0_rec {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char isLoaded[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412055e0_rec) == 0x10, "Struct_1412055e0_rec layout");
 }
@@ -231,9 +231,9 @@ namespace {
 // Struct_141205880_prevRec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141205880_prevRec {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* linkedIds;  // 18  src: GUESS (low)
     unsigned char _pad_20[0x2];
-    unsigned short unk22;  // 22
+    unsigned short linkedIdCount;  // 22  src: GUESS (low)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_141205880_prevRec) == 0x28, "Struct_141205880_prevRec layout");
@@ -980,7 +980,7 @@ struct BSNavmesh;
 namespace {
 // Struct_141209550_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141209550_data_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char vertexIndices[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_8[0x8];
 };
 static_assert(sizeof(Struct_141209550_data_el) == 0x10, "Struct_141209550_data_el layout");
@@ -1050,7 +1050,7 @@ BSPathBuilder* BSPathBuilder::Construct(PathingRequest** aspRequest /* name src:
     *(void**)this = BSPathBuilder_vftable;
     this->request = *aspRequest;
     if (*aspRequest)
-        _InterlockedIncrement((volatile long*)&((Struct_141204570_aspRequest*)(*aspRequest))->unk08[0]);
+        _InterlockedIncrement((volatile long*)&((Struct_141204570_aspRequest*)(*aspRequest))->refCount[0]);
     *(void**)&this->solution = (void*)*aspSolution;
     if (*aspSolution)
         _InterlockedIncrement(*aspSolution);
@@ -1375,8 +1375,8 @@ unsigned char BSPathBuilder::BuildDetailedPathForLoadedVirtualNodes() {
         if (arr.size) {
             for (;;) {
                 unsigned* rec = (unsigned*)&((Struct_1412055e0_data_el*)arr.data)[i];  // src: GUESS (medium) (current 12-byte pair record)
-                if (*((unsigned char*)((Struct_1412055e0_rec*)rec)->unk08)) {
-                    if (i && ((Struct_1412055e0_data_el*)arr.data)[(i - 1)].unk08 && !fallbackOk) {
+                if (*((unsigned char*)((Struct_1412055e0_rec*)rec)->isLoaded)) {
+                    if (i && ((Struct_1412055e0_data_el*)arr.data)[(i - 1)].isLoaded && !fallbackOk) {
                         this->solution->isIncomplete = 1;
                         result = 0;
                         break;
@@ -1527,9 +1527,9 @@ unsigned char BSPathBuilder::FindVirtualNodeSegments(void* outSpans__p) {
                                 unsigned short k = 0;  // src: GUESS (low)
                                 int val;  // src: GUESS (low)
                                 do {
-                                    if (k >= prevRec->unk22)
+                                    if (k >= prevRec->linkedIdCount)
                                         break;
-                                    uint32_t* arr32 = (uint32_t*)prevRec->unk18;  // src: GUESS (low)
+                                    uint32_t* arr32 = (uint32_t*)prevRec->linkedIds;  // src: GUESS (low)
                                     val = arr32 ? arr32[k] : 0;
                                     found = (val == key);
                                     ++k;
@@ -2371,7 +2371,7 @@ bool BSPathBuilder::FindNearestOpenEdge(char* location /* src: GUESS (medium) */
                 long long edgePts[2];
                 BSNavmesh_GetEdgeVertices_df780(mesh, edgePts, tri, edgeIdx);
 
-                unsigned short* triPtr = (unsigned short*)((Struct_141209550_data_el*)mesh->triangles.data)[tri].unk00;
+                unsigned short* triPtr = (unsigned short*)((Struct_141209550_data_el*)mesh->triangles.data)[tri].vertexIndices;
                 float* verts = (float*)mesh->vertices.data;
                 size_t firstVertOffset = 3ULL * triPtr[0];
                 Vec3 center;

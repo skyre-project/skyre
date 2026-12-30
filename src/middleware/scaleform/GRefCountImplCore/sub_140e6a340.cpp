@@ -10,7 +10,7 @@ namespace {
 // Struct_140e6a340_a2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e6a340_a2 {
     unsigned char _pad_0[0x28];
-    unsigned long long unk28;  // 28
+    unsigned long long colorMapCount;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e6a340_a2) == 0x30, "Struct_140e6a340_a2 layout");
 }
@@ -30,7 +30,7 @@ extern "C" void* sub_140e6a340(GImage* self, GImageBase* source) {
             self->Height = source->Height;
             self->Pitch = source->Pitch;
             self->MipMapCount = source->MipMapCount;
-            GArrayData_Resize_6baa0((char*)&self->ColorMap, (((Struct_140e6a340_a2*)source)->unk28));
+            GArrayData_Resize_6baa0((char*)&self->ColorMap, (((Struct_140e6a340_a2*)source)->colorMapCount));
             unsigned long long i = 0;
             for (; i < ((unsigned long long)self->colorMapSize); ++i)
                 *&((unsigned int*)(*(char**)&self->ColorMap))[i] =

@@ -16,7 +16,7 @@ namespace {
 // Struct_14022cd20_actor: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14022cd20_actor {
     unsigned char _pad_0[0x200];
-    unsigned int unk200;  // 200
+    unsigned int equippedWeight;  // 200  src: GUESS (low) (field of Actor)
 };
 static_assert(sizeof(Struct_14022cd20_actor) == 0x204, "Struct_14022cd20_actor layout");
 }
@@ -203,6 +203,6 @@ extern "C" void sub_14022cd20(Changes* self, Entry* entry /* src: GUESS (medium)
     if (ownerRef) {
         // only actor-type owners (type byte 0x1A == '>') carry the +0x200 cached value
         char* actor = *(char*)&ownerRef->formType == '>' ? (char*)ownerRef : 0;  // src: GUESS (medium)
-        if (actor) ((Struct_14022cd20_actor*)actor)->unk200 = 0xbf800000;
+        if (actor) ((Struct_14022cd20_actor*)actor)->equippedWeight = 0xbf800000;
     }
 }

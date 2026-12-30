@@ -30,7 +30,7 @@ namespace {
 // Struct_1405c41b0_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405c41b0_ref {
     unsigned char _pad_0[0xA0];
-    unsigned char unkA0[0x8];  // A0  src: SHAPE (embedded object: address only)
+    unsigned char magicTarget[0x8];  // A0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405c41b0_ref) == 0xA8, "Struct_1405c41b0_ref layout");
 }
@@ -249,7 +249,7 @@ void CloakEffect::ApplyAreaEffects(float afSecondsElapsed /* name src: FO4_PDB *
                 CloakFunctor cb(vtbl_1418f6748, (void*)costliestEffect);
                 uint32_t count = item->effects.size;
                 if (count) {
-                    MagicTarget* magicTarget = (MagicTarget*)&ref->unkA0;
+                    MagicTarget* magicTarget = (MagicTarget*)&ref->magicTarget;
                     uint32_t idx = 0;
                     do {
                         void** effects = (void**)item->effects.data;
@@ -315,7 +315,7 @@ CloakEffect* CloakEffect::DeletingDtor(unsigned int flags) {
 CloakEffect* CloakEffect::Instantiate(TESObjectREFR* initArg1 /* src: GUESS (low) */, MagicItem* initArg2 /* src: GUESS (low) */, long long initArg3 /* src: GUESS (low) */) {
     SKD_FN(1405c4070);
     ModuleTlsBlock** threadLocals = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium)
-    int* tagSlot = (int*)&threadLocals[g_tls_index]->allocTag;  // src: GUESS (medium)
+    int* tagSlot = (int*)&threadLocals[g_tls_index]->memContext;  // src: GUESS (medium)
     TagScope tagGuard(tagSlot);  // src: GUESS (medium)
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);

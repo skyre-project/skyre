@@ -10,8 +10,8 @@ struct MemoryManager;
 namespace {
 // Struct_140ee9880_block: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ee9880_block {
-    unsigned long long unk00;           // 00
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
+    unsigned long long count;           // 00  src: GUESS (medium)
+    unsigned char entries[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ee9880_block) == 0x10, "Struct_140ee9880_block layout");
 }
@@ -36,8 +36,8 @@ extern "C" void* sub_140ee9880(unsigned int count /* src: GUESS (medium) */) {
     Struct_140ee9880_block* block = (Struct_140ee9880_block*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, allocSize, 0, 0);  // src: GUESS (medium) raw allocation
     if (!block)
         return 0;
-    block->unk00 = count64;
-    void* data = &block->unk08;  // src: GUESS (high) payload starts after the count header
+    block->count = count64;
+    void* data = &block->entries;  // src: GUESS (high) payload starts after the count header
     EHVectorConstructorIterator(data, 8, count64, (void(__cdecl*)(void*)) & BSFixedString_ctor_9a7d0, &BSFixedString_Release);  // src: GUESS (low)
     return data;  // src: GUESS (low)
 }

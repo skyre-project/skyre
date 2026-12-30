@@ -8,7 +8,7 @@ namespace {
 // Struct_1405fa470_DAT_1432049c0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405fa470_DAT_1432049c0 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char requestList[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405fa470_DAT_1432049c0) == 0x10, "Struct_1405fa470_DAT_1432049c0 layout");
 }
@@ -40,6 +40,6 @@ extern "C" void sub_1405fa470(int heapSlot /* src: GUESS (low) */, long long tar
     } o;
     static_assert(sizeof(o) >= 0x30, "retail record");
     BSStringRecord_InitEmpty(&o);
-    if (BNETRequestList_Take(((Struct_1405fa470_DAT_1432049c0*)g_pRequester)->unk08, (void*)target, &o))
+    if (BNETRequestList_Take(((Struct_1405fa470_DAT_1432049c0*)g_pRequester)->requestList, (void*)target, &o))
         sub_1405f9000(g_pRequester, heapSlot, &o, (void*)extra);
 }

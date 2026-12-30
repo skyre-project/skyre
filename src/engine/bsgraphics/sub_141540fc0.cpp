@@ -6,8 +6,8 @@
 namespace {
 // Struct_141540fc0_state: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141540fc0_state {
-    void* unk00;                        // 00
-    char unk08;                         // 08
+    void* shader;                        // 00  src: GUESS (medium)
+    char isEnabled;                         // 08  src: GUESS (medium)
     unsigned char _pad_9[0x7];
 };
 static_assert(sizeof(Struct_141540fc0_state) == 0x10, "Struct_141540fc0_state layout");
@@ -26,7 +26,7 @@ extern "C" long long BSImagespaceShader_Render_65090(void* self, void* a2);  // 
 // sub_1410155b0 is BSGraphics::Renderer::SetRenderTarget (known name, comment only)
 extern "C" unsigned int sub_141540fc0(Struct_141540fc0_state* state /* src: GUESS (low) */, int index /* src: GUESS (low) */, unsigned int value /* src: GUESS (low) */) {
     // state+8 gates the whole update; when clear, return the index unchanged
-    if (!state->unk08)
+    if (!state->isEnabled)
         return index;
     unsigned int flagsBefore = g_BSGraphics_Renderer_Init_07b70_index;  // src: GUESS (medium)
     if (g_BSGraphics_Renderer_Init_07b70_ptr != g_BSImagespaceShader_qword) {
@@ -39,7 +39,7 @@ extern "C" unsigned int sub_141540fc0(Struct_141540fc0_state* state /* src: GUES
         g_BSGraphics_Renderer_Init_07b70_index = flagsBefore | 2;
     }
     BSGraphics_Renderer_SetRenderTarget(BSGraphics_gRenderTargetManager, 0, value, 3, 1);  // src: GUESS (low)
-    BSImagespaceShader_Render_65090(state->unk00, 0);
+    BSImagespaceShader_Render_65090(state->shader, 0);
     unsigned int flagsAfter = g_BSGraphics_Renderer_Init_07b70_index;  // src: GUESS (medium)
     if (g_BSGraphics_Renderer_Init_07b70_ptr) {
         flagsAfter = g_BSGraphics_Renderer_Init_07b70_index | 1;

@@ -18,7 +18,7 @@ static_assert(sizeof(Struct_1407999d0_vftable) == 0x78, "Struct_1407999d0_vftabl
 namespace {
 // Struct_1407999d0_lookupCtx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407999d0_lookupCtx {
-    void* unk00;  // 00
+    void* controller;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407999d0_lookupCtx) == 0x8, "Struct_1407999d0_lookupCtx layout");
 }
@@ -111,7 +111,7 @@ extern "C" void sub_1407999d0(Struct_1407999d0_lookupCtx* lookupCtx /* src: GUES
             }
 
             SmartPtr obj;
-            if (!MovementControllerAI_GetMovementArbiter(lookupCtx->unk00, &name, &obj.p)) {
+            if (!MovementControllerAI_GetMovementArbiter(lookupCtx->controller, &name, &obj.p)) {
                 RefObject* created = nullptr;
                 if (MovementControllerAI_LoadSet_guard > boot_tls2a08) {
                     crt_Init_thread_header(&MovementControllerAI_LoadSet_guard);

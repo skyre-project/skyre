@@ -6,7 +6,7 @@ namespace {
 // Struct_1415e1dd0_n1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1415e1dd0_n1 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char handler[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415e1dd0_n1) == 0x18, "Struct_1415e1dd0_n1 layout");
 }
@@ -35,7 +35,7 @@ extern "C" void sub_1415e1dd0() {
     {
         FnObj f((void*)sub_1415e1db0);  // src: GUESS (high) (wrapper for sub_1415e1db0)
         firstNode = (Opaque_1415bb9b0_lastPtrA*)MakeNode(f, 0x11);
-        firstPayload = ((Struct_1415e1dd0_n1*)firstNode)->unk10;
+        firstPayload = ((Struct_1415e1dd0_n1*)firstNode)->handler;
     }
     // publish the new node and release the previous one, if any
     g_MemoryManager_Shutdown_bb9b0_ptr_5 = firstPayload;
@@ -47,7 +47,7 @@ extern "C" void sub_1415e1dd0() {
     {
         FnObj f((void*)sub_1415e1d90);  // src: GUESS (high) (wrapper for sub_1415e1d90)
         secondNode = (Opaque_1415bb9b0_lastPtrB*)MakeNode(f, 0x12);
-        secondPayload = ((Struct_1415e1dd0_n1*)secondNode)->unk10;
+        secondPayload = ((Struct_1415e1dd0_n1*)secondNode)->handler;
     }
     // same swap-and-release for the second slot
     g_MemoryManager_Shutdown_bb9b0_ptr_3 = secondPayload;

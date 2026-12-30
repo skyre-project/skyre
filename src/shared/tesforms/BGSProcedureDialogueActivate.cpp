@@ -66,7 +66,7 @@ namespace {
 // Struct_140462a20_inner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140462a20_inner {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* location;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140462a20_inner) == 0x10, "Struct_140462a20_inner layout");
 }
@@ -205,11 +205,11 @@ void BGSProcedureDialogueActivate::InitExecState(__int64** ctx /* src: GUESS (lo
                     IAIWorldLocation* cur2 = cacheEntry->location;  // src: GUESS (low)
                     if (!cur2 || !cur2->IsValid()) {
                         ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];
-                        unsigned savedFlag = tls->allocTag;  // src: GUESS (low)
-                        tls->allocTag = 0x73;
+                        unsigned savedFlag = tls->memContext;  // src: GUESS (low)
+                        tls->memContext = 0x73;
                         IAIWorldLocation_Destroy((void**)cacheEntry->location);
                         *(long long*)&cacheEntry->location = (__int64)BGSAIWorldLocationRefRadius_Allocate((char**)guard.v, 128.0f);
-                        tls->allocTag = savedFlag;
+                        tls->memContext = savedFlag;
                     }
                 }
                 Struct_140462800_flagsObj* flagsObj = (Struct_140462800_flagsObj*)BGSProcedureBase_ParameterArray_GetParam((char*)&this->parameters, 2u, (*ctx)[2]);  // src: GUESS (low)
@@ -225,12 +225,12 @@ void BGSProcedureDialogueActivate::InitExecState(__int64** ctx /* src: GUESS (lo
 __int64 BGSProcedureDialogueActivate::InitActorLocation(Struct_140462a20* activateRef /* src: GUESS (low) */, void* dest /* src: GUESS (low) */) {
     SKD_FN(140462a20);
     Struct_140462a20_inner* inner = (Struct_140462a20_inner*)activateRef->execState;  // src: GUESS (low)
-    Opaque_140462a20_target* target = (Opaque_140462a20_target*)inner->unk08;  // src: GUESS (medium)
+    Opaque_140462a20_target* target = (Opaque_140462a20_target*)inner->location;  // src: GUESS (medium)
     if (target)
         return BGSVisitProceduresInitActorLocation_SetInitialLocation(dest, target);
     // Target missing: let the object resolve it (vfunc slot 0x48 = vf9), then recheck.
     __int64 result = ((__int64 (*)(void*, void*))(*(const BGSProcedureDialogueActivate_vtbl**)this)->InitExecState)(this, activateRef);
-    target = (Opaque_140462a20_target*)inner->unk08;
+    target = (Opaque_140462a20_target*)inner->location;
     if (target)
         return BGSVisitProceduresInitActorLocation_SetInitialLocation(dest, target);
     return result;

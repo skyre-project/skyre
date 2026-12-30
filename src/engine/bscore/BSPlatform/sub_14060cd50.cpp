@@ -9,8 +9,8 @@
 namespace {
 // Struct_14060cd50_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14060cd50_arr {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* entries;                        // 00  src: GUESS (medium)
+    unsigned int capacity;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_14060cd50_arr) == 0x10, "Struct_14060cd50_arr layout");
@@ -89,10 +89,10 @@ extern "C" unsigned int sub_14060cd50(const char* dirPath /* src: GUESS (medium)
                             allocFunctor[1] = arr;
                             unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)((__int64)arr + 0x10),  // src: GUESS (medium) (index of new slot)
                                                                          (IAllocatorFunctor*)allocFunctor,
-                                                                         arr->unk08, 8);
+                                                                         arr->capacity, 8);
                             allocFunctor[0] = BSTArrayBase_IAllocatorFunctor_vftable;
                             if (idx != 0xFFFFFFFF)
-                                BSFixedString_ctor_b0f90(((char**)arr->unk00 + (unsigned long long)idx), path);
+                                BSFixedString_ctor_b0f90(((char**)arr->entries + (unsigned long long)idx), path);
                         }
                     }
                 }

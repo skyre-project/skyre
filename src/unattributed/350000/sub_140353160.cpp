@@ -11,7 +11,7 @@ namespace {
 // Struct_140353160_child: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140353160_child {
     unsigned char _pad_0[0x153];
-    unsigned char unk153;  // 153
+    unsigned char flags;  // 153  src: GUESS (medium)
     unsigned char _pad_154[0x4];
 };
 static_assert(sizeof(Struct_140353160_child) == 0x158, "Struct_140353160_child layout");
@@ -34,8 +34,8 @@ extern "C" char sub_140353160(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, 
                     if (node) {
                         Struct_140353160_child* child = (Struct_140353160_child*)(*(void* (**)(void*))(*(char**)node + 0x28))(node);  // src: GUESS (medium) vtable slot 0x28 lookup
                         if (child) {
-                            child->unk153 &= 0xF9;
-                            child->unk153 |= 9;
+                            child->flags &= 0xF9;
+                            child->flags |= 9;
                         }
                     }
                 }

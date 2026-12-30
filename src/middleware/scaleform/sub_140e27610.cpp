@@ -12,7 +12,7 @@ namespace {
 // Struct_140e27610_unk68: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e27610_unk68 {
     unsigned char _pad_0[0x24];
-    unsigned int unk24;  // 24
+    unsigned int renderFlags;  // 24  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e27610_unk68) == 0x28, "Struct_140e27610_unk68 layout");
 }
@@ -88,7 +88,7 @@ extern "C" void sub_140e27610(GFxShapeBase* self, GFxDisplayContext* context, GF
         float* pixelScale = ((float* (*)(void*))((void**)(*(void**)inst))[0xa8 / 8])(inst);
         pass = pixelScale[0x35] >= worldBounds[1] && worldBounds[3] >= pixelScale[0x33] && worldBounds[2] >= pixelScale[0x32] && pixelScale[0x34] >= worldBounds[0];
         if (!pass)
-            pass = (((Struct_140e27610_unk68*)(*(void**)&context->pRenderConfig))->unk24 & 0x100) != 0;
+            pass = (((Struct_140e27610_unk68*)(*(void**)&context->pRenderConfig))->renderFlags & 0x100) != 0;
     }
     if (pass) {
         if (self->shapeFlags & 0x40)

@@ -6,7 +6,7 @@ namespace {
 // Struct_1409e7970_variantArr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409e7970_variantArr {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* variables;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409e7970_variantArr) == 0x10, "Struct_1409e7970_variantArr layout");
 }
@@ -37,13 +37,13 @@ char SkyrimVM__SleepStartEventFunctor::BuildArguments(char* variantArr /* src: G
         VGuard g;
         g.v.tag = 4;
         g.v.val = *(uint32_t*)&this->startTime;
-        BSScript_Variable_Assign(((Struct_1409e7970_variantArr*)variantArr)->unk08, &g.v);
+        BSScript_Variable_Assign(((Struct_1409e7970_variantArr*)variantArr)->variables, &g.v);
     }
     {
         VGuard g;
         g.v.tag = 4;
         g.v.val = *(uint32_t*)&this->desiredStopTime;
-        BSScript_Variable_Assign((char*)*(char**)&((Struct_1409e7970_variantArr*)variantArr)->unk08 + 0x10, &g.v);
+        BSScript_Variable_Assign((char*)*(char**)&((Struct_1409e7970_variantArr*)variantArr)->variables + 0x10, &g.v);
     }
     return 1;
 }

@@ -9,7 +9,7 @@ namespace {
 // Struct_1404c0b40_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404c0b40_refObj {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1404c0b40_refObj) == 0x10, "Struct_1404c0b40_refObj layout");
@@ -29,7 +29,7 @@ extern "C" void sub_1404c0b40(clib::BSTArray<void>* arr /* src: GUESS (medium) *
         do {
             // each slot holds a refcounted object; drop one ref and destroy at zero
             Struct_1404c0b40_refObj* refObj = (Struct_1404c0b40_refObj*)*(char**)entry;  // src: GUESS (medium)
-            if (refObj && _InterlockedExchangeAdd((volatile long*)&refObj->unk08, -1) == 1)
+            if (refObj && _InterlockedExchangeAdd((volatile long*)&refObj->refCount, -1) == 1)
                 ((PolymorphicObject*)refObj)->DeletingDtor(1);
             entry += 16;
             --remaining;

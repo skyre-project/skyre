@@ -194,7 +194,7 @@ namespace {
 // Struct_14099d820_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14099d820_this {
     unsigned char _pad_0[0x30300];
-    unsigned char unk30300[0x8];  // 30300  src: SHAPE (embedded object: address only)
+    unsigned char localMapCamera[0x8];  // 30300  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14099d820_this) == 0x30308, "Struct_14099d820_this layout");
 }
@@ -333,7 +333,7 @@ static_assert(sizeof(Struct_14099d2d0_arr1) == 0x18, "Struct_14099d2d0_arr1 layo
 namespace {
 // Struct_14099e7f0_alloc: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14099e7f0_alloc {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     void* menu;                        // 10  src: GUESS (medium)
@@ -1950,7 +1950,7 @@ void MapMenu::UpdateEdgePan(float scale /* src: GUESS (low) */) {
         char* target;  // src: GUESS (medium)
         if (this->localMapMenu.unk303FC) {
             outX *= fMapLocalCursorPanSpeed_MapMenu;
-            target = (char*)((Struct_14099d820_this*)this)->unk30300;
+            target = (char*)((Struct_14099d820_this*)this)->localMapCamera;
             outY *= fMapLocalCursorPanSpeed_MapMenu;
         } else {
             target = (char*)&this->camera;
@@ -1989,7 +1989,7 @@ void MapMenu::PlaceMarker() {
             Struct_14099e7f0_alloc* refObj;  // src: GUESS (medium) refcounted object handle
             if (alloc) {
                 alloc->refCount = 0;
-                alloc->unk00 = PlacePlayerMarkerCallbackFunctor_vftable;
+                alloc->vtbl = PlacePlayerMarkerCallbackFunctor_vftable;
                 alloc->menu = this;
                 alloc->cursorX = ((Struct_14099e7f0_DAT_143210e38*)g_UIManager_ctor_pMenuCursorState)->cursorX;
                 alloc->cursorY = ((Struct_14099e7f0_DAT_143210e38*)g_UIManager_ctor_pMenuCursorState)->cursorY;

@@ -7,7 +7,7 @@ namespace {
 // Struct_1413a55b0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413a55b0_self {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char capturedState[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1413a55b0_self) == 0x10, "Struct_1413a55b0_self layout");
 }
@@ -27,7 +27,7 @@ struct Guard {
 
 extern "C" long long* sub_1413a55b0(Struct_1413a55b0_self* self, long long* out, void** buffer /* src: GUESS (medium) */, unsigned long long room /* src: GUESS (medium) */) {
     Guard g;
-    long long* v = bnet_std_Functional_ctor_a4230(&g.obj, &self->unk08, buffer, room);
+    long long* v = bnet_std_Functional_ctor_a4230(&g.obj, &self->capturedState, buffer, room);
     out[0] = v[0];
     out[1] = v[1];
     v[0] = 0;

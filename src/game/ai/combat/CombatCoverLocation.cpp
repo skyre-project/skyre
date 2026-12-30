@@ -36,7 +36,7 @@ namespace {
 // Struct_140814a90_DAT_143254a78: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140814a90_DAT_143254a78 {
     unsigned char _pad_0[0x30];
-    void* unk30;  // 30
+    void* coverMap;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140814a90_DAT_143254a78) == 0x38, "Struct_140814a90_DAT_143254a78 layout");
 }
@@ -67,7 +67,7 @@ namespace {
 // Struct_140814d90_DAT_143254a78: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140814d90_DAT_143254a78 {
     unsigned char _pad_0[0x30];
-    char* unk30;  // 30
+    char* coverMap;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140814d90_DAT_143254a78) == 0x38, "Struct_140814d90_DAT_143254a78 layout");
 }
@@ -198,7 +198,7 @@ void* CombatCoverLocation::Destruct() {
     try {
         // Write the vtable pointer before registering, so the manager sees a typed object.
         (*(void**)this) = CombatCoverLocation_vftable;
-        CombatCoverMap_UnreserveCover(((Struct_140814a90_DAT_143254a78*)pCombatManager)->unk30, this);
+        CombatCoverMap_UnreserveCover(((Struct_140814a90_DAT_143254a78*)pCombatManager)->coverMap, this);
         return NiRefObject_dtor_54f30(this);
     } catch (...) {
         throw;
@@ -287,7 +287,7 @@ unsigned int CombatCoverLocation::LoadGame_140814d90(BGSLoadGameBuffer* buf) {
     buf->LoadDataEndian(&this->unk94[0], 4u);
     buf->LoadDataEndian(&this->coverOffset[0], 4u);
 
-    return (unsigned int)(bool)(sub_1408127e0(((Struct_140814d90_DAT_143254a78*)(*(char**)&pCombatManager))->unk30, this));
+    return (unsigned int)(bool)(sub_1408127e0(((Struct_140814d90_DAT_143254a78*)(*(char**)&pCombatManager))->coverMap, this));
 }
 
 // sub_140816c80  name: CombatCoverLocation::GetObjectType  // src: LE_MAP (?GetObjectType@CombatCoverLocation@@UBEIXZ, matched by vtable slot 0x2 of CombatCoverLocation)

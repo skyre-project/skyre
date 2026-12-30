@@ -6,7 +6,7 @@ namespace {
 // Struct_140382b80_ios: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140382b80_ios {
     unsigned char _pad_0[0x58];
-    unsigned char unk58[0x8];  // 58  src: SHAPE (embedded object: address only)
+    unsigned char fillChar[0x8];  // 58  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140382b80_ios) == 0x60, "Struct_140382b80_ios layout");
 }
@@ -97,7 +97,7 @@ extern "C" long long sub_140382b80(long long stream /* src: GUESS (medium) */, c
         if ((get_ios(stream)->flags() & 0x1C0) != 0x40) {
             for (; pad > 0; --pad) {
                 ios_t* ios = get_ios(stream);
-                char fill = *((char*)((Struct_140382b80_ios*)ios)->unk58);
+                char fill = *((char*)((Struct_140382b80_ios*)ios)->fillChar);
                 if (ios->rdbuf()->sputc(fill) == -1) {
                     state = 4;
                     goto done_write;
@@ -109,7 +109,7 @@ extern "C" long long sub_140382b80(long long stream /* src: GUESS (medium) */, c
         } else {
             for (; pad > 0; --pad) {
                 ios_t* ios = get_ios(stream);
-                char fill = *((char*)((Struct_140382b80_ios*)ios)->unk58);
+                char fill = *((char*)((Struct_140382b80_ios*)ios)->fillChar);
                 if (ios->rdbuf()->sputc(fill) == -1) {
                     state = 4;
                     break;

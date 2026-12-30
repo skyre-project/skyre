@@ -6,7 +6,7 @@ namespace {
 // Struct_140914ec0_arr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140914ec0_arr {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140914ec0_arr) == 0x14, "Struct_140914ec0_arr layout");
 }
@@ -31,7 +31,7 @@ extern "C" unsigned sub_140914ec0(Arr* arr /* src: GUESS (medium) */, u64* value
         functor.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
         functor.arr = arr;
         // ReserveSlot returns the new slot index, or 0xFFFFFFFF on failure.
-        index = BSTArrayBase_AddUninitialized(&((Struct_140914ec0_arr*)arr)->unk10, &functor, arr->size, 8);  // src: GUESS (low)
+        index = BSTArrayBase_AddUninitialized(&((Struct_140914ec0_arr*)arr)->count, &functor, arr->size, 8);  // src: GUESS (low)
         if (index != 0xFFFFFFFFu)
             ((unsigned long long*)arr->data)[index] = *value;
     } catch (...) {

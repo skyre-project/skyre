@@ -16,7 +16,7 @@ static_assert(sizeof(Struct_14140a090_a1) == 0x18, "Struct_14140a090_a1 layout")
 namespace {
 // Struct_14140a090_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14140a090_a2 {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
     void* number;  // 10  src: GUESS (medium)
@@ -28,9 +28,9 @@ extern "C" char DAT_141b10648[];
 
 extern "C" void* sub_14140a090(Struct_14140a090_a1* source /* src: GUESS (high) */, Struct_14140a090_a2* dest /* src: GUESS (high) */) {
     (*(void (**)(void*))(*(char**)source + 0x28))(source);
-    dest->unk00 = bnet_CustomData_Value_vftable;
+    dest->vtbl = bnet_CustomData_Value_vftable;
     dest->unk08 = source->unk08;
-    dest->unk00 = bnet_CustomData_Int64Value_vftable;
+    dest->vtbl = bnet_CustomData_Int64Value_vftable;
     dest->number = source->number;
     return dest;
 }

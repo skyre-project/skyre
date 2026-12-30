@@ -7,7 +7,7 @@ namespace {
 struct Struct_14143a690_a2 {
     unsigned char _pad_0[0x8];
     unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+    unsigned char name[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14143a690_a2) == 0x18, "Struct_14143a690_a2 layout");
 }
@@ -36,7 +36,7 @@ extern "C" char sub_14143a690(const char* json /* src: GUESS (low) */, Struct_14
         v10[3] = request;
         result = bnet_Json_ReadNumberMember(v10, (const char*)str, object->unk08, 0, 0);
         if (result)
-            return ReadJsonString_38b80(converterContext, "name", object->unk10, 0, 0);
+            return ReadJsonString_38b80(converterContext, "name", object->name, 0, 0);
     }
     return result;
 }

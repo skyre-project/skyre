@@ -25,7 +25,7 @@ struct TagScope {
 
 extern "C" NiPSysGravityModifier* sub_140f9d5c0() {
     ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium)
-    TagScope tagScope((unsigned*)&tlsBlock->allocTag);  // src: GUESS (high)
+    TagScope tagScope((unsigned*)&tlsBlock->memContext);  // src: GUESS (high)
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     NiPSysGravityModifier* instance = (NiPSysGravityModifier*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x60, 0, false);  // src: GUESS (medium) [retyped instance -> NiPSysGravityModifier: GUESS (confidence: low), read off the code]

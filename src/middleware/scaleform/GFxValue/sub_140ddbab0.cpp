@@ -9,7 +9,7 @@ namespace {
 // Struct_140ddbab0_v5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ddbab0_v5 {
     unsigned char _pad_0[0x96];
-    unsigned short unk96;  // 96
+    unsigned short flags;  // 96  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ddbab0_v5) == 0x98, "Struct_140ddbab0_v5 layout");
 }
@@ -23,11 +23,11 @@ extern "C" __int64 sub_140ddbab0(GFxButtonCharacter* self, unsigned int index /*
     Struct_140ddbab0_v5* character = (Struct_140ddbab0_v5*)*(char**)(result + slotOffset);
     if (character) {
         result = nullptr;
-        if (((unsigned char)*(char*)&character->unk96 >> 7) & 1)
+        if (((unsigned char)*(char*)&character->flags >> 7) & 1)
             result = (char*)character;
         if (result) {
             result = (char*)((*(__int64 (**)(char*))(*(char**)character + 0x118))((char*)character));
-            character->unk96 |= 0x100;
+            character->flags |= 0x100;
             if ((unsigned char)result)
                 result = (char*)((*(__int64 (**)(char*))(*(char**)character + 0x110))((char*)character));
         }

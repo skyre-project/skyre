@@ -5,7 +5,7 @@ namespace {
 // Struct_1410c9a00_hkObject: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410c9a00_hkObject {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char collidableShape[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410c9a00_hkObject) == 0x28, "Struct_1410c9a00_hkObject layout");
 }
@@ -27,7 +27,7 @@ struct Vec4f {
 extern "C" void hkpBoxShape_setHalfExtents(void* self, const void* v);  // 140b37030
 extern "C" void sub_1410c9a00(Struct_1410c9a00_self* self /* src: GUESS (high) */, float* input /* src: GUESS (medium) */) {
     Struct_1410c9a00_hkObject* hkObject = (Struct_1410c9a00_hkObject*)self->hkObject;  // src: GUESS (medium) (pointer at +0x10)
-    char* field = hkObject ? (char*)&hkObject->unk20 : 0;  // src: GUESS (medium) (+0x20 field of hkObject)
+    char* field = hkObject ? (char*)&hkObject->collidableShape : 0;  // src: GUESS (medium) (+0x20 field of hkObject)
     Opaque_1410c9a00_target* target = 0;  // src: GUESS (medium) (object the setter is called on)
     if (field)
         target = (Opaque_1410c9a00_target*)*(void**)field;

@@ -29,7 +29,7 @@ static_assert(sizeof(Struct_140d3db60_rcx60) == 0x30, "Struct_140d3db60_rcx60 la
 namespace {
 // Struct_140d3db60_v13: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d3db60_v13 {
-    unsigned long long unk00;           // 00
+    unsigned long long vtbl;           // 00  src: GUESS (medium)
     unsigned int refCount;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     unsigned int taskId;                 // 10  src: GUESS (medium)
@@ -112,11 +112,11 @@ extern "C" unsigned long long* sub_140d3db60(GFxLoadQueueEntryMT_LoadCSS* self, 
             unkC0 = pqueueEntry->cssLoader;
         }
         GFxLoadStates* loadStates = self->pLoadStates;
-        *(void* volatile*)&styleSheetLoader->unk00 = GRefCountImplCore_vftable;
-        *(void* volatile*)&styleSheetLoader->unk00 = GFxTask_vftable;
+        *(void* volatile*)&styleSheetLoader->vtbl = GRefCountImplCore_vftable;
+        *(void* volatile*)&styleSheetLoader->vtbl = GFxTask_vftable;
         styleSheetLoader->refCount = 1;
         styleSheetLoader->taskId = 0x20001;
-        *(void* volatile*)&styleSheetLoader->unk00 = DAT_141a2adb8;
+        *(void* volatile*)&styleSheetLoader->vtbl = DAT_141a2adb8;
         styleSheetLoader->taskState = 0;
         if (loadStates)
             RefCountImpl_AddRef(loadStates);

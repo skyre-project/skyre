@@ -5,7 +5,7 @@ namespace {
 // Struct_1412fc140_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412fc140_a1 {
     unsigned char _pad_0[0xE0];
-    unsigned char unkE0[0x8];  // E0  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x8];  // E0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412fc140_a1) == 0xE8, "Struct_1412fc140_a1 layout");
 }
@@ -30,7 +30,7 @@ struct SharedLockGuard {
 extern "C" unsigned int sub_1412fc140(Struct_1412fc140_a1* task /* src: GUESS (medium) */) {
     unsigned char v;
     {
-        SharedLockGuard g((char*)&task->unkE0);
+        SharedLockGuard g((char*)&task->lock);
         v = bnet_Task_IsFinished(task);
     }
     return (unsigned int)(unsigned char)(v);

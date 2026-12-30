@@ -29,7 +29,7 @@ static_assert(sizeof(Struct_140e9be70_self) == 0x18, "Struct_140e9be70_self layo
 namespace {
 // Struct_140e9be70_v2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e9be70_v2 {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
@@ -52,9 +52,9 @@ extern "C" void* sub_140e9be70(GSysFile* sysFile) {
     Struct_140e9be70_v2* memory = (Struct_140e9be70_v2*)mm->vtbl->Alloc_A(mm, 0x10, 0);
     Struct_140e9be70_v2* newFile = memory;
     if (memory) {
-        memory->unk00 = GRefCountImplCore_vftable;
+        memory->vtbl = GRefCountImplCore_vftable;
         memory->refCount = 1;
-        memory->unk00 = GUnopenedFile_vftable;
+        memory->vtbl = GUnopenedFile_vftable;
     } else {
         newFile = 0;
     }

@@ -9,7 +9,7 @@
 namespace {
 // Struct_1412f7940_lpParameter: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412f7940_lpParameter {
-    void* unk00;  // 00
+    void* startParameters;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
     int unk10;  // 10
     unsigned char _pad_14[0x4];
@@ -26,7 +26,7 @@ extern "C" void* sub_1412f7940(Struct_1412f7940_lpParameter* lpParameter, void* 
     unk00[0] = DAT_141ae6c30;
     unk00[1] = context;
     unk00[2] = argument;
-    lpParameter->unk00 = unk00;
+    lpParameter->startParameters = unk00;
     ((void**)lpParameter)[1] = 0;
     lpParameter->unk10 = 0;
     ((void**)lpParameter)[3] = bnet_Thread_Start(lpParameter, affinity, nPriority, a6);

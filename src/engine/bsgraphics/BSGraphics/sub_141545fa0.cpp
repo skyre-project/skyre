@@ -13,7 +13,7 @@ namespace {
 // Struct_141545fa0_DAT_14219e5c0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141545fa0_DAT_14219e5c0 {
     unsigned char _pad_0[0x160];
-    unsigned int unk160;  // 160
+    unsigned int numPausesGame;  // 160  src: GUESS (low) (field of UI)
 };
 static_assert(sizeof(Struct_141545fa0_DAT_14219e5c0) == 0x164, "Struct_141545fa0_DAT_14219e5c0 layout");
 }
@@ -107,7 +107,7 @@ extern "C" void sub_141545fa0(Struct_14101e4e0* owner /* src: GUESS (low) */, fl
     out[18] = g_ConfigureTAA_Execute_float_4;
     out[19] = g_ConfigureTAA_Execute_float_5;
     float flag = 1.0f;  // src: GUESS (medium) validity flag
-    if (!((Struct_141545fa0_DAT_14219e5c0*)UI_pInstance)->unk160)
+    if (!((Struct_141545fa0_DAT_14219e5c0*)UI_pInstance)->numPausesGame)
         flag = 0.0f;
     out[20] = g_pNiCamera->viewFrustum.fNear;
     out[21] = g_pNiCamera->viewFrustum.fFar;

@@ -337,8 +337,8 @@ struct Arr {
 struct TagScope_1409d92a0 {
     char* tb;
     unsigned old;
-    TagScope_1409d92a0(char* t) : tb(t), old(((ModuleTls*)t)->allocTag) { ((ModuleTls*)t)->allocTag = 0x14; }
-    ~TagScope_1409d92a0() { ((ModuleTls*)tb)->allocTag = old; }
+    TagScope_1409d92a0(char* t) : tb(t), old(((ModuleTls*)t)->memContext) { ((ModuleTls*)t)->memContext = 0x14; }
+    ~TagScope_1409d92a0() { ((ModuleTls*)tb)->memContext = old; }
 };
 }
 extern "C" unsigned int SkyrimVM_RemoveQueuedUpdateEvent(void* heap, void* entry);  // 1409eb820
@@ -575,7 +575,7 @@ struct HashEntry {
 namespace {
 // Struct_1409da3a0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1409da3a0_node {
-    long long unk00;                    // 00
+    long long handle;                    // 00  src: GUESS (medium)
     long long next;                    // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409da3a0_node) == 0x10, "Struct_1409da3a0_node layout");
@@ -1204,7 +1204,7 @@ namespace {
 // Struct_1409e4ff0_stream: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of BSStorage at the same offsets
 struct Struct_1409e4ff0_stream {
-    Struct_1409e4ff0_unk00* unk00;  // 00
+    Struct_1409e4ff0_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x4];
     char swapBytes;  // 0C
     unsigned char _pad_D[0x3];
@@ -1220,7 +1220,7 @@ namespace {
 // Struct_1409e5540_cur: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409e5540_cur {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409e5540_cur) == 0x10, "Struct_1409e5540_cur layout");
 }
@@ -1866,7 +1866,7 @@ void SkyrimVM::RegisterStatsEvent(long long handle /* src: GUESS (medium) */) {
         unsigned mask = this->registeredStatsEvents.capacity - 1;  // src: GUESS (medium)
         Struct_1409da3a0_node* node = (Struct_1409da3a0_node*)(entries + 2ULL * (hash & mask));  // src: GUESS (medium)
         if (node->next) {
-            while (node->unk00 != handle) {
+            while (node->handle != handle) {
                 node = (Struct_1409da3a0_node*)node->next;
                 if ((long long*)node == (long long*)this->registeredStatsEvents.sentinel)
                     goto insert_item;
@@ -2614,7 +2614,7 @@ bool SkyrimVM::WriteBlockSize(void* stream__p) {
         *(unsigned long long*)&buffer->writePos += 4;
     } else {
         // fallback: stream's own write vcall
-        writeResult = (*(int (**)(void*, unsigned long long, unsigned int*))(stream->unk00)->unk28)(stream, 4, &blockSize);
+        writeResult = (*(int (**)(void*, unsigned long long, unsigned int*))(stream->vtbl)->unk28)(stream, 4, &blockSize);
     }
     ok = writeResult == 0;
 LABEL_9:
@@ -2684,7 +2684,7 @@ unsigned char SkyrimVM::Save(BSScript__IHandleReaderWriter* visitor /* src: GUES
             unsigned char foundEntry = 0;  // src: GUESS (medium)
             do {
                 if ((char*)cur >= entriesEnd) break;
-                if (cur->unk08)
+                if (cur->next)
                     foundEntry = 1;
                 else
                     ++cur;
@@ -2700,7 +2700,7 @@ unsigned char SkyrimVM::Save(BSScript__IHandleReaderWriter* visitor /* src: GUES
             continueVisiting = visitResult != 0;
             do {
                 ++cur;
-            } while ((char*)cur < entriesEnd && !cur->unk08);
+            } while ((char*)cur < entriesEnd && !cur->next);
         }
     }
     return visitResult;  // src: GUESS (low)

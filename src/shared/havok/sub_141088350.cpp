@@ -6,7 +6,7 @@ namespace {
 // Struct_141088350_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141088350_self {
     unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
+    unsigned short memSizeAndFlags;  // 08  src: GUESS (medium)
     unsigned char _pad_A[0x6];
 };
 static_assert(sizeof(Struct_141088350_self) == 0x10, "Struct_141088350_self layout");
@@ -16,7 +16,7 @@ extern "C" unsigned int DAT_14325a844;
 
 extern "C" long long sub_141088350(Struct_141088350_self* self /* src: GUESS (low) */, unsigned int fallbackKey /* src: GUESS (low) */) {
     try {
-        unsigned int key = self->unk08;  // src: GUESS (low) 16-bit field at +8
+        unsigned int key = self->memSizeAndFlags;  // src: GUESS (low) 16-bit field at +8
         void* handler = *(void**)((char*)TlsGetValue(hkMemoryRouter_s_memoryRouter) + 0x58);  // src: GUESS (low) per-thread context slot
         // 0xFFFF appears to mean "no key set", so keep the caller's fallback value
         if ((unsigned short)key != 0xFFFF)

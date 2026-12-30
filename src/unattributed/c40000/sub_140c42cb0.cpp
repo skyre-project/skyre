@@ -7,16 +7,16 @@ namespace {
 // Struct_140c42cb0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c42cb0_self {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int position;  // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    void* unk10;  // 10
+    void* readFunc;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c42cb0_self) == 0x18, "Struct_140c42cb0_self layout");
 }
 extern "C" int sub_140c42cb0(Struct_140c42cb0_self* self, Opaque_140c42cb0_request* request /* src: GUESS (low) */) {
     // Slot at self+0x10 is a function pointer; its result is added to the counter at self+0x8.
     int count = 4;  // src: GUESS (low)
-    int written = (((int (*)(void*, void*, int, int*, int))self->unk10))(self, request, 4, &count, 1);  // src: GUESS (low)
-    self->unk08 += written;
+    int written = (((int (*)(void*, void*, int, int*, int))self->readFunc))(self, request, 4, &count, 1);  // src: GUESS (low)
+    self->position += written;
     return written;  // src: GUESS (low)
 }

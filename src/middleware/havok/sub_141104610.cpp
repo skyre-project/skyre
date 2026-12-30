@@ -6,10 +6,10 @@
 namespace {
 // Struct_141104610_b: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141104610_b {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned int memSizeAndFlags;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    void* unk10;                        // 10
+    void* hkbBehaviorClientVtbl;                        // 10  src: GUESS (medium)
     long long sendFunc;                    // 18  src: GUESS (low)
     long long references;                    // 20  src: GUESS (low)
     unsigned int referenceCount;                 // 28  src: GUESS (low)
@@ -33,8 +33,8 @@ extern "C" void* sub_141104610(Struct_141104610_b* self /* src: GUESS (medium) *
     Struct_141104610_b* b = self;
     b->memSizeAndFlags = 0x1FFFF;
     b->sendFunc = sendFunc;
-    b->unk00 = hkbBehaviorClient_vftable;
-    b->unk10 = hkbBehaviorClient_vftable_10;
+    b->vtbl = hkbBehaviorClient_vftable;
+    b->hkbBehaviorClientVtbl = hkbBehaviorClient_vftable_10;
     b->references = 0;
     b->referenceCount = 0;
     b->referenceCapacity = 0x80000000u;

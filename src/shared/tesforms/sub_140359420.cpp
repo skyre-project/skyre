@@ -38,7 +38,7 @@ extern "C" char sub_140359420(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, 
             return 1;
         } else {
             ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)*(char**)((char*)__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (low)
-            if (tlsBlock->unk600) {
+            if (tlsBlock->systemOutput) {
                 ConsoleLog* logStream = (ConsoleLog*)g_pConsoleLog;  // src: GUESS (low)
                 void* editorID = (void*)form->GetFormEditorID();  // src: GUESS (low)
                 logStream->PrintLine(str_SCannotBeMoved, editorID);  // src: GUESS (low)

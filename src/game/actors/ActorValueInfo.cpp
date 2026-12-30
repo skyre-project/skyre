@@ -18,7 +18,7 @@ namespace {
 // Struct_140445ca0_v8_ff: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140445ca0_v8_ff {
     unsigned char _pad_0[0x30];
-    void* unk30;  // 30
+    void* actorValueInfo;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140445ca0_v8_ff) == 0x38, "Struct_140445ca0_v8_ff layout");
 }
@@ -270,7 +270,7 @@ namespace {
 // Struct_1404434d0_g_ActorValueList_ctor_pTable_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1404434d0_g_ActorValueList_ctor_pTable_h {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08
+    unsigned char actorValueInfos[0x8];  // 08  src: GUESS (medium)
 };
 }
 extern "C" char* DAT_14219dec8;
@@ -415,7 +415,7 @@ unsigned int ActorValueInfo::InitItemImpl_140445ca0() {
             typedef int v7_ff_t;
             v7_ff_t& nodeSecond = v4_ff.v7;
             BSTScrapHashMap_BGSSkillPerkTreeNode_bool_ctor((clib::BSTScatterTable*)visitorBuffer);
-            ((Struct_140445ca0_v8_ff*)&v8_ff)->unk30 = this;  // the visitor's skill form (retail [rsp+0x90] = visitorBuffer+0x30)
+            ((Struct_140445ca0_v8_ff*)&v8_ff)->actorValueInfo = this;  // the visitor's skill form (retail [rsp+0x90] = visitorBuffer+0x30)
             this->perkTree->TraverseTree((Struct_1404466b0*)visitorBuffer);
             BSTScrapHashMap_BGSSkillPerkTreeNode_bool_ctor((clib::BSTScatterTable*)nodeBuffer);
             nodeFirst = 0xFFFF;
@@ -648,7 +648,7 @@ bool ActorValueInfo::HasImplicitBaseValue(float* outValue /* src: GUESS (medium)
 
     bool found = false;  // src: GUESS (low)
     *outValue = 0.0f;
-    Entry* entry = ((Entry**)((Struct_1404434d0_g_ActorValueList_ctor_pTable_h*)g_ActorValueList_ctor_pTable)->unk08)[entryIndex];  // src: GUESS (medium)
+    Entry* entry = ((Entry**)((Struct_1404434d0_g_ActorValueList_ctor_pTable_h*)g_ActorValueList_ctor_pTable)->actorValueInfos)[entryIndex];  // src: GUESS (medium)
     const unsigned int flags = *(unsigned int*)&entry->pad[0x60];
     if (HasFlagBit(flags, 15)) {
         found = true;

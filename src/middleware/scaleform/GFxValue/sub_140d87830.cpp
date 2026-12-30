@@ -10,7 +10,7 @@ namespace {
 // Struct_140d87830_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d87830_p {
     unsigned char _pad_0[0x78];
-    unsigned char unk78[0x8];  // 78  src: SHAPE (embedded object: address only)
+    unsigned char prototypeBase[0x8];  // 78  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d87830_p) == 0x80, "Struct_140d87830_p layout");
 }
@@ -18,7 +18,7 @@ static_assert(sizeof(Struct_140d87830_p) == 0x80, "Struct_140d87830_p layout");
 namespace {
 // Struct_140d87830_m: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d87830_m {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d87830_m) == 0x8, "Struct_140d87830_m layout");
 }
@@ -38,8 +38,8 @@ extern "C" void* sub_140d87830(GVClass_141a2e9e0* self, char flags) {
     GVClass_141a2e9e0* p = self;
     *(void**)p = GASPrototype_GASLoadVarsObject_GASEnvironment_vftable;
     p->unk20 = GASPrototype_GASLoadVarsObject_GASEnvironment_vftable_20;
-    Struct_140d87830_m* m = (Struct_140d87830_m*)((Struct_140d87830_p*)p)->unk78;
-    m->unk00 = GASPrototype_GASLoadVarsObject_GASEnvironment_vftable_78;
+    Struct_140d87830_m* m = (Struct_140d87830_m*)((Struct_140d87830_p*)p)->prototypeBase;
+    m->vtbl = GASPrototype_GASLoadVarsObject_GASEnvironment_vftable_78;
     GASPrototypeBase_dtor((Rec*)m);
     GASObject_dtor((char*)p);
     if ((flags & 1) != 0) {

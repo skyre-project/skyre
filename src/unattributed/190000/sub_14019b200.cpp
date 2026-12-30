@@ -10,8 +10,8 @@ struct Opaque_14019b200_table;
 namespace {
 // Struct_14019b200_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14019b200_self {
-    unsigned int unk00;                 // 00
-    unsigned int unk04;                 // 04
+    unsigned int count;                 // 00  src: GUESS (medium)
+    unsigned int tlsIndex;                 // 04  src: GUESS (medium)
     void* table;                        // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14019b200_self) == 0x10, "Struct_14019b200_self layout");
@@ -24,7 +24,7 @@ extern "C" int DAT_14369ac98;
 
 extern "C" BOOL sub_14019b200(Struct_14019b200_self* self /* src: GUESS (medium) */) {
     unsigned index;  // src: GUESS (high)
-    for (index = 0; index < self->unk00; ++index) {
+    for (index = 0; index < self->count; ++index) {
         // each table entry is 16 bytes; the pointer at +8 is the entry block
         Struct_14019c840* entry = (Struct_14019c840*)*(char**)((char*)self->table + 16 * index + 8);  // src: GUESS (medium)
         if (entry) {
@@ -40,5 +40,5 @@ extern "C" BOOL sub_14019b200(Struct_14019b200_self* self /* src: GUESS (medium)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     MemoryManager_Instance_cbuffer.Deallocate(table, 0);
     // release the TLS slot index stored at +4
-    return TlsFree(self->unk04);
+    return TlsFree(self->tlsIndex);
 }

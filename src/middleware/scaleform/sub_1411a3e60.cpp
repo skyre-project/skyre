@@ -15,7 +15,7 @@ static_assert(sizeof(Struct_1411a3e60_self_unk10) == 0x10, "Struct_1411a3e60_sel
 namespace {
 // Struct_1411a3e60_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411a3e60_self {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     Struct_1411a3e60_self_unk10* prev;  // 10  src: GUESS (medium)
     void* next;                         // 18  src: GUESS (medium)
@@ -33,7 +33,7 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" void* sub_1411a3e60(Struct_1411a3e60_self* target /* src: GUESS (low) */) {
     Struct_1411a3e60_self* self = target;
     void** unk30 = (void**)self->rowTable;
-    self->unk00 = DAT_141ab94c8;
+    self->vtbl = DAT_141ab94c8;
     if (unk30 && self->ownsRows) {
         GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, *unk30);
         GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, unk30);
@@ -44,6 +44,6 @@ extern "C" void* sub_1411a3e60(Struct_1411a3e60_self* target /* src: GUESS (low)
         self->prev = 0;
         self->next = 0;
     }
-    self->unk00 = GTexture_vftable;
+    self->vtbl = GTexture_vftable;
     return GTexture_vftable;
 }

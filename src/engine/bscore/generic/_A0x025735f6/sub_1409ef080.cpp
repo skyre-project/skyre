@@ -7,7 +7,7 @@ namespace {
 // Struct_1409ef080_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409ef080_arr {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* entries;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409ef080_arr) == 0x10, "Struct_1409ef080_arr layout");
 }
@@ -41,6 +41,6 @@ extern "C" char sub_1409ef080(_A0x025735f6__SingleObjectRefrHandleArgument* self
     VariantLocal variant;  // src: GUESS (medium)
     BSTArray_T_SetSize(arr, 1u);  // BSTArray<T>::SetSize(arr, 1)
     BSScript_Internal_VirtualMachine_FindBoundObject_e9e50(&variant, self->refr, self->virtualMachine);  // build Variant from item fields (FindBoundObject per known names)
-    BSScript_Variable_Assign(arr->unk08, &variant);  // Variant::operator= into arr+8 storage
+    BSScript_Variable_Assign(arr->entries, &variant);  // Variant::operator= into arr+8 storage
     return 1;
 }

@@ -10,7 +10,7 @@ namespace {
 // Struct_140edafb0_item: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140edafb0_item {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140edafb0_item) == 0x10, "Struct_140edafb0_item layout");
 }
@@ -28,7 +28,7 @@ extern "C" void sub_140edafb0(clib::BSTArray<void>* self /* src: GUESS (medium) 
                 do {
                     Struct_140edafb0_item* item = (Struct_140edafb0_item*)*items;  // src: GUESS (medium)
                     if (item) {
-                        if (_InterlockedExchangeAdd((volatile long*)item->unk08, -1) == 1)
+                        if (_InterlockedExchangeAdd((volatile long*)item->refCount, -1) == 1)
                             ((PolymorphicObject*)item)->DeletingDtor(1);
                     }
                     ++items;
@@ -43,7 +43,7 @@ extern "C" void sub_140edafb0(clib::BSTArray<void>* self /* src: GUESS (medium) 
             unsigned remaining = count;  // src: GUESS (medium)
             do {
                 Struct_140edafb0_item* item = (Struct_140edafb0_item*)*cursor;  // src: GUESS (medium)
-                if (item && _InterlockedExchangeAdd((volatile long*)item->unk08, -1) == 1)
+                if (item && _InterlockedExchangeAdd((volatile long*)item->refCount, -1) == 1)
                     ((PolymorphicObject*)item)->DeletingDtor(1);
                 ++cursor;
                 --remaining;

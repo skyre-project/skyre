@@ -30,7 +30,7 @@ extern "C" char sub_14033f790(TESObjectREFR* self /* src: GUESS (low) */, Opaque
     }
     // Thread-local storage base; debug log only when the TLS flag byte is set.
     ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)((void**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
-    if (tlsBase->unk600)
+    if (tlsBase->systemOutput)
         ConsoleLog_PrintLine(g_pConsoleLog, "IsRecoiling >> %0.2f", recoilValue);
     return 1;
 }

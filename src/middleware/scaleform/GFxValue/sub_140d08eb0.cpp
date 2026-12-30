@@ -5,7 +5,7 @@ namespace {
 // Struct_140d08eb0_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d08eb0_v4 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d08eb0_v4) == 0x14, "Struct_140d08eb0_v4 layout");
 }
@@ -19,7 +19,7 @@ extern "C" long long sub_140d08eb0(long long* stringHolder /* src: GUESS (high) 
         ++n;
     } while (str[n]);
     Struct_140d08eb0_v4* stringNode = (Struct_140d08eb0_v4*)GASStringManager_CreateStringNode_0a130(*(long long*)(*stringHolder & 0xFFFFFFFFFFFFF800ll), str, n);
-    ++stringNode->unk10;
+    ++stringNode->refCount;
     long long result = GASStringNode_Release(*stringHolder);
     *stringHolder = (long long)stringNode;
     return result;

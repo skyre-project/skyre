@@ -15,7 +15,7 @@ namespace {
 // Struct_140d44ae0_unkF0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d44ae0_unkF0 {
     unsigned char _pad_0[0x520];
-    char* unk520;  // 520
+    char* heap;  // 520  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d44ae0_unkF0) == 0x528, "Struct_140d44ae0_unkF0 layout");
 }
@@ -75,7 +75,7 @@ extern "C" void sub_140d44ae0(GFxSwfEvent* self, GFxASCharacter* ch) {
     if (*(char*)name->pBuffer == 0) return;
 
     GASEnvironment* actionBuffer = (GASEnvironment*)((char* (*)(GFxASCharacter*))(*(const GFxASCharacter_vtbl**)ch)->vf1C)(ch);
-    char* heap = ((Struct_140d44ae0_unkF0*)(*(int64_t*)&actionBuffer->StringContext_pContext))->unk520;
+    char* heap = ((Struct_140d44ae0_unkF0*)(*(int64_t*)&actionBuffer->StringContext_pContext))->heap;
     char* actionMem = (*(char* (**)(char*, int, int))(*(char**)heap + 0x50))(heap, 0x40, 0);
     char* actionBufRef = actionMem ? (char*)GASActionBuffer_ctor(actionMem, (void**)&actionBuffer->StringContext_pContext, (char*)self->pActionOpData) : (char*)0;
 

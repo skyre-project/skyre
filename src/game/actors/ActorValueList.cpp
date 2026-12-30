@@ -7,14 +7,14 @@ namespace {
 // Struct_140443320_table: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140443320_table {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* actorValueInfo;  // 08  src: GUESS (medium)
 };
 }
 namespace {
 // Struct_140443320_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140443320_entry {
     unsigned char _pad_0[0x50];
-    void* unk50;  // 50
+    void* name;  // 50  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140443320_entry) == 0x58, "Struct_140443320_entry layout");
 }
@@ -32,9 +32,9 @@ unsigned int ActorValueList::LookupActorValueByName() {
         if (foundIndex != 0xA4)
             break;
         char* table = (char*)g_ActorValueList_ctor_pTable;  // src: GUESS (medium) lookup table base
-        Struct_140443320_entry* entry = (Struct_140443320_entry*)((Struct_140443320_table*)((char*)table + offset))->unk08;  // src: GUESS (medium) per-entry record pointer
+        Struct_140443320_entry* entry = (Struct_140443320_entry*)((Struct_140443320_table*)((char*)table + offset))->actorValueInfo;  // src: GUESS (medium) per-entry record pointer
         // name string is stored at entry + 0x50
-        if (!_stricmp((const char*)entry->unk50, actorValueName))
+        if (!_stricmp((const char*)entry->name, actorValueName))
             foundIndex = index;
         ++index;
         offset += 8;

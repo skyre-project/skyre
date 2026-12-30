@@ -10,7 +10,7 @@ namespace {
 // Struct_141103a20_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141103a20_a1 {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* constraintData;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141103a20_a1) == 0x10, "Struct_141103a20_a1 layout");
 }
@@ -61,8 +61,8 @@ __int64 hkPointToPathConstraintCinfo::CreateData_141103a20() {
     SKD_FN(141103a20);
     Struct_141103a20_a1* self = (Struct_141103a20_a1*)this;
     TagScope scope(0x32);
-    if (!self->unk08) {
-        self->unk08 = new HkObj();
+    if (!self->constraintData) {
+        self->constraintData = new HkObj();
     }
     return 0xC0;
 }

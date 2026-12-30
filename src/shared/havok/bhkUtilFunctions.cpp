@@ -43,7 +43,7 @@ namespace {
 // Struct_141051de0_entry: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_141051de0_entry {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* sceneObject;  // 10  src: GUESS (medium)
 };
 }
 namespace {
@@ -305,9 +305,9 @@ namespace {
 // Struct_141053180_l: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141053180_l {
     unsigned char _pad_0[0x230];
-    float unk230;  // 230
+    float linearVelocity;  // 230  src: GUESS (medium)
     unsigned char _pad_234[0xC];
-    float unk240;  // 240
+    float angularVelocity;  // 240  src: GUESS (medium)
 };
 }
 extern "C" float DAT_1419ba670[];
@@ -336,7 +336,7 @@ namespace {
 // Struct_141051de0_owner: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_141051de0_owner {
     unsigned char _pad_0[0x20];
-    signed char unk20;  // 20
+    signed char ownerOffset;  // 20  src: GUESS (low) (field of hkpCollidable)
 };
 static_assert(sizeof(Struct_141051de0_owner) == 0x21, "Struct_141051de0_owner layout");
 }
@@ -347,7 +347,7 @@ namespace {
 // Struct_141051d10_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141051d10_obj {
     unsigned char _pad_0[0x58];
-    void* unk58;  // 58
+    void* childShape;  // 58  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141051d10_obj) == 0x60, "Struct_141051d10_obj layout");
 }
@@ -536,9 +536,9 @@ void bhkUtilFunctions::DampBodiesVelocity(bhkNiCollisionObject* self, float s) {
         if (lk != 0) {
             Struct_141053180_l* l = (Struct_141053180_l*)((bhkRigidBody*)lk)->referencedObject;  // src: GUESS (low) (sub-object pointer) [retyped member bhkRigidBody: GUESS (confidence: medium), read off the code]
             float* pa = kVec4_Zero_copy2;  // src: GUESS (medium) (velocity table A, zero table fallback)
-            if (l != 0) pa = &l->unk230;
+            if (l != 0) pa = &l->linearVelocity;
             float* pb = kVec4_Zero_copy2;  // src: GUESS (medium) (velocity table B, zero table fallback)
-            if (l != 0) pb = &l->unk240;
+            if (l != 0) pb = &l->angularVelocity;
             float A[4], B[4];  // src: GUESS (medium) (scaled copies of the two tables)
             for (int i = 0; i < 4; ++i) {  // src: GUESS (high) (4-float loop)
                 A[i] = pa[i] * s;
@@ -629,11 +629,11 @@ hkpTriangleShape* bhkUtilFunctions::GetChildShape(hkpShape* node /* src: GUESS (
 BSFadeNode* bhkUtilFunctions::GetNiAVObject(void* owner__p) {
     SKD_FN(141051de0);
     Struct_141051de0_owner* owner /* src: GUESS (medium) */ = (Struct_141051de0_owner*)owner__p;
-    hkpWorldObject* obj = (hkpWorldObject*)((char*)owner + (long long)owner->unk20);  // src: GUESS (medium) adjusted this
+    hkpWorldObject* obj = (hkpWorldObject*)((char*)owner + (long long)owner->ownerOffset);  // src: GUESS (medium) adjusted this
     if (obj) {
         char tmp[32];  // src: GUESS (medium) scratch buffer for the lookup
         void** entry = (void**)hkpWorldObject_GetProperty_47d80(tmp, obj, 2);  // src: GUESS (medium)
-        if (*entry) return (BSFadeNode*)((Struct_141051de0_entry*)(*entry))->unk10;
+        if (*entry) return (BSFadeNode*)((Struct_141051de0_entry*)(*entry))->sceneObject;
         if (obj->userData) return (BSFadeNode*)bhkWorldObject_GetAVObject_48090((void*)obj->userData, 0);
     }
     return nullptr;
@@ -661,7 +661,7 @@ Struct_141067e90* bhkUtilFunctions::GetTriCollectionFromShape_51d10(hkpShape* ob
     unsigned type = (obj->type);  // src: GUESS (medium) form type byte at +0x18
     if (type == 10) {
         // Type 10 is an indirection: the real object is stored at +0x58.
-        obj = (hkpShape*)(*(Struct_141067e90**)&((Struct_141051d10_obj*)obj)->unk58);
+        obj = (hkpShape*)(*(Struct_141067e90**)&((Struct_141051d10_obj*)obj)->childShape);
         type = (obj->type);
     }
     if (type <= 0x20 && ((0x181010000ull >> type) & 1))

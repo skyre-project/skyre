@@ -69,7 +69,7 @@ namespace {
 // Struct_1406d34a0_prevNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406d34a0_prevNode {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1406d34a0_prevNode) == 0x10, "Struct_1406d34a0_prevNode layout");
@@ -181,7 +181,7 @@ unsigned char Actor::Mount(Actor* second /* src: GUESS (medium) */, unsigned cha
                     if (node) _InterlockedIncrement((long*)(int*)&node->_refCount);
                     ref.p = (char*)node;
                     if (prevNode) {
-                        if (_InterlockedExchangeAdd((long*)&prevNode->unk08, -1) == 1) ((PolymorphicObject*)prevNode)->DeletingDtor(1);
+                        if (_InterlockedExchangeAdd((long*)&prevNode->refCount, -1) == 1) ((PolymorphicObject*)prevNode)->DeletingDtor(1);
                     }
                 }
             }

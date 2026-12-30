@@ -9,7 +9,7 @@ namespace {
 // Struct_141150c70_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141150c70_a1 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char poolAllocator[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141150c70_a1) == 0x10, "Struct_141150c70_a1 layout");
 }
@@ -30,5 +30,5 @@ extern "C" void sub_141150c70(Obj_sub_141150c70* self /* src: GUESS (medium) */)
         ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->blockFree(self->__vftable, 0x18);
         self->__vftable = 0;
     }
-    hkGeometryProcessing_PoolAllocator_dtor_50a40(((Struct_141150c70_a1*)self)->unk08);
+    hkGeometryProcessing_PoolAllocator_dtor_50a40(((Struct_141150c70_a1*)self)->poolAllocator);
 }

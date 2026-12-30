@@ -11,8 +11,8 @@ struct Lock_1405f7140 {
 // Struct_1405f7140_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405f7140_self {
     unsigned char _pad_0[0x10];
-    Lock_1405f7140 unk10;               // 10  src: SHAPE (embedded object: address only)
-    int unk38;                          // 38
+    Lock_1405f7140 lock;               // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    int requestCount;                          // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405f7140_self) == 0x3C, "Struct_1405f7140_self layout");
 }
@@ -38,7 +38,7 @@ struct Guard_1405f7140 {
 }
 // body: MUDCRAB (unmapped/support/FreeFunction_5f7140.cpp)
 extern "C" void sub_1405f7140(Struct_1405f7140_self* self, unsigned id, Opaque_1405f7140_a* a, Opaque_1405f7140_b* b) throw(...) {
-    Guard_1405f7140 guard(&self->unk10);
+    Guard_1405f7140 guard(&self->lock);
     BNETRequestList_AppendRequest(id, a, b, self);
-    ++self->unk38;
+    ++self->requestCount;
 }

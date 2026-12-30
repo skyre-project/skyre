@@ -8,16 +8,16 @@ namespace {
 // Struct_140f8b620_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f8b620_self {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int position;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    void* unk10;  // 10
+    void* readFunction;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140f8b620_self) == 0x18, "Struct_140f8b620_self layout");
 }
 extern "C" int sub_140f8b620(Struct_140f8b620_self* self, Opaque_140f8b620_data* data /* src: GUESS (low) */, int count /* src: GUESS (medium) */) {
     int elementSize = 4;  // src: GUESS (medium)
-    int result = (((int (*)(char*, void*, unsigned int, int*, int))self->unk10))((char*)self, data, 4 * count, &elementSize, 1);  // src: GUESS (medium)
+    int result = (((int (*)(char*, void*, unsigned int, int*, int))self->readFunction))((char*)self, data, 4 * count, &elementSize, 1);  // src: GUESS (medium)
     // accumulate the call's result into the running total at +8
-    self->unk08 += result;
+    self->position += result;
     return result;
 }

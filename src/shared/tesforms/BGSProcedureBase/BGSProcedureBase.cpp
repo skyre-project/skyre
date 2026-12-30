@@ -108,7 +108,7 @@ extern "C" void BSTArrayBase_ctor(void*);  // 140ce0970
 namespace {
 // Struct_14045c070_bucket: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14045c070_bucket {
-    unsigned long long unk00;           // 00
+    unsigned long long key;           // 00  src: GUESS (medium)
     unsigned long long handler;           // 08  src: GUESS (low)
     unsigned long long next;           // 10  src: GUESS (medium)
 };
@@ -420,7 +420,7 @@ long long* BGSProcedureBase::AllocateLocation(Struct_1404696e0* arContext /* nam
         if (AIProcess_ProcessLand_High_static_ptr_2) {
             Struct_14045c070_bucket* bucket = &((Struct_14045c070_bucket*)AIProcess_ProcessLand_High_static_ptr_2)[(crc & (unsigned)(AIProcess_ProcessLand_High_static_qword - 1))];  // src: GUESS (medium)
             if (bucket->next) {
-                while (bucket->unk00 != *keyPtr) {
+                while (bucket->key != *keyPtr) {
                     bucket = (Struct_14045c070_bucket*)bucket->next;
                     if ((char*)bucket == AIProcess_ProcessLand_High_static_ptr) goto done;
                 }

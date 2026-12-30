@@ -26,7 +26,7 @@ static_assert(sizeof(Struct_1415fe530_self) == 0xE8, "Struct_1415fe530_self layo
 namespace {
 // Struct_1415fe530_child: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415fe530_child {
-    Struct_1415fe530_unk00* unk00;  // 00
+    Struct_1415fe530_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x78];
     int selectedIndex;  // 80  src: GUESS (medium)
     unsigned char _pad_84[0x1C];
@@ -38,8 +38,8 @@ static_assert(sizeof(Struct_1415fe530_child) == 0xB0, "Struct_1415fe530_child la
 extern "C" char DAT_141b5b570[];
 extern "C" long long sub_1415fe530(Struct_1415fe530_self* self /* src: GUESS (high) */) {
     Struct_1415fe530_child* child = (Struct_1415fe530_child*)((char**)self->lists)[self->selectedIndex];  // src: GUESS (medium)
-    if (child->unk00 != (void*)UI_ScrollingList_vftable)
-        return (*(long long (**)(void*))(child->unk00)->unkE0)(child);
+    if (child->vtbl != (void*)UI_ScrollingList_vftable)
+        return (*(long long (**)(void*))(child->vtbl)->unkE0)(child);
     char* itemsBegin = (char*)child->itemsBegin;  // src: GUESS (medium)
     long long count = ((char*)child->itemsEnd - itemsBegin) >> 3;  // src: GUESS (medium)
     if (count) {

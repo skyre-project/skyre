@@ -16,9 +16,9 @@ namespace {
 // Struct_140ef3090_handler: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ef3090_handler {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int position;  // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    unsigned long long unk10;  // 10
+    unsigned long long readFunc;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ef3090_handler) == 0x18, "Struct_140ef3090_handler layout");
 }
@@ -27,7 +27,7 @@ extern "C" int sub_140ef3090(Struct_140ef3090_self* self /* src: GUESS (low) */,
     typedef int (*Fn)(void*, void*, unsigned, int*, int);
     Struct_140ef3090_handler* handler = (Struct_140ef3090_handler*)self->handler;  // src: GUESS (low)
     int componentSize = 4;  // src: GUESS (low)  // element size in bytes: each of the count*3 elements is 4 bytes
-    int result = (((Fn)handler->unk10))(handler, input, (count * 3) << 2, &componentSize, 1);  // src: GUESS (low)
-    handler->unk08 += result;
+    int result = (((Fn)handler->readFunc))(handler, input, (count * 3) << 2, &componentSize, 1);  // src: GUESS (low)
+    handler->position += result;
     return result;
 }

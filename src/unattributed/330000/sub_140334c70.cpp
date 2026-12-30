@@ -53,7 +53,7 @@ extern "C" char sub_140334c70(TESObjectREFR* self /* src: GUESS (medium) */, Opa
     }
     {
         ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
-        if (tlsBlock->unk600)  // TLS debug flag gates the log
+        if (tlsBlock->systemOutput)  // TLS debug flag gates the log
             ConsoleLog_PrintLine(g_pConsoleLog, str_IsFacingUpF, *out);
     }
     return 1;

@@ -14,7 +14,7 @@ namespace {
 // Struct_1406eca70_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406eca70_p {
     unsigned char _pad_0[0x60];
-    void* unk60;  // 60
+    void* parentCell;  // 60  src: GUESS (low) (field of TESObjectREFR)
 };
 static_assert(sizeof(Struct_1406eca70_p) == 0x68, "Struct_1406eca70_p layout");
 }
@@ -91,7 +91,7 @@ void AIProcess::ProcessFollow_Low(Actor* actor /* src: GUESS (medium) */) {
         bool sameHandle = ((void*)actorHandle) == TESObjectREFR_GetWorldSpace(targetRef.p);  // src: GUESS (low)
         if (!actor->IsPathing() && targetRef.p &&
             (!sameHandle || actor->GetDistanceSqFromReference((TESObjectREFR*)targetRef.p, 0, 0) > dist * dist)) {
-            TESObjectCELL* targetData = (TESObjectCELL*)((Struct_1406eca70_p*)targetRef.p)->unk60;  // src: GUESS (low)
+            TESObjectCELL* targetData = (TESObjectCELL*)((Struct_1406eca70_p*)targetRef.p)->parentCell;  // src: GUESS (low)
             TESWorldSpace* targetHandle = (TESWorldSpace*)TESObjectREFR_GetWorldSpace(targetRef.p);  // src: GUESS (low)
             Actor_SetPathfindingGoal_a57e0(actor, targetRef.p + 0x54, targetData, targetHandle, dist, 0);
         }

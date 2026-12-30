@@ -12,7 +12,7 @@ struct Opaque_140ce8100_out;
 namespace {
 // Struct_140ce8100_rec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ce8100_rec {
-    unsigned int unk00;  // 00
+    unsigned int number;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];
     char* name;  // 08  src: GUESS (low)
 };
@@ -49,7 +49,7 @@ extern "C" void* sub_140ce8100(Struct_140ce8100_rec* rec /* src: GUESS (medium) 
     char digits[21];  // src: GUESS (high)
     char* digitsEnd = digits + 21;  // src: GUESS (high)
     char* first = digitsEnd;  // src: GUESS (medium)
-    unsigned value = rec->unk00;  // src: GUESS (high)
+    unsigned value = rec->number;  // src: GUESS (high)
     // render decimal digits right-to-left
     do {
         *--first = value % 10 + '0';

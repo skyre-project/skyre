@@ -7,7 +7,7 @@ struct Struct_1408e2670_container {
     unsigned char _pad_0[0x8];
     long long keys;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int keyCount;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1408e2670_container) == 0x20, "Struct_1408e2670_container layout");
@@ -60,7 +60,7 @@ extern "C" void sub_1408e2670(Struct_1408e2670_container* container /* src: GUES
             *jPtr = tmp;
             if (j)
                 sub_1408e2670(container, ctx, left, j - 1);
-            if (j >= container->unk18 - 1)
+            if (j >= container->keyCount - 1)
                 break;
             left = j + 1;
         } while (j + 1 < last);

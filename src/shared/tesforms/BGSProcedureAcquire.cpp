@@ -27,7 +27,7 @@ namespace {
 // Struct_14045da00_arContext: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14045da00_arContext {
     unsigned char _pad_0[0xF8];
-    long long unkF8;  // F8
+    long long currentProcess;  // F8  src: GUESS (medium)
 };
 }
 
@@ -338,7 +338,7 @@ long long BGSProcedureAcquire::Process(char** arContext /* name src: FO4_PDB */)
         return 0;
     }
     long long firstField = *(long long*)arContext;  // src: GUESS (low)
-    if (((Struct_14045da00_arContext*)(*(char**)*arContext))->unkF8)
+    if (((Struct_14045da00_arContext*)(*(char**)*arContext))->currentProcess)
         return BGSProcedureAcquire_ProcessHigh((char*)this, arContext);
     return firstField;  // src: GUESS (low)
 }

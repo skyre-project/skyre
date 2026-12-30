@@ -22,7 +22,7 @@ namespace {
 // Struct_1410ca420_this_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1410ca420_this_h {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18
+    unsigned char supportPoints[0x8];  // 18  src: GUESS (low)
 };
 }
 
@@ -30,7 +30,7 @@ namespace {
 // Struct_1410ca620_this_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1410ca620_this_h {
     unsigned char _pad_0[0x50];
-    unsigned char unk50[0x8];  // 50
+    unsigned char supportHeights[0x8];  // 50  src: GUESS (medium)
 };
 }
 
@@ -44,7 +44,7 @@ struct Struct_1410c9fb0_altBasis_el {
 namespace {
 // Struct_1410ca420_this_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1410ca420_this_el {
-    float unk00;                        // 00
+    float height;                        // 00  src: GUESS (low)
     unsigned char _pad_4[0xC];          // 04
 };
 }
@@ -69,7 +69,7 @@ namespace {
 // Struct_1410ca590_this: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1410ca590_this {
     unsigned char _pad_0[0x50];
-    unsigned char unk50[0x8];  // 50
+    unsigned char supportHeights[0x8];  // 50  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410ca590_this) == 0x58, "Struct_1410ca590_this layout");
 }
@@ -87,7 +87,7 @@ namespace {
 // Struct_1410c9c50_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410c9c50_this {
     unsigned char _pad_0[0x50];
-    unsigned char unk50[0x8];  // 50  src: SHAPE (embedded object: address only)
+    unsigned char supportHeights[0x8];  // 50  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410c9c50_this) == 0x58, "Struct_1410c9c50_this layout");
 }
@@ -138,7 +138,7 @@ namespace {
 // Struct_1410ca150_shape: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410ca150_shape {
     unsigned char _pad_0[0x294];
-    float unk294;  // 294
+    float height;  // 294  src: GUESS (low) (field of bhkCharacterController)
 };
 static_assert(sizeof(Struct_1410ca150_shape) == 0x298, "Struct_1410ca150_shape layout");
 }
@@ -147,7 +147,7 @@ namespace {
 // Struct_1410ca150_startDir: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410ca150_startDir {
     unsigned char _pad_0[0x10];
-    float unk10;  // 10
+    float direction;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410ca150_startDir) == 0x14, "Struct_1410ca150_startDir layout");
 }
@@ -156,7 +156,7 @@ namespace {
 // Struct_1410ca460_state: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410ca460_state {
     unsigned char _pad_0[0x218];
-    unsigned int unk218;  // 218
+    unsigned int flags;  // 218  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410ca460_state) == 0x21C, "Struct_1410ca460_state layout");
 }
@@ -287,7 +287,7 @@ extern "C" float DAT_141868894;
 bhkQuadOrientationController* bhkQuadOrientationController::Construct() {
     SKD_FN(1410c9c50);
     *(void**)this = vtbl_141a92d08;
-    *(__m128*)((Struct_1410c9c50_this*)this)->unk50 = *(const __m128*)kInt4_800000_800000_800000_800000;
+    *(__m128*)((Struct_1410c9c50_this*)this)->supportHeights = *(const __m128*)kInt4_800000_800000_800000_800000;
     return this;
 }
 
@@ -443,7 +443,7 @@ void bhkQuadOrientationController::ApplyRotationForBumpedCharacterImpl(char* axi
     __m128 delta;  // src: GUESS (medium)
     __m128 start = _mm_loadu_ps((const float*)startDir);  // src: GUESS (medium)
     ((bhkCharacterController*)shape)->GetPositionImpl(supportBuf, 0);
-    float scale = 2.0f / ((Struct_1410ca150_shape*)shape)->unk294;  // src: GUESS (low)
+    float scale = 2.0f / ((Struct_1410ca150_shape*)shape)->height;  // src: GUESS (low)
     shapeAxis = _mm_loadu_ps((const float*)&((bhkCharacterController*)shape)->forwardVec);
     delta = _mm_sub_ps(start, supportBuf[0]);
     ((int*)&shapeAxis)[2] = 0;
@@ -453,7 +453,7 @@ void bhkQuadOrientationController::ApplyRotationForBumpedCharacterImpl(char* axi
     float proj = Sum3(_mm_mul_ps(delta, normAxis));  // src: GUESS (low)
     __m128 projVec = _mm_mul_ps(normAxis, Splat(proj));  // src: GUESS (low)
     float threshold = (scale * proj) - 0.05f;  // src: GUESS (low)
-    delta = _mm_loadu_ps(&((Struct_1410ca150_startDir*)startDir)->unk10);
+    delta = _mm_loadu_ps(&((Struct_1410ca150_startDir*)startDir)->direction);
     ((int*)&delta)[2] = 0;
     __m128 dirNorm = NormalizeSS(delta);  // src: GUESS (low)
     ((bhkCharacterController*)axisProvider)->GetLinearVelocityImpl(&axis);
@@ -485,8 +485,8 @@ void bhkQuadOrientationController::ApplyRotationForBumpedCharacterImpl(char* axi
 bool bhkQuadOrientationController::IsContactPointTooHighImpl(bhkCharRigidBodyController* self /* src: GUESS (medium) */, float threshold /* src: GUESS (medium) */, float value /* src: GUESS (medium) */, int index /* src: GUESS (high) */, unsigned char* outFlag /* src: GUESS (medium) */) {
     SKD_FN(1410ca420);
     // byte offset: the entry stride is 16 and the array starts at this+0x18
-    unsigned char* entries = ((Struct_1410ca420_this_h*)this)->unk18;
-    float entry = ((Struct_1410ca420_this_el*)(entries + (long long)index * sizeof(Struct_1410ca420_this_el)))->unk00;
+    unsigned char* entries = ((Struct_1410ca420_this_h*)this)->supportPoints;
+    float entry = ((Struct_1410ca420_this_el*)(entries + (long long)index * sizeof(Struct_1410ca420_this_el)))->height;
     float d = (value - entry) + self->stepHeight;  // src: GUESS (medium)
     bool result = false;
     if (d > 0.0f) {
@@ -502,12 +502,12 @@ bool bhkQuadOrientationController::IsContactPointTooHighImpl(bhkCharRigidBodyCon
 // Float decay/recompute of state+0x24C/0x250 gated by flag word state+0x218 (bits 17/25/26).
 __int64 bhkQuadOrientationController::CalculatePitchAndRollImpl(float* state /* src: GUESS (low) */) {
     SKD_FN(1410ca460);
-    unsigned flags = ((Struct_1410ca460_state*)state)->unk218;  // src: GUESS (high) flag word at +0x218
+    unsigned flags = ((Struct_1410ca460_state*)state)->flags;  // src: GUESS (high) flag word at +0x218
     bool bit17Set = (flags & 0x20000) != 0;  // src: GUESS (medium) bit 17 gates the 0x250 decay
     unsigned updatedFlags;  // src: GUESS (low)
     if ((flags & 0x2000000) != 0) {
         float newValue = bhkQuadOrientationController_ComputeTiltUsingSupport(this, state, 0, 1, state[0x93], state[0x95]);  // src: GUESS (medium) recomputed value
-        updatedFlags = ((Struct_1410ca460_state*)state)->unk218;
+        updatedFlags = ((Struct_1410ca460_state*)state)->flags;
         state[0x93] = newValue;
     } else {
         updatedFlags = flags;
@@ -532,7 +532,7 @@ __int64 bhkQuadOrientationController::CalculatePitchAndRollImpl(float* state /* 
 // sub_1410ca590: reset the 16-byte field at +0x50 to the constant at DAT_141a92d80.
 void bhkQuadOrientationController::ResetOrientation() {
     SKD_FN(1410ca590);
-    *(__m128*)&((Struct_1410ca590_this*)this)->unk50[0] = *(const __m128*)kInt4_800000_800000_800000_800000;
+    *(__m128*)&((Struct_1410ca590_this*)this)->supportHeights[0] = *(const __m128*)kInt4_800000_800000_800000_800000;
 }
 
 // sub_1410ca760  name: bhkQuadOrientationController::FindSupportPoint  // src: LE_MAP (?FindSupportPoint@bhkQuadOrientationController@@AAE_NAAVbhkCharacterController@@IAAVhkVector4@@@Z, matched within its source file (tools: small pool), confidence: medium: score 18.0, gap 13.5)
@@ -663,8 +663,8 @@ float bhkQuadOrientationController::ComputeTiltUsingSupport(bhkCharRigidBodyCont
     SKD_FN(1410ca620);
     float angle = baseAngle;
     float clampedAngle = 0.0f;  // src: GUESS (medium)
-    float angleA = ((float*)((Struct_1410ca620_this_h*)this)->unk50)[idxA];  // src: GUESS (medium)
-    float angleB = ((float*)((Struct_1410ca620_this_h*)this)->unk50)[idxB];  // src: GUESS (medium)
+    float angleA = ((float*)((Struct_1410ca620_this_h*)this)->supportHeights)[idxA];  // src: GUESS (medium)
+    float angleB = ((float*)((Struct_1410ca620_this_h*)this)->supportHeights)[idxB];  // src: GUESS (medium)
     __m128 tmp;  // src: GUESS (medium)
     // Sentinel value means the angle must be recomputed from the helper.
     if (angleA == 1.175494351e-38f) {  // FLT_MIN: not known yet

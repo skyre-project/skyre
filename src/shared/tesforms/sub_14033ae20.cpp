@@ -23,7 +23,7 @@ extern "C" char sub_14033ae20(TESObjectREFR* self /* src: GUESS (low) */, BGSLoc
     }
     // Per-thread slot; flag 0x600 enables the debug log.
     ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)*((char**)__readgsqword(0x58) + g_tls_index);  // src: GUESS (medium)
-    if (tlsBlock->unk600) {
+    if (tlsBlock->systemOutput) {
         ConsoleLog_PrintLine(g_pConsoleLog, str_GetKeywordDataForLocationF, value);
     }
     return 1;

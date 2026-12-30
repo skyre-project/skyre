@@ -8,7 +8,7 @@ namespace {
 // Struct_140ad7fa0_world: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140ad7fa0_world {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int listenerCount;  // 08  src: GUESS (medium)
 };
 }
 extern "C" void hkReferencedObject_RemoveReference(void*);  // 140aa2770
@@ -20,7 +20,7 @@ extern "C" void sub_140ad7fa0(hkbCharacter* self, hkbBehaviorGraph* graph /* src
     self->behaviorGraph = graph;
     if (self->world != 0) {
         int i = 0;
-        if (((Struct_140ad7fa0_world*)(hkbWorld_getListeners(self->world)))->unk08 > 0) {
+        if (((Struct_140ad7fa0_world*)(hkbWorld_getListeners(self->world)))->listenerCount > 0) {
             long long off = 0;
             do {
                 char* a = hkbWorld_getListeners(self->world);
@@ -28,7 +28,7 @@ extern "C" void sub_140ad7fa0(hkbCharacter* self, hkbBehaviorGraph* graph /* src
                 ((void (*)(void*, void*, void*))VSLOT(obj, 0x18))(obj, self, old);
                 off += 8;
                 ++i;
-            } while (i < ((Struct_140ad7fa0_world*)(hkbWorld_getListeners(self->world)))->unk08);
+            } while (i < ((Struct_140ad7fa0_world*)(hkbWorld_getListeners(self->world)))->listenerCount);
         }
     }
 }

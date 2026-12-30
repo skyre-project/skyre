@@ -39,7 +39,7 @@ namespace {
 // Struct_14086ec30_unk158: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14086ec30_unk158 {
     unsigned char _pad_0[0x20];
-    char* unk20;  // 20
+    char* combatController;  // 20  src: GUESS (low) (field of CombatBehaviorController)
 };
 }
 namespace {
@@ -220,7 +220,7 @@ namespace {
 // Struct_14086e1c0_array: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14086e1c0_array {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int capacity;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     unsigned int count;  // 10  src: GUESS (low)
 };
@@ -235,7 +235,7 @@ namespace {
 // Struct_14086e340_elem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14086e340_elem {
     unsigned char _pad_0[0x154];
-    unsigned int unk154;  // 154
+    unsigned int threadID;  // 154  src: GUESS (low) (field of CombatBehaviorThread)
 };
 static_assert(sizeof(Struct_14086e340_elem) == 0x158, "Struct_14086e340_elem layout");
 }
@@ -243,7 +243,7 @@ namespace {
 // Struct_14086e340_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14086e340_self {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long threads;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
     unsigned int count;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
@@ -254,8 +254,8 @@ struct CombatBehaviorResource;
 namespace {
 // Struct_14086e370_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14086e370_node {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long resourceKey;           // 00  src: GUESS (medium)
+    unsigned long long resource;           // 08  src: GUESS (medium)
     unsigned long long next;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14086e370_node) == 0x18, "Struct_14086e370_node layout");
@@ -426,7 +426,7 @@ namespace {
 // Struct_14086ec00_ptr_tls6a0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14086ec00_ptr_tls6a0 {
     unsigned char _pad_0[0x158];
-    char* unk158;  // 158
+    char* controller;  // 158  src: GUESS (low) (field of CombatBehaviorThread)
 };
 static_assert(sizeof(Struct_14086ec00_ptr_tls6a0) == 0x160, "Struct_14086ec00_ptr_tls6a0 layout");
 }
@@ -434,7 +434,7 @@ namespace {
 // Struct_14086ec00_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14086ec00_p {
     unsigned char _pad_0[0x20];
-    void* unk20;  // 20
+    void* combatController;  // 20  src: GUESS (low) (field of CombatBehaviorController)
 };
 static_assert(sizeof(Struct_14086ec00_p) == 0x28, "Struct_14086ec00_p layout");
 }
@@ -442,7 +442,7 @@ namespace {
 // Struct_14086ec30_boot_tls6a0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14086ec30_boot_tls6a0 {
     unsigned char _pad_0[0x158];
-    char* unk158;  // 158
+    char* controller;  // 158  src: GUESS (low) (field of CombatBehaviorThread)
 };
 static_assert(sizeof(Struct_14086ec30_boot_tls6a0) == 0x160, "Struct_14086ec30_boot_tls6a0 layout");
 }
@@ -757,7 +757,7 @@ void CombatBehaviorController::QueueThread(long long item /* src: GUESS (medium)
         }
         // (fix 2026-10-27 functor sweep: retail {vtbl_1417e16e8, array} pair instead of an invented C++ functor)
         BSTArrayAllocatorFunctorImage functor = {vtbl_1417e16e8, (char*)array};  // src: GUESS (medium) allocator functor pair
-        unsigned newIdx = ((unsigned int (*)(void*, void*, unsigned int, unsigned int))BSTArrayBase_AddUninitialized)(&array->count, &functor, array->unk08, 8);  // src: GUESS (medium) index of appended slot
+        unsigned newIdx = ((unsigned int (*)(void*, void*, unsigned int, unsigned int))BSTArrayBase_AddUninitialized)(&array->count, &functor, array->capacity, 8);  // src: GUESS (medium) index of appended slot
         if (newIdx != 0xffffffff) ((long long*)(*(char**)array))[(unsigned long long)newIdx] = item;
     }
 }
@@ -805,10 +805,10 @@ void* CombatBehaviorController::GetThread(uint32_t key) {
     uint32_t count = self->count;
     uint32_t i = 0;
     if (count) {
-        char* const* data = (char* const* const)self->unk08;
+        char* const* data = (char* const* const)self->threads;
         do {
             Struct_14086e340_elem* elem = (Struct_14086e340_elem*)data[i];
-            if ((const uint32_t)elem->unk154 == key)
+            if ((const uint32_t)elem->threadID == key)
                 return elem;
             ++i;
         } while (i < count);
@@ -828,12 +828,12 @@ CombatBehaviorResource* CombatBehaviorController::GetResource(unsigned long long
     // 0x34 lies in the header's padding; bucket count is read raw
     char* table = *(char**)&self->threadArray.size;  // src: GUESS (medium) bucket array base
     if (table && (node = &((Struct_14086e370_node*)table)[(hash & (unsigned)(self->interruptedThreadStack.pad0C - 1))], node->next)) {
-        while (node->unk00 != *key) {
+        while (node->resourceKey != *key) {
             node = (Struct_14086e370_node*)node->next;
             if ((unsigned long long*)node == (unsigned long long*)(*(void**)&self->threadArray))
                 goto LABEL_5;
         }
-        result = node->unk08;
+        result = node->resource;
     } else {
     LABEL_5:
         if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
@@ -1010,8 +1010,8 @@ void* CombatBehaviorController::GetCurrentCombatGroup() {
 // static
 Struct_14055d960* CombatBehaviorController::GetCurrentCombatController() {
     SKD_FN(14086ec00);
-    Struct_14086ec00_p* p = (Struct_14086ec00_p*)((Struct_14086ec00_ptr_tls6a0*)ptr_tls6a0)->unk158;
-    return (Struct_14055d960*)(p->unk20);
+    Struct_14086ec00_p* p = (Struct_14086ec00_p*)((Struct_14086ec00_ptr_tls6a0*)ptr_tls6a0)->controller;
+    return (Struct_14055d960*)(p->combatController);
 }
 
 // sub_14086ec30  name: CombatBehaviorController::GetCurrentAttacker  // src: COMMONLIB (CommonLibSSE-po3)
@@ -1020,7 +1020,7 @@ Character* CombatBehaviorController::GetCurrentAttacker() {
     SKD_FN(14086ec30);
     RefRelease guard;  // src: GUESS (low)
     guard.obj = 0;
-    Struct_1408742a0* owner = (Struct_1408742a0*)((Struct_14086ec30_unk158*)(((Struct_14086ec30_boot_tls6a0*)boot_tls6a0)->unk158))->unk20;  // src: GUESS (low) TLS-chained owner object
+    Struct_1408742a0* owner = (Struct_1408742a0*)((Struct_14086ec30_unk158*)(((Struct_14086ec30_boot_tls6a0*)boot_tls6a0)->controller))->combatController;  // src: GUESS (low) TLS-chained owner object
     char* resolved = 0;  // src: GUESS (medium) refcounted result held for release
     char* direct;  // src: GUESS (medium) inline pointer result from owner
     unsigned handleId;  // src: GUESS (medium) handle id read from owner when no direct pointer

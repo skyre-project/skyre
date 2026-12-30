@@ -18,7 +18,7 @@ static_assert(sizeof(Struct_140e289d0_v2_2) == 0x50, "Struct_140e289d0_v2_2 layo
 namespace {
 // Struct_140e289d0_v2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e289d0_v2 {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned int refCount;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     void* shape;                        // 10  src: GUESS (low)
@@ -74,8 +74,8 @@ extern "C" void* sub_140e289d0(GVClass_141a3e7f0* shape /* src: GUESS (medium) *
     if (!edgesIter)
         return 0;
 
-    edgesIter->unk00 = vtbl_1418ef390;
-    edgesIter->unk00 = DAT_141a3eb88;
+    edgesIter->vtbl = vtbl_1418ef390;
+    edgesIter->vtbl = DAT_141a3eb88;
     edgesIter->refCount = 1;
     edgesIter->shape = shape;
     edgesIter->paths = shape->unk58;

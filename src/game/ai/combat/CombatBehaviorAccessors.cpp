@@ -11,7 +11,7 @@ namespace {
 // Struct_1408a7e60_ctx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408a7e60_ctx {
     unsigned char _pad_0[0x128];
-    unsigned char unk128[0x8];  // 128  src: SHAPE (embedded object: address only)
+    unsigned char currentContextPtr[0x8];  // 128  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of CombatBehaviorThread)
 };
 static_assert(sizeof(Struct_1408a7e60_ctx) == 0x130, "Struct_1408a7e60_ctx layout");
 }
@@ -19,7 +19,7 @@ namespace {
 // Struct_1408a7e60_threadBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408a7e60_threadBlock {
     unsigned char _pad_0[0x6A0];
-    void* context;  // 6A0  src: GUESS (low)
+    void* currentThread;  // 6A0  // src: LE_MAP (CombatBehaviorController::pCurrentThread)
 };
 static_assert(sizeof(Struct_1408a7e60_threadBlock) == 0x6A8, "Struct_1408a7e60_threadBlock layout");
 }
@@ -31,8 +31,8 @@ __int64 CombatBehaviorAccessors::GetCombatInventory() {
     SKD_FN(1408a7e60);
     ModuleTlsBlock** tlsSlots = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (low)
     Struct_1408a7e60_threadBlock* threadBlock = (Struct_1408a7e60_threadBlock*)tlsSlots[g_tls_index];  // src: GUESS (low)
-    Struct_1408a7e60_ctx* ctx = (Struct_1408a7e60_ctx*)threadBlock->context;  // src: GUESS (low)
-    __m128i pair = _mm_loadu_si128((const __m128i*)&ctx->unk128);  // src: GUESS (low)
+    Struct_1408a7e60_ctx* ctx = (Struct_1408a7e60_ctx*)threadBlock->currentThread;  // src: GUESS (low)
+    __m128i pair = _mm_loadu_si128((const __m128i*)&ctx->currentContextPtr);  // src: GUESS (low)
     u64* ptr = (u64*)_mm_cvtsi128_si64(pair);  // src: GUESS (low)
     if (ptr) {
         // high dword of the 128-bit value supplies the offset

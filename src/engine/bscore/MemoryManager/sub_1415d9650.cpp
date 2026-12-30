@@ -11,7 +11,7 @@ namespace {
 // Struct_1415d9650_t_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1415d9650_t_2 {
     unsigned char _pad_0[0x460];
-    int unk460;  // 460
+    int maxCodeSentinel;  // 460  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415d9650_t_2) == 0x464, "Struct_1415d9650_t_2 layout");
 }
@@ -90,7 +90,7 @@ extern "C" int sub_1415d9650(unsigned char* t /* src: GUESS (medium) (byte view 
                 *(int*)(t + 0x420 + 4 * l) = lim;
                 l++;
                 if (--shift <= 0) {
-                    ((Struct_1415d9650_t_2*)t)->unk460 = 0x10000;
+                    ((Struct_1415d9650_t_2*)t)->maxCodeSentinel = 0x10000;
                     if (n > 0) {
                         do {
                             int s = *lens;  // src: GUESS (high) (code length of current symbol)

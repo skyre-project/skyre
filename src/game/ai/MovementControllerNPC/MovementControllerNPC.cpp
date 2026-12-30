@@ -63,7 +63,7 @@ namespace {
 // Struct_140796550_unk90: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140796550_unk90 {
     unsigned char _pad_0[0x204];
-    unsigned int unk204;  // 204
+    unsigned int boolFlags;  // 204  src: GUESS (low) (field of Actor)
 };
 }
 
@@ -87,7 +87,7 @@ namespace {
 // Struct_140795d90_refHolder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140795d90_refHolder {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140795d90_refHolder) == 0x10, "Struct_140795d90_refHolder layout");
@@ -106,7 +106,7 @@ namespace {
 // Struct_140795120_ctrlObj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140795120_ctrlObj {
     unsigned char _pad_0[0xC0];
-    unsigned char unkC0[0x8];  // C0  src: SHAPE (embedded object: address only)
+    unsigned char actorState[0x8];  // C0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140795120_ctrlObj) == 0xC8, "Struct_140795120_ctrlObj layout");
 }
@@ -134,7 +134,7 @@ namespace {
 // Struct_140795120_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140795120_ref {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140795120_ref) == 0x10, "Struct_140795120_ref layout");
@@ -203,7 +203,7 @@ namespace {
 // Struct_140797f80_helper: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140797f80_helper {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140797f80_helper) == 0x10, "Struct_140797f80_helper layout");
@@ -213,7 +213,7 @@ namespace {
 // Struct_1407980c0_result: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407980c0_result {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407980c0_result) == 0xC, "Struct_1407980c0_result layout");
 }
@@ -222,7 +222,7 @@ namespace {
 // Struct_140798210_refHandle: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140798210_refHandle {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140798210_refHandle) == 0x10, "Struct_140798210_refHandle layout");
@@ -275,7 +275,7 @@ namespace {
 // Struct_140796460_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140796460_owner {
     unsigned char _pad_0[0x1F8];
-    void* unk1F8;  // 1F8
+    void* race;  // 1F8  src: GUESS (low) (field of Actor)
 };
 static_assert(sizeof(Struct_140796460_owner) == 0x200, "Struct_140796460_owner layout");
 }
@@ -284,7 +284,7 @@ namespace {
 // Struct_1407964d0_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407964d0_owner {
     unsigned char _pad_0[0x1F8];
-    long long unk1F8;  // 1F8
+    long long race;  // 1F8  src: GUESS (low) (field of Actor)
 };
 static_assert(sizeof(Struct_1407964d0_owner) == 0x200, "Struct_1407964d0_owner layout");
 }
@@ -1172,7 +1172,7 @@ void MovementControllerNPC::Init() {
 
     if (!((IMovementControllerRegisterInterface*)this)->GetInterface_3(MovementManager_CurrentMovementStateInterfaceName)) {
         Opaque_140795120_ctrlObj* ctrlObj = (Opaque_140795120_ctrlObj*)*(void**)&this->actorPtr;  // src: GUESS (low)
-        void* ctrlSub = ctrlObj ? (char*)((Struct_140795120_ctrlObj*)ctrlObj)->unkC0 : 0;  // src: GUESS (low)
+        void* ctrlSub = ctrlObj ? (char*)((Struct_140795120_ctrlObj*)ctrlObj)->actorState : 0;  // src: GUESS (low)
         ((IMovementControllerRegisterInterface*)this)->RegisterInterface(MovementManager_CurrentMovementStateInterfaceName, (IMovementInterface*)ctrlSub);
     }
     if (!((IMovementControllerRegisterInterface*)this)->GetInterface_3(IMovementSelectIdle_TypeString))
@@ -1198,7 +1198,7 @@ void MovementControllerNPC::Init() {
             u64 remaining = refCount;  // src: GUESS (medium)
             do {
                 Struct_140795120_ref* ref = (Struct_140795120_ref*)*refs;  // src: GUESS (medium)
-                if (ref && _InterlockedExchangeAdd((volatile long*)&ref->unk08, -1) == 1)
+                if (ref && _InterlockedExchangeAdd((volatile long*)&ref->refCount, -1) == 1)
                     ((PolymorphicObject*)ref)->DeletingDtor(1);
                 ++refs;
                 --remaining;
@@ -1493,7 +1493,7 @@ long long MovementControllerNPC::UnregisterInterface() {
         Struct_140795d90_refHolder* refHolder = (Struct_140795d90_refHolder*)self->unk080;  // src: GUESS (medium)
         if (refHolder) {
             *(char**)&self->unk080 = 0;
-            if (_InterlockedExchangeAdd((volatile long*)&refHolder->unk08, -1) == 1)
+            if (_InterlockedExchangeAdd((volatile long*)&refHolder->refCount, -1) == 1)
                 ((PolymorphicObject*)refHolder)->DeletingDtor(1);
         }
     }
@@ -1613,7 +1613,7 @@ void MovementControllerNPC::RegisterInterface() {
     if (!*(char*)(unsigned short*)&self->unk0A0 || !((char*)&self->unk0A0)[1]) {
         Struct_140796460_owner* owner = (Struct_140796460_owner*)self->actor;  // src: GUESS (low)
         void* target;  // src: GUESS (low)
-        if (!owner->unk1F8) {
+        if (!owner->race) {
             target = g_Main_Shutdown_ptr_14;
         } else {
             unsigned char hasState = Actor_DoesFly((char*)owner);  // src: GUESS (low)
@@ -1635,7 +1635,7 @@ void MovementControllerNPC::OnMoveToNotHigh() {
     if (!*(char*)(unsigned short*)&self->unk0A0 || ((char*)&self->unk0A0)[1]) {
         Struct_1407964d0_owner* owner = (Struct_1407964d0_owner*)self->actor;  // src: GUESS (low)
         long long behavior;  // src: GUESS (low)
-        if (owner->unk1F8 != 0 && Actor_DoesFly((char*)owner)) {
+        if (owner->race != 0 && Actor_DoesFly((char*)owner)) {
             behavior = g_Main_Shutdown_ptr_11;
         } else {
             behavior = g_Main_Shutdown_ptr_12;
@@ -1661,7 +1661,7 @@ long long MovementControllerNPC::Unk_04_140796550() {
                 ctrl->movementType = 3;
         } else if (((char*)&subObj->unk098)[5]) {
             MovementControllerNPC* ctrl = (MovementControllerNPC*)((char*)subObj - 0x128);  // src: GUESS (medium)
-            if (((((Struct_140796550_unk90*)(((MovementControllerNPC*)subObj)->actor))->unk204) >> 1) & 1)
+            if (((((Struct_140796550_unk90*)(((MovementControllerNPC*)subObj)->actor))->boolFlags) >> 1) & 1)
                 result = MovementControllerNPC_DoSetMotionDrivenHorseControls(ctrl);
             else
                 result = MovementControllerNPC_DoSetMotionDrivenControls(ctrl);
@@ -1717,7 +1717,7 @@ void* MovementControllerNPC::Unk_03_140796760() {
     MovementControllerNPC* self /* src: GUESS (medium) */ = this;
     ModuleTlsBlock** tls = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (high) TLS block pointer
     unsigned idx = g_tls_index;  // src: GUESS (medium) TLS slot index
-    unsigned* slot = &tls[idx]->allocTag;  // src: GUESS (medium) scope tag slot
+    unsigned* slot = &tls[idx]->memContext;  // src: GUESS (medium) scope tag slot
     void* result = tls[idx];  // src: GUESS (low) default return value
     unsigned old = *slot;  // src: GUESS (medium) saved scope tag
     *slot = 0x50;
@@ -2071,7 +2071,7 @@ void MovementControllerNPC::RampToMovementSpeed(float x /* src: GUESS (low) */, 
     if (MovementControllerAI_GetMovementAgent((MovementControllerNPC*)((char*)this - 0x138), (uint64_t*)directControlName, (unsigned long long*)&helper))
         MovementHandlerAgentDirectControl_RampToMovementSpeed(helper, x, y);
     if (helper) {
-        if (_InterlockedExchangeAdd((volatile long*)&helper->unk08, -1) == 1)
+        if (_InterlockedExchangeAdd((volatile long*)&helper->refCount, -1) == 1)
             ((PolymorphicObject*)helper)->DeletingDtor(1);
     }
 }
@@ -2110,7 +2110,7 @@ void MovementControllerNPC::UpdateLargeDelta() {
         char* resultObj = (char*)result;  // src: GUESS (medium)
         if (result) {
             // drop the reference held on the result object
-            if (_InterlockedExchangeAdd((volatile long*)&result->unk08, -1) == 1)
+            if (_InterlockedExchangeAdd((volatile long*)&result->refCount, -1) == 1)
                 ((PolymorphicObject*)resultObj)->DeletingDtor(1);
         }
     }
@@ -2148,7 +2148,7 @@ __int64 MovementControllerNPC::SetTargetSpeed(float f) {
         MovementPlannerAgentDirectControl_SetTargetSpeed(refHandle, f);
     if (refHandle) {
         // release the reference taken by sub_1412155c0; delete when count hits zero
-        result = (unsigned int)_InterlockedExchangeAdd((volatile long*)&refHandle->unk08, -1) + 1 - 1;
+        result = (unsigned int)_InterlockedExchangeAdd((volatile long*)&refHandle->refCount, -1) + 1 - 1;
         if ((int)result == 1)
             ((PolymorphicObject*)refHandle)->DeletingDtor(1);
     }

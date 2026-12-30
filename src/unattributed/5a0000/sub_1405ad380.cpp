@@ -9,18 +9,18 @@ namespace {
 // Struct_1405ad380_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405ad380_self {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* callable;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405ad380_self) == 0x40, "Struct_1405ad380_self layout");
 }
 
 extern "C" void* sub_1405ad380(Struct_1405ad380_self* self) {
-    char* heldChild = (char*)self->unk38;  // src: GUESS (medium)
+    char* heldChild = (char*)self->callable;  // src: GUESS (medium)
     Opaque_1405ad380_callResult* callResult;  // src: GUESS (low)
     if (heldChild) {
         // Vtable slot +0x20 takes a bool flag that is true when the child is not self.
         callResult = (Opaque_1405ad380_callResult*)(*(void* (**)(void*, bool))(*(char**)heldChild + 0x20))(heldChild, heldChild != (char*)self);
-        self->unk38 = 0;
+        self->callable = 0;
     }
     return callResult;  // src: GUESS (low)
 }

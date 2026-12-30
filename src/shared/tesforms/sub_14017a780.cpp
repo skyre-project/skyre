@@ -8,7 +8,7 @@
 namespace {
 // Struct_14017a780_outFaction: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14017a780_outFaction {
-    void* unk00;  // 00
+    void* faction;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14017a780_outFaction) == 0x8, "Struct_14017a780_outFaction layout");
 }
@@ -24,6 +24,6 @@ extern "C" bool sub_14017a780(BGSLoadGameBuffer* self /* src: GUESS (low) */, St
     // LookupByID: resolves the key to a live form
     TESForm* form = TESForm_GetFormByNumericID((unsigned)formKey);  // src: GUESS (medium)
     // RTDynamicCast to TESFaction; result stored through the out pointer
-    outFaction->unk00 = RTDynamicCast_a97da(form, 0, TESForm_TypeDescriptor, TESFaction_TypeDescriptor, 0);
+    outFaction->faction = RTDynamicCast_a97da(form, 0, TESForm_TypeDescriptor, TESFaction_TypeDescriptor, 0);
     return found;  // src: GUESS (low)
 }

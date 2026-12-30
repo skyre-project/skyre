@@ -11,7 +11,7 @@ namespace {
 // Struct_140aa2cc0_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140aa2cc0_p {
     unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
+    unsigned short allocSize;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140aa2cc0_p) == 0xA, "Struct_140aa2cc0_p layout");
 }
@@ -20,6 +20,6 @@ extern "C" long long sub_140aa2cc0(void) {
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = tls->heap;
     Struct_140aa2cc0_p* p = (Struct_140aa2cc0_p*)obj->blockAlloc(0x50);
-    p->unk08 = 0x50;
+    p->allocSize = 0x50;
     return hkReferencedObjectLock_ctor(p);
 }

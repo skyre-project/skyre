@@ -53,7 +53,7 @@ namespace {
 // Struct_1401e98e0_data_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1401e98e0_data_b {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int count;  // 08  src: GUESS (medium)
 };
 }
 
@@ -82,7 +82,7 @@ static_assert(sizeof(Struct_1401e8d20_item) == 0x38, "Struct_1401e8d20_item layo
 namespace {
 // Struct_1401e9d60_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401e9d60_entry {
-    unsigned int unk00;  // 00
+    unsigned int formID;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0xC];
     void* subPtr;  // 10  src: GUESS (low)
 };
@@ -250,7 +250,7 @@ namespace {
 // Struct_1401e98e0_data: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401e98e0_data {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char itemExtra[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401e98e0_data) == 0x18, "Struct_1401e98e0_data layout");
 }
@@ -315,7 +315,7 @@ namespace {
 // Struct_1401e9fc0_a1_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401e9fc0_a1_2 {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+    unsigned char leveledList[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401e9fc0_a1_2) == 0x38, "Struct_1401e9fc0_a1_2 layout");
 }
@@ -323,7 +323,7 @@ namespace {
 // Struct_1401e9fc0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401e9fc0_a1 {
     unsigned char _pad_0[0x1A];
-    unsigned char unk1A;  // 1A
+    unsigned char formType;  // 1A  src: GUESS (low) (field of TESForm)
 };
 static_assert(sizeof(Struct_1401e9fc0_a1) == 0x1B, "Struct_1401e9fc0_a1 layout");
 }
@@ -811,7 +811,7 @@ TESGlobal* TESLeveledList::ResolveEntries(TESLevCharacter* loadCtx /* src: GUESS
         if (this->numEntries) {
             do {
                 Struct_1401e9d60_entry* entry = &((Struct_1401e9d60_entry*)entries)[(unsigned)idx];  // src: GUESS (medium)
-                unsigned key = entry->unk00;  // src: GUESS (medium)
+                unsigned key = entry->formID;  // src: GUESS (medium)
                 TESForm_AddCompileIndex(&key, (long long)fileCtx);
                 TESForm* form = TESForm_GetFormByNumericID(key);  // src: GUESS (medium)
                 *(void**)entry = form;
@@ -913,8 +913,8 @@ void TESLeveledList::AddCalcedObject(void* self__p, TESBoundObject* form /* src:
         // same form; extra lists must agree (both empty when no extra was passed)
         if (*(void**)(off + d) == form &&
             ((!extra && ContainerItemExtra_IsDefault(d + 0x10 + off)) ||
-             !ContainerItemExtra_Compare((ContainerEntryRecord*)((char*)((Struct_1401e98e0_data*)self->data)->unk10 + off), extra))) {
-            ((Struct_1401e98e0_data_b*)((char*)self->data + off))->unk08 += count;
+             !ContainerItemExtra_Compare((ContainerEntryRecord*)((char*)((Struct_1401e98e0_data*)self->data)->itemExtra + off), extra))) {
+            ((Struct_1401e98e0_data_b*)((char*)self->data + off))->count += count;
             found = true;
             i = self->size;
         }
@@ -956,9 +956,9 @@ void* TESLeveledList::GetFormAsLeveledList(void* a1__p) {
     SKD_FN(1401e9fc0);
     Struct_1401e9fc0_a1* form = (Struct_1401e9fc0_a1*)a1__p;
     if (form) {
-        unsigned char t = form->unk1A;
+        unsigned char t = form->formType;
         if (t == 0x2C || t == 0x35 || t == 0x52)
-            return ((Struct_1401e9fc0_a1_2*)form)->unk30;
+            return ((Struct_1401e9fc0_a1_2*)form)->leveledList;
     }
     return 0;
 }

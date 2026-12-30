@@ -97,7 +97,7 @@ void** bhkPointToPathConstraint::Destruct() {
 void* bhkPointToPathConstraint::CreateAndAttachChild(void* arg /* src: GUESS (low) */) {
     SKD_FN(141103bd0);
     ModuleTlsBlock** tlsBlock = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium)
-    int* tagSlot = (int*)&tlsBlock[g_tls_index]->allocTag;  // src: GUESS (medium)
+    int* tagSlot = (int*)&tlsBlock[g_tls_index]->memContext;  // src: GUESS (medium)
     TagScope tag(tagSlot, 0x32);
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
@@ -124,7 +124,7 @@ void* bhkPointToPathConstraint::CreateAndAttachChild(void* arg /* src: GUESS (lo
 long long bhkPointToPathConstraint::GetOrCreateSerializable(bool* wasNull /* src: GUESS (high) */) {
     SKD_FN(141103cd0);
     ModuleTlsBlock* base = (ModuleTlsBlock*)*((char**)__readgsqword(0x58) + g_tls_index);  // src: GUESS (medium)
-    TagScope_141103cd0 tag((int*)&base->allocTag);  // src: GUESS (medium)
+    TagScope_141103cd0 tag((int*)&base->memContext);  // src: GUESS (medium)
     u64 serialBits = (u64)this->serializable;  // src: GUESS (medium)
     *wasNull = (serialBits == 0);
     if (serialBits == 0) {
@@ -197,7 +197,7 @@ bhkPointToPathConstraint* bhkPointToPathConstraint::DeletingDtor(int flags /* sr
 bhkPointToPathConstraint* bhkPointToPathConstraint::Create_141103b00() {
     SKD_FN(141103b00);
     ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)*(char**)((char*)__readgsqword(0x58) + (unsigned)(*(int*)&g_tls_index) * 8);  // src: GUESS (medium)
-    TagScope_141103b00 tag((unsigned*)&tlsBlock->allocTag, 0x32);  // src: GUESS (medium) (scoped allocation tag)
+    TagScope_141103b00 tag((unsigned*)&tlsBlock->memContext, 0x32);  // src: GUESS (medium) (scoped allocation tag)
     if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
     bhkPointToPathConstraint* obj = (bhkPointToPathConstraint*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x20, 0, false);  // src: GUESS (medium)

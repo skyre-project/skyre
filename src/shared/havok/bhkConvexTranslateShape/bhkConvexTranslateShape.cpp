@@ -53,8 +53,8 @@ namespace {
 // Struct_1410adbe0_shapeInfo: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410adbe0_shapeInfo {
     unsigned char _pad_0[0x8];
-    char* unk08;                        // 08
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+    char* childShape;                        // 08  src: GUESS (medium)
+    unsigned char translation[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410adbe0_shapeInfo) == 0x18, "Struct_1410adbe0_shapeInfo layout");
 }
@@ -166,7 +166,7 @@ static_assert(sizeof(Struct_1410adbe0_leaf) == 0x28, "Struct_1410adbe0_leaf layo
 namespace {
 // Struct_1410add10_child: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410add10_child {
-    Struct_1410add10_unk00* unk00;  // 00
+    Struct_1410add10_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     void* next;  // 10  src: GUESS (medium)
 };
@@ -429,7 +429,7 @@ long long bhkConvexTranslateShape::GetOrCreateTranslateRecord(bool* isNull /* sr
     SKD_FN(1410ada00);
     // Set the TLS tag for the duration of the call; restored by TlsTagSave's destructor.
     ModuleTlsBlock* tls = (ModuleTlsBlock*)*(char**)((char*)__readgsqword(0x58) + (u64)g_tls_index * 8);  // src: GUESS (medium)
-    TlsTagSave tag((unsigned*)&tls->allocTag, 0x35);
+    TlsTagSave tag((unsigned*)&tls->memContext, 0x35);
 
     u64 serializableBits = (u64)this->serializable;  // src: GUESS (medium)
     *isNull = (serializableBits == 0);
@@ -487,8 +487,8 @@ void bhkConvexTranslateShape::InitFromShapeInfo(char* shapeInfo /* src: GUESS (l
     SKD_FN(1410adbe0);
     TagScope_1410adbe0 tag(0x35);  // src: GUESS (low)
 
-    char* child = ((Struct_1410adbe0_shapeInfo*)shapeInfo)->unk08;  // src: GUESS (medium)
-    ConvexTranslateShape* shape = new ConvexTranslateShape(child, *(__m128*)((Struct_1410adbe0_shapeInfo*)shapeInfo)->unk10);  // src: GUESS (medium)
+    char* child = ((Struct_1410adbe0_shapeInfo*)shapeInfo)->childShape;  // src: GUESS (medium)
+    ConvexTranslateShape* shape = new ConvexTranslateShape(child, *(__m128*)((Struct_1410adbe0_shapeInfo*)shapeInfo)->translation);  // src: GUESS (medium)
 
     this->SetReferencedObject((hkReferencedObject*)shape);
     hkReferencedObject_RemoveReference((RefObj_1410adbe0*)shape);
@@ -522,12 +522,12 @@ long long bhkConvexTranslateShape::GetCollisionBounds(bhkShape* targetShape /* s
         *(__m128*)&node->translation = _mm_mul_ps(scaleVec, *(__m128*)&node->translation);
         goto L7;
     }
-    if (child && !(*(bool (**)(void*, void*))(child->unk00)->unk1A8)(child, transform))
+    if (child && !(*(bool (**)(void*, void*))(child->vtbl)->unk1A8)(child, transform))
         goto L7;
     return bhkShape_CopyMembers(this, targetShape, transform);
 L7: {
     // relink node->+8 to the child's +0x10 pointer after the child's virtual call
-    Struct_1410ad740_subObj* relinked = (Struct_1410ad740_subObj*)(*(void* (**)(void*, void*))(child->unk00)->unkB8)(child, transform);  // src: GUESS (low)
+    Struct_1410ad740_subObj* relinked = (Struct_1410ad740_subObj*)(*(void* (**)(void*, void*))(child->vtbl)->unkB8)(child, transform);  // src: GUESS (low)
     nodeAlias->dataPtr = relinked->dataPtr;
 }
     return bhkShape_CopyMembers(this, targetShape, transform);

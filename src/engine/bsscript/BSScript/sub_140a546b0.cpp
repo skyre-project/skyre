@@ -7,7 +7,7 @@ namespace {
 // Struct_140a546b0_unk30: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140a546b0_unk30 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long paramType;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a546b0_unk30) == 0x10, "Struct_140a546b0_unk30 layout");
 }
@@ -27,7 +27,7 @@ extern "C" Struct_140a546b0* sub_140a546b0(Struct_140a546b0* self /* src: GUESS 
     unsigned oldTag = *tagSlot;  // src: GUESS (medium)
     *tagSlot = 0x14;  // TLS tag scope while the type slots are set
     self->unk28 = 5;
-    ((Struct_140a546b0_unk30*)self->unk30)->unk08 = 4;
+    ((Struct_140a546b0_unk30*)self->unk30)->paramType = 4;
     *tagSlot = oldTag;
     self->unk00 = vtbl_1419ac700;  // re-tag as latent
     self->unk28 = 0;

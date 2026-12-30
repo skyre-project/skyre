@@ -24,7 +24,7 @@ struct Struct_140dbfdc0_a1 {
     unsigned char _pad_28[0x8];
     void* pProto;  // 30
     unsigned char _pad_38[0x30];
-    void* unk68;                        // 68
+    void* gasPrototypeGASMouseGASEnvironmentVtbl;                        // 68  src: GUESS (medium)
     void* unk70;                        // 70
     void* unk78;                        // 78
     unsigned char unk80;                // 80
@@ -106,13 +106,13 @@ extern "C" char* sub_140dbfdc0(Struct_140dbfdc0_a1* self, char** stringContext /
     self->unkA0 = 0;
     self->__vftable = GASPrototype_GASMouse_GASEnvironment_vftable;
     self->objectInterfaceVtable = GASPrototype_GASMouse_GASEnvironment_vftable_20;
-    self->unk68 = GASPrototype_GASMouse_GASEnvironment_vftable_68;
-    GASObject_SetConstMemberRaw((char*)&self->unk68, (char*)self, (long long**)stringContext, constructor);
+    self->gasPrototypeGASMouseGASEnvironmentVtbl = GASPrototype_GASMouse_GASEnvironment_vftable_68;
+    GASObject_SetConstMemberRaw((char*)&self->gasPrototypeGASMouseGASEnvironmentVtbl, (char*)self, (long long**)stringContext, constructor);
     flags = 1;
     self->__vftable = DAT_141a35da8;
     self->objectInterfaceVtable = DAT_141a35df0;
-    self->unk68 = DAT_141a35e98;
-    GASPrototypeBase_InitFunctionMembers((unsigned long long)&self->unk68, (long long)self, (long long*)stringContext,
+    self->gasPrototypeGASMouseGASEnvironmentVtbl = DAT_141a35e98;
+    GASPrototypeBase_InitFunctionMembers((unsigned long long)&self->gasPrototypeGASMouseGASEnvironmentVtbl, (long long)self, (long long*)stringContext,
                                          (long long*)DAT_141a35b30, (unsigned long long)&flags);
     return (char*)self;
 }

@@ -5,7 +5,7 @@
 namespace {
 // Struct_141393fc0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141393fc0_obj {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     long long callable;                    // 08  src: GUESS (low)
     long long callableDeleter;                    // 10  src: GUESS (medium)
     unsigned char callableStorage[0x60];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
@@ -44,7 +44,7 @@ extern "C" long long* sub_141393fc0(long long* source /* src: GUESS (medium) */,
     unsigned char cleanupFlags;
     long long savedCallable;
     Struct_141393fc0_obj* obj = (Struct_141393fc0_obj*)g_bnet_ModDetails_dtor_pItem(0xAB0);
-    obj->unk00 = bnet_detail_CallbackImpl_1_NotificationResponse_vftable;
+    obj->vtbl = bnet_detail_CallbackImpl_1_NotificationResponse_vftable;
     void* src = (void*)source[1];
     if (src) {
         pairPointer = (long long*)(*(void* (**)(void*, void*, void*, int, int))(*(char**)src + 0x10))(src, &callResult, &obj->callableStorage, 0x60, 0);
@@ -86,7 +86,7 @@ extern "C" long long* sub_141393fc0(long long* source /* src: GUESS (medium) */,
     *(volatile unsigned char*)&obj->unkAA8 = 0;
     *(volatile long long*)&obj->unk78 = source[0xF];
     *(volatile long long*)&obj->unkAA0 = source[0x154];
-    obj->unk00 = bnet_Callback_NotificationResponse_vftable;
+    obj->vtbl = bnet_Callback_NotificationResponse_vftable;
     out[0] = (long long)obj;
     out[1] = (long long)(void*)bnet_DeleteObject_8bb10;
     return out;

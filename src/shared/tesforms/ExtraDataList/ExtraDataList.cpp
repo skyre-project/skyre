@@ -290,7 +290,7 @@ namespace {
 // Struct_140168590_extra: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140168590_extra {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // +10
+    unsigned char parents[0x8];  // +10  src: GUESS (low) (field of ExtraActivateRef)
     void* next;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140168590_extra) == 0x20, "Struct_140168590_extra layout");
@@ -308,7 +308,7 @@ namespace {
 // Struct_14016d000_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14016d000_self {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char _lock[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of ExtraDataList)
 };
 static_assert(sizeof(Struct_14016d000_self) == 0x20, "Struct_14016d000_self layout");
 }
@@ -832,7 +832,7 @@ void ExtraDataList::RemoveActivateRecord(TESObjectREFR* lookupKey /* src: GUESS 
     long long record;  // src: GUESS (medium) record found by BaseExtraList::FindActivateRecord
     if (lookupKey != nullptr && (extra = (Struct_140168590_extra*)((BSExtraData * (*)(void*, int)) BaseExtraList_GetExtraByType)(this, 0x52)) != 0 &&
         (record = ExtraActivateRef_GetData_82fb0(extra, lookupKey)) != 0) {
-        s64* head = (s64*)&extra->unk10[0];  // src: GUESS (medium) embedded list head
+        s64* head = (s64*)&extra->parents[0];  // src: GUESS (medium) embedded list head
         BSExtraData* first = (BSExtraData*)extra->next;  // src: GUESS (medium) first node after head
         long long* prev = head;  // src: GUESS (medium) trailing node for unlink
         long long* cur = head;  // src: GUESS (medium) list iterator
@@ -875,7 +875,7 @@ void ExtraDataList::SetWaterLightRef(long long item /* src: GUESS (low) */, char
     SKD_FN(14016d000);
     Opaque_14016d000_self* self /* src: GUESS (high) */ = (Opaque_14016d000_self*)this;
     TagScope tag(0x61);
-    LockGuard lock((char*)((Struct_14016d000_self*)self)->unk18);
+    LockGuard lock((char*)((Struct_14016d000_self*)self)->_lock);
 
     Struct_14016d000_holder* holder = (Struct_14016d000_holder*)((BSExtraData * (*)(void*, int)) BaseExtraList_GetExtraByType)(self, 0x80);  // src: GUESS (medium)
     if (holder == 0) {

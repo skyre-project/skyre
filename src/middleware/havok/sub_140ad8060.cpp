@@ -10,7 +10,7 @@ namespace {
 // Struct_140ad8060_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ad8060_self {
     unsigned char _pad_0[0x9D];
-    unsigned char unk9D;  // 9D
+    unsigned char isPoseLocalOwned;  // 9D  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ad8060_self) == 0x9E, "Struct_140ad8060_self layout");
 }
@@ -29,6 +29,6 @@ extern "C" void sub_140ad8060(hkbCharacter* self) {
         *(void**)&self->poseLocal = p;
         hkaSkeleton* b = (hkaSkeleton*)*(char**)&self->setup->animationSkeleton;
         hkString_memCpy(p, b->referencePose.data, (unsigned int)b->referencePose.size * 0x30u);
-        ((Struct_140ad8060_self*)self)->unk9D = 1;
+        ((Struct_140ad8060_self*)self)->isPoseLocalOwned = 1;
     }
 }

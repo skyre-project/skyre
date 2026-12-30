@@ -12,7 +12,7 @@ struct Struct_1415e5c60_child {
     void* unk00;  // 00
     unsigned char _pad_8[0x50];
     void* items;                        // 58  src: GUESS (low)
-    void* unk60;                        // 60
+    void* itemsEnd;                        // 60  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415e5c60_child) == 0x68, "Struct_1415e5c60_child layout");
 }
@@ -32,7 +32,7 @@ extern "C" unsigned long long sub_1415e5c60(Struct_1415e56b0* self, s64 childInd
         char** entry;  // src: GUESS (medium) child sub-entry pointer
         if (vtbl == (void**)Sizing_mpBoxSizer_vftable) {
             char** items = (char**)child->items;  // src: GUESS (medium)
-            long long count = ((char**)child->unk60 - items);  // src: GUESS (medium)
+            long long count = ((char**)child->itemsEnd - items);  // src: GUESS (medium)
             if ((unsigned long long)subIndex < (unsigned long long)count)
                 entry = (char**)items[subIndex];
             else

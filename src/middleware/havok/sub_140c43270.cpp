@@ -17,7 +17,7 @@ namespace {
 // Struct_140c43270_a1: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140c43270_a1 {
     unsigned char _pad_0[0x9];
-    signed char unk09;  // 09
+    signed char isActiveOnly;  // 09  src: GUESS (low)
 };
 }
 
@@ -85,7 +85,7 @@ extern "C" bool sub_140c43270(char* self, hkbCharacter* src, Opaque_140c43270_ar
     char ctx[0x50];
     hkbContext_ctor(ctx, src, 0, 0, 0);
     hkbBehaviorGraph* rec = src->behaviorGraph;
-    bool flag = *(char*)&((Struct_140c43270_a1*)self)->unk09 != 0;
+    bool flag = *(char*)&((Struct_140c43270_a1*)self)->isActiveOnly != 0;
     float s = 1.0f;
     Opts o;
     o.a = 1.0f;

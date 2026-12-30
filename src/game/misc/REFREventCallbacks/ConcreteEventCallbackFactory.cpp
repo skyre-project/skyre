@@ -29,7 +29,7 @@ namespace {
 // Struct_1403a5e40_oldObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403a5e40_oldObj {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1403a5e40_oldObj) == 0x10, "Struct_1403a5e40_oldObj layout");
@@ -39,7 +39,7 @@ namespace {
 // Struct_1403e13b0_prev: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403e13b0_prev {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1403e13b0_prev) == 0x10, "Struct_1403e13b0_prev layout");
@@ -48,8 +48,8 @@ static_assert(sizeof(Struct_1403e13b0_prev) == 0x10, "Struct_1403e13b0_prev layo
 namespace {
 // Struct_1403f0e80_oldObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403f0e80_oldObj {
-    char* unk00;                        // 00
-    int unk08;                          // 08
+    char* vtbl;                        // 00  src: GUESS (medium)
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1403f0e80_oldObj) == 0x10, "Struct_1403f0e80_oldObj layout");
@@ -59,7 +59,7 @@ namespace {
 // Struct_1403acca0_oldObj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403acca0_oldObj {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403acca0_oldObj) == 0x10, "Struct_1403acca0_oldObj layout");
 }
@@ -106,7 +106,7 @@ void ConcreteEventCallbackFactory::Create_SceneResultsCallBack(void** slot /* sr
         *slot = newObj;
         if (oldObj) {
             // Last reference releases the old object through its vtable.
-            if (_InterlockedExchangeAdd((volatile long*)&oldObj->unk08, -1) == 1)
+            if (_InterlockedExchangeAdd((volatile long*)&oldObj->refCount, -1) == 1)
                 ((PolymorphicObject*)oldObj)->DeletingDtor(1);
         }
     }
@@ -183,7 +183,7 @@ long long ConcreteEventCallbackFactory::Create_SceneActionResultsCallBack(void**
             _InterlockedIncrement((volatile long*)&obj->_refCount);
         *slot = obj;
         if (oldObj) {
-            ret = (unsigned)_InterlockedExchangeAdd((volatile long*)((Struct_1403acca0_oldObj*)oldObj)->unk08, -1);
+            ret = (unsigned)_InterlockedExchangeAdd((volatile long*)((Struct_1403acca0_oldObj*)oldObj)->refCount, -1);
             if ((int)ret == 1)
                 ret = (*(long long (**)(void*, long long))(*(char**)oldObj))(oldObj, 1);
         }
@@ -327,7 +327,7 @@ void ConcreteEventCallbackFactory::Create_StageItemFinishedCallback(void** slot 
             _InterlockedIncrement((volatile long*)&obj->_refCount);
         *slot = obj;
         if (prev) {
-            if (_InterlockedExchangeAdd((volatile long*)&prev->unk08, -1) == 1)
+            if (_InterlockedExchangeAdd((volatile long*)&prev->refCount, -1) == 1)
                 ((PolymorphicObject*)prev)->DeletingDtor(1);
         }
     }
@@ -396,9 +396,9 @@ long long ConcreteEventCallbackFactory::Create_TopicResultCallBack(void** outSlo
         *outSlot = newObj;
         if (oldObj) {
             // release the previous occupant; destroy it if this was the last reference
-            returnValue = (unsigned)_InterlockedExchangeAdd((volatile long*)&oldObj->unk08, -1);
+            returnValue = (unsigned)_InterlockedExchangeAdd((volatile long*)&oldObj->refCount, -1);
             if ((int)returnValue == 1)
-                returnValue = (*(long long (**)(void*, int))(oldObj->unk00))(oldObj, 1);
+                returnValue = (*(long long (**)(void*, int))(oldObj->vtbl))(oldObj, 1);
         }
     }
     if (newObj) {

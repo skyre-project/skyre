@@ -53,7 +53,7 @@ namespace {
 // Struct_141240310_unk68: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141240310_unk68 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char location[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141240310_unk68) == 0x18, "Struct_141240310_unk68 layout");
 }
@@ -113,7 +113,7 @@ struct Opaque_141240310_guardCell;
 namespace {
 // Struct_141240310_holder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141240310_holder {
-    void* unk00;  // 00
+    void* cell;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141240310_holder) == 0x8, "Struct_141240310_holder layout");
 }
@@ -198,8 +198,8 @@ void BSPathingSearchRayCast::PerformRayCast() {
     transform[6] = this->boundsMax.z * kFloat_0p0142875;
     transform[7] = 0.0f;
 
-    Struct_141240310_holder* holder = (Struct_141240310_holder*)BSPathingLocation_GetCell((char*)((Struct_141240310_unk68*)this->request)->unk10);  // src: GUESS (low)
-    BSPathingCell* scene = (BSPathingCell*)holder->unk00;  // src: GUESS (low)
+    Struct_141240310_holder* holder = (Struct_141240310_holder*)BSPathingLocation_GetCell((char*)((Struct_141240310_unk68*)this->request)->location);  // src: GUESS (low)
+    BSPathingCell* scene = (BSPathingCell*)holder->cell;  // src: GUESS (low)
     bhkWorld* node = scene->GetBhkWorld();  // src: GUESS (low)
     bhkSerializable* nodeRef = node;  // src: GUESS (low)
     ahkpWorld* guardNode = 0;  // src: GUESS (medium)
@@ -236,8 +236,8 @@ void BSPathingSearchRayCast::PerformRayCast() {
 // sub_141240560: ray-cast query setup on self; allocates hit-result and collector objects, returns success flag.
 char BSPathingSearchRayCast::Init() {
     SKD_FN(141240560);
-    Struct_141240310_holder* managerSlot = (Struct_141240310_holder*)BSPathingLocation_GetCell((char*)((Struct_141240310_unk68*)this->request)->unk10);  // src: GUESS (medium)
-    BSPathingCell* manager = (BSPathingCell*)managerSlot->unk00;  // src: GUESS (low)
+    Struct_141240310_holder* managerSlot = (Struct_141240310_holder*)BSPathingLocation_GetCell((char*)((Struct_141240310_unk68*)this->request)->location);  // src: GUESS (medium)
+    BSPathingCell* manager = (BSPathingCell*)managerSlot->cell;  // src: GUESS (low)
     Struct_141240560_queryObj* queryObj = (Struct_141240560_queryObj*)manager->GetBhkWorld();  // src: GUESS (low)
     *(char**)&this->havokWorld = (char*)queryObj;
     if (!queryObj)

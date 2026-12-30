@@ -8,8 +8,8 @@ namespace {
 // Struct_140c228b0_v4: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c228b0_v4 {
     unsigned char _pad_0[0x1];
-    unsigned char unk01[0x3];           // 01  src: SHAPE (embedded object: address only)
-    unsigned short unk04;               // 04
+    unsigned char type[0x3];           // 01  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned short accumulatorAIndex;               // 04  src: GUESS (medium)
     unsigned short accumulatorBIndex;               // 06  src: GUESS (low)
     long long runtime;                    // 08  src: GUESS (low)
     long long constraintInstance;                    // 10  src: GUESS (low)
@@ -23,13 +23,13 @@ extern "C" float* sub_140c228b0(hkpConstraintQueryIn* constraintQueryIn, float**
     int accumulatorBIndex = constraintQueryIn->accumulatorBIndex;
     __int64 constraintInstance = (long long)constraintQueryIn->constraintInstance;
     float headerValue = *(float*)jacobian + kFloat_1p192093em7;
-    jacobian->unk04 = w88;
+    jacobian->accumulatorAIndex = w88;
     jacobian->accumulatorBIndex = accumulatorBIndex;
     jacobian->runtime = runtime;
     jacobian->constraintInstance = constraintInstance;
     *(float*)jacobian = headerValue;
     *(char*)jacobian = 1;
-    *((char*)jacobian->unk01) = flagByte;
+    *((char*)jacobian->type) = flagByte;
     *cursor = (float*)jacobian + 8;
     return (float*)jacobian + 8;
 }

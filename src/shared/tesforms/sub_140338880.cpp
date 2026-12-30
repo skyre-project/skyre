@@ -22,7 +22,7 @@ extern "C" char sub_140338880(TESObjectREFR* self /* src: GUESS (low) */, Opaque
     ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
     *result = boolAsDouble;
     // TLS debug flag at +0x600 enables logging of the result
-    if (tlsBlock->unk600)
+    if (tlsBlock->systemOutput)
         ConsoleLog_PrintLine(g_pConsoleLog, str_IsActionInListF, boolAsDouble);
     return 1;
 }

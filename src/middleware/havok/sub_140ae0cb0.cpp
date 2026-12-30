@@ -8,7 +8,7 @@
 namespace {
 // Struct_140ae0cb0_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ae0cb0_data_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char expression[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_8[0x10];
 };
 static_assert(sizeof(Struct_140ae0cb0_data_el) == 0x18, "Struct_140ae0cb0_data_el layout");
@@ -22,7 +22,7 @@ extern "C" char DAT_141820b98[];
 extern "C" void** sub_140ae0cb0(hkbExpressionDataArray* self) {
     int remaining = self->expressionsData.size - 1;
     if (remaining >= 0) {
-        char* p = (char*)((Struct_140ae0cb0_data_el*)self->expressionsData.data)[remaining].unk00;
+        char* p = (char*)((Struct_140ae0cb0_data_el*)self->expressionsData.data)[remaining].expression;
         do {
             hkStringPtr_dtor(p);
             p -= 0x18;

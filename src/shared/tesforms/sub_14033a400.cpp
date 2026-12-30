@@ -21,7 +21,7 @@ extern "C" char sub_14033a400(TESObjectREFR* self /* src: GUESS (low) */, BGSLoc
     unsigned int tlsSlot = g_tls_index;  // src: GUESS (medium)
     // per-thread data block; +0x600 is the debug log flag
     ModuleTlsBlock* threadData = (ModuleTlsBlock*)*(char**)((char*)__readgsqword(0x58) + (unsigned long long)tlsSlot * 8);  // src: GUESS (medium)
-    if (threadData->unk600)
+    if (threadData->systemOutput)
         ConsoleLog_PrintLine(g_pConsoleLog, str_GetIsEditorLocF, *(double*)result);
     return 1;
 }

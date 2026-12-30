@@ -97,7 +97,7 @@ struct Opaque_140812070_bestSlot;
 namespace {
 // Struct_140812070_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140812070_entry {
-    unsigned long long unk00;           // 00
+    unsigned long long reservedBy;           // 00  src: GUESS (medium)
     float entryMin;                        // 08  src: GUESS (low)
     float entryMax;                        // 0C  src: GUESS (low)
 };
@@ -279,7 +279,7 @@ void* CombatCoverReservation::FindClosestFreeSegment(float minLength /* src: GUE
         char* entries = (char*)self->entries;  // src: GUESS (medium)
         do {
             Struct_140812070_entry* entry = (Struct_140812070_entry*)(entries + 0x10 * (unsigned long long)index);  // src: GUESS (medium)
-            if (!entry->unk00) {
+            if (!entry->reservedBy) {
                 float entryMax = entry->entryMax;  // src: GUESS (medium)
                 float entryMin = entry->entryMin;  // src: GUESS (medium)
                 if ((entryMax - entryMin) >= minLength) {
