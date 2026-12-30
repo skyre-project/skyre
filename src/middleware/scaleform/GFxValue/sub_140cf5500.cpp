@@ -7,13 +7,13 @@
 namespace {
 // Struct_140cf5500_R: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140cf5500_R {
-    long long unk00;                    // 00
-    unsigned char unk08[0x10];          // 08  src: SHAPE (embedded object: address only)
-    long long unk18;                    // 18
-    unsigned char unk20[0x18];          // 20  src: SHAPE (embedded object: address only)
-    long long unk38;                    // 38
-    long long unk40;                    // 40
-    unsigned char unk48[0x8];           // 48  src: SHAPE (embedded object: address only)
+    long long position;                    // 00  src: GUESS (medium)
+    unsigned char scale[0x10];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    long long rotation;                    // 18  src: GUESS (medium)
+    unsigned char matrix[0x18];          // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    long long positionZ;                    // 38  src: GUESS (low)
+    long long scaleZ;                    // 40  src: GUESS (low)
+    unsigned char rotations[0x8];           // 48  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140cf5500_R) == 0x50, "Struct_140cf5500_R layout");
 }
@@ -22,21 +22,21 @@ namespace {
 // Struct_140cf5500_a3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140cf5500_a3 {
     double positionX;                       // 00  src: GUESS (low)
-    double unk08;                       // 08
-    long long unk10;                    // 10
-    unsigned char unk18[0x10];          // 18  src: SHAPE (embedded object: address only)
-    double unk28;                       // 28
-    char unk30;                         // 30
+    double positionY;                       // 08  src: GUESS (medium)
+    long long rotation;                    // 10  src: GUESS (medium)
+    unsigned char scale[0x10];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    double alpha;                       // 28  src: GUESS (medium)
+    char isVisible;                         // 30  src: GUESS (medium)
     unsigned char _pad_31[0x7];
     long long matrixPointer;                    // 38  src: GUESS (low)
-    unsigned char unk40[0x10];          // 40  src: SHAPE (embedded object: address only)
-    long long unk50;                    // 50
-    double unk58;                       // 58
-    unsigned char unk60[0x10];          // 60  src: SHAPE (embedded object: address only)
+    unsigned char rotations[0x10];          // 40  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    long long scaleZ;                    // 50  src: GUESS (low)
+    double perspectiveFov;                       // 58  src: GUESS (medium)
+    unsigned char viewMatrix[0x10];          // 60  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char unk70[0x10];          // 70  src: SHAPE (embedded object: address only)
     unsigned char unk80[0x10];          // 80  src: SHAPE (embedded object: address only)
     unsigned char unk90[0x10];          // 90  src: SHAPE (embedded object: address only)
-    unsigned char unkA0[0x10];          // A0  src: SHAPE (embedded object: address only)
+    unsigned char perspectiveMatrix[0x10];          // A0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char unkB0[0x10];          // B0  src: SHAPE (embedded object: address only)
     unsigned char unkC0[0x10];          // C0  src: SHAPE (embedded object: address only)
     unsigned char unkD0[0x10];          // D0  src: SHAPE (embedded object: address only)
@@ -65,20 +65,20 @@ extern "C" char sub_140cf5500(unsigned long long* self, void* pdata, Struct_140c
         // The fields used to be separate locals and &v21 (8 bytes) was passed, so the callee trashed the stack.
         alignas(16) char recmem[0x60];
         Struct_140cf5500_R* R = (Struct_140cf5500_R*)recmem;
-        GFxMatrix2D_SetIdentity(&R->unk20);
-        R->unk40 = 0x4059000000000000LL;
-        R->unk18 = 0;
-        R->unk38 = 0;
-        R->unk00 = 0;
-        _mm_storeu_si128((__m128i*)&R->unk08, *(const __m128i*)kDefaultScalePercentXY);
-        _mm_storeu_si128((__m128i*)&R->unk48, _mm_setzero_si128());
+        GFxMatrix2D_SetIdentity(&R->matrix);
+        R->scaleZ = 0x4059000000000000LL;
+        R->rotation = 0;
+        R->positionZ = 0;
+        R->position = 0;
+        _mm_storeu_si128((__m128i*)&R->scale, *(const __m128i*)kDefaultScalePercentXY);
+        _mm_storeu_si128((__m128i*)&R->rotations, _mm_setzero_si128());
         GFxASCharacter_GetGeomData(charBase, R);
-        long long unk00 = R->unk00;
-        long long unk18 = R->unk18;
-        long long unk38 = R->unk38;
-        long long unk40 = R->unk40;
-        __m128i scalePair = _mm_loadu_si128((const __m128i*)&R->unk08);
-        __m128i scaleValues = _mm_loadu_si128((const __m128i*)&R->unk48);
+        long long unk00 = R->position;
+        long long unk18 = R->rotation;
+        long long unk38 = R->positionZ;
+        long long unk40 = R->scaleZ;
+        __m128i scalePair = _mm_loadu_si128((const __m128i*)&R->scale);
+        __m128i scaleValues = _mm_loadu_si128((const __m128i*)&R->rotations);
         if ((*(unsigned int (**)(float*))(*(char**)charBase + 0x160))(charBase) == 4) {
             (*(void (**)(float*, char*))(*(char**)charBase + 0x2d0))(charBase, (char*)pinfo);
         } else {
@@ -89,25 +89,25 @@ extern "C" char sub_140cf5500(unsigned long long* self, void* pdata, Struct_140c
             double unk28 = (double)(float)(charBase[0x14] * 100.0f);
             char unk30 = (*(char (**)(float*))(*(char**)charBase + 0x20))(charBase);
             __m128i rotationValues = scaleValues;
-            pinfo->unk30 = unk30;
+            pinfo->isVisible = unk30;
             long long matrixPointer = unk38;
             pinfo->flags |= 0x7FF;
-            (*(__m128i*)&pinfo->unk40) = rotationValues;
-            pinfo->unk50 = unk40;
+            (*(__m128i*)&pinfo->rotations) = rotationValues;
+            pinfo->scaleZ = unk40;
             pinfo->positionX = positionX;
-            pinfo->unk08 = unk08;
-            pinfo->unk10 = unk10;
-            pinfo->unk28 = unk28;
+            pinfo->positionY = unk08;
+            pinfo->rotation = unk10;
+            pinfo->alpha = unk28;
             pinfo->matrixPointer = matrixPointer;
-            (*(__m128i*)&pinfo->unk18) = scaleCopy;
+            (*(__m128i*)&pinfo->scale) = scaleCopy;
             float f = GFxCharacter_GetPerspectiveFOV(charBase, 0);
             pinfo->flags |= 0x800;
-            pinfo->unk58 = f;
+            pinfo->perspectiveFov = f;
             __m128i* perspective3D = (__m128i*)GFxCharacter_GetPerspective3D((char*)charBase, 0);
             unsigned short unkE0 = pinfo->flags;
             if (perspective3D) {
                 pinfo->flags = unkE0 | 0x1000;
-                (*(__m128i*)&pinfo->unkA0) = perspective3D[0];
+                (*(__m128i*)&pinfo->perspectiveMatrix) = perspective3D[0];
                 (*(__m128i*)&pinfo->unkB0) = perspective3D[1];
                 (*(__m128i*)&pinfo->unkC0) = perspective3D[2];
                 (*(__m128i*)&pinfo->unkD0) = perspective3D[3];
@@ -118,7 +118,7 @@ extern "C" char sub_140cf5500(unsigned long long* self, void* pdata, Struct_140c
             unsigned short oldFlags = pinfo->flags;
             if (view3D) {
                 pinfo->flags = oldFlags | 0x2000;
-                (*(__m128i*)&pinfo->unk60) = view3D[0];
+                (*(__m128i*)&pinfo->viewMatrix) = view3D[0];
                 (*(__m128i*)&pinfo->unk70) = view3D[1];
                 (*(__m128i*)&pinfo->unk80) = view3D[2];
                 (*(__m128i*)&pinfo->unk90) = view3D[3];

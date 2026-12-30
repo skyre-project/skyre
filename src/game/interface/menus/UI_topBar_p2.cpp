@@ -38,7 +38,7 @@ namespace {
 // Struct_14161f520_img_main_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14161f520_img_main_2 {
     unsigned char _pad_0[0xC];
-    unsigned char unk0C[0x4];  // 0C  src: SHAPE (embedded object: address only)
+    unsigned char origin[0x4];  // 0C  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_14161f520_img_main_2) == 0x10, "Struct_14161f520_img_main_2 layout");
 }
@@ -50,9 +50,9 @@ namespace {
 // Struct_14161f520_c_ptr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14161f520_c_ptr {
     unsigned char _pad_0[0x70];
-    Struct_14161f520_sub_img* unk70;  // 70
+    Struct_14161f520_sub_img* image;  // 70  src: GUESS (medium)
     unsigned char _pad_78[0x28];
-    unsigned int unkA0;  // A0
+    unsigned int color;  // A0  src: GUESS (medium)
     unsigned char _pad_A4[0x4];
 };
 static_assert(sizeof(Struct_14161f520_c_ptr) == 0xA8, "Struct_14161f520_c_ptr layout");
@@ -63,10 +63,10 @@ namespace {
 struct Struct_14161f520_sub_img {
     Struct_14161f520_unk00* unk00;  // 00
     unsigned char _pad_8[0x4];
-    float unk0C;                        // 0C
-    unsigned int unk10;                 // 10
-    float unk14;                        // 14
-    unsigned int unk18;                 // 18
+    float left;                        // 0C  src: GUESS (medium)
+    unsigned int top;                 // 10  src: GUESS (medium)
+    float right;                        // 14  src: GUESS (medium)
+    unsigned int bottom;                 // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_14161f520_sub_img) == 0x20, "Struct_14161f520_sub_img layout");
@@ -76,12 +76,12 @@ namespace {
 struct Struct_14161f520_img2 {
     Struct_14161f520_unk00* unk00;  // 00
     unsigned char _pad_8[0x4];
-    float unk0C;                        // 0C
-    unsigned int unk10;                 // 10
-    float unk14;                        // 14
-    unsigned int unk18;                 // 18
+    float left;                        // 0C  src: GUESS (medium)
+    unsigned int top;                 // 10  src: GUESS (medium)
+    float right;                        // 14  src: GUESS (medium)
+    unsigned int bottom;                 // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x94];
-    void* unkB0;  // B0
+    void* texture;  // B0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14161f520_img2) == 0xB8, "Struct_14161f520_img2 layout");
 }
@@ -90,10 +90,10 @@ namespace {
 struct Struct_14161f520_img_main {
     Struct_14161f520_unk00* unk00;  // 00
     unsigned char _pad_8[0xC];
-    unsigned int unk14;                 // 14
-    unsigned int unk18;                 // 18
+    unsigned int right;                 // 14  src: GUESS (medium)
+    unsigned int bottom;                 // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x94];
-    void* unkB0;  // B0
+    void* texture;  // B0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14161f520_img_main) == 0xB8, "Struct_14161f520_img_main layout");
 }
@@ -296,7 +296,7 @@ void UI_topBar::InitLayout(void* payload /* src: GUESS (low) */) {
         tex1 = node1->data;
     }
 tex1_done:
-    img2->unkB0 = tex1;
+    img2->texture = tex1;
     float def_sz = kFloat_50;
     float imageWidth = def_sz;
     float imageHeight = def_sz;
@@ -317,10 +317,10 @@ tex1_done:
     r_img2.w = w_pos;
     *(unsigned int*)&r_img2.h = 0x42960000;
     if ((void**)img2->unk00 == vtbl_141b59880) {
-        img2->unk0C = x_pos;
-        img2->unk10 = 0x40a00000;
-        img2->unk14 = w_pos;
-        img2->unk18 = 0x42960000;
+        img2->left = x_pos;
+        img2->top = 0x40a00000;
+        img2->right = w_pos;
+        img2->bottom = 0x42960000;
     } else {
         (*(void (**)(void*, Rect*))(img2->unk00)->unk40)(img2, &r_img2);
     }
@@ -366,12 +366,12 @@ tex1_done:
     *(unsigned int*)&r_c1.y = 0x40a00000;
     r_c1.w = w_pos;
     *(unsigned int*)&r_c1.h = 0x42960000;
-    Struct_14161f520_sub_img* sub_img = c_ptr->unk70;
+    Struct_14161f520_sub_img* sub_img = c_ptr->image;
     if ((void**)sub_img->unk00 == vtbl_141b59880) {
-        sub_img->unk0C = x_pos;
-        sub_img->unk10 = 0x40a00000;
-        sub_img->unk14 = w_pos;
-        sub_img->unk18 = 0x42960000;
+        sub_img->left = x_pos;
+        sub_img->top = 0x40a00000;
+        sub_img->right = w_pos;
+        sub_img->bottom = 0x42960000;
     } else {
         (*(void (**)(void*, Rect*))(sub_img->unk00)->unk40)(sub_img, &r_c1);
     }
@@ -380,9 +380,9 @@ tex1_done:
     set_btn_color((char*)this->unk70, 0xffbbbbbb);
 
     c_ptr = (Struct_14161f520_c_ptr*)this->unk70;
-    if (c_ptr->unkA0 != 0xffbbbbbb) {
-        c_ptr->unkA0 = 0xffbbbbbb;
-        if (c_ptr->unk70 != nullptr) {
+    if (c_ptr->color != 0xffbbbbbb) {
+        c_ptr->color = 0xffbbbbbb;
+        if (c_ptr->image != nullptr) {
             UI_Button3_SetFromRgba(c_ptr, 0xffbbbbbb);
         }
     }
@@ -436,7 +436,7 @@ tex1_done:
     }
 tex2_done:
     Struct_14161f520_img_main* img_main = (Struct_14161f520_img_main*)this->unk60;
-    img_main->unkB0 = tex2;
+    img_main->texture = tex2;
     float bannerHeight = def_sz;
     float bannerWidth = def_sz;
     if (tex2) {
@@ -461,9 +461,9 @@ tex2_done:
     _mm_storeu_ps(&r_main.x, kVec4_0_0_3840_160);
     img_main = (Struct_14161f520_img_main*)this->unk60;
     if ((void**)img_main->unk00 == vtbl_141b59880) {
-        *(u64*)((Struct_14161f520_img_main_2*)img_main)->unk0C = 0;
-        img_main->unk14 = 0x45700000;
-        img_main->unk18 = 0x43200000;
+        *(u64*)((Struct_14161f520_img_main_2*)img_main)->origin = 0;
+        img_main->right = 0x45700000;
+        img_main->bottom = 0x43200000;
     } else {
         (*(void (**)(void*, Rect*))(img_main->unk00)->unk40)(img_main, &r_main);
     }

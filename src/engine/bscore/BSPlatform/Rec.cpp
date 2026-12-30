@@ -62,10 +62,10 @@ namespace {
 // Struct_140a74320_otherBytes: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a74320_otherBytes {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x18];  // +28
+    unsigned char version[0x18];  // +28  src: GUESS (medium)
     void* name;  // 40  src: GUESS (low)
     unsigned char _pad_48[0x8];
-    void* unk50;  // 50
+    void* strings;  // 50  src: GUESS (low)
     unsigned char _pad_58[0x8];
     unsigned int count;  // 60  src: GUESS (low)
     unsigned char _pad_64[0x4];
@@ -80,14 +80,14 @@ namespace {
 // Struct_140a74320_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a74320_self {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x18];          // 28
-    unsigned long long unk40;           // 40
+    unsigned char version[0x18];          // 28  src: GUESS (medium)
+    unsigned long long name;           // 40  src: GUESS (medium)
     unsigned int unk48;                 // 48
     unsigned char _pad_4C[0x4];
-    void* unk50;                        // 50
-    unsigned int unk58;                 // 58
+    void* strings;                        // 50  src: GUESS (low)
+    unsigned int stringsCapacity;                 // 58  src: GUESS (medium)
     unsigned char _pad_5C[0x4];
-    unsigned unk60;  // 60
+    unsigned stringsCount;  // 60  src: GUESS (medium)
     unsigned char _pad_64[0x4];
     unsigned long long unk68;           // 68
     unsigned long long unk70;           // 70
@@ -160,33 +160,33 @@ Rec* Rec::Construct_140a74320(const Rec* other /* src: GUESS (high) */) {
     Struct_140a74320_self* self = (Struct_140a74320_self*)this;
     const Struct_140a74320_otherBytes* otherBytes = (Struct_140a74320_otherBytes*)other;  // src: GUESS (medium)
     BSPlatform_ContentId_ContentId_Copy(this, other);
-    Rec_ctor_e7ac0(&self->unk28, (char*)&otherBytes->unk28[0]);
-    self->unk40 = 0;
+    Rec_ctor_e7ac0(&self->version, (char*)&otherBytes->version[0]);
+    self->name = 0;
     self->unk48 = 0;
     const char* name = str_Empty_19;  // src: GUESS (medium) (string default when source is empty)
     if (otherBytes->name)
         name = (const char*)otherBytes->name;
-    BSString_Set_0d710(&self->unk40, name, 0);
-    BSTArrayHeapAllocator_ctor(&self->unk50);
-    BSTArrayBase_ctor(&self->unk60);
+    BSString_Set_0d710(&self->name, name, 0);
+    BSTArrayHeapAllocator_ctor(&self->strings);
+    BSTArrayBase_ctor(&self->stringsCount);
     void* hdrA[2];  // src: GUESS (low) (array header, vtable + owner pointer)
     void* hdrB[2];  // src: GUESS (low) (array header, vtable + owner pointer)
     hdrA[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-    hdrA[1] = &self->unk50;
-    BSTArrayBase_InitialReserve(&self->unk60, hdrA, otherBytes->count, 8);
+    hdrA[1] = &self->strings;
+    BSTArrayBase_InitialReserve(&self->stringsCount, hdrA, otherBytes->count, 8);
     hdrA[0] = BSTArrayBase_IAllocatorFunctor_vftable;
     unsigned count = otherBytes->count;  // src: GUESS (medium) (element count of source array)
     if (count) {
-        void** it = (void**)otherBytes->unk50;  // src: GUESS (medium) (source element cursor)
+        void** it = (void**)otherBytes->strings;  // src: GUESS (medium) (source element cursor)
         void** endIt = it + count;  // src: GUESS (medium) (one past last source element)
         while (it != endIt) {
             hdrB[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-            hdrB[1] = &self->unk50;
-            unsigned idx = BSTArrayBase_AddUninitialized(&self->unk60, hdrB,  // src: GUESS (low)
-                                                         self->unk58, 8);  // src: GUESS (medium) (new slot index)
+            hdrB[1] = &self->strings;
+            unsigned idx = BSTArrayBase_AddUninitialized(&self->stringsCount, hdrB,  // src: GUESS (low)
+                                                         self->stringsCapacity, 8);  // src: GUESS (medium) (new slot index)
             hdrB[0] = BSTArrayBase_IAllocatorFunctor_vftable;
             if (idx != 0xFFFFFFFFu)
-                BSFixedString_ctor_b1040((void**)self->unk50 + idx, it);  // src: GUESS (low)
+                BSFixedString_ctor_b1040((void**)self->strings + idx, it);  // src: GUESS (low)
             it++;
         }
     }

@@ -309,14 +309,14 @@ namespace {
 // Struct_140634210_curEntry_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140634210_curEntry_2 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char stats[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140634210_curEntry_2) == 0x10, "Struct_140634210_curEntry_2 layout");
 }
 namespace {
 // Struct_140634210_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140634210_data_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char flagStat[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char _pad_8[0x4];
 };
 static_assert(sizeof(Struct_140634210_data_el) == 0xC, "Struct_140634210_data_el layout");
@@ -333,7 +333,7 @@ namespace {
 // Struct_140634210_f3: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140634210_f3 {
     unsigned char _pad_0[0x1A];
-    unsigned char unk1A;  // 1A
+    unsigned char formType;  // 1A  src: GUESS (medium)
     unsigned char _pad_1B[0x5];
     char* unk20;  // 20
 };
@@ -351,7 +351,7 @@ namespace {
 // Struct_140634210_curEntry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140634210_curEntry {
     unsigned char _pad_0[0x20];
-    void* unk20;  // 20
+    void* next;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140634210_curEntry) == 0x28, "Struct_140634210_curEntry layout");
 }
@@ -378,9 +378,9 @@ static_assert(sizeof(Struct_140634210_inner) == 0x8, "Struct_140634210_inner lay
 namespace {
 // Struct_140634210_slotPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140634210_slotPtr {
-    void* unk00;                        // 00
-    unsigned char unk08[0x18];          // 08  src: SHAPE (embedded object: address only)
-    Struct_140634210_slotPtr* unk20;    // 20
+    void* key;                        // 00  src: GUESS (medium)
+    unsigned char stats[0x18];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    Struct_140634210_slotPtr* next;    // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140634210_slotPtr) == 0x28, "Struct_140634210_slotPtr layout");
 }
@@ -406,7 +406,7 @@ namespace {
 // Struct_140634210_elem: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140634210_elem {
     unsigned long long packedInit;           // 00  src: GUESS (low)
-    unsigned int unk08;                 // 08
+    unsigned int totalSize;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140634210_elem) == 0x10, "Struct_140634210_elem layout");
@@ -415,7 +415,7 @@ namespace {
 // Struct_140634210_miscItem: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140634210_miscItem {
     unsigned char _pad_0[0x104];
-    int unk104;                         // 104
+    int size;                         // 104  src: GUESS (medium)
     int mDbg;                         // 108  src: GUESS (low)
     unsigned char _pad_10C[0x4];
 };
@@ -424,15 +424,15 @@ static_assert(sizeof(Struct_140634210_miscItem) == 0x110, "Struct_140634210_misc
 namespace {
 // Struct_140634210_item: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140634210_item {
-    unsigned int unk00;                 // 00
-    unsigned int unk04;                 // 04
-    int unk08;                          // 08
+    unsigned int formId;                 // 00  src: GUESS (medium)
+    unsigned int changeFlags;                 // 04  src: GUESS (medium)
+    int size;                          // 08  src: GUESS (medium)
     int unk0C;                          // 0C
     int dOver;                          // 10  src: GUESS (low)
     int dDebug;                          // 14  src: GUESS (low)
-    Struct_140634210_f3* unk18;         // 18
+    Struct_140634210_f3* savedForm;         // 18  src: GUESS (medium)
     unsigned char unk20;                // 20
-    unsigned char unk21;                // 21
+    unsigned char isUnloaded;                // 21  src: GUESS (medium)
     unsigned char _pad_22[0x6];
 };
 static_assert(sizeof(Struct_140634210_item) == 0x28, "Struct_140634210_item layout");
@@ -799,9 +799,9 @@ void BGSSaveLoadStatsMap::OutputStats() {
                 AllocFunctor fn = {&vtbl_1417e16e8, &flagStats.data};
                 unsigned int slot = BSTArrayBase_AddUninitialized(&flagStats.size, (IAllocatorFunctor*)&fn, flagStats.cap, 0xC);
                 fn.vtbl = &vtbl_1417e1408;
-                Struct_140634210_elem* elem = (Struct_140634210_elem*)((Struct_140634210_data_el*)flagStats.data)[slot].unk00;
+                Struct_140634210_elem* elem = (Struct_140634210_elem*)((Struct_140634210_data_el*)flagStats.data)[slot].flagStat;
                 elem->packedInit = packedInit;
-                elem->unk08 = 0;
+                elem->totalSize = 0;
                 ++bitIdx;
                 bitMask = _rotl(bitMask, 1);
             } while (bitIdx < 0x21);
@@ -820,7 +820,7 @@ void BGSSaveLoadStatsMap::OutputStats() {
                 if (item) {
                     crt_memset(changesBuf, 0, 0x3E8u);
                     int baseSize = 0;
-                    TESForm* form = (TESForm*)item->unk18;
+                    TESForm* form = (TESForm*)item->savedForm;
                     if (form) {
                         saveBuf.size14 = 0;
                         unsigned int fType = form->formType;
@@ -833,7 +833,7 @@ void BGSSaveLoadStatsMap::OutputStats() {
                         ((VFn70)(*(const TESForm_vtbl**)((char*)form))->SaveGame)((char*)form, &saveBuf);  // class: GUESS (confidence: medium) (read, not recorded)
                         baseSize = saveBuf.size14;
 
-                        char* formAgain = (char*)item->unk18;
+                        char* formAgain = (char*)item->savedForm;
                         typedef char*(__fastcall * VFn160)(char*);
                         TESForm* extraData = (TESForm*)((*(VFn160*)(*(char**)formAgain + 0x160))(formAgain));
 
@@ -876,19 +876,19 @@ void BGSSaveLoadStatsMap::OutputStats() {
                             BSCRC32_CRC_8Bytes(&hashOut, (unsigned long long)baseForm);
                             if (baseTable.entries) {
                                 Struct_140634210_slotPtr* slotPtr = (Struct_140634210_slotPtr*)(baseTable.entries + 0x28ULL * (hashOut & (baseTable.cap - 1)));
-                                if (slotPtr->unk20) {
-                                    while (slotPtr->unk00 != (void*)baseForm) {
-                                        slotPtr = slotPtr->unk20;
+                                if (slotPtr->next) {
+                                    while (slotPtr->key != (void*)baseForm) {
+                                        slotPtr = slotPtr->next;
                                         if ((void*)slotPtr == baseTable.sentinel)
                                             goto insert_base;
                                     }
-                                    memcpy(&entry, &slotPtr->unk08, 0x18);
+                                    memcpy(&entry, &slotPtr->stats, 0x18);
                                 }
                             }
                         insert_base:
                             entry.count += 1;
-                            entry.size += (unsigned int)item->unk08;
-                            entry.flags |= item->unk04;
+                            entry.size += (unsigned int)item->size;
+                            entry.flags |= item->changeFlags;
                             BSTScatterTable_Insert_36610((char*)&baseTable, (unsigned long long*)&entry, (char*)&entry, &outFlag2);
                         }
                     }
@@ -896,10 +896,10 @@ void BGSSaveLoadStatsMap::OutputStats() {
                     unsigned int fBitIdx = 0;
                     unsigned int fMask = 1;
                     do {
-                        if (item->unk04 & fMask) {
+                        if (item->changeFlags & fMask) {
                             const char* fName = BGSChangeFlags_GetFlagName(fMask, grpType, 1);
                             strcpy_s(Destination, 0x3E8u, fName);
-                            TESForm* fObj = (TESForm*)item->unk18;
+                            TESForm* fObj = (TESForm*)item->savedForm;
                             if (fObj) {
                                 saveBuf.size14 = 0;
                                 unsigned int fType = fObj->formType;
@@ -912,7 +912,7 @@ void BGSSaveLoadStatsMap::OutputStats() {
                                 ((VFn70)(*(const TESForm_vtbl**)((char*)fObj))->SaveGame)((char*)fObj, &saveBuf);  // class: GUESS (confidence: medium) (read, not recorded)
                                 int diff = saveBuf.size14 - baseSize;
                                 crt_sprintf_s_18990(flagEntryBuf, 0x3E8u, "%s(%i)", Destination, diff);
-                                unsigned int* statSlot = (unsigned int*)((Struct_140634210_data_el*)flagStats.data)[fBitIdx + 1].unk00;
+                                unsigned int* statSlot = (unsigned int*)((Struct_140634210_data_el*)flagStats.data)[fBitIdx + 1].flagStat;
                                 ++statSlot[1];
                                 statSlot[2] += saveBuf.size14 - baseSize;
                             } else {
@@ -926,7 +926,7 @@ void BGSSaveLoadStatsMap::OutputStats() {
                     } while (fBitIdx < 0x20);
 
                     strcpy_s(Destination, 0x3E8u, "");
-                    char* itemForm = (char*)item->unk18;
+                    char* itemForm = (char*)item->savedForm;
                     const char* finalName = nullptr;
                     if (itemForm) {
                         typedef char*(__fastcall * VFn160)(char*);
@@ -936,25 +936,25 @@ void BGSSaveLoadStatsMap::OutputStats() {
                             typedef const char* (*FnB30)(char*);
                             nameStr = ((FnB30)TESObjectREFR_GetBaseFullName)((char*)subObj);
                         } else {
-                            nameStr = TESForm_GetFullName(item->unk18);
+                            nameStr = TESForm_GetFullName(item->savedForm);
                         }
                         strcpy_s(Destination, 0x3E8u, nameStr);
                         if (!strlen(Destination)) {
-                            char* itemRecord = (char*)item->unk18;
+                            char* itemRecord = (char*)item->savedForm;
                             typedef const char*(__fastcall * VFn190)(char*);
                             const char* edid = (*(VFn190*)(*(char**)itemRecord + 0x190))(itemRecord);
                             strcpy_s(Destination, 0x3E8u, edid);
                         }
                         if (!strlen(Destination)) {
-                            Struct_140634210_f3* recordBase = item->unk18;
-                            if (recordBase->unk1A == 0x4C) {
+                            Struct_140634210_f3* recordBase = item->savedForm;
+                            if (recordBase->formType == 0x4C) {
                                 Struct_140634210_inner* inner = (Struct_140634210_inner*)((Struct_140634210_unk20*)recordBase->unk20)->unk40;
                                 typedef const char*(__fastcall * VFn190)(char*);
                                 const char* innerEdid = (*(VFn190*)((Struct_140634210_unk00*)inner->unk00)->unk190)((char*)inner);
                                 strcpy_s(Destination, 0x3E8u, innerEdid);
                             }
                         }
-                        if (item->unk21) {
+                        if (item->isUnloaded) {
                             memcpy(unloadedBuf, "UNLOADED - ", 12);
                             crt_memset(unloadedBuf + 12, 0, 0xF8u);
                             strcat_s(unloadedBuf, 0x104u, Destination);
@@ -970,10 +970,10 @@ void BGSSaveLoadStatsMap::OutputStats() {
                         Buffer,
                         0x3E8u,
                         "  %08X %5i/%-5i %08X %3i %-40s- %s\r\n",
-                        item->unk00,
+                        item->formId,
                         overAndDbg + item->unk0C,
-                        overAndDbg + item->unk08,
-                        item->unk04,
+                        overAndDbg + item->size,
+                        item->changeFlags,
                         item->unk20,
                         Destination,
                         changesBuf);
@@ -984,7 +984,7 @@ void BGSSaveLoadStatsMap::OutputStats() {
                 int dDebug = item->dDebug;
                 int dOver = item->dOver;
                 int dData2 = item->unk0C;
-                int dData1 = item->unk08;
+                int dData1 = item->size;
 
                 ++grpCount;
                 grpData1 += dData1;
@@ -1067,7 +1067,7 @@ void BGSSaveLoadStatsMap::OutputStats() {
             WriteStreamStr(this->file, Buffer, &outFlag2);
 
             for (unsigned int k = 0; k < 0x21; ++k) {
-                unsigned int* slot = (unsigned int*)((Struct_140634210_data_el*)flagStats.data)[k].unk00;
+                unsigned int* slot = (unsigned int*)((Struct_140634210_data_el*)flagStats.data)[k].flagStat;
                 if (slot[1]) {
                     const char* fName = slot[0] ? BGSChangeFlags_GetFlagName(slot[0], grpType, 0) : "BASE";
                     crt_sprintf_s_18990(
@@ -1103,7 +1103,7 @@ void BGSSaveLoadStatsMap::OutputStats() {
                 if (baseTable.entries) {
                     endEntry = baseTable.entries + 0x28ULL * baseTable.cap;
                     curEntry = (Struct_140634210_curEntry*)baseTable.entries;
-                    while ((char*)curEntry < endEntry && !curEntry->unk20)
+                    while ((char*)curEntry < endEntry && !curEntry->next)
                         ++curEntry;
                 }
 
@@ -1114,7 +1114,7 @@ void BGSSaveLoadStatsMap::OutputStats() {
 
                     BaseEntry tmpEntry = {nullptr, 0, 0, 0, 0};
                     if (curEntry)
-                        memcpy(&tmpEntry, ((Struct_140634210_curEntry_2*)curEntry)->unk08, 0x18);
+                        memcpy(&tmpEntry, ((Struct_140634210_curEntry_2*)curEntry)->stats, 0x18);
 
                     AllocFunctor fn = {&vtbl_1417efb40, &baseArr.scrap};
                     unsigned int idx = BSTArrayBase_AddUninitialized(&baseArr.size, (IAllocatorFunctor*)&fn, baseArr.cap, 0x18);
@@ -1125,7 +1125,7 @@ void BGSSaveLoadStatsMap::OutputStats() {
 
                     do {
                         ++curEntry;
-                    } while ((char*)curEntry < endEntry && !curEntry->unk20);
+                    } while ((char*)curEntry < endEntry && !curEntry->next);
                 }
 
                 if (baseArr.size > 1) {
@@ -1245,13 +1245,13 @@ void BGSSaveLoadStatsMap::OutputStats() {
                 Buffer,
                 0x3E8u,
                 "  %8i      %s\r\n",
-                miscItem->unk104 + miscItem->mDbg,
+                miscItem->size + miscItem->mDbg,
                 (char*)miscItem);
             WriteStreamStr(this->file, Buffer, &outFlag1);
 
             unsigned int mDbg = miscItem->mDbg;
             ++miscCount;
-            miscData += miscItem->unk104;
+            miscData += miscItem->size;
             miscDebug += mDbg;
             if (mDbg < minMiscSize)
                 minMiscSize = mDbg;

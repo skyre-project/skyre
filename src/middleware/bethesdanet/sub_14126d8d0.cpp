@@ -6,7 +6,7 @@ namespace {
 // Struct_14126d8d0_e: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14126d8d0_e {
     unsigned char _pad_0[0x18];
-    unsigned long long unk18;  // 18
+    unsigned long long count;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14126d8d0_e) == 0x20, "Struct_14126d8d0_e layout");
 }
@@ -19,14 +19,14 @@ struct Struct_14126d8d0_d {
     unsigned long long unk10;           // 10
     unsigned char _pad_18[0x8];
     unsigned long long unk20;           // 20
-    unsigned char unk28[0xE8];          // 28  src: SHAPE (embedded object: address only)
+    unsigned char text[0xE8];          // 28  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned long long unk110;          // 110
     unsigned long long unk118;          // 118
-    unsigned char unk120[0x18];         // 120  src: SHAPE (embedded object: address only)
+    unsigned char firstList[0x18];         // 120  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned long long unk138;          // 138
     unsigned char _pad_140[0x20];
-    unsigned char unk160[0xE0];         // 160  src: SHAPE (embedded object: address only)
-    unsigned char unk240[0x8];          // 240  src: SHAPE (embedded object: address only)
+    unsigned char currencyInfo[0xE0];         // 160  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char items[0x8];          // 240  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_14126d8d0_d) == 0x248, "Struct_14126d8d0_d layout");
 }
@@ -34,10 +34,10 @@ static_assert(sizeof(Struct_14126d8d0_d) == 0x248, "Struct_14126d8d0_d layout");
 namespace {
 // Struct_14126d8d0_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14126d8d0_p {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
-    unsigned long long unk18;           // 18
+    unsigned long long textBegin;           // 00  src: GUESS (medium)
+    unsigned long long textEnd;           // 08  src: GUESS (medium)
+    unsigned long long textLimit;           // 10  src: GUESS (low)
+    unsigned long long textLength;           // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14126d8d0_p) == 0x20, "Struct_14126d8d0_p layout");
 }
@@ -64,15 +64,15 @@ struct Struct_14126d8d0_s {
     unsigned long long unk10;           // 10
     unsigned char _pad_18[0x8];
     unsigned long long unk20;           // 20
-    unsigned long long unk28;           // 28
+    unsigned long long textBegin;           // 28  src: GUESS (medium)
     unsigned char _pad_30[0x8];
-    unsigned long long unk38;           // 38
-    unsigned long long unk40;           // 40
-    unsigned char unk48;                // 48
+    unsigned long long textLimit;           // 38  src: GUESS (low)
+    unsigned long long textLength;           // 40  src: GUESS (medium)
+    unsigned char textBuffer;                // 48  src: GUESS (medium)
     unsigned char _pad_49[0xC7];
     unsigned long long unk110;          // 110
     unsigned long long unk118;          // 118
-    unsigned char unk120;               // 120
+    unsigned char firstList;               // 120  src: GUESS (low)
     unsigned char _pad_121[0x17];
     unsigned long long unk138;          // 138
     unsigned int unk140;                // 140
@@ -81,9 +81,9 @@ struct Struct_14126d8d0_s {
     unsigned char _pad_150[0x8];
     unsigned int unk158;  // 158
     unsigned char _pad_15C[0x4];
-    unsigned char unk160;  // 160
+    unsigned char currencyInfo;  // 160  src: GUESS (medium)
     unsigned char _pad_161[0xDF];
-    unsigned char unk240;  // 240
+    unsigned char items;  // 240  src: GUESS (low)
     unsigned char _pad_241[0x7];
 };
 static_assert(sizeof(Struct_14126d8d0_s) == 0x248, "Struct_14126d8d0_s layout");
@@ -110,21 +110,21 @@ extern "C" void* sub_14126d8d0(void* dest /* src: GUESS (high) */, const Struct_
     d->unk10 = s->unk10;
     ((unsigned char*)d)[0x18] = ((const unsigned char*)s)[0x18];
     d->unk20 = s->unk20;
-    Struct_14126d8d0_p* p = (Struct_14126d8d0_p*)&d->unk28;
+    Struct_14126d8d0_p* p = (Struct_14126d8d0_p*)&d->text;
     g.cur = p;
-    p->unk00 = 0;
-    p->unk08 = 0;
-    p->unk10 = 0;
-    p->unk18 = 0;
+    p->textBegin = 0;
+    p->textEnd = 0;
+    p->textLimit = 0;
+    p->textLength = 0;
     ((unsigned char*)p)[0x20] = 0;
-    p->unk08 = p->unk00;
-    uintptr_t r = s->unk28;
-    if ((const uint64_t)s->unk38 == r)
-        r = (uintptr_t)&s->unk48;
-    FixedString_append(p, (void*)r, s->unk40);
+    p->textEnd = p->textBegin;
+    uintptr_t r = s->textBegin;
+    if ((const uint64_t)s->textLimit == r)
+        r = (uintptr_t)&s->textBuffer;
+    FixedString_append(p, (void*)r, s->textLength);
     d->unk110 = s->unk110;
     d->unk118 = s->unk118;
-    std_vector_ctor_6c1e0(&d->unk120, (void*)&s->unk120);
+    std_vector_ctor_6c1e0(&d->firstList, (void*)&s->firstList);
     Struct_14126d8d0_q* q = (Struct_14126d8d0_q*)&d->unk138;
     g.cur = q;
     d->unk138 = s->unk138;
@@ -139,11 +139,11 @@ extern "C" void* sub_14126d8d0(void* dest /* src: GUESS (high) */, const Struct_
         q->unk20 = s->unk158;
     ((unsigned char*)d)[0x238] = ((const unsigned char*)s)[0x238];
     if (((const unsigned char*)s)[0x238])
-        bnet_Catalog_CurrencyInfo_ctor(&d->unk160, (void*)&s->unk160);
-    Struct_14126d8d0_e* e = (Struct_14126d8d0_e*)&d->unk240;
+        bnet_Catalog_CurrencyInfo_ctor(&d->currencyInfo, (void*)&s->currencyInfo);
+    Struct_14126d8d0_e* e = (Struct_14126d8d0_e*)&d->items;
     g.cur = e;
-    std_vector_ctor_6bfa0(e, (void*)&s->unk240);
-    e->unk18 = 0;
-    bnet_FixedVector_assign_6f130(e, (void*)&s->unk240);
+    std_vector_ctor_6bfa0(e, (void*)&s->items);
+    e->count = 0;
+    bnet_FixedVector_assign_6f130(e, (void*)&s->items);
     return dest;
 }

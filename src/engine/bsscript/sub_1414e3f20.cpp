@@ -6,7 +6,7 @@ namespace {
 // Struct_1414e3f20_unk20: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1414e3f20_unk20 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414e3f20_unk20) == 0x10, "Struct_1414e3f20_unk20 layout");
 }
@@ -32,8 +32,8 @@ struct Struct_1414e3f20_record {
     void* unk18;                        // 18
     int unk20;                          // 20
     unsigned char _pad_24[0x4];
-    void* unk28;                        // 28
-    void* unk30;                        // 30
+    void* firstShared;                        // 28  src: GUESS (low)
+    void* secondShared;                        // 30  src: GUESS (low)
     int unk38;                          // 38
     int unk3C;                          // 3C
     unsigned char unk40[0x8];           // 40
@@ -58,22 +58,22 @@ extern "C" void** sub_1414e3f20(Struct_1414e3f20_record* record /* src: GUESS (m
             try {
                 record->unk18 = (void*)srcRecord->unk10;
                 record->unk20 = srcRecord->unk18;
-                record->unk28 = srcRecord->unk20;
+                record->firstShared = srcRecord->unk20;
                 // AddRef on the copied refcounted pointer (refcount at +8)
-                if (srcRecord->unk20) _InterlockedIncrement((volatile long*)((Struct_1414e3f20_unk20*)srcRecord->unk20)->unk08);
+                if (srcRecord->unk20) _InterlockedIncrement((volatile long*)((Struct_1414e3f20_unk20*)srcRecord->unk20)->refCount);
                 try {
-                    record->unk30 = srcRecord->unk28;
+                    record->secondShared = srcRecord->unk28;
                     // AddRef on the second refcounted pointer (refcount at +8)
-                    if (srcRecord->unk28) _InterlockedIncrement((volatile long*)((Struct_1414e3f20_unk20*)srcRecord->unk28)->unk08);
+                    if (srcRecord->unk28) _InterlockedIncrement((volatile long*)((Struct_1414e3f20_unk20*)srcRecord->unk28)->refCount);
                     record->unk38 = srcRecord->unk30;
                     record->unk3C = srcRecord->unk34;
                     result = (void**)BSFixedString_ctor_b1040(&record->unk40, ((Struct_1414e3f20_srcRecord*)srcRecord)->unk38);
                 } catch (...) {
-                    NiPointer_Release_cd250(&record->unk30);
+                    NiPointer_Release_cd250(&record->secondShared);
                     throw;
                 }
             } catch (...) {
-                NiPointer_Release_cd250(&record->unk28);
+                NiPointer_Release_cd250(&record->firstShared);
                 throw;
             }
         } catch (...) {

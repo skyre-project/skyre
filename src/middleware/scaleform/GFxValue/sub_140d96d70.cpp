@@ -20,7 +20,7 @@ namespace {
 // Struct_140d96d70_unk30: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140d96d70_unk30 {
     unsigned char _pad_0[0xF0];
-    long long unkF0;  // F0
+    long long globalContext;  // F0  src: GUESS (medium)
 };
 }
 
@@ -44,7 +44,7 @@ namespace {
 // Struct_140d96d70_xF0: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140d96d70_xF0 {
     unsigned char _pad_0[0x520];
-    void* unk520;  // 520
+    void* heap;  // 520  src: GUESS (medium)
 };
 }
 
@@ -52,7 +52,7 @@ namespace {
 // Struct_140d96d70_unk118: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140d96d70_unk118 {
     unsigned char _pad_0[0x1C8];
-    unsigned char unk1C8;  // 1C8
+    unsigned char documentFlags;  // 1C8  src: GUESS (low)
 };
 }
 
@@ -60,10 +60,10 @@ namespace {
 // Struct_140d96d70_pImageDesc: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d96d70_pImageDesc {
     unsigned char _pad_0[0x20];
-    int unk20;                          // 20
-    int unk24;                          // 24
-    int unk28;                          // 28
-    int unk2C;                          // 2C
+    int baseLineX;                          // 20  src: GUESS (low)
+    int baseLineY;                          // 24  src: GUESS (low)
+    int screenWidth;                          // 28  src: GUESS (medium)
+    int screenHeight;                          // 2C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d96d70_pImageDesc) == 0x30, "Struct_140d96d70_pImageDesc layout");
 }
@@ -81,12 +81,12 @@ namespace {
 // Struct_140d96d70_d: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d96d70_d {
     unsigned char _pad_0[0x30];
-    float unk30;                        // 30
-    float unk34;                        // 34
-    float unk38;                        // 38
-    float unk3C;                        // 3C
-    float unk40;                        // 40
-    float unk44;                        // 44
+    float scaleX;                        // 30  src: GUESS (medium)
+    float shearX;                        // 34  src: GUESS (low)
+    float translateX;                        // 38  src: GUESS (medium)
+    float shearY;                        // 3C  src: GUESS (low)
+    float scaleY;                        // 40  src: GUESS (medium)
+    float translateY;                        // 44  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d96d70_d) == 0x48, "Struct_140d96d70_d layout");
 }
@@ -96,7 +96,7 @@ namespace {
 struct Struct_140d96d70_r {
     unsigned char _pad_0[0xF0];
     unsigned char unkF0[0x24F0];        // F0  src: SHAPE (embedded object: address only)
-    unsigned int unk25E0;               // 25E0
+    unsigned int Flags;               // 25E0  src: GUESS (low) (field of GFxMovieRoot)
 };
 static_assert(sizeof(Struct_140d96d70_r) == 0x25E4, "Struct_140d96d70_r layout");
 }
@@ -105,13 +105,13 @@ namespace {
 // Struct_140d96d70_desc: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d96d70_desc {
     void* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     void* imgRes;                        // 10  src: GUESS (low)
     long long unk18;                    // 18
     long long unk20;                    // 20
     long long unk28;                    // 28
-    unsigned long long unk30;           // 30
+    unsigned long long matrix;           // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d96d70_desc) == 0x38, "Struct_140d96d70_desc layout");
 }
@@ -120,7 +120,7 @@ namespace {
 // Struct_140d96d70_imgObj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d96d70_imgObj {
     unsigned char _pad_0[0x20];
-    long long unk20;  // 20
+    long long objectInterface;  // 20  src: GUESS (medium)
     unsigned char _pad_28[0x40];
     Struct_140d96d70_bmpRes* bmpRes;  // 68  src: GUESS (low)
 };
@@ -253,9 +253,9 @@ extern "C" void sub_140d96d70(GFxEditTextCharacter* textField /* src: GUESS (med
     unsigned long long* sImage;
     if (GetMemberBuiltin(obj20, (char*)(void*)call->Env, "image", 5, &sImage, val)) {
         Struct_140d96d70_imgObj* imgObj = (Struct_140d96d70_imgObj*)GASValue_ToObject(val, (long long*)(void*)call->Env);
-        if (imgObj && (*(unsigned int (**)(long long))(imgObj->unk20 + 0x10))((long long)&imgObj->unk20) == 0x1A) {
+        if (imgObj && (*(unsigned int (**)(long long))(imgObj->objectInterface + 0x10))((long long)&imgObj->objectInterface) == 0x1A) {
             Struct_140d96d70_bmpRes* bmpRes = imgObj->bmpRes;
-            void* heap = ((Struct_140d96d70_xF0*)(((Struct_140d96d70_unk30*)(void*)call->Env)->unkF0))->unk520;
+            void* heap = ((Struct_140d96d70_xF0*)(((Struct_140d96d70_unk30*)(void*)call->Env)->globalContext))->heap;
             void* mem = (*(void* (**)(void*, size_t, size_t))(*(long long*)heap + 0x50))(heap, 0xD0, 0);
             if (mem)
                 imgRes = GFxShapeWithStyles_ctor_249e0(mem, 0x1FF0);
@@ -323,17 +323,17 @@ extern "C" void sub_140d96d70(GFxEditTextCharacter* textField /* src: GUESS (med
         ReleaseGASString((unsigned long long*)idStrObj);
     }
 
-    void* heap = ((Struct_140d96d70_xF0*)(((Struct_140d96d70_unk30*)(void*)call->Env)->unkF0))->unk520;
+    void* heap = ((Struct_140d96d70_xF0*)(((Struct_140d96d70_unk30*)(void*)call->Env)->globalContext))->heap;
     Struct_140d96d70_desc* desc = (Struct_140d96d70_desc*)(*(void* (**)(void*, size_t, size_t))(*(long long*)heap + 0x50))(heap, 0x48, 0);
     if (desc) {
         desc->unk00 = vtbl_1418ef390;
-        desc->unk08 = 1;
+        desc->refCount = 1;
         desc->unk00 = vtbl_141a2f228;
         desc->imgRes = 0;
         desc->unk18 = 0;
         desc->unk20 = 0;
         desc->unk28 = 0;
-        GFxMatrix2D_SetIdentity(&desc->unk30);
+        GFxMatrix2D_SetIdentity(&desc->matrix);
     } else {
         desc = nullptr;
     }
@@ -347,10 +347,10 @@ extern "C" void sub_140d96d70(GFxEditTextCharacter* textField /* src: GUESS (med
         GFxResource_Release_2b2b0(desc->imgRes);
     desc->imgRes = imgRes;
 
-    ((Struct_140d96d70_pImageDesc*)substDef.pImageDesc)->unk20 = baseLineX;
-    ((Struct_140d96d70_pImageDesc*)substDef.pImageDesc)->unk24 = baseLineY;
-    ((Struct_140d96d70_pImageDesc*)substDef.pImageDesc)->unk28 = (int)(long long)screenW;
-    ((Struct_140d96d70_pImageDesc*)substDef.pImageDesc)->unk2C = (int)(long long)screenH;
+    ((Struct_140d96d70_pImageDesc*)substDef.pImageDesc)->baseLineX = baseLineX;
+    ((Struct_140d96d70_pImageDesc*)substDef.pImageDesc)->baseLineY = baseLineY;
+    ((Struct_140d96d70_pImageDesc*)substDef.pImageDesc)->screenWidth = (int)(long long)screenW;
+    ((Struct_140d96d70_pImageDesc*)substDef.pImageDesc)->screenHeight = (int)(long long)screenH;
 
     if (idStr)
         sub_140d8ed70((char*)textField, idStr, substDef.pImageDesc);
@@ -358,22 +358,22 @@ extern "C" void sub_140d96d70(GFxEditTextCharacter* textField /* src: GUESS (med
     Struct_140d96d70_d* d = (Struct_140d96d70_d*)substDef.pImageDesc;
     float scaleX = screenW / origW;
     float scaleY = screenH / origH;
-    d->unk38 -= baseLineX;
-    d->unk44 -= baseLineY;
+    d->translateX -= baseLineX;
+    d->translateY -= baseLineY;
 
     d = (Struct_140d96d70_d*)substDef.pImageDesc;
-    d->unk30 *= scaleX;
-    d->unk34 *= scaleX;
-    d->unk38 *= scaleX;
-    d->unk3C *= scaleY;
-    d->unk40 *= scaleY;
-    d->unk44 *= scaleY;
+    d->scaleX *= scaleX;
+    d->shearX *= scaleX;
+    d->translateX *= scaleX;
+    d->shearY *= scaleY;
+    d->scaleY *= scaleY;
+    d->translateY *= scaleY;
 
     Scaleform_Render_Text_DocView_ImageSubstitutor_AddImageDesc(docView, &substDef);
-    ((Struct_140d96d70_unk118*)textField->unk118)->unk1C8 |= 2;
+    ((Struct_140d96d70_unk118*)textField->unk118)->documentFlags |= 2;
     Struct_140d96d70_r* r = (Struct_140d96d70_r*)((long long (*)(long long*))((const GFxEditTextCharacter_vtbl*)textField->__vftable)->GetMovieRoot)((long long*)textField);
     if (r)
-        r->unk25E0 |= 0x400;
+        r->Flags |= 0x400;
 
     GFxResource_Release_2b2b0(imgRes);
     if (substDef.pImageDesc)

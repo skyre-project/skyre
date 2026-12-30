@@ -9,7 +9,7 @@ namespace {
 // Struct_14118bef0_ctx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14118bef0_ctx {
     unsigned char _pad_0[0x490];
-    void* unk490;  // 490
+    void* device;  // 490  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14118bef0_ctx) == 0x498, "Struct_14118bef0_ctx layout");
 }
@@ -28,17 +28,17 @@ namespace {
 struct Struct_14118bef0_a1 {
     void* unk00;  // 00
     unsigned char _pad_8[0x30];
-    unsigned char unk38[0x30];          // 38  src: SHAPE (embedded object: address only)
+    unsigned char fullSizeDesc[0x30];          // 38  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     Struct_14118bef0_a1_unk68* context;   // 68  src: GUESS (low)
-    void* unk70;                        // 70
-    unsigned char unk78[0x8];           // 78  src: SHAPE (embedded object: address only)
-    unsigned char unk80[0x30];          // 80  src: SHAPE (embedded object: address only)
-    void* unkB0;                        // B0
-    void* unkB8;                        // B8
-    void* unkC0;                        // C0
-    unsigned char unkC8[0x8];           // C8  src: SHAPE (embedded object: address only)
-    unsigned char unkD0[0x8];           // D0  src: SHAPE (embedded object: address only)
-    unsigned char unkD8[0x8];           // D8  src: SHAPE (embedded object: address only)
+    void* lumaTexture;                        // 70  src: GUESS (low)
+    unsigned char lumaView[0x8];           // 78  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char halfSizeDesc[0x30];          // 80  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    void* chromaBlueTexture;                        // B0  src: GUESS (low)
+    void* chromaRedTexture;                        // B8  src: GUESS (low)
+    void* alphaTexture;                        // C0  src: GUESS (low)
+    unsigned char chromaBlueView[0x8];           // C8  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char chromaRedView[0x8];           // D0  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char alphaView[0x8];           // D8  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_14118bef0_a1) == 0xE0, "Struct_14118bef0_a1 layout");
 }
@@ -68,14 +68,14 @@ struct SubresourceData {
 
 extern "C" bool sub_14118bef0(Struct_14118bef0_a1* textureSet /* src: GUESS (medium) */, unsigned int texWidth /* src: GUESS (medium) */, unsigned int texHeight /* src: GUESS (medium) */, int extraMode /* src: GUESS (medium) */, int mipCount /* src: GUESS (medium) */) {
     Struct_14118bef0_ctx* ctx = (Struct_14118bef0_ctx*)textureSet->context;
-    if (!ctx || !ctx->unk490) {
+    if (!ctx || !ctx->device) {
         return false;
     }
 
     (*(void (**)(char*))((void**)textureSet->unk00 + 14))((char*)textureSet);
 
-    TexDesc* d0 = (TexDesc*)&textureSet->unk38;
-    TexDesc* d1 = (TexDesc*)&textureSet->unk80;
+    TexDesc* d0 = (TexDesc*)&textureSet->fullSizeDesc;
+    TexDesc* d1 = (TexDesc*)&textureSet->halfSizeDesc;
 
     d0->width = texWidth;
     d0->mipLevels = mipCount + 1;
@@ -100,36 +100,36 @@ extern "C" bool sub_14118bef0(Struct_14118bef0_a1* textureSet /* src: GUESS (med
 
     void* dev = textureSet->context->unk490;
     int hr = (*(int (**)(void*, TexDesc*, SubresourceData*, void*))(*(void***)dev + 5))(
-        dev, d0, &subres, &textureSet->unk70);
+        dev, d0, &subres, &textureSet->lumaTexture);
 
     dev = textureSet->context->unk490;
     hr |= (*(int (**)(void*, void*, void*, void*))(*(void***)dev + 7))(
-        dev, textureSet->unk70, nullptr, &textureSet->unk78);
+        dev, textureSet->lumaTexture, nullptr, &textureSet->lumaView);
 
     dev = textureSet->context->unk490;
     hr |= (*(int (**)(void*, TexDesc*, SubresourceData*, void*))(*(void***)dev + 5))(
-        dev, d1, &subres, &textureSet->unkB0);
+        dev, d1, &subres, &textureSet->chromaBlueTexture);
 
     dev = textureSet->context->unk490;
     hr |= (*(int (**)(void*, void*, void*, void*))(*(void***)dev + 7))(
-        dev, textureSet->unkB0, nullptr, &textureSet->unkC8);
+        dev, textureSet->chromaBlueTexture, nullptr, &textureSet->chromaBlueView);
 
     dev = textureSet->context->unk490;
     hr |= (*(int (**)(void*, TexDesc*, SubresourceData*, void*))(*(void***)dev + 5))(
-        dev, d1, &subres, &textureSet->unkB8);
+        dev, d1, &subres, &textureSet->chromaRedTexture);
 
     dev = textureSet->context->unk490;
     hr |= (*(int (**)(void*, void*, void*, void*))(*(void***)dev + 7))(
-        dev, textureSet->unkB8, nullptr, &textureSet->unkD0);
+        dev, textureSet->chromaRedTexture, nullptr, &textureSet->chromaRedView);
 
     if (extraMode == 1) {
         dev = textureSet->context->unk490;
         hr |= (*(int (**)(void*, TexDesc*, SubresourceData*, void*))(*(void***)dev + 5))(
-            dev, d0, &subres, &textureSet->unkC0);
+            dev, d0, &subres, &textureSet->alphaTexture);
 
         dev = textureSet->context->unk490;
         hr |= (*(int (**)(void*, void*, void*, void*))(*(void***)dev + 7))(
-            dev, textureSet->unkC0, nullptr, &textureSet->unkD8);
+            dev, textureSet->alphaTexture, nullptr, &textureSet->alphaView);
     }
 
     alloc = GMemory_pGlobalHeap;

@@ -16,7 +16,7 @@ namespace {
 // Struct_1404ffd40_arr_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404ffd40_arr_2 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404ffd40_arr_2) == 0x18, "Struct_1404ffd40_arr_2 layout");
 }
@@ -25,7 +25,7 @@ namespace {
 // Struct_1404ffd40_target_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404ffd40_target_2 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char refObject[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404ffd40_target_2) == 0x28, "Struct_1404ffd40_target_2 layout");
 }
@@ -34,7 +34,7 @@ namespace {
 // Struct_1404ffd40_h: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404ffd40_h {
     void* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1404ffd40_h) == 0x10, "Struct_1404ffd40_h layout");
@@ -44,7 +44,7 @@ namespace {
 // Struct_1404ffd40_arr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404ffd40_arr {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int capacity;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404ffd40_arr) == 0xC, "Struct_1404ffd40_arr layout");
 }
@@ -53,7 +53,7 @@ namespace {
 // Struct_1404ffd40_DAT_14331c458: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404ffd40_DAT_14331c458 {
     unsigned char _pad_0[0x8];
-    float unk08;  // 08
+    float z;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404ffd40_DAT_14331c458) == 0xC, "Struct_1404ffd40_DAT_14331c458 layout");
 }
@@ -62,7 +62,7 @@ namespace {
 // Struct_1404ffd40_target: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404ffd40_target {
     unsigned char _pad_0[0x1A];
-    unsigned char unk1A;  // 1A
+    unsigned char formType;  // 1A  src: GUESS (medium)
     unsigned char _pad_1B[0x35];
     float angle;  // 50  src: GUESS (low)
 };
@@ -76,9 +76,9 @@ namespace {
 // Struct_1404ffd40_e: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404ffd40_e {
     unsigned char _pad_0[0x8];
-    float unk08;                        // 08
-    float unk0C;                        // 0C
-    float unk10;                        // 10
+    float offsetX;                        // 08  src: GUESS (medium)
+    float offsetY;                        // 0C  src: GUESS (medium)
+    float offsetZ;                        // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1404ffd40_e) == 0x18, "Struct_1404ffd40_e layout");
@@ -113,9 +113,9 @@ namespace {
 // Struct_1404ffd40_cur: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404ffd40_cur {
     unsigned char _pad_0[0x10];
-    float unk10;                        // 10
-    float unk14;                        // 14
-    float unk18;                        // 18
+    float positionX;                        // 10  src: GUESS (medium)
+    float positionY;                        // 14  src: GUESS (medium)
+    float positionZ;                        // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1404ffd40_cur) == 0x20, "Struct_1404ffd40_cur layout");
@@ -177,7 +177,7 @@ extern "C" bool sub_1404ffd40(Struct_1404ffd40_path* self, Struct_1404ffd40_path
         Functor fn;  // src: GUESS (medium)
         fn.vtbl = vtbl_1417e16e8;
         fn.array = arr;
-        BSTArrayBase_SetAllocSize(((Struct_1404ffd40_arr_2*)arr)->unk10, &fn, arr->unk08, 2, 0x48);
+        BSTArrayBase_SetAllocSize(((Struct_1404ffd40_arr_2*)arr)->count, &fn, arr->capacity, 2, 0x48);
     }
     BSTArray_Add_f9830((char*)path->unk00, &self->unk00->unk10, (float*)NiPoint3_ZERO);
     BSTArray_Add_f9830((char*)path->unk00, &self->unk00->unk10, (float*)NiPoint3_ZERO);
@@ -191,10 +191,10 @@ extern "C" bool sub_1404ffd40(Struct_1404ffd40_path* self, Struct_1404ffd40_path
     BSPointerHandleManagerInterface_GetSmartPointer_7ed00((unsigned*)&self->unk00->unk100, (char**)&target);
     int formType = 0x56;  // src: GUESS (medium)
     float radius = self->unk00->unkC0;  // src: GUESS (medium)
-    float angle = ((Struct_1404ffd40_DAT_14331c458*)NiPoint3_ZERO)->unk08;  // src: GUESS (medium)
+    float angle = ((Struct_1404ffd40_DAT_14331c458*)NiPoint3_ZERO)->z;  // src: GUESS (medium)
     if (target) {
         angle = target->angle;
-        Actor* actor = (Actor*)(target->unk1A == 0x3e ? (char*)target : nullptr);  // src: GUESS (medium)
+        Actor* actor = (Actor*)(target->formType == 0x3e ? (char*)target : nullptr);  // src: GUESS (medium)
         if (actor) {
             if ((actor->actorState1.lifeState & 0x1c0000u) == 0xc0000u) formType = 0x59;
             radius = actor->GetFlightRadius();
@@ -218,9 +218,9 @@ extern "C" bool sub_1404ffd40(Struct_1404ffd40_path* self, Struct_1404ffd40_path
     bool found = false;  // src: GUESS (medium)
     for (unsigned i = 0; i < pts.size && !found; ++i) {  // src: GUESS (medium)
         Struct_1404ffd40_e* e = (Struct_1404ffd40_e*)(pts.data + (unsigned long long)i * 0x30);  // src: GUESS (medium)
-        float z = e->unk10;  // src: GUESS (medium)
-        float y = nsn * e->unk08 + cs * e->unk0C;  // src: GUESS (medium)
-        float x = cs * e->unk08 + sn * e->unk0C;  // src: GUESS (medium)
+        float z = e->offsetZ;  // src: GUESS (medium)
+        float y = nsn * e->offsetX + cs * e->offsetY;  // src: GUESS (medium)
+        float x = cs * e->offsetX + sn * e->offsetY;  // src: GUESS (medium)
         bool ok;  // src: GUESS (medium)
         if (i < pts.size - 1) {
             float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(y * y + x * x + z * z)));  // src: GUESS (medium)
@@ -245,12 +245,12 @@ extern "C" bool sub_1404ffd40(Struct_1404ffd40_path* self, Struct_1404ffd40_path
             if (b) _InterlockedIncrement((volatile long*)(b + 8));
             Struct_1404ffd40_cur* cur = (Struct_1404ffd40_cur*)self->unk00;  // src: GUESS (medium)
             float from[3], to[3];  // src: GUESS (medium)
-            from[0] = x + cur->unk10;
-            from[1] = y + cur->unk14;
-            from[2] = z + cur->unk18;
-            to[0] = nx * dist + cur->unk10;
-            to[1] = ny * dist + cur->unk14;
-            to[2] = nz * dist + cur->unk18;
+            from[0] = x + cur->positionX;
+            from[1] = y + cur->positionY;
+            from[2] = z + cur->positionZ;
+            to[0] = nx * dist + cur->positionX;
+            to[1] = ny * dist + cur->positionY;
+            to[2] = nz * dist + cur->positionZ;
             ok = PathBuilderFlight_ValidateVector((char**)&bref, to, from, radius);
             if (b && _InterlockedExchangeAdd((volatile long*)(b + 8), -1) == 1) ((PolymorphicObject*)b)->DeletingDtor(1);
         } else {
@@ -267,8 +267,8 @@ extern "C" bool sub_1404ffd40(Struct_1404ffd40_path* self, Struct_1404ffd40_path
     }
     BSTArrayBase_dtor_e0ca0(&pts.size);
     if (target) {
-        Struct_1404ffd40_h* h = (Struct_1404ffd40_h*)((Struct_1404ffd40_target_2*)target)->unk20;  // src: GUESS (medium)
-        long old = _InterlockedExchangeAdd((volatile long*)&h->unk08, -1);  // src: GUESS (medium)
+        Struct_1404ffd40_h* h = (Struct_1404ffd40_h*)((Struct_1404ffd40_target_2*)target)->refObject;  // src: GUESS (medium)
+        long old = _InterlockedExchangeAdd((volatile long*)&h->refCount, -1);  // src: GUESS (medium)
         if (((old - 1) & 0x3ff) == 0) ((ReleaseFn)(*(const NiRefObject_vtbl**)((char*)h))->DeleteThis)((char*)h);
     }
     return found;

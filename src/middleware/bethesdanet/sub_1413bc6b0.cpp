@@ -75,9 +75,9 @@ namespace {
 // Struct_1413bc6b0_state: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413bc6b0_state {
     unsigned char _pad_0[0x80];
-    void* unk80;                        // 80
-    unsigned char unk88[0x440];         // 88  src: SHAPE (embedded object: address only)
-    unsigned char unk4C8;               // 4C8
+    void* result;                        // 80  src: GUESS (medium)
+    unsigned char resultDeleter[0x440];         // 88  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char isDone;               // 4C8  src: GUESS (medium)
     unsigned char _pad_4C9[0x7];
 };
 static_assert(sizeof(Struct_1413bc6b0_state) == 0x4D0, "Struct_1413bc6b0_state layout");
@@ -239,17 +239,17 @@ extern "C" uint64_t* sub_1413bc6b0(uint64_t* client /* src: GUESS (medium) */, u
             } else {
                 *(long long*)(client[0x4605] + 0x90) = err;
                 Struct_1413bc6b0_state* state = (Struct_1413bc6b0_state*)client[0x4605];
-                void (*oldDel)(void*) = *(void (**)(void*))(&state->unk88);
-                *(void (**)(void*))(&state->unk88) = &bnet_Account_DeleteSessionValidateResponse_bbea0;
+                void (*oldDel)(void*) = *(void (**)(void*))(&state->resultDeleter);
+                *(void (**)(void*))(&state->resultDeleter) = &bnet_Account_DeleteSessionValidateResponse_bbea0;
                 holder.del = oldDel;
-                void* oldPtr = state->unk80;
-                state->unk80 = obj;
+                void* oldPtr = state->result;
+                state->result = obj;
                 holder.ptr = oldPtr;
                 if (oldDel) {
                     oldDel(oldPtr);
                 }
                 holder.ptr = nullptr;
-                state->unk4C8 = 1;
+                state->isDone = 1;
                 out[0] = client[0x4605];
                 out[1] = client[0x4606];
                 client[0x4605] = 0;

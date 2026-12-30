@@ -16,14 +16,14 @@ namespace {
 // Struct_141096bd0_data: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_141096bd0_data {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* collidable;  // 08  src: GUESS (medium)
 };
 }
 namespace {
 // Struct_1410969c0_t2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410969c0_t2 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char collidable[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410969c0_t2) == 0x28, "Struct_1410969c0_t2 layout");
 }
@@ -31,8 +31,8 @@ namespace {
 // Struct_1410969c0_query: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410969c0_query {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x4];           // 20  src: SHAPE (embedded object: address only)
-    int unk24;                          // 24
+    unsigned char useCollidable[0x4];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    int filterInfo;                          // 24  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410969c0_query) == 0x28, "Struct_1410969c0_query layout");
 }
@@ -47,20 +47,20 @@ static_assert(sizeof(Struct_1410969c0_unk00) == 0x60, "Struct_1410969c0_unk00 la
 namespace {
 // Struct_1410969c0_closeCursor: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410969c0_closeCursor {
-    char* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    char* timerName;                        // 00  src: GUESS (medium)
+    unsigned int timestamp;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char nextEntry[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410969c0_closeCursor) == 0x18, "Struct_1410969c0_closeCursor layout");
 }
 namespace {
 // Struct_1410969c0_ringCursor: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410969c0_ringCursor {
-    char* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    char* timerName;                        // 00  src: GUESS (medium)
+    unsigned int timestamp;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char nextEntry[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410969c0_ringCursor) == 0x18, "Struct_1410969c0_ringCursor layout");
 }
@@ -70,9 +70,9 @@ namespace {
 // Struct_1410969c0_result: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410969c0_result {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long writePosition;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long endPosition;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410969c0_result) == 0x20, "Struct_1410969c0_result layout");
 }
@@ -87,9 +87,9 @@ static_assert(sizeof(Struct_1410969c0_t1) == 0xD8, "Struct_1410969c0_t1 layout")
 namespace {
 // Struct_1410969c0_elem: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410969c0_elem {
-    void* unk00;  // 00
+    void* shape;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    void* unk10;  // 10
+    void* transform;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410969c0_elem) == 0x18, "Struct_1410969c0_elem layout");
 }
@@ -98,10 +98,10 @@ namespace {
 struct Struct_1410969c0_self {
     Struct_1410969c0_unk00* unk00;  // 00
     unsigned char _pad_8[0x8];
-    Struct_1410969c0_t1* unk10;  // 10
+    Struct_1410969c0_t1* world;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x188];
-    void* unk1A0;                       // 1A0
-    int unk1A8;                         // 1A8
+    void* collisionDetails;                       // 1A0  src: GUESS (medium)
+    int collisionDetailCount;                         // 1A8  src: GUESS (medium)
     unsigned char _pad_1AC[0x4];
 };
 static_assert(sizeof(Struct_1410969c0_self) == 0x1B0, "Struct_1410969c0_self layout");
@@ -113,27 +113,27 @@ namespace {
 // Struct_141096bd0_fixedBody: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141096bd0_fixedBody {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char collidable[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_141096bd0_fixedBody) == 0x28, "Struct_141096bd0_fixedBody layout");
 }
 namespace {
 // Struct_141096bd0_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141096bd0_cur {
-    char* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    char* timerName;                        // 00  src: GUESS (medium)
+    unsigned int timestamp;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char nextEntry[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141096bd0_cur) == 0x18, "Struct_141096bd0_cur layout");
 }
 namespace {
 // Struct_141096bd0_curEnd: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141096bd0_curEnd {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* timerName;                        // 00  src: GUESS (medium)
+    unsigned int timestamp;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char nextEntry[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141096bd0_curEnd) == 0x18, "Struct_141096bd0_curEnd layout");
 }
@@ -142,8 +142,8 @@ namespace {
 // Struct_141096bd0_input: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141096bd0_input {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x10];  // +10
-    unsigned char unk20;  // 20
+    unsigned char endPoint[0x10];  // +10  src: GUESS (medium)
+    unsigned char useCollidable;  // 20  src: GUESS (low)
     unsigned char _pad_21[0x3];
     unsigned int filterInfo;  // 24  src: GUESS (low)
 };
@@ -154,9 +154,9 @@ namespace {
 struct Struct_141096bd0_rootCollidable {
     void* shape;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
-    void* unk10;  // 10
+    void* transform;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x14];
-    unsigned int unk2C;  // 2C
+    unsigned int collisionFilterInfo;  // 2C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141096bd0_rootCollidable) == 0x30, "Struct_141096bd0_rootCollidable layout");
 }
@@ -166,7 +166,7 @@ struct Struct_141096bd0_output {
     unsigned char _pad_0[0x10];
     float frac;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x3C];
-    void* unk50;  // 50
+    void* rootCollidable;  // 50  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141096bd0_output) == 0x58, "Struct_141096bd0_output layout");
 }
@@ -174,9 +174,9 @@ namespace {
 // Struct_141096bd0_tls: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141096bd0_tls {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long writePosition;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long endPosition;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141096bd0_tls) == 0x20, "Struct_141096bd0_tls layout");
 }
@@ -231,37 +231,37 @@ void* hkpCachingShapePhantomRay::castRay(void* query__p, void* ctx__p) {
 
     // TLS trace ring: slot [1] is the write cursor, [3] the end
     Struct_1410969c0_result* traceRing = (Struct_1410969c0_result*)TlsGetValue(hkMonitorStream_m_instance);  // src: GUESS (medium)
-    Struct_1410969c0_ringCursor* ringCursor = (Struct_1410969c0_ringCursor*)traceRing->unk08;  // src: GUESS (medium)
-    if ((unsigned long long)ringCursor < traceRing->unk18) {
-        ringCursor->unk00 = str_TtrcPhantom;
+    Struct_1410969c0_ringCursor* ringCursor = (Struct_1410969c0_ringCursor*)traceRing->writePosition;  // src: GUESS (medium)
+    if ((unsigned long long)ringCursor < traceRing->endPosition) {
+        ringCursor->timerName = str_TtrcPhantom;
         unsigned long long t = __rdtsc();
-        ringCursor->unk08 = t;
-        traceRing->unk08 = (unsigned long long)&ringCursor->unk10;
+        ringCursor->timestamp = t;
+        traceRing->writePosition = (unsigned long long)&ringCursor->nextEntry;
     }
 
-    filterInfo = ((Struct_1410969c0_query*)query)->unk24;
-    if (*((char*)((Struct_1410969c0_query*)query)->unk20) == 0) {
+    filterInfo = ((Struct_1410969c0_query*)query)->filterInfo;
+    if (*((char*)((Struct_1410969c0_query*)query)->useCollidable) == 0) {
         phantomInfo = 0;
     } else {
-        Struct_1410969c0_t1* owner = ((Struct_1410969c0_self*)this)->unk10;
+        Struct_1410969c0_t1* owner = ((Struct_1410969c0_self*)this)->world;
         Struct_1410969c0_t2* subobject = owner->subobject;
         if (subobject == 0)
             phantomInfo = 0;
         else
-            phantomInfo = (long long)&subobject->unk20;
+            phantomInfo = (long long)&subobject->collidable;
     }
 
     (*(void (**)(void*))(((Struct_1410969c0_self*)this)->unk00)->unk58)(((Struct_1410969c0_self*)this));
 
-    int lastIndex = ((Struct_1410969c0_self*)this)->unk1A8 - 1;  // src: GUESS (low)
+    int lastIndex = ((Struct_1410969c0_self*)this)->collisionDetailCount - 1;  // src: GUESS (low)
     s64 loopIndex = lastIndex;  // src: GUESS (low)
     if (lastIndex >= 0) {
         long long byteOff = 0x10LL * lastIndex;  // src: GUESS (low)
         do {
-            Struct_1410969c0_elem* elem = (Struct_1410969c0_elem*)*(char**)((char*)((Struct_1410969c0_self*)this)->unk1A0 + byteOff + 8);  // src: GUESS (low)
-            char* obj = (char*)elem->unk00;  // src: GUESS (low)
+            Struct_1410969c0_elem* elem = (Struct_1410969c0_elem*)*(char**)((char*)((Struct_1410969c0_self*)this)->collisionDetails + byteOff + 8);  // src: GUESS (low)
+            char* obj = (char*)elem->shape;  // src: GUESS (low)
             if (obj) {
-                __m128* xf = (__m128*)elem->unk10;  // src: GUESS (low)
+                __m128* xf = (__m128*)elem->transform;  // src: GUESS (low)
                 __m128 localStart = _mm_sub_ps(*query, xf[3]);
                 __m128 columnZ = xf[2];
                 __m128 columnY = xf[1];
@@ -294,12 +294,12 @@ void* hkpCachingShapePhantomRay::castRay(void* query__p, void* ctx__p) {
     // second TLS trace record closes the bracket
     Struct_1410969c0_result* result = (Struct_1410969c0_result*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_1410969c0_result* ringBase = result;  // src: GUESS (medium)
-    Struct_1410969c0_closeCursor* closeCursor = (Struct_1410969c0_closeCursor*)ringBase->unk08;  // src: GUESS (medium)
-    if ((unsigned long long)closeCursor < ringBase->unk18) {
-        closeCursor->unk00 = str_Et_2;
+    Struct_1410969c0_closeCursor* closeCursor = (Struct_1410969c0_closeCursor*)ringBase->writePosition;  // src: GUESS (medium)
+    if ((unsigned long long)closeCursor < ringBase->endPosition) {
+        closeCursor->timerName = str_Et_2;
         unsigned long long t = __rdtsc();
-        closeCursor->unk08 = t;
-        ringBase->unk08 = (unsigned long long)&closeCursor->unk10;
+        closeCursor->timestamp = t;
+        ringBase->writePosition = (unsigned long long)&closeCursor->nextEntry;
         return (void*)t;
     }
     return result;
@@ -314,11 +314,11 @@ void hkpCachingShapePhantomRay::castRay_141096bd0(void* input__p, void* output__
     Struct_141096bd0_output* output = (Struct_141096bd0_output*)output__p;
     // Profiler trace entry (TLS-buffered); the begin/end pair brackets the whole cast.
     Struct_141096bd0_tls* tls = (Struct_141096bd0_tls*)TlsGetValue(hkMonitorStream_m_instance);  // src: GUESS (medium)
-    Struct_141096bd0_cur* cur = (Struct_141096bd0_cur*)tls->unk08;
-    if ((uint64_t)cur < tls->unk18) {
-        cur->unk00 = "TtrcCachingPhantom";
-        cur->unk08 = __rdtsc();
-        tls->unk08 = (uint64_t)&cur->unk10;
+    Struct_141096bd0_cur* cur = (Struct_141096bd0_cur*)tls->writePosition;
+    if ((uint64_t)cur < tls->endPosition) {
+        cur->timerName = "TtrcCachingPhantom";
+        cur->timestamp = __rdtsc();
+        tls->writePosition = (uint64_t)&cur->nextEntry;
     }
 
     RayCastInput localInput;
@@ -332,11 +332,11 @@ void hkpCachingShapePhantomRay::castRay_141096bd0(void* input__p, void* output__
     localInput.filterInfo = filterInfo;
 
     const void* userCollidable = nullptr;  // src: GUESS (low)
-    if ((const uint8_t)input->unk20 != 0) {
+    if ((const uint8_t)input->useCollidable != 0) {
         hkpWorld* world = ((hkpCachingShapePhantom*)this)->world;  // src: GUESS (medium)
         Struct_141096bd0_fixedBody* fixedBody = (Struct_141096bd0_fixedBody*)*(char**)&world->collisionFilter;  // src: GUESS (low)
         if (fixedBody != nullptr) {
-            userCollidable = &fixedBody->unk20;
+            userCollidable = &fixedBody->collidable;
         }
     }
     localInput.collidable = userCollidable;
@@ -348,11 +348,11 @@ void hkpCachingShapePhantomRay::castRay_141096bd0(void* input__p, void* output__
     if (idx >= 0) {
         ptrdiff_t offset = idx << 4;
         do {
-            Struct_141096bd0_rootCollidable* collidable = (Struct_141096bd0_rootCollidable*)((Struct_141096bd0_data*)((char*)(((hkpCachingShapePhantom*)this)->collisionDetails.data) + offset))->unk08;  // src: GUESS (medium)
+            Struct_141096bd0_rootCollidable* collidable = (Struct_141096bd0_rootCollidable*)((Struct_141096bd0_data*)((char*)(((hkpCachingShapePhantom*)this)->collisionDetails.data) + offset))->collidable;  // src: GUESS (medium)
             hkpShape* shape = (hkpShape*)collidable->shape;
             if (shape != nullptr) {
-                if (bhkCollisionFilter_pInstance->CompareFilterInfo(input->filterInfo, collidable->unk2C)) {
-                    const __m128* xf = (const __m128*)collidable->unk10;
+                if (bhkCollisionFilter_pInstance->CompareFilterInfo(input->filterInfo, collidable->collisionFilterInfo)) {
+                    const __m128* xf = (const __m128*)collidable->transform;
 
                     __m128 fromOffset = _mm_sub_ps(_mm_loadu_ps((const float*)input), _mm_loadu_ps((const float*)&xf[3]));
                     __m128 rowZ = _mm_loadu_ps((const float*)&xf[2]);
@@ -371,7 +371,7 @@ void hkpCachingShapePhantomRay::castRay_141096bd0(void* input__p, void* output__
                         _mm_mul_ps(_mm_shuffle_ps(fromOffset, fromOffset, 0xAA), colZ));
                     localInput.from = startPoint;
 
-                    __m128 toOffset = _mm_sub_ps(_mm_loadu_ps((const float*)&input->unk10[0]), _mm_loadu_ps((const float*)&xf[3]));
+                    __m128 toOffset = _mm_sub_ps(_mm_loadu_ps((const float*)&input->endPoint[0]), _mm_loadu_ps((const float*)&xf[3]));
                     __m128 b_r1 = _mm_loadu_ps((const float*)&xf[1]);
                     __m128 b_r2 = _mm_loadu_ps((const float*)&xf[2]);
                     __m128 b_r0 = _mm_loadu_ps((const float*)&xf[0]);
@@ -403,7 +403,7 @@ void hkpCachingShapePhantomRay::castRay_141096bd0(void* input__p, void* output__
                             output->frac = frac;
                             hit = true;
                             _mm_storeu_ps((float*)output, localOutput.normal);
-                            output->unk50 = collidable;
+                            output->rootCollidable = collidable;
                         }
                     }
                 }
@@ -413,16 +413,16 @@ void hkpCachingShapePhantomRay::castRay_141096bd0(void* input__p, void* output__
         } while (idx >= 0);
     }
 
-    Struct_141096bd0_rootCollidable* rootCollidable = (Struct_141096bd0_rootCollidable*)output->unk50;  // src: GUESS (medium)
+    Struct_141096bd0_rootCollidable* rootCollidable = (Struct_141096bd0_rootCollidable*)output->rootCollidable;  // src: GUESS (medium)
     if (rootCollidable != nullptr) {
-        hkVector4_setRotatedDir(output, rootCollidable->unk10, output);
+        hkVector4_setRotatedDir(output, rootCollidable->transform, output);
     }
 
     Struct_141096bd0_tls* tlsEnd = (Struct_141096bd0_tls*)TlsGetValue(hkMonitorStream_m_instance);  // src: GUESS (medium)
-    Struct_141096bd0_curEnd* curEnd = (Struct_141096bd0_curEnd*)tlsEnd->unk08;
-    if ((uint64_t)curEnd < tlsEnd->unk18) {
-        curEnd->unk00 = str_Et_2;
-        curEnd->unk08 = __rdtsc();
-        tlsEnd->unk08 = (uint64_t)&curEnd->unk10;
+    Struct_141096bd0_curEnd* curEnd = (Struct_141096bd0_curEnd*)tlsEnd->writePosition;
+    if ((uint64_t)curEnd < tlsEnd->endPosition) {
+        curEnd->timerName = str_Et_2;
+        curEnd->timestamp = __rdtsc();
+        tlsEnd->writePosition = (uint64_t)&curEnd->nextEntry;
     }
 }

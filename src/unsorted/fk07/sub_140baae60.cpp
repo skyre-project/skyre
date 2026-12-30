@@ -8,7 +8,7 @@ namespace {
 // field names: those of hkpSerializedAgentNnEntry at the same offsets
 struct Struct_140baae60_p {
     void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int memSizeAndFlags;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     unsigned long long bodyA;           // 10
     unsigned long long bodyB;           // 18
@@ -50,7 +50,7 @@ extern "C" char vtbl_1419fa800[];
 
 extern "C" void* sub_140baae60(Struct_140baae60_p* self) {
     Struct_140baae60_p* p = self;
-    p->unk08 = 0x1FFFF;
+    p->memSizeAndFlags = 0x1FFFF;
     p->unk00 = vtbl_1419fa800;
     p->bodyA = 0;
     p->bodyB = 0;

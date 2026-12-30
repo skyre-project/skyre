@@ -12,7 +12,7 @@ namespace {
 // Struct_140b7be60_unk90: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140b7be60_unk90 {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* partner;  // 08  src: GUESS (medium)
 };
 }
 
@@ -20,8 +20,8 @@ namespace {
 // Struct_140b7be60_base: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140b7be60_base {
     unsigned char _pad_0[0x8];
-    char* unk08;                        // 08
-    char* unk10;                        // 10
+    char* entityA;                        // 08  src: GUESS (medium)
+    char* entityB;                        // 10  src: GUESS (medium)
 };
 }
 
@@ -29,7 +29,7 @@ namespace {
 // Struct_140b7be60_s: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140b7be60_s {
     unsigned char _pad_0[0x160];
-    unsigned char unk160;  // 160
+    unsigned char motionType;  // 160  src: GUESS (medium)
 };
 }
 
@@ -37,7 +37,7 @@ namespace {
 // Struct_140b7be60_first: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140b7be60_first {
     unsigned char _pad_0[0xFC];
-    unsigned short unkFC;  // FC
+    unsigned short storageIndex;  // FC  src: GUESS (medium)
 };
 }
 
@@ -45,11 +45,11 @@ namespace {
 // Struct_140b7be60_g: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b7be60_g {
     unsigned char _pad_0[0x90];
-    char* unk90;                        // 90
-    int unk98;                          // 98
+    char* collisionEntries;                        // 90  src: GUESS (medium)
+    int collisionEntryCount;                          // 98  src: GUESS (medium)
     unsigned char _pad_9C[0x64];
-    char* unk100;                       // 100
-    unsigned short unk108;              // 108
+    char* constraints;                       // 100  src: GUESS (medium)
+    unsigned short constraintCount;              // 108  src: GUESS (medium)
     unsigned char _pad_10A[0x6];
 };
 static_assert(sizeof(Struct_140b7be60_g) == 0x110, "Struct_140b7be60_g layout");
@@ -59,7 +59,7 @@ namespace {
 // Struct_140b7be60_e: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b7be60_e {
     unsigned char _pad_0[0x20];
-    signed char unk20;  // 20
+    signed char ownerOffset;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b7be60_e) == 0x21, "Struct_140b7be60_e layout");
 }
@@ -68,9 +68,9 @@ namespace {
 // Struct_140b7be60_t: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b7be60_t {
     unsigned char _pad_0[0xFC];
-    unsigned short unkFC;  // FC
+    unsigned short storageIndex;  // FC  src: GUESS (medium)
     unsigned char _pad_FE[0x62];
-    unsigned char unk160;  // 160
+    unsigned char motionType;  // 160  src: GUESS (medium)
     unsigned char _pad_161[0x1];
 };
 static_assert(sizeof(Struct_140b7be60_t) == 0x162, "Struct_140b7be60_t layout");
@@ -80,9 +80,9 @@ namespace {
 // Struct_140b7be60_x: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b7be60_x {
     unsigned char _pad_0[0xFC];
-    unsigned short unkFC;  // FC
+    unsigned short storageIndex;  // FC  src: GUESS (medium)
     unsigned char _pad_FE[0x62];
-    unsigned char unk160;  // 160
+    unsigned char motionType;  // 160  src: GUESS (medium)
     unsigned char _pad_161[0x1];
 };
 static_assert(sizeof(Struct_140b7be60_x) == 0x162, "Struct_140b7be60_x layout");
@@ -92,9 +92,9 @@ namespace {
 // Struct_140b7be60_y: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b7be60_y {
     unsigned char _pad_0[0xFC];
-    unsigned short unkFC;  // FC
+    unsigned short storageIndex;  // FC  src: GUESS (medium)
     unsigned char _pad_FE[0x62];
-    unsigned char unk160;  // 160
+    unsigned char motionType;  // 160  src: GUESS (medium)
     unsigned char _pad_161[0x1];
 };
 static_assert(sizeof(Struct_140b7be60_y) == 0x162, "Struct_140b7be60_y layout");
@@ -104,9 +104,9 @@ namespace {
 // Struct_140b7be60_z: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b7be60_z {
     unsigned char _pad_0[0xFC];
-    unsigned short unkFC;  // FC
+    unsigned short storageIndex;  // FC  src: GUESS (medium)
     unsigned char _pad_FE[0x62];
-    unsigned char unk160;  // 160
+    unsigned char motionType;  // 160  src: GUESS (medium)
     unsigned char _pad_161[0x1];
 };
 static_assert(sizeof(Struct_140b7be60_z) == 0x162, "Struct_140b7be60_z layout");
@@ -139,18 +139,18 @@ extern "C" bool sub_140b7be60(hkpSimulationIsland* self, hkUnionFind* unionFind 
         do {
             int j = 0;
             Struct_140b7be60_g* g = (Struct_140b7be60_g*)*(char**)(o + (char*)self->entities.unk00);
-            if (g->unk98 > 0) {
+            if (g->collisionEntryCount > 0) {
                 long long q = 0;
                 do {
-                    Struct_140b7be60_e* e = (Struct_140b7be60_e*)((Struct_140b7be60_unk90*)((char*)g->unk90 + q))->unk08;
-                    Struct_140b7be60_t* t = (Struct_140b7be60_t*)((char*)e + e->unk20);
-                    if (t->unk160 != 5) {
-                        hkUnionFind_addEdge((char*)unionFind, i, t->unkFC);
+                    Struct_140b7be60_e* e = (Struct_140b7be60_e*)((Struct_140b7be60_unk90*)((char*)g->collisionEntries + q))->partner;
+                    Struct_140b7be60_t* t = (Struct_140b7be60_t*)((char*)e + e->ownerOffset);
+                    if (t->motionType != 5) {
+                        hkUnionFind_addEdge((char*)unionFind, i, t->storageIndex);
                         if (done((char*)unionFind)) return true;
                     }
                     ++j;
                     q += 0x10;
-                } while (j < g->unk98);
+                } while (j < g->collisionEntryCount);
             }
             ++i;
             o += 8;
@@ -162,21 +162,21 @@ extern "C" bool sub_140b7be60(hkpSimulationIsland* self, hkUnionFind* unionFind 
         do {
             int j = 0;
             Struct_140b7be60_g* g = (Struct_140b7be60_g*)*(char**)(o + (char*)self->entities.unk00);
-            if (g->unk108) {
+            if (g->constraintCount) {
                 long long q = 0;
                 do {
-                    char* base = g->unk100;
-                    Struct_140b7be60_x* x = (Struct_140b7be60_x*)((Struct_140b7be60_base*)((char*)base + q))->unk08;
-                    if (x->unk160 != 5) {
-                        Struct_140b7be60_y* y = (Struct_140b7be60_y*)((Struct_140b7be60_base*)((char*)base + q))->unk10;
-                        if (y->unk160 != 5) {
-                            hkUnionFind_addEdge((char*)unionFind, x->unkFC, y->unkFC);
+                    char* base = g->constraints;
+                    Struct_140b7be60_x* x = (Struct_140b7be60_x*)((Struct_140b7be60_base*)((char*)base + q))->entityA;
+                    if (x->motionType != 5) {
+                        Struct_140b7be60_y* y = (Struct_140b7be60_y*)((Struct_140b7be60_base*)((char*)base + q))->entityB;
+                        if (y->motionType != 5) {
+                            hkUnionFind_addEdge((char*)unionFind, x->storageIndex, y->storageIndex);
                             if (done((char*)unionFind)) return true;
                         }
                     }
                     ++j;
                     q += 0x40;
-                } while (j < g->unk108);
+                } while (j < g->constraintCount);
             }
             ++k;
             o += 8;
@@ -206,7 +206,7 @@ extern "C" bool sub_140b7be60(hkpSimulationIsland* self, hkUnionFind* unionFind 
                 s = 0;
                 do {
                     if (idx >= arr.n) goto next;
-                    if (((Struct_140b7be60_s*)pb[s])->unk160 != 5) first = s;
+                    if (((Struct_140b7be60_s*)pb[s])->motionType != 5) first = s;
                     ++idx;
                     ++s;
                 } while (first == ~0ull);
@@ -220,8 +220,8 @@ extern "C" bool sub_140b7be60(hkpSimulationIsland* self, hkUnionFind* unionFind 
         s2 = 8 * s;
         for (;;) {
             Struct_140b7be60_z* z = (Struct_140b7be60_z*)*(char**)((char*)pb + s2);
-            if (z->unk160 != 5) {
-                hkUnionFind_addEdge((char*)unionFind, ((Struct_140b7be60_first*)pb[first])->unkFC, z->unkFC);
+            if (z->motionType != 5) {
+                hkUnionFind_addEdge((char*)unionFind, ((Struct_140b7be60_first*)pb[first])->storageIndex, z->storageIndex);
                 if (done((char*)unionFind)) {
                     release(arr);
                     return true;

@@ -11,7 +11,7 @@ namespace {
 // Struct_1404d35d0_slotTable_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1404d35d0_slotTable_h {
     unsigned char _pad_0[0x6];
-    unsigned char unk06[0x8];  // 06
+    unsigned char edgeLinks[0x8];  // 06  src: GUESS (medium)
 };
 }
 
@@ -44,8 +44,8 @@ namespace {
 // Struct_1404d35d0_candidate: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404d35d0_candidate {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;                 // 04
-    unsigned short unk08;               // 08
+    unsigned int navmeshId;                 // 04  src: GUESS (medium)
+    unsigned short triangleIndex;               // 08  src: GUESS (medium)
     unsigned char _pad_A[0x6];
 };
 static_assert(sizeof(Struct_1404d35d0_candidate) == 0x10, "Struct_1404d35d0_candidate layout");
@@ -55,8 +55,8 @@ namespace {
 // Struct_1404d35d0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404d35d0_entry {
     unsigned char _pad_0[0x6];
-    unsigned char unk06[0x6];           // 06  src: SHAPE (embedded object: address only)
-    unsigned int unk0C;                 // 0C
+    unsigned char edgeLinks[0x6];           // 06  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned int triangleFlags;                 // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404d35d0_entry) == 0x10, "Struct_1404d35d0_entry layout");
 }
@@ -64,10 +64,10 @@ static_assert(sizeof(Struct_1404d35d0_entry) == 0x10, "Struct_1404d35d0_entry la
 namespace {
 // Struct_1404d35d0_item: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404d35d0_item {
-    void* unk00;                        // 00
-    unsigned short unk08;               // 08
+    void* navmeshInfo;                        // 00  src: GUESS (medium)
+    unsigned short triangleIndex;               // 08  src: GUESS (medium)
     unsigned char _pad_A[0x6];
-    unsigned int unk10;  // 10
+    unsigned int edgeIndex;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1404d35d0_item) == 0x18, "Struct_1404d35d0_item layout");
@@ -76,10 +76,10 @@ static_assert(sizeof(Struct_1404d35d0_item) == 0x18, "Struct_1404d35d0_item layo
 namespace {
 // Struct_1404d35d0_pendingArr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404d35d0_pendingArr {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* entries;                        // 00  src: GUESS (medium)
+    unsigned int capacity;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404d35d0_pendingArr) == 0x18, "Struct_1404d35d0_pendingArr layout");
 }
@@ -88,7 +88,7 @@ namespace {
 // Struct_1404d35d0_ctx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404d35d0_ctx {
     void* list;                         // 00  src: GUESS (low)
-    void* unk08;                         // 08
+    void* edgeRecords;                         // 08  src: GUESS (low)
     Struct_1404d35d0_pendingArr* pendingArr;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1404d35d0_ctx) == 0x18, "Struct_1404d35d0_ctx layout");
@@ -98,7 +98,7 @@ namespace {
 // Struct_1404d35d0_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404d35d0_list {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* entries;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
     unsigned int count;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
@@ -109,7 +109,7 @@ static_assert(sizeof(Struct_1404d35d0_list) == 0x20, "Struct_1404d35d0_list layo
 namespace {
 // Struct_1404d35d0_slot: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404d35d0_slot {
-    void* unk00;                        // 00
+    void* navmeshInfo;                        // 00  src: GUESS (medium)
     unsigned short wordValue;               // 08  src: GUESS (low)
     unsigned char _pad_A[0x6];
 };
@@ -119,7 +119,7 @@ static_assert(sizeof(Struct_1404d35d0_slot) == 0x10, "Struct_1404d35d0_slot layo
 namespace {
 // Struct_1404d35d0_ref: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404d35d0_ref {
-    void* unk00;                        // 00
+    void* navmeshInfo;                        // 00  src: GUESS (low)
     unsigned short slotWord;               // 08  src: GUESS (low)
     unsigned char _pad_A[0x6];
     int slotIndex;  // 10  src: GUESS (low)
@@ -155,38 +155,38 @@ extern "C" long long sub_1404d35d0(Struct_1404d35d0_ctx* ctx /* src: GUESS (medi
     long long slotIdx = ref->slotIndex;  // src: GUESS (medium)
     if ((unsigned)slotIdx > 2)
         return 1;
-    if (!(entry->unk0C & (1u << (unsigned)slotIdx)))
+    if (!(entry->triangleFlags & (1u << (unsigned)slotIdx)))
         return 1;
-    unsigned ownerIdx = ((unsigned short*)((Struct_1404d35d0_slotTable_h*)slotTable)->unk06)[(slotIdx + (long long)slotWord * 8)];  // src: GUESS (low)
+    unsigned ownerIdx = ((unsigned short*)((Struct_1404d35d0_slotTable_h*)slotTable)->edgeLinks)[(slotIdx + (long long)slotWord * 8)];  // src: GUESS (low)
     if (ownerIdx >= tableOwner->extraEdgeInfo.size)
         return 1;
     Struct_1404d35d0_candidate* ownerRec = (Struct_1404d35d0_candidate*)((Struct_1404d35d0_data_el*)tableOwner->extraEdgeInfo.data)[ownerIdx].unk00;  // src: GUESS (medium)
     if (!ownerRec)
         return 1;
     BSNavmeshInfoMap* manager = *(BSNavmeshInfoMap**)BSNavmeshInfoMap_pInstance;  // src: GUESS (medium)
-    char* owner = (char*)manager->GetNavmeshInfo(ownerRec->unk04);  // src: GUESS (medium)
+    char* owner = (char*)manager->GetNavmeshInfo(ownerRec->navmeshId);  // src: GUESS (medium)
     if (!owner)
         return 1;
     BSNavmesh* resolved = 0;  // src: GUESS (medium)
     if (BSNavmeshInfo_GetNavMesh(owner, (char**)&resolved)) {
         BSNavmesh* resolvedTable = resolved;  // src: GUESS (medium)
-        unsigned ownerWord = ownerRec->unk08;  // src: GUESS (medium)
+        unsigned ownerWord = ownerRec->triangleIndex;  // src: GUESS (medium)
         if (ownerWord < resolvedTable->triangles.size) {
             Struct_1404d35d0_entry* slotEntry = (Struct_1404d35d0_entry*)&((clib::BSNavmeshTriangle*)resolvedTable->triangles.data)[(unsigned long long)ownerWord];  // src: GUESS (medium)
-            if (slotEntry && (slotEntry->unk0C & 0x20) == 0) {
+            if (slotEntry && (slotEntry->triangleFlags & 0x20) == 0) {
                 bool found = false;  // src: GUESS (medium)
                 int idx = 0;  // src: GUESS (medium)
                 unsigned bit = 1;  // src: GUESS (medium)
-                unsigned short* wordPtr = (unsigned short*)&slotEntry->unk06;  // src: GUESS (medium)
+                unsigned short* wordPtr = (unsigned short*)&slotEntry->edgeLinks;  // src: GUESS (medium)
                 do {
                     if (found)
                         break;
-                    if (bit & slotEntry->unk0C) {
+                    if (bit & slotEntry->triangleFlags) {
                         Struct_1404d35d0_candidate* candidate = (Struct_1404d35d0_candidate*)((Struct_1404d35d0_data_el*)resolvedTable->extraEdgeInfo.data)[*wordPtr].unk00;  // src: GUESS (medium)
                         if (candidate) {
-                            if (candidate->unk04 == *(unsigned int*)ref->unk00 && candidate->unk08 == ref->slotWord) {
+                            if (candidate->navmeshId == *(unsigned int*)ref->navmeshInfo && candidate->triangleIndex == ref->slotWord) {
                                 found = true;
-                                unsigned word = ownerRec->unk08;  // src: GUESS (medium)
+                                unsigned word = ownerRec->triangleIndex;  // src: GUESS (medium)
                                 Rec rec;
                                 rec.p = owner;
                                 rec.w = word;
@@ -198,9 +198,9 @@ extern "C" long long sub_1404d35d0(Struct_1404d35d0_ctx* ctx /* src: GUESS (medi
                                 bool append = false;
                                 if (count) {
                                     while (match == 0xffffffffu) {
-                                        Struct_1404d35d0_item* item = (Struct_1404d35d0_item*)&((Struct_1404d35d0_unk08_el*)list->unk08)[(unsigned long long)i];  // src: GUESS (medium)
-                                        bool same = (owner == (char*)item->unk00) && ((unsigned short)word == item->unk08) &&  // src: GUESS (low)
-                                                    ((unsigned)idx == item->unk10);
+                                        Struct_1404d35d0_item* item = (Struct_1404d35d0_item*)&((Struct_1404d35d0_unk08_el*)list->entries)[(unsigned long long)i];  // src: GUESS (medium)
+                                        bool same = (owner == (char*)item->navmeshInfo) && ((unsigned short)word == item->triangleIndex) &&  // src: GUESS (low)
+                                                    ((unsigned)idx == item->edgeIndex);
                                         match = i;
                                         if (!same)
                                             match = 0xffffffffu;
@@ -215,7 +215,7 @@ extern "C" long long sub_1404d35d0(Struct_1404d35d0_ctx* ctx /* src: GUESS (medi
                                     append = true;
                                 }
                                 if (append) {
-                                    BSScrapArray_PushBack((char*)ctx->unk08, (char*)&rec);
+                                    BSScrapArray_PushBack((char*)ctx->edgeRecords, (char*)&rec);
                                     resolvedTable = resolved;
                                 }
                             }
@@ -228,15 +228,15 @@ extern "C" long long sub_1404d35d0(Struct_1404d35d0_ctx* ctx /* src: GUESS (medi
             }
         }
     } else {
-        unsigned short wordValue = ownerRec->unk08;  // src: GUESS (medium)
+        unsigned short wordValue = ownerRec->triangleIndex;  // src: GUESS (medium)
         Struct_1404d35d0_pendingArr* pendingArr = ctx->pendingArr;  // src: GUESS (medium)
         Functor f;
         f.vtbl = vtbl_1417e16e8;
         f.arr = pendingArr;
-        unsigned newIdx = BSTArrayBase_AddUninitialized((unsigned*)&pendingArr->unk10, &f, pendingArr->unk08, 0x10);  // src: GUESS (medium)
+        unsigned newIdx = BSTArrayBase_AddUninitialized((unsigned*)&pendingArr->count, &f, pendingArr->capacity, 0x10);  // src: GUESS (medium)
         if (newIdx != 0xffffffffu) {
-            Struct_1404d35d0_slot* slot = &((Struct_1404d35d0_slot*)pendingArr->unk00)[(unsigned long long)newIdx];  // src: GUESS (medium)
-            slot->unk00 = owner;
+            Struct_1404d35d0_slot* slot = &((Struct_1404d35d0_slot*)pendingArr->entries)[(unsigned long long)newIdx];  // src: GUESS (medium)
+            slot->navmeshInfo = owner;
             slot->wordValue = wordValue;
         }
     }

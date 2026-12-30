@@ -23,7 +23,7 @@ namespace {
 // Struct_140d15460_v21: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d15460_v21 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d15460_v21) == 0x14, "Struct_140d15460_v21 layout");
 }
@@ -32,7 +32,7 @@ namespace {
 // Struct_140d15460_v23: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d15460_v23 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d15460_v23) == 0x14, "Struct_140d15460_v23 layout");
 }
@@ -41,7 +41,7 @@ namespace {
 // Struct_140d15460_v32: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d15460_v32 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d15460_v32) == 0x14, "Struct_140d15460_v32 layout");
 }
@@ -50,7 +50,7 @@ namespace {
 // Struct_140d15460_v34: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d15460_v34 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d15460_v34) == 0x14, "Struct_140d15460_v34 layout");
 }
@@ -59,7 +59,7 @@ namespace {
 // Struct_140d15460_v2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d15460_v2 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140d15460_v2) == 0x18, "Struct_140d15460_v2 layout");
@@ -145,7 +145,7 @@ extern "C" void sub_140d15460(GASFnCall* fnCall) {
             if (r - 2 > 3) {
                 object = (Struct_140d15460_v2*)(environment - 0x20);
                 if (object)
-                    object->unk10 = (object->unk10 + 1) & 0x8fffffff;
+                    object->refCount = (object->refCount + 1) & 0x8fffffff;
             } else {
                 valueSlot = (GFxValueSlot*)GASObjectInterface_ToASCharacter_14730(environment);
                 if (valueSlot)
@@ -185,9 +185,9 @@ extern "C" void sub_140d15460(GASFnCall* fnCall) {
         if ((flags & 2) == 0) {
             Struct_140d15460_v21* own0 = (Struct_140d15460_v21*)p.own0;
             if (own0) {
-                unsigned unk10 = own0->unk10;
+                unsigned unk10 = own0->refCount;
                 if ((unk10 & 0x3ffffff) != 0) {
-                    own0->unk10 = unk10 - 1;
+                    own0->refCount = unk10 - 1;
                     GRefCountBaseGC_323_ReleaseInternal((char*)own0);
                     flags = p.flags;
                 }
@@ -197,9 +197,9 @@ extern "C" void sub_140d15460(GASFnCall* fnCall) {
         if ((flags & 1) == 0) {
             Struct_140d15460_v23* own1 = (Struct_140d15460_v23*)p.own1;
             if (own1) {
-                unsigned unk10 = own1->unk10;
+                unsigned unk10 = own1->refCount;
                 if ((unk10 & 0x3ffffff) != 0) {
-                    own1->unk10 = unk10 - 1;
+                    own1->refCount = unk10 - 1;
                     GRefCountBaseGC_323_ReleaseInternal((char*)own1);
                 }
             }
@@ -222,9 +222,9 @@ extern "C" void sub_140d15460(GASFnCall* fnCall) {
         if ((flags & 2) == 0) {
             Struct_140d15460_v32* own0 = (Struct_140d15460_v32*)p.own0;
             if (own0) {
-                unsigned unk10 = own0->unk10;
+                unsigned unk10 = own0->refCount;
                 if ((unk10 & 0x3ffffff) != 0) {
-                    own0->unk10 = unk10 - 1;
+                    own0->refCount = unk10 - 1;
                     GRefCountBaseGC_323_ReleaseInternal((char*)own0);
                     flags = p.flags;
                 }
@@ -234,9 +234,9 @@ extern "C" void sub_140d15460(GASFnCall* fnCall) {
         if ((flags & 1) == 0) {
             Struct_140d15460_v34* own1 = (Struct_140d15460_v34*)p.own1;
             if (own1) {
-                unsigned unk10 = own1->unk10;
+                unsigned unk10 = own1->refCount;
                 if ((unk10 & 0x3ffffff) != 0) {
-                    own1->unk10 = unk10 - 1;
+                    own1->refCount = unk10 - 1;
                     GRefCountBaseGC_323_ReleaseInternal((char*)own1);
                 }
             }
@@ -262,9 +262,9 @@ extern "C" void sub_140d15460(GASFnCall* fnCall) {
     if (valueSlot)
         GRefCountNTSImpl_Release(valueSlot);
     if (object) {
-        unsigned unk10 = object->unk10;
+        unsigned unk10 = object->refCount;
         if ((unk10 & 0x3ffffff) != 0) {
-            object->unk10 = unk10 - 1;
+            object->refCount = unk10 - 1;
             GRefCountBaseGC_323_ReleaseInternal((char*)object);
         }
     }

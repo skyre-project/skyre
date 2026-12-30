@@ -20,20 +20,20 @@ struct Struct_140d3e830_a1 {
     unsigned long long unk00;  // 00
     unsigned char _pad_8[0x999];
     unsigned char unk9A1[0x2];          // 9A1  src: SHAPE (embedded object: address only)
-    unsigned char unk9A3;               // 9A3
+    unsigned char backgroundAlpha;               // 9A3  src: GUESS (low)
     unsigned char _pad_9A4[0x28];
     unsigned char unk9CC[0x30];         // 9CC  src: SHAPE (embedded object: address only)
     unsigned char unk9FC[0x30];         // 9FC  src: SHAPE (embedded object: address only)
     unsigned char unkA2C[0x30];         // A2C  src: SHAPE (embedded object: address only)
     unsigned char unkA5C[0x24];         // A5C  src: SHAPE (embedded object: address only)
-    unsigned char unkA80[0x664];        // A80  src: SHAPE (embedded object: address only)
-    unsigned char unk10E4[0x1408];      // 10E4  src: SHAPE (embedded object: address only)
+    unsigned char keyboardStates[0x664];        // A80  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char controllerIndex[0x1408];      // 10E4  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char unk24EC[0x8];         // 24EC  src: SHAPE (embedded object: address only)
     unsigned char unk24F4[0x8];         // 24F4  src: SHAPE (embedded object: address only)
     unsigned char unk24FC[0x14C];       // 24FC  src: SHAPE (embedded object: address only)
-    unsigned char unk2648[0x18];        // 2648  src: SHAPE (embedded object: address only)
+    unsigned char focusGroups[0x18];        // 2648  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char unk2660[0x4EC];       // 2660  src: SHAPE (embedded object: address only)
-    unsigned char unk2B4C[0x8];         // 2B4C  src: SHAPE (embedded object: address only)
+    unsigned char focusGroupIndexes[0x8];         // 2B4C  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char unk2B54[0x4];         // 2B54  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140d3e830_a1) == 0x2B58, "Struct_140d3e830_a1 layout");
@@ -60,7 +60,7 @@ namespace {
 // Struct_140d3e830_v27_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d3e830_v27_2 {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d3e830_v27_2) == 0xC, "Struct_140d3e830_v27_2 layout");
 }
@@ -69,7 +69,7 @@ namespace {
 // Struct_140d3e830_v37: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d3e830_v37 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int RefCount;  // 10  src: GUESS (low) (field of GASStringNode)
 };
 static_assert(sizeof(Struct_140d3e830_v37) == 0x14, "Struct_140d3e830_v37 layout");
 }
@@ -78,7 +78,7 @@ namespace {
 // Struct_140d3e830_v40: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d3e830_v40 {
     unsigned long long unk00;           // 00
-    unsigned int unk08;                 // 08
+    unsigned int refCount;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     unsigned long long unk10;           // 10
     unsigned long long unk18;           // 18
@@ -174,7 +174,7 @@ extern "C" GFxMovieRoot* sub_140d3e830(GFxMovieRoot* self, Struct_140d51380* mem
     self->InputEventsQueue_LastMousePosMask = 0;
     (*(unsigned short*)((Struct_140d3e830_a1*)self)->unk9A1) = 0;
     *(unsigned char*)&self->BackgroundColor = 0;
-    (((Struct_140d3e830_a1*)self)->unk9A3) = 0xFF;
+    (((Struct_140d3e830_a1*)self)->backgroundAlpha) = 0xFF;
     self->unk9A8 = 0;
     self->unk9B0 = 0;
     self->unk9B8 = 0;
@@ -216,7 +216,7 @@ extern "C" GFxMovieRoot* sub_140d3e830(GFxMovieRoot* self, Struct_140d51380* mem
     } while (remaining);
 
     self->pGlobalContext = 0;
-    char* unk2648 = (char*)((Struct_140d3e830_a1*)self)->unk2648;
+    char* unk2648 = (char*)((Struct_140d3e830_a1*)self)->focusGroups;
     self->ExternalIntfRetVal_T = 0;
     Struct_140d3e830_v7* unk2660 = (Struct_140d3e830_v7*)((Struct_140d3e830_a1*)self)->unk2660;
     self->CurrentDragState = 0;
@@ -315,7 +315,7 @@ extern "C" GFxMovieRoot* sub_140d3e830(GFxMovieRoot* self, Struct_140d51380* mem
     unsigned long long* newStateBag = (unsigned long long*)HeapAlloc(heap, 0x60);
     if (newStateBag) {
         *newStateBag = (unsigned long long)vtbl_1418ef390;
-        ((Struct_140d3e830_v27_2*)newStateBag)->unk08 = 1;
+        ((Struct_140d3e830_v27_2*)newStateBag)->refCount = 1;
         *newStateBag = (unsigned long long)vtbl_141a2aa70;
         newStateBag[2] = (unsigned long long)vtbl_141a2aa78;
         newStateBag[4] = (unsigned long long)vtbl_141a2aaa0;
@@ -331,7 +331,7 @@ extern "C" GFxMovieRoot* sub_140d3e830(GFxMovieRoot* self, Struct_140d51380* mem
     if (stateBag)
         RefCountImpl_Release(stateBag);
     *(unsigned long long*)&self->pStateBag = (unsigned long long)newStateBag;
-    unsigned char* unk10E4 = ((Struct_140d3e830_a1*)self)->unk10E4;
+    unsigned char* unk10E4 = ((Struct_140d3e830_a1*)self)->controllerIndex;
     self->pASMouseListener = 0;
     for (unsigned char i = 0; i < 4u; ++i) {
         *unk10E4 = i;
@@ -357,7 +357,7 @@ extern "C" GFxMovieRoot* sub_140d3e830(GFxMovieRoot* self, Struct_140d51380* mem
         valueHolder->unk20 = 0;
         Struct_140d3e830_v37* emptyNode = (Struct_140d3e830_v37*)*(char**)&reloadedGlobalContext->Builtins;
         valueHolder->unk28 = emptyNode;
-        ++emptyNode->unk10;
+        ++emptyNode->RefCount;
         valueHolder->unk30 = 0;
     }
     self->pRetValHolder = valueHolder;
@@ -366,7 +366,7 @@ extern "C" GFxMovieRoot* sub_140d3e830(GFxMovieRoot* self, Struct_140d51380* mem
     if (newListener) {
         GFxStateBagImpl* reloadedStateBag = self->pStateBag;
         newListener->unk00 = (unsigned long long)vtbl_1418ef390;
-        newListener->unk08 = 1;
+        newListener->refCount = 1;
         newListener->unk00 = (unsigned long long)vtbl_141a2ac20;
         newListener->unk10 = (unsigned long long)vtbl_141a2ac28;
         unsigned long long listenerBase = (unsigned long long)&(unsigned long long)reloadedStateBag->unk10;

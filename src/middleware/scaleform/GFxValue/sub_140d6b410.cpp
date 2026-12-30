@@ -9,9 +9,9 @@ namespace {
 // Struct_140d6b410_env: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d6b410_env {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long stackTop;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
-    unsigned long long unk20;  // 20
+    unsigned long long pageEnd;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d6b410_env) == 0x28, "Struct_140d6b410_env layout");
 }
@@ -20,7 +20,7 @@ namespace {
 // Struct_140d6b410_p1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d6b410_p1 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d6b410_p1) == 0x14, "Struct_140d6b410_p1 layout");
 }
@@ -29,11 +29,11 @@ namespace {
 // Struct_140d6b410_env2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d6b410_env2 {
     unsigned char _pad_0[0x10];
-    void* unk10;                        // 10
-    long long unk18;                    // 18
-    unsigned long long unk20;           // 20
+    void* stackTop;                        // 10  src: GUESS (medium)
+    long long pageStart;                    // 18  src: GUESS (medium)
+    unsigned long long pageEnd;           // 20  src: GUESS (medium)
     unsigned char _pad_28[0x10];
-    int unk38;  // 38
+    int pageCount;  // 38  src: GUESS (medium)
     unsigned char _pad_3C[0x4];
 };
 static_assert(sizeof(Struct_140d6b410_env2) == 0x40, "Struct_140d6b410_env2 layout");
@@ -96,26 +96,26 @@ extern "C" int sub_140d6b410(GASArraySortFunctor* sortFunctor /* src: GUESS (med
         Struct_140d6b410_env* env = (Struct_140d6b410_env*)sortFunctor->Env;
         resVal.type = 0;
 
-        env->unk10 += 0x20;
-        unsigned long long sp1 = env->unk10;
-        if (sp1 >= env->unk20) {
-            GASPagedStack_GASValue_32_PushPage((long long*)&env->unk10);
-            sp1 = env->unk10;
+        env->stackTop += 0x20;
+        unsigned long long sp1 = env->stackTop;
+        if (sp1 >= env->pageEnd) {
+            GASPagedStack_GASValue_32_PushPage((long long*)&env->stackTop);
+            sp1 = env->stackTop;
         }
         GASValue_ctor_0b700((char*)sp1, rightOperand);
 
         Struct_140d6b410_env2* env2 = (Struct_140d6b410_env2*)sortFunctor->Env;
-        *(unsigned long long*)&env2->unk10 += 0x20;
-        unsigned long long sp2 = (unsigned long long)env2->unk10;
-        if (sp2 >= env2->unk20) {
-            GASPagedStack_GASValue_32_PushPage((long long*)&env2->unk10);
-            sp2 = (unsigned long long)env2->unk10;
+        *(unsigned long long*)&env2->stackTop += 0x20;
+        unsigned long long sp2 = (unsigned long long)env2->stackTop;
+        if (sp2 >= env2->pageEnd) {
+            GASPagedStack_GASValue_32_PushPage((long long*)&env2->stackTop);
+            sp2 = (unsigned long long)env2->stackTop;
         }
         GASValue_ctor_0b700((char*)sp2, leftOperand);
 
         Struct_140d6b410_env2* env3 = (Struct_140d6b410_env2*)sortFunctor->Env;
         int count = 2;
-        int firstArg = (int)(((long long)env3->unk10 - env3->unk18) >> 5) + (env3->unk38 << 5) - 0x20;
+        int firstArg = (int)(((long long)env3->stackTop - env3->pageStart) >> 5) + (env3->pageCount << 5) - 0x20;
 
         FnCall fn;
         fn.result = &resVal;
@@ -136,10 +136,10 @@ extern "C" int sub_140d6b410(GASArraySortFunctor* sortFunctor /* src: GUESS (med
 
         Struct_140d6b410_env2* env4 = (Struct_140d6b410_env2*)sortFunctor->Env;
         do {
-            GASValue_dtor((char*)env4->unk10);
-            *(unsigned long long*)&env4->unk10 -= 0x20;
-            if ((unsigned long long)env4->unk10 < (unsigned long long)env4->unk18)
-                GASPagedStack_GASValue_32_PopPage((long long*)&env4->unk10);
+            GASValue_dtor((char*)env4->stackTop);
+            *(unsigned long long*)&env4->stackTop -= 0x20;
+            if ((unsigned long long)env4->stackTop < (unsigned long long)env4->pageStart)
+                GASPagedStack_GASValue_32_PopPage((long long*)&env4->stackTop);
             --count;
         } while (count);
 
@@ -155,9 +155,9 @@ extern "C" int sub_140d6b410(GASArraySortFunctor* sortFunctor /* src: GUESS (med
             if ((f & 2) == 0) {
                 Struct_140d6b410_p1* primaryRef = (Struct_140d6b410_p1*)fn.fn1;
                 if (primaryRef) {
-                    int rc = primaryRef->unk10;
+                    int rc = primaryRef->refCount;
                     if (rc & 0x3FFFFFF) {
-                        primaryRef->unk10 = rc - 1;
+                        primaryRef->refCount = rc - 1;
                         GRefCountBaseGC_323_ReleaseInternal((char*)primaryRef);
                         f = fn.flags;
                     }
@@ -167,9 +167,9 @@ extern "C" int sub_140d6b410(GASArraySortFunctor* sortFunctor /* src: GUESS (med
             if ((f & 1) == 0) {
                 Struct_140d6b410_p1* secondaryRef = (Struct_140d6b410_p1*)fn.fn2;
                 if (secondaryRef) {
-                    int rc = secondaryRef->unk10;
+                    int rc = secondaryRef->refCount;
                     if (rc & 0x3FFFFFF) {
-                        secondaryRef->unk10 = rc - 1;
+                        secondaryRef->refCount = rc - 1;
                         GRefCountBaseGC_323_ReleaseInternal((char*)secondaryRef);
                     }
                 }
@@ -184,9 +184,9 @@ extern "C" int sub_140d6b410(GASArraySortFunctor* sortFunctor /* src: GUESS (med
             if ((f & 2) == 0) {
                 Struct_140d6b410_p1* primaryRef = (Struct_140d6b410_p1*)fn.fn1;
                 if (primaryRef) {
-                    int rc = primaryRef->unk10;
+                    int rc = primaryRef->refCount;
                     if (rc & 0x3FFFFFF) {
-                        primaryRef->unk10 = rc - 1;
+                        primaryRef->refCount = rc - 1;
                         GRefCountBaseGC_323_ReleaseInternal((char*)primaryRef);
                         f = fn.flags;
                     }
@@ -196,9 +196,9 @@ extern "C" int sub_140d6b410(GASArraySortFunctor* sortFunctor /* src: GUESS (med
             if ((f & 1) == 0) {
                 Struct_140d6b410_p1* secondaryRef = (Struct_140d6b410_p1*)fn.fn2;
                 if (secondaryRef) {
-                    int rc = secondaryRef->unk10;
+                    int rc = secondaryRef->refCount;
                     if (rc & 0x3FFFFFF) {
-                        secondaryRef->unk10 = rc - 1;
+                        secondaryRef->refCount = rc - 1;
                         GRefCountBaseGC_323_ReleaseInternal((char*)secondaryRef);
                     }
                 }

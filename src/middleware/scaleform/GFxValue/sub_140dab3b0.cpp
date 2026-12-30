@@ -9,10 +9,10 @@ namespace {
 // Struct_140dab3b0_obj_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140dab3b0_obj_2 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x48];          // 20  src: SHAPE (embedded object: address only)
-    float unk68;                        // 68
+    unsigned char objectInterface[0x48];          // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    float colorTransform;                        // 68  src: GUESS (medium)
     unsigned char _pad_6C[0xC];
-    float unk78;  // 78
+    float colorTransformUpper;  // 78  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140dab3b0_obj_2) == 0x7C, "Struct_140dab3b0_obj_2 layout");
 }
@@ -21,16 +21,16 @@ namespace {
 // Struct_140dab3b0_ch: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140dab3b0_ch {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x2C];
-    unsigned char unk38[0x10];  // +38
-    unsigned char unk48[0x10];  // +48
-    float unk58;                        // 58
-    float unk5C;                        // 5C
-    float unk60;                        // 60
-    float unk64;                        // 64
-    float unk68;                        // 68
-    float unk6C;                        // 6C
+    unsigned char colorTransform[0x10];  // +38  src: GUESS (medium)
+    unsigned char colorTransformUpper[0x10];  // +48  src: GUESS (low)
+    float scaleX;                        // 58  src: GUESS (medium)
+    float shearX;                        // 5C  src: GUESS (low)
+    float translateX;                        // 60  src: GUESS (medium)
+    float shearY;                        // 64  src: GUESS (low)
+    float scaleY;                        // 68  src: GUESS (medium)
+    float translateY;                        // 6C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dab3b0_ch) == 0x70, "Struct_140dab3b0_ch layout");
 }
@@ -39,7 +39,7 @@ namespace {
 // Struct_140dab3b0_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140dab3b0_obj {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dab3b0_obj) == 0x14, "Struct_140dab3b0_obj layout");
 }
@@ -85,20 +85,20 @@ extern "C" char sub_140dab3b0(GASTransformObject* transformObj /* src: GUESS (lo
         char* ch = GFxCharacterHandle_ResolveCharacter(transformObj->ResolveHandler_Flags, handle);
         if (!ch)
             return 1;
-        ++((Struct_140dab3b0_ch*)ch)->unk08;
+        ++((Struct_140dab3b0_ch*)ch)->refCount;
         Struct_140dab3b0_obj* obj = (Struct_140dab3b0_obj*)GASValue_ToObject(valueArg, environment);
         if (obj) {
-            obj->unk10 = (obj->unk10 + 1) & 0x8FFFFFFFu;
-            char* sub = (char*)((Struct_140dab3b0_obj_2*)obj)->unk20;
+            obj->refCount = (obj->refCount + 1) & 0x8FFFFFFFu;
+            char* sub = (char*)((Struct_140dab3b0_obj_2*)obj)->objectInterface;
             if ((*(unsigned int (**)(char*))(*(char**)sub + 0x10))(sub) == 0x12) {
-                _mm_storeu_ps((float*)&((Struct_140dab3b0_ch*)ch)->unk38[0], _mm_loadu_ps(&((Struct_140dab3b0_obj_2*)obj)->unk68));
-                _mm_storeu_ps((float*)&((Struct_140dab3b0_ch*)ch)->unk48[0], _mm_loadu_ps(&((Struct_140dab3b0_obj_2*)obj)->unk78));
+                _mm_storeu_ps((float*)&((Struct_140dab3b0_ch*)ch)->colorTransform[0], _mm_loadu_ps(&((Struct_140dab3b0_obj_2*)obj)->colorTransform));
+                _mm_storeu_ps((float*)&((Struct_140dab3b0_ch*)ch)->colorTransformUpper[0], _mm_loadu_ps(&((Struct_140dab3b0_obj_2*)obj)->colorTransformUpper));
                 (*(void (**)(char*))(*(char**)ch + 0x8))(ch);
                 (*(void (**)(char*, unsigned int))(*(char**)ch + 0x40))(ch, 0);
             }
-            unsigned int rc = obj->unk10;
+            unsigned int rc = obj->refCount;
             if ((rc & 0x3FFFFFFu) != 0) {
-                obj->unk10 = rc - 1;
+                obj->refCount = rc - 1;
                 GRefCountBaseGC_323_ReleaseInternal((char*)obj);
             }
         }
@@ -113,11 +113,11 @@ extern "C" char sub_140dab3b0(GASTransformObject* transformObj /* src: GUESS (lo
         Struct_140dab3b0_ch* ch = (Struct_140dab3b0_ch*)GFxCharacterHandle_ResolveCharacter(transformObj->ResolveHandler_Flags, handle);
         if (!ch)
             return 1;
-        ++ch->unk08;
+        ++ch->refCount;
         Struct_140dab3b0_obj* obj = (Struct_140dab3b0_obj*)GASValue_ToObject(valueArg, environment);
         if (obj) {
-            obj->unk10 = (obj->unk10 + 1) & 0x8FFFFFFFu;
-            char* sub = (char*)((Struct_140dab3b0_obj_2*)obj)->unk20;
+            obj->refCount = (obj->refCount + 1) & 0x8FFFFFFFu;
+            char* sub = (char*)((Struct_140dab3b0_obj_2*)obj)->objectInterface;
             if ((*(unsigned int (**)(char*))(*(char**)sub + 0x10))(sub) == 0xF) {
                 float mat[6];
                 GASMatrixObject_GetMatrixTwips((char*)obj, mat, (char*)environment);
@@ -125,16 +125,16 @@ extern "C" char sub_140dab3b0(GASTransformObject* transformObj /* src: GUESS (lo
                 float m5 = mat[5] * 20.0f;
                 float m0 = mat[0];
                 float m1 = mat[1];
-                ch->unk58 = m0;
+                ch->scaleX = m0;
                 float m3 = mat[3];
-                ch->unk5C = m1;
+                ch->shearX = m1;
                 float m4 = mat[4];
                 mat[2] = m2;
                 mat[5] = m5;
-                ch->unk60 = m2;
-                ch->unk6C = m5;
-                ch->unk64 = m3;
-                ch->unk68 = m4;
+                ch->translateX = m2;
+                ch->translateY = m5;
+                ch->shearY = m3;
+                ch->scaleY = m4;
 
                 DisplayInfo dinfo;
                 GFxMatrix2D_SetIdentity(dinfo.mat3d);
@@ -159,9 +159,9 @@ extern "C" char sub_140dab3b0(GASTransformObject* transformObj /* src: GUESS (lo
                 dinfo.yscale = GMatrix2D_GetYScale(mat) * 100.0;
                 GFxASCharacter_SetGeomData((char*)ch, (char*)&dinfo);
             }
-            unsigned int rc = obj->unk10;
+            unsigned int rc = obj->refCount;
             if ((rc & 0x3FFFFFFu) != 0) {
-                obj->unk10 = rc - 1;
+                obj->refCount = rc - 1;
                 GRefCountBaseGC_323_ReleaseInternal((char*)obj);
             }
         }

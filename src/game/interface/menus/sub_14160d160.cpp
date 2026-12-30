@@ -15,9 +15,9 @@ namespace {
 // Struct_14160d160_last1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14160d160_last1 {
     unsigned char _pad_0[0x98];
-    unsigned int unk98;  // 98
+    unsigned int textColor;  // 98  src: GUESS (medium)
     unsigned char _pad_9C[0x3C];
-    void* unkD8;  // D8
+    void* textLayout;  // D8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14160d160_last1) == 0xE0, "Struct_14160d160_last1 layout");
 }
@@ -28,7 +28,7 @@ struct Struct_14160d160_last2 {
     unsigned char _pad_0[0xA8];
     float fval;  // A8  src: GUESS (low)
     unsigned char _pad_AC[0x2C];
-    void* unkD8;  // D8
+    void* textLayout;  // D8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14160d160_last2) == 0xE0, "Struct_14160d160_last2 layout");
 }
@@ -37,8 +37,8 @@ namespace {
 // Struct_14160d160_last3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14160d160_last3 {
     unsigned char _pad_0[0xD8];
-    void* unkD8;                        // D8
-    unsigned char unkE0;                // E0
+    void* textLayout;                        // D8  src: GUESS (medium)
+    unsigned char isUpperCase;                // E0  src: GUESS (medium)
     unsigned char _pad_E1[0x7];
 };
 static_assert(sizeof(Struct_14160d160_last3) == 0xE8, "Struct_14160d160_last3 layout");
@@ -48,9 +48,9 @@ namespace {
 // Struct_14160d160_owner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14160d160_owner {
     unsigned char _pad_0[0x28];
-    unsigned long long unk28;           // 28
-    void* unk30;                        // 30
-    void* unk38;                        // 38
+    unsigned long long elementsBegin;           // 28  src: GUESS (medium)
+    void* elementsEnd;                        // 30  src: GUESS (medium)
+    void* elementsCapacityEnd;                        // 38  src: GUESS (medium)
     unsigned char _pad_40[0x10];
     int fval;  // 50  src: GUESS (low)
     unsigned char _pad_54[0x4];
@@ -243,40 +243,40 @@ extern "C" bool sub_14160d160(Struct_14160d160_owner* owner /* src: GUESS (low) 
         }
 
         // owner holds a vector of element pointers at +0x28 (begin), +0x30 (end), +0x38 (capacity)
-        char* vec_end = (char*)owner->unk30;
-        if ((char*)owner->unk38 == vec_end) {
-            std_vector_void_Emplace_reallocate_3c130((char**)&owner->unk28, vec_end, &elem);
+        char* vec_end = (char*)owner->elementsEnd;
+        if ((char*)owner->elementsCapacityEnd == vec_end) {
+            std_vector_void_Emplace_reallocate_3c130((char**)&owner->elementsBegin, vec_end, &elem);
         } else {
             *(u64*)vec_end = elem;
-            *(u64*)&owner->unk30 += 8;
+            *(u64*)&owner->elementsEnd += 8;
         }
 
-        Struct_14160d160_last1* last1 = (Struct_14160d160_last1*)*(char**)((u64)owner->unk28 + ((((u64)owner->unk30 - (u64)owner->unk28) >> 3) * 8) - 8);
-        if (last1->unk98 != 0xFF666666) {
-            void* p = last1->unkD8;
+        Struct_14160d160_last1* last1 = (Struct_14160d160_last1*)*(char**)((u64)owner->elementsBegin + ((((u64)owner->elementsEnd - (u64)owner->elementsBegin) >> 3) * 8) - 8);
+        if (last1->textColor != 0xFF666666) {
+            void* p = last1->textLayout;
             if (p)
                 GRefCountNTSImpl_Release(p);
-            last1->unkD8 = 0;
-            last1->unk98 = 0xFF666666;
+            last1->textLayout = 0;
+            last1->textColor = 0xFF666666;
         }
 
-        Struct_14160d160_last2* last2 = (Struct_14160d160_last2*)*(char**)((u64)owner->unk28 + ((((u64)owner->unk30 - (u64)owner->unk28) >> 3) * 8) - 8);
+        Struct_14160d160_last2* last2 = (Struct_14160d160_last2*)*(char**)((u64)owner->elementsBegin + ((((u64)owner->elementsEnd - (u64)owner->elementsBegin) >> 3) * 8) - 8);
         float fval = owner->fval;
         if (fval != last2->fval) {
-            void* p = last2->unkD8;
+            void* p = last2->textLayout;
             if (p)
                 GRefCountNTSImpl_Release(p);
-            last2->unkD8 = 0;
+            last2->textLayout = 0;
             last2->fval = fval;
         }
 
-        Struct_14160d160_last3* last3 = (Struct_14160d160_last3*)*(char**)((u64)owner->unk28 + ((((u64)owner->unk30 - (u64)owner->unk28) >> 3) * 8) - 8);
-        if (last3->unkE0 != 0) {
-            void* p = last3->unkD8;
+        Struct_14160d160_last3* last3 = (Struct_14160d160_last3*)*(char**)((u64)owner->elementsBegin + ((((u64)owner->elementsEnd - (u64)owner->elementsBegin) >> 3) * 8) - 8);
+        if (last3->isUpperCase != 0) {
+            void* p = last3->textLayout;
             if (p)
                 GRefCountNTSImpl_Release(p);
-            last3->unkD8 = 0;
-            last3->unkE0 = 0;
+            last3->textLayout = 0;
+            last3->isUpperCase = 0;
         }
 
         u64 d_len = s_delim.size;

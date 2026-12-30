@@ -92,9 +92,9 @@ struct Opaque_140534b50_value;
 namespace {
 // Struct_140534b50_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140534b50_cur {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long key;           // 00  src: GUESS (medium)
+    unsigned long long branchNode;           // 08  src: GUESS (medium)
+    unsigned long long next;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140534b50_cur) == 0x18, "Struct_140534b50_cur layout");
 }
@@ -418,45 +418,45 @@ long long BGSStoryManager::RemoveEventNode(unsigned long long key) {
         unsigned long long bucketIdx = (unsigned long long)hash & (unsigned)((*(int*)&base->eventBranchMap.capacity) - 1);  // src: GUESS (medium) power-of-two mask index
         ret = 3 * bucketIdx;
         Struct_140534b50_cur* cur = (Struct_140534b50_cur*)(buckets + 3 * bucketIdx);  // src: GUESS (medium) current chain node
-        if (cur->unk10) {
-            while (cur->unk00 != key) {
-                cur = (Struct_140534b50_cur*)cur->unk10;
+        if (cur->next) {
+            while (cur->key != key) {
+                cur = (Struct_140534b50_cur*)cur->next;
                 if ((unsigned long long*)cur == (unsigned long long*)base->eventBranchMap.sentinel)
                     return ret;  // src: GUESS (low)
             }
-            Opaque_140534b50_value* value = (Opaque_140534b50_value*)cur->unk08;  // src: GUESS (medium) payload of matched node
+            Opaque_140534b50_value* value = (Opaque_140534b50_value*)cur->branchNode;  // src: GUESS (medium) payload of matched node
             if (value) {
                 ((unsigned long long (*)(void* out, unsigned long long key))BSCRC32_CRC_8Bytes)(&hash2, key);
                 buckets = (unsigned long long*)base->eventBranchMap.entries;
                 if (buckets) {
                     Struct_140534b50_cur* cur2 = (Struct_140534b50_cur*)(buckets + 3 * ((unsigned long long)hash2 & (unsigned)((*(int*)&base->eventBranchMap.capacity) - 1)));  // src: GUESS (medium) node in second pass
-                    if (cur2->unk10) {
+                    if (cur2->next) {
                         Struct_140534b50_cur* prevNode = 0;  // src: GUESS (medium) predecessor of cur2 in chain
-                        while (cur2->unk00 != key) {
+                        while (cur2->key != key) {
                             prevNode = cur2;
-                            cur2 = (Struct_140534b50_cur*)cur2->unk10;
+                            cur2 = (Struct_140534b50_cur*)cur2->next;
                             if ((unsigned long long*)cur2 == (unsigned long long*)base->eventBranchMap.sentinel)
                                 return BGSStoryManagerBranchNode_RemoveChild((*(void**)&base->root), value, 0);
                         }
-                        Struct_140534b50_cur* nextNode = (Struct_140534b50_cur*)cur2->unk10;  // src: GUESS (medium) successor of unlinked node
+                        Struct_140534b50_cur* nextNode = (Struct_140534b50_cur*)cur2->next;  // src: GUESS (medium) successor of unlinked node
                         if ((unsigned long long*)nextNode == (unsigned long long*)base->eventBranchMap.sentinel) {
                             if (prevNode)
-                                prevNode->unk10 = (unsigned long long)nextNode;
-                            cur2->unk10 = 0;
+                                prevNode->next = (unsigned long long)nextNode;
+                            cur2->next = 0;
                         } else {
-                            cur2->unk10 = 0;
+                            cur2->next = 0;
                             if (nextNode) {
-                                cur2->unk00 = nextNode->unk00;
-                                cur2->unk08 = nextNode->unk08;
-                                cur2->unk10 = nextNode->unk10;
+                                cur2->key = nextNode->key;
+                                cur2->branchNode = nextNode->branchNode;
+                                cur2->next = nextNode->next;
                             } else {
-                                cur2->unk00 = 0;
-                                cur2->unk08 = 0;
-                                cur2->unk10 = 0;
+                                cur2->key = 0;
+                                cur2->branchNode = 0;
+                                cur2->next = 0;
                                 *_errno() = 0x16;
                                 ((void (*)())_invalid_parameter_noinfo)();
                             }
-                            nextNode->unk10 = 0;
+                            nextNode->next = 0;
                         }
                         ++(*(int*)&base->eventBranchMap.free);  // bump element count at +0x28 (code increments)
                     }

@@ -13,7 +13,7 @@ namespace {
 // Struct_140221f00_head: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140221f00_head {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int lock;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140221f00_head) == 0x14, "Struct_140221f00_head layout");
 }
@@ -22,7 +22,7 @@ namespace {
 // Struct_140221f00_req: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140221f00_req {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x4];  // +08
+    unsigned char cloneMap[0x4];  // +08  src: GUESS (medium)
     unsigned char unk0C[0x8];           // 0C  src: SHAPE (embedded object: address only)
     unsigned int unk14;                 // 14
     void* unk18;                        // 18
@@ -38,9 +38,9 @@ struct Struct_140221f00_req {
     unsigned int unk60;                 // 60
     unsigned char unk64;                // 64
     unsigned char _pad_65[0x3];
-    unsigned int unk68;                 // 68
-    unsigned int unk6C;                 // 6C
-    unsigned int unk70;                 // 70
+    unsigned int scaleX;                 // 68  src: GUESS (low)
+    unsigned int scaleY;                 // 6C  src: GUESS (low)
+    unsigned int scaleZ;                 // 70  src: GUESS (low)
     unsigned char _pad_74[0x4];
 };
 static_assert(sizeof(Struct_140221f00_req) == 0x78, "Struct_140221f00_req layout");
@@ -49,8 +49,8 @@ static_assert(sizeof(Struct_140221f00_req) == 0x78, "Struct_140221f00_req layout
 namespace {
 // Struct_140221f00_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140221f00_node {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* owner;                        // 00  src: GUESS (low)
+    void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140221f00_node) == 0x10, "Struct_140221f00_node layout");
 }
@@ -58,16 +58,16 @@ static_assert(sizeof(Struct_140221f00_node) == 0x10, "Struct_140221f00_node layo
 namespace {
 // Struct_140221f00_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140221f00_owner {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* entries;                        // 00  src: GUESS (medium)
+    unsigned int capacity;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x14];
     unsigned int unk28;  // 28
     unsigned char _pad_2C[0x4];
-    void* unk30;  // 30
+    void* source;  // 30  src: GUESS (medium)
     unsigned char _pad_38[0x8];
-    unsigned int unk40;  // 40
+    unsigned int targetCount;  // 40  src: GUESS (low)
     unsigned char _pad_44[0x4];
 };
 static_assert(sizeof(Struct_140221f00_owner) == 0x48, "Struct_140221f00_owner layout");
@@ -105,7 +105,7 @@ struct TagScope {
 
 extern "C" unsigned sub_140221f00(Struct_140221f00_head* head /* src: GUESS (medium) list head holding lock at +0x10 */) {
     TagScope tagScope;  // src: GUESS (medium) RAII tag guard
-    volatile long* lock = (volatile long*)&head->unk10;  // src: GUESS (medium) spin lock word
+    volatile long* lock = (volatile long*)&head->lock;  // src: GUESS (medium) spin lock word
     while (_InterlockedCompareExchange(lock, 1, 0))
         Sleep(0);
     _mm_mfence();
@@ -113,13 +113,13 @@ extern "C" unsigned sub_140221f00(Struct_140221f00_head* head /* src: GUESS (med
     char** nextSlot = 0;  // src: GUESS (medium) slot holding next pointer
     if (node) {
         do {
-            nextSlot = (char**)&node->unk08;
+            nextSlot = (char**)&node->next;
             char** nextSlotKeep = nextSlot;  // src: GUESS (low) preserved slot pointer
-            if (!node->unk08 && !node->unk00)
+            if (!node->next && !node->owner)
                 break;
-            Struct_140221f00_owner* owner = (Struct_140221f00_owner*)node->unk00;  // src: GUESS (medium) owning container
-            unsigned index = owner->unk28 + owner->unk10;  // src: GUESS (low) running index
-            if (index < owner->unk40) {
+            Struct_140221f00_owner* owner = (Struct_140221f00_owner*)node->owner;  // src: GUESS (medium) owning container
+            unsigned index = owner->unk28 + owner->count;  // src: GUESS (low) running index
+            if (index < owner->targetCount) {
                 do {
                     char req[0x80];  // src: GUESS (low) request/param block
                     *(long long*)((Struct_140221f00_req*)req)->unk0C = 0;
@@ -132,19 +132,19 @@ extern "C" unsigned sub_140221f00(Struct_140221f00_head* head /* src: GUESS (med
                     ((Struct_140221f00_req*)req)->unk58 = 0;
                     ((Struct_140221f00_req*)req)->unk60 = g_TES_ctor_int_3;
                     ((Struct_140221f00_req*)req)->unk64 = g_TESBoundObject_Clone3D_77e20_flag;
-                    ((Struct_140221f00_req*)req)->unk70 = 0x3f800000;
-                    ((Struct_140221f00_req*)req)->unk6C = 0x3f800000;
-                    ((Struct_140221f00_req*)req)->unk68 = 0x3f800000;
-                    NiAVObject* obj = NiObject_Clone_dc920(owner->unk30, req);  // src: GUESS (low) object returned by lookup
+                    ((Struct_140221f00_req*)req)->scaleZ = 0x3f800000;
+                    ((Struct_140221f00_req*)req)->scaleY = 0x3f800000;
+                    ((Struct_140221f00_req*)req)->scaleX = 0x3f800000;
+                    NiAVObject* obj = NiObject_Clone_dc920(owner->source, req);  // src: GUESS (low) object returned by lookup
                     void* allocArgs[2];  // src: GUESS (low) allocator functor args
                     allocArgs[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
                     allocArgs[1] = owner;
                     // BSTArrayBase::ReserveSlot
-                    unsigned slot = BSTArrayBase_AddUninitialized(&owner->unk10, (IAllocatorFunctor*)allocArgs,  // src: GUESS (low)
-                                                                  owner->unk08, 8);  // src: GUESS (low) allocated slot index
+                    unsigned slot = BSTArrayBase_AddUninitialized(&owner->count, (IAllocatorFunctor*)allocArgs,  // src: GUESS (low)
+                                                                  owner->capacity, 8);  // src: GUESS (low) allocated slot index
                     allocArgs[0] = BSTArrayBase_IAllocatorFunctor_vftable;
                     if (slot != 0xFFFFFFFFu) {
-                        ((void**)owner->unk00)[(size_t)slot] = obj;
+                        ((void**)owner->entries)[(size_t)slot] = obj;
                         if (obj)
                             _InterlockedIncrement((volatile long*)(&obj->_refCount));
                     }
@@ -152,8 +152,8 @@ extern "C" unsigned sub_140221f00(Struct_140221f00_head* head /* src: GUESS (med
                     // BSTArrayBase::ClearAndDeallocate
                     BSTArrayBase_ClearAndDeallocate((char*)&((Struct_140221f00_req*)req)->unk38[0]);
                     // ElementArray::ClearStorage
-                    NiCloningProcess_TableType_NiObject_NiObject_dtor((char*)&((Struct_140221f00_req*)req)->unk08[0]);
-                } while (index < owner->unk40);
+                    NiCloningProcess_TableType_NiObject_NiObject_dtor((char*)&((Struct_140221f00_req*)req)->cloneMap[0]);
+                } while (index < owner->targetCount);
                 nextSlot = nextSlotKeep;
             }
             node = (Struct_140221f00_node*)*nextSlot;

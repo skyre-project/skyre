@@ -6,15 +6,15 @@
 namespace {
 // Struct_1412883d0_d: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412883d0_d {
-    unsigned long long unk00;           // 00
-    unsigned int unk08;                 // 08
+    unsigned long long name;           // 00  src: GUESS (medium)
+    unsigned int nameLength;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    unsigned long long unk10;           // 10
-    unsigned long long unk18;           // 18
-    unsigned long long unk20;           // 20
-    unsigned long long unk28;           // 28
-    unsigned long long unk30;           // 30
-    unsigned long long unk38;           // 38
+    unsigned long long firstBegin;           // 10  src: GUESS (medium)
+    unsigned long long firstEnd;           // 18  src: GUESS (medium)
+    unsigned long long firstLimit;           // 20  src: GUESS (medium)
+    unsigned long long secondBegin;           // 28  src: GUESS (medium)
+    unsigned long long secondEnd;           // 30  src: GUESS (medium)
+    unsigned long long secondLimit;           // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412883d0_d) == 0x40, "Struct_1412883d0_d layout");
 }
@@ -22,14 +22,14 @@ static_assert(sizeof(Struct_1412883d0_d) == 0x40, "Struct_1412883d0_d layout");
 namespace {
 // Struct_1412883d0_s: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412883d0_s {
-    char* unk00;  // 00
+    char* name;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    unsigned long long unk10;           // 10
-    unsigned long long unk18;           // 18
-    unsigned long long unk20;           // 20
-    unsigned long long unk28;           // 28
-    unsigned long long unk30;           // 30
-    unsigned long long unk38;           // 38
+    unsigned long long firstBegin;           // 10  src: GUESS (medium)
+    unsigned long long firstEnd;           // 18  src: GUESS (medium)
+    unsigned long long firstLimit;           // 20  src: GUESS (medium)
+    unsigned long long secondBegin;           // 28  src: GUESS (medium)
+    unsigned long long secondEnd;           // 30  src: GUESS (medium)
+    unsigned long long secondLimit;           // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412883d0_s) == 0x40, "Struct_1412883d0_s layout");
 }
@@ -39,30 +39,30 @@ extern "C" char DAT_141b58020[];
 
 extern "C" unsigned long long sub_1412883d0(void* a1, Struct_1412883d0_d* d, Struct_1412883d0_s* s) {
     (void)a1;
-    d->unk00 = 0;
-    d->unk08 = 0;
+    d->name = 0;
+    d->nameLength = 0;
     const char* v = str_Empty_19;
-    if (s->unk00)
-        v = s->unk00;
+    if (s->name)
+        v = s->name;
     BSString_Set_0d710(d, v, 0);
-    d->unk10 = 0;
-    d->unk18 = 0;
-    d->unk20 = 0;
-    d->unk10 = s->unk10;
-    d->unk18 = s->unk18;
-    d->unk20 = s->unk20;
-    s->unk10 = 0;
-    s->unk18 = 0;
-    s->unk20 = 0;
-    d->unk28 = 0;
-    d->unk30 = 0;
-    d->unk38 = 0;
-    d->unk28 = s->unk28;
-    d->unk30 = s->unk30;
-    unsigned long long result = s->unk38;
-    d->unk38 = result;
-    s->unk28 = 0;
-    s->unk30 = 0;
-    s->unk38 = 0;
+    d->firstBegin = 0;
+    d->firstEnd = 0;
+    d->firstLimit = 0;
+    d->firstBegin = s->firstBegin;
+    d->firstEnd = s->firstEnd;
+    d->firstLimit = s->firstLimit;
+    s->firstBegin = 0;
+    s->firstEnd = 0;
+    s->firstLimit = 0;
+    d->secondBegin = 0;
+    d->secondEnd = 0;
+    d->secondLimit = 0;
+    d->secondBegin = s->secondBegin;
+    d->secondEnd = s->secondEnd;
+    unsigned long long result = s->secondLimit;
+    d->secondLimit = result;
+    s->secondBegin = 0;
+    s->secondEnd = 0;
+    s->secondLimit = 0;
     return result;
 }

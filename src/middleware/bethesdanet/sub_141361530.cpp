@@ -12,17 +12,17 @@ typedef void* (*DeleteFn)(void*);
 struct Struct_141361530_holder {
     unsigned char _pad_0[0x80];
     void* list;                        // 80  the parsed list  // src: GUESS (confidence: medium); name src: GUESS (medium)
-    DeleteFn unk88;                     // 88  deleter of unk80  // src: GUESS (confidence: medium)
-    long long unk90;                    // 90  status
+    DeleteFn listDeleter;                     // 88  deleter of unk80  // src: GUESS (confidence: medium); name src: GUESS (medium)
+    long long status;                    // 90  status  src: GUESS (medium)
     unsigned char _pad_98[0x4C8 - 0x98];
-    unsigned char unk4C8;  // 4C8 done flag  // src: GUESS (confidence: low)
+    unsigned char isDone;  // 4C8 done flag  // src: GUESS (confidence: low); name src: GUESS (medium)
     unsigned char _pad_4C9[0x7];
 };
 static_assert(sizeof(Struct_141361530_holder) == 0x4D0, "Struct_141361530_holder layout");
 static_assert(offsetof(Struct_141361530_holder, list) == 0x80, "unk80");
-static_assert(offsetof(Struct_141361530_holder, unk88) == 0x88, "unk88");
-static_assert(offsetof(Struct_141361530_holder, unk90) == 0x90, "unk90");
-static_assert(offsetof(Struct_141361530_holder, unk4C8) == 0x4C8, "unk4C8");
+static_assert(offsetof(Struct_141361530_holder, listDeleter) == 0x88, "unk88");
+static_assert(offsetof(Struct_141361530_holder, status) == 0x90, "unk90");
+static_assert(offsetof(Struct_141361530_holder, isDone) == 0x4C8, "unk4C8");
 
 // Struct_141361530_self: the request object; src: SHAPE (unk<offset>)
 struct Struct_141361530_self {
@@ -46,12 +46,12 @@ static_assert(offsetof(Struct_141361530_self, unk23060) == 0x23060, "unk23060");
 struct Struct_141361530_response {
     unsigned char _pad_0[0xC];
     int unkC;                           // 0C
-    int unk10;                          // 10
+    int errorCode;                          // 10  src: GUESS (medium)
     unsigned char _pad_14[0x1E30 - 0x14];
-    void* unk1E30;  // 1E30
+    void* errorContext;  // 1E30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141361530_response) == 0x1E38, "Struct_141361530_response layout");
-static_assert(offsetof(Struct_141361530_response, unk1E30) == 0x1E30, "unk1E30");
+static_assert(offsetof(Struct_141361530_response, errorContext) == 0x1E30, "unk1E30");
 
 // Struct_141361530_list: the 0x88-byte download list; src: SHAPE (unk<offset>)
 struct Struct_141361530_list {
@@ -116,7 +116,7 @@ extern "C" Struct_141361530_out* sub_141361530(Struct_141361530_self* self /* sr
                                                Struct_141361530_out* out /* src: GUESS (high) */,
                                                Struct_141361530_response* response /* src: GUESS (high) */) {
     JSONParser_HandleStringToken(self, response);
-    long long status = bnet_Mods_MapError(response->unkC, response->unk10, response->unk1E30);
+    long long status = bnet_Mods_MapError(response->unkC, response->errorCode, response->errorContext);
     if (bnet_HttpResponse_HasError(response)) {
         SetResult(self, out, status);
         return out;
@@ -164,14 +164,14 @@ extern "C" Struct_141361530_out* sub_141361530(Struct_141361530_self* self /* sr
 
     // Hand the list to the pending result, deleting what it held before.
     Struct_141361530_holder* holder = self->unk23028;
-    DeleteFn oldDelete = holder->unk88;
-    holder->unk88 = bnet_Mods_DeleteDownloadsResponse;
+    DeleteFn oldDelete = holder->listDeleter;
+    holder->listDeleter = bnet_Mods_DeleteDownloadsResponse;
     void* oldList = holder->list;
     holder->list = list;
     if (oldDelete)
         oldDelete(oldList);
-    holder->unk4C8 = 1;
-    self->unk23028->unk90 = status;
+    holder->isDone = 1;
+    self->unk23028->status = status;
     out->unk0 = self->unk23028;
     self->unk23028 = nullptr;
     out->unk8 = (void*)&bnet_DeleteObject_09e30;

@@ -22,7 +22,7 @@ namespace {
 // Struct_140572ee0_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140572ee0_arr {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char firstEntry[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140572ee0_arr) == 0x10, "Struct_140572ee0_arr layout");
 }
@@ -40,18 +40,18 @@ namespace {
 // Struct_140572ee0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140572ee0_a1 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x38];          // 08  src: SHAPE (embedded object: address only)
-    void* unk40;                        // 40
+    unsigned char callbackStorage[0x38];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    void* callback;                        // 40  src: GUESS (medium)
     void* unk48;                        // 48
     unsigned char _pad_50[0x60];
-    unsigned char unkB0[0x18];          // B0  src: SHAPE (embedded object: address only)
-    unsigned long long unkC8;           // C8
+    unsigned char records[0x18];          // B0  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned long long items;           // C8  src: GUESS (low)
     unsigned char _pad_D0[0x8];
-    unsigned int unkD8;  // D8
+    unsigned int itemCount;  // D8  src: GUESS (low)
     unsigned char _pad_DC[0x4];
-    void* unkE0;  // E0
+    void* entries;  // E0  src: GUESS (medium)
     unsigned char _pad_E8[0x8];
-    unsigned int unkF0;  // F0
+    unsigned int entryCount;  // F0  src: GUESS (medium)
     unsigned char _pad_F4[0x4];
     unsigned short unkF8;  // F8
     unsigned char _pad_FA[0x5];
@@ -154,16 +154,16 @@ extern "C" u64 sub_140572ee0(Struct_140572ee0_a1* menu /* src: GUESS (high) */) 
     resetValue((char*)menu, 0x68);
     resetValue((char*)menu, 0x80);
     resetValue((char*)menu, 0x98);
-    BSTArrayRecord0x40_Clear(&menu->unkB0, 1);
-    if (menu->unkC8) {
-        BSTArrayHeapAllocator_Deallocate(&menu->unkC8);
-        menu->unkD8 = 0;
+    BSTArrayRecord0x40_Clear(&menu->records, 1);
+    if (menu->items) {
+        BSTArrayHeapAllocator_Deallocate(&menu->items);
+        menu->itemCount = 0;
     }
-    Struct_140572ee0_arr* arr = (Struct_140572ee0_arr*)menu->unkE0;
+    Struct_140572ee0_arr* arr = (Struct_140572ee0_arr*)menu->entries;
     if (arr) {
-        unsigned n = menu->unkF0;
+        unsigned n = menu->entryCount;
         if (n) {
-            volatile int** p = (volatile int**)&arr->unk08;
+            volatile int** p = (volatile int**)&arr->firstEntry;
             u64 left = n;
             do {
                 volatile int* obj = *p;
@@ -178,8 +178,8 @@ extern "C" u64 sub_140572ee0(Struct_140572ee0_a1* menu /* src: GUESS (high) */) 
                 --left;
             } while (left);
         }
-        BSTArrayHeapAllocator_Deallocate(&menu->unkE0);
-        menu->unkF0 = 0;
+        BSTArrayHeapAllocator_Deallocate(&menu->entries);
+        menu->entryCount = 0;
     }
     menu->unkF8 = 0;
     *(unsigned*)((Struct_140572ee0_a1_2*)menu)->unkFB = 0;
@@ -191,10 +191,10 @@ extern "C" u64 sub_140572ee0(Struct_140572ee0_a1* menu /* src: GUESS (high) */) 
     resetString((char*)menu, 0x138);
     result = resetString((char*)menu, 0x148);
     menu->unk158 = 0;
-    char* o40 = (char*)menu->unk40;
+    char* o40 = (char*)menu->callback;
     if (o40) {
-        result = (*(u64(**)(void*, bool))(*(char**)o40 + 0x20))(o40, o40 != (char*)&menu->unk08);
-        menu->unk40 = 0;
+        result = (*(u64(**)(void*, bool))(*(char**)o40 + 0x20))(o40, o40 != (char*)&menu->callbackStorage);
+        menu->callback = 0;
     }
     menu->unk1B8 = 0;
     menu->unk15C = 0;

@@ -131,7 +131,7 @@ namespace {
 // Struct_14123d240_a3: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 1 accesses, class not known)
 struct Struct_14123d240_a3 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long nodeKey;  // 08  src: GUESS (medium)
 };
 }
 
@@ -263,7 +263,7 @@ namespace {
 // Struct_14123b930_a2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14123b930_a2 {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char currentLocation[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14123b930_a2) == 0x20, "Struct_14123b930_a2 layout");
 }
@@ -272,12 +272,12 @@ namespace {
 // Struct_14123b930_a3: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14123b930_a3 {
     unsigned char _pad_0[0x4];
-    float unk04;                        // 04
-    float unk08;                        // 08
-    float unk0C;                        // 0C
-    float unk10;                        // 10
+    float positionX;                        // 04  src: GUESS (medium)
+    float positionY;                        // 08  src: GUESS (medium)
+    float positionZ;                        // 0C  src: GUESS (medium)
+    float radius;                        // 10  src: GUESS (medium)
     unsigned char _pad_14[0x1C];
-    float unk30;  // 30
+    float costMultiplier;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14123b930_a3) == 0x34, "Struct_14123b930_a3 layout");
 }
@@ -286,9 +286,9 @@ namespace {
 // Struct_14123b930_v8: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14123b930_v8 {
     unsigned char _pad_0[0x10];
-    float unk10;  // 10
+    float radius;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x1C];
-    float unk30;  // 30
+    float costMultiplier;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14123b930_v8) == 0x34, "Struct_14123b930_v8 layout");
 }
@@ -297,9 +297,9 @@ namespace {
 // Struct_14123b930_a4: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14123b930_a4 {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* entries;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x58];
-    unsigned char unk68[0x8];  // 68
+    unsigned char entryCount[0x8];  // 68  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14123b930_a4) == 0x70, "Struct_14123b930_a4 layout");
 }
@@ -308,11 +308,11 @@ namespace {
 // Struct_14123c050_a2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14123c050_a2 {
     unsigned char _pad_0[0x4];
-    float unk04;                        // 04
-    float unk08;                        // 08
-    float unk0C;                        // 0C
+    float positionX;                        // 04  src: GUESS (medium)
+    float positionY;                        // 08  src: GUESS (medium)
+    float positionZ;                        // 0C  src: GUESS (medium)
     unsigned char _pad_10[0x30];
-    char* unk40;  // 40
+    char* avoidNode;  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14123c050_a2) == 0x48, "Struct_14123c050_a2 layout");
 }
@@ -321,7 +321,7 @@ namespace {
 // Struct_14123d240_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14123d240_this {
     unsigned char _pad_0[0x48];
-    unsigned char unk48[0x8];  // 48  src: SHAPE (embedded object: address only)
+    unsigned char nodeMap[0x8];  // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14123d240_this) == 0x50, "Struct_14123d240_this layout");
 }
@@ -330,10 +330,10 @@ namespace {
 // Struct_14123a350_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14123a350_arr {
     unsigned char _pad_0[0x8];
-    char* unk08;                        // 08
-    unsigned int unk10;                 // 10
+    char* entries;                        // 08  src: GUESS (medium)
+    unsigned int entryCapacity;                 // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char entryCount[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14123a350_arr) == 0x20, "Struct_14123a350_arr layout");
 }
@@ -454,7 +454,7 @@ namespace {
 // Struct_14123d240_nextLink: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14123d240_nextLink {
     unsigned char _pad_0[0x88];
-    unsigned long long unk88;  // 88
+    unsigned long long prevLink;  // 88  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14123d240_nextLink) == 0x90, "Struct_14123d240_nextLink layout");
 }
@@ -486,9 +486,9 @@ namespace {
 // Struct_14123a350_E: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14123a350_E {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* entries;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int entryCount;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_14123a350_E) == 0x20, "Struct_14123a350_E layout");
@@ -556,29 +556,29 @@ namespace {
 // Struct_14123b930_v42: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14123b930_v42 {
     unsigned char _pad_0[0x4];
-    float unk04;  // 04
+    float estimatedCost;  // 04  src: GUESS (medium)
     unsigned char _pad_8[0x10];
     float segmentC;                        // 18  src: GUESS (low)
-    float unk1C;                        // 1C
-    float unk20;                        // 20
-    float unk24;                        // 24
-    unsigned long long unk28;           // 28
-    unsigned short unk30;               // 30
+    float tangentY;                        // 1C  src: GUESS (low)
+    float directionX;                        // 20  src: GUESS (medium)
+    float directionY;                        // 24  src: GUESS (medium)
+    unsigned long long startNavmesh;           // 28  src: GUESS (medium)
+    unsigned short startTriangle;               // 30  src: GUESS (medium)
     unsigned char _pad_32[0x6];
     unsigned int unk38;  // 38
     unsigned char _pad_3C[0x4];
-    float unk40;                        // 40
-    float unk44;                        // 44
-    float unk48;                        // 48
+    float startX;                        // 40  src: GUESS (medium)
+    float startY;                        // 44  src: GUESS (medium)
+    float startZ;                        // 48  src: GUESS (medium)
     unsigned char _pad_4C[0x4];
-    unsigned long long unk50;           // 50
-    unsigned short unk58;               // 58
+    unsigned long long endNavmesh;           // 50  src: GUESS (medium)
+    unsigned short endTriangle;               // 58  src: GUESS (medium)
     unsigned char _pad_5A[0x6];
     unsigned int unk60;  // 60
     unsigned char _pad_64[0x4];
-    float unk68;                        // 68
-    float unk6C;                        // 6C
-    float unk70;                        // 70
+    float endX;                        // 68  src: GUESS (medium)
+    float endY;                        // 6C  src: GUESS (medium)
+    float endZ;                        // 70  src: GUESS (medium)
     unsigned char _pad_74[0x4];
 };
 static_assert(sizeof(Struct_14123b930_v42) == 0x78, "Struct_14123b930_v42 layout");
@@ -588,16 +588,16 @@ namespace {
 // Struct_14123b930_v7: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14123b930_v7 {
     unsigned char _pad_0[0x8];
-    float unk08;  // 08
+    float startPoint;  // 08  src: GUESS (low)
     unsigned char _pad_C[0x2C];
-    unsigned long long unk38;           // 38
-    unsigned short unk40;               // 40
+    unsigned long long navmesh;           // 38  src: GUESS (medium)
+    unsigned short triangleIndex;               // 40  src: GUESS (medium)
     unsigned char _pad_42[0x6];
     unsigned int unk48;  // 48
     unsigned char _pad_4C[0x4];
-    float unk50;                        // 50
-    float unk54;                        // 54
-    float unk58;                        // 58
+    float positionX;                        // 50  src: GUESS (medium)
+    float positionY;                        // 54  src: GUESS (medium)
+    float positionZ;                        // 58  src: GUESS (medium)
     unsigned char _pad_5C[0x4];
 };
 static_assert(sizeof(Struct_14123b930_v7) == 0x60, "Struct_14123b930_v7 layout");
@@ -1645,9 +1645,9 @@ void BSPathSmootherPOVSearch::AddPOVsFromStaticAvoidNodes() {
 
     u32 i = 0;
     Struct_14123a350_E* E = (Struct_14123a350_E*)this->triangles;
-    if ((u32)E->unk18 != 0) {
+    if ((u32)E->entryCount != 0) {
         do {
-            u64 entryObj = *(u64*)&((Struct_14123a350_unk08_el*)E->unk08)[(u64)i].unk00;  // src: GUESS (medium) record object pointer
+            u64 entryObj = *(u64*)&((Struct_14123a350_unk08_el*)E->entries)[(u64)i].unk00;  // src: GUESS (medium) record object pointer
             bool skip = (i != 0) && entryObj == ((u64*)Q.data)[(u64)(Q.size - 1)];
             if (!skip) {
                 u32 matchIdx = 0xFFFFFFFFu;  // src: GUESS (medium) index of match in Q
@@ -1699,9 +1699,9 @@ void BSPathSmootherPOVSearch::AddPOVsFromStaticAvoidNodes() {
                             Functor_14123a350 f;
                             f.vtbl = vtbl_1417efb40;
                             f.arr = arr;
-                            u32 idx = BSTArrayBase_AddUninitialized((u32*)&arr->unk18, &f, arr->unk10, 8);
+                            u32 idx = BSTArrayBase_AddUninitialized((u32*)&arr->entryCount, &f, arr->entryCapacity, 8);
                             if (idx != 0xFFFFFFFFu)
-                                ((char**)arr->unk08)[(u64)idx] = (char*)corner;
+                                ((char**)arr->entries)[(u64)idx] = (char*)corner;
                         }
                     }
                 }
@@ -1714,7 +1714,7 @@ void BSPathSmootherPOVSearch::AddPOVsFromStaticAvoidNodes() {
             }
             ++i;
             E = (Struct_14123a350_E*)this->triangles;
-        } while (i < (u32)E->unk18);
+        } while (i < (u32)E->entryCount);
     }
     FreeArr_14123a350(&Q);
     FreeArr_14123a350(&P);
@@ -1829,7 +1829,7 @@ bool BSPathSmootherPOVSearch::CheckAndAddNodeConnection(char* a2__p, char* objec
     PathSmootherPovSearchState* povSearchState = (PathSmootherPovSearchState*)a2__p;
     SKD_FN(14123b930);
     Struct_14123f6f0* searchState = (Struct_14123f6f0*)&povSearchState->currentNode;
-    Struct_14123b930_v7* unk18 = (Struct_14123b930_v7*)((Struct_14123b930_a2*)povSearchState)->unk18;
+    Struct_14123b930_v7* unk18 = (Struct_14123b930_v7*)((Struct_14123b930_a2*)povSearchState)->currentLocation;
     int32_t* unk08 = (int32_t*)povSearchState->currentNode;
     Struct_14123b930_v9* unk80 = (Struct_14123b930_v9*)povSearchState->unk80;
     if (unk80)
@@ -1872,7 +1872,7 @@ bool BSPathSmootherPOVSearch::CheckAndAddNodeConnection(char* a2__p, char* objec
         do {
             float* segmentStart = AngleSinCos_AngleSinCos0;
             if (edgeSide != 2)
-                segmentStart = &unk18->unk08;
+                segmentStart = &unk18->startPoint;
 
             uint32_t triangleRef = searchState->dir;
             SegInfo segInfo;
@@ -1885,12 +1885,12 @@ bool BSPathSmootherPOVSearch::CheckAndAddNodeConnection(char* a2__p, char* objec
             segInfo.e = triangleRef;
 
             PointInfo pointInfo;
-            pointInfo.f0 = unk18->unk38;
-            pointInfo.f8 = unk18->unk40;
+            pointInfo.f0 = unk18->navmesh;
+            pointInfo.f8 = unk18->triangleIndex;
             pointInfo.f10 = unk18->unk48;
-            pointInfo.x = unk18->unk50;
-            pointInfo.y = unk18->unk54;
-            pointInfo.z = unk18->unk58;
+            pointInfo.x = unk18->positionX;
+            pointInfo.y = unk18->positionY;
+            pointInfo.z = unk18->positionZ;
 
             bool arcOk = true;
             if (edgeSide == 2) {
@@ -1932,12 +1932,12 @@ bool BSPathSmootherPOVSearch::CheckAndAddNodeConnection(char* a2__p, char* objec
 
             if (arcOk) {
                 float unk24 = cursor[-1];
-                float scaledY = unk24 * ((Struct_14123b930_a3*)object)->unk10;
+                float scaledY = unk24 * ((Struct_14123b930_a3*)object)->radius;
                 float unk20 = cursor[-2];
                 float targetPos[4];
-                targetPos[0] = (unk20 * ((Struct_14123b930_a3*)object)->unk10) + ((Struct_14123b930_a3*)object)->unk04;
-                targetPos[1] = scaledY + ((Struct_14123b930_a3*)object)->unk08;
-                targetPos[2] = ((Struct_14123b930_a3*)object)->unk0C;
+                targetPos[0] = (unk20 * ((Struct_14123b930_a3*)object)->radius) + ((Struct_14123b930_a3*)object)->positionX;
+                targetPos[1] = scaledY + ((Struct_14123b930_a3*)object)->positionY;
+                targetPos[2] = ((Struct_14123b930_a3*)object)->positionZ;
 
                 bool crossesSpecial = false;
                 bool atEntry = false;
@@ -1970,8 +1970,8 @@ bool BSPathSmootherPOVSearch::CheckAndAddNodeConnection(char* a2__p, char* objec
                             ((void (*)(void*, int*, SegInfo*, unsigned int))(*(BSPathSmootherObserver_vtbl**)trackerObserver)->VisitArc)(trackerObserver, unk08 + 1, &segInfo, doubleOk);  // class: GUESS (confidence: low) (read, not recorded)
 
                         if (doubleOk && BSPathSmootherPOVSearch_CheckSegmentAgainstAvoidNodes(this, searchState->POV, object, &startInfo.x, &endInfo.x, &costA)) {
-                            float fRes = GetArcLength(&segInfo.a, ((Struct_14123b930_v8*)unk08)->unk10);
-                            float totalCost = fRes * ((Struct_14123b930_v8*)unk08)->unk30 + povSearchState->costToCurrentNode /* retail: mov rax,[rbp+0x128] (a2 home); addss xmm2,[rax] */ + (costA + costB) * ((Struct_14123b930_a3*)object)->unk30;
+                            float fRes = GetArcLength(&segInfo.a, ((Struct_14123b930_v8*)unk08)->radius);
+                            float totalCost = fRes * ((Struct_14123b930_v8*)unk08)->costMultiplier + povSearchState->costToCurrentNode /* retail: mov rax,[rbp+0x128] (a2 home); addss xmm2,[rax] */ + (costA + costB) * ((Struct_14123b930_a3*)object)->costMultiplier;
 
                             noEdges = 0;
                             int32_t idx = *(int32_t*)cursor;
@@ -1986,45 +1986,45 @@ bool BSPathSmootherPOVSearch::CheckAndAddNodeConnection(char* a2__p, char* objec
                             Struct_14123b930_v42* savedNoEdges = (Struct_14123b930_v42*)noEdges;
                             if (pathResult == 0) {
                                 float* goalRecord = *(float**)&this->goalPov;
-                                float dz = ((Struct_14123b930_a3*)object)->unk0C - goalRecord[3];
-                                float dy = ((Struct_14123b930_a3*)object)->unk08 - goalRecord[2];
-                                float dx = ((Struct_14123b930_a3*)object)->unk04 - goalRecord[1];
+                                float dz = ((Struct_14123b930_a3*)object)->positionZ - goalRecord[3];
+                                float dy = ((Struct_14123b930_a3*)object)->positionY - goalRecord[2];
+                                float dx = ((Struct_14123b930_a3*)object)->positionX - goalRecord[1];
                                 float distSq = dx * dx + dy * dy + dz * dz;
-                                savedNoEdges->unk04 = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(distSq))) * scale10;
+                                savedNoEdges->estimatedCost = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(distSq))) * scale10;
                             } else if (pathResult != 1) {
                                 noEdgesFound = true;
                                 *(uint8_t*)&noEdges = 1;
                                 goto next_iter;
                             }
 
-                            savedNoEdges->unk28 = startInfo.f0;
-                            savedNoEdges->unk30 = startInfo.f8;
+                            savedNoEdges->startNavmesh = startInfo.f0;
+                            savedNoEdges->startTriangle = startInfo.f8;
                             savedNoEdges->unk38 = startInfo.f10;
-                            savedNoEdges->unk40 = startInfo.x;
-                            savedNoEdges->unk44 = startInfo.y;
-                            savedNoEdges->unk48 = startInfo.z;
+                            savedNoEdges->startX = startInfo.x;
+                            savedNoEdges->startY = startInfo.y;
+                            savedNoEdges->startZ = startInfo.z;
 
-                            savedNoEdges->unk50 = endInfo.f0;
-                            savedNoEdges->unk58 = endInfo.f8;
+                            savedNoEdges->endNavmesh = endInfo.f0;
+                            savedNoEdges->endTriangle = endInfo.f8;
                             savedNoEdges->unk60 = endInfo.f10;
-                            savedNoEdges->unk68 = endInfo.x;
-                            savedNoEdges->unk6C = endInfo.y;
-                            savedNoEdges->unk70 = endInfo.z;
+                            savedNoEdges->endX = endInfo.x;
+                            savedNoEdges->endY = endInfo.y;
+                            savedNoEdges->endZ = endInfo.z;
 
                             savedNoEdges->segmentC = segmentC;
-                            savedNoEdges->unk1C = unk1C;
-                            savedNoEdges->unk20 = unk20;
-                            savedNoEdges->unk24 = unk24;
+                            savedNoEdges->tangentY = unk1C;
+                            savedNoEdges->directionX = unk20;
+                            savedNoEdges->directionY = unk24;
 
                             unsigned int slot;
                             {
                                 IAllocatorFunctor func(resultArray);
-                                slot = BSTArrayBase_AddUninitialized((unsigned*)&((Struct_14123b930_a4*)resultArray)->unk68[0], &func, *resultArray & 0x7FFFFFFF, 8);
+                                slot = BSTArrayBase_AddUninitialized((unsigned*)&((Struct_14123b930_a4*)resultArray)->entryCount[0], &func, *resultArray & 0x7FFFFFFF, 8);
                             }
                             if (slot != 0xFFFFFFFF) {
-                                char** arrData = (char**)&((Struct_14123b930_a4*)resultArray)->unk08;
+                                char** arrData = (char**)&((Struct_14123b930_a4*)resultArray)->entries;
                                 if (*resultArray >= 0)
-                                    arrData = (char**)((Struct_14123b930_a4*)resultArray)->unk08;
+                                    arrData = (char**)((Struct_14123b930_a4*)resultArray)->entries;
                                 arrData[slot] = (char*)savedNoEdges;
                             }
 
@@ -2084,7 +2084,7 @@ bool BSPathSmootherPOVSearch::CheckSegmentAgainstAvoidNodes(char* nodeA /* src: 
                     int typeA = *(int*)nodeA;
                     int typeB = *(int*)nodeB;
                     if ((typeA == 2 && typeB == 8) || (typeB == 3 && typeA == 9) ||
-                        (typeA == 8 && ((Struct_14123c050_a2*)nodeA)->unk40 == nodeB) || (typeB == 9 && ((Struct_14123c050_a2*)nodeB)->unk40 == nodeA))
+                        (typeA == 8 && ((Struct_14123c050_a2*)nodeA)->avoidNode == nodeB) || (typeB == 9 && ((Struct_14123c050_a2*)nodeB)->avoidNode == nodeA))
                         ok = true;
                     else
                         ok = false;
@@ -2277,16 +2277,16 @@ bool BSPathSmootherPOVSearch::CheckSegmentAgainstAvoidNodes(char* nodeA /* src: 
                     float r2sq = nr * nr;
                     bool startInside = false;
                     if (*(int*)nodeA == 5) {
-                        float ey = ((Struct_14123c050_a2*)nodeA)->unk08 - ny;
-                        float ex = ((Struct_14123c050_a2*)nodeA)->unk04 - nx;
-                        float ez = ((Struct_14123c050_a2*)nodeA)->unk0C - nz;
+                        float ey = ((Struct_14123c050_a2*)nodeA)->positionY - ny;
+                        float ex = ((Struct_14123c050_a2*)nodeA)->positionX - nx;
+                        float ez = ((Struct_14123c050_a2*)nodeA)->positionZ - nz;
                         startInside = (ey * ey + ex * ex) + ez * ez < r2sq;
                     }
                     bool endInside = false;
                     if (*(int*)nodeB == 5) {
-                        float ey = ((Struct_14123c050_a2*)nodeB)->unk08 - ny;
-                        float ex = ((Struct_14123c050_a2*)nodeB)->unk04 - nx;
-                        float ez = ((Struct_14123c050_a2*)nodeB)->unk0C - nz;
+                        float ey = ((Struct_14123c050_a2*)nodeB)->positionY - ny;
+                        float ex = ((Struct_14123c050_a2*)nodeB)->positionX - nx;
+                        float ez = ((Struct_14123c050_a2*)nodeB)->positionZ - nz;
                         endInside = (ey * ey + ex * ex) + ez * ez < r2sq;
                     }
                     float chordLength = Dist(Ex, Ey, Ez, Fx, Fy, Fz);
@@ -2354,7 +2354,7 @@ int BSPathSmootherPOVSearch::GetOrCreateAStarNode(unsigned long long key /* src:
             *prevLink = existingTask->unk90;
         nextLink = (Struct_14123d240_nextLink*)existingTask->unk90;
         if (nextLink)
-            nextLink->unk88 = (unsigned long long)existingTask->link;
+            nextLink->prevLink = (unsigned long long)existingTask->link;
         existingTask->link = 0;
         existingTask->unk90 = 0;
         *(float*)*outTask = time;
@@ -2363,7 +2363,7 @@ int BSPathSmootherPOVSearch::GetOrCreateAStarNode(unsigned long long key /* src:
     return 2;
 
 LABEL_5:
-    payloadRef = (Struct_14123d240_payloadRef*)((Struct_14123d240_a3*)allocCtx)->unk08;
+    payloadRef = (Struct_14123d240_payloadRef*)((Struct_14123d240_a3*)allocCtx)->nodeKey;
     pool = (Struct_14021fd70*)allocCtx[0];
     payloadValue = payloadRef->unk00;
     payloadInt = payloadRef->unk08;
@@ -2398,7 +2398,7 @@ LABEL_5:
     *outTask = (unsigned long long)newTask;
     newTask->unk78 = key;
     *(float*)*outTask = time;
-    BSTScatterTable_SetAt_3d7a0((char*)((Struct_14123d240_this*)this)->unk48, &keyCopy, outTask, &keyHash);
+    BSTScatterTable_SetAt_3d7a0((char*)((Struct_14123d240_this*)this)->nodeMap, &keyCopy, outTask, &keyHash);
     return 0;
 }
 

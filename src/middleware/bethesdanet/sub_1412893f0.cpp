@@ -6,18 +6,18 @@ namespace {
 struct Struct_1412893f0_b {
     unsigned char _pad_0[0x8];
     unsigned char unk08[0x10];          // 08  src: SHAPE (embedded object: address only)
-    char* unk18;                        // 18
+    char* firstChars;                        // 18  src: GUESS (low)
     unsigned char _pad_20[0x8];
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
-    unsigned char unk30[0x8];           // 30  src: SHAPE (embedded object: address only)
-    char* unk38;                        // 38
+    unsigned char firstLength[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char firstCapacity[0x8];           // 30  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    char* secondChars;                        // 38  src: GUESS (low)
     unsigned char _pad_40[0x8];
-    unsigned char unk48[0x8];           // 48  src: SHAPE (embedded object: address only)
-    unsigned char unk50[0x8];           // 50  src: SHAPE (embedded object: address only)
-    char* unk58;                        // 58
+    unsigned char secondLength[0x8];           // 48  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char secondCapacity[0x8];           // 50  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    char* thirdChars;                        // 58  src: GUESS (low)
     unsigned char _pad_60[0x8];
-    unsigned char unk68[0x8];           // 68  src: SHAPE (embedded object: address only)
-    unsigned char unk70[0x8];           // 70  src: SHAPE (embedded object: address only)
+    unsigned char thirdLength[0x8];           // 68  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char thirdCapacity[0x8];           // 70  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char unk78[0x10];          // 78  src: SHAPE (embedded object: address only)
     char* unk88;                        // 88
     unsigned char _pad_90[0x8];
@@ -70,20 +70,20 @@ extern "C" void sub_1412893f0(Struct_1412893f0_b* b) {
 
     FreeBlockAndNull((void**)&b->unk78);
 
-    RelBuf(b->unk58, *(ull*)&b->unk70);
-    *(ull*)&b->unk68 = 0;
-    *(ull*)&b->unk70 = 0xf;
-    *(char*)&b->unk58 = 0;
+    RelBuf(b->thirdChars, *(ull*)&b->thirdCapacity);
+    *(ull*)&b->thirdLength = 0;
+    *(ull*)&b->thirdCapacity = 0xf;
+    *(char*)&b->thirdChars = 0;
 
-    RelBuf(b->unk38, *(ull*)&b->unk50);
-    *(ull*)&b->unk48 = 0;
-    *(ull*)&b->unk50 = 0xf;
-    *(char*)&b->unk38 = 0;
+    RelBuf(b->secondChars, *(ull*)&b->secondCapacity);
+    *(ull*)&b->secondLength = 0;
+    *(ull*)&b->secondCapacity = 0xf;
+    *(char*)&b->secondChars = 0;
 
-    RelBuf(b->unk18, *(ull*)&b->unk30);
-    *(ull*)&b->unk28 = 0;
-    *(ull*)&b->unk30 = 0xf;
-    *(char*)&b->unk18 = 0;
+    RelBuf(b->firstChars, *(ull*)&b->firstCapacity);
+    *(ull*)&b->firstLength = 0;
+    *(ull*)&b->firstCapacity = 0xf;
+    *(char*)&b->firstChars = 0;
 
     FreeBlockAndNull((void**)&b->unk08);
 }

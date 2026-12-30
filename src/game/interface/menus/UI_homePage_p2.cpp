@@ -22,7 +22,7 @@ namespace {
 // Struct_1415ff4e0_unk20: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1415ff4e0_unk20 {
     unsigned char _pad_0[0x14];
-    int unk14;  // 14
+    int height;  // 14  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415ff4e0_unk20) == 0x18, "Struct_1415ff4e0_unk20 layout");
 }
@@ -40,8 +40,8 @@ namespace {
 // Struct_1415ff4e0_tex: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1415ff4e0_tex {
     unsigned char _pad_0[0x8];
-    float unk08;                        // 08
-    float unk0C;                        // 0C
+    float width;                        // 08  src: GUESS (medium)
+    float height;                        // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415ff4e0_tex) == 0x10, "Struct_1415ff4e0_tex layout");
 }
@@ -50,7 +50,7 @@ namespace {
 // Struct_1415ff4e0_unkB0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1415ff4e0_unkB0 {
     unsigned char _pad_0[0x70];
-    char* unk70;  // 70
+    char* image;  // 70  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415ff4e0_unkB0) == 0x78, "Struct_1415ff4e0_unkB0 layout");
 }
@@ -60,8 +60,8 @@ namespace {
 struct Struct_1415ff4e0_item {
     Struct_1415ff4e0_unk00* unk00;  // 00
     unsigned char _pad_8[0x98];
-    char* unkA0;                        // A0
-    char* unkA8;                        // A8
+    char* childrenBegin;                        // A0  src: GUESS (medium)
+    char* childrenEnd;                        // A8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415ff4e0_item) == 0xB0, "Struct_1415ff4e0_item layout");
 }
@@ -213,13 +213,13 @@ void UI_homePage::Initialize(MenuPageHost* owner /* src: GUESS (low) */) {
         void(__fastcall * fn)(char*) = *(void(__fastcall**)(char*))(item->unk00)->unk80;
         if ((void**)item->unk00 == vtbl_141b5b570) {
             size_t j = 0;
-            intptr_t cnt = (item->unkA8 - item->unkA0) >> 3;
+            intptr_t cnt = (item->childrenEnd - item->childrenBegin) >> 3;
             if (cnt) {
                 do {
-                    char* sub = *(char**)(item->unkA0 + j * 8);
+                    char* sub = *(char**)(item->childrenBegin + j * 8);
                     (*(void(__fastcall**)(char*))(*(char**)sub + 0x70))(sub);
                     ++j;
-                } while (j < (size_t)((item->unkA8 - item->unkA0) >> 3));
+                } while (j < (size_t)((item->childrenEnd - item->childrenBegin) >> 3));
             }
         } else {
             fn((char*)item);
@@ -243,7 +243,7 @@ void UI_homePage::Initialize(MenuPageHost* owner /* src: GUESS (low) */) {
 
     UI_homePage_SetSelectedItem((Menu*)this, 0, 0, true);
 
-    float baseHeight = ((Struct_1415ff4e0_unk20*)this->unk20)->unk14;  // src: GUESS (confidence: low)
+    float baseHeight = ((Struct_1415ff4e0_unk20*)this->unk20)->height;  // src: GUESS (confidence: low)
     this->unkD0 = new UI_image3(((char*)this));
     this->unkD8 = new UI_image3(((char*)this));
     float doubleHeight = baseHeight + baseHeight;  // src: GUESS (confidence: low)
@@ -254,8 +254,8 @@ void UI_homePage::Initialize(MenuPageHost* owner /* src: GUESS (low) */) {
         img->tex = (char*)tex;
         float w = 50.0f, ht = 50.0f;
         if (tex) {
-            ht = tex->unk0C;
-            w = tex->unk08;
+            ht = tex->height;
+            w = tex->width;
         }
         Rect16 r = {0.0f, 0.0f, w, ht};
         (*(void(__fastcall**)(char*, Rect16*))(*(char**)img + 0x40))((char*)img, &r);
@@ -271,8 +271,8 @@ void UI_homePage::Initialize(MenuPageHost* owner /* src: GUESS (low) */) {
         img->tex = (char*)tex;
         float w = 50.0f, ht = 50.0f;
         if (tex) {
-            ht = tex->unk0C;
-            w = tex->unk08;
+            ht = tex->height;
+            w = tex->width;
         }
         Rect16 r = {0.0f, 0.0f, w, ht};
         (*(void(__fastcall**)(char*, Rect16*))(*(char**)img + 0x40))((char*)img, &r);
@@ -291,8 +291,8 @@ void UI_homePage::Initialize(MenuPageHost* owner /* src: GUESS (low) */) {
         ((Struct_1415ff4e0_img*)img)->tex = (char*)tex;
         float w = 50.0f, ht = 50.0f;
         if (tex) {
-            ht = tex->unk0C;
-            w = tex->unk08;
+            ht = tex->height;
+            w = tex->width;
         }
         Rect16 r = {0.0f, 0.0f, w, ht};
         (*(void(__fastcall**)(UI_image3*, Rect16*))(*(char**)img + 0x40))(img, &r);
@@ -301,7 +301,7 @@ void UI_homePage::Initialize(MenuPageHost* owner /* src: GUESS (low) */) {
         (*(void(__fastcall**)(char*, bool))(*(char**)primaryButton + 0x30))(primaryButton, true);
 
         Rect16 iconRect = {0.0f, 0.0f, 160.0f, 70.0f};
-        SetImageRect(((Struct_1415ff4e0_unkB0*)this->unkB0)->unk70, iconRect);
+        SetImageRect(((Struct_1415ff4e0_unkB0*)this->unkB0)->image, iconRect);
 
         Fn fn;
         fn.vtbl = vtbl_141b5a570;
@@ -320,8 +320,8 @@ void UI_homePage::Initialize(MenuPageHost* owner /* src: GUESS (low) */) {
         ((Struct_1415ff4e0_img*)img)->tex = (char*)tex;
         float w = 50.0f, ht = 50.0f;
         if (tex) {
-            ht = tex->unk0C;
-            w = tex->unk08;
+            ht = tex->height;
+            w = tex->width;
         }
         Rect16 r = {0.0f, 0.0f, w, ht};
         (*(void(__fastcall**)(UI_image3*, Rect16*))(*(char**)img + 0x40))(img, &r);
@@ -330,7 +330,7 @@ void UI_homePage::Initialize(MenuPageHost* owner /* src: GUESS (low) */) {
         (*(void(__fastcall**)(char*, bool))(*(char**)secondaryButton + 0x30))(secondaryButton, true);
 
         Rect16 iconRect = {0.0f, 70.0f, 160.0f, 0.0f};
-        SetImageRect(((Struct_1415ff4e0_unkB0*)this->unkC0)->unk70, iconRect);
+        SetImageRect(((Struct_1415ff4e0_unkB0*)this->unkC0)->image, iconRect);
 
         Fn fn;
         fn.vtbl = vtbl_141b5a570;

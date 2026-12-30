@@ -29,8 +29,8 @@ struct Struct_140ea02a0_a1 {
     unsigned char _pad_0[0x48];
     unsigned char unk48[0x10];          // 48  src: SHAPE (embedded object: address only)
     unsigned char unk58[0x8];           // 58  src: SHAPE (embedded object: address only)
-    unsigned char unk60[0x30];          // 60  src: SHAPE (embedded object: address only)
-    char* unk90;                        // 90
+    unsigned char activeSlots[0x30];          // 60  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    char* firstActiveSlot;                        // 90  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ea02a0_a1) == 0x98, "Struct_140ea02a0_a1 layout");
 }
@@ -39,7 +39,7 @@ namespace {
 // Struct_140ea02a0_r10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ea02a0_r10 {
     unsigned char _pad_0[0x4];
-    unsigned short unk04;  // 04
+    unsigned short height;  // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ea02a0_r10) == 0x6, "Struct_140ea02a0_r10 layout");
 }
@@ -75,16 +75,16 @@ namespace {
 // Struct_140ea02a0_rbx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ea02a0_rbx {
     unsigned char _pad_0[0x10];
-    Struct_140ea02a0_rbx_unk10* unk10;  // 10
-    void* unk18;                        // 18
-    void* unk20;                        // 20
-    Struct_140ea02a0_rbx_unk28* unk28;  // 28
-    Struct_140ea02a0_rbx_unk30* unk30;  // 30
-    void* unk38;                        // 38
-    unsigned short unk40;               // 40
-    unsigned short unk42;               // 42
+    Struct_140ea02a0_rbx_unk10* glyphNode;  // 10  src: GUESS (medium)
+    void* prevInBand;                        // 18  src: GUESS (medium)
+    void* nextInBand;                        // 20  src: GUESS (medium)
+    Struct_140ea02a0_rbx_unk28* prevActive;  // 28  src: GUESS (medium)
+    Struct_140ea02a0_rbx_unk30* nextActive;  // 30  src: GUESS (medium)
+    void* band;                        // 38  src: GUESS (medium)
+    unsigned short textureFlags;               // 40  src: GUESS (medium)
+    unsigned short startX;               // 42  src: GUESS (low)
     unsigned short glyphWidth;               // 44  src: GUESS (low)
-    unsigned short unk46;               // 46
+    unsigned short failCount;               // 46  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ea02a0_rbx) == 0x48, "Struct_140ea02a0_rbx layout");
 }
@@ -92,14 +92,14 @@ static_assert(sizeof(Struct_140ea02a0_rbx) == 0x48, "Struct_140ea02a0_rbx layout
 namespace {
 // Struct_140ea02a0_rdi: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ea02a0_rdi {
-    unsigned long long unk00;  // 00
+    unsigned long long font;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];
-    unsigned long long unk18;           // 18
-    unsigned long long unk20;           // 20
-    unsigned short unk28;               // 28
+    unsigned long long nextNode;           // 18  src: GUESS (low)
+    unsigned long long childNode;           // 20  src: GUESS (low)
+    unsigned short rectX;               // 28  src: GUESS (low)
     unsigned char _pad_2A[0x2];
     unsigned short glyphWidth;               // 2C  src: GUESS (low)
-    unsigned short unk2E;               // 2E
+    unsigned short rectHeight;               // 2E  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ea02a0_rdi) == 0x30, "Struct_140ea02a0_rdi layout");
 }
@@ -124,37 +124,37 @@ inline void linkList(char* r14, void** n) {  // insert node at the head of the l
 }  // namespace
 
 extern "C" void* sub_140ea02a0(Struct_140ea02a0_a1* self /* src: GUESS (medium) */, unsigned int glyphWidth /* src: GUESS (medium) */, unsigned int glyphHeight /* src: GUESS (medium) */) {
-    Struct_140ea02a0_rbx* rbx = (Struct_140ea02a0_rbx*)self->unk90;
-    char* r14 = (char*)&self->unk60;
+    Struct_140ea02a0_rbx* rbx = (Struct_140ea02a0_rbx*)self->firstActiveSlot;
+    char* r14 = (char*)&self->activeSlots;
     if ((char*)rbx == r14)
         return 0;
     for (;;) {
-        Struct_140ea02a0_rdi* rdi = (Struct_140ea02a0_rdi*)rbx->unk10;
-        char* r12 = (char*)rbx->unk30;
-        if (rdi->unk00 == 0) {
+        Struct_140ea02a0_rdi* rdi = (Struct_140ea02a0_rdi*)rbx->glyphNode;
+        char* r12 = (char*)rbx->nextActive;
+        if (rdi->font == 0) {
             unsigned int edx = rbx->glyphWidth;
             if (edx > 2 * glyphWidth) {
-                if (rdi->unk18 == 0) {
-                    if (rdi->unk20 == 0) {
-                        void** n = (void**)GFxGlyphSlotQueue_initNewSlot((char*)self, rbx->unk38, (unsigned int)rbx->unk42 + glyphWidth,
+                if (rdi->nextNode == 0) {
+                    if (rdi->childNode == 0) {
+                        void** n = (void**)GFxGlyphSlotQueue_initNewSlot((char*)self, rbx->band, (unsigned int)rbx->startX + glyphWidth,
                                                                          edx - glyphWidth);
                         rbx->glyphWidth = glyphWidth;
-                        rbx->unk10->unk2C = glyphWidth;
+                        rbx->glyphNode->unk2C = glyphWidth;
                         linkRing((char*)self, n);
-                        void** rax = (void**)rbx->unk20;
+                        void** rax = (void**)rbx->nextInBand;
                         n[3] = rbx;
                         n[4] = rax;
                         rax[3] = n;
-                        rbx->unk20 = n;
+                        rbx->nextInBand = n;
                         linkList(r14, n);
                     }
-                } else if (rdi->unk20 == 0) {
-                    Struct_140ea02a0_r10* r10 = (Struct_140ea02a0_r10*)rbx->unk38;
-                    if (rdi->unk2E == r10->unk04) {
+                } else if (rdi->childNode == 0) {
+                    Struct_140ea02a0_r10* r10 = (Struct_140ea02a0_r10*)rbx->band;
+                    if (rdi->rectHeight == r10->height) {
                         unsigned int esi = rdi->glyphWidth;
                         if (esi > 2 * glyphWidth) {
-                            unsigned int r8d = rdi->unk28;
-                            unsigned int r9d = rbx->unk42;
+                            unsigned int r8d = rdi->rectX;
+                            unsigned int r9d = rbx->startX;
                             bool sumEq = (r8d + esi) == (edx + r9d);
                             bool leftEq = (unsigned short)r8d == (unsigned short)r9d;
                             if (leftEq != sumEq) {
@@ -162,21 +162,21 @@ extern "C" void* sub_140ea02a0(Struct_140ea02a0_a1* self /* src: GUESS (medium) 
                                 void** n;
                                 if ((unsigned short)r8d == (unsigned short)r9d) {
                                     n = (void**)GFxGlyphSlotQueue_initNewSlot((char*)self, r10, r8d, esi);
-                                    void** rcx = (void**)rbx->unk18;
+                                    void** rcx = (void**)rbx->prevInBand;
                                     n[4] = rbx;
                                     n[3] = rcx;
                                     rcx[4] = n;
-                                    rbx->unk42 += (unsigned short)esi;
-                                    unsigned int cx = rbx->unk42;
-                                    rbx->unk18 = n;
-                                    rdi->unk28 = cx;
+                                    rbx->startX += (unsigned short)esi;
+                                    unsigned int cx = rbx->startX;
+                                    rbx->prevInBand = n;
+                                    rdi->rectX = cx;
                                 } else {
                                     n = (void**)GFxGlyphSlotQueue_initNewSlot((char*)self, r10, r8d + glyphWidth, esi);
-                                    void** rax = (void**)rbx->unk20;
+                                    void** rax = (void**)rbx->nextInBand;
                                     n[3] = rbx;
                                     n[4] = rax;
                                     rax[3] = n;
-                                    rbx->unk20 = n;
+                                    rbx->nextInBand = n;
                                 }
                                 rdi->glyphWidth = glyphWidth;
                                 rbx->glyphWidth -= (unsigned short)esi;
@@ -188,18 +188,18 @@ extern "C" void* sub_140ea02a0(Struct_140ea02a0_a1* self /* src: GUESS (medium) 
                 }
             }
         }
-        void* r = GFxGlyphSlotQueue_packGlyph((char*)self, glyphWidth, glyphHeight, rbx->unk10);
-        unsigned short cx = rbx->unk46;
+        void* r = GFxGlyphSlotQueue_packGlyph((char*)self, glyphWidth, glyphHeight, rbx->glyphNode);
+        unsigned short cx = rbx->failCount;
         if (!r) {
             ++cx;
-            rbx->unk46 = cx;
+            rbx->failCount = cx;
         }
         if (cx > 0x10) {
-            rbx->unk28->unk30 = rbx->unk30;
-            rbx->unk30->unk28 = rbx->unk28;
-            rbx->unk40 |= 0x4000;
+            rbx->prevActive->unk30 = rbx->nextActive;
+            rbx->nextActive->unk28 = rbx->prevActive;
+            rbx->textureFlags |= 0x4000;
         } else if (cx != 0 && r) {
-            rbx->unk46 = cx - 1;
+            rbx->failCount = cx - 1;
         }
         if (r)
             return r;

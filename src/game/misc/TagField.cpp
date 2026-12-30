@@ -33,7 +33,7 @@ namespace {
 struct Struct_14160b0e0_elem {
     Struct_14160b0e0_unk00* unk00;  // 00
     unsigned char _pad_8[0x50];
-    void* unk58;                        // 58
+    void* label;                        // 58  src: GUESS (medium)
     void* unk60;                        // 60
 };
 static_assert(sizeof(Struct_14160b0e0_elem) == 0x68, "Struct_14160b0e0_elem layout");
@@ -43,13 +43,13 @@ namespace {
 // Struct_14160b0e0_inner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14160b0e0_inner {
     Struct_14160b0e0_unk00_2* unk00;    // 00
-    unsigned char unk08;                // 08
+    unsigned char visible;                // 08  src: GUESS (low) (field of UI_Text3)
     unsigned char _pad_9[0x17];
-    void* unk20;  // 20
+    void* viewport;  // 20  src: GUESS (medium)
     unsigned char _pad_28[0x40];
-    unsigned long long unk68;  // 68
+    unsigned long long textLength;  // 68  src: GUESS (low)
     unsigned char _pad_70[0x68];
-    void* unkD8;  // D8
+    void* debugText;  // D8  src: GUESS (low) (field of UI_Text3)
 };
 static_assert(sizeof(Struct_14160b0e0_inner) == 0xE0, "Struct_14160b0e0_inner layout");
 }
@@ -101,25 +101,25 @@ unsigned long long TagField::Update() {
             (*(void (**)(void*))(elem->unk00)->unk10)(elem);
             goto L11;
         }
-        inner = (Struct_14160b0e0_inner*)elem->unk58;
+        inner = (Struct_14160b0e0_inner*)elem->label;
         updateFn = *(void (**)(void*))(inner->unk00)->unk10;
         if (inner->unk00 != (void*)UI_Text3_vftable) {
             updateFn(inner);
             goto L10;
         }
-        if (inner->unk68) {
-            if (inner->unkD8)
+        if (inner->textLength) {
+            if (inner->debugText)
                 goto L8;
             (*(void (**)(void*))(inner->unk00)->unk70)(inner);
         }
-        if (!inner->unkD8)
+        if (!inner->debugText)
             goto L10;
     L8:
-        if (!inner->unk08)
+        if (!inner->visible)
             goto L10;
-        PushMenuViewport(inner->unk20);
+        PushMenuViewport(inner->viewport);
         GFxDrawTextManager_SetDisplayState();
-        (*(void (**)(void*))(*(char**)(inner->unkD8) + 0x110))(inner->unkD8);
+        (*(void (**)(void*))(*(char**)(inner->debugText) + 0x110))(inner->debugText);
         PopMenuViewport();
         (*(void (**)(void*))(*(char**)(elem->unk60) + 0x10))(elem->unk60);
         goto L11;

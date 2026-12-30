@@ -42,7 +42,7 @@ namespace {
 // Struct_140ad03a0_unk10: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140ad03a0_unk10 {
     unsigned char _pad_0[0x42];
-    unsigned short unk42;  // 42
+    unsigned short flags;  // 42  src: GUESS (medium)
 };
 }
 
@@ -50,14 +50,14 @@ namespace {
 // Struct_140ad03a0_rec_b: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140ad03a0_rec_b {
     unsigned char _pad_0[0xA0];
-    char* unkA0;  // A0
+    char* wildcardTransitions;  // A0  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_140ad03a0_data_el_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140ad03a0_data_el_b {
-    char* unk00;                        // 00
+    char* node;                        // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];          // 08
 };
 }
@@ -66,7 +66,7 @@ namespace {
 // Struct_140ad03a0_data_el_3: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ad03a0_data_el_3 {
     unsigned char _pad_0[0x40];
-    short unk40;  // 40
+    short priority;  // 40  src: GUESS (medium)
     unsigned char _pad_42[0x6];
 };
 static_assert(sizeof(Struct_140ad03a0_data_el_3) == 0x48, "Struct_140ad03a0_data_el_3 layout");
@@ -94,11 +94,11 @@ namespace {
 // Struct_140ad03a0_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ad03a0_unk00 {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* machineInfos;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
-    unsigned char unk20[0x10];          // 20  src: SHAPE (embedded object: address only)
-    unsigned char unk30[0x10];          // 30  src: SHAPE (embedded object: address only)
-    unsigned char unk40[0x8];           // 40  src: SHAPE (embedded object: address only)
+    unsigned char wildcardMachines[0x10];          // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char machineIndexMap[0x10];          // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char eventRecordMap[0x8];           // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ad03a0_unk00) == 0x48, "Struct_140ad03a0_unk00 layout");
 }
@@ -107,9 +107,9 @@ namespace {
 // Struct_140ad03a0_rec: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ad03a0_rec {
     unsigned char _pad_0[0x10];
-    void* unk10;                        // 10
-    void* unk18;                        // 18
-    void* unk20;                        // 20
+    void* wildcardIndices;                        // 10  src: GUESS (medium)
+    void* eventTransitionMap;                        // 18  src: GUESS (medium)
+    void* childRecords;                        // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ad03a0_rec) == 0x28, "Struct_140ad03a0_rec layout");
 }
@@ -120,8 +120,8 @@ namespace {
 // Struct_140ad03a0_a6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ad03a0_a6 {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;                 // 08
-    int unk0C;                          // 0C
+    unsigned int count;                 // 08  src: GUESS (medium)
+    int hashMask;                          // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ad03a0_a6) == 0x10, "Struct_140ad03a0_a6 layout");
 }
@@ -133,7 +133,7 @@ namespace {
 // Struct_140ad03a0_gen: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ad03a0_gen {
     unsigned char _pad_0[0x50];
-    Struct_140ad03a0_tr* unk50;  // 50
+    Struct_140ad03a0_tr* transitions;  // 50  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ad03a0_gen) == 0x58, "Struct_140ad03a0_gen layout");
 }
@@ -142,10 +142,10 @@ namespace {
 // Struct_140ad03a0_it: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ad03a0_it {
     unsigned char _pad_0[0x30];
-    int unk30;  // 30
+    int eventId;  // 30  src: GUESS (medium)
     unsigned char _pad_34[0xC];
-    short unk40;                        // 40
-    unsigned short unk42;               // 42
+    short priority;                        // 40  src: GUESS (medium)
+    unsigned short flags;               // 42  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ad03a0_it) == 0x44, "Struct_140ad03a0_it layout");
 }
@@ -154,7 +154,7 @@ namespace {
 // Struct_140ad03a0_other: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ad03a0_other {
     unsigned char _pad_0[0x40];
-    short unk40;  // 40
+    short priority;  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ad03a0_other) == 0x42, "Struct_140ad03a0_other layout");
 }
@@ -175,7 +175,7 @@ namespace {
 // Struct_140ad03a0_remap: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ad03a0_remap {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* eventIdTable;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ad03a0_remap) == 0x18, "Struct_140ad03a0_remap layout");
 }
@@ -184,7 +184,7 @@ namespace {
 // Struct_140ad03a0_prec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ad03a0_prec {
     unsigned char _pad_0[0x20];
-    void* unk20;  // 20
+    void* childRecords;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ad03a0_prec) == 0x28, "Struct_140ad03a0_prec layout");
 }
@@ -193,8 +193,8 @@ namespace {
 // Struct_140ad03a0_tr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ad03a0_tr {
     unsigned char _pad_0[0x10];
-    void* unk10;                        // 10
-    int unk18;                          // 18
+    void* entries;                        // 10  src: GUESS (medium)
+    int count;                          // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_140ad03a0_tr) == 0x20, "Struct_140ad03a0_tr layout");
@@ -296,19 +296,19 @@ __forceinline HkArr* newEmpty(int cap) {
 
 extern "C" int sub_140ad03a0(hkbBehaviorGraph* a1, hkbStateMachine* machine /* src: GUESS (medium) */, char* owningGraph /* src: GUESS (medium) */, int parentIdx /* src: GUESS (medium) */, int childSlot /* src: GUESS (medium) */, Struct_140ad03a0_a6* visited /* src: GUESS (medium) */, char* hasWildcard /* src: GUESS (medium) */, char* table /* src: GUESS (medium) */) {
     int result = -1;
-    if (hkMapBase_findKey(visited, machine) <= visited->unk0C) {
+    if (hkMapBase_findKey(visited, machine) <= visited->hashMask) {
         unsigned long long r = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(table, (unsigned long long)machine, 0xFFFFFFFFFFFFFFFFull);
         result = r;
         if ((int)r >= 0 && parentIdx != -1) {
-            Struct_140ad03a0_rec* rec = (Struct_140ad03a0_rec*)&((Struct_140ad03a0_a0_el*)(((Struct_140ad03a0_unk00*)a1->globalTransitionData.unk00)->unk10))[(long long)parentIdx];
-            if (!rec->unk20) rec->unk20 = makeSlotTable((char*)rec);
-            ((int*)((HkArr*)rec->unk20)->data)[childSlot] = r;
+            Struct_140ad03a0_rec* rec = (Struct_140ad03a0_rec*)&((Struct_140ad03a0_a0_el*)(((Struct_140ad03a0_unk00*)a1->globalTransitionData.unk00)->machineInfos))[(long long)parentIdx];
+            if (!rec->childRecords) rec->childRecords = makeSlotTable((char*)rec);
+            ((int*)((HkArr*)rec->childRecords)->data)[childSlot] = r;
         }
         hkMapBase_insert_a6a60(table, hkContainerHeapAllocator_s_alloc, (unsigned long long)machine, (long long)result);
         return result;
     }
 
-    hkMapBase_insert_a6a60(visited, hkContainerHeapAllocator_s_alloc, (unsigned long long)machine, visited->unk08 & 0x7fffffff);
+    hkMapBase_insert_a6a60(visited, hkContainerHeapAllocator_s_alloc, (unsigned long long)machine, visited->count & 0x7fffffff);
     int n = ((int (*)(char*, int))(*(void***)machine)[0x40 / 8])((char*)machine, 2);
     LocalArr kids;
     kids.cap = 0x80000000;
@@ -343,7 +343,7 @@ extern "C" int sub_140ad03a0(hkbBehaviorGraph* a1, hkbStateMachine* machine /* s
     if (cls == hkbBehaviorGraphClass) {
         owningGraph = (char*)machine;
     } else if (cls == hkbStateMachineClass) {
-        HkArr* recs = (HkArr*)&((Struct_140ad03a0_unk00*)a1->globalTransitionData.unk00)->unk10;
+        HkArr* recs = (HkArr*)&((Struct_140ad03a0_unk00*)a1->globalTransitionData.unk00)->machineInfos;
         isGen = true;
         struct Rec {
             char* node;
@@ -374,11 +374,11 @@ extern "C" int sub_140ad03a0(hkbBehaviorGraph* a1, hkbStateMachine* machine /* s
             d->parentSlot = t.parentSlot;
         }
         ++recs->size;
-        hkMapBase_insert_a6a60(((Struct_140ad03a0_unk00*)a1->globalTransitionData.unk00)->unk30, hkContainerHeapAllocator_s_alloc, (unsigned long long)machine, idx);
+        hkMapBase_insert_a6a60(((Struct_140ad03a0_unk00*)a1->globalTransitionData.unk00)->machineIndexMap, hkContainerHeapAllocator_s_alloc, (unsigned long long)machine, idx);
         if (parentIdx != -1) {
             Struct_140ad03a0_prec* prec = (Struct_140ad03a0_prec*)((Struct_140ad03a0_data_el*)recs->data)[(long long)parentIdx].unk00;
-            if (!prec->unk20) prec->unk20 = makeSlotTable((char*)prec);
-            ((int*)((HkArr*)prec->unk20)->data)[childSlot] = result;
+            if (!prec->childRecords) prec->childRecords = makeSlotTable((char*)prec);
+            ((int*)((HkArr*)prec->childRecords)->data)[childSlot] = result;
         }
         parentIdx = result;
         count = machine->states.size;
@@ -390,11 +390,11 @@ extern "C" int sub_140ad03a0(hkbBehaviorGraph* a1, hkbStateMachine* machine /* s
                 long long off = 0;
                 Struct_140ad03a0_gen* gen = (Struct_140ad03a0_gen*)((char**)machine->states.data)[g];
                 while (true) {
-                    Struct_140ad03a0_tr* tr = gen->unk50;
+                    Struct_140ad03a0_tr* tr = gen->transitions;
                     int m = 0;
-                    if (tr) m = tr->unk18;
+                    if (tr) m = tr->count;
                     if (j >= m || *hasWildcard) break;
-                    bool f = (((Struct_140ad03a0_unk10*)((char*)tr->unk10 + off))->unk42 & 0x3000) != 0;
+                    bool f = (((Struct_140ad03a0_unk10*)((char*)tr->entries + off))->flags & 0x3000) != 0;
                     ++j;
                     off += 0x48;
                     *hasWildcard = f;
@@ -411,18 +411,18 @@ extern "C" int sub_140ad03a0(hkbBehaviorGraph* a1, hkbStateMachine* machine /* s
                 Struct_140ad03a0_rec* rec = (Struct_140ad03a0_rec*)((Struct_140ad03a0_data_el*)recs->data)[(long long)result].unk00;
                 for (int i = 0; i < m; ++i) {
                     Struct_140ad03a0_it* it = (Struct_140ad03a0_it*)((Struct_140ad03a0_data_el_2*)list->data)[(long long)i].unk00;
-                    *hasWildcard = (*hasWildcard || (it->unk42 & 0x3000)) ? 1 : 0;
-                    if (!(it->unk42 & 0x400)) continue;
-                    int id = it->unk30;
+                    *hasWildcard = (*hasWildcard || (it->flags & 0x3000)) ? 1 : 0;
+                    if (!(it->flags & 0x400)) continue;
+                    int id = it->eventId;
                     if (id == -1) {
-                        HkArr* lst = (HkArr*)rec->unk10;
+                        HkArr* lst = (HkArr*)rec->wildcardIndices;
                         if (!lst) {
                             lst = newEmpty(0x80000000);
-                            rec->unk10 = lst;
+                            rec->wildcardIndices = lst;
                             if (full(lst)) hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, lst, 2);
                             ((short*)lst->data)[lst->size] = i;
                             ++lst->size;
-                            HkArr* glob = (HkArr*)((Struct_140ad03a0_unk00*)a1->globalTransitionData.unk00)->unk20;
+                            HkArr* glob = (HkArr*)((Struct_140ad03a0_unk00*)a1->globalTransitionData.unk00)->wildcardMachines;
                             if (full(glob)) hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, glob, 4);
                             ((int*)glob->data)[glob->size] = result;
                             ++glob->size;
@@ -432,13 +432,13 @@ extern "C" int sub_140ad03a0(hkbBehaviorGraph* a1, hkbStateMachine* machine /* s
                         int ln = lst->size;
                         if (ln > 0) {
                             short* s = (short*)lst->data;
-                            short w = it->unk40;
+                            short w = it->priority;
                             long long q = 0;
                             for (;;) {
-                                char* ea = ((Struct_140ad03a0_rec_b*)(*(char**)rec))->unkA0;
+                                char* ea = ((Struct_140ad03a0_rec_b*)(*(char**)rec))->wildcardTransitions;
                                 HkArr* el = 0;
                                 if (ea) el = (HkArr*)(ea + 0x10);
-                                if (w > ((Struct_140ad03a0_data_el_3*)el->data)[(long long)*s].unk40) {
+                                if (w > ((Struct_140ad03a0_data_el_3*)el->data)[(long long)*s].priority) {
                                     short v = i;
                                     sub_140ad1fc0(lst, hkContainerHeapAllocator_s_alloc, k, &v);
                                     break;
@@ -456,38 +456,38 @@ extern "C" int sub_140ad03a0(hkbBehaviorGraph* a1, hkbStateMachine* machine /* s
                         continue;
                     }
                     Struct_140ad03a0_remap* remap = owner->remap;
-                    if (remap && id >= 0) id = ((int*)remap->unk10)[id];
-                    if (!rec->unk18) {
+                    if (remap && id >= 0) id = ((int*)remap->eventIdTable)[id];
+                    if (!rec->eventTransitionMap) {
                         HkArr* h = (HkArr*)heapAlloc(0x10);
                         if (h) {
                             h->data = 0;
                             h->size = 0;
                             h->cap = -1;
-                            rec->unk18 = h;
+                            rec->eventTransitionMap = h;
                         } else {
-                            rec->unk18 = 0;
+                            rec->eventTransitionMap = 0;
                         }
                     }
                     long long key = id;
-                    short sl = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(rec->unk18, key, 0xFFFFFFFFFFFFFFFFull);
+                    short sl = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(rec->eventTransitionMap, key, 0xFFFFFFFFFFFFFFFFull);
                     Struct_140ad03a0_other* other;
                     if (sl == (short)-1) {
                         other = 0;
                     } else {
-                        char* ea = ((Struct_140ad03a0_rec_b*)(*(char**)rec))->unkA0;
+                        char* ea = ((Struct_140ad03a0_rec_b*)(*(char**)rec))->wildcardTransitions;
                         HkArr* el = 0;
                         if (ea) el = (HkArr*)(ea + 0x10);
                         other = (Struct_140ad03a0_other*)((Struct_140ad03a0_data_el_2*)el->data)[(long long)sl].unk00;
-                        if (other && it->unk40 <= other->unk40) goto haveOther;
+                        if (other && it->priority <= other->priority) goto haveOther;
                     }
-                    hkMapBase_insert_a6a60(rec->unk18, hkContainerHeapAllocator_s_alloc, key, (long long)(short)i);
+                    hkMapBase_insert_a6a60(rec->eventTransitionMap, hkContainerHeapAllocator_s_alloc, key, (long long)(short)i);
                 haveOther:
                     if (other) continue;
                     {
-                        HkArr* rl = (HkArr*)hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(((Struct_140ad03a0_unk00*)a1->globalTransitionData.unk00)->unk40, key, 0);
+                        HkArr* rl = (HkArr*)hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(((Struct_140ad03a0_unk00*)a1->globalTransitionData.unk00)->eventRecordMap, key, 0);
                         if (!rl) {
                             rl = newEmpty(0x80000000);
-                            hkMapBase_insert_a6a60(((Struct_140ad03a0_unk00*)a1->globalTransitionData.unk00)->unk40, hkContainerHeapAllocator_s_alloc, key, (unsigned long long)rl);
+                            hkMapBase_insert_a6a60(((Struct_140ad03a0_unk00*)a1->globalTransitionData.unk00)->eventRecordMap, hkContainerHeapAllocator_s_alloc, key, (unsigned long long)rl);
                         }
                         if (full(rl)) hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, rl, 4);
                         ((int*)rl->data)[rl->size] = result;
@@ -498,7 +498,7 @@ extern "C" int sub_140ad03a0(hkbBehaviorGraph* a1, hkbStateMachine* machine /* s
         }
     }
     for (int k = 0; k < count; ++k) {
-        int r = sub_140ad03a0(a1, (hkbStateMachine*)(((Struct_140ad03a0_data_el_b*)kids.data)[(long long)k].unk00), owningGraph, parentIdx, isGen ? k : childSlot, visited, hasWildcard, table);
+        int r = sub_140ad03a0(a1, (hkbStateMachine*)(((Struct_140ad03a0_data_el_b*)kids.data)[(long long)k].node), owningGraph, parentIdx, isGen ? k : childSlot, visited, hasWildcard, table);
         if (result == -1) result = r;
     }
     if (kids.initData == kids.data) kids.size = 0;

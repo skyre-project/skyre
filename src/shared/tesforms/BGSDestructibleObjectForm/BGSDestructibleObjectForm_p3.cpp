@@ -55,7 +55,7 @@ namespace {
 // Struct_1401d36e0_p: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1401d36e0_p {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];  // 28
+    unsigned char refCount[0x8];  // 28  src: GUESS (medium)
 };
 }
 // Opaque_1401d35c0_target: an object the code only passes on; src: SHAPE (class not known)
@@ -73,20 +73,20 @@ namespace {
 // Struct_1401d36e0_ref: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401d36e0_ref {
     unsigned char _pad_0[0xB8];
-    unsigned char unkB8[0x8];  // B8  src: SHAPE (embedded object: address only)
+    unsigned char actorValueOwner[0x8];  // B8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 }
 namespace {
 // Struct_1401d36e0_st: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401d36e0_st {
     unsigned char _pad_0[0x1];
-    signed char unk01;  // +01
-    signed char unk02;  // +02
+    signed char healthPercent;  // +01  src: GUESS (medium)
+    signed char flags;  // +02  src: GUESS (medium)
     unsigned char _pad_3[0x1];
     unsigned int count;                 // 04  src: GUESS (low)
     void* debris;                        // 08  src: GUESS (low)
     void* expl;                        // 10  src: GUESS (low)
-    unsigned int unk18;                 // 18
+    unsigned int debrisCount;                 // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
     char* model;  // 20  src: GUESS (low)
 };
@@ -95,14 +95,14 @@ namespace {
 // Struct_1401d36e0_n0_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401d36e0_n0_2 {
     unsigned char _pad_0[0x7C];
-    unsigned char unk7C[0x4];  // 7C  src: SHAPE (embedded object: address only)
+    unsigned char worldRotation[0x4];  // 7C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 }
 namespace {
 // Struct_1401d36e0_array: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401d36e0_array {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     void* unk18;                        // 18
 };
 }
@@ -110,7 +110,7 @@ namespace {
 // Struct_1401d36e0_ex: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401d36e0_ex {
     unsigned char _pad_0[0x128];
-    unsigned int unk128;  // 128
+    unsigned int sourceHandle;  // 128  src: GUESS (medium)
     unsigned char _pad_12C[0x8C];
     void* unk1B8;  // 1B8
 };
@@ -119,7 +119,7 @@ namespace {
 // Struct_1401d36e0_pCombatManager: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401d36e0_pCombatManager {
     unsigned char _pad_0[0x28];
-    void* unk28;  // 28
+    void* threatMap;  // 28  src: GUESS (medium)
 };
 }
 struct TES;
@@ -139,9 +139,9 @@ namespace {
 // Struct_1401d36e0_n0: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401d36e0_n0 {
     unsigned char _pad_0[0xA0];
-    float unkA0;                        // A0
-    float unkA4;                        // A4
-    float unkA8;                        // A8
+    float worldX;                        // A0  src: GUESS (medium)
+    float worldY;                        // A4  src: GUESS (medium)
+    float worldZ;                        // A8  src: GUESS (medium)
     unsigned char _pad_AC[0x4];
 };
 }
@@ -149,19 +149,19 @@ namespace {
 // Struct_1401d36e0_b: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401d36e0_b {
     unsigned char _pad_0[0xF4];
-    unsigned int unkF4;  // F4
+    unsigned int flags;  // F4  src: GUESS (medium)
     unsigned char _pad_F8[0x38];
-    unsigned int unk130;  // 130
+    unsigned int currentFade;  // 130  src: GUESS (low)
     unsigned char _pad_134[0x4];
 };
 }
 namespace {
 // Struct_1401d36e0_dd2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401d36e0_dd2 {
-    unsigned int unk00;                 // 00
-    unsigned char unk04;                // 04
+    unsigned int maxHealth;                 // 00  src: GUESS (medium)
+    unsigned char stageCount;                // 04  src: GUESS (medium)
     unsigned char _pad_5[0x3];
-    void* unk08;  // 08
+    void* stages;  // 08  src: GUESS (medium)
 };
 }
 extern "C" __declspec(thread) unsigned bsa43_tlsFlags670;
@@ -453,7 +453,7 @@ void BGSDestructibleObjectForm::DamageObject(TESObjectREFR* ref, float dmg, bool
             unsigned char curPct = (unsigned char)(int)FloatCeil((health / maxF) * 100.0f);
             float newHealth = health - dmg;
             if ((char)ref->formType == 0x3e) {
-                char* av = (char*)((Struct_1401d36e0_ref*)ref)->unkB8;
+                char* av = (char*)((Struct_1401d36e0_ref*)ref)->actorValueOwner;
                 newHealth = ((float (*)(void*, int))(*(const ActorValueOwner_vtbl**)av)->GetActorValue)(av, 0x18);  // class: GUESS (confidence: medium) (read, not recorded)
             }
             float newHealthClamped = newHealth > 0.0f ? newHealth : 0.0f;
@@ -473,7 +473,7 @@ void BGSDestructibleObjectForm::DamageObject(TESObjectREFR* ref, float dmg, bool
                 unsigned idx = 1;
                 for (;;) {
                     Struct_1401d36e0_st* st = (Struct_1401d36e0_st*)StageAt(data, count, idx - 1);
-                    unsigned char thr = st->unk01;
+                    unsigned char thr = st->healthPercent;
                     bool brk = false;
                     if (thr < curPct) {
                         if (thr >= newPct) {
@@ -487,7 +487,7 @@ void BGSDestructibleObjectForm::DamageObject(TESObjectREFR* ref, float dmg, bool
                             c48 = st->count;
                             stB = idx;
                             char* next = StageAt(data, count, idx);
-                            if ((st->unk02 & 1) != 0 || (!noChain && next != 0 && (next[2] & 8) != 0)) {
+                            if ((st->flags & 1) != 0 || (!noChain && next != 0 && (next[2] & 8) != 0)) {
                                 newHealthClamped = (float)(unsigned long long)(unsigned)((unsigned)thr * maxHealth) * 0.0099999998f;
                                 newPct = thr;
                                 c40 = stageLevel;
@@ -531,14 +531,14 @@ void BGSDestructibleObjectForm::DamageObject(TESObjectREFR* ref, float dmg, bool
                         if (arr1.size != 0) {
                             Struct_1401d36e0_n0* swapNodeOld = (Struct_1401d36e0_n0*)*(char**)arr1.data;
                             for (int i = 0; i < 9; ++i)
-                                rotA[i] = ((float*)(((Struct_1401d36e0_n0_2*)swapNodeOld)->unk7C))[i];
-                            px = swapNodeOld->unkA0;
-                            py = swapNodeOld->unkA4;
-                            pz = swapNodeOld->unkA8;
+                                rotA[i] = ((float*)(((Struct_1401d36e0_n0_2*)swapNodeOld)->worldRotation))[i];
+                            px = swapNodeOld->worldX;
+                            py = swapNodeOld->worldY;
+                            pz = swapNodeOld->worldZ;
                         }
                         bool held = false;
                         if (((Struct_1401d36e0_array*)self->sourceFiles.array)->unk18 != 0) {
-                            _InterlockedIncrement((volatile long*)((Struct_1401d36e0_array*)self->sourceFiles.array)->unk10);
+                            _InterlockedIncrement((volatile long*)((Struct_1401d36e0_array*)self->sourceFiles.array)->refCount);
                             held = true;
                         }
                         char had = sub_1402f5930(ref);
@@ -562,8 +562,8 @@ void BGSDestructibleObjectForm::DamageObject(TESObjectREFR* ref, float dmg, bool
                                 if (a) {
                                     Struct_1401d36e0_b* b = (Struct_1401d36e0_b*)((GetFn)(*(const NiObject_vtbl**)a)->AsFadeNode)(a);  // class: GUESS (confidence: medium) (read, not recorded)
                                     if (b) {
-                                        b->unk130 = 0x3f800000;
-                                        b->unkF4 |= 0x4000;
+                                        b->currentFade = 0x3f800000;
+                                        b->flags |= 0x4000;
                                     }
                                 }
                             }
@@ -574,7 +574,7 @@ void BGSDestructibleObjectForm::DamageObject(TESObjectREFR* ref, float dmg, bool
                                     Struct_1401d36e0_n0* swapNodeNew = (Struct_1401d36e0_n0*)*(char**)arr2.data;
                                     float m[9];
                                     for (int i = 0; i < 9; ++i)
-                                        m[i] = ((float*)(((Struct_1401d36e0_n0_2*)swapNodeNew)->unk7C))[i];
+                                        m[i] = ((float*)(((Struct_1401d36e0_n0_2*)swapNodeNew)->worldRotation))[i];
                                     float bt[9];  // transpose of the new node's rotation
                                     bt[0] = m[0];
                                     bt[1] = m[3];
@@ -597,9 +597,9 @@ void BGSDestructibleObjectForm::DamageObject(TESObjectREFR* ref, float dmg, bool
                                     sub_1402eedb0(ref, rotProductB);
                                     ((void (*)(void*, bool))(*(const TESObjectREFR_vtbl**)ref)->Update3DPosition)(ref, true);  // class: GUESS (confidence: medium) (read, not recorded)
                                     float p[3];
-                                    p[0] = (px - swapNodeNew->unkA0) + ref->data.location.x;
-                                    p[1] = (py - swapNodeNew->unkA4) + ref->data.location.y;
-                                    p[2] = (pz - swapNodeNew->unkA8) + ref->data.location.z;
+                                    p[0] = (px - swapNodeNew->worldX) + ref->data.location.x;
+                                    p[1] = (py - swapNodeNew->worldY) + ref->data.location.y;
+                                    p[2] = (pz - swapNodeNew->worldZ) + ref->data.location.z;
                                     TESObjectREFR_SetLocationOnReference(ref, p);
                                     ((void (*)(void*, bool))(*(const TESObjectREFR_vtbl**)ref)->Update3DPosition)(ref, true);  // class: GUESS (confidence: medium) (read, not recorded)
                                 }
@@ -631,7 +631,7 @@ void BGSDestructibleObjectForm::DamageObject(TESObjectREFR* ref, float dmg, bool
                 Struct_1401d36e0_st* st = (Struct_1401d36e0_st*)StageAt(dd, dd ? dd->unk04 : 0, i);
                 if (lastStage == 0 && c3c != 0)
                     lastStage = c3c;
-                if ((st->unk02 & 2) != 0) {
+                if ((st->flags & 2) != 0) {
                     Projectile* ex = (Projectile*)((GetFn)(*(const TESObjectREFR_vtbl**)ref)->AsProjectile)(ref);  // class: GUESS (confidence: medium) (read, not recorded)
                     if (ex) {
                         ex->Kill();
@@ -640,15 +640,15 @@ void BGSDestructibleObjectForm::DamageObject(TESObjectREFR* ref, float dmg, bool
                         ref->TESObjectREFR::SetDelete(true);
                     }
                 }
-                if ((st->unk02 & 4) != 0)
+                if ((st->flags & 4) != 0)
                     TESForm_SetDestroyed(ref, true);
                 BGSDebris* expl = (BGSDebris*)st->expl;
-                if (expl && st->unk18 != 0 &&
-                    BGSDestructibleObjectForm_SpawnDebrisAtDebrisNodes(self, obj, expl, lastStage, ref, st->unk18) == 0) {
+                if (expl && st->debrisCount != 0 &&
+                    BGSDestructibleObjectForm_SpawnDebrisAtDebrisNodes(self, obj, expl, lastStage, ref, st->debrisCount) == 0) {
                     PointCopy pos = ref->data.location;
                     TESObjectCELL* base = (TESObjectCELL*)(*(void**)&ref->parentCell);
                     float f = ref->GetScale();
-                    BGSDebris_SpawnDebris(st->expl, base, &pos.x, st->unk18, f);
+                    BGSDebris_SpawnDebris(st->expl, base, &pos.x, st->debrisCount, f);
                 }
                 Opaque_1401d36e0_debris* debris = (Opaque_1401d36e0_debris*)st->debris;
                 if (debris && BGSDestructibleObjectForm_SpawnExplosionsAtBlastNodes(self, obj, debris, lastStage, ref) == 0) {
@@ -666,7 +666,7 @@ void BGSDestructibleObjectForm::DamageObject(TESObjectREFR* ref, float dmg, bool
                     float xx = range * randomX + boundCenterX;
                     char* ex = ((GetFn)(*(const TESObjectREFR_vtbl**)ref)->AsProjectile)(ref);  // class: GUESS (confidence: medium) (read, not recorded)
                     if (ex) {
-                        unsigned id = ((Struct_1401d36e0_ex*)ex)->unk128;
+                        unsigned id = ((Struct_1401d36e0_ex*)ex)->sourceHandle;
                         SP sp;
                         BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&id, &sp.p);
                         SpawnInfo s;
@@ -718,17 +718,17 @@ void BGSDestructibleObjectForm::DamageObject(TESObjectREFR* ref, float dmg, bool
                 sc = 0.0f;
                 damageStageList = (Struct_1401d36e0_dd2*)self->sourceFiles.array;
                 unsigned char nm = newPct;
-                float acc = (float)(int)nm * (float)(unsigned long long)damageStageList->unk00 * 0.0099999998f;
+                float acc = (float)(int)nm * (float)(unsigned long long)damageStageList->maxHealth * 0.0099999998f;
                 unsigned prevCnt = 0;
                 unsigned si = 0;
-                if (damageStageList->unk04 != 0) {
+                if (damageStageList->stageCount != 0) {
                     for (;;) {
-                        Struct_1401d36e0_st* st = (Struct_1401d36e0_st*)((char**)damageStageList->unk08)[si];
-                        unsigned char thr = st->unk01;
+                        Struct_1401d36e0_st* st = (Struct_1401d36e0_st*)((char**)damageStageList->stages)[si];
+                        unsigned char thr = st->healthPercent;
                         if (thr < nm) {
                             if (prevCnt == 0)
                                 break;
-                            float cur = (float)(unsigned long long)damageStageList->unk00 * (float)(int)thr * 0.0099999998f;
+                            float cur = (float)(unsigned long long)damageStageList->maxHealth * (float)(int)thr * 0.0099999998f;
                             acc = (acc - cur) / (float)(unsigned long long)prevCnt;
                             sc = sc + acc;
                             acc = cur;
@@ -745,7 +745,7 @@ void BGSDestructibleObjectForm::DamageObject(TESObjectREFR* ref, float dmg, bool
                         prevCnt = st->count;
                         ++si;
                         damageStageList = (Struct_1401d36e0_dd2*)self->sourceFiles.array;
-                        if (si >= damageStageList->unk04)
+                        if (si >= damageStageList->stageCount)
                             break;
                     }
                 }
@@ -760,16 +760,16 @@ void BGSDestructibleObjectForm::DamageObject(TESObjectREFR* ref, float dmg, bool
                     queueNode = true;
             }
             if (queueNode) {
-                CombatThreatMap_AddThreat_64710(((Struct_1401d36e0_pCombatManager*)pCombatManager)->unk28, ref, node, sc);
+                CombatThreatMap_AddThreat_64710(((Struct_1401d36e0_pCombatManager*)pCombatManager)->threatMap, ref, node, sc);
             } else {
                 Struct_140864710* outNode = node;
                 float r = sub_1401d5de0(self, newPct, fDangerousObjectExplosionRadius, fDangerousObjectExplosionDamage, (void**)&outNode);
                 if (r != -1.0f && (newHealthClamped - r) < fCombatThreatDangerousObjectHealth)
                     sc = fCombatThreatExplosiveObjectThreatTime;
                 if (sc != -1.0f)
-                    CombatThreatMap_AddThreat_64710(((Struct_1401d36e0_pCombatManager*)pCombatManager)->unk28, ref, outNode, sc);
+                    CombatThreatMap_AddThreat_64710(((Struct_1401d36e0_pCombatManager*)pCombatManager)->threatMap, ref, outNode, sc);
                 else
-                    CombatThreatMap_RemoveThreat(((Struct_1401d36e0_pCombatManager*)pCombatManager)->unk28, ref);
+                    CombatThreatMap_RemoveThreat(((Struct_1401d36e0_pCombatManager*)pCombatManager)->threatMap, ref);
             }
 
             if (stB > stA) {
@@ -784,7 +784,7 @@ void BGSDestructibleObjectForm::DamageObject(TESObjectREFR* ref, float dmg, bool
                 } e;
                 e.p = sp.p;
                 if (e.p)
-                    _InterlockedIncrement((volatile long*)&((Struct_1401d36e0_p*)e.p)->unk28[0]);
+                    _InterlockedIncrement((volatile long*)&((Struct_1401d36e0_p*)e.p)->refCount[0]);
                 e.a = stA;
                 e.b = stB;
                 BSTEventSource_SendEvent_d6b10(g_BGSDestructibleObjectForm_DamageObject_data, &e);

@@ -17,25 +17,25 @@ struct Struct_14126eab0_a1 {
     unsigned char unk5F8[0x68];         // 5F8  src: SHAPE (embedded object: address only)
     unsigned char unk660[0x48];         // 660  src: SHAPE (embedded object: address only)
     unsigned char unk6A8[0x48];         // 6A8  src: SHAPE (embedded object: address only)
-    unsigned char unk6F0[0x48];         // 6F0  src: SHAPE (embedded object: address only)
-    bool unk738;                        // 738
+    unsigned char optionalText[0x48];         // 6F0  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    bool hasOptionalText;                        // 738  src: GUESS (low)
     unsigned char _pad_739[0x7];
-    unsigned char unk740[0x48];         // 740  src: SHAPE (embedded object: address only)
-    bool unk788;                        // 788
+    unsigned char extraText[0x48];         // 740  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    bool hasExtraText;                        // 788  src: GUESS (low)
     unsigned char _pad_789[0x17];
-    unsigned char unk7A0[0x8];          // 7A0  src: SHAPE (embedded object: address only)
-    bool unk7A8;                        // 7A8
+    unsigned char firstOptional[0x8];          // 7A0  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    bool hasFirstOptional;                        // 7A8  src: GUESS (medium)
     unsigned char _pad_7A9[0x7];
-    unsigned char unk7B0[0x8];          // 7B0  src: SHAPE (embedded object: address only)
-    bool unk7B8;                        // 7B8
+    unsigned char secondOptional[0x8];          // 7B0  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    bool hasSecondOptional;                        // 7B8  src: GUESS (medium)
     unsigned char _pad_7B9[0x1F];
     unsigned char unk7D8[0x140];        // 7D8  src: SHAPE (embedded object: address only)
     unsigned char unk918[0x2A0];        // 918  src: SHAPE (embedded object: address only)
-    unsigned char unkBB8[0x1A0];        // BB8  src: SHAPE (embedded object: address only)
-    unsigned char unkD58[0x68];         // D58  src: SHAPE (embedded object: address only)
-    unsigned char unkDC0[0x5B8];        // DC0  src: SHAPE (embedded object: address only)
+    unsigned char secondBuffer[0x1A0];        // BB8  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char firstBuffer[0x68];         // D58  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char accountRecord[0x5B8];        // DC0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char unk1378[0xA0];        // 1378  src: SHAPE (embedded object: address only)
-    unsigned char unk1418[0x8];         // 1418  src: SHAPE (embedded object: address only)
+    unsigned char entries[0x8];         // 1418  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_14126eab0_a1) == 0x1420, "Struct_14126eab0_a1 layout");
 }
@@ -69,16 +69,16 @@ __forceinline void FreeArr(unsigned long long* v) {
 
 extern "C" void sub_14126eab0(Struct_14126eab0_a1* service /* src: GUESS (low) */) {
     try {
-        bnet_FixedVector_clear_745d0(&service->unk1418);
-        std_vector_dtor_73de0(&service->unk1418);
+        bnet_FixedVector_clear_745d0(&service->entries);
+        std_vector_dtor_73de0(&service->entries);
         {
             unsigned long long* v = (unsigned long long*)&service->unk1378;
             if (v[0])
                 FreeArr(v);
         }
-        bnet_AccountRecord_dtor(&service->unkDC0);
-        bnet_Buffer_Close_6dff0(&service->unkD58);
-        bnet_Buffer_Close_6ded0(&service->unkBB8);
+        bnet_AccountRecord_dtor(&service->accountRecord);
+        bnet_Buffer_Close_6dff0(&service->firstBuffer);
+        bnet_Buffer_Close_6ded0(&service->secondBuffer);
         {
             unsigned long long* v = (unsigned long long*)&service->unk918;
             bnet_FixedVector_clear_74520(v);
@@ -95,21 +95,21 @@ extern "C" void sub_14126eab0(Struct_14126eab0_a1* service /* src: GUESS (low) *
                 FreeArr(v);
             }
         }
-        if (service->unk7B8)
-            bnet_Optional_Reset_Checked8(&service->unk7B0);
-        if (service->unk7A8)
-            bnet_Optional_Reset_Checked8(&service->unk7A0);
-        if (service->unk788) {
-            unsigned long long* v = (unsigned long long*)&service->unk740;
+        if (service->hasSecondOptional)
+            bnet_Optional_Reset_Checked8(&service->secondOptional);
+        if (service->hasFirstOptional)
+            bnet_Optional_Reset_Checked8(&service->firstOptional);
+        if (service->hasExtraText) {
+            unsigned long long* v = (unsigned long long*)&service->extraText;
             if (v[0])
                 FreeArr(v);
-            service->unk788 = false;
+            service->hasExtraText = false;
         }
-        if (service->unk738) {
-            unsigned long long* v = (unsigned long long*)&service->unk6F0;
+        if (service->hasOptionalText) {
+            unsigned long long* v = (unsigned long long*)&service->optionalText;
             if (v[0])
                 FreeArr(v);
-            service->unk738 = false;
+            service->hasOptionalText = false;
         }
         {
             unsigned long long* v = (unsigned long long*)&service->unk6A8;

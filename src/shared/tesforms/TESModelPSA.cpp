@@ -17,8 +17,8 @@ struct Struct_140389c40_self {
     unsigned char _pad_8[0x10];
     unsigned char unk18[0x8];           // 18
     unsigned long long unk20;           // 20
-    unsigned char unk28[0x28];          // 28
-    unsigned char unk50[0x28];          // 50
+    unsigned char baseModel[0x28];          // 28  src: GUESS (medium)
+    unsigned char animModel[0x28];          // 50  src: GUESS (medium)
     unsigned int unk78;                 // 78
     unsigned char _pad_7C[0x2];
     unsigned char unk7E[0x4];           // 7E
@@ -92,8 +92,8 @@ TESModelPSA* TESModelPSA::BodyPartModels() {
     (void)firstSubobject;
     self->unk20 = 0;
 
-    ModelBase* baseModel = new ((char*)&self->unk28) ModelBase();  // src: GUESS (low)
-    ModelPSA* animModel = new ((char*)&self->unk50) ModelPSA();  // src: GUESS (low)
+    ModelBase* baseModel = new ((char*)&self->baseModel) ModelBase();  // src: GUESS (low)
+    ModelPSA* animModel = new ((char*)&self->animModel) ModelPSA();  // src: GUESS (low)
 
     *(uint64_t*)&self->unkBC = 0;
     *(uint64_t*)&self->unkC4 = 0;

@@ -8,9 +8,9 @@ namespace {
 // Struct_1414666b0_unk40: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1414666b0_unk40 {
     unsigned char _pad_0[0x78];
-    unsigned long long unk78;  // 78
+    unsigned long long operationId;  // 78  src: GUESS (medium)
     unsigned char _pad_80[0x10];
-    unsigned long long unk90;  // 90
+    unsigned long long errorCode;  // 90  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414666b0_unk40) == 0x98, "Struct_1414666b0_unk40 layout");
 }
@@ -21,16 +21,16 @@ struct Struct_1414666b0_a1 {
     unsigned char _pad_0[0x18];
     void* sock;  // 18  src: GUESS (low)
     unsigned char _pad_20[0x8];
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
-    unsigned long long unk30;           // 30
-    unsigned char unk38[0x8];           // 38  src: SHAPE (embedded object: address only)
-    char* unk40;                        // 40
+    unsigned char receiveArgs[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned long long receiveSize;           // 30  src: GUESS (medium)
+    unsigned char queueSet[0x8];           // 38  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    char* job;                        // 40  src: GUESS (medium)
     unsigned char _pad_48[0x8];
     unsigned char unk50[0x10];          // 50  src: SHAPE (embedded object: address only)
-    unsigned char unk60[0x8];           // 60  src: SHAPE (embedded object: address only)
-    unsigned long long unk68;           // 68
+    unsigned char proxy[0x8];           // 60  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned long long operationId;           // 68  src: GUESS (medium)
     unsigned char _pad_70[0x18];
-    unsigned char unk88;  // 88
+    unsigned char isDone;  // 88  src: GUESS (low)
     unsigned char _pad_89[0x7];
 };
 static_assert(sizeof(Struct_1414666b0_a1) == 0x90, "Struct_1414666b0_a1 layout");
@@ -129,45 +129,45 @@ struct DeleterPtr {
 extern "C" void sub_1414666b0(Struct_1414666b0_a1* self /* src: GUESS (medium) */) {
     void* sock = self->sock;
     if (!(*(SocketVtbl**)sock)->IsTerminated(sock)) {
-        Val16 receiveArgs = *(Val16*)&self->unk28;
+        Val16 receiveArgs = *(Val16*)&self->receiveArgs;
         void* s = self->sock;
-        Proxy p = (*(SocketVtbl**)s)->BeginReceive(s, receiveArgs, &self->unk38, self->unk40, &self->unk50);
-        bnet_MoveListNode_Locked(&self->unk60, &p);
+        Proxy p = (*(SocketVtbl**)s)->BeginReceive(s, receiveArgs, &self->queueSet, self->job, &self->unk50);
+        bnet_MoveListNode_Locked(&self->proxy, &p);
 
         if (!bnet_Logger_IsMuted(g_bnet_WebSocketJob_CheckReceiveFrame_index, 0)) {
             if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_WebSocketJob_CheckReceiveFrame_index) <= 0) {
                 bnet_Log_BDK_Network_f8170(
                     nullptr,
                     "WebSocket - Handshake: Receiving %zu (WebSocketJob OperationId : %llu)",
-                    self->unk30,
-                    self->unk68);
+                    self->receiveSize,
+                    self->operationId);
             }
             if (bnet_Logger_GoesToReport(0, g_bnet_WebSocketJob_CheckReceiveFrame_index)) {
                 bnet_ReportLog_bdk_network_f81e0(
                     nullptr,
                     "WebSocket - Handshake: Receiving %zu (WebSocketJob OperationId : %llu)",
-                    self->unk30,
-                    self->unk68);
+                    self->receiveSize,
+                    self->operationId);
             }
         }
     } else {
         {
             Proxy p;
             Proxy* res = bnet_AsyncOperationProxy_AsyncOperationProxy_Failed(&p, (void*)0x2000000000013ULL);
-            bnet_MoveListNode_Locked(&self->unk60, res);
+            bnet_MoveListNode_Locked(&self->proxy, res);
         }
-        self->unk88 = 1;
-        ((Struct_1414666b0_unk40*)self->unk40)->unk78 = self->unk68;
-        ((Struct_1414666b0_unk40*)self->unk40)->unk90 = 0x2000000000013ULL;
+        self->isDone = 1;
+        ((Struct_1414666b0_unk40*)self->job)->operationId = self->operationId;
+        ((Struct_1414666b0_unk40*)self->job)->errorCode = 0x2000000000013ULL;
 
         {
             StrTemp str("Socket was terminated during handshake receive initialization.");
-            FixedString_FixedString_Copy_627a0((long long)(self->unk40 + 0x98), (long long)&str);
+            FixedString_FixedString_Copy_627a0((long long)(self->job + 0x98), (long long)&str);
         }
 
         {
-            DeleterPtr dp((DeleterPtr*)&self->unk40);
-            bnet_JobQueueSet_Push_dd9e0((char**)&self->unk38, (long long*)&dp);
+            DeleterPtr dp((DeleterPtr*)&self->job);
+            bnet_JobQueueSet_Push_dd9e0((char**)&self->queueSet, (long long*)&dp);
         }
 
         if (!bnet_Logger_IsMuted(g_bnet_WebSocketJob_CheckReceiveFrame_index, 0)) {
@@ -175,13 +175,13 @@ extern "C" void sub_1414666b0(Struct_1414666b0_a1* self /* src: GUESS (medium) *
                 bnet_Log_BDK_Network_f8170(
                     nullptr,
                     "WebSocket - Handshake receive cancelled due to socket termination. OperationId: %llu)",
-                    self->unk68);
+                    self->operationId);
             }
             if (bnet_Logger_GoesToReport(0, g_bnet_WebSocketJob_CheckReceiveFrame_index)) {
                 bnet_ReportLog_bdk_network_f81e0(
                     nullptr,
                     "WebSocket - Handshake receive cancelled due to socket termination. OperationId: %llu)",
-                    self->unk68);
+                    self->operationId);
             }
         }
     }

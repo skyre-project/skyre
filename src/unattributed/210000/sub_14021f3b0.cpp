@@ -35,7 +35,7 @@ namespace {
 // Struct_14021f3b0_tbl: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14021f3b0_tbl {
     unsigned char _pad_0[0x20];
-    void* unk20;  // 20
+    void* model;  // 20  src: GUESS (low)
 };
 }
 
@@ -43,7 +43,7 @@ namespace {
 // Struct_14021f3b0_extraData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14021f3b0_extraData {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char nodeName[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14021f3b0_extraData) == 0x20, "Struct_14021f3b0_extraData layout");
 }
@@ -52,7 +52,7 @@ namespace {
 // Struct_14021f3b0_s: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14021f3b0_s {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char modelPath[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_14021f3b0_s) == 0x10, "Struct_14021f3b0_s layout");
 }
@@ -61,7 +61,7 @@ namespace {
 // Struct_14021f3b0_typedObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14021f3b0_typedObj {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char nodeName[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14021f3b0_typedObj) == 0x20, "Struct_14021f3b0_typedObj layout");
 }
@@ -70,7 +70,7 @@ namespace {
 // Struct_14021f3b0_unk00_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14021f3b0_unk00_el {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* equippedForm;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x60];
 };
 static_assert(sizeof(Struct_14021f3b0_unk00_el) == 0x78, "Struct_14021f3b0_unk00_el layout");
@@ -80,9 +80,9 @@ namespace {
 // Struct_14021f3b0_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14021f3b0_unk00 {
     unsigned char _pad_0[0xF10];
-    char* unkF10;  // F10
+    char* lightForm;  // F10  src: GUESS (medium)
     unsigned char _pad_F18[0x1858];
-    int unk2770;  // 2770
+    int ownerHandle;  // 2770  src: GUESS (medium)
     unsigned char _pad_2774[0x4];
 };
 static_assert(sizeof(Struct_14021f3b0_unk00) == 0x2778, "Struct_14021f3b0_unk00 layout");
@@ -92,7 +92,7 @@ namespace {
 // Struct_14021f3b0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14021f3b0_p {
     unsigned char _pad_0[0x1A];
-    unsigned char unk1A;  // 1A
+    unsigned char formType;  // 1A  src: GUESS (low) (field of TESObjectREFR)
 };
 static_assert(sizeof(Struct_14021f3b0_p) == 0x1B, "Struct_14021f3b0_p layout");
 }
@@ -109,7 +109,7 @@ static_assert(sizeof(Struct_14021f3b0_rtti) == 0x10, "Struct_14021f3b0_rtti layo
 namespace {
 // Struct_14021f3b0_slotMgr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14021f3b0_slotMgr {
-    void* unk00;  // 00
+    void* biped;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14021f3b0_slotMgr) == 0x8, "Struct_14021f3b0_slotMgr layout");
 }
@@ -118,7 +118,7 @@ namespace {
 // Struct_14021f3b0_equipRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14021f3b0_equipRef {
     unsigned char _pad_0[0xCC];
-    unsigned int unkCC;  // CC
+    unsigned int stateFlags;  // CC  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14021f3b0_equipRef) == 0xD0, "Struct_14021f3b0_equipRef layout");
 }
@@ -126,9 +126,9 @@ static_assert(sizeof(Struct_14021f3b0_equipRef) == 0xD0, "Struct_14021f3b0_equip
 namespace {
 // Struct_14021f3b0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14021f3b0_entry {
-    void* unk00;  // 00
+    void* item;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    Struct_14021f3b0_s* unk10;  // 10
+    Struct_14021f3b0_s* model;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14021f3b0_entry) == 0x18, "Struct_14021f3b0_entry layout");
 }
@@ -216,8 +216,8 @@ extern "C" void sub_14021f3b0(NiNode* self /* src: GUESS (low) */, BSFadeNode* n
     bool attachedByType = false;  // src: GUESS (low)
 
     Struct_14021f3b0_slotMgr* slotMgr = (Struct_14021f3b0_slotMgr*)((void***)g_pPlayer->GetBiped1(true));  // src: GUESS (low)
-    char* prevHandle = (char*)slotTable->unk00;  // src: GUESS (low)
-    void* defaultHandle = slotMgr->unk00;  // src: GUESS (low)
+    char* prevHandle = (char*)slotTable->biped;  // src: GUESS (low)
+    void* defaultHandle = slotMgr->biped;  // src: GUESS (low)
     intptr_t slotIdx = equipSlot;  // src: GUESS (low)
 
     char* extraObj = nullptr;  // src: GUESS (low)
@@ -236,16 +236,16 @@ extern "C" void sub_14021f3b0(NiNode* self /* src: GUESS (low) */, BSFadeNode* n
         Struct_14021f3b0_typedObj* typedObj = (Struct_14021f3b0_typedObj*)(isType ? extraObj : nullptr);  // src: GUESS (low)
         if (typedObj) {
             Struct_14021f3b0_equipRef* equipRef = nullptr;  // src: GUESS (low)
-            if ((char*)slotTable->unk00) {
-                equipSlot = ((Struct_14021f3b0_unk00*)slotTable->unk00)->unk2770;
+            if ((char*)slotTable->biped) {
+                equipSlot = ((Struct_14021f3b0_unk00*)slotTable->biped)->ownerHandle;
                 HandlePtr handleA;  // src: GUESS (low)
                 BSPointerHandleManagerInterface_GetSmartPointer_7ed00((unsigned*)&equipSlot, &handleA.p);  // src: GUESS (low)
-                if (handleA.p && ((Struct_14021f3b0_p*)handleA.p)->unk1A == 0x3E) {
+                if (handleA.p && ((Struct_14021f3b0_p*)handleA.p)->formType == 0x3E) {
                     equipRef = (Struct_14021f3b0_equipRef*)handleA.p;
                 }
             }
             if ((int)slotIdx == 0x20) {
-                char* lightForm = ((Struct_14021f3b0_unk00*)slotTable->unk00)->unkF10;
+                char* lightForm = ((Struct_14021f3b0_unk00*)slotTable->biped)->lightForm;
                 if (lightForm && ((TESObjectLIGH*)lightForm)->formType == 0x1F) {
                     void* key = (char*)(char*)&FixedStrings_GetSingleton()->weapon;
                     ownerCopy = (char*)self;
@@ -255,12 +255,12 @@ extern "C" void sub_14021f3b0(NiNode* self /* src: GUESS (low) */, BSFadeNode* n
             }
             if (equipRef) {
                 if ((int)slotIdx != -1 && (unsigned int)slotIdx == TESObjectREFR_GetRaceShieldBipedObject((char*)equipRef /* src: GUESS (low) */)) {
-                    char* entryObj = ((Struct_14021f3b0_unk00_el*)slotTable->unk00)[slotIdx].unk10;  // src: GUESS (low)
+                    char* entryObj = ((Struct_14021f3b0_unk00_el*)slotTable->biped)[slotIdx].equippedForm;  // src: GUESS (low)
                     if (entryObj && ((TESObjectWEAP*)entryObj)->formType == 0x29) {
                         void* key = (char*)(char*)&FixedStrings_GetSingleton()->shield;
                         ownerCopy = (char*)self;
                         slotNode = BSUtilities_GetObjectByName((Obj*)self, key, true);
-                        if ((equipRef->unkCC & 0xE0u) < 0x60u)
+                        if ((equipRef->stateFlags & 0xE0u) < 0x60u)
                             node->flags |= 1u;
                         else
                             node->flags &= ~1u;
@@ -272,7 +272,7 @@ extern "C" void sub_14021f3b0(NiNode* self /* src: GUESS (low) */, BSFadeNode* n
                     void* key = (char*)(char*)&FixedStrings_GetSingleton()->weapon;
                     ownerCopy = (char*)self;
                     slotNode = BSUtilities_GetObjectByName((Obj*)self, key, true);
-                    if ((equipRef->unkCC & 0xE0u) < 0x60u)
+                    if ((equipRef->stateFlags & 0xE0u) < 0x60u)
                         node->flags |= 1u;
                     else
                         node->flags &= ~1u;
@@ -280,19 +280,19 @@ extern "C" void sub_14021f3b0(NiNode* self /* src: GUESS (low) */, BSFadeNode* n
                 }
             }
             ownerCopy = (char*)self;
-            slotNode = BSUtilities_GetObjectByName((Obj*)self, (char*)&typedObj->unk18, true);  // src: GUESS (low)
+            slotNode = BSUtilities_GetObjectByName((Obj*)self, (char*)&typedObj->nodeName, true);  // src: GUESS (low)
         }
     } else {
         if ((int)slotIdx != -1) {
-            char* tbl = (char*)slotTable->unk00;
+            char* tbl = (char*)slotTable->biped;
             if (tbl) {
                 intptr_t off = slotIdx * 0x78;
-                if (((Struct_14021f3b0_tbl*)((char*)tbl + off))->unk20 != nullptr) {
+                if (((Struct_14021f3b0_tbl*)((char*)tbl + off))->model != nullptr) {
                     Struct_14021f3b0_entry* entry = (Struct_14021f3b0_entry*)(tbl + off + 0x10);
                     if (entry) {
-                        Struct_14021f3b0_s* s = entry->unk10;
-                        if (s && (unsigned int)BSFixedString_length((char* const*)&s->unk08)) {
-                            char* obj = (char*)entry->unk00;
+                        Struct_14021f3b0_s* s = entry->model;
+                        if (s && (unsigned int)BSFixedString_length((char* const*)&s->modelPath)) {
+                            char* obj = (char*)entry->item;
                             if (obj && g_BGSBipedModelList_ResolveListFormRef_flag == 0) {
                                 g_BGSBipedModelList_ResolveListFormRef_flag = 1;
                                 ((TESForm*)obj)->GetFormEditorID();  // class: GUESS (confidence: medium) (read, not recorded)
@@ -354,7 +354,7 @@ LABEL_49:
                 extraData = (Struct_14021f3b0_extraData*)extraNode->GetExtraData((long long*)&fs.s);  // src: GUESS (low)
             }
             if (extraData) {
-                NiNode* parentNode = BSUtilities_GetObjectByName((Obj*)ownerCopy, (char*)&extraData->unk18, true);  // src: GUESS (low)
+                NiNode* parentNode = BSUtilities_GetObjectByName((Obj*)ownerCopy, (char*)&extraData->nodeName, true);  // src: GUESS (low)
                 if (parentNode) {
                     parentNode->AttachChild((NiAVObject*)extraNode, true);
                 }
@@ -372,8 +372,8 @@ LABEL_49:
         HandlePtr handleB;  // src: GUESS (low)
         BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&handleId, &handleB.p);  // src: GUESS (low)
         TESObjectREFR* wornRef;  // src: GUESS (low)
-        if ((char*)slotTable->unk00) {
-            unsigned int handleId2 = *(unsigned int*)&((Struct_14021f3b0_unk00*)slotTable->unk00)->unk2770;  // src: GUESS (low)
+        if ((char*)slotTable->biped) {
+            unsigned int handleId2 = *(unsigned int*)&((Struct_14021f3b0_unk00*)slotTable->biped)->ownerHandle;  // src: GUESS (low)
             BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&handleId2, &handleB.p);  // src: GUESS (low)
             wornRef = (TESObjectREFR*)handleB.p;
             if (wornRef) {

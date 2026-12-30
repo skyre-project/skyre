@@ -22,7 +22,7 @@ namespace {
 // Struct_1414d9830_a10: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1414d9830_a10 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08
+    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
 };
 }
 
@@ -37,7 +37,7 @@ namespace {
 // Struct_1414d9830_unk41: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1414d9830_unk41 {
     unsigned char _pad_0[0x3];
-    unsigned char unk03;  // 03
+    unsigned char functionFlags;  // 03  src: GUESS (medium)
 };
 }
 
@@ -55,21 +55,21 @@ namespace {
 // Struct_1414d9830_rec: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1414d9830_rec {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // +08
-    unsigned char unk10[0x8];  // +10
-    unsigned char unk18[0x18];          // 18  src: SHAPE (embedded object: address only)
+    unsigned char scriptName[0x8];  // +08  src: GUESS (medium)
+    unsigned char stateName[0x8];  // +10  src: GUESS (medium)
+    unsigned char returnType[0x18];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char unk30;                // 30
     unsigned char _pad_31[0x3];
-    int unk34;                          // 34
-    int unk38;                          // 38
+    int functionType;                          // 34  src: GUESS (low)
+    int functionFlags;                          // 38  src: GUESS (low)
     unsigned char _pad_3C[0x4];
-    unsigned char unk40[0x8];  // +40
-    unsigned char unk48[0x10];  // +48
+    unsigned char docString[0x8];  // +40  src: GUESS (medium)
+    unsigned char instructions[0x10];  // +48  src: GUESS (medium)
     unsigned char unk58[0x8];  // +58
-    unsigned char unk60[0x8];           // 60  src: SHAPE (embedded object: address only)
-    unsigned char unk68[0x8];           // 68  src: SHAPE (embedded object: address only)
-    int unk70;                          // 70
-    int unk74;                          // 74
+    unsigned char arrayHeap[0x8];           // 60  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char elements[0x8];           // 68  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    int elementCapacity;                          // 70  src: GUESS (low)
+    int elementCount;                          // 74  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414d9830_rec) == 0x78, "Struct_1414d9830_rec layout");
 }
@@ -77,11 +77,11 @@ static_assert(sizeof(Struct_1414d9830_rec) == 0x78, "Struct_1414d9830_rec layout
 namespace {
 // Struct_1414d9830_v30: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1414d9830_v30 {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
-    int unk10;                          // 10
+    unsigned long long arrayHeap;           // 00  src: GUESS (low)
+    unsigned long long elements;           // 08  src: GUESS (low)
+    int elementCapacity;                          // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
-    int unk18;  // 18
+    int elementCount;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1414d9830_v30) == 0x20, "Struct_1414d9830_v30 layout");
@@ -147,7 +147,7 @@ extern "C" unsigned char sub_1414d9830(Struct_1414a1170* self, long long* other 
     Q oldFunction = *outFunction;
     if (oldFunction) {
         *outFunction = 0;
-        if (_InterlockedExchangeAdd((volatile long*)&((Struct_1414d9830_a10*)oldFunction)->unk08[0], -1) == 1) ((PolymorphicObject*)oldFunction)->DeletingDtor(1);
+        if (_InterlockedExchangeAdd((volatile long*)&((Struct_1414d9830_a10*)oldFunction)->refCount[0], -1) == 1) ((PolymorphicObject*)oldFunction)->DeletingDtor(1);
     }
     if (ok) {
         unsigned unk38 = self->unk38;
@@ -208,7 +208,7 @@ extern "C" unsigned char sub_1414d9830(Struct_1414a1170* self, long long* other 
                     BSScript_ParameterArray_Init((int*)object + 0xC);
                     *((unsigned char*)object->unk40) = unk11;
                     *((unsigned char*)object->unk41) = 0;
-                    *(int*)&((Struct_1414d9830_unk41*)object->unk41)->unk03 = functionFlags;
+                    *(int*)&((Struct_1414d9830_unk41*)object->unk41)->functionFlags = functionFlags;
                     BSFixedString_ctor_b1040((Q*)object + 9, &docString);
                     BSScript_Internal_VDescTable_Adopt((int*)object + 0xC, buffer);
                 } else {
@@ -259,46 +259,46 @@ extern "C" unsigned char sub_1414d9830(Struct_1414a1170* self, long long* other 
                 unsigned char rec[0x80];  // src: GUESS (medium) function record being built
                 BSScript_Internal_ScriptFunction_CreationParameters_ctor(rec);
                 BSFixedString_assign_b11e0(rec + 0x00, functionNameRef);
-                BSFixedString_assign_b11e0((char*)&((Struct_1414d9830_rec*)rec)->unk08[0], scriptNameRef);
-                BSFixedString_assign_b11e0((char*)&((Struct_1414d9830_rec*)rec)->unk10[0], stateName);
-                *(Q*)((Struct_1414d9830_rec*)rec)->unk18 = outVal[0];
-                BSScript_Internal_VDescTable_Adopt((char*)&((Struct_1414d9830_rec*)rec)->unk18[8], &params);
+                BSFixedString_assign_b11e0((char*)&((Struct_1414d9830_rec*)rec)->scriptName[0], scriptNameRef);
+                BSFixedString_assign_b11e0((char*)&((Struct_1414d9830_rec*)rec)->stateName[0], stateName);
+                *(Q*)((Struct_1414d9830_rec*)rec)->returnType = outVal[0];
+                BSScript_Internal_VDescTable_Adopt((char*)&((Struct_1414d9830_rec*)rec)->returnType[8], &params);
                 BSFixedString_assign_b11e0((char*)&((Struct_1414d9830_rec*)rec)->unk58[0], other);
                 ((Struct_1414d9830_rec*)rec)->unk30 = self->unk11;
-                ((Struct_1414d9830_rec*)rec)->unk34 = self->unk14;
-                ((Struct_1414d9830_rec*)rec)->unk38 = self->unk18;
-                BSFixedString_assign_b11e0((char*)&((Struct_1414d9830_rec*)rec)->unk40[0], (void*)&self->docString[0]);
-                BSScript_UnlinkedTypes_InstructionStream_BuildLinkedStreamAndClearSelf((unsigned long long)&self->scrapHeap, (char*)&((Struct_1414d9830_rec*)rec)->unk48[0]);
+                ((Struct_1414d9830_rec*)rec)->functionType = self->unk14;
+                ((Struct_1414d9830_rec*)rec)->functionFlags = self->unk18;
+                BSFixedString_assign_b11e0((char*)&((Struct_1414d9830_rec*)rec)->docString[0], (void*)&self->docString[0]);
+                BSScript_UnlinkedTypes_InstructionStream_BuildLinkedStreamAndClearSelf((unsigned long long)&self->scrapHeap, (char*)&((Struct_1414d9830_rec*)rec)->instructions[0]);
                 Struct_1414d9830_v30* copy = previousRecord;
                 if (copy) {
-                    int unk18 = copy->unk18;
-                    copy->unk18 = ((Struct_1414d9830_rec*)rec)->unk74;
-                    ((Struct_1414d9830_rec*)rec)->unk74 = unk18;
-                    Q unk00 = copy->unk00;
-                    copy->unk00 = *(Q*)((Struct_1414d9830_rec*)rec)->unk60;
-                    *(Q*)((Struct_1414d9830_rec*)rec)->unk60 = unk00;
-                    Q unk08 = copy->unk08;
-                    copy->unk08 = *(Q*)((Struct_1414d9830_rec*)rec)->unk68;
-                    *(Q*)((Struct_1414d9830_rec*)rec)->unk68 = unk08;
-                    int unk10 = copy->unk10;
-                    copy->unk10 = ((Struct_1414d9830_rec*)rec)->unk70;
-                    ((Struct_1414d9830_rec*)rec)->unk70 = unk10;
+                    int unk18 = copy->elementCount;
+                    copy->elementCount = ((Struct_1414d9830_rec*)rec)->elementCount;
+                    ((Struct_1414d9830_rec*)rec)->elementCount = unk18;
+                    Q unk00 = copy->arrayHeap;
+                    copy->arrayHeap = *(Q*)((Struct_1414d9830_rec*)rec)->arrayHeap;
+                    *(Q*)((Struct_1414d9830_rec*)rec)->arrayHeap = unk00;
+                    Q unk08 = copy->elements;
+                    copy->elements = *(Q*)((Struct_1414d9830_rec*)rec)->elements;
+                    *(Q*)((Struct_1414d9830_rec*)rec)->elements = unk08;
+                    int unk10 = copy->elementCapacity;
+                    copy->elementCapacity = ((Struct_1414d9830_rec*)rec)->elementCapacity;
+                    ((Struct_1414d9830_rec*)rec)->elementCapacity = unk10;
                 }
                 if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
                 BSScript__Internal__ScriptFunction* scriptFunction = (BSScript__Internal__ScriptFunction*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x80, 0, 0);
                 outVal[1] = (Q)scriptFunction;
                 if (scriptFunction) scriptFunction = scriptFunction->BSScript_Internal_ScriptFunction((char*)rec);
                 StoreRef(outFunction, (Q*)scriptFunction);
-                if (*(Q*)((Struct_1414d9830_rec*)rec)->unk68) {
-                    BSScrapArrayAllocator_Deallocate((char*)&((Struct_1414d9830_rec*)rec)->unk60[0]);
-                    ((Struct_1414d9830_rec*)rec)->unk74 = 0;
+                if (*(Q*)((Struct_1414d9830_rec*)rec)->elements) {
+                    BSScrapArrayAllocator_Deallocate((char*)&((Struct_1414d9830_rec*)rec)->arrayHeap[0]);
+                    ((Struct_1414d9830_rec*)rec)->elementCount = 0;
                 }
                 BSFixedString_Release((char*)&((Struct_1414d9830_rec*)rec)->unk58[0]);
-                BSScript_ByteCode_PackedInstructionStream_dtor((char*)&((Struct_1414d9830_rec*)rec)->unk48[0]);
-                BSFixedString_Release((char*)&((Struct_1414d9830_rec*)rec)->unk40[0]);
-                BSScript_Internal_VDescTable_RemoveTable((char*)&((Struct_1414d9830_rec*)rec)->unk18[8]);
-                BSFixedString_Release((char*)&((Struct_1414d9830_rec*)rec)->unk10[0]);
-                BSFixedString_Release((char*)&((Struct_1414d9830_rec*)rec)->unk08[0]);
+                BSScript_ByteCode_PackedInstructionStream_dtor((char*)&((Struct_1414d9830_rec*)rec)->instructions[0]);
+                BSFixedString_Release((char*)&((Struct_1414d9830_rec*)rec)->docString[0]);
+                BSScript_Internal_VDescTable_RemoveTable((char*)&((Struct_1414d9830_rec*)rec)->returnType[8]);
+                BSFixedString_Release((char*)&((Struct_1414d9830_rec*)rec)->stateName[0]);
+                BSFixedString_Release((char*)&((Struct_1414d9830_rec*)rec)->scriptName[0]);
                 BSFixedString_Release(rec + 0x00);
             }
         LABEL_47:

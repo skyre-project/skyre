@@ -17,7 +17,7 @@ namespace {
 // Struct_140d364b0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d364b0_p {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d364b0_p) == 0x14, "Struct_140d364b0_p layout");
 }
@@ -26,7 +26,7 @@ namespace {
 // Struct_140d364b0_nameObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d364b0_nameObj {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d364b0_nameObj) == 0x14, "Struct_140d364b0_nameObj layout");
 }
@@ -35,7 +35,7 @@ namespace {
 // Struct_140d364b0_fn: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d364b0_fn {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d364b0_fn) == 0x14, "Struct_140d364b0_fn layout");
 }
@@ -44,7 +44,7 @@ namespace {
 // Struct_140d364b0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d364b0_obj {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d364b0_obj) == 0x14, "Struct_140d364b0_obj layout");
 }
@@ -62,13 +62,13 @@ namespace {
 // Struct_140d364b0_env: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d364b0_env {
     unsigned char _pad_0[0x10];
-    void* unk10;                        // 10
-    long long unk18;                    // 18
-    unsigned long long unk20;           // 20
+    void* stackTop;                        // 10  src: GUESS (medium)
+    long long pageStart;                    // 18  src: GUESS (medium)
+    unsigned long long pageEnd;           // 20  src: GUESS (medium)
     unsigned char _pad_28[0x10];
-    int unk38;  // 38
+    int pageCount;  // 38  src: GUESS (medium)
     unsigned char _pad_3C[0xB4];
-    Struct_140d364b0_env_unkF0* unkF0;  // F0
+    Struct_140d364b0_env_unkF0* globalContext;  // F0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d364b0_env) == 0xF8, "Struct_140d364b0_env layout");
 }
@@ -126,24 +126,24 @@ extern "C" void sub_140d364b0(GFxASCharacter* target /* src: GUESS (medium) */, 
     Struct_140d364b0_env* env = (Struct_140d364b0_env*)((char* (*)(GFxASCharacter*))(*(const GFxASCharacter_vtbl**)target)->vf1C)(target);
     if (env) {
         long long scOffset = (scopeKind == 1) ? 0x2D0 : 0x2D8;
-        char* sc = (char*)env->unkF0;
+        char* sc = (char*)env->globalContext;
         Struct_140d364b0_nameObj* nameObj = (Struct_140d364b0_nameObj*)*(char**)(sc + scOffset);
         nameHold = (char*)nameObj;
-        ++nameObj->unk10;
+        ++nameObj->refCount;
 
         char* member = (char*)&target->unk98;
         if ((*(unsigned char (**)(char*, char*, char**, char*))(*(long long*)member + 0x58))(
-                member, (char*)&env->unkF0, &nameHold, funcVal)) {
+                member, (char*)&env->globalContext, &nameHold, funcVal)) {
             GASValue_ToFunction(funcVal, (long long*)&funcRef, 0);
             Struct_140d364b0_fn* fn = (Struct_140d364b0_fn*)funcRef.fn;
             if (fn) {
                 int nargs = 1;
-                if (env->unkF0->unk558 == 1) {
-                    *(long long*)&env->unk10 += 0x20;
-                    Struct_140d364b0_sp* sp = (Struct_140d364b0_sp*)env->unk10;
-                    if ((unsigned long long)sp >= env->unk20) {
-                        GASPagedStack_GASValue_32_PushPage((long long*)&env->unk10);
-                        sp = (Struct_140d364b0_sp*)env->unk10;
+                if (env->globalContext->unk558 == 1) {
+                    *(long long*)&env->stackTop += 0x20;
+                    Struct_140d364b0_sp* sp = (Struct_140d364b0_sp*)env->stackTop;
+                    if ((unsigned long long)sp >= env->pageEnd) {
+                        GASPagedStack_GASValue_32_PushPage((long long*)&env->stackTop);
+                        sp = (Struct_140d364b0_sp*)env->stackTop;
                     }
                     sp->argExtra = argExtra;
                     nargs = 2;
@@ -151,25 +151,25 @@ extern "C" void sub_140d364b0(GFxASCharacter* target /* src: GUESS (medium) */, 
                 }
                 if (argCharacter) {
                     char* charValue = (char*)GASValue_ctor_0bc90(&temp, (long long)argCharacter);
-                    *(long long*)&env->unk10 += 0x20;
-                    char* sp = (char*)env->unk10;
-                    if ((unsigned long long)sp >= env->unk20) {
-                        GASPagedStack_GASValue_32_PushPage((long long*)&env->unk10);
-                        sp = (char*)env->unk10;
+                    *(long long*)&env->stackTop += 0x20;
+                    char* sp = (char*)env->stackTop;
+                    if ((unsigned long long)sp >= env->pageEnd) {
+                        GASPagedStack_GASValue_32_PushPage((long long*)&env->stackTop);
+                        sp = (char*)env->stackTop;
                     }
                     GASValue_ctor_0b700(sp, charValue);
                     GASValue_dtor((char*)&temp);
                 } else {
-                    *(long long*)&env->unk10 += 0x20;
-                    char* sp = (char*)env->unk10;
-                    if ((unsigned long long)sp >= env->unk20) {
-                        GASPagedStack_GASValue_32_PushPage((long long*)&env->unk10);
-                        sp = (char*)env->unk10;
+                    *(long long*)&env->stackTop += 0x20;
+                    char* sp = (char*)env->stackTop;
+                    if ((unsigned long long)sp >= env->pageEnd) {
+                        GASPagedStack_GASValue_32_PushPage((long long*)&env->stackTop);
+                        sp = (char*)env->stackTop;
                     }
                     *sp = 1;
                 }
 
-                int firstArgIdx = (int)(((long long)env->unk10 - env->unk18) >> 5) - 0x20 + (env->unk38 << 5);
+                int firstArgIdx = (int)(((long long)env->stackTop - env->pageStart) >> 5) - 0x20 + (env->pageCount << 5);
                 returnVal[0] = 0;
                 GFxTaggedValueSlot* receiverVal = GASValue_ctor_0bc90(receiverSlot, (long long)target);
                 fnCall.vtbl = vtbl_141a23588;
@@ -190,9 +190,9 @@ extern "C" void sub_140d364b0(GFxASCharacter* target /* src: GUESS (medium) */, 
                     if ((fl & 2) == 0) {
                         Struct_140d364b0_p* p = (Struct_140d364b0_p*)temp.ref.fn;
                         if (p) {
-                            int rc = p->unk10;
+                            int rc = p->refCount;
                             if ((rc & 0x3FFFFFF) != 0) {
-                                p->unk10 = rc - 1;
+                                p->refCount = rc - 1;
                                 GRefCountBaseGC_323_ReleaseInternal((char*)p);
                                 fl = temp.ref.flags;
                             }
@@ -202,9 +202,9 @@ extern "C" void sub_140d364b0(GFxASCharacter* target /* src: GUESS (medium) */, 
                     if ((fl & 1) == 0) {
                         Struct_140d364b0_p* p = (Struct_140d364b0_p*)temp.ref.localFrame;
                         if (p) {
-                            int rc = p->unk10;
+                            int rc = p->refCount;
                             if ((rc & 0x3FFFFFF) != 0) {
-                                p->unk10 = rc - 1;
+                                p->refCount = rc - 1;
                                 GRefCountBaseGC_323_ReleaseInternal((char*)p);
                             }
                         }
@@ -217,10 +217,10 @@ extern "C" void sub_140d364b0(GFxASCharacter* target /* src: GUESS (medium) */, 
                 GASFnCall_dtor((char*)&fnCall);
                 GASValue_dtor(receiverSlot);
                 do {
-                    GASValue_dtor((char*)env->unk10);
-                    *(long long*)&env->unk10 -= 0x20;
-                    if ((unsigned long long)env->unk10 < (unsigned long long)env->unk18)
-                        GASPagedStack_GASValue_32_PopPage((long long*)&env->unk10);
+                    GASValue_dtor((char*)env->stackTop);
+                    *(long long*)&env->stackTop -= 0x20;
+                    if ((unsigned long long)env->stackTop < (unsigned long long)env->pageStart)
+                        GASPagedStack_GASValue_32_PopPage((long long*)&env->stackTop);
                     --nargs;
                 } while (nargs);
                 GASValue_dtor(returnVal);
@@ -230,9 +230,9 @@ extern "C" void sub_140d364b0(GFxASCharacter* target /* src: GUESS (medium) */, 
             unsigned char fl = funcRef.flags;
             if ((fl & 2) == 0) {
                 if (fn) {
-                    int rc = fn->unk10;
+                    int rc = fn->refCount;
                     if ((rc & 0x3FFFFFF) != 0) {
-                        fn->unk10 = rc - 1;
+                        fn->refCount = rc - 1;
                         GRefCountBaseGC_323_ReleaseInternal((char*)fn);
                         fl = funcRef.flags;
                     }
@@ -242,9 +242,9 @@ extern "C" void sub_140d364b0(GFxASCharacter* target /* src: GUESS (medium) */, 
             if ((fl & 1) == 0) {
                 Struct_140d364b0_p* p = (Struct_140d364b0_p*)funcRef.localFrame;
                 if (p) {
-                    int rc = p->unk10;
+                    int rc = p->refCount;
                     if ((rc & 0x3FFFFFF) != 0) {
-                        p->unk10 = rc - 1;
+                        p->refCount = rc - 1;
                         GRefCountBaseGC_323_ReleaseInternal((char*)p);
                     }
                 }
@@ -252,7 +252,7 @@ extern "C" void sub_140d364b0(GFxASCharacter* target /* src: GUESS (medium) */, 
         }
 
         Struct_140d364b0_obj* obj = (Struct_140d364b0_obj*)nameHold;
-        if (--obj->unk10 == 0)
+        if (--obj->refCount == 0)
             GASStringNode_ReleaseNode((Obj*)obj);
     }
     GASValue_dtor(funcVal);

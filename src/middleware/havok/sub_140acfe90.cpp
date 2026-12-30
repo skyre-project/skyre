@@ -10,7 +10,7 @@ namespace {
 // Struct_140acfe90_unk00_c: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140acfe90_unk00_c {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long machineInfos;  // 10  src: GUESS (medium)
 };
 }
 
@@ -25,7 +25,7 @@ namespace {
 // Struct_140acfe90_unk00_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140acfe90_unk00_b {
     unsigned char _pad_0[0x58];
-    long long unk58;  // 58
+    long long rootGenerator;  // 58  src: GUESS (low)
 };
 }
 
@@ -33,7 +33,7 @@ namespace {
 // Struct_140acfe90_base_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140acfe90_base_el {
     unsigned char _pad_0[0x28];
-    void* unk28;                        // 28
+    void* condition;                        // 28  src: GUESS (medium)
     unsigned char _pad_30[0x18];        // 30
 };
 }
@@ -42,7 +42,7 @@ namespace {
 // Struct_140acfe90_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140acfe90_unk00 {
     unsigned char _pad_0[0x40];
-    unsigned char unk40[0x8];  // 40  src: SHAPE (embedded object: address only)
+    unsigned char eventRecordMap[0x8];  // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140acfe90_unk00) == 0x48, "Struct_140acfe90_unk00 layout");
 }
@@ -51,7 +51,7 @@ namespace {
 // Struct_140acfe90_unk00_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140acfe90_unk00_2 {
     unsigned char _pad_0[0xA0];
-    void* unkA0;  // A0
+    void* wildcardTransitions;  // A0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140acfe90_unk00_2) == 0xA8, "Struct_140acfe90_unk00_2 layout");
 }
@@ -59,10 +59,10 @@ static_assert(sizeof(Struct_140acfe90_unk00_2) == 0xA8, "Struct_140acfe90_unk00_
 namespace {
 // Struct_140acfe90_ent: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140acfe90_ent {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long stateMachine;                    // 00  src: GUESS (medium)
+    long long owningGraph;                    // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    long long unk18;  // 18
+    long long eventTransitionMap;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140acfe90_ent) == 0x20, "Struct_140acfe90_ent layout");
 }
@@ -70,8 +70,8 @@ static_assert(sizeof(Struct_140acfe90_ent) == 0x20, "Struct_140acfe90_ent layout
 namespace {
 // Struct_140acfe90_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140acfe90_list {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long entries;                    // 00  src: GUESS (medium)
+    long long count;                    // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140acfe90_list) == 0x10, "Struct_140acfe90_list layout");
 }
@@ -81,26 +81,26 @@ extern "C" void hkbBehaviorGraph_doGlobalTransition(hkbBehaviorGraph* self, void
 
 extern "C" void sub_140acfe90(hkbBehaviorGraph* self, Struct_140acfc70* ctx, int* idp) {
     if (self->globalTransitionData.unk00 != nullptr) {
-        Struct_140acfe90_list* list = (Struct_140acfe90_list*)hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(((Struct_140acfe90_unk00*)self->globalTransitionData.unk00)->unk40, *idp, 0);
+        Struct_140acfe90_list* list = (Struct_140acfe90_list*)hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(((Struct_140acfe90_unk00*)self->globalTransitionData.unk00)->eventRecordMap, *idp, 0);
         int i = 0;
-        if (list != 0 && 0 < (int)list->unk08) {
+        if (list != 0 && 0 < (int)list->count) {
             long long off = 0;
             do {
-                Struct_140acfe90_ent* ent = (Struct_140acfe90_ent*)&((Struct_140acfe90_x10_el*)(((Struct_140acfe90_unk00_c*)self->globalTransitionData.unk00)->unk10))[(long long)*(int*)(list->unk00 + off)];
+                Struct_140acfe90_ent* ent = (Struct_140acfe90_ent*)&((Struct_140acfe90_x10_el*)(((Struct_140acfe90_unk00_c*)self->globalTransitionData.unk00)->machineInfos))[(long long)*(int*)(list->entries + off)];
                 if (*(char*)&self->isActive == 0 ||
-                    (ent->unk00 != (long long)self && (int)hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(self->activeNodeTemplateToIndexMap.unk00, ent->unk00, -1) == -1)) {
-                    short idx = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault((void*)ent->unk18, *idp, -1);
+                    (ent->stateMachine != (long long)self && (int)hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(self->activeNodeTemplateToIndexMap.unk00, ent->stateMachine, -1) == -1)) {
+                    short idx = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault((void*)ent->eventTransitionMap, *idp, -1);
                     if (-1 < idx) {
-                        long long* p = (long long*)((Struct_140acfe90_unk00_2*)ent->unk00)->unkA0;
+                        long long* p = (long long*)((Struct_140acfe90_unk00_2*)ent->stateMachine)->wildcardTransitions;
                         if (p != 0) p = p + 2;
                         long long base = *p;
                         long long v;
-                        if (ent->unk08 == 0)
-                            v = ((Struct_140acfe90_unk00_b*)ctx->unk00)->unk58;
+                        if (ent->owningGraph == 0)
+                            v = ((Struct_140acfe90_unk00_b*)ctx->unk00)->rootGenerator;
                         else
-                            v = hkbBehaviorGraph_getOrCreateNodeClone(self, ent->unk08);
+                            v = hkbBehaviorGraph_getOrCreateNodeClone(self, ent->owningGraph);
                         ctx->unk08 = v;
-                        long long* rule = *(long long**)&((Struct_140acfe90_base_el*)base)[(long long)idx].unk28;
+                        long long* rule = *(long long**)&((Struct_140acfe90_base_el*)base)[(long long)idx].condition;
                         bool ok;
                         if (rule == 0) {
                             ok = true;
@@ -115,7 +115,7 @@ extern "C" void sub_140acfe90(hkbBehaviorGraph* self, Struct_140acfc70* ctx, int
                 }
                 i++;
                 off += 4;
-            } while (i < (int)list->unk08);
+            } while (i < (int)list->count);
         }
     }
 }

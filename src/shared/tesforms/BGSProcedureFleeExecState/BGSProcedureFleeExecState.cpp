@@ -42,7 +42,7 @@ namespace {
 // Struct_14046a120_object: the fields this code uses; src: SHAPE (4 accesses, class not known)
 struct Struct_14046a120_object {
     unsigned char _pad_0[0x30];
-    float unk30;  // 30
+    float frameDelta;  // 30  src: GUESS (medium)
 };
 }
 
@@ -182,7 +182,7 @@ namespace {
 // Struct_14046a120_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14046a120_p {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int formFlags;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14046a120_p) == 0x14, "Struct_14046a120_p layout");
 }
@@ -198,22 +198,22 @@ namespace {
 // Struct_14046a120_state: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14046a120_state {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* pathingRequest;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0xC];
-    float unk2C;                        // 2C
-    float unk30;                        // 30
-    float unk34;                        // 34
+    float fleeDistance;                        // 2C  src: GUESS (medium)
+    float maxDistance;                        // 30  src: GUESS (medium)
+    float elapsedTime;                        // 34  src: GUESS (medium)
     unsigned char _pad_38[0x4];
-    float unk3C;                        // 3C
-    float unk40;                        // 40
+    float dialogueTimer;                        // 3C  src: GUESS (medium)
+    float maxStopDistance;                        // 40  src: GUESS (low)
     unsigned char _pad_44[0x1C];
-    unsigned int unk60;                 // 60
-    unsigned int unk64;                 // 64
-    bool unk68;                         // 68
+    unsigned int teleportDoorHandle;                 // 60  src: GUESS (medium)
+    unsigned int chaserHandle;                 // 64  src: GUESS (medium)
+    bool isIdling;                         // 68  src: GUESS (low)
     bool unk69;                         // 69
     unsigned char _pad_6A[0x1];
     bool unk6B;                         // 6B
-    bool unk6C;                         // 6C
+    bool skipDeadThreats;                         // 6C  src: GUESS (low)
     unsigned char _pad_6D[0x3];
 };
 static_assert(sizeof(Struct_14046a120_state) == 0x70, "Struct_14046a120_state layout");
@@ -417,7 +417,7 @@ namespace {
 // Struct_14046c5d0_v63: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14046c5d0_v63 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14046c5d0_v63) == 0x10, "Struct_14046c5d0_v63 layout");
 }
@@ -438,20 +438,20 @@ namespace {
 // Struct_14046c5d0_moveCtx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14046c5d0_moveCtx {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* location;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    void* unk18;  // 18
+    void* pathingRequest;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0xC];
-    float unk2C;                        // 2C
-    float unk30;                        // 30
+    float fleeDistance;                        // 2C  src: GUESS (medium)
+    float maxDistance;                        // 30  src: GUESS (medium)
     unsigned char _pad_34[0x8];
-    float unk3C;                        // 3C
+    float dialogueTimer;                        // 3C  src: GUESS (medium)
     unsigned int maxDistRemaining;      // 40  // src: FO4_PDB (confidence: medium) (BGSProcedureFleeExecState::fMaxDistRemaining)
     unsigned char _pad_44[0x1C];
     unsigned int teleportDoorHandle;    // 60  // src: FO4_PDB (confidence: medium) (BGSProcedureFleeExecState::hTeleportDoor)
-    unsigned int unk64;                 // 64
+    unsigned int chaserHandle;                 // 64  src: GUESS (medium)
     unsigned char _pad_68[0x5];
-    char unk6D;  // 6D
+    char suppressDialogue;  // 6D  src: GUESS (low)
     unsigned char _pad_6E[0x2];
 };
 static_assert(sizeof(Struct_14046c5d0_moveCtx) == 0x70, "Struct_14046c5d0_moveCtx layout");
@@ -460,22 +460,22 @@ namespace {
 // Struct_14046c5d0_v58: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14046c5d0_v58 {
     unsigned char _pad_0[0x8];
-    long unk08;  // 08
+    long refCount;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x2B];          // 10
-    char unk3B;                         // 3B
+    unsigned char startLocation[0x2B];          // 10  src: GUESS (medium)
+    char clientData;                         // 3B  src: GUESS (medium)
     unsigned char _pad_3C[0x4];
-    float unk40;  // 40
+    float startHeading;  // 40  src: GUESS (medium)
     unsigned char _pad_44[0x3E];
-    char unk82;  // 82
+    char goalFlags;  // 82  src: GUESS (low)
     unsigned char _pad_83[0x9];
     float maxDistance;  // 8C  src: GUESS (low)
     unsigned char _pad_90[0x8];
     void* avoidArray;  // 98  src: GUESS (low)
     unsigned char _pad_A0[0x1A];
-    unsigned short unkBA;  // BA
+    unsigned short searchFlags;  // BA  src: GUESS (medium)
     unsigned char _pad_BC[0x14];
-    unsigned int unkD0;  // D0
+    unsigned int actorFlags;  // D0  src: GUESS (medium)
     unsigned char _pad_D4[0x24];
     void* moveParams;                        // F8  src: GUESS (low)
     float moveSpeed;                       // 100  src: GUESS (low)
@@ -822,8 +822,8 @@ void BGSProcedureFleeExecState::ProcessHigh(char*** object /* src: GUESS (low) *
 
     BGSProcedureFleeExecState_UpdateAvoidedRefList((char*)((Struct_14046a120_state*)this), actor);
     if (actor->IsOverEncumbered()) {
-        ((Struct_14046a120_state*)this)->unk68 = false;
-        *(unsigned int*)&((Struct_14046a120_state*)this)->unk34 = 0;
+        ((Struct_14046a120_state*)this)->isIdling = false;
+        *(unsigned int*)&((Struct_14046a120_state*)this)->elapsedTime = 0;
         return;
     }
 
@@ -839,18 +839,18 @@ void BGSProcedureFleeExecState::ProcessHigh(char*** object /* src: GUESS (low) *
     RefGuard closestGuard;
     BSPointerHandleManagerInterface_GetSmartPointer_7ed00(closestSlot, &closestGuard.p);
 
-    unsigned unk64 = ((Struct_14046a120_state*)this)->unk64;
+    unsigned unk64 = ((Struct_14046a120_state*)this)->chaserHandle;
     RefGuard chaserGuard;
     BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&unk64, &chaserGuard.p);
 
-    unsigned unk60 = ((Struct_14046a120_state*)this)->unk60;
+    unsigned unk60 = ((Struct_14046a120_state*)this)->teleportDoorHandle;
     RefGuard doorGuard;
     BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&unk60, &doorGuard.p);
 
     IntrusiveGuard currentGuard;
     Actor_GetCurrentPathingRequest(actor, &currentGuard.p);
 
-    char* cachedRef = (char*)((Struct_14046a120_state*)this)->unk18;  // src: GUESS (low)
+    char* cachedRef = (char*)((Struct_14046a120_state*)this)->pathingRequest;  // src: GUESS (low)
     bool pathBusy;
     bool isWarping;
     if (cachedRef && cachedRef == currentGuard.p) {
@@ -871,24 +871,24 @@ void BGSProcedureFleeExecState::ProcessHigh(char*** object /* src: GUESS (low) *
     }
 
     if (doEarly) {
-        ((Struct_14046a120_state*)this)->unk68 = true;
+        ((Struct_14046a120_state*)this)->isIdling = true;
         process->SetupSpecialIdle(actor, 0x40, 0, 1, 0, 0);
-        float unk34 = ((Struct_14046a120_object*)(*object))->unk30 + ((Struct_14046a120_state*)this)->unk34;
-        ((Struct_14046a120_state*)this)->unk34 = unk34;
+        float unk34 = ((Struct_14046a120_object*)(*object))->frameDelta + ((Struct_14046a120_state*)this)->elapsedTime;
+        ((Struct_14046a120_state*)this)->elapsedTime = unk34;
         if (unk34 >= kFloat_5_copy2)
             BGSProcessContext_SetNodeSucceeded(object);
         return;
     }
 
 LABEL_20:
-    float unk3C = ((Struct_14046a120_state*)this)->unk3C;
+    float unk3C = ((Struct_14046a120_state*)this)->dialogueTimer;
     if (unk3C >= 0.0f)
-        ((Struct_14046a120_state*)this)->unk3C = unk3C - ((Struct_14046a120_object*)(*object))->unk30;
+        ((Struct_14046a120_state*)this)->dialogueTimer = unk3C - ((Struct_14046a120_object*)(*object))->frameDelta;
 
     TESObjectCELL* parentCell = actor->parentCell;  // src: GUESS (medium)
-    float elapsed = ((Struct_14046a120_state*)this)->unk34;  // src: GUESS (low)
+    float elapsed = ((Struct_14046a120_state*)this)->elapsedTime;  // src: GUESS (low)
     bool done = false;
-    float radius = ((Struct_14046a120_state*)this)->unk2C;  // src: GUESS (low)
+    float radius = ((Struct_14046a120_state*)this)->fleeDistance;  // src: GUESS (low)
     if (radius <= fAIDistanceRadiusMinLocation) {
         if (parentCell && (*(unsigned char*)&parentCell->cellFlags & 1) != 0)
             radius = fFleeDistanceInterior;
@@ -903,8 +903,8 @@ LABEL_20:
         pathFollower->GetDistanceToStoppingPoint(&maxVal);
     }
 
-    float cur40 = ((Struct_14046a120_state*)this)->unk40;
-    ((Struct_14046a120_state*)this)->unk40 = _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(cur40), _mm_set_ss(maxVal)));
+    float cur40 = ((Struct_14046a120_state*)this)->maxStopDistance;
+    ((Struct_14046a120_state*)this)->maxStopDistance = _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(cur40), _mm_set_ss(maxVal)));
 
     if (pathBusy && Actor_DidPathingFail(actor)) {
         BGSProcedureFleeExecState_BuildPath((char*)((Struct_14046a120_state*)this), object, forceFlag);
@@ -915,7 +915,7 @@ LABEL_20:
         float distSq = kFloat_Max;  // src: GUESS (medium)
         TESObjectREFR* closestRef = (TESObjectREFR*)closestGuard.p;
         if (closestRef) {
-            if (!((Struct_14046a120_state*)this)->unk6C || !((bool (*)(char*, void*))(*(TESObjectREFR_vtbl**)closestRef)->IsDead)((char*)closestRef, nullptr)) {
+            if (!((Struct_14046a120_state*)this)->skipDeadThreats || !((bool (*)(char*, void*))(*(TESObjectREFR_vtbl**)closestRef)->IsDead)((char*)closestRef, nullptr)) {
                 closestRef = (TESObjectREFR*)closestGuard.p;
                 if (((closestRef->formFlags >> 11) & 1) == 0) {
                     distSq = actor->GetDistanceSqFromReference(closestRef, false, false);
@@ -927,9 +927,9 @@ LABEL_20:
         if (chaserRef) {
             Actor* chaser = (Actor*)((chaserRef->formType == 0x3E) ? (char*)chaserRef : nullptr);
             bool clear64 = false;
-            if (((Struct_14046a120_state*)this)->unk6C && chaserRef->IsDead(nullptr)) {
+            if (((Struct_14046a120_state*)this)->skipDeadThreats && chaserRef->IsDead(nullptr)) {
                 clear64 = true;
-            } else if (((((Struct_14046a120_p*)chaserGuard.p)->unk10 >> 11) & 1) != 0) {
+            } else if (((((Struct_14046a120_p*)chaserGuard.p)->formFlags >> 11) & 1) != 0) {
                 clear64 = true;
             } else if (chaser) {
                 if (chaser->IsInCombat() || !Actor_CanMove(chaser)) {
@@ -939,7 +939,7 @@ LABEL_20:
             if (clear64) {
                 unsigned clearedHandle;
                 CreateRefHandle(&clearedHandle, 0);
-                ((Struct_14046a120_state*)this)->unk64 = clearedHandle;
+                ((Struct_14046a120_state*)this)->chaserHandle = clearedHandle;
             }
         }
 
@@ -947,7 +947,7 @@ LABEL_20:
             float t = AIProcess_GetEssentialDownTimer((char*)process);
             float newDownTimer;
             if (t > 0.0f) {
-                newDownTimer = t - ((Struct_14046a120_object*)(*object))->unk30;
+                newDownTimer = t - ((Struct_14046a120_object*)(*object))->frameDelta;
             } else {
                 done = true;
                 newDownTimer = kFloat_20;
@@ -955,14 +955,14 @@ LABEL_20:
             AIProcess_SetEssentialDownTimer((char*)process, newDownTimer);
 
             if (((Struct_14046a120_state*)this)->unk69) {
-                unsigned chaserHandle = ((Struct_14046a120_state*)this)->unk64;
+                unsigned chaserHandle = ((Struct_14046a120_state*)this)->chaserHandle;
                 RefGuard handleGuard;
                 BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&chaserHandle, &handleGuard.p);
                 char* handleRef = handleGuard.p;
                 if (handleRef == g_pPlayer) {
                     unsigned newHandle;
                     CreateRefHandle(&newHandle, 0);
-                    ((Struct_14046a120_state*)this)->unk64 = newHandle;
+                    ((Struct_14046a120_state*)this)->chaserHandle = newHandle;
                 } else if (!handleRef) {
                     if (done) {
                         if (((Struct_14046a120_state*)this)->unk69 && closestGuard.p) {
@@ -988,7 +988,7 @@ LABEL_20:
                             } else {
                                 doorHandle = (*(unsigned*)&BSUntypedPointerHandle_16_10_hNull);
                             }
-                            ((Struct_14046a120_state*)this)->unk60 = doorHandle;
+                            ((Struct_14046a120_state*)this)->teleportDoorHandle = doorHandle;
                             pcombatActor = nullptr;
                             TESObjectREFR* refr = (TESObjectREFR*)spstaticTeleportDoor;
                             if (refr) {
@@ -999,26 +999,26 @@ LABEL_20:
                     } else {
                         unsigned clearedDoorHandle;
                         CreateRefHandle(&clearedDoorHandle, 0);
-                        ((Struct_14046a120_state*)this)->unk60 = clearedDoorHandle;
+                        ((Struct_14046a120_state*)this)->teleportDoorHandle = clearedDoorHandle;
                     }
                 }
             }
 
-            if (!pathBusy || Call6a6940((char*)actor) || (double)maxVal < (double)((Struct_14046a120_state*)this)->unk40 * kDouble_0p25) {
+            if (!pathBusy || Call6a6940((char*)actor) || (double)maxVal < (double)((Struct_14046a120_state*)this)->maxStopDistance * kDouble_0p25) {
                 BGSProcedureFleeExecState_BuildPath((char*)((Struct_14046a120_state*)this), object, forceFlag);
             }
-            ((Struct_14046a120_state*)this)->unk68 = false;
-            *(unsigned int*)&((Struct_14046a120_state*)this)->unk34 = 0;
+            ((Struct_14046a120_state*)this)->isIdling = false;
+            *(unsigned int*)&((Struct_14046a120_state*)this)->elapsedTime = 0;
         }
     }
 
     if (!Call6a6940((char*)actor)) {
-        if (doorGuard.p || !Call6a6920((char*)actor) || maxVal >= (((Struct_14046a120_state*)this)->unk40 * kFloat_0p25))
+        if (doorGuard.p || !Call6a6920((char*)actor) || maxVal >= (((Struct_14046a120_state*)this)->maxStopDistance * kFloat_0p25))
             return;
     }
 
     {
-        unsigned pursuerHandle = ((Struct_14046a120_state*)this)->unk64;
+        unsigned pursuerHandle = ((Struct_14046a120_state*)this)->chaserHandle;
         RefGuard pursuerGuard;
         BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&pursuerHandle, &pursuerGuard.p);
         TESObjectREFR* refr = (TESObjectREFR*)(pursuerGuard.p);
@@ -1027,15 +1027,15 @@ LABEL_20:
         } else if (((char*)refr) == g_pPlayer) {
             unsigned resetHandle;
             CreateRefHandle(&resetHandle, 0);
-            ((Struct_14046a120_state*)this)->unk64 = resetHandle;
+            ((Struct_14046a120_state*)this)->chaserHandle = resetHandle;
         } else {
             float unk30;
-            if (refr && !((Struct_14046a120_state*)this)->unk18 && (unk30 = ((Struct_14046a120_state*)this)->unk30, actor->GetDistanceSqFromReference(refr, false, false) > (unk30 * unk30))) {
+            if (refr && !((Struct_14046a120_state*)this)->pathingRequest && (unk30 = ((Struct_14046a120_state*)this)->maxDistance, actor->GetDistanceSqFromReference(refr, false, false) > (unk30 * unk30))) {
                 BGSProcedureFleeExecState_BuildPath((char*)((Struct_14046a120_state*)this), object, forceFlag);
             } else {
                 process->SetupSpecialIdle(actor, 0x40, 0, 1, 0, 0);
-                ((Struct_14046a120_state*)this)->unk68 = true;
-                ((Struct_14046a120_state*)this)->unk34 = ((Struct_14046a120_object*)(*object))->unk30 + ((Struct_14046a120_state*)this)->unk34;
+                ((Struct_14046a120_state*)this)->isIdling = true;
+                ((Struct_14046a120_state*)this)->elapsedTime = ((Struct_14046a120_object*)(*object))->frameDelta + ((Struct_14046a120_state*)this)->elapsedTime;
             }
         }
     }
@@ -1392,7 +1392,7 @@ void BGSProcedureFleeExecState::BuildPath(char*** actorRef /* src: GUESS (low) *
     AIProcess* process = (AIProcess*)(*(long long*)&actor->currentProcess);  // src: GUESS (medium) (AI process of actor)
     TESObjectCELL* cell = actor->parentCell;
 
-    unsigned chaserHandle = ((Struct_14046c5d0_moveCtx*)this)->unk64;
+    unsigned chaserHandle = ((Struct_14046c5d0_moveCtx*)this)->chaserHandle;
     RefGuard_14046c5d0 chaserGuard;
     BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&chaserHandle, &chaserGuard.p);
 
@@ -1401,7 +1401,7 @@ void BGSProcedureFleeExecState::BuildPath(char*** actorRef /* src: GUESS (low) *
     BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&doorHandle, &doorGuard.p);
 
     ((Struct_14046c5d0_moveCtx*)this)->maxDistRemaining = 0;
-    float moveSpeed = ((Struct_14046c5d0_moveCtx*)this)->unk2C;  // src: GUESS (low) (speed value in move context)
+    float moveSpeed = ((Struct_14046c5d0_moveCtx*)this)->fleeDistance;  // src: GUESS (low) (speed value in move context)
     if (moveSpeed <= fAIDistanceRadiusMinLocation) {
         if (cell && (*(char*)&cell->cellFlags & 1) != 0)
             moveSpeed = fFleeDoneDistanceInterior;
@@ -1415,15 +1415,15 @@ void BGSProcedureFleeExecState::BuildPath(char*** actorRef /* src: GUESS (low) *
     Actor* fleeActor = (Actor*)(**actorRef);
     AIProcess* fleeProcess = (AIProcess*)(*(long long*)&fleeActor->currentProcess);
     if (fleeProcess) {
-        if (((Struct_14046c5d0_moveCtx*)this)->unk3C <= 0.0f && !((bool (*)(char* a))PlayerCharacter_IsImportantConversationRunning)(g_pPlayer) && (g_pPlayer[0xBE9] & 0x40) == 0) {
-            ((Struct_14046c5d0_moveCtx*)this)->unk3C = GetRandomFloatInRange(fCombatDialogueFleeMinElapsedTime, fCombatDialogueFleeMaxElapsedTime);
-            if (!((Struct_14046c5d0_moveCtx*)this)->unk6D) {
+        if (((Struct_14046c5d0_moveCtx*)this)->dialogueTimer <= 0.0f && !((bool (*)(char* a))PlayerCharacter_IsImportantConversationRunning)(g_pPlayer) && (g_pPlayer[0xBE9] & 0x40) == 0) {
+            ((Struct_14046c5d0_moveCtx*)this)->dialogueTimer = GetRandomFloatInRange(fCombatDialogueFleeMinElapsedTime, fCombatDialogueFleeMaxElapsedTime);
+            if (!((Struct_14046c5d0_moveCtx*)this)->suppressDialogue) {
                 ((unsigned char (*)(AIProcess* p1, Actor* p2, unsigned p3, unsigned p4, long long p5, Opaque_1406f45c0_ctx* p6, unsigned char p7, unsigned char p8, unsigned char p9, unsigned char p10))AIProcess_ProcessGreet_f45c0)(fleeProcess, fleeActor, 3, 0x1E, (long long)g_pPlayer, nullptr, 0, 0, 0, 0);
             }
         }
     }
 
-    if (((Struct_14046c5d0_moveCtx*)this)->unk08 == nullptr && doorGuard.p == nullptr) {
+    if (((Struct_14046c5d0_moveCtx*)this)->location == nullptr && doorGuard.p == nullptr) {
         TagScope tag(0x4E);
         char* mem = (char*)MemoryManager_Allocate_0b9f0(0x108);
         PathingRequestFlee* obj = (PathingRequestFlee*)(mem ? PathingRequestFlee_ctor_f4e80(mem) : nullptr);
@@ -1433,14 +1433,14 @@ void BGSProcedureFleeExecState::BuildPath(char*** actorRef /* src: GUESS (low) *
 
         T tmp75;
         const Rec* r = (const Rec*)Pathing_MakePathingLocation_d71a0(Pathing_pInstance, &tmp75, actor);  // src: GUESS (confidence: medium) (read off the code: r -> Rec)
-        BSPathingLocation_assign((Rec*)&request->unk10, r);
+        BSPathingLocation_assign((Rec*)&request->startLocation, r);
         BSPathingLocation_dtor_b6ab0(&tmp75);
 
         unsigned f = *(unsigned*)((char*)actor->race + 0x108);
         unsigned bits = (((~(f >> 20)) & 1) * 4) + 8;
-        request->unkD0 = (request->unkD0 & 0xFFFFFFF3u) | bits;
+        request->actorFlags = (request->actorFlags & 0xFFFFFFF3u) | bits;
 
-        float maxDistance = ((Struct_14046c5d0_moveCtx*)this)->unk30;
+        float maxDistance = ((Struct_14046c5d0_moveCtx*)this)->maxDistance;
         if (maxDistance <= 0.0f)
             maxDistance = kFloat_Max;
         request->maxDistance = maxDistance;
@@ -1458,17 +1458,17 @@ void BGSProcedureFleeExecState::BuildPath(char*** actorRef /* src: GUESS (low) *
         ReleaseObj18(avoidArray);
 
         request->moveSpeed = moveSpeed;
-        request->unk40 = actor->GetHeading(false);
-        request->unk3B = 1;
-        request->unkBA |= 1u;
-        request->unk82 |= 2u;
+        request->startHeading = actor->GetHeading(false);
+        request->clientData = 1;
+        request->searchFlags |= 1u;
+        request->goalFlags |= 2u;
 
         MoveParams* moveParams = nullptr;
         actor->MakeMovementParametersRun((Opaque_1406a6750_outParams__p*)&moveParams);
         MoveParams* oldMoveParams = (MoveParams*)request->moveParams;
         if (moveParams != oldMoveParams) {
             if (moveParams)
-                _InterlockedIncrement((volatile long*)((Struct_14046c5d0_v63*)moveParams)->unk08);
+                _InterlockedIncrement((volatile long*)((Struct_14046c5d0_v63*)moveParams)->refCount);
             request->moveParams = moveParams;
             ReleaseObj08(oldMoveParams);
         }
@@ -1476,10 +1476,10 @@ void BGSProcedureFleeExecState::BuildPath(char*** actorRef /* src: GUESS (low) *
         BSPathingRequest_SetActorAvoidanceParametersAllActors((char*)request);
         Actor_SetPathfindingFlee(actor, &request);
 
-        Struct_14046c5d0_v58* oldRequest = (Struct_14046c5d0_v58*)((Struct_14046c5d0_moveCtx*)this)->unk18;
+        Struct_14046c5d0_v58* oldRequest = (Struct_14046c5d0_v58*)((Struct_14046c5d0_moveCtx*)this)->pathingRequest;
         if (request)
-            _InterlockedIncrement(&request->unk08);
-        ((Struct_14046c5d0_moveCtx*)this)->unk18 = request;
+            _InterlockedIncrement(&request->refCount);
+        ((Struct_14046c5d0_moveCtx*)this)->pathingRequest = request;
         ReleaseObj08(oldRequest);
         ReleaseObj08(moveParams);
         ReleaseObj08(request);
@@ -1501,7 +1501,7 @@ void BGSProcedureFleeExecState::BuildPath(char*** actorRef /* src: GUESS (low) *
         unsigned bits = (((~(f >> 20)) & 1) * 4) + 8;
         newPathRequest->actorAttributes.data = (newPathRequest->actorAttributes.data & 0xFFFFFFF3u) | bits;
 
-        float minGoal = ((Struct_14046c5d0_moveCtx*)this)->unk30;
+        float minGoal = ((Struct_14046c5d0_moveCtx*)this)->maxDistance;
         if (minGoal <= 0.0f)
             minGoal = kFloat_Max;
         newPathRequest->goal.goalRadius = minGoal;
@@ -1543,7 +1543,7 @@ void BGSProcedureFleeExecState::BuildPath(char*** actorRef /* src: GUESS (low) *
             ((Struct_14046c5d0_moveCtx*)this)->teleportDoorHandle = BSUntypedPointerHandle_16_10_hNull;
         } else {
             Self* mgr = Pathing_pInstance;
-            char* obj8 = (char*)((Struct_14046c5d0_moveCtx*)this)->unk08;
+            char* obj8 = (char*)((Struct_14046c5d0_moveCtx*)this)->location;
             Struct_14046c5d0_vtbl* vtbl = (Struct_14046c5d0_vtbl*)*(uintptr_t**)obj8;
             TESWorldSpace* worldSpace = (TESWorldSpace*)(((void* (*)(char*))vtbl->unk48))(obj8);
             TESObjectCELL* worldCell = (TESObjectCELL*)((((void* (*)(char*))vtbl->unk40))(obj8));
@@ -1555,17 +1555,17 @@ void BGSProcedureFleeExecState::BuildPath(char*** actorRef /* src: GUESS (low) *
             newPathRequest->goal.location.clientData = saved;
             BSPathingLocation_dtor_b6ab0(&tmp78);
 
-            char* obj8_b = (char*)((Struct_14046c5d0_moveCtx*)this)->unk08;
+            char* obj8_b = (char*)((Struct_14046c5d0_moveCtx*)this)->location;
             if ((*(bool (**)(char*))(*(uintptr_t*)obj8_b + 0x60))(obj8_b)) {
-                char* obj8_c = (char*)((Struct_14046c5d0_moveCtx*)this)->unk08;
+                char* obj8_c = (char*)((Struct_14046c5d0_moveCtx*)this)->location;
                 float toleranceAngle = (*(float (**)(char*))(*(uintptr_t*)obj8_c + 0x70))(obj8_c);
-                char* obj8_d = (char*)((Struct_14046c5d0_moveCtx*)this)->unk08;
+                char* obj8_d = (char*)((Struct_14046c5d0_moveCtx*)this)->location;
                 float targetX = (*(float (**)(char*))(*(uintptr_t*)obj8_d + 0x30))(obj8_d);
                 newPathRequest->goal.location.clientData = ((char)newPathRequest->goal.location.clientData & 0xF7) | 4;
                 newPathRequest->goal.targetPoint.x = targetX;
                 newPathRequest->goal.targetAngleTolerance = toleranceAngle;
             }
-            char* obj8_e = (char*)((Struct_14046c5d0_moveCtx*)this)->unk08;
+            char* obj8_e = (char*)((Struct_14046c5d0_moveCtx*)this)->location;
             if ((*(bool (**)(char*))(*(uintptr_t*)obj8_e + 0x68))(obj8_e)) {
                 newPathRequest->goal.location.clientData = ((char)newPathRequest->goal.location.clientData & 0xFD) | 1;
             }
@@ -1576,7 +1576,7 @@ void BGSProcedureFleeExecState::BuildPath(char*** actorRef /* src: GUESS (low) *
         MoveParams* oldRunParams = (MoveParams*)newPathRequest->defaultParameters;
         if (runParams != oldRunParams) {
             if (runParams)
-                _InterlockedIncrement((volatile long*)((Struct_14046c5d0_v63*)runParams)->unk08);
+                _InterlockedIncrement((volatile long*)((Struct_14046c5d0_v63*)runParams)->refCount);
             *(MoveParams**)&newPathRequest->defaultParameters = runParams;
             ReleaseObj08(oldRunParams);
         }
@@ -1587,9 +1587,9 @@ void BGSProcedureFleeExecState::BuildPath(char*** actorRef /* src: GUESS (low) *
         Actor_SetPathfindingGoal_a56b0(actor, (char**)&goalRequest);
         ReleaseObj08(goalRequest);
 
-        Struct_14046c5d0_v58* previousRequest = (Struct_14046c5d0_v58*)((Struct_14046c5d0_moveCtx*)this)->unk18;
+        Struct_14046c5d0_v58* previousRequest = (Struct_14046c5d0_v58*)((Struct_14046c5d0_moveCtx*)this)->pathingRequest;
         _InterlockedIncrement((volatile long*)&newPathRequest->_refCount);
-        ((Struct_14046c5d0_moveCtx*)this)->unk18 = newPathRequest;
+        ((Struct_14046c5d0_moveCtx*)this)->pathingRequest = newPathRequest;
         ReleaseObj08(previousRequest);
         ReleaseObj08(runParams);
         ReleaseObj08(newPathRequest);

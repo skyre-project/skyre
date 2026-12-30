@@ -2,35 +2,35 @@ namespace {
 // Struct_1414a97b0_function: the fields this code uses; src: SHAPE (class not known)
 struct Struct_1414a97b0_function {
     unsigned char _pad_0[0x10];
-    unsigned char unk10;                // 10
-    unsigned char unk11;                // 11
+    unsigned char isNative;                // 10  src: GUESS (medium)
+    unsigned char isStatic;                // 11  src: GUESS (medium)
     unsigned char _pad_12[0x2];
-    unsigned int unk14;                 // 14
-    unsigned int unk18;                 // 18
+    unsigned int functionType;                 // 14  src: GUESS (medium)
+    unsigned int userFlags;                 // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
-    unsigned long long unk20;           // 20
-    unsigned long long unk28;           // 28
-    unsigned int unk30;                 // 30
+    unsigned long long paramNameAllocator;           // 20  src: GUESS (low)
+    unsigned long long paramNames;           // 28  src: GUESS (medium)
+    unsigned int paramNameCapacity;                 // 30  src: GUESS (low)
     unsigned char _pad_34[0x4];
-    unsigned int unk38;  // 38
+    unsigned int paramCount;  // 38  src: GUESS (medium)
     unsigned char _pad_3C[0x4];
-    unsigned long long unk40;           // 40
-    unsigned long long unk48;           // 48
-    unsigned int unk50;                 // 50
+    unsigned long long paramTypeAllocator;           // 40  src: GUESS (low)
+    unsigned long long paramTypeNames;           // 48  src: GUESS (medium)
+    unsigned int paramTypeCapacity;                 // 50  src: GUESS (low)
     unsigned char _pad_54[0x4];
-    unsigned int unk58;  // 58
+    unsigned int paramTypeCount;  // 58  src: GUESS (low)
     unsigned char _pad_5C[0x4];
-    unsigned long long unk60;           // 60
-    unsigned long long unk68;           // 68
-    unsigned int unk70;                 // 70
+    unsigned long long localNameAllocator;           // 60  src: GUESS (low)
+    unsigned long long localNames;           // 68  src: GUESS (medium)
+    unsigned int localNameCapacity;                 // 70  src: GUESS (low)
     unsigned char _pad_74[0x4];
-    unsigned int unk78;  // 78
+    unsigned int localCount;  // 78  src: GUESS (medium)
     unsigned char _pad_7C[0x4];
-    unsigned long long unk80;           // 80
-    unsigned long long unk88;           // 88
-    unsigned int unk90;                 // 90
+    unsigned long long localTypeAllocator;           // 80  src: GUESS (low)
+    unsigned long long localTypeNames;           // 88  src: GUESS (medium)
+    unsigned int localTypeCapacity;                 // 90  src: GUESS (low)
     unsigned char _pad_94[0x4];
-    unsigned int unk98;  // 98
+    unsigned int localTypeCount;  // 98  src: GUESS (low)
 };
 }
 // sub_1414a97b0  name: BSScript::UnlinkedTypes::Function::Swap  // src: LE_MAP (?Swap@Function@UnlinkedTypes@BSScript@@QAEXAAV123@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
@@ -69,25 +69,25 @@ extern "C" void sub_1414a97b0(char* lhs /* src: GUESS (medium) */, char* rhs /* 
         BSFixedString_assign_b11e0(rhs + 8, lhs + 8);
         BSFixedString_assign_b11e0(lhs + 8, &tmpDoc.h);
     }
-    Swap(((Struct_1414a97b0_function*)lhs)->unk10, ((Struct_1414a97b0_function*)rhs)->unk10);
-    Swap(((Struct_1414a97b0_function*)lhs)->unk11, ((Struct_1414a97b0_function*)rhs)->unk11);
-    Swap(((Struct_1414a97b0_function*)lhs)->unk14, ((Struct_1414a97b0_function*)rhs)->unk14);
-    Swap(((Struct_1414a97b0_function*)lhs)->unk18, ((Struct_1414a97b0_function*)rhs)->unk18);
-    Swap(((Struct_1414a97b0_function*)lhs)->unk38, ((Struct_1414a97b0_function*)rhs)->unk38);
-    Swap(((Struct_1414a97b0_function*)lhs)->unk20, ((Struct_1414a97b0_function*)rhs)->unk20);
-    Swap(((Struct_1414a97b0_function*)lhs)->unk28, ((Struct_1414a97b0_function*)rhs)->unk28);
-    Swap(((Struct_1414a97b0_function*)lhs)->unk30, ((Struct_1414a97b0_function*)rhs)->unk30);
-    Swap(((Struct_1414a97b0_function*)lhs)->unk58, ((Struct_1414a97b0_function*)rhs)->unk58);
-    Swap(((Struct_1414a97b0_function*)lhs)->unk40, ((Struct_1414a97b0_function*)rhs)->unk40);
-    Swap(((Struct_1414a97b0_function*)lhs)->unk48, ((Struct_1414a97b0_function*)rhs)->unk48);
-    Swap(((Struct_1414a97b0_function*)lhs)->unk50, ((Struct_1414a97b0_function*)rhs)->unk50);
-    Swap(((Struct_1414a97b0_function*)lhs)->unk78, ((Struct_1414a97b0_function*)rhs)->unk78);
-    Swap(((Struct_1414a97b0_function*)lhs)->unk60, ((Struct_1414a97b0_function*)rhs)->unk60);
-    Swap(((Struct_1414a97b0_function*)lhs)->unk68, ((Struct_1414a97b0_function*)rhs)->unk68);
-    Swap(((Struct_1414a97b0_function*)lhs)->unk70, ((Struct_1414a97b0_function*)rhs)->unk70);
-    Swap(((Struct_1414a97b0_function*)lhs)->unk98, ((Struct_1414a97b0_function*)rhs)->unk98);
-    Swap(((Struct_1414a97b0_function*)lhs)->unk80, ((Struct_1414a97b0_function*)rhs)->unk80);
-    Swap(((Struct_1414a97b0_function*)lhs)->unk88, ((Struct_1414a97b0_function*)rhs)->unk88);
-    Swap(((Struct_1414a97b0_function*)lhs)->unk90, ((Struct_1414a97b0_function*)rhs)->unk90);
+    Swap(((Struct_1414a97b0_function*)lhs)->isNative, ((Struct_1414a97b0_function*)rhs)->isNative);
+    Swap(((Struct_1414a97b0_function*)lhs)->isStatic, ((Struct_1414a97b0_function*)rhs)->isStatic);
+    Swap(((Struct_1414a97b0_function*)lhs)->functionType, ((Struct_1414a97b0_function*)rhs)->functionType);
+    Swap(((Struct_1414a97b0_function*)lhs)->userFlags, ((Struct_1414a97b0_function*)rhs)->userFlags);
+    Swap(((Struct_1414a97b0_function*)lhs)->paramCount, ((Struct_1414a97b0_function*)rhs)->paramCount);
+    Swap(((Struct_1414a97b0_function*)lhs)->paramNameAllocator, ((Struct_1414a97b0_function*)rhs)->paramNameAllocator);
+    Swap(((Struct_1414a97b0_function*)lhs)->paramNames, ((Struct_1414a97b0_function*)rhs)->paramNames);
+    Swap(((Struct_1414a97b0_function*)lhs)->paramNameCapacity, ((Struct_1414a97b0_function*)rhs)->paramNameCapacity);
+    Swap(((Struct_1414a97b0_function*)lhs)->paramTypeCount, ((Struct_1414a97b0_function*)rhs)->paramTypeCount);
+    Swap(((Struct_1414a97b0_function*)lhs)->paramTypeAllocator, ((Struct_1414a97b0_function*)rhs)->paramTypeAllocator);
+    Swap(((Struct_1414a97b0_function*)lhs)->paramTypeNames, ((Struct_1414a97b0_function*)rhs)->paramTypeNames);
+    Swap(((Struct_1414a97b0_function*)lhs)->paramTypeCapacity, ((Struct_1414a97b0_function*)rhs)->paramTypeCapacity);
+    Swap(((Struct_1414a97b0_function*)lhs)->localCount, ((Struct_1414a97b0_function*)rhs)->localCount);
+    Swap(((Struct_1414a97b0_function*)lhs)->localNameAllocator, ((Struct_1414a97b0_function*)rhs)->localNameAllocator);
+    Swap(((Struct_1414a97b0_function*)lhs)->localNames, ((Struct_1414a97b0_function*)rhs)->localNames);
+    Swap(((Struct_1414a97b0_function*)lhs)->localNameCapacity, ((Struct_1414a97b0_function*)rhs)->localNameCapacity);
+    Swap(((Struct_1414a97b0_function*)lhs)->localTypeCount, ((Struct_1414a97b0_function*)rhs)->localTypeCount);
+    Swap(((Struct_1414a97b0_function*)lhs)->localTypeAllocator, ((Struct_1414a97b0_function*)rhs)->localTypeAllocator);
+    Swap(((Struct_1414a97b0_function*)lhs)->localTypeNames, ((Struct_1414a97b0_function*)rhs)->localTypeNames);
+    Swap(((Struct_1414a97b0_function*)lhs)->localTypeCapacity, ((Struct_1414a97b0_function*)rhs)->localTypeCapacity);
     BSScript_UnlinkedTypes_InstructionStream_Swap(lhs + 0xA0, rhs + 0xA0);  // embedded instruction stream, swapped last
 }

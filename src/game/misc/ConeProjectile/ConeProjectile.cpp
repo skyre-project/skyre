@@ -35,7 +35,7 @@ namespace {
 // Struct_1407e20a0_off: the fields this code uses; src: SHAPE (4 accesses, class not known)
 struct Struct_1407e20a0_off {
     unsigned char _pad_0[0x30];
-    char* unk30;  // 30
+    char* collidable;  // 30  src: GUESS (medium)
 };
 }
 
@@ -43,7 +43,7 @@ namespace {
 // Struct_1407e20a0_hk2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407e20a0_hk2 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char collidable[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407e20a0_hk2) == 0x28, "Struct_1407e20a0_hk2 layout");
 }
@@ -71,8 +71,8 @@ namespace {
 // Struct_1407e20a0_hitList: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407e20a0_hitList {
     unsigned char _pad_0[0x10];
-    char* unk10;                        // 10
-    int unk18;                          // 18
+    char* hits;                        // 10  src: GUESS (medium)
+    int hitCount;                          // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1407e20a0_hitList) == 0x20, "Struct_1407e20a0_hitList layout");
@@ -82,7 +82,7 @@ namespace {
 // Struct_1407e20a0_DAT_1420a9d98: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407e20a0_DAT_1420a9d98 {
     unsigned char _pad_0[0x8];
-    float unk08;  // 08
+    float forceSetting;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407e20a0_DAT_1420a9d98) == 0xC, "Struct_1407e20a0_DAT_1420a9d98 layout");
 }
@@ -91,7 +91,7 @@ namespace {
 // Struct_1407e20a0_objectReference: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407e20a0_objectReference {
     unsigned char _pad_0[0xC8];
-    float unkC8;  // C8
+    float forceScale;  // C8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407e20a0_objectReference) == 0xCC, "Struct_1407e20a0_objectReference layout");
 }
@@ -123,7 +123,7 @@ namespace {
 // Struct_1407e20a0_cd: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407e20a0_cd {
     unsigned char _pad_0[0x2C];
-    unsigned int unk2C;  // 2C
+    unsigned int collisionFilterInfo;  // 2C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407e20a0_cd) == 0x30, "Struct_1407e20a0_cd layout");
 }
@@ -137,7 +137,7 @@ namespace {
 // Struct_1407e20a0_coll: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407e20a0_coll {
     unsigned char _pad_0[0x2C];
-    unsigned int unk2C;  // 2C
+    unsigned int collisionFilterInfo;  // 2C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407e20a0_coll) == 0x30, "Struct_1407e20a0_coll layout");
 }
@@ -156,7 +156,7 @@ namespace {
 // Struct_1407e20a0_impact: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407e20a0_impact {
     unsigned char _pad_0[0x48];
-    unsigned char unk48;  // 48
+    unsigned char isConfirmed;  // 48  src: GUESS (low)
     unsigned char _pad_49[0x7];
 };
 static_assert(sizeof(Struct_1407e20a0_impact) == 0x50, "Struct_1407e20a0_impact layout");
@@ -205,9 +205,9 @@ namespace {
 // Struct_1407e20a0_hitCollidable: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1407e20a0_hitCollidable {
     unsigned char _pad_0[0x20];
-    signed char unk20;  // 20
+    signed char ownerOffset;  // 20  src: GUESS (medium)
     unsigned char _pad_21[0x7];
-    unsigned char unk28;  // 28
+    unsigned char ownerType;  // 28  src: GUESS (medium)
     unsigned char _pad_29[0x7];
 };
 static_assert(sizeof(Struct_1407e20a0_hitCollidable) == 0x30, "Struct_1407e20a0_hitCollidable layout");
@@ -216,13 +216,13 @@ static_assert(sizeof(Struct_1407e20a0_hitCollidable) == 0x30, "Struct_1407e20a0_
 namespace {
 // Struct_1407e20a0_hitEntry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1407e20a0_hitEntry {
-    float unk00;                        // 00
-    float unk04;                        // 04
-    float unk08;                        // 08
+    float positionX;                        // 00  src: GUESS (medium)
+    float positionY;                        // 04  src: GUESS (medium)
+    float positionZ;                        // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    float unk10;                        // 10
-    float unk14;                        // 14
-    float unk18;                        // 18
+    float normalX;                        // 10  src: GUESS (medium)
+    float normalY;                        // 14  src: GUESS (medium)
+    float normalZ;                        // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x14];
     Struct_1407e20a0_hitCollidable* hitCollidable;  // 30  src: GUESS (low)
 };
@@ -645,7 +645,7 @@ __int64 ConeProjectile::AddImpact(TESObjectREFR* ref, void* targetLoc /* src: GU
 // Always returns true.
 char ConeProjectile::HandleHits(char* hitList /* src: GUESS (medium) */) {
     SKD_FN(1407e20a0);
-    if (((Struct_1407e20a0_hitList*)hitList)->unk18 <= 0)
+    if (((Struct_1407e20a0_hitList*)hitList)->hitCount <= 0)
         return true;
     const float scale = kFloat_69p99125;
     const float eps = kFloat_1em6_copy2;
@@ -656,8 +656,8 @@ char ConeProjectile::HandleHits(char* hitList /* src: GUESS (medium) */) {
     int i = 0;
     do {
         bhkWorld* cellWorld = 0;  // src: GUESS (medium)
-        Struct_1407e20a0_coll* coll = (Struct_1407e20a0_coll*)((Struct_1407e20a0_off*)((char*)(((Struct_1407e20a0_hitList*)hitList)->unk10) + off))->unk30;
-        int layer = coll->unk2C & 0x7f;
+        Struct_1407e20a0_coll* coll = (Struct_1407e20a0_coll*)((Struct_1407e20a0_off*)((char*)(((Struct_1407e20a0_hitList*)hitList)->hits) + off))->collidable;
+        int layer = coll->collisionFilterInfo & 0x7f;
         TESForm* ref = (TESForm*)TESHavokUtilities_FindCollidableRef((char*)coll);
         Actor* actor;
         if (ref && ref->formType == 0x3e) {
@@ -667,11 +667,11 @@ char ConeProjectile::HandleHits(char* hitList /* src: GUESS (medium) */) {
             if (ref && this->CheckTriggerBox((TESObjectREFR*)ref, layer))
                 continue;
         }
-        Struct_1407e20a0_hitEntry* hitEntry = (Struct_1407e20a0_hitEntry*)(((Struct_1407e20a0_hitList*)hitList)->unk10 + off);  // src: GUESS (high)
+        Struct_1407e20a0_hitEntry* hitEntry = (Struct_1407e20a0_hitEntry*)(((Struct_1407e20a0_hitList*)hitList)->hits + off);  // src: GUESS (high)
         Struct_1407e20a0_hitCollidable* hitCollidable = hitEntry->hitCollidable;  // src: GUESS (medium)
         Struct_1407e20a0_rigidBody* rigidBody = 0;  // src: GUESS (medium)
-        if (hitCollidable->unk28 == 1) {
-            Struct_1407e20a0_owner* owner = (Struct_1407e20a0_owner*)((char*)hitCollidable + (long long)hitCollidable->unk20);
+        if (hitCollidable->ownerType == 1) {
+            Struct_1407e20a0_owner* owner = (Struct_1407e20a0_owner*)((char*)hitCollidable + (long long)hitCollidable->ownerOffset);
             if (owner)
                 rigidBody = owner->rigidBody;
         }
@@ -695,12 +695,12 @@ char ConeProjectile::HandleHits(char* hitList /* src: GUESS (medium) */) {
         *(unsigned*)&hit.pos[2] = 0;
         *(unsigned long long*)&hit.nrm[0] = 0;
         *(unsigned*)&hit.nrm[2] = 0;
-        hit.pos[0] = hitEntry->unk00 * scale;
-        hit.pos[1] = hitEntry->unk04 * scale;
-        hit.pos[2] = hitEntry->unk08 * scale;
-        hit.nrm[0] = hitEntry->unk10 * scale;
-        hit.nrm[1] = hitEntry->unk14 * scale;
-        hit.nrm[2] = hitEntry->unk18 * scale;
+        hit.pos[0] = hitEntry->positionX * scale;
+        hit.pos[1] = hitEntry->positionY * scale;
+        hit.pos[2] = hitEntry->positionZ * scale;
+        hit.nrm[0] = hitEntry->normalX * scale;
+        hit.nrm[1] = hitEntry->normalY * scale;
+        hit.nrm[2] = hitEntry->normalZ * scale;
 
         bool actorPath;
         if (!rigidBody) {
@@ -718,7 +718,7 @@ char ConeProjectile::HandleHits(char* hitList /* src: GUESS (medium) */) {
         if (actorPath) {
             if (this->GetImpactData(actor))
                 continue;
-            Struct_1407e20a0_impact* impact = (Struct_1407e20a0_impact*)((char* (*)(char*, char*, void*, void*, char*, int, bool))(*(const ConeProjectile_vtbl**)this)->AddImpact)((char*)this, (char*)actor, hit.pos, hit.nrm, ((Struct_1407e20a0_off*)((char*)(((Struct_1407e20a0_hitList*)hitList)->unk10) + off))->unk30, -1, false);  // class: GUESS (confidence: medium) (read, not recorded)
+            Struct_1407e20a0_impact* impact = (Struct_1407e20a0_impact*)((char* (*)(char*, char*, void*, void*, char*, int, bool))(*(const ConeProjectile_vtbl**)this)->AddImpact)((char*)this, (char*)actor, hit.pos, hit.nrm, ((Struct_1407e20a0_off*)((char*)(((Struct_1407e20a0_hitList*)hitList)->hits) + off))->collidable, -1, false);  // class: GUESS (confidence: medium) (read, not recorded)
             Actor* target = 0;
             if (actor) {
                 if (actor->formType == 0x3e)
@@ -728,9 +728,9 @@ char ConeProjectile::HandleHits(char* hitList /* src: GUESS (medium) */) {
                 continue;
             if (!this->CheckLOS(actor, cellWorld, (float*)&hit))
                 continue;
-            impact->unk48 = 1;
+            impact->isConfirmed = 1;
             bool flag = false;
-            BGSMaterialType* r = (BGSMaterialType*)Projectile_GetMaterialAtImpact((char*)target, &hit, ((Struct_1407e20a0_off*)((char*)(((Struct_1407e20a0_hitList*)hitList)->unk10) + off))->unk30, -1);
+            BGSMaterialType* r = (BGSMaterialType*)Projectile_GetMaterialAtImpact((char*)target, &hit, ((Struct_1407e20a0_off*)((char*)(((Struct_1407e20a0_hitList*)hitList)->hits) + off))->collidable, -1);
             unsigned v = r ? r->materialID : 0;
             this->HandleSpellCollision(target, hit.pos, hit.nrm, layer, v, &flag);
             continue;
@@ -754,8 +754,8 @@ char ConeProjectile::HandleHits(char* hitList /* src: GUESS (medium) */) {
         bool movable = IsDynamicMotionType(&motionType);
         if (!movable) {
             Struct_1407e20a0_hk2* bodyInfo = (Struct_1407e20a0_hk2*)rigidBody->bodyInfo;
-            Struct_1407e20a0_cd* cd = (Struct_1407e20a0_cd*)(bodyInfo ? (char*)&bodyInfo->unk20 : (char*)0);
-            unsigned l = (bodyInfo && cd) ? (cd->unk2C & 0x7f) : 0;
+            Struct_1407e20a0_cd* cd = (Struct_1407e20a0_cd*)(bodyInfo ? (char*)&bodyInfo->collidable : (char*)0);
+            unsigned l = (bodyInfo && cd) ? (cd->collisionFilterInfo & 0x7f) : 0;
             movable = (unsigned char)l == 0x14;
         }
         if (movable && this->CheckLOS(0, cellWorld, (float*)&hit)) {
@@ -790,10 +790,10 @@ char ConeProjectile::HandleHits(char* hitList /* src: GUESS (medium) */) {
             float a = acosf_a98fa((nx * px + ny * py) + nz * pz) * kFloat_0p01745329;
             float lim = kFloat_90;
             a = _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(a), _mm_set_ss(lim)));
-            float force = ((lim - a) * ((Struct_1407e20a0_DAT_1420a9d98*)Setting_fConeProjectileForceMult)->unk08 + ((Struct_1407e20a0_DAT_1420a9d98*)Setting_fConeProjectileForceBase)->unk08) *
-                          ((Struct_1407e20a0_objectReference*)this->data.objectReference)->unkC8;
+            float force = ((lim - a) * ((Struct_1407e20a0_DAT_1420a9d98*)Setting_fConeProjectileForceMult)->forceSetting + ((Struct_1407e20a0_DAT_1420a9d98*)Setting_fConeProjectileForceBase)->forceSetting) *
+                          ((Struct_1407e20a0_objectReference*)this->data.objectReference)->forceScale;
             float mag = TESHavokUtilities_ScaleGameplayImpulseForce(force, (char*)rigidBody, true);
-            float kLin = ((Struct_1407e20a0_DAT_1420a9d98*)Setting_fConeProjectileForceMultLinear)->unk08;
+            float kLin = ((Struct_1407e20a0_DAT_1420a9d98*)Setting_fConeProjectileForceMultLinear)->forceSetting;
             alignas(16) float lin[4];  // hkVector4: the impulse is read with movaps (16-byte aligned as in retail)
             lin[0] = ((nx * mag) * kLin) * inverseScale;
             lin[1] = ((ny * mag) * kLin) * inverseScale;
@@ -803,7 +803,7 @@ char ConeProjectile::HandleHits(char* hitList /* src: GUESS (medium) */) {
             float randomZ = BSRandom_Float(negativeOne, one);
             float randomY = BSRandom_Float(negativeOne, one);
             float randomX = BSRandom_Float(negativeOne, one);
-            float kAng = ((Struct_1407e20a0_DAT_1420a9d98*)Setting_fConeProjectileForceMultAngular)->unk08;
+            float kAng = ((Struct_1407e20a0_DAT_1420a9d98*)Setting_fConeProjectileForceMultAngular)->forceSetting;
             float ang[4];
             ang[0] = ((randomX * mag) * kAng) * inverseScale;
             ang[1] = ((randomY * mag) * kAng) * inverseScale;
@@ -811,7 +811,7 @@ char ConeProjectile::HandleHits(char* hitList /* src: GUESS (medium) */) {
             ang[3] = 0.0f;
             bhkRigidBody_SetAngularImpulse((char*)rigidBody, (char*)ang);
         }
-        TESObjectREFR* baseRef = (TESObjectREFR*)TESHavokUtilities_FindCollidableRef(((Struct_1407e20a0_off*)((char*)(((Struct_1407e20a0_hitList*)hitList)->unk10) + off))->unk30);  // src: GUESS (medium)
+        TESObjectREFR* baseRef = (TESObjectREFR*)TESHavokUtilities_FindCollidableRef(((Struct_1407e20a0_off*)((char*)(((Struct_1407e20a0_hitList*)hitList)->hits) + off))->collidable);  // src: GUESS (medium)
         if (!baseRef)
             continue;
         if (!RTDynamicCast_a97da(baseRef->data.objectReference, 0, TESForm_TypeDescriptor, TESMagicTargetForm_TypeDescriptor, 0))
@@ -821,7 +821,7 @@ char ConeProjectile::HandleHits(char* hitList /* src: GUESS (medium) */) {
                 continue;
         }
         this->CastSpell(baseRef, (Opaque_140800e00_hitData*)&hit, negativeOne, negativeOne);
-    } while (++i, off += 0x40, i < ((Struct_1407e20a0_hitList*)hitList)->unk18);
+    } while (++i, off += 0x40, i < ((Struct_1407e20a0_hitList*)hitList)->hitCount);
     return true;
 }
 

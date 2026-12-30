@@ -7,7 +7,7 @@ namespace {
 // Struct_1411b1470_a2: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 1 accesses, class not known)
 struct Struct_1411b1470_a2 {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* prev;  // 08  src: GUESS (medium)
 };
 }
 
@@ -32,7 +32,7 @@ namespace {
 // Struct_1411b1470_parent: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411b1470_parent {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* leftChild;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411b1470_parent) == 0x20, "Struct_1411b1470_parent layout");
 }
@@ -42,9 +42,9 @@ namespace {
 struct Struct_1411b1470_node {
     void* next;                        // 00  src: GUESS (low)
     void* prev;                        // 08  src: GUESS (low)
-    void* unk10;                        // 10
-    void* unk18;                        // 18
-    void* unk20;                        // 20
+    void* parent;                        // 10  src: GUESS (medium)
+    void* leftChild;                        // 18  src: GUESS (medium)
+    void* rightChild;                        // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411b1470_node) == 0x28, "Struct_1411b1470_node layout");
 }
@@ -53,9 +53,9 @@ namespace {
 // Struct_1411b1470_repl: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411b1470_repl {
     unsigned char _pad_0[0x10];
-    void* unk10;                        // 10
-    void* unk18;                        // 18
-    void* unk20;                        // 20
+    void* parent;                        // 10  src: GUESS (medium)
+    void* leftChild;                        // 18  src: GUESS (medium)
+    void* rightChild;                        // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411b1470_repl) == 0x28, "Struct_1411b1470_repl layout");
 }
@@ -66,23 +66,23 @@ extern "C" void sub_1411b1470(Struct_1411b1470_root* root /* src: GUESS (medium)
     if (next != (void**)node) {
         void** prev = (void**)node->prev;  // src: GUESS (medium)
         *prev = next;
-        ((Struct_1411b1470_a2*)next)->unk08 = prev;
+        ((Struct_1411b1470_a2*)next)->prev = prev;
         return ReplaceTreeNode(root, node, next);
     }
-    Struct_1411b1470_repl* repl = (Struct_1411b1470_repl*)node->unk20;  // src: GUESS (low)
-    void** replSlot = &node->unk20;  // src: GUESS (low)
+    Struct_1411b1470_repl* repl = (Struct_1411b1470_repl*)node->rightChild;  // src: GUESS (low)
+    void** replSlot = &node->rightChild;  // src: GUESS (low)
     if (!repl) {
-        repl = (Struct_1411b1470_repl*)node->unk18;
-        replSlot = &node->unk18;
+        repl = (Struct_1411b1470_repl*)node->leftChild;
+        replSlot = &node->leftChild;
         if (!repl)
             goto store;
     }
     for (;;) {
-        void** deeper = (void**)repl->unk20;  // src: GUESS (low)
-        void** deeperSlot = &repl->unk20;  // src: GUESS (low)
+        void** deeper = (void**)repl->rightChild;  // src: GUESS (low)
+        void** deeperSlot = &repl->rightChild;  // src: GUESS (low)
         if (!deeper) {
-            deeper = (void**)repl->unk18;
-            deeperSlot = &repl->unk18;
+            deeper = (void**)repl->leftChild;
+            deeperSlot = &repl->leftChild;
             if (!deeper)
                 break;
         }
@@ -92,32 +92,32 @@ extern "C" void sub_1411b1470(Struct_1411b1470_root* root /* src: GUESS (medium)
 store:
     *replSlot = 0;
     {
-        Struct_1411b1470_parent* parent = (Struct_1411b1470_parent*)node->unk10;  // src: GUESS (medium)
+        Struct_1411b1470_parent* parent = (Struct_1411b1470_parent*)node->parent;  // src: GUESS (medium)
         if (parent) {
             if ((void**)node == (void**)root->repl) {
                 root->repl = repl;
             } else {
                 s64 childOffset = 0x18;  // src: GUESS (low)
-                if ((void**)parent->unk18 != (void**)node)
+                if ((void**)parent->leftChild != (void**)node)
                     childOffset = 0x20;
                 *(void**)((char*)parent + childOffset) = repl;
             }
             if (repl) {
-                repl->unk10 = parent;
-                Struct_1411b1470_child3* child3 = (Struct_1411b1470_child3*)node->unk18;  // src: GUESS (low)
+                repl->parent = parent;
+                Struct_1411b1470_child3* child3 = (Struct_1411b1470_child3*)node->leftChild;  // src: GUESS (low)
                 if (child3) {
-                    repl->unk18 = child3;
+                    repl->leftChild = child3;
                     child3->repl = repl;
                 }
-                Struct_1411b1470* child4 = (Struct_1411b1470*)node->unk20;  // src: GUESS (low)
+                Struct_1411b1470* child4 = (Struct_1411b1470*)node->rightChild;  // src: GUESS (low)
                 if (child4) {
-                    repl->unk20 = child4;
+                    repl->rightChild = child4;
                     child4->unk10 = repl;
                 }
             }
         }
     }
-    node->unk20 = 0;
-    node->unk18 = 0;
-    node->unk10 = 0;
+    node->rightChild = 0;
+    node->leftChild = 0;
+    node->parent = 0;
 }

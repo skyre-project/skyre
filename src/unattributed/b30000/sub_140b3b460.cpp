@@ -42,7 +42,7 @@ namespace {
 // Struct_140b3b460_obj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b3b460_obj {
     unsigned char _pad_0[0x18];
-    int unk18;  // 18
+    int kind;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
     Struct_140b3b460_obj_unk20* unk20;  // 20
 };
@@ -54,7 +54,7 @@ extern "C" bool* sub_140b3b460(Struct_140b3b460_objPtr* objPtr /* src: GUESS (me
     Struct_140b3b460_obj* obj = (Struct_140b3b460_obj*)objPtr->unk00;  // src: GUESS (medium)
     if (obj) {
         bool allowed = 1;  // src: GUESS (low)
-        if (obj->unk18 == 9)
+        if (obj->kind == 9)
             allowed = ((VFn1)(obj->unk20->unk08))(&obj->unk20) <= 0x64;
         if (objPtr->unk00->unk18 == 0x18 && ((VFn1)(objPtr->unk00->unk20->unk08))(&objPtr->unk00->unk20) > 0x64) {
             allowed = 0;

@@ -9,23 +9,23 @@ namespace {
 struct Struct_140c689d0_a1 {
     int unk00;  // 00
     unsigned char _pad_4[0x4];
-    unsigned char unk08[0x20];          // 08  src: SHAPE (embedded object: address only)
+    unsigned char archive[0x20];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     void* dataWorldDict;                        // 28  src: GUESS (low)
     void* unk30;                        // 30
-    void* unk38;                        // 38
-    int unk40;                          // 40
-    int unk44;                          // 44
-    void* unk48;                        // 48
-    int unk50;                          // 50
-    int unk54;                          // 54
-    int unk58;                          // 58
+    void* entryArray;                        // 38  src: GUESS (low)
+    int entryCount;                          // 40  src: GUESS (low)
+    int entryCapacity;                          // 44  src: GUESS (low)
+    void* textArray;                        // 48  src: GUESS (medium)
+    int textCount;                          // 50  src: GUESS (medium)
+    int textCapacity;                          // 54  src: GUESS (medium)
+    int firstOwnedText;                          // 58  src: GUESS (medium)
     unsigned char _pad_5C[0x4];
-    void* unk60;                        // 60
-    int unk68;                          // 68
-    int unk6C;                          // 6C
-    void* unk70;                        // 70
-    int unk78;                          // 78
-    int unk7C;                          // 7C
+    void* extraArray;                        // 60  src: GUESS (low)
+    int extraCount;                          // 68  src: GUESS (low)
+    int extraCapacity;                          // 6C  src: GUESS (low)
+    void* mapItems;                        // 70  src: GUESS (medium)
+    int mapCount;                          // 78  src: GUESS (medium)
+    int mapHashMod;                          // 7C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c689d0_a1) == 0x80, "Struct_140c689d0_a1 layout");
 }
@@ -37,38 +37,38 @@ extern "C" void hkIArchive_ctor_c0470(void* self, void* a, int b);  // 140cc0470
 
 extern "C" char* sub_140c689d0(Struct_140c689d0_a1* object /* src: GUESS (low) */, hkBufferedStreamReader* bufferedStreamReader, hkDataWorldDict* dataWorldDict) {
     object->unk00 = -1;
-    hkIArchive_ctor_c0470(&object->unk08, bufferedStreamReader, 0);
+    hkIArchive_ctor_c0470(&object->archive, bufferedStreamReader, 0);
     object->dataWorldDict = dataWorldDict;
     object->unk30 = 0;
-    object->unk38 = 0;
-    object->unk40 = 0;
-    object->unk44 = 0x80000000;
-    object->unk48 = 0;
-    object->unk50 = 0;
-    object->unk54 = 0x80000000;
-    object->unk58 = 0;
-    object->unk60 = 0;
-    object->unk68 = 0;
-    object->unk6C = 0x80000000;
-    object->unk70 = 0;
-    object->unk78 = 0;
-    object->unk7C = -1;
+    object->entryArray = 0;
+    object->entryCount = 0;
+    object->entryCapacity = 0x80000000;
+    object->textArray = 0;
+    object->textCount = 0;
+    object->textCapacity = 0x80000000;
+    object->firstOwnedText = 0;
+    object->extraArray = 0;
+    object->extraCount = 0;
+    object->extraCapacity = 0x80000000;
+    object->mapItems = 0;
+    object->mapCount = 0;
+    object->mapHashMod = -1;
 
-    if (object->unk40 == (object->unk44 & 0x3FFFFFFF))
-        hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&object->unk38, 8);
-    ((void**)object->unk38)[object->unk40] = 0;
-    ++object->unk40;
+    if (object->entryCount == (object->entryCapacity & 0x3FFFFFFF))
+        hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&object->entryArray, 8);
+    ((void**)object->entryArray)[object->entryCount] = 0;
+    ++object->entryCount;
 
-    if (object->unk50 == (object->unk54 & 0x3FFFFFFF))
-        hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&object->unk48, 8);
-    ((void**)object->unk48)[object->unk50] = str_Empty_21;
-    ++object->unk50;
+    if (object->textCount == (object->textCapacity & 0x3FFFFFFF))
+        hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&object->textArray, 8);
+    ((void**)object->textArray)[object->textCount] = str_Empty_21;
+    ++object->textCount;
 
-    if (object->unk50 == (object->unk54 & 0x3FFFFFFF))
-        hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&object->unk48, 8);
-    ((void**)object->unk48)[object->unk50] = 0;
-    ++object->unk50;
+    if (object->textCount == (object->textCapacity & 0x3FFFFFFF))
+        hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&object->textArray, 8);
+    ((void**)object->textArray)[object->textCount] = 0;
+    ++object->textCount;
 
-    object->unk58 = 2;
+    object->firstOwnedText = 2;
     return (char*)object;
 }

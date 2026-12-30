@@ -26,11 +26,11 @@ static_assert(sizeof(Struct_1415beec0_srcIt) == 0x28, "Struct_1415beec0_srcIt la
 namespace {
 // Struct_1415beec0_e: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415beec0_e {
-    long long unk00;                    // 00
+    long long name;                    // 00  src: GUESS (medium)
     int unk08;                          // 08
     unsigned char _pad_C[0x4];
     long long unk10;                    // 10
-    long long unk18;                    // 18
+    long long secondName;                    // 18  src: GUESS (medium)
     int unk20;                          // 20
     unsigned char _pad_24[0x4];
 };
@@ -243,19 +243,19 @@ NamedObjectRecord* NamedObjectRecord::operator=(NamedObjectRecord* rhs /* src: G
         }
         if (slot != 0xFFFFFFFFu) {
             Struct_1415beec0_e* e = &((Struct_1415beec0_e*)this->unkE0)[slot];  // src: GUESS (low)
-            e->unk00 = 0;
+            e->name = 0;
             e->unk08 = 0;
             const char* s = str_Empty_19;
             if (*(const char**)srcIt)
                 s = *(const char**)srcIt;
             BSString_Set_0d710(e, s, 0);
             e->unk10 = srcIt->unk10;
-            e->unk18 = 0;
+            e->secondName = 0;
             e->unk20 = 0;
             const char* secondName = str_Empty_19;
             if (srcIt->secondName)
                 secondName = srcIt->secondName;
-            BSString_Set_0d710(&e->unk18, secondName, 0);
+            BSString_Set_0d710(&e->secondName, secondName, 0);
         }
         ++srcIt;
     }

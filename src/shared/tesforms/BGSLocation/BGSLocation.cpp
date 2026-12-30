@@ -36,7 +36,7 @@
 namespace {
 // Struct_1402984e0_rec_el: the fields this code uses; src: SHAPE (4 accesses, class not known)
 struct Struct_1402984e0_rec_el {
-    unsigned char unk00[0x18];  // 00
+    unsigned char record[0x18];  // 00  src: GUESS (low)
 };
 }
 
@@ -60,7 +60,7 @@ struct Struct_Rel_p {
 namespace {
 // Struct_1402984e0_a1_el: the fields this code uses; src: SHAPE (9 accesses, class not known)
 struct Struct_1402984e0_a1_el {
-    unsigned char unk00[0x8];           // 00
+    unsigned char formIds[0x8];           // 00  src: GUESS (low)
     signed char unk08;                  // 08
     unsigned char _pad_9[0x3];          // 09
 };
@@ -69,7 +69,7 @@ struct Struct_1402984e0_a1_el {
 namespace {
 // Struct_1402984e0_obj_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1402984e0_obj_el {
-    unsigned char unk00[0xC];  // 00
+    unsigned char entry[0xC];  // 00  src: GUESS (low)
 };
 }
 
@@ -111,7 +111,7 @@ namespace {
 // Struct_1402984e0_e: the fields this code uses; src: SHAPE (12 accesses, class not known)
 struct Struct_1402984e0_e {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;           // 08
+    unsigned long long formId;           // 08  src: GUESS (low)
     unsigned long long unk10;           // 10
 };
 static_assert(sizeof(Struct_1402984e0_e) == 0x18, "Struct_1402984e0_e layout");
@@ -120,7 +120,7 @@ static_assert(sizeof(Struct_1402984e0_e) == 0x18, "Struct_1402984e0_e layout");
 namespace {
 // Struct_1402984e0_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402984e0_data_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char npc[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_8[0x10];
 };
 static_assert(sizeof(Struct_1402984e0_data_el) == 0x18, "Struct_1402984e0_data_el layout");
@@ -142,7 +142,7 @@ namespace {
 // Struct_1402984e0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402984e0_p {
     unsigned char _pad_0[0x10];
-    Struct_1402984e0_o* unk10;  // 10
+    Struct_1402984e0_o* linkedForm;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402984e0_p) == 0x18, "Struct_1402984e0_p layout");
 }
@@ -151,7 +151,7 @@ namespace {
 // Struct_1402984e0_o: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402984e0_o {
     unsigned char _pad_0[0x14];
-    unsigned int unk14;  // 14
+    unsigned int formId;  // 14  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402984e0_o) == 0x18, "Struct_1402984e0_o layout");
 }
@@ -169,7 +169,7 @@ namespace {
 // Struct_1402984e0_d: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402984e0_d {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;           // 08
+    unsigned long long formId;           // 08  src: GUESS (low)
     unsigned long long unk10;           // 10
 };
 static_assert(sizeof(Struct_1402984e0_d) == 0x18, "Struct_1402984e0_d layout");
@@ -879,10 +879,10 @@ bool BGSLocation::Load(TESFile* mod) {
         if (TESForm_GetFile(this, -1)) {
             unsigned n = this->uniqueNPCs.size;
             for (unsigned i = 0; i < n; i++) {
-                Struct_1402984e0_p* p = (Struct_1402984e0_p*)((Struct_1402984e0_data_el*)this->uniqueNPCs.data)[i].unk00;
-                Struct_1402984e0_o* o = p->unk10;
+                Struct_1402984e0_p* p = (Struct_1402984e0_p*)((Struct_1402984e0_data_el*)this->uniqueNPCs.data)[i].npc;
+                Struct_1402984e0_o* o = p->linkedForm;
                 if (o)
-                    *(unsigned long long*)&p->unk10 = o->unk14;
+                    *(unsigned long long*)&p->linkedForm = o->formId;
             }
         }
     }
@@ -1017,7 +1017,7 @@ bool BGSLocation::Load(TESFile* mod) {
                     if (idx != 0xFFFFFFFFu) {
                         Struct_1402984e0_d* d = (Struct_1402984e0_d*)&((Struct_1402984e0_obj_el*)(*(char**)obj))[idx];
                         *(unsigned long long*)d = *(unsigned long long*)e;
-                        *(unsigned*)&d->unk08 = e[2];
+                        *(unsigned*)&d->formId = e[2];
                     }
                 }
                 MemoryManager_AutoScrapBuffer_dtor(&buf);
@@ -1057,7 +1057,7 @@ bool BGSLocation::Load(TESFile* mod) {
                 for (unsigned i = 0; i < n; i++) {
                     char* e = (char*)&((Struct_1402984e0_rec_el*)rec)[i];
                     rdQ(h, end, e);
-                    rdD(h, end, (char*)&((Struct_1402984e0_e*)e)->unk08);
+                    rdD(h, end, (char*)&((Struct_1402984e0_e*)e)->formId);
                     rdD(h, end, e + 0xC);
                     rdD(h, end, (char*)&((Struct_1402984e0_e*)e)->unk10);
                 }
@@ -1076,12 +1076,12 @@ bool BGSLocation::Load(TESFile* mod) {
                 }
                 if (*(unsigned long long*)e) {
                     TESForm_AddCompileIndex((unsigned*)(e + 0xC), (long long)mod);
-                    TESForm_AddCompileIndex((unsigned*)&((Struct_1402984e0_e*)e)->unk08, (long long)mod);
+                    TESForm_AddCompileIndex((unsigned*)&((Struct_1402984e0_e*)e)->formId, (long long)mod);
                     unsigned idx = pushSlot(arr, 0x18);
                     if (idx != 0xFFFFFFFFu) {
                         Struct_1402984e0_d* d = &((Struct_1402984e0_d*)(*(char**)arr))[idx];
                         *(unsigned long long*)d = *(unsigned long long*)e;
-                        d->unk08 = ((Struct_1402984e0_e*)e)->unk08;
+                        d->formId = ((Struct_1402984e0_e*)e)->formId;
                         d->unk10 = ((Struct_1402984e0_e*)e)->unk10;
                     }
                 }
@@ -1153,7 +1153,7 @@ bool BGSLocation::Load(TESFile* mod) {
                 for (unsigned i = 0; i < n; i++) {
                     char* e = (char*)&((Struct_1402984e0_rec_el*)rec)[i];
                     rdQ(h, end, e);
-                    rdD(h, end, (char*)&((Struct_1402984e0_e*)e)->unk08);
+                    rdD(h, end, (char*)&((Struct_1402984e0_e*)e)->formId);
                     rdQ(h, end, (char*)&((Struct_1402984e0_e*)e)->unk10);
                 }
             }
@@ -1169,12 +1169,12 @@ bool BGSLocation::Load(TESFile* mod) {
                     *(void**)e = asNpc(TESForm_GetFormByNumericID(id));
                 }
                 if (*(unsigned long long*)e) {
-                    TESForm_AddCompileIndex((unsigned*)&((Struct_1402984e0_e*)e)->unk08, (long long)mod);
+                    TESForm_AddCompileIndex((unsigned*)&((Struct_1402984e0_e*)e)->formId, (long long)mod);
                     unsigned idx = pushSlot(arr, 0x18);
                     if (idx != 0xFFFFFFFFu) {
                         Struct_1402984e0_d* d = &((Struct_1402984e0_d*)(*(char**)arr))[idx];
                         *(unsigned long long*)d = *(unsigned long long*)e;
-                        d->unk08 = ((Struct_1402984e0_e*)e)->unk08;
+                        d->formId = ((Struct_1402984e0_e*)e)->formId;
                         d->unk10 = ((Struct_1402984e0_e*)e)->unk10;
                     }
                 }

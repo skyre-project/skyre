@@ -21,10 +21,10 @@ struct Struct_140c82b70_mgr {
 namespace {
 // Struct_140c82b70_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c82b70_cur {
-    char* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    char* name;                        // 00  src: GUESS (medium)
+    unsigned int timestamp;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char next[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c82b70_cur) == 0x18, "Struct_140c82b70_cur layout");
 }
@@ -32,10 +32,10 @@ static_assert(sizeof(Struct_140c82b70_cur) == 0x18, "Struct_140c82b70_cur layout
 namespace {
 // Struct_140c82b70_curEnd: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c82b70_curEnd {
-    char* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    char* name;                        // 00  src: GUESS (medium)
+    unsigned int timestamp;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char next[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c82b70_curEnd) == 0x18, "Struct_140c82b70_curEnd layout");
 }
@@ -44,7 +44,7 @@ namespace {
 // Struct_140c82b70_shapeA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c82b70_shapeA {
     unsigned char _pad_0[0x20];
-    float unk20;  // 20
+    float radius;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c82b70_shapeA) == 0x24, "Struct_140c82b70_shapeA layout");
 }
@@ -53,9 +53,9 @@ namespace {
 // Struct_140c82b70_tls: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c82b70_tls {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long current;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long end;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c82b70_tls) == 0x20, "Struct_140c82b70_tls layout");
 }
@@ -77,11 +77,11 @@ extern "C" void sub_140c82b70(
     hkpProcessCollisionInput* input /* src: GUESS (medium) */,
     hkpProcessCollisionOutput* output /* src: GUESS (medium) */) {
     Struct_140c82b70_tls* tls = (Struct_140c82b70_tls*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140c82b70_cur* cur = (Struct_140c82b70_cur*)tls->unk08;
-    if ((uint64_t)cur < tls->unk18) {
-        cur->unk00 = str_TtSphereCapsule;
-        cur->unk08 = __rdtsc();
-        tls->unk08 = (uint64_t)&cur->unk10;
+    Struct_140c82b70_cur* cur = (Struct_140c82b70_cur*)tls->current;
+    if ((uint64_t)cur < tls->end) {
+        cur->name = str_TtSphereCapsule;
+        cur->timestamp = __rdtsc();
+        tls->current = (uint64_t)&cur->next;
     }
 
     Struct_140c82b70_shapeA* shapeA = (Struct_140c82b70_shapeA*)bodyA->shape;
@@ -110,7 +110,7 @@ extern "C" void sub_140c82b70(
     hkLineSegmentUtil_ClosestPointLineSeg(tfA + 3, &verts[0], &verts[1], &closest);
 
     __m128 diff = _mm_sub_ps(tfA[3], closest);
-    float radSum = shapeA->unk20 + _mm_cvtss_f32(shapeB[2]);
+    float radSum = shapeA->radius + _mm_cvtss_f32(shapeB[2]);
     __m128 diffSq = _mm_mul_ps(diff, diff);
     float maxDist = radSum + input->tolerance;
     float maxDistSq = maxDist * maxDist;
@@ -200,10 +200,10 @@ extern "C" void sub_140c82b70(
     }
 
     Struct_140c82b70_tls* tlsEnd = (Struct_140c82b70_tls*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140c82b70_curEnd* curEnd = (Struct_140c82b70_curEnd*)tlsEnd->unk08;
-    if ((uint64_t)curEnd < tlsEnd->unk18) {
-        curEnd->unk00 = str_Et;
-        curEnd->unk08 = __rdtsc();
-        tlsEnd->unk08 = (uint64_t)&curEnd->unk10;
+    Struct_140c82b70_curEnd* curEnd = (Struct_140c82b70_curEnd*)tlsEnd->current;
+    if ((uint64_t)curEnd < tlsEnd->end) {
+        curEnd->name = str_Et;
+        curEnd->timestamp = __rdtsc();
+        tlsEnd->current = (uint64_t)&curEnd->next;
     }
 }

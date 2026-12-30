@@ -12,7 +12,7 @@ namespace {
 // Struct_1413ccd30_a2_b: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 1 accesses, class not known)
 struct Struct_1413ccd30_a2_b {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long deleter;  // 08  src: GUESS (medium)
 };
 }
 
@@ -20,7 +20,7 @@ namespace {
 // Struct_1413ccd30_unk23028: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1413ccd30_unk23028 {
     unsigned char _pad_0[0x90];
-    long long unk90;  // 90
+    long long status;  // 90  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413ccd30_unk23028) == 0x98, "Struct_1413ccd30_unk23028 layout");
 }
@@ -68,7 +68,7 @@ struct Struct_1413ccd30_item {
     unsigned char _pad_388[0x30];
     long long unk3B8;  // 3B8
     unsigned char _pad_3C0[0x100];
-    unsigned char unk4C0[0x10];  // +4C0
+    unsigned char buffer[0x10];  // +4C0  src: GUESS (medium)
     long long unk4D0;                   // 4D0
     long long unk4D8;                   // 4D8
 };
@@ -79,9 +79,9 @@ namespace {
 // Struct_1413ccd30_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413ccd30_target {
     unsigned char _pad_0[0x80];
-    void* unk80;  // 80
-    unsigned char unk88[0x440];  // +88
-    unsigned char unk4C8;  // 4C8
+    void* items;  // 80  src: GUESS (medium)
+    unsigned char itemsDeleter[0x440];  // +88  src: GUESS (medium)
+    unsigned char hasValue;  // 4C8  src: GUESS (medium)
     unsigned char _pad_4C9[0x7];
 };
 static_assert(sizeof(Struct_1413ccd30_target) == 0x4D0, "Struct_1413ccd30_target layout");
@@ -111,8 +111,8 @@ struct Struct_1413ccd30_a2 {
     long long unk00;                    // 00
     long long unk08;                    // 08
     unsigned char _pad_10[0x20];
-    long long unk30;                    // 30
-    long long unk38;                    // 38
+    long long elementCount;                    // 30  src: GUESS (medium)
+    long long elements;                    // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413ccd30_a2) == 0x40, "Struct_1413ccd30_a2 layout");
 }
@@ -132,9 +132,9 @@ static_assert(sizeof(Struct_1413ccd30_a3) == 0x1E38, "Struct_1413ccd30_a3 layout
 namespace {
 // Struct_1413ccd30_vec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1413ccd30_vec {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
-    long long unk10;                    // 10
+    long long first;                    // 00  src: GUESS (medium)
+    long long last;                    // 08  src: GUESS (medium)
+    long long capacityEnd;                    // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413ccd30_vec) == 0x18, "Struct_1413ccd30_vec layout");
 }
@@ -212,16 +212,16 @@ extern "C" __int64* sub_1413ccd30(Struct_1413ccd30_a1* service /* src: GUESS (lo
     }
 
     Struct_1413ccd30_vec* vec = (Struct_1413ccd30_vec*)g_bnet_ModDetails_dtor_pItem(0x18);
-    vec->unk00 = 0;
-    vec->unk08 = 0;
-    vec->unk10 = 0;
+    vec->first = 0;
+    vec->last = 0;
+    vec->capacityEnd = 0;
 
     UniqueVec uvec;
     uvec.ptr = (__int64*)vec;
     uvec.deleter = Delete_cbcf0;
 
-    __int64 cur = resp->unk38;
-    __int64 end = cur + 0x48 * resp->unk30;
+    __int64 cur = resp->elements;
+    __int64 end = cur + 0x48 * resp->elementCount;
     if (cur != end) {
         for (;;) {
             alignas(16) unsigned char item[0x530];
@@ -265,18 +265,18 @@ extern "C" __int64* sub_1413ccd30(Struct_1413ccd30_a1* service /* src: GUESS (lo
             ((Struct_1413ccd30_item*)item)->unk3B8 = 0;
             item[0x3C0] = 0;
 
-            _mm_store_si128((__m128i*)&((Struct_1413ccd30_item*)item)->unk4C0[0], _mm_setzero_si128());
+            _mm_store_si128((__m128i*)&((Struct_1413ccd30_item*)item)->buffer[0], _mm_setzero_si128());
             ((Struct_1413ccd30_item*)item)->unk4D0 = 0;
             ((Struct_1413ccd30_item*)item)->unk4D8 = 0;
 
-            if (vec->unk10 != vec->unk08) {
-                bnet_Entitlements_Item_Item_Move((char*)vec->unk08, (char*)item);
-                vec->unk08 += 0x530;
+            if (vec->capacityEnd != vec->last) {
+                bnet_Entitlements_Item_Item_Move((char*)vec->last, (char*)item);
+                vec->last += 0x530;
             } else {
-                std_vector_Emplace_reallocate_cbe70((__int64*)vec, vec->unk08, (__int64)item);
+                std_vector_Emplace_reallocate_cbe70((__int64*)vec, vec->last, (__int64)item);
             }
 
-            bnet_Buffer_dtor_cc8b0((void**)&((Struct_1413ccd30_item*)item)->unk4C0[0]);
+            bnet_Buffer_dtor_cc8b0((void**)&((Struct_1413ccd30_item*)item)->buffer[0]);
 
             void (*free_fn)(void*) = g_bnet_ModDetails_dtor_ptr;
 
@@ -334,7 +334,7 @@ extern "C" __int64* sub_1413ccd30(Struct_1413ccd30_a1* service /* src: GUESS (lo
             err_buf.len = 0;
             err_buf.msg[0] = 0;
 
-            ParseConvertItem(cur, vec->unk08 - 0x530, &parse_err, &err_buf);
+            ParseConvertItem(cur, vec->last - 0x530, &parse_err, &err_buf);
             if (parse_err) {
                 ((void (*)(long long*, char*))(*(const ServiceRequest_vtbl**)service)->SetError)((__int64*)service, err_buf.msg);  // class: GUESS (confidence: low) (placeholder: class not known)
                 ((void (*)(long long*, long long*, long long))(*(const ServiceRequest_vtbl**)service)->SetResult)((__int64*)service, outBox, parse_err);  // class: GUESS (confidence: low) (placeholder: class not known)
@@ -348,24 +348,24 @@ extern "C" __int64* sub_1413ccd30(Struct_1413ccd30_a1* service /* src: GUESS (lo
         }
     }
 
-    ((Struct_1413ccd30_unk23028*)service->unk23028)->unk90 = status;
+    ((Struct_1413ccd30_unk23028*)service->unk23028)->status = status;
     Struct_1413ccd30_target* target = (Struct_1413ccd30_target*)service->unk23028;
-    void (*old_del)(void*) = *(void (**)(void*))((unsigned long long)&target->unk88[0]);
-    *(void* (**)(void*))((unsigned long long)&target->unk88[0]) = Delete_cbcf0;
+    void (*old_del)(void*) = *(void (**)(void*))((unsigned long long)&target->itemsDeleter[0]);
+    *(void* (**)(void*))((unsigned long long)&target->itemsDeleter[0]) = Delete_cbcf0;
     uvec.deleter = (void* (*)(void*))old_del;
-    __int64* old_ptr = (long long*)target->unk80;
-    target->unk80 = vec;
+    __int64* old_ptr = (long long*)target->items;
+    target->items = vec;
     uvec.ptr = old_ptr;
 
     if (old_del) {
         old_del(old_ptr);
     }
 
-    target->unk4C8 = 1;
+    target->hasValue = 1;
     __int64 res_ptr = service->unk23028;
     service->unk23028 = 0;
     outBox[0] = res_ptr;
-    ((Struct_1413ccd30_a2_b*)outBox)->unk08 = (__int64)bnet_DeleteObject_09e30;
+    ((Struct_1413ccd30_a2_b*)outBox)->deleter = (__int64)bnet_DeleteObject_09e30;
 
     if (old_del) {
         old_del(0);

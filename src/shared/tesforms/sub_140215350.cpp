@@ -32,7 +32,7 @@ namespace {
 // Struct_140215350_sceneAlloc: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140215350_sceneAlloc {
     void* unk00;                        // 00
-    long long unk08;                    // 08
+    long long stats;                    // 08  src: GUESS (medium)
     long long unk10;                    // 10
     long long unk18;                    // 18
     long long unk20;                    // 20
@@ -92,7 +92,7 @@ extern "C" long long sub_140215350(char* sceneSource /* src: GUESS (low) */, int
     Struct_140214180* sceneInfo;  // src: GUESS (medium)
     if (sceneAlloc) {
         sceneAlloc->unk00 = BGSSceneInfo_vftable;
-        sceneAlloc->unk08 = 0;
+        sceneAlloc->stats = 0;
         sceneAlloc->unk10 = 0;
         sceneAlloc->unk18 = 0;
         sceneAlloc->unk20 = 0;

@@ -243,7 +243,7 @@ namespace {
 // Struct_140776fc0_Get3D2: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140776fc0_Get3D2 {
     unsigned char _pad_0[0xF4];
-    unsigned int unkF4;  // F4
+    unsigned int nodeFlags;  // F4  src: GUESS (medium)
 };
 }
 
@@ -251,7 +251,7 @@ namespace {
 // Struct_140776fc0_GetCurrentWeapon: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140776fc0_GetCurrentWeapon {
     unsigned char _pad_0[0x19D];
-    signed char unk19D;  // 19D
+    signed char weaponType;  // 19D  src: GUESS (medium)
 };
 }
 
@@ -268,7 +268,7 @@ namespace {
 // Struct_14073f670_singletonHelper: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14073f670_singletonHelper {
     unsigned char _pad_0[0xF20];
-    unsigned char unkF20[0x8];  // F20  src: SHAPE (embedded object: address only)
+    unsigned char eventSource[0x8];  // F20  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_14073f670_singletonHelper) == 0xF28, "Struct_14073f670_singletonHelper layout");
 }
@@ -504,13 +504,13 @@ namespace {
 // Struct_140776fc0_ray: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140776fc0_ray {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x10];  // +10
+    unsigned char rayEnd[0x10];  // +10  src: GUESS (medium)
     unsigned char unk20;  // 20
     unsigned char _pad_21[0x3];
-    unsigned int unk24;  // 24
+    unsigned int filterInfo;  // 24  src: GUESS (medium)
     unsigned char _pad_28[0x18];
-    float unk40;                        // 40
-    unsigned char unk44[0xC];           // 44  src: SHAPE (embedded object: address only)
+    float hitFraction;                        // 40  src: GUESS (medium)
+    unsigned char shapeKeys[0xC];           // 44  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned int unk50;                 // 50
     unsigned char _pad_54[0x1C];
     unsigned int unk70;  // 70
@@ -519,7 +519,7 @@ struct Struct_140776fc0_ray {
     unsigned char _pad_88[0x8];
     unsigned char unk90[0x10];  // +90
     unsigned char unkA0[0x8];  // +A0
-    char* unkA8;  // A8
+    char* hitCollector;  // A8  src: GUESS (medium)
     unsigned char unkB0[0x10];  // +B0
     unsigned char unkC0;  // C0
     unsigned char _pad_C1[0x7];
@@ -531,9 +531,9 @@ namespace {
 // Struct_140776fc0_DAT_1431a5720: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140776fc0_DAT_1431a5720 {
     unsigned char _pad_0[0x20];
-    unsigned int unk20;  // 20
+    unsigned int mode;  // 20  src: GUESS (low) (field of VATS)
     unsigned char _pad_24[0x74];
-    void* unk98;  // 98
+    void* target;  // 98  src: GUESS (low) (field of VATS)
 };
 static_assert(sizeof(Struct_140776fc0_DAT_1431a5720) == 0xA0, "Struct_140776fc0_DAT_1431a5720 layout");
 }
@@ -562,45 +562,45 @@ struct Struct_14073f670_a1 {
     void* unk2C8;                       // 2C8
     void* unk2D0;                       // 2D0
     void* unk2D8;                       // 2D8
-    unsigned char unk2E0[0x58];         // 2E0  src: SHAPE (embedded object: address only)
-    unsigned char unk338[0x58];         // 338  src: SHAPE (embedded object: address only)
-    unsigned char unk390[0x58];         // 390  src: SHAPE (embedded object: address only)
-    unsigned long long unk3E8;          // 3E8
+    unsigned char sinks[0x58];         // 2E0  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of PlayerCharacter)
+    unsigned char __vftable_BSTEventSource_[0x58];         // 338  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of PlayerCharacter)
+    unsigned char thirdCrimeGroup[0x58];         // 390  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned long long questTargetsLock;          // 3E8  src: GUESS (low) (field of PlayerCharacter)
     unsigned char _pad_3F0[0xB0];
-    unsigned long long unk4A0;          // 4A0
+    unsigned long long cachedVelocity;          // 4A0  src: GUESS (low) (field of PlayerCharacter)
     unsigned int unk4A8;                // 4A8
     unsigned char _pad_4AC[0x14];
-    unsigned char unk4C0[0x18];         // 4C0  src: SHAPE (embedded object: address only)
-    unsigned char unk4D8[0x18];         // 4D8  src: SHAPE (embedded object: address only)
-    unsigned char unk4F0[0x18];         // 4F0  src: SHAPE (embedded object: address only)
-    unsigned char unk508[0x18];         // 508  src: SHAPE (embedded object: address only)
-    unsigned char unk520[0x18];         // 520  src: SHAPE (embedded object: address only)
-    unsigned char unk538[0x18];         // 538  src: SHAPE (embedded object: address only)
-    unsigned char unk550[0x18];         // 550  src: SHAPE (embedded object: address only)
-    unsigned char unk568[0x28];         // 568  src: SHAPE (embedded object: address only)
-    unsigned char unk590[0x24];         // 590  src: SHAPE (embedded object: address only)
+    unsigned char addedPerks[0x18];         // 4C0  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of PlayerCharacter)
+    unsigned char perks[0x18];         // 4D8  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of PlayerCharacter)
+    unsigned char standingStonePerks[0x18];         // 4F0  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of PlayerCharacter)
+    unsigned char currentMapMarkers[0x18];         // 508  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of PlayerCharacter)
+    unsigned char velocityArray[0x18];         // 520  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of PlayerCharacter)
+    unsigned char runesCast[0x18];         // 538  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of PlayerCharacter)
+    unsigned char firstModifierAnims[0x18];         // 550  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char secondModifierAnims[0x28];         // 568  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char objectives[0x24];         // 590  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of PlayerCharacter)
     unsigned char _pad_5B4[0x64];
-    unsigned char unk618[0x78];         // 618  src: SHAPE (embedded object: address only)
+    unsigned char randomDoorSpaceMap[0x78];         // 618  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of PlayerCharacter)
     unsigned short unk690;              // 690
     unsigned char _pad_692[0x4A];
-    unsigned int unk6DC;  // 6DC
+    unsigned int stealWarningTimer;  // 6DC  src: GUESS (low) (field of PlayerCharacter)
     unsigned char _pad_6E0[0x4];
-    unsigned int unk6E4;                // 6E4
-    unsigned int unk6E8;                // 6E8
+    unsigned int pickPocketWarningTimer;                // 6E4  src: GUESS (low) (field of PlayerCharacter)
+    unsigned int warnToLeaveTimeStamp;                // 6E8  src: GUESS (low) (field of PlayerCharacter)
     unsigned char _pad_6EC[0x24];
-    unsigned long long unk710;          // 710
+    unsigned long long dynamicDOFLastAngle;          // 710  src: GUESS (low) (field of PlayerCharacter)
     unsigned long long unk718;          // 718
     unsigned long long unk720;          // 720
     unsigned char _pad_728[0x18];
-    unsigned char unk740[0xA4];  // 740  src: SHAPE (embedded object: address only)
+    unsigned char queuedWeaponAttachs[0xA4];  // 740  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of PlayerCharacter)
     unsigned char _pad_7E4[0x8];
-    unsigned int unk7EC;                // 7EC
-    unsigned int unk7F0;                // 7F0
-    unsigned int unk7F4;                // 7F4
-    unsigned int unk7F8;                // 7F8
-    unsigned int unk7FC;                // 7FC
-    unsigned int unk800;                // 800
-    unsigned int unk804;                // 804
+    unsigned int playerActionObjects;                // 7EC  src: GUESS (low) (field of PlayerCharacter)
+    unsigned int firstActionRef;                // 7F0  src: GUESS (low)
+    unsigned int firstActionType;                // 7F4  src: GUESS (low)
+    unsigned int secondActionTime;                // 7F8  src: GUESS (low)
+    unsigned int secondActionRef;                // 7FC  src: GUESS (low)
+    unsigned int secondActionType;                // 800  src: GUESS (low)
+    unsigned int thirdActionTime;                // 804  src: GUESS (low)
     unsigned char _pad_808[0x8];
     unsigned int unk810;  // 810
     unsigned char _pad_814[0x8];
@@ -626,41 +626,41 @@ struct Struct_14073f670_a1 {
     unsigned char _pad_88C[0x8];
     unsigned int unk894;  // 894
     unsigned char _pad_898[0x8];
-    unsigned long long unk8A0;          // 8A0
-    unsigned char unk8A8[0x34];         // 8A8  src: SHAPE (embedded object: address only)
+    unsigned long long mostRecentAction;          // 8A0  src: GUESS (low) (field of PlayerCharacter)
+    unsigned char grabSpring[0x34];         // 8A8  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of PlayerCharacter)
     unsigned char _pad_8DC[0x8];
-    unsigned int unk8E4;  // 8E4
+    unsigned int openCloseActivateTimer;  // 8E4  src: GUESS (low) (field of PlayerCharacter)
     unsigned char _pad_8E8[0x20];
-    unsigned int unk908;  // 908
+    unsigned int eyeHeight;  // 908  src: GUESS (low) (field of PlayerCharacter)
     unsigned char _pad_90C[0x4];
-    unsigned long long unk910;          // 910
-    unsigned long long unk918;          // 918
-    unsigned long long unk920;          // 920
-    unsigned long long unk928;          // 928
-    unsigned long long unk930;          // 930
+    unsigned long long encumberedTimer;          // 910  src: GUESS (low) (field of PlayerCharacter)
+    unsigned long long hoursToSleep;          // 918  src: GUESS (low) (field of PlayerCharacter)
+    unsigned long long valueStolen;          // 920  src: GUESS (low) (field of PlayerCharacter)
+    unsigned long long lightTarget;          // 928  src: GUESS (low) (field of PlayerCharacter)
+    unsigned long long sitHeadingDelta;          // 930  src: GUESS (low) (field of PlayerCharacter)
     unsigned char _pad_938[0x20];
-    unsigned long long unk958;          // 958
+    unsigned long long crimeCounts;          // 958  src: GUESS (low) (field of PlayerCharacter)
     unsigned long long unk960;          // 960
     unsigned long long unk968;          // 968
     unsigned char _pad_970[0x48];
-    unsigned long long unk9B8;  // 9B8
+    unsigned long long dropAngleMod;  // 9B8  src: GUESS (low) (field of PlayerCharacter)
     unsigned char _pad_9C0[0x28];
-    unsigned char unk9E8[0x30];         // 9E8  src: SHAPE (embedded object: address only)
-    unsigned long long unkA18;          // A18
-    unsigned long long unkA20;          // A20
-    unsigned int unkA28;                // A28
+    unsigned char actorsToDisplayOnTheHUDArray[0x30];         // 9E8  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of PlayerCharacter)
+    unsigned long long teammateCount;          // A18  src: GUESS (low) (field of PlayerCharacter)
+    unsigned long long yieldTimer;          // A20  src: GUESS (low) (field of PlayerCharacter)
+    unsigned int drawSheatheSafetyTimer;                // A28  src: GUESS (low) (field of PlayerCharacter)
     unsigned char _pad_A2C[0x4];
     unsigned char unkA30[0xB0];         // A30  src: SHAPE (embedded object: address only)
-    unsigned int unkAE0;                // AE0
-    unsigned int unkAE4;                // AE4
-    unsigned int unkAE8;                // AE8
-    unsigned int unkAEC;                // AEC
+    unsigned int cachedVelocityTimeStamp;                // AE0  src: GUESS (low) (field of PlayerCharacter)
+    unsigned int telekinesisDistance;                // AE4  src: GUESS (low) (field of PlayerCharacter)
+    unsigned int commandTimer;                // AE8  src: GUESS (low) (field of PlayerCharacter)
+    unsigned int sunGazeTimer;                // AEC  src: GUESS (low) (field of PlayerCharacter)
     unsigned char _pad_AF0[0x20];
-    unsigned short unkB10;  // B10
+    unsigned short murder;  // B10  src: GUESS (low) (field of PlayerCharacter)
     unsigned char _pad_B12[0xE];
-    unsigned char unkB20[0x40];         // B20  src: SHAPE (embedded object: address only)
+    unsigned char tintMasks[0x40];         // B20  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of PlayerCharacter)
     unsigned char unkB60[0x50];         // B60  src: SHAPE (embedded object: address only)
-    unsigned char unkBB0[0x8];          // BB0  src: SHAPE (embedded object: address only)
+    unsigned char bowDrawTimers[0x8];          // BB0  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of PlayerCharacter)
 };
 static_assert(sizeof(Struct_14073f670_a1) == 0xBB8, "Struct_14073f670_a1 layout");
 }
@@ -669,10 +669,10 @@ namespace {
 // Struct_14073f670_map: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14073f670_map {
     void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int bucketCount;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     void* buckets;                        // 10  src: GUESS (low)
-    unsigned int unk18;                 // 18
+    unsigned int entryCount;                 // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_14073f670_map) == 0x20, "Struct_14073f670_map layout");
@@ -881,10 +881,10 @@ namespace {
 // Struct_140776fc0_v22: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140776fc0_v22 {
     unsigned char _pad_0[0xE4];
-    float unkE4;                        // E4
-    float unkE8;                        // E8
-    float unkEC;                        // EC
-    float unkF0;                        // F0
+    float boundX;                        // E4  src: GUESS (medium)
+    float boundY;                        // E8  src: GUESS (medium)
+    float boundZ;                        // EC  src: GUESS (medium)
+    float boundRadius;                        // F0  src: GUESS (medium)
     unsigned char _pad_F4[0x4];
 };
 static_assert(sizeof(Struct_140776fc0_v22) == 0xF8, "Struct_140776fc0_v22 layout");
@@ -1965,9 +1965,9 @@ char* PlayerCharacter::Construct() {
     Struct_14073f670_a1* character = (Struct_14073f670_a1*)this;
     BaseChar base(((char*)character));
 
-    new ((char*)&character->unk2E0) CrimeGroup();
-    new ((char*)&character->unk338) CrimeGroup();
-    new ((char*)&character->unk390) CrimeGroup();
+    new ((char*)&character->sinks) CrimeGroup();
+    new ((char*)&character->__vftable_BSTEventSource_) CrimeGroup();
+    new ((char*)&character->thirdCrimeGroup) CrimeGroup();
 
     character->unk00 = vtbl_1419296c0;
     character->unk20 = vtbl_14192a040;
@@ -1985,7 +1985,7 @@ char* PlayerCharacter::Construct() {
     character->unk2D0 = vtbl_14192a310;
     character->unk2D8 = vtbl_14192a328;
 
-    character->unk3E8 = 0;
+    character->questTargetsLock = 0;
     *(uint64_t*)&((PlayerCharacter*)character)->crimeGoldMap.capacity = 0;
     this->crimeGoldMap.good = 0;
     this->crimeGoldMap.sentinel = g_PlayerCharacter_ctor_data_5;
@@ -2007,24 +2007,24 @@ char* PlayerCharacter::Construct() {
     this->bulletAutoAim.y = g_HighProcessData_ctor_float;
     this->bulletAutoAim.z = g_HighProcessData_ctor_float_2;
 
-    character->unk4A0 = 0;
+    character->cachedVelocity = 0;
     character->unk4A8 = 0;
     this->unusedNote = nullptr;
     this->unusedNote2 = nullptr;
 
-    new ((char*)&character->unk4C0) BSTArr();
-    new ((char*)&character->unk4D8) BSTArr();
-    new ((char*)&character->unk4F0) BSTArr();
-    new ((char*)&character->unk508) BSTArr();
-    new ((char*)&character->unk520) BSTArr();
-    new ((char*)&character->unk538) BSTArr();
-    new ((char*)&character->unk550) BSTArr();
-    new ((char*)&character->unk568) BSTArr();
+    new ((char*)&character->addedPerks) BSTArr();
+    new ((char*)&character->perks) BSTArr();
+    new ((char*)&character->standingStonePerks) BSTArr();
+    new ((char*)&character->currentMapMarkers) BSTArr();
+    new ((char*)&character->velocityArray) BSTArr();
+    new ((char*)&character->runesCast) BSTArr();
+    new ((char*)&character->firstModifierAnims) BSTArr();
+    new ((char*)&character->secondModifierAnims) BSTArr();
 
     this->questLog.item = nullptr;
     this->questLog.next = nullptr;
 
-    new ((char*)&character->unk590) BSTArr();
+    new ((char*)&character->objectives) BSTArr();
 
     *(uint64_t*)&((PlayerCharacter*)character)->questTargets.capacity = 0;
     this->questTargets.good = 0;
@@ -2038,13 +2038,13 @@ char* PlayerCharacter::Construct() {
     this->droppedRefList.next = nullptr;
 
     {
-        Struct_14073f670_map* map = (Struct_14073f670_map*)&character->unk618;
+        Struct_14073f670_map* map = (Struct_14073f670_map*)&character->randomDoorSpaceMap;
         map->unk00 = vtbl_141929640;
-        map->unk08 = 0x25;
-        map->unk18 = 0;
+        map->bucketCount = 0x25;
+        map->entryCount = 0;
         Opaque_14073f670_buckets* buckets = (Opaque_14073f670_buckets*)crt_NiMalloc(0x128);
         map->buckets = buckets;
-        memset(buckets, 0, 8ULL * map->unk08);
+        memset(buckets, 0, 8ULL * map->bucketCount);
         map->unk00 = vtbl_141929680;
     }
 
@@ -2076,8 +2076,8 @@ char* PlayerCharacter::Construct() {
     *(uint8_t*)&this->shoutFailureSound.assumeSuccess = 0;
     this->shoutFailureSound.state = 0;
     this->closestConversation = nullptr;
-    character->unk6E8 = 0xFF7FFFFF;
-    character->unk710 = 0;
+    character->warnToLeaveTimeStamp = 0xFF7FFFFF;
+    character->dynamicDOFLastAngle = 0;
     character->unk718 = 0;
     character->unk720 = 0;
     this->currentPrisonFaction = nullptr;
@@ -2085,13 +2085,13 @@ char* PlayerCharacter::Construct() {
     this->unk738 = nullptr;
     *(uint64_t*)&((PlayerCharacter*)character)->mapMarkerIterator = 0;
 
-    character->unk7EC = 0xBF800000;
-    character->unk7F0 = BSUntypedPointerHandle_16_10_hNull;
-    character->unk7F4 = 0x10;
-    character->unk7F8 = 0xBF800000;
-    character->unk7FC = BSUntypedPointerHandle_16_10_hNull;
-    character->unk800 = 0x10;
-    character->unk804 = 0xBF800000;
+    character->playerActionObjects = 0xBF800000;
+    character->firstActionRef = BSUntypedPointerHandle_16_10_hNull;
+    character->firstActionType = 0x10;
+    character->secondActionTime = 0xBF800000;
+    character->secondActionRef = BSUntypedPointerHandle_16_10_hNull;
+    character->secondActionType = 0x10;
+    character->thirdActionTime = 0xBF800000;
     this->playerActionObjects[2].refObj = BSUntypedPointerHandle_16_10_hNull;
     this->playerActionObjects[2].next = 0x10;
     character->unk810 = 0xBF800000;
@@ -2130,22 +2130,22 @@ char* PlayerCharacter::Construct() {
     character->unk894 = 0xBF800000;
     this->playerActionObjects[14].refObj = BSUntypedPointerHandle_16_10_hNull;
     this->playerActionObjects[14].next = 0x10;
-    character->unk8A0 = 0xF;
+    character->mostRecentAction = 0xF;
 
-    new ((char*)&character->unk8A8) LockStruct();
+    new ((char*)&character->grabSpring) LockStruct();
 
     this->grabbedObject = BSUntypedPointerHandle_16_10_hNull;
     *(uint64_t*)&((PlayerCharacter*)character)->grabObjectWeight = 0;
-    character->unk8E4 = 0x40A00000;
+    character->openCloseActivateTimer = 0x40A00000;
     this->sleepSeconds = 0;
     this->largeBiped = nullptr;
     this->firstPerson3D = nullptr;
-    character->unk908 = 0x42EC0000;
-    character->unk910 = 0;
-    character->unk918 = 0;
-    character->unk920 = 0;
-    character->unk928 = 0;
-    character->unk930 = 0;
+    character->eyeHeight = 0x42EC0000;
+    character->encumberedTimer = 0;
+    character->hoursToSleep = 0;
+    character->valueStolen = 0;
+    character->lightTarget = 0;
+    character->sitHeadingDelta = 0;
     this->skillTrainingsThisLevel = 0;
     this->defaultClass = nullptr;
     this->classBasedOn = 0;
@@ -2159,28 +2159,28 @@ char* PlayerCharacter::Construct() {
     this->targetCycleDirection = 0;
     this->targeted3D = nullptr;
 
-    new ((char*)&character->unk9E8) BSTArr();
+    new ((char*)&character->actorsToDisplayOnTheHUDArray) BSTArr();
 
     this->advanceObject = nullptr;
-    character->unkA28 = 0xFF7FFFFF;
-    character->unkAE0 = 0xFF7FFFFF;
-    character->unkAE4 = 0;
-    character->unkAEC = 0;
+    character->drawSheatheSafetyTimer = 0xFF7FFFFF;
+    character->cachedVelocityTimeStamp = 0xFF7FFFFF;
+    character->telekinesisDistance = 0;
+    character->sunGazeTimer = 0;
     this->sunGazeImageSpaceModifier = nullptr;
     this->advanceSkill = 0xFFFFFFFF;
     this->advanceAction = 0;
     this->grabType = 0;
     this->assumedIdentity = 0;
-    character->unkB10 = 0;
+    character->murder = 0;
     this->byCharGenFlag = 0;
 
-    new ((char*)&character->unkB20) B20Struct();
+    new ((char*)&character->tintMasks) B20Struct();
     new ((char*)&character->unkB60) B20Struct();
 
     this->currentAlchemyEffect = 0;
     this->temperingItem = nullptr;
 
-    new ((char*)&character->unkBB0) LockStruct();
+    new ((char*)&character->bowDrawTimers) LockStruct();
 
     this->preTransformationData = nullptr;
     *(uint8_t*)&this->playerFlags.escaping &= 0x5C;
@@ -2224,7 +2224,7 @@ char* PlayerCharacter::Construct() {
     this->forceActivateRef = out3;
 
     this->lastPlayingTimeUpdate = GetTickCount();
-    character->unk958 = 0;
+    character->crimeCounts = 0;
     character->unk960 = 0;
     character->unk968 = 0;
     this->crimeCounts[6] = 0;
@@ -2271,17 +2271,17 @@ char* PlayerCharacter::Construct() {
     this->droppedRefList.item = 0;
     *(uint8_t*)&this->playerFlags.attemptedYieldInCurrentCombat &= 0xF3;
     fSortActorDistanceListTimer = 0.0f;
-    character->unk9B8 = 0;
+    character->dropAngleMod = 0;
     this->formFlags |= 0x400;
 
     sub_1407274a0((char*)this->currentProcess, nullptr);
     Actor_CreateActorMover((char*)character);
 
     this->numberofStealWarnings = 0;
-    character->unk6DC = 0xBF800000;
+    character->stealWarningTimer = 0xBF800000;
     this->numberofPickpocketWarnings = 0;
-    character->unk6E4 = 0xBF800000;
-    character->unk6E8 = 0xFF7FFFFF;
+    character->pickPocketWarningTimer = 0xBF800000;
+    character->warnToLeaveTimeStamp = 0xFF7FFFFF;
     this->ironsightsDOFInstance = nullptr;
     this->vatsDOFInstance = nullptr;
     this->dynamicDOFInstance = nullptr;
@@ -2291,8 +2291,8 @@ char* PlayerCharacter::Construct() {
         want1 == this->imageSpaceModifierAnims1.size ||
         want1 <= this->imageSpaceModifierAnims1.capacity ||
         (this->imageSpaceModifierAnims1.capacity
-             ? sub_140ce0d50((void**)&character->unk550, want1, this->imageSpaceModifierAnims1.size, 0, 0, 8)
-             : BSTArrayHeapAllocator_Allocate((void**)&character->unk550, want1, 8))) {
+             ? sub_140ce0d50((void**)&character->firstModifierAnims, want1, this->imageSpaceModifierAnims1.size, 0, 0, 8)
+             : BSTArrayHeapAllocator_Allocate((void**)&character->firstModifierAnims, want1, 8))) {
         this->imageSpaceModifierAnims1.size = want1;
     }
 
@@ -2301,8 +2301,8 @@ char* PlayerCharacter::Construct() {
         want2 == this->imageSpaceModifierAnims2.size ||
         want2 <= this->imageSpaceModifierAnims2.capacity ||
         (this->imageSpaceModifierAnims2.capacity
-             ? sub_140ce0d50((void**)&character->unk568, want2, this->imageSpaceModifierAnims2.size, 0, 0, 8)
-             : BSTArrayHeapAllocator_Allocate((void**)&character->unk568, want2, 8))) {
+             ? sub_140ce0d50((void**)&character->secondModifierAnims, want2, this->imageSpaceModifierAnims2.size, 0, 0, 8)
+             : BSTArrayHeapAllocator_Allocate((void**)&character->secondModifierAnims, want2, 8))) {
         this->imageSpaceModifierAnims2.size = want2;
     }
 
@@ -2313,12 +2313,12 @@ char* PlayerCharacter::Construct() {
 
     *(uint8_t*)&this->playerFlags.greetingPlayer &= ~2u;
     *(uint8_t*)&this->queuedTargetLoc.isValid = 0;
-    memset(&character->unk740, 0, 0xA0);
+    memset(&character->queuedWeaponAttachs, 0, 0xA0);
     this->combatGroup = nullptr;
-    character->unkA18 = 0;
+    character->teammateCount = 0;
     *(uint8_t*)&this->playerFlags.attemptedYieldInCurrentCombat &= ~0x20u;
     this->attackingCombatantCount = 0;
-    character->unkA20 = 0;
+    character->yieldTimer = 0;
 
     TESObjectREFR_SetEncounterZone((char*)character, BGSEncounterZone_pNoZone);
 
@@ -2363,12 +2363,12 @@ char* PlayerCharacter::Construct() {
     this->lastRiddenMount = BSUntypedPointerHandle_16_10_hNull;
     this->lightTarget = BSUntypedPointerHandle_16_10_hNull;
     this->resistArrestCrime = nullptr;
-    character->unkAE8 = 0;
+    character->commandTimer = 0;
     this->commandWaitMarker = BSUntypedPointerHandle_16_10_hNull;
     this->boolFlags |= 0x2000;
 
     Struct_14073f670_singletonHelper* singletonHelper = (Struct_14073f670_singletonHelper*)ScriptEventSourceHolder::GetSingleton();  // src: GUESS (medium) (ScriptEventSourceHolder singleton)
-    sub_140770ee0((char*)&singletonHelper->unkF20, (long long)&character->unk2D0);
+    sub_140770ee0((char*)&singletonHelper->eventSource, (long long)&character->unk2D0);
 
     TESObjectREFR_pPlayerRefr = character;
     return (char*)character;
@@ -5465,7 +5465,7 @@ long long PlayerCharacter::UpdateAutoAimActor(float maxRange /* src: GUESS (medi
                 typedef unsigned char (*V4c8)(char*, int);
                 if (!cand->IsDead(false)) {
                     if (!Actor_GetCurrentProcessType(cand) && (char*)cand->Get3D2() &&
-                        (maxRange == 0.0f || (((Struct_140776fc0_Get3D2*)(cand->Get3D2()))->unkF4 & 0x100000) == 0) &&
+                        (maxRange == 0.0f || (((Struct_140776fc0_Get3D2*)(cand->Get3D2()))->nodeFlags & 0x100000) == 0) &&
                         !cand->IsMountedBy(g_pPlayer)) {
                         float dx = cand->data.location.x - this->data.location.x;
                         float dy = cand->data.location.y - this->data.location.y;
@@ -5478,10 +5478,10 @@ long long PlayerCharacter::UpdateAutoAimActor(float maxRange /* src: GUESS (medi
                             float vecD[4] = {0, 0, 0, 0};
                             float bounds[4];
                             Struct_140776fc0_v22* candidateNode = (Struct_140776fc0_v22*)(char*)cand->Get3D2();
-                            bounds[0] = candidateNode->unkE4;
-                            bounds[1] = candidateNode->unkE8;
-                            bounds[2] = candidateNode->unkEC;
-                            bounds[3] = candidateNode->unkF0;
+                            bounds[0] = candidateNode->boundX;
+                            bounds[1] = candidateNode->boundY;
+                            bounds[2] = candidateNode->boundZ;
+                            bounds[3] = candidateNode->boundRadius;
                             camera->ScreenSpaceBoundBound(bounds, vecC, vecD, 0.0000099999997f);
                             unsigned char boundBuffer[16];
                             typedef float* (*V3a0)(char*, unsigned char*);
@@ -5530,9 +5530,9 @@ long long PlayerCharacter::UpdateAutoAimActor(float maxRange /* src: GUESS (medi
     memset(ray, 0, sizeof(ray));
     char collector[288];
     ((Struct_140776fc0_ray*)ray)->unk20 = 0;
-    ((Struct_140776fc0_ray*)ray)->unk24 = 0;
-    ((Struct_140776fc0_ray*)ray)->unk40 = 1.0f;
-    *(unsigned long long*)((Struct_140776fc0_ray*)ray)->unk44 = 0xffffffffffffffffULL;
+    ((Struct_140776fc0_ray*)ray)->filterInfo = 0;
+    ((Struct_140776fc0_ray*)ray)->hitFraction = 1.0f;
+    *(unsigned long long*)((Struct_140776fc0_ray*)ray)->shapeKeys = 0xffffffffffffffffULL;
     ((Struct_140776fc0_ray*)ray)->unk70 = 0;
     ((Struct_140776fc0_ray*)ray)->unk50 = 0xffffffffu;
     ((Struct_140776fc0_ray*)ray)->unk80 = 0;
@@ -5542,8 +5542,8 @@ long long PlayerCharacter::UpdateAutoAimActor(float maxRange /* src: GUESS (medi
     ((unsigned long long*)&((Struct_140776fc0_ray*)ray)->unkB0[0])[1] = 0;
     ((Struct_140776fc0_ray*)ray)->unkC0 = 0;
     SpecificItemCollector_ctor(collector, 0x29, (long long)bestRef);
-    char* filterObj = bestRef ? collector : ((Struct_140776fc0_ray*)ray)->unkA8;
-    ((Struct_140776fc0_ray*)ray)->unkA8 = filterObj;
+    char* filterObj = bestRef ? collector : ((Struct_140776fc0_ray*)ray)->hitCollector;
+    ((Struct_140776fc0_ray*)ray)->hitCollector = filterObj;
 
     float p[3];  // v73, v74, v75
     typedef float* (*V458)(char*);
@@ -5600,7 +5600,7 @@ long long PlayerCharacter::UpdateAutoAimActor(float maxRange /* src: GUESS (medi
     start[1] = p[1] * k;
     start[2] = p[2] * k;
     start[3] = 0.0f;
-    float* end = (float*)&((Struct_140776fc0_ray*)ray)->unk10[0];
+    float* end = (float*)&((Struct_140776fc0_ray*)ray)->rayEnd[0];
     end[0] = endX * k;
     end[1] = endY * k;
     end[2] = endZ * k;
@@ -5608,7 +5608,7 @@ long long PlayerCharacter::UpdateAutoAimActor(float maxRange /* src: GUESS (medi
     _mm_store_ps((float*)&((Struct_140776fc0_ray*)ray)->unk90[0], _mm_load_ps((const float*)kVec4_Zero_copy2));
     unsigned collisionFilter[2];
     this->GetCollisionFilter(collisionFilter);
-    ((Struct_140776fc0_ray*)ray)->unk24 = (collisionFilter[0] & 0xffff0000u) | 0x29;
+    ((Struct_140776fc0_ray*)ray)->filterInfo = (collisionFilter[0] & 0xffff0000u) | 0x29;
     unsigned char globalFlag = g_SetGlobal_4df40_flag;
     SetGlobal_4df40(1);
     TESObjectREFR* pickedRef = (TESObjectREFR*)g_tes->Pick(ray);
@@ -5625,7 +5625,7 @@ long long PlayerCharacter::UpdateAutoAimActor(float maxRange /* src: GUESS (medi
             ((NiRefObject*)previousTarget)->DeleteThis();
     }
     if ((unsigned char)this->playerFlags.attemptedYieldInCurrentCombat & 1) {
-        float frac = ((Struct_140776fc0_ray*)ray)->unk40;
+        float frac = ((Struct_140776fc0_ray*)ray)->hitFraction;
         float hitZ = (endZ - p[2]) * frac + p[2];
         float hitY = (endY - p[1]) * frac + p[1];
         float hitX = (endX - p[0]) * frac + p[0];
@@ -5638,7 +5638,7 @@ long long PlayerCharacter::UpdateAutoAimActor(float maxRange /* src: GUESS (medi
         this->bulletAutoAim.z = g_HighProcessData_ctor_float_2;
     }
     if (hitRef && ((char*)hitRef) == (char*)bestRef && self->GetCurrentWeapon(0) &&
-        (unsigned)(((Struct_140776fc0_GetCurrentWeapon*)(self->GetCurrentWeapon(0)))->unk19D + 1) > 7)
+        (unsigned)(((Struct_140776fc0_GetCurrentWeapon*)(self->GetCurrentWeapon(0)))->weaponType + 1) > 7)
         *(unsigned char*)&self->playerFlags.escaping |= 4;
     else
         *(unsigned char*)&this->playerFlags.escaping &= 0xfb;
@@ -5699,8 +5699,8 @@ long long PlayerCharacter::UpdateAutoAimActor(float maxRange /* src: GUESS (medi
     }
     float vatsTargetStrength = 0.0f;
     float vatsStrength = vatsEffect->strength;
-    if (((Struct_140776fc0_DAT_1431a5720*)VATS_pInstance)->unk20 - 2 <= 1) {
-        float* vatsTarget = (float*)((Struct_140776fc0_DAT_1431a5720*)VATS_pInstance)->unk98;
+    if (((Struct_140776fc0_DAT_1431a5720*)VATS_pInstance)->mode - 2 <= 1) {
+        float* vatsTarget = (float*)((Struct_140776fc0_DAT_1431a5720*)VATS_pInstance)->target;
         if (vatsTarget) {
             vatsTargetStrength = fVATSDOFStrengthCap;
             float gx = ((TESObjectREFR*)vatsTarget)->data.location.x - this->data.location.x;

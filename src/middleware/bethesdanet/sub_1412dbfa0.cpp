@@ -6,17 +6,17 @@
 namespace {
 // Struct_1412dbfa0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412dbfa0_a1 {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
-    unsigned long long unk18;           // 18
-    unsigned short unk20;               // 20
+    unsigned long long textBegin;           // 00  src: GUESS (medium)
+    unsigned long long textEnd;           // 08  src: GUESS (medium)
+    unsigned long long textLimit;           // 10  src: GUESS (medium)
+    unsigned long long textLength;           // 18  src: GUESS (medium)
+    unsigned short textChars;               // 20  src: GUESS (medium)
     unsigned char _pad_22[0x5E];
-    unsigned long long unk80;           // 80
-    unsigned long long unk88;           // 88
-    unsigned long long unk90;           // 90
-    unsigned long long unk98;           // 98
-    unsigned short unkA0;               // A0
+    unsigned long long secondTextBegin;           // 80  src: GUESS (medium)
+    unsigned long long secondTextEnd;           // 88  src: GUESS (medium)
+    unsigned long long secondTextLimit;           // 90  src: GUESS (medium)
+    unsigned long long secondTextLength;           // 98  src: GUESS (medium)
+    unsigned short secondTextChars;               // A0  src: GUESS (medium)
     unsigned char _pad_A2[0x6];
 };
 static_assert(sizeof(Struct_1412dbfa0_a1) == 0xA8, "Struct_1412dbfa0_a1 layout");
@@ -25,13 +25,13 @@ static_assert(sizeof(Struct_1412dbfa0_a1) == 0xA8, "Struct_1412dbfa0_a1 layout")
 namespace {
 // Struct_1412dbfa0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412dbfa0_a2 {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
-    unsigned long long unk18;           // 18
-    unsigned short unk20;               // 20
+    unsigned long long textBegin;           // 00  src: GUESS (medium)
+    unsigned long long textEnd;           // 08  src: GUESS (medium)
+    unsigned long long textLimit;           // 10  src: GUESS (medium)
+    unsigned long long textLength;           // 18  src: GUESS (medium)
+    unsigned short textChars;               // 20  src: GUESS (medium)
     unsigned char _pad_22[0x5E];
-    unsigned char unk80[0x8];  // 80  src: SHAPE (embedded object: address only)
+    unsigned char secondText[0x8];  // 80  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412dbfa0_a2) == 0x88, "Struct_1412dbfa0_a2 layout");
 }
@@ -39,11 +39,11 @@ static_assert(sizeof(Struct_1412dbfa0_a2) == 0x88, "Struct_1412dbfa0_a2 layout")
 namespace {
 // Struct_1412dbfa0_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412dbfa0_v4 {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
-    unsigned long long unk18;           // 18
-    unsigned short unk20;               // 20
+    unsigned long long textBegin;           // 00  src: GUESS (medium)
+    unsigned long long textEnd;           // 08  src: GUESS (medium)
+    unsigned long long textLimit;           // 10  src: GUESS (medium)
+    unsigned long long textLength;           // 18  src: GUESS (medium)
+    unsigned short textChars;               // 20  src: GUESS (medium)
     unsigned char _pad_22[0x6];
 };
 static_assert(sizeof(Struct_1412dbfa0_v4) == 0x28, "Struct_1412dbfa0_v4 layout");
@@ -60,57 +60,57 @@ extern "C" void* sub_1412dbfa0(void* dest /* src: GUESS (medium) */, void* other
         Struct_1412dbfa0_v4* sourceTail;
         char* destTail;
 
-        destString->unk00 = 0;
-        destString->unk08 = 0;
-        destString->unk10 = 0;
-        destString->unk18 = 0;
-        destString->unk20 = 0;
+        destString->textBegin = 0;
+        destString->textEnd = 0;
+        destString->textLimit = 0;
+        destString->textLength = 0;
+        destString->textChars = 0;
         _ReadWriteBarrier();
-        destString->unk08 = destString->unk00;
+        destString->textEnd = destString->textBegin;
         _ReadWriteBarrier();
-        if (((int64_t)(source->unk10 - source->unk00)) >> 1) {
+        if (((int64_t)(source->textLimit - source->textBegin)) >> 1) {
             if ((char*)destString != (char*)source) {
-                destString->unk00 = source->unk00;
-                destString->unk08 = source->unk08;
-                destString->unk10 = source->unk10;
-                source->unk00 = 0;
-                source->unk08 = 0;
-                source->unk10 = 0;
+                destString->textBegin = source->textBegin;
+                destString->textEnd = source->textEnd;
+                destString->textLimit = source->textLimit;
+                source->textBegin = 0;
+                source->textEnd = 0;
+                source->textLimit = 0;
             }
-            destString->unk18 = source->unk18;
+            destString->textLength = source->textLength;
         } else {
-            FixedStringW_48_Append((int64_t*)destString, &source->unk20, source->unk18);
+            FixedStringW_48_Append((int64_t*)destString, &source->textChars, source->textLength);
         }
-        source->unk18 = 0;
-        source->unk20 = 0;
-        source->unk08 = source->unk00;
+        source->textLength = 0;
+        source->textChars = 0;
+        source->textEnd = source->textBegin;
 
-        sourceTail = (Struct_1412dbfa0_v4*)&source->unk80;
-        destTail = (char*)&destString->unk80;
-        destString->unk80 = 0;
-        destString->unk88 = 0;
-        destString->unk90 = 0;
-        destString->unk98 = 0;
-        destString->unkA0 = 0;
+        sourceTail = (Struct_1412dbfa0_v4*)&source->secondText;
+        destTail = (char*)&destString->secondTextBegin;
+        destString->secondTextBegin = 0;
+        destString->secondTextEnd = 0;
+        destString->secondTextLimit = 0;
+        destString->secondTextLength = 0;
+        destString->secondTextChars = 0;
         _ReadWriteBarrier();
-        destString->unk88 = destString->unk80;
+        destString->secondTextEnd = destString->secondTextBegin;
         _ReadWriteBarrier();
-        if (((int64_t)(sourceTail->unk10 - sourceTail->unk00)) >> 1) {
+        if (((int64_t)(sourceTail->textLimit - sourceTail->textBegin)) >> 1) {
             if (destTail != (char*)sourceTail) {
-                *(uint64_t*)destTail = sourceTail->unk00;
-                destString->unk88 = sourceTail->unk08;
-                destString->unk90 = sourceTail->unk10;
-                sourceTail->unk00 = 0;
-                sourceTail->unk08 = 0;
-                sourceTail->unk10 = 0;
+                *(uint64_t*)destTail = sourceTail->textBegin;
+                destString->secondTextEnd = sourceTail->textEnd;
+                destString->secondTextLimit = sourceTail->textLimit;
+                sourceTail->textBegin = 0;
+                sourceTail->textEnd = 0;
+                sourceTail->textLimit = 0;
             }
-            destString->unk98 = sourceTail->unk18;
+            destString->secondTextLength = sourceTail->textLength;
         } else {
-            FixedStringW_Append((int64_t*)&destString->unk80, &sourceTail->unk20, sourceTail->unk18);
+            FixedStringW_Append((int64_t*)&destString->secondTextBegin, &sourceTail->textChars, sourceTail->textLength);
         }
-        sourceTail->unk18 = 0;
-        sourceTail->unk20 = 0;
-        sourceTail->unk08 = sourceTail->unk00;
+        sourceTail->textLength = 0;
+        sourceTail->textChars = 0;
+        sourceTail->textEnd = sourceTail->textBegin;
         return destString;
     } catch (...) {
         throw;

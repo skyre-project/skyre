@@ -3,11 +3,11 @@
 namespace {
 // Struct_141386720_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141386720_self {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
-    unsigned long long unk18;           // 18
-    unsigned char unk20;                // 20
+    unsigned long long textBegin;           // 00  src: GUESS (medium)
+    unsigned long long textEnd;           // 08  src: GUESS (medium)
+    unsigned long long textLimit;           // 10  src: GUESS (medium)
+    unsigned long long textLength;           // 18  src: GUESS (medium)
+    unsigned char textChars;                // 20  src: GUESS (medium)
     unsigned char _pad_21[0x7];
 };
 static_assert(sizeof(Struct_141386720_self) == 0x28, "Struct_141386720_self layout");
@@ -16,11 +16,11 @@ static_assert(sizeof(Struct_141386720_self) == 0x28, "Struct_141386720_self layo
 namespace {
 // Struct_141386720_src: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141386720_src {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
-    unsigned long long unk18;           // 18
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
+    unsigned long long textBegin;           // 00  src: GUESS (medium)
+    unsigned long long textEnd;           // 08  src: GUESS (medium)
+    unsigned long long textLimit;           // 10  src: GUESS (medium)
+    unsigned long long textLength;           // 18  src: GUESS (medium)
+    unsigned char textChars[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141386720_src) == 0x28, "Struct_141386720_src layout");
 }
@@ -42,24 +42,24 @@ extern "C" long long sub_141386720(long long dst /* src: GUESS (medium) */, long
     FinishSrc fin = {(char*)source};
     Struct_141386720_self* self = (Struct_141386720_self*)dst;
     Struct_141386720_src* src = (Struct_141386720_src*)source;
-    self->unk00 = 0;
-    self->unk08 = 0;
-    self->unk10 = 0;
-    self->unk18 = 0;
-    self->unk20 = 0;
-    self->unk08 = self->unk00;
-    if (src->unk10 == src->unk00) {
-        FixedString_512_Append((long long*)self, source + 0x20, src->unk18);
+    self->textBegin = 0;
+    self->textEnd = 0;
+    self->textLimit = 0;
+    self->textLength = 0;
+    self->textChars = 0;
+    self->textEnd = self->textBegin;
+    if (src->textLimit == src->textBegin) {
+        FixedString_512_Append((long long*)self, source + 0x20, src->textLength);
     } else {
         if ((char*)self != (char*)src) {
-            self->unk00 = src->unk00;
-            self->unk08 = src->unk08;
-            self->unk10 = src->unk10;
-            src->unk00 = 0;
-            src->unk08 = 0;
-            src->unk10 = 0;
+            self->textBegin = src->textBegin;
+            self->textEnd = src->textEnd;
+            self->textLimit = src->textLimit;
+            src->textBegin = 0;
+            src->textEnd = 0;
+            src->textLimit = 0;
         }
-        self->unk18 = src->unk18;
+        self->textLength = src->textLength;
     }
     return dst;
 }

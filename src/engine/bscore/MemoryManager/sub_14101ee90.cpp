@@ -42,13 +42,13 @@ static_assert(sizeof(Struct_14101ee90_hdrSrc) == 0x80, "Struct_14101ee90_hdrSrc 
 namespace {
 // Struct_14101ee90_ddsBuf: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14101ee90_ddsBuf {
-    int unk00;                          // 00
-    int unk04;                          // 04
+    int magic;                          // 00  src: GUESS (medium)
+    int headerSize;                          // 04  src: GUESS (medium)
     unsigned char _pad_8[0x44];
-    int unk4C;                          // 4C
-    char unk50;                         // 50
+    int pixelFormatSize;                          // 4C  src: GUESS (medium)
+    char pixelFormatFlags;                         // 50  src: GUESS (medium)
     unsigned char _pad_51[0x3];
-    int unk54;  // 54
+    int fourCc;  // 54  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14101ee90_ddsBuf) == 0x58, "Struct_14101ee90_ddsBuf layout");
 }
@@ -106,14 +106,14 @@ extern "C" unsigned int sub_14101ee90(long long ctx /* src: GUESS (low) */, NiBi
     bytesRead = ((unsigned int (*)(char*, char*, unsigned int, int*, int))(stream->_readFn))((char*)stream, (char*)ddsBuf, bytesToRead, &readFlags, 1);
     stream->_absoluteCurrentPos += bytesRead;
     // "DDS " magic, DDS_HEADER size 0x7c, pixel format size 0x20
-    if (bytesRead < bytesToRead || ddsBuf->unk00 != 0x20534444 || ddsBuf->unk04 != 0x7c || ddsBuf->unk4C != 0x20) {
+    if (bytesRead < bytesToRead || ddsBuf->magic != 0x20534444 || ddsBuf->headerSize != 0x7c || ddsBuf->pixelFormatSize != 0x20) {
         result = 0x80004005;
         goto cleanup;
     }
-    hdrSrc = (Struct_14101ee90_hdrSrc*)&ddsBuf->unk04;
+    hdrSrc = (Struct_14101ee90_hdrSrc*)&ddsBuf->headerSize;
     hasDX10 = false;
     // pixel format FourCC == "DX10" means a 0x14-byte extension follows the header
-    if ((ddsBuf->unk50 & 4) != 0 && ddsBuf->unk54 == 0x30315844) {
+    if ((ddsBuf->pixelFormatFlags & 4) != 0 && ddsBuf->fourCc == 0x30315844) {
         if (bytesToRead < 0x94) {
             result = 0x80004005;
             goto cleanup;

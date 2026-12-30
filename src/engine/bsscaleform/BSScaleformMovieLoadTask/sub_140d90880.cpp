@@ -14,15 +14,15 @@
 namespace {
 // Struct_140d90880_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d90880_self {
-    unsigned long long unk00;  // 00
+    unsigned long long __vftable;  // 00  src: GUESS (low) (field of GFxEditTextCharacter)
     unsigned char _pad_8[0x30];
-    float unk38;  // 38
+    float ColorTransform;  // 38  src: GUESS (low) (field of GFxEditTextCharacter)
     unsigned char _pad_3C[0x1C];
-    float unk58;  // 58
+    float matrix;  // 58  src: GUESS (medium)
     unsigned char _pad_5C[0xD3];
-    unsigned char unk12F;  // 12F
+    unsigned char backgroundAlpha;  // 12F  src: GUESS (medium)
     unsigned char _pad_130[0x3];
-    unsigned char unk133;  // 133
+    unsigned char borderAlpha;  // 133  src: GUESS (medium)
     unsigned char _pad_134[0x4];
 };
 static_assert(sizeof(Struct_140d90880_self) == 0x138, "Struct_140d90880_self layout");
@@ -32,7 +32,7 @@ namespace {
 // Struct_140d90880_unk68: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d90880_unk68 {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* renderer;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d90880_unk68) == 0x20, "Struct_140d90880_unk68 layout");
 }
@@ -41,12 +41,12 @@ namespace {
 // Struct_140d90880_fi: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d90880_fi {
     unsigned char _pad_0[0x1];
-    unsigned char unk01;  // +01
-    unsigned char unk02;  // +02
+    unsigned char green;  // +01  src: GUESS (medium)
+    unsigned char red;  // +02  src: GUESS (medium)
     unsigned char _pad_3[0xD];
-    void* unk10;  // 10
+    void* shadowOffsets;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x10];
-    void* unk28;  // 28
+    void* textOffsets;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d90880_fi) == 0x30, "Struct_140d90880_fi layout");
 }
@@ -55,7 +55,7 @@ namespace {
 // Struct_140d90880_unk198: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d90880_unk198 {
     unsigned char _pad_0[0x30];
-    unsigned long long unk30;  // 30
+    unsigned long long textOffsetCount;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d90880_unk198) == 0x38, "Struct_140d90880_unk198 layout");
 }
@@ -64,7 +64,7 @@ namespace {
 // Struct_140d90880_p118: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d90880_p118 {
     unsigned char _pad_0[0x180];
-    void* unk180;  // 180
+    void* textEditor;  // 180  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d90880_p118) == 0x188, "Struct_140d90880_p118 layout");
 }
@@ -72,15 +72,15 @@ static_assert(sizeof(Struct_140d90880_p118) == 0x188, "Struct_140d90880_p118 lay
 namespace {
 // Struct_140d90880_pass: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d90880_pass {
-    void* unk00;                        // 00
+    void* colorTransform;                        // 00  src: GUESS (medium)
     void* mat;                        // 08  src: GUESS (low)
-    void* unk10;                        // 10
+    void* worldMatrix;                        // 10  src: GUESS (medium)
     unsigned char _pad_18[0x10];
-    unsigned char unk28;  // 28
+    unsigned char isThreeD;  // 28  src: GUESS (medium)
     unsigned char _pad_29[0x3F];
     char* context;  // 68  src: GUESS (low)
     unsigned char _pad_70[0x8];
-    char* unk78;  // 78
+    char* character;  // 78  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d90880_pass) == 0x80, "Struct_140d90880_pass layout");
 }
@@ -94,7 +94,7 @@ struct Struct_140d90880_c68 {
     unsigned char _pad_0[0x18];
     void* renderer;  // 18  src: GUESS (low)
     unsigned char _pad_20[0x4];
-    unsigned int unk24;  // 24
+    unsigned int renderFlags;  // 24  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d90880_c68) == 0x28, "Struct_140d90880_c68 layout");
 }
@@ -147,7 +147,7 @@ extern "C" void sub_140d90880(GFxEditTextCharacter* self /* src: GUESS (medium) 
     Mat2x4 mat39;
     GFxMatrix2D_SetIdentity((unsigned long long*)&mat39);
 
-    if (!pass->unk28) {
+    if (!pass->isThreeD) {
         const float* srcMat = (const float*)pass->mat;
         mat39.m[0] = srcMat[0];
         mat39.m[1] = srcMat[1];
@@ -155,22 +155,22 @@ extern "C" void sub_140d90880(GFxEditTextCharacter* self /* src: GUESS (medium) 
         mat39.m[3] = srcMat[3];
         mat39.m[4] = srcMat[4];
         mat39.m[5] = srcMat[5];
-        GMatrix2D_Prepend(mat39.m, &((Struct_140d90880_self*)self)->unk58);
+        GMatrix2D_Prepend(mat39.m, &((Struct_140d90880_self*)self)->matrix);
     }
 
-    const __m128* srcCx = (const __m128*)pass->unk00;
+    const __m128* srcCx = (const __m128*)pass->colorTransform;
     Cxform colorTransform;
     colorTransform.r0 = _mm_loadu_ps((const float*)&srcCx[0]);
     colorTransform.r1 = _mm_loadu_ps((const float*)&srcCx[1]);
-    GRenderer_Cxform_Concatenate((float*)&colorTransform, &((Struct_140d90880_self*)self)->unk38);
+    GRenderer_Cxform_Concatenate((float*)&colorTransform, &((Struct_140d90880_self*)self)->ColorTransform);
 
     float* boundsObj = ((float* (*)(char*))(*(const GFxEditTextCharacter_vtbl**)self)->GetMovieRoot)((char*)self);
     if (!boundsObj)
         return;
 
-    uint8_t is3D = pass->unk28;
+    uint8_t is3D = pass->isThreeD;
     uint8_t savedIs3D = is3D;
-    const __m128* pMat3D = (const __m128*)pass->unk10;
+    const __m128* pMat3D = (const __m128*)pass->worldMatrix;
     const __m128* srcMat3D = pMat3D ? pMat3D : g_GMatrix3D_MatrixInverse_vector;
 
     Mat4x4 mat49;
@@ -191,9 +191,9 @@ extern "C" void sub_140d90880(GFxEditTextCharacter* self /* src: GUESS (medium) 
         Opaque_140d90880_m3d* m3d = (Opaque_140d90880_m3d*)GFxCharacter_GetLocalMatrix3D((char*)self, tmp53);
         mat45 = mat49;
         MultiplyMatrix4x4((float*)&mat49, (const float*)m3d, (const float*)&mat45);
-        void* r = ((Struct_140d90880_unk68*)pass->context)->unk18;
+        void* r = ((Struct_140d90880_unk68*)pass->context)->renderer;
         ((GRenderer*)r)->vtbl->SetWorld3D((GRenderer*)r, &mat49);
-        pass->unk10 = &mat49;
+        pass->worldMatrix = &mat49;
         _mm_storeu_ps(&mat39.m[0], g_MapMenu_GetVisibleRect_vector);
         mat39.m[4] = g_MapMenu_GetVisibleRect_float;
         mat39.m[5] = g_MapMenu_GetVisibleRect_float_2;
@@ -206,7 +206,7 @@ extern "C" void sub_140d90880(GFxEditTextCharacter* self /* src: GUESS (medium) 
             rect54.f[2] < ((GFxMovieRoot*)boundsObj)->VisibleFrameRect ||
             ((GFxMovieRoot*)boundsObj)->VisibleFrameRect_Right < rect54.f[0]) {
             Struct_140d90880_c68* context = (Struct_140d90880_c68*)pass->context;
-            if ((context->unk24 & 0x100) == 0)
+            if ((context->renderFlags & 0x100) == 0)
                 return;
         }
     }
@@ -220,7 +220,7 @@ extern "C" void sub_140d90880(GFxEditTextCharacter* self /* src: GUESS (medium) 
         int16_t w[10];
     } outlineVerts;
 
-    if (((Struct_140d90880_self*)self)->unk133 > 0 || ((Struct_140d90880_self*)self)->unk12F > 0) {
+    if (((Struct_140d90880_self*)self)->borderAlpha > 0 || ((Struct_140d90880_self*)self)->backgroundAlpha > 0) {
         renderer->vtbl->SetCxform(renderer, &colorTransform);
         _mm_storeu_ps((float*)&mat45.r[0], _mm_loadu_ps(&mat39.m[0]));
         ((float*)&mat45.r[1])[0] = mat39.m[4];
@@ -308,11 +308,11 @@ extern "C" void sub_140d90880(GFxEditTextCharacter* self /* src: GUESS (medium) 
                 outlineVerts.mat.m[5] = transY;
 
                 dstCx[0] = 0.0f;
-                dstCx[1] = fi->unk02;
-                dstCx[3] = fi->unk01;
+                dstCx[1] = fi->red;
+                dstCx[3] = fi->green;
                 dstCx[5] = ((uint8_t*)fi)[0];
 
-                const float* pts = (const float*)fi->unk10;
+                const float* pts = (const float*)fi->shadowOffsets;
                 void* docView = self->unk118;
                 float py = pts[idx * 2 + 1];
                 float px = pts[idx * 2];
@@ -346,7 +346,7 @@ extern "C" void sub_140d90880(GFxEditTextCharacter* self /* src: GUESS (medium) 
                 outlineVerts.mat.m[4] = scaleY;
                 outlineVerts.mat.m[5] = transY;
 
-                const float* pts = (const float*)fi->unk28;
+                const float* pts = (const float*)fi->textOffsets;
                 float py = pts[idx * 2 + 1];
                 float px = pts[idx * 2];
                 void* docView = self->unk118;
@@ -357,27 +357,27 @@ extern "C" void sub_140d90880(GFxEditTextCharacter* self /* src: GUESS (medium) 
                 GFxTextDocView_Display(docView, pass, &outlineVerts.mat, &colorTransform, bit6);
                 ++j;
                 idx = j;
-            } while (idx < ((Struct_140d90880_unk198*)self->unk198)->unk30);
+            } while (idx < ((Struct_140d90880_unk198*)self->unk198)->textOffsetCount);
         } else {
             GFxTextDocView_Display(self->unk118, pass, &mat39, &colorTransform, bit6);
         }
     } else {
-        pass->unk78 = (char*)self;
+        pass->character = (char*)self;
         GFxTextDocView_Display(self->unk118, pass, &mat39, &colorTransform, bit6);
     }
 
     Struct_140d90880_p118* docView = (Struct_140d90880_p118*)self->unk118;
-    if (docView->unk180 != nullptr && GFxMovieRoot_IsFocused((char*)boundsObj, (char*)self)) {
-        sub_140e515e0(((Struct_140d90880_p118*)self->unk118)->unk180, pass, &mat39, &colorTransform);
+    if (docView->textEditor != nullptr && GFxMovieRoot_IsFocused((char*)boundsObj, (char*)self)) {
+        sub_140e515e0(((Struct_140d90880_p118*)self->unk118)->textEditor, pass, &mat39, &colorTransform);
     }
 
-    if (pass->unk28) {
-        void* r = ((Struct_140d90880_unk68*)pass->context)->unk18;
+    if (pass->isThreeD) {
+        void* r = ((Struct_140d90880_unk68*)pass->context)->renderer;
         ((GRenderer*)r)->vtbl->SetWorld3D((GRenderer*)r, (void*)pMat3D);
     }
 
-    pass->unk28 = savedIs3D;
-    *(const __m128**)&pass->unk10 = pMat3D;
+    pass->isThreeD = savedIs3D;
+    *(const __m128**)&pass->worldMatrix = pMat3D;
     ((void (*)(char*))(*(const GFxEditTextCharacter_vtbl**)self)->DoDisplayCallback)((char*)self);
 
     auto endPass = (void (*)(char*, char*, void*, void*, char))&sub_140e4f7f0;

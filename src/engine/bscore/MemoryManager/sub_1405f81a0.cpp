@@ -10,7 +10,7 @@ namespace {
 // Struct_1405f81a0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405f81a0_self {
     unsigned char _pad_0[0x48];
-    unsigned char unk48[0x8];  // 48  src: SHAPE (embedded object: address only)
+    unsigned char responseQueue[0x8];  // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405f81a0_self) == 0x50, "Struct_1405f81a0_self layout");
 }
@@ -19,11 +19,11 @@ namespace {
 // Struct_1405f81a0_block: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405f81a0_block {
     void* unk00;                        // 00
-    int unk08;                          // 08
-    int unk0C;                          // 0C
-    int unk10;                          // 10
+    int useCount;                          // 08  src: GUESS (medium)
+    int weakCount;                          // 0C  src: GUESS (medium)
+    int requestId;                          // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
-    void* unk18;                        // 18
+    void* name;                        // 18  src: GUESS (medium)
     int unk20;                          // 20
     unsigned char _pad_24[0x4];
     int flags;  // 28  src: GUESS (low)
@@ -76,13 +76,13 @@ extern "C" void sub_1405f81a0(Struct_1405f81a0_self* self /* src: GUESS (medium)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     Struct_1405f81a0_block* block = (Struct_1405f81a0_block*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x48, 0, false);  // src: GUESS (medium) refcounted block
     if (block) {
-        block->unk08 = 1;
-        block->unk0C = 1;
+        block->useCount = 1;
+        block->weakCount = 1;
         block->unk00 = std_Ref_count_obj_BNETRequester_RequestResponse_vftable;
-        block->unk10 = *(int*)request;
-        block->unk18 = 0;
+        block->requestId = *(int*)request;
+        block->name = 0;
         block->unk20 = 0;
-        BSString_Set_0d710(&block->unk18, name, 0);
+        BSString_Set_0d710(&block->name, name, 0);
         block->flags = flags;
         block->unk38 = 0;
         block->unk40 = 0;
@@ -95,9 +95,9 @@ extern "C" void sub_1405f81a0(Struct_1405f81a0_self* self /* src: GUESS (medium)
         defaultName = (char*)request->unk20;
     BSString_Set_0d710(&block->unk38, defaultName, 0);
     if (block) {
-        _InterlockedIncrement((volatile long*)&block->unk08);
-        pairGuard.p[0] = &block->unk10;
+        _InterlockedIncrement((volatile long*)&block->useCount);
+        pairGuard.p[0] = &block->requestId;
         pairGuard.p[1] = block;
     }
-    BNETRequester_QueueResponse(&self->unk48, pairGuard.p);
+    BNETRequester_QueueResponse(&self->responseQueue, pairGuard.p);
 }

@@ -13,7 +13,7 @@ namespace {
 // Struct_140200bb0_DAT_142079340: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140200bb0_DAT_142079340 {
     unsigned char _pad_0[0x8];
-    float unk08;  // 08
+    float floatSetting;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140200bb0_DAT_142079340) == 0xC, "Struct_140200bb0_DAT_142079340 layout");
 }
@@ -23,7 +23,7 @@ namespace {
 // Struct_140200bb0_hit_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140200bb0_hit_2 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char shapeKeys[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140200bb0_hit_2) == 0x28, "Struct_140200bb0_hit_2 layout");
 }
@@ -31,8 +31,8 @@ namespace {
 // Struct_140200bb0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140200bb0_obj {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x28];          // 08  src: SHAPE (embedded object: address only)
-    char* unk30;                        // 30
+    unsigned char refCount[0x28];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    char* geometry;                        // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140200bb0_obj) == 0x38, "Struct_140200bb0_obj layout");
 }
@@ -51,7 +51,7 @@ namespace {
 struct Struct_140200bb0_col {
     void* shape;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x24];
-    unsigned int unk2C;  // 2C
+    unsigned int collisionFilterInfo;  // 2C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140200bb0_col) == 0x30, "Struct_140200bb0_col layout");
 }
@@ -78,7 +78,7 @@ struct Struct_140200bb0_req {
     char finished;                      // 04  // src: FO4_PDB (confidence: medium) (BGSDecalEmitter::bFinished)
     unsigned char _pad_5[0x3];
     Struct_140200bb0_req_unk08* decalImpactData;  // 08  // src: FO4_PDB (confidence: medium) (BGSDecalEmitter::pDecalImpactData)
-    Struct_140200bb0_req_unk10* unk10;            // 10
+    Struct_140200bb0_req_unk10* sourceEffect;            // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140200bb0_req) == 0x18, "Struct_140200bb0_req layout");
 }
@@ -91,15 +91,15 @@ struct Struct_140200bb0_d {
     unsigned char _pad_58[0x10];
     void* unk68;  // 68
     unsigned char _pad_70[0x18];
-    float unk88;                        // 88
-    float unk8C;                        // 8C
+    float minSize;                        // 88  src: GUESS (medium)
+    float maxSize;                        // 8C  src: GUESS (medium)
     unsigned char _pad_90[0xC];
     float unk9C;                        // 9C
     float unkA0;                        // A0
     unsigned char unkA4;                // A4
-    unsigned char unkA5;                // A5
+    unsigned char flags;                // A5  src: GUESS (medium)
     unsigned char _pad_A6[0x2];
-    unsigned int unkA8;  // A8
+    unsigned int color;  // A8  src: GUESS (medium)
     unsigned char _pad_AC[0x4];
 };
 static_assert(sizeof(Struct_140200bb0_d) == 0xB0, "Struct_140200bb0_d layout");
@@ -107,11 +107,11 @@ static_assert(sizeof(Struct_140200bb0_d) == 0xB0, "Struct_140200bb0_d layout");
 namespace {
 // Struct_140200bb0_hit: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140200bb0_hit {
-    float unk00;                        // 00
-    float unk04;                        // 04
-    float unk08;                        // 08
+    float normalX;                        // 00  src: GUESS (medium)
+    float normalY;                        // 04  src: GUESS (medium)
+    float normalZ;                        // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    float unk10;  // 10
+    float hitFraction;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x3C];
     void* col;  // 50  src: GUESS (low)
 };
@@ -121,12 +121,12 @@ namespace {
 // Struct_140200bb0_ref: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140200bb0_ref {
     unsigned char _pad_0[0x60];
-    float unk60;                        // 60
-    float unk64;                        // 64
-    float unk68;                        // 68
-    float unk6C;                        // 6C
-    float unk70;                        // 70
-    float unk74;                        // 74
+    float directionX;                        // 60  src: GUESS (medium)
+    float directionY;                        // 64  src: GUESS (medium)
+    float directionZ;                        // 68  src: GUESS (medium)
+    float positionX;                        // 6C  src: GUESS (medium)
+    float positionY;                        // 70  src: GUESS (medium)
+    float positionZ;                        // 74  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140200bb0_ref) == 0x78, "Struct_140200bb0_ref layout");
 }
@@ -136,10 +136,10 @@ struct Struct_140200bb0_src {
     unsigned char _pad_0[0x10];
     float lifetime;  // 10  // src: FO4_PDB (confidence: medium) (BSTempEffect::fLifetime)
     unsigned char _pad_14[0x4];
-    void* unk18;                        // 18
+    void* cell;                        // 18  src: GUESS (medium)
     float age;                          // 20  // src: FO4_PDB (confidence: medium) (BSTempEffect::fAge)
     unsigned char _pad_24[0xC];
-    void* unk30;  // 30
+    void* sourceRef;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140200bb0_src) == 0x38, "Struct_140200bb0_src layout");
 }
@@ -228,17 +228,17 @@ void BGSDecalEmitter::Update() {
     SKD_FN(140200bb0);
     if (*(unsigned*)(*(char**)UI_pInstance + 0x160) != 0)
         return;
-    Struct_140200bb0_src* src = (Struct_140200bb0_src*)((Struct_140200bb0_req*)this)->unk10;  // src: GUESS (medium) (spray source ref)
+    Struct_140200bb0_src* src = (Struct_140200bb0_src*)((Struct_140200bb0_req*)this)->sourceEffect;  // src: GUESS (medium) (spray source ref)
     Struct_140200bb0_ref* ref;  // src: GUESS (medium) (source's reference data)
     Struct_140200bb0_d* data;  // src: GUESS (high) (decal data at ((Struct_140200bb0_req*)this)+8)
-    if (!src->unk18 || !(ref = (Struct_140200bb0_ref*)src->unk30) || ((Struct_140200bb0_req*)this)->decalsToEmit <= 0 || !(data = (Struct_140200bb0_d*)((Struct_140200bb0_req*)this)->decalImpactData) ||
+    if (!src->cell || !(ref = (Struct_140200bb0_ref*)src->sourceRef) || ((Struct_140200bb0_req*)this)->decalsToEmit <= 0 || !(data = (Struct_140200bb0_d*)((Struct_140200bb0_req*)this)->decalImpactData) ||
         src->age > src->lifetime) {
         ((Struct_140200bb0_req*)this)->finished = 1;  // mark request done
         return;
     }
-    float dx = ref->unk60;  // src: GUESS (medium) (source direction x)
-    float dy = ref->unk64;  // src: GUESS (medium) (source direction y)
-    float dz = ref->unk68;  // src: GUESS (medium) (source direction z)
+    float dx = ref->directionX;  // src: GUESS (medium) (source direction x)
+    float dy = ref->directionY;  // src: GUESS (medium) (source direction y)
+    float dz = ref->directionZ;  // src: GUESS (medium) (source direction z)
     float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss((dy * dy + dx * dx) + dz * dz)));  // src: GUESS (medium) (direction length)
     if (len > 1e-06f) {
         float inv = 1.0f / len;  // src: GUESS (medium) (inverse length)
@@ -250,26 +250,26 @@ void BGSDecalEmitter::Update() {
         dy = 0.0f;
         dx = 0.0f;
     }
-    float px = ref->unk6C;  // src: GUESS (medium) (source position x)
-    float py = ref->unk70;  // src: GUESS (medium) (source position y)
-    float pz = ref->unk74;  // src: GUESS (medium) (source position z)
-    float size = BSRandom_Float(data->unk88, data->unk8C);  // src: GUESS (high) (random decal size)
+    float px = ref->positionX;  // src: GUESS (medium) (source position x)
+    float py = ref->positionY;  // src: GUESS (medium) (source position y)
+    float pz = ref->positionZ;  // src: GUESS (medium) (source position z)
+    float size = BSRandom_Float(data->minSize, data->maxSize);  // src: GUESS (high) (random decal size)
     SetDecalSprayCollisionMask(DecalCaster_GetInstance(size, 1), 0);
     bhkCollisionFilter_pInstance->SetLayerCollision(0x2b, 8, 0);
     bhkCollisionFilter_pInstance->SetLayerCollision(0x2b, 0x20, 0);
     bhkCollisionFilter_pInstance->SetLayerCollision(0x2b, 0x21, 0);
-    TESObjectCELL* cell = (TESObjectCELL*)((Struct_140200bb0_req*)this)->unk10->unk18;
+    TESObjectCELL* cell = (TESObjectCELL*)((Struct_140200bb0_req*)this)->sourceEffect->unk18;
     if (!cell || !cell->GetbhkWorld())
         return;
-    float dist = ((Struct_140200bb0_DAT_142079340*)Setting_fSprayDecalsDistance)->unk08;  // src: GUESS (medium) (spray distance)
+    float dist = ((Struct_140200bb0_DAT_142079340*)Setting_fSprayDecalsDistance)->floatSetting;  // src: GUESS (medium) (spray distance)
     float bz = pz + dz * dist;  // src: GUESS (low) (target z base)
     float by = py + dy * dist;  // src: GUESS (low) (target y base)
     float tx = BSRandom_Float(-20.0f, 20.0f) + (dx * dist + px);  // src: GUESS (low) (target x, jittered)
     float ty = BSRandom_Float(-20.0f, 20.0f) + by;  // src: GUESS (low) (target y, jittered)
     float tz = BSRandom_Float(-20.0f, 20.0f) + bz;  // src: GUESS (low) (target z, jittered)
     {
-        BSTempEffect* s = (BSTempEffect*)((Struct_140200bb0_req*)this)->unk10;  // src: GUESS (medium) (source for fall)
-        tz = tz + -1.0f / s->lifetime * s->age * ((Struct_140200bb0_DAT_142079340*)Setting_fSprayDecalsGravity)->unk08;
+        BSTempEffect* s = (BSTempEffect*)((Struct_140200bb0_req*)this)->sourceEffect;  // src: GUESS (medium) (source for fall)
+        tz = tz + -1.0f / s->lifetime * s->age * ((Struct_140200bb0_DAT_142079340*)Setting_fSprayDecalsGravity)->floatSetting;
     }
     Collector coll;  // src: GUESS (high) (hkpAllRayHitTempCollector)
     hkpAllRayHitTempCollector_ctor(&coll);
@@ -280,7 +280,7 @@ void BGSDecalEmitter::Update() {
         if (!col)
             continue;
         for (long long k = 0; k < 8; ++k)  // shape-key depth (unused)
-            if (*(int*)((char*)((Struct_140200bb0_hit_2*)hit)->unk20 + k * 4) == -1)
+            if (*(int*)((char*)((Struct_140200bb0_hit_2*)hit)->shapeKeys + k * 4) == -1)
                 break;
         Struct_140200bb0_shape* shape = (Struct_140200bb0_shape*)col->shape;  // src: GUESS (low) (collision shape)
         if (!shape || !shape->unk10)
@@ -288,21 +288,21 @@ void BGSDecalEmitter::Update() {
         char* tex = ((Struct_140200bb0_req*)this)->decalImpactData ? ((Struct_140200bb0_req*)this)->decalImpactData->unk60 : 0;  // src: GUESS (medium) (decal texture)
         if (!tex)
             continue;
-        float fr = hit->unk10;  // src: GUESS (low) (hit fraction)
+        float fr = hit->hitFraction;  // src: GUESS (low) (hit fraction)
         float pos[3];  // src: GUESS (medium) (hit position)
         pos[0] = (tx - px) * fr + px;
         pos[1] = (ty - py) * fr + py;
         pos[2] = (tz - pz) * fr + pz;
         float nrm[3];  // src: GUESS (medium) (hit normal)
-        nrm[0] = hit->unk00;
-        nrm[1] = hit->unk04;
-        nrm[2] = hit->unk08;
-        unsigned grp = col->unk2C >> 16;  // src: GUESS (low) (collision group)
+        nrm[0] = hit->normalX;
+        nrm[1] = hit->normalY;
+        nrm[2] = hit->normalZ;
+        unsigned grp = col->collisionFilterInfo >> 16;  // src: GUESS (low) (collision group)
         Struct_140200bb0_obj* obj;  // src: GUESS (medium) (decal target object)
         if (grp == 1) {
             obj = (Struct_140200bb0_obj*)g_tes->GetLandGeometry(pos);
-            if (obj && obj->unk30)
-                obj = (Struct_140200bb0_obj*)obj->unk30;
+            if (obj && obj->geometry)
+                obj = (Struct_140200bb0_obj*)obj->geometry;
         } else {
             obj = (Struct_140200bb0_obj*)bhkUtilFunctions_GetNiAVObject(col);
         }
@@ -353,11 +353,11 @@ void BGSDecalEmitter::Update() {
         for (int k = 0; k < 9; ++k)
             ((float*)(pr + 0x58))[k] = rm[k];
         Struct_140200bb0_d* d = (Struct_140200bb0_d*)((Struct_140200bb0_req*)this)->decalImpactData;  // src: GUESS (high) (decal data)
-        *(unsigned char*)(pr + 0xb4) = (d->unkA5 & 8) ? 0xff : (unsigned char)var;
+        *(unsigned char*)(pr + 0xb4) = (d->flags & 8) ? 0xff : (unsigned char)var;
         char* old = *(char**)(pr + 0x28);  // src: GUESS (medium) (previous target ref)
         if (old != (char*)obj) {
             if (obj)
-                _InterlockedIncrement((volatile long*)&obj->unk08);
+                _InterlockedIncrement((volatile long*)&obj->refCount);
             *(char**)(pr + 0x28) = (char*)obj;
             if (old)
                 NiRelease(old);
@@ -365,15 +365,15 @@ void BGSDecalEmitter::Update() {
         d = (Struct_140200bb0_d*)((Struct_140200bb0_req*)this)->decalImpactData;
         *(char**)(pr + 0x38) = tex;
         *(void**)(pr + 0x40) = d->unk68;
-        *(unsigned char*)(pr + 0xb7) = d->unkA5 & 1;
+        *(unsigned char*)(pr + 0xb7) = d->flags & 1;
         *(float*)(pr + 0x88) = d->unkA0;
         *(unsigned char*)(pr + 0xba) = d->unkA4;
-        *(unsigned char*)(pr + 0xb8) = (d->unkA5 >> 2) & 1;
-        *(unsigned char*)(pr + 0xb9) = (d->unkA5 >> 1) & 1;
+        *(unsigned char*)(pr + 0xb8) = (d->flags >> 2) & 1;
+        *(unsigned char*)(pr + 0xb9) = (d->flags >> 1) & 1;
         *(float*)(pr + 0x98) = d->unk9C;
         *(float*)(pr + 0x9c) = d->unk50;
         *(float*)(pr + 0xa0) = d->unk54;
-        unsigned col32 = d->unkA8;  // src: GUESS (medium) (packed decal colour)
+        unsigned col32 = d->color;  // src: GUESS (medium) (packed decal colour)
         const float byteScale = 0.003921569f;  // 1/255
         float cr = (float)(int)(unsigned char)(col32 >> 16) * byteScale;  // src: GUESS (medium) (red)
         float cg = (float)(int)((unsigned short)col32 >> 8) * byteScale;  // src: GUESS (medium) (green)

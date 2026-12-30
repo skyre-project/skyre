@@ -6,9 +6,9 @@ namespace {
 // Struct_140e184d0_d: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e184d0_d {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int handleType;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    void* unk18;                        // 18
+    void* imageResource;                        // 18  src: GUESS (medium)
     unsigned int unk20;                 // 20
     float unk24;                        // 24
     float unk28;                        // 28
@@ -23,9 +23,9 @@ namespace {
 // Struct_140e184d0_s: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e184d0_s {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int handleType;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    void* unk18;                        // 18
+    void* imageResource;                        // 18  src: GUESS (medium)
     unsigned int unk20;                 // 20
     float unk24;                        // 24
     float unk28;                        // 28
@@ -40,18 +40,18 @@ extern "C" void GFxResource_Release_07fb0(void** self);  // 140d07fb0
 
 extern "C" void* sub_140e184d0(GFxTextureGlyph* dest /* src: GUESS (medium) */, Struct_140e184d0_s* s) {
     Struct_140e184d0_d* d = (Struct_140e184d0_d*)dest;
-    if (s->unk10 == 0) {
-        void* p = s->unk18;
+    if (s->handleType == 0) {
+        void* p = s->imageResource;
         if (p)
             GFxResource_AddRef_077d0(p);
     }
-    if (d->unk10 == 0) {
-        void** p = (void**)d->unk18;
+    if (d->handleType == 0) {
+        void** p = (void**)d->imageResource;
         if (p)
             GFxResource_Release_07fb0(p);
     }
-    d->unk10 = s->unk10;
-    d->unk18 = s->unk18;
+    d->handleType = s->handleType;
+    d->imageResource = s->imageResource;
     unsigned int v20 = s->unk20;
     float f24 = s->unk24;
     float f2c = s->unk2C;

@@ -21,7 +21,7 @@ namespace {
 // Struct_140c90210_RES_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140c90210_RES_h {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10
+    unsigned char localPoint[0x8];  // 10  src: GUESS (low)
 };
 }
 
@@ -30,16 +30,16 @@ namespace {
 struct Struct_140c90210_s_h {
     unsigned char _pad_0[0x8];
     unsigned char unk08[0x20];  // +08
-    unsigned char unk28[0x8];  // +28
-    unsigned char unk30[0x10];  // +30
-    unsigned char unk40[0x10];  // +40
-    unsigned char unk50[0x10];  // +50
-    unsigned char unk60[0x10];  // +60
-    unsigned char unk70[0x10];  // +70
-    unsigned char unk80[0x10];          // 80
-    unsigned char unk90[0x50];          // 90
-    unsigned char unkE0[0x10];          // E0
-    unsigned char unkF0[0x8];           // F0
+    unsigned char transformA[0x8];  // +28  src: GUESS (medium)
+    unsigned char transformB[0x10];  // +30  src: GUESS (medium)
+    unsigned char rotationAxisX[0x10];  // +40  src: GUESS (low)
+    unsigned char rotationAxisY[0x10];  // +50  src: GUESS (low)
+    unsigned char rotationAxisZ[0x10];  // +60  src: GUESS (low)
+    unsigned char translation[0x10];  // +70  src: GUESS (medium)
+    unsigned char halfExtentsA[0x10];          // 80  src: GUESS (medium)
+    unsigned char halfExtentsB[0x50];          // 90  src: GUESS (medium)
+    unsigned char translationInA[0x10];          // E0  src: GUESS (medium)
+    unsigned char translationInB[0x8];           // F0  src: GUESS (medium)
 };
 }
 
@@ -48,35 +48,35 @@ namespace {
 struct Struct_140c90210_mf_h {
     unsigned char _pad_0[0x24];
     unsigned char unk24[0xC];  // +24
-    unsigned char unk30[0x8];  // 30
+    unsigned char separations[0x8];  // 30  src: GUESS (low)
 };
 }
 
 namespace {
 // Struct_140c90210_RES_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140c90210_RES_el {
-    unsigned char unk00[0x4];  // 00
+    unsigned char coordinate[0x4];  // 00  src: GUESS (low)
 };
 }
 
 namespace {
 // Struct_140c90210_s_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140c90210_s_el {
-    unsigned char unk00[0x4];  // 00
+    unsigned char halfExtent[0x4];  // 00  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_140c90210_RES_el_b: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140c90210_RES_el_b {
-    unsigned char unk00[0x4];  // 00
+    unsigned char coordinate[0x4];  // 00  src: GUESS (low)
 };
 }
 
 namespace {
 // Struct_140c90210_s_el_b: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140c90210_s_el_b {
-    unsigned char unk00[0x4];  // 00
+    unsigned char halfExtent[0x4];  // 00  src: GUESS (medium)
 };
 }
 
@@ -84,21 +84,21 @@ namespace {
 // Struct_140c90210_pts0_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140c90210_pts0_el {
     unsigned char _pad_0[0x1C];
-    unsigned char unk1C[0x14];  // 1C
+    unsigned char distance[0x14];  // 1C  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_140c90210_mf_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140c90210_mf_el {
-    unsigned char unk00[0x4];  // 00
+    unsigned char separation[0x4];  // 00  src: GUESS (low)
 };
 }
 
 namespace {
 // Struct_140c90210_cross_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140c90210_cross_el {
-    unsigned char unk00[0x10];  // 00
+    unsigned char rotationColumn[0x10];  // 00  src: GUESS (low)
 };
 }
 
@@ -106,21 +106,21 @@ namespace {
 // Struct_140c90210_m_el: the fields this code uses; src: SHAPE (6 accesses, class not known)
 struct Struct_140c90210_m_el {
     unsigned char _pad_0[0x2];
-    unsigned char unk02[0x2];  // 02
+    unsigned char contactPointId[0x2];  // 02  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_140c90210_s_el_c: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140c90210_s_el_c {
-    unsigned char unk00[0x4];  // 00
+    unsigned char coordinate[0x4];  // 00  src: GUESS (low)
 };
 }
 
 namespace {
 // Struct_140c90210_s_el_d: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140c90210_s_el_d {
-    unsigned char unk00[0x4];  // 00
+    unsigned char coordinate[0x4];  // 00  src: GUESS (low)
 };
 }
 
@@ -128,8 +128,8 @@ namespace {
 // Struct_140c90210_A: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c90210_A {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x10];          // 10  src: SHAPE (embedded object: address only)
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
+    unsigned char rotationAxisY[0x10];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char rotationAxisZ[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c90210_A) == 0x28, "Struct_140c90210_A layout");
 }
@@ -138,8 +138,8 @@ namespace {
 // Struct_140c90210_B: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c90210_B {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x10];          // 10  src: SHAPE (embedded object: address only)
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
+    unsigned char rotationAxisY[0x10];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char rotationAxisZ[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c90210_B) == 0x28, "Struct_140c90210_B layout");
 }
@@ -257,9 +257,9 @@ extern "C" void sub_140c90210(char* s, char* mf) {
     u8* m = (u8*)mf;
     char* const RES = SP(0x70);
 
-    V t70 = L((char*)&((Struct_140c90210_s_h*)s)->unk70[0]);
-    S((char*)&((Struct_140c90210_s_h*)s)->unkE0[0], t70);
-    S((char*)&((Struct_140c90210_s_h*)s)->unkF0[0], rotInv(s, t70));
+    V t70 = L((char*)&((Struct_140c90210_s_h*)s)->translation[0]);
+    S((char*)&((Struct_140c90210_s_h*)s)->translationInA[0], t70);
+    S((char*)&((Struct_140c90210_s_h*)s)->translationInB[0], rotInv(s, t70));
     char* pts0 = PTR(writer(s));
     float minDist = 1.0f;
 
@@ -276,44 +276,44 @@ extern "C" void sub_140c90210(char* s, char* mf) {
                 float fl = featureSign(b);
                 U32(R(0xb8)) = U32(&fl);
                 F32(RES + 0x30) = fl;
-                V v = _mm_mul_ps(signVec(b), L((char*)&((Struct_140c90210_s_h*)s)->unk90[0]));
-                S((char*)&((Struct_140c90210_RES_h*)RES)->unk10[0], v);
+                V v = _mm_mul_ps(signVec(b), L((char*)&((Struct_140c90210_s_h*)s)->halfExtentsB[0]));
+                S((char*)&((Struct_140c90210_RES_h*)RES)->localPoint[0], v);
                 V p = fwdA(s, v);
                 S(RES, p);
-                ok = (_mm_movemask_ps(_mm_cmplt_ps(_mm_and_ps(p, absMask()), L((char*)&((Struct_140c90210_s_h*)s)->unk90[32]))) & 7) == 7;
+                ok = (_mm_movemask_ps(_mm_cmplt_ps(_mm_and_ps(p, absMask()), L((char*)&((Struct_140c90210_s_h*)s)->halfExtentsB[32]))) & 7) == 7;
                 if (ok) {
-                    float dist = fl * F32((char*)ARRAY_ELEMENT(Struct_140c90210_RES_el, RES, type)) - F32((char*)ARRAY_ELEMENT(Struct_140c90210_s_el, ((Struct_140c90210_s_h*)s)->unk80, type));
+                    float dist = fl * F32((char*)ARRAY_ELEMENT(Struct_140c90210_RES_el, RES, type)) - F32((char*)ARRAY_ELEMENT(Struct_140c90210_s_el, ((Struct_140c90210_s_h*)s)->halfExtentsA, type));
                     ++i;
                     char* out = PTR(writer(s));
                     PTR(writer(s)) += 0x30;
                     U32(out + 0x20) = U16(e + 2);
                     u32 t = e[0];
                     e += 4;
-                    S(out, xform(PTR((char*)&((Struct_140c90210_s_h*)s)->unk30[0]), v));
-                    S(out + 0x10, _mm_mul_ps(negSplat(fl), L(PTR((char*)&((Struct_140c90210_s_h*)s)->unk28[0]) + (unsigned long long)t * 16)));
+                    S(out, xform(PTR((char*)&((Struct_140c90210_s_h*)s)->transformB[0]), v));
+                    S(out + 0x10, _mm_mul_ps(negSplat(fl), L(PTR((char*)&((Struct_140c90210_s_h*)s)->transformA[0]) + (unsigned long long)t * 16)));
                     F32(out + 0x1c) = dist;
                 }
             } else if ((int)type <= 6) {
                 u32 b = e[1];
                 float fl = featureSign(b);
                 U32(R(0xb8)) = U32(&fl);
-                V v = _mm_mul_ps(signVec(b), L((char*)&((Struct_140c90210_s_h*)s)->unk80[0]));
+                V v = _mm_mul_ps(signVec(b), L((char*)&((Struct_140c90210_s_h*)s)->halfExtentsA[0]));
                 F32(RES + 0x30) = fl;
                 S(RES, v);
-                V d = rotInv(s, _mm_sub_ps(v, L((char*)&((Struct_140c90210_s_h*)s)->unk70[0])));
-                S((char*)&((Struct_140c90210_RES_h*)RES)->unk10[0], d);
-                ok = (_mm_movemask_ps(_mm_cmplt_ps(_mm_and_ps(d, absMask()), L((char*)&((Struct_140c90210_s_h*)s)->unk90[48]))) & 7) == 7;
+                V d = rotInv(s, _mm_sub_ps(v, L((char*)&((Struct_140c90210_s_h*)s)->translation[0])));
+                S((char*)&((Struct_140c90210_RES_h*)RES)->localPoint[0], d);
+                ok = (_mm_movemask_ps(_mm_cmplt_ps(_mm_and_ps(d, absMask()), L((char*)&((Struct_140c90210_s_h*)s)->halfExtentsB[48]))) & 7) == 7;
                 if (ok) {
                     long long k = (int)(type - 4);
                     ++i;
-                    float dist = -(fl * F32((char*)&((Struct_140c90210_RES_el_b*)((Struct_140c90210_RES_h*)RES)->unk10)[k])) - F32((char*)&((Struct_140c90210_s_el_b*)((Struct_140c90210_s_h*)s)->unk90)[k]);
+                    float dist = -(fl * F32((char*)&((Struct_140c90210_RES_el_b*)((Struct_140c90210_RES_h*)RES)->localPoint)[k])) - F32((char*)&((Struct_140c90210_s_el_b*)((Struct_140c90210_s_h*)s)->halfExtentsB)[k]);
                     char* out = PTR(writer(s));
                     PTR(writer(s)) += 0x30;
                     U32(out + 0x20) = U16(e + 2);
                     long long t = (int)(e[0] - 4);
                     e += 4;
-                    S(out, xform(PTR((char*)&((Struct_140c90210_s_h*)s)->unk28[0]), v));
-                    S(out + 0x10, _mm_mul_ps(negSplat(fl), L(PTR((char*)&((Struct_140c90210_s_h*)s)->unk30[0]) + t * 16)));
+                    S(out, xform(PTR((char*)&((Struct_140c90210_s_h*)s)->transformA[0]), v));
+                    S(out + 0x10, _mm_mul_ps(negSplat(fl), L(PTR((char*)&((Struct_140c90210_s_h*)s)->transformB[0]) + t * 16)));
                     F32(out + 0x1c) = dist;
                 }
             } else {
@@ -326,8 +326,8 @@ extern "C" void sub_140c90210(char* s, char* mf) {
                     PTR(writer(s)) += 0x30;
                     U32(out + 0x20) = U16(e + 2);
                     e += 4;
-                    S(out, xform(PTR((char*)&((Struct_140c90210_s_h*)s)->unk28[0]), v));
-                    S(out + 0x10, rot(PTR((char*)&((Struct_140c90210_s_h*)s)->unk28[0]), L(RES + 0x20)));
+                    S(out, xform(PTR((char*)&((Struct_140c90210_s_h*)s)->transformA[0]), v));
+                    S(out + 0x10, rot(PTR((char*)&((Struct_140c90210_s_h*)s)->transformA[0]), L(RES + 0x20)));
                     F32(out + 0x1c) = F32(RES + 0x34);
                 }
             }
@@ -369,7 +369,7 @@ extern "C" void sub_140c90210(char* s, char* mf) {
     if (m[0x21]) {
         float mn = F32(pts0 + 0x1c);
         for (long long k = (long long)m[0x21] - 1; k > 0; --k) {
-            float x = F32((char*)&((Struct_140c90210_pts0_el*)pts0)[k].unk1C[0]);
+            float x = F32((char*)&((Struct_140c90210_pts0_el*)pts0)[k].distance[0]);
             if (mn >= x) mn = x;
         }
         mn = mn - F32(s + 0xa0) * 0.05f;
@@ -392,7 +392,7 @@ extern "C" void sub_140c90210(char* s, char* mf) {
         bool is2 = res == 2;
         if (ftype <= 2) {
             S(mf + 0x30, _mm_setzero_ps());
-            F32((char*)ARRAY_ELEMENT(Struct_140c90210_mf_el, ((Struct_140c90210_mf_h*)mf)->unk30, dl)) = -fd;
+            F32((char*)ARRAY_ELEMENT(Struct_140c90210_mf_el, ((Struct_140c90210_mf_h*)mf)->separations, dl)) = -fd;
         } else if (ftype <= 6) {
             V t = SX(_mm_xor_ps(_mm_set_ss(fd), _mm_set_ss(-0.0f)));
             S(mf + 0x30, _mm_mul_ps(t, L((char*)&((Struct_140c90210_cross_el*)s)[((long long)(int)(dl - 4) + 4)])));
@@ -477,12 +477,12 @@ extern "C" void sub_140c90210(char* s, char* mf) {
                 return;
             }
             u16 id = cmAdd(s, out);
-            U16((char*)&((Struct_140c90210_m_el*)m)[(long long)slot].unk02[0]) = id;
+            U16((char*)&((Struct_140c90210_m_el*)m)[(long long)slot].contactPointId[0]) = id;
             if (id == 0xffff) {
                 SmallU32Array_RemoveSwapLast(m, slot);
             } else {
                 PTR(writer(s)) += 0x30;
-                u16 cid = U16((char*)&((Struct_140c90210_m_el*)m)[(long long)slot].unk02[0]);
+                u16 cid = U16((char*)&((Struct_140c90210_m_el*)m)[(long long)slot].contactPointId[0]);
                 U16(R(0xb2)) = cid;
                 U32(out + 0x20) = cid;
                 if (U8(R(0xb0)) <= 6) ++m[0x20];
@@ -501,8 +501,8 @@ extern "C" void sub_140c90210(char* s, char* mf) {
     V n7 = L(w + r10 + 0x20);
     const Struct_140c90210_A* A = (Struct_140c90210_A*)(PTR(s + 0x28));
     const Struct_140c90210_B* B = (Struct_140c90210_B*)(PTR(s + 0x30));
-    V qA = rotInvRows(L(A), L(&A->unk10), L(&A->unk20), n7);
-    V qB = rotInvRows(L(B), L(&B->unk10), L(&B->unk20), n7);
+    V qA = rotInvRows(L(A), L(&A->rotationAxisY), L(&A->rotationAxisZ), n7);
+    V qB = rotInvRows(L(B), L(&B->rotationAxisY), L(&B->rotationAxisZ), n7);
     qA = _mm_xor_ps(qA, _mm_set1_ps(-0.0f));
     S(SP(0x50), _mm_and_ps(qB, absMask()));
     V absA = _mm_and_ps(qA, absMask());
@@ -535,9 +535,9 @@ extern "C" void sub_140c90210(char* s, char* mf) {
     if (0.98f > F32(SP(0x60) + ia * 4)) goto finish;
     if (0.98f > F32(SP(0x50) + ib * 4)) goto finish;
     {
-        F32(SP(0x40)) = F32((char*)ARRAY_ELEMENT(Struct_140c90210_s_el_c, ((Struct_140c90210_s_h*)s)->unkE0, ia));
+        F32(SP(0x40)) = F32((char*)ARRAY_ELEMENT(Struct_140c90210_s_el_c, ((Struct_140c90210_s_h*)s)->translationInA, ia));
         u8 bitA = (U32(SP(0x40)) >> 0x1c) & 8;
-        F32(SP(0x40)) = F32((char*)ARRAY_ELEMENT(Struct_140c90210_s_el_d, ((Struct_140c90210_s_h*)s)->unkF0, ib));
+        F32(SP(0x40)) = F32((char*)ARRAY_ELEMENT(Struct_140c90210_s_el_d, ((Struct_140c90210_s_h*)s)->translationInB, ib));
         u8 typeB = ib + 4;
         u32 mB = _mm_movemask_ps(_mm_cmplt_ps(qB, _mm_setzero_ps()));
         u32 mA = _mm_movemask_ps(_mm_cmplt_ps(qA, _mm_setzero_ps()));
@@ -577,7 +577,7 @@ extern "C" void sub_140c90210(char* s, char* mf) {
             V p = fwdA(s, v);
             S(RES, p);
             if ((_mm_movemask_ps(_mm_cmplt_ps(_mm_and_ps(p, absMask()), L(s + 0xb0))) & 7) != 7) continue;
-            float dist = fl * F32((char*)ARRAY_ELEMENT(Struct_140c90210_RES_el, RES, t)) - F32((char*)ARRAY_ELEMENT(Struct_140c90210_s_el, ((Struct_140c90210_s_h*)s)->unk80, t));
+            float dist = fl * F32((char*)ARRAY_ELEMENT(Struct_140c90210_RES_el, RES, t)) - F32((char*)ARRAY_ELEMENT(Struct_140c90210_s_el, ((Struct_140c90210_s_h*)s)->halfExtentsA, t));
             if (!(dist >= minDist - eps)) continue;
             if (type <= 6) {
                 V q = type <= 2 ? xform(PTR(s + 0x30), v) : xform(PTR(s + 0x28), p);
@@ -644,7 +644,7 @@ extern "C" void sub_140c90210(char* s, char* mf) {
             S(RES + 0x10, d);
             if ((_mm_movemask_ps(_mm_cmplt_ps(_mm_and_ps(d, absMask()), L(s + 0xc0))) & 7) != 7) continue;
             long long k4 = t - 4;
-            float dist = -(fl * F32((char*)&((Struct_140c90210_RES_el_b*)((Struct_140c90210_RES_h*)RES)->unk10)[k4])) - F32((char*)&((Struct_140c90210_s_el_b*)((Struct_140c90210_s_h*)s)->unk90)[k4]);
+            float dist = -(fl * F32((char*)&((Struct_140c90210_RES_el_b*)((Struct_140c90210_RES_h*)RES)->localPoint)[k4])) - F32((char*)&((Struct_140c90210_s_el_b*)((Struct_140c90210_s_h*)s)->halfExtentsB)[k4]);
             if (!(dist >= minDist - eps)) continue;
             if (type <= 6) {
                 V q = type <= 2 ? xform(PTR(s + 0x30), d) : xform(PTR(s + 0x28), v);
@@ -677,13 +677,13 @@ extern "C" void sub_140c90210(char* s, char* mf) {
                 continue;
             }
             u16 id = cmAdd(s, out);
-            U16((char*)&((Struct_140c90210_m_el*)m)[(long long)slot].unk02[0]) = id;
+            U16((char*)&((Struct_140c90210_m_el*)m)[(long long)slot].contactPointId[0]) = id;
             if (id == 0xffff) {
                 SmallU32Array_RemoveSwapLast(m, slot);
                 continue;
             }
             PTR(writer(s)) += 0x30;
-            U32(out + 0x20) = U16((char*)&((Struct_140c90210_m_el*)m)[(long long)slot].unk02[0]);
+            U32(out + 0x20) = U16((char*)&((Struct_140c90210_m_el*)m)[(long long)slot].contactPointId[0]);
             if (U8(R(0xc0)) <= 6) ++m[0x20];
         }
 

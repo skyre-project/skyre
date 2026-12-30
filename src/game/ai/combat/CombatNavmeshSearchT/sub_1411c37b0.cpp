@@ -13,7 +13,7 @@ namespace {
 // Struct_1411c37b0_navData_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1411c37b0_navData_h {
     unsigned char _pad_0[0x6];
-    unsigned char unk06[0x8];  // 06
+    unsigned char edgeLinks[0x8];  // 06  src: GUESS (medium)
 };
 }
 
@@ -21,7 +21,7 @@ namespace {
 // Struct_1411c37b0_navData_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1411c37b0_navData_el {
     unsigned char _pad_0[0xC];
-    int unk0C;  // 0C
+    int flags;  // 0C  src: GUESS (medium)
 };
 }
 
@@ -29,11 +29,11 @@ namespace {
 // Struct_1411c37b0_nav: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1411c37b0_nav {
     unsigned char _pad_0[0x28];
-    long long unk28;  // 28
+    long long triangles;  // 28  src: GUESS (medium)
     unsigned char _pad_30[0x10];
-    long long unk40;  // 40
+    long long extraEdgeInfo;  // 40  src: GUESS (medium)
     unsigned char _pad_48[0x8];
-    unsigned int unk50;  // 50
+    unsigned int extraEdgeInfoCount;  // 50  src: GUESS (medium)
     unsigned char _pad_54[0x4];
 };
 static_assert(sizeof(Struct_1411c37b0_nav) == 0x58, "Struct_1411c37b0_nav layout");
@@ -46,7 +46,7 @@ namespace {
 // Struct_1411c37b0_query: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411c37b0_query {
     Struct_1411c37b0_startState* startState;  // 00  src: GUESS (low)
-    void* unk08;                         // 08
+    void* targetPosition;                         // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411c37b0_query) == 0x10, "Struct_1411c37b0_query layout");
 }
@@ -54,14 +54,14 @@ static_assert(sizeof(Struct_1411c37b0_query) == 0x10, "Struct_1411c37b0_query la
 namespace {
 // Struct_1411c37b0_startState: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411c37b0_startState {
-    long long unk00;                    // 00
-    unsigned short unk08;               // 08
+    long long navmesh;                    // 00  src: GUESS (medium)
+    unsigned short triangle;               // 08  src: GUESS (medium)
     unsigned char _pad_A[0x6];
     unsigned int edgeIndex;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    float unk18;                        // 18
-    float unk1C;                        // 1C
-    float unk20;                        // 20
+    float positionX;                        // 18  src: GUESS (medium)
+    float positionY;                        // 1C  src: GUESS (medium)
+    float positionZ;                        // 20  src: GUESS (medium)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_1411c37b0_startState) == 0x28, "Struct_1411c37b0_startState layout");
@@ -119,27 +119,27 @@ inline void nudge(float* p /* src: GUESS (high) */, long long nav /* src: GUESS 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_1411c37b0(Struct_1411c37b0_query* query /* src: GUESS (medium) */, long long unused2 /* src: GUESS (high) */, long long unused3 /* src: GUESS (high) */, Struct_1411c37b0_startState* outState /* src: GUESS (high) */) {
     Struct_1411c37b0_startState* startState = query->startState;  // src: GUESS (high)
-    long long startNav = startState->unk00;  // src: GUESS (high)
+    long long startNav = startState->navmesh;  // src: GUESS (high)
     unsigned char reached = startNav != 0;  // src: GUESS (medium)
     if (!startNav)
         return reached;  // src: GUESS (low)
     float cur[3];  // src: GUESS (high)
     float tgt[3];  // src: GUESS (high)
-    cur[0] = startState->unk18;
-    cur[1] = startState->unk1C;
-    cur[2] = startState->unk20;
-    float* tp = (float*)query->unk08;  // src: GUESS (medium)
+    cur[0] = startState->positionX;
+    cur[1] = startState->positionY;
+    cur[2] = startState->positionZ;
+    float* tp = (float*)query->targetPosition;  // src: GUESS (medium)
     tgt[0] = tp[0];
     tgt[1] = tp[1];
     tgt[2] = tp[2];
     State curState;  // src: GUESS (medium)
     curState.nav = startNav;
-    curState.tri = startState->unk08;
+    curState.tri = startState->triangle;
     unsigned edgeIdx = startState->edgeIndex;  // src: GUESS (medium)
     curState.c = edgeIdx;
-    curState.pos[0] = startState->unk18;
-    curState.pos[1] = startState->unk1C;
-    curState.pos[2] = startState->unk20;
+    curState.pos[0] = startState->positionX;
+    curState.pos[1] = startState->positionY;
+    curState.pos[2] = startState->positionZ;
     unsigned steps = 0;  // src: GUESS (high)
     Next nextState;  // src: GUESS (medium)
     char needRecheck;  // src: GUESS (low)
@@ -163,12 +163,12 @@ extern "C" long long sub_1411c37b0(Struct_1411c37b0_query* query /* src: GUESS (
         {
             long long edgeRec = 0;  // src: GUESS (low)
             if (edgeIdx <= 2) {
-                long long navData = ((Struct_1411c37b0_nav*)curState.nav)->unk28;  // src: GUESS (low)
-                int edgeMask = *(int*)&((Struct_1411c37b0_navData_el*)navData)[(unsigned long long)curState.tri].unk0C;  // src: GUESS (low)
+                long long navData = ((Struct_1411c37b0_nav*)curState.nav)->triangles;  // src: GUESS (low)
+                int edgeMask = *(int*)&((Struct_1411c37b0_navData_el*)navData)[(unsigned long long)curState.tri].flags;  // src: GUESS (low)
                 if ((edgeMask >> edgeIdx) & 1) {
-                    unsigned edgeRecIdx = *ARRAY_ELEMENT(unsigned short, ((Struct_1411c37b0_navData_h*)navData)->unk06, ((int)edgeIdx + 8LL * curState.tri));  // src: GUESS (low)
-                    if (edgeRecIdx < ((Struct_1411c37b0_nav*)curState.nav)->unk50)
-                        edgeRec = ((Struct_1411c37b0_nav*)curState.nav)->unk40 + 0xC * (unsigned long long)edgeRecIdx;
+                    unsigned edgeRecIdx = *ARRAY_ELEMENT(unsigned short, ((Struct_1411c37b0_navData_h*)navData)->edgeLinks, ((int)edgeIdx + 8LL * curState.tri));  // src: GUESS (low)
+                    if (edgeRecIdx < ((Struct_1411c37b0_nav*)curState.nav)->extraEdgeInfoCount)
+                        edgeRec = ((Struct_1411c37b0_nav*)curState.nav)->extraEdgeInfo + 0xC * (unsigned long long)edgeRecIdx;
                 }
             }
             if (!BSNavmesh_GetMatchingEdge_e0100(&curState, &nextState))
@@ -215,21 +215,21 @@ extern "C" long long sub_1411c37b0(Struct_1411c37b0_query* query /* src: GUESS (
 LABEL_29:
     edgeIdx = curState.c;
 LABEL_30:
-    outState->unk00 = curState.nav;
+    outState->navmesh = curState.nav;
     outState->edgeIndex = edgeIdx;
-    outState->unk08 = curState.tri;
-    outState->unk18 = curState.pos[0];
-    outState->unk20 = curState.pos[2];
-    outState->unk1C = curState.pos[1];
+    outState->triangle = curState.tri;
+    outState->positionX = curState.pos[0];
+    outState->positionZ = curState.pos[2];
+    outState->positionY = curState.pos[1];
     if (reached) {
-        BSNavmesh* navOut = (BSNavmesh*)(outState->unk00);  // src: GUESS (medium)
-        unsigned short triOut = outState->unk08;  // src: GUESS (medium)
+        BSNavmesh* navOut = (BSNavmesh*)(outState->navmesh);  // src: GUESS (medium)
+        unsigned short triOut = outState->triangle;  // src: GUESS (medium)
         tParam = tgt[2];
         outState->edgeIndex = 0xFFFFFFFF;
         BSNavmesh_ComputeTriangleZForLocation(navOut, triOut, tgt, &tParam);
-        outState->unk18 = tgt[0];
-        outState->unk20 = tParam;
-        outState->unk1C = tgt[1];
+        outState->positionX = tgt[0];
+        outState->positionZ = tParam;
+        outState->positionY = tgt[1];
     }
     return reached;  // src: GUESS (low)
 }

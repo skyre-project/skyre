@@ -8,7 +8,7 @@
 namespace {
 // Struct_140ba3f10_unk20_el_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140ba3f10_unk20_el_b {
-    unsigned char unk00[0x18];  // 00
+    unsigned char eventInfo[0x18];  // 00  src: GUESS (low)
 };
 }
 
@@ -25,8 +25,8 @@ namespace {
 // Struct_140ba3f10_v5: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ba3f10_v5 {
     unsigned char _pad_0[0x8];
-    char* unk08;                        // 08
-    int unk10;                          // 10
+    char* body;                        // 08  src: GUESS (medium)
+    int eventType;                          // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140ba3f10_v5) == 0x18, "Struct_140ba3f10_v5 layout");
@@ -36,11 +36,11 @@ namespace {
 // Struct_140ba3f10_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ba3f10_a1 {
     unsigned char _pad_0[0x10];
-    void* unk10;                        // 10
-    int unk18;                          // 18
+    void* overlapBodies;                        // 10  src: GUESS (medium)
+    int overlapCount;                          // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
-    void* unk20;                        // 20
-    int unk28;                          // 28
+    void* events;                        // 20  src: GUESS (medium)
+    int eventCount;                          // 28  src: GUESS (medium)
     unsigned char _pad_2C[0xC];
     int unk38;  // 38
     unsigned char _pad_3C[0x4];
@@ -75,19 +75,19 @@ extern "C" long long sub_140ba3f10(Struct_140ba3f10_a1* self) {
     char wasOrdered;
     char isOrdered;
     int operationType;
-    int unk18 = self->unk18;
+    int unk18 = self->overlapCount;
     if (unk18 > 0)
         hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, &d, unk18, 8);
-    int unk28 = self->unk28;
+    int unk28 = self->eventCount;
     if (unk28 > 1)
-        hkAlgorithm_quickSortRecursive_hkpTriggerVolume_EventInfo((char*)self->unk20, 0, unk28 - 1, (void*)sub_140ba4410);
-    char* unk10 = (char*)&self->unk10;
-    Struct_140ba3f10_v5* unk20 = (Struct_140ba3f10_v5*)self->unk20;
-    long long* srcCursor = (long long*)self->unk10;
-    long long* eventsEnd = srcCursor + self->unk18;
-    if ((char*)unk20 < (char*)&((Struct_140ba3f10_unk20_el_b*)unk20)[self->unk28]) {
+        hkAlgorithm_quickSortRecursive_hkpTriggerVolume_EventInfo((char*)self->events, 0, unk28 - 1, (void*)sub_140ba4410);
+    char* unk10 = (char*)&self->overlapBodies;
+    Struct_140ba3f10_v5* unk20 = (Struct_140ba3f10_v5*)self->events;
+    long long* srcCursor = (long long*)self->overlapBodies;
+    long long* eventsEnd = srcCursor + self->overlapCount;
+    if ((char*)unk20 < (char*)&((Struct_140ba3f10_unk20_el_b*)unk20)[self->eventCount]) {
         do {
-            char* unk08 = unk20->unk08;
+            char* unk08 = unk20->body;
             bool isAtEnd = srcCursor == eventsEnd;
             if (srcCursor < eventsEnd) {
                 do {
@@ -107,10 +107,10 @@ extern "C" long long sub_140ba3f10(Struct_140ba3f10_a1* self) {
                 ++srcCursor;
             }
             do {
-                operationType = DAT_1419fb0d0[4 * operationType + unk20->unk10];
+                operationType = DAT_1419fb0d0[4 * operationType + unk20->eventType];
                 hkReferencedObject_RemoveReference((RefObj*)unk08);
                 ++unk20;
-            } while ((char*)unk20 < (char*)((Struct_140ba3f10_unk20_el*)self->unk20)[self->unk28].unk00 && unk20->unk08 == unk08);
+            } while ((char*)unk20 < (char*)((Struct_140ba3f10_unk20_el*)self->events)[self->eventCount].unk00 && unk20->body == unk08);
             switch (operationType) {
             case 1: {
                 int size = d.size;
@@ -152,15 +152,15 @@ extern "C" long long sub_140ba3f10(Struct_140ba3f10_a1* self) {
             default:
                 break;
             }
-        } while ((char*)unk20 < (char*)((Struct_140ba3f10_unk20_el*)self->unk20)[self->unk28].unk00);
-        unk10 = (char*)&self->unk10;
+        } while ((char*)unk20 < (char*)((Struct_140ba3f10_unk20_el*)self->events)[self->eventCount].unk00);
+        unk10 = (char*)&self->overlapBodies;
     }
     for (; srcCursor < eventsEnd; ++d.size) {
         if (d.size == (d.cap & 0x3FFFFFFF))
             hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, &d, 8);
         ((long long*)d.data)[d.size] = *srcCursor++;
     }
-    self->unk28 = 0;
+    self->eventCount = 0;
     self->unk38 = 0;
     long long result = 0;
     sub_140ba4990(unk10, (char*)&d);

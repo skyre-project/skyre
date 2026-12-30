@@ -12,7 +12,7 @@ namespace {
 // Struct_141348180_a1_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141348180_a1_2 {
     unsigned char _pad_0[0x6B0];
-    unsigned char unk6B0[0x8];  // 6B0  src: SHAPE (embedded object: address only)
+    unsigned char queues[0x8];  // 6B0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141348180_a1_2) == 0x6B8, "Struct_141348180_a1_2 layout");
 }
@@ -21,30 +21,30 @@ namespace {
 // Struct_141348180_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141348180_a1 {
     unsigned char _pad_0[0x18];
-    char* unk18;                        // 18
-    char* unk20;                        // 20
+    char* eventsBegin;                        // 18  src: GUESS (medium)
+    char* eventsEnd;                        // 20  src: GUESS (medium)
     unsigned char _pad_28[0x8];
-    long long unk30;                    // 30
-    unsigned char unk38[0x218];         // 38  src: SHAPE (embedded object: address only)
-    unsigned char unk250[0x430];        // 250  src: SHAPE (embedded object: address only)
-    unsigned char unk680[0x38];         // 680  src: SHAPE (embedded object: address only)
-    int unk6B8;                         // 6B8
+    long long eventCount;                    // 30  src: GUESS (medium)
+    unsigned char inlineEvents[0x218];         // 38  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char inlineEventsEnd[0x430];        // 250  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char eventLock[0x38];         // 680  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    int activeQueue;                         // 6B8  src: GUESS (medium)
     unsigned char _pad_6BC[0x4];
-    unsigned char unk6C0[0x28];         // 6C0  src: SHAPE (embedded object: address only)
-    long long unk6E8;                   // 6E8
-    long long unk6F0;                   // 6F0
+    unsigned char firstLock[0x28];         // 6C0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    long long firstQueueBegin;                   // 6E8  src: GUESS (medium)
+    long long firstQueueEnd;                   // 6F0  src: GUESS (medium)
     unsigned char _pad_6F8[0x8];
-    unsigned char unk700[0x28];         // 700  src: SHAPE (embedded object: address only)
-    long long unk728;                   // 728
-    long long unk730;                   // 730
+    unsigned char secondLock[0x28];         // 700  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    long long secondQueueBegin;                   // 728  src: GUESS (medium)
+    long long secondQueueEnd;                   // 730  src: GUESS (medium)
     unsigned char _pad_738[0xAD58];
     void* listener;  // B490  src: GUESS (low)
     unsigned char _pad_B498[0x68];
     void* sink;  // B500  src: GUESS (low)
     unsigned char _pad_B508[0x68];
-    unsigned char unkB570;  // B570
+    unsigned char isSinkEnabled;  // B570  src: GUESS (low)
     unsigned char _pad_B571[0xD7];
-    int unkB648;  // B648
+    int timeBudgetMillis;  // B648  src: GUESS (medium)
     unsigned char _pad_B64C[0x4];
 };
 static_assert(sizeof(Struct_141348180_a1) == 0xB650, "Struct_141348180_a1 layout");
@@ -54,8 +54,8 @@ namespace {
 // Struct_141348180_list: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141348180_list {
     unsigned char _pad_0[0x38];
-    void* unk38;                        // 38
-    void* unk40;                        // 40
+    void* begin;                        // 38  src: GUESS (medium)
+    void* end;                        // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141348180_list) == 0x48, "Struct_141348180_list layout");
 }
@@ -63,12 +63,12 @@ static_assert(sizeof(Struct_141348180_list) == 0x48, "Struct_141348180_list layo
 namespace {
 // Struct_141348180_rec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141348180_rec {
-    int unk00;  // 00
+    int eventId;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    long long unk08;  // 08
+    long long payload;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    long long unk18;                    // 18
-    char unk20;                         // 20
+    long long callableImpl;                    // 18  src: GUESS (low)
+    char callableStorage;                         // 20  src: GUESS (low)
     unsigned char _pad_21[0x7];
 };
 static_assert(sizeof(Struct_141348180_rec) == 0x28, "Struct_141348180_rec layout");
@@ -112,31 +112,31 @@ __forceinline long long NowNs() {
 
 extern "C" void sub_141348180(Struct_141348180_a1* self /* src: GUESS (medium) */) {
     {
-        ScopedCs lock((char*)&self->unk680);
-        while (self->unk30) {
-            Struct_141348180_rec* rec = (Struct_141348180_rec*)self->unk18;
-            if ((char*)rec == self->unk20)
-                rec = (Struct_141348180_rec*)&self->unk38;
+        ScopedCs lock((char*)&self->eventLock);
+        while (self->eventCount) {
+            Struct_141348180_rec* rec = (Struct_141348180_rec*)self->eventsBegin;
+            if ((char*)rec == self->eventsEnd)
+                rec = (Struct_141348180_rec*)&self->inlineEvents;
             EventCopy ev;
-            ev.id = rec->unk00;
-            ev.payload = rec->unk08;
+            ev.id = rec->eventId;
+            ev.payload = rec->payload;
             ev.fnPtr = 0;
             ev.fnFlag = 0;
-            FixedString_Append_47460(&ev.fn, &rec->unk20, rec->unk18);
-            rec->unk18 = 0;
-            rec->unk20 = 0;
-            char* first = self->unk18;
-            char* last = self->unk20;
+            FixedString_Append_47460(&ev.fn, &rec->callableStorage, rec->callableImpl);
+            rec->callableImpl = 0;
+            rec->callableStorage = 0;
+            char* first = self->eventsBegin;
+            char* last = self->eventsEnd;
             if (first == last) {
-                bnet_FixedVector_erase(&self->unk18, &self->unk38, &self->unk250);
+                bnet_FixedVector_erase(&self->eventsBegin, &self->inlineEvents, &self->inlineEventsEnd);
             } else {
                 char* base = first;
-                if (!self->unk30)
-                    base = (char*)&self->unk38;
+                if (!self->eventCount)
+                    base = (char*)&self->inlineEvents;
                 char* cur = first + 0x218 * ((first - base) / 0x218);
                 std_Uninitialized_move_44ff0(cur + 0x218, last, cur);
-                self->unk20 -= 0x218;
-                self->unk30 = (self->unk20 - self->unk18) / 0x218;
+                self->eventsEnd -= 0x218;
+                self->eventCount = (self->eventsEnd - self->eventsBegin) / 0x218;
             }
             void** listener = (void**)self->listener;
             if (listener)
@@ -144,39 +144,39 @@ extern "C" void sub_141348180(Struct_141348180_a1* self /* src: GUESS (medium) *
         }
     }
 
-    bnet_CriticalSection_Lock(&self->unk6C0);
-    long long q0b = self->unk6E8;
-    long long q0e = self->unk6F0;
-    bnet_CriticalSection_Unlock(&self->unk6C0);
+    bnet_CriticalSection_Lock(&self->firstLock);
+    long long q0b = self->firstQueueBegin;
+    long long q0e = self->firstQueueEnd;
+    bnet_CriticalSection_Unlock(&self->firstLock);
     bool work = q0b != q0e;
     if (!work) {
-        bnet_CriticalSection_Lock(&self->unk700);
-        long long q1b = self->unk728;
-        long long q1e = self->unk730;
-        bnet_CriticalSection_Unlock(&self->unk700);
+        bnet_CriticalSection_Lock(&self->secondLock);
+        long long q1b = self->secondQueueBegin;
+        long long q1e = self->secondQueueEnd;
+        bnet_CriticalSection_Unlock(&self->secondLock);
         work = q1b != q1e;
     }
     if (work) {
         long long start = NowNs();
-        int cur = self->unk6B8;
+        int cur = self->activeQueue;
         if (*(long long*)((char*)self + (((long long)cur ^ 1) << 6) + 0x6E8) == *(long long*)((char*)self + (((long long)cur ^ 1) << 6) + 0x6F0)) {
-            bnet_CriticalSection_Lock(&self->unk6C0);
-            bnet_CriticalSection_Lock(&self->unk700);
-            self->unk6B8 ^= 1;
-            bnet_CriticalSection_Unlock(&self->unk700);
-            bnet_CriticalSection_Unlock(&self->unk6C0);
-            cur = self->unk6B8;
+            bnet_CriticalSection_Lock(&self->firstLock);
+            bnet_CriticalSection_Lock(&self->secondLock);
+            self->activeQueue ^= 1;
+            bnet_CriticalSection_Unlock(&self->secondLock);
+            bnet_CriticalSection_Unlock(&self->firstLock);
+            cur = self->activeQueue;
         }
-        Struct_141348180_list* list = (Struct_141348180_list*)((char*)((Struct_141348180_a1_2*)self)->unk6B0 + (((long long)cur ^ 1) << 6));
-        long long** it = (long long**)list->unk38;
-        if (it != (long long**)list->unk40) {
+        Struct_141348180_list* list = (Struct_141348180_list*)((char*)((Struct_141348180_a1_2*)self)->queues + (((long long)cur ^ 1) << 6));
+        long long** it = (long long**)list->begin;
+        if (it != (long long**)list->end) {
             for (;;) {
                 void** obj = (void**)it[0];
                 void (*fin)(void*) = (void (*)(void*))it[1];
                 it[0] = 0;
                 it[1] = 0;
-                long long** dst = (long long**)list->unk38;
-                long long** end = (long long**)list->unk40;
+                long long** dst = (long long**)list->begin;
+                long long** end = (long long**)list->end;
                 long long** src = dst + 2;
                 if (src != end) {
                     do {
@@ -193,7 +193,7 @@ extern "C" void sub_141348180(Struct_141348180_a1* self /* src: GUESS (medium) *
                         dst += 2;
                         src += 2;
                     } while (src != end);
-                    end = (long long**)list->unk40;
+                    end = (long long**)list->end;
                 }
                 long long** last = end - 2;
                 if (last) {
@@ -202,24 +202,24 @@ extern "C" void sub_141348180(Struct_141348180_a1* self /* src: GUESS (medium) *
                         d(last[0]);
                     last[0] = 0;
                 }
-                *(char**)&list->unk40 -= 0x10;
+                *(char**)&list->end -= 0x10;
                 (*(void (**)(void*))((char*)*obj + 8))(obj);
                 long long elapsedMs = (NowNs() - start) / 1000000;
-                if (elapsedMs >= self->unkB648) {
+                if (elapsedMs >= self->timeBudgetMillis) {
                     if (fin)
                         fin(obj);
                     break;
                 }
                 if (fin)
                     fin(obj);
-                it = (long long**)list->unk38;
-                if (it == (long long**)list->unk40)
+                it = (long long**)list->begin;
+                if (it == (long long**)list->end)
                     break;
             }
         }
     }
 
-    if (self->unkB570) {
+    if (self->isSinkEnabled) {
         long long v31 = 0;
         void** sink = (void**)self->sink;
         (*(void (**)(void*, long long*))((char*)*sink + 8))(sink, &v31);

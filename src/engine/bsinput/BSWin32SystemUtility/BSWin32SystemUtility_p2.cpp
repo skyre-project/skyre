@@ -8,9 +8,9 @@
 namespace {
 // Struct_14159e520_cc: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14159e520_cc {
-    char unk00;                         // 00
-    char unk01;                         // 01
-    char unk02;                         // 02
+    char firstLetter;                         // 00  src: GUESS (medium)
+    char secondLetter;                         // 01  src: GUESS (medium)
+    char terminator;                         // 02  src: GUESS (medium)
     unsigned char _pad_3[0x5];
 };
 static_assert(sizeof(Struct_14159e520_cc) == 0x8, "Struct_14159e520_cc layout");
@@ -60,13 +60,13 @@ void BSWin32SystemUtility::UpdateSteamRegionAndDlc(int* requestFlag /* src: GUES
 
     // Region codes belonging to Asian storefronts are excluded from the flag
     bool notAsia;  // src: GUESS (medium)
-    if (((const char)cc->unk00 == str_HK && (const char)cc->unk01 == kInt8_75 && (const char)cc->unk02 == kInt8_0_copy6) ||
-        ((const char)cc->unk00 == str_ID_2 && (const char)cc->unk01 == kInt8_68 && (const char)cc->unk02 == kInt8_0_copy3) ||
-        ((const char)cc->unk00 == str_MY && (const char)cc->unk01 == kInt8_89 && (const char)cc->unk02 == kInt8_0_copy5) ||
-        ((const char)cc->unk00 == str_SG && (const char)cc->unk01 == kInt8_71 && (const char)cc->unk02 == kInt8_0_copy8) ||
-        ((const char)cc->unk00 == str_TW && (const char)cc->unk01 == kInt8_87 && (const char)cc->unk02 == kInt8_0_copy9) ||
-        ((const char)cc->unk00 == str_TH && (const char)cc->unk01 == kInt8_72 && (const char)cc->unk02 == kInt8_0_copy10) ||
-        ((const char)cc->unk00 == str_JP && (const char)cc->unk01 == kInt8_80 && (const char)cc->unk02 == kInt8_0_copy7)) {
+    if (((const char)cc->firstLetter == str_HK && (const char)cc->secondLetter == kInt8_75 && (const char)cc->terminator == kInt8_0_copy6) ||
+        ((const char)cc->firstLetter == str_ID_2 && (const char)cc->secondLetter == kInt8_68 && (const char)cc->terminator == kInt8_0_copy3) ||
+        ((const char)cc->firstLetter == str_MY && (const char)cc->secondLetter == kInt8_89 && (const char)cc->terminator == kInt8_0_copy5) ||
+        ((const char)cc->firstLetter == str_SG && (const char)cc->secondLetter == kInt8_71 && (const char)cc->terminator == kInt8_0_copy8) ||
+        ((const char)cc->firstLetter == str_TW && (const char)cc->secondLetter == kInt8_87 && (const char)cc->terminator == kInt8_0_copy9) ||
+        ((const char)cc->firstLetter == str_TH && (const char)cc->secondLetter == kInt8_72 && (const char)cc->terminator == kInt8_0_copy10) ||
+        ((const char)cc->firstLetter == str_JP && (const char)cc->secondLetter == kInt8_80 && (const char)cc->terminator == kInt8_0_copy7)) {
         notAsia = false;
     } else {
         notAsia = true;

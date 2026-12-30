@@ -14,7 +14,7 @@ namespace {
 // Struct_140bea050_manager: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bea050_manager {
     unsigned char _pad_0[0xD0];
-    unsigned char unkD0[0x8];  // D0  src: SHAPE (embedded object: address only)
+    unsigned char jobQueue[0x8];  // D0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bea050_manager) == 0xD8, "Struct_140bea050_manager layout");
 }
@@ -32,8 +32,8 @@ namespace {
 // Struct_140bea050_taskManager: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bea050_taskManager {
     unsigned char _pad_0[0x1F8];
-    unsigned char unk1F8[0x30];         // 1F8  src: SHAPE (embedded object: address only)
-    int unk228;                         // 228
+    unsigned char entryQueue[0x30];         // 1F8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    int priority;                         // 228  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bea050_taskManager) == 0x22C, "Struct_140bea050_taskManager layout");
 }
@@ -50,7 +50,7 @@ static_assert(sizeof(Struct_140bea050_entry_unk00) == 0x10, "Struct_140bea050_en
 namespace {
 // Struct_140bea050_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bea050_entry {
-    Struct_140bea050_entry_unk00* unk00;  // 00
+    Struct_140bea050_entry_unk00* handle;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bea050_entry) == 0x8, "Struct_140bea050_entry layout");
 }
@@ -60,16 +60,16 @@ namespace {
 // field names: those of AnimationFileManagerSingleton at the same offsets
 struct Struct_140bea050_self {
     unsigned char _pad_0[0x8];
-    Struct_140bea050_unk08_el* unk08;  // 08
+    Struct_140bea050_unk08_el* __vftable_BSTSingletonSDM_;  // 08  src: GUESS (low) (field of AnimationFileManagerSingleton)
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int pendingCount;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
     Struct_140bea050_entry* currentAnimation;      // 20
-    unsigned int unk28;                 // 28
+    unsigned int loadedCapacity;                 // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x4];
-    unsigned int unk30;  // 30
+    unsigned int loadedCount;  // 30  src: GUESS (medium)
     unsigned char _pad_34[0x2D];
-    char unk61;  // 61
+    char useUpdateName;  // 61  src: GUESS (low)
     unsigned char _pad_62[0x6];
 };
 static_assert(sizeof(Struct_140bea050_self) == 0x68, "Struct_140bea050_self layout");
@@ -104,13 +104,13 @@ extern "C" bool sub_140bea050(Struct_140bea050_self* self /* src: GUESS (medium)
         bool result = AnimationFileManagerSingleton_ProcessPendingLoadRequests(self, 0);  // src: GUESS (low)
         bool flushed = result;  // src: GUESS (low)
         unsigned entryIndex = 0;  // src: GUESS (medium)
-        if (self->unk30) {
+        if (self->loadedCount) {
             char** tlsSlot = &((char**)__readgsqword(0x58))[_tls_index];  // src: GUESS (medium)
             for (;;) {
                 Struct_140bea050_entry* entry = &self->currentAnimation[entryIndex];  // src: GUESS (medium)
                 Struct_140bea050_manager* manager = (Struct_140bea050_manager*)BSResource_EntryDB_BShkbHkxDB_pInstance;  // src: GUESS (medium)
-                if (entry->unk00) {
-                    int stateBits = entry->unk00->unk0C & 0x70000000;  // src: GUESS (medium)
+                if (entry->handle) {
+                    int stateBits = entry->handle->unk0C & 0x70000000;  // src: GUESS (medium)
                     unsigned pollCount = 0;  // src: GUESS (medium)
                     int yieldBudget = 8;  // src: GUESS (low)
                     while (stateBits && stateBits != 0x30000000 && stateBits != 0x40000000 && stateBits != 0x50000000) {
@@ -128,31 +128,31 @@ extern "C" bool sub_140bea050(Struct_140bea050_self* self /* src: GUESS (medium)
                                 --yieldBudget;
                             }
                         reload:
-                            stateBits = entry->unk00->unk0C & 0x70000000;
+                            stateBits = entry->handle->unk0C & 0x70000000;
                         } else {
-                            BSQueuedResourceCollection_FinishJob(&manager->unkD0, entry->unk00);
-                            stateBits = entry->unk00->unk0C & 0x70000000;
+                            BSQueuedResourceCollection_FinishJob(&manager->jobQueue, entry->handle);
+                            stateBits = entry->handle->unk0C & 0x70000000;
                         }
                     }
                     self = self;
                 }
                 entryIndex = entryIndex + 1;
-                if (entryIndex >= self->unk30) return flushed;
+                if (entryIndex >= self->loadedCount) return flushed;
             }
         }
         return result;
     } else {
         Struct_140bc6940* pending = 0;  // src: GUESS (medium)
         char* item = 0;  // src: GUESS (medium)
-        if (self->unk18) {
+        if (self->pendingCount) {
             do {
                 void* logName = g_AnimationFileManagerSingleton_ProcessPendingLoadRequests_data;  // src: GUESS (low)
-                if (self->unk61) logName = g_AnimationFileManager_UpdateKeyedRecord_data;
-                int rc = sub_140bc5420((self->unk08)[self->unk18 - 1].unk00, &item, 0, logName);
+                if (self->useUpdateName) logName = g_AnimationFileManager_UpdateKeyedRecord_data;
+                int rc = sub_140bc5420((self->__vftable_BSTSingletonSDM_)[self->pendingCount - 1].unk00, &item, 0, logName);
                 unsigned idx = 0xFFFFFFFFu;
                 if (!rc) {
                     HeapAllocFunctor allocator((char*)&self->currentAnimation);  // src: GUESS (medium)
-                    idx = BSTArrayBase_AddUninitialized(&self->unk30, &allocator, self->unk28, 8);
+                    idx = BSTArrayBase_AddUninitialized(&self->loadedCount, &allocator, self->loadedCapacity, 8);
                 }
                 if (rc || idx == 0xFFFFFFFFu) {
                     pending = (Struct_140bc6940*)item;
@@ -161,9 +161,9 @@ extern "C" bool sub_140bea050(Struct_140bea050_self* self /* src: GUESS (medium)
                     pending = 0;
                     item = 0;
                 }
-            } while ((self->unk18)-- != 1);
+            } while ((self->pendingCount)-- != 1);
         }
-        bool hasResults = self->unk30 != 0;  // src: GUESS (medium)
+        bool hasResults = self->loadedCount != 0;  // src: GUESS (medium)
         if (pending) {
             Struct_140bea050_taskManager* taskManager = (Struct_140bea050_taskManager*)BSResource_EntryDB_BShkbHkxDB_pInstance;  // src: GUESS (medium)
             int state = pending->unk0C;  // src: GUESS (medium)
@@ -176,7 +176,7 @@ extern "C" bool sub_140bea050(Struct_140bea050_self* self /* src: GUESS (medium)
                 }
                 state = _InterlockedCompareExchange((volatile long*)&pending->unk0C, 0x40000000, 0x30000001);
             } while (state != 0x30000001);
-            BSResource_EntryQueue_Push_c8620(&taskManager->unk1F8, pending, taskManager->unk228 + 1);
+            BSResource_EntryQueue_Push_c8620(&taskManager->entryQueue, pending, taskManager->priority + 1);
         }
         return hasResults;  // src: GUESS (low)
     }

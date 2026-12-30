@@ -14,7 +14,7 @@ namespace {
 // Struct_140e505a0_p21: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e505a0_p21 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e505a0_p21) == 0xC, "Struct_140e505a0_p21 layout");
 }
@@ -23,7 +23,7 @@ namespace {
 // Struct_140e505a0_p22: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e505a0_p22 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e505a0_p22) == 0xC, "Struct_140e505a0_p22 layout");
 }
@@ -32,7 +32,7 @@ namespace {
 // Struct_140e505a0_a1_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e505a0_a1_2 {
     unsigned char _pad_0[0x28];
-    unsigned long long unk28;  // 28
+    unsigned long long paragraph;  // 28  src: GUESS (medium)
     unsigned char _pad_30[0x54];
     unsigned int unk84;  // 84
     unsigned char _pad_88[0xC];
@@ -44,7 +44,7 @@ struct Struct_140e505a0_a1_2 {
     unsigned char _pad_B8[0xC];
     unsigned int unkC4;  // C4
     unsigned char _pad_C8[0x8];
-    unsigned int unkD0;  // D0
+    unsigned int highlighterIds;  // D0  src: GUESS (medium)
     unsigned char _pad_D4[0x4];
 };
 static_assert(sizeof(Struct_140e505a0_a1_2) == 0xD8, "Struct_140e505a0_a1_2 layout");
@@ -54,7 +54,7 @@ namespace {
 // Struct_140e505a0_unk10: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e505a0_unk10 {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* defaultFormat;  // 38  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e505a0_unk10) == 0x40, "Struct_140e505a0_unk10 layout");
 }
@@ -63,7 +63,7 @@ namespace {
 // Struct_140e505a0_unk18: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e505a0_unk18 {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* document;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e505a0_unk18) == 0x18, "Struct_140e505a0_unk18 layout");
 }
@@ -72,7 +72,7 @@ namespace {
 // Struct_140e505a0_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e505a0_v4 {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e505a0_v4) == 0xC, "Struct_140e505a0_v4 layout");
 }
@@ -90,7 +90,7 @@ namespace {
 // Struct_140e505a0_res: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e505a0_res {
     unsigned char _pad_0[0x28];
-    unsigned int unk28;  // 28
+    unsigned int highlighterId;  // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x4];
 };
 static_assert(sizeof(Struct_140e505a0_res) == 0x30, "Struct_140e505a0_res layout");
@@ -100,7 +100,7 @@ namespace {
 // Struct_140e505a0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e505a0_a1 {
     void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int refCount;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     void* textFormat;                        // 10  src: GUESS (low)
     void* task;                        // 18  src: GUESS (low)
@@ -180,19 +180,19 @@ extern "C" __int64 GFxTextHighlighter_CreateNewHighlighter(Struct_140e76030* sel
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void* sub_140e505a0(Struct_140e505a0_a1* self, BSTask* task) {
     self->unk00 = vtbl_1418ef390;
-    self->unk08 = 1;
+    self->refCount = 1;
     self->unk00 = vtbl_141a3f438;
     self->textFormat = 0;
     self->task = task;
 
     Struct_140e505a0_v4* movieDefinition = (Struct_140e505a0_v4*)sub_140e51c30(*(char**)&task->unk10);
     if (movieDefinition) {
-        ++movieDefinition->unk08;
+        ++movieDefinition->refCount;
     }
     self->movieDefinition = movieDefinition;
 
     void* movieDef = sub_140e51c30(*(char**)&task->unk10);
-    GParagraph_ctor(&((Struct_140e505a0_a1_2*)self)->unk28, movieDef);
+    GParagraph_ctor(&((Struct_140e505a0_a1_2*)self)->paragraph, movieDef);
 
     self->unk70 = 0;
     self->unk78 = 0;
@@ -230,7 +230,7 @@ extern "C" void* sub_140e505a0(Struct_140e505a0_a1* self, BSTask* task) {
 
     Struct_140194b90* loadTask = (Struct_140194b90*)*(char**)&task->unk10;
     int* stateRef = &fmt.v20;
-    int* sharedState = (int*)((Struct_140e505a0_unk10*)loadTask->unk10)->unk38;
+    int* sharedState = (int*)((Struct_140e505a0_unk10*)loadTask->unk10)->defaultFormat;
     if (sharedState) {
         stateRef = sharedState;
     }
@@ -246,10 +246,10 @@ extern "C" void* sub_140e505a0(Struct_140e505a0_a1* self, BSTask* task) {
     }
     self->textFormat = textFormat;
 
-    GFxTextParagraph_AppendTermNull(&((Struct_140e505a0_a1_2*)self)->unk28, self->movieDefinition, (long long)textFormat);
+    GFxTextParagraph_AppendTermNull(&((Struct_140e505a0_a1_2*)self)->paragraph, self->movieDefinition, (long long)textFormat);
 
-    Struct_140e76030* loadedObject = (Struct_140e76030*)Scaleform_Render_Text_DocView_CreateHighlighterManager(((Struct_140e505a0_unk18*)self->task)->unk10);  // src: GUESS (confidence: low) (read off the code: v15 -> Struct_140e76030)
-    uint32_t* dst = &((Struct_140e505a0_a1_2*)self)->unkD0;
+    Struct_140e76030* loadedObject = (Struct_140e76030*)Scaleform_Render_Text_DocView_CreateHighlighterManager(((Struct_140e505a0_unk18*)self->task)->document);  // src: GUESS (confidence: low) (read off the code: v15 -> Struct_140e76030)
+    uint32_t* dst = &((Struct_140e505a0_a1_2*)self)->highlighterIds;
     size_t count = 10;
     do {
         LoopParam lp;
@@ -262,7 +262,7 @@ extern "C" void* sub_140e505a0(Struct_140e505a0_a1* self, BSTask* task) {
         lp.q[2] = 0;
         lp.q[1] = 0;
         Struct_140e505a0_res* res = (Struct_140e505a0_res*)GFxTextHighlighter_CreateNewHighlighter(loadedObject, (__int64)&lp);
-        *dst++ = res->unk28;
+        *dst++ = res->highlighterId;
         --count;
     } while (count);
 
@@ -292,13 +292,13 @@ extern "C" void* sub_140e505a0(Struct_140e505a0_a1* self, BSTask* task) {
     }
 
     Struct_140e505a0_p22* secondBase = (Struct_140e505a0_p22*)(fmt.v22[0] & ~3ULL);
-    if (_InterlockedExchangeAdd((volatile long*)&secondBase->unk08, -1) == 1) {
+    if (_InterlockedExchangeAdd((volatile long*)&secondBase->refCount, -1) == 1) {
         void* heap = GMemory_pGlobalHeap;
         ((GMemoryHeap*)heap)->vtbl->Free((GMemoryHeap*)heap, secondBase);
     }
 
     Struct_140e505a0_p21* firstBase = (Struct_140e505a0_p21*)(fmt.v21[0] & ~3ULL);
-    if (_InterlockedExchangeAdd((volatile long*)&firstBase->unk08, -1) == 1) {
+    if (_InterlockedExchangeAdd((volatile long*)&firstBase->refCount, -1) == 1) {
         void* heap = GMemory_pGlobalHeap;
         ((GMemoryHeap*)heap)->vtbl->Free((GMemoryHeap*)heap, firstBase);
     }

@@ -46,7 +46,7 @@ struct Struct_assign_ref_nonnull_a1 {
 namespace {
 // Struct_14041b290_sunBaseColors_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14041b290_sunBaseColors_2 {
-    float unk00;  // 00
+    float firstColor;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14041b290_sunBaseColors_2) == 0x4, "Struct_14041b290_sunBaseColors_2 layout");
 }
@@ -55,9 +55,9 @@ namespace {
 // Struct_14041b290_glareColors: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14041b290_glareColors {
     unsigned char _pad_0[0x10];
-    float unk10;  // 10
+    float secondColor;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0xC];
-    float unk20;  // 20
+    float thirdColor;  // 20  src: GUESS (medium)
     unsigned char _pad_24[0xC];
     float unk30;  // 30
 };
@@ -68,9 +68,9 @@ namespace {
 // Struct_14041b290_sunBaseColors: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14041b290_sunBaseColors {
     unsigned char _pad_0[0x10];
-    float unk10;  // 10
+    float secondColor;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0xC];
-    float unk20;  // 20
+    float thirdColor;  // 20  src: GUESS (medium)
     unsigned char _pad_24[0xC];
     float unk30;  // 30
 };
@@ -81,7 +81,7 @@ namespace {
 // Struct_14041b290_lightXformB_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14041b290_lightXformB_2 {
     unsigned char _pad_0[0x11C];
-    unsigned char unk11C[0x4];  // 11C  src: SHAPE (embedded object: address only)
+    unsigned char diffuse[0x4];  // 11C  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of NiDirectionalLight)
 };
 static_assert(sizeof(Struct_14041b290_lightXformB_2) == 0x120, "Struct_14041b290_lightXformB_2 layout");
 }
@@ -130,7 +130,7 @@ namespace {
 // Struct_14041b290_sunBaseProp: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14041b290_sunBaseProp {
     unsigned char _pad_0[0xC0];
-    unsigned int unkC0;  // C0
+    unsigned int uiSkyObjectType;  // C0  src: GUESS (low) (field of BSSkyShaderProperty)
 };
 static_assert(sizeof(Struct_14041b290_sunBaseProp) == 0xC4, "Struct_14041b290_sunBaseProp layout");
 }
@@ -139,7 +139,7 @@ namespace {
 // Struct_14041b290_sunGlareProp: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14041b290_sunGlareProp {
     unsigned char _pad_0[0xC0];
-    unsigned int unkC0;  // C0
+    unsigned int uiSkyObjectType;  // C0  src: GUESS (low) (field of BSSkyShaderProperty)
 };
 static_assert(sizeof(Struct_14041b290_sunGlareProp) == 0xC4, "Struct_14041b290_sunGlareProp layout");
 }
@@ -148,7 +148,7 @@ namespace {
 // Struct_14041b290_sunQueryProp: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14041b290_sunQueryProp {
     unsigned char _pad_0[0xC0];
-    unsigned int unkC0;  // C0
+    unsigned int uiSkyObjectType;  // C0  src: GUESS (low) (field of BSSkyShaderProperty)
 };
 static_assert(sizeof(Struct_14041b290_sunQueryProp) == 0xC4, "Struct_14041b290_sunQueryProp layout");
 }
@@ -183,10 +183,10 @@ struct Opaque_14041b290_vertBuf1;
 namespace {
 // Struct_14041b290_glareBounds: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14041b290_glareBounds {
-    unsigned long long unk00;           // 00
-    unsigned int unk08;                 // 08
-    unsigned int unk0C;                 // 0C
-    unsigned long long unk10;           // 10
+    unsigned long long firstUV;           // 00  src: GUESS (medium)
+    unsigned int secondU;                 // 08  src: GUESS (medium)
+    unsigned int secondV;                 // 0C  src: GUESS (medium)
+    unsigned long long thirdUV;           // 10  src: GUESS (medium)
     unsigned int unk18;                 // 18
     unsigned int unk1C;                 // 1C
 };
@@ -675,30 +675,30 @@ void Sun::Init(NiNode* root /* src: COMMONLIB (Init parameter a_root) */) {
 
     __m128 colorVec = kVec4_1_0_0_1;  // src: GUESS (low)
     Struct_14041b290_sunBaseColors* sunBaseColors = (Struct_14041b290_sunBaseColors*)*(char**)NiGeometryData_AllocateColors((void**)&colorBuf0, 4, 4);  // src: GUESS (low)
-    _mm_storeu_ps(&((Struct_14041b290_sunBaseColors_2*)sunBaseColors)->unk00, colorVec);
-    _mm_storeu_ps(&sunBaseColors->unk10, colorVec);
-    _mm_storeu_ps(&sunBaseColors->unk20, colorVec);
+    _mm_storeu_ps(&((Struct_14041b290_sunBaseColors_2*)sunBaseColors)->firstColor, colorVec);
+    _mm_storeu_ps(&sunBaseColors->secondColor, colorVec);
+    _mm_storeu_ps(&sunBaseColors->thirdColor, colorVec);
     _mm_storeu_ps(&sunBaseColors->unk30, colorVec);
 
     Struct_14041b290_glareColors* glareColors = (Struct_14041b290_glareColors*)*(char**)NiGeometryData_AllocateColors((void**)&colorBuf1, 4, 4);  // src: GUESS (low)
-    _mm_storeu_ps(&((Struct_14041b290_sunBaseColors_2*)glareColors)->unk00, colorVec);
-    _mm_storeu_ps(&glareColors->unk10, colorVec);
-    _mm_storeu_ps(&glareColors->unk20, colorVec);
+    _mm_storeu_ps(&((Struct_14041b290_sunBaseColors_2*)glareColors)->firstColor, colorVec);
+    _mm_storeu_ps(&glareColors->secondColor, colorVec);
+    _mm_storeu_ps(&glareColors->thirdColor, colorVec);
     _mm_storeu_ps(&glareColors->unk30, colorVec);
 
     Struct_14041b290_glareBounds* sunBaseBounds = (Struct_14041b290_glareBounds*)*(char**)NiGeometryData_AllocateTextures((void**)&vertBuf1, 4, 4);  // src: GUESS (low)
-    sunBaseBounds->unk00 = 0;
-    sunBaseBounds->unk08 = 0;
-    sunBaseBounds->unk0C = 0x3f800000;
-    sunBaseBounds->unk10 = 0x3f800000;
+    sunBaseBounds->firstUV = 0;
+    sunBaseBounds->secondU = 0;
+    sunBaseBounds->secondV = 0x3f800000;
+    sunBaseBounds->thirdUV = 0x3f800000;
     sunBaseBounds->unk18 = 0x3f800000;
     sunBaseBounds->unk1C = 0x3f800000;
 
     Struct_14041b290_glareBounds* glareBounds = (Struct_14041b290_glareBounds*)*(char**)NiGeometryData_AllocateTextures((void**)&boundsBuf1, 4, 4);  // src: GUESS (low)
-    glareBounds->unk00 = 0;
-    glareBounds->unk08 = 0;
-    glareBounds->unk0C = 0x3f800000;
-    glareBounds->unk10 = 0x3f800000;
+    glareBounds->firstUV = 0;
+    glareBounds->secondU = 0;
+    glareBounds->secondV = 0x3f800000;
+    glareBounds->thirdUV = 0x3f800000;
     glareBounds->unk18 = 0x3f800000;
     glareBounds->unk1C = 0x3f800000;
 
@@ -760,7 +760,7 @@ void Sun::Init(NiNode* root /* src: COMMONLIB (Init parameter a_root) */) {
     (*(double*)&lightXformA->ambient.red) = NiColor_WHITE;
     *(unsigned int*)&lightXformA->ambient.blue = g_Sky_ctor_float;
     NiDirectionalLight* lightXformB = this->light;  // src: GUESS (low)
-    *(double*)((Struct_14041b290_lightXformB_2*)lightXformB)->unk11C = NiColor_WHITE;
+    *(double*)((Struct_14041b290_lightXformB_2*)lightXformB)->diffuse = NiColor_WHITE;
     *(unsigned int*)&lightXformB->diffuse.blue = g_Sky_ctor_float;
     attach_child((char*)this->root, (char*)this->light);
 
@@ -773,28 +773,28 @@ void Sun::Init(NiNode* root /* src: COMMONLIB (Init parameter a_root) */) {
     (*(double*)&cloudXformA->ambient.red) = NiColor_WHITE;
     *(unsigned int*)&cloudXformA->ambient.blue = g_Sky_ctor_float;
     NiDirectionalLight* cloudXformB = this->cloudLight;  // src: GUESS (low)
-    *(double*)((Struct_14041b290_lightXformB_2*)cloudXformB)->unk11C = NiColor_WHITE;
+    *(double*)((Struct_14041b290_lightXformB_2*)cloudXformB)->diffuse = NiColor_WHITE;
     *(unsigned int*)&cloudXformB->diffuse.blue = g_Sky_ctor_float;
     attach_child((char*)this->root, (char*)this->cloudLight);
 
     // Shader properties bound to the sun base, query and glare geometry.
     PropAlloc* propAlloc1 = (PropAlloc*)mm_alloc(sizeof(PropAlloc));  // src: GUESS (medium)
     Struct_14041b290_sunBaseProp* sunBaseProp = (Struct_14041b290_sunBaseProp*)(propAlloc1 ? (char*)BSSkyShaderProperty_ctor((char*)propAlloc1) : nullptr);  // src: GUESS (medium)
-    sunBaseProp->unkC0 = 0;
+    sunBaseProp->uiSkyObjectType = 0;
     BSTriShape* sunBaseObj = this->sunBase;  // src: GUESS (medium)
     ((NiShadeProperty*)sunBaseProp)->SetupGeometry(sunBaseObj);
     assign_ref_nonnull((char*)&sunBaseObj->shaderProperty, (char*)sunBaseProp);
 
     PropAlloc* propAlloc2 = (PropAlloc*)mm_alloc(sizeof(PropAlloc));  // src: GUESS (medium)
     Struct_14041b290_sunQueryProp* sunQueryProp = (Struct_14041b290_sunQueryProp*)(propAlloc2 ? (char*)BSSkyShaderProperty_ctor((char*)propAlloc2) : nullptr);  // src: GUESS (medium)
-    sunQueryProp->unkC0 = 0;
+    sunQueryProp->uiSkyObjectType = 0;
     BSTriShape* sunQueryObj = this->sunQuery;  // src: GUESS (medium)
     ((NiShadeProperty*)sunQueryProp)->SetupGeometry(sunQueryObj);
     assign_ref_nonnull((char*)&sunQueryObj->shaderProperty, (char*)sunQueryProp);
 
     PropAlloc* propAlloc3 = (PropAlloc*)mm_alloc(sizeof(PropAlloc));  // src: GUESS (medium)
     Struct_14041b290_sunGlareProp* sunGlareProp = (Struct_14041b290_sunGlareProp*)(propAlloc3 ? (char*)BSSkyShaderProperty_ctor((char*)propAlloc3) : nullptr);  // src: GUESS (medium)
-    sunGlareProp->unkC0 = 1;
+    sunGlareProp->uiSkyObjectType = 1;
     BSTriShape* sunGlareObj = this->sunGlare;  // src: GUESS (medium)
     ((NiShadeProperty*)sunGlareProp)->SetupGeometry(sunGlareObj);
     assign_ref_nonnull((char*)&sunGlareObj->shaderProperty, (char*)sunGlareProp);

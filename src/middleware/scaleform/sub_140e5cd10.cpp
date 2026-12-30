@@ -8,15 +8,15 @@
 namespace {
 // Struct_140e5cd10_unk18_el: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_140e5cd10_unk18_el {
-    void* unk00;  // 00
+    void* treeItem;  // 00  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_140e5cd10_table_el: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_140e5cd10_table_el {
-    unsigned char unk00[0x10];          // 00
-    unsigned char unk10[0x10];          // 10
+    unsigned char keyValuePair[0x10];          // 00  src: GUESS (low)
+    unsigned char chainNode[0x10];          // 10  src: GUESS (medium)
 };
 }
 
@@ -24,7 +24,7 @@ namespace {
 // Struct_140e5cd10_table: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e5cd10_table {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long sizeMask;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e5cd10_table) == 0x10, "Struct_140e5cd10_table layout");
 }
@@ -34,7 +34,7 @@ namespace {
 struct Struct_140e5cd10_item {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned long long unk10;           // 10
+    unsigned long long name;           // 10  src: GUESS (medium)
     int unk18;                          // 18
     unsigned char _pad_1C[0x4];
     unsigned long long unk20;           // 20
@@ -48,7 +48,7 @@ namespace {
 // Struct_140e5cd10_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e5cd10_a1 {
     unsigned char _pad_0[0x18];
-    unsigned long long unk18;           // 18
+    unsigned long long treeItems;           // 18  src: GUESS (medium)
     unsigned long long size;           // 20  src: GUESS (low)
     unsigned char _pad_28[0x8];
     unsigned long long table;  // 30  src: GUESS (low)
@@ -59,9 +59,9 @@ static_assert(sizeof(Struct_140e5cd10_a1) == 0x38, "Struct_140e5cd10_a1 layout")
 namespace {
 // Struct_140e5cd10_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e5cd10_entry {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long nextInChain;           // 00  src: GUESS (medium)
+    unsigned long long hashValue;           // 08  src: GUESS (medium)
+    unsigned long long key;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e5cd10_entry) == 0x18, "Struct_140e5cd10_entry layout");
 }
@@ -98,11 +98,11 @@ extern "C" void sub_140e5cd10(Struct_140e5cd10_a1* stats /* src: GUESS (low) */,
 
     uint64_t newSize = count1;
     uint64_t oldSize = stats->size;
-    GArrayDataBase_GPtr_FuncTreeItem_ResizeNoConstruct(&stats->unk18, &stats->unk18, count1);
+    GArrayDataBase_GPtr_FuncTreeItem_ResizeNoConstruct(&stats->treeItems, &stats->treeItems, count1);
     if (newSize > oldSize) {
         uint64_t diff = newSize - oldSize;
         if (diff) {
-            memset((void*)&((Struct_140e5cd10_unk18_el*)stats->unk18)[oldSize], 0, 8 * diff);
+            memset((void*)&((Struct_140e5cd10_unk18_el*)stats->treeItems)[oldSize], 0, 8 * diff);
         }
     }
 
@@ -131,12 +131,12 @@ extern "C" void sub_140e5cd10(Struct_140e5cd10_a1* stats /* src: GUESS (low) */,
                 obj = nullptr;
             }
 
-            RefObj** slot = (RefObj**)&((Struct_140e5cd10_unk18_el*)stats->unk18)[idx];
+            RefObj** slot = (RefObj**)&((Struct_140e5cd10_unk18_el*)stats->treeItems)[idx];
             if (*slot) {
                 RefCountImpl_Release(*slot);
             }
             *slot = (RefObj*)obj;
-            GFxAmpFuncTreeItem_Read(((Struct_140e5cd10_unk18_el*)stats->unk18)[idx].unk00, stream, version);
+            GFxAmpFuncTreeItem_Read(((Struct_140e5cd10_unk18_el*)stats->treeItems)[idx].treeItem, stream, version);
             idx = ++i;
         } while (i < stats->size);
     }
@@ -154,14 +154,14 @@ extern "C" void sub_140e5cd10(Struct_140e5cd10_a1* stats /* src: GUESS (low) */,
             Struct_140e5cd10_item* item = (Struct_140e5cd10_item*)(*(AllocFn*)(*(char**)GMemory_pGlobalHeap + 0x70))(GMemory_pGlobalHeap, stats, 0x30, &stat);
             if (item) {
                 ((uint64_t*)item)[1] = 0;
-                item->unk10 = 0;
+                item->name = 0;
                 ((uint64_t*)item)[3] = 0;
                 item->unk20 = 0;
                 ((uint64_t*)item)[5] = 0;
                 item->unk00 = vtbl_1418ef390;
                 *((int*)item + 2) = 1;
                 item->unk00 = vtbl_141a3b328;
-                GStringLH_ctor_fd1b0(&item->unk10);
+                GStringLH_ctor_fd1b0(&item->name);
             } else {
                 item = nullptr;
             }
@@ -173,7 +173,7 @@ extern "C" void sub_140e5cd10(Struct_140e5cd10_a1* stats /* src: GUESS (low) */,
                 do {
                     char ch = 0;
                     (*(ReadFn*)((char*)*stream + 0x50))(stream, &ch, 1);
-                    GString_AppendChar(&item->unk10, (unsigned int)(int)ch);
+                    GString_AppendChar(&item->name, (unsigned int)(int)ch);
                     --n;
                 } while (n);
             }
@@ -210,18 +210,18 @@ extern "C" void sub_140e5cd10(Struct_140e5cd10_a1* stats /* src: GUESS (low) */,
                 goto insert_new;
             }
             {
-                uint64_t mask = table->unk08 & hash;
+                uint64_t mask = table->sizeMask & hash;
                 int64_t idx2 = mask;
-                Struct_140e5cd10_entry* entry = (Struct_140e5cd10_entry*)&((Struct_140e5cd10_table_el*)table)[mask].unk10[0];
-                if ((int64_t)entry->unk00 == -2 || (int64_t)entry->unk08 != idx2) {
+                Struct_140e5cd10_entry* entry = (Struct_140e5cd10_entry*)&((Struct_140e5cd10_table_el*)table)[mask].chainNode[0];
+                if ((int64_t)entry->nextInChain == -2 || (int64_t)entry->hashValue != idx2) {
                     goto insert_new;
                 }
-                while ((int64_t)entry->unk08 != (int64_t)mask || (uint64_t)entry->unk10 != key) {
-                    idx2 = entry->unk00;
+                while ((int64_t)entry->hashValue != (int64_t)mask || (uint64_t)entry->key != key) {
+                    idx2 = entry->nextInChain;
                     if (idx2 == -1) {
                         goto insert_new;
                     }
-                    entry = (Struct_140e5cd10_entry*)&((Struct_140e5cd10_table_el*)table)[(uint64_t)idx2].unk10[0];
+                    entry = (Struct_140e5cd10_entry*)&((Struct_140e5cd10_table_el*)table)[(uint64_t)idx2].chainNode[0];
                 }
                 if (idx2 < 0) {
                     goto insert_new;

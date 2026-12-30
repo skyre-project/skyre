@@ -14,7 +14,7 @@ namespace {
 // Struct_140dc2dc0_ctx: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140dc2dc0_ctx {
     unsigned char _pad_0[0x4F8];
-    char* unk4F8;  // 4F8
+    char* stringManager;  // 4F8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dc2dc0_ctx) == 0x500, "Struct_140dc2dc0_ctx layout");
 }
@@ -23,7 +23,7 @@ namespace {
 // Struct_140dc2dc0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140dc2dc0_p {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dc2dc0_p) == 0x14, "Struct_140dc2dc0_p layout");
 }
@@ -32,8 +32,8 @@ namespace {
 // Struct_140dc2dc0_a2: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of GASGlobalContext, field names from there)
 struct Struct_140dc2dc0_a2 {
     unsigned char _pad_0[0xF0];
-    unsigned char unkF0[0x410];         // F0  src: SHAPE (embedded object: address only)
-    unsigned char unk500[0x20];         // 500  src: SHAPE (embedded object: address only)
+    unsigned char externalInterfaceName[0x410];         // F0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char prototypes[0x20];         // 500  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     void* pHeap;                       // 520
     unsigned char _pad_528[0x10];
     char* FlashExternalPackage;  // 538
@@ -45,7 +45,7 @@ namespace {
 // Struct_140dc2dc0_v10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dc2dc0_v10 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dc2dc0_v10) == 0x14, "Struct_140dc2dc0_v10 layout");
 }
@@ -54,7 +54,7 @@ namespace {
 // Struct_140dc2dc0_v15: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dc2dc0_v15 {
     unsigned char _pad_0[0x20];
-    void* unk20;  // 20
+    void* objectInterface;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dc2dc0_v15) == 0x28, "Struct_140dc2dc0_v15 layout");
 }
@@ -71,7 +71,7 @@ struct Struct_140dc2dc0_v9 {
     unsigned char _pad_28[0x8];
     void* pProto;  // 30
     unsigned char _pad_38[0x30];
-    void* unk68;                        // 68
+    void* membersVtable;                        // 68  src: GUESS (low)
     long long unk70;                    // 70
     long long unk78;                    // 78
     unsigned char unk80;                // 80
@@ -151,10 +151,10 @@ extern "C" long long* sub_140dc2dc0(GASFunctionRef* functionRef, Struct_140dc2dc
         *(char**)ctorFunctionObject = vtbl_141a36470;
         flags.b = 0;
         ctorFunctionObject->unk20 = vtbl_141a364f8;
-        flagsOrName.p = (char*)GASStringManager_CreateConstStringNode(((Struct_140dc2dc0_ctx*)ref.ctx)->unk4F8, "available", 9, 0);
-        ++((Struct_140dc2dc0_p*)flagsOrName.p)->unk10;
+        flagsOrName.p = (char*)GASStringManager_CreateConstStringNode(((Struct_140dc2dc0_ctx*)ref.ctx)->stringManager, "available", 9, 0);
+        ++((Struct_140dc2dc0_p*)flagsOrName.p)->refCount;
         ((void (*)(char*, void*, void*, void*, void*))((void**)ctorFunctionObject->unk20)[0xa])((char*)&ctorFunctionObject->unk20, &ref, &flagsOrName, vals, &flags);
-        if (--((Struct_140dc2dc0_p*)flagsOrName.p)->unk10 == 0)
+        if (--((Struct_140dc2dc0_p*)flagsOrName.p)->refCount == 0)
             GASStringNode_ReleaseNode(flagsOrName.p);
         GASValue_dtor(vals);
         GASNameFunction_AddConstMembers((char*)&ctorFunctionObject->unk20, &ref, DAT_141a36140, 7);
@@ -179,7 +179,7 @@ extern "C" long long* sub_140dc2dc0(GASFunctionRef* functionRef, Struct_140dc2dc
             GASValue_dtor(vals);
         }
         if (prototype)
-            prototype->unk10 = (prototype->unk10 + 1) & 0x8fffffff;
+            prototype->refCount = (prototype->refCount + 1) & 0x8fffffff;
         relRef((char*)pthis->pProto);
         pthis->pProto = prototype;
         pthis->unk80 = 0;
@@ -191,13 +191,13 @@ extern "C" long long* sub_140dc2dc0(GASFunctionRef* functionRef, Struct_140dc2dc
         pthis->unkA0 = 0;
         pthis->__vftable = vtbl_141a36280;
         pthis->objectInterfaceVtable = vtbl_141a362c8;
-        pthis->unk68 = vtbl_141a36370;
-        GASObject_SetConstMemberRaw((char*)&pthis->unk68, (char*)pthis, &ref, functionRef);
+        pthis->membersVtable = vtbl_141a36370;
+        GASObject_SetConstMemberRaw((char*)&pthis->membersVtable, (char*)pthis, &ref, functionRef);
         flagsOrName.b = 1;
         pthis->__vftable = vtbl_141a36378;
         pthis->objectInterfaceVtable = vtbl_141a363c0;
-        pthis->unk68 = vtbl_141a36468;
-        GASPrototypeBase_InitFunctionMembers((char*)&pthis->unk68, (char*)pthis, &ref, DAT_141a36170, &flagsOrName);
+        pthis->membersVtable = vtbl_141a36468;
+        GASPrototypeBase_InitFunctionMembers((char*)&pthis->membersVtable, (char*)pthis, &ref, DAT_141a36170, &flagsOrName);
         pthis->RefCount = (pthis->RefCount + 1) & 0x8fffffff;
     } else {
         pthis = 0;
@@ -206,14 +206,14 @@ extern "C" long long* sub_140dc2dc0(GASFunctionRef* functionRef, Struct_140dc2dc
     flags.i = 0x1c;
     vals[0] = (long long)&flags;
     vals[1] = (long long)&flagsOrName;
-    GHashSetBase_GHashNode_GASBuiltinType_GASClassRegistration_add((char*)&object->unk500, (char*)&object->unk500, vals, 0xB8908FFCB768F021ull);
+    GHashSetBase_GHashNode_GASBuiltinType_GASClassRegistration_add((char*)&object->prototypes, (char*)&object->prototypes, vals, 0xB8908FFCB768F021ull);
     relRef(flagsOrName.p);
 
     Struct_140dc2dc0_v15* unk538 = (Struct_140dc2dc0_v15*)object->FlashExternalPackage;
     flags.b = 0;
-    void** vt = (void**)unk538->unk20;
+    void** vt = (void**)unk538->objectInterface;
     unsigned char* value = GASValue_ctor_0baa0(vals, functionRef);
-    ((void (*)(char*, void*, char*, void*, void*))vt[0xa])(object->FlashExternalPackage + 0x20, &ref, (char*)&object->unkF0, value, &flags);
+    ((void (*)(char*, void*, char*, void*, void*))vt[0xa])(object->FlashExternalPackage + 0x20, &ref, (char*)&object->externalInterfaceName, value, &flags);
     GASValue_dtor(vals);
     relRef((char*)pthis);
     return (long long*)functionRef;

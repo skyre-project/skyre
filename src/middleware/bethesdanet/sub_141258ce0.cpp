@@ -9,10 +9,10 @@
 namespace {
 // Struct_141258ce0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141258ce0_a1 {
-    unsigned long long unk00;           // 00
-    unsigned char unk08;                // 08
+    unsigned long long firstOptional;           // 00  src: GUESS (low)
+    unsigned char hasFirstOptional;                // 08  src: GUESS (medium)
     unsigned char _pad_9[0x7];
-    unsigned char unk10[0x10];          // 10  src: SHAPE (embedded object: address only)
+    unsigned char secondOptional[0x10];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned int unk20;                 // 20
     unsigned char unk24;                // 24
     unsigned char _pad_25[0x3];
@@ -26,13 +26,13 @@ struct Struct_141258ce0_a1 {
     unsigned int unk148;                // 148
     unsigned char _pad_14C[0x4];
     unsigned long long unk150;          // 150
-    unsigned char unk158[0x110];        // 158  src: SHAPE (embedded object: address only)
-    unsigned char unk268[0x810];        // 268  src: SHAPE (embedded object: address only)
-    unsigned char unkA78[0x810];        // A78  src: SHAPE (embedded object: address only)
-    unsigned char unk1288[0x90];        // 1288  src: SHAPE (embedded object: address only)
+    unsigned char shortText[0x110];        // 158  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char firstLongText[0x810];        // 268  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char secondLongText[0x810];        // A78  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char mediumText[0x90];        // 1288  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char unk1318;              // 1318
     unsigned char _pad_1319[0x7];
-    unsigned char unk1320[0x110];       // 1320  src: SHAPE (embedded object: address only)
+    unsigned char appendedText[0x110];       // 1320  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char unk1430[0x10];        // 1430  src: SHAPE (embedded object: address only)
     unsigned char unk1440[0x10];        // 1440  src: SHAPE (embedded object: address only)
     unsigned char unk1450[0x8];         // 1450  src: SHAPE (embedded object: address only)
@@ -43,18 +43,18 @@ static_assert(sizeof(Struct_141258ce0_a1) == 0x1458, "Struct_141258ce0_a1 layout
 namespace {
 // Struct_141258ce0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141258ce0_a2 {
-    unsigned long long unk00;           // 00
-    unsigned char unk08;                // 08
+    unsigned long long firstOptional;           // 00  src: GUESS (low)
+    unsigned char hasFirstOptional;                // 08  src: GUESS (medium)
     unsigned char _pad_9[0x7];
-    unsigned long long unk10;           // 10
-    unsigned char unk18;                // 18
+    unsigned long long secondOptional;           // 10  src: GUESS (low)
+    unsigned char hasSecondOptional;                // 18  src: GUESS (medium)
     unsigned char _pad_19[0x7];
     unsigned int unk20;                 // 20
     unsigned char unk24;                // 24
     unsigned char _pad_25[0x3];
     unsigned int unk28;  // 28
     unsigned char _pad_2C[0x4];
-    unsigned char unk30;  // 30
+    unsigned char itemCount;  // 30  src: GUESS (medium)
     unsigned char _pad_31[0x107];
     unsigned int unk138;  // 138
     unsigned char _pad_13C[0x4];
@@ -63,20 +63,20 @@ struct Struct_141258ce0_a2 {
     unsigned char _pad_14C[0x4];
     unsigned long long unk150;  // 150
     unsigned char _pad_158[0x8];
-    unsigned long long unk160;          // 160
-    unsigned char unk168;               // 168
+    unsigned long long shortTextLength;          // 160  src: GUESS (medium)
+    unsigned char shortText;               // 168  src: GUESS (low)
     unsigned char _pad_169[0xFF];
-    unsigned char unk268;  // 268
+    unsigned char firstLongText;  // 268  src: GUESS (low)
     unsigned char _pad_269[0x80F];
-    unsigned char unkA78;  // A78
+    unsigned char secondLongText;  // A78  src: GUESS (low)
     unsigned char _pad_A79[0x817];
-    unsigned long long unk1290;         // 1290
-    unsigned char unk1298;              // 1298
+    unsigned long long mediumTextLength;         // 1290  src: GUESS (medium)
+    unsigned char mediumText;              // 1298  src: GUESS (low)
     unsigned char _pad_1299[0x7F];
     unsigned char unk1318;  // 1318
     unsigned char _pad_1319[0xF];
-    unsigned long long unk1328;         // 1328
-    unsigned char unk1330;              // 1330
+    unsigned long long appendedLength;         // 1328  src: GUESS (medium)
+    unsigned char appendedText;              // 1330  src: GUESS (low)
     unsigned char _pad_1331[0xFF];
     unsigned char unk1430;  // 1430
     unsigned char _pad_1431[0xF];
@@ -92,8 +92,8 @@ namespace {
 // Struct_141258ce0_fs1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141258ce0_fs1 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;           // 08
-    unsigned char unk10;                // 10
+    unsigned long long length;           // 08  src: GUESS (medium)
+    unsigned char buffer;                // 10  src: GUESS (medium)
     unsigned char _pad_11[0x7];
 };
 static_assert(sizeof(Struct_141258ce0_fs1) == 0x18, "Struct_141258ce0_fs1 layout");
@@ -103,8 +103,8 @@ namespace {
 // Struct_141258ce0_fs2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141258ce0_fs2 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;           // 08
-    unsigned char unk10;                // 10
+    unsigned long long length;           // 08  src: GUESS (medium)
+    unsigned char buffer;                // 10  src: GUESS (medium)
     unsigned char _pad_11[0x7];
 };
 static_assert(sizeof(Struct_141258ce0_fs2) == 0x18, "Struct_141258ce0_fs2 layout");
@@ -114,8 +114,8 @@ namespace {
 // Struct_141258ce0_fs3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141258ce0_fs3 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;           // 08
-    unsigned char unk10;                // 10
+    unsigned long long length;           // 08  src: GUESS (medium)
+    unsigned char buffer;                // 10  src: GUESS (medium)
     unsigned char _pad_11[0x7];
 };
 static_assert(sizeof(Struct_141258ce0_fs3) == 0x18, "Struct_141258ce0_fs3 layout");
@@ -124,8 +124,8 @@ static_assert(sizeof(Struct_141258ce0_fs3) == 0x18, "Struct_141258ce0_fs3 layout
 namespace {
 // Struct_141258ce0_opt2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141258ce0_opt2 {
-    unsigned long long unk00;           // 00
-    unsigned char unk08;                // 08
+    unsigned long long secondOptional;           // 00  src: GUESS (low)
+    unsigned char hasSecondOptional;                // 08  src: GUESS (medium)
     unsigned char _pad_9[0x7];
 };
 static_assert(sizeof(Struct_141258ce0_opt2) == 0x10, "Struct_141258ce0_opt2 layout");
@@ -173,22 +173,22 @@ __forceinline void LogFixedStringNullWarning() {
 extern "C" void* sub_141258ce0(Struct_141258ce0_a1* dest /* src: GUESS (medium) */, const Struct_141258ce0_a2* other /* src: GUESS (medium) */) {
     Guard g;
 
-    dest->unk08 = other->unk08;
-    if (other->unk08) {
-        dest->unk00 = other->unk00;
+    dest->hasFirstOptional = other->hasFirstOptional;
+    if (other->hasFirstOptional) {
+        dest->firstOptional = other->firstOptional;
     }
 
-    Struct_141258ce0_opt2* opt2 = (Struct_141258ce0_opt2*)&dest->unk10;
-    opt2->unk08 = other->unk18;
-    if (other->unk18) {
-        opt2->unk00 = other->unk10;
+    Struct_141258ce0_opt2* opt2 = (Struct_141258ce0_opt2*)&dest->secondOptional;
+    opt2->hasSecondOptional = other->hasSecondOptional;
+    if (other->hasSecondOptional) {
+        opt2->secondOptional = other->secondOptional;
     }
 
     dest->unk20 = other->unk20;
     dest->unk24 = other->unk24;
     dest->unk28 = other->unk28;
 
-    const uint64_t* srcArr = (const uint64_t*)&other->unk30;
+    const uint64_t* srcArr = (const uint64_t*)&other->itemCount;
     dest->count = 0;
     uint64_t idx = 0;
     uint64_t count = *srcArr;
@@ -209,20 +209,20 @@ extern "C" void* sub_141258ce0(Struct_141258ce0_a1* dest /* src: GUESS (medium) 
     dest->unk148 = other->unk148;
     dest->unk150 = other->unk150;
 
-    Struct_141258ce0_fs1* fs1 = (Struct_141258ce0_fs1*)&dest->unk158;
-    fs1->unk08 = 0;
-    fs1->unk10 = 0;
-    uint64_t len1 = other->unk160;
-    const char* str1 = (const char*)&other->unk168;
+    Struct_141258ce0_fs1* fs1 = (Struct_141258ce0_fs1*)&dest->shortText;
+    fs1->length = 0;
+    fs1->buffer = 0;
+    uint64_t len1 = other->shortTextLength;
+    const char* str1 = (const char*)&other->shortText;
     if (str1) {
         if (len1) {
             FixedString_WarnUnless_5a220(fs1, len1 <= 0xFF, "Source is bigger than available space on buffer");
-            uint64_t avail = 0xFF - fs1->unk08;
+            uint64_t avail = 0xFF - fs1->length;
             if (len1 < avail)
                 avail = len1;
-            crt_memcpy_s_5ab80((char*)&fs1->unk10 + fs1->unk08, avail, str1, avail);
-            fs1->unk08 += avail;
-            *(uint8_t*)((char*)&fs1->unk10 + fs1->unk08) = 0;
+            crt_memcpy_s_5ab80((char*)&fs1->buffer + fs1->length, avail, str1, avail);
+            fs1->length += avail;
+            *(uint8_t*)((char*)&fs1->buffer + fs1->length) = 0;
         }
     } else {
         if (len1) {
@@ -230,24 +230,24 @@ extern "C" void* sub_141258ce0(Struct_141258ce0_a1* dest /* src: GUESS (medium) 
         }
     }
 
-    FixedString_FixedString_CopyBounded(&dest->unk268, (void*)&other->unk268);
-    FixedString_FixedString_CopyBounded(&dest->unkA78, (void*)&other->unkA78);
+    FixedString_FixedString_CopyBounded(&dest->firstLongText, (void*)&other->firstLongText);
+    FixedString_FixedString_CopyBounded(&dest->secondLongText, (void*)&other->secondLongText);
 
-    Struct_141258ce0_fs2* fs2 = (Struct_141258ce0_fs2*)&dest->unk1288;
-    fs2->unk08 = 0;
-    fs2->unk10 = 0;
-    uint64_t len2 = other->unk1290;
-    const char* str2 = (const char*)&other->unk1298;
+    Struct_141258ce0_fs2* fs2 = (Struct_141258ce0_fs2*)&dest->mediumText;
+    fs2->length = 0;
+    fs2->buffer = 0;
+    uint64_t len2 = other->mediumTextLength;
+    const char* str2 = (const char*)&other->mediumText;
     if (str2) {
         if (len2) {
             FixedString_WarnUnless_5a3a0(fs2, 1, "Source is bigger than available space on buffer");
-            uint64_t cur2 = fs2->unk08;
+            uint64_t cur2 = fs2->length;
             uint64_t avail2 = 0x7F - cur2;
             if (len2 >= avail2)
                 len2 = avail2;
-            crt_memcpy_s_5ab80((char*)&fs2->unk10 + cur2, len2, str2, len2);
-            fs2->unk08 += len2;
-            *(uint8_t*)((char*)&fs2->unk10 + fs2->unk08) = 0;
+            crt_memcpy_s_5ab80((char*)&fs2->buffer + cur2, len2, str2, len2);
+            fs2->length += len2;
+            *(uint8_t*)((char*)&fs2->buffer + fs2->length) = 0;
         }
     } else {
         if (len2) {
@@ -257,10 +257,10 @@ extern "C" void* sub_141258ce0(Struct_141258ce0_a1* dest /* src: GUESS (medium) 
 
     dest->unk1318 = other->unk1318;
 
-    Struct_141258ce0_fs3* fs3 = (Struct_141258ce0_fs3*)&dest->unk1320;
-    fs3->unk08 = 0;
-    fs3->unk10 = 0;
-    FixedString_Append_59dd0((char*)fs3, (const char*)&other->unk1330, other->unk1328);
+    Struct_141258ce0_fs3* fs3 = (Struct_141258ce0_fs3*)&dest->appendedText;
+    fs3->length = 0;
+    fs3->buffer = 0;
+    FixedString_Append_59dd0((char*)fs3, (const char*)&other->appendedText, other->appendedLength);
 
     _mm_storeu_ps((float*)&dest->unk1430, _mm_loadu_ps((const float*)&other->unk1430));
     _mm_storeu_ps((float*)&dest->unk1440, _mm_loadu_ps((const float*)&other->unk1440));

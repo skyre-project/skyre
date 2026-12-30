@@ -10,13 +10,13 @@ namespace {
 // Struct_140c94b90_a4: the fields this code uses; src: SHAPE (26 accesses, class not known)
 struct Struct_140c94b90_a4 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0xC];           // 10
-    float unk1C;                        // 1C
-    unsigned char unk20[0x10];          // 20
-    unsigned char unk30[0xC];           // 30
-    float unk3C;                        // 3C
+    unsigned char firstNormal[0xC];           // 10  src: GUESS (medium)
+    float firstDistance;                        // 1C  src: GUESS (medium)
+    unsigned char secondPosition[0x10];          // 20  src: GUESS (medium)
+    unsigned char secondNormal[0xC];           // 30  src: GUESS (medium)
+    float secondDistance;                        // 3C  src: GUESS (medium)
     unsigned char _pad_40[0x1C];
-    float unk5C;  // 5C
+    float thirdDistance;  // 5C  src: GUESS (medium)
 };
 }
 
@@ -24,17 +24,17 @@ namespace {
 // Struct_140c94b90_a8: the fields this code uses; src: SHAPE (12 accesses, class not known)
 struct Struct_140c94b90_a8 {
     unsigned char _pad_0[0x2];
-    unsigned short unk02;               // 02
-    unsigned short unk04;               // 04
-    unsigned short unk06;               // 06
+    unsigned short firstVertexA;               // 02  src: GUESS (medium)
+    unsigned short firstVertexB;               // 04  src: GUESS (medium)
+    unsigned short firstVertexC;               // 06  src: GUESS (low)
     unsigned char _pad_8[0x2];
-    unsigned short unk0A;               // 0A
-    unsigned short unk0C;               // 0C
-    unsigned short unk0E;               // 0E
+    unsigned short secondVertexA;               // 0A  src: GUESS (medium)
+    unsigned short secondVertexB;               // 0C  src: GUESS (medium)
+    unsigned short secondVertexC;               // 0E  src: GUESS (low)
     unsigned char _pad_10[0x2];
-    unsigned short unk12;               // 12
-    unsigned short unk14;               // 14
-    unsigned short unk16;               // 16
+    unsigned short thirdVertexA;               // 12  src: GUESS (medium)
+    unsigned short thirdVertexB;               // 14  src: GUESS (medium)
+    unsigned short thirdVertexC;               // 16  src: GUESS (low)
 };
 }
 
@@ -42,9 +42,9 @@ namespace {
 // Struct_140c94b90_feat_el: the fields this code uses; src: SHAPE (4 accesses, class not known)
 struct Struct_140c94b90_feat_el {
     unsigned char _pad_0[0x2];
-    unsigned short unk02;               // 02
-    unsigned short unk04;               // 04
-    unsigned short unk06;               // 06
+    unsigned short vertexA;               // 02  src: GUESS (medium)
+    unsigned short vertexB;               // 04  src: GUESS (medium)
+    unsigned short vertexC;               // 06  src: GUESS (low)
 };
 }
 
@@ -179,10 +179,10 @@ extern "C" void sub_140c94b90(
     __m128 P1 = P[1];
     __m128 limv = splat(lim);
     __m128 outside = _mm_and_ps(_mm_cmplt_ps(limv, P1), _mm_cmplt_ps(limv, P0));
-    ((Struct_140c94b90_a4*)out)->unk1C = initDist;
+    ((Struct_140c94b90_a4*)out)->firstDistance = initDist;
     int anyOut = _mm_movemask_ps(outside);
-    ((Struct_140c94b90_a4*)out)->unk3C = initDist;
-    ((Struct_140c94b90_a4*)out)->unk5C = initDist;
+    ((Struct_140c94b90_a4*)out)->secondDistance = initDist;
+    ((Struct_140c94b90_a4*)out)->thirdDistance = initDist;
     if (anyOut != 0)
         return;
 
@@ -203,25 +203,25 @@ extern "C" void sub_140c94b90(
         __m128 hit = _mm_add_ps(_mm_mul_ps(_mm_sub_ps(V(kVec4_1_copy2), t), P0), _mm_mul_ps(t, P1));
         if ((_mm_movemask_ps(_mm_cmplt_ps(hit, V(kVec4_Zero_copy2))) & 7) == 7) {
             __m128 absS = _mm_load_ss((const float*)kMask_AllA);
-            *(uint32_t*)&((Struct_140c94b90_a4*)out)->unk3C = 0xFF7FFFEE;
+            *(uint32_t*)&((Struct_140c94b90_a4*)out)->secondDistance = 0xFF7FFFEE;
             for (int k = 0; k < 2; ++k) {
                 int mk = masks[k];
                 if ((mk & 7) != 7)
                     continue;
                 __m128 w = _mm_load_ss(&P[k].m128_f32[3]);
                 __m128 d = _mm_sub_ss(_mm_xor_ps(_mm_and_ps(w, absS), negS), rsum);
-                if (!(_mm_cvtss_f32(d) > ((Struct_140c94b90_a4*)out)->unk3C))
+                if (!(_mm_cvtss_f32(d) > ((Struct_140c94b90_a4*)out)->secondDistance))
                     continue;
                 if ((mk & 8) != 0) {
-                    *(__m128*)&((Struct_140c94b90_a4*)out)->unk30[0] = N;
+                    *(__m128*)&((Struct_140c94b90_a4*)out)->secondNormal[0] = N;
                     __m128 s = _mm_sub_ss(vA, w);
-                    *(__m128*)&((Struct_140c94b90_a4*)out)->unk20[0] = _mm_add_ps(_mm_mul_ps(splat(s), N), seg[k]);
+                    *(__m128*)&((Struct_140c94b90_a4*)out)->secondPosition[0] = _mm_add_ps(_mm_mul_ps(splat(s), N), seg[k]);
                 } else {
-                    *(__m128*)&((Struct_140c94b90_a4*)out)->unk30[0] = _mm_xor_ps(N, V(kMask_AllS));
+                    *(__m128*)&((Struct_140c94b90_a4*)out)->secondNormal[0] = _mm_xor_ps(N, V(kMask_AllS));
                     __m128 s = _mm_sub_ss(_mm_xor_ps(vA, negS), w);
-                    *(__m128*)&((Struct_140c94b90_a4*)out)->unk20[0] = _mm_add_ps(_mm_mul_ps(splat(s), N), seg[k]);
+                    *(__m128*)&((Struct_140c94b90_a4*)out)->secondPosition[0] = _mm_add_ps(_mm_mul_ps(splat(s), N), seg[k]);
                 }
-                ((Struct_140c94b90_a4*)out)->unk3C = _mm_cvtss_f32(d);
+                ((Struct_140c94b90_a4*)out)->secondDistance = _mm_cvtss_f32(d);
             }
 
             __m128 D = _mm_sub_ps(P1, P0);  // rbp-0x70
@@ -234,7 +234,7 @@ extern "C" void sub_140c94b90(
                 float inv = F(kFloat_1_copy10) / (dj * dj + dw2);
                 float num = endDistA * dj - pj * dw;
                 float d2 = (num * num) * inv;
-                float thr = rs + ((Struct_140c94b90_a4*)out)->unk3C;
+                float thr = rs + ((Struct_140c94b90_a4*)out)->secondDistance;
                 if (d2 >= thr * thr)
                     continue;
                 float nt = -((pj * dj + dw * endDistA) * inv);
@@ -254,25 +254,25 @@ extern "C" void sub_140c94b90(
                 __m128 n = _mm_add_ps(_mm_mul_ps(splat(sj), N), _mm_mul_ps(splat(sw), edgeN));
                 __m128 nn = _mm_mul_ps(invLen(n), n);
                 __m128 dist = _mm_xor_ps(_mm_sqrt_ss(_mm_set_ss(d2)), negS);
-                *(__m128*)&((Struct_140c94b90_a4*)out)->unk30[0] = nn;
+                *(__m128*)&((Struct_140c94b90_a4*)out)->secondNormal[0] = nn;
                 __m128 tt = splat(_mm_set_ss(nt));
                 __m128 s = _mm_sub_ss(vA, dist);
-                ((Struct_140c94b90_a4*)out)->unk3C = _mm_cvtss_f32(_mm_sub_ss(dist, rsum));
-                *(__m128*)&((Struct_140c94b90_a4*)out)->unk20[0] = _mm_add_ps(
+                ((Struct_140c94b90_a4*)out)->secondDistance = _mm_cvtss_f32(_mm_sub_ss(dist, rsum));
+                *(__m128*)&((Struct_140c94b90_a4*)out)->secondPosition[0] = _mm_add_ps(
                     _mm_add_ps(_mm_mul_ps(_mm_sub_ps(V(kVec4_1_copy2), tt), seg[0]), _mm_mul_ps(tt, seg[1])),
                     _mm_mul_ps(splat(s), nn));
             }
 
             if (feat) {
                 feat[0] = 3;
-                *(uint32_t*)&((Struct_140c94b90_a8*)feat)->unk02 = 0x10000;
-                *(uint16_t*)&((Struct_140c94b90_a8*)feat)->unk06 = 2;
+                *(uint32_t*)&((Struct_140c94b90_a8*)feat)->firstVertexA = 0x10000;
+                *(uint16_t*)&((Struct_140c94b90_a8*)feat)->firstVertexC = 2;
                 feat[8] = 3;
-                *(uint32_t*)&((Struct_140c94b90_a8*)feat)->unk0A = 0x10000;
-                *(uint16_t*)&((Struct_140c94b90_a8*)feat)->unk0E = 2;
+                *(uint32_t*)&((Struct_140c94b90_a8*)feat)->secondVertexA = 0x10000;
+                *(uint16_t*)&((Struct_140c94b90_a8*)feat)->secondVertexC = 2;
                 feat[16] = 3;
-                *(uint32_t*)&((Struct_140c94b90_a8*)feat)->unk12 = 0x10000;
-                *(uint16_t*)&((Struct_140c94b90_a8*)feat)->unk16 = 2;
+                *(uint32_t*)&((Struct_140c94b90_a8*)feat)->thirdVertexA = 0x10000;
+                *(uint16_t*)&((Struct_140c94b90_a8*)feat)->thirdVertexC = 2;
             }
             return;
         }
@@ -291,9 +291,9 @@ extern "C" void sub_140c94b90(
             __m128 bestP = P[0];
             P[1].m128_f32[3] = best;
             __m128 bestN = P[1];
-            ((Struct_140c94b90_a4*)out)->unk1C = tolerance;
-            ((Struct_140c94b90_a4*)out)->unk3C = tolerance;
-            ((Struct_140c94b90_a4*)out)->unk5C = tolerance;
+            ((Struct_140c94b90_a4*)out)->firstDistance = tolerance;
+            ((Struct_140c94b90_a4*)out)->secondDistance = tolerance;
+            ((Struct_140c94b90_a4*)out)->thirdDistance = tolerance;
             int bit = 1;
             for (intptr_t e = 0; e < 3; ++e) {
                 if ((both & bit) == 0) {
@@ -305,36 +305,36 @@ extern "C" void sub_140c94b90(
                     unsigned int res = hkCollideCapsuleUtilManifoldCapsVsCaps(seg, segRadius, edge, triRadius, (__m128*)out);
                     if (feat) {
                         unsigned int c = res & 0xC;
-                        *(uint16_t*)&((Struct_140c94b90_a8*)feat)->unk02 = va;
+                        *(uint16_t*)&((Struct_140c94b90_a8*)feat)->firstVertexA = va;
                         if (c) {
                             feat[0] = 1;
                         } else {
                             feat[0] = 2;
-                            *(uint16_t*)&((Struct_140c94b90_a8*)feat)->unk04 = vb;
+                            *(uint16_t*)&((Struct_140c94b90_a8*)feat)->firstVertexB = vb;
                         }
-                        *(uint16_t*)&((Struct_140c94b90_a8*)feat)->unk0A = va;
+                        *(uint16_t*)&((Struct_140c94b90_a8*)feat)->secondVertexA = va;
                         if (c) {
                             feat[8] = 1;
                         } else {
                             feat[8] = 2;
-                            *(uint16_t*)&((Struct_140c94b90_a8*)feat)->unk0C = vb;
+                            *(uint16_t*)&((Struct_140c94b90_a8*)feat)->secondVertexB = vb;
                         }
-                        *(uint16_t*)&((Struct_140c94b90_a8*)feat)->unk12 = va;
+                        *(uint16_t*)&((Struct_140c94b90_a8*)feat)->thirdVertexA = va;
                         if (c) {
                             feat[16] = 1;
                         } else {
                             feat[16] = 2;
-                            *(uint16_t*)&((Struct_140c94b90_a8*)feat)->unk14 = vb;
+                            *(uint16_t*)&((Struct_140c94b90_a8*)feat)->thirdVertexB = vb;
                         }
                     }
-                    if (best >= ((Struct_140c94b90_a4*)out)->unk1C) {
-                        bestN = *(__m128*)&((Struct_140c94b90_a4*)out)->unk10[0];
+                    if (best >= ((Struct_140c94b90_a4*)out)->firstDistance) {
+                        bestN = *(__m128*)&((Struct_140c94b90_a4*)out)->firstNormal[0];
                         bestP = *(__m128*)(out + 0x00);
                         P[1] = bestN;
                         best = P[1].m128_f32[3];
                     } else {
                         *(__m128*)(out + 0x00) = bestP;
-                        *(__m128*)&((Struct_140c94b90_a4*)out)->unk10[0] = bestN;
+                        *(__m128*)&((Struct_140c94b90_a4*)out)->firstNormal[0] = bestN;
                     }
                 }
                 bit += bit;
@@ -356,17 +356,17 @@ ends:
             __m128 s = _mm_sub_ss(_mm_xor_ps(vA, negS), _mm_set_ss(w));
             w = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(w), negS));
             *(__m128*)(out + 0x00) = _mm_add_ps(_mm_mul_ps(splat(s), N), seg[idx]);
-            *(__m128*)&((Struct_140c94b90_a4*)out)->unk10[0] = _mm_xor_ps(N, V(kMask_AllS));
+            *(__m128*)&((Struct_140c94b90_a4*)out)->firstNormal[0] = _mm_xor_ps(N, V(kMask_AllS));
         } else {
             __m128 s = _mm_sub_ss(vA, _mm_set_ss(w));
-            *(__m128*)&((Struct_140c94b90_a4*)out)->unk10[0] = N;
+            *(__m128*)&((Struct_140c94b90_a4*)out)->firstNormal[0] = N;
             *(__m128*)(out + 0x00) = _mm_add_ps(_mm_mul_ps(splat(s), N), seg[idx]);
         }
-        ((Struct_140c94b90_a4*)out)->unk1C = w - rs;
+        ((Struct_140c94b90_a4*)out)->firstDistance = w - rs;
         if (feat) {
             feat[8 * idx] = 3;
-            *(uint32_t*)&((Struct_140c94b90_feat_el*)feat)[idx].unk02 = 0x10000;
-            *(uint16_t*)&((Struct_140c94b90_feat_el*)feat)[idx].unk06 = 2;
+            *(uint32_t*)&((Struct_140c94b90_feat_el*)feat)[idx].vertexA = 0x10000;
+            *(uint16_t*)&((Struct_140c94b90_feat_el*)feat)[idx].vertexC = 2;
         }
         out += 0x20;
         ++idx;
@@ -388,15 +388,15 @@ edges: {
         SegOut so;  // rbp-0x40
         unsigned int res = hkLineSegmentUtil_closestLineSegLineSeg(seg, &dir, pa, &edgeDir, &so.p);
         if (feat) {
-            *(uint16_t*)&((Struct_140c94b90_feat_el*)feat)[fi].unk02 = va;
+            *(uint16_t*)&((Struct_140c94b90_feat_el*)feat)[fi].vertexA = va;
             if ((res & 0xC) != 0) {
                 feat[8 * fi] = 1;
             } else {
                 feat[8 * fi] = 2;
-                *(uint16_t*)&((Struct_140c94b90_feat_el*)feat)[fi].unk04 = vb;
+                *(uint16_t*)&((Struct_140c94b90_feat_el*)feat)[fi].vertexB = vb;
             }
         }
-        float thr = rs + ((Struct_140c94b90_a4*)out)->unk1C;
+        float thr = rs + ((Struct_140c94b90_a4*)out)->firstDistance;
         float d2 = so.dist.m128_f32[0];
         if (d2 >= thr * thr)
             continue;
@@ -436,10 +436,10 @@ edges: {
             nn = _mm_xor_ps(nn, V(kMask_AllS));
             dp = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(dp), negS));
         }
-        *(__m128*)&((Struct_140c94b90_a4*)out)->unk10[0] = nn;
+        *(__m128*)&((Struct_140c94b90_a4*)out)->firstNormal[0] = nn;
         __m128 s = _mm_sub_ss(vA, _mm_set_ss(dp));
         *(__m128*)(out + 0x00) = _mm_add_ps(_mm_mul_ps(splat(s), nn), so.p);
-        ((Struct_140c94b90_a4*)out)->unk1C = dp - rs;
+        ((Struct_140c94b90_a4*)out)->firstDistance = dp - rs;
     }
     if (!shared) {
         out += 0x20;

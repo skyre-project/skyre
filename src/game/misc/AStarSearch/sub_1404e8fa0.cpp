@@ -9,7 +9,7 @@
 namespace {
 // Struct_1404e8fa0_dataPtr_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1404e8fa0_dataPtr_el {
-    unsigned char unk00[0x10];  // 00
+    unsigned char costFilter[0x10];  // 00  src: GUESS (low)
 };
 }
 
@@ -17,7 +17,7 @@ namespace {
 // Struct_1404e8fa0_refPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404e8fa0_refPtr {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404e8fa0_refPtr) == 0xC, "Struct_1404e8fa0_refPtr layout");
 }
@@ -26,7 +26,7 @@ namespace {
 // Struct_1404e8fa0_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404e8fa0_self_2 {
     unsigned char _pad_0[0x16C];
-    unsigned int unk16C;  // 16C
+    unsigned int upperFlags;  // 16C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1404e8fa0_self_2) == 0x170, "Struct_1404e8fa0_self_2 layout");
 }
@@ -35,13 +35,13 @@ namespace {
 // Struct_1404e8fa0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404e8fa0_self {
     char* ownerObj;                        // 00  src: GUESS (low)
-    unsigned char unk08[0x110];         // 08  src: SHAPE (embedded object: address only)
-    unsigned int unk118;                // 118
+    unsigned char navmeshArray[0x110];         // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned int entryCapacity;                // 118  src: GUESS (medium)
     unsigned char _pad_11C[0x4];
-    char* unk120;  // 120
+    char* entries;  // 120  src: GUESS (medium)
     unsigned char _pad_128[0x38];
-    unsigned char unk160[0x8];          // 160  src: SHAPE (embedded object: address only)
-    unsigned long long unk168;          // 168
+    unsigned char entryCount[0x8];          // 160  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned long long flags;          // 168  src: GUESS (medium)
     unsigned char _pad_170[0x8];
     unsigned long long unk178;          // 178
     unsigned char unk180;               // 180
@@ -54,7 +54,7 @@ namespace {
 // Struct_1404e8fa0_src: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404e8fa0_src {
     unsigned char _pad_0[0xC0];
-    float unkC0;  // C0
+    float actorRadius;  // C0  src: GUESS (medium)
     unsigned char _pad_C4[0x4];
     void* unkC8;                        // C8
     unsigned int flags;                 // D0  src: GUESS (low)
@@ -79,8 +79,8 @@ extern "C" char* sub_1404e8fa0(Struct_1404e8fa0_self* self /* src: GUESS (medium
     void* allocArgs1[2];  // src: GUESS (medium)
     void* allocArgs2[2];  // src: GUESS (medium)
     self->ownerObj = ownerObj;
-    BSNavmeshArrayLock_ctor(&self->unk08, ownerObj);  // BSTArray ctor at self+8
-    float srcValue = src->unkC0;  // src: GUESS (low)
+    BSNavmeshArrayLock_ctor(&self->navmeshArray, ownerObj);  // BSTArray ctor at self+8
+    float srcValue = src->actorRadius;  // src: GUESS (low)
     float threshold = fPathingLargeActorRadius_Pathfinding;  // src: GUESS (low)
     float scaleA = fWaterTriangleCrossingCostMultiplier_Pathfinding;  // src: GUESS (low)
     float scaleB = fWaterTriangleCostMultiplier_Pathfinding;  // src: GUESS (low)
@@ -88,19 +88,19 @@ extern "C" char* sub_1404e8fa0(Struct_1404e8fa0_self* self /* src: GUESS (medium
     bool flag40 = (srcFlags & 0x40) != 0;  // src: GUESS (high)
     bool flag20 = (srcFlags & 0x20) != 0;  // src: GUESS (high)
     bool flag10 = (srcFlags & 0x10) != 0;  // src: GUESS (high)
-    int* capField = (int*)&self->unk118;  // src: GUESS (medium)
-    self->unk118 = 0x80000000u;
-    BSTArrayBase_ctor(&self->unk160);
-    self->unk168 = 0;
+    int* capField = (int*)&self->entryCapacity;  // src: GUESS (medium)
+    self->entryCapacity = 0x80000000u;
+    BSTArrayBase_ctor(&self->entryCount);
+    self->flags = 0;
     allocArgs1[0] = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_64_vftable;
-    allocArgs1[1] = &self->unk118;
-    unsigned cap = self->unk118 & 0x7FFFFFFFu;  // src: GUESS (medium)
-    unsigned slotIdx = BSTArrayBase_AddUninitialized(&self->unk160, allocArgs1, cap, 0x10);  // src: GUESS (low)
+    allocArgs1[1] = &self->entryCapacity;
+    unsigned cap = self->entryCapacity & 0x7FFFFFFFu;  // src: GUESS (medium)
+    unsigned slotIdx = BSTArrayBase_AddUninitialized(&self->entryCount, allocArgs1, cap, 0x10);  // src: GUESS (low)
     allocArgs1[0] = BSTArrayBase_IAllocatorFunctor_vftable;
-    char* dataBase = (char*)&self->unk120;  // src: GUESS (medium)
-    char* dataPtr = (char*)&self->unk120;  // src: GUESS (medium)
+    char* dataBase = (char*)&self->entries;  // src: GUESS (medium)
+    char* dataPtr = (char*)&self->entries;  // src: GUESS (medium)
     if (*capField >= 0)
-        dataPtr = self->unk120;
+        dataPtr = self->entries;
     int* entry = (int*)&((Struct_1404e8fa0_dataPtr_el*)dataPtr)[(unsigned long long)slotIdx];  // src: GUESS (medium)
     entry[0] = 0x40;
     entry[1] = 0x3F800000;
@@ -108,16 +108,16 @@ extern "C" char* sub_1404e8fa0(Struct_1404e8fa0_self* self /* src: GUESS (medium
     entry[3] = 0x3F800000;
     bool neither = !flag20 && !flag40;  // src: GUESS (low)
     if (!flag10)
-        *(unsigned int*)&self->unk168 |= 0x200u;
+        *(unsigned int*)&self->flags |= 0x200u;
     if (neither)
-        ((Struct_1404e8fa0_self_2*)self)->unk16C |= 0x200u;
+        ((Struct_1404e8fa0_self_2*)self)->upperFlags |= 0x200u;
     if (flag10 && !neither) {
         allocArgs2[0] = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_64_vftable;
-        allocArgs2[1] = &self->unk118;
-        unsigned cap2 = self->unk118 & 0x7FFFFFFFu;  // src: GUESS (medium)
-        unsigned slotIdx2 = BSTArrayBase_AddUninitialized(&self->unk160, allocArgs2, cap2, 0x10);  // src: GUESS (low)
+        allocArgs2[1] = &self->entryCapacity;
+        unsigned cap2 = self->entryCapacity & 0x7FFFFFFFu;  // src: GUESS (medium)
+        unsigned slotIdx2 = BSTArrayBase_AddUninitialized(&self->entryCount, allocArgs2, cap2, 0x10);  // src: GUESS (low)
         if (*capField >= 0)
-            dataBase = self->unk120;
+            dataBase = self->entries;
         int* entry2 = (int*)&((Struct_1404e8fa0_dataPtr_el*)dataBase)[(unsigned long long)slotIdx2];  // src: GUESS (medium)
         entry2[0] = 0x200;
         *(float*)&entry2[1] = scaleB;
@@ -125,12 +125,12 @@ extern "C" char* sub_1404e8fa0(Struct_1404e8fa0_self* self /* src: GUESS (medium
         *(float*)&entry2[3] = scaleA;
     }
     if (srcValue > threshold)
-        ((Struct_1404e8fa0_self_2*)self)->unk16C |= 0x10u;
+        ((Struct_1404e8fa0_self_2*)self)->upperFlags |= 0x10u;
     unsigned flagsLow = srcFlags & 0xC;  // src: GUESS (medium)
     self->unk178 = (unsigned long long)src->unkC8;
     Struct_1404e8fa0_refPtr* refPtr = (Struct_1404e8fa0_refPtr*)src->unkC8;  // src: GUESS (medium)
     if (refPtr)
-        _InterlockedIncrement((volatile long*)&refPtr->unk08);
+        _InterlockedIncrement((volatile long*)&refPtr->refCount);
     self->unk180 = flagsLow != 8;
     return (char*)self;
 }

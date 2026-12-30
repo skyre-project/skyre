@@ -20,9 +20,9 @@ static_assert(sizeof(Struct_140e3ccc0_factory) == 0x8, "Struct_140e3ccc0_factory
 namespace {
 // Struct_140e3ccc0_slot: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e3ccc0_slot {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* text;                        // 00  src: GUESS (medium)
+    void* length;                        // 08  src: GUESS (low)
+    void* capacity;                        // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e3ccc0_slot) == 0x18, "Struct_140e3ccc0_slot layout");
 }
@@ -31,7 +31,7 @@ namespace {
 // Struct_140e3ccc0_helper: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e3ccc0_helper {
     void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int refCount;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     void* unk10;                        // 10
     void* unk18;                        // 18
@@ -40,19 +40,19 @@ struct Struct_140e3ccc0_helper {
     unsigned int unk28;                 // 28
     unsigned char _pad_2C[0x4];
     void* factory;                        // 30  src: GUESS (low)
-    unsigned int unk38;                 // 38
+    unsigned int formatRefCount;                 // 38  src: GUESS (low)
     unsigned char _pad_3C[0x4];
-    unsigned char unk40[0x10];          // 40  src: SHAPE (embedded object: address only)
-    unsigned char unk50[0x10];          // 50  src: SHAPE (embedded object: address only)
-    void* unk60;                        // 60
-    void* unk68;                        // 68
-    unsigned int unk70;                 // 70
+    unsigned char fontList[0x10];          // 40  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char url[0x10];          // 50  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    void* imageDesc;                        // 60  src: GUESS (low)
+    void* fontHandle;                        // 68  src: GUESS (low)
+    unsigned int color;                 // 70  src: GUESS (low)
     unsigned int unk74;                 // 74
-    unsigned char unk78;                // 78
+    unsigned char styleFlags;                // 78  src: GUESS (low)
     unsigned char _pad_79[0x1];
-    unsigned short unk7A;  // 7A
+    unsigned short presentMask;  // 7A  src: GUESS (low)
     unsigned char _pad_7C[0x4];
-    unsigned char unk80;  // 80
+    unsigned char paragraphRefCount;  // 80  src: GUESS (low)
     unsigned char _pad_81[0x7];
 };
 static_assert(sizeof(Struct_140e3ccc0_helper) == 0x88, "Struct_140e3ccc0_helper layout");
@@ -75,7 +75,7 @@ extern "C" void sub_140e3ccc0(GFxStyledText* self /* src: GUESS (high) */) {
                 Struct_140e3ccc0_helper* newHelper = 0;  // src: GUESS (medium)
                 if (helper != 0) {
                     helper->unk00 = GRefCountImplCore_vftable;
-                    helper->unk08 = 1;
+                    helper->refCount = 1;
                     helper->unk00 = GFxTextAllocator_vftable;
                     helper->unk10 = 0;
                     helper->unk18 = 0;
@@ -83,16 +83,16 @@ extern "C" void sub_140e3ccc0(GFxStyledText* self /* src: GUESS (high) */) {
                     helper->unk24 = 100;
                     helper->unk28 = 1;
                     helper->factory = factory;
-                    helper->unk38 = 1;
-                    GFxValue_ctor_fcc30(&helper->unk40, (GMemoryHeap*)factory);
-                    GFxValue_ctor_fcc30(&helper->unk50, (GMemoryHeap*)factory);
-                    helper->unk60 = 0;
-                    helper->unk68 = 0;
-                    helper->unk70 = 0xff000000u;
+                    helper->formatRefCount = 1;
+                    GFxValue_ctor_fcc30(&helper->fontList, (GMemoryHeap*)factory);
+                    GFxValue_ctor_fcc30(&helper->url, (GMemoryHeap*)factory);
+                    helper->imageDesc = 0;
+                    helper->fontHandle = 0;
+                    helper->color = 0xff000000u;
                     helper->unk74 = 0;
-                    helper->unk78 = 0;
-                    helper->unk7A = 0;
-                    helper->unk80 = 0;
+                    helper->styleFlags = 0;
+                    helper->presentMask = 0;
+                    helper->paragraphRefCount = 0;
                     newHelper = helper;
                 }
                 // release the previous helper, then publish the new one
@@ -100,11 +100,11 @@ extern "C" void sub_140e3ccc0(GFxStyledText* self /* src: GUESS (high) */) {
                 *(void**)&self->pTextAllocator = newHelper;
             }
             Struct_140e3ccc0_slot* slot = (Struct_140e3ccc0_slot*)((void**)self->Paragraphs)[idx];  // src: GUESS (high)
-            ((GMemoryHeap*)GMemory_pGlobalHeap)->vtbl->Free((GMemoryHeap*)GMemory_pGlobalHeap, slot->unk00);
+            ((GMemoryHeap*)GMemory_pGlobalHeap)->vtbl->Free((GMemoryHeap*)GMemory_pGlobalHeap, slot->text);
             idx = idx + 1;
-            slot->unk00 = 0;
-            slot->unk10 = 0;
-            slot->unk08 = 0;
+            slot->text = 0;
+            slot->capacity = 0;
+            slot->length = 0;
         } while (idx < count);
     }
     GArrayDataBase_ResizeNoConstruct(&self->Paragraphs, &self->Paragraphs, 0);  // src: GUESS (low)

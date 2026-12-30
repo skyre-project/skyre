@@ -12,7 +12,7 @@ namespace {
 // Struct_140db98b0_ptr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140db98b0_ptr {
     unsigned char _pad_0[0x280];
-    unsigned char unk280[0x8];  // 280  src: SHAPE (embedded object: address only)
+    unsigned char protoName[0x8];  // 280  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140db98b0_ptr) == 0x288, "Struct_140db98b0_ptr layout");
 }
@@ -21,8 +21,8 @@ namespace {
 // Struct_140db98b0_a2: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of GASGlobalContext, field names from there)
 struct Struct_140db98b0_a2 {
     unsigned char _pad_0[0xA8];
-    unsigned char unkA8[0x458];         // A8  src: SHAPE (embedded object: address only)
-    unsigned char unk500[0x20];         // 500  src: SHAPE (embedded object: address only)
+    unsigned char broadcasterClassName[0x458];         // A8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char prototypes[0x20];         // 500  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     void* pHeap;                       // 520
     unsigned char _pad_528[0x28];
     char* pGlobal;  // 550
@@ -34,7 +34,7 @@ namespace {
 // Struct_140db98b0_v11: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140db98b0_v11 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140db98b0_v11) == 0x14, "Struct_140db98b0_v11 layout");
 }
@@ -43,7 +43,7 @@ namespace {
 // Struct_140db98b0_v9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140db98b0_v9 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140db98b0_v9) == 0x14, "Struct_140db98b0_v9 layout");
 }
@@ -60,7 +60,7 @@ struct Struct_140db98b0_v7 {
     unsigned char _pad_28[0x8];
     void* pProto;  // 30
     unsigned char _pad_38[0x30];
-    void* unk68;                        // 68
+    void* membersVtable;                        // 68  src: GUESS (low)
     unsigned long long unk70;           // 70
     unsigned long long unk78;           // 78
     unsigned char unk80;                // 80
@@ -78,7 +78,7 @@ namespace {
 // Struct_140db98b0_v8: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140db98b0_v8 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140db98b0_v8) == 0x18, "Struct_140db98b0_v8 layout");
@@ -158,17 +158,17 @@ extern "C" GASFunctionRef* sub_140db98b0(GASFunctionRef* functionRef, Struct_140
         if (!pthis->pProto) {
             *(unsigned char*)&flags = 3;
             valueStorage.bytes[0] = 0xA;
-            GASObject_SetMemberRaw((long long*)&pthis->objectInterfaceVtable, (long long*)&ctx.ptr, (long long*)((Struct_140db98b0_ptr*)ctx.ptr)->unk280, (char*)valueStorage.bytes, (unsigned char*)&flags);
+            GASObject_SetMemberRaw((long long*)&pthis->objectInterfaceVtable, (long long*)&ctx.ptr, (long long*)((Struct_140db98b0_ptr*)ctx.ptr)->protoName, (char*)valueStorage.bytes, (unsigned char*)&flags);
             GASValue_dtor((char*)valueStorage.bytes);
         }
         if (prototype) {
-            prototype->unk10 = (prototype->unk10 + 1) & 0x8FFFFFFFu;
+            prototype->refCount = (prototype->refCount + 1) & 0x8FFFFFFFu;
         }
         Struct_140db98b0_v9* unk30 = (Struct_140db98b0_v9*)pthis->pProto;
         if (unk30) {
-            unsigned int unk10 = unk30->unk10;
+            unsigned int unk10 = unk30->refCount;
             if ((unk10 & 0x3FFFFFFu) != 0) {
-                unk30->unk10 = unk10 - 1;
+                unk30->refCount = unk10 - 1;
                 GRefCountBaseGC_323_ReleaseInternal((char*)unk30);
             }
         }
@@ -182,13 +182,13 @@ extern "C" GASFunctionRef* sub_140db98b0(GASFunctionRef* functionRef, Struct_140
         pthis->unkA0 = 0;
         pthis->__vftable = vtbl_141a347b0;
         pthis->objectInterfaceVtable = vtbl_141a347f8;
-        pthis->unk68 = vtbl_141a348a0;
-        GASObject_SetConstMemberRaw((char*)&pthis->unk68, (char*)pthis, (long long**)&ctx.ptr, functionRef);
+        pthis->membersVtable = vtbl_141a348a0;
+        GASObject_SetConstMemberRaw((char*)&pthis->membersVtable, (char*)pthis, (long long**)&ctx.ptr, functionRef);
         *(unsigned char*)&flagsOrObject = 1;
         pthis->__vftable = vtbl_141a348a8;
         pthis->objectInterfaceVtable = vtbl_141a348f0;
-        pthis->unk68 = vtbl_141a34998;
-        GASPrototypeBase_InitFunctionMembers((unsigned long long)&pthis->unk68, (long long)pthis, (long long*)&ctx.ptr, (long long*)GASAsBroadcaster_FunctionTable, (unsigned long long)&flagsOrObject);
+        pthis->membersVtable = vtbl_141a34998;
+        GASPrototypeBase_InitFunctionMembers((unsigned long long)&pthis->membersVtable, (long long)pthis, (long long*)&ctx.ptr, (long long*)GASAsBroadcaster_FunctionTable, (unsigned long long)&flagsOrObject);
         pthis->RefCount = (pthis->RefCount + 1) & 0x8FFFFFFFu;
     } else {
         pthis = nullptr;
@@ -206,13 +206,13 @@ extern "C" GASFunctionRef* sub_140db98b0(GASFunctionRef* functionRef, Struct_140
     h = h * 0x1003F + kbytes[1];
     h = h * 0x1003F + kbytes[0];
 
-    GHashSetBase_GHashNode_GASBuiltinType_GASClassRegistration_add((long long**)&object->unk500, &object->unk500, valueStorage.kv, h);
+    GHashSetBase_GHashNode_GASBuiltinType_GASClassRegistration_add((long long**)&object->prototypes, &object->prototypes, valueStorage.kv, h);
 
     Struct_140db98b0_v11* staleObject = (Struct_140db98b0_v11*)flagsOrObject;
     if (staleObject) {
-        unsigned int unk10 = staleObject->unk10;
+        unsigned int unk10 = staleObject->refCount;
         if ((unk10 & 0x3FFFFFFu) != 0) {
-            staleObject->unk10 = unk10 - 1;
+            staleObject->refCount = unk10 - 1;
             GRefCountBaseGC_323_ReleaseInternal((char*)staleObject);
         }
     }
@@ -222,7 +222,7 @@ extern "C" GASFunctionRef* sub_140db98b0(GASFunctionRef* functionRef, Struct_140
     Struct_140d17a90* unk20 = (Struct_140d17a90*)unk550->objectInterfaceVtable;
     unsigned char* value = GASValue_ctor_0baa0(valueStorage.bytes, functionRef);
     typedef void(__fastcall * VFunc50)(void*, void*, void*, unsigned char*, void*);
-    (((VFunc50)unk20->unk50))(&unk550->objectInterfaceVtable, &ctx.ptr, &object->unkA8, value, &flags);
+    (((VFunc50)unk20->unk50))(&unk550->objectInterfaceVtable, &ctx.ptr, &object->broadcasterClassName, value, &flags);
     GASValue_dtor((char*)valueStorage.bytes);
 
     if (pthis) {

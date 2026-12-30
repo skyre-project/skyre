@@ -11,7 +11,7 @@
 namespace {
 // Struct_14122b6a0_this: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_14122b6a0_this {
-    void* unk00;  // 00
+    void* owner;  // 00  src: GUESS (medium)
 };
 }
 
@@ -19,7 +19,7 @@ namespace {
 // Struct_14122b6a0_rec: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14122b6a0_rec {
     unsigned char _pad_0[0x14];
-    float unk14;  // 14
+    float maxSpeed;  // 14  src: GUESS (medium)
 };
 }
 
@@ -27,9 +27,9 @@ namespace {
 // Struct_14122b6a0_out: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14122b6a0_out {
     unsigned char _pad_0[0x10];
-    float unk10;                        // 10
-    float unk14;                        // 14
-    float unk18;                        // 18
+    float angularVelocityX;                        // 10  src: GUESS (medium)
+    float angularVelocityY;                        // 14  src: GUESS (medium)
+    float angularVelocityZ;                        // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14122b6a0_out) == 0x1C, "Struct_14122b6a0_out layout");
 }
@@ -37,9 +37,9 @@ static_assert(sizeof(Struct_14122b6a0_out) == 0x1C, "Struct_14122b6a0_out layout
 namespace {
 // Struct_14122b6a0_DAT_14331c458: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14122b6a0_DAT_14331c458 {
-    float unk00;                        // 00
-    float unk04;                        // 04
-    float unk08;                        // 08
+    float x;                        // 00  src: GUESS (low) (field of NiPoint3)
+    float y;                        // 04  src: GUESS (low) (field of NiPoint3)
+    float z;                        // 08  src: GUESS (low) (field of NiPoint3)
 };
 static_assert(sizeof(Struct_14122b6a0_DAT_14331c458) == 0xC, "Struct_14122b6a0_DAT_14331c458 layout");
 }
@@ -48,7 +48,7 @@ namespace {
 // Struct_14122b6a0_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14122b6a0_unk00 {
     unsigned char _pad_0[0x6C];
-    float unk6C;  // 6C
+    float deltaTime;  // 6C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14122b6a0_unk00) == 0x70, "Struct_14122b6a0_unk00 layout");
 }
@@ -57,11 +57,11 @@ namespace {
 // Struct_14122b6a0_in: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14122b6a0_in {
     unsigned char _pad_0[0x40];
-    float unk40;                        // 40
-    float unk44;                        // 44
-    float unk48;                        // 48
+    float desiredAngleX;                        // 40  src: GUESS (medium)
+    float desiredAngleY;                        // 44  src: GUESS (medium)
+    float desiredAngleZ;                        // 48  src: GUESS (medium)
     unsigned char _pad_4C[0x20];
-    float unk6C;  // 6C
+    float deltaTime;  // 6C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14122b6a0_in) == 0x70, "Struct_14122b6a0_in layout");
 }
@@ -117,33 +117,33 @@ MovementHandlerAgentAngleGain* MovementHandlerAgentAngleGain::Construct() {
 void MovementHandlerAgentAngleGain::UpdateSmallDelta(Struct_14122b6a0* io /* src: GUESS (high) */) {
     SKD_FN(14122b6a0);
     Struct_14122b6a0_in* in = (Struct_14122b6a0_in*)io->unk00;  // src: GUESS (high)
-    if (in->unk6C == 0.0f) {
+    if (in->deltaTime == 0.0f) {
         Struct_14122b6a0_out* out = (Struct_14122b6a0_out*)io->unk08;  // src: GUESS (high)
-        out->unk10 = ((Struct_14122b6a0_DAT_14331c458*)NiPoint3_ZERO)->unk00;
-        out->unk14 = ((Struct_14122b6a0_DAT_14331c458*)NiPoint3_ZERO)->unk04;
-        out->unk18 = ((Struct_14122b6a0_DAT_14331c458*)NiPoint3_ZERO)->unk08;
+        out->angularVelocityX = ((Struct_14122b6a0_DAT_14331c458*)NiPoint3_ZERO)->x;
+        out->angularVelocityY = ((Struct_14122b6a0_DAT_14331c458*)NiPoint3_ZERO)->y;
+        out->angularVelocityZ = ((Struct_14122b6a0_DAT_14331c458*)NiPoint3_ZERO)->z;
         return;
     }
-    Owner* owner = *(Owner**)&((Struct_14122b6a0_this*)this)[-1].unk00;  // src: GUESS (high)
+    Owner* owner = *(Owner**)&((Struct_14122b6a0_this*)this)[-1].owner;  // src: GUESS (high)
     float cur[3] = {0.0f, 0.0f, 0.0f};  // src: GUESS (medium)
     ((GetVec3Fn)(*(const IMovementState_vtbl**)owner)->DoGetEulerAngles)(owner, cur);
     float currentQuat[4];  // src: GUESS (medium)
     NiQuaternion_FromEulerAnglesXYZ(currentQuat, cur[0], cur[1], cur[2]);
     float desiredQuat[4];  // src: GUESS (medium)
-    NiQuaternion_FromEulerAnglesXYZ(desiredQuat, in->unk40, in->unk44, in->unk48);
+    NiQuaternion_FromEulerAnglesXYZ(desiredQuat, in->desiredAngleX, in->desiredAngleY, in->desiredAngleZ);
     Rec2C rec;  // src: GUESS (high)
     for (int i = 0; i < 5; ++i) rec.q[i] = 0;  // src: GUESS (high)
     rec.tail = 0;
-    owner = *(Owner**)&((Struct_14122b6a0_this*)this)[-1].unk00;
+    owner = *(Owner**)&((Struct_14122b6a0_this*)this)[-1].owner;
     ((GetRecFn)(*(const IMovementState_vtbl**)owner)->DoGetCurrentMaxSpeeds)(owner, &rec);
-    float range = ((Struct_14122b6a0_rec*)(&rec))->unk14;  // src: GUESS (high)
+    float range = ((Struct_14122b6a0_rec*)(&rec))->maxSpeed;  // src: GUESS (high)
     float gain = 9.0f;  // src: GUESS (medium)
     if (range != 0.0f) {
-        owner = *(Owner**)&((Struct_14122b6a0_this*)this)[-1].unk00;
+        owner = *(Owner**)&((Struct_14122b6a0_this*)this)[-1].owner;
         float p = ((GetFloatFn)(*(const IMovementState_vtbl**)owner)->DoGetMovementSpeed)(owner);  // src: GUESS (medium)
         gain = Clamp01(p / range) * 9.0f;
     }
-    float t = Clamp01(gain * ((Struct_14122b6a0_unk00*)io->unk00)->unk6C);  // src: GUESS (medium)
+    float t = Clamp01(gain * ((Struct_14122b6a0_unk00*)io->unk00)->deltaTime);  // src: GUESS (medium)
     float dot = currentQuat[0] * desiredQuat[0] + currentQuat[1] * desiredQuat[1] + currentQuat[2] * desiredQuat[2] + currentQuat[3] * desiredQuat[3];  // src: GUESS (high)
     float sign = 1.0f;  // src: GUESS (high)
     if (dot < 0.0f) sign = -1.0f;
@@ -198,12 +198,12 @@ void MovementHandlerAgentAngleGain::UpdateSmallDelta(Struct_14122b6a0* io /* src
     O[5] = M[4] * Rh + M[1] * Rg + M[7] * Ri;
     O[8] = M[5] * Rh + M[2] * Rg + M[8] * Ri;
     Struct_14122b6a0_out* out = (Struct_14122b6a0_out*)io->unk08;  // src: GUESS (high)
-    NiMatrix3_ToEulerAnglesZXY(O, &out->unk18, &out->unk10, &out->unk14);
+    NiMatrix3_ToEulerAnglesZXY(O, &out->angularVelocityZ, &out->angularVelocityX, &out->angularVelocityY);
     out = (Struct_14122b6a0_out*)io->unk08;
-    float idt = 1.0f / ((Struct_14122b6a0_unk00*)io->unk00)->unk6C;  // src: GUESS (high)
-    out->unk10 = idt * out->unk10;
-    out->unk14 = idt * out->unk14;
-    out->unk18 = idt * out->unk18;
+    float idt = 1.0f / ((Struct_14122b6a0_unk00*)io->unk00)->deltaTime;  // src: GUESS (high)
+    out->angularVelocityX = idt * out->angularVelocityX;
+    out->angularVelocityY = idt * out->angularVelocityY;
+    out->angularVelocityZ = idt * out->angularVelocityZ;
 }
 
 // sub_14122bce0  name: MovementHandlerAgentAngleGain::~MovementHandlerAgentAngleGain  // src: GUESS (confidence: high) (runs class dtor sub_141223f50, frees 0x20-byte object when flag bit 0 set, returns this)

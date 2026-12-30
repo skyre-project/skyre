@@ -18,7 +18,7 @@
 namespace {
 // Struct_140e646c0_Meshes_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140e646c0_Meshes_el {
-    unsigned char unk00[0x40];  // 00
+    unsigned char mesh[0x40];  // 00  src: GUESS (medium)
 };
 }
 
@@ -40,7 +40,7 @@ struct Struct_140e26380_unk70_el {
 namespace {
 // Struct_140e646c0_v29_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140e646c0_v29_el {
-    unsigned char unk00[0x20];  // 00
+    unsigned char monotone[0x20];  // 00  src: GUESS (medium)
 };
 }
 
@@ -48,7 +48,7 @@ namespace {
 // Struct_140e646c0_B_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e646c0_B_2 {
     unsigned char _pad_0[0x68];
-    unsigned char unk68[0x8];  // 68  src: SHAPE (embedded object: address only)
+    unsigned char vertices[0x8];  // 68  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e646c0_B_2) == 0x70, "Struct_140e646c0_B_2 layout");
 }
@@ -56,7 +56,7 @@ static_assert(sizeof(Struct_140e646c0_B_2) == 0x70, "Struct_140e646c0_B_2 layout
 namespace {
 // Struct_140e646c0_unk38_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e646c0_unk38_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char stroke[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_8[0x90];
 };
 static_assert(sizeof(Struct_140e646c0_unk38_el) == 0x98, "Struct_140e646c0_unk38_el layout");
@@ -69,7 +69,7 @@ namespace {
 // Struct_140e646c0_unkA8: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e646c0_unkA8 {
     unsigned char _pad_0[0x20];
-    Struct_140e646c0_ctx* unk20;  // 20
+    Struct_140e646c0_ctx* renderGen;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e646c0_unkA8) == 0x28, "Struct_140e646c0_unkA8 layout");
 }
@@ -78,7 +78,7 @@ namespace {
 // Struct_140e646c0_r8: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e646c0_r8 {
     unsigned char _pad_0[0x18];
-    unsigned int unk18;  // 18
+    unsigned int triangleCount;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e646c0_r8) == 0x1C, "Struct_140e646c0_r8 layout");
 }
@@ -87,7 +87,7 @@ namespace {
 // Struct_140e646c0_e: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e646c0_e {
     unsigned char _pad_0[0x14];
-    unsigned int unk14;  // 14
+    unsigned int styleIndex;  // 14  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e646c0_e) == 0x18, "Struct_140e646c0_e layout");
 }
@@ -100,9 +100,9 @@ struct Struct_140e646c0_rcx {
     unsigned int unk0C;                 // 0C
     unsigned int unk10;                 // 10
     unsigned char _pad_14[0x4];
-    unsigned long long unk18;           // 18
-    unsigned long long unk20;           // 20
-    unsigned long long unk28;           // 28
+    unsigned long long indices;           // 18  src: GUESS (low)
+    unsigned long long indexCount;           // 20  src: GUESS (medium)
+    unsigned long long indexCapacity;           // 28  src: GUESS (low)
     unsigned long long unk30;           // 30
     unsigned long long unk38;           // 38
 };
@@ -124,7 +124,7 @@ struct Struct_140e646c0_B {
     unsigned long long unk40;           // 40
     unsigned long long unk48;           // 48
     unsigned int unk50;                 // 50
-    unsigned short unk54;               // 54
+    unsigned short isEdgeAaDisabled;               // 54  src: GUESS (medium)
     unsigned char unk56;                // 56
     unsigned char unk57[0x5];           // 57  src: SHAPE (embedded object: address only)
     unsigned char unk5C[0x2C];          // 5C  src: SHAPE (embedded object: address only)
@@ -138,7 +138,7 @@ namespace {
 // Struct_140e646c0_r: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e646c0_r {
     unsigned char _pad_0[0x18];
-    unsigned int unk18;  // 18
+    unsigned int triangleCount;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e646c0_r) == 0x1C, "Struct_140e646c0_r layout");
 }
@@ -156,31 +156,31 @@ namespace {
 // Struct_140e646c0_ctx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e646c0_ctx {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int RefCount;  // 08  src: GUESS (low) (field of GFxRenderGen)
     unsigned char _pad_C[0x124];
-    unsigned int unk130;                // 130
+    unsigned int Tessellator;                // 130  src: GUESS (low) (field of GFxRenderGen)
     unsigned char unk134;               // 134
-    unsigned char unk135;               // 135
+    unsigned char optimizeTriangles;               // 135  src: GUESS (low)
     unsigned char unk136;               // 136
     unsigned char unk137;               // 137
     unsigned char _pad_138[0x1D8];
-    unsigned int unk310;  // 310
+    unsigned int vertexCount;  // 310  src: GUESS (medium)
     unsigned char _pad_314[0x14];
     void* table;  // 328  src: GUESS (low)
     unsigned char _pad_330[0x78];
-    unsigned int unk3A8;  // 3A8
+    unsigned int monotoneCount;  // 3A8  src: GUESS (medium)
     unsigned char _pad_3AC[0x14];
-    Struct_140e646c0_ctx_unk3C0* unk3C0;  // 3C0
+    Struct_140e646c0_ctx_unk3C0* monotonePages;  // 3C0  src: GUESS (medium)
     unsigned char _pad_3C8[0x40];
-    unsigned int unk408;  // 408
+    unsigned int triangleCount;  // 408  src: GUESS (medium)
     unsigned char _pad_40C[0x134];
-    unsigned char unk540[0x108];        // 540  src: SHAPE (embedded object: address only)
+    unsigned char EdgeAA_Gen[0x108];        // 540  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of GFxRenderGen)
     unsigned char unk648;               // 648
     unsigned char _pad_649[0x7];
-    unsigned char unk650[0x10];         // 650  src: SHAPE (embedded object: address only)
-    void* unk660;                       // 660
+    unsigned char VertexArray[0x10];         // 650  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of GFxRenderGen)
+    void* vertexFormat;                       // 660  src: GUESS (medium)
     unsigned char _pad_668[0x8];
-    int unk670;  // 670
+    int NumTessellatedShapes;  // 670  src: GUESS (low) (field of GFxRenderGen)
     unsigned char _pad_674[0x4];
 };
 static_assert(sizeof(Struct_140e646c0_ctx) == 0x678, "Struct_140e646c0_ctx layout");
@@ -191,7 +191,7 @@ namespace {
 struct Struct_140e646c0_o60 {
     unsigned char _pad_0[0x4];
     unsigned int stride;                 // 04  src: GUESS (low)
-    void* unk08;                        // 08
+    void* vertexWriter;                        // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e646c0_o60) == 0x10, "Struct_140e646c0_o60 layout");
 }
@@ -200,9 +200,9 @@ namespace {
 // Struct_140e646c0_v46: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e646c0_v46 {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int vertexCount;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0xC];
-    int unk18;  // 18
+    int lineStyle;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_140e646c0_v46) == 0x20, "Struct_140e646c0_v46 layout");
@@ -212,9 +212,9 @@ namespace {
 // Struct_140e646c0_v54: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e646c0_v54 {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int vertexCount;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0xC];
-    unsigned int unk18;  // 18
+    unsigned int lineStyle;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_140e646c0_v54) == 0x20, "Struct_140e646c0_v54 layout");
@@ -274,9 +274,9 @@ extern "C" long long sub_140e646c0(GFxMeshSet* meshSet /* src: GUESS (low) */, S
     V63 batchDesc = {0, 0, 0, 0};
     Struct_140e646c0_ctx* ctx;
     if (renderInfo) {
-        ctx = ((Struct_140e646c0_unkA8*)(void*)renderInfo->pMeshCacheManager)->unk20;
+        ctx = ((Struct_140e646c0_unkA8*)(void*)renderInfo->pMeshCacheManager)->renderGen;
         if (ctx)
-            ++ctx->unk08;
+            ++ctx->RefCount;
     } else {
         void* mgr = GMemory_pGlobalHeap;
         void* mem = ((void* (*)(void*, int, int))(*(void***)mgr)[0x50 / 8])(mgr, 0x680, 0);
@@ -285,18 +285,18 @@ extern "C" long long sub_140e646c0(GFxMeshSet* meshSet /* src: GUESS (low) */, S
         else
             ctx = 0;
     }
-    sub_140e8cdc0((char*)&ctx->unk130);
+    sub_140e8cdc0((char*)&ctx->Tessellator);
     unsigned char z = (shape->unk68 == 0);
     ctx->unk134 = 1;
-    ctx->unk130 = z;
-    ctx->unk135 = meshSet->OptimizeTriangles;
+    ctx->Tessellator = z;
+    ctx->optimizeTriangles = meshSet->OptimizeTriangles;
     ctx->unk136 = meshSet->OptimizeTriangles;
     ctx->unk137 = meshSet->OptimizeTriangles;
-    GTessellator_AddShape((char*)&ctx->unk130, shape, 1);
-    ++ctx->unk670;
-    if (ctx->unk310 > 0xfffeu)
+    GTessellator_AddShape((char*)&ctx->Tessellator, shape, 1);
+    ++ctx->NumTessellatedShapes;
+    if (ctx->vertexCount > 0xfffeu)
         return GRefCountNTSImpl_Release(ctx);
-    sub_140e8e330((char*)&ctx->unk130);
+    sub_140e8e330((char*)&ctx->Tessellator);
     bool r14 = ((renderConfig->RendererVtxFmts >> 4) & 1) != 0;
 
     if (*(unsigned char*)&renderConfig->RenderFlags & 0x10) {
@@ -318,11 +318,11 @@ extern "C" long long sub_140e646c0(GFxMeshSet* meshSet /* src: GUESS (low) */, S
                     }
                 }
                 // LABEL_19
-                char* r15 = (char*)&ctx->unk650;
+                char* r15 = (char*)&ctx->VertexArray;
                 GFxVertexArray_Clear(r15);
-                sub_140e98110((char*)&ctx->unk540, (char*)&ctx->unk130, styles, (void*)numStyles, meshSet->ScreenPixelSize * -0.5f, 1, 0);
+                sub_140e98110((char*)&ctx->EdgeAA_Gen, (char*)&ctx->Tessellator, styles, (void*)numStyles, meshSet->ScreenPixelSize * -0.5f, 1, 0);
                 unsigned int edi = meshSet->Vertices_Size;
-                if (edi + sub_140e98100((char*)&ctx->unk540) > 0xfffeu) {
+                if (edi + sub_140e98100((char*)&ctx->EdgeAA_Gen) > 0xfffeu) {
                     meshSet->EdgeAAFailed = 1;
                     goto L44;
                 }
@@ -355,14 +355,14 @@ extern "C" long long sub_140e646c0(GFxMeshSet* meshSet /* src: GUESS (low) */, S
                 }
                 GFxVertexArray_SetFormat(r15, e);
                 unsigned int esi;
-                if (!ctx->unk648 || *(unsigned int*)ctx->unk660 == 3) {
+                if (!ctx->unk648 || *(unsigned int*)ctx->vertexFormat == 3) {
                     GArrayDataBase_GFxMeshSet_MeshSubShape_Resize((long long*)&meshSet->Meshes, meshSet->Meshes_Size + 1);
                     esi = 1;
-                    sub_140e96cd0((char*)&ctx->unk540, r15,
+                    sub_140e96cd0((char*)&ctx->EdgeAA_Gen, r15,
                                   (char*)meshSet->Meshes + (meshSet->Meshes_Size << 6) - 0x40,
                                   meshSet->ScaleMultiplier);
                 } else {
-                    esi = GFxMesh_BuildFromTessellator((char*)&ctx->unk540, r15, (char*)&meshSet->Meshes, meshSet->ScaleMultiplier);
+                    esi = GFxMesh_BuildFromTessellator((char*)&ctx->EdgeAA_Gen, r15, (char*)&meshSet->Meshes, meshSet->ScaleMultiplier);
                 }
                 if (renderInfo && esi) {
                     unsigned long long k = 0;
@@ -372,7 +372,7 @@ extern "C" long long sub_140e646c0(GFxMeshSet* meshSet /* src: GUESS (low) */, S
                         if (r8) {
                             unsigned long long q =
                                 *(unsigned long long*)(((meshSet->Meshes_Size - k) << 6) + (char*)meshSet->Meshes - 0x20);
-                            r8->unk18 += (unsigned int)(q / 3);
+                            r8->triangleCount += (unsigned int)(q / 3);
                         }
                         ++k;
                         --n;
@@ -385,7 +385,7 @@ extern "C" long long sub_140e646c0(GFxMeshSet* meshSet /* src: GUESS (low) */, S
                     batchDesc.d = ecx2;
                     batchDesc.a = esi;
                     if (*((unsigned int*)meshSet->Vertices_pVertexDesc) == 0)
-                        GFxVertexArray_SetFormat((char*)&meshSet->Vertices_Size, *(unsigned int*)ctx->unk660);
+                        GFxVertexArray_SetFormat((char*)&meshSet->Vertices_Size, *(unsigned int*)ctx->vertexFormat);
                     GFxVertexArray_AppendVertices(&meshSet->Vertices_Size, r15);
                     meshSet->EdgeAA = 1;
                     goto L71;
@@ -399,7 +399,7 @@ L44:
     if (meshSet->EdgeAA)
         goto L71;
     {
-        unsigned int esi = ctx->unk310;
+        unsigned int esi = ctx->vertexCount;
         unsigned int ebp = meshSet->Vertices_Size;
         batchDesc.c = ebp;
         batchDesc.d = esi;
@@ -420,7 +420,7 @@ L44:
                 Struct_140e646c0_o60* o60 = (Struct_140e646c0_o60*)(*(char**)&meshSet->Vertices_pVertexDesc);
                 float fy = fx * ((Struct_140e26380_unk70_el*)r8)[r9].unk04;
                 unsigned int stride = o60->stride;
-                char* obj = (char*)o60->unk08;
+                char* obj = (char*)o60->vertexWriter;
                 fx = fx * ((Struct_140e26380_unk70_el*)r8)[r9].unk00;
                 unsigned int mul = stride * ebp;
                 ((void (*)(void*, unsigned long long, float, float, int))(*(void***)obj)[8 / 8])(
@@ -430,14 +430,14 @@ L44:
                 --n;
             } while (n);
         }
-        if (ctx->unk3A8 == 0)
+        if (ctx->monotoneCount == 0)
             goto L71;
         {
             unsigned int index = 0;
             for (;;) {
-                Struct_140e646c0_e* e = (Struct_140e646c0_e*)&((Struct_140e646c0_v29_el*)(((char**)ctx->unk3C0)[index >> 6]))[(index & 0x3f)];
-                unsigned int triangleCount = e->unk14 - 1;
-                GTessellator_TriangulateMonotone((char*)&ctx->unk130, index);
+                Struct_140e646c0_e* e = (Struct_140e646c0_e*)&((Struct_140e646c0_v29_el*)(((char**)ctx->monotonePages)[index >> 6]))[(index & 0x3f)];
+                unsigned int triangleCount = e->styleIndex - 1;
+                GTessellator_TriangulateMonotone((char*)&ctx->Tessellator, index);
                 unsigned long long meshSlot;
                 bool reuse = false;
                 if (index != 0) {
@@ -461,9 +461,9 @@ L44:
                         Struct_140e646c0_rcx* rcx = (Struct_140e646c0_rcx*)&((Struct_140e646c0_Meshes_el*)meshSet->Meshes)[meshesSize];
                         unsigned long long n = meshSlot - meshesSize;
                         while (n) {
-                            rcx->unk18 = 0;
-                            rcx->unk20 = 0;
-                            rcx->unk28 = 0;
+                            rcx->indices = 0;
+                            rcx->indexCount = 0;
+                            rcx->indexCapacity = 0;
                             rcx->unk30 = 0;
                             rcx->unk38 = 0;
                             rcx->unk00 = 0;
@@ -477,13 +477,13 @@ L44:
                     }
                     ++batchDesc.a;
                 }
-                GFxMesh_AddTriangles((char*)meshSet->Meshes + (meshSlot << 6) - 0x40, triangleCount, (char*)&ctx->unk130);
+                GFxMesh_AddTriangles((char*)meshSet->Meshes + (meshSlot << 6) - 0x40, triangleCount, (char*)&ctx->Tessellator);
                 if (renderInfo) {
                     Struct_140e646c0_r* r = (Struct_140e646c0_r*)(void*)renderInfo->pRenderStats;
                     if (r)
-                        r->unk18 += ctx->unk408;
+                        r->triangleCount += ctx->triangleCount;
                 }
-                if (++index >= ctx->unk3A8)
+                if (++index >= ctx->monotoneCount)
                     break;
             }
         }
@@ -509,20 +509,20 @@ L71: {
             unsigned int shapeTotal = shapeCount;
             if (skipFlags[shapeIndex] == 0) {
                 Struct_140e646c0_v46* shapeRec = (Struct_140e646c0_v46*)chunk32((char*)&shape->unk40, shapeIndex);
-                if (shapeRec->unk18 >= 0 && shapeRec->unk08 > 1) {
+                if (shapeRec->lineStyle >= 0 && shapeRec->vertexCount > 1) {
                     unsigned long long strokesSize = meshSet->Strokes_Size;
                     unsigned long long newStrokeCount = strokesSize + 1;
                     if (newStrokeCount >= strokesSize) {
                         if (newStrokeCount >= meshSet->Strokes_Policy_Capacity)
                             GArrayDataBase_GFxMesh_Reserve((unsigned long long*)&meshSet->Strokes, (unsigned long long)&meshSet->Strokes, newStrokeCount + (newStrokeCount >> 2));
                     } else {
-                        GArray_GFxMesh_DestructArray((char*)((Struct_140e646c0_unk38_el*)meshSet->Strokes)[newStrokeCount].unk00, strokesSize - newStrokeCount);
+                        GArray_GFxMesh_DestructArray((char*)((Struct_140e646c0_unk38_el*)meshSet->Strokes)[newStrokeCount].stroke, strokesSize - newStrokeCount);
                         if (newStrokeCount < (meshSet->Strokes_Policy_Capacity >> 1))
                             GArrayDataBase_GFxMesh_Reserve((unsigned long long*)&meshSet->Strokes, (unsigned long long)&meshSet->Strokes, newStrokeCount);
                     }
                     meshSet->Strokes_Size = newStrokeCount;
                     if (newStrokeCount > strokesSize) {
-                        Struct_140e646c0_B* B = (Struct_140e646c0_B*)((Struct_140e646c0_unk38_el*)meshSet->Strokes)[strokesSize].unk00;
+                        Struct_140e646c0_B* B = (Struct_140e646c0_B*)((Struct_140e646c0_unk38_el*)meshSet->Strokes)[strokesSize].stroke;
                         unsigned long long n = newStrokeCount - strokesSize;
                         while (n) {
                             B->unk08 = 0;
@@ -533,7 +533,7 @@ L71: {
                             B->unk30 = 0;
                             B->unk38 = 0;
                             B->unk40 = 0;
-                            GFxVertexArray_ctor_86aa0(((Struct_140e646c0_B_2*)B)->unk68, 0, 0, 0);
+                            GFxVertexArray_ctor_86aa0(((Struct_140e646c0_B_2*)B)->vertices, 0, 0, 0);
                             B->unk88 = 0;
                             B->unk90 = 0;
                             B->unk00 = 0xffffffffu;
@@ -541,7 +541,7 @@ L71: {
                             B->unk50 = 0xc0800000u;
                             *(unsigned short*)B->unk57 = 0;
                             *(unsigned long long*)B->unk5C = 0;
-                            B->unk54 = 0;
+                            B->isEdgeAaDisabled = 0;
                             B->unk56 = 0;
                             ++B;
                             --n;
@@ -557,9 +557,9 @@ L71: {
                     shapeTotal = shape->unk28;
                     for (unsigned int j = shapeIndex + 1; j < shapeTotal;) {
                         Struct_140e646c0_v54* siblingRec = (Struct_140e646c0_v54*)chunk32((char*)&shape->unk40, j);
-                        if (siblingRec->unk18 == (unsigned int)shapeRec->unk18) {
+                        if (siblingRec->lineStyle == (unsigned int)shapeRec->lineStyle) {
                             skipFlags[j] = 1;
-                            if ((int)siblingRec->unk18 >= 0 && siblingRec->unk08 > 1)
+                            if ((int)siblingRec->lineStyle >= 0 && siblingRec->vertexCount > 1)
                                 GFxCachedStroke_AddShapePathVertices((char*)meshSet->Strokes - 0x98 + 0x98 * meshSet->Strokes_Size, shape, j, meshSet->ScaleMultiplier);
                         }
                         shapeTotal = shape->unk28;

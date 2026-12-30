@@ -54,7 +54,7 @@ namespace {
 // Struct_14099c180_unk08: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_14099c180_unk08 {
     unsigned char _pad_0[0xF4];
-    unsigned int unkF4;  // F4
+    unsigned int flags;  // F4  src: GUESS (medium)
 };
 }
 
@@ -131,7 +131,7 @@ namespace {
 // Struct_14099c180_ref: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14099c180_ref {
     unsigned char _pad_0[0x60];
-    void* unk60;  // 60
+    void* parentCell;  // 60  src: GUESS (low) (field of TESObjectREFR)
 };
 static_assert(sizeof(Struct_14099c180_ref) == 0x68, "Struct_14099c180_ref layout");
 }
@@ -140,7 +140,7 @@ namespace {
 // Struct_14099c180_msgData: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14099c180_msgData {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refHandle;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14099c180_msgData) == 0x14, "Struct_14099c180_msgData layout");
 }
@@ -149,7 +149,7 @@ namespace {
 // Struct_14099c180_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14099c180_entry {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* reference;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14099c180_entry) == 0x10, "Struct_14099c180_entry layout");
 }
@@ -158,7 +158,7 @@ namespace {
 // Struct_14099c180_DAT_1421a05f8: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14099c180_DAT_1421a05f8 {
     unsigned char _pad_0[0x68];
-    char* unk68;  // 68
+    char* grassNode;  // 68  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14099c180_DAT_1421a05f8) == 0x70, "Struct_14099c180_DAT_1421a05f8 layout");
 }
@@ -167,7 +167,7 @@ namespace {
 // Struct_14099c180_DAT_14219e5c0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14099c180_DAT_14219e5c0 {
     unsigned char _pad_0[0x1C1];
-    unsigned char unk1C1;  // 1C1
+    unsigned char closingAllMenus;  // 1C1  src: GUESS (low) (field of UI)
 };
 static_assert(sizeof(Struct_14099c180_DAT_14219e5c0) == 0x1C2, "Struct_14099c180_DAT_14219e5c0 layout");
 }
@@ -176,7 +176,7 @@ namespace {
 // Struct_14099c180_v59: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14099c180_v59 {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* userEvent;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14099c180_v59) == 0x18, "Struct_14099c180_v59 layout");
 }
@@ -271,7 +271,7 @@ namespace {
 // Struct_14099c180_curElem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14099c180_curElem {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int handleBits;  // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_14099c180_curElem) == 0x10, "Struct_14099c180_curElem layout");
@@ -281,7 +281,7 @@ namespace {
 // Struct_14099c180_elem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14099c180_elem {
     unsigned char _pad_0[0x28];
-    void* unk28;  // 28
+    void* quest;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14099c180_elem) == 0x30, "Struct_14099c180_elem layout");
 }
@@ -290,7 +290,7 @@ namespace {
 // Struct_14099c180_v33: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14099c180_v33 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20;  // 20
+    unsigned char hasTravelRequest;  // 20  src: GUESS (low)
     unsigned char _pad_21[0x7];
 };
 static_assert(sizeof(Struct_14099c180_v33) == 0x28, "Struct_14099c180_v33 layout");
@@ -1308,14 +1308,14 @@ __int64 MapMenu::ProcessMessage(UIMessage* msg /* src: GUESS (medium) */) {
             }
             Struct_14099c180_msgData* msgData = (Struct_14099c180_msgData*)*(char**)&msg->data;
             Struct_14099c180_ref* ref = nullptr;
-            BSPointerHandleManagerInterface_GetSmartPointer(&msgData->unk10, (char**)&ref);
+            BSPointerHandleManagerInterface_GetSmartPointer(&msgData->refHandle, (char**)&ref);
             Opaque_14099c180_pRef* pRef = (Opaque_14099c180_pRef*)ref;
             if (ref) {
                 bool isValid = ((TESObjectREFR*)ref)->GetInterior();
                 TESObjectREFR* targetRef = (TESObjectREFR*)ref;
                 float pos[3];
                 float* targetPos;
-                if (isValid && ref->unk60 == (void*)g_pPlayer->parentCell) {
+                if (isValid && ref->parentCell == (void*)g_pPlayer->parentCell) {
                     if (this->localMapMenu.unk303FC) {
                         LocalMapMenu_FocusOnTarget((char*)&this->localMapMenu, (char**)&ref);
                         pRef = (Opaque_14099c180_pRef*)ref;
@@ -1347,15 +1347,15 @@ __int64 MapMenu::ProcessMessage(UIMessage* msg /* src: GUESS (medium) */) {
             Struct_14099c180_msgData* msgData = (Struct_14099c180_msgData*)*(char**)&msg->data;
             bool validHandle = false;
             if (msgData) {
-                uint32_t handle = msgData->unk10;
+                uint32_t handle = msgData->refHandle;
                 this->cameraRootRef = handle;
                 uint32_t idx = handle & 0xFFFFF;
                 uint32_t seq = handle & 0x3F00000;
                 Struct_14099c180_entry* entry = (Struct_14099c180_entry*)&BSPointerHandleManager_5_HandleEntries[idx * 4];
                 uint32_t flags = ((uint32_t*)entry)[0];
                 if ((flags & 0x4000000) != 0 && (flags & 0x3F00000) == seq) {
-                    Struct_14099c180_curElem* obj = (Struct_14099c180_curElem*)entry->unk08;
-                    if ((obj->unk08 >> 11) == idx) {
+                    Struct_14099c180_curElem* obj = (Struct_14099c180_curElem*)entry->reference;
+                    if ((obj->handleBits >> 11) == idx) {
                         validHandle = true;
                     }
                 }
@@ -1370,14 +1370,14 @@ __int64 MapMenu::ProcessMessage(UIMessage* msg /* src: GUESS (medium) */) {
             float widthLeft = (float)(unsigned int)g_BSGraphics_Renderer_Init_07b70_int_33 - adjustedLeft;
             MenuCursor_SetCursorBounds(g_UIManager_ctor_pMenuCursorState, adjustedLeft, adjustedTop, widthLeft, heightLeft);
             g_tes->ShowCellNode(0, 0, 0);
-            ((Struct_14099c180_unk08*)(((Struct_14099c180_entry*)g_ScreenSplatter_Init_pScreenSplatter)->unk08))->unkF4 |= 1u;
-            NiNode* grassRoot = (NiNode*)((Struct_14099c180_DAT_1421a05f8*)BGSGrassManager_pInstance)->unk68;
+            ((Struct_14099c180_unk08*)(((Struct_14099c180_entry*)g_ScreenSplatter_Init_pScreenSplatter)->reference))->flags |= 1u;
+            NiNode* grassRoot = (NiNode*)((Struct_14099c180_DAT_1421a05f8*)BGSGrassManager_pInstance)->grassNode;
             if (grassRoot) {
                 grassRoot->flags |= 1u;
             }
             SendHUDMessage_PushHUDMode("WorldMapMode");
             this->SetVisible(0);
-            if (!((Struct_14099c180_DAT_14219e5c0*)UI_pInstance)->unk1C1) {
+            if (!((Struct_14099c180_DAT_14219e5c0*)UI_pInstance)->closingAllMenus) {
                 float baseVol = fMapTransitionSpeed_MapMenu;
                 ShowFaderMenu(0, 1, baseVol * kFloat_0p7, 0, baseVol * kFloat_0p3);
             }
@@ -1440,14 +1440,14 @@ __int64 MapMenu::ProcessMessage(UIMessage* msg /* src: GUESS (medium) */) {
                 waterCube->unk10 &= 0xEFFFu;
             }
             TESWaterSystem_pInstance->worldSpace = nullptr;
-            NiNode* grassNode = (NiNode*)((Struct_14099c180_DAT_1421a05f8*)BGSGrassManager_pInstance)->unk68;
+            NiNode* grassNode = (NiNode*)((Struct_14099c180_DAT_1421a05f8*)BGSGrassManager_pInstance)->grassNode;
             if (grassNode) {
                 grassNode->flags &= ~1u;
             }
             IUIMessageData* closeMessage = msg->data;
             if (closeMessage) {
                 Struct_14099c180_v33* closeInfo = (Struct_14099c180_v33*)RTDynamicCast_a97da(closeMessage, 0, desc_142101f80, desc_14210a360, 0);
-                if (closeInfo && closeInfo->unk20 != 0) {
+                if (closeInfo && closeInfo->hasTravelRequest != 0) {
                     CloseMapStruct cms;
                     cms.zero = _mm_setzero_si128();
                     float cx = NiPoint3_ZERO;
@@ -1471,9 +1471,9 @@ __int64 MapMenu::ProcessMessage(UIMessage* msg /* src: GUESS (medium) */) {
                 }
             }
             g_tes->ShowCellNode(0, 1, 0);
-            ((Struct_14099c180_unk08*)(((Struct_14099c180_entry*)g_ScreenSplatter_Init_pScreenSplatter)->unk08))->unkF4 &= ~1u;
+            ((Struct_14099c180_unk08*)(((Struct_14099c180_entry*)g_ScreenSplatter_Init_pScreenSplatter)->reference))->flags &= ~1u;
             SendHUDMessage_PopHUDMode("WorldMapMode");
-            if (!((Struct_14099c180_DAT_14219e5c0*)UI_pInstance)->unk1C1) {
+            if (!((Struct_14099c180_DAT_14219e5c0*)UI_pInstance)->closingAllMenus) {
                 ShowFaderMenu(0, 1, fMapTransitionSpeed_MapMenu * kFloat_0p75, 0, 0.0f);
             }
             g_pUIMessageQueue->AddMessage(&g_pInterfaceStrings->tweenMenu, 3, nullptr);
@@ -1490,7 +1490,7 @@ __int64 MapMenu::ProcessMessage(UIMessage* msg /* src: GUESS (medium) */) {
                 }
             }
             Struct_14099c180_v59* clickInfo = (Struct_14099c180_v59*)*(char**)&msg->data;
-            if (clickInfo && *(uint32_t*)clickInfo->unk10 == 2) {
+            if (clickInfo && *(uint32_t*)clickInfo->userEvent == 2) {
                 this->ClickMap();
             }
             return 0;
@@ -1525,7 +1525,7 @@ __int64 MapMenu::ProcessMessage(UIMessage* msg /* src: GUESS (medium) */) {
             pos[2] = 0.0f;
             bool skipMove = false;
             uint8_t handled = 1;
-            Opaque_14099c180_cmd* cmd = (Opaque_14099c180_cmd*)commandInfo->unk10;
+            Opaque_14099c180_cmd* cmd = (Opaque_14099c180_cmd*)commandInfo->userEvent;
             if (cmd == ((void*)g_pInterfaceStrings->closeMenu.data)) {
                 this->ResetState();
                 Menu_SendUserEvent(&((BSUIMessageData*)msg->data)->fixedStr, handled);
@@ -1574,9 +1574,9 @@ __int64 MapMenu::ProcessMessage(UIMessage* msg /* src: GUESS (medium) */) {
                                 break;
                             }
                             Struct_14099c180_elem* elem = (Struct_14099c180_elem*)((Struct_14099c180_data_el*)this->mapMarkers.data)[(uintptr_t)nextIdx].unk00;
-                            if (TESQuest_GetActive((char*)elem->unk28)) {
+                            if (TESQuest_GetActive((char*)elem->quest)) {
                                 Struct_14099c180_curElem* curElem = (Struct_14099c180_curElem*)((Struct_14099c180_data_el*)this->mapMarkers.data)[(uintptr_t)g_MapMenu_int_2].unk00;
-                                unsigned h = curElem->unk08;
+                                unsigned h = curElem->handleBits;
                                 char* ref = nullptr;
                                 BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&h, &ref);
                                 TESObjectREFR* markerRef = (TESObjectREFR*)ref;
@@ -1608,7 +1608,7 @@ __int64 MapMenu::ProcessMessage(UIMessage* msg /* src: GUESS (medium) */) {
                     Menu_SendUserEvent(&((BSUIMessageData*)msg->data)->fixedStr, handled);
                     return 0;
                 }
-                Opaque_14099c180_cmd* targetName = (Opaque_14099c180_cmd*)commandInfo->unk10;
+                Opaque_14099c180_cmd* targetName = (Opaque_14099c180_cmd*)commandInfo->userEvent;
                 if (targetName == g_strWindhelm) {
                     pos[0] = g_RegisterTrackedReference_float;
                     pos[1] = g_RegisterTrackedReference_float_2;
@@ -1734,7 +1734,7 @@ void MapMenu::RefreshMapMarkers() {
             uint64_t rem = count2;
             do {
                 if ((((GFxValue*)data2)->Type >> 6) & 1) {  // src: GUESS (confidence: medium) (read off the code: member GFxValue)
-                    GFxValue_ObjectInterface_ObjectRelease(*(void**)data2, (char*)data2, (int*)data2->unk10);
+                    GFxValue_ObjectInterface_ObjectRelease(*(void**)data2, (char*)data2, (int*)data2->userEvent);
                     *(void**)data2 = nullptr;
                 }
                 ++data2;

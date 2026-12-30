@@ -10,12 +10,12 @@ namespace {
 // Struct_140dfd7a0_auxA: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140dfd7a0_auxA {
     unsigned char _pad_0[0x48];
-    unsigned long long unk48;           // 48
-    unsigned long long unk50;           // 50
-    int unk58;                          // 58
-    int unk5C;                          // 5C
+    unsigned long long sourceName;           // 48  src: GUESS (low)
+    unsigned long long imageId;           // 50  src: GUESS (low)
+    int verticalSpace;                          // 58  src: GUESS (low)
+    int horizontalSpace;                          // 5C  src: GUESS (low)
     int unk60;                          // 60
-    unsigned char unk64;                // 64
+    unsigned char alignment;                // 64  src: GUESS (low)
     unsigned char _pad_65[0x3];
 };
 static_assert(sizeof(Struct_140dfd7a0_auxA) == 0x68, "Struct_140dfd7a0_auxA layout");
@@ -123,12 +123,12 @@ extern "C" bool sub_140dfd7a0(Struct_140d94ef0* recA /* src: GUESS (medium) */, 
     if (auxA) {
         Struct_140dfd7a0_auxA* auxB = (Struct_140dfd7a0_auxA*)recB->unk28;  // src: GUESS (medium)
         if (auxB) {
-            if (!strEq(auxA->unk48, auxB->unk48) &&
-                !strEq(auxA->unk50, auxB->unk50) &&
-                auxA->unk58 == auxB->unk58 &&
-                auxA->unk5C == auxB->unk5C &&
+            if (!strEq(auxA->sourceName, auxB->sourceName) &&
+                !strEq(auxA->imageId, auxB->imageId) &&
+                auxA->verticalSpace == auxB->verticalSpace &&
+                auxA->horizontalSpace == auxB->horizontalSpace &&
                 auxA->unk60 == auxB->unk60 &&
-                (u8)auxA->unk64 == (u8)auxB->unk64)
+                (u8)auxA->alignment == (u8)auxB->alignment)
                 return true;
         }
     }

@@ -12,10 +12,10 @@ namespace {
 // Struct_140acf480_outTarget: the fields this code uses; src: SHAPE (4 accesses, class not known)
 struct Struct_140acf480_outTarget {
     unsigned char _pad_0[0x12];
-    unsigned short unk12;  // 12
+    unsigned short elementCount;  // 12  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    int unk18;                          // 18
-    unsigned char unk1C;                // 1C
+    int weight;                          // 18  src: GUESS (medium)
+    unsigned char flags;                // 1C  src: GUESS (medium)
 };
 }
 
@@ -23,7 +23,7 @@ namespace {
 // Struct_140acf480_outTarget_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140acf480_outTarget_b {
     unsigned char _pad_0[0x4];
-    int unk04;  // 04
+    int trackCount;  // 04  src: GUESS (medium)
 };
 }
 
@@ -49,7 +49,7 @@ namespace {
 // Struct_140acf480_ptr: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140acf480_ptr {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int weight;  // 08  src: GUESS (medium)
 };
 }
 
@@ -57,9 +57,9 @@ namespace {
 // Struct_140acf480_base: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140acf480_base {
     unsigned char _pad_0[0x58];
-    char* unk58;  // 58
+    char* nodeObject;  // 58  src: GUESS (medium)
     unsigned char _pad_60[0x25];
-    unsigned char unk85;  // 85
+    unsigned char isGenerator;  // 85  src: GUESS (medium)
 };
 }
 
@@ -67,9 +67,9 @@ namespace {
 // Struct_140acf480_nodeArr_el: the fields this code uses; src: SHAPE (4 accesses, class not known)
 struct Struct_140acf480_nodeArr_el {
     unsigned char unk00[0x6C];          // 00
-    int unk6C;                          // 6C
+    int parentCount;                          // 6C  src: GUESS (medium)
     unsigned char _pad_70[0x15];
-    unsigned char unk85;                // 85
+    unsigned char isGenerator;                // 85  src: GUESS (medium)
     unsigned char _pad_86[0xA];         // 86
 };
 }
@@ -96,11 +96,11 @@ namespace {
 // Struct_140acf480_childEntry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140acf480_childEntry {
     unsigned char _pad_0[0x6C];
-    int unk6C;  // 6C
+    int parentCount;  // 6C  src: GUESS (medium)
     unsigned char _pad_70[0x10];
-    int unk80;  // 80
+    int consumedCount;  // 80  src: GUESS (medium)
     unsigned char _pad_84[0x1];
-    unsigned char unk85;  // 85
+    unsigned char isGenerator;  // 85  src: GUESS (medium)
     unsigned char _pad_86[0x2];
 };
 static_assert(sizeof(Struct_140acf480_childEntry) == 0x88, "Struct_140acf480_childEntry layout");
@@ -110,7 +110,7 @@ namespace {
 // Struct_140acf480_targetBuf: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140acf480_targetBuf {
     unsigned char _pad_0[0x4];
-    int unk04;  // 04
+    int trackCount;  // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140acf480_targetBuf) == 0x8, "Struct_140acf480_targetBuf layout");
 }
@@ -119,15 +119,15 @@ namespace {
 // Struct_140acf480_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140acf480_a2 {
     unsigned char _pad_0[0x20];
-    unsigned long long unk20;  // 20
+    unsigned long long nodeOutputs;  // 20  src: GUESS (medium)
     unsigned char _pad_28[0x18];
-    Struct_140acf480_unk40* unk40;      // 40
-    void* unk48;                        // 48
-    void* unk50;                        // 50
+    Struct_140acf480_unk40* rootGraph;      // 40  src: GUESS (low)
+    void* context;                        // 48  src: GUESS (medium)
+    void* graphOutput;                        // 50  src: GUESS (medium)
     unsigned char _pad_58[0x8];
     void* floatArr;  // 60  src: GUESS (low)
     unsigned char _pad_68[0xC];
-    int unk74;  // 74
+    int currentNodeIndex;  // 74  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140acf480_a2) == 0x78, "Struct_140acf480_a2 layout");
 }
@@ -136,14 +136,14 @@ namespace {
 // Struct_140acf480_nodeEntry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140acf480_nodeEntry {
     unsigned char _pad_0[0x50];
-    unsigned long long unk50;           // 50
+    unsigned long long nodeTemplate;           // 50  src: GUESS (medium)
     void* nodeObj;                        // 58  src: GUESS (low)
     unsigned long long behavior;           // 60  src: GUESS (medium)
     unsigned char _pad_68[0x8];
     int numChildren;                          // 70  src: GUESS (low)
-    int unk74;                          // 74
+    int firstChildIndex;                          // 74  src: GUESS (medium)
     unsigned char _pad_78[0xD];
-    unsigned char unk85;  // 85
+    unsigned char isGenerator;  // 85  src: GUESS (medium)
     unsigned char _pad_86[0x2];
 };
 static_assert(sizeof(Struct_140acf480_nodeEntry) == 0x88, "Struct_140acf480_nodeEntry layout");
@@ -240,7 +240,7 @@ __forceinline void prof_log2(const char* tag1, const char* tag2) {
 extern "C" void sub_140acf480(hkbBehaviorGraph* graph /* src: GUESS (medium) */, Struct_140acf480_a2* data /* name src: FO4_PDB */) {
     prof_log("Ttexpand output pool");
 
-    int rawSize = **(int**)data->unk50;
+    int rawSize = **(int**)data->graphOutput;
     int allocSize1 = ((rawSize & ~0xF) + 0x7F) & ~0x7F;
     int savedSize1;
     void* savedPtr1;
@@ -248,7 +248,7 @@ extern "C" void sub_140acf480(hkbBehaviorGraph* graph /* src: GUESS (medium) */,
 
     *buf = rawSize;
     int* dst = buf + 2;
-    int** srcPtrPtr = (int**)data->unk50;
+    int** srcPtrPtr = (int**)data->graphOutput;
     OutSlot slot;
     slot.ptr = buf;
     slot.allocated = 0;
@@ -275,7 +275,7 @@ extern "C" void sub_140acf480(hkbBehaviorGraph* graph /* src: GUESS (medium) */,
         int64_t off = 0;
         do {
             off += 0x10;
-            ((Struct_140acf480_ptr*)((char*)slot.ptr + off))->unk08 = 0;
+            ((Struct_140acf480_ptr*)((char*)slot.ptr + off))->weight = 0;
             --rem;
         } while (rem != 0);
     }
@@ -288,13 +288,13 @@ extern "C" void sub_140acf480(hkbBehaviorGraph* graph /* src: GUESS (medium) */,
 
     prof_log(str_Et);
 
-    int prefetchIdx = data->unk74;
-    Struct_140acf480_nodeArr* nodeArr = (Struct_140acf480_nodeArr*)*(uint64_t**)&data->unk40->unk98;
+    int prefetchIdx = data->currentNodeIndex;
+    Struct_140acf480_nodeArr* nodeArr = (Struct_140acf480_nodeArr*)*(uint64_t**)&data->rootGraph->unk98;
     int numNodes = nodeArr->numNodes;
 
     if (prefetchIdx < numNodes) {
         while (true) {
-            int64_t curIdx = data->unk74;
+            int64_t curIdx = data->currentNodeIndex;
             if ((int)curIdx == prefetchIdx) {
                 bool found = false;
                 int nextIdx = (int)curIdx + 1;
@@ -304,8 +304,8 @@ extern "C" void sub_140acf480(hkbBehaviorGraph* graph /* src: GUESS (medium) */,
                     int64_t offset = 0x90LL * nextIdx;
                     while (!found) {
                         char* base = (char*)*(uint64_t*)nodeArr;
-                        if (*(uint8_t*)&((Struct_140acf480_base*)((char*)base + offset))->unk85 != 0) {
-                            _mm_prefetch(((Struct_140acf480_base*)((char*)base + offset))->unk58, _MM_HINT_T0);
+                        if (*(uint8_t*)&((Struct_140acf480_base*)((char*)base + offset))->isGenerator != 0) {
+                            _mm_prefetch(((Struct_140acf480_base*)((char*)base + offset))->nodeObject, _MM_HINT_T0);
                             prefetchIdx = nextIdx;
                             found = true;
                         }
@@ -322,8 +322,8 @@ extern "C" void sub_140acf480(hkbBehaviorGraph* graph /* src: GUESS (medium) */,
             }
 
             Struct_140acf480_nodeEntry* nodeEntry = (Struct_140acf480_nodeEntry*)&((Struct_140acf480_nodeArr_el*)(*(uint64_t*)nodeArr))[curIdx];
-            if (nodeEntry->unk85 == 0) {
-                data->unk74 = (int)curIdx + 1;
+            if (nodeEntry->isGenerator == 0) {
+                data->currentNodeIndex = (int)curIdx + 1;
             } else {
                 char* nodeObj = (char*)nodeEntry->nodeObj;
                 int numChildren = nodeEntry->numChildren;
@@ -331,23 +331,23 @@ extern "C" void sub_140acf480(hkbBehaviorGraph* graph /* src: GUESS (medium) */,
                 void** outTarget = nullptr;
 
                 if ((int)curIdx == numNodes - 1) {
-                    outTarget = (void**)data->unk50;
+                    outTarget = (void**)data->graphOutput;
                 } else {
                     if (numChildren == 1) {
                         bool canReuse = (*(bool (**)(char*))(*(uint64_t*)nodeObj + 0xC0))(nodeObj);
                         if (canReuse) {
                             int* idxTable = *(int**)graph->activeNodesChildrenIndices.unk00;
-                            int64_t childIdx = idxTable[nodeEntry->unk74];
-                            if (((Struct_140acf480_nodeArr_el*)(*(uint64_t*)nodeArr))[childIdx].unk6C == 1) {
+                            int64_t childIdx = idxTable[nodeEntry->firstChildIndex];
+                            if (((Struct_140acf480_nodeArr_el*)(*(uint64_t*)nodeArr))[childIdx].parentCount == 1) {
                                 reusedOutput = true;
-                                outTarget = (void**)((void**)data->unk20)[childIdx];
+                                outTarget = (void**)((void**)data->nodeOutputs)[childIdx];
                                 goto have_output;
                             }
                         }
                     }
 
                     int poolSize = arr->size;
-                    outTarget = (void**)((void**)data->unk20)[data->unk74];
+                    outTarget = (void**)((void**)data->nodeOutputs)[data->currentNodeIndex];
                     if (poolSize != 0) {
                         if (!outTarget) {
                             int newSize = poolSize - 1;
@@ -355,19 +355,19 @@ extern "C" void sub_140acf480(hkbBehaviorGraph* graph /* src: GUESS (medium) */,
                             arr->size = newSize;
                             int subIdx = 0;
                             Struct_140acf480_targetBuf* targetBuf = (Struct_140acf480_targetBuf*)*outTarget;
-                            if (targetBuf->unk04 > 0) {
+                            if (targetBuf->trackCount > 0) {
                                 int64_t byteOff = 0;
                                 do {
-                                    ((Struct_140acf480_outTarget*)((char*)(*outTarget) + byteOff))->unk18 = 0;
-                                    *(uint8_t*)&((Struct_140acf480_outTarget*)((char*)(*outTarget) + byteOff))->unk1C &= ~1u;
-                                    if ((*(uint8_t*)&((Struct_140acf480_outTarget*)((char*)(*outTarget) + byteOff))->unk1C & 6) != 0) {
-                                        *(uint16_t*)&((Struct_140acf480_outTarget*)((char*)(*outTarget) + byteOff))->unk12 = 0;
+                                    ((Struct_140acf480_outTarget*)((char*)(*outTarget) + byteOff))->weight = 0;
+                                    *(uint8_t*)&((Struct_140acf480_outTarget*)((char*)(*outTarget) + byteOff))->flags &= ~1u;
+                                    if ((*(uint8_t*)&((Struct_140acf480_outTarget*)((char*)(*outTarget) + byteOff))->flags & 6) != 0) {
+                                        *(uint16_t*)&((Struct_140acf480_outTarget*)((char*)(*outTarget) + byteOff))->elementCount = 0;
                                     }
                                     ++subIdx;
                                     byteOff += 0x10;
-                                } while (subIdx < ((Struct_140acf480_outTarget_b*)(*outTarget))->unk04);
+                                } while (subIdx < ((Struct_140acf480_outTarget_b*)(*outTarget))->trackCount);
                             }
-                            CopyRecordDataPlanes(data->unk50, outTarget);
+                            CopyRecordDataPlanes(data->graphOutput, outTarget);
                         }
                     } else if (!outTarget) {
                         sub_140acf480(graph, data);
@@ -386,52 +386,52 @@ extern "C" void sub_140acf480(hkbBehaviorGraph* graph /* src: GUESS (medium) */,
                     void** writePtr = childOutputs;
                     do {
                         int* idxTable = *(int**)graph->activeNodesChildrenIndices.unk00;
-                        int64_t mappedIdx = idxTable[nodeEntry->unk74 + cIdx];
-                        if (*(uint8_t*)&((Struct_140acf480_nodeArr_el*)(*(uint64_t*)nodeArr))[mappedIdx].unk85 != 0) {
-                            *writePtr++ = ((void**)data->unk20)[mappedIdx];
+                        int64_t mappedIdx = idxTable[nodeEntry->firstChildIndex + cIdx];
+                        if (*(uint8_t*)&((Struct_140acf480_nodeArr_el*)(*(uint64_t*)nodeArr))[mappedIdx].isGenerator != 0) {
+                            *writePtr++ = ((void**)data->nodeOutputs)[mappedIdx];
                         }
                         ++cIdx;
                     } while (cIdx < numChildren);
                 }
 
-                *(uint64_t*)&((hkbContext*)data->unk48)->behavior = nodeEntry->behavior;
+                *(uint64_t*)&((hkbContext*)data->context)->behavior = nodeEntry->behavior;
 
                 prof_log2("Ltgenerate", "StCopyVariablesToMembers");
-                hkbBindable_copyVariablesToMembers(nodeObj, data->unk48, false);
+                hkbBindable_copyVariablesToMembers(nodeObj, data->context, false);
 
                 prof_log("StGenerateFunction");
                 float* floatArr = (float*)data->floatArr;
-                float fVal = floatArr ? floatArr[data->unk74] : 0.0f;
+                float fVal = floatArr ? floatArr[data->currentNodeIndex] : 0.0f;
                 (*(void (**)(char*, void*, void**, void*, float))(*(uint64_t*)nodeObj + 0xB8))(
-                    nodeObj, data->unk48, childOutputs, outTarget, fVal);
+                    nodeObj, data->context, childOutputs, outTarget, fVal);
 
                 prof_log("StHandleOutput");
                 if (data->floatArr == nullptr) {
-                    void* handler = *(void**)&((hkbContext*)data->unk48)->generatorOutputListener;
+                    void* handler = *(void**)&((hkbContext*)data->context)->generatorOutputListener;
                     if (handler) {
                         (*(void (**)(void*, uint64_t, void*))(*(uint64_t*)handler + 0x18))(
-                            handler, nodeEntry->unk50, outTarget);
+                            handler, nodeEntry->nodeTemplate, outTarget);
                     }
                 }
 
                 prof_log("lt");
-                ((void**)data->unk20)[data->unk74] = outTarget;
+                ((void**)data->nodeOutputs)[data->currentNodeIndex] = outTarget;
 
                 prof_log("Ttgive back to output pool");
                 int rIdx = 0;
                 if (numChildren > 0) {
                     do {
                         int* idxTable = *(int**)graph->activeNodesChildrenIndices.unk00;
-                        int64_t mappedIdx = idxTable[nodeEntry->unk74 + rIdx];
+                        int64_t mappedIdx = idxTable[nodeEntry->firstChildIndex + rIdx];
                         Struct_140acf480_childEntry* childEntry = (Struct_140acf480_childEntry*)&((Struct_140acf480_nodeArr_el*)(*(uint64_t*)nodeArr))[mappedIdx];
-                        if (childEntry->unk85 != 0) {
-                            int newCount = ++(childEntry->unk80);
-                            if (childEntry->unk6C == newCount) {
-                                childEntry->unk80 = 0;
+                        if (childEntry->isGenerator != 0) {
+                            int newCount = ++(childEntry->consumedCount);
+                            if (childEntry->parentCount == newCount) {
+                                childEntry->consumedCount = 0;
                                 if (!reusedOutput) {
                                     int* idxTable2 = *(int**)graph->activeNodesChildrenIndices.unk00;
-                                    int64_t mappedIdx2 = idxTable2[nodeEntry->unk74 + rIdx];
-                                    void* childOut = ((void**)data->unk20)[mappedIdx2];
+                                    int64_t mappedIdx2 = idxTable2[nodeEntry->firstChildIndex + rIdx];
+                                    void* childOut = ((void**)data->nodeOutputs)[mappedIdx2];
                                     if (arr->size == (arr->capacityAndFlags & 0x3FFFFFFF)) {
                                         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, arr, 8);
                                     }
@@ -444,12 +444,12 @@ extern "C" void sub_140acf480(hkbBehaviorGraph* graph /* src: GUESS (medium) */,
                 }
 
                 prof_log(str_Et);
-                ++(data->unk74);
+                ++(data->currentNodeIndex);
                 tls_free(savedSize2, savedPtr2);
             }
 
             numNodes = nodeArr->numNodes;
-            if (data->unk74 >= numNodes) {
+            if (data->currentNodeIndex >= numNodes) {
                 break;
             }
         }

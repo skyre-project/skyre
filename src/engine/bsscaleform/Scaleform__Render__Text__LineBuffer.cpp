@@ -15,9 +15,9 @@ namespace {
 // Struct_140e33b60_unk00: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_140e33b60_unk00 {
     unsigned char _pad_0[0x16];
-    unsigned short unk16;  // 16
+    unsigned short height;  // 16  src: GUESS (medium)
     unsigned char _pad_18[0x2];
-    unsigned short unk1A;  // 1A
+    unsigned short baseline;  // 1A  src: GUESS (medium)
 };
 }
 // sub_140e32ce0: binary search over sorted entry array at entries for float key keyTime; fills result record at outResult and returns outResult.
@@ -105,18 +105,18 @@ namespace {
 namespace {
 // Struct_140e33b60_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e33b60_node {
-    int unk00;                          // 00
-    unsigned int unk04;                 // 04
+    int sizeAndFlags;                          // 00  src: GUESS (low)
+    unsigned int glyphCount;                 // 04  src: GUESS (medium)
     unsigned char _pad_8[0x4];
-    int unk0C;                          // 0C
-    int unk10;                          // 10
+    int offsetX;                          // 0C  src: GUESS (medium)
+    int offsetY;                          // 10  src: GUESS (medium)
     int intPosA;                          // 14  src: GUESS (low)
     int intPosB;                          // 18  src: GUESS (low)
-    unsigned char unk1C;                // 1C
-    unsigned char unk1D;                // 1D
+    unsigned char compactGlyphCount;                // 1C  src: GUESS (medium)
+    unsigned char compactLeading;                // 1D  src: GUESS (medium)
     unsigned char _pad_1E[0x8];
     unsigned short scaledSizeC;               // 26  src: GUESS (low)
-    unsigned short unk28;               // 28
+    unsigned short leading;               // 28  src: GUESS (medium)
     unsigned char _pad_2A[0x6];
 };
 static_assert(sizeof(Struct_140e33b60_node) == 0x30, "Struct_140e33b60_node layout");
@@ -423,56 +423,56 @@ bool Scaleform__Render__Text__LineBuffer::Scale(float scaleFactor /* name src: F
         }
 
         Struct_140e33b60_node* node = (Struct_140e33b60_node*)((uintptr_t*)listObj->linesData)[nodeIdx];  // src: GUESS (medium)
-        uint32_t isCompact = (uint32_t)node->unk00 >> 31;  // src: GUESS (medium)
+        uint32_t isCompact = (uint32_t)node->sizeAndFlags >> 31;  // src: GUESS (medium)
 
-        int32_t widthA = (node->unk00 < 0) ? (int32_t)(int8_t)node->unk1D  // src: GUESS (low)
-                                           : (int32_t)(int16_t)node->unk28;  // src: GUESS (low)
+        int32_t widthA = (node->sizeAndFlags < 0) ? (int32_t)(int8_t)node->compactLeading  // src: GUESS (low)
+                                           : (int32_t)(int16_t)node->leading;  // src: GUESS (low)
         float scaledWidthA = (float)widthA * scaleFactor;  // src: GUESS (low)
 
-        int32_t posA = (node->unk00 < 0) ? (int32_t)*(uint16_t*)&node->intPosA  // src: GUESS (low)
+        int32_t posA = (node->sizeAndFlags < 0) ? (int32_t)*(uint16_t*)&node->intPosA  // src: GUESS (low)
                                          : node->intPosA;  // src: GUESS (low)
         float scaledPosA = (float)posA * scaleFactor;  // src: GUESS (low)
 
-        int32_t posB = (node->unk00 < 0) ? (int32_t)((Struct_140e33b60_unk00*)node)->unk16  // src: GUESS (low)
+        int32_t posB = (node->sizeAndFlags < 0) ? (int32_t)((Struct_140e33b60_unk00*)node)->height  // src: GUESS (low)
                                          : node->intPosB;  // src: GUESS (low)
         float fPosB = posB;  // src: GUESS (low)
         int32_t intWidthA = scaledWidthA;  // src: GUESS (low)
         float scaledPosB = fPosB * scaleFactor;  // src: GUESS (low)
 
-        if (node->unk00 < 0)
-            node->unk1D = intWidthA;
+        if (node->sizeAndFlags < 0)
+            node->compactLeading = intWidthA;
         else
-            node->unk28 = intWidthA;
+            node->leading = intWidthA;
 
         int32_t intPosB = scaledPosB;  // src: GUESS (low)
         int32_t intPosA = scaledPosA;  // src: GUESS (low)
         if ((uint8_t)isCompact) {
             *(uint16_t*)&node->intPosA = intPosA;
-            ((Struct_140e33b60_unk00*)node)->unk16 = intPosB;
+            ((Struct_140e33b60_unk00*)node)->height = intPosB;
         } else {
             node->intPosA = intPosA;
             node->intPosB = intPosB;
         }
 
-        uint32_t isCompact2 = (uint32_t)node->unk00 >> 31;  // src: GUESS (low)
-        uint16_t sizeC = (node->unk00 < 0) ? ((Struct_140e33b60_unk00*)node)->unk1A  // src: GUESS (low)
+        uint32_t isCompact2 = (uint32_t)node->sizeAndFlags >> 31;  // src: GUESS (low)
+        uint16_t sizeC = (node->sizeAndFlags < 0) ? ((Struct_140e33b60_unk00*)node)->baseline  // src: GUESS (low)
                                            : node->scaledSizeC;  // src: GUESS (low)
         int32_t scaledSizeC = (float)sizeC * scaleFactor;  // src: GUESS (low)
-        if (node->unk00 < 0)
+        if (node->sizeAndFlags < 0)
             *(uint16_t*)((uintptr_t)node + 0x1A) = scaledSizeC;
         else
             node->scaledSizeC = scaledSizeC;
 
-        node->unk0C = (float)node->unk0C * scaleFactor;
-        node->unk10 = (float)node->unk10 * scaleFactor;
+        node->offsetX = (float)node->offsetX * scaleFactor;
+        node->offsetY = (float)node->offsetY * scaleFactor;
 
         u64 hdrSize = (uint8_t)isCompact2 ? 0x1E : 0x2A;  // src: GUESS (medium)
         uintptr_t base = (uintptr_t)node + hdrSize;  // src: GUESS (medium)
-        uintptr_t recordCount = (uint8_t)isCompact2 ? (uintptr_t)node->unk1C
-                                           : (uintptr_t)node->unk04;  // src: GUESS (low)
+        uintptr_t recordCount = (uint8_t)isCompact2 ? (uintptr_t)node->compactGlyphCount
+                                           : (uintptr_t)node->glyphCount;  // src: GUESS (low)
         uintptr_t aligned = (base + 8 * recordCount + 7) & ~7ULL;  // src: GUESS (low)
-        uintptr_t entryCount = (uint8_t)isCompact2 ? (uintptr_t)node->unk1C
-                                           : (uintptr_t)node->unk04;  // src: GUESS (low)
+        uintptr_t entryCount = (uint8_t)isCompact2 ? (uintptr_t)node->compactGlyphCount
+                                           : (uintptr_t)node->glyphCount;  // src: GUESS (low)
 
         IterState st;
         st.f30 = ~0ULL;

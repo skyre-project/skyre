@@ -10,17 +10,17 @@ namespace {
 // Struct_140e56780_fmt: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e56780_fmt {
     unsigned char _pad_0[0xA0];
-    unsigned int unkA0;                 // A0
-    unsigned short unkA4;               // A4
-    unsigned short unkA6;               // A6
+    unsigned int color;                 // A0  src: GUESS (medium)
+    unsigned short letterSpacing;               // A4  src: GUESS (medium)
+    unsigned short fontSize;               // A6  src: GUESS (medium)
     unsigned char _pad_A8[0x2];
-    unsigned short unkAA;  // AA
+    unsigned short presentFlags;  // AA  src: GUESS (medium)
     unsigned char _pad_AC[0x16];
-    unsigned short unkC2;  // C2
+    unsigned short indent;  // C2  src: GUESS (medium)
     unsigned char _pad_C4[0x2];
-    unsigned short unkC6;               // C6
-    unsigned short unkC8;               // C8
-    unsigned short unkCA;               // CA
+    unsigned short leftMargin;               // C6  src: GUESS (medium)
+    unsigned short rightMargin;               // C8  src: GUESS (medium)
+    unsigned short paragraphFlags;               // CA  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e56780_fmt) == 0xCC, "Struct_140e56780_fmt layout");
 }
@@ -38,7 +38,7 @@ namespace {
 // Struct_140e56780_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e56780_a1 {
     unsigned char _pad_0[0x8];
-    long long unk08;                    // 08
+    long long environment;                    // 08  src: GUESS (medium)
     Struct_140e56780_a1_unk10* fmt;   // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e56780_a1) == 0x18, "Struct_140e56780_a1 layout");
@@ -65,7 +65,7 @@ extern "C" void GFxTextFormat_SetUnderline(char* self, unsigned char v);  // 140
 
 extern "C" void sub_140e56780(Struct_140e56780_a1* formatCtx /* src: GUESS (medium) */, const char*** keyRef /* src: GUESS (medium) */, char* scriptValue /* src: GUESS (medium) */) {
     Obj* strObj;
-    GASValue_ToStringImpl(scriptValue, (long long*)&strObj, formatCtx->unk08, -1, 0);
+    GASValue_ToStringImpl(scriptValue, (long long*)&strObj, formatCtx->environment, -1, 0);
 
     const char* key = **keyRef;
     char* val = (char*)strObj->str;
@@ -76,8 +76,8 @@ extern "C" void sub_140e56780(Struct_140e56780_a1* formatCtx /* src: GUESS (medi
     if (strcmp(key, "color") == 0) {
         long c = strtol(val + 1, &endPtr, 16);
         Struct_140e56780_fmt* fmt = (Struct_140e56780_fmt*)formatCtx->fmt;
-        fmt->unkA0 = (fmt->unkA0 & 0xFF000000u) | ((uint32_t)c & 0xFFFFFFu);
-        fmt->unkAA |= 1u;
+        fmt->color = (fmt->color & 0xFF000000u) | ((uint32_t)c & 0xFFFFFFu);
+        fmt->presentFlags |= 1u;
     } else if (strcmp(key, "display") == 0) {
         // recognized, no-op
     } else if (strcmp(key, "fontFamily") == 0) {
@@ -86,11 +86,11 @@ extern "C" void sub_140e56780(Struct_140e56780_a1* formatCtx /* src: GUESS (medi
         float v = G_strtod(val, &endPtr);
         Struct_140e56780_fmt* fmt = (Struct_140e56780_fmt*)formatCtx->fmt;
         if (3276.8 > (double)v) {
-            fmt->unkAA |= 8u;
-            fmt->unkA6 = (uint16_t)(int)(v * 20.0f);
+            fmt->presentFlags |= 8u;
+            fmt->fontSize = (uint16_t)(int)(v * 20.0f);
         } else {
-            fmt->unkAA |= 8u;
-            fmt->unkA6 = 0xFFFFu;
+            fmt->presentFlags |= 8u;
+            fmt->fontSize = 0xFFFFu;
         }
     } else if (strcmp(key, "fontStyle") == 0) {
         size_t n1 = 4;
@@ -133,45 +133,45 @@ extern "C" void sub_140e56780(Struct_140e56780_a1* formatCtx /* src: GUESS (medi
     } else if (strcmp(key, "letterSpacing") == 0) {
         float v = G_strtod(val, &endPtr);
         Struct_140e56780_fmt* fmt = (Struct_140e56780_fmt*)formatCtx->fmt;
-        fmt->unkAA |= 2u;
-        fmt->unkA4 = (uint16_t)(int)(v * 20.0f);
+        fmt->presentFlags |= 2u;
+        fmt->letterSpacing = (uint16_t)(int)(v * 20.0f);
     } else if (strcmp(key, "marginLeft") == 0) {
         float v = G_strtod(val, &endPtr);
         Struct_140e56780_fmt* fmt = (Struct_140e56780_fmt*)formatCtx->fmt;
-        fmt->unkCA |= 0x10u;
-        fmt->unkC6 = (uint16_t)(int64_t)v;
+        fmt->paragraphFlags |= 0x10u;
+        fmt->leftMargin = (uint16_t)(int64_t)v;
     } else if (strcmp(key, "marginRight") == 0) {
         float v = G_strtod(val, &endPtr);
         Struct_140e56780_fmt* fmt = (Struct_140e56780_fmt*)formatCtx->fmt;
-        fmt->unkCA |= 0x20u;
-        fmt->unkC8 = (uint16_t)(int64_t)v;
+        fmt->paragraphFlags |= 0x20u;
+        fmt->rightMargin = (uint16_t)(int64_t)v;
     } else if (strcmp(key, "textAlign") == 0) {
         size_t n1 = 4;
         if ((unsigned int)len < 4)
             n1 = (unsigned int)len;
         if (strncmp("left", val, n1) == 0) {
             Struct_140e56780_fmt* fmt = (Struct_140e56780_fmt*)formatCtx->fmt;
-            fmt->unkCA = (fmt->unkCA & 0xF9FFu) | 0x0001u;
+            fmt->paragraphFlags = (fmt->paragraphFlags & 0xF9FFu) | 0x0001u;
         } else {
             if ((unsigned int)len < min6)
                 min6 = len;
             if (strncmp("center", val, min6) == 0) {
                 Struct_140e56780_fmt* fmt = (Struct_140e56780_fmt*)formatCtx->fmt;
-                fmt->unkCA |= 0x0601u;
+                fmt->paragraphFlags |= 0x0601u;
             } else {
                 size_t n3 = 5;
                 if ((unsigned int)len < 5)
                     n3 = (unsigned int)len;
                 if (strncmp("right", val, n3) == 0) {
                     Struct_140e56780_fmt* fmt = (Struct_140e56780_fmt*)formatCtx->fmt;
-                    fmt->unkCA = (fmt->unkCA & 0xFBFFu) | 0x0201u;
+                    fmt->paragraphFlags = (fmt->paragraphFlags & 0xFBFFu) | 0x0201u;
                 } else {
                     size_t n4 = 7;
                     if ((unsigned int)len < 7)
                         n4 = (unsigned int)len;
                     if (strncmp("justify", val, n4) == 0) {
                         Struct_140e56780_fmt* fmt = (Struct_140e56780_fmt*)formatCtx->fmt;
-                        fmt->unkCA = (fmt->unkCA & 0xFDFFu) | 0x0401u;
+                        fmt->paragraphFlags = (fmt->paragraphFlags & 0xFDFFu) | 0x0401u;
                     }
                 }
             }
@@ -192,8 +192,8 @@ extern "C" void sub_140e56780(Struct_140e56780_a1* formatCtx /* src: GUESS (medi
     } else if (strcmp(key, "textIndent") == 0) {
         float v = G_strtod(val, &endPtr);
         Struct_140e56780_fmt* fmt = (Struct_140e56780_fmt*)formatCtx->fmt;
-        fmt->unkCA |= 4u;
-        fmt->unkC2 = (uint16_t)(int)v;
+        fmt->paragraphFlags |= 4u;
+        fmt->indent = (uint16_t)(int)v;
     }
 
     if (--strObj->refCount == 0)

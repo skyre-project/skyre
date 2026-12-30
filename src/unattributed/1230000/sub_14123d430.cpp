@@ -35,7 +35,7 @@ struct Struct_14123d430_cur {
     unsigned int unk10;                 // 10
     unsigned char _pad_14[0x4];
     unsigned char unk18[0x68];          // 18  src: SHAPE (embedded object: address only)
-    unsigned char unk80[0x8];           // 80  src: SHAPE (embedded object: address only)
+    unsigned char parent[0x8];           // 80  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14123d430_cur) == 0x88, "Struct_14123d430_cur layout");
 }
@@ -44,10 +44,10 @@ namespace {
 // Struct_14123d430_bufA: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14123d430_bufA {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
+    void* entries;                        // 08  src: GUESS (medium)
     unsigned int capA;                 // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
-    unsigned int unk18;  // 18
+    unsigned int count;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_14123d430_bufA) == 0x20, "Struct_14123d430_bufA layout");
@@ -94,19 +94,19 @@ extern "C" void sub_14123d430(BSPathSmootherPOVSearch* self /* src: GUESS (low) 
 
     allocArgs[2] = (void*)(intptr_t)-2;
 
-    if (bufA->unk08)
-        bufA->unk18 = 0;
+    if (bufA->entries)
+        bufA->count = 0;
     if (bufB->unk08)
         bufB->unk18 = 0;
 
     {
-        unsigned countA = bufA->unk18;  // src: GUESS (medium) element count
+        unsigned countA = bufA->count;  // src: GUESS (medium) element count
         unsigned capA = bufA->capA;  // src: GUESS (medium) capacity
         unsigned needA = countA + 0x20;  // src: GUESS (medium) required capacity
         if (needA > capA) {
             Src = (void**)BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
             arrayHolder = bufA;
-            BSTArrayBase_SetAllocSize(&bufA->unk18, &Src, capA, needA, 0x10);
+            BSTArrayBase_SetAllocSize(&bufA->count, &Src, capA, needA, 0x10);
         }
     }
     {
@@ -119,15 +119,15 @@ extern "C" void sub_14123d430(BSPathSmootherPOVSearch* self /* src: GUESS (low) 
         }
     }
 
-    unsigned long long* linkPtr = (unsigned long long*)&cur->unk80;  // src: GUESS (medium) next-link slot
+    unsigned long long* linkPtr = (unsigned long long*)&cur->parent;  // src: GUESS (medium) next-link slot
     if (*linkPtr) {
         do {
             allocArgs[0] = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
             allocArgs[1] = bufA;
-            unsigned slotA = BSTArrayBase_AddUninitialized(&bufA->unk18, (IAllocatorFunctor*)allocArgs, bufA->capA, 0x10);  // src: GUESS (medium) slot index
+            unsigned slotA = BSTArrayBase_AddUninitialized(&bufA->count, (IAllocatorFunctor*)allocArgs, bufA->capA, 0x10);  // src: GUESS (medium) slot index
             allocArgs[0] = BSTArrayBase_IAllocatorFunctor_vftable;
             if (slotA != 0xFFFFFFFFu) {
-                Struct_14123d430_dst* dst = &((Struct_14123d430_dst*)bufA->unk08)[slotA];  // src: GUESS (medium) destination element
+                Struct_14123d430_dst* dst = &((Struct_14123d430_dst*)bufA->entries)[slotA];  // src: GUESS (medium) destination element
                 dst->unk00 = cur->unk08;
                 dst->unk08 = cur->unk10;
             }
@@ -146,14 +146,14 @@ extern "C" void sub_14123d430(BSPathSmootherPOVSearch* self /* src: GUESS (low) 
     BSScrapArray_Push_3e230(bufA, &cur->unk08);
 
     {
-        unsigned sizeA = bufA->unk18;  // src: GUESS (medium) element count
+        unsigned sizeA = bufA->count;  // src: GUESS (medium) element count
         if (sizeA > 1) {
             unsigned lo = 0;  // src: GUESS (medium) low swap index
             unsigned hi = sizeA - 1;  // src: GUESS (medium) high swap index
             if (hi) {
                 do {
-                    MemSwapViaTemp(((Struct_14123d430_unk08_el*)bufA->unk08)[lo].unk00,
-                                   ((Struct_14123d430_unk08_el*)bufA->unk08)[hi].unk00,
+                    MemSwapViaTemp(((Struct_14123d430_unk08_el*)bufA->entries)[lo].unk00,
+                                   ((Struct_14123d430_unk08_el*)bufA->entries)[hi].unk00,
                                    &Src, 0x10);
                     lo++;
                     hi--;

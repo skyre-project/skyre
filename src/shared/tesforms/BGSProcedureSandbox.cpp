@@ -147,19 +147,19 @@ namespace {
 // Struct_14047d660_pkgData: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14047d660_pkgData {
     unsigned char _pad_0[0x28];
-    void* unk28;  // 28
+    void* location;  // 28  src: GUESS (medium)
     unsigned char _pad_30[0x8];
-    unsigned int unk38;  // 38
+    unsigned int flags;  // 38  src: GUESS (medium)
     unsigned char _pad_3C[0x30];
-    unsigned int unk6C;  // 6C
+    unsigned int locationHandle;  // 6C  src: GUESS (medium)
     unsigned char _pad_70[0x4];
-    float unk74;  // 74
+    float patrolEndTime;  // 74  src: GUESS (low)
     unsigned char _pad_78[0x20];
-    float unk98;                        // 98
-    float unk9C;                        // 9C
+    float energy;                        // 98  src: GUESS (medium)
+    float minWanderDistance;                        // 9C  src: GUESS (medium)
     unsigned char _pad_A0[0xF];
     bool unkAF;                         // AF
-    bool unkB0;                         // B0
+    bool hasPatrolTimer;                         // B0  src: GUESS (medium)
     unsigned char _pad_B1[0x7];
 };
 static_assert(sizeof(Struct_14047d660_pkgData) == 0xB8, "Struct_14047d660_pkgData layout");
@@ -261,57 +261,57 @@ void BGSProcedureSandbox::InitExecState(long long** args /* src: GUESS (medium) 
     SKD_FN(14047d660);
     TESObjectREFR* baseObj = (TESObjectREFR*)(**args);  // src: GUESS (low) first arg of pair, feeds sub_140679c80
     Struct_14047d660_pkgData* pkgData = (Struct_14047d660_pkgData*)args[1];  // src: GUESS (medium) per-package data block, flags at +0x38
-    IAIWorldLocation* linkedObj = (IAIWorldLocation*)pkgData->unk28;  // src: GUESS (medium)
+    IAIWorldLocation* linkedObj = (IAIWorldLocation*)pkgData->location;  // src: GUESS (medium)
     if (!linkedObj || !linkedObj->IsValid()) {
-        this->AllocateLocation((Struct_1404696e0*)args, 0, (s64*)&pkgData->unk28);
-        IAIWorldLocation* linked = (IAIWorldLocation*)pkgData->unk28;  // src: GUESS (medium)
+        this->AllocateLocation((Struct_1404696e0*)args, 0, (s64*)&pkgData->location);
+        IAIWorldLocation* linked = (IAIWorldLocation*)pkgData->location;  // src: GUESS (medium)
         if (linked && linked->IsValid()) {
             char* propBase = (char*)&this->parameters;  // src: GUESS (medium) property container
             if (CheckPropBool(propBase, 1, (*args)[2]))
-                pkgData->unk38 |= 1u;
+                pkgData->flags |= 1u;
             else
-                pkgData->unk38 &= ~1u;
+                pkgData->flags &= ~1u;
 
             if (CheckPropBool(propBase, 2, (*args)[2]))
-                pkgData->unk38 |= 2u;
+                pkgData->flags |= 2u;
             else
-                pkgData->unk38 &= ~2u;
+                pkgData->flags &= ~2u;
 
             if (CheckPropBool(propBase, 4, (*args)[2]))
-                pkgData->unk38 |= 8u;
+                pkgData->flags |= 8u;
             else
-                pkgData->unk38 &= ~8u;
+                pkgData->flags &= ~8u;
 
             if (CheckPropBool(propBase, 5, (*args)[2]))
-                pkgData->unk38 |= 0x10u;
+                pkgData->flags |= 0x10u;
             else
-                pkgData->unk38 &= ~0x10u;
+                pkgData->flags &= ~0x10u;
 
-            bool defFlag9 = (pkgData->unk38 >> 4) & 1;  // src: GUESS (low) default from flag bit 4
+            bool defFlag9 = (pkgData->flags >> 4) & 1;  // src: GUESS (low) default from flag bit 4
             if (CheckPropBoolDef(propBase, 9, (*args)[2], defFlag9))
-                pkgData->unk38 |= 0x40u;
+                pkgData->flags |= 0x40u;
             else
-                pkgData->unk38 &= ~0x40u;
+                pkgData->flags &= ~0x40u;
 
             if (CheckPropBool(propBase, 6, (*args)[2]))
-                pkgData->unk38 |= 0x20u;
+                pkgData->flags |= 0x20u;
             else
-                pkgData->unk38 &= ~0x20u;
+                pkgData->flags &= ~0x20u;
 
             pkgData->unkAF = CheckPropBool(propBase, 7, (*args)[2]);
 
             float defFloat8 = (float)(int)Actor_GetActorBaseEnergyLevel(baseObj);  // src: GUESS (low) default from baseObj
-            pkgData->unk98 = CheckPropFloat(propBase, 8, (*args)[2], defFloat8);
+            pkgData->energy = CheckPropFloat(propBase, 8, (*args)[2], defFloat8);
 
             float defFloat10 = fAIWanderDefaultMinDist_value;  // src: GUESS (low) global default
-            pkgData->unk9C = CheckPropFloat(propBase, 10, (*args)[2], defFloat10);
+            pkgData->minWanderDistance = CheckPropFloat(propBase, 10, (*args)[2], defFloat10);
 
             unsigned int tmpHandle;  // src: GUESS (medium) out-param for handle getter
-            void** handleOwner = (void**)pkgData->unk28;  // src: GUESS (medium)
+            void** handleOwner = (void**)pkgData->location;  // src: GUESS (medium)
             unsigned int* handlePtr = ((unsigned int* (*)(void*, unsigned int*))(*(const IAIWorldLocation_vtbl**)handleOwner)->GetAsRef)(handleOwner, &tmpHandle);  // src: GUESS (medium)
-            unsigned int* dstHandle = &pkgData->unk6C;  // src: GUESS (medium) stored object handle
+            unsigned int* dstHandle = &pkgData->locationHandle;  // src: GUESS (medium) stored object handle
             *dstHandle = *handlePtr;
-            pkgData->unkB0 = false;
+            pkgData->hasPatrolTimer = false;
 
             RefGuard guard;  // src: GUESS (medium) holds ref-counted object
             BSPointerHandleManagerInterface_GetSmartPointer(dstHandle, &guard.p);
@@ -319,8 +319,8 @@ void BGSProcedureSandbox::InitExecState(long long** args /* src: GUESS (medium) 
             if (p && ExtraDataList_GetLinkedRef((char*)&p->extraList, 0)) {
                 float* fptr = (float*)ExtraDataList_GetPatrolRefData(&p->extraList);  // src: GUESS (medium) float value pointer
                 if (fptr) {
-                    pkgData->unk74 = *fptr + AITimer_fTimer;
-                    pkgData->unkB0 = true;
+                    pkgData->patrolEndTime = *fptr + AITimer_fTimer;
+                    pkgData->hasPatrolTimer = true;
                 }
             }
         } else {

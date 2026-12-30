@@ -27,8 +27,8 @@ struct Struct_140a99040_dst {
     unsigned char unk00[0x10];          // 00  src: SHAPE (embedded object: address only)
     unsigned char unk10[0x10];          // 10  src: SHAPE (embedded object: address only)
     unsigned char unk20[0x10];          // 20  src: SHAPE (embedded object: address only)
-    unsigned char unk30[0x10];          // 30  src: SHAPE (embedded object: address only)
-    unsigned char unk40[0x8];           // 40  src: SHAPE (embedded object: address only)
+    unsigned char zalloc[0x10];          // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char allocOpaque[0x8];           // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a99040_dst) == 0x48, "Struct_140a99040_dst layout");
 }
@@ -40,14 +40,14 @@ namespace {
 // Struct_140a99040_srcWork: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a99040_srcWork {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* pendingBuffer;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
-    unsigned long long unk20;  // 20
+    unsigned long long pendingOutput;  // 20  src: GUESS (medium)
     unsigned char _pad_28[0x28];
-    void* unk50;  // 50
+    void* window;  // 50  src: GUESS (medium)
     unsigned char _pad_58[0x8];
-    void* unk60;                        // 60
-    void* unk68;                        // 68
+    void* prevLinks;                        // 60  src: GUESS (medium)
+    void* hashTable;                        // 68  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a99040_srcWork) == 0x70, "Struct_140a99040_srcWork layout");
 }
@@ -68,33 +68,33 @@ extern "C" int sub_140a99040(Struct_140a99040_dst* dst /* src: GUESS (medium) */
     (*(OW16*)&dst->unk00) = *(OW16*)src->unk00;
     (*(OW16*)&dst->unk10) = *(OW16*)src->unk10;
     (*(OW16*)&dst->unk20) = *(OW16*)src->unk20;
-    (*(OW16*)&dst->unk30) = *(OW16*)src->unk30;
-    *(OW16*)&dst->unk40 = *(OW16*)src->unk40;
+    (*(OW16*)&dst->zalloc) = *(OW16*)src->unk30;
+    *(OW16*)&dst->allocOpaque = *(OW16*)src->unk40;
     self_->unk50 = src->unk50;
-    Struct_140a99040* dstWork = (Struct_140a99040*)(*(void* (**)(void*, unsigned int, unsigned int))(&dst->unk30))((void*)self_->unk40, 1u, 0x1720u);  // src: GUESS (medium) allocates the 0x1720-byte work buffer
+    Struct_140a99040* dstWork = (Struct_140a99040*)(*(void* (**)(void*, unsigned int, unsigned int))(&dst->zalloc))((void*)self_->unk40, 1u, 0x1720u);  // src: GUESS (medium) allocates the 0x1720-byte work buffer
     if (!dstWork) return -4;
     self_->unk28 = dstWork;
     crt_memcpy(dstWork, srcWork, 0x1720);
     unsigned int count44 = dstWork->unk44;  // src: GUESS (medium) element count for first sub-array
     dstWork->unk00 = dst;
-    dstWork->unk50 = (*(void* (**)(void*, unsigned int, unsigned int))(&dst->unk30))((void*)self_->unk40, count44, 2u);
+    dstWork->unk50 = (*(void* (**)(void*, unsigned int, unsigned int))(&dst->zalloc))((void*)self_->unk40, count44, 2u);
     unsigned int count44b = dstWork->unk44;  // src: GUESS (medium) element count for second sub-array
-    dstWork->unk60 = (*(void* (**)(void*, unsigned int, unsigned int))(&dst->unk30))((void*)self_->unk40, count44b, 2u);
+    dstWork->unk60 = (*(void* (**)(void*, unsigned int, unsigned int))(&dst->zalloc))((void*)self_->unk40, count44b, 2u);
     unsigned int count74 = dstWork->unk74;  // src: GUESS (medium) element count for third sub-array
-    dstWork->unk68 = (*(void* (**)(void*, unsigned int, unsigned int))(&dst->unk30))((void*)self_->unk40, count74, 2u);
+    dstWork->unk68 = (*(void* (**)(void*, unsigned int, unsigned int))(&dst->zalloc))((void*)self_->unk40, count74, 2u);
     unsigned int count16f0 = dstWork->unk16F0;  // src: GUESS (medium) element count for trailing array
-    char* subArray = (char*)(*(void* (**)(void*, unsigned int, unsigned int))(&dst->unk30))((void*)self_->unk40, count16f0, 4u);  // src: GUESS (medium) allocated trailing array
+    char* subArray = (char*)(*(void* (**)(void*, unsigned int, unsigned int))(&dst->zalloc))((void*)self_->unk40, count16f0, 4u);  // src: GUESS (medium) allocated trailing array
     char* arrBase = subArray;  // src: GUESS (low)
     dstWork->unk10 = subArray;
     Opaque_140a99040_arr50* arr50 = (Opaque_140a99040_arr50*)dstWork->unk50;  // src: GUESS (medium) first sub-array pointer
     if (arr50 && dstWork->unk60 && dstWork->unk68 && subArray) {
-        crt_memcpy(arr50, srcWork->unk50, 2u * dstWork->unk44);
-        crt_memcpy(dstWork->unk60, srcWork->unk60, 2 * (size_t)dstWork->unk44);
-        crt_memcpy(dstWork->unk68, srcWork->unk68, 2 * (size_t)dstWork->unk74);
-        crt_memcpy(dstWork->unk10, srcWork->unk10, dstWork->unk18);
+        crt_memcpy(arr50, srcWork->window, 2u * dstWork->unk44);
+        crt_memcpy(dstWork->unk60, srcWork->prevLinks, 2 * (size_t)dstWork->unk44);
+        crt_memcpy(dstWork->unk68, srcWork->hashTable, 2 * (size_t)dstWork->unk74);
+        crt_memcpy(dstWork->unk10, srcWork->pendingBuffer, dstWork->unk18);
         unsigned int size16f0 = dstWork->unk16F0;  // src: GUESS (medium) element count reused for pointer fix-ups
         uintptr_t base10 = (uintptr_t)dstWork->unk10;  // src: GUESS (medium) rebased array start
-        *(uintptr_t*)&dstWork->unk20 = base10 + (uintptr_t)srcWork->unk20 - (uintptr_t)srcWork->unk10;
+        *(uintptr_t*)&dstWork->unk20 = base10 + (uintptr_t)srcWork->pendingOutput - (uintptr_t)srcWork->pendingBuffer;
         dstWork->unk16F8 = (uintptr_t)arrBase + 2 * ((unsigned long long)size16f0 >> 1);
         dstWork->unkB40 = (uintptr_t)(&dstWork->unkBC);
         dstWork->unkB58 = (uintptr_t)(&dstWork->unk9B0);

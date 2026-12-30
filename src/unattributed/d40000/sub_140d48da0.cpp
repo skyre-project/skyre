@@ -10,7 +10,7 @@ namespace {
 // Struct_140d48da0_created: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d48da0_created {
     void* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     long long unk10;                    // 10
     long long unk18;                    // 18
@@ -18,7 +18,7 @@ struct Struct_140d48da0_created {
     int unk24;                          // 24
     int unk28;                          // 28
     unsigned char _pad_2C[0x4];
-    void* unk30;                        // 30
+    void* heap;                        // 30  src: GUESS (medium)
     int unk38;                          // 38
     unsigned char _pad_3C[0x4];
     unsigned char unk40[0x10];          // 40
@@ -50,14 +50,14 @@ extern "C" long long sub_140d48da0(GFxMovieRoot* owner /* src: GUESS (medium) */
         if (created) {
             char* parent = (char*)owner->pHeap;  // src: GUESS (medium) same factory reused as back-pointer
             created->unk00 = GRefCountImplCore_vftable;
-            created->unk08 = 1;
+            created->refCount = 1;
             created->unk00 = GFxTextAllocator_vftable;
             created->unk10 = 0;
             created->unk18 = 0;
             created->unk20 = 0x64;
             created->unk24 = 0x64;
             created->unk28 = 1;
-            created->unk30 = parent;
+            created->heap = parent;
             created->unk38 = 1;
             GFxValue_ctor_fcc30(&created->unk40, (GMemoryHeap*)parent);
             GFxValue_ctor_fcc30(&created->unk50, (GMemoryHeap*)parent);

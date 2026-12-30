@@ -15,7 +15,7 @@
 namespace {
 // Struct_140bed6a0_base_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140bed6a0_base_el {
-    unsigned char unk00[0x40];  // 00
+    unsigned char mapping[0x40];  // 00  src: GUESS (low)
 };
 }
 
@@ -43,7 +43,7 @@ namespace {
 // Struct_140bed6a0_base: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140bed6a0_base {
     unsigned char _pad_0[0x2];
-    short unk02;  // 02
+    short targetBone;  // 02  src: GUESS (medium)
 };
 }
 
@@ -62,14 +62,14 @@ namespace {
 // Struct_140bed6a0_c: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140bed6a0_c {
     unsigned char _pad_0[0x2];
-    short unk02;                        // 02
-    short unk04;                        // 04
-    short unk06;                        // 06
+    short endBoneA;                        // 02  src: GUESS (medium)
+    short startBoneB;                        // 04  src: GUESS (medium)
+    short endBoneB;                        // 06  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    unsigned char unk10[0x30];  // +10
-    unsigned char unk40[0x10];          // 40  src: SHAPE (embedded object: address only)
-    unsigned char unk50[0x10];          // 50  src: SHAPE (embedded object: address only)
-    unsigned char unk60[0x8];           // 60  src: SHAPE (embedded object: address only)
+    unsigned char startTransform[0x30];  // +10  src: GUESS (medium)
+    unsigned char startRotationOffset[0x10];          // 40  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char endRotationOffset[0x10];          // 50  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char chainScale[0x8];           // 60  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bed6a0_c) == 0x68, "Struct_140bed6a0_c layout");
 }
@@ -77,11 +77,11 @@ static_assert(sizeof(Struct_140bed6a0_c) == 0x68, "Struct_140bed6a0_c layout");
 namespace {
 // Struct_140bed6a0_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bed6a0_cur {
-    char* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    char* timerName;                        // 00  src: GUESS (medium)
+    unsigned int timestamp;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    char* unk10;                        // 10
-    unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
+    char* sectionName;                        // 10  src: GUESS (low)
+    unsigned char nextRecord[0x8];           // 18  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140bed6a0_cur) == 0x20, "Struct_140bed6a0_cur layout");
 }
@@ -90,9 +90,9 @@ namespace {
 // Struct_140bed6a0_s: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bed6a0_s {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* writeCursor;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    void* unk18;  // 18
+    void* bufferEnd;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bed6a0_s) == 0x20, "Struct_140bed6a0_s layout");
 }
@@ -179,12 +179,12 @@ __forceinline __m128 QMulInvLike(__m128 c, __m128 r) {
 extern "C" void* sub_140bed6a0(hkaSkeletonMapper* mapper /* src: GUESS (high) */, QsT* poseA, QsT* poseB, short* remapA, short* remapB, char convert) {
     {
         Struct_140bed6a0_s* s = (Struct_140bed6a0_s*)Tls(hkMonitorStream_m_instance);
-        Struct_140bed6a0_cur* cur = (Struct_140bed6a0_cur*)s->unk08;
-        if ((char*)cur < (char*)s->unk18) {
-            cur->unk00 = "LtMapPoseLocalSpace";
-            cur->unk10 = "Stinit";
-            cur->unk08 = __rdtsc();
-            s->unk08 = &cur->unk18;
+        Struct_140bed6a0_cur* cur = (Struct_140bed6a0_cur*)s->writeCursor;
+        if ((char*)cur < (char*)s->bufferEnd) {
+            cur->timerName = "LtMapPoseLocalSpace";
+            cur->sectionName = "Stinit";
+            cur->timestamp = __rdtsc();
+            s->writeCursor = &cur->nextRecord;
         }
     }
     Profile("StsimpleMappings");
@@ -219,7 +219,7 @@ extern "C" void* sub_140bed6a0(hkaSkeletonMapper* mapper /* src: GUESS (high) */
             char* base = (char*)mapper->mapping.simpleMappings.data;
             _mm_prefetch((char*)&((Struct_140bed6a0_base_el*)base)[((long long)i + 2)], _MM_HINT_NTA);
             int a = *(short*)(base + off);
-            int b = ((Struct_140bed6a0_base*)((char*)base + off))->unk02;
+            int b = ((Struct_140bed6a0_base*)((char*)base + off))->targetBone;
             if (useRemap) {
                 a = remapA[a];
                 if (a < 0)
@@ -244,7 +244,7 @@ extern "C" void* sub_140bed6a0(hkaSkeletonMapper* mapper /* src: GUESS (high) */
             __m128 lenA = _mm_setzero_ps();
             bool ok = true;
             short startA = *(short*)c;
-            short bone = ((Struct_140bed6a0_c*)c)->unk02;
+            short bone = ((Struct_140bed6a0_c*)c)->endBoneA;
             while (bone > startA) {
                 short idx = useRemap ? remapA[bone] : bone;
                 if (idx < 0) {
@@ -270,9 +270,9 @@ extern "C" void* sub_140bed6a0(hkaSkeletonMapper* mapper /* src: GUESS (high) */
             }
 
             // scale chain B to chain A's length and accumulate its end position
-            __m128 scale = _mm_mul_ps(*(__m128*)((Struct_140bed6a0_c*)c)->unk60, lenA);
-            short b = ((Struct_140bed6a0_c*)c)->unk06;
-            while (b > ((Struct_140bed6a0_c*)c)->unk04) {
+            __m128 scale = _mm_mul_ps(*(__m128*)((Struct_140bed6a0_c*)c)->chainScale, lenA);
+            short b = ((Struct_140bed6a0_c*)c)->endBoneB;
+            while (b > ((Struct_140bed6a0_c*)c)->startBoneB) {
                 short idx = useRemap ? remapB[b] : b;
                 QsT* t = &poseB[idx];
                 t->t = _mm_mul_ps(scale, t->t);
@@ -281,24 +281,24 @@ extern "C" void* sub_140bed6a0(hkaSkeletonMapper* mapper /* src: GUESS (high) */
             }
 
             int sA = *(short*)c;
-            int eA = ((Struct_140bed6a0_c*)c)->unk02;
-            int sB = ((Struct_140bed6a0_c*)c)->unk04;
-            int eB = ((Struct_140bed6a0_c*)c)->unk06;
+            int eA = ((Struct_140bed6a0_c*)c)->endBoneA;
+            int sB = ((Struct_140bed6a0_c*)c)->startBoneB;
+            int eB = ((Struct_140bed6a0_c*)c)->endBoneB;
             if (useRemap) {
-                eA = remapA[((Struct_140bed6a0_c*)c)->unk02];
+                eA = remapA[((Struct_140bed6a0_c*)c)->endBoneA];
                 sA = remapA[sA];
                 sB = remapB[sB];
-                eB = remapB[((Struct_140bed6a0_c*)c)->unk06];
+                eB = remapB[((Struct_140bed6a0_c*)c)->endBoneB];
             }
             QsT* startOut = &poseB[sB];
-            hkaSkeletonMapper_mapSimpleBone(mapper->mapping.mappingType, startOut, (QsT*)&((Struct_140bed6a0_c*)c)->unk10[0], &poseA[sA]);
+            hkaSkeletonMapper_mapSimpleBone(mapper->mapping.mappingType, startOut, (QsT*)&((Struct_140bed6a0_c*)c)->startTransform[0], &poseA[sA]);
             sub_140bef780(&posA, &posB);
             __m128 rot;
             hkQuaternionf_setShortestRotation(&rot, &posB, &posA);
 
-            __m128 q = QMulInvLike(*(__m128*)((Struct_140bed6a0_c*)c)->unk40, rot);
+            __m128 q = QMulInvLike(*(__m128*)((Struct_140bed6a0_c*)c)->startRotationOffset, rot);
             startOut->q = QMul(startOut->q, q);
-            poseB[eB].q = QMul(*(__m128*)((Struct_140bed6a0_c*)c)->unk50, poseA[eA].q);
+            poseB[eB].q = QMul(*(__m128*)((Struct_140bed6a0_c*)c)->endRotationOffset, poseA[eA].q);
         }
     }
 

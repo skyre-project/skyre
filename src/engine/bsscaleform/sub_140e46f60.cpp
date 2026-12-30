@@ -16,9 +16,9 @@ namespace {
 // Struct_140e46f60_newSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e46f60_newSlot {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;           // 10
-    unsigned long long unk18;           // 18
-    void* unk20;                        // 20
+    unsigned long long chainNext;           // 10  src: GUESS (medium)
+    unsigned long long key;           // 18  src: GUESS (medium)
+    void* fontHandle;                        // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e46f60_newSlot) == 0x28, "Struct_140e46f60_newSlot layout");
 }
@@ -38,14 +38,14 @@ extern "C" int* sub_140e46f60(s64* map /* src: GUESS (medium) */, long long key 
     Struct_140e46f60_newSlot* slot = (Struct_140e46f60_newSlot*)(table + 0x18 * home);  // src: GUESS (medium)
     if (slotKey == 0xFFFFFFFFFFFFFFFEULL) {
         // free slot: claim it directly
-        slot->unk10 = 0xFFFFFFFFFFFFFFFFULL;
-        slot->unk18 = value->unk00;
+        slot->chainNext = 0xFFFFFFFFFFFFFFFFULL;
+        slot->key = value->unk00;
         int* obj = (int*)value->unk08;  // src: GUESS (medium)
         if (obj) {
             ++*obj;
             obj = (int*)value->unk08;
         }
-        slot->unk20 = obj;
+        slot->fontHandle = obj;
         return obj;  // src: GUESS (low)
     }
     unsigned long long mask2 = QW(table, 8);  // src: GUESS (medium)
@@ -53,28 +53,28 @@ extern "C" int* sub_140e46f60(s64* map /* src: GUESS (medium) */, long long key 
     do {
         probe = mask2 & (probe + 1);
     } while (QW(table + 0x18 * probe, 0x10) != 0xFFFFFFFFFFFFFFFEULL);
-    unsigned long long occupantHome = slot->unk18 & mask2;  // src: GUESS (medium)
+    unsigned long long occupantHome = slot->key & mask2;  // src: GUESS (medium)
     Struct_140e46f60_newSlot* newSlot = (Struct_140e46f60_newSlot*)(table + 0x18 * probe);  // src: GUESS (medium)
     if (occupantHome == home) {
         // occupant belongs to this chain: move it to the new slot, then take over
-        newSlot->unk10 = slotKey;
-        newSlot->unk18 = slot->unk18;
-        int* oldObj = (int*)slot->unk20;  // src: GUESS (medium)
+        newSlot->chainNext = slotKey;
+        newSlot->key = slot->key;
+        int* oldObj = (int*)slot->fontHandle;  // src: GUESS (medium)
         if (oldObj) {
             ++*oldObj;
-            oldObj = (int*)slot->unk20;
+            oldObj = (int*)slot->fontHandle;
         }
-        newSlot->unk20 = oldObj;
-        slot->unk18 = value->unk00;
+        newSlot->fontHandle = oldObj;
+        slot->key = value->unk00;
         int* newObj = (int*)value->unk08;  // src: GUESS (medium)
         if (newObj)
             ++*newObj;
-        void* prevObj = slot->unk20;  // src: GUESS (medium)
+        void* prevObj = slot->fontHandle;  // src: GUESS (medium)
         if (prevObj)
             GFxFontHandle_Release(prevObj);
         int* result = (int*)value->unk08;  // src: GUESS (medium)
-        slot->unk20 = result;
-        slot->unk10 = probe;
+        slot->fontHandle = result;
+        slot->chainNext = probe;
         return result;
     } else {
         // occupant is foreign: relink the previous chain entry to the new slot
@@ -84,25 +84,25 @@ extern "C" int* sub_140e46f60(s64* map /* src: GUESS (medium) */, long long key 
             link = (u64*)(table + 8 * (3 * cur + 2));
             cur = *link;
         }
-        newSlot->unk10 = slotKey;
-        newSlot->unk18 = slot->unk18;
-        int* oldObj = (int*)slot->unk20;  // src: GUESS (medium)
+        newSlot->chainNext = slotKey;
+        newSlot->key = slot->key;
+        int* oldObj = (int*)slot->fontHandle;  // src: GUESS (medium)
         if (oldObj) {
             ++*oldObj;
-            oldObj = (int*)slot->unk20;
+            oldObj = (int*)slot->fontHandle;
         }
-        newSlot->unk20 = oldObj;
+        newSlot->fontHandle = oldObj;
         *link = probe;
-        slot->unk18 = value->unk00;
+        slot->key = value->unk00;
         int* newObj = (int*)value->unk08;  // src: GUESS (medium)
         if (newObj)
             ++*newObj;
-        void* prevObj = slot->unk20;  // src: GUESS (medium)
+        void* prevObj = slot->fontHandle;  // src: GUESS (medium)
         if (prevObj)
             GFxFontHandle_Release(prevObj);
         int* result = (int*)value->unk08;  // src: GUESS (medium)
-        slot->unk20 = result;
-        slot->unk10 = 0xFFFFFFFFFFFFFFFFULL;
+        slot->fontHandle = result;
+        slot->chainNext = 0xFFFFFFFFFFFFFFFFULL;
         return result;
     }
 }

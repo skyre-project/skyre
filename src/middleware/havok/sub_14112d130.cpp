@@ -8,43 +8,43 @@ namespace {
 // the assembler fields this function reads; src: SHAPE (unk<offset>)
 struct Struct_14112d130_assembler {
     unsigned char _pad_0[0x34];
-    int unk34;  // 34  // max level compared with state->unk0
+    int maxLevel;  // 34  // max level compared with state->unk0  src: GUESS (medium)
     unsigned char _pad_38[0x18];
     unsigned char unk50[0xC];           // 50  // passed by address to sub_14112e7b0
-    float unk5C;                        // 5C  // scale of a cell size
+    float cellScale;                        // 5C  // scale of a cell size  src: GUESS (medium)
     unsigned char _pad_60[0x18];
     float best;  // 78  // largest cell size  src: GUESS (low)
     unsigned char _pad_7C[0x4];
-    float unk80[3];  // 80  // cell size per axis
+    float cellSizes[3];  // 80  // cell size per axis  src: GUESS (medium)
 };
-static_assert(offsetof(Struct_14112d130_assembler, unk34) == 0x34, "unk34");
+static_assert(offsetof(Struct_14112d130_assembler, maxLevel) == 0x34, "unk34");
 static_assert(offsetof(Struct_14112d130_assembler, unk50) == 0x50, "unk50");
-static_assert(offsetof(Struct_14112d130_assembler, unk5C) == 0x5C, "unk5C");
+static_assert(offsetof(Struct_14112d130_assembler, cellScale) == 0x5C, "unk5C");
 static_assert(offsetof(Struct_14112d130_assembler, best) == 0x78, "unk78");
 static_assert(sizeof(Struct_14112d130_assembler) == 0x8C, "Struct_14112d130_assembler layout");
 
 // a tree node; src: SHAPE (unk<offset>)
 struct Struct_14112d130_node {
     unsigned char _pad_0[0x8];
-    unsigned char unk08;  // 08  // nonzero = leaf  // src: GUESS (confidence: medium) (leaf has no children walked)
+    unsigned char isLeaf;  // 08  // nonzero = leaf  // src: GUESS (confidence: medium) (leaf has no children walked); name src: GUESS (medium)
     unsigned char _pad_9[0x7];
-    float unk10[3][2];  // 10  // min/max per axis  // src: GUESS (confidence: medium) (max - min compared with a cell size)
+    float bounds[3][2];  // 10  // min/max per axis  // src: GUESS (confidence: medium) (max - min compared with a cell size); name src: GUESS (medium)
     unsigned char _pad_28[0x15];
     unsigned char unk3D;                // 3D
-    unsigned char unk3E;                // 3E  // split mark
-    unsigned char unk3F[3];             // 3F  // per-axis mark
+    unsigned char needsRescale;                // 3E  // split mark  src: GUESS (medium)
+    unsigned char axisMarks[3];             // 3F  // per-axis mark  src: GUESS (low)
     unsigned char _pad_42[0x3E];
-    Struct_14112d130_node* unk80;       // 80  // first child
-    Struct_14112d130_node* unk88;       // 88  // second child
+    Struct_14112d130_node* firstChild;       // 80  // first child  src: GUESS (medium)
+    Struct_14112d130_node* secondChild;       // 88  // second child  src: GUESS (medium)
 };
 static_assert(offsetof(Struct_14112d130_node, unk3D) == 0x3D, "unk3D");
-static_assert(offsetof(Struct_14112d130_node, unk3F) == 0x3F, "unk3F");
-static_assert(offsetof(Struct_14112d130_node, unk80) == 0x80, "unk80");
+static_assert(offsetof(Struct_14112d130_node, axisMarks) == 0x3F, "unk3F");
+static_assert(offsetof(Struct_14112d130_node, firstChild) == 0x80, "unk80");
 static_assert(sizeof(Struct_14112d130_node) == 0x90, "Struct_14112d130_node layout");
 
 // the walk state of a node; size is the room the retail frame reserves; src: SHAPE (unk<offset>)
 struct Struct_14112d130_state {
-    int unk00;                          // 00  // level
+    int level;                          // 00  // level  src: GUESS (medium)
     int unk04;                          // 04
     int depth;                          // 08  // depth  src: GUESS (low)
     unsigned char _pad_C[0x54];
@@ -64,24 +64,24 @@ extern "C" int sub_14112d130(Struct_14112d130_assembler* self /* src: GUESS (hig
                              Struct_14112d130_state* parent /* src: GUESS (medium) */, Struct_14112d130_state* state /* src: GUESS (high) */) {
     const int depth = state->depth;
 
-    if (node->unk08) {
+    if (node->isLeaf) {
         const int levelCells = 1 << depth;
         float best = self->best;
         for (long long axis = 0; axis < 3; ++axis) {
             if (!node->unk3D)
-                node->unk3F[axis] = 1;
-            const float extent = node->unk10[axis][1] - node->unk10[axis][0];
-            const float cell = self->unk80[axis];
+                node->axisMarks[axis] = 1;
+            const float extent = node->bounds[axis][1] - node->bounds[axis][0];
+            const float cell = self->cellSizes[axis];
             if (!(extent >= cell) && !(cell >= best)) {
-                if ((int)(hkMath_hkFloatToInt(self->unk5C * cell) << 7) < levelCells) {
+                if ((int)(hkMath_hkFloatToInt(self->cellScale * cell) << 7) < levelCells) {
                     if (!node->unk3D)
-                        node->unk3F[axis] = 2;
+                        node->axisMarks[axis] = 2;
                 } else {
                     best = cell;
                 }
             }
         }
-        unsigned int cells = hkMath_hkFloatToInt(self->unk5C * str_Fff * best);
+        unsigned int cells = hkMath_hkFloatToInt(self->cellScale * str_Fff * best);
         int bits = 0;
         while (cells) {
             ++bits;
@@ -90,16 +90,16 @@ extern "C" int sub_14112d130(Struct_14112d130_assembler* self /* src: GUESS (hig
         return bits + 6 > depth ? bits + 6 : depth;
     }
 
-    if (!node->unk3D && state->unk00 < self->unk34) {
+    if (!node->unk3D && state->level < self->maxLevel) {
         if ((int)hkpMoppDefaultAssembler_calcRescaleBits(self, parent, state) > 2)
-            node->unk3E = 1;
+            node->needsRescale = 1;
     }
-    if (node->unk3E == 1) {
+    if (node->needsRescale == 1) {
         char flag = 0;
         hkpMoppDefaultAssembler_recalcRescale(self, parent, state, &flag);
     }
 
-    Struct_14112d130_node* children[2] = {node->unk80, node->unk88};
+    Struct_14112d130_node* children[2] = {node->firstChild, node->secondChild};
     int results[2] = {-1, -1};
     int minChildDepth = 0x7FFFFFFF;
     for (long long i = 1; i >= 0; --i) {
@@ -120,11 +120,11 @@ extern "C" int sub_14112d130(Struct_14112d130_assembler* self /* src: GUESS (hig
             continue;
         if (node->unk3D) {
             if (!child->unk3D && result < limit)
-                child->unk3E = 1;
+                child->needsRescale = 1;
         } else if (result < depth) {
-            child->unk3E = 1;
+            child->needsRescale = 1;
         }
-        if (!child->unk3E)
+        if (!child->needsRescale)
             limit = limit < result ? limit : result;
     }
     return limit;

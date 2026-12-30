@@ -8,11 +8,11 @@ namespace {
 // Struct_140ea7880_node: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ea7880_node {
     unsigned char _pad_0[0x8];
-    char* unk08;                        // 08
-    unsigned short unk10;               // 10
+    char* report;                        // 08  src: GUESS (medium)
+    unsigned short reportSize;               // 10  src: GUESS (medium)
     unsigned char _pad_12[0x6];
-    char* unk18;                        // 18
-    char* unk20;                        // 20
+    char* callback;                        // 18  src: GUESS (medium)
+    char* next;                        // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ea7880_node) == 0x28, "Struct_140ea7880_node layout");
 }
@@ -21,7 +21,7 @@ namespace {
 // Struct_140ea7880_t: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ea7880_t {
     unsigned char _pad_0[0x20];
-    char* unk20;  // 20
+    char* next;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ea7880_t) == 0x28, "Struct_140ea7880_t layout");
 }
@@ -30,11 +30,11 @@ namespace {
 // Struct_140ea7880_n: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ea7880_n {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    unsigned short unk10;               // 10
+    void* report;                        // 08  src: GUESS (medium)
+    unsigned short reportSize;               // 10  src: GUESS (medium)
     unsigned char _pad_12[0x6];
-    char* unk18;                        // 18
-    char* unk20;                        // 20
+    char* callback;                        // 18  src: GUESS (medium)
+    char* next;                        // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ea7880_n) == 0x28, "Struct_140ea7880_n layout");
 }
@@ -66,31 +66,31 @@ extern "C" void sub_140ea7880(void* a1) {
     g_pPadWriteQueueFreeNodes = 0;
     Struct_140ea7880_node* node = (Struct_140ea7880_node*)DAT_143280880;
     do {
-        node->unk08 = 0;
+        node->report = 0;
         *(unsigned*)node = 0xFFFFFFFF;
-        node->unk10 = 0;
-        node->unk20 = 0;
-        node->unk18 = 0;
+        node->reportSize = 0;
+        node->next = 0;
+        node->callback = 0;
         EnterCriticalSection(CS);
-        node->unk20 = 0;
+        node->next = 0;
         Struct_140ea7880_t* t = (Struct_140ea7880_t*)g_pPadWriteQueueFreeNodes;
         if (t) {
-            char* link = (char*)&t->unk20;
-            if (t->unk20) {
+            char* link = (char*)&t->next;
+            if (t->next) {
                 bool z;
                 do {
                     t = (Struct_140ea7880_t*)*(char**)link;
-                    z = t->unk20 == 0;
-                    link = (char*)&t->unk20;
+                    z = t->next == 0;
+                    link = (char*)&t->next;
                 } while (!z);
             }
-            t->unk20 = (char*)node;
+            t->next = (char*)node;
         } else {
             g_pPadWriteQueueFreeNodes = (char*)node;
         }
         LeaveCriticalSection(CS);
         ++node;
-    } while ((long long)&node->unk10 < (long long)&g_scePad_Shutdown_data);  // retail: rbx = node+0x10; cmp rbx,rbp; jl
+    } while ((long long)&node->reportSize < (long long)&g_scePad_Shutdown_data);  // retail: rbx = node+0x10; cmp rbx,rbp; jl
     while (g_bPadWriteThreadRunning) {
         WaitForSingleObject(g_hPadWriteSemaphore, 0xFFFFFFFF);
         if (!g_bPadWriteThreadRunning)
@@ -100,18 +100,18 @@ extern "C" void sub_140ea7880(void* a1) {
         Struct_140ea7880_n* n = 0;
         if (h) {
             n = (Struct_140ea7880_n*)h;
-            g_pPadWriteQueueHead = h->unk20;
-            h->unk20 = 0;
+            g_pPadWriteQueueHead = h->next;
+            h->next = 0;
         }
         LeaveCriticalSection(CS);
         if (n) {
-            void* data = n->unk08;
+            void* data = n->report;
             if (data) {
-                unsigned r = scePad_WriteOutputReport(*(unsigned*)n, data, n->unk10);
-                void (*cb)(unsigned, unsigned, unsigned) = (void (*)(unsigned int, unsigned int, unsigned int))n->unk18;
+                unsigned r = scePad_WriteOutputReport(*(unsigned*)n, data, n->reportSize);
+                void (*cb)(unsigned, unsigned, unsigned) = (void (*)(unsigned int, unsigned int, unsigned int))n->callback;
                 if (cb)
-                    cb(r, n->unk10, *(unsigned*)n);
-                void* d2 = n->unk08;
+                    cb(r, n->reportSize, *(unsigned*)n);
+                void* d2 = n->report;
                 if (d2) {
                     if (g_scePad_Shutdown_data)
                         g_scePad_Shutdown_data(d2);
@@ -120,24 +120,24 @@ extern "C" void sub_140ea7880(void* a1) {
                 }
             }
             *(unsigned*)n = 0xFFFFFFFF;
-            n->unk08 = 0;
-            n->unk10 = 0;
-            n->unk20 = 0;
-            n->unk18 = 0;
+            n->report = 0;
+            n->reportSize = 0;
+            n->next = 0;
+            n->callback = 0;
             EnterCriticalSection(CS);
-            n->unk20 = 0;
+            n->next = 0;
             Struct_140ea7880_t* t = (Struct_140ea7880_t*)g_pPadWriteQueueFreeNodes;
             if (t) {
-                char* link = (char*)&t->unk20;
-                if (t->unk20) {
+                char* link = (char*)&t->next;
+                if (t->next) {
                     bool z;
                     do {
                         t = (Struct_140ea7880_t*)*(char**)link;
-                        z = t->unk20 == 0;
-                        link = (char*)&t->unk20;
+                        z = t->next == 0;
+                        link = (char*)&t->next;
                     } while (!z);
                 }
-                t->unk20 = (char*)n;
+                t->next = (char*)n;
             } else {
                 g_pPadWriteQueueFreeNodes = (char*)n;
             }
@@ -150,13 +150,13 @@ extern "C" void sub_140ea7880(void* a1) {
         Struct_140ea7880_n* n = 0;
         if (h) {
             n = (Struct_140ea7880_n*)h;
-            g_pPadWriteQueueHead = h->unk20;
-            h->unk20 = 0;
+            g_pPadWriteQueueHead = h->next;
+            h->next = 0;
         }
         LeaveCriticalSection(CS);
         if (!n)
             break;
-        void* d = n->unk08;
+        void* d = n->report;
         if (d) {
             if (g_scePad_Shutdown_data)
                 g_scePad_Shutdown_data(d);

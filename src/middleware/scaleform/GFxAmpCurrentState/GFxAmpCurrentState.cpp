@@ -12,8 +12,8 @@ struct Struct_140e581c0_src {
     unsigned long long unk28;           // 28
     unsigned long long unk30;           // 30
     unsigned long long unk38;           // 38
-    void* unk40;                        // 40
-    unsigned long long unk48;           // 48
+    void* entries;                        // 40  src: GUESS (medium)
+    unsigned long long entryCount;           // 48  src: GUESS (medium)
     unsigned char _pad_50[0x8];
     unsigned int unk58;                 // 58
     unsigned int unk5C;                 // 5C
@@ -40,10 +40,10 @@ void* GFxAmpCurrentState::sub_140e581c0(void* src__p) {
     GString_assign_fd1f0(&self->unk30, &src->unk30);
     GString_assign_fd1f0(&self->unk38, &src->unk38);
     // resize the pointer array at +0x40 to src's count (+0x48), then copy each element
-    GArray_GString_Resize(&self->unk40, src->unk48);
-    for (unsigned long long i = 0; i < self->unk48; ++i) {  // src: GUESS (high)
-        GString_assign_fd1f0(((unsigned long long*)self->unk40 + i),
-                             ((unsigned long long*)src->unk40 + i));
+    GArray_GString_Resize(&self->entries, src->entryCount);
+    for (unsigned long long i = 0; i < self->entryCount; ++i) {  // src: GUESS (high)
+        GString_assign_fd1f0(((unsigned long long*)self->entries + i),
+                             ((unsigned long long*)src->entries + i));
     }
     self->unk58 = src->unk58;
     self->unk5C = src->unk5C;

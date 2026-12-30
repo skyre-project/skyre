@@ -9,9 +9,9 @@ namespace {
 // Struct_140b8bdc0_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b8bdc0_v8 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
-    int unk18;                          // 18
-    int unk1C;                          // 1C
+    unsigned char vectors[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    int vectorCount;                          // 18  src: GUESS (medium)
+    int vectorCapacity;                          // 1C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b8bdc0_v8) == 0x20, "Struct_140b8bdc0_v8 layout");
 }
@@ -20,7 +20,7 @@ namespace {
 // Struct_140b8bdc0_v9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b8bdc0_v9 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int count;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b8bdc0_v9) == 0xC, "Struct_140b8bdc0_v9 layout");
 }
@@ -29,7 +29,7 @@ namespace {
 // Struct_140b8bdc0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b8bdc0_a1 {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* scheme;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b8bdc0_a1) == 0x10, "Struct_140b8bdc0_a1 layout");
 }
@@ -38,11 +38,11 @@ namespace {
 // Struct_140b8bdc0_v3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b8bdc0_v3 {
     unsigned char _pad_0[0x18];
-    int unk18;                          // 18
-    int unk1C;                          // 1C
-    void* unk20;                        // 20
-    int unk28;                          // 28
-    int unk2C;                          // 2C
+    int vectorCount;                          // 18  src: GUESS (medium)
+    int vectorCapacity;                          // 1C  src: GUESS (medium)
+    void* commands;                        // 20  src: GUESS (medium)
+    int commandCount;                          // 28  src: GUESS (medium)
+    int commandCapacity;                          // 2C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b8bdc0_v3) == 0x30, "Struct_140b8bdc0_v3 layout");
 }
@@ -55,31 +55,31 @@ extern "C" char DAT_1419f6530[];
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" int sub_140b8bdc0(Struct_140b8bdc0_a1* self, unsigned char angularBasisAxisIndex, float angle) {
-    Struct_140b8bdc0_v3* unk08 = (Struct_140b8bdc0_v3*)self->unk08;
-    if (unk08->unk28 == (unk08->unk2C & 0x3FFFFFFF))
-        hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&unk08->unk20, 4);
-    *((int*)(unk08->unk20) + unk08->unk28) = 0x12;
-    (unk08->unk28)++;
+    Struct_140b8bdc0_v3* unk08 = (Struct_140b8bdc0_v3*)self->scheme;
+    if (unk08->commandCount == (unk08->commandCapacity & 0x3FFFFFFF))
+        hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&unk08->commands, 4);
+    *((int*)(unk08->commands) + unk08->commandCount) = 0x12;
+    (unk08->commandCount)++;
 
-    Struct_140b8bdc0_v3* commandScheme = (Struct_140b8bdc0_v3*)self->unk08;
-    if (commandScheme->unk28 == (commandScheme->unk2C & 0x3FFFFFFF))
-        hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&commandScheme->unk20, 4);
-    *((int*)(commandScheme->unk20) + commandScheme->unk28) = angularBasisAxisIndex;
-    (commandScheme->unk28)++;
+    Struct_140b8bdc0_v3* commandScheme = (Struct_140b8bdc0_v3*)self->scheme;
+    if (commandScheme->commandCount == (commandScheme->commandCapacity & 0x3FFFFFFF))
+        hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&commandScheme->commands, 4);
+    *((int*)(commandScheme->commands) + commandScheme->commandCount) = angularBasisAxisIndex;
+    (commandScheme->commandCount)++;
 
     float c = crt_cosf(angle);
     __m128 cosVec = _mm_set_ss(c);
-    Struct_140b8bdc0_v8* dataScheme = (Struct_140b8bdc0_v8*)self->unk08;
-    Struct_140b8bdc0_v9* unk10 = (Struct_140b8bdc0_v9*)&dataScheme->unk10;
+    Struct_140b8bdc0_v8* dataScheme = (Struct_140b8bdc0_v8*)self->scheme;
+    Struct_140b8bdc0_v9* unk10 = (Struct_140b8bdc0_v9*)&dataScheme->vectors;
     __m128 limitVector = _mm_unpacklo_ps(_mm_unpacklo_ps(cosVec, _mm_setzero_ps()),
                                          *(__m128*)DAT_1419f6530);
-    int unk18 = dataScheme->unk18;
-    if (unk18 == (dataScheme->unk1C & 0x3FFFFFFF))
+    int unk18 = dataScheme->vectorCount;
+    if (unk18 == (dataScheme->vectorCapacity & 0x3FFFFFFF))
         hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)unk10, 0x10);
-    *ARRAY_ELEMENT(__m128, (*(char**)unk10), (unk10->unk08)) = limitVector;
-    (unk10->unk08)++;
+    *ARRAY_ELEMENT(__m128, (*(char**)unk10), (unk10->count)) = limitVector;
+    (unk10->count)++;
 
-    int* schemeInfo = (int*)self->unk08;
+    int* schemeInfo = (int*)self->scheme;
     schemeInfo[1] += 0x30;
     ++schemeInfo[2];
     ++schemeInfo[3];

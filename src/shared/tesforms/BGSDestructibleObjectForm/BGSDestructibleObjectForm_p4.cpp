@@ -88,7 +88,7 @@ namespace {
 // Struct_1401d5820_i: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1401d5820_i {
     unsigned char _pad_0[0x20];
-    void* unk20;  // 20
+    void* replacementModel;  // 20  src: GUESS (medium)
 };
 }
 
@@ -96,7 +96,7 @@ namespace {
 // Struct_1401d5820_i_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1401d5820_i_b {
     unsigned char _pad_0[0x20];
-    void* unk20;  // 20
+    void* replacementModel;  // 20  src: GUESS (medium)
 };
 }
 
@@ -104,8 +104,8 @@ namespace {
 // Struct_1401d5820_i_c: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1401d5820_i_c {
     unsigned char _pad_0[0x8];
-    char* unk08;                        // 08
-    char* unk10;                        // 10
+    char* explosion;                        // 08  src: GUESS (medium)
+    char* debris;                        // 10  src: GUESS (medium)
 };
 }
 
@@ -113,7 +113,7 @@ namespace {
 // Struct_1401d5820_sourceFiles_array: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1401d5820_sourceFiles_array {
     unsigned char _pad_0[0x8];
-    char** unk08;  // 08
+    char** stages;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401d5820_sourceFiles_array) == 0x10, "Struct_1401d5820_sourceFiles_array layout");
 }
@@ -197,14 +197,14 @@ namespace {
 // Struct_1401d5820_sub10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401d5820_sub10 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char preloadable[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 }
 namespace {
 // Struct_1401d5820_sub8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401d5820_sub8 {
     unsigned char _pad_0[0x80];
-    unsigned char unk80[0x8];  // 80  src: SHAPE (embedded object: address only)
+    unsigned char preloadable[0x8];  // 80  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 }
 // Opaque_1401d5820_ap: an object the code only passes on; src: SHAPE (class not known)
@@ -213,22 +213,22 @@ namespace {
 // Struct_1401d5820_hdr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401d5820_hdr {
     unsigned char _pad_0[0x4];
-    unsigned char unk04;  // 04
+    unsigned char stageCount;  // 04  src: GUESS (medium)
     unsigned char _pad_5[0x3];
-    void* unk08;  // 08
+    void* stages;  // 08  src: GUESS (medium)
 };
 }
 namespace {
 // Struct_1401d5820_o: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401d5820_o {
     void* unk00;                        // 00
-    long unk08;                         // 08
+    long refCount;                         // 08  src: GUESS (medium)
     unsigned char _pad_C[0x2C];
     void* unk38;  // 38
     unsigned char _pad_40[0x18];
-    unsigned int unk58;  // 58
+    unsigned int handleCapacity;  // 58  src: GUESS (low)
     unsigned char _pad_5C[0x24];
-    unsigned char unk80[0x8];           // 80
+    unsigned char handles[0x8];           // 80  src: GUESS (low)
     long long unk88;                    // 88
     long long unk90;                    // 90
 };
@@ -534,10 +534,10 @@ void BGSDestructibleObjectForm::QueueFiles(TESBoundObject* ctx /* src: GUESS (lo
     B.a3 = prio;
     Struct_1401d5820_o* held = 0;  // src: GUESS (medium) (lazily created handle collection, shared across entries)
     unsigned i = 0;  // src: GUESS (high) (loop index over entries)
-    if (hdr->unk04) {
+    if (hdr->stageCount) {
         do {
-            char** arr = (char**)hdr->unk08;  // src: GUESS (medium) (entry pointer array)
-            if (((Struct_1401d5820_i*)arr[i])->unk20) {
+            char** arr = (char**)hdr->stages;  // src: GUESS (medium) (entry pointer array)
+            if (((Struct_1401d5820_i*)arr[i])->replacementModel) {
                 Params p;  // src: GUESS (low) (argument block passed to sub_1401d1790)
                 p.a = TES_GetLODMult((char*)ctx);
                 p.b = 3;
@@ -549,36 +549,36 @@ void BGSDestructibleObjectForm::QueueFiles(TESBoundObject* ctx /* src: GUESS (lo
                         BSQueuedResourceCollectionBase_ctor_c8380((char*)o, prio, arg);
                         o->unk00 = vtbl_1417e2c48;
                         o->unk38 = vtbl_1417e2ce8;
-                        o->unk58 = 0x80000000u;
-                        BSTArrayBase_ctor((char*)&o->unk80);
+                        o->handleCapacity = 0x80000000u;
+                        BSTArrayBase_ctor((char*)&o->handles);
                         o->unk00 = vtbl_1417e32f8;
                         o->unk38 = vtbl_1417e3398;
                         o->unk88 = 0;
                         o->unk90 = 0;
                     }
                     if (o) {
-                        _InterlockedIncrement(&o->unk08);
+                        _InterlockedIncrement(&o->refCount);
                         held = o;
                         A.ptr = (char*)o;
                     }
                 }
-                TESModelDB_TESQueuedHandles_AddRequest(held, ((Struct_1401d5820_i_b*)((((Struct_1401d5820_sourceFiles_array*)self_->sourceFiles.array)->unk08)[i]))->unk20, &p);
+                TESModelDB_TESQueuedHandles_AddRequest(held, ((Struct_1401d5820_i_b*)((((Struct_1401d5820_sourceFiles_array*)self_->sourceFiles.array)->stages)[i]))->replacementModel, &p);
             }
             hdr = (Struct_1401d5820_hdr*)*(char**)&self_->sourceFiles.array;
-            Struct_1401d5820_sub8* sub8 = (Struct_1401d5820_sub8*)((Struct_1401d5820_i_c*)(((char**)hdr->unk08)[i]))->unk08;  // src: GUESS (medium) (sub-record at +8)
+            Struct_1401d5820_sub8* sub8 = (Struct_1401d5820_sub8*)((Struct_1401d5820_i_c*)(((char**)hdr->stages)[i]))->explosion;  // src: GUESS (medium) (sub-record at +8)
             if (sub8) {
-                char* c = (char*)&sub8->unk80;  // src: GUESS (low) (embedded interface at +0x80)
+                char* c = (char*)&sub8->preloadable;  // src: GUESS (low) (embedded interface at +0x80)
                 ((void (*)(char*, void*, unsigned int, void*))(*(const BGSPreloadable_vtbl**)c)->QueueModelsImpl)(c, &B, prio, arg);
                 hdr = (Struct_1401d5820_hdr*)*(char**)&self_->sourceFiles.array;
             }
-            Struct_1401d5820_sub10* sub10 = (Struct_1401d5820_sub10*)((Struct_1401d5820_i_c*)(((char**)hdr->unk08)[i]))->unk10;  // src: GUESS (medium) (sub-record at +0x10)
+            Struct_1401d5820_sub10* sub10 = (Struct_1401d5820_sub10*)((Struct_1401d5820_i_c*)(((char**)hdr->stages)[i]))->debris;  // src: GUESS (medium) (sub-record at +0x10)
             if (sub10) {
-                char* c = (char*)&sub10->unk20;  // src: GUESS (low) (embedded interface at +0x20)
+                char* c = (char*)&sub10->preloadable;  // src: GUESS (low) (embedded interface at +0x20)
                 ((void (*)(char*, void*, unsigned int, void*))(*(const BGSPreloadable_vtbl**)c)->QueueModelsImpl)(c, &B, prio, arg);
                 hdr = (Struct_1401d5820_hdr*)*(char**)&self_->sourceFiles.array;
             }
             ++i;
-        } while (i < hdr->unk04);
+        } while (i < hdr->stageCount);
     }
     B.vtbl = vtbl_1417f41d0;
     if (B.ptr) releaseColl(B.ptr);

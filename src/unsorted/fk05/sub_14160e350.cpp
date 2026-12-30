@@ -8,9 +8,9 @@ namespace {
 // Struct_14160e350_child_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14160e350_child_2 {
     unsigned char _pad_0[0x58];
-    unsigned char unk58[0x20];          // 58  src: SHAPE (embedded object: address only)
-    unsigned char unk78[0x20];          // 78  src: SHAPE (embedded object: address only)
-    unsigned char unk98[0x8];           // 98  src: SHAPE (embedded object: address only)
+    unsigned char text[0x20];          // 58  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char alternateText[0x20];          // 78  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char textStyle[0x8];           // 98  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14160e350_child_2) == 0xA0, "Struct_14160e350_child_2 layout");
 }
@@ -19,15 +19,15 @@ namespace {
 // Struct_14160e350_child: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14160e350_child {
     unsigned char _pad_0[0xC];
-    float unk0C;  // 0C
+    float left;  // 0C  src: GUESS (medium)
     unsigned char _pad_10[0x4];
-    float unk14;  // 14
+    float right;  // 14  src: GUESS (medium)
     unsigned char _pad_18[0x58];
-    unsigned long long unk70;  // 70
+    unsigned long long textCapacity;  // 70  src: GUESS (medium)
     unsigned char _pad_78[0x18];
-    unsigned long long unk90;  // 90
+    unsigned long long alternateCapacity;  // 90  src: GUESS (medium)
     unsigned char _pad_98[0x48];
-    unsigned char unkE0;  // E0
+    unsigned char usesAlternate;  // E0  src: GUESS (medium)
     unsigned char _pad_E1[0x7];
 };
 static_assert(sizeof(Struct_14160e350_child) == 0xE8, "Struct_14160e350_child layout");
@@ -48,7 +48,7 @@ static_assert(sizeof(Struct_14160e350_first) == 0x8, "Struct_14160e350_first lay
 namespace {
 // Struct_14160e350_pair: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14160e350_pair {
-    Struct_14160e350_first* unk00;  // 00
+    Struct_14160e350_first* component;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14160e350_pair) == 0x8, "Struct_14160e350_pair layout");
 }
@@ -66,15 +66,15 @@ namespace {
 // Struct_14160e350_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14160e350_a1 {
     unsigned int state;                 // 00  src: GUESS (low)
-    float unk04;                        // 04
-    float unk08;                        // 08
+    float x;                        // 04  src: GUESS (medium)
+    float y;                        // 08  src: GUESS (medium)
     unsigned char _pad_C[0x8];
-    float unk14;                        // 14
-    float unk18;                        // 18
-    float unk1C;                        // 1C
-    float unk20;                        // 20
-    int unk24;                          // 24
-    Struct_14160e350_a1_unk28* unk28;   // 28
+    float left;                        // 14  src: GUESS (medium)
+    float top;                        // 18  src: GUESS (medium)
+    float right;                        // 1C  src: GUESS (medium)
+    float bottom;                        // 20  src: GUESS (medium)
+    int depth;                          // 24  src: GUESS (low)
+    Struct_14160e350_a1_unk28* target;   // 28  src: GUESS (low)
     unsigned char _pad_30[0x20];
     unsigned int unk50;  // 50
     unsigned char _pad_54[0x4];
@@ -105,51 +105,51 @@ extern "C" void sub_14160e350(Struct_14160e350_a1* layoutState /* src: GUESS (me
     RectF rect;
 
     if (state == 5) {
-        Struct_14160e350_child* child = (Struct_14160e350_child*)layoutState->unk28->unk08;
-        _mm_storeu_ps(&layoutState->unk14, _mm_loadu_ps(&child->unk0C));
+        Struct_14160e350_child* child = (Struct_14160e350_child*)layoutState->target->unk08;
+        _mm_storeu_ps(&layoutState->left, _mm_loadu_ps(&child->left));
 
-        float x = layoutState->unk04;
-        layoutState->unk18 = layoutState->unk08;
-        layoutState->unk14 = x;
-        layoutState->unk1C = (float)(unsigned int)(0x60E - 15 * layoutState->unk24) + x;
+        float x = layoutState->x;
+        layoutState->top = layoutState->y;
+        layoutState->left = x;
+        layoutState->right = (float)(unsigned int)(0x60E - 15 * layoutState->depth) + x;
 
-        float width = child->unk14 - child->unk0C;
+        float width = child->right - child->left;
         float textH;
-        if (child->unkE0 != 0) {
+        if (child->usesAlternate != 0) {
             float out1[2];
-            void* str = ((Struct_14160e350_child_2*)child)->unk78;
-            if (child->unk90 >= 0x10) {
+            void* str = ((Struct_14160e350_child_2*)child)->alternateText;
+            if (child->alternateCapacity >= 0x10) {
                 str = *(void**)str;
             }
-            MeasureTextExtent(g_pGFxDrawTextManager, out1, str, width, (const TC*)((Struct_14160e350_child_2*)child)->unk98);
+            MeasureTextExtent(g_pGFxDrawTextManager, out1, str, width, (const TC*)((Struct_14160e350_child_2*)child)->textStyle);
             textH = out1[1];
         } else {
             float out2[2];
-            void* str = ((Struct_14160e350_child_2*)child)->unk58;
-            if (child->unk70 >= 0x10) {
+            void* str = ((Struct_14160e350_child_2*)child)->text;
+            if (child->textCapacity >= 0x10) {
                 str = *(void**)str;
             }
-            MeasureTextExtent(g_pGFxDrawTextManager, out2, str, width, (const TC*)((Struct_14160e350_child_2*)child)->unk98);
+            MeasureTextExtent(g_pGFxDrawTextManager, out2, str, width, (const TC*)((Struct_14160e350_child_2*)child)->textStyle);
             textH = out2[1];
         }
 
-        layoutState->unk20 = (textH + layoutState->unk18) + 200.0f;
+        layoutState->bottom = (textH + layoutState->top) + 200.0f;
 
-        float indent = (float)(unsigned int)(15 * layoutState->unk24);
-        float indentedLeft = (indent + layoutState->unk14) + 50.0f;
-        float indentedRight = (indent + layoutState->unk1C) + 50.0f;
-        layoutState->unk14 = indentedLeft;
-        layoutState->unk1C = indentedRight;
+        float indent = (float)(unsigned int)(15 * layoutState->depth);
+        float indentedLeft = (indent + layoutState->left) + 50.0f;
+        float indentedRight = (indent + layoutState->right) + 50.0f;
+        layoutState->left = indentedLeft;
+        layoutState->right = indentedRight;
 
         float extra = (float)(unsigned int)((layoutState->unk50 >> 1) + 15);
         float paddedLeft = indentedLeft + extra;
-        float paddedRight = extra + layoutState->unk1C;
-        layoutState->unk14 = paddedLeft;
-        layoutState->unk1C = paddedRight;
+        float paddedRight = extra + layoutState->right;
+        layoutState->left = paddedLeft;
+        layoutState->right = paddedRight;
 
-        float rowTop = layoutState->unk18;
+        float rowTop = layoutState->top;
         rect.x2 = paddedRight;
-        float rowBottom = layoutState->unk20;
+        float rowBottom = layoutState->bottom;
         rect.y1 = rowTop;
         rect.y2 = rowBottom;
         rect.x1 = paddedLeft;
@@ -157,54 +157,54 @@ extern "C" void sub_14160e350(Struct_14160e350_a1* layoutState /* src: GUESS (me
         if (state != 4) {
             return;
         }
-        Struct_14160e350_child* child = (Struct_14160e350_child*)layoutState->unk28->unk08;
-        _mm_storeu_ps(&layoutState->unk14, _mm_loadu_ps(&child->unk0C));
+        Struct_14160e350_child* child = (Struct_14160e350_child*)layoutState->target->unk08;
+        _mm_storeu_ps(&layoutState->left, _mm_loadu_ps(&child->left));
 
-        float x = layoutState->unk04;
-        layoutState->unk18 = layoutState->unk08;
-        layoutState->unk14 = x;
-        layoutState->unk1C = (float)(unsigned int)(0x60E - 15 * layoutState->unk24) + x;
+        float x = layoutState->x;
+        layoutState->top = layoutState->y;
+        layoutState->left = x;
+        layoutState->right = (float)(unsigned int)(0x60E - 15 * layoutState->depth) + x;
 
         float h = sub_1415f5080((char*)child);
-        Struct_14160e350_pair* pair = (Struct_14160e350_pair*)layoutState->unk28;
-        layoutState->unk20 = (h + 200.0f) + layoutState->unk18;
+        Struct_14160e350_pair* pair = (Struct_14160e350_pair*)layoutState->target;
+        layoutState->bottom = (h + 200.0f) + layoutState->top;
 
-        float indent = (float)(unsigned int)(15 * layoutState->unk24);
-        Struct_14160e350_first* first = pair->unk00;
+        float indent = (float)(unsigned int)(15 * layoutState->depth);
+        Struct_14160e350_first* first = pair->component;
         void (**vtbl)(void*, RectF*) = (void (**)(void*, RectF*))first->unk00;
 
-        float indentedRight = indent + layoutState->unk1C;
-        float indentedLeft = indent + layoutState->unk14;
-        layoutState->unk1C = indentedRight;
+        float indentedRight = indent + layoutState->right;
+        float indentedLeft = indent + layoutState->left;
+        layoutState->right = indentedRight;
 
         float paddedRight = indentedRight + 50.0f;
         float paddedLeft = indentedLeft + 50.0f;
-        layoutState->unk1C = paddedRight;
-        layoutState->unk14 = paddedLeft;
+        layoutState->right = paddedRight;
+        layoutState->left = paddedLeft;
 
-        float rowTop = layoutState->unk18;
+        float rowTop = layoutState->top;
         rect.x2 = paddedRight;
-        float rowBottom = layoutState->unk20;
+        float rowBottom = layoutState->bottom;
         rect.y1 = rowTop;
         rect.y2 = rowBottom;
         rect.x1 = paddedLeft;
 
         vtbl[8](first, &rect);
 
-        float w = UIText_MeasureSelectedString_f50e0(*(char**)layoutState->unk28);
-        float selectedLeft = w + layoutState->unk14;
-        float selectedRight = w + layoutState->unk1C;
-        layoutState->unk14 = selectedLeft;
-        layoutState->unk1C = selectedRight;
+        float w = UIText_MeasureSelectedString_f50e0(*(char**)layoutState->target);
+        float selectedLeft = w + layoutState->left;
+        float selectedRight = w + layoutState->right;
+        layoutState->left = selectedLeft;
+        layoutState->right = selectedRight;
 
         rect.x1 = selectedLeft;
-        float selectedTop = layoutState->unk18;
+        float selectedTop = layoutState->top;
         rect.x2 = selectedRight;
-        float selectedBottom = layoutState->unk20;
+        float selectedBottom = layoutState->bottom;
         rect.y1 = selectedTop;
         rect.y2 = selectedBottom;
     }
 
-    char* target = layoutState->unk28->unk08;
+    char* target = layoutState->target->unk08;
     (*(void (**)(void*, RectF*))(*(char**)target + 0x40))(target, &rect);
 }

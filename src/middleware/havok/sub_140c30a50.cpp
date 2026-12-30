@@ -12,7 +12,7 @@ namespace {
 // Struct_140c30a50_listShape_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140c30a50_listShape_h {
     unsigned char _pad_0[0x70];
-    unsigned char unk70[0x8];  // 70
+    unsigned char enabledChildren[0x8];  // 70  src: GUESS (medium)
 };
 }
 
@@ -20,7 +20,7 @@ namespace {
 // Struct_140c30a50_v9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c30a50_v9 {
     unsigned char _pad_0[0x38];
-    int unk38;  // 38
+    int childCount;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c30a50_v9) == 0x3C, "Struct_140c30a50_v9 layout");
 }
@@ -29,7 +29,7 @@ namespace {
 // Struct_140c30a50_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c30a50_a1 {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* shape;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c30a50_a1) == 0x10, "Struct_140c30a50_a1 layout");
 }
@@ -37,10 +37,10 @@ static_assert(sizeof(Struct_140c30a50_a1) == 0x10, "Struct_140c30a50_a1 layout")
 namespace {
 // Struct_140c30a50_v21: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c30a50_v21 {
-    char* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    char* name;                        // 00  src: GUESS (medium)
+    unsigned int timestamp;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char next[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c30a50_v21) == 0x18, "Struct_140c30a50_v21 layout");
 }
@@ -48,10 +48,10 @@ static_assert(sizeof(Struct_140c30a50_v21) == 0x18, "Struct_140c30a50_v21 layout
 namespace {
 // Struct_140c30a50_v31: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c30a50_v31 {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* name;                        // 00  src: GUESS (medium)
+    unsigned int timestamp;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char next[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c30a50_v31) == 0x18, "Struct_140c30a50_v31 layout");
 }
@@ -59,10 +59,10 @@ static_assert(sizeof(Struct_140c30a50_v31) == 0x18, "Struct_140c30a50_v31 layout
 namespace {
 // Struct_140c30a50_v34: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c30a50_v34 {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* name;                        // 00  src: GUESS (medium)
+    unsigned int timestamp;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char next[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c30a50_v34) == 0x18, "Struct_140c30a50_v34 layout");
 }
@@ -70,10 +70,10 @@ static_assert(sizeof(Struct_140c30a50_v34) == 0x18, "Struct_140c30a50_v34 layout
 namespace {
 // Struct_140c30a50_v7: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c30a50_v7 {
-    char* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    char* name;                        // 00  src: GUESS (medium)
+    unsigned int timestamp;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char next[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c30a50_v7) == 0x18, "Struct_140c30a50_v7 layout");
 }
@@ -83,9 +83,9 @@ namespace {
 struct Struct_140c30a50_a3 {
     unsigned char _pad_0[0x8];
     void* keyBlock;                        // 08  src: GUESS (low)
-    int unk10;                          // 10
+    int keyCount;                          // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    unsigned long long unk18;  // 18
+    unsigned long long previousBlock;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c30a50_a3) == 0x20, "Struct_140c30a50_a3 layout");
 }
@@ -108,7 +108,7 @@ struct Struct_140c30a50_v20 {
     unsigned char _pad_0[0x8];
     unsigned long long timerCommand;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long end;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c30a50_v20) == 0x20, "Struct_140c30a50_v20 layout");
 }
@@ -117,9 +117,9 @@ namespace {
 // Struct_140c30a50_v3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c30a50_v3 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long current;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long end;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c30a50_v3) == 0x20, "Struct_140c30a50_v3 layout");
 }
@@ -130,7 +130,7 @@ struct Struct_140c30a50_v30 {
     unsigned char _pad_0[0x8];
     unsigned long long firstCommand;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long end;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c30a50_v30) == 0x20, "Struct_140c30a50_v30 layout");
 }
@@ -141,7 +141,7 @@ struct Struct_140c30a50_v33 {
     unsigned char _pad_0[0x8];
     unsigned long long secondCommand;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long end;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c30a50_v33) == 0x20, "Struct_140c30a50_v33 layout");
 }
@@ -171,16 +171,16 @@ extern "C" char DAT_1419c09c0[];
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" int* sub_140c30a50(Struct_140c30a50_a1* self /* src: GUESS (medium) */, int* numKeysOut /* src: GUESS (medium) */, Struct_140c30a50_a3* shapeKeyConsumer /* src: GUESS (medium) */) {
     Struct_140c30a50_v3* monitorStream = (Struct_140c30a50_v3*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140c30a50_v7* unk08 = (Struct_140c30a50_v7*)monitorStream->unk08;
-    if ((uint64_t)unk08 < monitorStream->unk18) {
-        unk08->unk00 = "TtList3";
+    Struct_140c30a50_v7* unk08 = (Struct_140c30a50_v7*)monitorStream->current;
+    if ((uint64_t)unk08 < monitorStream->end) {
+        unk08->name = "TtList3";
         uint64_t t = __rdtsc();
-        unk08->unk08 = t;
-        monitorStream->unk08 = (uint64_t)&unk08->unk10;
+        unk08->timestamp = t;
+        monitorStream->current = (uint64_t)&unk08->next;
     }
 
-    Struct_140c30a50_v9* listShape = (Struct_140c30a50_v9*)*(int64_t*)self->unk08;
-    int unk38 = listShape->unk38;
+    Struct_140c30a50_v9* listShape = (Struct_140c30a50_v9*)*(int64_t*)self->shape;
+    int unk38 = listShape->childCount;
     hkMemoryRouter* memoryRouter = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     int keyBytes = 4 * unk38;
     int paddedBytes = (keyBytes + 0x7F) & ~0x7F;
@@ -198,7 +198,7 @@ extern "C" int* sub_140c30a50(Struct_140c30a50_a1* self /* src: GUESS (medium) *
         uint32_t childMask = 1;
         uint32_t* cursor = (uint32_t*)current;
         do {
-            if (innerIndex >= 0x100 || (((uint32_t*)((Struct_140c30a50_listShape_h*)listShape)->unk70)[((uint64_t)innerIndex >> 5)] & childMask) != 0) {
+            if (innerIndex >= 0x100 || (((uint32_t*)((Struct_140c30a50_listShape_h*)listShape)->enabledChildren)[((uint64_t)innerIndex >> 5)] & childMask) != 0) {
                 ++index;
                 *cursor++ = innerIndex;
             }
@@ -210,17 +210,17 @@ extern "C" int* sub_140c30a50(Struct_140c30a50_a1* self /* src: GUESS (medium) *
 
     Struct_140c30a50_v20* monitorTls = (Struct_140c30a50_v20*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140c30a50_v21* timerCommand = (Struct_140c30a50_v21*)monitorTls->timerCommand;
-    if ((uint64_t)timerCommand < monitorTls->unk18) {
-        timerCommand->unk00 = "TtWriteShapeKeys";
+    if ((uint64_t)timerCommand < monitorTls->end) {
+        timerCommand->name = "TtWriteShapeKeys";
         uint64_t t = __rdtsc();
-        timerCommand->unk08 = t;
-        monitorTls->timerCommand = (uint64_t)&timerCommand->unk10;
+        timerCommand->timestamp = t;
+        monitorTls->timerCommand = (uint64_t)&timerCommand->next;
     }
 
     uint64_t* keyBlock = (uint64_t*)shapeKeyConsumer->keyBlock;
     uint32_t* i = (uint32_t*)current;
     while (index > 0) {
-        int curIndex = 0x7E - shapeKeyConsumer->unk10;
+        int curIndex = 0x7E - shapeKeyConsumer->keyCount;
         if (curIndex == 0) {
             hkMemoryRouter* router = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
             hkMemoryAllocator* allocObj = router->heap;
@@ -229,8 +229,8 @@ extern "C" int* sub_140c30a50(Struct_140c30a50_a1* self /* src: GUESS (medium) *
             keyBlock = newBlock;
             *newBlock = 0;
             curIndex = 0x7E;
-            shapeKeyConsumer->unk10 = 0;
-            shapeKeyConsumer->unk18 = (uint64_t)shapeKeyConsumer->keyBlock;
+            shapeKeyConsumer->keyCount = 0;
+            shapeKeyConsumer->previousBlock = (uint64_t)shapeKeyConsumer->keyBlock;
             shapeKeyConsumer->keyBlock = newBlock;
         }
         if (index < curIndex) {
@@ -239,7 +239,7 @@ extern "C" int* sub_140c30a50(Struct_140c30a50_a1* self /* src: GUESS (medium) *
         int64_t count = curIndex;
         for (int64_t j = 0; j < count;) {
             uint32_t val = i[j++];
-            ((uint32_t*)keyBlock)[(shapeKeyConsumer->unk10)++ + 2] = val;
+            ((uint32_t*)keyBlock)[(shapeKeyConsumer->keyCount)++ + 2] = val;
         }
         index -= curIndex;
         i += count;
@@ -247,20 +247,20 @@ extern "C" int* sub_140c30a50(Struct_140c30a50_a1* self /* src: GUESS (medium) *
 
     Struct_140c30a50_v30* firstStream = (Struct_140c30a50_v30*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140c30a50_v31* firstCommand = (Struct_140c30a50_v31*)firstStream->firstCommand;
-    if ((uint64_t)firstCommand < firstStream->unk18) {
-        firstCommand->unk00 = str_Et;
+    if ((uint64_t)firstCommand < firstStream->end) {
+        firstCommand->name = str_Et;
         uint64_t t = __rdtsc();
-        firstCommand->unk08 = t;
-        firstStream->firstCommand = (uint64_t)&firstCommand->unk10;
+        firstCommand->timestamp = t;
+        firstStream->firstCommand = (uint64_t)&firstCommand->next;
     }
 
     Struct_140c30a50_v33* secondStream = (Struct_140c30a50_v33*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140c30a50_v34* secondCommand = (Struct_140c30a50_v34*)secondStream->secondCommand;
-    if ((uint64_t)secondCommand < secondStream->unk18) {
-        secondCommand->unk00 = str_Et;
+    if ((uint64_t)secondCommand < secondStream->end) {
+        secondCommand->name = str_Et;
         uint64_t t = __rdtsc();
-        secondCommand->unk08 = t;
-        secondStream->secondCommand = (uint64_t)&secondCommand->unk10;
+        secondCommand->timestamp = t;
+        secondStream->secondCommand = (uint64_t)&secondCommand->next;
     }
 
     int maskedBits = (keyBytes + 0x7F) & ~0x7F;

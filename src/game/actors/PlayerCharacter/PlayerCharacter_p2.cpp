@@ -152,7 +152,7 @@ namespace {
 // Struct_14074cec0_it_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14074cec0_it_2 {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char next[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14074cec0_it_2) == 0x20, "Struct_14074cec0_it_2 layout");
 }
@@ -224,7 +224,7 @@ namespace {
 // Struct_14074cec0_elem: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14074cec0_elem {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long startTime;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14074cec0_elem) == 0x10, "Struct_14074cec0_elem layout");
 }
@@ -233,7 +233,7 @@ namespace {
 // Struct_14074cec0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14074cec0_p {
     unsigned char _pad_0[0x60];
-    void* unk60;  // 60
+    void* parentCell;  // 60  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14074cec0_p) == 0x68, "Struct_14074cec0_p layout");
 }
@@ -242,12 +242,12 @@ namespace {
 // Struct_14074cec0_it: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14074cec0_it {
     unsigned char _pad_0[0x4];
-    unsigned char unk04[0x4];           // 04  src: SHAPE (embedded object: address only)
-    unsigned int unk08;                 // 08
-    unsigned int unk0C;                 // 0C
-    unsigned int unk10;                 // 10
+    unsigned char mapValue[0x4];           // 04  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned int firstCount;                 // 08  src: GUESS (low)
+    unsigned int secondCount;                 // 0C  src: GUESS (low)
+    unsigned int thirdCount;                 // 10  src: GUESS (low)
     unsigned int unk14;                 // 14
-    unsigned long long unk18;           // 18
+    unsigned long long next;           // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14074cec0_it) == 0x20, "Struct_14074cec0_it layout");
 }
@@ -256,8 +256,8 @@ namespace {
 // Struct_14074cec0_preTransformationData: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14074cec0_preTransformationData {
     unsigned char _pad_0[0x28];
-    unsigned long long unk28;           // 28
-    unsigned char unk30[0x8];           // 30  src: SHAPE (embedded object: address only)
+    unsigned long long savedForm;           // 28  src: GUESS (low)
+    unsigned char savedForms[0x8];           // 30  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_14074cec0_preTransformationData) == 0x38, "Struct_14074cec0_preTransformationData layout");
 }
@@ -388,11 +388,11 @@ static_assert(sizeof(Struct_140745200_state) == 0x1C, "Struct_140745200_state la
 namespace {
 // Struct_14074cec0_arrBB0: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14074cec0_arrBB0 {
-    int unk00;  // 00
+    int capacityFlags;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    char* unk08;  // 08
+    char* entries;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x18];
-    unsigned int unk28;  // 28
+    unsigned int count;  // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x4];
 };
 static_assert(sizeof(Struct_14074cec0_arrBB0) == 0x30, "Struct_14074cec0_arrBB0 layout");
@@ -497,8 +497,8 @@ struct Opaque_1401966e0_arg;
 namespace {
 // Struct_14074cec0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14074cec0_node {
-    void* unk00;                        // 00
-    Struct_14074cec0_node* unk08;       // 08
+    void* stageItem;                        // 00  src: GUESS (medium)
+    Struct_14074cec0_node* next;       // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14074cec0_node) == 0x10, "Struct_14074cec0_node layout");
 }
@@ -2330,13 +2330,13 @@ void PlayerCharacter::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (high) */) {
     BGSSaveGameBuffer_SaveDataEndian(buf, &this->byCharGenFlag, 1u, 1u, 0u);
 
     Struct_14074cec0_arrBB0* arrBB0 = (Struct_14074cec0_arrBB0*)&this->bowDrawTimers;
-    unsigned countBB0 = arrBB0 ? arrBB0->unk28 : 0;
+    unsigned countBB0 = arrBB0 ? arrBB0->count : 0;
     BGSSaveGameBuffer_SaveVariableSizedValue(buf, countBB0, 0, 0);
     for (unsigned idx = 0; idx < countBB0; ++idx) {
-        char* base = (arrBB0->unk00 < 0) ? (char*)&arrBB0->unk08 : arrBB0->unk08;
+        char* base = (arrBB0->capacityFlags < 0) ? (char*)&arrBB0->entries : arrBB0->entries;
         Struct_14074cec0_elem* elem = (Struct_14074cec0_elem*)(base + idx * 0x10);
         BGSSaveGameBuffer_SaveDataEndian(buf, elem, 4u, 4u, 0u);
-        uint64_t elapsed = (uint64_t)GetTickCount() - elem->unk08;
+        uint64_t elapsed = (uint64_t)GetTickCount() - elem->startTime;
         BGSSaveGameBuffer_SaveDataEndian(buf, &elapsed, 8u, 8u, 0u);
     }
 
@@ -2395,7 +2395,7 @@ void PlayerCharacter::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (high) */) {
     if (unk934Ref.p) {
         cellOrWorld = ((TESObjectREFR*)unk934Ref.p)->GetWorldSpace();
         if (!cellOrWorld) {
-            cellOrWorld = (TESWorldSpace*)((Struct_14074cec0_p*)unk934Ref.p)->unk60;
+            cellOrWorld = (TESWorldSpace*)((Struct_14074cec0_p*)unk934Ref.p)->parentCell;
         }
     }
 
@@ -2421,8 +2421,8 @@ void PlayerCharacter::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (high) */) {
 
     unsigned count2 = 0;
     unsigned off2 = buf->StartVariableSizedValue();
-    for (Struct_14074cec0_node* node = (Struct_14074cec0_node*)&this->questLog; node; node = node->unk08) {
-        Struct_1403d0aa0* item = (Struct_1403d0aa0*)node->unk00;
+    for (Struct_14074cec0_node* node = (Struct_14074cec0_node*)&this->questLog; node; node = node->next) {
+        Struct_1403d0aa0* item = (Struct_1403d0aa0*)node->stageItem;
         if (item) {
             TESQuest* owner = (TESQuest*)item->unk18;
             uint16_t wval = TESQuest_GetStageIndexForStageItem(owner, (__int64)item);
@@ -2467,7 +2467,7 @@ void PlayerCharacter::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (high) */) {
         if (tbl) {
             end = tbl + 0x20ULL * this->crimeGoldMap.capacity;
             it = (Struct_14074cec0_it*)tbl;
-            while ((char*)it < end && !it->unk18) {
+            while ((char*)it < end && !it->next) {
                 ++it;
             }
         }
@@ -2481,9 +2481,9 @@ void PlayerCharacter::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (high) */) {
             uint32_t vals[4] = {0, 0, 0, 0};
             if (it) {
                 key = *(uint64_t*)it;
-                vals[0] = it->unk08;
-                vals[1] = it->unk0C;
-                vals[2] = it->unk10;
+                vals[0] = it->firstCount;
+                vals[1] = it->secondCount;
+                vals[2] = it->thirdCount;
                 vals[3] = it->unk14;
             }
             BGSSaveGameBuffer_SaveFormID_39b00(buf, key, 0);
@@ -2493,7 +2493,7 @@ void PlayerCharacter::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (high) */) {
             BGSSaveGameBuffer_SaveDataEndian(buf, &vals[3], 4u, 4u, 0u);
             do {
                 ++it;
-            } while ((char*)it < end && !it->unk18);
+            } while ((char*)it < end && !it->next);
         }
     }
 
@@ -2512,8 +2512,8 @@ void PlayerCharacter::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (high) */) {
         if (tbl) {
             end = tbl + 0x18ULL * this->stolenItemValueMap.capacity;
             it = (Struct_14074cec0_it*)tbl;
-            while ((char*)it < end && !*(uint64_t*)&it->unk10) {
-                it = (Struct_14074cec0_it*)((Struct_14074cec0_it_2*)it)->unk18;
+            while ((char*)it < end && !*(uint64_t*)&it->thirdCount) {
+                it = (Struct_14074cec0_it*)((Struct_14074cec0_it_2*)it)->next;
             }
         }
         uint64_t key = (uint64_t)this;
@@ -2526,14 +2526,14 @@ void PlayerCharacter::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (high) */) {
             uint64_t val = 0;
             if (it) {
                 key = *(uint64_t*)it;
-                val = *(uint64_t*)&it->unk08;
+                val = *(uint64_t*)&it->firstCount;
             }
             BGSSaveGameBuffer_SaveFormID_39b00(buf, key, 0);
             BGSSaveGameBuffer_SaveDataEndian(buf, &val, 4u, 4u, 0u);
             BGSSaveGameBuffer_SaveDataEndian(buf, (char*)&val + 4, 4u, 4u, 0u);
             do {
-                it = (Struct_14074cec0_it*)((Struct_14074cec0_it_2*)it)->unk18;
-            } while ((char*)it < end && !*(uint64_t*)&it->unk10);
+                it = (Struct_14074cec0_it*)((Struct_14074cec0_it_2*)it)->next;
+            } while ((char*)it < end && !*(uint64_t*)&it->thirdCount);
         }
     }
 
@@ -2597,8 +2597,8 @@ void PlayerCharacter::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (high) */) {
         if (tbl) {
             end = tbl + 0x18ULL * this->factionOwnerFriendsMap.capacity;
             it = (Struct_14074cec0_it*)tbl;
-            while ((char*)it < end && !*(uint64_t*)&it->unk10) {
-                it = (Struct_14074cec0_it*)((Struct_14074cec0_it_2*)it)->unk18;
+            while ((char*)it < end && !*(uint64_t*)&it->thirdCount) {
+                it = (Struct_14074cec0_it*)((Struct_14074cec0_it_2*)it)->next;
             }
         }
         uint64_t key = (uint64_t)this;
@@ -2611,15 +2611,15 @@ void PlayerCharacter::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (high) */) {
             uint64_t val = 0;
             if (it) {
                 key = *(uint64_t*)it;
-                val = *(uint64_t*)&it->unk08;
+                val = *(uint64_t*)&it->firstCount;
             }
             BGSSaveGameBuffer_SaveFormID_39b00(buf, key, 0);
             for (int j = 0; j < 4; ++j) {
                 BGSSaveGameBuffer_SaveDataEndian(buf, (char*)&val + j * 2, 2u, 2u, 0u);
             }
             do {
-                it = (Struct_14074cec0_it*)((Struct_14074cec0_it_2*)it)->unk18;
-            } while ((char*)it < end && !*(uint64_t*)&it->unk10);
+                it = (Struct_14074cec0_it*)((Struct_14074cec0_it_2*)it)->next;
+            } while ((char*)it < end && !*(uint64_t*)&it->thirdCount);
         }
     }
 
@@ -2657,8 +2657,8 @@ void PlayerCharacter::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (high) */) {
         if (tbl) {
             end = tbl + 0x18ULL * this->currentSayOnceInfosMap.capacity;
             it = (Struct_14074cec0_it*)tbl;
-            while ((char*)it < end && !*(uint64_t*)&it->unk10) {
-                it = (Struct_14074cec0_it*)((Struct_14074cec0_it_2*)it)->unk18;
+            while ((char*)it < end && !*(uint64_t*)&it->thirdCount) {
+                it = (Struct_14074cec0_it*)((Struct_14074cec0_it_2*)it)->next;
             }
         }
         uint32_t key = (uint32_t)(uintptr_t)((char*)this);
@@ -2671,14 +2671,14 @@ void PlayerCharacter::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (high) */) {
             uint64_t val = 0;
             if (it) {
                 key = *(uint32_t*)it;
-                val = *(uint64_t*)it->unk04;
+                val = *(uint64_t*)it->mapValue;
             }
             BGSSaveGameBuffer_SaveFormID_39a80(buf, key, 0);
             BGSSaveGameBuffer_SaveDataEndian(buf, &val, 4u, 4u, 0u);
             BGSSaveGameBuffer_SaveDataEndian(buf, (char*)&val + 4, 4u, 4u, 0u);
             do {
-                it = (Struct_14074cec0_it*)((Struct_14074cec0_it_2*)it)->unk18;
-            } while ((char*)it < end && !*(uint64_t*)&it->unk10);
+                it = (Struct_14074cec0_it*)((Struct_14074cec0_it_2*)it)->next;
+            } while ((char*)it < end && !*(uint64_t*)&it->thirdCount);
         }
     }
 
@@ -2706,9 +2706,9 @@ void PlayerCharacter::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (high) */) {
         for (int j = 0; j < 4; ++j) {
             BGSSaveGameBuffer_SaveFormID_39b00(buf, ((unsigned long long*)this->preTransformationData)[j], 0);
         }
-        BGSSaveGameBuffer_SaveFormID_39b00(buf, ((Struct_14074cec0_preTransformationData*)this->preTransformationData)->unk28, 0);
+        BGSSaveGameBuffer_SaveFormID_39b00(buf, ((Struct_14074cec0_preTransformationData*)this->preTransformationData)->savedForm, 0);
         for (int j = 0; j < 2; ++j) {
-            BGSSaveGameBuffer_SaveFormID_39b00(buf, *(unsigned long long*)((char*)((Struct_14074cec0_preTransformationData*)this->preTransformationData)->unk30 + j * 8), 0);
+            BGSSaveGameBuffer_SaveFormID_39b00(buf, *(unsigned long long*)((char*)((Struct_14074cec0_preTransformationData*)this->preTransformationData)->savedForms + j * 8), 0);
         }
         BGSSaveGameBuffer_SaveFormID_39b00(buf, (unsigned long long)this->preTransformationData->unk20, 0);
     }

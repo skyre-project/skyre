@@ -20,7 +20,7 @@ namespace {
 // Struct_1404d4b20_newBuckets: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404d4b20_newBuckets {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404d4b20_newBuckets) == 0x18, "Struct_1404d4b20_newBuckets layout");
 }
@@ -29,7 +29,7 @@ namespace {
 // Struct_1404d4b20_oldEntry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404d4b20_oldEntry {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404d4b20_oldEntry) == 0x18, "Struct_1404d4b20_oldEntry layout");
 }
@@ -47,7 +47,7 @@ namespace {
 // Struct_1404d4b20_candidate: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404d4b20_candidate {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404d4b20_candidate) == 0x18, "Struct_1404d4b20_candidate layout");
 }
@@ -56,7 +56,7 @@ namespace {
 // Struct_1404d4b20_home: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404d4b20_home {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404d4b20_home) == 0x18, "Struct_1404d4b20_home layout");
 }
@@ -65,7 +65,7 @@ namespace {
 // Struct_1404d4b20_spare: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404d4b20_spare {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404d4b20_spare) == 0x18, "Struct_1404d4b20_spare layout");
 }
@@ -77,9 +77,9 @@ struct Struct_1404d4b20_prev;
 namespace {
 // Struct_1404d4b20_bucket: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404d4b20_bucket {
-    unsigned int unk00;  // 00
+    unsigned int key;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0xC];
-    Struct_1404d4b20_prev* unk10;  // 10
+    Struct_1404d4b20_prev* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404d4b20_bucket) == 0x18, "Struct_1404d4b20_bucket layout");
 }
@@ -115,7 +115,7 @@ extern "C" void* sub_1404d4b20(clib::BSTScatterTableBody* table /* src: GUESS (m
     table->free = newCapacity;
     table->good = newCapacity;
     if (newBuckets && newCapacity) {
-        unsigned long long* slot = &newBuckets->unk10;  // src: GUESS (medium)
+        unsigned long long* slot = &newBuckets->next;  // src: GUESS (medium)
         do {
             *slot = 0;
             slot += 3;
@@ -126,14 +126,14 @@ extern "C" void* sub_1404d4b20(clib::BSTScatterTableBody* table /* src: GUESS (m
         Struct_1404d4b20_oldEntry* oldEntry = (Struct_1404d4b20_oldEntry*)oldBuckets;  // src: GUESS (medium)
         for (; oldCapacity; ++oldEntry) {
             --oldCapacity;
-            if (oldEntry->unk10) {
+            if (oldEntry->next) {
                 unsigned hash;  // src: GUESS (low)
                 BSCRC32_CRC_4Bytes(&hash, *(unsigned*)oldEntry);
                 char* buckets = (char*)table->entries;  // src: GUESS (medium)
                 if (buckets) {
                     int mask = table->capacity - 1;  // src: GUESS (medium)
                     Struct_1404d4b20_bucket* bucket = (Struct_1404d4b20_bucket*)&((Struct_Holder_cap_el*)buckets)[(hash & (unsigned)mask)];  // src: GUESS (medium)
-                    if (bucket->unk10) {
+                    if (bucket->next) {
                         int spareCount = table->free;  // src: GUESS (low)
                         Struct_1404d4b20_spare* spare = 0;  // src: GUESS (low)
                         if (spareCount) {
@@ -143,48 +143,48 @@ extern "C" void* sub_1404d4b20(clib::BSTScatterTableBody* table /* src: GUESS (m
                                 probeIdx = (unsigned)mask & (probeIdx - 1);
                                 table->good = probeIdx;
                                 candidate = (Struct_1404d4b20_candidate*)&((Struct_Holder_cap_el*)buckets)[probeIdx];
-                                if (candidate->unk10)
+                                if (candidate->next)
                                     candidate = (Struct_1404d4b20_candidate*)spare;
                                 spare = (Struct_1404d4b20_spare*)candidate;
                             } while (!candidate);
                             table->free = spareCount - 1;
                         }
                         unsigned hash2;  // src: GUESS (low)
-                        BSCRC32_CRC_4Bytes(&hash2, bucket->unk00);
+                        BSCRC32_CRC_4Bytes(&hash2, bucket->key);
                         Struct_1404d4b20_home* home = (Struct_1404d4b20_home*)&((Struct_Holder_cap_el*)buckets)[(hash2 & (unsigned)(table->capacity - 1))];  // src: GUESS (low)
                         if ((char*)bucket == (char*)home) {
                             if (spare) {
                                 copy16(spare, oldEntry);
-                                spare->unk10 = oldEntry->unk10;
-                                spare->unk10 = (unsigned long long)bucket->unk10;
-                                *(char**)&bucket->unk10 = (char*)spare;
+                                spare->next = oldEntry->next;
+                                spare->next = (unsigned long long)bucket->next;
+                                *(char**)&bucket->next = (char*)spare;
                             } else {
                                 *sub_1000000000001a1() = 0x16;
                                 sub_1000000000001a3();
-                                *(unsigned long long*)&bucket->unk10 = 0;
+                                *(unsigned long long*)&bucket->next = 0;
                             }
                         } else {
-                            Struct_1404d4b20_prev_2* prev = (Struct_1404d4b20_prev_2*)home->unk10;  // src: GUESS (low)
+                            Struct_1404d4b20_prev_2* prev = (Struct_1404d4b20_prev_2*)home->next;  // src: GUESS (low)
                             while ((char*)prev != (char*)bucket) {
                                 home = (Struct_1404d4b20_home*)prev;
                                 prev = (Struct_1404d4b20_prev_2*)prev->next;
                             }
                             if (spare) {
                                 copy16(spare, bucket);
-                                spare->unk10 = (unsigned long long)bucket->unk10;
+                                spare->next = (unsigned long long)bucket->next;
                             } else {
                                 *sub_1000000000001a1() = 0x16;
                                 sub_1000000000001a3();
                             }
-                            home->unk10 = (char*)spare;
+                            home->next = (char*)spare;
                             copy16(bucket, oldEntry);
-                            *(unsigned long long*)&bucket->unk10 = oldEntry->unk10;
-                            *(unsigned long long*)&bucket->unk10 = (unsigned long long)table->sentinel;
+                            *(unsigned long long*)&bucket->next = oldEntry->next;
+                            *(unsigned long long*)&bucket->next = (unsigned long long)table->sentinel;
                         }
                     } else {
                         copy16(bucket, oldEntry);
-                        *(unsigned long long*)&bucket->unk10 = oldEntry->unk10;
-                        *(unsigned long long*)&bucket->unk10 = (unsigned long long)table->sentinel;
+                        *(unsigned long long*)&bucket->next = oldEntry->next;
+                        *(unsigned long long*)&bucket->next = (unsigned long long)table->sentinel;
                         --*(int*)&table->free;
                     }
                 }

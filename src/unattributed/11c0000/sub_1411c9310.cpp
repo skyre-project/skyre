@@ -9,7 +9,7 @@ namespace {
 // Struct_1411c9310_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411c9310_refObj {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1411c9310_refObj) == 0x10, "Struct_1411c9310_refObj layout");
@@ -19,7 +19,7 @@ namespace {
 // Struct_1411c9310_unk28: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1411c9310_unk28 {
     unsigned char _pad_0[0x10];
-    Struct_1411c9310_refObj* unk10;  // 10
+    Struct_1411c9310_refObj* heldRef;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1411c9310_unk28) == 0x18, "Struct_1411c9310_unk28 layout");
 }
@@ -48,8 +48,8 @@ extern "C" void sub_1411c9310(Struct_14021eab0* pool /* src: GUESS (medium) */) 
     Struct_140218000* nextInChain2;  // src: GUESS (low) next block in chain
     if (base->unk30) {
         do {
-            Struct_1411c9310_refObj* refObj = ((Struct_1411c9310_unk28*)base->unk28)->unk10;  // src: GUESS (medium) refcounted owner
-            if (refObj && _InterlockedExchangeAdd((volatile long*)&refObj->unk08, -1) == 1)
+            Struct_1411c9310_refObj* refObj = ((Struct_1411c9310_unk28*)base->unk28)->heldRef;  // src: GUESS (medium) refcounted owner
+            if (refObj && _InterlockedExchangeAdd((volatile long*)&refObj->refCount, -1) == 1)
                 ((PolymorphicObject*)refObj)->DeletingDtor(1);
             *(char**)&base->unk28 += 0x38;
             Struct_140218000* cur = base->unk00;  // src: GUESS (medium) current block

@@ -20,7 +20,7 @@ namespace {
 // Struct_140ea7b40_p: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_140ea7b40_p {
     unsigned char _pad_0[0x2];
-    unsigned char unk02[0x6];  // 02  src: SHAPE (embedded object: address only)
+    unsigned char firmwareVersion[0x6];  // 02  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_8[0x1E0];
 };
 static_assert(sizeof(Struct_140ea7b40_p) == 0x1E8, "Struct_140ea7b40_p layout");
@@ -30,7 +30,7 @@ namespace {
 // Struct_140ea7b40_entry: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_140ea7b40_entry {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int padHandle;  // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     unsigned long long unk10;  // 10
     unsigned char _pad_18[0x8];
@@ -104,7 +104,7 @@ extern "C" void* sub_140ea7b40(const Struct_140ea7b40_a1* descriptor /* src: GUE
         if (*(uint64_t*)((char*)p - 0x22) != 0) {
             if (scePad_IsWirelessAdaptor(*(uint16_t*)((char*)p - 2), *(uint16_t*)p)) {
                 ++count1;
-            } else if (scePad_IsSupportedDevice(*(uint16_t*)((char*)p - 2), *(uint16_t*)p, *(uint32_t*)p->unk02)) {
+            } else if (scePad_IsSupportedDevice(*(uint16_t*)((char*)p - 2), *(uint16_t*)p, *(uint32_t*)p->firmwareVersion)) {
                 ++count2;
             }
         }
@@ -129,7 +129,7 @@ extern "C" void* sub_140ea7b40(const Struct_140ea7b40_a1* descriptor /* src: GUE
                     memset(mem, 0, byte_size);
                     wcsncpy_s(*(wchar_t**)entry, count, path, -1);
                     result = entry;
-                    entry->unk08 = idx + 1;
+                    entry->padHandle = idx + 1;
                     entry->unk10 = (const uint64_t)descriptor->unk10;
                     entry->unk20 = (const uint16_t)descriptor->unk20;
                     entry->unk22 = (const uint16_t)descriptor->unk22;

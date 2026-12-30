@@ -260,7 +260,7 @@ namespace {
 // Struct_140710480_pkgData: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140710480_pkgData {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* targetCriteria;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140710480_pkgData) == 0x10, "Struct_140710480_pkgData layout");
 }
@@ -269,9 +269,9 @@ namespace {
 // Struct_140710480_tgtRef: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140710480_tgtRef {
     unsigned char _pad_0[0x1A];
-    unsigned char unk1A;  // 1A
+    unsigned char formType;  // 1A  src: GUESS (medium)
     unsigned char _pad_1B[0xD];
-    unsigned int unk28;  // 28
+    unsigned int refCount;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140710480_tgtRef) == 0x2C, "Struct_140710480_tgtRef layout");
 }
@@ -280,11 +280,11 @@ namespace {
 // Struct_140710480_hi: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140710480_hi {
     unsigned char _pad_0[0x2A8];
-    float unk2A8;  // 2A8
+    float delayTimer;  // 2A8  src: GUESS (low)
     unsigned char _pad_2AC[0x19C];
-    short unk448;                       // 448
-    short unk44A;                       // 44A
-    short unk44C;                       // 44C
+    short shotsFired;                       // 448  src: GUESS (medium)
+    short shotsToFire;                       // 44A  src: GUESS (medium)
+    short volleyCount;                       // 44C  src: GUESS (medium)
     unsigned char _pad_44E[0x2];
 };
 static_assert(sizeof(Struct_140710480_hi) == 0x450, "Struct_140710480_hi layout");
@@ -294,14 +294,14 @@ namespace {
 // Struct_140710480_pd: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140710480_pd {
     unsigned char _pad_0[0x1B];
-    unsigned char unk1B;                // 1B
-    unsigned char unk1C;                // 1C
-    unsigned char unk1D;                // 1D
-    unsigned short unk1E;               // 1E
+    unsigned char hasFireCheck;                // 1B  src: GUESS (low)
+    unsigned char isRandomBurst;                // 1C  src: GUESS (low)
+    unsigned char isRepeating;                // 1D  src: GUESS (low)
+    unsigned short volleyLimit;               // 1E  src: GUESS (medium)
     unsigned short loCount;               // 20  src: GUESS (low)
     unsigned short hiCount;               // 22  src: GUESS (low)
-    float unk24;                        // 24
-    float unk28;                        // 28
+    float minDelay;                        // 24  src: GUESS (medium)
+    float maxDelay;                        // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140710480_pd) == 0x2C, "Struct_140710480_pd layout");
 }
@@ -310,8 +310,8 @@ namespace {
 // Struct_140710480_high: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140710480_high {
     unsigned char _pad_0[0x44A];
-    short unk44A;                       // 44A
-    short unk44C;                       // 44C
+    short shotsToFire;                       // 44A  src: GUESS (medium)
+    short volleyCount;                       // 44C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140710480_high) == 0x44E, "Struct_140710480_high layout");
 }
@@ -320,7 +320,7 @@ namespace {
 // Struct_140710480_weapon: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140710480_weapon {
     unsigned char _pad_0[0x19D];
-    unsigned char unk19D;  // 19D
+    unsigned char weaponType;  // 19D  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140710480_weapon) == 0x19E, "Struct_140710480_weapon layout");
 }
@@ -329,8 +329,8 @@ namespace {
 // Struct_140710480_w: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140710480_w {
     unsigned char _pad_0[0x19D];
-    signed char unk19D;                 // 19D
-    unsigned char unk19E;               // 19E
+    signed char weaponType;                 // 19D  src: GUESS (medium)
+    unsigned char weaponFlags;               // 19E  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140710480_w) == 0x19F, "Struct_140710480_w layout");
 }
@@ -375,7 +375,7 @@ namespace {
 // Struct_1407121d0_acquireObject: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407121d0_acquireObject {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* itemForm;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407121d0_acquireObject) == 0x10, "Struct_1407121d0_acquireObject layout");
 }
@@ -384,11 +384,11 @@ namespace {
 // Struct_1407121d0_hi: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407121d0_hi {
     unsigned char _pad_0[0x140];
-    unsigned int unk140;                // 140
-    unsigned int unk144;                // 144
+    unsigned int firstHeadTarget;                // 140  src: GUESS (low)
+    unsigned int secondHeadTarget;                // 144  src: GUESS (low)
     unsigned char _pad_148[0x10];
-    unsigned char unk158;               // 158
-    unsigned char unk159;               // 159
+    unsigned char hasFirstHeadTarget;               // 158  src: GUESS (low)
+    unsigned char hasSecondHeadTarget;               // 159  src: GUESS (low)
     unsigned char _pad_15A[0x2];
 };
 static_assert(sizeof(Struct_1407121d0_hi) == 0x15C, "Struct_1407121d0_hi layout");
@@ -486,8 +486,8 @@ namespace {
 // Struct_140710480_center: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140710480_center {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x18];          // 28  src: SHAPE (embedded object: address only)
-    void* unk40;                        // 40
+    unsigned char refCount[0x18];          // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    void* baseForm;                        // 40  src: GUESS (medium)
     unsigned char _pad_48[0x8];
     float heading;  // 50  src: GUESS (low)
     unsigned char _pad_54[0x4];
@@ -499,7 +499,7 @@ namespace {
 // Struct_140710480_hi2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140710480_hi2 {
     unsigned char _pad_0[0x44A];
-    short unk44A;  // 44A
+    short shotsToFire;  // 44A  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140710480_hi2) == 0x44C, "Struct_140710480_hi2 layout");
 }
@@ -517,7 +517,7 @@ namespace {
 // Struct_140710480_tgtSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140710480_tgtSlot {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int targetHandle;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140710480_tgtSlot) == 0xC, "Struct_140710480_tgtSlot layout");
 }
@@ -536,7 +536,7 @@ namespace {
 struct Struct_1407121d0_base {
     unsigned char _pad_0[0x8];
     unsigned char unk08[0x1C];          // 08  src: SHAPE (embedded object: address only)
-    unsigned int unk24;                 // 24
+    unsigned int packageFlags;                 // 24  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407121d0_base) == 0x28, "Struct_1407121d0_base layout");
 }
@@ -645,9 +645,9 @@ namespace {
 // Struct_140710480_other: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140710480_other {
     unsigned char _pad_0[0x54];
-    float unk54;                        // 54
-    float unk58;                        // 58
-    float unk5C;                        // 5C
+    float positionX;                        // 54  src: GUESS (medium)
+    float positionY;                        // 58  src: GUESS (medium)
+    float positionZ;                        // 5C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140710480_other) == 0x60, "Struct_140710480_other layout");
 }
@@ -1502,8 +1502,8 @@ struct RequestPtr {
 namespace {
 // Struct_1407121d0_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1407121d0_list {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* headItem;                        // 00  src: GUESS (medium)
+    void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407121d0_list) == 0x10, "Struct_1407121d0_list layout");
 }
@@ -3225,7 +3225,7 @@ bool AIProcess::ProcessUseWeapon_High(Actor* actor /* src: GUESS (medium) (a2 in
         goto release_handles;
     }
 
-    if (center && center->unk40 == pXMarkerHeading && !*(unsigned char*)&self_->middleHigh->aimingTarget) {
+    if (center && center->baseForm == pXMarkerHeading && !*(unsigned char*)&self_->middleHigh->aimingTarget) {
         float heading = center->heading;  // src: GUESS (medium) (package heading)
         float diff = NormAngle(heading - ((float (*)(char*, int))vt((char*)actor)[0x520 / 8])((char*)actor, 0));  // src: GUESS (medium) (angle to heading)
         float limit = fCombatAngleTolerance * kFloat_0p01745329;  // src: GUESS (medium) (max aim error in radians)
@@ -3257,7 +3257,7 @@ bool AIProcess::ProcessUseWeapon_High(Actor* actor /* src: GUESS (medium) (a2 in
     {
         Struct_140710480_tgtSlot* tgtSlot = (Struct_140710480_tgtSlot*)this->GetInstanceDataThatIsRunning();  // src: GUESS (medium) (target slot in high-process)
         if (tgtSlot) {
-            unsigned h = tgtSlot->unk08;  // src: GUESS (low) (handle)
+            unsigned h = tgtSlot->targetHandle;  // src: GUESS (low) (handle)
             char* tmp = nullptr;  // src: GUESS (low) (resolved ref)
             BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&h, &tmp);
             RefAssign(tgtRef, tmp);
@@ -3266,10 +3266,10 @@ bool AIProcess::ProcessUseWeapon_High(Actor* actor /* src: GUESS (medium) (a2 in
         }
         if (!tgtRef) {
             if (center) {
-                _InterlockedIncrement((volatile long*)&center->unk28);
+                _InterlockedIncrement((volatile long*)&center->refCount);
                 tgtRef = (char*)center;
             }
-            PackageTargetCriteria* src = (PackageTargetCriteria*)pkgData->unk08;  // src: GUESS (low) (package target data)
+            PackageTargetCriteria* src = (PackageTargetCriteria*)pkgData->targetCriteria;  // src: GUESS (low) (package target data)
             if (src) {
                 unsigned t = PackageTarget_GetTargType((char*)src);  // src: GUESS (low) (target kind)
                 if (t == 0) {
@@ -3285,14 +3285,14 @@ bool AIProcess::ProcessUseWeapon_High(Actor* actor /* src: GUESS (medium) (a2 in
             }
             if (tgtSlot) {
                 unsigned h;  // src: GUESS (low) (handle)
-                if (tgtRef && (((Struct_140710480_tgtRef*)tgtRef)->unk28 & 0x3FF) == 0)
+                if (tgtRef && (((Struct_140710480_tgtRef*)tgtRef)->refCount & 0x3FF) == 0)
                     h = BSUntypedPointerHandle_16_10_hNull;
                 else {
                     unsigned tmpH;  // src: GUESS (low) (handle)
                     CreateRefHandle(&tmpH, (TESObjectREFR*)tgtRef);
                     h = tmpH;
                 }
-                tgtSlot->unk08 = h;
+                tgtSlot->targetHandle = h;
             }
         }
     }
@@ -3374,34 +3374,34 @@ bool AIProcess::ProcessUseWeapon_High(Actor* actor /* src: GUESS (medium) (a2 in
     {
         char* hi = (char*)self_->high;  // src: GUESS (medium) (high-process data)
         Struct_140710480_pd* pd = (Struct_140710480_pd*)pkgData;  // src: GUESS (medium) (package data)
-        if (!(((Struct_140710480_hi*)hi)->unk44A > 0) && weapon) {
-            ((Struct_140710480_hi*)hi)->unk44A = 1;
-            if (pd && pd->unk1C) {
+        if (!(((Struct_140710480_hi*)hi)->shotsToFire > 0) && weapon) {
+            ((Struct_140710480_hi*)hi)->shotsToFire = 1;
+            if (pd && pd->isRandomBurst) {
                 unsigned hiCnt = pd->hiCount;  // src: GUESS (medium) (volley max)
                 unsigned loCnt = pd->loCount;  // src: GUESS (medium) (volley min)
                 int n = BSRandom_UnsignedInt(GetSharedRandomGenerator(), hiCnt - loCnt) + loCnt;  // src: GUESS (low) (rolled volley size)
                 Struct_140710480_hi2* highState = (Struct_140710480_hi2*)self_->high;  // src: GUESS (low) (high-process data)
                 if (!(n > 0))
-                    n = highState->unk44A;
-                highState->unk44A = n;
+                    n = highState->shotsToFire;
+                highState->shotsToFire = n;
             }
         }
         hi = (char*)self_->high;
-        short shots = ((Struct_140710480_hi*)hi)->unk44A;  // src: GUESS (medium) (shots left in volley)
-        if (shots > 0 && ((Struct_140710480_hi*)hi)->unk448 >= shots) {
-            ++((Struct_140710480_hi*)hi)->unk44C;
-            ((Struct_140710480_high*)self_->high)->unk44A = -1;
+        short shots = ((Struct_140710480_hi*)hi)->shotsToFire;  // src: GUESS (medium) (shots left in volley)
+        if (shots > 0 && ((Struct_140710480_hi*)hi)->shotsFired >= shots) {
+            ++((Struct_140710480_hi*)hi)->volleyCount;
+            ((Struct_140710480_high*)self_->high)->shotsToFire = -1;
             *(short*)&self_->high->procedureUseCount = 0;
             unsigned char wt;  // src: GUESS (low) (weapon type)
-            if (weapon && (wt = ((Struct_140710480_weapon*)weapon)->unk19D, (unsigned char)(wt - 7) <= 2) &&
-                ((unsigned char)(wt - 7) & 0xFD) != 0 && !pd->unk1D &&
-                ((Struct_140710480_high*)self_->high)->unk44C >= (int)pd->unk1E) {
+            if (weapon && (wt = ((Struct_140710480_weapon*)weapon)->weaponType, (unsigned char)(wt - 7) <= 2) &&
+                ((unsigned char)(wt - 7) & 0xFD) != 0 && !pd->isRepeating &&
+                ((Struct_140710480_high*)self_->high)->volleyCount >= (int)pd->volleyLimit) {
                 ((void (*)(char*, bool))vt((char*)actor)[0x530 / 8])((char*)actor, false);
                 ActorEquipManager_UnequipObject(ActorEquipManager_pInstance, (long long)actor, (long long)weapon, 0, 1, 0, 1, 0, 1, 0, 0);
                 *(int*)&self_->high->actionDelayTimer = 0;
-            } else if (pd->unk1C) {
+            } else if (pd->isRandomBurst) {
                 *(float*)&self_->high->actionDelayTimer =
-                    BSRandom_Float(pd->unk24, pd->unk28);
+                    BSRandom_Float(pd->minDelay, pd->maxDelay);
             }
         }
     }
@@ -3467,10 +3467,10 @@ bool AIProcess::ProcessUseWeapon_High(Actor* actor /* src: GUESS (medium) (a2 in
     // ---- aim / line of fire ----
     {
         char* hi = (char*)self_->high;  // src: GUESS (medium) (high-process data)
-        ok = 0.0f >= ((Struct_140710480_hi*)hi)->unk2A8;
+        ok = 0.0f >= ((Struct_140710480_hi*)hi)->delayTimer;
         if (ok) {
             Struct_140710480_pd* pd = (Struct_140710480_pd*)pkgData;  // src: GUESS (medium) (package data)
-            if (!pd->unk1D && ((Struct_140710480_hi*)hi)->unk44C >= (int)pd->unk1E) {
+            if (!pd->isRepeating && ((Struct_140710480_hi*)hi)->volleyCount >= (int)pd->volleyLimit) {
                 ::AIProcess_CleanUpAfterProcessUseWeapon((char*)this, (char*)actor);
                 this->AddToProcedureIndexRunning(actor, 2);
                 ret = true;
@@ -3480,7 +3480,7 @@ bool AIProcess::ProcessUseWeapon_High(Actor* actor /* src: GUESS (medium) (a2 in
                 ok = this->AimAtTarget(actor, (TESObjectREFR*)tgtRef, 0, SettingF(Setting_fAIUseWeaponToleranceDegrees) * kFloat_0p01745329) != 0;
             if (ok) {
                 if (TESPackage_GetPackageSecondLocation((char*)pkg) && tgtRef) {
-                    char* tActor = ((Struct_140710480_tgtRef*)tgtRef)->unk1A == 0x3E ? tgtRef : nullptr;  // src: GUESS (medium) (target as actor)
+                    char* tActor = ((Struct_140710480_tgtRef*)tgtRef)->formType == 0x3E ? tgtRef : nullptr;  // src: GUESS (medium) (target as actor)
                     if (!tActor) {
                         ok = false;
                         goto check_alive;
@@ -3488,7 +3488,7 @@ bool AIProcess::ProcessUseWeapon_High(Actor* actor /* src: GUESS (medium) (a2 in
                     ok = ((bool (*)(char*, char*, char*, void*, float, bool))vt((char*)pkg)[0x1E0 / 8])(
                         (char*)pkg, tActor, (char*)actor, nullptr, kFloat_Neg1, false);
                 }
-                if (ok && pd->unk1B) {
+                if (ok && pd->hasFireCheck) {
                     float range = actor->GetDistanceSqFromReference((TESObjectREFR*)tgtRef, false, false);  // src: GUESS (medium) (line-of-fire range)
                     for (unsigned i = 0; i < ((ProcessLists*)ProcessLists_pInstance)->highActorHandles.size; ++i)  // src: GUESS (medium) (nearby actor index)
                     {
@@ -3501,9 +3501,9 @@ bool AIProcess::ProcessUseWeapon_High(Actor* actor /* src: GUESS (medium) (a2 in
                             continue;
                         }
                         float d[3];  // src: GUESS (low) (offset to other actor)
-                        d[0] = other->unk54 - actor->data.location.x;
-                        d[1] = other->unk58 - actor->data.location.y;
-                        d[2] = other->unk5C - actor->data.location.z;
+                        d[0] = other->positionX - actor->data.location.x;
+                        d[1] = other->positionY - actor->data.location.y;
+                        d[2] = other->positionZ - actor->data.location.z;
                         float sq = d[1] * d[1] + d[0] * d[0] + d[2] * d[2];  // src: GUESS (low) (squared distance)
                         if (sq >= range) {
                             RefRelease((char*)other);
@@ -3543,11 +3543,11 @@ check_alive:
         unsigned roll = BSRandom_UnsignedInt(GetSharedRandomGenerator(), 0xFFFFFFFF) % 100;  // src: GUESS (medium) (percent roll for attack choice)
         int action = 0xFF;  // src: GUESS (medium) (attack action id, 0xFF = none)
         Struct_140710480_w* w = (Struct_140710480_w*)EquippedWeapon((char*)this);  // src: GUESS (medium) (equipped weapon)
-        if (w && w->unk19D >= 7) {
+        if (w && w->weaponType >= 7) {
             HighProcessData* hi = self_->high;  // src: GUESS (medium) (high-process data)
             if (hi && (*(short*)&hi->animAction) != -1 && (unsigned)((*(short*)&hi->animAction) - 2) > 5)
                 goto notify;
-            if (w->unk19E & 2) {
+            if (w->weaponFlags & 2) {
                 unsigned char r = AIProcess_GetAutomaticShotsToFire((char*)this, actor);  // src: GUESS (low) (result flag)
                 if (!r)
                     goto notify;
@@ -3560,7 +3560,7 @@ check_alive:
             else if (sub_1407216c0((char*)this))
                 action = 0x61;
             if (ReturnFalse_9fa30((char*)actor, action))
-                sub_1407274a0((char*)this, (char*)(unsigned long long)((w->unk19E >> 1) & 1));
+                sub_1407274a0((char*)this, (char*)(unsigned long long)((w->weaponFlags >> 1) & 1));
             goto notify;
         }
         if (!Actor_IsPathingComplete(actor))
@@ -3573,7 +3573,7 @@ check_alive:
                 goto notify;
             }
             char* tActor = nullptr;  // src: GUESS (medium) (target as actor)
-            if (tgtRef && ((Struct_140710480_tgtRef*)tgtRef)->unk1A == 0x3E)
+            if (tgtRef && ((Struct_140710480_tgtRef*)tgtRef)->formType == 0x3E)
                 tActor = tgtRef;
             if (tActor && (int)roll >= 0x28 && (Actor_GetAttackState(tActor) == 2 || Actor_GetAttackState(tActor) == 4)) {
                 ReturnFalse_9fa40((char*)actor, true);
@@ -3952,7 +3952,7 @@ void AIProcess::ProcessEscort_High(Actor* actor /* src: GUESS (high) */) {
             char* r = nullptr;
             BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)slot, (Struct_14017be10*)&r);
             if (r == (char*)actor)
-                entry = (Struct_140710480*)TESObjectREFR_GetInventoryItem(actor, ((Struct_1407121d0_acquireObject*)this->acquireObject)->unk08, 0);
+                entry = (Struct_140710480*)TESObjectREFR_GetInventoryItem(actor, ((Struct_1407121d0_acquireObject*)this->acquireObject)->itemForm, 0);
             if (r)
                 ReleaseRef_1407121d0(r);
         }
@@ -3973,15 +3973,15 @@ void AIProcess::ProcessEscort_High(Actor* actor /* src: GUESS (high) */) {
             }
             Struct_1407121d0_hi* hi = (Struct_1407121d0_hi*)this->high;
             if (hi) {
-                hi->unk140 = BSUntypedPointerHandle_16_10_hNull;
-                hi->unk158 = 0;
+                hi->firstHeadTarget = BSUntypedPointerHandle_16_10_hNull;
+                hi->hasFirstHeadTarget = 0;
                 HighProcessData_RefreshHeadTrackTarget((char*)hi);
                 hi = (Struct_1407121d0_hi*)this->high;
                 if (hi) {
                     Opaque_1407121d0_old* old = nullptr;
-                    BSPointerHandleManagerInterface_GetSmartPointer(&hi->unk144, (Struct_14017be10*)&old);
-                    hi->unk144 = BSUntypedPointerHandle_16_10_hNull;
-                    hi->unk159 = 0;
+                    BSPointerHandleManagerInterface_GetSmartPointer(&hi->secondHeadTarget, (Struct_14017be10*)&old);
+                    hi->secondHeadTarget = BSUntypedPointerHandle_16_10_hNull;
+                    hi->hasSecondHeadTarget = 0;
                     HighProcessData_RefreshHeadTrackTarget((char*)hi);
                     if (old)
                         ReleaseRef_1407121d0((char*)old);
@@ -4114,10 +4114,10 @@ void AIProcess::ProcessEscort_High(Actor* actor /* src: GUESS (high) */) {
                     (((int (*)(PackageTargetCriteria* p))PackageTarget_GetTargObjectType)(pkgLoc) >= 0x10 && ((int (*)(PackageTargetCriteria* p))PackageTarget_GetTargObjectType)(pkgLoc) <= 0x14)) {
                     for (;;) {
                         Struct_1407121d0_list* list = (Struct_1407121d0_list*)&this->objects;
-                        if (!list->unk08 && !list->unk00)
+                        if (!list->next && !list->headItem)
                             break;
                         void** cur = (void**)&this->acquireObject;
-                        *cur = list->unk00;
+                        *cur = list->headItem;
                         HighProcessData_RemoveNodeByKey(list, (s64*)cur, nullptr, nullptr);
                         unsigned h = *(unsigned int*)*cur;
                         this->SetTarget(actor, &h);
@@ -4138,7 +4138,7 @@ void AIProcess::ProcessEscort_High(Actor* actor /* src: GUESS (high) */) {
                     }
                     Struct_1407121d0_base* base = (Struct_1407121d0_base*)(this->currentPackage.package ? (char*)&this->currentPackage : nullptr);
                     bool notFlag = true;
-                    if (base && ((base->unk24 >> 0x15) & 1))
+                    if (base && ((base->packageFlags >> 0x15) & 1))
                         notFlag = false;
                     TESNPC_InitDefaultWorn(actor->data.objectReference, actor, true, notFlag, false, true);
                 }

@@ -48,7 +48,7 @@ static_assert(offsetof(Struct_14115d0b0_node, unk2A) == 0x2A, "unk2A");
 // Struct_14115d0b0_entry: one slot of the traversal stack; src: SHAPE (unk<offset>)
 struct Struct_14115d0b0_entry {
     Struct_14115d0b0_node node;         // 00
-    void* unk30;                        // 30  node data looked up from the tree
+    void* nodeData;                        // 30  node data looked up from the tree  src: GUESS (medium)
     int side;                           // 38  which half of the id buffer holds its rays  // src: GUESS (confidence: medium)
     int count;                          // 3C  number of ray ids  // src: GUESS (confidence: high)
 };
@@ -58,9 +58,9 @@ static_assert(offsetof(Struct_14115d0b0_entry, side) == 0x38, "side");
 // Struct_14115d0b0_tree: the tree; src: SHAPE (unk<offset>)
 struct Struct_14115d0b0_tree {
     unsigned char _pad_0[0x10];
-    Struct_14115d0b0_node* unk10;  // 10  root node  // src: GUESS (confidence: medium)
+    Struct_14115d0b0_node* root;  // 10  root node  // src: GUESS (confidence: medium); name src: GUESS (medium)
     unsigned char _pad_18[0x8];
-    std::uint64_t unk20;  // 20  node storage passed to the lookup
+    std::uint64_t nodeStorage;  // 20  node storage passed to the lookup  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14115d0b0_tree) == 0x28, "Struct_14115d0b0_tree layout");
 
@@ -147,14 +147,14 @@ extern "C" void sub_14115d0b0(Struct_14115d0b0_tree* tree /* src: GUESS (high) *
     int size = 1;
     if (stack)
         stack[0].node.unk28 = 0;
-    const Struct_14115d0b0_node* root = tree->unk10;
+    const Struct_14115d0b0_node* root = tree->root;
     stack[0].node.unk00 = root->unk00;
     stack[0].node.unk10 = root->unk10;
     static_cast<volatile std::uint32_t&>(stack[0].node.unk20Low) = root->unk20Low;
     stack[0].node.unk20 = root->unk20;
     stack[0].node.unk28 = root->unk28;
     stack[0].node.unk2A = root->unk2A;
-    stack[0].unk30 = nullptr;
+    stack[0].nodeData = nullptr;
     stack[0].side = 0;
     stack[0].count = count;
 
@@ -176,7 +176,7 @@ extern "C" void sub_14115d0b0(Struct_14115d0b0_tree* tree /* src: GUESS (high) *
         const int count0 = counts[0];
         const int count1 = counts[1];
         alignas(16) int outCount[2];  // ids sent to each child; side by side and 16-aligned like retail
-        sub_14115dd90(tree, &current.node, current.unk30, rays, collectors, scratch, commands, filter, fractions,
+        sub_14115dd90(tree, &current.node, current.nodeData, rays, collectors, scratch, commands, filter, fractions,
                       &ids[side * kIdsPerSide + counts[side]], numIds, kStackEntries - size, kIdsPerSide - count0,
                       kIdsPerSide - count1, &ids[count0], &outCount[0], &ids[kIdsPerSide + count1], &outCount[1],
                       &children[0], &children[1]);
@@ -186,14 +186,14 @@ extern "C" void sub_14115d0b0(Struct_14115d0b0_tree* tree /* src: GUESS (high) *
         if (outCount[0]) {
             Struct_14115d0b0_entry* entry = PushEntry(stack, size);
             CopyNode(entry->node, children[0]);
-            entry->unk30 = hkAabbTreeNodeManager_getNode_Size48(&tree->unk20, current.node.unk20Words[1]);
+            entry->nodeData = hkAabbTreeNodeManager_getNode_Size48(&tree->nodeStorage, current.node.unk20Words[1]);
             entry->side = 0;
             entry->count = outCount[0];
         }
         if (outCount[1]) {
             Struct_14115d0b0_entry* entry = PushEntry(stack, size);
             CopyNode(entry->node, children[1]);
-            entry->unk30 = current.node.unk2A == 0x7FFF ? nullptr : hkAabbTreeNodeManager_getNode_Size48(&tree->unk20, current.node.unk2A);
+            entry->nodeData = current.node.unk2A == 0x7FFF ? nullptr : hkAabbTreeNodeManager_getNode_Size48(&tree->nodeStorage, current.node.unk2A);
             entry->side = 1;
             entry->count = outCount[1];
         }

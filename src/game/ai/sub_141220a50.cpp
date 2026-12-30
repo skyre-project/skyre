@@ -8,7 +8,7 @@ namespace {
 // Struct_141220a50_cur_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141220a50_cur_2 {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141220a50_cur_2) == 0x18, "Struct_141220a50_cur_2 layout");
 }
@@ -17,7 +17,7 @@ namespace {
 // Struct_141220a50_cand: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141220a50_cand {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141220a50_cand) == 0x18, "Struct_141220a50_cand layout");
 }
@@ -38,10 +38,10 @@ struct Struct_141220a50_cur;
 namespace {
 // Struct_141220a50_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141220a50_cur {
-    char unk00;  // 00
+    char key;  // 00  src: GUESS (medium)
     unsigned char _pad_1[0x7];
-    unsigned long long unk08;           // 08
-    Struct_141220a50_cur* unk10;        // 10
+    unsigned long long mappedName;           // 08  src: GUESS (medium)
+    Struct_141220a50_cur* next;        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141220a50_cur) == 0x18, "Struct_141220a50_cur layout");
 }
@@ -61,8 +61,8 @@ namespace {
 struct Struct_141220a50_bucket {
     char keyChar;  // 00  src: GUESS (low)
     unsigned char _pad_1[0x7];
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
-    Struct_141220a50_bucket* unk10;     // 10
+    unsigned char mappedName[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    Struct_141220a50_bucket* next;     // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141220a50_bucket) == 0x18, "Struct_141220a50_bucket layout");
 }
@@ -88,14 +88,14 @@ extern "C" char sub_141220a50(Opaque_141220a50_mapObj* mapObj /* src: GUESS (low
         unsigned long long bucketIdx = hash & (unsigned)bucketMask;  // src: GUESS (medium)
         Struct_141220a50_bucket* bucket = (Struct_141220a50_bucket*)(buckets + 0x18 * bucketIdx);  // src: GUESS (medium)
         char keyChar = *key;  // src: GUESS (medium)
-        if (bucket->unk10) {
+        if (bucket->next) {
             Struct_141220a50_cur* node = (Struct_141220a50_cur*)bucket;  // src: GUESS (medium)
             do {
-                if (node->unk00 == keyChar) {
-                    BSFixedString_assign_b11e0(&node->unk08, value);
+                if (node->key == keyChar) {
+                    BSFixedString_assign_b11e0(&node->mappedName, value);
                     return 1;
                 }
-                node = node->unk10;
+                node = node->next;
             } while ((char*)node != (char*)self_->unk10);
             int freeCount = self_->unk08;  // src: GUESS (medium)
             Struct_141220a50_cur* freeNode = 0;  // src: GUESS (medium)
@@ -109,7 +109,7 @@ extern "C" char sub_141220a50(Opaque_141220a50_mapObj* mapObj /* src: GUESS (low
                 freeIdx = (unsigned)bucketMask & (freeIdx - 1);
                 self_->unk0C = freeIdx;
                 cand = (Struct_141220a50_cand*)(buckets + 0x18ULL * freeIdx);
-                if (cand->unk10)
+                if (cand->next)
                     cand = (Struct_141220a50_cand*)freeNode;
                 freeNode = (Struct_141220a50_cur*)cand;
             } while (!cand);
@@ -118,30 +118,30 @@ extern "C" char sub_141220a50(Opaque_141220a50_mapObj* mapObj /* src: GUESS (low
             BSCRC32_GenerateCRC_e2510(&newHash, (char*)bucket, 1);
             Struct_141220a50_homeBucket* homeBucket = (Struct_141220a50_homeBucket*)(buckets + 0x18ULL * ((unsigned)newHash & (unsigned)(self_->unk04 - 1)));  // src: GUESS (medium)
             if ((char*)bucket == (char*)homeBucket) {
-                char* nextOfBucket = (char*)bucket->unk10;  // src: GUESS (medium)
-                freeNode->unk00 = *key;
-                BSFixedString_ctor_b1040(&freeNode->unk08, value);
-                *(char**)&freeNode->unk10 = nextOfBucket;
-                *(char**)&bucket->unk10 = (char*)freeNode;
+                char* nextOfBucket = (char*)bucket->next;  // src: GUESS (medium)
+                freeNode->key = *key;
+                BSFixedString_ctor_b1040(&freeNode->mappedName, value);
+                *(char**)&freeNode->next = nextOfBucket;
+                *(char**)&bucket->next = (char*)freeNode;
             } else {
                 // Occupant belongs to another chain: move it to the free slot and relink its predecessor.
                 Struct_141220a50_cur_2* cur;  // src: GUESS (medium)
-                for (cur = (Struct_141220a50_cur_2*)homeBucket->freeNode; (char*)cur != (char*)bucket; cur = (Struct_141220a50_cur_2*)cur->unk10)
+                for (cur = (Struct_141220a50_cur_2*)homeBucket->freeNode; (char*)cur != (char*)bucket; cur = (Struct_141220a50_cur_2*)cur->next)
                     homeBucket = (Struct_141220a50_homeBucket*)cur;
                 _mm_storeu_si128((__m128i*)freeNode, _mm_loadu_si128((const __m128i*)bucket));
-                *(char**)&freeNode->unk10 = (char*)bucket->unk10;
+                *(char**)&freeNode->next = (char*)bucket->next;
                 homeBucket->freeNode = (char*)freeNode;
                 char* headNext = (char*)self_->unk10;  // src: GUESS (medium)
                 bucket->keyChar = *key;
-                BSFixedString_ctor_b1040(&bucket->unk08, value);
-                *(char**)&bucket->unk10 = headNext;
+                BSFixedString_ctor_b1040(&bucket->mappedName, value);
+                *(char**)&bucket->next = headNext;
             }
             return 1;
         } else {
             char* oldHead = (char*)self_->unk10;  // src: GUESS (medium)
             bucket->keyChar = keyChar;
-            BSFixedString_ctor_b1040(&bucket->unk08, value);
-            *(char**)&bucket->unk10 = oldHead;
+            BSFixedString_ctor_b1040(&bucket->mappedName, value);
+            *(char**)&bucket->next = oldHead;
             --*(int*)&self_->unk08;
             return 1;
         }

@@ -5,11 +5,11 @@
 namespace {
 // Struct_1414524f0_d: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414524f0_d {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
-    unsigned long long unk18;           // 18
-    unsigned char unk20;                // 20
+    unsigned long long heapBegin;           // 00  src: GUESS (low)
+    unsigned long long heapEnd;           // 08  src: GUESS (low)
+    unsigned long long heapCapacity;           // 10  src: GUESS (low)
+    unsigned long long length;           // 18  src: GUESS (medium)
+    unsigned char inlineChars;                // 20  src: GUESS (medium)
     unsigned char _pad_21[0x7];
 };
 static_assert(sizeof(Struct_1414524f0_d) == 0x28, "Struct_1414524f0_d layout");
@@ -18,11 +18,11 @@ static_assert(sizeof(Struct_1414524f0_d) == 0x28, "Struct_1414524f0_d layout");
 namespace {
 // Struct_1414524f0_s: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414524f0_s {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
-    unsigned long long unk18;           // 18
-    unsigned char unk20;                // 20
+    unsigned long long heapBegin;           // 00  src: GUESS (low)
+    unsigned long long heapEnd;           // 08  src: GUESS (low)
+    unsigned long long heapCapacity;           // 10  src: GUESS (low)
+    unsigned long long length;           // 18  src: GUESS (medium)
+    unsigned char inlineChars;                // 20  src: GUESS (medium)
     unsigned char _pad_21[0x7];
 };
 static_assert(sizeof(Struct_1414524f0_s) == 0x28, "Struct_1414524f0_s layout");
@@ -33,29 +33,29 @@ extern "C" void FixedString_Append_53610(long long* self, const char* text, unsi
 extern "C" long long* sub_1414524f0(long long* self, long long* other /* src: GUESS (medium) */) {
     Struct_1414524f0_d* d = (Struct_1414524f0_d*)self;
     Struct_1414524f0_s* s = (Struct_1414524f0_s*)other;
-    d->unk00 = 0;
-    d->unk08 = 0;
-    d->unk10 = 0;
-    d->unk18 = 0;
-    d->unk20 = 0;
-    d->unk08 = d->unk00;
+    d->heapBegin = 0;
+    d->heapEnd = 0;
+    d->heapCapacity = 0;
+    d->length = 0;
+    d->inlineChars = 0;
+    d->heapEnd = d->heapBegin;
     try {
-        if (s->unk10 == s->unk00) {
-            FixedString_Append_53610(self, (const char*)&s->unk20, s->unk18);
+        if (s->heapCapacity == s->heapBegin) {
+            FixedString_Append_53610(self, (const char*)&s->inlineChars, s->length);
         } else {
             if (self != other) {
-                d->unk00 = s->unk00;
-                d->unk08 = s->unk08;
-                d->unk10 = s->unk10;
-                s->unk00 = 0;
-                s->unk08 = 0;
-                s->unk10 = 0;
+                d->heapBegin = s->heapBegin;
+                d->heapEnd = s->heapEnd;
+                d->heapCapacity = s->heapCapacity;
+                s->heapBegin = 0;
+                s->heapEnd = 0;
+                s->heapCapacity = 0;
             }
-            d->unk18 = s->unk18;
+            d->length = s->length;
         }
     } catch (...) { throw; }
-    s->unk18 = 0;
-    s->unk20 = 0;
-    s->unk08 = s->unk00;
+    s->length = 0;
+    s->inlineChars = 0;
+    s->heapEnd = s->heapBegin;
     return self;
 }

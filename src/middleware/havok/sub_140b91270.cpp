@@ -14,7 +14,7 @@ namespace {
 // Struct_140b91270_col_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140b91270_col_h {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20
+    unsigned char shapeKeys[0x8];  // 20  src: GUESS (medium)
 };
 }
 
@@ -22,7 +22,7 @@ namespace {
 // Struct_140b91270_buf: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b91270_buf {
     unsigned char _pad_0[0x200];
-    unsigned char unk200[0x8];  // 200  src: SHAPE (embedded object: address only)
+    unsigned char end[0x8];  // 200  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140b91270_buf) == 0x208, "Struct_140b91270_buf layout");
 }
@@ -31,7 +31,7 @@ namespace {
 // Struct_140b91270_unk18: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b91270_unk18 {
     unsigned char _pad_0[0x20];
-    void* unk20;  // 20
+    void* moppCode;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b91270_unk18) == 0x28, "Struct_140b91270_unk18 layout");
 }
@@ -40,8 +40,8 @@ namespace {
 // Struct_140b91270_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b91270_a1 {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x10];          // 30  src: SHAPE (embedded object: address only)
-    unsigned char unk40[0x8];           // 40  src: SHAPE (embedded object: address only)
+    unsigned char rayStart[0x10];          // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char rayEnd[0x8];           // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b91270_a1) == 0x48, "Struct_140b91270_a1 layout");
 }
@@ -50,7 +50,7 @@ namespace {
 // Struct_140b91270_unk18_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b91270_unk18_2 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char offset[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b91270_unk18_2) == 0x18, "Struct_140b91270_unk18_2 layout");
 }
@@ -59,7 +59,7 @@ namespace {
 // Struct_140b91270_unk68: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b91270_unk68 {
     unsigned char _pad_0[0x40];
-    int unk40;  // 40
+    int shapeKeyDepth;  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b91270_unk68) == 0x44, "Struct_140b91270_unk68 layout");
 }
@@ -68,7 +68,7 @@ namespace {
 // Struct_140b91270_unk70: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b91270_unk70 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int hitFraction;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b91270_unk70) == 0xC, "Struct_140b91270_unk70 layout");
 }
@@ -77,9 +77,9 @@ namespace {
 // Struct_140b91270_col: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b91270_col {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int hitFraction;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x2C];
-    int unk40;  // 40
+    int shapeKeyDepth;  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b91270_col) == 0x44, "Struct_140b91270_col layout");
 }
@@ -88,7 +88,7 @@ namespace {
 // Struct_140b91270_collector: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b91270_collector {
     unsigned char _pad_0[0x40];
-    int unk40;  // 40
+    int shapeKeyDepth;  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b91270_collector) == 0x44, "Struct_140b91270_collector layout");
 }
@@ -275,7 +275,7 @@ extern "C" void sub_140b91270(Struct_140b91060* a1, StateBlock* a2, const uint8_
 
         case 0xC:
             a5 = (((int)b1 << 8) | (int)b2) << 9;
-            a3 = (const uint8_t*)((Struct_140b91270_unk18*)ctx->unk18)->unk20 + a5;
+            a3 = (const uint8_t*)((Struct_140b91270_unk18*)ctx->unk18)->moppCode + a5;
             continue;
 
         case 0xD:
@@ -465,9 +465,9 @@ extern "C" void sub_140b91270(Struct_140b91060* a1, StateBlock* a2, const uint8_
                     __m128 vf = _mm_set_ps1(hitFrac);
                     __m128 hitPos = _mm_sub_ps(
                         _mm_add_ps(
-                            _mm_mul_ps(_mm_sub_ps(kVec4_1_copy2, vf), *(__m128*)((Struct_140b91270_a1*)a1)->unk30),
-                            _mm_mul_ps(*(__m128*)((Struct_140b91270_a1*)a1)->unk40, vf)),
-                        *(__m128*)((Struct_140b91270_unk18_2*)a1->unk18)->unk10);
+                            _mm_mul_ps(_mm_sub_ps(kVec4_1_copy2, vf), *(__m128*)((Struct_140b91270_a1*)a1)->rayStart),
+                            _mm_mul_ps(*(__m128*)((Struct_140b91270_a1*)a1)->rayEnd, vf)),
+                        *(__m128*)((Struct_140b91270_unk18_2*)a1->unk18)->offset);
                     a4->p1 = hitPos;
                     __m128 scaled = _mm_mul_ps(_mm_set_ps1(state->scale), hitPos);
                     a4->p1 = scaled;
@@ -495,9 +495,9 @@ extern "C" void sub_140b91270(Struct_140b91060* a1, StateBlock* a2, const uint8_
                     __m128 vf = _mm_set_ps1(hitFrac);
                     __m128 hitPos = _mm_sub_ps(
                         _mm_add_ps(
-                            _mm_mul_ps(_mm_sub_ps(kVec4_1_copy2, vf), *(__m128*)((Struct_140b91270_a1*)a1)->unk30),
-                            _mm_mul_ps(*(__m128*)((Struct_140b91270_a1*)a1)->unk40, vf)),
-                        *(__m128*)((Struct_140b91270_unk18_2*)a1->unk18)->unk10);
+                            _mm_mul_ps(_mm_sub_ps(kVec4_1_copy2, vf), *(__m128*)((Struct_140b91270_a1*)a1)->rayStart),
+                            _mm_mul_ps(*(__m128*)((Struct_140b91270_a1*)a1)->rayEnd, vf)),
+                        *(__m128*)((Struct_140b91270_unk18_2*)a1->unk18)->offset);
                     a4->p1 = hitPos;
                     __m128 scaled = _mm_mul_ps(_mm_set_ps1(state->scale), hitPos);
                     a4->p1 = scaled;
@@ -628,7 +628,7 @@ extern "C" void sub_140b91270(Struct_140b91060* a1, StateBlock* a2, const uint8_
             uint32_t shapeKey = (keyOff + state->baseKey) | (a1->unk88 & ((a5 >> 9) << 8));
             hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
             Struct_140b91270_buf* buf = (Struct_140b91270_buf*)tls->stack.cur;
-            char* nextCur = (char*)&buf->unk200;
+            char* nextCur = (char*)&buf->end;
             if (tls->stack.slabSize < 0x200 || nextCur > (char*)tls->stack.end) {
                 buf = (Struct_140b91270_buf*)hkLifoAllocator_allocateFromNewSlab((Lifo*)tls, 0x200);
             } else {
@@ -643,21 +643,21 @@ extern "C" void sub_140b91270(Struct_140b91060* a1, StateBlock* a2, const uint8_
             bool allow = true;
             if (filter) {
                 uint8_t* resPtr = (*(uint8_t*(__fastcall**)(void*, uint8_t*, char*, void*, void*, uint32_t))(*(char**)filter))(
-                    filter, &b3_local, (char*)((Struct_140b91270_a1*)a1)->unk30, childShape, a1->unk80, shapeKey);
+                    filter, &b3_local, (char*)((Struct_140b91270_a1*)a1)->rayStart, childShape, a1->unk80, shapeKey);
                 allow = (*resPtr != 0);
             }
             if (allow) {
                 Struct_140b91270_collector* collector = (Struct_140b91270_collector*)a1->unk68;
                 if (collector) {
-                    ++collector->unk40;
+                    ++collector->shapeKeyDepth;
                     (*(void(__fastcall**)(void*, uint8_t*, char*, char*))(*(char**)childShape + 0x40))(
-                        childShape, &b3_local, (char*)((Struct_140b91270_a1*)a1)->unk30, (char*)a1->unk68);
-                    --((Struct_140b91270_unk68*)a1->unk68)->unk40;
+                        childShape, &b3_local, (char*)((Struct_140b91270_a1*)a1)->rayStart, (char*)a1->unk68);
+                    --((Struct_140b91270_unk68*)a1->unk68)->shapeKeyDepth;
                     if (b3_local) {
                         Struct_140b91270_col* col = (Struct_140b91270_col*)a1->unk68;
                         a1->unk60 = b3_local;
-                        *(int32_t*)&a1->unk64 = col->unk10;
-                        ((uint32_t*)((Struct_140b91270_col_h*)col)->unk20)[col->unk40] = shapeKey;
+                        *(int32_t*)&a1->unk64 = col->hitFraction;
+                        ((uint32_t*)((Struct_140b91270_col_h*)col)->shapeKeys)[col->shapeKeyDepth] = shapeKey;
                     }
                 } else {
                     void* castCollector = a1->unk70;
@@ -674,13 +674,13 @@ extern "C" void sub_140b91270(Struct_140b91060* a1, StateBlock* a2, const uint8_
                     rayCtx->shape = childShape;
                     rayCtx->key = shapeKey;
                     (*(void(__fastcall**)(void*, char*, void*, void*))(*(char**)childShape + 0x48))(
-                        childShape, (char*)((Struct_140b91270_a1*)a1)->unk30, rayCtx, castCollector);
-                    *(int32_t*)&a1->unk64 = ((Struct_140b91270_unk70*)a1->unk70)->unk08;
+                        childShape, (char*)((Struct_140b91270_a1*)a1)->rayStart, rayCtx, castCollector);
+                    *(int32_t*)&a1->unk64 = ((Struct_140b91270_unk70*)a1->unk70)->hitFraction;
                 }
             }
 
             hkMemoryRouter* tlsEnd = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-            if (tlsEnd->stack.slabSize < 0x200 || (char*)&buf->unk200 != (char*)tlsEnd->stack.cur || (char*)tlsEnd->stack.firstNonLifoEnd == (char*)buf) {
+            if (tlsEnd->stack.slabSize < 0x200 || (char*)&buf->end != (char*)tlsEnd->stack.cur || (char*)tlsEnd->stack.firstNonLifoEnd == (char*)buf) {
                 hkLifoAllocator_slowBlockFree((Arena*)tlsEnd, (char*)buf, 0x200);
             } else {
                 tlsEnd->stack.cur = buf;
@@ -727,7 +727,7 @@ extern "C" void sub_140b91270(Struct_140b91060* a1, StateBlock* a2, const uint8_
 
         case 0x70:
             a5 = ((((int)b1 << 8) + (int)b2 << 8) + (int)b3_local << 8) + (int)a3[4];
-            a3 = (const uint8_t*)((Struct_140b91270_unk18*)ctx->unk18)->unk20 + a5;
+            a3 = (const uint8_t*)((Struct_140b91270_unk18*)ctx->unk18)->moppCode + a5;
             continue;
 
         default:

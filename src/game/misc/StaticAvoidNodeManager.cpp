@@ -252,17 +252,17 @@ namespace {
 // Struct_1407b60f0_cursor: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407b60f0_cursor {
     unsigned char _pad_0[0x8];
-    char* unk08;                        // 08
-    unsigned long long unk10;           // 10
+    char* mappedEntry;                        // 08  src: GUESS (low)
+    unsigned long long next;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407b60f0_cursor) == 0x18, "Struct_1407b60f0_cursor layout");
 }
 namespace {
 // Struct_1407b60f0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407b60f0_entry {
-    void* unk00;  // 00
+    void* items;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int itemCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1407b60f0_entry) == 0x18, "Struct_1407b60f0_entry layout");
@@ -272,15 +272,15 @@ namespace {
 struct Struct_1407b60f0_base {
     unsigned char _pad_0[0x8];
     void* unk08;                        // 08
-    unsigned long long unk10;           // 10
+    unsigned long long next;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407b60f0_base) == 0x18, "Struct_1407b60f0_base layout");
 }
 namespace {
 // Struct_1407b60f0_guardObj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1407b60f0_guardObj {
-    int unk00;                          // 00
-    int unk04;                          // 04
+    int owningThread;                          // 00  src: GUESS (medium)
+    int lockCount;                          // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407b60f0_guardObj) == 0x8, "Struct_1407b60f0_guardObj layout");
 }
@@ -291,8 +291,8 @@ struct Struct_1407b60f0_self {
     unsigned int count;                 // 24  src: GUESS (low)
     unsigned long long unk28;           // 28
     unsigned char _pad_30[0x10];
-    unsigned long long unk40;           // 40
-    unsigned long unk48;                // 48
+    unsigned long long entries;           // 40  src: GUESS (medium)
+    unsigned long lock;                // 48  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407b60f0_self) == 0x50, "Struct_1407b60f0_self layout");
 }
@@ -599,17 +599,17 @@ int StaticAvoidNodeManager::Clear() {
     SKD_FN(1407b60f0);
     Struct_1407b60f0_self* self /* src: GUESS (high) */ = (Struct_1407b60f0_self*)this;
     Struct_1407b60f0_guardObj* lockObj = 0;  // src: GUESS (medium) (BSAutoLock target, owner-thread lock)
-    ((void* (*)(void* guard, void* lock))BSAutoLock_BSSpinLock_ctor)(&lockObj, &self->unk48);
+    ((void* (*)(void* guard, void* lock))BSAutoLock_BSSpinLock_ctor)(&lockObj, &self->lock);
     unsigned long long cursor = 0, slotsEnd = 0;  // src: GUESS (medium) (scan range over slots)
-    unsigned long long slotBase = self->unk40;  // src: GUESS (medium)
+    unsigned long long slotBase = self->entries;  // src: GUESS (medium)
     char found;  // src: GUESS (low)
     if (slotBase) {
         slotsEnd = slotBase + 0x18ull * self->count;
         found = 0;
-        cursor = self->unk40;
+        cursor = self->entries;
         do {
             if (cursor >= slotsEnd) break;
-            if (((Struct_1407b60f0_cursor*)cursor)->unk10)
+            if (((Struct_1407b60f0_cursor*)cursor)->next)
                 found = 1;
             else
                 cursor += 0x18;
@@ -619,24 +619,24 @@ int StaticAvoidNodeManager::Clear() {
     Struct_1407b60f0_base* oldBuf = 0;  // src: GUESS (low)
     int endTag = 0;  // src: GUESS (low)
     for (;;) {
-        unsigned long long base = self->unk40;  // src: GUESS (medium)
+        unsigned long long base = self->entries;  // src: GUESS (medium)
         if (base) {
             endTag = base + 0x18ull * self->count;
-            oldBuf = (Struct_1407b60f0_base*)self->unk40;
+            oldBuf = (Struct_1407b60f0_base*)self->entries;
         } else {
             endTag = 0;
             oldBuf = 0;
         }
         if (cursor == (unsigned long long)endTag) break;
-        if (cursor) entry = (Struct_1407b60f0_entry*)((Struct_1407b60f0_cursor*)cursor)->unk08;
+        if (cursor) entry = (Struct_1407b60f0_entry*)((Struct_1407b60f0_cursor*)cursor)->mappedEntry;
         if (entry) {
             char* entryLock;  // src: GUESS (low)
-            if (entry->unk00) {
+            if (entry->items) {
                 BSTArrayHeapAllocator_Deallocate(entry);
-                entryLock = (char*)&entry->unk10;
-                entry->unk10 = 0;
+                entryLock = (char*)&entry->itemCount;
+                entry->itemCount = 0;
             } else {
-                entryLock = (char*)&entry->unk10;
+                entryLock = (char*)&entry->itemCount;
             }
             BSTArrayBase_dtor_e0ca0(entryLock);
             BSTArrayHeapAllocator_dtor(entry);
@@ -644,12 +644,12 @@ int StaticAvoidNodeManager::Clear() {
         }
         do {
             cursor += 0x18;
-        } while (cursor < slotsEnd && !((Struct_1407b60f0_cursor*)cursor)->unk10);
+        } while (cursor < slotsEnd && !((Struct_1407b60f0_cursor*)cursor)->next);
     }
     if (oldBuf) {
         int count = self->count;  // src: GUESS (medium)
         if (count) {
-            unsigned long long* slot = &oldBuf->unk10;  // src: GUESS (medium)
+            unsigned long long* slot = &oldBuf->next;  // src: GUESS (medium)
             do {
                 --count;
                 if (*slot) {
@@ -660,12 +660,12 @@ int StaticAvoidNodeManager::Clear() {
             } while (count);
         }
     base_reload: {
-        Struct_1407b60f0_base* bufToFree = (Struct_1407b60f0_base*)self->unk40;  // src: GUESS (medium)
+        Struct_1407b60f0_base* bufToFree = (Struct_1407b60f0_base*)self->entries;  // src: GUESS (medium)
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         endTag = 0;
         MemoryManager_Instance_cbuffer.Deallocate(bufToFree, false);
-        self->unk40 = 0;
+        self->entries = 0;
     }
     }
     self->count = 0;
@@ -674,13 +674,13 @@ int StaticAvoidNodeManager::Clear() {
     if (guardObj) {
         _mm_lfence();
         endTag = GetCurrentThreadId();  // owner check: current thread id vs lock owner
-        if (guardObj->unk00 == endTag) {
-            if (guardObj->unk04 == 1) {
-                guardObj->unk00 = 0;
+        if (guardObj->owningThread == endTag) {
+            if (guardObj->lockCount == 1) {
+                guardObj->owningThread = 0;
                 _mm_mfence();
-                endTag = _InterlockedCompareExchange((volatile long*)&guardObj->unk04, 0, 1);
+                endTag = _InterlockedCompareExchange((volatile long*)&guardObj->lockCount, 0, 1);
             } else {
-                _InterlockedDecrement((volatile long*)&guardObj->unk04);
+                _InterlockedDecrement((volatile long*)&guardObj->lockCount);
             }
         }
     }

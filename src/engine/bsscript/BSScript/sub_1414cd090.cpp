@@ -8,8 +8,8 @@ struct BSScript__Stack;
 namespace {
 // Struct_1414cd090_iter: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414cd090_iter {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long current;           // 00  src: GUESS (medium)
+    unsigned long long end;           // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414cd090_iter) == 0x10, "Struct_1414cd090_iter layout");
 }
@@ -39,7 +39,7 @@ extern "C" unsigned long long* sub_1414cd090(clib::BSTScatterTableBody* map /* s
     volatile long* releasedRef;  // src: GUESS (medium)
     char found;  // src: GUESS (medium)
 
-    node = (Struct_1414cd090_node*)iter->unk00;
+    node = (Struct_1414cd090_node*)iter->current;
     if (!node)
         goto L27;
     next = node->unk10;
@@ -86,7 +86,7 @@ extern "C" unsigned long long* sub_1414cd090(clib::BSTScatterTableBody* map /* s
     // Scan forward to the next occupied slot.
     found = 0;
     do {
-        if (node >= (Struct_1414cd090_node*)iter->unk08)
+        if (node >= (Struct_1414cd090_node*)iter->end)
             break;
         if (node->unk10)
             found = 1;
@@ -94,7 +94,7 @@ extern "C" unsigned long long* sub_1414cd090(clib::BSTScatterTableBody* map /* s
             node += 1;
     } while (!found);
 L27:
-    outIter->unk08 = iter->unk08;
-    outIter->unk00 = (unsigned long long)node;
+    outIter->end = iter->end;
+    outIter->current = (unsigned long long)node;
     return (unsigned long long*)outIter;  // src: GUESS (low)
 }

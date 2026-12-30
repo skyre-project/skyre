@@ -7,10 +7,10 @@
 namespace {
 // Struct_141127f70_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141127f70_cur {
-    char* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    char* name;                        // 00  src: GUESS (medium)
+    unsigned int timestamp;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char nextCommand[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_141127f70_cur) == 0x18, "Struct_141127f70_cur layout");
 }
@@ -18,10 +18,10 @@ static_assert(sizeof(Struct_141127f70_cur) == 0x18, "Struct_141127f70_cur layout
 namespace {
 // Struct_141127f70_cur2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141127f70_cur2 {
-    char* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    char* name;                        // 00  src: GUESS (medium)
+    unsigned int timestamp;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char nextCommand[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_141127f70_cur2) == 0x18, "Struct_141127f70_cur2 layout");
 }
@@ -31,17 +31,17 @@ namespace {
 struct Struct_141127f70_a2 {
     unsigned char _pad_0[0x30];
     void* rayIndices;                        // 30  src: GUESS (low)
-    int unk38;                          // 38
-    int unk3C;                          // 3C
+    int octant;                          // 38  src: GUESS (medium)
+    int rayIndexCount;                          // 3C  src: GUESS (medium)
     void* unk40;                        // 40
     void* unk48;                        // 48
-    int unk50;                          // 50
+    int rayCount;                          // 50  src: GUESS (low)
     float unk54;                        // 54
     float unk58;                        // 58
     unsigned char _pad_5C[0x4];
     void* unk60;                        // 60
     void* unk68;                        // 68
-    int unk70;                          // 70
+    int bundleCount;                          // 70  src: GUESS (low)
     unsigned char _pad_74[0x4];
     void* unk78;                        // 78
     int unk80;                          // 80
@@ -54,9 +54,9 @@ namespace {
 // Struct_141127f70_value: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141127f70_value {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long streamCurrent;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long streamEnd;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141127f70_value) == 0x20, "Struct_141127f70_value layout");
 }
@@ -65,9 +65,9 @@ namespace {
 // Struct_141127f70_value2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141127f70_value2 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long streamCurrent;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long streamEnd;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141127f70_value2) == 0x20, "Struct_141127f70_value2 layout");
 }
@@ -82,33 +82,33 @@ struct Opaque_141127f70_p;  // src: SHAPE (opaque placeholder: the pointer is on
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_141127f70(Opaque_141127f70_p* p, Struct_141127f70_a2* bundleJob /* src: GUESS (medium) */) {
     Struct_141127f70_value* value = (Struct_141127f70_value*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_141127f70_cur* cur = (Struct_141127f70_cur*)value->unk08;
-    if ((unsigned long long)cur < value->unk18) {
-        cur->unk00 = "TtCpuAutoRayBundleJob";
+    Struct_141127f70_cur* cur = (Struct_141127f70_cur*)value->streamCurrent;
+    if ((unsigned long long)cur < value->streamEnd) {
+        cur->name = "TtCpuAutoRayBundleJob";
         unsigned long long t = __rdtsc();
-        cur->unk08 = t;
-        value->unk08 = (unsigned long long)&cur->unk10;
+        cur->timestamp = t;
+        value->streamCurrent = (unsigned long long)&cur->nextCommand;
     }
     float x7 = bundleJob->unk58;
     float X = bundleJob->unk54;
-    bundleJob->unk70 = 0;
+    bundleJob->bundleCount = 0;
     bundleJob->unk80 = 0;
     void* rayIndices = bundleJob->rayIndices;
     if (rayIndices)
-        hkpAutoRayBundle_buildBundlesFromIndices(rayIndices, bundleJob->unk3C, bundleJob->unk40, bundleJob->unk48,
-                                                 bundleJob->unk50, X, x7, bundleJob->unk60, bundleJob->unk68,
-                                                 &bundleJob->unk70, bundleJob->unk78, &bundleJob->unk80);
+        hkpAutoRayBundle_buildBundlesFromIndices(rayIndices, bundleJob->rayIndexCount, bundleJob->unk40, bundleJob->unk48,
+                                                 bundleJob->rayCount, X, x7, bundleJob->unk60, bundleJob->unk68,
+                                                 &bundleJob->bundleCount, bundleJob->unk78, &bundleJob->unk80);
     else
-        hkpAutoRayBundle_buildBundlesForOctant(bundleJob->unk38, bundleJob->unk40, bundleJob->unk48,
-                                               bundleJob->unk50, X, x7, bundleJob->unk60, bundleJob->unk68,
-                                               &bundleJob->unk70, bundleJob->unk78, &bundleJob->unk80);
+        hkpAutoRayBundle_buildBundlesForOctant(bundleJob->octant, bundleJob->unk40, bundleJob->unk48,
+                                               bundleJob->rayCount, X, x7, bundleJob->unk60, bundleJob->unk68,
+                                               &bundleJob->bundleCount, bundleJob->unk78, &bundleJob->unk80);
     Struct_141127f70_value2* value2 = (Struct_141127f70_value2*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_141127f70_cur2* cur2 = (Struct_141127f70_cur2*)value2->unk08;
-    if ((unsigned long long)cur2 < value2->unk18) {
-        cur2->unk00 = str_Et;
+    Struct_141127f70_cur2* cur2 = (Struct_141127f70_cur2*)value2->streamCurrent;
+    if ((unsigned long long)cur2 < value2->streamEnd) {
+        cur2->name = str_Et;
         unsigned long long t2 = __rdtsc();
-        cur2->unk08 = t2;
-        value2->unk08 = (unsigned long long)&cur2->unk10;
+        cur2->timestamp = t2;
+        value2->streamCurrent = (unsigned long long)&cur2->nextCommand;
     }
     return hkJobQueue_finishJobAndGetNextJob(p, bundleJob, bundleJob, 0);
 }

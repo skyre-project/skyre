@@ -83,7 +83,7 @@ namespace {
 // Struct_14077d7b0_lo: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14077d7b0_lo {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];           // 08
+    unsigned char refCount[0x8];           // 08  src: GUESS (medium)
 };
 }
 
@@ -112,54 +112,54 @@ namespace {
 // Struct_14077a130_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14077a130_self {
     unsigned char _pad_0[0x1];
-    unsigned char unk01[0x2];           // 01
+    unsigned char runDetection[0x2];           // 01  src: GUESS (low) (field of ProcessLists)
     unsigned char _pad_3[0x1];
-    unsigned int unk04;                 // 04
-    unsigned int unk08;                 // 08
-    unsigned short unk0C;               // 0C
-    unsigned char unk0E;                // 0E
+    unsigned int statdetect;                 // 04  src: GUESS (low) (field of ProcessLists)
+    unsigned int processHigh;                 // 08  src: GUESS (low) (field of ProcessLists)
+    unsigned short runEditorSchedules;               // 0C  src: GUESS (low) (field of ProcessLists)
+    unsigned char updatingLowList;                // 0E  src: GUESS (low) (field of ProcessLists)
     unsigned char _pad_F[0x1];
-    unsigned long long unk10;           // 10
-    unsigned int unk18;                 // 18
+    unsigned long long numberHighActors;           // 10  src: GUESS (low) (field of ProcessLists)
+    unsigned int nextCrimeNumber;                 // 18  src: GUESS (low) (field of ProcessLists)
     unsigned int fRemoveExcessComplexDeadTime;                 // 1C  src: GUESS (low)
-    unsigned long long unk20;           // 20
+    unsigned long long movementSyncSema;           // 20  src: GUESS (low) (field of ProcessLists)
     unsigned int unk28;                 // 28
     unsigned char _pad_2C[0x4];
-    unsigned char unk30[0x18];          // 30
-    unsigned char unk48[0x18];          // 48
-    unsigned char unk60[0x18];          // 60
-    unsigned char unk78[0x18];          // 78
-    unsigned long long unk90;           // 90
+    unsigned char highActorHandles[0x18];          // 30  src: GUESS (low) (field of ProcessLists)
+    unsigned char lowActorHandles[0x18];          // 48  src: GUESS (low) (field of ProcessLists)
+    unsigned char middleHighActorHandles[0x18];          // 60  src: GUESS (low) (field of ProcessLists)
+    unsigned char middleLowActorHandles[0x18];          // 78  src: GUESS (low) (field of ProcessLists)
+    unsigned long long allProcesses;           // 90  src: GUESS (low) (field of ProcessLists)
     unsigned long long unk98;           // 98
     unsigned long long unkA0;           // A0
     unsigned long long unkA8;           // A8
-    unsigned long long unkB0;           // B0
+    unsigned long long globalCrimes;           // B0  src: GUESS (low) (field of ProcessLists)
     unsigned long long unkB8;           // B8
     unsigned long long unkC0;           // C0
     unsigned long long unkC8;           // C8
     unsigned long long unkD0;           // D0
     unsigned long long unkD8;           // D8
     unsigned long long unkE0;           // E0
-    unsigned char unkE8[0x18];          // E8
-    unsigned long long unk100;          // 100
-    unsigned char unk108[0x18];         // 108
-    unsigned long long unk120;          // 120
-    unsigned char unk128[0x18];         // 128
-    unsigned long long unk140;          // 140
-    unsigned long long unk148;          // 148
-    unsigned long long unk150;          // 150
-    unsigned char unk158[0x18];         // 158
-    unsigned int unk170;                // 170
+    unsigned char globalTempEffects[0x18];          // E8  src: GUESS (low) (field of ProcessLists)
+    unsigned long long globalEffectsLock;          // 100  src: GUESS (low) (field of ProcessLists)
+    unsigned char magicEffects[0x18];         // 108  src: GUESS (low) (field of ProcessLists)
+    unsigned long long magicEffectsLock;          // 120  src: GUESS (low) (field of ProcessLists)
+    unsigned char interfaceEffects[0x18];         // 128  src: GUESS (low) (field of ProcessLists)
+    unsigned long long interfaceEffectsLock;          // 140  src: GUESS (low) (field of ProcessLists)
+    unsigned long long referenceMuzzleFlashList;          // 148  src: GUESS (low) (field of ProcessLists)
+    unsigned long long referenceMuzzleFlashListNext;          // 150  src: GUESS (low) (field of ProcessLists)
+    unsigned char tempShouldMoves[0x18];         // 158  src: GUESS (low) (field of ProcessLists)
+    unsigned int aliveActorList;                // 170  src: GUESS (low) (field of ProcessLists)
     unsigned char _pad_174[0x4];
     unsigned long long unk178;          // 178
-    unsigned char unk180[0x18];         // 180
-    unsigned long long unk198;          // 198
-    unsigned char unk1A0[0x18];         // 1A0
-    unsigned char unk1B8[0x18];         // 1B8
-    unsigned long long unk1D0;          // 1D0
-    unsigned long long unk1D8;          // 1D8
-    unsigned int unk1E0;                // 1E0
-    unsigned int unk1E4;                // 1E4
+    unsigned char initPackageLocationsQueue[0x18];         // 180  src: GUESS (low) (field of ProcessLists)
+    unsigned long long packageLocationsQueueLock;          // 198  src: GUESS (low) (field of ProcessLists)
+    unsigned char initAnimPositionQueue[0x18];         // 1A0  src: GUESS (low) (field of ProcessLists)
+    unsigned char syncPositionQueue[0x18];         // 1B8  src: GUESS (low) (field of ProcessLists)
+    unsigned long long playerActionCommentTimer;          // 1D0  src: GUESS (low) (field of ProcessLists)
+    unsigned long long currentLowActor;          // 1D8  src: GUESS (low) (field of ProcessLists)
+    unsigned int currentMiddleLowActor;                // 1E0  src: GUESS (low) (field of ProcessLists)
+    unsigned int runSchedules;                // 1E4  src: GUESS (low) (field of ProcessLists)
 };
 static_assert(sizeof(Struct_14077a130_self) == 0x1E8, "Struct_14077a130_self layout");
 }
@@ -614,7 +614,7 @@ namespace {
 // Struct_14077d7b0_reqRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14077d7b0_reqRef {
     unsigned char _pad_0[0x8];
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14077d7b0_reqRef) == 0xC, "Struct_14077d7b0_reqRef layout");
 }
@@ -623,7 +623,7 @@ namespace {
 struct Struct_14077d7b0_queueIt {
     unsigned char _pad_0[0x8];
     char* pathOwner;                        // 08  src: GUESS (low)
-    char* unk10;                        // 10
+    char* messageQueue;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14077d7b0_queueIt) == 0x18, "Struct_14077d7b0_queueIt layout");
 }
@@ -631,7 +631,7 @@ namespace {
 // Struct_14077d7b0_lock: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14077d7b0_lock {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;                 // 04
+    unsigned int lockCount;                 // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14077d7b0_lock) == 0x8, "Struct_14077d7b0_lock layout");
 }
@@ -639,7 +639,7 @@ namespace {
 // Struct_14077d7b0_pathCtx: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14077d7b0_pathCtx {
     unsigned char _pad_0[0x8];
-    char* unk08;                        // 08
+    char* pathingSolution;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14077d7b0_pathCtx) == 0x10, "Struct_14077d7b0_pathCtx layout");
 }
@@ -647,11 +647,11 @@ namespace {
 // Struct_14077d7b0_curMover: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14077d7b0_curMover {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;                 // 10
+    unsigned int formFlags;                 // 10  src: GUESS (low) (field of Actor)
     unsigned char _pad_14[0x2C];
-    long long unk40;                    // 40
+    long long data;                    // 40  src: GUESS (low) (field of Actor)
     unsigned char _pad_48[0x70];
-    unsigned char unkB8[0x8];           // B8  src: SHAPE (embedded object: address only)
+    unsigned char actorValueOwner[0x8];           // B8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14077d7b0_curMover) == 0xC0, "Struct_14077d7b0_curMover layout");
 }
@@ -659,7 +659,7 @@ namespace {
 // Struct_14077d7b0_pathOwner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14077d7b0_pathOwner {
     unsigned char _pad_0[0x58];
-    unsigned char unk58[0x2A];          // 58  src: SHAPE (embedded object: address only)
+    unsigned char pathingLocation[0x2A];          // 58  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char unk82;                // 82
 };
 static_assert(sizeof(Struct_14077d7b0_pathOwner) == 0x83, "Struct_14077d7b0_pathOwner layout");
@@ -667,7 +667,7 @@ static_assert(sizeof(Struct_14077d7b0_pathOwner) == 0x83, "Struct_14077d7b0_path
 namespace {
 // Struct_14077d7b0_reqRec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14077d7b0_reqRec {
-    unsigned int unk00;                 // 00
+    unsigned int refCount;                 // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x14];
@@ -681,8 +681,8 @@ namespace {
 struct Struct_14077d7b0_newEntry {
     unsigned int flagsSave;                 // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* request;                        // 08  src: GUESS (medium)
+    void* pathResult;                        // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14077d7b0_newEntry) == 0x18, "Struct_14077d7b0_newEntry layout");
 }
@@ -1933,83 +1933,83 @@ char* ProcessLists::Construct_14077a130() {
     SKD_FN(14077a130);
     Struct_14077a130_self* self /* src: GUESS (high) */ = (Struct_14077a130_self*)this;
   ProcessLists_pInstance = (char*)self;
-  (*(unsigned short*)&self->unk01) = 1;
-  self->unk04 = 0;
-  self->unk08 = 0x1010101u;
-  self->unk0C = 1;
-  self->unk0E = 0;
-  self->unk10 = 0;
-  self->unk18 = 0;
-  self->unk20 = (unsigned long long)CreateSemaphoreA(nullptr, 0, 0x28, nullptr);
+  (*(unsigned short*)&self->runDetection) = 1;
+  self->statdetect = 0;
+  self->processHigh = 0x1010101u;
+  self->runEditorSchedules = 1;
+  self->updatingLowList = 0;
+  self->numberHighActors = 0;
+  self->nextCrimeNumber = 0;
+  self->movementSyncSema = (unsigned long long)CreateSemaphoreA(nullptr, 0, 0x28, nullptr);
   self->unk28 = 0;
   {
-    Guard g((char*)&self->unk30);  // src: GUESS (low)
+    Guard g((char*)&self->highActorHandles);  // src: GUESS (low)
     EHCALL(((char* (*)(void* a))BSTArrayHeapAllocator_ctor)(g.p));
     EHCALL(((char* (*)(void* a))BSTArrayBase_ctor)(g.p + 0x10));
   }
   {
-    Guard g((char*)&self->unk48);  // src: GUESS (low)
+    Guard g((char*)&self->lowActorHandles);  // src: GUESS (low)
     EHCALL(((char* (*)(void* a))BSTArrayHeapAllocator_ctor)(g.p));
     EHCALL(((char* (*)(void* a))BSTArrayBase_ctor)(g.p + 0x10));
   }
   {
-    Guard g((char*)&self->unk60);  // src: GUESS (low)
+    Guard g((char*)&self->middleHighActorHandles);  // src: GUESS (low)
     EHCALL(((char* (*)(void* a))BSTArrayHeapAllocator_ctor)(g.p));
     EHCALL(((char* (*)(void* a))BSTArrayBase_ctor)(g.p + 0x10));
   }
   {
-    Guard g((char*)&self->unk78);  // src: GUESS (low)
+    Guard g((char*)&self->middleLowActorHandles);  // src: GUESS (low)
     EHCALL(((char* (*)(void* a))BSTArrayHeapAllocator_ctor)(g.p));
     EHCALL(((char* (*)(void* a))BSTArrayBase_ctor)(g.p + 0x10));
   }
   {
-    Guard g((char*)&self->unkE8);  // src: GUESS (low)
+    Guard g((char*)&self->globalTempEffects);  // src: GUESS (low)
     EHCALL(((char* (*)(void* a))BSTArrayHeapAllocator_ctor)(g.p));
     EHCALL(((char* (*)(void* a))BSTArrayBase_ctor)(g.p + 0x10));
   }
-  self->unk100 = 0;
+  self->globalEffectsLock = 0;
   {
-    Guard g((char*)&self->unk108);  // src: GUESS (low)
+    Guard g((char*)&self->magicEffects);  // src: GUESS (low)
     EHCALL(((char* (*)(void* a))BSTArrayHeapAllocator_ctor)(g.p));
     EHCALL(((char* (*)(void* a))BSTArrayBase_ctor)(g.p + 0x10));
   }
-  self->unk120 = 0;
+  self->magicEffectsLock = 0;
   {
-    Guard g((char*)&self->unk128);  // src: GUESS (low)
+    Guard g((char*)&self->interfaceEffects);  // src: GUESS (low)
     EHCALL(((char* (*)(void* a))BSTArrayHeapAllocator_ctor)(g.p));
     EHCALL(((char* (*)(void* a))BSTArrayBase_ctor)(g.p + 0x10));
   }
-  self->unk140 = 0;
-  self->unk148 = 0;
-  self->unk150 = 0;
+  self->interfaceEffectsLock = 0;
+  self->referenceMuzzleFlashList = 0;
+  self->referenceMuzzleFlashListNext = 0;
   {
-    Guard g((char*)&self->unk158);  // src: GUESS (low)
+    Guard g((char*)&self->tempShouldMoves);  // src: GUESS (low)
     EHCALL(((char* (*)(void* a))BSTArrayHeapAllocator_ctor)(g.p));
     EHCALL(((char* (*)(void* a))BSTArrayBase_ctor)(g.p + 0x10));
   }
-  self->unk170 = 0;
+  self->aliveActorList = 0;
   self->unk178 = 0;
   {
-    Guard g((char*)&self->unk180);  // src: GUESS (low)
+    Guard g((char*)&self->initPackageLocationsQueue);  // src: GUESS (low)
     EHCALL(((char* (*)(void* a))BSTArrayHeapAllocator_ctor)(g.p));
     EHCALL(((char* (*)(void* a))BSTArrayBase_ctor)(g.p + 0x10));
   }
-  self->unk198 = 0;
+  self->packageLocationsQueueLock = 0;
   {
-    Guard g((char*)&self->unk1A0);  // src: GUESS (low)
+    Guard g((char*)&self->initAnimPositionQueue);  // src: GUESS (low)
     EHCALL(((char* (*)(void* a))BSTArrayHeapAllocator_ctor)(g.p));
     EHCALL(((char* (*)(void* a))BSTArrayBase_ctor)(g.p + 0x10));
   }
   {
-    Guard g((char*)&self->unk1B8);  // src: GUESS (low)
+    Guard g((char*)&self->syncPositionQueue);  // src: GUESS (low)
     EHCALL(((char* (*)(void* a))BSTArrayHeapAllocator_ctor)(g.p));
     EHCALL(((char* (*)(void* a))BSTArrayBase_ctor)(g.p + 0x10));
   }
-  self->unk1D0 = 0;
-  self->unk1D8 = 0;
-  self->unk1E0 = 0;
-  self->unk1E4 = 0x10101;
-  self->unkB0 = 0;
+  self->playerActionCommentTimer = 0;
+  self->currentLowActor = 0;
+  self->currentMiddleLowActor = 0;
+  self->runSchedules = 0x10101;
+  self->globalCrimes = 0;
   self->unkB8 = 0;
   self->unkC0 = 0;
   self->unkC8 = 0;
@@ -2017,10 +2017,10 @@ char* ProcessLists::Construct_14077a130() {
   self->unkD8 = 0;
   self->unkE0 = 0;
   self->fRemoveExcessComplexDeadTime = fRemoveExcessComplexDeadTime;
-  self->unk90 = (unsigned long long)(&self->unk30);
-  self->unk98 = (unsigned long long)(&self->unk60);
-  self->unkA0 = (unsigned long long)(&self->unk78);
-  self->unkA8 = (unsigned long long)(&self->unk48);
+  self->allProcesses = (unsigned long long)(&self->highActorHandles);
+  self->unk98 = (unsigned long long)(&self->middleHighActorHandles);
+  self->unkA0 = (unsigned long long)(&self->middleLowActorHandles);
+  self->unkA8 = (unsigned long long)(&self->lowActorHandles);
   QueryPerformanceFrequency((LARGE_INTEGER*)g_ProcessLists_ctor_pLARGE_INTEGER);
   return (char*)self;  // src: GUESS (low)
 }
@@ -2286,21 +2286,21 @@ unsigned long ProcessLists::ProcessInitPackageLocationsQueue_14077d7b0() {
         char* queueEnd = (*(unsigned*)&g_ProcessLists_dtor_BSTArrayBase_2) ? (char*)&((Struct_g_ProcessLists_ProcessInitPackageLocationsQueue_7d7b0_BSTArrayHeapAllocator_el*)(*(char**)&g_ProcessLists_ProcessInitPackageLocationsQueue_7d7b0_BSTArrayHeapAllocator))[(*(unsigned*)&g_ProcessLists_dtor_BSTArrayBase_2)] : 0;  // src: GUESS (medium)
         if ((char*)queueIt == queueEnd)
             break;
-        if (BSActorPathingMessageQueue_TryPop(queueIt->unk10, pathCtx)) {
+        if (BSActorPathingMessageQueue_TryPop(queueIt->messageQueue, pathCtx)) {
             TESObjectREFR* handleOut = 0;  // src: GUESS (medium)
             BSPointerHandleManagerInterface_GetSmartPointer_8ff80((unsigned*)queueIt, (char**)&handleOut);
             Actor* handleObj = (Actor*)handleOut;  // src: GUESS (medium)
             if (handleObj) {
                 Struct_14077d7b0_pathOwner* pathOwner = (Struct_14077d7b0_pathOwner*)queueIt->pathOwner;  // src: GUESS (medium)
                 if ((pathOwner->unk82 & 2) == 0) {
-                    PathingCell* ownerRef = (PathingCell*)(*(char**)BSPathingLocation_GetCell((char*)&pathOwner->unk58));  // src: GUESS (low)
+                    PathingCell* ownerRef = (PathingCell*)(*(char**)BSPathingLocation_GetCell((char*)&pathOwner->pathingLocation));  // src: GUESS (low)
                     long long cellArgA = 0;  // src: GUESS (low)
                     long long cellArgB = 0;  // src: GUESS (low)
                     if (ownerRef) {
                         cellArgA = (long long)ownerRef->GetCell();
                         cellArgB = (long long)PathingCell_GetWorldSpace(ownerRef);
                     }
-                    handleObj->FinalizeInitPackageLocationsFromPathing(&pathOwner->unk58, (TESObjectCELL*)cellArgA, (TESWorldSpace*)cellArgB);
+                    handleObj->FinalizeInitPackageLocationsFromPathing(&pathOwner->pathingLocation, (TESObjectCELL*)cellArgA, (TESWorldSpace*)cellArgB);
                 }
             }
             queueIt = (Struct_14077d7b0_queueIt*)removeQueued((char*)queueIt);
@@ -2335,15 +2335,15 @@ unsigned long ProcessLists::ProcessInitPackageLocationsQueue_14077d7b0() {
         BSPointerHandleManagerInterface_GetSmartPointer_8ff80((unsigned*)handleIt, &moverOut);
         Struct_14077d7b0_curMover* curMover = (Struct_14077d7b0_curMover*)moverOut;  // src: GUESS (medium)
         if (curMover) {
-            if (curMover->unk10 & 0x200000) {
+            if (curMover->formFlags & 0x200000) {
                 handleIt += 4;
                 goto LABEL_92;
             }
             typedef unsigned char (*Vfn4c8)(char*, int);
             if (!((Actor*)curMover)->IsDead(false)) {  // class: RECORDED (receiver seen in the original game)
                 typedef float (*Vfn8)(char*, int);
-                char* moverBound = (char*)&curMover->unkB8;  // src: GUESS (low)
-                if ((curMover->unk10 & 0x20) || !curMover->unk40 ||
+                char* moverBound = (char*)&curMover->actorValueOwner;  // src: GUESS (low)
+                if ((curMover->formFlags & 0x20) || !curMover->data ||
                     !(((ActorValueOwner*)moverBound)->GetActorValue(0x18) > 0.0f)) {  // class: RECORDED (receiver seen in the original game)
                     Actor_SetLifeState((long long*)curMover, 2);
                 } else if (!TES_bLoadingMenuOpen && !PlayerCharacter_IsSleepingorResting((char*)g_pPlayer)) {
@@ -2355,12 +2355,12 @@ unsigned long ProcessLists::ProcessInitPackageLocationsQueue_14077d7b0() {
                             char* lo;
                             char* hi;
                         } reqPair = {0, 0};  // src: GUESS (low)
-                        _InterlockedIncrement((volatile long*)&reqRef->unk08);
+                        _InterlockedIncrement((volatile long*)&reqRef->refCount);
                         reqPair.lo = (char*)reqRef;
                         unsigned flagsSave = *(unsigned*)handleIt;  // src: GUESS (low)
                         Struct_14077d7b0_reqRec* reqRec = (Struct_14077d7b0_reqRec*)MemoryManager_Allocate_0b9f0(0x30);  // src: GUESS (low)
                         if (reqRec) {
-                            reqRec->unk00 = 0;
+                            reqRec->refCount = 0;
                             reqRec->unk08 = 0x80000000u;
                             ((char* (*)(char* a))BSTArrayBase_ctor)((char*)&reqRec->unk20);
                             reqRec->unk28 = 0;
@@ -2392,10 +2392,10 @@ unsigned long ProcessLists::ProcessInitPackageLocationsQueue_14077d7b0() {
                         if (slotIdx != 0xffffffffu) {
                             Struct_14077d7b0_newEntry* newEntry = (Struct_14077d7b0_newEntry*)&((Struct_g_ProcessLists_ProcessInitPackageLocationsQueue_7d7b0_BSTArrayHeapAllocator_el*)(*(char**)&g_ProcessLists_ProcessInitPackageLocationsQueue_7d7b0_BSTArrayHeapAllocator))[slotIdx];  // src: GUESS (low)
                             newEntry->flagsSave = flagsSave;
-                            newEntry->unk08 = reqPair.lo;
+                            newEntry->request = reqPair.lo;
                             if (reqPair.lo)
-                                _InterlockedIncrement((volatile long*)&((Struct_14077d7b0_lo*)reqPair.lo)->unk08[0]);
-                            newEntry->unk10 = reqPair.hi;
+                                _InterlockedIncrement((volatile long*)&((Struct_14077d7b0_lo*)reqPair.lo)->refCount[0]);
+                            newEntry->pathResult = reqPair.hi;
                             if (reqPair.hi)
                                 _InterlockedIncrement((volatile long*)reqPair.hi);
                         }
@@ -2444,15 +2444,15 @@ unsigned long ProcessLists::ProcessInitPackageLocationsQueue_14077d7b0() {
     _mm_lfence();
     DWORD result = GetCurrentThreadId();  // src: GUESS (medium) (lock owner check)
     if (*(unsigned*)lock == result) {
-        if (lock->unk04 == 1) {
+        if (lock->lockCount == 1) {
             *(unsigned*)lock = 0;
             _mm_mfence();
-            result = _InterlockedCompareExchange((volatile long*)&lock->unk04, 0, 1);
+            result = _InterlockedCompareExchange((volatile long*)&lock->lockCount, 0, 1);
         } else {
-            _InterlockedDecrement((volatile long*)&lock->unk04);
+            _InterlockedDecrement((volatile long*)&lock->lockCount);
         }
     }
-    MovementControllerAI* ctxObj = (MovementControllerAI*)((Struct_14077d7b0_pathCtx*)pathCtx)->unk08;  // src: GUESS (low)
+    MovementControllerAI* ctxObj = (MovementControllerAI*)((Struct_14077d7b0_pathCtx*)pathCtx)->pathingSolution;  // src: GUESS (low)
     if (ctxObj && _InterlockedExchangeAdd((volatile long*)ctxObj, -1) == 1) {
         BSPathingSolution_dtor(ctxObj);
         ((void (*)(void* p, unsigned long long size))operator_delete_sized)(ctxObj, 0xb0);

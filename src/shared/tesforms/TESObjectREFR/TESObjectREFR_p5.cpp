@@ -91,20 +91,20 @@ namespace {
 // Struct_1402e19a0_actor_b: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1402e19a0_actor_b {
     unsigned char _pad_0[0x24C];
-    float unk24C;                       // 24C
-    float unk250;                       // 250
+    float poseX;                       // 24C  src: GUESS (low)
+    float poseY;                       // 250  src: GUESS (low)
 };
 }
 
 namespace {
 // Struct_1402e19a0_data_el: the fields this code uses; src: SHAPE (7 accesses, class not known)
 struct Struct_1402e19a0_data_el {
-    unsigned char unk00[0xC];           // 00
-    float unk0C;                        // 0C
-    float unk10;                        // 10
-    float unk14;                        // 14
-    char* unk18;                        // 18
-    char* unk20;                        // 20
+    unsigned char linearVelocity[0xC];           // 00  src: GUESS (medium)
+    float angularVelocityX;                        // 0C  src: GUESS (medium)
+    float angularVelocityY;                        // 10  src: GUESS (medium)
+    float angularVelocityZ;                        // 14  src: GUESS (medium)
+    char* rigidBody;                        // 18  src: GUESS (medium)
+    char* collisionObject;                        // 20  src: GUESS (low)
 };
 }
 
@@ -163,7 +163,7 @@ namespace {
 // Struct_1402e19a0_refHandle: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402e19a0_refHandle {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402e19a0_refHandle) == 0xC, "Struct_1402e19a0_refHandle layout");
 }
@@ -172,7 +172,7 @@ namespace {
 // Struct_1402e19a0_refHandle2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402e19a0_refHandle2 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402e19a0_refHandle2) == 0xC, "Struct_1402e19a0_refHandle2 layout");
 }
@@ -181,7 +181,7 @@ namespace {
 // Struct_1402e19a0_refHandle3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402e19a0_refHandle3 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402e19a0_refHandle3) == 0xC, "Struct_1402e19a0_refHandle3 layout");
 }
@@ -229,9 +229,9 @@ namespace {
 // Struct_1402e19a0_actor: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402e19a0_actor {
     unsigned char _pad_0[0xC8];
-    unsigned int unkC8;  // C8
+    unsigned int stateFlags;  // C8  src: GUESS (low)
     unsigned char _pad_CC[0x2C];
-    unsigned long long unkF8;  // F8
+    unsigned long long process;  // F8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402e19a0_actor) == 0x100, "Struct_1402e19a0_actor layout");
 }
@@ -355,9 +355,9 @@ static_assert(sizeof(Struct_1402e1700_obj) == 0x8, "Struct_1402e1700_obj layout"
 namespace {
 // Struct_1402e19a0_bone: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402e19a0_bone {
-    float unk00;                        // 00
-    float unk04;                        // 04
-    float unk08;                        // 08
+    float velocityX;                        // 00  src: GUESS (medium)
+    float velocityY;                        // 04  src: GUESS (medium)
+    float velocityZ;                        // 08  src: GUESS (medium)
     unsigned char _pad_C[0xC];
     void* rigid;  // 18  src: GUESS (low)
 };
@@ -625,13 +625,13 @@ namespace {
 struct Struct_1402e19a0_handleObj2 {
     void* unk00;  // 00
     unsigned char _pad_8[0x38];
-    int unk40;  // 40
+    int graphCapacity;  // 40  src: GUESS (low)
     unsigned char _pad_44[0x4];
     void* listBase;                        // 48  src: GUESS (low)
-    unsigned int unk50;                 // 50
+    unsigned int graphCount;                 // 50  src: GUESS (medium)
     unsigned char _pad_54[0x4];
     unsigned char _pad_58[0x48];
-    unsigned long unkA0;  // A0
+    unsigned long lock;  // A0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402e19a0_handleObj2) == 0xA8, "Struct_1402e19a0_handleObj2 layout");
 }
@@ -1416,9 +1416,9 @@ void TESObjectREFR::LoadHavokData(BGSLoadGameBuffer* loadBuffer /* src: GUESS (h
         actor = (Struct_1402e19a0_actor*)this;
 
     if (actor &&
-        (actor->unkC8 & 0x1E00000) != 0x600000 &&
+        (actor->stateFlags & 0x1E00000) != 0x600000 &&
         !((TESObjectREFR*)actor)->IsDead(0) &&
-        (actor->unkC8 & 0x1E00000) != 0x200000 &&
+        (actor->stateFlags & 0x1E00000) != 0x200000 &&
         !Actor_IsKnockedDown((char*)actor)) {
         motionType = 4;
     }
@@ -1426,10 +1426,10 @@ void TESObjectREFR::LoadHavokData(BGSLoadGameBuffer* loadBuffer /* src: GUESS (h
     bhkWorld::SetMotion(((NiAVObject*)holderVtbl), motionType, 1, 0, 0);
 
     u64 updateArg = 0;  // src: GUESS (low)
-    if (actor && actor->unkF8 != 0) {
+    if (actor && actor->process != 0) {
         ExtraDismemberedLimbs* skelObj = (ExtraDismemberedLimbs*)ExtraDataList_GetDismembermentExtra((char*)&this->extraList);  // src: GUESS (low)
         if (skelObj && ExtraDismemberedLimbs_Dismembered(skelObj, 1)) {
-            NiAVObject* ragdollNode = AIProcess_GetDamageNode((void*)actor->unkF8, 1);  // src: GUESS (low)
+            NiAVObject* ragdollNode = AIProcess_GetDamageNode((void*)actor->process, 1);  // src: GUESS (low)
             bhkWorld::SetMotion(ragdollNode, 1, 1, 1, 1);
         }
     }
@@ -1451,9 +1451,9 @@ void TESObjectREFR::LoadHavokData(BGSLoadGameBuffer* loadBuffer /* src: GUESS (h
 
         if (((char* (*)(char* a))Actor_GetCharController)((char*)actor)) {
             float poseXVal = poseX;  // src: GUESS (low)
-            ((Struct_1402e19a0_actor_b*)(((char* (*)(char* a))Actor_GetCharController)((char*)actor)))->unk24C = poseXVal;
+            ((Struct_1402e19a0_actor_b*)(((char* (*)(char* a))Actor_GetCharController)((char*)actor)))->poseX = poseXVal;
             float poseYVal = poseY;  // src: GUESS (low)
-            ((Struct_1402e19a0_actor_b*)(((char* (*)(char* a))Actor_GetCharController)((char*)actor)))->unk250 = poseYVal;
+            ((Struct_1402e19a0_actor_b*)(((char* (*)(char* a))Actor_GetCharController)((char*)actor)))->poseY = poseYVal;
         }
     }
 
@@ -1503,18 +1503,18 @@ after_v8_570:
         unsigned int oldTag = tls->allocTag;
         tls->allocTag = 0x3A;
         Opaque_1402e19a0_lockOwner* lockOwner;  // src: GUESS (low)
-        BSAutoLock_BSSpinLock_ctor((void**)&lockOwner, &handleObj->unkA0);
+        BSAutoLock_BSSpinLock_ctor((void**)&lockOwner, &handleObj->lock);
         unsigned int walkStatus = 1;  // src: GUESS (low)
-        if (handleObj->unk50 > boneIdx) {
+        if (handleObj->graphCount > boneIdx) {
             do {
                 if (walkStatus != 1)
                     break;
                 char* listBase = (char*)&handleObj->listBase;  // src: GUESS (low)
-                if (handleObj->unk40 >= 0)
+                if (handleObj->graphCapacity >= 0)
                     listBase = (char*)handleObj->listBase;
                 walkStatus = AnimationSystemUtils_SyncFromTargetFunctor_call(&syncStatus, &((long long*)listBase)[boneIdx]);
                 ++boneIdx;
-            } while (boneIdx < handleObj->unk50);
+            } while (boneIdx < handleObj->graphCount);
         }
         volatile unsigned long* lockWord = (volatile unsigned long*)lockOwner;  // src: GUESS (low)
         if (lockWord) {
@@ -1535,7 +1535,7 @@ after_v8_570:
         tls->allocTag = oldTag;
     }
 release_52:
-    if (refHandle && _InterlockedExchangeAdd((volatile long*)&refHandle->unk08, -1) == 1)
+    if (refHandle && _InterlockedExchangeAdd((volatile long*)&refHandle->refCount, -1) == 1)
         ((PolymorphicObject*)refHandle)->DeletingDtor(1);
 
     unsigned char resetStatus = 0;  // src: GUESS (confidence: low)
@@ -1545,18 +1545,18 @@ release_52:
         unsigned int oldTag = tls->allocTag;
         tls->allocTag = 0x3A;
         Opaque_1402e19a0_lockOwner2* lockOwner2;  // src: GUESS (low)
-        BSAutoLock_BSSpinLock_ctor((void**)&lockOwner2, &handleObj2->unkA0);
+        BSAutoLock_BSSpinLock_ctor((void**)&lockOwner2, &handleObj2->lock);
         unsigned int walkStatus2 = 1;  // src: GUESS (low)
-        if (handleObj2->unk50 > 0) {
+        if (handleObj2->graphCount > 0) {
             do {
                 if (walkStatus2 != 1)
                     break;
                 char* listBase2 = (char*)&handleObj2->listBase;  // src: GUESS (low)
-                if (handleObj2->unk40 >= 0)
+                if (handleObj2->graphCapacity >= 0)
                     listBase2 = (char*)handleObj2->listBase;
                 walkStatus2 = RagdollSystemUtils_ResetRagdollFunctor_call(&resetStatus, &((long long*)listBase2)[boneIdx]);
                 ++boneIdx;
-            } while (boneIdx < handleObj2->unk50);
+            } while (boneIdx < handleObj2->graphCount);
         }
         volatile unsigned long* lockWord2 = (volatile unsigned long*)lockOwner2;  // src: GUESS (low)
         if (lockWord2) {
@@ -1577,7 +1577,7 @@ release_52:
         tls->allocTag = oldTag;
     }
 release_53:
-    if (refHandle2 && _InterlockedExchangeAdd((volatile long*)&refHandle2->unk08, -1) == 1)
+    if (refHandle2 && _InterlockedExchangeAdd((volatile long*)&refHandle2->refCount, -1) == 1)
         ((PolymorphicObject*)refHandle2)->DeletingDtor(1);
 
     if (actor && ((TESObjectREFR*)actor)->IsDead(0)) {
@@ -1588,18 +1588,18 @@ release_53:
             unsigned int oldTag = tls->allocTag;
             tls->allocTag = 0x3A;
             Opaque_1402e19a0_lockOwner3* lockOwner3;  // src: GUESS (low)
-            BSAutoLock_BSSpinLock_ctor((void**)&lockOwner3, &handleObj3->unkA0);
+            BSAutoLock_BSSpinLock_ctor((void**)&lockOwner3, &handleObj3->lock);
             int walkStatus3 = 1;  // src: GUESS (low)
-            if (handleObj3->unk50 > 0) {
+            if (handleObj3->graphCount > 0) {
                 do {
                     if (walkStatus3 != 1)
                         break;
                     char* listBase3 = (char*)&handleObj3->listBase;  // src: GUESS (low)
-                    if (handleObj3->unk40 >= 0)
+                    if (handleObj3->graphCapacity >= 0)
                         listBase3 = (char*)handleObj3->listBase;
                     walkStatus3 = RagdollSystemUtils_SetRagdollGraphSyncFunctor_call((unsigned char*)&bone16, &((void***)listBase3)[boneIdx]);
                     ++boneIdx;
-                } while (boneIdx < handleObj3->unk50);
+                } while (boneIdx < handleObj3->graphCount);
             }
             volatile unsigned long* lockWord3 = (volatile unsigned long*)lockOwner3;  // src: GUESS (low)
             if (lockWord3) {
@@ -1620,7 +1620,7 @@ release_53:
             tls->allocTag = oldTag;
         }
     release_54:
-        if (refHandle3 && _InterlockedExchangeAdd((volatile long*)&refHandle3->unk08, -1) == 1)
+        if (refHandle3 && _InterlockedExchangeAdd((volatile long*)&refHandle3->refCount, -1) == 1)
             ((PolymorphicObject*)refHandle3)->DeletingDtor(1);
     }
 
@@ -1631,22 +1631,22 @@ release_53:
             bhkRigidBody* rigid = (bhkRigidBody*)bone->rigid;  // src: GUESS (medium)
             if (rigid) {
                 float impulse[4];  // src: GUESS (medium)
-                impulse[0] = bone->unk00 * scale;
-                impulse[1] = bone->unk04 * scale;
-                impulse[2] = bone->unk08 * scale;
+                impulse[0] = bone->velocityX * scale;
+                impulse[1] = bone->velocityY * scale;
+                impulse[2] = bone->velocityZ * scale;
                 impulse[3] = 0.0f;
                 rigid->SetLinearVelocity(impulse);
 
                 float angVel[4];  // src: GUESS (medium)
-                angVel[0] = ((Struct_1402e19a0_data_el*)vec.alloc.data)[boneIdx].unk0C;
-                angVel[1] = ((Struct_1402e19a0_data_el*)vec.alloc.data)[boneIdx].unk10;
-                angVel[2] = ((Struct_1402e19a0_data_el*)vec.alloc.data)[boneIdx].unk14;
+                angVel[0] = ((Struct_1402e19a0_data_el*)vec.alloc.data)[boneIdx].angularVelocityX;
+                angVel[1] = ((Struct_1402e19a0_data_el*)vec.alloc.data)[boneIdx].angularVelocityY;
+                angVel[2] = ((Struct_1402e19a0_data_el*)vec.alloc.data)[boneIdx].angularVelocityZ;
                 angVel[3] = 0.0f;
-                bhkRigidBody_SetAngularVelocity(((Struct_1402e19a0_data_el*)vec.alloc.data)[boneIdx].unk18, angVel);
-                bhkRigidBody_SetActive(((Struct_1402e19a0_data_el*)vec.alloc.data)[boneIdx].unk18, 1);
+                bhkRigidBody_SetAngularVelocity(((Struct_1402e19a0_data_el*)vec.alloc.data)[boneIdx].rigidBody, angVel);
+                bhkRigidBody_SetActive(((Struct_1402e19a0_data_el*)vec.alloc.data)[boneIdx].rigidBody, 1);
             }
 
-            Struct_1402e19a0_collisionRef* collisionRef = (Struct_1402e19a0_collisionRef*)((Struct_1402e19a0_data_el*)vec.alloc.data)[boneIdx].unk20;  // src: GUESS (low)
+            Struct_1402e19a0_collisionRef* collisionRef = (Struct_1402e19a0_collisionRef*)((Struct_1402e19a0_data_el*)vec.alloc.data)[boneIdx].collisionObject;  // src: GUESS (low)
             if (collisionRef) {
                 long long* hkObj = (long long*)collisionRef->hkObj;  // src: GUESS (low)
                 if (hkObj) {

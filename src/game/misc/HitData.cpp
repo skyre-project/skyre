@@ -295,27 +295,27 @@ struct Actor;
 namespace {
 // Struct_1407efa20_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1407efa20_self {
-    float unk00;                        // 00
+    float hitPosition;                        // 00  src: GUESS (low) (field of HitData)
     float unk04;                        // 04
     float unk08;                        // 08
-    float unk0C;                        // 0C
+    float hitDirection;                        // 0C  src: GUESS (low) (field of HitData)
     float unk10;                        // 10
     float unk14;                        // 14
     unsigned char _pad_18[0x18];
-    unsigned long long unk30;           // 30
-    unsigned long long unk38;           // 38
-    unsigned long long unk40;           // 40
-    unsigned long long unk48;           // 48
-    unsigned long long unk50;           // 50
-    unsigned long long unk58;           // 58
-    unsigned long long unk60;           // 60
-    unsigned int unk68;                 // 68
+    unsigned long long weapon;           // 30  src: GUESS (low) (field of HitData)
+    unsigned long long criticalEffect;           // 38  src: GUESS (low) (field of HitData)
+    unsigned long long attackDataSpell;           // 40  src: GUESS (low) (field of HitData)
+    unsigned long long VATSCommand;           // 48  src: GUESS (low) (field of HitData)
+    unsigned long long totalDamage;           // 50  src: GUESS (low) (field of HitData)
+    unsigned long long targetedLimbDamage;           // 58  src: GUESS (low) (field of HitData)
+    unsigned long long resistedPhysicalDamage;           // 60  src: GUESS (low) (field of HitData)
+    unsigned int stagger;                 // 68  src: GUESS (low) (field of HitData)
     unsigned int unk6C;                 // 6C
-    unsigned long long unk70;           // 70
-    unsigned int unk78;                 // 78
-    unsigned char unk7C[0x8];           // 7C
-    unsigned int unk84;                 // 84
-    unsigned long long unk88;           // 88
+    unsigned long long sneakAttackBonus;           // 70  src: GUESS (low) (field of HitData)
+    unsigned int pushBack;                 // 78  src: GUESS (low) (field of HitData)
+    unsigned char reflectedDamage[0x8];           // 7C  src: GUESS (low) (field of HitData)
+    unsigned int equipIndex;                 // 84  src: GUESS (low) (field of HitData)
+    unsigned long long skill;           // 88  src: GUESS (low) (field of HitData)
 };
 static_assert(sizeof(Struct_1407efa20_self) == 0x90, "Struct_1407efa20_self layout");
 }
@@ -351,32 +351,32 @@ struct Desc {
 namespace {
 // Struct_1407f08a0_dst: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1407f08a0_dst {
-    unsigned int unk00;                 // 00
+    unsigned int hitPosition;                 // 00  src: GUESS (low) (field of HitData)
     unsigned int unk04;                 // 04
     unsigned int unk08;                 // 08
-    unsigned int unk0C;                 // 0C
+    unsigned int hitDirection;                 // 0C  src: GUESS (low) (field of HitData)
     unsigned int unk10;                 // 10
     unsigned int unk14;                 // 14
-    unsigned int unk18;                 // 18
-    unsigned int unk1C;                 // 1C
-    unsigned int unk20;                 // 20
+    unsigned int aggressor;                 // 18  src: GUESS (low) (field of HitData)
+    unsigned int target;                 // 1C  src: GUESS (low) (field of HitData)
+    unsigned int sourceRef;                 // 20  src: GUESS (low) (field of HitData)
     unsigned char _pad_24[0x2C];
-    unsigned int unk50;                 // 50
-    unsigned int unk54;                 // 54
-    unsigned int unk58;                 // 58
-    unsigned int unk5C;                 // 5C
-    unsigned int unk60;                 // 60
-    unsigned int unk64;                 // 64
-    unsigned int unk68;                 // 68
+    unsigned int totalDamage;                 // 50  src: GUESS (low) (field of HitData)
+    unsigned int physicalDamage;                 // 54  src: GUESS (low) (field of HitData)
+    unsigned int targetedLimbDamage;                 // 58  src: GUESS (low) (field of HitData)
+    unsigned int percentBlocked;                 // 5C  src: GUESS (low) (field of HitData)
+    unsigned int resistedPhysicalDamage;                 // 60  src: GUESS (low) (field of HitData)
+    unsigned int resistedTypedDamage;                 // 64  src: GUESS (low) (field of HitData)
+    unsigned int stagger;                 // 68  src: GUESS (low) (field of HitData)
     unsigned int unk6C;                 // 6C
-    unsigned int unk70;                 // 70
-    unsigned int unk74;                 // 74
-    unsigned int unk78;                 // 78
-    unsigned int unk7C;                 // 7C
-    unsigned int unk80;                 // 80
-    unsigned int unk84;                 // 84
-    unsigned int unk88;                 // 88
-    unsigned int unk8C;                 // 8C
+    unsigned int sneakAttackBonus;                 // 70  src: GUESS (low) (field of HitData)
+    unsigned int bonusHealthDamageMult;                 // 74  src: GUESS (low) (field of HitData)
+    unsigned int pushBack;                 // 78  src: GUESS (low) (field of HitData)
+    unsigned int reflectedDamage;                 // 7C  src: GUESS (low) (field of HitData)
+    unsigned int flags;                 // 80  src: GUESS (low) (field of HitData)
+    unsigned int equipIndex;                 // 84  src: GUESS (low) (field of HitData)
+    unsigned int skill;                 // 88  src: GUESS (low) (field of HitData)
+    unsigned int damageLimb;                 // 8C  src: GUESS (low) (field of HitData)
 };
 static_assert(sizeof(Struct_1407f08a0_dst) == 0x90, "Struct_1407f08a0_dst layout");
 }
@@ -1103,31 +1103,31 @@ float HitData::CalculateStagger(Actor* self, Actor* b /* src: GUESS (medium) */,
 void HitData::ClearData() {
     SKD_FN(1407efa20);
     Struct_1407efa20_self* self = (Struct_1407efa20_self*)this;
-    self->unk88 = 0xFFFFFFFFFFFFFFFFULL;
-    self->unk50 = 0;
-    self->unk58 = 0;
-    self->unk60 = 0;
-    self->unk68 = 0;
+    self->skill = 0xFFFFFFFFFFFFFFFFULL;
+    self->totalDamage = 0;
+    self->targetedLimbDamage = 0;
+    self->resistedPhysicalDamage = 0;
+    self->stagger = 0;
     _ReadWriteBarrier();
-    self->unk00 = (*(float*)&NiPoint3_ZERO);
+    self->hitPosition = (*(float*)&NiPoint3_ZERO);
     self->unk04 = g_HighProcessData_ctor_float;
     self->unk08 = g_HighProcessData_ctor_float_2;
     _ReadWriteBarrier();
-    self->unk0C = (*(float*)&NiPoint3_ZERO);
+    self->hitDirection = (*(float*)&NiPoint3_ZERO);
     self->unk10 = g_HighProcessData_ctor_float;
     self->unk14 = g_HighProcessData_ctor_float_2;
     _ReadWriteBarrier();
-    self->unk30 = 0;
+    self->weapon = 0;
     self->unk6C = 0x3F800000U;
     _ReadWriteBarrier();
-    self->unk38 = 0;
-    self->unk40 = 0;
-    self->unk48 = 0;
-    (*(uint64_t*)&self->unk7C) = 0;
+    self->criticalEffect = 0;
+    self->attackDataSpell = 0;
+    self->VATSCommand = 0;
+    (*(uint64_t*)&self->reflectedDamage) = 0;
     _ReadWriteBarrier();
-    self->unk70 = 0x3F800000ULL;
-    self->unk78 = 0;
-    self->unk84 = 0;
+    self->sneakAttackBonus = 0x3F800000ULL;
+    self->pushBack = 0;
+    self->equipIndex = 0;
 }
 
 // sub_1407f04e0  name: HitData::PredictVATSCommandHealthDamage  // src: FO4_PDB (?PredictVATSCommandHealthDamage@HitData@@SAMAEBV?$BSTSmartPointer@VVATSCommand@@UBSTSmartPointerIntrusiveRefCount@@@@@Z, best candidate within its source file (tools: small pool), confidence: medium: score 8.1, 8.1 above the next one)
@@ -1186,22 +1186,22 @@ float HitData::PredictVATSCommandHealthDamage(uint32_t* owner /* src: GUESS (med
 void HitData::Copy(unsigned int* src /* src: GUESS (high) */) {
     SKD_FN(1407f08a0);
     Struct_1407f08a0_dst* dst /* src: GUESS (high) */ = (Struct_1407f08a0_dst*)this;
-    dst->unk18 = src[6];
-    dst->unk1C = src[7];
-    dst->unk20 = src[8];
-    dst->unk88 = src[0x22];
-    dst->unk8C = src[0x23];
-    dst->unk50 = src[0x14];
-    dst->unk54 = src[0x15];
-    dst->unk58 = src[0x16];
-    dst->unk5C = src[0x17];
-    dst->unk60 = src[0x18];
-    dst->unk64 = src[0x19];
-    dst->unk68 = src[0x1a];
-    dst->unk00 = src[0];
+    dst->aggressor = src[6];
+    dst->target = src[7];
+    dst->sourceRef = src[8];
+    dst->skill = src[0x22];
+    dst->damageLimb = src[0x23];
+    dst->totalDamage = src[0x14];
+    dst->physicalDamage = src[0x15];
+    dst->targetedLimbDamage = src[0x16];
+    dst->percentBlocked = src[0x17];
+    dst->resistedPhysicalDamage = src[0x18];
+    dst->resistedTypedDamage = src[0x19];
+    dst->stagger = src[0x1a];
+    dst->hitPosition = src[0];
     dst->unk04 = src[1];
     dst->unk08 = src[2];
-    dst->unk0C = src[3];
+    dst->hitDirection = src[3];
     dst->unk10 = src[4];
     dst->unk14 = src[5];
     *(unsigned long long*)((unsigned int*)dst + 0xc) = (*(unsigned long long*)&((HitData*)src)->weapon);
@@ -1209,10 +1209,10 @@ void HitData::Copy(unsigned int* src /* src: GUESS (high) */) {
     *(unsigned long long*)((unsigned int*)dst + 0xe) = (*(unsigned long long*)&((HitData*)src)->criticalEffect);
     *(unsigned long long*)((unsigned int*)dst + 0x10) = (*(unsigned long long*)&((HitData*)src)->attackDataSpell);
     *(unsigned long long*)((unsigned int*)dst + 0x12) = (*(unsigned long long*)&((HitData*)src)->VATSCommand);
-    dst->unk84 = src[0x21];
-    dst->unk80 = src[0x20];
-    dst->unk74 = src[0x1d];
-    dst->unk70 = src[0x1c];
+    dst->equipIndex = src[0x21];
+    dst->flags = src[0x20];
+    dst->bonusHealthDamageMult = src[0x1d];
+    dst->sneakAttackBonus = src[0x1c];
     // Ref-counted pointer at +0x28: take a reference on the new one, release the old one.
     long long* oldp = *(long long**)((unsigned int*)dst + 10);  // src: GUESS (medium)
     long long* newp = (long long*)(*(void**)&((HitData*)src)->attackData);  // src: GUESS (medium)
@@ -1224,8 +1224,8 @@ void HitData::Copy(unsigned int* src /* src: GUESS (high) */) {
                 ((NiRefObject*)oldp)->DeleteThis();  // class: GUESS (confidence: high) (read, not recorded)
         }
     }
-    dst->unk78 = src[0x1e];
-    dst->unk7C = src[0x1f];
+    dst->pushBack = src[0x1e];
+    dst->reflectedDamage = src[0x1f];
 }
 
 // sub_1407f17c0  name: HitData::AdjustAttackDamage  // src: LE_MAP (?AdjustAttackDamage@HitData@@AAEXXZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)

@@ -196,7 +196,7 @@ namespace {
 // Struct_140752630_b: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140752630_b {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char collidable[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140752630_b) == 0x28, "Struct_140752630_b layout");
 }
@@ -205,7 +205,7 @@ namespace {
 // Struct_140752630_hitRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140752630_hitRef {
     unsigned char _pad_0[0x28];
-    int unk28;  // 28
+    int refCount;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140752630_hitRef) == 0x2C, "Struct_140752630_hitRef layout");
 }
@@ -271,13 +271,13 @@ namespace {
 // Struct_140752630_ref: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140752630_ref {
     unsigned char _pad_0[0x1A];
-    unsigned char unk1A;  // 1A
+    unsigned char formType;  // 1A  src: GUESS (medium)
     unsigned char _pad_1B[0xD];
-    unsigned int unk28;  // 28
+    unsigned int refCount;  // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x34];
-    void* unk60;  // 60
+    void* parentCell;  // 60  src: GUESS (medium)
     unsigned char _pad_68[0x16C];
-    unsigned int unk1D4;  // 1D4
+    unsigned int projectileFlags;  // 1D4  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140752630_ref) == 0x1D8, "Struct_140752630_ref layout");
 }
@@ -286,7 +286,7 @@ namespace {
 // Struct_140752630_DAT_1420b71f8: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140752630_DAT_1420b71f8 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08;  // 08
+    unsigned char settingValue;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140752630_DAT_1420b71f8) == 0x9, "Struct_140752630_DAT_1420b71f8 layout");
 }
@@ -295,7 +295,7 @@ namespace {
 // Struct_140752630_DAT_1431e0b70: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140752630_DAT_1431e0b70 {
     unsigned char _pad_0[0x20];
-    char* unk20;  // 20
+    char* pickedBody;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140752630_DAT_1431e0b70) == 0x28, "Struct_140752630_DAT_1431e0b70 layout");
 }
@@ -303,14 +303,14 @@ static_assert(sizeof(Struct_140752630_DAT_1431e0b70) == 0x28, "Struct_140752630_
 namespace {
 // Struct_140752630_pd: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140752630_pd {
-    float unk00;                        // 00
-    float unk04;                        // 04
-    float unk08;                        // 08
-    float unk0C;                        // 0C
+    float startX;                        // 00  src: GUESS (medium)
+    float startY;                        // 04  src: GUESS (medium)
+    float startZ;                        // 08  src: GUESS (medium)
+    float startW;                        // 0C  src: GUESS (medium)
     unsigned char _pad_10[0x14];
-    unsigned int unk24;  // 24
+    unsigned int filterInfo;  // 24  src: GUESS (medium)
     unsigned char _pad_28[0x18];
-    float unk40;                        // 40
+    float hitFraction;                        // 40  src: GUESS (medium)
     unsigned int unk44;                 // 44
     unsigned int unk48;                 // 48
     unsigned char _pad_4C[0x4];
@@ -320,10 +320,10 @@ struct Struct_140752630_pd {
     unsigned char _pad_74[0xC];
     unsigned long long unk80;  // 80
     unsigned char _pad_88[0x8];
-    float unk90;                        // 90
-    float unk94;                        // 94
-    float unk98;                        // 98
-    float unk9C;                        // 9C
+    float endX;                        // 90  src: GUESS (medium)
+    float endY;                        // 94  src: GUESS (medium)
+    float endZ;                        // 98  src: GUESS (medium)
+    float endW;                        // 9C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140752630_pd) == 0xA0, "Struct_140752630_pd layout");
 }
@@ -332,7 +332,7 @@ namespace {
 // Struct_140752630_fi: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140752630_fi {
     unsigned char _pad_0[0x2];
-    unsigned short unk02;  // 02
+    unsigned short collisionGroup;  // 02  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140752630_fi) == 0x4, "Struct_140752630_fi layout");
 }
@@ -341,9 +341,9 @@ namespace {
 // Struct_140752630_col: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140752630_col {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* sceneNode;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x14];
-    unsigned int unk2C;  // 2C
+    unsigned int collisionFilter;  // 2C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140752630_col) == 0x30, "Struct_140752630_col layout");
 }
@@ -352,7 +352,7 @@ namespace {
 // Struct_140752630_bw: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140752630_bw {
     unsigned char _pad_0[0x430];
-    char* unk430;  // 430
+    char* worldWrapper;  // 430  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140752630_bw) == 0x438, "Struct_140752630_bw layout");
 }
@@ -574,7 +574,7 @@ namespace {
 // Struct_140752630_ent: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140752630_ent {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* shape;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140752630_ent) == 0x20, "Struct_140752630_ent layout");
 }
@@ -1004,11 +1004,11 @@ __forceinline void InitHitEntry(RayHitEntry& e) {
 namespace {
 // Struct_140752630_arr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140752630_arr {
-    unsigned int unk00;  // 00
+    unsigned int capacityFlags;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    void* unk08;  // 08
+    void* entries;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x18];
-    unsigned unk28;  // 28
+    unsigned count;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140752630_arr) == 0x30, "Struct_140752630_arr layout");
 }
@@ -1016,14 +1016,14 @@ namespace {
 // Struct_140752630_rb: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140752630_rb {
     unsigned char _pad_0[0x10];
-    Struct_140752630_bw* unk10;  // 10
+    Struct_140752630_bw* world;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
     void* shape;  // 20  src: GUESS (low)
     unsigned char _pad_28[0xD8];
-    void* unk100;                       // 100
-    unsigned short unk108;              // 108
+    void* collisionEntries;                       // 100  src: GUESS (medium)
+    unsigned short entryCount;              // 108  src: GUESS (medium)
     unsigned char _pad_10A[0x56];
-    unsigned char unk160;  // 160
+    unsigned char motionType;  // 160  src: GUESS (medium)
     unsigned char _pad_161[0x7];
 };
 static_assert(sizeof(Struct_140752630_rb) == 0x168, "Struct_140752630_rb layout");
@@ -2785,18 +2785,18 @@ bhkMouseSpringAction* PlayerCharacter::CreateMouseSpring(char* ref /* src: GUESS
     MouseSpringCinfo ci;  // src: GUESS (high)
     unsigned wflag;  // src: GUESS (low)
 
-    if (!ref || !((Struct_140752630_ref*)ref)->unk60)
+    if (!ref || !((Struct_140752630_ref*)ref)->parentCell)
         goto set_flag;
 
-    actor = (Actor*)((((Struct_140752630_ref*)ref)->unk1A == 0x3e) ? ref : nullptr);
+    actor = (Actor*)((((Struct_140752630_ref*)ref)->formType == 0x3e) ? ref : nullptr);
     if (actor) {
-        if (!((Struct_140752630_DAT_1420b71f8*)Setting_bAllowHavokGrabTheLiving_GamePlay)->unk08 && !((TESObjectREFR*)ref)->IsDead(true)) {
+        if (!((Struct_140752630_DAT_1420b71f8*)Setting_bAllowHavokGrabTheLiving_GamePlay)->settingValue && !((TESObjectREFR*)ref)->IsDead(true)) {
             if (!forceGrab)
                 goto done;
         }
     } else {
         if (((TESObjectREFR*)ref)->AsProjectile() && (*(bool (**)(char*))(*(char**)ref + 0x518))(ref) && (*(bool (**)(char*))(*(char**)ref + 0x570))(ref)) {
-            if (!((((Struct_140752630_ref*)ref)->unk1D4 >> 9) & 1))
+            if (!((((Struct_140752630_ref*)ref)->projectileFlags >> 9) & 1))
                 goto done;
         }
     }
@@ -2831,7 +2831,7 @@ bhkMouseSpringAction* PlayerCharacter::CreateMouseSpring(char* ref /* src: GUESS
 
     if ((unsigned int)this->grabSpringsSize == 0) {
         unsigned handle;
-        if (((Struct_140752630_ref*)ref)->unk28 & 0x3ff) {
+        if (((Struct_140752630_ref*)ref)->refCount & 0x3ff) {
             unsigned tmp;
             CreateRefHandle(&tmp, (TESObjectREFR*)ref);
             handle = tmp;
@@ -2885,7 +2885,7 @@ bhkMouseSpringAction* PlayerCharacter::CreateMouseSpring(char* ref /* src: GUESS
         (char*)this, &origin, &dir, (int)this->grabType == 1);
 
     rayHit = false;
-    world = ((TESObjectCELL*)((Struct_140752630_ref*)ref)->unk60)->GetbhkWorld();
+    world = ((TESObjectCELL*)((Struct_140752630_ref*)ref)->parentCell)->GetbhkWorld();
     lenScale = kFloat_1_copy10;  // xmm10
     elScale = kFloat_1_copy10;
 
@@ -2902,15 +2902,15 @@ bhkMouseSpringAction* PlayerCharacter::CreateMouseSpring(char* ref /* src: GUESS
             ci.mouse[0] = px * worldScale;
             ci.mouse[1] = py * worldScale;
             ci.mouse[2] = pz * worldScale;
-            ci.body = *(char**)(((Struct_140752630_DAT_1431e0b70*)ViewCaster_pInstance)->unk20 + 0x10);
+            ci.body = *(char**)(((Struct_140752630_DAT_1431e0b70*)ViewCaster_pInstance)->pickedBody + 0x10);
             goto have_body;
         }
 
         // ray cast from the camera along the look direction (bhkPickData, retail rbp+0x100, 0xd0 bytes)
         __declspec(align(16)) unsigned char pd[0xd0];
         pd[0x20] = 0;
-        ((Struct_140752630_pd*)pd)->unk24 = 0;
-        ((Struct_140752630_pd*)pd)->unk40 = 1.0f;
+        ((Struct_140752630_pd*)pd)->filterInfo = 0;
+        ((Struct_140752630_pd*)pd)->hitFraction = 1.0f;
         ((Struct_140752630_pd*)pd)->unk44 = 0xffffffff;
         ((Struct_140752630_pd*)pd)->unk48 = 0xffffffff;
         ((Struct_140752630_pd*)pd)->unk70 = 0;
@@ -2923,28 +2923,28 @@ bhkMouseSpringAction* PlayerCharacter::CreateMouseSpring(char* ref /* src: GUESS
         {
             unsigned filterTmp;
             Struct_140752630_fi* fi = (Struct_140752630_fi*)this->GetCollisionFilter(&filterTmp);
-            ((Struct_140752630_pd*)pd)->unk24 = ((unsigned)fi->unk02 << 16) | 0x28;
+            ((Struct_140752630_pd*)pd)->filterInfo = ((unsigned)fi->collisionGroup << 16) | 0x28;
         }
-        ((Struct_140752630_pd*)pd)->unk00 = origin.x * worldScale;
-        ((Struct_140752630_pd*)pd)->unk04 = origin.y * worldScale;
-        ((Struct_140752630_pd*)pd)->unk08 = origin.z * worldScale;
-        ((Struct_140752630_pd*)pd)->unk0C = 0.0f;
+        ((Struct_140752630_pd*)pd)->startX = origin.x * worldScale;
+        ((Struct_140752630_pd*)pd)->startY = origin.y * worldScale;
+        ((Struct_140752630_pd*)pd)->startZ = origin.z * worldScale;
+        ((Struct_140752630_pd*)pd)->startW = 0.0f;
         {
             float d = this->grabDistance;
             float rz = dir.z * d;
             float ry = dir.y * d;
             float rx = dir.x * d;
-            ((Struct_140752630_pd*)pd)->unk90 = rx * worldScale;
-            ((Struct_140752630_pd*)pd)->unk94 = ry * worldScale;
-            ((Struct_140752630_pd*)pd)->unk98 = rz * worldScale;
-            ((Struct_140752630_pd*)pd)->unk9C = 0.0f;
+            ((Struct_140752630_pd*)pd)->endX = rx * worldScale;
+            ((Struct_140752630_pd*)pd)->endY = ry * worldScale;
+            ((Struct_140752630_pd*)pd)->endZ = rz * worldScale;
+            ((Struct_140752630_pd*)pd)->endW = 0.0f;
         }
         if (world->PickObject(pd)) {
             hkpWorldObject* hitBody = (hkpWorldObject*)sub_1410488e0((char*)pd);
             Struct_140752630_col* col = (Struct_140752630_col*)bhkNiCollisionObject_Getbhk((char*)hitBody);
-            Struct_140752630_hitRef* hitRef = (Struct_140752630_hitRef*)TESObjectREFR_FindReferenceFor3D(col ? col->unk10 : nullptr);
+            Struct_140752630_hitRef* hitRef = (Struct_140752630_hitRef*)TESObjectREFR_FindReferenceFor3D(col ? col->sceneNode : nullptr);
             if (hitRef)
-                _InterlockedIncrement((volatile long*)&hitRef->unk28);
+                _InterlockedIncrement((volatile long*)&hitRef->refCount);
             if (hitBody && (char*)hitRef == ref) {
                 if (!flagged) {
                     char* o = (char*)hitBody->userData;
@@ -2952,7 +2952,7 @@ bhkMouseSpringAction* PlayerCharacter::CreateMouseSpring(char* ref /* src: GUESS
                 }
                 rayHit = true;
                 ci.body = (char*)hitBody;
-                float d = ((Struct_140752630_pd*)pd)->unk40 * this->grabDistance;
+                float d = ((Struct_140752630_pd*)pd)->hitFraction * this->grabDistance;
                 this->grabDistance = d;
                 ci.mouse[0] = (dir.x * d + origin.x) * worldScale;
                 ci.mouse[1] = (origin.y + dir.y * d) * worldScale;
@@ -2997,7 +2997,7 @@ have_body:
         Struct_140752630_rb* rb = (Struct_140752630_rb*)ci.body;
         if (!forceGrab) {
             unsigned char mt;
-            if (!rb->unk10 || (mt = rb->unk160) == 4 || mt == 5) {
+            if (!rb->world || (mt = rb->motionType) == 4 || mt == 5) {
                 this->DestroyMouseSprings();
                 goto done;
             }
@@ -3037,27 +3037,27 @@ have_body:
 
                 bool allKeyframed = true;
                 Struct_140752630_bw* bw = (Struct_140752630_bw*)body->GetWorld2();
-                if (bw && bw->unk430)
-                    bhkWorld_LockForRead(bw->unk430);
+                if (bw && bw->worldWrapper)
+                    bhkWorld_LockForRead(bw->worldWrapper);
                 {
                     int i = 0;
-                    if (rb->unk108 > 0) {
+                    if (rb->entryCount > 0) {
                         unsigned long long off = 0;
                         bool ok = true;
                         do {
                             if (!ok)
                                 break;
-                            Struct_140752630_ent* ent = (Struct_140752630_ent*)*(char**)((char*)rb->unk100 + off);
-                            char* sh = (char*)ent->unk18;
+                            Struct_140752630_ent* ent = (Struct_140752630_ent*)*(char**)((char*)rb->collisionEntries + off);
+                            char* sh = (char*)ent->shape;
                             ok = (*(int (**)(char*))(*(char**)sh + 0x58))(sh) == 0xb;
                             allKeyframed = ok;
                             ++i;
                             off += 0x40;
-                        } while (i < (int)rb->unk108);
+                        } while (i < (int)rb->entryCount);
                     }
                 }
-                if (bw && bw->unk430)
-                    bhkWorld_UnlockForRead(bw->unk430);
+                if (bw && bw->worldWrapper)
+                    bhkWorld_UnlockForRead(bw->worldWrapper);
                 if (allKeyframed) {
                     elScale = kFloat_0p1;
                     lenScale = lenScale * kFloat_0p2_copy3;
@@ -3065,10 +3065,10 @@ have_body:
                 type = this->grabType;
             } else {
                 Struct_140752630_b* b = (Struct_140752630_b*)body->referencedObject;
-                Struct_140752630_col* col = (Struct_140752630_col*)(b ? (char*)&b->unk20 : nullptr);
+                Struct_140752630_col* col = (Struct_140752630_col*)(b ? (char*)&b->collidable : nullptr);
                 unsigned fi = 0;
                 if (b && col)
-                    fi = col->unk2C;
+                    fi = col->collisionFilter;
                 if ((unsigned char)(fi & 0x7f) == 0xe) {
                     elScale = kFloat_0p1;
                     lenScale = kFloat_0p5_copy3;
@@ -3082,9 +3082,9 @@ have_body:
 
         if (type == 2) {
             // anchor = centre of the body's shape AABB
-            Struct_140752630_bw* bw = rb->unk10;
-            if (bw && bw->unk430)
-                bhkWorld_LockForWrite(bw->unk430);
+            Struct_140752630_bw* bw = rb->world;
+            if (bw && bw->worldWrapper)
+                bhkWorld_LockForWrite(bw->worldWrapper);
             __m128 aabb[2];
             char* shape = (char*)rb->shape;
             (*(void (**)(char*, char*, float, __m128*))(*(char**)shape + 0x38))(
@@ -3094,8 +3094,8 @@ have_body:
             ci.anchor[1] = centre.m128_f32[1];
             ci.anchor[2] = centre.m128_f32[2];
             ci.anchor[3] = centre.m128_f32[3];
-            if (bw && bw->unk430)
-                bhkWorld_UnlockForWrite(bw->unk430);
+            if (bw && bw->worldWrapper)
+                bhkWorld_UnlockForWrite(bw->worldWrapper);
         } else {
             memcpy(ci.anchor, kVec4_Zero_copy2, 16);
         }
@@ -3139,9 +3139,9 @@ have_body:
         AllocFunctor f;
         f.vtbl = vtbl_1417ff7a0;
         f.array = arr;
-        unsigned idx = BSTArrayBase_AddUninitialized(&arr->unk28, &f, arr->unk00 & 0x7fffffff, 8);
+        unsigned idx = BSTArrayBase_AddUninitialized(&arr->count, &f, arr->capacityFlags & 0x7fffffff, 8);
         if (idx != 0xffffffff) {
-            char** data = ((int)arr->unk00 >= 0) ? (char**)arr->unk08 : (char**)&arr->unk08;
+            char** data = ((int)arr->capacityFlags >= 0) ? (char**)arr->entries : (char**)&arr->entries;
             data[idx] = (char*)action;
             if (action)
                 _InterlockedIncrement((volatile long*)&action->_refCount);

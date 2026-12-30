@@ -109,31 +109,31 @@ namespace {
 struct Struct_140fe8330_obj {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    float unk10;                        // 10
-    float unk14;                        // 14
-    float unk18;                        // 18
-    unsigned char unk1C[0x10];          // 1C  src: SHAPE (embedded object: address only)
-    unsigned char unk2C[0x10];          // 2C  src: SHAPE (embedded object: address only)
-    unsigned int unk3C;                 // 3C
-    unsigned int unk40;                 // 40
-    unsigned char unk44;                // 44
+    float translation;                        // 10  src: GUESS (low) (field of BSOcclusionPlane)
+    float translationY;                        // 14  src: GUESS (medium)
+    float translationZ;                        // 18  src: GUESS (medium)
+    unsigned char rotation[0x10];          // 1C  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BSOcclusionPlane)
+    unsigned char rotationRowY[0x10];          // 2C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned int rotationZz;                 // 3C  src: GUESS (medium)
+    unsigned int cullResult;                 // 40  src: GUESS (low) (field of BSOcclusionPlane)
+    unsigned char updateFacesOrVertices;                // 44  src: GUESS (low) (field of BSOcclusionPlane)
     unsigned char _pad_45[0x3];
-    unsigned int unk48;                 // 48
-    unsigned int unk4C;                 // 4C
-    unsigned char unk50[0x60];          // 50  src: SHAPE (embedded object: address only)
-    unsigned int unkB0;                 // B0
-    unsigned int unkB4;                 // B4
+    unsigned int size;                 // 48  src: GUESS (low) (field of BSOcclusionPlane)
+    unsigned int height;                 // 4C  src: GUESS (medium)
+    unsigned char cachedPlanes[0x60];          // 50  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BSOcclusionPlane)
+    unsigned int activePlanes;                 // B0  src: GUESS (medium)
+    unsigned int planeStates;                 // B4  src: GUESS (low)
     unsigned char _pad_B8[0x8];
-    unsigned long long unkC0;           // C0
+    unsigned long long cachedVertices;           // C0  src: GUESS (low) (field of BSOcclusionPlane)
     unsigned long long unkC8;           // C8
     unsigned long long unkD0;           // D0
     unsigned long long unkD8;           // D8
     unsigned long long unkE0;           // E0
     unsigned long long unkE8;           // E8
     unsigned char _pad_F0[0x4];
-    unsigned char unkF4;  // F4
+    unsigned char twoSided;  // F4  src: GUESS (low) (field of BSOcclusionPlane)
     unsigned char _pad_F5[0x3];
-    unsigned long long unkF8;           // F8
+    unsigned long long linkedPlanes;           // F8  src: GUESS (low) (field of BSOcclusionPlane)
     unsigned long long unk100;          // 100
     unsigned long long unk108;          // 108
     unsigned long long unk110;          // 110
@@ -292,32 +292,32 @@ NiObject* BSOcclusionPlane::CreateClone(void* cloning__p /* src: GUESS (medium) 
     if (mem) {
         BSOcclusionShape_ctor(mem);
         obj->unk00 = BSOcclusionPlane_vftable;  // vtable of the new plane
-        char* planeEntry = (char*)&obj->unk50;  // src: GUESS (low)
+        char* planeEntry = (char*)&obj->cachedPlanes;  // src: GUESS (low)
         u64 remaining = 6;  // src: GUESS (high)
         do {
             NiPlane_ctor_f7430(planeEntry);
             planeEntry += 0x10;
             remaining--;
         } while (remaining);
-        obj->unkB0 = 0x3f;
-        obj->unkB4 = 0x3f;
-        obj->unkC0 = 0;
+        obj->activePlanes = 0x3f;
+        obj->planeStates = 0x3f;
+        obj->cachedVertices = 0;
         obj->unkC8 = 0;
         obj->unkD0 = 0;
         obj->unkD8 = 0;
         obj->unkE0 = 0;
         obj->unkE8 = 0;
-        obj->unk10 = NiPoint3_ZERO;  // translation
-        obj->unk14 = g_HighProcessData_ctor_float;
-        obj->unk18 = g_HighProcessData_ctor_float_2;
-        obj->unk48 = 0x42480000;  // size (50.0f)
-        obj->unk4C = 0x42480000;
-        _mm_storeu_ps((float*)&obj->unk1C, _mm_loadu_ps((const float*)NiMatrix3_IDENTITY));  // rotation
-        _mm_storeu_ps((float*)&obj->unk2C, _mm_loadu_ps((const float*)g_Sun_Update_float));
-        obj->unk3C = g_Sun_Update_float_2;
-        obj->unk40 = 0;  // unk40
-        obj->unkF4 = 1;
-        obj->unkF8 = 0;
+        obj->translation = NiPoint3_ZERO;  // translation
+        obj->translationY = g_HighProcessData_ctor_float;
+        obj->translationZ = g_HighProcessData_ctor_float_2;
+        obj->size = 0x42480000;  // size (50.0f)
+        obj->height = 0x42480000;
+        _mm_storeu_ps((float*)&obj->rotation, _mm_loadu_ps((const float*)NiMatrix3_IDENTITY));  // rotation
+        _mm_storeu_ps((float*)&obj->rotationRowY, _mm_loadu_ps((const float*)g_Sun_Update_float));
+        obj->rotationZz = g_Sun_Update_float_2;
+        obj->cullResult = 0;  // unk40
+        obj->twoSided = 1;
+        obj->linkedPlanes = 0;
         obj->unk100 = 0;
         obj->unk108 = 0;
         obj->unk110 = 0;
@@ -325,8 +325,8 @@ NiObject* BSOcclusionPlane::CreateClone(void* cloning__p /* src: GUESS (medium) 
         obj = 0;
     }
     ((unsigned int (*)(char*, char*, char*))sub_140fdb610)((char*)this, (char*)obj, (char*)cloning);
-    *(unsigned long long*)&obj->unk48 = *(unsigned long long*)&this->size.x;  // copy size from source
-    obj->unk44 = 1;  // updateFacesOrVertices
+    *(unsigned long long*)&obj->size = *(unsigned long long*)&this->size.x;  // copy size from source
+    obj->updateFacesOrVertices = 1;  // updateFacesOrVertices
     return (NiObject*)(obj);  // src: GUESS (low)
 }
 

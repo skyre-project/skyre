@@ -97,16 +97,16 @@ static_assert(sizeof(Struct_1401d2dc0_rec) == 0x18, "Struct_1401d2dc0_rec layout
 namespace {
 // Struct_1401d2af0_srcStage: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401d2af0_srcStage {
-    char unk00;                         // 00
-    char unk01;                         // 01
-    char unk02;                         // 02
+    char damageStage;                         // 00  src: GUESS (medium)
+    char healthPercent;                         // 01  src: GUESS (medium)
+    char flags;                         // 02  src: GUESS (medium)
     unsigned char _pad_3[0x1];
-    int unk04;                          // 04
-    long long unk08;                    // 08
-    long long unk10;                    // 10
-    int unk18;                          // 18
+    int selfDamageRate;                          // 04  src: GUESS (low)
+    long long explosion;                    // 08  src: GUESS (medium)
+    long long debris;                    // 10  src: GUESS (medium)
+    int debrisCount;                          // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
-    void* unk20;  // 20
+    void* replacementModel;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401d2af0_srcStage) == 0x28, "Struct_1401d2af0_srcStage layout");
 }
@@ -397,24 +397,24 @@ void BGSDestructibleObjectForm::CopyComponent(BaseFormComponent* rhs) {
         Struct_1401d2af0_srcStage* srcStage = (Struct_1401d2af0_srcStage*)*(char**)(offset + (char*)srcTable->unk08);  // src: GUESS (medium)
         Struct_1401d2af0_srcStage* dstStage = (Struct_1401d2af0_srcStage*)*(char**)(offset + (char*)dstTable->stagesArray);  // src: GUESS (medium)
         if (srcStage) {
-            dstStage->unk01 = srcStage->unk01;
-            dstStage->unk04 = srcStage->unk04;
-            dstStage->unk00 = srcStage->unk00;
-            dstStage->unk02 = srcStage->unk02;
-            dstStage->unk08 = srcStage->unk08;
-            dstStage->unk10 = srcStage->unk10;
-            dstStage->unk18 = srcStage->unk18;
-            void** dstObj = (void**)dstStage->unk20;  // src: GUESS (medium)
+            dstStage->healthPercent = srcStage->healthPercent;
+            dstStage->selfDamageRate = srcStage->selfDamageRate;
+            dstStage->damageStage = srcStage->damageStage;
+            dstStage->flags = srcStage->flags;
+            dstStage->explosion = srcStage->explosion;
+            dstStage->debris = srcStage->debris;
+            dstStage->debrisCount = srcStage->debrisCount;
+            void** dstObj = (void**)dstStage->replacementModel;  // src: GUESS (medium)
             if (dstObj) {
                 ((PolymorphicObject*)dstObj)->DeletingDtor(1);
-                dstStage->unk20 = 0;
+                dstStage->replacementModel = 0;
             }
-            if (srcStage->unk20) {
+            if (srcStage->replacementModel) {
                 mm_ensure();
                 TESModelTextureSwap* mem = (TESModelTextureSwap*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38, 0, 0);  // src: GUESS (medium)
                 TESModelTextureSwap* newObj = mem ? ((BGSModelMaterialSwap*)mem)->Construct() : 0;  // src: GUESS (medium)
-                dstStage->unk20 = newObj;
-                newObj->CopyComponent((BaseFormComponent*)srcStage->unk20);
+                dstStage->replacementModel = newObj;
+                newObj->CopyComponent((BaseFormComponent*)srcStage->replacementModel);
             }
         }
         ++stageIdx;

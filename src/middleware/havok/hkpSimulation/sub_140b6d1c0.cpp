@@ -12,26 +12,26 @@
 namespace {
 // Struct_140b6d1c0_blk: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b6d1c0_blk {
-    long long unk00;                    // 00
-    int unk08;                          // 08
-    int unk0C;                          // 0C
-    float unk10;                        // 10
+    long long dispatcher;                    // 00  src: GUESS (medium)
+    int weldClosestPoints;                          // 08  src: GUESS (medium)
+    int forceAcceptContactPoints;                          // 0C  src: GUESS (medium)
+    float tolerance;                        // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    long long unk18;                    // 18
-    long long unk20;                    // 20
-    int unk28;                          // 28
+    long long filter;                    // 18  src: GUESS (medium)
+    long long convexListFilter;                    // 20  src: GUESS (medium)
+    int createPredictiveAgents;                          // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x4];
-    unsigned char unk30[0x10];  // +30
-    unsigned char unk40[0x10];  // +40
-    unsigned char unk50[0x10];  // +50
-    unsigned char unk60[0x10];  // +60
-    long long unk70;                    // 70
-    long long unk78;                    // 78
-    long long unk80;                    // 80
-    unsigned char unk88;                // 88
-    unsigned char unk89;                // 89
+    unsigned char aabbInfo[0x10];  // +30  src: GUESS (medium)
+    unsigned char bitOffsetHigh[0x10];  // +40  src: GUESS (medium)
+    unsigned char bitScale[0x10];  // +50  src: GUESS (medium)
+    unsigned char stepInfo[0x10];  // +60  src: GUESS (medium)
+    long long collisionQualityInfo;                    // 70  src: GUESS (medium)
+    long long allocatedBlock;                    // 78  src: GUESS (low)
+    long long dynamicsInfo;                    // 80  src: GUESS (medium)
+    unsigned char enableDeprecatedWelding;                // 88  src: GUESS (medium)
+    unsigned char skipConfirmedCallbacks;                // 89  src: GUESS (medium)
     unsigned char _pad_8A[0x6];
-    long long unk90;  // 90
+    long long config;  // 90  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b6d1c0_blk) == 0x98, "Struct_140b6d1c0_blk layout");
 }
@@ -46,32 +46,32 @@ extern "C" __int64 sub_140b6d1c0(hkpSimulation* simulation /* src: GUESS (medium
     hkpProcessCollisionInput* r10 = world->collisionInput;
     __declspec(align(16)) unsigned char blk[0x98];
     _mm_store_si128((__m128i*)(blk + 0x00), _mm_load_si128((__m128i*)&r10->dispatcher));
-    _mm_store_si128((__m128i*)&((Struct_140b6d1c0_blk*)blk)->unk10, _mm_load_si128((__m128i*)&r10->tolerance));
-    _mm_store_si128((__m128i*)&((Struct_140b6d1c0_blk*)blk)->unk20, _mm_load_si128((__m128i*)&r10->convexListFilter));
-    _mm_store_si128((__m128i*)&((Struct_140b6d1c0_blk*)blk)->unk30[0], _mm_load_si128((__m128i*)&r10->aabb32Info));
-    _mm_store_si128((__m128i*)&((Struct_140b6d1c0_blk*)blk)->unk40[0], _mm_load_si128((__m128i*)&r10->aabb32Info.bitOffsetHigh.x));
-    _mm_store_si128((__m128i*)&((Struct_140b6d1c0_blk*)blk)->unk50[0], _mm_load_si128((__m128i*)&r10->aabb32Info.bitScale.x));
-    ((Struct_140b6d1c0_blk*)blk)->unk78 = 0;
-    ((Struct_140b6d1c0_blk*)blk)->unk00 = (long long)r10->dispatcher;
-    ((Struct_140b6d1c0_blk*)blk)->unk08 = r10->weldClosestPoints;
-    ((Struct_140b6d1c0_blk*)blk)->unk0C = r10->forceAcceptContactPoints;
-    ((Struct_140b6d1c0_blk*)blk)->unk10 = r10->tolerance;
-    ((Struct_140b6d1c0_blk*)blk)->unk18 = (long long)r10->filter;
-    ((Struct_140b6d1c0_blk*)blk)->unk20 = (long long)r10->convexListFilter;
-    ((Struct_140b6d1c0_blk*)blk)->unk28 = r10->createPredictiveAgents;
-    _mm_store_si128((__m128i*)&((Struct_140b6d1c0_blk*)blk)->unk30[0], _mm_load_si128((__m128i*)&r10->aabb32Info));
-    _mm_store_si128((__m128i*)&((Struct_140b6d1c0_blk*)blk)->unk40[0], _mm_load_si128((__m128i*)&r10->aabb32Info.bitOffsetHigh.x));
-    _mm_store_si128((__m128i*)&((Struct_140b6d1c0_blk*)blk)->unk50[0], _mm_load_si128((__m128i*)&r10->aabb32Info.bitScale.x));
-    _mm_store_si128((__m128i*)&((Struct_140b6d1c0_blk*)blk)->unk60[0], _mm_load_si128((__m128i*)&r10->stepInfo));
-    ((Struct_140b6d1c0_blk*)blk)->unk70 = (long long)r10->collisionQualityInfo;
-    ((Struct_140b6d1c0_blk*)blk)->unk80 = (long long)r10->dynamicsInfo;
-    ((Struct_140b6d1c0_blk*)blk)->unk88 = r10->enableDeprecatedWelding;
-    ((Struct_140b6d1c0_blk*)blk)->unk89 = r10->allowToSkipConfirmedCallbacks;
-    ((Struct_140b6d1c0_blk*)blk)->unk90 = (long long)r10->config;
+    _mm_store_si128((__m128i*)&((Struct_140b6d1c0_blk*)blk)->tolerance, _mm_load_si128((__m128i*)&r10->tolerance));
+    _mm_store_si128((__m128i*)&((Struct_140b6d1c0_blk*)blk)->convexListFilter, _mm_load_si128((__m128i*)&r10->convexListFilter));
+    _mm_store_si128((__m128i*)&((Struct_140b6d1c0_blk*)blk)->aabbInfo[0], _mm_load_si128((__m128i*)&r10->aabb32Info));
+    _mm_store_si128((__m128i*)&((Struct_140b6d1c0_blk*)blk)->bitOffsetHigh[0], _mm_load_si128((__m128i*)&r10->aabb32Info.bitOffsetHigh.x));
+    _mm_store_si128((__m128i*)&((Struct_140b6d1c0_blk*)blk)->bitScale[0], _mm_load_si128((__m128i*)&r10->aabb32Info.bitScale.x));
+    ((Struct_140b6d1c0_blk*)blk)->allocatedBlock = 0;
+    ((Struct_140b6d1c0_blk*)blk)->dispatcher = (long long)r10->dispatcher;
+    ((Struct_140b6d1c0_blk*)blk)->weldClosestPoints = r10->weldClosestPoints;
+    ((Struct_140b6d1c0_blk*)blk)->forceAcceptContactPoints = r10->forceAcceptContactPoints;
+    ((Struct_140b6d1c0_blk*)blk)->tolerance = r10->tolerance;
+    ((Struct_140b6d1c0_blk*)blk)->filter = (long long)r10->filter;
+    ((Struct_140b6d1c0_blk*)blk)->convexListFilter = (long long)r10->convexListFilter;
+    ((Struct_140b6d1c0_blk*)blk)->createPredictiveAgents = r10->createPredictiveAgents;
+    _mm_store_si128((__m128i*)&((Struct_140b6d1c0_blk*)blk)->aabbInfo[0], _mm_load_si128((__m128i*)&r10->aabb32Info));
+    _mm_store_si128((__m128i*)&((Struct_140b6d1c0_blk*)blk)->bitOffsetHigh[0], _mm_load_si128((__m128i*)&r10->aabb32Info.bitOffsetHigh.x));
+    _mm_store_si128((__m128i*)&((Struct_140b6d1c0_blk*)blk)->bitScale[0], _mm_load_si128((__m128i*)&r10->aabb32Info.bitScale.x));
+    _mm_store_si128((__m128i*)&((Struct_140b6d1c0_blk*)blk)->stepInfo[0], _mm_load_si128((__m128i*)&r10->stepInfo));
+    ((Struct_140b6d1c0_blk*)blk)->collisionQualityInfo = (long long)r10->collisionQualityInfo;
+    ((Struct_140b6d1c0_blk*)blk)->dynamicsInfo = (long long)r10->dynamicsInfo;
+    ((Struct_140b6d1c0_blk*)blk)->enableDeprecatedWelding = r10->enableDeprecatedWelding;
+    ((Struct_140b6d1c0_blk*)blk)->skipConfirmedCallbacks = r10->allowToSkipConfirmedCallbacks;
+    ((Struct_140b6d1c0_blk*)blk)->config = (long long)r10->config;
 
     __m128i v11 = _mm_load_si128(a5);
     ++world->criticalOperationsLockCount;
-    _mm_store_si128((__m128i*)&((Struct_140b6d1c0_blk*)blk)->unk60[0], v11);
+    _mm_store_si128((__m128i*)&((Struct_140b6d1c0_blk*)blk)->stepInfo[0], v11);
     hkpSimulation_collideEntitiesBroadPhaseDiscrete(entities, numEntities, world);
     __int64 result = hkpSimulation_collideEntitiesNarrowPhaseDiscrete((__int64)simulation, entities, numEntities, blk, findExtraContacts);
     if (--world->criticalOperationsLockCount == 0 && !world->blockExecutingPendingOperations) {
@@ -80,10 +80,10 @@ extern "C" __int64 sub_140b6d1c0(hkpSimulation* simulation /* src: GUESS (medium
         if (world->pendingOperationQueueCount == 1 && world->pendingBodyOperationsCount)
             hkpWorld_executePendingBodyOperations((char*)world);
     }
-    if (((Struct_140b6d1c0_blk*)blk)->unk78) {
+    if (((Struct_140b6d1c0_blk*)blk)->allocatedBlock) {
         hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         hkMemoryAllocator* o = tls->heap;
-        return ((__int64 (*)(hkMemoryAllocator*, __int64, int))(*(const hkMemoryAllocator_vtbl**)o)->blockFree)(o, ((Struct_140b6d1c0_blk*)blk)->unk78, 0x200);
+        return ((__int64 (*)(hkMemoryAllocator*, __int64, int))(*(const hkMemoryAllocator_vtbl**)o)->blockFree)(o, ((Struct_140b6d1c0_blk*)blk)->allocatedBlock, 0x200);
     }
     return result;
 }

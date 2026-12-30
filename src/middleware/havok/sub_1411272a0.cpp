@@ -9,7 +9,7 @@ namespace {
 // Struct_1411272a0_v9_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1411272a0_v9_2 {
     unsigned char _pad_0[0x14];
-    unsigned char unk14[0x4];  // 14  src: SHAPE (embedded object: address only)
+    unsigned char shapeKeys[0x4];  // 14  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1411272a0_v9_2) == 0x18, "Struct_1411272a0_v9_2 layout");
 }
@@ -29,10 +29,10 @@ struct Struct_1411272a0_o {
     unsigned char _pad_0[0x20];
     void* unk20;  // 20
     unsigned char _pad_28[0x8];
-    void* unk30;                        // 30
-    void* unk38;                        // 38
-    void* unk40;                        // 40
-    void* unk48;                        // 48
+    void* originalInput;                        // 30  src: GUESS (low)
+    void* input;                        // 38  src: GUESS (low)
+    void* hitResults;                        // 40  src: GUESS (low)
+    void* nextHitResult;                        // 48  src: GUESS (low)
     unsigned char _pad_50[0x20];
     int unk70;  // 70
     unsigned char _pad_74[0x4];
@@ -46,15 +46,15 @@ namespace {
 // Struct_1411272a0_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411272a0_p {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x10];          // 10  src: SHAPE (embedded object: address only)
+    unsigned char toPosition[0x10];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     char unk20;                         // 20
     unsigned char _pad_21[0x3];
     int unk24;  // 24
     unsigned char _pad_28[0x8];
     void* hitResult;                        // 30  src: GUESS (low)
-    unsigned int unk38;                 // 38
+    unsigned int maxHits;                 // 38  src: GUESS (medium)
     unsigned char _pad_3C[0x4];
-    char unk40;  // 40
+    char useCollector;  // 40  src: GUESS (medium)
     unsigned char _pad_41[0x7];
 };
 static_assert(sizeof(Struct_1411272a0_p) == 0x48, "Struct_1411272a0_p layout");
@@ -64,9 +64,9 @@ namespace {
 // Struct_1411272a0_v9: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411272a0_v9 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int hitFraction;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0xC];
-    int unk20;  // 20
+    int shapeKey;  // 20  src: GUESS (low)
     unsigned char _pad_24[0x1C];
     int unk40;  // 40
     unsigned char _pad_44[0xC];
@@ -93,13 +93,13 @@ extern "C" long long sub_1411272a0(void* broadphase /* src: GUESS (low) */, Stru
     Struct_1411272a0_p* p = command;
     Struct_1411272a0_o* o = collector;
     __m128 fromPosition = *(__m128*)command;
-    o->unk38 = command;
+    o->input = command;
     Q q;
-    q.c = &p->unk10;
+    q.c = &p->toPosition;
     o->unk70 = p->unk24;
-    o->unk40 = p->hitResult;
-    o->unk48 = p->hitResult;
-    o->unk30 = command;
+    o->hitResults = p->hitResult;
+    o->nextHitResult = p->hitResult;
+    o->originalInput = command;
     q.d = 0x10;
     q.e = 0;
     q.b = 1;
@@ -113,10 +113,10 @@ extern "C" long long sub_1411272a0(void* broadphase /* src: GUESS (low) */, Stru
     } else {
         o->unk78 = 0;
     }
-    if (p->unk40) {
+    if (p->useCollector) {
         if (rayHitCollector) {
             void* unk30 = p->hitResult;
-            unsigned unk38 = p->unk38;
+            unsigned unk38 = p->maxHits;
             *(void**)rayHitCollector = hkpFixedBufferRayHitCollector_vftable;
             *(void**)&rayHitCollector->rayCastOutputBase = unk30;
             *(void**)&rayHitCollector->nextFreeOutput = unk30;
@@ -134,9 +134,9 @@ extern "C" long long sub_1411272a0(void* broadphase /* src: GUESS (low) */, Stru
     }
     Struct_1411272a0_v9* hitResult = (Struct_1411272a0_v9*)p->hitResult;
     hitResult->unk50 = 0;
-    hitResult->unk10 = 0x3f800000;
-    *(long long*)((Struct_1411272a0_v9_2*)hitResult)->unk14 = -1;
+    hitResult->hitFraction = 0x3f800000;
+    *(long long*)((Struct_1411272a0_v9_2*)hitResult)->shapeKeys = -1;
     hitResult->unk40 = 0;
-    hitResult->unk20 = -1;
+    hitResult->shapeKey = -1;
     return (*(long long (**)(void*, void*, void*, void*))(*(char**)broadphase + 0xC8))(broadphase, &q, collector, nullptr);
 }

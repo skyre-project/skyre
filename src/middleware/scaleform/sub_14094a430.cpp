@@ -10,7 +10,7 @@ namespace {
 // Struct_14094a430_g_ActorValueList_ctor_pTable_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14094a430_g_ActorValueList_ctor_pTable_h {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08
+    unsigned char actorValues[0x8];  // 08  src: GUESS (medium)
 };
 }
 
@@ -18,7 +18,7 @@ namespace {
 // Struct_14094a430_av: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14094a430_av {
     unsigned char _pad_0[0x60];
-    unsigned int unk60;  // 60
+    unsigned int actorValueFlags;  // 60  src: GUESS (medium)
 };
 }
 
@@ -35,9 +35,9 @@ namespace {
 // Struct_14094a430_mgef: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14094a430_mgef {
     unsigned char _pad_0[0x68];
-    unsigned int unk68;  // 68
+    unsigned int effectFlags;  // 68  src: GUESS (medium)
     unsigned char _pad_6C[0x58];
-    int unkC4;  // C4
+    int primaryActorValue;  // C4  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14094a430_mgef) == 0xC8, "Struct_14094a430_mgef layout");
 }
@@ -46,9 +46,9 @@ namespace {
 // Struct_14094a430_glob: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14094a430_glob {
     unsigned char _pad_0[0x1A];
-    unsigned char unk1A;  // 1A
+    unsigned char formType;  // 1A  src: GUESS (medium)
     unsigned char _pad_1B[0x19];
-    float unk34;  // 34
+    float globalValue;  // 34  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14094a430_glob) == 0x38, "Struct_14094a430_glob layout");
 }
@@ -58,12 +58,12 @@ namespace {
 struct Struct_14094a430_a1 {
     void* buffer;                        // 00  src: GUESS (low)
     unsigned short length;               // 08  src: GUESS (low)
-    unsigned short unk0A;               // 0A
+    unsigned short capacity;               // 0A  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    void* unk10;                        // 10
-    void* unk18;                        // 18
-    void* unk20;                        // 20
-    void* unk28;                        // 28
+    void* effectItem;                        // 10  src: GUESS (medium)
+    void* prefixText;                        // 18  src: GUESS (medium)
+    void* suffixText;                        // 20  src: GUESS (medium)
+    void* magicItem;                        // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14094a430_a1) == 0x30, "Struct_14094a430_a1 layout");
 }
@@ -99,7 +99,7 @@ extern "C" const char* sub_14094a430(Struct_14094a430_a1* object /* src: GUESS (
 
     unsigned int copyLen = 0;
     char* unk00 = (char*)object->buffer;
-    unsigned short unk0A = object->unk0A;
+    unsigned short unk0A = object->capacity;
     char* oldBuffer = unk00;
     char* newBuffer = unk00;
     unsigned int allocLength = 1;
@@ -110,7 +110,7 @@ extern "C" const char* sub_14094a430(Struct_14094a430_a1* object /* src: GUESS (
         newBuffer = (char*)MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, allocLength, 0, false);
         object->buffer = newBuffer;
         unk0A = (newBuffer != nullptr) ? 1 : 0;
-        object->unk0A = unk0A;
+        object->capacity = unk0A;
         if (unk0A < allocLength)
             allocLength = unk0A;
         oldBuffer = newBuffer;
@@ -146,45 +146,45 @@ extern "C" const char* sub_14094a430(Struct_14094a430_a1* object /* src: GUESS (
         }
     }
 
-    if (object->unk10) {
+    if (object->effectItem) {
         if (!_stricmp(tag, "MAG")) {
-            Struct_14094a430_item* item = (Struct_14094a430_item*)object->unk10;
+            Struct_14094a430_item* item = (Struct_14094a430_item*)object->effectItem;
             Struct_14094a430_mgef* mgef = (Struct_14094a430_mgef*)item->mgef;
             float val = EffectItem_GetMagnitude(item);
-            BGSEntryPoint_HandleEntryPoint(0x1D, g_pPlayer, object->unk28, (void*)0, &val);
-            intptr_t av = mgef->unkC4;
-            if (((mgef->unk68 >> 10) & 1) == 0) {
+            BGSEntryPoint_HandleEntryPoint(0x1D, g_pPlayer, object->magicItem, (void*)0, &val);
+            intptr_t av = mgef->primaryActorValue;
+            if (((mgef->effectFlags >> 10) & 1) == 0) {
                 float magnitudeRaw;
-                if ((int)av != -1 && ((((Struct_14094a430_av*)(((char**)((Struct_14094a430_g_ActorValueList_ctor_pTable_h*)g_ActorValueList_ctor_pTable)->unk08)[av]))->unk60 >> 21) & 1) != 0) {
+                if ((int)av != -1 && ((((Struct_14094a430_av*)(((char**)((Struct_14094a430_g_ActorValueList_ctor_pTable_h*)g_ActorValueList_ctor_pTable)->actorValues)[av]))->actorValueFlags >> 21) & 1) != 0) {
                     val = val * kFloat_100;
                     magnitudeRaw = val;
                 } else {
                     magnitudeRaw = val;
                 }
-                FormatString_27190(object, "%s%d%s", (const char*)object->unk18, (intptr_t)magnitudeRaw, (const char*)object->unk20);
+                FormatString_27190(object, "%s%d%s", (const char*)object->prefixText, (intptr_t)magnitudeRaw, (const char*)object->suffixText);
             }
         } else if (!_stricmp(tag, "DUR")) {
-            float val = EffectItem_GetDuration(object->unk10);
-            BGSEntryPoint_HandleEntryPoint(0x1E, g_pPlayer, object->unk28, (void*)0, &val);
-            Struct_14094a430_item* item = (Struct_14094a430_item*)object->unk10;
+            float val = EffectItem_GetDuration(object->effectItem);
+            BGSEntryPoint_HandleEntryPoint(0x1E, g_pPlayer, object->magicItem, (void*)0, &val);
+            Struct_14094a430_item* item = (Struct_14094a430_item*)object->effectItem;
             Struct_14094a430_mgef* mgef = (Struct_14094a430_mgef*)item->mgef;
-            if (((mgef->unk68 >> 9) & 1) == 0) {
-                FormatString_27190(object, "%s%d%s", (const char*)object->unk18, (intptr_t)val, (const char*)object->unk20);
+            if (((mgef->effectFlags >> 9) & 1) == 0) {
+                FormatString_27190(object, "%s%d%s", (const char*)object->prefixText, (intptr_t)val, (const char*)object->suffixText);
             }
         } else if (!_stricmp(tag, "AREA")) {
-            Struct_14094a430_item* item = (Struct_14094a430_item*)object->unk10;
+            Struct_14094a430_item* item = (Struct_14094a430_item*)object->effectItem;
             Struct_14094a430_mgef* mgef = (Struct_14094a430_mgef*)item->mgef;
-            if (((mgef->unk68 >> 11) & 1) == 0) {
+            if (((mgef->effectFlags >> 11) & 1) == 0) {
                 unsigned int area = EffectItem_GetArea(item);
-                FormatString_27190(object, "%s%d%s", (const char*)object->unk18, area, (const char*)object->unk20);
+                FormatString_27190(object, "%s%d%s", (const char*)object->prefixText, area, (const char*)object->suffixText);
             }
         } else if (!_stricmp(tag, "GLOBAL")) {
             Struct_14094a430_glob* glob = (Struct_14094a430_glob*)TESForm_GetFormByEditorID(formName);
-            if (glob && glob->unk1A == 9) {
-                FormatString_27190(object, "%s%d%s", (const char*)object->unk18, (intptr_t)glob->unk34, (const char*)object->unk20);
+            if (glob && glob->formType == 9) {
+                FormatString_27190(object, "%s%d%s", (const char*)object->prefixText, (intptr_t)glob->globalValue, (const char*)object->suffixText);
             }
         } else {
-            FormatString_27190(object, "%s%s%s", (const char*)object->unk18, tag, (const char*)object->unk20);
+            FormatString_27190(object, "%s%s%s", (const char*)object->prefixText, tag, (const char*)object->suffixText);
         }
     }
 

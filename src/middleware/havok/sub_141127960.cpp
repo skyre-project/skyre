@@ -54,9 +54,9 @@ struct Struct_141127960_subtree {  // one quarter of the tree, as sub_14115f3a0 
 static_assert(sizeof(Struct_141127960_subtree) == 0x60, "Struct_141127960_subtree layout");
 
 struct Struct_141127960_split {  // sub_14115f3a0's last argument
-    unsigned short unk00[3];  // 00
+    unsigned short boundsMin[3];  // 00  src: GUESS (low)
     unsigned short _pad_06[3];
-    unsigned short unk0C[3];  // 0C
+    unsigned short boundsMax[3];  // 0C  src: GUESS (low)
 };
 
 struct Struct_141127960_subJob {  // the job of one subtree
@@ -125,12 +125,12 @@ extern "C" int sub_141127960(hkJobQueue* queue /* src: LE_MAP */, Job* job /* sr
         }
     } else {
         Struct_141127960_split split;
-        split.unk00[0] = 0;
-        split.unk00[1] = 0;
-        split.unk00[2] = 0;
-        split.unk0C[0] = 0xFFFF;
-        split.unk0C[1] = 0xFFFF;
-        split.unk0C[2] = 0xFFFF;
+        split.boundsMin[0] = 0;
+        split.boundsMin[1] = 0;
+        split.boundsMin[2] = 0;
+        split.boundsMax[0] = 0xFFFF;
+        split.boundsMax[1] = 0xFFFF;
+        split.boundsMax[2] = 0xFFFF;
         alignas(16) Struct_141127960_item items[kNumSubtrees];
         alignas(16) Subtree subtrees[kNumSubtrees];
         for (int i = 0; i < kNumSubtrees; ++i) {

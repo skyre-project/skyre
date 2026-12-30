@@ -21,7 +21,7 @@ struct Struct_1412758b0_a1 {
     unsigned char _pad_8C[0x4];
     unsigned char unk90[0x10];          // 90  src: SHAPE (embedded object: address only)
     unsigned char unkA0[0x10];          // A0  src: SHAPE (embedded object: address only)
-    unsigned char unkB0[0x28];          // B0  src: SHAPE (embedded object: address only)
+    unsigned char contentId[0x28];          // B0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char unkD8;                // D8
     unsigned char unkD9;                // D9
     unsigned char unkDA;                // DA
@@ -40,13 +40,13 @@ struct Struct_1412758b0_a1 {
     unsigned int unkE8;                 // E8
     unsigned int unkEC;                 // EC
     unsigned char _pad_F0[0x10];
-    unsigned char unk100[0x10];         // 100  src: SHAPE (embedded object: address only)
-    unsigned char unk110[0x10];         // 110  src: SHAPE (embedded object: address only)
-    unsigned char unk120[0x18];         // 120  src: SHAPE (embedded object: address only)
-    unsigned char unk138[0x18];         // 138  src: SHAPE (embedded object: address only)
-    unsigned char unk150[0x18];         // 150  src: SHAPE (embedded object: address only)
-    unsigned char unk168[0x18];         // 168  src: SHAPE (embedded object: address only)
-    unsigned char unk180[0x8];          // 180  src: SHAPE (embedded object: address only)
+    unsigned char firstShared[0x10];         // 100  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char secondShared[0x10];         // 110  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char refEntries[0x18];         // 120  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char firstContentList[0x18];         // 138  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char secondContentList[0x18];         // 150  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char thirdList[0x18];         // 168  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char textList[0x8];          // 180  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1412758b0_a1) == 0x188, "Struct_1412758b0_a1 layout");
 }
@@ -77,7 +77,7 @@ struct Struct_1412758b0_a2 {
     unsigned char _pad_91[0xF];
     unsigned char unkA0;  // A0
     unsigned char _pad_A1[0xF];
-    unsigned char unkB0;  // B0
+    unsigned char contentId;  // B0  src: GUESS (medium)
     unsigned char _pad_B1[0x27];
     unsigned char unkD8;                // D8
     unsigned char unkD9;                // D9
@@ -97,19 +97,19 @@ struct Struct_1412758b0_a2 {
     unsigned int unkE8;                 // E8
     unsigned int unkEC;                 // EC
     unsigned char _pad_F0[0x10];
-    unsigned char unk100;  // 100
+    unsigned char firstShared;  // 100  src: GUESS (low)
     unsigned char _pad_101[0xF];
-    unsigned char unk110;  // 110
+    unsigned char secondShared;  // 110  src: GUESS (low)
     unsigned char _pad_111[0xF];
-    unsigned char unk120;  // 120
+    unsigned char refEntries;  // 120  src: GUESS (low)
     unsigned char _pad_121[0x17];
-    unsigned char unk138;  // 138
+    unsigned char firstContentList;  // 138  src: GUESS (medium)
     unsigned char _pad_139[0x17];
-    unsigned char unk150;  // 150
+    unsigned char secondContentList;  // 150  src: GUESS (medium)
     unsigned char _pad_151[0x17];
-    unsigned char unk168;  // 168
+    unsigned char thirdList;  // 168  src: GUESS (low)
     unsigned char _pad_169[0x17];
-    unsigned char unk180;  // 180
+    unsigned char textList;  // 180  src: GUESS (low)
     unsigned char _pad_181[0x7];
 };
 static_assert(sizeof(Struct_1412758b0_a2) == 0x188, "Struct_1412758b0_a2 layout");
@@ -248,7 +248,7 @@ extern "C" char* sub_1412758b0(Struct_1412758b0_a1* self /* src: GUESS (medium) 
         self->unk88 = object->unk88;
         ((BSStr*)&self->unk90)->assign(*(const BSStr*)&object->unk90);
         ((BSStr*)&self->unkA0)->assign(*(const BSStr*)&object->unkA0);
-        BSPlatform_ContentId_assign((int*)&self->unkB0, (int*)&object->unkB0);
+        BSPlatform_ContentId_assign((int*)&self->contentId, (int*)&object->contentId);
         self->unkD8 = object->unkD8;
         self->unkD9 = object->unkD9;
         self->unkDA = object->unkDA;
@@ -265,13 +265,13 @@ extern "C" char* sub_1412758b0(Struct_1412758b0_a1* self /* src: GUESS (medium) 
         self->unkE5 = object->unkE5;
         self->unkE8 = object->unkE8;
         self->unkEC = object->unkEC;
-        std_shared_ptr_assign_6f510((void**)&self->unk100, (void**)&object->unk100);
-        std_shared_ptr_assign_6f510((void**)&self->unk110, (void**)&object->unk110);
-        BSTArray_std_shared_ptr_assign_62160((char*)&object->unk120, (char*)&self->unk120);
-        ((Array0x40*)&self->unk138)->copy_from(*(const Array0x40*)&object->unk138);
-        ((Array0x40*)&self->unk150)->copy_from(*(const Array0x40*)&object->unk150);
-        BSTArray_CopyTo_626c0((char*)&object->unk168, (char*)&self->unk168);
-        BSTArray_CopyTo_61eb0((char*)&object->unk180, (char*)&self->unk180);
+        std_shared_ptr_assign_6f510((void**)&self->firstShared, (void**)&object->firstShared);
+        std_shared_ptr_assign_6f510((void**)&self->secondShared, (void**)&object->secondShared);
+        BSTArray_std_shared_ptr_assign_62160((char*)&object->refEntries, (char*)&self->refEntries);
+        ((Array0x40*)&self->firstContentList)->copy_from(*(const Array0x40*)&object->firstContentList);
+        ((Array0x40*)&self->secondContentList)->copy_from(*(const Array0x40*)&object->secondContentList);
+        BSTArray_CopyTo_626c0((char*)&object->thirdList, (char*)&self->thirdList);
+        BSTArray_CopyTo_61eb0((char*)&object->textList, (char*)&self->textList);
     }
     return (char*)self;
 }

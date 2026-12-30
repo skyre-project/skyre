@@ -10,7 +10,7 @@ namespace {
 // Struct_1411477a0_node_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1411477a0_node_h {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];  // 28
+    unsigned char edgeLinks[0x8];  // 28  src: GUESS (medium)
 };
 }
 
@@ -36,9 +36,9 @@ namespace {
 // Struct_1411477a0_face: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411477a0_face {
     unsigned char _pad_0[0x40];
-    unsigned char unk40[0x14];          // 40  src: SHAPE (embedded object: address only)
-    int unk54;                          // 54
-    int unk58;                          // 58
+    unsigned char plane[0x14];          // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    int planeIndex;                          // 54  src: GUESS (medium)
+    int groupId;                          // 58  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411477a0_face) == 0x5C, "Struct_1411477a0_face layout");
 }
@@ -47,11 +47,11 @@ namespace {
 // Struct_1411477a0_nbr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411477a0_nbr {
     unsigned char _pad_0[0x40];
-    unsigned char unk40[0xC];           // 40  src: SHAPE (embedded object: address only)
-    float unk4C;                        // 4C
+    unsigned char normal[0xC];           // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    float planeOffset;                        // 4C  src: GUESS (medium)
     unsigned char _pad_50[0x4];
-    int unk54;                          // 54
-    int unk58;                          // 58
+    int planeIndex;                          // 54  src: GUESS (medium)
+    int groupId;                          // 58  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411477a0_nbr) == 0x5C, "Struct_1411477a0_nbr layout");
 }
@@ -100,10 +100,10 @@ extern "C" unsigned int sub_1411477a0(hkgpMesh* mesh /* src: GUESS (medium) */, 
         do {
             Struct_1411477a0_face* face = (Struct_1411477a0_face*)*(char**)((char*)faces.data + offset);
             bool valid;
-            if (face->unk54 < 0 && *hkVector4_isNormalized3((__m128*)&face->unk40, &valid, 0.0001f)) {
-                __m128 plane = *(__m128*)&face->unk40;
+            if (face->planeIndex < 0 && *hkVector4_isNormalized3((__m128*)&face->plane, &valid, 0.0001f)) {
+                __m128 plane = *(__m128*)&face->plane;
                 int curSize = 0;
-                face->unk54 = mesh->unkE8;
+                face->planeIndex = mesh->unkE8;
                 __m128 savedPlane = plane;
                 stack.size = 0;
 
@@ -167,18 +167,18 @@ extern "C" unsigned int sub_1411477a0(hkgpMesh* mesh /* src: GUESS (medium) */, 
                     do {
                         --count;
                         StackEntry* top = (StackEntry*)(stack.data)[count].unk00;
-                        uintptr_t rawLink = ((uintptr_t*)((Struct_1411477a0_node_h*)top->node)->unk28)[top->edge];
+                        uintptr_t rawLink = ((uintptr_t*)((Struct_1411477a0_node_h*)top->node)->edgeLinks)[top->edge];
                         stack.size = count;
                         int edgeIdx = rawLink & 3;
                         Struct_1411477a0_nbr* nbr = (Struct_1411477a0_nbr*)(rawLink & ~(uintptr_t)3);
-                        if (nbr && nbr->unk54 == -1 && (!sameGroup || nbr->unk58 == face->unk58)) {
-                            __m128 prod = _mm_mul_ps(*(__m128*)&nbr->unk40, plane);
+                        if (nbr && nbr->planeIndex == -1 && (!sameGroup || nbr->groupId == face->groupId)) {
+                            __m128 prod = _mm_mul_ps(*(__m128*)&nbr->normal, plane);
                             __m128 y = _mm_shuffle_ps(prod, prod, 0x55);
                             __m128 xy = _mm_add_ss(y, prod);
                             __m128 z = _mm_shuffle_ps(prod, prod, 0xAA);
                             volatile float dot = _mm_cvtss_f32(_mm_add_ss(z, xy));
-                            if (dot >= minDot && fabsf(planeW - nbr->unk4C) <= maxPlaneDiff) {
-                                nbr->unk54 = face->unk54;
+                            if (dot >= minDot && fabsf(planeW - nbr->planeOffset) <= maxPlaneDiff) {
+                                nbr->planeIndex = face->planeIndex;
                                 int shift = edgeIdx * 2;
                                 int s0 = stack.size;
                                 StackEntry n0;

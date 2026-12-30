@@ -69,7 +69,7 @@ namespace {
 // Struct_140669920_ref_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140669920_ref_2 {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];  // 28  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140669920_ref_2) == 0x30, "Struct_140669920_ref_2 layout");
 }
@@ -77,7 +77,7 @@ namespace {
 // Struct_140669920_g_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140669920_g_2 {
     unsigned char _pad_0[0xA0];
-    unsigned char unkA0[0x8];  // A0  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x8];  // A0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140669920_g_2) == 0xA8, "Struct_140669920_g_2 layout");
 }
@@ -85,7 +85,7 @@ namespace {
 // Struct_140669920_nodeB: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140669920_nodeB {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140669920_nodeB) == 0xC, "Struct_140669920_nodeB layout");
 }
@@ -93,14 +93,14 @@ namespace {
 // Struct_140669920_tex: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140669920_tex {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140669920_tex) == 0xC, "Struct_140669920_tex layout");
 }
 namespace {
 // Struct_140669920_queue_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140669920_queue_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char poolEntry[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char _pad_8[0x18];
 };
 static_assert(sizeof(Struct_140669920_queue_el) == 0x20, "Struct_140669920_queue_el layout");
@@ -109,12 +109,12 @@ namespace {
 // Struct_140669920_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140669920_obj {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // +08
-    char* unk10;  // 10
+    unsigned char refCount[0x8];  // +08  src: GUESS (medium)
+    char* worldObject;  // 10  src: GUESS (low)
     unsigned char _pad_18[0x18];
-    char* unk30;  // 30
+    char* parent;  // 30  src: GUESS (medium)
     unsigned char _pad_38[0x165];
-    signed char unk19D;  // 19D
+    signed char weaponType;  // 19D  src: GUESS (medium)
     unsigned char _pad_19E[0x2];
 };
 static_assert(sizeof(Struct_140669920_obj) == 0x1A0, "Struct_140669920_obj layout");
@@ -126,11 +126,11 @@ struct Struct_140669920_msg {
     unsigned short unk08;  // 08
     unsigned char _pad_A[0x6];
     char* unk10;                        // 10
-    unsigned int unk18;                 // 18
+    unsigned int aggressorHandle;                 // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
-    unsigned int unk20;  // 20
+    unsigned int isOverBudget;  // 20  src: GUESS (low)
     unsigned char _pad_24[0x2C];
-    float unk50;  // 50
+    float damage;  // 50  src: GUESS (low)
     unsigned char _pad_54[0x4];
 };
 static_assert(sizeof(Struct_140669920_msg) == 0x58, "Struct_140669920_msg layout");
@@ -139,18 +139,18 @@ namespace {
 // Struct_140669920_ref: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140669920_ref {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int formFlags;  // 10  src: GUESS (low) (field of TESObjectREFR)
     unsigned char _pad_14[0x6];
-    unsigned char unk1A;  // 1A
+    unsigned char formType;  // 1A  src: GUESS (low) (field of TESObjectREFR)
     unsigned char _pad_1B[0xD];
-    unsigned char unk28[0x2C];  // +28
-    float unk54;                        // 54
-    float unk58;                        // 58
-    float unk5C;                        // 5C
-    char* unk60;                        // 60
-    char* unk68;                        // 68
+    unsigned char refCount[0x2C];  // +28  src: GUESS (low)
+    float positionX;                        // 54  src: GUESS (medium)
+    float positionY;                        // 58  src: GUESS (medium)
+    float positionZ;                        // 5C  src: GUESS (medium)
+    char* parentCell;                        // 60  src: GUESS (low) (field of TESObjectREFR)
+    char* loadedData;                        // 68  src: GUESS (low) (field of TESObjectREFR)
     unsigned char _pad_70[0x58];
-    unsigned int unkC8;  // C8
+    unsigned int stateFlags;  // C8  src: GUESS (low)
     unsigned char _pad_CC[0x4];
 };
 static_assert(sizeof(Struct_140669920_ref) == 0xD0, "Struct_140669920_ref layout");
@@ -159,15 +159,15 @@ namespace {
 // Struct_140669920_actor: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140669920_actor {
     unsigned char _pad_0[0x68];
-    char* unk68;  // 68
+    char* loadedData;  // 68  src: GUESS (low) (field of Actor)
     unsigned char _pad_70[0x78];
-    unsigned int unkE8;  // E8
+    unsigned int boolBits;  // E8  src: GUESS (low) (field of Actor)
     unsigned char _pad_EC[0xC];
     char* proc;  // F8  src: GUESS (low)
     unsigned char _pad_100[0x8];
     unsigned int otherHandle;  // 108  src: GUESS (low)
     unsigned char _pad_10C[0x54];
-    char* unk160;  // 160
+    char* combatController;  // 160  src: GUESS (low) (field of Actor)
 };
 static_assert(sizeof(Struct_140669920_actor) == 0x168, "Struct_140669920_actor layout");
 }
@@ -184,7 +184,7 @@ namespace {
 // Struct_140669920_y: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140669920_y {
     unsigned char _pad_0[0x2C];
-    unsigned int unk2C;  // 2C
+    unsigned int filterInfo;  // 2C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140669920_y) == 0x30, "Struct_140669920_y layout");
 }
@@ -193,7 +193,7 @@ namespace {
 // Struct_140669920_x: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140669920_x {
     unsigned char _pad_0[0x20];
-    float unk20;  // 20
+    float waterHeight;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140669920_x) == 0x24, "Struct_140669920_x layout");
 }
@@ -209,10 +209,10 @@ namespace {
 // Struct_140669920_slot: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140669920_slot {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int messageType;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     char* message;                        // 10  src: GUESS (low)
-    unsigned char unk18;                // 18
+    unsigned char isPooled;                // 18  src: GUESS (medium)
     unsigned char _pad_19[0x7];
 };
 static_assert(sizeof(Struct_140669920_slot) == 0x20, "Struct_140669920_slot layout");
@@ -222,10 +222,10 @@ namespace {
 // Struct_140669920_g: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140669920_g {
     unsigned char _pad_0[0x40];
-    int unk40;  // 40
+    int capacityFlags;  // 40  src: GUESS (medium)
     unsigned char _pad_44[0x4];
-    char* unk48;                        // 48
-    unsigned int unk50;                 // 50
+    char* graphs;                        // 48  src: GUESS (medium)
+    unsigned int graphCount;                 // 50  src: GUESS (medium)
     unsigned char _pad_54[0x4];
 };
 static_assert(sizeof(Struct_140669920_g) == 0x58, "Struct_140669920_g layout");
@@ -234,7 +234,7 @@ namespace {
 // Struct_140669920_mat: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140669920_mat {
     unsigned char _pad_0[0x30];
-    unsigned int unk30;  // 30
+    unsigned int hashKey;  // 30  src: GUESS (low)
     unsigned char _pad_34[0x44];
     char* tex;  // 78  src: GUESS (low)
 };
@@ -271,10 +271,10 @@ namespace {
 // Struct_140669920_m: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140669920_m {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int messageType;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     void* message;                        // 10  src: GUESS (low)
-    unsigned char unk18;                // 18
+    unsigned char isPooled;                // 18  src: GUESS (medium)
     unsigned char _pad_19[0x7];
 };
 static_assert(sizeof(Struct_140669920_m) == 0x20, "Struct_140669920_m layout");
@@ -636,13 +636,13 @@ unsigned TaskQueueInterface::TaskUnpackFunc(ShaderReferenceEffect* a1) {
         char* obj = (*(char**)&a1->_refCount);
         g_pMainShadowSceneNode->RemoveObject((NiNode*)obj, true, true);
         char* sp = obj;
-        volatile long* rc = (volatile long*)(obj ? (char*)&((Struct_140669920_obj*)obj)->unk08[0] : (char*)8);
+        volatile long* rc = (volatile long*)(obj ? (char*)&((Struct_140669920_obj*)obj)->refCount[0] : (char*)8);
         if (obj)
             _InterlockedIncrement(rc);
         QueueNiRefObjectForDeferredRelease(&sp);
         if (sp)
             NiRelease(sp);
-        char* owner = ((Struct_140669920_obj*)obj)->unk30;
+        char* owner = ((Struct_140669920_obj*)obj)->parent;
         if (owner)
             ((void (*)(char*, char*))(*(const NiNode_vtbl**)owner)->DetachChild2)(owner, obj);  // class: GUESS (confidence: medium) (read, not recorded)
         if (_InterlockedExchangeAdd(rc, -1) == 1)
@@ -682,7 +682,7 @@ unsigned TaskQueueInterface::TaskUnpackFunc(ShaderReferenceEffect* a1) {
         char* obj = (*(char**)&a1->_refCount);
         ShadowSceneNode* ssn = (ShadowSceneNode*)(((char**)&g_pMainShadowSceneNode)[(*(int*)&a1->lifetime)]);
         char* sp = obj;
-        volatile long* rc = (volatile long*)(obj ? (char*)&((Struct_140669920_obj*)obj)->unk08[0] : (char*)8);
+        volatile long* rc = (volatile long*)(obj ? (char*)&((Struct_140669920_obj*)obj)->refCount[0] : (char*)8);
         if (obj)
             _InterlockedIncrement(rc);
         QueueNiRefObjectForDeferredRelease(&sp);
@@ -707,12 +707,12 @@ unsigned TaskQueueInterface::TaskUnpackFunc(ShaderReferenceEffect* a1) {
     case 8: {
         char* actor = (*(char**)&a1->_refCount);
         Struct_140669920_msg* msg = (Struct_140669920_msg*)(*(char**)&a1->lifetime);
-        Actor_CreateBlood(actor, msg->unk50, (char*)msg);
-        unsigned h = msg->unk18;
+        Actor_CreateBlood(actor, msg->damage, (char*)msg);
+        unsigned h = msg->aggressorHandle;
         char* ref = 0;
         BSPointerHandleManagerInterface_GetSmartPointer_676c0(&h, &ref);
         if (ref)
-            Actor_CreateBloodOnWeapon(ref, msg->unk50, (char*)msg, actor);
+            Actor_CreateBloodOnWeapon(ref, msg->damage, (char*)msg, actor);
         HitData_ctor_ef9e0((char*)msg);
         operator_delete_sized(msg, 0x90);
         HRelease(actor);
@@ -725,12 +725,12 @@ unsigned TaskQueueInterface::TaskUnpackFunc(ShaderReferenceEffect* a1) {
         float amount = a1->lifetime;
         unsigned char flag = (*(unsigned char*)&a1->cell);
         char* src = (*(char**)&a1->age);
-        Actor* actor = (Actor*)(ref->unk1A == 0x3e ? (char*)ref : 0);
+        Actor* actor = (Actor*)(ref->formType == 0x3e ? (char*)ref : 0);
         if (actor) {
             actor->DoDamage(amount, 0, 0);
         } else {
             ((void (*)(char*, float, unsigned char))(*(const TESObjectREFR_vtbl**)((char*)ref))->DamageObject)((char*)ref, amount, flag);  // class: GUESS (confidence: medium) (read, not recorded)
-            if ((ref->unk10 & 0x800000) && src == (char*)g_pPlayer)
+            if ((ref->formFlags & 0x800000) && src == (char*)g_pPlayer)
                 g_pPlayer->AddPlayerAction(9, (TESObjectREFR*)ref);
         }
         HRelease((char*)ref);
@@ -789,8 +789,8 @@ unsigned TaskQueueInterface::TaskUnpackFunc(ShaderReferenceEffect* a1) {
     case 0x52: {
         char* ref = (*(char**)&a1->_refCount);
         if (ref)
-            _InterlockedIncrement((volatile long*)&((Struct_140669920_ref*)ref)->unk28[0]);
-        if (!(((Struct_140669920_ref*)ref)->unkC8 & 0x3c000))
+            _InterlockedIncrement((volatile long*)&((Struct_140669920_ref*)ref)->refCount[0]);
+        if (!(((Struct_140669920_ref*)ref)->stateFlags & 0x3c000))
             TESObjectREFR_MoveToEditorLocation(ref, 0, 1);
         HRelease(ref);
         HRelease(ref);
@@ -907,7 +907,7 @@ unsigned TaskQueueInterface::TaskUnpackFunc(ShaderReferenceEffect* a1) {
         Struct_140669920_actor* actor = (Struct_140669920_actor*)(*(char**)&a1->_refCount);
         char* msg = (*(char**)&a1->lifetime);
         if (actor) {
-            if (actor->unk68)
+            if (actor->loadedData)
                 Actor_HitMe((char*)actor, msg);
             HRelease((char*)actor);
         }
@@ -932,9 +932,9 @@ unsigned TaskQueueInterface::TaskUnpackFunc(ShaderReferenceEffect* a1) {
         if (!given) {
             Struct_140669920_ref* ref = (Struct_140669920_ref*)TESObjectREFR_FindReferenceFor3D(node);
             if (ref)
-                _InterlockedIncrement((volatile long*)((Struct_140669920_ref_2*)ref)->unk28);
+                _InterlockedIncrement((volatile long*)((Struct_140669920_ref_2*)ref)->refCount);
             parent = 0;
-            char* cell = ref ? ref->unk60 : 0;
+            char* cell = ref ? ref->parentCell : 0;
             if (cell)
                 parent = TESObjectCELL_GetbhkWorld(cell);
             if (ref)
@@ -1008,7 +1008,7 @@ unsigned TaskQueueInterface::TaskUnpackFunc(ShaderReferenceEffect* a1) {
     case 0x16: {
         Struct_140669920_actor* actor = (Struct_140669920_actor*)(*(char**)&a1->_refCount);
         Struct_140669920_obj* obj = (Struct_140669920_obj*)(*(char**)&a1->lifetime);
-        unsigned slot = obj ? ((unsigned*)weaponToBipedObject)[obj->unk19D] : 0x20;
+        unsigned slot = obj ? ((unsigned*)weaponToBipedObject)[obj->weaponType] : 0x20;
         if ((*(unsigned char*)&a1->cell))
             slot = TESObjectREFR_GetRaceShieldBipedObject((char*)actor);
         ((void (*)(char*, unsigned))(*(const Actor_vtbl**)((char*)actor))->RemoveWeapon)((char*)actor, slot);  // class: GUESS (confidence: medium) (read, not recorded)
@@ -1098,7 +1098,7 @@ unsigned TaskQueueInterface::TaskUnpackFunc(ShaderReferenceEffect* a1) {
                 ProcessLists_pInstance->RemoveActorFromTempChangeList((Actor*)actor);
             }
             char flag = 0;
-            if (!(actor->unkE8 & 0x40000000)) {
+            if (!(actor->boolBits & 0x40000000)) {
                 flag = 1;
                 char* proc = actor->proc;
                 if (proc)
@@ -1106,18 +1106,18 @@ unsigned TaskQueueInterface::TaskUnpackFunc(ShaderReferenceEffect* a1) {
             }
             if (target == *(char**)TESObjectREFR_pPlayerRefr && !Actor_IsInCombatantFaction((char*)actor) && !flag)
                 Actor_SetPlayerResistingArrest((char*)actor, 1, Actor_GetCrimeTrackingFaction((char*)actor));
-            Opaque_140669920_x160* combatController = (Opaque_140669920_x160*)actor->unk160;
+            Opaque_140669920_x160* combatController = (Opaque_140669920_x160*)actor->combatController;
             if (!combatController || !CombatController_IsTarget((char*)combatController, target)) {
                 char* proc = actor->proc;
                 if (proc) {
                     AIProcess_EnterCombat(proc, (char*)actor, target, 0);
                     AIProcess_SetIsAggressor(actor->proc, flag);
-                    Actor* combatTarget = (Actor*)actor->unk160;
+                    Actor* combatTarget = (Actor*)actor->combatController;
                     if (combatTarget)
                         CombatController_SetInactive(combatTarget, 0);
                 }
             }
-            if (actor->unk160 && AIProcess_GetCurrentPackageSpell(actor->proc)) {
+            if (actor->combatController && AIProcess_GetCurrentPackageSpell(actor->proc)) {
                 MagicCaster* caster = (MagicCaster*)(((char* (*)(char*, int))VF((char*)actor, SlotOf(Actor, GetMagicCaster)))((char*)actor, 4));  // class: GUESS (confidence: medium) (read, not recorded)
                 if (caster)
                     caster->CastSpell((MagicItem*)AIProcess_GetCurrentPackageSpell(actor->proc), (Actor*)actor, 0);
@@ -1206,11 +1206,11 @@ unsigned TaskQueueInterface::TaskUnpackFunc(ShaderReferenceEffect* a1) {
         Struct_140669920_obj* obj = (Struct_140669920_obj*)(*(char**)&a1->_refCount);
         if (!obj)
             break;
-        Struct_140669920_x* x = (Struct_140669920_x*)obj->unk10;
-        Struct_140669920_y* y = (Struct_140669920_y*)(x ? (char*)&x->unk20 : 0);
+        Struct_140669920_x* x = (Struct_140669920_x*)obj->worldObject;
+        Struct_140669920_y* y = (Struct_140669920_y*)(x ? (char*)&x->waterHeight : 0);
         unsigned cur = 0;
         if (x && y)
-            cur = y->unk2C;
+            cur = y->filterInfo;
         bhkWorldObject_SetCollisionFilter((char*)obj, ((cur ^ ((*(unsigned int*)&a1->lifetime))) & 0x7f) ^ cur);
         NiRelease((char*)obj);
         break;
@@ -1237,11 +1237,11 @@ unsigned TaskQueueInterface::TaskUnpackFunc(ShaderReferenceEffect* a1) {
             break;
         unsigned lo = *(unsigned int*)&a1->lifetime;
         unsigned hi = (*(unsigned int*)&a1->cell);
-        Struct_140669920_x* x = (Struct_140669920_x*)obj->unk10;
-        Struct_140669920_y* y = (Struct_140669920_y*)(x ? (char*)&x->unk20 : 0);
+        Struct_140669920_x* x = (Struct_140669920_x*)obj->worldObject;
+        Struct_140669920_y* y = (Struct_140669920_y*)(x ? (char*)&x->waterHeight : 0);
         unsigned cur = 0;
         if (x && y)
-            cur = y->unk2C;
+            cur = y->filterInfo;
         if (lo)
             cur ^= (cur ^ lo) & 0x7f;
         if (hi)
@@ -1346,9 +1346,9 @@ unsigned TaskQueueInterface::TaskUnpackFunc(ShaderReferenceEffect* a1) {
         if (body) {
             float k = *(float*)kFloat_0p0142875;
             float v[4];
-            v[0] = ref->unk54 * k;
-            v[1] = ref->unk58 * k;
-            v[2] = ref->unk5C * k;
+            v[0] = ref->positionX * k;
+            v[1] = ref->positionY * k;
+            v[2] = ref->positionZ * k;
             v[3] = 0.0f;
             ((void (*)(char*, float*, bool, int))(*(const bhkCharacterController_vtbl**)((char*)body))->SetPositionImpl)((char*)body, v, true, 0);  //  class: GUESS (confidence: medium) (read, not recorded)
             ((void (*)(char*, char*))VF((char*)body, SlotOf(bhkCharacterController, SetLinearVelocityImpl)))((char*)body, kVec4_Zero_copy2);  // class: GUESS (confidence: medium) (read, not recorded)
@@ -1375,9 +1375,9 @@ unsigned TaskQueueInterface::TaskUnpackFunc(ShaderReferenceEffect* a1) {
         if (body) {
             float r = TESObjectREFR_GetRelevantWaterHeight((char*)ref);
             bhkCharacterController_SetBumperEnabled(body, (*(unsigned char*)&a1->lifetime));
-            Struct_140669920_x* x = (Struct_140669920_x*)ref->unk68;
-            if (x && r > x->unk20)
-                x->unk20 = r;
+            Struct_140669920_x* x = (Struct_140669920_x*)ref->loadedData;
+            if (x && r > x->waterHeight)
+                x->waterHeight = r;
         }
         HRelease((char*)ref);
         break;
@@ -1489,23 +1489,23 @@ unsigned TaskQueueInterface::TaskUnpackFunc(ShaderReferenceEffect* a1) {
             msg->unk08 = 0;
             *(char**)msg = BSUIMessageData_vftable;
             msg->unk10 = 0;
-            *(char**)&msg->unk18 = 0;
-            msg->unk20 = 0;
+            *(char**)&msg->aggressorHandle = 0;
+            msg->isOverBudget = 0;
         } else {
             msg = 0;
         }
-        BSFixedString_assign_b11e0((char*)&msg->unk18, (char*)&g_pInterfaceStrings->menuTextureDegradeEvent);
-        *(unsigned char*)&msg->unk20 = used >= budget;
+        BSFixedString_assign_b11e0((char*)&msg->aggressorHandle, (char*)&g_pInterfaceStrings->menuTextureDegradeEvent);
+        *(unsigned char*)&msg->isOverBudget = used >= budget;
         InterfaceStrings* strs = g_pInterfaceStrings;
         UIMessageQueue* queue = g_pUIMessageQueue;
         unsigned n = queue->poolUsed;
         if (n < 0x40) {
-            Struct_140669920_slot* slot = (Struct_140669920_slot*)((Struct_140669920_queue_el*)queue)[((unsigned long long)n + 0x1c)].unk00;
+            Struct_140669920_slot* slot = (Struct_140669920_slot*)((Struct_140669920_queue_el*)queue)[((unsigned long long)n + 0x1c)].poolEntry;
             BSFixedString_assign_b11e0((char*)slot, (char*)&strs->topMenu);
-            slot->unk08 = 7;
+            slot->messageType = 7;
             slot->message = (char*)msg;
-            slot->unk18 = 1;
-            char* item = (char*)((Struct_140669920_queue_el*)queue)[((unsigned long long)queue->poolUsed + 0x1c)].unk00;
+            slot->isPooled = 1;
+            char* item = (char*)((Struct_140669920_queue_el*)queue)[((unsigned long long)queue->poolUsed + 0x1c)].poolEntry;
             char* messageQueue = (char*)&(*(unsigned char(*)[880])(&queue->messages));
             ((bool (*)(char*, char**))(*(const BSTMessageQueue_vtbl**)messageQueue)->Push)(messageQueue, &item);  // class: GUESS (confidence: medium) (read, not recorded)
             ++queue->poolUsed;
@@ -1514,17 +1514,17 @@ unsigned TaskQueueInterface::TaskUnpackFunc(ShaderReferenceEffect* a1) {
             Struct_140669920_m* m = (Struct_140669920_m*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, false);
             if (m) {
                 BSFixedString_ctor_b1040(m, InputEvent_QUserEvent_7eed0());
-                m->unk08 = 0xe;
+                m->messageType = 0xe;
                 m->message = 0;
-                m->unk18 = 1;
+                m->isPooled = 1;
             } else {
                 m = 0;
             }
             char* item = (char*)m;
             BSFixedString_assign_b11e0((char*)m, (char*)&strs->topMenu);
-            m->unk08 = 7;
+            m->messageType = 7;
             m->message = msg;
-            m->unk18 = 0;
+            m->isPooled = 0;
             char* messageQueue = (char*)&(*(unsigned char(*)[880])(&queue->messages));
             if (!((bool (*)(char*, char**))VF(messageQueue, SlotOf(BSTMessageQueue, Push)))(messageQueue, &item)) {  // class: GUESS (confidence: medium) (read, not recorded)
                 BSStringPool__Entry* it = (BSStringPool__Entry*)item;
@@ -1549,18 +1549,18 @@ unsigned TaskQueueInterface::TaskUnpackFunc(ShaderReferenceEffect* a1) {
                 ctx.node = (char*)node;
                 ctx.found = 0;
                 char* graph = 0;
-                char* holder = (char*)&((Struct_140669920_ref*)ref)->unk28[16];
+                char* holder = (char*)&((Struct_140669920_ref*)ref)->refCount[16];
                 if (((bool (*)(char*, char**))VF(holder, SlotOf(IAnimationGraphManagerHolder, GetAnimationGraphManagerImpl)))(holder, &graph)) {  // class: GUESS (confidence: medium) (read, not recorded)
                     Struct_140669920_g* g = (Struct_140669920_g*)graph;
                     unsigned tag = core1_tlsAllocTag;
                     core1_tlsAllocTag = 0x3a;
                     char* guard;
-                    BSAutoLock_BSSpinLock_ctor(&guard, (char*)((Struct_140669920_g_2*)g)->unkA0);
+                    BSAutoLock_BSSpinLock_ctor(&guard, (char*)((Struct_140669920_g_2*)g)->lock);
                     unsigned rc = 1;
-                    for (unsigned i = 0; i < g->unk50; ++i) {
+                    for (unsigned i = 0; i < g->graphCount; ++i) {
                         if (rc != 1)
                             break;
-                        char* arr = g->unk40 < 0 ? (char*)&g->unk48 : g->unk48;
+                        char* arr = g->capacityFlags < 0 ? (char*)&g->graphs : g->graphs;
                         rc = RagdollSystemUtils_SetPhysicsWorldFunctor_call((char*)&ctx, (char*)&((Struct_140669920_a1_el*)arr)[(unsigned long long)i]);
                     }
                     if (guard)
@@ -1582,18 +1582,18 @@ unsigned TaskQueueInterface::TaskUnpackFunc(ShaderReferenceEffect* a1) {
             break;
         unsigned char flag = 0;
         char* graph = 0;
-        char* holder = (char*)&((Struct_140669920_ref*)ref)->unk28[16];
+        char* holder = (char*)&((Struct_140669920_ref*)ref)->refCount[16];
         if (((bool (*)(char*, char**))VF(holder, SlotOf(IAnimationGraphManagerHolder, GetAnimationGraphManagerImpl)))(holder, &graph)) {  // class: GUESS (confidence: medium) (read, not recorded)
             Struct_140669920_g* g = (Struct_140669920_g*)graph;
             unsigned tag = core1_tlsAllocTag;
             core1_tlsAllocTag = 0x3a;
             char* guard;
-            BSAutoLock_BSSpinLock_ctor(&guard, (char*)((Struct_140669920_g_2*)g)->unkA0);
+            BSAutoLock_BSSpinLock_ctor(&guard, (char*)((Struct_140669920_g_2*)g)->lock);
             unsigned rc = 1;
-            for (unsigned i = 0; i < g->unk50; ++i) {
+            for (unsigned i = 0; i < g->graphCount; ++i) {
                 if (rc != 1)
                     break;
-                char* arr = g->unk40 < 0 ? (char*)&g->unk48 : g->unk48;
+                char* arr = g->capacityFlags < 0 ? (char*)&g->graphs : g->graphs;
                 rc = RagdollSystemUtils_AddRagdollToWorldFunctor_operator((char*)&flag, (char*)&((Struct_140669920_a1_el*)arr)[(unsigned long long)i]);
             }
             if (guard)
@@ -1632,7 +1632,7 @@ unsigned TaskQueueInterface::TaskUnpackFunc(ShaderReferenceEffect* a1) {
             _InterlockedIncrement((volatile long*)&nodeA->_refCount);
         Struct_140669920_nodeB* nodeB = (Struct_140669920_nodeB*)(refB ? TESObjectREFR_Get3D2(refB) : 0);
         if (nodeB)
-            _InterlockedIncrement((volatile long*)&nodeB->unk08);
+            _InterlockedIncrement((volatile long*)&nodeB->refCount);
         char* cell = refA ? (char*)refA->parentCell : 0;
         bhkWorld* world = (bhkWorld*)(cell ? TESObjectCELL_GetbhkWorld(cell) : 0);
         if (nodeA && nodeB && objA && objB && world &&
@@ -1749,7 +1749,7 @@ unsigned TaskQueueInterface::TaskUnpackFunc(ShaderReferenceEffect* a1) {
     }
     case 0x5c: {
         Struct_140669920_msg* msg = (Struct_140669920_msg*)(*(char**)&a1->_refCount);
-        unsigned h = msg->unk18;
+        unsigned h = msg->aggressorHandle;
         char* actor = 0;
         BSPointerHandleManagerInterface_GetSmartPointer_676c0(&h, &actor);
         if (actor)
@@ -1768,14 +1768,14 @@ unsigned TaskQueueInterface::TaskUnpackFunc(ShaderReferenceEffect* a1) {
                      ((char* (*)(char*))VF((char*)prop, SlotOf(BSShaderProperty, GetRTTI)))((char*)prop) == BSGrassShaderProperty_ms_RTTI)) {
             Struct_140669920_tex* tex = (Struct_140669920_tex*)BGSTextureSet_CreateShaderTextureSet(src);
             Struct_140669920_mat* mat = (Struct_140669920_mat*)*(char**)&prop->material;
-            if (!mat->unk30) {
+            if (!mat->hashKey) {
                 prop->SetMaterial((BSShaderMaterial*)mat, true);
                 mat = (Struct_140669920_mat*)*(char**)&prop->material;
             }
             char* old = mat->tex;
             if (old != (char*)tex) {
                 if (tex)
-                    _InterlockedIncrement((volatile long*)&tex->unk08);
+                    _InterlockedIncrement((volatile long*)&tex->refCount);
                 mat->tex = (char*)tex;
                 if (old)
                     NiRelease(old);

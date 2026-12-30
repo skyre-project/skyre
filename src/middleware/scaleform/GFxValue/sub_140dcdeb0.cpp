@@ -20,7 +20,7 @@ namespace {
 // Struct_140dcdeb0_oldParent_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140dcdeb0_oldParent_2 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dcdeb0_oldParent_2) == 0x14, "Struct_140dcdeb0_oldParent_2 layout");
 }
@@ -29,7 +29,7 @@ namespace {
 // Struct_140dcdeb0_tmpObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dcdeb0_tmpObj {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dcdeb0_tmpObj) == 0x14, "Struct_140dcdeb0_tmpObj layout");
 }
@@ -38,7 +38,7 @@ namespace {
 // Struct_140dcdeb0_oldParent: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140dcdeb0_oldParent {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140dcdeb0_oldParent) == 0x18, "Struct_140dcdeb0_oldParent layout");
@@ -58,7 +58,7 @@ struct Struct_140dcdeb0_proto {
     unsigned char _pad_38[0x30];
     unsigned char unk68[0x8];           // 68  src: SHAPE (embedded object: address only)
     unsigned char unk70[0x8];           // 70  src: SHAPE (embedded object: address only)
-    void* unk78;                        // 78
+    void* prototypeBase;                        // 78  src: GUESS (medium)
     long long unk80;                    // 80
     long long unk88;                    // 88
     char unk90;                         // 90
@@ -154,13 +154,13 @@ extern "C" long long* sub_140dcdeb0(GASFunctionRef* src /* src: GUESS (medium) *
             GASValue_dtor((char*)&val);
         }
         if (parent) {
-            parent->unk10 = (parent->unk10 + 1) & 0x8FFFFFFFu;
+            parent->refCount = (parent->refCount + 1) & 0x8FFFFFFFu;
         }
         Struct_140dcdeb0_oldParent_2* oldParent = (Struct_140dcdeb0_oldParent_2*)proto->pProto;
         if (oldParent) {
-            unsigned int rc = oldParent->unk10;
+            unsigned int rc = oldParent->refCount;
             if ((rc & 0x3FFFFFFu) != 0) {
-                oldParent->unk10 = rc - 1;
+                oldParent->refCount = rc - 1;
                 GRefCountBaseGC_323_ReleaseInternal((char*)oldParent);
             }
         }
@@ -174,13 +174,13 @@ extern "C" long long* sub_140dcdeb0(GASFunctionRef* src /* src: GUESS (medium) *
         proto->unkB0 = 0;
         proto->__vftable = vtbl_141a37858;
         proto->objectInterfaceVtable = vtbl_141a378a0;
-        proto->unk78 = vtbl_141a37948;
-        GASObject_SetConstMemberRaw((char*)&proto->unk78, (char*)proto, (long long**)&ctx, src);
+        proto->prototypeBase = vtbl_141a37948;
+        GASObject_SetConstMemberRaw((char*)&proto->prototypeBase, (char*)proto, (long long**)&ctx, src);
         *(unsigned char*)&objSlot = 1;
         proto->__vftable = vtbl_141a37950;
         proto->objectInterfaceVtable = vtbl_141a37998;
-        proto->unk78 = vtbl_141a37a40;
-        GASPrototypeBase_InitFunctionMembers((unsigned long long)&proto->unk78, (long long)proto, (long long*)&ctx, DAT_141a376c0, (unsigned long long)&objSlot);
+        proto->prototypeBase = vtbl_141a37a40;
+        GASPrototypeBase_InitFunctionMembers((unsigned long long)&proto->prototypeBase, (long long)proto, (long long*)&ctx, DAT_141a376c0, (unsigned long long)&objSlot);
         proto->RefCount = (proto->RefCount + 1) & 0x8FFFFFFFu;
     } else {
         proto = 0;
@@ -200,9 +200,9 @@ extern "C" long long* sub_140dcdeb0(GASFunctionRef* src /* src: GUESS (medium) *
 
     Struct_140dcdeb0_tmpObj* tmpObj = (Struct_140dcdeb0_tmpObj*)objSlot;
     if (tmpObj) {
-        unsigned int rc = tmpObj->unk10;
+        unsigned int rc = tmpObj->refCount;
         if ((rc & 0x3FFFFFFu) != 0) {
-            tmpObj->unk10 = rc - 1;
+            tmpObj->refCount = rc - 1;
             GRefCountBaseGC_323_ReleaseInternal((char*)tmpObj);
         }
     }

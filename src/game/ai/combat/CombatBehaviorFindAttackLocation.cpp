@@ -21,7 +21,7 @@ namespace {
 // Struct_14088e140_res: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14088e140_res {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14088e140_res) == 0xC, "Struct_14088e140_res layout");
 }
@@ -40,8 +40,8 @@ namespace {
 // Struct_14088e140_rbx: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14088e140_rbx {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x34];  // +08
-    unsigned int unk3C;  // 3C
+    unsigned char refCount[0x34];  // +08  src: GUESS (medium)
+    unsigned int flags;  // 3C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14088e140_rbx) == 0x40, "Struct_14088e140_rbx layout");
 }
@@ -51,7 +51,7 @@ namespace {
 // Struct_14088e140_c2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14088e140_c2 {
     unsigned char _pad_0[0x158];
-    Struct_14088e140_unk158* unk158;  // 158
+    Struct_14088e140_unk158* behaviorContext;  // 158  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14088e140_c2) == 0x160, "Struct_14088e140_c2 layout");
 }
@@ -59,7 +59,7 @@ namespace {
 // Struct_14088e140_v20: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14088e140_v20 {
     unsigned char _pad_0[0xBA];
-    unsigned short unkBA;  // BA
+    unsigned short flags;  // BA  src: GUESS (medium)
     unsigned char _pad_BC[0x4];
 };
 static_assert(sizeof(Struct_14088e140_v20) == 0xC0, "Struct_14088e140_v20 layout");
@@ -68,7 +68,7 @@ namespace {
 // Struct_14088e140_tls_base: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14088e140_tls_base {
     unsigned char _pad_0[0x6A0];
-    Struct_14088e140_c2* unk6A0;  // 6A0
+    Struct_14088e140_c2* behaviorThread;  // 6A0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14088e140_tls_base) == 0x6A8, "Struct_14088e140_tls_base layout");
 }
@@ -91,10 +91,10 @@ struct Struct_14088e140_r8 {
     unsigned char _pad_30[0x40];
     void* factory;  // 70  src: GUESS (low)
     unsigned char _pad_78[0x50];
-    unsigned int unkC8;  // C8
+    unsigned int isActorCached;  // C8  src: GUESS (medium)
     unsigned char _pad_CC[0x4];
-    void* unkD0;                        // D0
-    void* unkD8;                        // D8
+    void* cachedAttacker;                        // D0  src: GUESS (medium)
+    void* cachedTarget;                        // D8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14088e140_r8) == 0xE0, "Struct_14088e140_r8 layout");
 }
@@ -218,13 +218,13 @@ void CombatBehaviorFindAttackLocation::Enter() {
     SKD_FN(14088e140);
     CombatPath** pathSlot = (CombatPath**)this;  // src: GUESS (confidence: low) (read off the code: pathSlot -> CombatPath)
     Struct_14088e140_tls_base* tls_base = (Struct_14088e140_tls_base*)((char**)__readgsqword(0x58))[_tls_index];
-    Struct_14088e140_c2* ctx = tls_base->unk6A0;
-    Struct_14088e140_r8* combatCtx = (ctx->unk158)->unk20;
+    Struct_14088e140_c2* ctx = tls_base->behaviorThread;
+    Struct_14088e140_r8* combatCtx = (ctx->behaviorContext)->unk20;
 
     char* obj1_ptr;
     unsigned firstId;
-    if (combatCtx->unkC8) {
-        obj1_ptr = (char*)combatCtx->unkD0;
+    if (combatCtx->isActorCached) {
+        obj1_ptr = (char*)combatCtx->cachedAttacker;
         firstId = 0;
     } else {
         firstId = combatCtx->firstId;
@@ -239,15 +239,15 @@ void CombatBehaviorFindAttackLocation::Enter() {
     if (firstId) {
         BSPointerHandleManagerInterface_GetSmartPointer_676c0(&firstPair.h, &firstGuard.p);
         obj1_ptr = firstGuard.p;
-        ctx = tls_base->unk6A0;
+        ctx = tls_base->behaviorThread;
     }
     Opaque_14088e140_v28* firstRef = (Opaque_14088e140_v28*)obj1_ptr;
 
-    Struct_14088e140_r8* rcx_ctx = (ctx->unk158)->unk20;
+    Struct_14088e140_r8* rcx_ctx = (ctx->behaviorContext)->unk20;
     char* obj2_ptr;
     unsigned secondId;
-    if (rcx_ctx->unkC8) {
-        obj2_ptr = (char*)rcx_ctx->unkD8;
+    if (rcx_ctx->isActorCached) {
+        obj2_ptr = (char*)rcx_ctx->cachedTarget;
         secondId = 0;
     } else {
         secondId = rcx_ctx->secondId;
@@ -263,20 +263,20 @@ void CombatBehaviorFindAttackLocation::Enter() {
     if (secondId) {
         BSPointerHandleManagerInterface_GetSmartPointer_676c0(&secondPair.h, &secondGuard.p);
         secondActor = (Actor*)secondGuard.p;
-        ctx = tls_base->unk6A0;
+        ctx = tls_base->behaviorThread;
     } else {
         secondActor = (Actor*)obj2_ptr;
     }
 
-    Struct_14088e140_r8* threadCtx = (ctx->unk158)->unk20;
+    Struct_14088e140_r8* threadCtx = (ctx->behaviorContext)->unk20;
     char* factory = (char*)threadCtx->factory;
     if (factory) {
         char* rbx = ((char* (*)(char*))(*(const CombatAimController_vtbl**)factory)->Clone)(factory);  // class: GUESS (confidence: medium) (read, not recorded)
         NiPtrGuard g_rbx(rbx);
         if (rbx) {
-            _InterlockedIncrement((volatile long*)&((Struct_14088e140_rbx*)rbx)->unk08[0]);
+            _InterlockedIncrement((volatile long*)&((Struct_14088e140_rbx*)rbx)->refCount[0]);
         }
-        ((Struct_14088e140_rbx*)rbx)->unk3C |= 2u;
+        ((Struct_14088e140_rbx*)rbx)->flags |= 2u;
         CombatAimController_ClearAim(rbx);
 
         float xmm2 = threadCtx->unk10->unk19C;
@@ -292,7 +292,7 @@ void CombatBehaviorFindAttackLocation::Enter() {
         CombatPath* old = *pathSlot;
         if (((char*)old) != (char*)res) {
             if (res) {
-                _InterlockedIncrement((volatile long*)&res->unk08);
+                _InterlockedIncrement((volatile long*)&res->refCount);
             }
             *pathSlot = (CombatPath*)res;
             if (old) {
@@ -304,7 +304,7 @@ void CombatBehaviorFindAttackLocation::Enter() {
 
         CombatPath_SetSearchRadius(*pathSlot, fCombatFindAttackLocationDistance);
         Struct_14088e140_v20* request = (Struct_14088e140_v20*)(char*)(*pathSlot)->GetRequest();
-        request->unkBA |= 0x10u;
+        request->flags |= 0x10u;
 
         float f_add = fCombatFindAttackLocationAvoidTargetRadius;
         float f_val = secondActor->GetBoundRadius();
@@ -324,7 +324,7 @@ void CombatBehaviorFindAttackLocation::Enter() {
     }
 
     if (!(*pathSlot)) {
-        Struct_14088e140_c2* threadState = tls_base->unk6A0;
+        Struct_14088e140_c2* threadState = tls_base->behaviorThread;
         CombatBehaviorThread_SetStatus((char*)threadState, (char*)1);
         CombatBehaviorThread_Ascend((char*)threadState);
     }

@@ -22,10 +22,10 @@ namespace {
 // Struct_14157f080_shadowMap: the fields this code uses; src: SHAPE (class not known)
 struct Struct_14157f080_shadowMap {
     unsigned char _pad_0[0x40];
-    char* unk40;                        // 40
-    char* unk48;                        // 48
+    char* camera;                        // 40  src: GUESS (medium)
+    char* accumulator;                        // 48  src: GUESS (medium)
     unsigned char _pad_50[0x90];
-    char* unkE0;  // E0
+    char* cullingProcess;  // E0  src: GUESS (medium)
 };
 }
 
@@ -33,7 +33,7 @@ namespace {
 // Struct_14157f080_i: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14157f080_i {
     unsigned char _pad_0[0x11F];
-    signed char unk11F;  // 11F
+    signed char doCustomCullPlanes;  // 11F  src: GUESS (low) (field of BSGeometryListCullingProcess)
 };
 }
 
@@ -41,15 +41,15 @@ namespace {
 // Struct_14157f080_data: the fields this code uses; src: SHAPE (27 accesses, class not known)
 struct Struct_14157f080_data {
     unsigned char _pad_0[0x40];
-    char* unk40;                        // 40
-    char* unk48;                        // 48
+    char* camera;                        // 40  src: GUESS (medium)
+    char* accumulator;                        // 48  src: GUESS (medium)
     unsigned char _pad_50[0x7C];
-    float unkCC;                        // CC
-    unsigned int unkD0;                 // D0
-    unsigned int unkD4;                 // D4
-    unsigned int unkD8;                 // D8
-    unsigned int unkDC;                 // DC
-    char* unkE0;                        // E0
+    float texelScale;                        // CC  src: GUESS (medium)
+    unsigned int viewportLeft;                 // D0  src: GUESS (medium)
+    unsigned int viewportRight;                 // D4  src: GUESS (medium)
+    unsigned int viewportTop;                 // D8  src: GUESS (medium)
+    unsigned int viewportBottom;                 // DC  src: GUESS (medium)
+    char* cullingProcess;                        // E0  src: GUESS (medium)
 };
 }
 
@@ -57,9 +57,9 @@ namespace {
 // Struct_14157f080_ents: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_14157f080_ents {
     unsigned char _pad_0[0x40];
-    char* unk40;  // 40
+    char* camera;  // 40  src: GUESS (medium)
     unsigned char _pad_48[0x14];
-    unsigned char unk5C[0x8];  // 5C
+    unsigned char nearPlane[0x8];  // 5C  src: GUESS (medium)
 };
 }
 
@@ -67,7 +67,7 @@ namespace {
 // Struct_14157f080_ents2: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14157f080_ents2 {
     unsigned char _pad_0[0x6C];
-    unsigned char unk6C[0x8];  // 6C
+    unsigned char farPlane[0x8];  // 6C  src: GUESS (medium)
 };
 }
 
@@ -75,7 +75,7 @@ namespace {
 // Struct_14157f080_x40: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14157f080_x40 {
     unsigned char _pad_0[0x174];
-    unsigned char unk174[0x8];  // 174
+    unsigned char port[0x8];  // 174  src: GUESS (low) (field of NiCamera)
 };
 }
 
@@ -83,8 +83,8 @@ namespace {
 // Struct_14157f080_xe0: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_14157f080_xe0 {
     unsigned char _pad_0[0xAC];
-    unsigned char unkAC[0x73];          // AC
-    signed char unk11F;                 // 11F
+    unsigned char customCullPlanes[0x73];          // AC  src: GUESS (low) (field of BSGeometryListCullingProcess)
+    signed char doCustomCullPlanes;                 // 11F  src: GUESS (low) (field of BSGeometryListCullingProcess)
 };
 }
 
@@ -92,11 +92,11 @@ namespace {
 // Struct_14157f080_x48: the fields this code uses; src: SHAPE (4 accesses, class not known)
 struct Struct_14157f080_x48 {
     unsigned char _pad_0[0x12C];
-    signed char unk12C;                 // 12C
-    signed char unk12D;                 // 12D
+    signed char drawDecals;                 // 12C  src: GUESS (low) (field of BSShaderAccumulator)
+    signed char drawBlendedDecals;                 // 12D  src: GUESS (low) (field of BSShaderAccumulator)
     unsigned char _pad_12E[0x1A];
-    unsigned long long unk148;          // 148
-    unsigned int unk150;                // 150
+    unsigned long long activeShadowSceneNode;          // 148  src: GUESS (low) (field of BSShaderAccumulator)
+    unsigned int renderMode;                // 150  src: GUESS (low) (field of BSShaderAccumulator)
 };
 }
 
@@ -104,14 +104,14 @@ namespace {
 // Struct_14157f080_DAT_1420d94c8: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14157f080_DAT_1420d94c8 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08;  // 08
+    unsigned char isFullViewport;  // 08  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_14157f080_planes1_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_14157f080_planes1_el {
-    unsigned char unk00[0x10];  // 00
+    unsigned char plane[0x10];  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14157f080_planes1_el) == 0x10, "Struct_14157f080_planes1_el layout");
 }
@@ -120,7 +120,7 @@ namespace {
 // Struct_14157f080_DAT_1420d94e0: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_14157f080_DAT_1420d94e0 {
     unsigned char _pad_0[0x8];
-    float unk08;  // 08
+    float splitOverlap;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14157f080_DAT_1420d94e0) == 0xC, "Struct_14157f080_DAT_1420d94e0 layout");
 }
@@ -129,10 +129,10 @@ namespace {
 // Struct_14157f080_F: the fields this code uses; src: SHAPE (7 accesses, class not known)
 struct Struct_14157f080_F {
     unsigned char _pad_0[0x40];
-    unsigned char unk40[0x10];          // 40
-    unsigned int unk50;                 // 50
+    unsigned char lightDirection[0x10];          // 40  src: GUESS (medium)
+    unsigned int farthestCorner;                 // 50  src: GUESS (low)
     unsigned char _pad_54[0xC];
-    unsigned char unk60[0x8];  // 60
+    unsigned char viewAxis[0x8];  // 60  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14157f080_F) == 0x68, "Struct_14157f080_F layout");
 }
@@ -141,7 +141,7 @@ namespace {
 // Struct_14157f080_node_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14157f080_node_2 {
     unsigned char _pad_0[0x7C];
-    unsigned char unk7C[0x4];  // 7C  src: SHAPE (embedded object: address only)
+    unsigned char world[0x4];  // 7C  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of NiLight)
 };
 static_assert(sizeof(Struct_14157f080_node_2) == 0x80, "Struct_14157f080_node_2 layout");
 }
@@ -150,7 +150,7 @@ namespace {
 // Struct_14157f080_c_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14157f080_c_2 {
     unsigned char _pad_0[0x48];
-    unsigned char unk48[0x8];  // 48  src: SHAPE (embedded object: address only)
+    unsigned char local[0x8];  // 48  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of NiCamera)
 };
 static_assert(sizeof(Struct_14157f080_c_2) == 0x50, "Struct_14157f080_c_2 layout");
 }
@@ -159,15 +159,15 @@ namespace {
 // Struct_14157f080_viewCamera: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14157f080_viewCamera {
     unsigned char _pad_0[0x7C];
-    float unk7C;  // 7C
+    float world;  // 7C  src: GUESS (low) (field of NiCamera)
     unsigned char _pad_80[0x20];
-    float unkA0;                        // A0
-    float unkA4;                        // A4
-    float unkA8;                        // A8
+    float worldX;                        // A0  src: GUESS (medium)
+    float worldY;                        // A4  src: GUESS (medium)
+    float worldZ;                        // A8  src: GUESS (medium)
     unsigned char _pad_AC[0x28];
-    float unkD4;                        // D4
-    float unkD8;                        // D8
-    float unkDC;                        // DC
+    float previousWorldX;                        // D4  src: GUESS (medium)
+    float previousWorldY;                        // D8  src: GUESS (medium)
+    float previousWorldZ;                        // DC  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14157f080_viewCamera) == 0xE0, "Struct_14157f080_viewCamera layout");
 }
@@ -176,7 +176,7 @@ namespace {
 // Struct_14157f080_DAT_1420d94f8: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14157f080_DAT_1420d94f8 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08;  // 08
+    unsigned char isShadowJumpDisabled;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14157f080_DAT_1420d94f8) == 0x9, "Struct_14157f080_DAT_1420d94f8 layout");
 }
@@ -185,7 +185,7 @@ namespace {
 // Struct_14157f080_DAT_1420d9468: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14157f080_DAT_1420d9468 {
     unsigned char _pad_0[0x8];
-    float unk08;  // 08
+    float firstSliceDistance;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14157f080_DAT_1420d9468) == 0xC, "Struct_14157f080_DAT_1420d9468 layout");
 }
@@ -194,7 +194,7 @@ namespace {
 // Struct_14157f080_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14157f080_this {
     unsigned char _pad_0[0x5A4];
-    unsigned char unk5A4[0x4];  // 5A4  src: SHAPE (embedded object: address only)
+    unsigned char splitEndDistances[0x4];  // 5A4  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14157f080_this) == 0x5A8, "Struct_14157f080_this layout");
 }
@@ -203,9 +203,9 @@ namespace {
 // Struct_14157f080_c: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14157f080_c {
     unsigned char _pad_0[0x6C];
-    float unk6C;                        // 6C
-    float unk70;                        // 70
-    float unk74;                        // 74
+    float localX;                        // 6C  src: GUESS (medium)
+    float localY;                        // 70  src: GUESS (medium)
+    float localZ;                        // 74  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14157f080_c) == 0x78, "Struct_14157f080_c layout");
 }
@@ -214,13 +214,13 @@ namespace {
 // Struct_14157f080_e: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14157f080_e {
     unsigned char _pad_0[0x40];
-    char* unk40;  // 40
+    char* camera;  // 40  src: GUESS (medium)
     unsigned char _pad_48[0x84];
-    float unkCC;  // CC
+    float texelScale;  // CC  src: GUESS (medium)
     unsigned char _pad_D0[0x4];
-    unsigned int unkD4;                 // D4
-    unsigned int unkD8;                 // D8
-    unsigned int unkDC;                 // DC
+    unsigned int viewportRight;                 // D4  src: GUESS (medium)
+    unsigned int viewportTop;                 // D8  src: GUESS (medium)
+    unsigned int viewportBottom;                 // DC  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14157f080_e) == 0xE0, "Struct_14157f080_e layout");
 }
@@ -249,8 +249,8 @@ namespace {
 // Struct_14157f080_e2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14157f080_e2 {
     unsigned char _pad_0[0xD8];
-    unsigned int unkD8;                 // D8
-    unsigned int unkDC;                 // DC
+    unsigned int viewportTop;                 // D8  src: GUESS (medium)
+    unsigned int viewportBottom;                 // DC  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14157f080_e2) == 0xE0, "Struct_14157f080_e2 layout");
 }
@@ -259,8 +259,8 @@ namespace {
 // Struct_14157f080_planes1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14157f080_planes1 {
     unsigned char _pad_0[0x60];
-    unsigned int unk60;                 // 60
-    unsigned int unk64;                 // 64
+    unsigned int activePlanes;                 // 60  src: GUESS (low)
+    unsigned int basePlaneMask;                 // 64  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14157f080_planes1) == 0x68, "Struct_14157f080_planes1 layout");
 }
@@ -358,8 +358,8 @@ bool BSShadowDirectionalLight::UpdateCamera(NiCamera* viewCamera) {
     if (*(unsigned char*)&node->flags & 1)
         return true;
 
-    Vec3& dir = *(Vec3*)((Struct_14157f080_F*)F)->unk40;  // light direction, later cascade camera world X axis
-    Vec3& colA = *(Vec3*)((Struct_14157f080_F*)F)->unk60;  // main camera world rotate column 0
+    Vec3& dir = *(Vec3*)((Struct_14157f080_F*)F)->lightDirection;  // light direction, later cascade camera world X axis
+    Vec3& colA = *(Vec3*)((Struct_14157f080_F*)F)->viewAxis;  // main camera world rotate column 0
     unsigned& cnt2 = FR(unsigned, RB(-0x78));
     float* vp = &FR(float, RB(-0x70));  // cascade viewport {l, r, t, b}
     unsigned& cnt1 = FR(unsigned, RB(-0x54));
@@ -395,7 +395,7 @@ bool BSShadowDirectionalLight::UpdateCamera(NiCamera* viewCamera) {
     float cap = *(float*)g_BSShaderManager_Initialize_float_5;
     float s = (cap < frFar) ? cap : frFar;
 
-    const float* m = &((Struct_14157f080_viewCamera*)viewCamera)->unk7C;
+    const float* m = &((Struct_14157f080_viewCamera*)viewCamera)->world;
     colA.x = m[0];
     colA.y = m[3];
     colA.z = m[6];
@@ -410,7 +410,7 @@ bool BSShadowDirectionalLight::UpdateCamera(NiCamera* viewCamera) {
         Cz = Cz * frRight;
     }
 
-    const float* nm = (const float*)&(*(unsigned char(*)[120])((Struct_14157f080_node_2*)node)->unk7C);
+    const float* nm = (const float*)&(*(unsigned char(*)[120])((Struct_14157f080_node_2*)node)->world);
     dir.x = nm[0];
     dir.y = nm[3];
     dir.z = nm[6];
@@ -419,14 +419,14 @@ bool BSShadowDirectionalLight::UpdateCamera(NiCamera* viewCamera) {
     NiPoint3_Unitize(stored);
 
     {
-        float dx = ((Struct_14157f080_viewCamera*)viewCamera)->unkA0 - ((Struct_14157f080_viewCamera*)viewCamera)->unkD4;
-        float dy = ((Struct_14157f080_viewCamera*)viewCamera)->unkA4 - ((Struct_14157f080_viewCamera*)viewCamera)->unkD8;
-        float dz = ((Struct_14157f080_viewCamera*)viewCamera)->unkA8 - ((Struct_14157f080_viewCamera*)viewCamera)->unkDC;
+        float dx = ((Struct_14157f080_viewCamera*)viewCamera)->worldX - ((Struct_14157f080_viewCamera*)viewCamera)->previousWorldX;
+        float dy = ((Struct_14157f080_viewCamera*)viewCamera)->worldY - ((Struct_14157f080_viewCamera*)viewCamera)->previousWorldY;
+        float dz = ((Struct_14157f080_viewCamera*)viewCamera)->worldZ - ((Struct_14157f080_viewCamera*)viewCamera)->previousWorldZ;
         float d = r_sqrt((dx * dx + dy * dy) + dz * dz);
         int oldMoving = this->sunUpdateMode;
         int moving = d > 0.01f;
         this->sunUpdateMode = moving;
-        if (((Struct_14157f080_DAT_1420d94f8*)Setting_bDisableShadowJumps_Display)->unk08) {
+        if (((Struct_14157f080_DAT_1420d94f8*)Setting_bDisableShadowJumps_Display)->isShadowJumpDisabled) {
             float timer = this->sunUpdate;
             if (timer > 1.0f || moving == 1) {
                 float x = dir.x, y = dir.y, z = dir.z;
@@ -578,7 +578,7 @@ bool BSShadowDirectionalLight::UpdateCamera(NiCamera* viewCamera) {
     mm_init();
     ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0);
     Opaque_14157f080_pts1* pts1 = (Opaque_14157f080_pts1*)heap->Allocate(0x40, 8);
-    unsigned idx = ((Struct_14157f080_F*)F)->unk50;  // retail reads its slot uninitialised on the first pass
+    unsigned idx = ((Struct_14157f080_F*)F)->farthestCorner;  // retail reads its slot uninitialised on the first pass
     {
         float maxZ = -3.402823466e+38f;
         int* p = (int*)pts1;
@@ -599,20 +599,20 @@ bool BSShadowDirectionalLight::UpdateCamera(NiCamera* viewCamera) {
             p += 2;
         }
     }
-    ((Struct_14157f080_F*)F)->unk50 = idx;
+    ((Struct_14157f080_F*)F)->farthestCorner = idx;
     char* hull1 = (char*)heap->Allocate(0x20, 8);
     FR(char*, RB(0x260)) = hull1;
     cnt1 = 0;
     BSUtilities::GenerateConvexHull2D(heap, 8, (int*)pts1, &cnt1, (long long)hull1);
     for (int k = 0; k < 6; ++k)
         NiPlane_ctor_f7430(ARRAY_ELEMENT(Struct_14157f080_planes1_el, planes1, k));
-    planes1->unk60 = 0x3f;
-    planes1->unk64 = 0x3f;
+    planes1->activePlanes = 0x3f;
+    planes1->basePlaneMask = 0x3f;
     this->ComputeCullingPlanesFromHull(planes1, &corners[0].x, (const unsigned int*)hull1, cnt1, &dir.x, &pos.x, idx);
     for (unsigned i = 0; i < this->fullFrustumCullingProcessArray.size; ++i) {
         char* e = ((char*)this->fullFrustumCullingProcessArray.items[i]);
         memcpy(&((BSGeometryListCullingProcess*)e)->customCullPlanes, planes1, 0x70);
-        *(char*)&((Struct_14157f080_i*)this->fullFrustumCullingProcessArray.items[i])->unk11F = 1;
+        *(char*)&((Struct_14157f080_i*)this->fullFrustumCullingProcessArray.items[i])->doCustomCullPlanes = 1;
     }
     heap->Deallocate((unsigned long long)pts1);
     heap->Deallocate((unsigned long long)hull1);
@@ -623,7 +623,7 @@ bool BSShadowDirectionalLight::UpdateCamera(NiCamera* viewCamera) {
     unsigned n = this->shadowMapCount;
     {
         float g = *(float*)fShadowDistance_Display;
-        float h = ((Struct_14157f080_DAT_1420d9468*)Setting_fFirstSliceDistance_Display)->unk08;
+        float h = ((Struct_14157f080_DAT_1420d9468*)Setting_fFirstSliceDistance_Display)->firstSliceDistance;
         h = (h > 500.0f) ? h : 500.0f;
         float a = g / (float)n;
         a = (a < h) ? a : h;
@@ -656,29 +656,29 @@ bool BSShadowDirectionalLight::UpdateCamera(NiCamera* viewCamera) {
             float sp = split[i];
             float pw = crt_powf(ratio, sp);
             ((float*)(&this->shadowMapSplitDistances))[i] = nearD;
-            *ARRAY_ELEMENT(float, (((Struct_14157f080_this*)this)->unk5A4), i) =
-                (((range * sp + tNear) + pw * tNear) * 0.5f) + ((Struct_14157f080_DAT_1420d94e0*)Setting_fSplitOverlap_Display)->unk08;
+            *ARRAY_ELEMENT(float, (((Struct_14157f080_this*)this)->splitEndDistances), i) =
+                (((range * sp + tNear) + pw * tNear) * 0.5f) + ((Struct_14157f080_DAT_1420d94e0*)Setting_fSplitOverlap_Display)->splitOverlap;
             unsigned long long eo = (unsigned long long)i * 0xf0;
 
             // cascade camera
-            if (((Struct_14157f080_data*)((char*)this->shadowMapDataList.data + eo))->unk40 == 0) {
+            if (((Struct_14157f080_data*)((char*)this->shadowMapDataList.data + eo))->camera == 0) {
                 unsigned savedTag = core1_tlsAllocTag;
                 core1_tlsAllocTag = 0x1d;
                 mm_init();
                 void* mem = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x188, 0, false);
                 char* c = mem ? NiCamera_ctor(mem) : 0;
-                assign_ref((char**)&((Struct_14157f080_data*)((char*)this->shadowMapDataList.data + eo))->unk40, c);
+                assign_ref((char**)&((Struct_14157f080_data*)((char*)this->shadowMapDataList.data + eo))->camera, c);
                 core1_tlsAllocTag = savedTag;
             }
             *upd2 = 0;
             {
-                char* c = ((Struct_14157f080_data*)((char*)this->shadowMapDataList.data + eo))->unk40;
+                char* c = ((Struct_14157f080_data*)((char*)this->shadowMapDataList.data + eo))->camera;
                 memcpy(&((NiAVObject*)c)->local, rot, 0x24);
-                c = ((Struct_14157f080_data*)((char*)this->shadowMapDataList.data + eo))->unk40;
+                c = ((Struct_14157f080_data*)((char*)this->shadowMapDataList.data + eo))->camera;
                 ((void (*)(char*, void*))(*(const NiAVObject_vtbl**)c)->UpdateWorldData)(c, upd2);
             }
             char* ents = (char*)this->shadowMapDataList.data;
-            const float* W = (const float*)(((Struct_14157f080_ents*)((char*)ents + eo))->unk40 + 0x7c);
+            const float* W = (const float*)(((Struct_14157f080_ents*)((char*)ents + eo))->camera + 0x7c);
             float axisZx = W[2], w12 = W[5], w22 = W[8], w01 = W[1], w11 = W[4], w21 = W[7];
             float axisXx = W[0], w10 = W[3], w20 = W[6];
             dir.x = axisXx;
@@ -688,29 +688,29 @@ bool BSShadowDirectionalLight::UpdateCamera(NiCamera* viewCamera) {
             // near / far planes along the view axis
             {
                 float nd = *ARRAY_ELEMENT(float, (&this->shadowMapSplitDistances), i);
-                nearPt.x = nd * colA.x + ((Struct_14157f080_viewCamera*)viewCamera)->unkA0;
-                nearPt.y = nd * colA.y + ((Struct_14157f080_viewCamera*)viewCamera)->unkA4;
-                nearPt.z = nd * colA.z + ((Struct_14157f080_viewCamera*)viewCamera)->unkA8;
+                nearPt.x = nd * colA.x + ((Struct_14157f080_viewCamera*)viewCamera)->worldX;
+                nearPt.y = nd * colA.y + ((Struct_14157f080_viewCamera*)viewCamera)->worldY;
+                nearPt.z = nd * colA.z + ((Struct_14157f080_viewCamera*)viewCamera)->worldZ;
                 float* pl = NiPlane_ctor_f74a0(plTmp1, &colA.x, &nearPt.x);
-                memcpy((char*)&((Struct_14157f080_ents*)((char*)ents + eo))->unk5C[0], pl, 0x10);
+                memcpy((char*)&((Struct_14157f080_ents*)((char*)ents + eo))->nearPlane[0], pl, 0x10);
             }
             {
                 float fd = *ARRAY_ELEMENT(float, (&this->shadowMapSplitDistances[12]), i);
-                farPt.x = fd * colA.x + ((Struct_14157f080_viewCamera*)viewCamera)->unkA0;
-                farPt.y = fd * colA.y + ((Struct_14157f080_viewCamera*)viewCamera)->unkA4;
-                farPt.z = fd * colA.z + ((Struct_14157f080_viewCamera*)viewCamera)->unkA8;
+                farPt.x = fd * colA.x + ((Struct_14157f080_viewCamera*)viewCamera)->worldX;
+                farPt.y = fd * colA.y + ((Struct_14157f080_viewCamera*)viewCamera)->worldY;
+                farPt.z = fd * colA.z + ((Struct_14157f080_viewCamera*)viewCamera)->worldZ;
                 negA.x = -colA.x;
                 negA.y = -colA.y;
                 negA.z = -colA.z;
                 char* ents2 = (char*)this->shadowMapDataList.data;
                 float* pl = NiPlane_ctor_f74a0(plTmp2, &negA.x, &farPt.x);
-                memcpy((char*)&((Struct_14157f080_ents2*)((char*)ents2 + eo))->unk6C[0], pl, 0x10);
+                memcpy((char*)&((Struct_14157f080_ents2*)((char*)ents2 + eo))->farPlane[0], pl, 0x10);
             }
 
             // corners: the previous far rectangle becomes the near one, new far rectangle at far[i]
             memcpy(&corners[0], &corners[4], 0x30);
             {
-                float f = *ARRAY_ELEMENT(float, (((Struct_14157f080_this*)this)->unk5A4), i);
+                float f = *ARRAY_ELEMENT(float, (((Struct_14157f080_this*)this)->splitEndDistances), i);
                 float fAz = f * colA.z, fAy = f * colA.y, fAx = f * colA.x;
                 corners[4].x = (Cx + Bx) * f + fAx;
                 corners[4].y = (Cy + By) * f + fAy;
@@ -727,22 +727,22 @@ bool BSShadowDirectionalLight::UpdateCamera(NiCamera* viewCamera) {
             }
 
             // snap the cascade centre to its texel grid
-            float texelScale = ((Struct_14157f080_data*)((char*)this->shadowMapDataList.data + eo))->unkCC;
-            float px = ((Struct_14157f080_viewCamera*)viewCamera)->unkA0, py = ((Struct_14157f080_viewCamera*)viewCamera)->unkA4;
+            float texelScale = ((Struct_14157f080_data*)((char*)this->shadowMapDataList.data + eo))->texelScale;
+            float px = ((Struct_14157f080_viewCamera*)viewCamera)->worldX, py = ((Struct_14157f080_viewCamera*)viewCamera)->worldY;
             float a, b, snapZ;
             if (texelScale >= 1.0f) {
                 float k = (float)(unsigned)texelScale;
                 float ik = 1.0f / k;
                 snapZ = r_floor(((w12 * py + axisZx * px) + w22 * *(float*)((char*)viewCamera + offsetof(NiCamera, world.translate.z))) * ik) * k;
-                b = r_floor(((w11 * ((Struct_14157f080_viewCamera*)viewCamera)->unkA4 + w01 * px) + w21 * ((Struct_14157f080_viewCamera*)viewCamera)->unkA8) * ik) * k;
-                a = r_floor(((w10 * ((Struct_14157f080_viewCamera*)viewCamera)->unkA4 + axisXx * px) + w20 * ((Struct_14157f080_viewCamera*)viewCamera)->unkA8) * ik) * k;
+                b = r_floor(((w11 * ((Struct_14157f080_viewCamera*)viewCamera)->worldY + w01 * px) + w21 * ((Struct_14157f080_viewCamera*)viewCamera)->worldZ) * ik) * k;
+                a = r_floor(((w10 * ((Struct_14157f080_viewCamera*)viewCamera)->worldY + axisXx * px) + w20 * ((Struct_14157f080_viewCamera*)viewCamera)->worldZ) * ik) * k;
             } else {
                 float k = (float)(unsigned)(1.0f / texelScale);
                 float floorZ = r_floor(((w12 * py + axisZx * px) + w22 * *(float*)((char*)viewCamera + offsetof(NiCamera, world.translate.z))) * k);
                 float ik = 1.0f / k;
                 snapZ = ik * floorZ;
-                b = ik * r_floor(((w11 * ((Struct_14157f080_viewCamera*)viewCamera)->unkA4 + w01 * px) + w21 * ((Struct_14157f080_viewCamera*)viewCamera)->unkA8) * k);
-                a = ik * r_floor(((w10 * ((Struct_14157f080_viewCamera*)viewCamera)->unkA4 + axisXx * px) + w20 * ((Struct_14157f080_viewCamera*)viewCamera)->unkA8) * k);
+                b = ik * r_floor(((w11 * ((Struct_14157f080_viewCamera*)viewCamera)->worldY + w01 * px) + w21 * ((Struct_14157f080_viewCamera*)viewCamera)->worldZ) * k);
+                a = ik * r_floor(((w10 * ((Struct_14157f080_viewCamera*)viewCamera)->worldY + axisXx * px) + w20 * ((Struct_14157f080_viewCamera*)viewCamera)->worldZ) * k);
             }
             float cZ = (w22 * snapZ + w21 * b) + w20 * a;
             float cY = (w12 * snapZ + w11 * b) + w10 * a;
@@ -751,17 +751,17 @@ bool BSShadowDirectionalLight::UpdateCamera(NiCamera* viewCamera) {
             center.y = cY;
             center.z = cZ;
             {
-                Struct_14157f080_c* c = (Struct_14157f080_c*)((Struct_14157f080_data*)((char*)this->shadowMapDataList.data + eo))->unk40;
-                c->unk6C = cX - axisXx * 15000.0f;
-                c->unk70 = cY - w10 * 15000.0f;
-                c->unk74 = cZ - w20 * 15000.0f;
-                c = (Struct_14157f080_c*)((Struct_14157f080_data*)((char*)this->shadowMapDataList.data + eo))->unk40;
-                memcpy(((Struct_14157f080_c_2*)c)->unk48, rot, 0x24);
+                Struct_14157f080_c* c = (Struct_14157f080_c*)((Struct_14157f080_data*)((char*)this->shadowMapDataList.data + eo))->camera;
+                c->localX = cX - axisXx * 15000.0f;
+                c->localY = cY - w10 * 15000.0f;
+                c->localZ = cZ - w20 * 15000.0f;
+                c = (Struct_14157f080_c*)((Struct_14157f080_data*)((char*)this->shadowMapDataList.data + eo))->camera;
+                memcpy(((Struct_14157f080_c_2*)c)->local, rot, 0x24);
             }
             NiFrustum_ctor_f89f0(frust2, 0.0f, 1.0f, 1.0f, 0.0f, 10.0f, 15000.0f, true);
-            NiCamera_SetViewFrustum(((Struct_14157f080_data*)((char*)this->shadowMapDataList.data + eo))->unk40, frust2);
-            memcpy((char*)&((Struct_14157f080_x40*)(((Struct_14157f080_shadowMap*)((char*)this->shadowMapDataList.data + eo))->unk40))->unk174[0], vpFull, 0x10);
-            NiAVObject_Update((NiAVObject*)(((Struct_14157f080_data*)((char*)this->shadowMapDataList.data + eo))->unk40), upd2);
+            NiCamera_SetViewFrustum(((Struct_14157f080_data*)((char*)this->shadowMapDataList.data + eo))->camera, frust2);
+            memcpy((char*)&((Struct_14157f080_x40*)(((Struct_14157f080_shadowMap*)((char*)this->shadowMapDataList.data + eo))->camera))->port[0], vpFull, 0x10);
+            NiAVObject_Update((NiAVObject*)(((Struct_14157f080_data*)((char*)this->shadowMapDataList.data + eo))->camera), upd2);
 
             // project the cascade corners into the cascade camera
             mm_init();
@@ -771,14 +771,14 @@ bool BSShadowDirectionalLight::UpdateCamera(NiCamera* viewCamera) {
             float minX = 3.402823466e+38f, minY = 3.402823466e+38f, minZ = 3.402823466e+38f;
             float maxX = -3.402823466e+38f, maxY = -3.402823466e+38f, maxZ = -3.402823466e+38f;
             {
-                unsigned id = ((Struct_14157f080_F*)F)->unk50;
+                unsigned id = ((Struct_14157f080_F*)F)->farthestCorner;
                 int* p = (int*)pts2;
                 for (unsigned j = 0; j < 8; ++j) {
                     float* o = proj + j * 3;
                     cascadePoint.x = cX + corners[j].x;
                     cascadePoint.y = cY + corners[j].y;
                     cascadePoint.z = cZ + corners[j].z;
-                    ((NiCamera*)((Struct_14157f080_data*)((char*)this->shadowMapDataList.data + eo))->unk40)->WorldPtToScreenPtNoClip(&cascadePoint.x, &o[0], &o[1], &o[2], 1e-5f);
+                    ((NiCamera*)((Struct_14157f080_data*)((char*)this->shadowMapDataList.data + eo))->camera)->WorldPtToScreenPtNoClip(&cascadePoint.x, &o[0], &o[1], &o[2], 1e-5f);
                     p[0] = r_ceil(o[0]);
                     p[1] = r_ceil(o[1]);
                     float x = o[0], y = o[1], z = o[2];
@@ -801,41 +801,41 @@ bool BSShadowDirectionalLight::UpdateCamera(NiCamera* viewCamera) {
                     if (!(maxZ > z)) maxZ = z;
                     p += 2;
                 }
-                ((Struct_14157f080_F*)F)->unk50 = id;
+                ((Struct_14157f080_F*)F)->farthestCorner = id;
             }
             Opaque_14157f080_hull2* hull2 = (Opaque_14157f080_hull2*)heap2->Allocate(0x20, 8);
             cnt2 = 0;
             BSUtilities::GenerateConvexHull2D(heap2, 8, (int*)pts2, &cnt2, (long long)hull2);
             for (int k = 0; k < 6; ++k)
                 NiPlane_ctor_f7430(ARRAY_ELEMENT(Struct_14157f080_planes1_el, planes2, k));
-            planes2->unk60 = 0x3f;
-            planes2->unk64 = 0x3f;
+            planes2->activePlanes = 0x3f;
+            planes2->basePlaneMask = 0x3f;
             // retail passes the first pass's (already freed) hull buffer here, not hull2
-            this->ComputeCullingPlanesFromHull(planes2, &corners[0].x, (const unsigned int*)FR(char*, RB(0x260)), cnt2, &dir.x, &center.x, ((Struct_14157f080_F*)F)->unk50);
-            memcpy((char*)&((Struct_14157f080_xe0*)(((Struct_14157f080_shadowMap*)((char*)this->shadowMapDataList.data + eo))->unkE0))->unkAC[0], planes2, 0x70);
-            *(char*)&((Struct_14157f080_xe0*)(((Struct_14157f080_shadowMap*)((char*)this->shadowMapDataList.data + eo))->unkE0))->unk11F = 1;
+            this->ComputeCullingPlanesFromHull(planes2, &corners[0].x, (const unsigned int*)FR(char*, RB(0x260)), cnt2, &dir.x, &center.x, ((Struct_14157f080_F*)F)->farthestCorner);
+            memcpy((char*)&((Struct_14157f080_xe0*)(((Struct_14157f080_shadowMap*)((char*)this->shadowMapDataList.data + eo))->cullingProcess))->customCullPlanes[0], planes2, 0x70);
+            *(char*)&((Struct_14157f080_xe0*)(((Struct_14157f080_shadowMap*)((char*)this->shadowMapDataList.data + eo))->cullingProcess))->doCustomCullPlanes = 1;
             heap2->Deallocate((unsigned long long)pts2);
             heap2->Deallocate((unsigned long long)hull2);
 
             float farZ = maxZ * 14980.0f + 20.0f;
             float nearZ = minZ * 14980.0f - 20.0f;
-            *(unsigned*)&((Struct_14157f080_data*)((char*)this->shadowMapDataList.data + eo))->unkD0 = 0;
-            *(unsigned*)&((Struct_14157f080_data*)((char*)this->shadowMapDataList.data + eo))->unkD4 = FR(unsigned, RB(0x3c));
-            *(unsigned*)&((Struct_14157f080_data*)((char*)this->shadowMapDataList.data + eo))->unkDC = 0;
-            *(unsigned*)&((Struct_14157f080_data*)((char*)this->shadowMapDataList.data + eo))->unkD8 = FR(unsigned, RB(0x3c));
+            *(unsigned*)&((Struct_14157f080_data*)((char*)this->shadowMapDataList.data + eo))->viewportLeft = 0;
+            *(unsigned*)&((Struct_14157f080_data*)((char*)this->shadowMapDataList.data + eo))->viewportRight = FR(unsigned, RB(0x3c));
+            *(unsigned*)&((Struct_14157f080_data*)((char*)this->shadowMapDataList.data + eo))->viewportBottom = 0;
+            *(unsigned*)&((Struct_14157f080_data*)((char*)this->shadowMapDataList.data + eo))->viewportTop = FR(unsigned, RB(0x3c));
 
-            if (!((Struct_14157f080_DAT_1420d94c8*)Setting_bDirShadowMapFullViewPort_Display)->unk08) {
+            if (!((Struct_14157f080_DAT_1420d94c8*)Setting_bDirShadowMapFullViewPort_Display)->isFullViewport) {
                 bool snapped = false;
                 int dxi = r_floor(maxX - minX);
                 int dyi = r_floor(maxY - minY);
                 unsigned short largestExtent = ((unsigned short)dxi > (unsigned short)dyi) ? (unsigned short)dxi
                                                                                  : (unsigned short)dyi;
                 float w = (float)(int)largestExtent;
-                float* sc = (float*)&((Struct_14157f080_data*)((char*)this->shadowMapDataList.data + eo))->unkCC;
+                float* sc = (float*)&((Struct_14157f080_data*)((char*)this->shadowMapDataList.data + eo))->texelScale;
                 if (w > resF * *sc) {
                     float q = w * invRes;
                     *sc = r_ceil(q);
-                    sc = (float*)&((Struct_14157f080_data*)((char*)this->shadowMapDataList.data + eo))->unkCC;
+                    sc = (float*)&((Struct_14157f080_data*)((char*)this->shadowMapDataList.data + eo))->texelScale;
                     if (!(1.0f < *sc || 1.0f > *sc) && !(q >= 0.5f))
                         *sc = 1.0f / r_floor(resF / w);
                 } else if (!(w * invRes >= 1.0f)) {
@@ -843,7 +843,7 @@ bool BSShadowDirectionalLight::UpdateCamera(NiCamera* viewCamera) {
                     snapped = true;
                 }
                 Struct_14157f080_e* e = (Struct_14157f080_e*)((char*)this->shadowMapDataList.data + eo);
-                float kk = (float)(unsigned)e->unkCC;
+                float kk = (float)(unsigned)e->texelScale;
                 float ik = 1.0f / kk;
                 if (snapped) {
                     maxX = r_ceil(kk * maxX) * ik;
@@ -859,42 +859,42 @@ bool BSShadowDirectionalLight::UpdateCamera(NiCamera* viewCamera) {
                 int ex = r_floor(maxX - minX);
                 int ey = r_floor(maxY - minY);
                 float mul = snapped ? kk : ik;
-                e->unkD4 = (unsigned short)(int)r_ceil((float)(int)(unsigned short)ex * mul);
+                e->viewportRight = (unsigned short)(int)r_ceil((float)(int)(unsigned short)ex * mul);
                 unsigned short hh = (unsigned short)(int)r_ceil((float)(int)(unsigned short)ey * mul);
                 Struct_14157f080_e2* entryView = (Struct_14157f080_e2*)((char*)this->shadowMapDataList.data + eo);
-                entryView->unkD8 = (unsigned)hh + entryView->unkDC;
+                entryView->viewportTop = (unsigned)hh + entryView->viewportBottom;
             }
 
             NiFrustum_ctor_f89f0(frust3, minX, maxX, maxY, minY, nearZ, farZ, true);
-            NiCamera_SetViewFrustum(((Struct_14157f080_data*)((char*)this->shadowMapDataList.data + eo))->unk40, frust3);
+            NiCamera_SetViewFrustum(((Struct_14157f080_data*)((char*)this->shadowMapDataList.data + eo))->camera, frust3);
             {
                 Struct_14157f080_e* e = (Struct_14157f080_e*)((char*)this->shadowMapDataList.data + eo);
-                float v = (float)e->unkD4 * invRes;
+                float v = (float)e->viewportRight * invRes;
                 vp[1] = (v > 1.0f) ? 1.0f : v;
-                vp[3] = (float)e->unkDC * invRes;
-                v = (float)e->unkD8 * invRes;
+                vp[3] = (float)e->viewportBottom * invRes;
+                v = (float)e->viewportTop * invRes;
                 vp[2] = (v > 1.0f) ? 1.0f : v;
-                memcpy(e->unk40 + 0x174, vp, 0x10);
+                memcpy(e->camera + 0x174, vp, 0x10);
             }
-            NiAVObject_Update((NiAVObject*)(((Struct_14157f080_data*)((char*)this->shadowMapDataList.data + eo))->unk40), upd2);
+            NiAVObject_Update((NiAVObject*)(((Struct_14157f080_data*)((char*)this->shadowMapDataList.data + eo))->camera), upd2);
 
             // cascade shader accumulator
-            if (((Struct_14157f080_data*)((char*)this->shadowMapDataList.data + eo))->unk48 == 0) {
+            if (((Struct_14157f080_data*)((char*)this->shadowMapDataList.data + eo))->accumulator == 0) {
                 unsigned savedTag = core1_tlsAllocTag;
                 core1_tlsAllocTag = 0x1d;
                 mm_init();
                 void* mem = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x180, 0, false);
                 BSShaderAccumulator* acc = (BSShaderAccumulator*)(mem ? BSShaderAccumulator_ctor(mem, 0x63) : 0);
-                assign_ref((char**)&((Struct_14157f080_data*)((char*)this->shadowMapDataList.data + eo))->unk48, (char*)acc);
-                *(unsigned*)&((Struct_14157f080_x48*)(((Struct_14157f080_shadowMap*)((char*)this->shadowMapDataList.data + eo))->unk48))->unk150 = 0xe;
-                *(char*)&((Struct_14157f080_x48*)(((Struct_14157f080_shadowMap*)((char*)this->shadowMapDataList.data + eo))->unk48))->unk12C = 0;
-                *(char*)&((Struct_14157f080_x48*)(((Struct_14157f080_shadowMap*)((char*)this->shadowMapDataList.data + eo))->unk48))->unk12D = 1;
+                assign_ref((char**)&((Struct_14157f080_data*)((char*)this->shadowMapDataList.data + eo))->accumulator, (char*)acc);
+                *(unsigned*)&((Struct_14157f080_x48*)(((Struct_14157f080_shadowMap*)((char*)this->shadowMapDataList.data + eo))->accumulator))->renderMode = 0xe;
+                *(char*)&((Struct_14157f080_x48*)(((Struct_14157f080_shadowMap*)((char*)this->shadowMapDataList.data + eo))->accumulator))->drawDecals = 0;
+                *(char*)&((Struct_14157f080_x48*)(((Struct_14157f080_shadowMap*)((char*)this->shadowMapDataList.data + eo))->accumulator))->drawBlendedDecals = 1;
                 core1_tlsAllocTag = savedTag;
             }
-            ((Struct_14157f080_x48*)(((Struct_14157f080_shadowMap*)((char*)this->shadowMapDataList.data + eo))->unk48))->unk148 =
+            ((Struct_14157f080_x48*)(((Struct_14157f080_shadowMap*)((char*)this->shadowMapDataList.data + eo))->accumulator))->activeShadowSceneNode =
                 (unsigned long long)g_pMainShadowSceneNode;
 
-            nearD = *ARRAY_ELEMENT(float, (((Struct_14157f080_this*)this)->unk5A4), i) - ((Struct_14157f080_DAT_1420d94e0*)Setting_fSplitOverlap_Display)->unk08 * 2.0f;
+            nearD = *ARRAY_ELEMENT(float, (((Struct_14157f080_this*)this)->splitEndDistances), i) - ((Struct_14157f080_DAT_1420d94e0*)Setting_fSplitOverlap_Display)->splitOverlap * 2.0f;
             ++i;
         } while (i < this->shadowMapCount);
     }

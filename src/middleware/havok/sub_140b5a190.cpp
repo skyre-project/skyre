@@ -19,7 +19,7 @@ namespace {
 // Struct_140b5a190_pairPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b5a190_pairPtr {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char handle[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b5a190_pairPtr) == 0x10, "Struct_140b5a190_pairPtr layout");
 }
@@ -28,9 +28,9 @@ namespace {
 // Struct_140b5a190_cur: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b5a190_cur {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int timestamp;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    char* unk10;  // 10
+    char* sectionName;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b5a190_cur) == 0x18, "Struct_140b5a190_cur layout");
 }
@@ -39,7 +39,7 @@ namespace {
 // Struct_140b5a190_cur2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b5a190_cur2 {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int timestamp;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b5a190_cur2) == 0xC, "Struct_140b5a190_cur2 layout");
 }
@@ -48,7 +48,7 @@ namespace {
 // Struct_140b5a190_collisionFilter: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b5a190_collisionFilter {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char collidableFilter[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b5a190_collisionFilter) == 0x18, "Struct_140b5a190_collisionFilter layout");
 }
@@ -66,7 +66,7 @@ namespace {
 // Struct_140b5a190_bh: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b5a190_bh {
     unsigned char _pad_0[0x5];
-    signed char unk05;  // 05
+    signed char ownerOffset;  // 05  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b5a190_bh) == 0x6, "Struct_140b5a190_bh layout");
 }
@@ -74,10 +74,10 @@ static_assert(sizeof(Struct_140b5a190_bh) == 0x6, "Struct_140b5a190_bh layout");
 namespace {
 // Struct_140b5a190_cur3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b5a190_cur3 {
-    char* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    char* name;                        // 00  src: GUESS (medium)
+    unsigned int timestamp;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char next[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b5a190_cur3) == 0x18, "Struct_140b5a190_cur3 layout");
 }
@@ -96,9 +96,9 @@ namespace {
 // Struct_140b5a190_tls3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b5a190_tls3 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long current;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long end;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b5a190_tls3) == 0x20, "Struct_140b5a190_tls3 layout");
 }
@@ -141,8 +141,8 @@ extern "C" void sub_140b5a190(hkpWorld* worldRef /* src: GUESS (medium) */, hkpC
         Struct_140b5a190_cur* cur = (Struct_140b5a190_cur*)tls[1];
         if ((uint64_t)cur < tls[3]) {
             *(const char**)cur = "LthkpWorld::getClosestPoints(Trees)";
-            cur->unk10 = "StAabbTreeBp";
-            cur->unk08 = (uint32_t)__rdtsc();
+            cur->sectionName = "StAabbTreeBp";
+            cur->timestamp = (uint32_t)__rdtsc();
             tls[1] = (uint64_t)cur + 0x18;
         }
 
@@ -162,7 +162,7 @@ extern "C" void sub_140b5a190(hkpWorld* worldRef /* src: GUESS (medium) */, hkpC
             Struct_140b5a190_cur2* cur2 = (Struct_140b5a190_cur2*)tls2[1];
             if ((uint64_t)cur2 < tls2[3]) {
                 *(const char**)cur2 = "StAabbTreeNp";
-                cur2->unk08 = (uint32_t)__rdtsc();
+                cur2->timestamp = (uint32_t)__rdtsc();
                 tls2[1] = (uint64_t)cur2 + 0x10;
             }
 
@@ -173,7 +173,7 @@ extern "C" void sub_140b5a190(hkpWorld* worldRef /* src: GUESS (medium) */, hkpC
                 do {
                     void* colB = *(void**)((char*)hits.data + offset);
                     if (collidable != colB) {
-                        void* filter = ((Struct_140b5a190_collisionFilter*)worldRef->collisionFilter)->unk10;
+                        void* filter = ((Struct_140b5a190_collisionFilter*)worldRef->collisionFilter)->collidableFilter;
                         unsigned char* allow = (*(unsigned char*(__fastcall**)(void*, void**, void*, void*))(*(char**)filter + 0x8))(
                             filter, &world, collidable, colB);
                         if (*allow) {
@@ -203,7 +203,7 @@ extern "C" void sub_140b5a190(hkpWorld* worldRef /* src: GUESS (medium) */, hkpC
             Struct_140b5a190_cur2* cur2 = (Struct_140b5a190_cur2*)tls2[1];
             if ((uint64_t)cur2 < tls2[3]) {
                 *(const char**)cur2 = "StKdTreeBp";
-                cur2->unk08 = (uint32_t)__rdtsc();
+                cur2->timestamp = (uint32_t)__rdtsc();
                 tls2[1] = (uint64_t)cur2 + 0x10;
             }
 
@@ -215,11 +215,11 @@ extern "C" void sub_140b5a190(hkpWorld* worldRef /* src: GUESS (medium) */, hkpC
             DAT_143265348(kdTree, aabb, &kdHits);
 
             Struct_140b5a190_tls3* tls3 = (Struct_140b5a190_tls3*)TlsGetValue(hkMonitorStream_m_instance);
-            Struct_140b5a190_cur3* cur3 = (Struct_140b5a190_cur3*)tls3->unk08;
-            if ((uint64_t)cur3 < tls3->unk18) {
-                cur3->unk00 = "StKdTreeNp";
-                cur3->unk08 = __rdtsc();
-                tls3->unk08 = (uint64_t)&cur3->unk10;
+            Struct_140b5a190_cur3* cur3 = (Struct_140b5a190_cur3*)tls3->current;
+            if ((uint64_t)cur3 < tls3->end) {
+                cur3->name = "StKdTreeNp";
+                cur3->timestamp = __rdtsc();
+                tls3->current = (uint64_t)&cur3->next;
             }
 
             int i = 0;
@@ -229,7 +229,7 @@ extern "C" void sub_140b5a190(hkpWorld* worldRef /* src: GUESS (medium) */, hkpC
                 do {
                     void* colB = *(void**)((char*)kdHits.data + offset);
                     if (collidable != colB) {
-                        void* filter = ((Struct_140b5a190_collisionFilter*)worldRef->collisionFilter)->unk10;
+                        void* filter = ((Struct_140b5a190_collisionFilter*)worldRef->collisionFilter)->collidableFilter;
                         unsigned char* allow = (*(unsigned char*(__fastcall**)(void*, void**, void*, void*))(*(char**)filter + 0x8))(
                             filter, &world, collidable, colB);
                         if (*allow) {
@@ -258,7 +258,7 @@ extern "C" void sub_140b5a190(hkpWorld* worldRef /* src: GUESS (medium) */, hkpC
         Struct_140b5a190_cur2* curEnd = (Struct_140b5a190_cur2*)tlsEnd[1];
         if ((uint64_t)curEnd < tlsEnd[3]) {
             *(const char**)curEnd = "lt";
-            curEnd->unk08 = (uint32_t)__rdtsc();
+            curEnd->timestamp = (uint32_t)__rdtsc();
             tlsEnd[1] = (uint64_t)curEnd + 0x10;
         }
     } else {
@@ -266,8 +266,8 @@ extern "C" void sub_140b5a190(hkpWorld* worldRef /* src: GUESS (medium) */, hkpC
         Struct_140b5a190_cur* cur = (Struct_140b5a190_cur*)tls[1];
         if ((uint64_t)cur < tls[3]) {
             *(const char**)cur = "LthkpWorld::getClosestPoints(Broadphase)";
-            cur->unk10 = "St3AxisBp";
-            cur->unk08 = (uint32_t)__rdtsc();
+            cur->sectionName = "St3AxisBp";
+            cur->timestamp = (uint32_t)__rdtsc();
             tls[1] = (uint64_t)cur + 0x18;
         }
 
@@ -286,19 +286,19 @@ extern "C" void sub_140b5a190(hkpWorld* worldRef /* src: GUESS (medium) */, hkpC
         Struct_140b5a190_cur2* cur2 = (Struct_140b5a190_cur2*)tls2[1];
         if ((uint64_t)cur2 < tls2[3]) {
             *(const char**)cur2 = "St3AxisNp";
-            cur2->unk08 = (uint32_t)__rdtsc();
+            cur2->timestamp = (uint32_t)__rdtsc();
             tls2[1] = (uint64_t)cur2 + 0x10;
         }
 
         int count = pairs.size - 1;
         if (count >= 0) {
             hkpWorld* w = (hkpWorld*)world;
-            char* p = (char*)&pairPtr->unk08;
+            char* p = (char*)&pairPtr->handle;
             do {
                 Struct_140b5a190_bh* bh = (Struct_140b5a190_bh*)*(char**)p;
-                void* colB = (char*)bh + bh->unk05;
+                void* colB = (char*)bh + bh->ownerOffset;
                 if (collidable != colB) {
-                    void* filter = ((Struct_140b5a190_collisionFilter*)w->collisionFilter)->unk10;
+                    void* filter = ((Struct_140b5a190_collisionFilter*)w->collisionFilter)->collidableFilter;
                     unsigned char* allow = (*(unsigned char*(__fastcall**)(void*, void**, void*, void*))(*(char**)filter + 0x8))(
                         filter, &world, collidable, colB);
                     if (*allow) {
@@ -321,7 +321,7 @@ extern "C" void sub_140b5a190(hkpWorld* worldRef /* src: GUESS (medium) */, hkpC
         Struct_140b5a190_cur2* curEnd = (Struct_140b5a190_cur2*)tlsEnd[1];
         if ((uint64_t)curEnd < tlsEnd[3]) {
             *(const char**)curEnd = "lt";
-            curEnd->unk08 = (uint32_t)__rdtsc();
+            curEnd->timestamp = (uint32_t)__rdtsc();
             tlsEnd[1] = (uint64_t)curEnd + 0x10;
         }
 

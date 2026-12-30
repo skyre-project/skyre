@@ -5,8 +5,8 @@
 namespace {
 // Struct_14113fef0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14113fef0_self {
-    void* unk00;                        // 00
-    int unk08;                          // 08
+    void* vtbl;                        // 00  src: GUESS (medium)
+    int memSizeAndFlags;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     long long unk10;                    // 10
     long long unk18;                    // 18
@@ -16,9 +16,9 @@ struct Struct_14113fef0_self {
     long long unk30;                    // 30
     int unk38;                          // 38
     unsigned char _pad_3C[0x4];
-    void* unk40;  // 40
+    void* convexOverlap;  // 40  src: GUESS (medium)
     unsigned char _pad_48[0x8];
-    unsigned char unk50[0x80];          // 50  src: SHAPE (embedded object: address only)
+    unsigned char aabbTree[0x80];          // 50  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     long long unkD0;                    // D0
     int unkD8;                          // D8
     int unkDC;                          // DC
@@ -43,15 +43,15 @@ extern "C" char DAT_1420d2f30[];
 
 extern "C" void* sub_14113fef0(void* mesh /* src: GUESS (high) */) {
     Struct_14113fef0_self* self = (Struct_14113fef0_self*)mesh;
-    self->unk08 = 0x1FFFF;
+    self->memSizeAndFlags = 0x1FFFF;
     self->unk10 = 0;
     self->unk18 = 0;
     self->unk20 = 0;
     self->unk28 = 0;
     self->unk30 = 0;
     self->unk38 = 0;
-    self->unk00 = hkgpMesh_vftable;
-    hkAabbTree_ctor(&self->unk50);
+    self->vtbl = hkgpMesh_vftable;
+    hkAabbTree_ctor(&self->aabbTree);
     self->unkD0 = 0;
     self->unkD8 = 0;
     self->unkDC = 0x80000000;
@@ -61,7 +61,7 @@ extern "C" void* sub_14113fef0(void* mesh /* src: GUESS (high) */) {
     self->unkF0 = 0;
     self->unkF8 = 0;
     self->unkFC = 0x80000000;
-    self->unk40 = g_IConvexOverlapImpl;
+    self->convexOverlap = g_IConvexOverlapImpl;
     self->unk100 = 0;
     self->unk10C = 0x2EDBE6FF;
     self->unk110 = 0x2EBE70E6;

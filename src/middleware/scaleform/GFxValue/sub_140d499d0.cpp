@@ -46,8 +46,8 @@ struct Struct_qpush_a1_el {
 namespace {
 // Struct_140d499d0_a1_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140d499d0_a1_el {
-    float unk00;                        // 00
-    float unk04;                        // 04
+    float x;                        // 00  src: GUESS (medium)
+    float y;                        // 04  src: GUESS (medium)
 };
 }
 
@@ -63,15 +63,15 @@ static_assert(sizeof(Struct_140d499d0_unk10) == 0x20, "Struct_140d499d0_unk10 la
 namespace {
 // Struct_140d499d0_e: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d499d0_e {
-    unsigned int unk00;                 // 00
-    float unk04;                        // 04
-    unsigned short unk08;               // 08
-    unsigned char unk0A;                // 0A
-    unsigned char unk0B;                // 0B
-    unsigned char unk0C;                // 0C
-    unsigned char unk0D;                // 0D
+    unsigned int entryType;                 // 00  src: GUESS (medium)
+    float x;                        // 04  src: GUESS (medium)
+    unsigned short keyCode;               // 08  src: GUESS (medium)
+    unsigned char asciiCode;                // 0A  src: GUESS (medium)
+    unsigned char specialKeys;                // 0B  src: GUESS (medium)
+    unsigned char keyboardIndex;                // 0C  src: GUESS (low)
+    unsigned char isKeyDown;                // 0D  src: GUESS (medium)
     unsigned char wheel;                // 0E  src: GUESS (low)
-    unsigned char unk0F;                // 0F
+    unsigned char mouseFlags;                // 0F  src: GUESS (low)
     unsigned char index;                // 10  src: GUESS (low)
     unsigned char _pad_11[0x3];
 };
@@ -81,15 +81,15 @@ static_assert(sizeof(Struct_140d499d0_e) == 0x14, "Struct_140d499d0_e layout");
 namespace {
 // Struct_140d499d0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d499d0_a2 {
-    int unk00;                          // 00
-    float unk04;                        // 04
-    char unk08;                         // 08
+    int eventType;                          // 00  src: GUESS (medium)
+    float x;                        // 04  src: GUESS (medium)
+    char y;                         // 08  src: GUESS (medium)
     unsigned char _pad_9[0x3];
-    float unk0C;                        // 0C
-    unsigned char unk10;                // 10
-    unsigned char unk11;                // 11
+    float scrollDelta;                        // 0C  src: GUESS (low)
+    unsigned char specialKeys;                // 10  src: GUESS (medium)
+    unsigned char keyboardIndex;                // 11  src: GUESS (medium)
     unsigned char _pad_12[0x2];
-    unsigned int unk14;  // 14
+    unsigned int mouseIndex;  // 14  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d499d0_a2) == 0x18, "Struct_140d499d0_a2 layout");
 }
@@ -136,7 +136,7 @@ inline char* qpush(char* a1) {
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" int sub_140d499d0(GFxMovieRoot* movieRoot /* src: GUESS (medium) */, Struct_140d499d0_a2* inputEvent /* src: GUESS (medium) */) {
     char isFocused = (*(Vf1b0*)(*(char**)movieRoot + 0x1B0))(movieRoot);
-    int type = inputEvent->unk00;
+    int type = inputEvent->eventType;
     if (!isFocused) {
         if (type != 8)
             return 0;
@@ -145,7 +145,7 @@ extern "C" int sub_140d499d0(GFxMovieRoot* movieRoot /* src: GUESS (medium) */, 
     if (type != 8)
         goto notEight;
 L5: {
-    unsigned char* flagCursor = (unsigned char*)&inputEvent->unk04;
+    unsigned char* flagCursor = (unsigned char*)&inputEvent->x;
     char* padCursor = (char*)&movieRoot->unkA80;
     for (unsigned padLoop = 0; padLoop < 4; ++padLoop) {
         unsigned char b = *flagCursor;
@@ -165,125 +165,125 @@ L5: {
 
 notEight:
     if (type == 5 || type == 6) {
-        char* targetPad = padOf((char*)movieRoot, inputEvent->unk11);
+        char* targetPad = padOf((char*)movieRoot, inputEvent->keyboardIndex);
         if (targetPad) {
-            unsigned char b = inputEvent->unk10;
+            unsigned char b = inputEvent->specialKeys;
             if (b)
                 padFlags(targetPad, b);
         }
     }
 
-    switch (inputEvent->unk00) {
+    switch (inputEvent->eventType) {
     case 1: {
-        unsigned idx = inputEvent->unk14;
+        unsigned idx = inputEvent->mouseIndex;
         if (idx >= movieRoot->MouseCursorCount)
             return 0;
-        float x = (movieRoot->ViewScaleX * inputEvent->unk04 + movieRoot->ViewOffsetX) * 20.0f;
-        float y = (movieRoot->ViewScaleY * *(float*)&inputEvent->unk08 + movieRoot->ViewOffsetY) * 20.0f;
+        float x = (movieRoot->ViewScaleX * inputEvent->x + movieRoot->ViewOffsetX) * 20.0f;
+        float y = (movieRoot->ViewScaleY * *(float*)&inputEvent->y + movieRoot->ViewOffsetY) * 20.0f;
         if (idx >= 4)
             return 3;
         movieRoot->InputEventsQueue_LastMousePosMask |= 1u << idx;
-        ARRAY_ELEMENT(Struct_140d499d0_a1_el, &movieRoot->unk978, idx)->unk00 = x;
-        ARRAY_ELEMENT(Struct_140d499d0_a1_el, &movieRoot->unk978, idx)->unk04 = y;
+        ARRAY_ELEMENT(Struct_140d499d0_a1_el, &movieRoot->unk978, idx)->x = x;
+        ARRAY_ELEMENT(Struct_140d499d0_a1_el, &movieRoot->unk978, idx)->y = y;
         return 3;
     }
     case 2: {
-        unsigned idx = inputEvent->unk14;
+        unsigned idx = inputEvent->mouseIndex;
         if (idx >= movieRoot->MouseCursorCount)
             return 0;
-        unsigned short btn = 1u << *(unsigned*)&inputEvent->unk10;
-        float x = (movieRoot->ViewScaleX * inputEvent->unk04 + movieRoot->ViewOffsetX) * 20.0f;
-        float y = (movieRoot->ViewScaleY * *(float*)&inputEvent->unk08 + movieRoot->ViewOffsetY) * 20.0f;
+        unsigned short btn = 1u << *(unsigned*)&inputEvent->specialKeys;
+        float x = (movieRoot->ViewScaleX * inputEvent->x + movieRoot->ViewOffsetX) * 20.0f;
+        float y = (movieRoot->ViewScaleY * *(float*)&inputEvent->y + movieRoot->ViewOffsetY) * 20.0f;
         if (x != 1.17549435e-38f)
             movieRoot->InputEventsQueue_LastMousePosMask &= ~(1u << idx);
         Struct_140d499d0_e* e = (Struct_140d499d0_e*)qpush((char*)movieRoot);
-        e->unk00 = 0;
-        e->unk04 = x;
-        *(float*)&e->unk08 = y;
+        e->entryType = 0;
+        e->x = x;
+        *(float*)&e->keyCode = y;
         e->index = idx;
-        *(unsigned short*)&e->unk0C = btn;
-        e->unk0F = 0;
+        *(unsigned short*)&e->keyboardIndex = btn;
+        e->mouseFlags = 0;
         return 3;
     }
     case 3: {
-        unsigned idx = inputEvent->unk14;
+        unsigned idx = inputEvent->mouseIndex;
         if (idx >= movieRoot->MouseCursorCount)
             return 0;
-        unsigned short btn = 1u << *(unsigned*)&inputEvent->unk10;
-        float x = (movieRoot->ViewScaleX * inputEvent->unk04 + movieRoot->ViewOffsetX) * 20.0f;
-        float y = (movieRoot->ViewScaleY * *(float*)&inputEvent->unk08 + movieRoot->ViewOffsetY) * 20.0f;
+        unsigned short btn = 1u << *(unsigned*)&inputEvent->specialKeys;
+        float x = (movieRoot->ViewScaleX * inputEvent->x + movieRoot->ViewOffsetX) * 20.0f;
+        float y = (movieRoot->ViewScaleY * *(float*)&inputEvent->y + movieRoot->ViewOffsetY) * 20.0f;
         if (x != 1.17549435e-38f)
             movieRoot->InputEventsQueue_LastMousePosMask &= ~(1u << idx);
         Struct_140d499d0_e* e = (Struct_140d499d0_e*)qpush((char*)movieRoot);
-        e->unk00 = 0;
-        e->unk04 = x;
-        *(float*)&e->unk08 = y;
+        e->entryType = 0;
+        e->x = x;
+        *(float*)&e->keyCode = y;
         e->index = idx;
-        *(unsigned short*)&e->unk0C = btn;
-        e->unk0F = 0x80;
+        *(unsigned short*)&e->keyboardIndex = btn;
+        e->mouseFlags = 0x80;
         return 3;
     }
     case 4: {
-        unsigned idx = inputEvent->unk14;
+        unsigned idx = inputEvent->mouseIndex;
         if (idx >= movieRoot->MouseCursorCount)
             return 0;
-        int wheel = inputEvent->unk0C;
-        float x = (movieRoot->ViewScaleX * inputEvent->unk04 + movieRoot->ViewOffsetX) * 20.0f;
-        float y = (movieRoot->ViewScaleY * *(float*)&inputEvent->unk08 + movieRoot->ViewOffsetY) * 20.0f;
+        int wheel = inputEvent->scrollDelta;
+        float x = (movieRoot->ViewScaleX * inputEvent->x + movieRoot->ViewOffsetX) * 20.0f;
+        float y = (movieRoot->ViewScaleY * *(float*)&inputEvent->y + movieRoot->ViewOffsetY) * 20.0f;
         if (x != 1.17549435e-38f)
             movieRoot->InputEventsQueue_LastMousePosMask &= ~(1u << idx);
         Struct_140d499d0_e* e = (Struct_140d499d0_e*)qpush((char*)movieRoot);
-        e->unk00 = 0;
-        e->unk04 = x;
-        *(float*)&e->unk08 = y;
+        e->entryType = 0;
+        e->x = x;
+        *(float*)&e->keyCode = y;
         e->index = idx;
         e->wheel = wheel;
-        *(unsigned short*)&e->unk0C = 0;
-        e->unk0F = 0x20;
+        *(unsigned short*)&e->keyboardIndex = 0;
+        e->mouseFlags = 0x20;
         return 3;
     }
     case 5: {
-        char* pad = padOf((char*)movieRoot, inputEvent->unk11);
+        char* pad = padOf((char*)movieRoot, inputEvent->keyboardIndex);
         if (pad)
-            GFxKeyboardState_SetKeyDown(pad, *(int*)&inputEvent->unk04, inputEvent->unk08, inputEvent->unk10);
-        unsigned char downPad = inputEvent->unk11;
-        unsigned char b10 = inputEvent->unk10;
-        unsigned char b8 = inputEvent->unk08;
-        unsigned short w4 = *(unsigned short*)&inputEvent->unk04;
+            GFxKeyboardState_SetKeyDown(pad, *(int*)&inputEvent->x, inputEvent->y, inputEvent->specialKeys);
+        unsigned char downPad = inputEvent->keyboardIndex;
+        unsigned char b10 = inputEvent->specialKeys;
+        unsigned char b8 = inputEvent->y;
+        unsigned short w4 = *(unsigned short*)&inputEvent->x;
         Struct_140d499d0_e* e = (Struct_140d499d0_e*)qpush((char*)movieRoot);
-        *(unsigned long long*)&e->unk00 = 1;
-        e->unk08 = w4;
-        e->unk0A = b8;
-        e->unk0B = b10;
-        e->unk0C = downPad;
-        e->unk0D = 1;
-        unsigned code = *(unsigned int*)&inputEvent->unk0C;
+        *(unsigned long long*)&e->entryType = 1;
+        e->keyCode = w4;
+        e->asciiCode = b8;
+        e->specialKeys = b10;
+        e->keyboardIndex = downPad;
+        e->isKeyDown = 1;
+        unsigned code = *(unsigned int*)&inputEvent->scrollDelta;
         if (code >= 0x20 && code != 0x7F)
-            GFxInputEventsQueue_AddCharTyped((char*)&movieRoot->unk198, code, inputEvent->unk11);
+            GFxInputEventsQueue_AddCharTyped((char*)&movieRoot->unk198, code, inputEvent->keyboardIndex);
         return 3;
     }
     case 6: {
-        char* pad = padOf((char*)movieRoot, inputEvent->unk11);
+        char* pad = padOf((char*)movieRoot, inputEvent->keyboardIndex);
         if (pad)
-            GFxKeyboardState_SetKeyUp(pad, *(int*)&inputEvent->unk04, inputEvent->unk08, inputEvent->unk10);
-        unsigned char upPad = inputEvent->unk11;
-        unsigned char b10 = inputEvent->unk10;
-        unsigned char b8 = inputEvent->unk08;
-        unsigned short w4 = *(unsigned short*)&inputEvent->unk04;
+            GFxKeyboardState_SetKeyUp(pad, *(int*)&inputEvent->x, inputEvent->y, inputEvent->specialKeys);
+        unsigned char upPad = inputEvent->keyboardIndex;
+        unsigned char b10 = inputEvent->specialKeys;
+        unsigned char b8 = inputEvent->y;
+        unsigned short w4 = *(unsigned short*)&inputEvent->x;
         Struct_140d499d0_e* e = (Struct_140d499d0_e*)qpush((char*)movieRoot);
-        *(unsigned long long*)&e->unk00 = 1;
-        e->unk0B = b10;
-        e->unk08 = w4;
-        e->unk0A = b8;
-        e->unk0C = upPad;
-        e->unk0D = 0;
+        *(unsigned long long*)&e->entryType = 1;
+        e->specialKeys = b10;
+        e->keyCode = w4;
+        e->asciiCode = b8;
+        e->keyboardIndex = upPad;
+        e->isKeyDown = 0;
         return 3;
     }
     case 9:
         GFxMovieRoot_OnMovieFocus(movieRoot, 0);
         return 0;
     case 0xD:
-        GFxInputEventsQueue_AddCharTyped((char*)&movieRoot->unk198, *(int*)&inputEvent->unk04, inputEvent->unk08);
+        GFxInputEventsQueue_AddCharTyped((char*)&movieRoot->unk198, *(int*)&inputEvent->x, inputEvent->y);
         return 3;
     case 0xE: {
         void* o = (*(VfGet*)((Struct_140d499d0_unk10*)movieRoot->unk10)->unk18)(&movieRoot->unk10, 0x1B);

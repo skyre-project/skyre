@@ -13,14 +13,14 @@ namespace {
 // Struct_1410b8d40_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410b8d40_a2 {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x10];          // 30  src: SHAPE (embedded object: address only)
-    unsigned char unk40[0x10];          // 40  src: SHAPE (embedded object: address only)
-    unsigned char unk50[0x10];          // 50  src: SHAPE (embedded object: address only)
-    unsigned char unk60[0x10];          // 60  src: SHAPE (embedded object: address only)
-    unsigned char unk70[0x10];          // 70  src: SHAPE (embedded object: address only)
-    unsigned char unk80[0x10];          // 80  src: SHAPE (embedded object: address only)
-    unsigned char unk90[0x10];          // 90  src: SHAPE (embedded object: address only)
-    unsigned char unkA0[0x22];          // A0  src: SHAPE (embedded object: address only)
+    unsigned char frameAxisXOfA[0x10];          // 30  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char frameAxisYOfA[0x10];          // 40  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char frameAxisZOfA[0x10];          // 50  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char pivotA[0x10];          // 60  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char frameAxisXOfB[0x10];          // 70  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char frameAxisYOfB[0x10];          // 80  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char frameAxisZOfB[0x10];          // 90  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char pivotB[0x22];          // A0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char unkC2;                // C2
     unsigned char _pad_C3[0x71];
     float unk134;                       // 134
@@ -47,14 +47,14 @@ namespace {
 // Struct_1410b8d40_src: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410b8d40_src {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x10];          // 30  src: SHAPE (embedded object: address only)
-    unsigned char unk40[0x10];          // 40  src: SHAPE (embedded object: address only)
-    unsigned char unk50[0x10];          // 50  src: SHAPE (embedded object: address only)
-    unsigned char unk60[0x10];          // 60  src: SHAPE (embedded object: address only)
-    unsigned char unk70[0x10];          // 70  src: SHAPE (embedded object: address only)
-    unsigned char unk80[0x10];          // 80  src: SHAPE (embedded object: address only)
-    unsigned char unk90[0x10];          // 90  src: SHAPE (embedded object: address only)
-    unsigned char unkA0[0x22];          // A0  src: SHAPE (embedded object: address only)
+    unsigned char frameAxisXOfA[0x10];          // 30  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char frameAxisYOfA[0x10];          // 40  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char frameAxisZOfA[0x10];          // 50  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char pivotA[0x10];          // 60  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char frameAxisXOfB[0x10];          // 70  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char frameAxisYOfB[0x10];          // 80  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char frameAxisZOfB[0x10];          // 90  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char pivotB[0x22];          // A0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char unkC2;                // C2
     unsigned char _pad_C3[0x65];
     float unk128;  // 128
@@ -122,14 +122,14 @@ extern "C" void sub_1410b8d40(hkRagdollConstraintCinfo* cinfoIn /* src: GUESS (m
     if (!dataOut) {
         dataOut = (Struct_1410b8d40_a2*)(new HkObj180());
     }
-    _mm_storeu_ps((float*)&dataOut->unk30, _mm_loadu_ps((const float*)&src->unk30));
-    _mm_storeu_ps((float*)&dataOut->unk40, _mm_loadu_ps((const float*)&src->unk40));
-    _mm_storeu_ps((float*)&dataOut->unk50, _mm_loadu_ps((const float*)&src->unk50));
-    _mm_storeu_ps((float*)&dataOut->unk60, _mm_loadu_ps((const float*)&src->unk60));
-    _mm_storeu_ps((float*)&dataOut->unk70, _mm_loadu_ps((const float*)&src->unk70));
-    _mm_storeu_ps((float*)&dataOut->unk80, _mm_loadu_ps((const float*)&src->unk80));
-    _mm_storeu_ps((float*)&dataOut->unk90, _mm_loadu_ps((const float*)&src->unk90));
-    _mm_storeu_ps((float*)&dataOut->unkA0, _mm_loadu_ps((const float*)&src->unkA0));
+    _mm_storeu_ps((float*)&dataOut->frameAxisXOfA, _mm_loadu_ps((const float*)&src->frameAxisXOfA));
+    _mm_storeu_ps((float*)&dataOut->frameAxisYOfA, _mm_loadu_ps((const float*)&src->frameAxisYOfA));
+    _mm_storeu_ps((float*)&dataOut->frameAxisZOfA, _mm_loadu_ps((const float*)&src->frameAxisZOfA));
+    _mm_storeu_ps((float*)&dataOut->pivotA, _mm_loadu_ps((const float*)&src->pivotA));
+    _mm_storeu_ps((float*)&dataOut->frameAxisXOfB, _mm_loadu_ps((const float*)&src->frameAxisXOfB));
+    _mm_storeu_ps((float*)&dataOut->frameAxisYOfB, _mm_loadu_ps((const float*)&src->frameAxisYOfB));
+    _mm_storeu_ps((float*)&dataOut->frameAxisZOfB, _mm_loadu_ps((const float*)&src->frameAxisZOfB));
+    _mm_storeu_ps((float*)&dataOut->pivotB, _mm_loadu_ps((const float*)&src->pivotB));
     dataOut->unk14C = src->unk14C;
     dataOut->unk15C = src->unk15C;
     dataOut->unk160 = src->unk160;
@@ -139,8 +139,8 @@ extern "C" void sub_1410b8d40(hkRagdollConstraintCinfo* cinfoIn /* src: GUESS (m
     float scale = cloneOpts->scale;
     if (scale != kFloat_1_copy10) {
         __m128 vScale = _mm_set1_ps(scale);
-        _mm_storeu_ps((float*)&dataOut->unk60, _mm_mul_ps(vScale, _mm_loadu_ps((const float*)&dataOut->unk60)));
-        _mm_storeu_ps((float*)&dataOut->unkA0, _mm_mul_ps(_mm_loadu_ps((const float*)&dataOut->unkA0), vScale));
+        _mm_storeu_ps((float*)&dataOut->pivotA, _mm_mul_ps(vScale, _mm_loadu_ps((const float*)&dataOut->pivotA)));
+        _mm_storeu_ps((float*)&dataOut->pivotB, _mm_mul_ps(_mm_loadu_ps((const float*)&dataOut->pivotB), vScale));
     }
     hkpConstraintMotor* m = (hkpConstraintMotor*)hkpRagdollConstraintData_getTwistMotor((char*)src);
     if (m) {

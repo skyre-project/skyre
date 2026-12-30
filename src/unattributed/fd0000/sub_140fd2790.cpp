@@ -7,7 +7,7 @@ namespace {
 // Struct_140fd2790_valuePtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fd2790_valuePtr {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long name;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fd2790_valuePtr) == 0x18, "Struct_140fd2790_valuePtr layout");
 }
@@ -15,9 +15,9 @@ static_assert(sizeof(Struct_140fd2790_valuePtr) == 0x18, "Struct_140fd2790_value
 namespace {
 // Struct_140fd2790_bucket: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140fd2790_bucket {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long entry;           // 00  src: GUESS (low)
+    unsigned long long key;           // 08  src: GUESS (medium)
+    unsigned long long next;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fd2790_bucket) == 0x18, "Struct_140fd2790_bucket layout");
 }
@@ -54,14 +54,14 @@ LABEL_13:
     }
     mask = map->capacity - 1;
     bucket = (Struct_140fd2790_bucket*)(buckets + 0x18ull * (hash & mask));
-    if (bucket->unk10) {
+    if (bucket->next) {
         node = bucket;
         do {
-            if ((char*)node->unk08 == *key) {
-                node->unk00 = *value;
+            if ((char*)node->key == *key) {
+                node->entry = *value;
                 return 1;
             }
-            node = (Struct_140fd2790_bucket*)node->unk10;
+            node = (Struct_140fd2790_bucket*)node->next;
         } while ((unsigned long long*)node != (unsigned long long*)map->sentinel);
         count = map->free;
         freeNode = nullptr;
@@ -74,36 +74,36 @@ LABEL_13:
             freeIdx = mask & (freeIdx - 1);
             map->good = freeIdx;
             candidate = (Struct_140fd2790_bucket*)(buckets + 0x18ull * freeIdx);
-            if (candidate->unk10)
+            if (candidate->next)
                 candidate = freeNode;
             freeNode = candidate;
         } while (!candidate);
         map->free = count - 1;
-        BSCRC32_GenerateCRC_e2240(&hashNew, (const char*)bucket->unk08, 0);
+        BSCRC32_GenerateCRC_e2240(&hashNew, (const char*)bucket->key, 0);
         prevBucket = (unsigned long long*)(buckets + 0x18ull * (hashNew & (unsigned)(map->capacity - 1)));
         if ((unsigned long long*)bucket == prevBucket) {
             valuePtr = (Struct_140fd2790_valuePtr*)(*value);
-            savedNext = bucket->unk10;
-            freeNode->unk00 = *value;
-            freeNode->unk08 = valuePtr->unk10;
-            freeNode->unk10 = savedNext;
-            bucket->unk10 = (unsigned long long)freeNode;
+            savedNext = bucket->next;
+            freeNode->entry = *value;
+            freeNode->key = valuePtr->name;
+            freeNode->next = savedNext;
+            bucket->next = (unsigned long long)freeNode;
         } else {
             for (cursor = (unsigned long long*)prevBucket[2]; cursor != (unsigned long long*)bucket; cursor = (unsigned long long*)cursor[2])
                 prevBucket = cursor;
             _mm_storeu_si128((__m128i*)freeNode, _mm_loadu_si128((__m128i*)bucket));
-            freeNode->unk10 = bucket->unk10;
+            freeNode->next = bucket->next;
             prevBucket[2] = (unsigned long long)freeNode;
             headNext = (unsigned long long)map->sentinel;
-            bucket->unk00 = *value;
-            bucket->unk08 = *(unsigned long long*)(*value + 0x10);
-            bucket->unk10 = headNext;
+            bucket->entry = *value;
+            bucket->key = *(unsigned long long*)(*value + 0x10);
+            bucket->next = headNext;
         }
     } else {
         headNext = (unsigned long long)map->sentinel;
-        bucket->unk00 = *value;
-        bucket->unk08 = *(unsigned long long*)(*value + 0x10);
-        bucket->unk10 = headNext;
+        bucket->entry = *value;
+        bucket->key = *(unsigned long long*)(*value + 0x10);
+        bucket->next = headNext;
         --*(int*)&map->free;
     }
     return 1;

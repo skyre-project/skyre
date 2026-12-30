@@ -70,21 +70,21 @@ namespace {
 // Struct_141022d10_pDestination: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141022d10_pDestination {
     unsigned char _pad_0[0x4];
-    unsigned char unk04[0x4];           // 04  src: SHAPE (embedded object: address only)
-    unsigned char unk08[0x4];           // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk0C[0x4];           // 0C  src: SHAPE (embedded object: address only)
-    unsigned char unk10[0x4];           // 10  src: SHAPE (embedded object: address only)
-    unsigned char unk14[0x4];           // 14  src: SHAPE (embedded object: address only)
-    unsigned char unk18[0x4];           // 18  src: SHAPE (embedded object: address only)
-    unsigned char unk1C[0x30];          // 1C  src: SHAPE (embedded object: address only)
-    unsigned char unk4C[0x20];          // 4C  src: SHAPE (embedded object: address only)
-    unsigned char unk6C[0x4];           // 6C  src: SHAPE (embedded object: address only)
-    unsigned char unk70[0x10];          // 70  src: SHAPE (embedded object: address only)
-    unsigned char unk80[0x4];           // 80  src: SHAPE (embedded object: address only)
-    unsigned char unk84[0x4];           // 84  src: SHAPE (embedded object: address only)
-    unsigned char unk88[0x4];           // 88  src: SHAPE (embedded object: address only)
-    unsigned char unk8C[0x4];           // 8C  src: SHAPE (embedded object: address only)
-    unsigned char unk90[0x8];           // 90  src: SHAPE (embedded object: address only)
+    unsigned char headerSize[0x4];           // 04  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char headerFlags[0x4];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char height[0x4];           // 0C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char width[0x4];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char pitchOrLinearSize[0x4];           // 14  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char depth[0x4];           // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char mipCount[0x30];          // 1C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char pixelFormat[0x20];          // 4C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char caps[0x4];           // 6C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char secondCaps[0x10];          // 70  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char dxgiFormat[0x4];           // 80  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char resourceDimension[0x4];           // 84  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char miscFlags[0x4];           // 88  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char arraySize[0x4];           // 8C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char secondMiscFlags[0x8];           // 90  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_141022d10_pDestination) == 0x98, "Struct_141022d10_pDestination layout");
 }
@@ -1260,20 +1260,20 @@ int32_t DirectX::_EncodeDDSHeader(void* metadata__p, uint32_t flags /* src: GUES
     }
 
     *reinterpret_cast<uint32_t*>(pDestination) = 0x20534444;
-    memset(&pDestination->unk08, 0, 0x78);
-    *(uint32_t*)&pDestination->unk04 = 0x7C;
-    *(uint32_t*)&pDestination->unk08 = 0x1007;
-    *(uint32_t*)&pDestination->unk6C = 0x1000;
+    memset(&pDestination->headerFlags, 0, 0x78);
+    *(uint32_t*)&pDestination->headerSize = 0x7C;
+    *(uint32_t*)&pDestination->headerFlags = 0x1007;
+    *(uint32_t*)&pDestination->caps = 0x1000;
 
     if (metadata->mipLevels > 0) {
-        *(uint32_t*)&pDestination->unk08 = 0x21007;
+        *(uint32_t*)&pDestination->headerFlags = 0x21007;
         if (metadata->mipLevels > 0xFFFFFFFFULL) {
             return 0x80070057;
         }
         uint32_t mips = metadata->mipLevels;  // src: GUESS (medium)
-        *(uint32_t*)&pDestination->unk1C = mips;
+        *(uint32_t*)&pDestination->mipCount = mips;
         if (mips > 1) {
-            *(uint32_t*)&pDestination->unk6C = 0x401008;
+            *(uint32_t*)&pDestination->caps = 0x401008;
         }
     }
 
@@ -1282,21 +1282,21 @@ int32_t DirectX::_EncodeDDSHeader(void* metadata__p, uint32_t flags /* src: GUES
         if (metadata->height > 0xFFFFFFFFULL) {
             return 0x80070057;
         }
-        *(uint32_t*)&pDestination->unk0C = metadata->height;
-        *(uint32_t*)&pDestination->unk10 = 1;
-        *(uint32_t*)&pDestination->unk18 = 1;
+        *(uint32_t*)&pDestination->height = metadata->height;
+        *(uint32_t*)&pDestination->width = 1;
+        *(uint32_t*)&pDestination->depth = 1;
         break;
 
     case 3:
         if (metadata->height > 0xFFFFFFFFULL || metadata->width > 0xFFFFFFFFULL) {
             return 0x80070057;
         }
-        *(uint32_t*)&pDestination->unk0C = metadata->height;
-        *(uint32_t*)&pDestination->unk10 = metadata->width;
-        *(uint32_t*)&pDestination->unk18 = 1;
+        *(uint32_t*)&pDestination->height = metadata->height;
+        *(uint32_t*)&pDestination->width = metadata->width;
+        *(uint32_t*)&pDestination->depth = 1;
         if ((metadata->miscFlags & 4) != 0) {
-            *(uint32_t*)&pDestination->unk6C |= 8;
-            *(uint32_t*)&pDestination->unk70 |= 0xFE00;
+            *(uint32_t*)&pDestination->caps |= 8;
+            *(uint32_t*)&pDestination->secondCaps |= 0xFE00;
         }
         break;
 
@@ -1304,11 +1304,11 @@ int32_t DirectX::_EncodeDDSHeader(void* metadata__p, uint32_t flags /* src: GUES
         if (metadata->height > 0xFFFFFFFFULL || metadata->width > 0xFFFFFFFFULL || metadata->depth > 0xFFFFFFFFULL) {
             return 0x80070057;
         }
-        *(uint32_t*)&pDestination->unk08 |= 0x800000;
-        *(uint32_t*)&pDestination->unk70 |= 0x200000;
-        *(uint32_t*)&pDestination->unk0C = metadata->height;
-        *(uint32_t*)&pDestination->unk10 = metadata->width;
-        *(uint32_t*)&pDestination->unk18 = metadata->depth;
+        *(uint32_t*)&pDestination->headerFlags |= 0x800000;
+        *(uint32_t*)&pDestination->secondCaps |= 0x200000;
+        *(uint32_t*)&pDestination->height = metadata->height;
+        *(uint32_t*)&pDestination->width = metadata->width;
+        *(uint32_t*)&pDestination->depth = metadata->depth;
         break;
 
     default:
@@ -1324,33 +1324,33 @@ int32_t DirectX::_EncodeDDSHeader(void* metadata__p, uint32_t flags /* src: GUES
     int fmt = metadata->format;  // src: GUESS (medium)
     bool isCompressed = (fmt >= 70 && (fmt <= 84 || static_cast<uint32_t>(fmt - 94) <= 5));
     if (isCompressed) {
-        *(uint32_t*)&pDestination->unk14 = slicePitch;
-        *(uint32_t*)&pDestination->unk08 |= 0x80000;
+        *(uint32_t*)&pDestination->pitchOrLinearSize = slicePitch;
+        *(uint32_t*)&pDestination->headerFlags |= 0x80000;
     } else {
-        *(uint32_t*)&pDestination->unk14 = rowPitch;
-        *(uint32_t*)&pDestination->unk08 |= 8;
+        *(uint32_t*)&pDestination->pitchOrLinearSize = rowPitch;
+        *(uint32_t*)&pDestination->headerFlags |= 8;
     }
 
-    uint8_t* pDDPF = (uint8_t*)&pDestination->unk4C;  // src: GUESS (medium)
+    uint8_t* pDDPF = (uint8_t*)&pDestination->pixelFormat;  // src: GUESS (medium)
     if (ddpf.size == 0) {
         CopyPixelFormat(pDDPF, kInt4_20_4_30315844_0);
 
         *reinterpret_cast<uint64_t*>((uint8_t*)pDestination + 0x80) = 0;
         *reinterpret_cast<uint64_t*>((uint8_t*)pDestination + 0x88) = 0;
-        *(uint32_t*)&pDestination->unk90 = 0;
+        *(uint32_t*)&pDestination->secondMiscFlags = 0;
 
-        *(uint32_t*)&pDestination->unk80 = metadata->format;
-        *(uint32_t*)&pDestination->unk84 = metadata->dimension;
+        *(uint32_t*)&pDestination->dxgiFormat = metadata->format;
+        *(uint32_t*)&pDestination->resourceDimension = metadata->dimension;
 
         if (metadata->arraySize > 0xFFFFFFFFULL) {
             return 0x80070057;
         }
 
         if ((metadata->miscFlags & 4) != 0) {
-            *(uint32_t*)&pDestination->unk88 |= 4;
-            *(uint32_t*)&pDestination->unk8C = metadata->arraySize / 6;
+            *(uint32_t*)&pDestination->miscFlags |= 4;
+            *(uint32_t*)&pDestination->arraySize = metadata->arraySize / 6;
         } else {
-            *(uint32_t*)&pDestination->unk8C = metadata->arraySize;
+            *(uint32_t*)&pDestination->arraySize = metadata->arraySize;
         }
     } else {
         CopyPixelFormat(pDDPF, ddpf);

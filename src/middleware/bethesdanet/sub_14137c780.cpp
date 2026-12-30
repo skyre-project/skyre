@@ -31,7 +31,7 @@ namespace {
 // Struct_14137c780_a1_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14137c780_a1_2 {
     unsigned char _pad_0[0xA0];
-    unsigned char unkA0[0x8];  // A0  src: SHAPE (embedded object: address only)
+    unsigned char inlineItems[0x8];  // A0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14137c780_a1_2) == 0xA8, "Struct_14137c780_a1_2 layout");
 }
@@ -50,17 +50,17 @@ namespace {
 // Struct_14137c780_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14137c780_a1 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x60];          // 20  src: SHAPE (embedded object: address only)
-    unsigned char unk80[0x28];          // 80  src: SHAPE (embedded object: address only)
+    unsigned char inlineParts[0x60];          // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char items[0x28];          // 80  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     int unkA8;                          // A8
     unsigned char _pad_AC[0x4];
-    unsigned char unkB0[0x20];          // B0  src: SHAPE (embedded object: address only)
-    unsigned char unkD0[0x968];         // D0  src: SHAPE (embedded object: address only)
-    unsigned char unkA38[0x20];         // A38  src: SHAPE (embedded object: address only)
-    unsigned char unkA58[0x970];        // A58  src: SHAPE (embedded object: address only)
-    unsigned char unk13C8[0xA0];        // 13C8  src: SHAPE (embedded object: address only)
-    unsigned char unk1468[0x60];        // 1468  src: SHAPE (embedded object: address only)
-    unsigned char unk14C8[0x60];        // 14C8  src: SHAPE (embedded object: address only)
+    unsigned char messageParts[0x20];          // B0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char inlineMessageParts[0x968];         // D0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char secondParts[0x20];         // A38  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char inlineSecondParts[0x970];        // A58  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char firstString[0xA0];        // 13C8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char secondString[0x60];        // 1468  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char thirdString[0x60];        // 14C8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char unk1528[0x218];       // 1528  src: SHAPE (embedded object: address only)
     unsigned char unk1740[0x48];        // 1740  src: SHAPE (embedded object: address only)
     unsigned char unk1788[0x50];        // 1788  src: SHAPE (embedded object: address only)
@@ -75,14 +75,14 @@ namespace {
 // Struct_14137c780_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14137c780_a2 {
     unsigned char _pad_0[0x80];
-    unsigned char unk80[0x28];          // 80  src: SHAPE (embedded object: address only)
+    unsigned char items[0x28];          // 80  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     int unkA8;                          // A8
     unsigned char _pad_AC[0x4];
-    unsigned char unkB0[0x988];         // B0  src: SHAPE (embedded object: address only)
-    unsigned char unkA38[0x990];        // A38  src: SHAPE (embedded object: address only)
-    unsigned char unk13C8[0xA0];        // 13C8  src: SHAPE (embedded object: address only)
-    unsigned char unk1468[0x60];        // 1468  src: SHAPE (embedded object: address only)
-    unsigned char unk14C8[0x60];        // 14C8  src: SHAPE (embedded object: address only)
+    unsigned char messageParts[0x988];         // B0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char secondParts[0x990];        // A38  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char firstString[0xA0];        // 13C8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char secondString[0x60];        // 1468  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char thirdString[0x60];        // 14C8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char unk1528[0x218];       // 1528  src: SHAPE (embedded object: address only)
     unsigned char unk1740[0x48];        // 1740  src: SHAPE (embedded object: address only)
     unsigned char unk1788[0x50];        // 1788  src: SHAPE (embedded object: address only)
@@ -130,7 +130,7 @@ extern "C" char* sub_14137c780(Struct_14137c780_a1* dest /* src: GUESS (high) */
         Q(dest, 0x18) = 0;
         if (Q(source, 0) == Q(source, 8)) {
             u64 n = Q(source, 0x18);
-            char* p = (char*)&dest->unk20;
+            char* p = (char*)&dest->inlineParts;
             for (i = 0; i < Q(source, 0x18); ++i, p += 0x60)
                 sub_14137bbd0(p, (char*)source - (char*)dest + p);
             Q(dest, 0x18) = Q(source, 0x18);
@@ -153,11 +153,11 @@ extern "C" char* sub_14137c780(Struct_14137c780_a1* dest /* src: GUESS (high) */
         Q(dest, 0x98) = 0;
         if (Q(source, 0x80) == Q(source, 0x88)) {
             for (i = 0; i < Q(source, 0x98); ++i)
-                *(int*)((char*)((Struct_14137c780_a1_2*)dest)->unkA0 + i * 4) = *(int*)((char*)((Struct_14137c780_a1_2*)source)->unkA0 + i * 4);
+                *(int*)((char*)((Struct_14137c780_a1_2*)dest)->inlineItems + i * 4) = *(int*)((char*)((Struct_14137c780_a1_2*)source)->inlineItems + i * 4);
             Q(dest, 0x98) = Q(source, 0x98);
             if (Q(source, 0x80) != Q(source, 0x88)) Q(source, 0x88) = Q(source, 0x80);
         } else {
-            if ((char*)&dest->unk80 != (char*)&source->unk80) {
+            if ((char*)&dest->items != (char*)&source->items) {
                 Q(dest, 0x80) = Q(source, 0x80);
                 Q(dest, 0x88) = Q(source, 0x88);
                 Q(dest, 0x90) = Q(source, 0x90);
@@ -174,17 +174,17 @@ extern "C" char* sub_14137c780(Struct_14137c780_a1* dest /* src: GUESS (high) */
         Q(dest, 0xB8) = 0;
         Q(dest, 0xC0) = 0;
         Q(dest, 0xC8) = 0;
-        bnet_FixedVector_0x968_clear(&dest->unkB0);
+        bnet_FixedVector_0x968_clear(&dest->messageParts);
         if (Q(source, 0xB0) == Q(source, 0xB8)) {
-            char* p = (char*)&dest->unkD0;
+            char* p = (char*)&dest->inlineMessageParts;
             for (i = 0; i < Q(source, 0xC8); ++i, p += 0x968)
                 bnet_Messages_MessagePart_MessagePart_MoveMembers(p, (char*)source - (char*)dest + p);
             Q(dest, 0xC8) = Q(source, 0xC8);
-            bnet_FixedVector_0x968_clear(&source->unkB0);
+            bnet_FixedVector_0x968_clear(&source->messageParts);
         } else {
-            if ((char*)&dest->unkB0 != (char*)&source->unkB0) {
-                std_vector_dtor_7e8a0(&dest->unkB0);
-                Take3((u64*)&dest->unkB0, (u64*)&source->unkB0);
+            if ((char*)&dest->messageParts != (char*)&source->messageParts) {
+                std_vector_dtor_7e8a0(&dest->messageParts);
+                Take3((u64*)&dest->messageParts, (u64*)&source->messageParts);
             }
             Q(dest, 0xC8) = Q(source, 0xC8);
             Q(source, 0xC8) = 0;
@@ -194,27 +194,27 @@ extern "C" char* sub_14137c780(Struct_14137c780_a1* dest /* src: GUESS (high) */
         Q(dest, 0xA40) = 0;
         Q(dest, 0xA48) = 0;
         Q(dest, 0xA50) = 0;
-        bnet_FixedVector_0x970_clear(&dest->unkA38);
+        bnet_FixedVector_0x970_clear(&dest->secondParts);
         if (Q(source, 0xA38) == Q(source, 0xA40)) {
-            Struct_14137c780_p* p = (Struct_14137c780_p*)&dest->unkA58;
+            Struct_14137c780_p* p = (Struct_14137c780_p*)&dest->inlineSecondParts;
             for (i = 0; i < Q(source, 0xA50); ++i, ++p) {
                 bnet_Messages_MessagePart_MessagePart_MoveMembers(p, (char*)source - (char*)dest + (char*)p);
                 p->unk968 = *(int*)((char*)source - (char*)dest + (char*)((Struct_14137c780_p_2*)p)->unk968);
                 p->unk96C = *(int*)((char*)source - (char*)dest + (char*)((Struct_14137c780_p_2*)p)->unk96C);
             }
             Q(dest, 0xA50) = Q(source, 0xA50);
-            bnet_FixedVector_0x970_clear(&source->unkA38);
+            bnet_FixedVector_0x970_clear(&source->secondParts);
         } else {
-            if ((char*)&dest->unkA38 != (char*)&source->unkA38) {
-                std_vector_dtor_7e920(&dest->unkA38);
-                Take3((u64*)&dest->unkA38, (u64*)&source->unkA38);
+            if ((char*)&dest->secondParts != (char*)&source->secondParts) {
+                std_vector_dtor_7e920(&dest->secondParts);
+                Take3((u64*)&dest->secondParts, (u64*)&source->secondParts);
             }
             Q(dest, 0xA50) = Q(source, 0xA50);
             Q(source, 0xA50) = 0;
         }
-        FixedString_FixedString_Move_7c520(&dest->unk13C8, &source->unk13C8);
-        FixedString_FixedString_Move_7c470(&dest->unk1468, &source->unk1468);
-        FixedString_FixedString_Move_7c470(&dest->unk14C8, &source->unk14C8);
+        FixedString_FixedString_Move_7c520(&dest->firstString, &source->firstString);
+        FixedString_FixedString_Move_7c470(&dest->secondString, &source->secondString);
+        FixedString_FixedString_Move_7c470(&dest->thirdString, &source->thirdString);
         FixedString_FixedString_Move_7c260(&dest->unk1528, &source->unk1528);
         FixedString_FixedString_Move_7c310(&dest->unk1740, &source->unk1740);
         Q(dest, 0x1780) = Q(source, 0x1780);

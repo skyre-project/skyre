@@ -17,7 +17,7 @@ namespace {
 // Struct_140c33ba0_unk70: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c33ba0_unk70 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int isContinuousEnabled;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c33ba0_unk70) == 0x14, "Struct_140c33ba0_unk70 layout");
 }
@@ -26,12 +26,12 @@ namespace {
 // Struct_140c33ba0_info: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c33ba0_info {
     unsigned char _pad_0[0x10];
-    float unk10;  // 10
+    float tolerance;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x1C];
-    unsigned char unk30[0x10];          // 30  src: SHAPE (embedded object: address only)
-    unsigned char unk40[0x10];          // 40  src: SHAPE (embedded object: address only)
-    unsigned char unk50[0x20];          // 50  src: SHAPE (embedded object: address only)
-    char* unk70;                        // 70
+    unsigned char offsetLow[0x10];          // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char offsetHigh[0x10];          // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char scale[0x20];          // 50  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    char* qualityInfo;                        // 70  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c33ba0_info) == 0x78, "Struct_140c33ba0_info layout");
 }
@@ -40,8 +40,8 @@ namespace {
 // Struct_140c33ba0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c33ba0_p {
     unsigned char _pad_0[0x10];
-    void* unk10;                        // 10
-    char* unk18;                        // 18
+    void* motion;                        // 10  src: GUESS (medium)
+    char* parent;                        // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c33ba0_p) == 0x20, "Struct_140c33ba0_p layout");
 }
@@ -50,12 +50,12 @@ namespace {
 // Struct_140c33ba0_motion: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c33ba0_motion {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x100];  // +10
-    int unk110;  // 110
+    unsigned char sampleTransforms[0x100];  // +10  src: GUESS (low)
+    int sampleCount;  // 110  src: GUESS (low)
     unsigned char _pad_114[0xC];
-    unsigned char unk120[0x8];  // 120
+    unsigned char secondTransform[0x8];  // 120  src: GUESS (low)
     unsigned char _pad_128[0x38];
-    unsigned char unk160[0x8];  // 160
+    unsigned char firstTransform[0x8];  // 160  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c33ba0_motion) == 0x168, "Struct_140c33ba0_motion layout");
 }
@@ -64,8 +64,8 @@ namespace {
 // Struct_140c33ba0_mo: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c33ba0_mo {
     unsigned char _pad_0[0x80];
-    unsigned char unk80[0x10];          // 80  src: SHAPE (embedded object: address only)
-    unsigned char unk90[0x8];           // 90  src: SHAPE (embedded object: address only)
+    unsigned char centerOfMass[0x10];          // 80  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char deltaAngle[0x8];           // 90  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c33ba0_mo) == 0x98, "Struct_140c33ba0_mo layout");
 }
@@ -125,7 +125,7 @@ static __forceinline void expandOut(int* out, const CompAabb* c) {
 }  // namespace
 
 extern "C" int sub_140c33ba0(Struct_140c32100* node, hkAabb* queryBox /* src: GUESS (medium) */, void** shapes, Struct_140c33ba0_info* info, IntAabb* out) {
-    const long long expand = ((Struct_140c33ba0_unk70*)info->unk70)->unk10;
+    const long long expand = ((Struct_140c33ba0_unk70*)info->qualityInfo)->isContinuousEnabled;
     int count = 0;
 
     if (node->unk18 == 0) {
@@ -165,9 +165,9 @@ extern "C" int sub_140c33ba0(Struct_140c32100* node, hkAabb* queryBox /* src: GU
             // +0x120 / +0x160 transforms
         if ((int)expand) {
             Struct_140c33ba0_p* p = (Struct_140c33ba0_p*)node;
-            while (p->unk18)
-                p = (Struct_140c33ba0_p*)p->unk18;
-            hkAabbUtil_initOffsetAabbInput(p->unk10, motion);
+            while (p->parent)
+                p = (Struct_140c33ba0_p*)p->parent;
+            hkAabbUtil_initOffsetAabbInput(p->motion, motion);
         }
         int key = ((FirstKeyFn)VT(shapes, 0x10))(shapes);
         if (key == -1)
@@ -178,21 +178,21 @@ extern "C" int sub_140c33ba0(Struct_140c32100* node, hkAabb* queryBox /* src: GU
             alignas(16) char buf[0x200];
             Aabb box;
             void* child = ((ChildFn)VT(shapes, 0x28))(shapes, key, buf);
-            ((GetAabbFn)VT(child, 0x38))(child, node->unk10, info->unk10, &box);
+            ((GetAabbFn)VT(child, 0x38))(child, node->unk10, info->tolerance, &box);
 
             __m128 mx, mn;
             if (expand) {
                 const __m128 half = _mm_set1_ps(0.5f);
                 Struct_140c33ba0_mo* mo = (Struct_140c33ba0_mo*)*(char**)motion;
-                const int n = ((Struct_140c33ba0_motion*)motion)->unk110;
-                const __m128 m90 = *(__m128*)mo->unk90;
-                const __m128 lin = *(__m128*)mo->unk80;
+                const int n = ((Struct_140c33ba0_motion*)motion)->sampleCount;
+                const __m128 m90 = *(__m128*)mo->deltaAngle;
+                const __m128 lin = *(__m128*)mo->centerOfMass;
                 __m128 ext = _mm_mul_ps(_mm_sub_ps(box.max, box.min), half);
                 __m128 h = SPLAT(half, 0);
                 __m128 c = _mm_add_ps(_mm_mul_ps(_mm_sub_ps(_mm_set1_ps(1.0f), h), box.max),
                                       _mm_mul_ps(box.min, h));
-                const __m128* t0 = (const __m128*)&((Struct_140c33ba0_motion*)motion)->unk160[0];
-                const __m128* t1 = (const __m128*)&((Struct_140c33ba0_motion*)motion)->unk120[0];
+                const __m128* t0 = (const __m128*)&((Struct_140c33ba0_motion*)motion)->firstTransform[0];
+                const __m128* t1 = (const __m128*)&((Struct_140c33ba0_motion*)motion)->secondTransform[0];
                 __m128 w = _mm_add_ps(_mm_add_ps(_mm_mul_ps(SPLAT(c, 0), t0[0]), _mm_mul_ps(SPLAT(c, 1), t0[1])),
                                       _mm_add_ps(_mm_mul_ps(SPLAT(c, 2), t0[2]), t0[3]));
                 __m128 p = _mm_add_ps(_mm_add_ps(_mm_mul_ps(SPLAT(w, 0), t1[0]), _mm_mul_ps(SPLAT(w, 1), t1[1])),
@@ -201,7 +201,7 @@ extern "C" int sub_140c33ba0(Struct_140c32100* node, hkAabb* queryBox /* src: GU
                 mx = _mm_max_ps(c, p);
                 if (n > 0) {
                     __m128 d = _mm_sub_ps(w, lin);
-                    const __m128* m = (const __m128*)&((Struct_140c33ba0_motion*)motion)->unk10[0];
+                    const __m128* m = (const __m128*)&((Struct_140c33ba0_motion*)motion)->sampleTransforms[0];
                     for (long long i = n; i != 0; --i) {
                         __m128 t = m[3];
                         __m128 q = _mm_add_ps(_mm_mul_ps(d, SPLAT(SPLAT(t, 3), 0)), lin);
@@ -231,13 +231,13 @@ extern "C" int sub_140c33ba0(Struct_140c32100* node, hkAabb* queryBox /* src: GU
             }
             const __m128 hi = _mm_set1_ps(2147352576.0f);
             const __m128 lo = _mm_setzero_ps();
-            __m128 v = _mm_max_ps(_mm_min_ps(_mm_mul_ps(_mm_add_ps(*(__m128*)info->unk30, mn), *(__m128*)info->unk50), hi), lo);
+            __m128 v = _mm_max_ps(_mm_min_ps(_mm_mul_ps(_mm_add_ps(*(__m128*)info->offsetLow, mn), *(__m128*)info->scale), hi), lo);
             int* oi = (int*)o;
             oi[0] = _mm_cvttss_si32(v);
             oi[1] = _mm_cvttss_si32(SPLAT(v, 1));
             oi[2] = _mm_cvttss_si32(SPLAT(v, 2));
             oi[3] = _mm_cvttss_si32(SPLAT(v, 3));
-            v = _mm_max_ps(_mm_min_ps(_mm_mul_ps(_mm_add_ps(*(__m128*)info->unk40, mx), *(__m128*)info->unk50), hi), lo);
+            v = _mm_max_ps(_mm_min_ps(_mm_mul_ps(_mm_add_ps(*(__m128*)info->offsetHigh, mx), *(__m128*)info->scale), hi), lo);
             oi[4] = _mm_cvttss_si32(v);
             oi[5] = _mm_cvttss_si32(SPLAT(v, 1));
             oi[6] = _mm_cvttss_si32(SPLAT(v, 2));

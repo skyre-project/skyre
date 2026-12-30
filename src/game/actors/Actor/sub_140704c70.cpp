@@ -42,7 +42,7 @@ namespace {
 // Struct_140704c70_unkF8: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140704c70_unkF8 {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* highData;  // 10  src: GUESS (medium)
 };
 }
 
@@ -50,7 +50,7 @@ namespace {
 // Struct_140704c70_unk08: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140704c70_unk08 {
     unsigned char _pad_0[0x298];
-    float unk298;  // 298
+    float useWeaponTimer;  // 298  src: GUESS (low)
 };
 }
 
@@ -76,7 +76,7 @@ namespace {
 // Struct_140704c70_r_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140704c70_r_2 {
     unsigned char _pad_0[0x54];
-    unsigned char unk54[0x4];  // 54  src: SHAPE (embedded object: address only)
+    unsigned char location[0x4];  // 54  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140704c70_r_2) == 0x58, "Struct_140704c70_r_2 layout");
 }
@@ -85,7 +85,7 @@ namespace {
 // Struct_140704c70_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140704c70_base {
     unsigned char _pad_0[0xB0];
-    unsigned char unkB0[0x8];  // B0  src: SHAPE (embedded object: address only)
+    unsigned char aiForm[0x8];  // B0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140704c70_base) == 0xB8, "Struct_140704c70_base layout");
 }
@@ -94,7 +94,7 @@ namespace {
 // Struct_140704c70_lookRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140704c70_lookRef {
     unsigned char _pad_0[0x54];
-    unsigned char unk54[0x4];  // 54  src: SHAPE (embedded object: address only)
+    unsigned char location[0x4];  // 54  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140704c70_lookRef) == 0x58, "Struct_140704c70_lookRef layout");
 }
@@ -103,7 +103,7 @@ namespace {
 // Struct_140704c70_DAT_1420b7098: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140704c70_DAT_1420b7098 {
     unsigned char _pad_0[0x8];
-    float unk08;  // 08
+    float settingValue;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140704c70_DAT_1420b7098) == 0xC, "Struct_140704c70_DAT_1420b7098 layout");
 }
@@ -112,22 +112,22 @@ namespace {
 // Struct_140704c70_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140704c70_self {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* middleHigh;  // 08  src: GUESS (low) (field of AIProcess)
     unsigned char _pad_10[0x10];
-    char* unk20;  // 20
+    char* runningPackage;  // 20  src: GUESS (medium)
     unsigned char _pad_28[0x10];
-    float unk38;  // 38
+    float packageStartHour;  // 38  src: GUESS (low)
     unsigned char _pad_3C[0x1C];
     int numberItemsActivate;  // 58  // src: FO4_PDB (confidence: medium) (AIProcess::iNumberItemsActivate)
     unsigned char _pad_5C[0x4];
-    char* unk60;                        // 60
-    char* unk68;                        // 68
+    char* objects;                        // 60  src: GUESS (low) (field of AIProcess)
+    char* objectsNext;                        // 68  src: GUESS (low)
     unsigned char _pad_70[0x10];
-    char* unk80;  // 80
+    char* acquireObject;  // 80  src: GUESS (low) (field of AIProcess)
     unsigned char _pad_88[0x78];
-    char* unk100;  // 100
+    char* itemBeingUsed;  // 100  src: GUESS (low) (field of AIProcess)
     unsigned char _pad_108[0x10];
-    int unk118;  // 118
+    int arrestTarget;  // 118  src: GUESS (low) (field of AIProcess)
     unsigned char _pad_11C[0x4];
 };
 static_assert(sizeof(Struct_140704c70_self) == 0x120, "Struct_140704c70_self layout");
@@ -140,29 +140,29 @@ struct Struct_140704c70_HI {
     char* unk28;  // 28
     unsigned char _pad_30[0x100];
     int unk130;                         // 130
-    float unk134;                       // 134
+    float recoveryTimer;                       // 134  src: GUESS (low)
     unsigned char _pad_138[0x140];
-    float unk278;  // 278
+    float playerDistanceSq;  // 278  src: GUESS (medium)
     unsigned char _pad_27C[0x18];
-    int unk294;  // 294
+    int conversationTime;  // 294  src: GUESS (medium)
     unsigned char _pad_298[0xC];
     int unk2A4;  // 2A4
     unsigned char _pad_2A8[0x8];
-    float unk2B0;  // 2B0
+    float idleTimer;  // 2B0  src: GUESS (low)
     unsigned char _pad_2B4[0x60];
-    float unk314;                       // 314
-    float unk318;                       // 318
-    float unk31C;                       // 31C
+    float forceGreetTimer;                       // 314  src: GUESS (medium)
+    float detectedTimer;                       // 318  src: GUESS (low)
+    float specialIdleTimer;                       // 31C  src: GUESS (medium)
     unsigned char _pad_320[0xC];
-    float unk32C;  // 32C
+    float dyingTimer;  // 32C  src: GUESS (medium)
     unsigned char _pad_330[0x10];
-    float unk340;  // 340
+    float talkTimer;  // 340  src: GUESS (low)
     unsigned char _pad_344[0x14];
     char* unk358;  // 358
     unsigned char _pad_360[0x18];
-    float unk378;  // 378
+    float packageDuration;  // 378  src: GUESS (low)
     unsigned char _pad_37C[0xD0];
-    short unk44C;  // 44C
+    short useCount;  // 44C  src: GUESS (low)
     unsigned char _pad_44E[0x2];
 };
 static_assert(sizeof(Struct_140704c70_HI) == 0x450, "Struct_140704c70_HI layout");
@@ -172,32 +172,32 @@ namespace {
 // Struct_140704c70_h: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140704c70_h {
     unsigned char _pad_0[0x140];
-    unsigned int unk140;  // 140
+    unsigned int headTrackHandle;  // 140  src: GUESS (medium)
     unsigned char _pad_144[0x12C];
-    void* unk270;  // 270
+    void* forceGreetTopic;  // 270  src: GUESS (medium)
     unsigned char _pad_278[0x1C];
-    float unk294;  // 294
+    float conversationTime;  // 294  src: GUESS (medium)
     unsigned char _pad_298[0xC];
     int unk2A4;  // 2A4
     unsigned char _pad_2A8[0x8];
-    float unk2B0;                       // 2B0
-    int unk2B4;                         // 2B4
+    float idleTimer;                       // 2B0  src: GUESS (low)
+    int idleIndex;                         // 2B4  src: GUESS (low)
     unsigned char _pad_2B8[0x20];
     short unk2D8;  // 2D8
     unsigned char _pad_2DA[0x3A];
-    float unk314;  // 314
+    float forceGreetTimer;  // 314  src: GUESS (medium)
     unsigned char _pad_318[0x14];
-    float unk32C;  // 32C
+    float dyingTimer;  // 32C  src: GUESS (medium)
     unsigned char _pad_330[0x10];
-    float unk340;  // 340
+    float talkTimer;  // 340  src: GUESS (low)
     unsigned char _pad_344[0x34];
-    float unk378;  // 378
+    float packageDuration;  // 378  src: GUESS (low)
     unsigned char _pad_37C[0x24];
-    int unk3A0;                         // 3A0
-    float unk3A4;                       // 3A4
+    int cooldownCount;                         // 3A0  src: GUESS (low)
+    float cooldownTimer;                       // 3A4  src: GUESS (low)
     unsigned char _pad_3A8[0x40];
-    float unk3E8;                       // 3E8
-    float unk3EC;                       // 3EC
+    float lastDetectionTime;                       // 3E8  src: GUESS (medium)
+    float detectionInterval;                       // 3EC  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140704c70_h) == 0x3F0, "Struct_140704c70_h layout");
 }
@@ -206,7 +206,7 @@ namespace {
 // Struct_140704c70_r: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140704c70_r {
     unsigned char _pad_0[0x60];
-    char* unk60;  // 60
+    char* parentCell;  // 60  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140704c70_r) == 0x68, "Struct_140704c70_r layout");
 }
@@ -215,10 +215,10 @@ namespace {
 // Struct_140704c70_h2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140704c70_h2 {
     unsigned char _pad_0[0x340];
-    float unk340;  // 340
+    float talkTimer;  // 340  src: GUESS (low)
     unsigned char _pad_344[0xA4];
-    float unk3E8;                       // 3E8
-    float unk3EC;                       // 3EC
+    float lastDetectionTime;                       // 3E8  src: GUESS (medium)
+    float detectionInterval;                       // 3EC  src: GUESS (medium)
     unsigned char _pad_3F0[0x68];
     signed char unk458;  // 458
 };
@@ -229,9 +229,9 @@ namespace {
 // Struct_140704c70_PLAYER: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140704c70_PLAYER {
     unsigned char _pad_0[0xCC];
-    unsigned int unkCC;  // CC
+    unsigned int weaponStateBits;  // CC  src: GUESS (low)
     unsigned char _pad_D0[0x28];
-    char* unkF8;  // F8
+    char* currentProcess;  // F8  src: GUESS (low) (field of PlayerCharacter)
 };
 static_assert(sizeof(Struct_140704c70_PLAYER) == 0x100, "Struct_140704c70_PLAYER layout");
 }
@@ -240,9 +240,9 @@ namespace {
 // Struct_140704c70_x: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140704c70_x {
     unsigned char _pad_0[0x40];
-    char* unk40;  // 40
+    char* baseForm;  // 40  src: GUESS (medium)
     unsigned char _pad_48[0x8];
-    float unk50;  // 50
+    float headingAngle;  // 50  src: GUESS (medium)
     unsigned char _pad_54[0x4];
 };
 static_assert(sizeof(Struct_140704c70_x) == 0x58, "Struct_140704c70_x layout");
@@ -252,9 +252,9 @@ namespace {
 // Struct_140704c70_d: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140704c70_d {
     unsigned char _pad_0[0x10];
-    float unk10;  // 10
+    float followRadius;  // 10  src: GUESS (low)
     unsigned char _pad_14[0xA];
-    unsigned short unk1E;  // 1E
+    unsigned short useLimit;  // 1E  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140704c70_d) == 0x20, "Struct_140704c70_d layout");
 }
@@ -263,7 +263,7 @@ namespace {
 // Struct_140704c70_T: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140704c70_T {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int formFlags;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140704c70_T) == 0x14, "Struct_140704c70_T layout");
 }
@@ -272,7 +272,7 @@ namespace {
 // Struct_140704c70_ta: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140704c70_ta {
     unsigned char _pad_0[0xF8];
-    char* unkF8;  // F8
+    char* currentProcess;  // F8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140704c70_ta) == 0x100, "Struct_140704c70_ta layout");
 }
@@ -281,7 +281,7 @@ namespace {
 // Struct_140704c70_q: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140704c70_q {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int duration;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140704c70_q) == 0xC, "Struct_140704c70_q layout");
 }
@@ -290,7 +290,7 @@ namespace {
 // Struct_140704c70_s18: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140704c70_s18 {
     unsigned char _pad_0[0x24];
-    unsigned int unk24;  // 24
+    unsigned int packFlags;  // 24  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140704c70_s18) == 0x28, "Struct_140704c70_s18 layout");
 }
@@ -299,7 +299,7 @@ namespace {
 // Struct_140704c70_slot18: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140704c70_slot18 {
     unsigned char _pad_0[0x24];
-    unsigned int unk24;  // 24
+    unsigned int packFlags;  // 24  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140704c70_slot18) == 0x28, "Struct_140704c70_slot18 layout");
 }
@@ -553,16 +553,16 @@ __forceinline bool bit(unsigned v, int b) { return ((v >> b) & 1) != 0; }
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140704c70(char* self, Actor* actor) {
     TagScope tag(0x70);
-    *(float*)fSpecialIdleTime = ((Struct_140704c70_DAT_1420b7098*)Setting_fSpecialIdlePickTime_Animation)->unk08;
+    *(float*)fSpecialIdleTime = ((Struct_140704c70_DAT_1420b7098*)Setting_fSpecialIdlePickTime_Animation)->settingValue;
     if (AIProcess_GetEssentialDownTimer(self) > 0.0f && (actor->actorState1.lifeState & 0x1e00000) != 0xe00000)
         AIProcess_ModEssentialDownTimer(self);
-    if ((((Struct_140704c70_self*)self)->unk08)[0x330])
+    if ((((Struct_140704c70_self*)self)->middleHigh)[0x330])
         AIProcess_StopCurrentIdle(self, actor, 1);
     if (!actor || !((VfQ)vt((char*)actor, SlotOf(Actor, Get3D2)))((char*)actor) || (actor->formFlags & 0x820))
         return;
 
     bool isSceneComplex = *(int*)Main_iSceneIsComplex != 0;
-    ((Struct_140704c70_HI*)HI)->unk278 = actor->GetDistanceSqFromReference((TESObjectREFR*)PLAYER, false, false);
+    ((Struct_140704c70_HI*)HI)->playerDistanceSq = actor->GetDistanceSqFromReference((TESObjectREFR*)PLAYER, false, false);
     if (HI[0x464]) {
         int cur = ((MenuTopicManager*)(*(char**)MenuTopicManager_pInstance))->lastSpeaker;
         unsigned tmpH;  // rbp-0x48
@@ -575,18 +575,18 @@ extern "C" void sub_140704c70(char* self, Actor* actor) {
                 }
                 goto L19f;
             }
-            ((Struct_140704c70_HI*)HI)->unk340 = ((Struct_140704c70_HI*)HI)->unk340 - DELTA;
+            ((Struct_140704c70_HI*)HI)->talkTimer = ((Struct_140704c70_HI*)HI)->talkTimer - DELTA;
             Struct_140704c70_h* h = (Struct_140704c70_h*)(HI);
-            if (0.0f > h->unk340) {
-                if (((Vf208)vt((char*)actor, SlotOf(Actor, SetDialogueWithPlayer)))((char*)actor, true, (unsigned char)((HighProcessData*)h)->forceGreeting, h->unk270))
+            if (0.0f > h->talkTimer) {
+                if (((Vf208)vt((char*)actor, SlotOf(Actor, SetDialogueWithPlayer)))((char*)actor, true, (unsigned char)((HighProcessData*)h)->forceGreeting, h->forceGreetTopic))
                     HI[0x464] = 0;
             }
             return;
         }
         float g = *(float*)fAIActivateReach;
-        if ((*(char**)MenuTopicManager_pInstance)[0xb1] || g * g > ((Struct_140704c70_HI*)HI)->unk278) {
+        if ((*(char**)MenuTopicManager_pInstance)[0xb1] || g * g > ((Struct_140704c70_HI*)HI)->playerDistanceSq) {
             Struct_140704c70_h* h = (Struct_140704c70_h*)(HI);
-            if (!((Vf208)vt((char*)actor, SlotOf(Actor, SetDialogueWithPlayer)))((char*)actor, true, (unsigned char)((HighProcessData*)h)->forceGreeting, h->unk270))
+            if (!((Vf208)vt((char*)actor, SlotOf(Actor, SetDialogueWithPlayer)))((char*)actor, true, (unsigned char)((HighProcessData*)h)->forceGreeting, h->forceGreetTopic))
                 goto L19f;
         } else {
             DialogueMenuUtils_CloseMenu();
@@ -602,7 +602,7 @@ L19f: {
     if ((unsigned)(((Struct_140704c70_HI*)HI)->unk130 - 3) <= 1)
         return;
     if ((st & 0x1e00000) == 0xa00000) {
-        if (0.0f < ((Struct_140704c70_HI*)HI)->unk134 || ((Struct_140704c70_HI*)HI)->unk134 != ((Struct_140704c70_HI*)HI)->unk134)
+        if (0.0f < ((Struct_140704c70_HI*)HI)->recoveryTimer || ((Struct_140704c70_HI*)HI)->recoveryTimer != ((Struct_140704c70_HI*)HI)->recoveryTimer)
             return;
         unsigned hh;  // rbp-0x44
         unsigned* hp = Actor_GetCurrentTarget(actor, &hh);
@@ -610,8 +610,8 @@ L19f: {
         BSPointerHandleManagerInterface_GetSmartPointer_7ed00(hp, (char**)&r);
         Actor_SetCurrentTarget(actor, 0);
         if (r) {
-            ((Vf548)vt((char*)actor, SlotOf(Actor, SetPosition)))((char*)actor, (char*)((Struct_140704c70_r_2*)r)->unk54, true);
-            char* c = r->unk60;
+            ((Vf548)vt((char*)actor, SlotOf(Actor, SetPosition)))((char*)actor, (char*)((Struct_140704c70_r_2*)r)->location, true);
+            char* c = r->parentCell;
             actor->MoveRefToNewSpace((long long*)c, (long long*)TESObjectREFR_GetWorldSpace((char*)r));
         }
         ((Struct_140704c70_HI*)HI)->unk130 = 1;
@@ -630,25 +630,25 @@ L19f: {
     if (!isSceneComplex)
         AIProcess_ReactToCrime(self, actor);
     if (!HI[0x454] && (int)actor->RequestDetectionLevel((Actor*)PLAYER, 3) > 0) {
-        ((Struct_140704c70_HI*)HI)->unk314 = ((Struct_140704c70_HI*)HI)->unk314 - DELTA;
-        ((Struct_140704c70_HI*)HI)->unk318 = ((Struct_140704c70_HI*)HI)->unk318 - DELTA;
+        ((Struct_140704c70_HI*)HI)->forceGreetTimer = ((Struct_140704c70_HI*)HI)->forceGreetTimer - DELTA;
+        ((Struct_140704c70_HI*)HI)->detectedTimer = ((Struct_140704c70_HI*)HI)->detectedTimer - DELTA;
     }
     if ((actor->actorState1.lifeState & 0x1e00000) == 0x200000)
-        ((Struct_140704c70_HI*)HI)->unk32C = ((Struct_140704c70_HI*)HI)->unk32C - DELTA;
+        ((Struct_140704c70_HI*)HI)->dyingTimer = ((Struct_140704c70_HI*)HI)->dyingTimer - DELTA;
     char needsSafePoint = HI[0x452];
     HI[0x452] = 0;
     UpdateHeadTrackTargets(HI);
     AIProcess_UpdateAnimGraphEventTimeout(self, actor, DELTA);
     AIProcess_UpdateTimers(self, actor, DELTA);
     if (!((VfQ)vt((char*)actor, SlotOf(Actor, GetCurrentScene)))((char*)actor))
-        ((Struct_140704c70_HI*)HI)->unk2B0 = ((Struct_140704c70_HI*)HI)->unk2B0 - DELTA;
+        ((Struct_140704c70_HI*)HI)->idleTimer = ((Struct_140704c70_HI*)HI)->idleTimer - DELTA;
     unsigned currentLifeState = actor->actorState1.lifeState;
     if ((currentLifeState & 0x1e00000) == 0x200000) {
         if (!isSceneComplex || (HI && HI[0x454]))
             AIProcess_CheckForGreetingIdleChatter(self, actor);
         Struct_140704c70_h* h = (Struct_140704c70_h*)(HI);
         if (h) {
-            float v = h->unk32C;
+            float v = h->dyingTimer;
             if (v != 3.402823466e+38F && v > 0.0f)
                 return;
         }
@@ -669,35 +669,35 @@ L19f: {
     }
     {
         Struct_140704c70_h* h = (Struct_140704c70_h*)(HI);
-        if (*(float*)AITimer_fTimer - h->unk3E8 > h->unk3EC &&
+        if (*(float*)AITimer_fTimer - h->lastDetectionTime > h->detectionInterval &&
             BGSAIOperationsMeter_CheckPermissionForUpdateDetection(*(char**)BGSAIOperationsMeter_pInstance)) {
             AIProcess_UpdateDetection_ff780(self, actor);
             float a, b;
             if (*(int*)Main_iSceneIsComplex) {
-                b = ((Struct_140704c70_DAT_1420b7098*)Setting_fDetectionUpdateTimeMaxComplex)->unk08;
-                a = ((Struct_140704c70_DAT_1420b7098*)Setting_fDetectionUpdateTimeMinComplex)->unk08;
+                b = ((Struct_140704c70_DAT_1420b7098*)Setting_fDetectionUpdateTimeMaxComplex)->settingValue;
+                a = ((Struct_140704c70_DAT_1420b7098*)Setting_fDetectionUpdateTimeMinComplex)->settingValue;
             } else {
-                b = ((Struct_140704c70_DAT_1420b7098*)Setting_fDetectionUpdateTimeMax)->unk08;
-                a = ((Struct_140704c70_DAT_1420b7098*)Setting_fDetectionUpdateTimeMin)->unk08;
+                b = ((Struct_140704c70_DAT_1420b7098*)Setting_fDetectionUpdateTimeMax)->settingValue;
+                a = ((Struct_140704c70_DAT_1420b7098*)Setting_fDetectionUpdateTimeMin)->settingValue;
             }
             float r = BSRandom_Float(a, b);
             Struct_140704c70_h2* highProcess = (Struct_140704c70_h2*)(HI);
-            highProcess->unk3E8 = *(float*)AITimer_fTimer;
-            highProcess->unk3EC = r;
+            highProcess->lastDetectionTime = *(float*)AITimer_fTimer;
+            highProcess->detectionInterval = r;
         }
     }
     {
         Struct_140704c70_h* h = (Struct_140704c70_h*)(HI);
-        float v = h->unk3A4;
+        float v = h->cooldownTimer;
         if (v > 0.0f)
-            h->unk3A4 = v - DELTA;
+            h->cooldownTimer = v - DELTA;
         else
-            h->unk3A0 = 0;
+            h->cooldownCount = 0;
     }
     Struct_140704c70_lookRef* lookRef = 0;  // rbp-0x78
     BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)(HI + 0x17c), (char**)&lookRef);
     if (lookRef)
-        actor->SetLookAtTarget(&lookRef->unk54, -1.0f, 1.0f, 1.0f);
+        actor->SetLookAtTarget(&lookRef->location, -1.0f, 1.0f, 1.0f);
     char noAI = actor->IsInActiveCombat();  // rbp+0xe0
     if (!actor->combatController)
         AIProcess_SetIsAggressor(self, 0);
@@ -716,7 +716,7 @@ L19f: {
                         BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)&((AIProcess*)self)->target, (char**)&targetRef);
                         if (pk && !TESPackage_IsInterruptPackage(pk) && !actor->ShouldSkipFallOutBehavior(1) && !((VfB)vt((char*)actor, SlotOf(Actor, IsInCombat)))((char*)actor)) {
                             Struct_140704c70_h* h = (Struct_140704c70_h*)(HI);
-                            if (h->unk2B0 <= 0.0f && h->unk2B4 == -1 &&
+                            if (h->idleTimer <= 0.0f && h->idleIndex == -1 &&
                                 !bit(actor->boolFlags, 4) && !((VfQ)vt((char*)actor, SlotOf(Actor, GetCurrentScene)))((char*)actor)) {
                                 Actor* ctxp = actor;  // rbp-0x38
                                 ProcessLists* lst = ProcessLists_pInstance;
@@ -739,13 +739,13 @@ L19f: {
             }
         }
         if (TESAIForm_TestAiDataBit20((char*)&static_cast<TESAIForm&>(*(TESActorBase*)actor->data.objectReference))) {
-            HighProcessData* pp = (HighProcessData*)((Struct_140704c70_unkF8*)(((Struct_140704c70_PLAYER*)PLAYER)->unkF8))->unk10;
+            HighProcessData* pp = (HighProcessData*)((Struct_140704c70_unkF8*)(((Struct_140704c70_PLAYER*)PLAYER)->currentProcess))->highData;
             if (pp) {
                 float* rec = (float*)pp->actorsGeneratedDetectionEvent;
                 if (rec && *(float*)AITimer_fTimer - rec[4] < 0.1f) {
                     Struct_140704c70_base* base = (Struct_140704c70_base*)*(char**)&actor->data.objectReference;
-                    unsigned a = TESAIForm_GetAggroRadius((char*)&base->unkB0, 2);
-                    unsigned b = TESAIForm_GetAggroRadius((char*)&base->unkB0, 1);
+                    unsigned a = TESAIForm_GetAggroRadius((char*)&base->aiForm, 2);
+                    unsigned b = TESAIForm_GetAggroRadius((char*)&base->aiForm, 1);
                     if (b > a)
                         a = b;
                     float dz = rec[3] - actor->data.location.z;
@@ -771,12 +771,12 @@ L19f: {
     {
         char ended = 0;
         char* pk = AIProcess_GetPackageThatIsRunning(self);
-        float windowLength = ((Struct_140704c70_HI*)HI)->unk378;
+        float windowLength = ((Struct_140704c70_HI*)HI)->packageDuration;
         if (windowLength != 0.0f) {
             float t = Calendar_GetHour(*(char**)Calendar_pInstance);
-            float d = fabsf(t - ((Struct_140704c70_self*)self)->unk38) * 100.0f;
+            float d = fabsf(t - ((Struct_140704c70_self*)self)->packageStartHour) * 100.0f;
             Struct_140704c70_h* h = (Struct_140704c70_h*)(HI);
-            if (d >= h->unk378) {
+            if (d >= h->packageDuration) {
                 h->unk2A4 = 0;
                 ended = 1;
                 AIProcess_AddToProcedureIndexRunning(self, actor, 3);
@@ -787,9 +787,9 @@ L19f: {
             }
         }
         bool skip = false;
-        if (((Struct_140704c70_self*)self)->unk20) {
-            ended = TESPackage_IsNeverToRun(((Struct_140704c70_self*)self)->unk20);
-            if (((Struct_140704c70_self*)self)->unk20 && TESPackage_IsInterruptPackage(((Struct_140704c70_self*)self)->unk20))
+        if (((Struct_140704c70_self*)self)->runningPackage) {
+            ended = TESPackage_IsNeverToRun(((Struct_140704c70_self*)self)->runningPackage);
+            if (((Struct_140704c70_self*)self)->runningPackage && TESPackage_IsInterruptPackage(((Struct_140704c70_self*)self)->runningPackage))
                 skip = true;
         }
         if (!skip) {
@@ -822,18 +822,18 @@ L19f: {
         Struct_140704c70_h* h = (Struct_140704c70_h*)(HI);
         if (!h || !((HighProcessData*)h)->inCommandState) {
             bool go = true;
-            if (0.0f > h->unk340) {
+            if (0.0f > h->talkTimer) {
                 if (!AIProcess_GetRunOncePackage(self) || ((TESPackage*)AIProcess_GetRunOncePackage(self))->packData.packType != 1)
                     go = false;
             }
             if (go) {
                 Struct_140704c70_h2* highProcess = (Struct_140704c70_h2*)(HI);
-                float v = highProcess->unk340;
+                float v = highProcess->talkTimer;
                 if (0.0f < v || v != v || (highProcess && highProcess->unk458) || !AIProcess_GetRunOncePackage(self) ||
                     ((TESPackage*)AIProcess_GetRunOncePackage(self))->packData.packType != 1) {
-                    ((Struct_140704c70_HI*)HI)->unk340 = ((Struct_140704c70_HI*)HI)->unk340 - DELTA;
+                    ((Struct_140704c70_HI*)HI)->talkTimer = ((Struct_140704c70_HI*)HI)->talkTimer - DELTA;
                 } else {
-                    *(int*)&((Struct_140704c70_HI*)HI)->unk340 = 0;
+                    *(int*)&((Struct_140704c70_HI*)HI)->talkTimer = 0;
                     AIProcess_ClearRunOncePackage(self, actor);
                     if (HI)
                         HighProcessData_ClearHeadtrackTarget(HI, 1, 1);
@@ -851,9 +851,9 @@ L19f: {
     BSPointerHandleManagerInterface_GetSmartPointer_7ed00(occupiedHandle, (char**)&combatTgt);
     TESPackage* extraPackage = (TESPackage*)ExtraDataList_GetPackageExtra((char*)&actor->extraList);  // rbp-0x30
     TESPackage* pkX = (TESPackage*)pkg;
-    Struct_140704c70_slot18* slot18 = (Struct_140704c70_slot18*)(((Struct_140704c70_self*)self)->unk20 ? &((AIProcess*)self)->currentPackage : 0);  // rsp+0x70
+    Struct_140704c70_slot18* slot18 = (Struct_140704c70_slot18*)(((Struct_140704c70_self*)self)->runningPackage ? &((AIProcess*)self)->currentPackage : 0);  // rsp+0x70
     if (AIProcess_IsRunningRunOnce(self))
-        pkX = (TESPackage*)((Struct_140704c70_self*)self)->unk20;
+        pkX = (TESPackage*)((Struct_140704c70_self*)self)->runningPackage;
     if (pkX && (((char*)&pkX->packData.packFlags)[2] & 1))
         TESPackage_SetWaiting((char*)pkX, 0);
     char* R = 0;  // rsp+0x68
@@ -864,13 +864,13 @@ L19f: {
         char dl;
         if (nai || combatTgt)
             goto Lf88;
-        if (bit(actor->boolBits, 0x1a) && (((Struct_140704c70_PLAYER*)PLAYER)->unkCC & 0xe0) >= 0x60 &&
+        if (bit(actor->boolBits, 0x1a) && (((Struct_140704c70_PLAYER*)PLAYER)->weaponStateBits & 0xe0) >= 0x60 &&
             (!HI || !((Struct_140704c70_HI*)HI)->unk358)) {
-            float rr = ((Struct_140704c70_DAT_1420b7098*)Setting_fAIDistanceTeammateDrawWeapon)->unk08;
+            float rr = ((Struct_140704c70_DAT_1420b7098*)Setting_fAIDistanceTeammateDrawWeapon)->settingValue;
             if (actor->GetDistanceSqFromReference((TESObjectREFR*)PLAYER, false, false) < rr * rr)
                 goto Le07;
         }
-        if (slot18 && bit(slot18->unk24, 0x17))
+        if (slot18 && bit(slot18->packFlags, 0x17))
             goto Le07;
         if (extraPackage && bit(extraPackage->packData.packFlags, 0x17))
             goto Le07;
@@ -890,7 +890,7 @@ L19f: {
         if (h && h->unk2D8 != -1)
             goto Lfb6;
         if (pkX && pkX->packData.packType == 0x1c && ((char*)actor) == T) {
-            if (!slot18 || !bit(slot18->unk24, 0x17)) {
+            if (!slot18 || !bit(slot18->packFlags, 0x17)) {
                 dl = 0;
                 goto Lfa9;
             }
@@ -948,9 +948,9 @@ L19f: {
             char* x = pkg->packLoc->GetLocReference();
             if (R)
                 x = R;
-            if (x && (((Struct_140704c70_x*)x)->unk40 == *(char**)pXMarkerHeading || PackageLocation_GetLocType((char*)pkg->packLoc) == 3) &&
+            if (x && (((Struct_140704c70_x*)x)->baseForm == *(char**)pXMarkerHeading || PackageLocation_GetLocType((char*)pkg->packLoc) == 3) &&
                 !Actor_DidPathingFail((char*)actor) && !(st & 0x3c000)) {
-                float xa = ((Struct_140704c70_x*)x)->unk50;
+                float xa = ((Struct_140704c70_x*)x)->headingAngle;
                 if (fabsf(xa - actor->data.angle.z) > 0.0174532924f)
                     Actor_RequestRotate_a5cc0(actor, xa, *(float*)fHeadingMarkerAngleTolerance * 0.0174532924f);
             }
@@ -998,7 +998,7 @@ L19f: {
             if ((char)pkg->packData.packType == 1) {
                 char* d = TESPackage_GetFollowPackageData((char*)pkg);
                 if ((int)pkg->procedureType == 7 && TESPackage_GetPackageSecondLocation((char*)pkg)) {
-                    if (!pkg->IsTargetAtSecondLocation(actor, ((Struct_140704c70_d*)d)->unk10))
+                    if (!pkg->IsTargetAtSecondLocation(actor, ((Struct_140704c70_d*)d)->followRadius))
                         goto L1887;
                     goto L1876;
                 }
@@ -1007,7 +1007,7 @@ L19f: {
                     goto L1887;
                 goto L1876;
             }
-            unsigned fl = ((Struct_140704c70_T*)T)->unk10;
+            unsigned fl = ((Struct_140704c70_T*)T)->formFlags;
             bool isNeverRun = bit(fl, 5);
             if (isNeverRun || bit(fl, 0xb)) {
                 if (isNeverRun)
@@ -1033,10 +1033,10 @@ L19f: {
             if ((int)pkg->procedureType == 0x14) {
                 float t = Calendar_GetHour(*(char**)Calendar_pInstance);
                 Struct_140704c70_h* h = (Struct_140704c70_h*)(HI);
-                if (t < ((Struct_140704c70_DAT_1420b7098*)Setting_fAIConversationExploreTime)->unk08 + h->unk294 ||
+                if (t < ((Struct_140704c70_DAT_1420b7098*)Setting_fAIConversationExploreTime)->settingValue + h->conversationTime ||
                     t != t)
                     goto L1887;
-                h->unk294 = t;
+                h->conversationTime = t;
                 r8v = -1;
                 goto L187c;
             }
@@ -1059,7 +1059,7 @@ L19f: {
                     Actor_ClearLookAtTarget(actor);
                     Struct_140704c70_h* h = (Struct_140704c70_h*)(HI);
                     if (h) {
-                        h->unk140 = *(unsigned*)BSUntypedPointerHandle_16_10_hNull;
+                        h->headTrackHandle = *(unsigned*)BSUntypedPointerHandle_16_10_hNull;
                         ((HighProcessData*)h)->headTracked[0] = false;
                         HighProcessData_RefreshHeadTrackTarget((char*)h);
                     }
@@ -1071,7 +1071,7 @@ L19f: {
             {
                 char* p = Actor_GetCurrentPackage_a15c0(ta);
                 if (p && ((TESPackage*)p)->packData.packType == 1) {
-                    AIProcess_SetProcedureIndexRunning(((Struct_140704c70_ta*)ta)->unkF8, 1);
+                    AIProcess_SetProcedureIndexRunning(((Struct_140704c70_ta*)ta)->currentProcess, 1);
                     goto L1876;
                 }
             }
@@ -1079,7 +1079,7 @@ L19f: {
             {
                 char* h = HI;
                 if (h) {
-                    ((Struct_140704c70_h*)h)->unk140 = *(unsigned*)BSUntypedPointerHandle_16_10_hNull;
+                    ((Struct_140704c70_h*)h)->headTrackHandle = *(unsigned*)BSUntypedPointerHandle_16_10_hNull;
                     ((HighProcessData*)h)->headTracked[0] = false;
                     HighProcessData_RefreshHeadTrackTarget(h);
                     h = HI;
@@ -1101,7 +1101,7 @@ L19f: {
         case 0xe: {
             if (!actor->IsProcessingTresPassAlarm()) {
                 Struct_140704c70_h* h = (Struct_140704c70_h*)(HI);
-                if (h && 0.0f > h->unk314) {
+                if (h && 0.0f > h->forceGreetTimer) {
                     if (!(PLAYER[0xbe9] & 0x40) && !MenuTopicManager_GetActorIsInDialogue(*(char**)MenuTopicManager_pInstance)) {
                         char* r = 0;  // rbp-0x50
                         BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)&((AIProcess*)self)->target, &r);
@@ -1110,7 +1110,7 @@ L19f: {
                         refRelease(r);
                     }
                     if (HI)
-                        ((Struct_140704c70_HI*)HI)->unk314 = *(float*)fAIForceGreetingTimer;
+                        ((Struct_140704c70_HI*)HI)->forceGreetTimer = *(float*)fAIForceGreetingTimer;
                 }
             }
             AIProcess_ProcessPursue(self, (char*)actor, 0);
@@ -1140,7 +1140,7 @@ L19f: {
                 break;
             if (actor->GetEquippedShieldObject())
                 Actor_HideShield(actor, 1);
-            ((Vf548)vt((char*)actor, SlotOf(Actor, SetPosition)))((char*)actor, ((Struct_140704c70_self*)self)->unk08 + 0xc8, true);
+            ((Vf548)vt((char*)actor, SlotOf(Actor, SetPosition)))((char*)actor, ((Struct_140704c70_self*)self)->middleHigh + 0xc8, true);
             if (Actor_Mount(actor, ta, 0))
                 goto L1b2c;
             Actor_InitiateMountPackage(actor, ta);
@@ -1183,11 +1183,11 @@ L19f: {
         case 0x34: AIProcess_ProcessCustom(self, actor, doE84 != 0, false, DELTA); break;
         case 0x35: AIProcess_ProcessLand_High(self, actor); break;
         case 0x36: {
-            Struct_140704c70_s18* packageSlot = (Struct_140704c70_s18*)(((Struct_140704c70_self*)self)->unk20 ? &((AIProcess*)self)->currentPackage : 0);
-            if (packageSlot && bit(packageSlot->unk24, 0x17))
+            Struct_140704c70_s18* packageSlot = (Struct_140704c70_s18*)(((Struct_140704c70_self*)self)->runningPackage ? &((AIProcess*)self)->currentPackage : 0);
+            if (packageSlot && bit(packageSlot->packFlags, 0x17))
                 sub_140675540((char*)actor, 0);
             if (!AIProcess_GetRunOncePackage(self))
-                *(int*)&((Struct_140704c70_HI*)HI)->unk378 = 0;
+                *(int*)&((Struct_140704c70_HI*)HI)->packageDuration = 0;
             if (!AIProcess_TestLowProcessFlagsBit5(self) && !TESPackage_GetIsCreated((char*)pkg) && !pkg->IsInterruptPackage()) {
                 AIProcess_PackageDone(self, actor, (char*)pkg);
                 AIProcess_SetPackageDoneOnce(self, 1);
@@ -1201,8 +1201,8 @@ L19f: {
             }
             if (id == 0x2a) {
                 char* d = TESPackage_GetUseWeaponPackageData((char*)pkg);
-                if (d && (((Struct_140704c70_d_v*)d)->unk1D != 0 || ((Struct_140704c70_HI*)HI)->unk44C < (int)((Struct_140704c70_d*)d)->unk1E)) {
-                    float v = ((Struct_140704c70_unk08*)(((Struct_140704c70_self*)self)->unk08))->unk298;
+                if (d && (((Struct_140704c70_d_v*)d)->unk1D != 0 || ((Struct_140704c70_HI*)HI)->useCount < (int)((Struct_140704c70_d*)d)->useLimit)) {
+                    float v = ((Struct_140704c70_unk08*)(((Struct_140704c70_self*)self)->middleHigh))->useWeaponTimer;
                     if (!(0.0f < v || v != v))
                         AIProcess_AddToProcedureIndexRunning(self, actor, -1);
                 }
@@ -1212,7 +1212,7 @@ L19f: {
                 char* d = TESPackage_GetPatrolPackageData((char*)pkg);
                 bool flag = d && d[8] != 0;
                 char* q = (char*)&pkg->packSched;
-                if (q && (float)((Struct_140704c70_q*)q)->unk08 > 0.0f) {
+                if (q && (float)((Struct_140704c70_q*)q)->duration > 0.0f) {
                     if (!flag)
                         goto L1f83;
                     goto L1f74;
@@ -1285,20 +1285,20 @@ L19f: {
             if (pkg && (TESPackage_GetOncePerDay((char*)pkg) || (*(char*)&pkg->packData.packFlags & 6)))
                 ((Struct_140704c70_HI*)HI)->unk2A4 = 0;
             {
-                Struct_140704c70* entry = (Struct_140704c70*)((Struct_140704c70_self*)self)->unk80;
+                Struct_140704c70* entry = (Struct_140704c70*)((Struct_140704c70_self*)self)->acquireObject;
                 if (entry)
                     operator_delete_sized(entry, 0x28);
             }
-            ((Struct_140704c70_self*)self)->unk80 = 0;
-            ((Struct_140704c70_self*)self)->unk100 = 0;
-            while (((Struct_140704c70_self*)self)->unk68 || ((Struct_140704c70_self*)self)->unk60) {
-                char* q = ((Struct_140704c70_self*)self)->unk60;  // rbp-0x28
+            ((Struct_140704c70_self*)self)->acquireObject = 0;
+            ((Struct_140704c70_self*)self)->itemBeingUsed = 0;
+            while (((Struct_140704c70_self*)self)->objectsNext || ((Struct_140704c70_self*)self)->objects) {
+                char* q = ((Struct_140704c70_self*)self)->objects;  // rbp-0x28
                 if (q)
                     operator_delete_sized(q, 0x28);
                 HighProcessData_RemoveNodeByKey((char*)&((AIProcess*)self)->objects, &q, 0, 0);
             }
-            ((Struct_140704c70_HI*)HI)->unk294 = 0;
-            ((Struct_140704c70_self*)self)->unk118 = 0;
+            ((Struct_140704c70_HI*)HI)->conversationTime = 0;
+            ((Struct_140704c70_self*)self)->arrestTarget = 0;
             BSSimpleList_Clear_7f6b0((char*)&((AIProcess*)self)->genericLocations, 0, 0);
             break;
         }
@@ -1332,8 +1332,8 @@ L12ce:
         if (((HighProcessData*)h)->pickNewIdle) {
             if (!AIProcess_ActivateLastDoor(self, actor)) {
                 float v;
-                if (*(int*)Main_iSceneIsComplex && (v = ((Struct_140704c70_HI*)HI)->unk31C) > 0.0f)
-                    ((Struct_140704c70_HI*)HI)->unk31C = v - DELTA;
+                if (*(int*)Main_iSceneIsComplex && (v = ((Struct_140704c70_HI*)HI)->specialIdleTimer) > 0.0f)
+                    ((Struct_140704c70_HI*)HI)->specialIdleTimer = v - DELTA;
                 else
                     AIProcess_RandomlyPlaySpecialIdles(self, actor);
             }

@@ -10,7 +10,7 @@ namespace {
 // Struct_140b1ecb0_unk10_el_2: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140b1ecb0_unk10_el_2 {
     unsigned char _pad_0[0x4];
-    signed char unk04;                  // 04
+    signed char variableType;                  // 04  src: GUESS (medium)
     unsigned char _pad_5[0x1];          // 05
 };
 }
@@ -18,7 +18,7 @@ struct Struct_140b1ecb0_unk10_el_2 {
 namespace {
 // Struct_140b1ecb0_unk20_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140b1ecb0_unk20_el {
-    unsigned char unk00[0x10];  // 00
+    unsigned char quad[0x10];  // 00  src: GUESS (low)
 };
 }
 
@@ -26,7 +26,7 @@ namespace {
 // Struct_140b1ecb0_lVar9: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b1ecb0_lVar9 {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long idArray;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140b1ecb0_lVar9) == 0x18, "Struct_140b1ecb0_lVar9 layout");
 }
@@ -35,11 +35,11 @@ namespace {
 // Struct_140b1ecb0_lVar17: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b1ecb0_lVar17 {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long wordArray;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
-    long long unk20;  // 20
+    long long quadArray;  // 20  src: GUESS (medium)
     unsigned char _pad_28[0x8];
-    long long unk30;  // 30
+    long long variantArray;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b1ecb0_lVar17) == 0x38, "Struct_140b1ecb0_lVar17 layout");
 }
@@ -47,9 +47,9 @@ static_assert(sizeof(Struct_140b1ecb0_lVar17) == 0x38, "Struct_140b1ecb0_lVar17 
 namespace {
 // Struct_140b1ecb0_puVar10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b1ecb0_puVar10 {
-    unsigned int unk00;  // 00
+    unsigned int lowPart;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];
-    long long unk08;  // 08
+    long long highPart;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140b1ecb0_puVar10) == 0x10, "Struct_140b1ecb0_puVar10 layout");
 }
@@ -59,14 +59,14 @@ static_assert(sizeof(Struct_140b1ecb0_puVar10) == 0x10, "Struct_140b1ecb0_puVar1
 namespace {
 // Struct_140b1ecb0_s: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b1ecb0_s {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
-    long long unk10;                    // 10
-    long long unk18;                    // 18
-    long long unk20;                    // 20
-    long long unk28;                    // 28
-    long long unk30;                    // 30
-    long long unk38;                    // 38
+    long long variableSet;                    // 00  src: GUESS (medium)
+    long long propertySet;                    // 08  src: GUESS (medium)
+    long long variableIdMap;                    // 10  src: GUESS (medium)
+    long long variableIdHashMap;                    // 18  src: GUESS (low)
+    long long propertyIdMap;                    // 20  src: GUESS (medium)
+    long long propertyIdHashMap;                    // 28  src: GUESS (low)
+    long long variableInfos;                    // 30  src: GUESS (medium)
+    long long propertyInfos;                    // 38  src: GUESS (medium)
     unsigned char _pad_40[0x18];
     long long unk58;  // 58
 };
@@ -93,29 +93,29 @@ extern "C" void sub_140b1ecb0(Struct_140b1ecb0_s* s, Struct_140aff450* o, unsign
     int variableIndex, unk1C;
     long long unk18, unk10;
     if (o->unk21 == 0) {
-        unk18 = s->unk18;
-        unk10 = s->unk10;
+        unk18 = s->variableIdHashMap;
+        unk10 = s->variableIdMap;
         variableIndex = o->unk1C;
         if (unk10 != unk18) {
-            if (unk10 != 0 && -1 < variableIndex) variableIndex = ((int*)(((Struct_140b1ecb0_lVar9*)unk10)->unk10))[(long long)variableIndex];
+            if (unk10 != 0 && -1 < variableIndex) variableIndex = ((int*)(((Struct_140b1ecb0_lVar9*)unk10)->idArray))[(long long)variableIndex];
             if (variableIndex != -1 && unk18 != 0 && -1 < variableIndex) variableIndex = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(unk18 + 0x20, variableIndex + 1, -1);
         }
         unk1C = o->unk1C;
-        unk18 = s->unk00;
-        unk10 = s->unk30;
+        unk18 = s->variableSet;
+        unk10 = s->variableInfos;
     } else {
         variableIndex = o->unk1C;
-        unk18 = s->unk20;
-        unk10 = s->unk28;
+        unk18 = s->propertyIdMap;
+        unk10 = s->propertyIdHashMap;
         if (unk18 != unk10) {
-            if (unk18 != 0 && -1 < variableIndex) variableIndex = ((int*)(((Struct_140b1ecb0_lVar17*)unk18)->unk10))[(long long)variableIndex];
+            if (unk18 != 0 && -1 < variableIndex) variableIndex = ((int*)(((Struct_140b1ecb0_lVar17*)unk18)->wordArray))[(long long)variableIndex];
             if (variableIndex != -1 && unk10 != 0 && -1 < variableIndex) variableIndex = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(unk10 + 0x20, variableIndex + 1, -1);
         }
-        unk18 = s->unk08;
+        unk18 = s->propertySet;
         unk1C = o->unk1C;
-        unk10 = s->unk38;
+        unk10 = s->propertyInfos;
     }
-    unk1C = *(char*)&((Struct_140b1ecb0_unk10_el_2*)unk10)[(long long)unk1C].unk04;
+    unk1C = *(char*)&((Struct_140b1ecb0_unk10_el_2*)unk10)[(long long)unk1C].variableType;
     bool bVar4 = 0 < (int)s->unk58;
     bool bitMatches;
     if (unk1C == 5)
@@ -123,23 +123,23 @@ extern "C" void sub_140b1ecb0(Struct_140b1ecb0_s* s, Struct_140aff450* o, unsign
     else
         bitMatches = flagRead == (o->unk24 & 1);
     if (bitMatches && variableIndex != -1 && unk18 != 0) {
-        unsigned* puVar16 = &((unsigned*)(((Struct_140b1ecb0_lVar17*)unk18)->unk10))[(long long)variableIndex];
+        unsigned* puVar16 = &((unsigned*)(((Struct_140b1ecb0_lVar17*)unk18)->wordArray))[(long long)variableIndex];
         Struct_140b1ecb0_puVar10* memberAddress = (Struct_140b1ecb0_puVar10*)hkbVariableBindingSet_Binding_getMemberAddress(o, instanceBase);
         switch (unk1C) {
         case 0: {
             unsigned char unk20 = o->unk20;
             if (unk20 == 0xff) {
-                sub_140b1f750(s, o, puVar16, variableIndex, &memberAddress->unk00, same, 0, flagRead);
+                sub_140b1f750(s, o, puVar16, variableIndex, &memberAddress->lowPart, same, 0, flagRead);
             } else {
                 char unk22 = o->unk22;
                 unsigned bitMask = 1u << (unk20 & 0x1f);
                 unsigned unk00 = 0;
                 if (unk22 == 3)
-                    unk00 = (unsigned)(int)(char)memberAddress->unk00;
+                    unk00 = (unsigned)(int)(char)memberAddress->lowPart;
                 else if (unk22 == 5)
-                    unk00 = (unsigned)(int)(short)memberAddress->unk00;
+                    unk00 = (unsigned)(int)(short)memberAddress->lowPart;
                 else if (unk22 == 7)
-                    unk00 = memberAddress->unk00;
+                    unk00 = memberAddress->lowPart;
                 if (flagRead == 0) {
                     unk00 = ((unsigned)(*puVar16 != 0) << (unk20 & 0x1f)) | (~bitMask & unk00);
                     if (unk22 == 3)
@@ -147,19 +147,19 @@ extern "C" void sub_140b1ecb0(Struct_140b1ecb0_s* s, Struct_140aff450* o, unsign
                     else if (unk22 == 5)
                         *(short*)memberAddress = unk00;
                     else if (unk22 == 7)
-                        memberAddress->unk00 = unk00;
+                        memberAddress->lowPart = unk00;
                 } else {
                     *puVar16 = (bitMask & unk00) != 0;
                 }
             }
             break;
         }
-        case 1: hkbVariableBindingSetUtils_updateBindingInt8(s, o, puVar16, variableIndex, &memberAddress->unk00, same, bVar4, flagRead); break;
-        case 2: hkbVariableBindingSetUtils_updateBindingInt16(s, o, puVar16, variableIndex, &memberAddress->unk00, same, bVar4, flagRead); break;
-        case 3: TransferTypedSettingValue(s, o, puVar16, variableIndex, &memberAddress->unk00, same, bVar4, flagRead); break;
-        case 4: hkbVariableBindingSetUtils_copyVariableToMemberInternal_float(s, o, puVar16, variableIndex, &memberAddress->unk00, same, bVar4, flagRead); break;
+        case 1: hkbVariableBindingSetUtils_updateBindingInt8(s, o, puVar16, variableIndex, &memberAddress->lowPart, same, bVar4, flagRead); break;
+        case 2: hkbVariableBindingSetUtils_updateBindingInt16(s, o, puVar16, variableIndex, &memberAddress->lowPart, same, bVar4, flagRead); break;
+        case 3: TransferTypedSettingValue(s, o, puVar16, variableIndex, &memberAddress->lowPart, same, bVar4, flagRead); break;
+        case 4: hkbVariableBindingSetUtils_copyVariableToMemberInternal_float(s, o, puVar16, variableIndex, &memberAddress->lowPart, same, bVar4, flagRead); break;
         case 5: {
-            if (((long long*)(((Struct_140b1ecb0_lVar17*)unk18)->unk30))[(long long)(int)*puVar16] == 0) {
+            if (((long long*)(((Struct_140b1ecb0_lVar17*)unk18)->variantArray))[(long long)(int)*puVar16] == 0) {
                 long long u13 = o->unk08;
                 unsigned u8 = hkClass_getObjectSize(u13);
                 hkReferencedObject* l12 = (hkReferencedObject*)HkA(u8);
@@ -174,7 +174,7 @@ extern "C" void sub_140b1ecb0(Struct_140b1ecb0_s* s, Struct_140aff450* o, unsign
                 hkReferencedObject_RemoveReference(l12);
             }
             long long* p1 = hkSingleton_hkVtableClassRegistry_s_instance;
-            unk18 = ((long long*)(((Struct_140b1ecb0_lVar17*)unk18)->unk30))[(long long)((int*)(((Struct_140b1ecb0_lVar17*)unk18)->unk10))[(long long)variableIndex]];
+            unk18 = ((long long*)(((Struct_140b1ecb0_lVar17*)unk18)->variantArray))[(long long)((int*)(((Struct_140b1ecb0_lVar17*)unk18)->wordArray))[(long long)variableIndex]];
             long long u13 = hkClass_getName(o->unk08);
             long long u14 = (*(long long (**)(void*, long long))(*p1 + 0x20))(p1, unk18);
             u14 = hkClass_getName(u14);
@@ -192,13 +192,13 @@ extern "C" void sub_140b1ecb0(Struct_140b1ecb0_s* s, Struct_140aff450* o, unsign
         case 7:
         case 8:
             if (flagRead == 0) {
-                long long* pl = (long long*)&((Struct_140b1ecb0_unk20_el*)(((Struct_140b1ecb0_lVar17*)unk18)->unk20))[(long long)(int)*puVar16];
+                long long* pl = (long long*)&((Struct_140b1ecb0_unk20_el*)(((Struct_140b1ecb0_lVar17*)unk18)->quadArray))[(long long)(int)*puVar16];
                 unk18 = pl[1];
                 *(long long*)memberAddress = *pl;
-                memberAddress->unk08 = unk18;
+                memberAddress->highPart = unk18;
             } else {
-                unk10 = memberAddress->unk08;
-                long long* pl = (long long*)&((Struct_140b1ecb0_unk20_el*)(((Struct_140b1ecb0_lVar17*)unk18)->unk20))[(long long)(int)*puVar16];
+                unk10 = memberAddress->highPart;
+                long long* pl = (long long*)&((Struct_140b1ecb0_unk20_el*)(((Struct_140b1ecb0_lVar17*)unk18)->quadArray))[(long long)(int)*puVar16];
                 *pl = *(long long*)memberAddress;
                 pl[1] = unk10;
             }

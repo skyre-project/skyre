@@ -10,23 +10,23 @@ namespace {
 // Struct_140c6ddc0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c6ddc0_a1 {
     unsigned char _pad_0[0xC0];
-    void* unkC0;                        // C0
-    int unkC8;                          // C8
-    int unkCC;                          // CC
-    void* unkD0;                        // D0
-    int unkD8;                          // D8
-    int unkDC;                          // DC
+    void* entries;                        // C0  src: GUESS (low)
+    int entryCount;                          // C8  src: GUESS (low)
+    int entryCapacity;                          // CC  src: GUESS (low)
+    void* items;                        // D0  src: GUESS (low)
+    int itemCount;                          // D8  src: GUESS (low)
+    int itemCapacity;                          // DC  src: GUESS (low)
     unsigned char _pad_E0[0x8];
-    unsigned char unkE8;  // E8
+    unsigned char stringMap;  // E8  src: GUESS (medium)
     unsigned char _pad_E9[0x17];
-    void* unk100;                       // 100
-    int unk108;                         // 108
-    int unk10C;                         // 10C
-    unsigned char unk110;               // 110
+    void* pointers;                       // 100  src: GUESS (low)
+    int pointerCount;                         // 108  src: GUESS (low)
+    int pointerCapacity;                         // 10C  src: GUESS (low)
+    unsigned char referenceMap;               // 110  src: GUESS (medium)
     unsigned char _pad_111[0x17];
-    void* unk128;                       // 128
-    int unk130;                         // 130
-    int unk134;                         // 134
+    void* objectRefs;                       // 128  src: GUESS (medium)
+    int objectRefCount;                         // 130  src: GUESS (medium)
+    int objectRefCapacity;                         // 134  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c6ddc0_a1) == 0x138, "Struct_140c6ddc0_a1 layout");
 }
@@ -53,7 +53,7 @@ __forceinline void heapFree(void* p, unsigned int sz) {
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140c6ddc0(Struct_140c6ddc0_a1* self /* src: GUESS (medium) */) {
-    char* nameMap = (char*)&self->unk110;
+    char* nameMap = (char*)&self->referenceMap;
     bool hasEntry;
     char* idx = hkCachedHashMap_getIterator_b59a0(nameMap);
     char* rdi = idx;
@@ -70,31 +70,31 @@ extern "C" void sub_140c6ddc0(Struct_140c6ddc0_a1* self /* src: GUESS (medium) *
         hkCachedHashMap_isValid(nameMap, (char*)&hasEntry, rdi);
     }
 
-    int i = self->unk130 - 1;
+    int i = self->objectRefCount - 1;
     if (i >= 0) {
-        char** s = (char**)self->unk128 + i;
+        char** s = (char**)self->objectRefs + i;
         do {
             hkRefPtr_Release((char*)s);
             s--;
             i--;
         } while (i >= 0);
     }
-    int cap = self->unk134;
-    self->unk130 = 0;
+    int cap = self->objectRefCapacity;
+    self->objectRefCount = 0;
     if (cap >= 0)
-        heapFree(self->unk128, (unsigned int)(cap & 0x3fffffff) << 3);
-    self->unk128 = 0;
-    self->unk134 = 0x80000000;
+        heapFree(self->objectRefs, (unsigned int)(cap & 0x3fffffff) << 3);
+    self->objectRefs = 0;
+    self->objectRefCapacity = 0x80000000;
     hkCachedHashMap_dtor_b55b0(nameMap);
 
-    cap = self->unk10C;
-    self->unk108 = 0;
+    cap = self->pointerCapacity;
+    self->pointerCount = 0;
     if (cap >= 0)
-        heapFree(self->unk100, (unsigned int)(cap & 0x3fffffff) << 3);
-    self->unk100 = 0;
-    self->unk10C = 0x80000000;
+        heapFree(self->pointers, (unsigned int)(cap & 0x3fffffff) << 3);
+    self->pointers = 0;
+    self->pointerCapacity = 0x80000000;
 
-    char* e8 = (char*)&self->unkE8;
+    char* e8 = (char*)&self->stringMap;
     char* r = hkCachedHashMap_getIterator_b59a0(e8);
     char* idx2 = r;
     hkCachedHashMap_isValid(e8, (char*)&hasEntry, idx2);
@@ -107,19 +107,19 @@ extern "C" void sub_140c6ddc0(Struct_140c6ddc0_a1* self /* src: GUESS (medium) *
     hkCachedHashMap_clear(e8);
     hkCachedHashMap_dtor_b55b0(e8);
 
-    cap = self->unkDC;
-    self->unkD8 = 0;
+    cap = self->itemCapacity;
+    self->itemCount = 0;
     if (cap >= 0)
-        heapFree(self->unkD0, (unsigned int)(cap & 0x3fffffff) << 3);
-    self->unkD0 = 0;
-    self->unkDC = 0x80000000;
+        heapFree(self->items, (unsigned int)(cap & 0x3fffffff) << 3);
+    self->items = 0;
+    self->itemCapacity = 0x80000000;
 
-    cap = self->unkCC;
-    self->unkC8 = 0;
+    cap = self->entryCapacity;
+    self->entryCount = 0;
     if (cap >= 0)
-        heapFree(self->unkC0, (unsigned int)(cap & 0x3fffffff) << 3);
-    self->unkC0 = 0;
-    self->unkCC = 0x80000000;
+        heapFree(self->entries, (unsigned int)(cap & 0x3fffffff) << 3);
+    self->entries = 0;
+    self->entryCapacity = 0x80000000;
 
     hkXmlStreamParser_dtor_6e0e0((char*)self);
 }

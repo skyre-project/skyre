@@ -19,7 +19,7 @@ namespace {
 // Struct_1411c5010_recHdr_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1411c5010_recHdr_2 {
     unsigned char _pad_0[0x18];
-    unsigned int unk18;  // 18
+    unsigned int count;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411c5010_recHdr_2) == 0x1C, "Struct_1411c5010_recHdr_2 layout");
 }
@@ -28,8 +28,8 @@ namespace {
 // Struct_1411c5010_recHdr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1411c5010_recHdr {
     unsigned char _pad_0[0x8];
-    char* unk08;                        // 08
-    unsigned int unk10;                 // 10
+    char* entries;                        // 08  src: GUESS (medium)
+    unsigned int capacity;                 // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1411c5010_recHdr) == 0x18, "Struct_1411c5010_recHdr layout");
@@ -43,9 +43,9 @@ struct Struct_1411c5010_rec {
     unsigned char _pad_A[0x6];
     int side;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
-    float unk18;                        // 18
-    float unk1C;                        // 1C
-    float unk20;                        // 20
+    float x;                        // 18  src: GUESS (medium)
+    float y;                        // 1C  src: GUESS (medium)
+    float z;                        // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411c5010_rec) == 0x24, "Struct_1411c5010_rec layout");
 }
@@ -128,15 +128,15 @@ extern "C" int sub_1411c5010(_A0x6854232c__SortIntersectingEdgesFunctor* self /*
         Struct_1411c5010_recHdr* recHdr = (Struct_1411c5010_recHdr*)self->sortedEdges;  // src: GUESS (medium)
         allocArgs[0] = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
         allocArgs[1] = recHdr;
-        if (!BSTArrayBase_InsertUninitialized(&((Struct_1411c5010_recHdr_2*)recHdr)->unk18, allocArgs, recHdr->unk08, recHdr->unk10, index, 0x28))
+        if (!BSTArrayBase_InsertUninitialized(&((Struct_1411c5010_recHdr_2*)recHdr)->count, allocArgs, recHdr->entries, recHdr->capacity, index, 0x28))
             return 1;
-        Struct_1411c5010_rec* rec = (Struct_1411c5010_rec*)&((Struct_1411c5010_unk08_el*)recHdr->unk08)[index];  // src: GUESS (medium)
+        Struct_1411c5010_rec* rec = (Struct_1411c5010_rec*)&((Struct_1411c5010_unk08_el*)recHdr->entries)[index];  // src: GUESS (medium)
         *(void**)rec = candidate;
         rec->triangle = triangle;
         rec->side = side;
-        rec->unk20 = cz;
-        rec->unk1C = cy;
-        rec->unk18 = cx;
+        rec->z = cz;
+        rec->y = cy;
+        rec->x = cx;
         return 1;
     }
     void* allocArgs[2];  // src: GUESS (low)
@@ -151,15 +151,15 @@ extern "C" int sub_1411c5010(_A0x6854232c__SortIntersectingEdgesFunctor* self /*
     Struct_1411c5010_recHdr* recHdr = (Struct_1411c5010_recHdr*)self->sortedEdges;  // src: GUESS (medium)
     allocArgs[0] = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
     allocArgs[1] = recHdr;
-    unsigned recIndex = BSTArrayBase_AddUninitialized(&((Struct_1411c5010_recHdr_2*)recHdr)->unk18, allocArgs, recHdr->unk10, 0x28);  // src: GUESS (medium)
+    unsigned recIndex = BSTArrayBase_AddUninitialized(&((Struct_1411c5010_recHdr_2*)recHdr)->count, allocArgs, recHdr->capacity, 0x28);  // src: GUESS (medium)
     if (recIndex != 0xFFFFFFFFu) {
-        Struct_1411c5010_rec* rec = (Struct_1411c5010_rec*)&((Struct_1411c5010_unk08_el*)recHdr->unk08)[recIndex];  // src: GUESS (medium)
+        Struct_1411c5010_rec* rec = (Struct_1411c5010_rec*)&((Struct_1411c5010_unk08_el*)recHdr->entries)[recIndex];  // src: GUESS (medium)
         *(void**)rec = candidate;
         rec->triangle = triangle;
         rec->side = side;
-        rec->unk20 = cz;
-        rec->unk1C = cy;
-        rec->unk18 = cx;
+        rec->z = cz;
+        rec->y = cy;
+        rec->x = cx;
     }
     return 1;
 }

@@ -63,9 +63,9 @@ namespace {
 // Struct_140f07200_object: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f07200_object {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int partitionCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    char* unk18;  // 18
+    char* partitions;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f07200_object) == 0x20, "Struct_140f07200_object layout");
 }
@@ -183,17 +183,17 @@ namespace {
 // Struct_140f07200_otherRec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140f07200_otherRec {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    void* unk10;                        // 10
-    void* unk18;                        // 18
-    void* unk20;                        // 20
-    void* unk28;                        // 28
-    void* unk30;                        // 30
-    unsigned short unk38;               // 38
-    unsigned short unk3A;               // 3A
-    unsigned short unk3C;               // 3C
-    unsigned short unk3E;               // 3E
-    unsigned short unk40;               // 40
+    void* bones;                        // 08  src: GUESS (medium)
+    void* vertexWeights;                        // 10  src: GUESS (medium)
+    void* vertexMap;                        // 18  src: GUESS (medium)
+    void* boneIndices;                        // 20  src: GUESS (medium)
+    void* triangles;                        // 28  src: GUESS (medium)
+    void* stripLengths;                        // 30  src: GUESS (medium)
+    unsigned short vertexCount;               // 38  src: GUESS (medium)
+    unsigned short triangleCount;               // 3A  src: GUESS (medium)
+    unsigned short boneCount;               // 3C  src: GUESS (medium)
+    unsigned short stripCount;               // 3E  src: GUESS (medium)
+    unsigned short bonesPerVertex;               // 40  src: GUESS (medium)
     unsigned char _pad_42[0x6];
 };
 static_assert(sizeof(Struct_140f07200_otherRec) == 0x48, "Struct_140f07200_otherRec layout");
@@ -420,11 +420,11 @@ bool NiSkinPartition::IsEqual(NiObject* object) {
     SKD_FN(140f07200);
     if (this->NiObject::IsEqual(object)) {
         unsigned int partitionCount = this->numPartitions;  // src: GUESS (high) count compared to other's +0x10
-        if (partitionCount == ((Struct_140f07200_object*)object)->unk10) {
+        if (partitionCount == ((Struct_140f07200_object*)object)->partitionCount) {
             unsigned int i = 0;  // src: GUESS (high) loop index
             if (!partitionCount)
                 return 1;
-            char* otherData = ((Struct_140f07200_object*)object)->unk18;  // src: GUESS (medium) other table base
+            char* otherData = ((Struct_140f07200_object*)object)->partitions;  // src: GUESS (medium) other table base
             char* selfData = (char*)this->partitions.unk00;  // src: GUESS (medium) this table base
             char* otherDataSaved = otherData;  // src: GUESS (low) loop-invariant copy
             char* selfDataSaved = selfData;  // src: GUESS (low) loop-invariant copy
@@ -432,39 +432,39 @@ bool NiSkinPartition::IsEqual(NiObject* object) {
                 uint16_t vertCount = *(uint16_t*)(selfData + 0x50 * i + 0x38);  // src: GUESS (low) element count
                 Struct_140f075f0* rec = (Struct_140f075f0*)(selfData + 0x50 * i);  // src: GUESS (medium) this record
                 Struct_140f07200_otherRec* otherRec = (Struct_140f07200_otherRec*)(otherData + 0x50 * i);  // src: GUESS (medium) other record
-                if (vertCount != otherRec->unk38)
+                if (vertCount != otherRec->vertexCount)
                     break;
                 uint16_t field3A = rec->unk3A;  // src: GUESS (low) u16 field
-                if (field3A != otherRec->unk3A)
+                if (field3A != otherRec->triangleCount)
                     break;
                 uint16_t field3C = rec->unk3C;  // src: GUESS (low) u16 field, used as count for +0x8
-                if (field3C != otherRec->unk3C)
+                if (field3C != otherRec->boneCount)
                     break;
                 uint16_t field3E = rec->unk3E;  // src: GUESS (low) u16 field, nonzero selects +0x30 path
-                if (field3E != otherRec->unk3E)
+                if (field3E != otherRec->stripCount)
                     break;
                 uint16_t bonesPerVertex = rec->unk40;  // src: GUESS (low) u16 field, stride for +0x10
-                if (bonesPerVertex != otherRec->unk40)
+                if (bonesPerVertex != otherRec->bonesPerVertex)
                     break;
-                if (memcmp((const void*)rec->unk08, otherRec->unk08, 2 * (size_t)field3C))
+                if (memcmp((const void*)rec->unk08, otherRec->bones, 2 * (size_t)field3C))
                     break;
-                if (memcmp((const void*)rec->unk18, otherRec->unk18, 2 * (size_t)vertCount))
+                if (memcmp((const void*)rec->unk18, otherRec->vertexMap, 2 * (size_t)vertCount))
                     break;
                 size_t bytes4 = (size_t)vertCount * (size_t)bonesPerVertex;  // src: GUESS (medium) byte count of +0x10 block
-                if (memcmp((const void*)rec->unk10, otherRec->unk10, 4 * bytes4))
+                if (memcmp((const void*)rec->unk10, otherRec->vertexWeights, 4 * bytes4))
                     break;
                 size_t len28;  // src: GUESS (low) element count for +0x28 block
                 if (field3E) {
-                    if (memcmp((const void*)rec->unk30, otherRec->unk30, 2 * (size_t)field3E))
+                    if (memcmp((const void*)rec->unk30, otherRec->stripLengths, 2 * (size_t)field3E))
                         return 0;
                     len28 = (unsigned int)NiSkinPartition_Partition_GetStripLengthSum(rec);
                 } else {
                     len28 = 3 * (size_t)field3A;
                 }
-                if (memcmp((const void*)rec->unk28, otherRec->unk28, 2 * len28))
+                if (memcmp((const void*)rec->unk28, otherRec->triangles, 2 * len28))
                     break;
                 Opaque_140f07200_ptr20* ptr20 = (Opaque_140f07200_ptr20*)*(void**)&rec->unk20;  // src: GUESS (low) optional pointer
-                Opaque_140f07200_otherPtr20* otherPtr20 = (Opaque_140f07200_otherPtr20*)otherRec->unk20;  // src: GUESS (low) optional pointer
+                Opaque_140f07200_otherPtr20* otherPtr20 = (Opaque_140f07200_otherPtr20*)otherRec->boneIndices;  // src: GUESS (low) optional pointer
                 if ((ptr20 == nullptr) != (otherPtr20 == nullptr) || (ptr20 && memcmp(ptr20, otherPtr20, bytes4)))
                     break;
                 otherData = otherDataSaved;

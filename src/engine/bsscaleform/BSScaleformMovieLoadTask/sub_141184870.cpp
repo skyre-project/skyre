@@ -39,7 +39,7 @@ namespace {
 // Struct_141184870_handle: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141184870_handle {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_141184870_handle) == 0x10, "Struct_141184870_handle layout");
@@ -48,24 +48,24 @@ static_assert(sizeof(Struct_141184870_handle) == 0x10, "Struct_141184870_handle 
 namespace {
 // Struct_141184870_style: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141184870_style {
-    unsigned int unk00;                 // 00
-    int unk04;                          // 04
-    int unk08;                          // 08
-    int unk0C;                          // 0C
+    unsigned int color;                 // 00  src: GUESS (medium)
+    int alignment;                          // 04  src: GUESS (medium)
+    int verticalAlign;                          // 08  src: GUESS (medium)
+    int fontStyle;                          // 0C  src: GUESS (medium)
     float weightF;                        // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
-    unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
-    unsigned char unk20;                // 20
-    char unk21;                         // 21
-    char unk22;                         // 22
+    unsigned char fontName[0x8];           // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char isUnderline;                // 20  src: GUESS (medium)
+    char isMultiline;                         // 21  src: GUESS (medium)
+    char isWordWrap;                         // 22  src: GUESS (medium)
     unsigned char _pad_23[0x1];
-    unsigned short unk24;  // 24
+    unsigned short leading;  // 24  src: GUESS (low)
     unsigned char _pad_26[0x2];
-    unsigned short unk28;  // 28
+    unsigned short indent;  // 28  src: GUESS (low)
     unsigned char _pad_2A[0x2];
-    unsigned short unk2C;  // 2C
+    unsigned short leftMargin;  // 2C  src: GUESS (low)
     unsigned char _pad_2E[0x2];
-    unsigned short unk30;  // 30
+    unsigned short rightMargin;  // 30  src: GUESS (low)
     unsigned char _pad_32[0x6];
 };
 static_assert(sizeof(Struct_141184870_style) == 0x38, "Struct_141184870_style layout");
@@ -130,7 +130,7 @@ extern "C" void sub_141184870(Struct_141181100* self, GFxTextDocView* field, Str
         GString_assign_fd1f0(descA.s2, &base->unk18[0]);
         descA.s2[1] = (base->unk20);
         Struct_141184870_handle* handle = ((Struct_141184870_handle*)base->unk28);  // src: GUESS (medium) (ref-counted handle)
-        if (handle) *(volatile int*)&handle->unk08 = *(volatile int*)&handle->unk08 + 1;
+        if (handle) *(volatile int*)&handle->refCount = *(volatile int*)&handle->refCount + 1;
         if (descA.h28) GRefCountNTSImpl_Release(descA.h28);
         descA.h28 = ((void*)base->unk28);
         int* strRef = (int*)base->unk30;  // src: GUESS (medium) (ref count of pooled string)
@@ -145,9 +145,9 @@ extern "C" void sub_141184870(Struct_141181100* self, GFxTextDocView* field, Str
         descA.f42 = savedF42;
     }
     if (extra) GFxTextParagraphFormat_assign(&descB, extra);
-    descA.f38 = style->unk00;
+    descA.f38 = style->color;
     descA.f42 |= 1;
-    switch (style->unk0C) {
+    switch (style->fontStyle) {
     case 0:
         GFxTextFormat_SetEnabled(&descA, 0);
         GFxTextFormat_SetItalic(&descA, 0);
@@ -165,7 +165,7 @@ extern "C" void sub_141184870(Struct_141181100* self, GFxTextDocView* field, Str
         GFxTextFormat_SetItalic(&descA, 1);
         break;
     }
-    SetMoviePath_Thunk(&descA, &style->unk18);
+    SetMoviePath_Thunk(&descA, &style->fontName);
     float weightF = style->weightF;  // src: GUESS (medium) (text weight, scaled by 20)
     unsigned short weight16;  // src: GUESS (medium) (packed weight, clamped to 0xffff)
     if (3276.8 <= (double)weightF)
@@ -174,30 +174,30 @@ extern "C" void sub_141184870(Struct_141181100* self, GFxTextDocView* field, Str
         weight16 = (unsigned short)(int)(weightF * 20.0f);  // src: GUESS (low)
     descA.f42 |= 8;
     descA.f3e = weight16;
-    GFxTextFormat_SetUnderline(&descA, style->unk20);
+    GFxTextFormat_SetUnderline(&descA, style->isUnderline);
     unsigned short lineCode;  // src: GUESS (medium) (line/space code)
-    switch (style->unk04) {
+    switch (style->alignment) {
     case 1: lineCode = 0x23d; break;
     case 2: lineCode = 0x63d; break;
     case 3: lineCode = 0x43d; break;
     default: lineCode = 0x3d; break;  // src: GUESS (low)
     }
-    descB.w[1] = style->unk28;
-    descB.w[2] = style->unk24;
-    descB.w[3] = style->unk2C;
-    descB.v[0] = style->unk30;
+    descB.w[1] = style->indent;
+    descB.w[2] = style->leading;
+    descB.w[3] = style->leftMargin;
+    descB.v[0] = style->rightMargin;
     descB.v[1] = (descB.v[1] & 0xf9ff) | lineCode;
     unsigned char alignBits;  // src: GUESS (medium) (alignment field bits)
-    switch (style->unk08) {
+    switch (style->verticalAlign) {
     case 1: alignBits = 0xc; break;
     case 2: alignBits = 8; break;
     default: alignBits = 4; break;  // src: GUESS (low)
     }
     field->AlignProps = (field->AlignProps & 0xf3) | alignBits;
     field->RTFlags |= 1;
-    if (style->unk21 != 0) {
+    if (style->isMultiline != 0) {
         field->Flags |= 4;
-        if (style->unk22 != 0) GFxTextDocView_SetWordWrap(field);
+        if (style->isWordWrap != 0) GFxTextDocView_SetWordWrap(field);
     }
     GFxTextDocView_SetTextFormat(field, &descA, 0, -1LL);
     GFxTextDocView_SetParagraphFormat(field, &descB, 0, -1LL);

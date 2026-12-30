@@ -5,7 +5,7 @@ namespace {
 // Struct_140beab90_offset: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140beab90_offset {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long request;  // 08  src: GUESS (medium)
 };
 }
 
@@ -79,7 +79,7 @@ extern "C" unsigned char sub_140beab90(Struct_140beab90_entries* entries /* src:
             data = entries->unk00;
             offset = 0x10LL * index;
             savedCount = count;
-            if (((Struct_140beab90_offset*)((char*)offset + entries->unk00))->unk08 == *key) {
+            if (((Struct_140beab90_offset*)((char*)offset + entries->unk00))->request == *key) {
                 lastIndex = count - 1;
                 if (index == lastIndex) {
                     BSTSmartPointerIntrusiveRefCount_BSAnimationSetRequest_Release(((Struct_140beab90_data_el*)data)[lastIndex].unk08);

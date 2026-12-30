@@ -7,7 +7,7 @@
 namespace {
 // Struct_140d36980_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d36980_a2 {
-    unsigned char unk00;  // 00
+    unsigned char filterType;  // 00  src: GUESS (low)
     unsigned char _pad_1[0x1];
     unsigned short unk02;               // 02
     unsigned short unk04;               // 04
@@ -52,7 +52,7 @@ extern "C" long long sub_140d36980(Struct_140d7c720* self /* src: GUESS (medium)
     self->unk08 = newSize;
     unsigned long long byteOffset = 0x9C * newSize;
     unsigned char* d = base + byteOffset;
-    *(unsigned char*)(d - 0x9C) = object->unk00;
+    *(unsigned char*)(d - 0x9C) = object->filterType;
     *(uint16_t*)(d - 0x9A) = object->unk02;
     *(uint16_t*)(d - 0x98) = object->unk04;
     *(unsigned int*)(d - 0x94) = object->unk08;

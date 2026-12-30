@@ -9,9 +9,9 @@ namespace {
 // Struct_1412cf840_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412cf840_v4 {
     void* unk00;                        // 00
-    long long unk08;                    // 08
-    long long unk10;                    // 10
-    unsigned char unk18[0x60];          // 18  src: SHAPE (embedded object: address only)
+    long long callable;                    // 08  src: GUESS (medium)
+    long long callableDeleter;                    // 10  src: GUESS (medium)
+    unsigned char callableStorage[0x60];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     long long unk78;                    // 78
     long long unk80;                    // 80
     long long unk88;                    // 88
@@ -58,7 +58,7 @@ extern "C" __int64* sub_1412cf840(__int64* dest /* src: GUESS (medium) */, __int
     void* callable = (void*)source[1];
     if (callable) {
         pair = (Pair*)(*(__int64* (**)(void*, void*, void*, int, int))(*(char**)callable + 0x10))(
-            callable, &tmp, &newCallback->unk18, 0x60, 0);
+            callable, &tmp, &newCallback->callableStorage, 0x60, 0);
         cleanupFlags = 2;
         value = pair->val;
     } else {
@@ -67,8 +67,8 @@ extern "C" __int64* sub_1412cf840(__int64* dest /* src: GUESS (medium) */, __int
         cleanupFlags = 4;
         value = 0;
     }
-    newCallback->unk08 = value;
-    newCallback->unk10 = (__int64)pair->fn;
+    newCallback->callable = value;
+    newCallback->callableDeleter = (__int64)pair->fn;
     pair->val = 0;
     pair->fn = nullptr;
     if (cleanupFlags & 4) {

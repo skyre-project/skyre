@@ -9,9 +9,9 @@ namespace {
 // Struct_140d0be80_o: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d0be80_o {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0xC];
-    void* unk20;  // 20
+    void* objectInterface;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d0be80_o) == 0x28, "Struct_140d0be80_o layout");
 }
@@ -20,7 +20,7 @@ namespace {
 // Struct_140d0be80_unk08: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d0be80_unk08 {
     unsigned char _pad_0[0x20];
-    void* unk20;  // 20
+    void* objectInterface;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d0be80_unk08) == 0x28, "Struct_140d0be80_unk08 layout");
 }
@@ -29,7 +29,7 @@ namespace {
 // Struct_140d0be80_a: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d0be80_a {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d0be80_a) == 0x14, "Struct_140d0be80_a layout");
 }
@@ -37,9 +37,9 @@ static_assert(sizeof(Struct_140d0be80_a) == 0x14, "Struct_140d0be80_a layout");
 namespace {
 // Struct_140d0be80_r: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d0be80_r {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
-    unsigned char unk10;                // 10
+    long long function;                    // 00  src: GUESS (medium)
+    long long localFrame;                    // 08  src: GUESS (medium)
+    unsigned char isWeakFrame;                // 10  src: GUESS (low)
     unsigned char _pad_11[0x7];
 };
 static_assert(sizeof(Struct_140d0be80_r) == 0x18, "Struct_140d0be80_r layout");
@@ -49,7 +49,7 @@ extern "C" void GASValue_DropRefs(void*);  // 140d0cd70
 extern "C" void GASFunctionRefBase_SetLocalFrame(void*, void*, unsigned char);  // 140d17890
 extern "C" void GRefCountBaseGC_323_ReleaseInternal(void*);  // 140cf6c80
 namespace {
-__forceinline void MaskedInc(char* o) { ((Struct_140d0be80_o*)o)->unk10 = (((Struct_140d0be80_o*)o)->unk10 + 1u) & 0x8fffffffu; }
+__forceinline void MaskedInc(char* o) { ((Struct_140d0be80_o*)o)->refCount = (((Struct_140d0be80_o*)o)->refCount + 1u) & 0x8fffffffu; }
 }
 extern "C" void sub_140d0be80(GASValue* dst, GASValue* src) {
     if (*(unsigned char*)dst >= 5) GASValue_DropRefs(dst);
@@ -68,7 +68,7 @@ extern "C" void sub_140d0be80(GASValue* dst, GASValue* src) {
     case 0xb: {
         Struct_140d0be80_o* o = (Struct_140d0be80_o*)src->unk08;
         dst->unk08 = (char*)o;
-        *(int*)&o->unk10 += 1;
+        *(int*)&o->refCount += 1;
         return;
     }
     case 6: {
@@ -79,7 +79,7 @@ extern "C" void sub_140d0be80(GASValue* dst, GASValue* src) {
             return;
         }
         typedef int (*KindFn)(void*);
-        if (((KindFn)((void**)o->unk20)[2])(&o->unk20) != 0x17) {
+        if (((KindFn)((void**)o->objectInterface)[2])(&o->objectInterface) != 0x17) {
             o = (Struct_140d0be80_o*)src->unk08;
             *slot = o;
             MaskedInc((char*)o);
@@ -92,20 +92,20 @@ extern "C" void sub_140d0be80(GASValue* dst, GASValue* src) {
             unsigned char fl;
         } tmp;
         typedef long long* (*ResFn)(void*, void*);
-        Struct_140d0be80_r* r = (Struct_140d0be80_r*)((ResFn)((void**)((Struct_140d0be80_unk08*)src->unk08)->unk20)[12])(&((Struct_140d0be80_unk08*)src->unk08)->unk20, &tmp);
+        Struct_140d0be80_r* r = (Struct_140d0be80_r*)((ResFn)((void**)((Struct_140d0be80_unk08*)src->unk08)->objectInterface)[12])(&((Struct_140d0be80_unk08*)src->unk08)->objectInterface, &tmp);
         ((unsigned char*)dst)[0x18] = 0;
-        char* a = (char*)r->unk00;
+        char* a = (char*)r->function;
         *slot = a;
         if (a) MaskedInc(a);
         dst->unk10 = 0;
-        if (r->unk08 != 0) GASFunctionRefBase_SetLocalFrame(slot, (void*)r->unk08, r->unk10 & 1);
-        if ((tmp.fl & 2) == 0 && tmp.a != 0 && (tmp.a->unk10 & 0x3ffffffu) != 0) {
-            tmp.a->unk10 -= 1;
+        if (r->localFrame != 0) GASFunctionRefBase_SetLocalFrame(slot, (void*)r->localFrame, r->isWeakFrame & 1);
+        if ((tmp.fl & 2) == 0 && tmp.a != 0 && (tmp.a->refCount & 0x3ffffffu) != 0) {
+            tmp.a->refCount -= 1;
             GRefCountBaseGC_323_ReleaseInternal(tmp.a);
         }
         tmp.a = 0;
-        if ((tmp.fl & 1) == 0 && tmp.b != 0 && (tmp.b->unk10 & 0x3ffffffu) != 0) {
-            tmp.b->unk10 -= 1;
+        if ((tmp.fl & 1) == 0 && tmp.b != 0 && (tmp.b->refCount & 0x3ffffffu) != 0) {
+            tmp.b->refCount -= 1;
             GRefCountBaseGC_323_ReleaseInternal(tmp.b);
         }
         return;

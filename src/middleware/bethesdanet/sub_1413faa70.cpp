@@ -7,8 +7,8 @@ namespace {
 // Struct_1413faa70_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1413faa70_a1 {
     unsigned char _pad_0[0x50];
-    unsigned long long unk50;           // 50
-    unsigned char unk58;                // 58
+    unsigned long long textLength;           // 50  src: GUESS (low)
+    unsigned char textChars;                // 58  src: GUESS (low)
     unsigned char _pad_59[0x4BF];
     unsigned int unk518;                // 518
     unsigned char unk51C;               // 51C
@@ -59,11 +59,11 @@ extern "C" void bnet_Mods_MediaInfo_MediaInfo_Move(void* dst, void* src);  // 14
 extern "C" void* sub_1413faa70(char* dst /* src: GUESS (medium) */, char* src /* src: GUESS (medium) */) {
     FixedString_FixedString_Move_0c6e0(dst, src);
     try {
-        ((Struct_1413faa70_a1*)dst)->unk50 = 0;
-        ((Struct_1413faa70_a1*)dst)->unk58 = 0;
-        FixedString_Append_59dd0(dst + 0x48, src + 0x58, ((Struct_1413faa70_a1*)src)->unk50);
-        ((Struct_1413faa70_a1*)src)->unk50 = 0;
-        ((Struct_1413faa70_a1*)src)->unk58 = 0;
+        ((Struct_1413faa70_a1*)dst)->textLength = 0;
+        ((Struct_1413faa70_a1*)dst)->textChars = 0;
+        FixedString_Append_59dd0(dst + 0x48, src + 0x58, ((Struct_1413faa70_a1*)src)->textLength);
+        ((Struct_1413faa70_a1*)src)->textLength = 0;
+        ((Struct_1413faa70_a1*)src)->textChars = 0;
         CALL(FixedString_FixedString_Move_f9910, 0x158, 0x158);
         CALL(FixedString_FixedString_Move_f9700, 0x1B8, 0x1B8);
         CALL(FixedString_FixedString_Move_f9700, 0x2D8, 0x2D8);

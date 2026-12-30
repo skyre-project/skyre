@@ -34,10 +34,10 @@ namespace {
 // Struct_140e1b3a0_e: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e1b3a0_e {
     unsigned char _pad_0[0x4];
-    short unk04;                        // 04
-    short unk06;                        // 06
-    short unk08;                        // 08
-    short unk0A;                        // 0A
+    short left;                        // 04  src: GUESS (medium)
+    short top;                        // 06  src: GUESS (medium)
+    short width;                        // 08  src: GUESS (medium)
+    short height;                        // 0A  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e1b3a0_e) == 0xC, "Struct_140e1b3a0_e layout");
 }
@@ -47,7 +47,7 @@ namespace {
 struct Struct_140e1b3a0_s {
     unsigned char _pad_0[0x29];
     unsigned char unk29[0x7];           // 29  src: SHAPE (embedded object: address only)
-    unsigned long long unk30;           // 30
+    unsigned long long fileName;           // 30  src: GUESS (medium)
     unsigned char _pad_38[0x14];
     unsigned char unk4C[0x4];           // 4C  src: SHAPE (embedded object: address only)
     unsigned char unk50[0x4];           // 50  src: SHAPE (embedded object: address only)
@@ -61,19 +61,19 @@ namespace {
 // Struct_140e1b3a0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e1b3a0_self {
     unsigned char _pad_0[0x10];
-    float unk10;                        // 10
-    float unk14;                        // 14
-    float unk18;                        // 18
-    unsigned int unk1C;                 // 1C
+    float ascent;                        // 10  src: GUESS (medium)
+    float descent;                        // 14  src: GUESS (medium)
+    float leading;                        // 18  src: GUESS (medium)
+    unsigned int fontFlags;                 // 1C  src: GUESS (medium)
     void* name;                        // 20  src: GUESS (low)
     unsigned char _pad_28[0x8];
-    long long unk30;                    // 30
-    unsigned long long unk38;           // 38
+    long long glyphs;                    // 30  src: GUESS (medium)
+    unsigned long long glyphCount;           // 38  src: GUESS (medium)
     unsigned char _pad_40[0x10];
-    Struct_140e1b3a0_unk50_el* unk50;   // 50
-    unsigned long long unk58;           // 58
+    Struct_140e1b3a0_unk50_el* advanceTable;   // 50  src: GUESS (medium)
+    unsigned long long advanceCount;           // 58  src: GUESS (medium)
     unsigned char _pad_60[0x8];
-    unsigned char unk68[0x8];  // 68  src: SHAPE (embedded object: address only)
+    unsigned char kerningPairs[0x8];  // 68  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e1b3a0_self) == 0x70, "Struct_140e1b3a0_self layout");
 }
@@ -219,7 +219,7 @@ extern "C" unsigned long long sub_140e1b3a0(Struct_140e1b3a0_self* self, GFxLoad
             push(&off, v);
             GFxLogBase_LogParse_634c0(s, str_offset, (int)k, off.data[k]);
         }
-        GArrayDataBase_GPtr_GFxShapeBase_Resize(&self->unk30, count);
+        GArrayDataBase_GPtr_GFxShapeBase_Resize(&self->glyphs, count);
         if (ok) {
             for (long long i = 0; i < count; ++i) {
                 int at = base + off.data[i];
@@ -230,7 +230,7 @@ extern "C" unsigned long long sub_140e1b3a0(Struct_140e1b3a0_self* self, GFxLoad
                 if (shape) GFxResource_Release_2b2b0(shape);
             }
         } else {
-            self->unk1C |= 0x1000;
+            self->fontFlags |= 0x1000;
         }
         release_array(off.data);
         return 0;
@@ -239,7 +239,7 @@ extern "C" unsigned long long sub_140e1b3a0(Struct_140e1b3a0_self* self, GFxLoad
 
     // DefineFont2 / DefineFont3
     GFxLogBase_LogParse_634c0(s, *tag != 0x30 ? str_readingDefineFont3 : str_readingDefineFont2);
-    unsigned* flags = &self->unk1C;
+    unsigned* flags = &self->fontFlags;
     bool hasLayout = GFxStream_ReadUInt((char*)s, 1) != 0;
     *flags = hasLayout ? *flags | 0x2000 : *flags & ~0x2000u;
     unsigned shiftJis = GFxStream_ReadUInt((char*)s, 1);
@@ -284,11 +284,11 @@ extern "C" unsigned long long sub_140e1b3a0(Struct_140e1b3a0_self* self, GFxLoad
     }
     for (unsigned k = 1; k < count; ++k) push(&off, wideOffsets ? rd32((char*)s) : rd16((char*)s));
     int codeOffset = wideOffsets ? rd32((char*)s) : rd16((char*)s);
-    GArrayDataBase_GPtr_GFxShapeBase_Resize(&self->unk30, glyphs);
+    GArrayDataBase_GPtr_GFxShapeBase_Resize(&self->glyphs, glyphs);
 
     if (ok) {
         int type = *tag == 0x30 ? 0x16 : *tag;
-        if (hasLayout) GArrayData_Resize_1ef10(&self->unk50, glyphs);
+        if (hasLayout) GArrayData_Resize_1ef10(&self->advanceTable, glyphs);
         for (unsigned long long i = 0; i < glyphs; ++i) {
             GFxStream_SetPosition((char*)s, off.data[i] + base);
             int end = i + 1 >= glyphs ? codeOffset : off.data[i + 1];
@@ -297,14 +297,14 @@ extern "C" unsigned long long sub_140e1b3a0(Struct_140e1b3a0_self* self, GFxLoad
             if (hasLayout) {
                 float r[4] = {0, 0, 0, 0};  // glyph bounds {x0, y0, x1, y1}
                 (*(void (**)(void*, float*))(*(char**)shape + 0x28))(shape, r);
-                Struct_140e1b3a0_e* e = (Struct_140e1b3a0_e*)(self->unk50)[i].unk00;
+                Struct_140e1b3a0_e* e = (Struct_140e1b3a0_e*)(self->advanceTable)[i].unk00;
                 if (r[2] >= r[0] && r[3] >= r[1]) {
-                    e->unk04 = (short)(int)(r[0] * 20.0f);
-                    e->unk06 = (short)(int)(r[1] * 20.0f);
-                    e->unk08 = (short)(int)((r[2] - r[0]) * 20.0f);
-                    e->unk0A = (short)(int)((r[3] - r[1]) * 20.0f);
+                    e->left = (short)(int)(r[0] * 20.0f);
+                    e->top = (short)(int)(r[1] * 20.0f);
+                    e->width = (short)(int)((r[2] - r[0]) * 20.0f);
+                    e->height = (short)(int)((r[3] - r[1]) * 20.0f);
                 } else {
-                    *(unsigned long long*)&e->unk04 = 0;
+                    *(unsigned long long*)&e->left = 0;
                 }
             }
             if (shape) GFxResource_Release_2b2b0(shape);
@@ -326,29 +326,29 @@ extern "C" unsigned long long sub_140e1b3a0(Struct_140e1b3a0_self* self, GFxLoad
 
     if (hasLayout) {
         float scale = *tag == 0x4b ? 0.05f : 1.0f;
-        self->unk10 = (float)(short)rd16((char*)s) * scale;  // ascent
-        self->unk14 = (float)(short)rd16((char*)s) * scale;  // descent
-        self->unk18 = (float)(short)rd16((char*)s) * scale;  // leading
+        self->ascent = (float)(short)rd16((char*)s) * scale;  // ascent
+        self->descent = (float)(short)rd16((char*)s) * scale;  // descent
+        self->leading = (float)(short)rd16((char*)s) * scale;  // leading
         if (GFxStream_IsVerboseParse((char*)s))
-            GFxLogBase_LogParse_634c0(s, str_AscentDescentLeading, (int)self->unk10, (int)self->unk14,
-                                      (int)self->unk18);
-        unsigned long long n = self->unk58;
-        if (n != self->unk38) {
-            GArrayData_Resize_1ef10(&self->unk50, self->unk38);
-            n = self->unk58;
+            GFxLogBase_LogParse_634c0(s, str_AscentDescentLeading, (int)self->ascent, (int)self->descent,
+                                      (int)self->leading);
+        unsigned long long n = self->advanceCount;
+        if (n != self->glyphCount) {
+            GArrayData_Resize_1ef10(&self->advanceTable, self->glyphCount);
+            n = self->advanceCount;
         }
         for (unsigned long long i = 0; i < n; ++i) {
-            char* e = (char*)(self->unk50)[i].unk00;
+            char* e = (char*)(self->advanceTable)[i].unk00;
             *(float*)e = (float)(int)rd16((char*)s) * scale;  // advance
         }
         float bounds[4] = {0, 0, 0, 0};  // the per-glyph bounds RECTs are read and dropped
-        for (unsigned long long c = self->unk38; c; --c) GFxStream_ReadRect((char*)s, bounds);
+        for (unsigned long long c = self->glyphCount; c; --c) GFxStream_ReadRect((char*)s, bounds);
         unsigned kerning = rd16((char*)s);
         if (GFxStream_IsVerboseParse((char*)s)) GFxLogBase_LogParse_634c0(s, str_KerningCount, kerning);
         for (unsigned k = 0; k < kerning; ++k) {
             if (tell((char*)s) >= tag[3] + tag[2]) {
                 char* name = (char*)self->name;
-                GFxLogBase_GFxStream_LogError((char*)s, (long long)str_ErrorCorruptedFileKerningTableOfTheFont, (s->unk30 & ~3ull) + 0xc,
+                GFxLogBase_GFxStream_LogError((char*)s, (long long)str_ErrorCorruptedFileKerningTableOfTheFont, (s->fileName & ~3ull) + 0xc,
                                               name ? name : "<noname>");
                 break;
             }
@@ -368,7 +368,7 @@ extern "C" unsigned long long sub_140e1b3a0(Struct_140e1b3a0_self* self, GFxLoad
             unsigned long long h = (unsigned long long)(key & 0xff) +
                                    K * (((key >> 8) & 0xff) + K * (((key >> 16) & 0xff) + K * (key >> 24))) -
                                    0x476F700348970FFBull;
-            GHashSetBase_Add_17900((long long*)&self->unk68, (long long)&self->unk68, (long long)entry, h);
+            GHashSetBase_Add_17900((long long*)&self->kerningPairs, (long long)&self->kerningPairs, (long long)entry, h);
         }
     }
     release_array(off.data);

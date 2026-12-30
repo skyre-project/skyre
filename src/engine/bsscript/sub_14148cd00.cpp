@@ -15,7 +15,7 @@ namespace {
 // Struct_14148cd00_candidate: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14148cd00_candidate {
     unsigned char _pad_0[0x18];
-    char* unk18;  // 18
+    char* next;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14148cd00_candidate) == 0x20, "Struct_14148cd00_candidate layout");
 }
@@ -24,7 +24,7 @@ namespace {
 // Struct_14148cd00_it: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14148cd00_it {
     unsigned char _pad_0[0x18];
-    char* unk18;  // 18
+    char* next;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14148cd00_it) == 0x20, "Struct_14148cd00_it layout");
 }
@@ -32,9 +32,9 @@ static_assert(sizeof(Struct_14148cd00_it) == 0x20, "Struct_14148cd00_it layout")
 namespace {
 // Struct_14148cd00_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14148cd00_node {
-    unsigned long long unk00;           // 00
-    unsigned char unk08[0x10];          // 08  src: SHAPE (embedded object: address only)
-    char* unk18;                        // 18
+    unsigned long long key;           // 00  src: GUESS (medium)
+    unsigned char variable[0x10];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    char* next;                        // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14148cd00_node) == 0x20, "Struct_14148cd00_node layout");
 }
@@ -56,10 +56,10 @@ namespace {
 // Struct_14148cd00_bucket: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14148cd00_bucket {
     unsigned long long keyVal;           // 00  src: GUESS (low)
-    int unk08;                          // 08
+    int valueType;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     void* refHandle;                        // 10  src: GUESS (medium)
-    Struct_14148cd00_bucket* unk18;     // 18
+    Struct_14148cd00_bucket* next;     // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14148cd00_bucket) == 0x20, "Struct_14148cd00_bucket layout");
 }
@@ -67,7 +67,7 @@ static_assert(sizeof(Struct_14148cd00_bucket) == 0x20, "Struct_14148cd00_bucket 
 namespace {
 // Struct_14148cd00_value: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14148cd00_value {
-    int unk00;  // 00
+    int valueType;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
     void* refHandle;  // 08  src: GUESS (low)
 };
@@ -94,14 +94,14 @@ extern "C" char sub_14148cd00(clib::BSTScatterTableBody* map /* src: GUESS (medi
         unsigned long long keyVal = *key;  // src: GUESS (medium)
         int mask = map->capacity - 1;  // src: GUESS (medium)
         Struct_14148cd00_bucket* bucket = (Struct_14148cd00_bucket*)&((Struct_Holder_cap_el*)buckets)[(hash & (unsigned)mask)];  // src: GUESS (medium)
-        if (bucket->unk18) {
+        if (bucket->next) {
             Struct_14148cd00_node* node = (Struct_14148cd00_node*)&((Struct_Holder_cap_el*)buckets)[(hash & (unsigned)(map->capacity - 1))];  // src: GUESS (medium)
             do {
-                if (node->unk00 == keyVal) {
-                    Variant_assign_const_Variant(&node->unk08, value);
+                if (node->key == keyVal) {
+                    Variant_assign_const_Variant(&node->variable, value);
                     return 1;
                 }
-                node = (Struct_14148cd00_node*)node->unk18;
+                node = (Struct_14148cd00_node*)node->next;
             } while ((char*)node != (char*)map->sentinel);
             int count = map->free;  // src: GUESS (medium)
             Struct_14148cd00_bucket* freeNode = 0;  // src: GUESS (medium)
@@ -115,7 +115,7 @@ extern "C" char sub_14148cd00(clib::BSTScatterTableBody* map /* src: GUESS (medi
                 candidate = (Struct_14148cd00_candidate*)ARRAY_ELEMENT(Struct_Holder_cap_el, buckets, ((unsigned)mask & (freeIdx - 1)));
                 freeIdx = (unsigned)mask & (freeIdx - 1);
                 map->good = freeIdx;
-                if (candidate->unk18)
+                if (candidate->next)
                     candidate = (Struct_14148cd00_candidate*)freeNode;
                 freeNode = (Struct_14148cd00_bucket*)candidate;
             } while (!candidate);
@@ -123,21 +123,21 @@ extern "C" char sub_14148cd00(clib::BSTScatterTableBody* map /* src: GUESS (medi
             BSCRC32_CRC_8Bytes(&hashOut2, bucket->keyVal);
             Struct_14148cd00_prevBucket* prevBucket = (Struct_14148cd00_prevBucket*)&((Struct_Holder_cap_el*)buckets)[(hashOut2 & (unsigned)(map->capacity - 1))];  // src: GUESS (medium)
             if ((char*)bucket == (char*)prevBucket) {
-                char* next = (char*)bucket->unk18;  // src: GUESS (medium)
+                char* next = (char*)bucket->next;  // src: GUESS (medium)
                 freeNode->keyVal = *key;
-                bool isRefcounted = value->unk00 == 1;  // src: GUESS (medium)
-                freeNode->unk08 = value->unk00;
+                bool isRefcounted = value->valueType == 1;  // src: GUESS (medium)
+                freeNode->valueType = value->valueType;
                 freeNode->refHandle = value->refHandle;
                 if (isRefcounted) {
                     volatile long* refHandle = (volatile long*)value->refHandle;  // src: GUESS (medium)
                     if (refHandle)
                         _InterlockedIncrement(refHandle);
                 }
-                *(char**)&freeNode->unk18 = next;
-                bucket->unk18 = freeNode;
+                *(char**)&freeNode->next = next;
+                bucket->next = freeNode;
             } else {
                 Struct_14148cd00_it* it;  // src: GUESS (medium)
-                for (it = (Struct_14148cd00_it*)prevBucket->freeNode; (char*)it != (char*)bucket; it = (Struct_14148cd00_it*)it->unk18)
+                for (it = (Struct_14148cd00_it*)prevBucket->freeNode; (char*)it != (char*)bucket; it = (Struct_14148cd00_it*)it->next)
                     prevBucket = (Struct_14148cd00_prevBucket*)it;
                 // retail movups (8-aligned heap entries): unaligned copy
                 _mm_storeu_si128((__m128i*)freeNode, _mm_loadu_si128((const __m128i*)bucket));
@@ -145,28 +145,28 @@ extern "C" char sub_14148cd00(clib::BSTScatterTableBody* map /* src: GUESS (medi
                 prevBucket->freeNode = (char*)freeNode;
                 char* head = (char*)map->sentinel;  // src: GUESS (medium)
                 bucket->keyVal = *key;
-                bool isRefcounted = value->unk00 == 1;  // src: GUESS (low)
-                bucket->unk08 = value->unk00;
+                bool isRefcounted = value->valueType == 1;  // src: GUESS (low)
+                bucket->valueType = value->valueType;
                 bucket->refHandle = value->refHandle;
                 if (isRefcounted) {
                     volatile long* refHandle = (volatile long*)value->refHandle;  // src: GUESS (low)
                     if (refHandle)
                         _InterlockedIncrement(refHandle);
                 }
-                *(char**)&bucket->unk18 = head;
+                *(char**)&bucket->next = head;
             }
         } else {
             char* head2 = (char*)map->sentinel;  // src: GUESS (medium)
             bucket->keyVal = keyVal;
-            bool isRefcounted = value->unk00 == 1;  // src: GUESS (low)
-            bucket->unk08 = value->unk00;
+            bool isRefcounted = value->valueType == 1;  // src: GUESS (low)
+            bucket->valueType = value->valueType;
             bucket->refHandle = value->refHandle;
             if (isRefcounted) {
                 volatile long* refHandle = (volatile long*)value->refHandle;  // src: GUESS (low)
                 if (refHandle)
                     _InterlockedIncrement(refHandle);
             }
-            *(char**)&bucket->unk18 = head2;
+            *(char**)&bucket->next = head2;
             --*(int*)&map->free;
         }
         return 1;

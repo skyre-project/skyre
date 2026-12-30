@@ -8,13 +8,13 @@
 namespace {
 // Struct_1415b9020_state: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415b9020_state {
-    unsigned long long unk00;  // 00
+    unsigned long long totalLength;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned long long unk10;           // 10
     unsigned long long unk18;           // 18
     unsigned long long unk20;           // 20
     unsigned long long unk28;           // 28
-    unsigned long long unk30;           // 30
+    unsigned long long tailBuffer;           // 30  src: GUESS (medium)
     unsigned long long unk38;           // 38
     unsigned long long unk40;           // 40
     unsigned long long unk48;           // 48
@@ -34,7 +34,7 @@ __forceinline unsigned long long xxh_round(unsigned long long acc, unsigned long
 
 extern "C" long long sub_1415b9020(Struct_1415b9020_state* state /* src: GUESS (medium) */, const unsigned char* input /* src: GUESS (medium) */, size_t length /* src: GUESS (medium) */) {
     // state+0x00: total input length (64-bit)
-    state->unk00 += length;
+    state->totalLength += length;
     const unsigned char* inputEnd = input + length;  // src: GUESS (high)
     unsigned int length32 = length;  // src: GUESS (high)
     // state+0x50: number of bytes buffered in the 32-byte tail buffer at state+0x30
@@ -45,7 +45,7 @@ extern "C" long long sub_1415b9020(Struct_1415b9020_state* state /* src: GUESS (
             // complete the buffered block first
             memcpy((char*)state + bufferedLen + 0x30, input, (unsigned int)(0x20 - bufferedLen));
             unsigned int fill = 0x20 - state->bufferedLength;  // src: GUESS (medium)
-            state->unk10 = xxh_round(state->unk10, state->unk30);
+            state->unk10 = xxh_round(state->unk10, state->tailBuffer);
             state->unk18 = xxh_round(state->unk18, state->unk38);
             state->unk20 = xxh_round(state->unk20, state->unk40);
             state->unk28 = xxh_round(state->unk28, state->unk48);
@@ -74,7 +74,7 @@ extern "C" long long sub_1415b9020(Struct_1415b9020_state* state /* src: GUESS (
         }
         // stash the remaining tail (< 32 bytes) for the next call
         if (cur < inputEnd) {
-            memcpy(&state->unk30, cur, inputEnd - cur);
+            memcpy(&state->tailBuffer, cur, inputEnd - cur);
             state->bufferedLength = inputEnd - cur;
         }
         return 0;

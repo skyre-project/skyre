@@ -26,7 +26,7 @@ namespace {
 // Struct_1405152e0_q_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405152e0_q_2 {
     unsigned char _pad_0[0x68];
-    void* unk68;  // 68
+    void* head;  // 68  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405152e0_q_2) == 0x70, "Struct_1405152e0_q_2 layout");
 }
@@ -34,7 +34,7 @@ static_assert(sizeof(Struct_1405152e0_q_2) == 0x70, "Struct_1405152e0_q_2 layout
 namespace {
 // Struct_1405152e0_a1_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405152e0_a1_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char queue[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_8[0x10];
 };
 static_assert(sizeof(Struct_1405152e0_a1_el) == 0x18, "Struct_1405152e0_a1_el layout");
@@ -44,8 +44,8 @@ namespace {
 // Struct_1405152e0_q: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405152e0_q {
     unsigned char _pad_0[0x60];
-    unsigned char unk60[0x10];          // 60  src: SHAPE (embedded object: address only)
-    void* unk70;                        // 70
+    unsigned char lock[0x10];          // 60  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    void* tail;                        // 70  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405152e0_q) == 0x78, "Struct_1405152e0_q layout");
 }
@@ -63,8 +63,8 @@ namespace {
 // Struct_1405152e0_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405152e0_a3 {
     unsigned char _pad_0[0x10];
-    long long unk10;                    // 10
-    unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
+    long long taskNode;                    // 10  src: GUESS (medium)
+    unsigned char next[0x8];           // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405152e0_a3) == 0x20, "Struct_1405152e0_a3 layout");
 }
@@ -176,7 +176,7 @@ extern "C" int sub_1405152e0(Struct_1405137e0* loaderQueue /* src: GUESS (medium
                 }
                 allocated = true;
                 _mm_mfence();
-                queuedEntry->unk10 = prevPtr;
+                queuedEntry->taskNode = prevPtr;
                 __assume(prevPtr != 0);
                 new ((void*)prevPtr) TaskNode(taskHandle, (void* const*)&tmpStr.data);
             }
@@ -184,15 +184,15 @@ extern "C" int sub_1405152e0(Struct_1405137e0* loaderQueue /* src: GUESS (medium
 
         if (allocated) {
             uint32_t qIdx = (loaderQueue->unk120 + (uint32_t)queueOffset) & 7;
-            Struct_1405152e0_q* q = (Struct_1405152e0_q*)((Struct_1405152e0_a1_el*)loaderQueue)[(uint64_t)qIdx].unk00;
+            Struct_1405152e0_q* q = (Struct_1405152e0_q*)((Struct_1405152e0_a1_el*)loaderQueue)[(uint64_t)qIdx].queue;
             if (queuedEntry) {
-                while (_InterlockedCompareExchange((volatile long*)&q->unk60, 1, 0) != 0) {
+                while (_InterlockedCompareExchange((volatile long*)&q->lock, 1, 0) != 0) {
                     Sleep(0);
                 }
                 _mm_mfence();
-                *(char**)q->unk70 = (char*)queuedEntry;
-                q->unk70 = &queuedEntry->unk18;
-                *(volatile int32_t*)q->unk60 = 0;
+                *(char**)q->tail = (char*)queuedEntry;
+                q->tail = &queuedEntry->next;
+                *(volatile int32_t*)q->lock = 0;
                 _mm_mfence();
             }
             return res;
@@ -204,24 +204,24 @@ extern "C" int sub_1405152e0(Struct_1405137e0* loaderQueue /* src: GUESS (medium
             idx = loaderQueue->unk120;
         } while (_InterlockedCompareExchange((volatile long*)&loaderQueue->unk120, (idx + 1) & 7, idx) != idx);
 
-        Struct_1405152e0_q* q = (Struct_1405152e0_q*)((Struct_1405152e0_a1_el*)loaderQueue)[(uint64_t)(uint32_t)idx].unk00;
+        Struct_1405152e0_q* q = (Struct_1405152e0_q*)((Struct_1405152e0_a1_el*)loaderQueue)[(uint64_t)(uint32_t)idx].queue;
         Opaque_1405152e0_head* head = nullptr;
         void** tail = nullptr;
         bool popped = false;
 
-        while (_InterlockedCompareExchange((volatile long*)&q->unk60, 1, 0) != 0) {
+        while (_InterlockedCompareExchange((volatile long*)&q->lock, 1, 0) != 0) {
             Sleep(0);
         }
         _mm_mfence();
-        void** qHead = &((Struct_1405152e0_q_2*)q)->unk68;
+        void** qHead = &((Struct_1405152e0_q_2*)q)->head;
         if (*qHead) {
             head = (Opaque_1405152e0_head*)*qHead;
-            tail = (void**)q->unk70;
+            tail = (void**)q->tail;
             *qHead = nullptr;
-            q->unk70 = qHead;
+            q->tail = qHead;
             popped = true;
         }
-        *(volatile int32_t*)q->unk60 = 0;
+        *(volatile int32_t*)q->lock = 0;
         _mm_mfence();
 
         if (!popped)
@@ -231,18 +231,18 @@ extern "C" int sub_1405152e0(Struct_1405137e0* loaderQueue /* src: GUESS (medium
         void** moreTail = nullptr;
         for (;;) {
             bool morePopped = false;
-            while (_InterlockedCompareExchange((volatile long*)&q->unk60, 1, 0) != 0) {
+            while (_InterlockedCompareExchange((volatile long*)&q->lock, 1, 0) != 0) {
                 Sleep(0);
             }
             _mm_mfence();
             if (*qHead) {
                 moreHead = (Opaque_1405152e0_head*)*qHead;
-                moreTail = (void**)q->unk70;
+                moreTail = (void**)q->tail;
                 *qHead = nullptr;
-                q->unk70 = qHead;
+                q->tail = qHead;
                 morePopped = true;
             }
-            *(volatile int32_t*)q->unk60 = 0;
+            *(volatile int32_t*)q->lock = 0;
             _mm_mfence();
 
             if (!morePopped)
@@ -251,7 +251,7 @@ extern "C" int sub_1405152e0(Struct_1405137e0* loaderQueue /* src: GUESS (medium
             tail = moreTail;
         }
 
-        ((void* (*)(long long, void**, char**))SortLinkedListByKey_12330)((long long)&q->unk60, (void**)&head, (char**)(&holderRef));
+        ((void* (*)(long long, void**, char**))SortLinkedListByKey_12330)((long long)&q->lock, (void**)&head, (char**)(&holderRef));
         Struct_1405152e0_cur* cur = (Struct_1405152e0_cur*)head;
         if (cur) {
             do {

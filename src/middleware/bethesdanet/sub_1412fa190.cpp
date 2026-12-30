@@ -8,7 +8,7 @@ namespace {
 // Struct_1412fa190_head: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412fa190_head {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* root;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412fa190_head) == 0x10, "Struct_1412fa190_head layout");
 }
@@ -17,13 +17,13 @@ namespace {
 // Struct_1412fa190_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412fa190_a1 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;           // 08
-    unsigned char unk10;                // 10
+    unsigned long long firstLength;           // 08  src: GUESS (medium)
+    unsigned char firstChars;                // 10  src: GUESS (medium)
     unsigned char _pad_11[0xFF];
-    unsigned char unk110[0xD8];         // 110  src: SHAPE (embedded object: address only)
+    unsigned char secondString[0xD8];         // 110  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned int unk1E8;                // 1E8
     unsigned char _pad_1EC[0x4];
-    unsigned char unk1F0[0xD8];         // 1F0  src: SHAPE (embedded object: address only)
+    unsigned char thirdString[0xD8];         // 1F0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned int unk2C8;                // 2C8
     unsigned char _pad_2CC[0x4];
     unsigned char unk2D0[0xB0];         // 2D0  src: SHAPE (embedded object: address only)
@@ -41,7 +41,7 @@ struct Struct_1412fa190_a1 {
     unsigned char unk1873;              // 1873
     unsigned char unk1874;              // 1874
     unsigned char _pad_1875[0x3];
-    unsigned char unk1878[0x10];        // 1878  src: SHAPE (embedded object: address only)
+    unsigned char entryMap[0x10];        // 1878  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char unk1888;              // 1888
     unsigned char _pad_1889[0x7];
 };
@@ -52,16 +52,16 @@ namespace {
 // Struct_1412fa190_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412fa190_a2 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;           // 08
-    unsigned char unk10;                // 10
+    unsigned long long firstLength;           // 08  src: GUESS (medium)
+    unsigned char firstChars;                // 10  src: GUESS (medium)
     unsigned char _pad_11[0x107];
-    unsigned long long unk118;          // 118
-    unsigned char unk120;               // 120
+    unsigned long long secondLength;          // 118  src: GUESS (medium)
+    unsigned char secondChars;               // 120  src: GUESS (medium)
     unsigned char _pad_121[0xC7];
     unsigned int unk1E8;  // 1E8
     unsigned char _pad_1EC[0xC];
-    unsigned long long unk1F8;          // 1F8
-    unsigned char unk200;               // 200
+    unsigned long long thirdLength;          // 1F8  src: GUESS (medium)
+    unsigned char thirdChars;               // 200  src: GUESS (medium)
     unsigned char _pad_201[0xC7];
     unsigned int unk2C8;  // 2C8
     unsigned char _pad_2CC[0xC];
@@ -84,7 +84,7 @@ struct Struct_1412fa190_a2 {
     unsigned char unk1873;              // 1873
     unsigned char unk1874;              // 1874
     unsigned char _pad_1875[0x3];
-    unsigned char unk1878[0x10];        // 1878  src: SHAPE (embedded object: address only)
+    unsigned char entryMap[0x10];        // 1878  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char unk1888;              // 1888
     unsigned char _pad_1889[0x7];
 };
@@ -95,8 +95,8 @@ namespace {
 // Struct_1412fa190_s1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412fa190_s1 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;           // 08
-    unsigned char unk10;                // 10
+    unsigned long long length;           // 08  src: GUESS (medium)
+    unsigned char chars;                // 10  src: GUESS (medium)
     unsigned char _pad_11[0x7];
 };
 static_assert(sizeof(Struct_1412fa190_s1) == 0x18, "Struct_1412fa190_s1 layout");
@@ -106,8 +106,8 @@ namespace {
 // Struct_1412fa190_s2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412fa190_s2 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;           // 08
-    unsigned char unk10;                // 10
+    unsigned long long length;           // 08  src: GUESS (medium)
+    unsigned char chars;                // 10  src: GUESS (medium)
     unsigned char _pad_11[0x7];
 };
 static_assert(sizeof(Struct_1412fa190_s2) == 0x18, "Struct_1412fa190_s2 layout");
@@ -117,8 +117,8 @@ namespace {
 // Struct_1412fa190_s3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412fa190_s3 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;           // 08
-    unsigned char unk10;                // 10
+    unsigned long long length;           // 08  src: GUESS (medium)
+    unsigned char chars;                // 10  src: GUESS (medium)
     unsigned char _pad_11[0x7];
 };
 static_assert(sizeof(Struct_1412fa190_s3) == 0x18, "Struct_1412fa190_s3 layout");
@@ -128,8 +128,8 @@ namespace {
 // Struct_1412fa190_s4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412fa190_s4 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;           // 08
-    unsigned char unk10;                // 10
+    unsigned long long length;           // 08  src: GUESS (medium)
+    unsigned char chars;                // 10  src: GUESS (medium)
     unsigned char _pad_11[0x7];
 };
 static_assert(sizeof(Struct_1412fa190_s4) == 0x18, "Struct_1412fa190_s4 layout");
@@ -157,40 +157,40 @@ struct EhGuard {
 extern "C" char* sub_1412fa190(Struct_1412fa190_a1* dest /* src: GUESS (high) */, Struct_1412fa190_a2* source /* src: GUESS (high) */) {
     EhGuard g;
 
-    dest->unk08 = 0;
-    dest->unk10 = 0;
-    FixedString_Append_59dd0((char*)dest, (char*)&source->unk10, source->unk08);
-    source->unk08 = 0;
-    source->unk10 = 0;
+    dest->firstLength = 0;
+    dest->firstChars = 0;
+    FixedString_Append_59dd0((char*)dest, (char*)&source->firstChars, source->firstLength);
+    source->firstLength = 0;
+    source->firstChars = 0;
 
-    Struct_1412fa190_s1* s1 = (Struct_1412fa190_s1*)&dest->unk110;
-    s1->unk08 = 0;
-    s1->unk10 = 0;
-    FixedString_Append_5a110(s1, (char*)&source->unk120, source->unk118);
-    source->unk118 = 0;
-    source->unk120 = 0;
+    Struct_1412fa190_s1* s1 = (Struct_1412fa190_s1*)&dest->secondString;
+    s1->length = 0;
+    s1->chars = 0;
+    FixedString_Append_5a110(s1, (char*)&source->secondChars, source->secondLength);
+    source->secondLength = 0;
+    source->secondChars = 0;
 
     dest->unk1E8 = source->unk1E8;
 
-    Struct_1412fa190_s2* s2 = (Struct_1412fa190_s2*)&dest->unk1F0;
-    s2->unk08 = 0;
-    s2->unk10 = 0;
-    FixedString_Append_5a110(s2, (char*)&source->unk200, source->unk1F8);
-    source->unk1F8 = 0;
-    source->unk200 = 0;
+    Struct_1412fa190_s2* s2 = (Struct_1412fa190_s2*)&dest->thirdString;
+    s2->length = 0;
+    s2->chars = 0;
+    FixedString_Append_5a110(s2, (char*)&source->thirdChars, source->thirdLength);
+    source->thirdLength = 0;
+    source->thirdChars = 0;
 
     dest->unk2C8 = source->unk2C8;
 
     Struct_1412fa190_s3* s3 = (Struct_1412fa190_s3*)&dest->unk2D0;
-    s3->unk08 = 0;
-    s3->unk10 = 0;
+    s3->length = 0;
+    s3->chars = 0;
     FixedString_159_Append((char*)s3, (char*)&source->unk2E0, source->unk2D8);
     source->unk2D8 = 0;
     source->unk2E0 = 0;
 
     Struct_1412fa190_s4* s4 = (Struct_1412fa190_s4*)&dest->unk380;
-    s4->unk08 = 0;
-    s4->unk10 = 0;
+    s4->length = 0;
+    s4->chars = 0;
     FixedString_Append_59ee0((char*)s4, (char*)&source->unk390, source->unk388);
     source->unk388 = 0;
     source->unk390 = 0;
@@ -208,11 +208,11 @@ extern "C" char* sub_1412fa190(Struct_1412fa190_a1* dest /* src: GUESS (high) */
     dest->unk1873 = source->unk1873;
     dest->unk1874 = source->unk1874;
 
-    uint64_t* t1 = (uint64_t*)&dest->unk1878;
-    uint64_t* t2 = (uint64_t*)&source->unk1878;
+    uint64_t* t1 = (uint64_t*)&dest->entryMap;
+    uint64_t* t2 = (uint64_t*)&source->entryMap;
     if (t1 != t2) {
         Struct_1412fa190_head* head = (Struct_1412fa190_head*)*t1;
-        std_Tree_Erase_ff3f0(t1, head->unk08);
+        std_Tree_Erase_ff3f0(t1, head->root);
         *(uint64_t*)(*t1 + 0x8) = (uint64_t)head;
         *(uint64_t*)(*t1 + 0x0) = (uint64_t)head;
         *(uint64_t*)(*t1 + 0x10) = (uint64_t)head;

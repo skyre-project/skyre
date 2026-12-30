@@ -28,7 +28,7 @@ namespace {
 // Struct_14088e5b0_unk6A0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14088e5b0_unk6A0 {
     unsigned char _pad_0[0x158];
-    char* unk158;  // 158
+    char* behaviorContext;  // 158  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14088e5b0_unk6A0) == 0x160, "Struct_14088e5b0_unk6A0 layout");
 }
@@ -44,7 +44,7 @@ namespace {
 // Struct_14088e5b0_t: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14088e5b0_t {
     unsigned char _pad_0[0x158];
-    Struct_14088e5b0_unk158* unk158;  // 158
+    Struct_14088e5b0_unk158* behaviorContext;  // 158  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14088e5b0_t) == 0x160, "Struct_14088e5b0_t layout");
 }
@@ -52,9 +52,9 @@ namespace {
 // Struct_14088e5b0_candidateList: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14088e5b0_candidateList {
     unsigned char _pad_0[0x20];
-    void* unk20;  // 20
+    void* members;  // 20  src: GUESS (medium)
     unsigned char _pad_28[0x8];
-    unsigned int unk30;  // 30
+    unsigned int memberCount;  // 30  src: GUESS (medium)
     unsigned char _pad_34[0x4];
 };
 static_assert(sizeof(Struct_14088e5b0_candidateList) == 0x38, "Struct_14088e5b0_candidateList layout");
@@ -74,10 +74,10 @@ namespace {
 // Struct_14088e5b0_ctx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14088e5b0_ctx {
     unsigned char _pad_0[0x28];
-    unsigned int unk28;                 // 28
-    unsigned int unk2C;                 // 2C
+    unsigned int attackerHandle;                 // 28  src: GUESS (medium)
+    unsigned int targetHandle;                 // 2C  src: GUESS (medium)
     unsigned char _pad_30[0x98];
-    unsigned int unkC8;  // C8
+    unsigned int isActorCached;  // C8  src: GUESS (medium)
     unsigned char _pad_CC[0x4];
     void* primaryRef;                        // D0  src: GUESS (low)
     void* secondaryRef;                        // D8  src: GUESS (low)
@@ -225,15 +225,15 @@ void CombatBehaviorFindAllyAttackLocation::Enter() {
     CombatBehaviorFindAllyAttackLocation* outHandle /* src: GUESS (medium) */ = this;
     ModuleTlsBlock* tls_base = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[_tls_index];
     Struct_14088e5b0_t* tls_obj = (Struct_14088e5b0_t*)tls_base->unk6A0;
-    Struct_14088e5b0_ctx* ctx = (tls_obj->unk158)->unk20;
+    Struct_14088e5b0_ctx* ctx = (tls_obj->behaviorContext)->unk20;
 
     unsigned int h1_val;  // src: GUESS (medium)
     Actor* primaryRef;  // src: GUESS (medium) [retyped primaryRef -> Actor: GUESS (confidence: medium), read off the code]
-    if (ctx->unkC8 != 0) {
+    if (ctx->isActorCached != 0) {
         primaryRef = (Actor*)ctx->primaryRef;
         h1_val = 0;
     } else {
-        h1_val = ctx->unk28;
+        h1_val = ctx->attackerHandle;
         primaryRef = nullptr;
     }
 
@@ -253,14 +253,14 @@ void CombatBehaviorFindAllyAttackLocation::Enter() {
     }
     Actor* primaryRef_copy = primaryRef;  // src: GUESS (medium)
 
-    Struct_14088e5b0_ctx* ctx2 = (tls_obj->unk158)->unk20;  // src: GUESS (medium)
+    Struct_14088e5b0_ctx* ctx2 = (tls_obj->behaviorContext)->unk20;  // src: GUESS (medium)
     unsigned int h2_val;  // src: GUESS (medium)
     char* secondaryRef;  // src: GUESS (medium)
-    if (ctx2->unkC8 != 0) {
+    if (ctx2->isActorCached != 0) {
         secondaryRef = (char*)ctx2->secondaryRef;
         h2_val = 0;
     } else {
-        h2_val = ctx2->unk2C;
+        h2_val = ctx2->targetHandle;
         secondaryRef = nullptr;
     }
 
@@ -281,11 +281,11 @@ void CombatBehaviorFindAllyAttackLocation::Enter() {
 
     ScrapArrayScope scrap;
 
-    Struct_14088e5b0_ctxChain* ctxChain = (Struct_14088e5b0_ctxChain*)*(char***)(((Struct_14088e5b0_unk6A0*)tls_base->unk6A0)->unk158 + 0x20);  // src: GUESS (medium)
+    Struct_14088e5b0_ctxChain* ctxChain = (Struct_14088e5b0_ctxChain*)*(char***)(((Struct_14088e5b0_unk6A0*)tls_base->unk6A0)->behaviorContext + 0x20);  // src: GUESS (medium)
     Struct_14088e5b0_ctxChain* ctxChainSaved = ctxChain;  // src: GUESS (medium)
     Struct_14088e5b0_candidateList* candidateList = ctxChain->list;  // src: GUESS (medium)
 
-    if (((char*)ctxChain->unk08)[9] == 0 && candidateList->unk30 > 1u) {
+    if (((char*)ctxChain->unk08)[9] == 0 && candidateList->memberCount > 1u) {
         float max_dist = ctxChain->unk10->unk19C;  // src: GUESS (medium)
         float base_score = primaryRef->GetBoundRadius();  // src: GUESS (medium)
 
@@ -295,9 +295,9 @@ void CombatBehaviorFindAllyAttackLocation::Enter() {
         secondaryRef_copy->GetWorldLocation(pos2.coords);
 
         unsigned int idx = 0;  // src: GUESS (high)
-        if (candidateList->unk30 != 0) {
+        if (candidateList->memberCount != 0) {
             do {
-                unsigned int item_h = *(unsigned int*)((char*)candidateList->unk20 + idx * 12);  // src: GUESS (medium)
+                unsigned int item_h = *(unsigned int*)((char*)candidateList->members + idx * 12);  // src: GUESS (medium)
                 Actor* item_p = nullptr;  // src: GUESS (medium)
                 BSPointerHandleManagerInterface_GetSmartPointer_676c0(&item_h, (char**)&item_p);
                 Actor* candidateRef = item_p;  // src: GUESS (medium)
@@ -314,7 +314,7 @@ void CombatBehaviorFindAllyAttackLocation::Enter() {
                         if (attackDistSq <= max_dist * max_dist) {
                             if ((candidateRef->combatController != nullptr && ((char*)ctxChain->unk08)[9] != 0) ||
                                 Actor_Request360LOS(candidateRef, secondaryRef_copy, 1) != 0) {
-                                CombatController* cur_ctx = (CombatController*)(*(char**)(((Struct_14088e5b0_unk6A0*)tls_base->unk6A0)->unk158 + 0x20));  // src: GUESS (medium)
+                                CombatController* cur_ctx = (CombatController*)(*(char**)(((Struct_14088e5b0_unk6A0*)tls_base->unk6A0)->behaviorContext + 0x20));  // src: GUESS (medium)
                                 if (cur_ctx->CheckMovement((Struct_1408c78c0*)&item_pos, 0.0f) != 0) {
                                     float bonus = fCombatFindAllyAttackLocationAllyRadius;  // src: GUESS (low)
                                     float ix = *(float*)&item_pos.coords[0];  // src: GUESS (low)
@@ -350,7 +350,7 @@ void CombatBehaviorFindAllyAttackLocation::Enter() {
                     }
                 }
                 ++idx;
-            } while (idx < candidateList->unk30);
+            } while (idx < candidateList->memberCount);
             primaryRef = primaryRef_copy;
         }
     }

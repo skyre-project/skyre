@@ -31,7 +31,7 @@ namespace {
 // Struct_1415fff20_childAt58: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1415fff20_childAt58 {
     unsigned char _pad_0[0x9B];
-    unsigned char unk9B;  // 9B
+    unsigned char textAlpha;  // 9B  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415fff20_childAt58) == 0x9C, "Struct_1415fff20_childAt58 layout");
 }
@@ -50,7 +50,7 @@ namespace {
 // Struct_1415fff20_unkA0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1415fff20_unkA0 {
     unsigned char _pad_0[0x100];
-    unsigned long long unk100;  // 100
+    unsigned long long textureKey;  // 100  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415fff20_unkA0) == 0x108, "Struct_1415fff20_unkA0 layout");
 }
@@ -87,18 +87,18 @@ namespace {
 struct Struct_1415fff20_elem60c {
     void* unk00;  // 00
     unsigned char _pad_8[0x4];
-    float unk0C;  // 0C
+    float left;  // 0C  src: GUESS (medium)
     unsigned char _pad_10[0x4];
-    float unk14;  // 14
+    float right;  // 14  src: GUESS (medium)
     unsigned char _pad_18[0x40];
-    unsigned char unk58[0x18];          // 58
-    unsigned long long unk70;           // 70
-    unsigned char unk78[0x18];          // 78
-    unsigned long long unk90;           // 90
-    unsigned int unk98;                 // 98
+    unsigned char text[0x18];          // 58  src: GUESS (medium)
+    unsigned long long textCapacity;           // 70  src: GUESS (medium)
+    unsigned char upperText[0x18];          // 78  src: GUESS (medium)
+    unsigned long long upperTextCapacity;           // 90  src: GUESS (medium)
+    unsigned int textStyle;                 // 98  src: GUESS (medium)
     unsigned char _pad_9C[0x3C];
-    void* unkD8;                        // D8
-    unsigned char unkE0;                // E0
+    void* textLayout;                        // D8  src: GUESS (low)
+    unsigned char isUpperCase;                // E0  src: GUESS (medium)
     unsigned char _pad_E1[0x7];
 };
 static_assert(sizeof(Struct_1415fff20_elem60c) == 0xE8, "Struct_1415fff20_elem60c layout");
@@ -109,9 +109,9 @@ namespace {
 struct Struct_1415fff20_childAt68 {
     void* unk00;  // 00
     unsigned char _pad_8[0x90];
-    unsigned int unk98;  // 98
+    unsigned int textStyle;  // 98  src: GUESS (medium)
     unsigned char _pad_9C[0x3C];
-    void* unkD8;  // D8
+    void* textLayout;  // D8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415fff20_childAt68) == 0xE0, "Struct_1415fff20_childAt68 layout");
 }
@@ -121,10 +121,10 @@ namespace {
 struct Struct_1415fff20_elem80 {
     Struct_1415fff20_unk00_3* unk00;  // 00
     unsigned char _pad_8[0x4];
-    unsigned int unk0C;                 // 0C
-    unsigned int unk10;                 // 10
-    unsigned int unk14;                 // 14
-    unsigned int unk18;                 // 18
+    unsigned int left;                 // 0C  src: GUESS (medium)
+    unsigned int top;                 // 10  src: GUESS (medium)
+    unsigned int right;                 // 14  src: GUESS (medium)
+    unsigned int bottom;                 // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1415fff20_elem80) == 0x20, "Struct_1415fff20_elem80 layout");
@@ -163,12 +163,12 @@ namespace {
 // Struct_1415fff20_elem88: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415fff20_elem88 {
     void* unk00;                        // 00
-    unsigned char unk08;                // 08
+    unsigned char isVisible;                // 08  src: GUESS (medium)
     unsigned char _pad_9[0x3];
-    unsigned int unk0C;                 // 0C
-    unsigned int unk10;                 // 10
-    unsigned int unk14;                 // 14
-    unsigned int unk18;                 // 18
+    unsigned int left;                 // 0C  src: GUESS (medium)
+    unsigned int top;                 // 10  src: GUESS (medium)
+    unsigned int right;                 // 14  src: GUESS (medium)
+    unsigned int bottom;                 // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1415fff20_elem88) == 0x20, "Struct_1415fff20_elem88 layout");
@@ -311,7 +311,7 @@ void LoadOrderEntry::Update(float dt /* src: GUESS (medium) */) {
 
         UI_Text3* childAt58 = this->unk58;  // src: GUESS (medium) child element at 58
         uint8_t alpha = visible ? 0xFF : 0x7F;  // src: GUESS (medium) alpha byte
-        if (((Struct_1415fff20_childAt58*)childAt58)->unk9B != alpha) {
+        if (((Struct_1415fff20_childAt58*)childAt58)->textAlpha != alpha) {
             void* oldHandle = childAt58->debugText;  // src: GUESS (low)
             if (oldHandle)
                 GRefCountNTSImpl_Release(oldHandle);  // src: GUESS (low)
@@ -323,7 +323,7 @@ void LoadOrderEntry::Update(float dt /* src: GUESS (medium) */) {
 
         UI_Text3* childAt60 = this->unk60;  // src: GUESS (medium) child element at 60
         uint8_t alphaB = ((char*)this)[0x9] ? 0xFF : 0x7F;  // src: GUESS (medium) alpha byte
-        if (((Struct_1415fff20_childAt58*)childAt60)->unk9B != alphaB) {
+        if (((Struct_1415fff20_childAt58*)childAt60)->textAlpha != alphaB) {
             void* oldHandleB = childAt60->debugText;  // src: GUESS (low)
             if (oldHandleB)
                 GRefCountNTSImpl_Release(oldHandleB);  // src: GUESS (low)
@@ -335,7 +335,7 @@ void LoadOrderEntry::Update(float dt /* src: GUESS (medium) */) {
 
         UI_Text3* childAt68 = this->unk68;  // src: GUESS (medium) child element at 68
         uint8_t alphaC = ((char*)this)[0x9] ? 0xFF : 0x7F;  // src: GUESS (medium) alpha byte
-        if (((Struct_1415fff20_childAt58*)childAt68)->unk9B != alphaC) {
+        if (((Struct_1415fff20_childAt58*)childAt68)->textAlpha != alphaC) {
             void* oldHandleC = childAt68->debugText;  // src: GUESS (low)
             if (oldHandleC)
                 GRefCountNTSImpl_Release(oldHandleC);  // src: GUESS (low)
@@ -373,7 +373,7 @@ void LoadOrderEntry::Update(float dt /* src: GUESS (medium) */) {
             texW = tex->texW;
         }
     } else {
-        UIImageTextureSlot* tex = RecordCache_GetTexture(((Struct_1415fff20_unkA0*)this->unkA0)->unk100);
+        UIImageTextureSlot* tex = RecordCache_GetTexture(((Struct_1415fff20_unkA0*)this->unkA0)->textureKey);
         elem78 = this->unk78;
         elem78->unkB0 = tex;
         if (tex) {
@@ -402,10 +402,10 @@ void LoadOrderEntry::Update(float dt /* src: GUESS (medium) */) {
     Struct_1415fff20_elem88* elem88 = (Struct_1415fff20_elem88*)this->unk88;  // src: GUESS (medium) element at 88
     _mm_storeu_ps(&rect.x0, kVec4_675_153_745_223);
     if (elem88->unk00 == (void*)vtbl_141b59880) {
-        elem88->unk0C = 0x4428C000;
-        elem88->unk10 = 0x43190000;
-        elem88->unk14 = 0x443A4000;
-        elem88->unk18 = 0x435F0000;
+        elem88->left = 0x4428C000;
+        elem88->top = 0x43190000;
+        elem88->right = 0x443A4000;
+        elem88->bottom = 0x435F0000;
     } else {
         (*(void (**)(void*, Rect*))((Struct_1415fff20_unk00*)elem88->unk00)->unk40)(elem88, &rect);
     }
@@ -424,7 +424,7 @@ void LoadOrderEntry::Update(float dt /* src: GUESS (medium) */) {
     Struct_1415fff20_elem88* elem88b = (Struct_1415fff20_elem88*)this->unk88;  // src: GUESS (medium) element at 88
     uint8_t flagD8 = this->unkA0->unkD8;  // src: GUESS (low) flag from state+0xD8
     if (elem88b->unk00 == (void*)vtbl_141b59880)
-        elem88b->unk08 = flagD8;
+        elem88b->isVisible = flagD8;
     else
         (*(void (**)(void*, uint8_t))((Struct_1415fff20_unk00_2*)elem88b->unk00)->unk28)(elem88b, flagD8);
 

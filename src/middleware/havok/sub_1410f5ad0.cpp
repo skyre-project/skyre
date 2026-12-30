@@ -28,16 +28,16 @@ namespace {
 // Struct_1410f5ad0_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410f5ad0_a1 {
     unsigned char _pad_0[0x4];
-    float unk04;  // 04
+    float minCosAngle;  // 04  src: GUESS (medium)
     unsigned char _pad_8[0x6];
-    unsigned char unk0E;  // 0E
+    unsigned char shouldExpandPlanes;  // 0E  src: GUESS (low)
     unsigned char _pad_F[0x51];
-    unsigned char unk60[0xC];  // +60
-    int unk6C;  // 6C
+    unsigned char planes[0xC];  // +60  src: GUESS (medium)
+    int planeCapacity;  // 6C  src: GUESS (medium)
     unsigned char _pad_70[0x80];
-    unsigned char unkF0[0x10];          // F0  src: SHAPE (embedded object: address only)
-    unsigned char unk100[0x20];         // 100  src: SHAPE (embedded object: address only)
-    unsigned char unk120[0x8];          // 120  src: SHAPE (embedded object: address only)
+    unsigned char flatNormal[0x10];          // F0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char offset[0x20];         // 100  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char scale[0x8];          // 120  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410f5ad0_a1) == 0x128, "Struct_1410f5ad0_a1 layout");
 }
@@ -46,13 +46,13 @@ namespace {
 // Struct_1410f5ad0_t: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410f5ad0_t {
     unsigned char _pad_0[0x10];
-    char* unk10;                        // 10
-    char* unk18;                        // 18
-    char* unk20;                        // 20
+    char* vertexA;                        // 10  src: GUESS (medium)
+    char* vertexB;                        // 18  src: GUESS (medium)
+    char* vertexC;                        // 20  src: GUESS (medium)
     unsigned char _pad_28[0x30];
-    int unk58;  // 58
+    int planeIndex;  // 58  src: GUESS (medium)
     unsigned char _pad_5C[0x8];
-    int unk64;  // 64
+    int triangleIndex;  // 64  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410f5ad0_t) == 0x68, "Struct_1410f5ad0_t layout");
 }
@@ -61,8 +61,8 @@ namespace {
 // Struct_1410f5ad0_v: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410f5ad0_v {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x24];          // 10  src: SHAPE (embedded object: address only)
-    int unk34;                          // 34
+    unsigned char position[0x24];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    int vertexIndex;                          // 34  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410f5ad0_v) == 0x38, "Struct_1410f5ad0_v layout");
 }
@@ -71,9 +71,9 @@ namespace {
 // Struct_1410f5ad0_nb: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410f5ad0_nb {
     unsigned char _pad_0[0x28];
-    unsigned long long unk28;  // 28
+    unsigned long long neighbours;  // 28  src: GUESS (medium)
     unsigned char _pad_30[0x28];
-    int unk58;  // 58
+    int planeIndex;  // 58  src: GUESS (medium)
     unsigned char _pad_5C[0x4];
 };
 static_assert(sizeof(Struct_1410f5ad0_nb) == 0x60, "Struct_1410f5ad0_nb layout");
@@ -83,11 +83,11 @@ namespace {
 // Struct_1410f5ad0_tri: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410f5ad0_tri {
     unsigned char _pad_0[0x28];
-    unsigned long long unk28;           // 28
-    unsigned long long unk30;           // 30
-    unsigned long long unk38;           // 38
+    unsigned long long neighbourA;           // 28  src: GUESS (medium)
+    unsigned long long neighbourB;           // 30  src: GUESS (medium)
+    unsigned long long neighbourC;           // 38  src: GUESS (medium)
     unsigned char _pad_40[0x18];
-    int unk58;  // 58
+    int planeIndex;  // 58  src: GUESS (medium)
     unsigned char _pad_5C[0x4];
 };
 static_assert(sizeof(Struct_1410f5ad0_tri) == 0x60, "Struct_1410f5ad0_tri layout");
@@ -194,7 +194,7 @@ inline void heapFree(void* p, int cap, int elem) {
 }
 
 inline void pushPlane(char* a1, __m128 v) {
-    ArrData* out = (ArrData*)&((Struct_1410f5ad0_a1*)a1)->unk60[0];
+    ArrData* out = (ArrData*)&((Struct_1410f5ad0_a1*)a1)->planes[0];
     if (out->size == (out->cap & 0x3FFFFFFF))
         hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, out, 0x10);
     ((__m128*)out->data)[out->size] = v;
@@ -232,11 +232,11 @@ extern "C" void sub_1410f5ad0(Struct_1410f67e0* hull /* src: GUESS (low) */) {
         for (Struct_1410f5ad0_t* t = (Struct_1410f5ad0_t*)hull->unk40; t; t = (Struct_1410f5ad0_t*)*(char**)t) {
             SortEntry* e = (SortEntry*)sorted.data + sorted.size++;
             e->tri = (char*)t;
-            __m128 sc = *(__m128*)((Struct_1410f5ad0_a1*)hull)->unk120;
-            __m128 of = *(__m128*)((Struct_1410f5ad0_a1*)hull)->unk100;
-            __m128 edgeOrigin = vtxPos(t->unk10, sc, of);
-            __m128 e1 = _mm_sub_ps(vtxPos(t->unk18, sc, of), edgeOrigin);
-            __m128 e2 = _mm_sub_ps(vtxPos(t->unk20, sc, of), edgeOrigin);
+            __m128 sc = *(__m128*)((Struct_1410f5ad0_a1*)hull)->scale;
+            __m128 of = *(__m128*)((Struct_1410f5ad0_a1*)hull)->offset;
+            __m128 edgeOrigin = vtxPos(t->vertexA, sc, of);
+            __m128 e1 = _mm_sub_ps(vtxPos(t->vertexB, sc, of), edgeOrigin);
+            __m128 e2 = _mm_sub_ps(vtxPos(t->vertexC, sc, of), edgeOrigin);
             lastArea = _mm_cvtss_f32(_mm_sqrt_ss(len2b(crossDC(e2, e1))));
             e->area = lastArea;
         }
@@ -258,23 +258,23 @@ extern "C" void sub_1410f5ad0(Struct_1410f67e0* hull /* src: GUESS (low) */) {
         __m128* pl = (__m128*)planes.data;
         for (Struct_1410f5ad0_t* t = (Struct_1410f5ad0_t*)hull->unk40; t; t = (Struct_1410f5ad0_t*)*(char**)t) {
             hkMapBase_insert_a6a60(&map, hkContainerHeapAllocator_s_alloc, (unsigned long long)t, (unsigned long long)(long long)idx);
-            __m128 sc = *(__m128*)((Struct_1410f5ad0_a1*)hull)->unk120;
-            __m128 of = *(__m128*)((Struct_1410f5ad0_a1*)hull)->unk100;
-            __m128 edgeOrigin = vtxPos(t->unk10, sc, of);
-            __m128 e5 = _mm_sub_ps(vtxPos(t->unk18, sc, of), edgeOrigin);
-            __m128 e6 = _mm_sub_ps(vtxPos(t->unk20, sc, of), edgeOrigin);
+            __m128 sc = *(__m128*)((Struct_1410f5ad0_a1*)hull)->scale;
+            __m128 of = *(__m128*)((Struct_1410f5ad0_a1*)hull)->offset;
+            __m128 edgeOrigin = vtxPos(t->vertexA, sc, of);
+            __m128 e5 = _mm_sub_ps(vtxPos(t->vertexB, sc, of), edgeOrigin);
+            __m128 e6 = _mm_sub_ps(vtxPos(t->vertexC, sc, of), edgeOrigin);
             __m128 nrm = normalizeIfNonZero(crossDC(e6, e5));
             float d = dot3(nrm, edgeOrigin);
             *pl++ = withW(nrm, neg(d));
-            t->unk64 = idx++;
-            t->unk58 = -1;
+            t->triangleIndex = idx++;
+            t->planeIndex = -1;
         }
     }
 
     {
         int j = 0;
         for (Struct_1410f5ad0_v* v = (Struct_1410f5ad0_v*)hull->unk28; v; v = (Struct_1410f5ad0_v*)*(char**)v)
-            v->unk34 = j++;
+            v->vertexIndex = j++;
     }
     int dim = hull->unk1B8;
     hull->unk68 = 0;
@@ -283,34 +283,34 @@ extern "C" void sub_1410f5ad0(Struct_1410f67e0* hull /* src: GUESS (low) */) {
         ArrData st = {nullptr, 0, (int)0x80000000};
         for (int i = 0; i < sorted.size; ++i) {
             Struct_1410f5ad0_tri* tri = (Struct_1410f5ad0_tri*)((SortEntry*)sorted.data)[i].tri;
-            if (tri->unk58 != -1)
+            if (tri->planeIndex != -1)
                 continue;
             int pi = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(&map, (unsigned long long)tri, ~0ull);
             __m128* ref = (__m128*)planes.data + pi;
-            tri->unk58 = hull->unk68;
+            tri->planeIndex = hull->unk68;
             pushPlane((char*)hull, *ref);
             st.size = 0;
-            pushEdge(st, tri->unk28);
-            pushEdge(st, tri->unk30);
-            pushEdge(st, tri->unk38);
+            pushEdge(st, tri->neighbourA);
+            pushEdge(st, tri->neighbourB);
+            pushEdge(st, tri->neighbourC);
             do {
                 EdgeEntry top = ((EdgeEntry*)st.data)[st.size - 1];
                 --st.size;
                 Struct_1410f5ad0_nb* nb = (Struct_1410f5ad0_nb*)top.tri;
-                if (nb->unk58 != -1)
+                if (nb->planeIndex != -1)
                     continue;
                 int ni = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(&map, (unsigned long long)nb, ~0ull);
                 __m128* np = (__m128*)planes.data + ni;
                 bool tmp;
                 if (*hkVector4_isNormalized3(np, &tmp, 9.999999747378752e-05f)) {
                     float d = dot3(*np, *ref);
-                    if (!(d >= (((Struct_1410f5ad0_a1*)hull)->unk04)))
+                    if (!(d >= (((Struct_1410f5ad0_a1*)hull)->minCosAngle)))
                         continue;
                 }
-                nb->unk58 = tri->unk58;
+                nb->planeIndex = tri->planeIndex;
                 int sh = 2 * top.edge;
-                pushEdge(st, ((unsigned long long*)(&nb->unk28))[(long long)((9 >> sh) & 3)]);
-                pushEdge(st, ((unsigned long long*)(&nb->unk28))[(long long)((0x12 >> sh) & 3)]);
+                pushEdge(st, ((unsigned long long*)(&nb->neighbours))[(long long)((9 >> sh) & 3)]);
+                pushEdge(st, ((unsigned long long*)(&nb->neighbours))[(long long)((0x12 >> sh) & 3)]);
             } while (st.size != 0);
         }
         st.size = 0;
@@ -324,8 +324,8 @@ extern "C" void sub_1410f5ad0(Struct_1410f67e0* hull /* src: GUESS (low) */) {
             for (char* n = *(char**)cur; n; n = *(char**)n)
                 prev = n;
             do {
-                __m128 sc = *(__m128*)((Struct_1410f5ad0_a1*)hull)->unk120;
-                __m128 of = *(__m128*)((Struct_1410f5ad0_a1*)hull)->unk100;
+                __m128 sc = *(__m128*)((Struct_1410f5ad0_a1*)hull)->scale;
+                __m128 of = *(__m128*)((Struct_1410f5ad0_a1*)hull)->offset;
                 __m128 pp = vtxPos(prev, sc, of);
                 __m128 d = _mm_sub_ps(vtxPos(cur, sc, of), pp);
                 ArrData* out = (ArrData*)&hull->unk60;
@@ -333,7 +333,7 @@ extern "C" void sub_1410f5ad0(Struct_1410f67e0* hull /* src: GUESS (low) */) {
                     hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, out, 0x10);
                 __m128* slot = (__m128*)out->data + out->size;
                 ++out->size;
-                __m128 ax = *(__m128*)((Struct_1410f5ad0_a1*)hull)->unkF0;
+                __m128 ax = *(__m128*)((Struct_1410f5ad0_a1*)hull)->flatNormal;
                 __m128 nrm = _mm_sub_ps(_mm_mul_ps(_mm_shuffle_ps(ax, ax, 0xC9), _mm_shuffle_ps(d, d, 0xD2)),
                                         _mm_mul_ps(_mm_shuffle_ps(ax, ax, 0xD2), _mm_shuffle_ps(d, d, 0xC9)));
                 *slot = nrm;
@@ -351,8 +351,8 @@ extern "C" void sub_1410f5ad0(Struct_1410f67e0* hull /* src: GUESS (low) */) {
         }
     } else if (dim == 1) {
         Struct_1410f5ad0* first = (Struct_1410f5ad0*)hull->unk28;
-        __m128 sc = *(__m128*)((Struct_1410f5ad0_a1*)hull)->unk120;
-        __m128 of = *(__m128*)((Struct_1410f5ad0_a1*)hull)->unk100;
+        __m128 sc = *(__m128*)((Struct_1410f5ad0_a1*)hull)->scale;
+        __m128 of = *(__m128*)((Struct_1410f5ad0_a1*)hull)->offset;
         __m128 edgeOrigin = vtxPos((char*)first, sc, of);
         char* last = (char*)first;
         if (first && first->unk00) {
@@ -360,7 +360,7 @@ extern "C" void sub_1410f5ad0(Struct_1410f67e0* hull /* src: GUESS (low) */) {
                 last = n;
         }
         __m128 edgeEnd = vtxPos(last, sc, of);
-        int capNow = (((Struct_1410f5ad0_a1*)hull)->unk6C) & 0x3FFFFFFF;
+        int capNow = (((Struct_1410f5ad0_a1*)hull)->planeCapacity) & 0x3FFFFFFF;
         __m128 d = _mm_sub_ps(edgeEnd, edgeOrigin);
         __m128 l2 = len2b(d);
         __m128 r = _mm_rsqrt_ss(l2);
@@ -380,13 +380,13 @@ extern "C" void sub_1410f5ad0(Struct_1410f67e0* hull /* src: GUESS (low) */) {
         pushPlane((char*)hull, back);
     }
 
-    if ((((Struct_1410f5ad0_a1*)hull)->unk0E)) {
+    if ((((Struct_1410f5ad0_a1*)hull)->shouldExpandPlanes)) {
         for (Struct_1410f5ad0_v* v = (Struct_1410f5ad0_v*)hull->unk28; v; v = (Struct_1410f5ad0_v*)*(char**)v) {
             for (int j = 0; j < hull->unk68; ++j) {
                 __m128* pp = (__m128*)hull->unk60 + j;
                 __m128 p = *pp;
                 __m128 w = _mm_shuffle_ps(p, p, 0xFF);
-                float s = dot3(*(__m128*)v->unk10, p) + _mm_cvtss_f32(w);
+                float s = dot3(*(__m128*)v->position, p) + _mm_cvtss_f32(w);
                 if (s > 0.0f)
                     pp->m128_f32[3] = pp->m128_f32[3] - s;
             }

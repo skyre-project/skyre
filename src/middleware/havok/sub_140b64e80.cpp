@@ -9,24 +9,24 @@ namespace {
 // Struct_140b64e80_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b64e80_a1 {
     unsigned char _pad_0[0x30];
-    unsigned int unk30;  // 30
+    unsigned int xAxisA;  // 30  src: GUESS (medium)
     unsigned char _pad_34[0xC];
-    unsigned char unk40[0x4];           // 40  src: SHAPE (embedded object: address only)
-    unsigned int unk44;                 // 44
+    unsigned char yAxisA[0x4];           // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned int yAxisADiagonal;                 // 44  src: GUESS (low)
     unsigned char _pad_48[0x8];
-    unsigned char unk50[0x8];           // 50  src: SHAPE (embedded object: address only)
-    unsigned int unk58;                 // 58
+    unsigned char zAxisA[0x8];           // 50  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned int zAxisADiagonal;                 // 58  src: GUESS (low)
     unsigned char _pad_5C[0x4];
-    unsigned char unk60[0x10];          // 60  src: SHAPE (embedded object: address only)
-    unsigned int unk70;                 // 70
+    unsigned char pivotA[0x10];          // 60  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned int xAxisB;                 // 70  src: GUESS (medium)
     unsigned char _pad_74[0xC];
-    unsigned char unk80[0x4];           // 80  src: SHAPE (embedded object: address only)
-    unsigned int unk84;                 // 84
+    unsigned char yAxisB[0x4];           // 80  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned int yAxisBDiagonal;                 // 84  src: GUESS (low)
     unsigned char _pad_88[0x8];
-    unsigned char unk90[0x8];           // 90  src: SHAPE (embedded object: address only)
-    unsigned int unk98;                 // 98
+    unsigned char zAxisB[0x8];           // 90  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned int zAxisBDiagonal;                 // 98  src: GUESS (low)
     unsigned char _pad_9C[0x4];
-    unsigned char unkA0[0x30];          // A0  src: SHAPE (embedded object: address only)
+    unsigned char pivotB[0x30];          // A0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned int unkD0;                 // D0
     unsigned char _pad_D4[0xC];
     unsigned char unkE0[0x4];           // E0  src: SHAPE (embedded object: address only)
@@ -50,20 +50,20 @@ extern "C" hkpRagdollConstraintData* sub_140b64e80(hkpRagdollConstraintData* sel
     *(void**)self = hkpRagdollConstraintData_vftable;
     *(void**)&self->userData = 0;
     hkpRagdollConstraintData_Atoms_ctor_65a60(&self->atoms);
-    _mm_store_ps((float*)&((Struct_140b64e80_a1*)self)->unk30, _mm_setzero_ps());
-    _mm_store_ps((float*)((Struct_140b64e80_a1*)self)->unk40, _mm_setzero_ps());
-    _mm_store_ps((float*)((Struct_140b64e80_a1*)self)->unk50, _mm_setzero_ps());
-    ((Struct_140b64e80_a1*)self)->unk30 = 0x3F800000u;
-    ((Struct_140b64e80_a1*)self)->unk44 = 0x3F800000u;
-    ((Struct_140b64e80_a1*)self)->unk58 = 0x3F800000u;
-    _mm_store_ps((float*)((Struct_140b64e80_a1*)self)->unk60, _mm_setzero_ps());
-    _mm_store_ps((float*)&((Struct_140b64e80_a1*)self)->unk70, _mm_setzero_ps());
-    _mm_store_ps((float*)((Struct_140b64e80_a1*)self)->unk80, _mm_setzero_ps());
-    _mm_store_ps((float*)((Struct_140b64e80_a1*)self)->unk90, _mm_setzero_ps());
-    ((Struct_140b64e80_a1*)self)->unk70 = 0x3F800000u;
-    ((Struct_140b64e80_a1*)self)->unk84 = 0x3F800000u;
-    ((Struct_140b64e80_a1*)self)->unk98 = 0x3F800000u;
-    _mm_store_ps((float*)((Struct_140b64e80_a1*)self)->unkA0, _mm_setzero_ps());
+    _mm_store_ps((float*)&((Struct_140b64e80_a1*)self)->xAxisA, _mm_setzero_ps());
+    _mm_store_ps((float*)((Struct_140b64e80_a1*)self)->yAxisA, _mm_setzero_ps());
+    _mm_store_ps((float*)((Struct_140b64e80_a1*)self)->zAxisA, _mm_setzero_ps());
+    ((Struct_140b64e80_a1*)self)->xAxisA = 0x3F800000u;
+    ((Struct_140b64e80_a1*)self)->yAxisADiagonal = 0x3F800000u;
+    ((Struct_140b64e80_a1*)self)->zAxisADiagonal = 0x3F800000u;
+    _mm_store_ps((float*)((Struct_140b64e80_a1*)self)->pivotA, _mm_setzero_ps());
+    _mm_store_ps((float*)&((Struct_140b64e80_a1*)self)->xAxisB, _mm_setzero_ps());
+    _mm_store_ps((float*)((Struct_140b64e80_a1*)self)->yAxisB, _mm_setzero_ps());
+    _mm_store_ps((float*)((Struct_140b64e80_a1*)self)->zAxisB, _mm_setzero_ps());
+    ((Struct_140b64e80_a1*)self)->xAxisB = 0x3F800000u;
+    ((Struct_140b64e80_a1*)self)->yAxisBDiagonal = 0x3F800000u;
+    ((Struct_140b64e80_a1*)self)->zAxisBDiagonal = 0x3F800000u;
+    _mm_store_ps((float*)((Struct_140b64e80_a1*)self)->pivotB, _mm_setzero_ps());
     *(unsigned short*)&self->atoms.angFriction.firstFrictionAxis = 0x300;
     *(unsigned int*)&self->atoms.angFriction.maxFrictionTorque = 0;
     *(unsigned char*)&self->atoms.ragdollMotors.isEnabled = 0;

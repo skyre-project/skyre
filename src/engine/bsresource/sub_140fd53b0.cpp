@@ -14,7 +14,7 @@ namespace {
 // Struct_140fd53b0_q_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140fd53b0_q_2 {
     unsigned char _pad_0[0x68];
-    long long unk68;  // 68
+    long long head;  // 68  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fd53b0_q_2) == 0x70, "Struct_140fd53b0_q_2 layout");
 }
@@ -22,7 +22,7 @@ static_assert(sizeof(Struct_140fd53b0_q_2) == 0x70, "Struct_140fd53b0_q_2 layout
 namespace {
 // Struct_140fd53b0_pool_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140fd53b0_pool_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char queue[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_8[0x10];
 };
 static_assert(sizeof(Struct_140fd53b0_pool_el) == 0x18, "Struct_140fd53b0_pool_el layout");
@@ -32,8 +32,8 @@ namespace {
 // Struct_140fd53b0_item: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140fd53b0_item {
     unsigned char _pad_0[0x10];
-    char* unk10;                        // 10
-    unsigned char unk18[0x8];           // 18
+    char* taskNode;                        // 10  src: GUESS (medium)
+    unsigned char next[0x8];           // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fd53b0_item) == 0x20, "Struct_140fd53b0_item layout");
 }
@@ -42,7 +42,7 @@ namespace {
 // Struct_140fd53b0_q: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140fd53b0_q {
     unsigned char _pad_0[0x60];
-    unsigned char unk60[0x10];          // 60  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x10];          // 60  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     void* ntail;                        // 70  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140fd53b0_q) == 0x78, "Struct_140fd53b0_q layout");
@@ -77,7 +77,7 @@ struct Struct_140fd53b0_node {
     unsigned char unk05;                // 05
     unsigned char unk06;                // 06
     unsigned char _pad_7[0x1];
-    void* unk08;  // 08
+    void* name;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fd53b0_node) == 0x10, "Struct_140fd53b0_node layout");
 }
@@ -158,12 +158,12 @@ extern "C" unsigned sub_140fd53b0(BSResourceLoaderContext* pool /* src: GUESS (m
                         got = true;
                         _mm_mfence();
                         Struct_140fd53b0_node* node = (Struct_140fd53b0_node*)expect;  // src: GUESS (medium) popped pool node
-                        ((Struct_140fd53b0_item*)item)->unk10 = (char*)node;
+                        ((Struct_140fd53b0_item*)item)->taskNode = (char*)node;
                         node->unk00 = defaults->unk00;
                         node->unk04 = defaults->unk04;
                         node->unk05 = defaults->unk05;
                         node->unk06 = defaults->unk06;
-                        BSFixedString_ctor_b1040(&node->unk08, key);
+                        BSFixedString_ctor_b1040(&node->name, key);
                     }
                 }
                 if (got)
@@ -173,14 +173,14 @@ extern "C" unsigned sub_140fd53b0(BSResourceLoaderContext* pool /* src: GUESS (m
                 do {
                     idx = *(volatile unsigned int*)&pool->entryCount;
                 } while ((unsigned)_InterlockedCompareExchange((volatile long*)&pool->entryCount, (idx + 1) & 7, idx) != idx);
-                Struct_140fd53b0_q* q = (Struct_140fd53b0_q*)((Struct_140fd53b0_pool_el*)pool)[idx].unk00;  // src: GUESS (medium) work queue entry
+                Struct_140fd53b0_q* q = (Struct_140fd53b0_q*)((Struct_140fd53b0_pool_el*)pool)[idx].queue;  // src: GUESS (medium) work queue entry
                 long long list = 0;  // src: GUESS (medium) detached chain head
                 long long* tail = 0;  // src: GUESS (medium) detached chain tail
                 bool took = false;  // src: GUESS (medium) queue had entries
-                while (_InterlockedCompareExchange((volatile long*)&q->unk60, 1, 0))
+                while (_InterlockedCompareExchange((volatile long*)&q->lock, 1, 0))
                     Sleep(0);
                 _mm_mfence();
-                long long* head = &((Struct_140fd53b0_q_2*)q)->unk68;  // src: GUESS (medium)
+                long long* head = &((Struct_140fd53b0_q_2*)q)->head;  // src: GUESS (medium)
                 if (*head) {
                     list = *head;
                     tail = (long long*)q->ntail;
@@ -188,7 +188,7 @@ extern "C" unsigned sub_140fd53b0(BSResourceLoaderContext* pool /* src: GUESS (m
                     q->ntail = head;
                     took = true;
                 }
-                *(volatile int*)q->unk60 = 0;
+                *(volatile int*)q->lock = 0;
                 _mm_mfence();
                 if (!took)
                     continue;
@@ -196,7 +196,7 @@ extern "C" unsigned sub_140fd53b0(BSResourceLoaderContext* pool /* src: GUESS (m
                 long long* ntail = 0;  // src: GUESS (low)
                 for (;;) {
                     bool more = false;  // src: GUESS (low)
-                    while (_InterlockedCompareExchange((volatile long*)&q->unk60, 1, 0))
+                    while (_InterlockedCompareExchange((volatile long*)&q->lock, 1, 0))
                         Sleep(0);
                     _mm_mfence();
                     if (*head) {
@@ -206,14 +206,14 @@ extern "C" unsigned sub_140fd53b0(BSResourceLoaderContext* pool /* src: GUESS (m
                         q->ntail = head;
                         more = true;
                     }
-                    *(volatile int*)q->unk60 = 0;
+                    *(volatile int*)q->lock = 0;
                     _mm_mfence();
                     if (!more)
                         break;
                     *tail = chunk;
                     tail = ntail;
                 }
-                BSResource_EntryQueue_SortEntries(&q->unk60, &list);
+                BSResource_EntryQueue_SortEntries(&q->lock, &list);
                 Struct_140fd53b0_n* n = (Struct_140fd53b0_n*)list;  // src: GUESS (medium) walks the drained chain
                 if (n) {
                     do {
@@ -228,14 +228,14 @@ extern "C" unsigned sub_140fd53b0(BSResourceLoaderContext* pool /* src: GUESS (m
     }
     return status;  // src: GUESS (low)
 done: {
-    Struct_140fd53b0_q* q = (Struct_140fd53b0_q*)((Struct_140fd53b0_pool_el*)pool)[((pool->entryCount + queueBias) & 7)].unk00;  // src: GUESS (medium)
+    Struct_140fd53b0_q* q = (Struct_140fd53b0_q*)((Struct_140fd53b0_pool_el*)pool)[((pool->entryCount + queueBias) & 7)].queue;  // src: GUESS (medium)
     if (item) {
-        while (_InterlockedCompareExchange((volatile long*)&q->unk60, 1, 0))
+        while (_InterlockedCompareExchange((volatile long*)&q->lock, 1, 0))
             Sleep(0);
         _mm_mfence();
         *(char**)q->ntail = item;
-        q->ntail = (char*)&((Struct_140fd53b0_item*)item)->unk18[0];
-        *(volatile int*)q->unk60 = 0;
+        q->ntail = (char*)&((Struct_140fd53b0_item*)item)->next[0];
+        *(volatile int*)q->lock = 0;
         _mm_mfence();
     }
 }

@@ -24,7 +24,7 @@ struct Struct_140e24710_self {
     unsigned long long unk20;           // 20
     unsigned long long unk28;           // 28
     unsigned long long unk30;           // 30
-    unsigned short unk38;               // 38
+    unsigned short shapeFlags;               // 38  src: GUESS (low)
     unsigned char _pad_3A[0x6];
     unsigned long long unk40;           // 40
     unsigned long long unk48;           // 48
@@ -50,13 +50,13 @@ extern "C" void* sub_140e24710(Struct_140e24710_self* self) {
     _ReadWriteBarrier();
     self->unk08 = 0;
     self->unk10 = 0;
-    self->unk38 = 0;
+    self->shapeFlags = 0;
     self->unk00 = vtbl_141a3e758;
     self->unk40 = 0;
     *(uint64_t*)((Struct_140e24710_self_2*)self)->unk64 = 0;
     *(uint64_t*)((Struct_140e24710_self_2*)self)->unk6C = 0;
     _ReadWriteBarrier();
-    *(uint8_t*)&self->unk38 |= 0xC0;
+    *(uint8_t*)&self->shapeFlags |= 0xC0;
     self->unk60 = 0x42C80000;
     self->unk48 = 0;
     self->unk50 = 0;

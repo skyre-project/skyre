@@ -15,7 +15,7 @@ namespace {
 // Struct_141613980_sub1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141613980_sub1 {
     Struct_141613980_unk00* unk00;      // 00
-    char unk08;                         // 08
+    char isEnabled;                         // 08  src: GUESS (low)
     unsigned char _pad_9[0x7];
 };
 static_assert(sizeof(Struct_141613980_sub1) == 0x10, "Struct_141613980_sub1 layout");
@@ -35,33 +35,33 @@ namespace {
 // Struct_141613980_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141613980_self {
     unsigned char _pad_0[0x68];
-    Struct_141613980_self_unk68* unk68;  // 68
+    Struct_141613980_self_unk68* itemList;  // 68  src: GUESS (low)
     unsigned char _pad_70[0x10];
-    float unk80;                        // 80
-    float unk84;                        // 84
-    float unk88;                        // 88
-    int unk8C;                          // 8C
+    float scrollPosition;                        // 80  src: GUESS (medium)
+    float scrollStart;                        // 84  src: GUESS (medium)
+    float scrollTarget;                        // 88  src: GUESS (medium)
+    int isAnimating;                          // 8C  src: GUESS (medium)
     unsigned int flags;                 // 90  src: GUESS (low)
-    unsigned char unk94[0x8];           // 94
-    float unk9C;                        // 9C
+    unsigned char animationTime[0x8];           // 94  src: GUESS (low)
+    float rowHeight;                        // 9C  src: GUESS (low)
     unsigned char _pad_A0[0x30];
-    Struct_141613980_sub1* unkD0;  // D0
+    Struct_141613980_sub1* nextButton;  // D0  src: GUESS (low)
     unsigned char _pad_D8[0x8];
-    Struct_141613980_sub1* unkE0;  // E0
+    Struct_141613980_sub1* previousButton;  // E0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141613980_self) == 0xE8, "Struct_141613980_self layout");
 }
 extern "C" char DAT_141b59cc8[];
 
 extern "C" void** sub_141613980(Struct_141613980_self* self /* src: GUESS (high) */) {
-    float target = self->unk88 - 200.0f;  // src: GUESS (medium)
-    long long byteSpan = self->unk68->unk60 - self->unk68->unk58;  // src: GUESS (low)
+    float target = self->scrollTarget - 200.0f;  // src: GUESS (medium)
+    long long byteSpan = self->itemList->unk60 - self->itemList->unk58;  // src: GUESS (low)
     unsigned long long steps = (unsigned long long)((byteSpan >> 3) - 1) >> 2;  // src: GUESS (low)
-    float floor = (1.9f - (float)steps) * self->unk9C;  // src: GUESS (medium)
+    float floor = (1.9f - (float)steps) * self->rowHeight;  // src: GUESS (medium)
     if (target <= floor)
         target = floor;
-    if (self->unk88 != target) {
-        float oldValue = self->unk80;  // src: GUESS (medium)
+    if (self->scrollTarget != target) {
+        float oldValue = self->scrollPosition;  // src: GUESS (medium)
         unsigned int flags = 0x3E4CCCCDu;  // src: GUESS (low)
         float newValue;  // src: GUESS (medium)
         if (oldValue == target) {
@@ -70,24 +70,24 @@ extern "C" void** sub_141613980(Struct_141613980_self* self /* src: GUESS (high)
         } else {
             newValue = oldValue;
         }
-        self->unk80 = newValue;
-        (*(unsigned long long*)&self->unk94) = 0;
-        self->unk84 = oldValue;
-        self->unk88 = target;
+        self->scrollPosition = newValue;
+        (*(unsigned long long*)&self->animationTime) = 0;
+        self->scrollStart = oldValue;
+        self->scrollTarget = target;
         self->flags = flags;
-        self->unk8C = 1;
+        self->isAnimating = 1;
     }
-    Struct_141613980_sub1* sub1 = self->unkD0;  // src: GUESS (medium)
+    Struct_141613980_sub1* sub1 = self->nextButton;  // src: GUESS (medium)
     bool flag = target > floor;  // src: GUESS (medium)
     if ((char*)sub1->unk00 == UI_Button3_vftable) {
-        sub1->unk08 = flag;
+        sub1->isEnabled = flag;
     } else {
         (*(void (**)(void*, bool))(sub1->unk00)->unk28)(sub1, flag);
     }
-    Struct_141613980_sub1* sub2 = self->unkE0;  // src: GUESS (medium)
+    Struct_141613980_sub1* sub2 = self->previousButton;  // src: GUESS (medium)
     Struct_141613980_unk00* vtbl = sub2->unk00;  // src: GUESS (low)
     if ((char*)vtbl == UI_Button3_vftable) {
-        sub2->unk08 = 1;
+        sub2->isEnabled = 1;
         return (void**)vtbl;  // src: GUESS (low)
     }
     return (*(void** (**)(void*, bool))vtbl->unk28)(sub2, true);

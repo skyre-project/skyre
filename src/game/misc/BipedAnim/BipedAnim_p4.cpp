@@ -64,7 +64,7 @@ namespace {
 // Struct_140218e50_pSaveLoadGame: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140218e50_pSaveLoadGame {
     unsigned char _pad_0[0x340];
-    unsigned int unk340;  // 340
+    unsigned int stateFlags;  // 340  src: GUESS (low)
 };
 }
 
@@ -72,7 +72,7 @@ namespace {
 // Struct_140218e50_unk20: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140218e50_unk20 {
     unsigned char _pad_0[0x23];
-    unsigned char unk23;  // 23
+    unsigned char modelFlags;  // 23  src: GUESS (medium)
 };
 }
 
@@ -80,7 +80,7 @@ namespace {
 // Struct_140218e50_unk80: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140218e50_unk80 {
     unsigned char _pad_0[0x28];
-    char* unk28;  // 28
+    char* modelNode;  // 28  src: GUESS (medium)
 };
 }
 
@@ -88,7 +88,7 @@ namespace {
 // Struct_140218e50_unk18: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140218e50_unk18 {
     unsigned char _pad_0[0x42];
-    unsigned char unk42;  // 42
+    unsigned char weightSliderMode;  // 42  src: GUESS (low)
 };
 }
 
@@ -105,7 +105,7 @@ namespace {
 // Struct_140218e50_addon: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140218e50_addon {
     unsigned char _pad_0[0x48];
-    float unk48;  // 48
+    float weightAdjust;  // 48  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140218e50_addon) == 0x4C, "Struct_140218e50_addon layout");
 }
@@ -114,7 +114,7 @@ namespace {
 // Struct_140218e50_handle: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140218e50_handle {
     unsigned char _pad_0[0x28];
-    char* unk28;  // 28
+    char* modelNode;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140218e50_handle) == 0x30, "Struct_140218e50_handle layout");
 }
@@ -123,8 +123,8 @@ namespace {
 // Struct_140218e50_model: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140218e50_model {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x1B];          // 08
-    unsigned char unk23;                // 23
+    unsigned char modelPath[0x1B];          // 08  src: GUESS (medium)
+    unsigned char modelFlags;                // 23  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140218e50_model) == 0x24, "Struct_140218e50_model layout");
 }
@@ -133,24 +133,24 @@ namespace {
 // Struct_140218e50_slot: the fields this code uses; src: SHAPE (48 accesses, class not known)
 struct Struct_140218e50_slot {
     unsigned char _pad_0[0x10];
-    char* unk10;                        // 10
-    char* unk18;                        // 18
-    char* unk20;                        // 20
+    char* item;                        // 10  src: GUESS (medium)
+    char* addon;                        // 18  src: GUESS (medium)
+    char* model;                        // 20  src: GUESS (medium)
     char* unk28;                        // 28
-    char* unk30;                        // 30
-    unsigned char unk38[0x38];          // 38
-    unsigned char unk70[0x8];           // 70
-    unsigned char unk78;                // 78
+    char* partNode;                        // 30  src: GUESS (medium)
+    unsigned char modelHandles[0x38];          // 38  src: GUESS (medium)
+    unsigned char partRequest[0x8];           // 70  src: GUESS (medium)
+    unsigned char isSkinned;                // 78  src: GUESS (low)
     unsigned char _pad_79[0x7];
-    char* unk80;  // 80
+    char* cachedModel;  // 80  src: GUESS (medium)
     unsigned char _pad_88[0x1338];
-    char* unk13C0;  // 13C0
+    char* bufferedItem;  // 13C0  src: GUESS (medium)
     unsigned char _pad_13C8[0x8];
-    char* unk13D0;                      // 13D0
+    char* bufferedModel;                      // 13D0  src: GUESS (medium)
     char* unk13D8;                      // 13D8
-    char* unk13E0;                      // 13E0
+    char* bufferedPartNode;                      // 13E0  src: GUESS (medium)
     unsigned char _pad_13E8[0x38];
-    char* unk1420;  // 1420
+    char* bufferedPartRequest;  // 1420  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140218e50_slot) == 0x1428, "Struct_140218e50_slot layout");
 }
@@ -159,7 +159,7 @@ namespace {
 // Struct_140218e50_out: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140218e50_out {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140218e50_out) == 0xC, "Struct_140218e50_out layout");
 }
@@ -168,7 +168,7 @@ namespace {
 // Struct_140218e50_DAT_142079d78: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140218e50_DAT_142079d78 {
     unsigned char _pad_0[0x8];
-    float unk08;  // 08
+    float weightAdjustMult;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140218e50_DAT_142079d78) == 0xC, "Struct_140218e50_DAT_142079d78 layout");
 }
@@ -177,7 +177,7 @@ namespace {
 // Struct_140218e50_race: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140218e50_race {
     unsigned char _pad_0[0x60];
-    unsigned char unk60[0x8];  // 60  src: SHAPE (embedded object: address only)
+    unsigned char bipedObjectForm[0x8];  // 60  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140218e50_race) == 0x68, "Struct_140218e50_race layout");
 }
@@ -199,9 +199,9 @@ struct Struct_140218e50_raw {
     unsigned long long unk58;           // 58
     unsigned int unk60;                 // 60
     unsigned char _pad_64[0x4];
-    float unk68;                        // 68
-    float unk6C;                        // 6C
-    float unk70;                        // 70
+    float scaleX;                        // 68  src: GUESS (low)
+    float scaleY;                        // 6C  src: GUESS (low)
+    float scaleZ;                        // 70  src: GUESS (low)
     unsigned char _pad_74[0x4];
 };
 static_assert(sizeof(Struct_140218e50_raw) == 0x78, "Struct_140218e50_raw layout");
@@ -219,9 +219,9 @@ static_assert(sizeof(Struct_140218e50_it) == 0x18, "Struct_140218e50_it layout")
 namespace {
 // Struct_140218e50_DAT_14331c458: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140218e50_DAT_14331c458 {
-    unsigned int unk00;                 // 00
-    unsigned int unk04;                 // 04
-    unsigned int unk08;                 // 08
+    unsigned int x;                 // 00  src: GUESS (medium)
+    unsigned int y;                 // 04  src: GUESS (medium)
+    unsigned int z;                 // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140218e50_DAT_14331c458) == 0xC, "Struct_140218e50_DAT_14331c458 layout");
 }
@@ -230,7 +230,7 @@ namespace {
 // Struct_140218e50_node: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140218e50_node {
     unsigned char _pad_0[0x68];
-    unsigned int unk68;  // 68
+    unsigned int rotationZZ;  // 68  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140218e50_node) == 0x6C, "Struct_140218e50_node layout");
 }
@@ -239,7 +239,7 @@ namespace {
 // Struct_140218e50_DAT_1420ced98: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140218e50_DAT_1420ced98 {
     unsigned char _pad_0[0x20];
-    unsigned int unk20;  // 20
+    unsigned int rotationZZ;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140218e50_DAT_1420ced98) == 0x24, "Struct_140218e50_DAT_1420ced98 layout");
 }
@@ -268,7 +268,7 @@ namespace {
 // Struct_140218e50_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140218e50_cur {
     unsigned char _pad_0[0x30];
-    void* unk30;  // 30
+    void* parent;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140218e50_cur) == 0x38, "Struct_140218e50_cur layout");
 }
@@ -278,7 +278,7 @@ namespace {
 struct Struct_140218e50_m {
     void* unk00;  // 00
     unsigned char _pad_8[0x1B];
-    unsigned char unk23;  // 23
+    unsigned char modelFlags;  // 23  src: GUESS (low)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_140218e50_m) == 0x28, "Struct_140218e50_m layout");
@@ -288,9 +288,9 @@ namespace {
 // Struct_140218e50_mainSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140218e50_mainSlot {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* item;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x18];
-    void* unk30;  // 30
+    void* partNode;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140218e50_mainSlot) == 0x38, "Struct_140218e50_mainSlot layout");
 }
@@ -307,9 +307,9 @@ namespace {
 // Struct_140218e50_last: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140218e50_last {
     unsigned char _pad_0[0x1F0];
-    Struct_140218e50_last* unk1F0;  // 1F0
+    Struct_140218e50_last* faceNPC;  // 1F0  src: GUESS (low) (field of TESNPC)
     unsigned char _pad_1F8[0x4];
-    float unk1FC;  // 1FC
+    float weight;  // 1FC  src: GUESS (low) (field of TESNPC)
 };
 static_assert(sizeof(Struct_140218e50_last) == 0x200, "Struct_140218e50_last layout");
 }
@@ -621,7 +621,7 @@ void BipedAnim::LoadBipedParts(float weightOverride, char force) {
     BSPointerHandleManagerInterface_GetSmartPointer(&this->actorRef, &ref);
     if (ref && this->root) {
         int mainIdx = TESObjectREFR_GetRaceShieldBipedObject(ref);
-        float wsum = TESObjectREFR_GetWeight(ref) * 0.01f * ((Struct_140218e50_DAT_142079d78*)Setting_fBodyMorphWeaponAdjustMult)->unk08;
+        float wsum = TESObjectREFR_GetWeight(ref) * 0.01f * ((Struct_140218e50_DAT_142079d78*)Setting_fBodyMorphWeaponAdjustMult)->weightAdjustMult;
         TESNPC* base = (TESNPC*)(((TESObjectREFR*)ref)->data.objectReference);
         BipedAnim* bipedRef = this;  // rbp-0x40; biped handed to the helpers by address (src: GUESS (low))
         _InterlockedIncrement((volatile long*)this);
@@ -640,39 +640,39 @@ void BipedAnim::LoadBipedParts(float weightOverride, char force) {
 
         for (int idx = 0; idx < 0x2a; ++idx) {  // src: GUESS (high) loop over the 42 biped slots
             char* slot = (char*)&((Struct_1401944d0_unk00_el*)this)[(long long)idx];  // src: GUESS (high) slot = biped + idx*0x78
-            char* model = *(char**)&((Struct_140218e50_slot*)slot)->unk20;
-            Struct_140218e50_cur* cur = (Struct_140218e50_cur*)(*(char**)&((Struct_140218e50_slot*)slot)->unk13E0);
-            if (model && cur && cur->unk30 && model == *(char**)&((Struct_140218e50_slot*)slot)->unk13D0 && *(char**)&((Struct_140218e50_slot*)slot)->unk10 == *(char**)&((Struct_140218e50_slot*)slot)->unk13C0) {
+            char* model = *(char**)&((Struct_140218e50_slot*)slot)->model;
+            Struct_140218e50_cur* cur = (Struct_140218e50_cur*)(*(char**)&((Struct_140218e50_slot*)slot)->bufferedPartNode);
+            if (model && cur && cur->parent && model == *(char**)&((Struct_140218e50_slot*)slot)->bufferedModel && *(char**)&((Struct_140218e50_slot*)slot)->item == *(char**)&((Struct_140218e50_slot*)slot)->bufferedItem) {
                 // unchanged slot: refresh the copy and re-attach
                 *(char**)&((Struct_140218e50_slot*)slot)->unk13D8 = *(char**)&((Struct_140218e50_slot*)slot)->unk28;
-                BIPOBJECT_assign((char*)&((Struct_140218e50_slot*)slot)->unk10, (char*)&((Struct_140218e50_slot*)slot)->unk13C0);
-                BipedAnim_HideShowBufferedSkin((char*)this, *(char**)&((Struct_140218e50_slot*)slot)->unk30, idx, isPlayer);
-                BIPOBJECT_Clear((char*)&((Struct_140218e50_slot*)slot)->unk13C0);
-                if (*(unsigned char*)bBipedAnimUpdateSkins && *(char**)&((Struct_140218e50_slot*)slot)->unk30)
-                    ::BipedAnim_AdjustSkinComplexion((char*)this, *(char**)&((Struct_140218e50_slot*)slot)->unk30, idx);
-                char* addon = *(char**)&((Struct_140218e50_slot*)slot)->unk18;
-                if (addon && addon != *(char**)&((Struct_140218e50_slot*)slot)->unk10)
-                    wsum += *(float*)&((Struct_140218e50_addon*)addon)->unk48;
+                BIPOBJECT_assign((char*)&((Struct_140218e50_slot*)slot)->item, (char*)&((Struct_140218e50_slot*)slot)->bufferedItem);
+                BipedAnim_HideShowBufferedSkin((char*)this, *(char**)&((Struct_140218e50_slot*)slot)->partNode, idx, isPlayer);
+                BIPOBJECT_Clear((char*)&((Struct_140218e50_slot*)slot)->bufferedItem);
+                if (*(unsigned char*)bBipedAnimUpdateSkins && *(char**)&((Struct_140218e50_slot*)slot)->partNode)
+                    ::BipedAnim_AdjustSkinComplexion((char*)this, *(char**)&((Struct_140218e50_slot*)slot)->partNode, idx);
+                char* addon = *(char**)&((Struct_140218e50_slot*)slot)->addon;
+                if (addon && addon != *(char**)&((Struct_140218e50_slot*)slot)->item)
+                    wsum += *(float*)&((Struct_140218e50_addon*)addon)->weightAdjust;
                 continue;
             }
 
-            if (*(char**)&((Struct_140218e50_slot*)slot)->unk13E0) {
-                this->RemovePart((long long*)((char*)&((Struct_140218e50_slot*)slot)->unk13C0), 1, 0);
+            if (*(char**)&((Struct_140218e50_slot*)slot)->bufferedPartNode) {
+                this->RemovePart((long long*)((char*)&((Struct_140218e50_slot*)slot)->bufferedItem), 1, 0);
             } else {
-                if (model && *(char**)&((Struct_140218e50_slot*)slot)->unk1420 && model == *(char**)&((Struct_140218e50_slot*)slot)->unk13D0 && *(char**)&((Struct_140218e50_slot*)slot)->unk10 == *(char**)&((Struct_140218e50_slot*)slot)->unk13C0)
-                    BSTSmartPointer_BipedPartRequest_assign((char*)((Struct_140218e50_slot*)slot)->unk70, (char*)&((Struct_140218e50_slot*)slot)->unk1420);
-                BIPOBJECT_Clear((char*)&((Struct_140218e50_slot*)slot)->unk13C0);
+                if (model && *(char**)&((Struct_140218e50_slot*)slot)->bufferedPartRequest && model == *(char**)&((Struct_140218e50_slot*)slot)->bufferedModel && *(char**)&((Struct_140218e50_slot*)slot)->item == *(char**)&((Struct_140218e50_slot*)slot)->bufferedItem)
+                    BSTSmartPointer_BipedPartRequest_assign((char*)((Struct_140218e50_slot*)slot)->partRequest, (char*)&((Struct_140218e50_slot*)slot)->bufferedPartRequest);
+                BIPOBJECT_Clear((char*)&((Struct_140218e50_slot*)slot)->bufferedItem);
             }
             {
-                char* addon = *(char**)&((Struct_140218e50_slot*)slot)->unk18;
-                if (addon && addon != *(char**)&((Struct_140218e50_slot*)slot)->unk10)
-                    wsum += *(float*)&((Struct_140218e50_addon*)addon)->unk48;
+                char* addon = *(char**)&((Struct_140218e50_slot*)slot)->addon;
+                if (addon && addon != *(char**)&((Struct_140218e50_slot*)slot)->item)
+                    wsum += *(float*)&((Struct_140218e50_addon*)addon)->weightAdjust;
             }
-            TESObjectWEAP* item = (TESObjectWEAP*)(*(char**)&((Struct_140218e50_slot*)slot)->unk10);
+            TESObjectWEAP* item = (TESObjectWEAP*)(*(char**)&((Struct_140218e50_slot*)slot)->item);
             if (item) {
                 unsigned char ft = item->formType;
                 if (ft == 0x29) {
-                    if (((char*)actor) == *(char**)TESObjectREFR_pPlayerRefr && !((((Struct_140218e50_pSaveLoadGame*)(*(char**)pSaveLoadGame))->unk340 >> 1) & 1)) {
+                    if (((char*)actor) == *(char**)TESObjectREFR_pPlayerRefr && !((((Struct_140218e50_pSaveLoadGame*)(*(char**)pSaveLoadGame))->stateFlags >> 1) & 1)) {
                         long long o = ((long long)(signed char)item->weaponData.animationType + 0x74) << 4;
                         *(char**)(*(char**)g_pPlayer + o + (idx == mainIdx ? 8 : 0)) = (char*)item;
                         continue;
@@ -698,12 +698,12 @@ void BipedAnim::LoadBipedParts(float weightOverride, char force) {
                     TESObjectREFR_AttachAmmo(ref, (char*)item);
                 continue;
             }
-            if (isPlayer && base && !BGSBipedObjectForm_FillsBipedSlot((char*)((Struct_140218e50_race*)base->race)->unk60, idx))
+            if (isPlayer && base && !BGSBipedObjectForm_FillsBipedSlot((char*)((Struct_140218e50_race*)base->race)->bipedObjectForm, idx))
                 continue;
-            model = *(char**)&((Struct_140218e50_slot*)slot)->unk20;
+            model = *(char**)&((Struct_140218e50_slot*)slot)->model;
             if (!model)
                 continue;
-            item = (TESObjectWEAP*)(*(char**)&((Struct_140218e50_slot*)slot)->unk10);
+            item = (TESObjectWEAP*)(*(char**)&((Struct_140218e50_slot*)slot)->item);
             if (!item)
                 continue;
             unsigned char ft = item->formType;
@@ -711,7 +711,7 @@ void BipedAnim::LoadBipedParts(float weightOverride, char force) {
                 continue;
             if (model == (char*)-1)
                 continue;
-            if (!force && (*(unsigned char*)&((Struct_140218e50_model*)model)->unk23 & 1) && ref != *(char**)g_pPlayer && *(char*)bLoadHelmetsInBackground_BackgroundLoad &&
+            if (!force && (*(unsigned char*)&((Struct_140218e50_model*)model)->modelFlags & 1) && ref != *(char**)g_pPlayer && *(char*)bLoadHelmetsInBackground_BackgroundLoad &&
                 *(char*)bUseMultiThreadedFaceGen_BackgroundLoad) {
                 // queue the load instead
                 Struct_140218e50_out* out = 0;  // rbp-8
@@ -721,15 +721,15 @@ void BipedAnim::LoadBipedParts(float weightOverride, char force) {
                     ModelLoader_GetOrCreateCollection(*(void**)ModelLoader_pInstance, (char**)&sp, (char**)&out, 0, 0, idx);
                     sp->Release();
                 }
-                if (out && _InterlockedExchangeAdd((volatile long*)&out->unk08, -1) == 1)
+                if (out && _InterlockedExchangeAdd((volatile long*)&out->refCount, -1) == 1)
                     ((Fn1b)(*(const PolymorphicObject_vtbl**)(out))->DeletingDtor)((char*)out, 1);
                 continue;
             }
-            if (!(int)BSFixedString_length((char*)((Struct_140218e50_model*)model)->unk08))
+            if (!(int)BSFixedString_length((char*)((Struct_140218e50_model*)model)->modelPath))
                 continue;
 
             char* modelNode = 0;  // rsp+0x68
-            bool fp = (*(char**)&((Struct_140218e50_slot*)slot)->unk20 && (((Struct_140218e50_unk20*)(*(char**)&((Struct_140218e50_slot*)slot)->unk20))->unk23 & 1)) ? true : false;  // rbp+0x3c8
+            bool fp = (*(char**)&((Struct_140218e50_slot*)slot)->model && (((Struct_140218e50_unk20*)(*(char**)&((Struct_140218e50_slot*)slot)->model))->modelFlags & 1)) ? true : false;  // rbp+0x3c8
             bool fp2 = sub_14021cb60((char*)this, idx);  // rsp+0x60
             ModelArgs args;  // rbp-0x38
             args.a = 3;
@@ -737,7 +737,7 @@ void BipedAnim::LoadBipedParts(float weightOverride, char force) {
             args.c = 0;
             args.d = (fp || fp2) ? 1 : 0;
             args.e = 0x101;
-            char* path = ((FnGet)(*(const TESModel_vtbl**)(*(char**)&((Struct_140218e50_slot*)slot)->unk20))->GetModel)(*(char**)&((Struct_140218e50_slot*)slot)->unk20);
+            char* path = ((FnGet)(*(const TESModel_vtbl**)(*(char**)&((Struct_140218e50_slot*)slot)->model))->GetModel)(*(char**)&((Struct_140218e50_slot*)slot)->model);
             char* handle = 0;  // rbp-0x60
             if (BSModelDB_Demand_c8fe0(path, &handle, &args) == 0) {
                 CloneProc cp;  // rbp+0x30
@@ -752,18 +752,18 @@ void BipedAnim::LoadBipedParts(float weightOverride, char force) {
                 ((Struct_140218e50_raw*)cp.raw)->unk58 = 0;
                 ((Struct_140218e50_raw*)cp.raw)->unk60 = *(unsigned*)g_TES_ctor_int_3;
                 cp.raw[0x64] = *(char*)g_TESBoundObject_Clone3D_77e20_flag;
-                ((Struct_140218e50_raw*)cp.raw)->unk70 = 1.0f;
-                ((Struct_140218e50_raw*)cp.raw)->unk6C = 1.0f;
-                ((Struct_140218e50_raw*)cp.raw)->unk68 = 1.0f;
+                ((Struct_140218e50_raw*)cp.raw)->scaleZ = 1.0f;
+                ((Struct_140218e50_raw*)cp.raw)->scaleY = 1.0f;
+                ((Struct_140218e50_raw*)cp.raw)->scaleX = 1.0f;
                 NiAVObject* cloneOut = 0;  // rbp-0x18
                 bool blended = false;  // rsp+0x54
 
-                char* mn = *(char**)&((Struct_140218e50_handle*)handle)->unk28;
+                char* mn = *(char**)&((Struct_140218e50_handle*)handle)->modelNode;
                 if (mn) {
                     niAddRef(mn);
                     modelNode = mn;
                 }
-                *BlockPool_AllocateSlot((char*)((Struct_140218e50_slot*)slot)->unk38) = handle;
+                *BlockPool_AllocateSlot((char*)((Struct_140218e50_slot*)slot)->modelHandles) = handle;
                 handle = 0;
 
                 float w;
@@ -773,9 +773,9 @@ void BipedAnim::LoadBipedParts(float weightOverride, char force) {
                     Struct_140218e50_last* last;
                     do {
                         last = t;
-                        t = t->unk1F0;
+                        t = t->faceNPC;
                     } while (t);
-                    w = last->unk1FC;
+                    w = last->weight;
                 } else {
                     w = TESObjectREFR_GetWeight(ref);
                 }
@@ -783,9 +783,9 @@ void BipedAnim::LoadBipedParts(float weightOverride, char force) {
                 if (weightOverride >= 0.0f)
                     w = weightOverride;
 
-                Struct_140218e50_it* it = (Struct_140218e50_it*)(*(char**)&((Struct_140218e50_slot*)slot)->unk10);
+                Struct_140218e50_it* it = (Struct_140218e50_it*)(*(char**)&((Struct_140218e50_slot*)slot)->item);
                 unsigned itemId = it->itemId;
-                Struct_140218e50_ad* ad = (Struct_140218e50_ad*)(*(char**)&((Struct_140218e50_slot*)slot)->unk18);
+                Struct_140218e50_ad* ad = (Struct_140218e50_ad*)(*(char**)&((Struct_140218e50_slot*)slot)->addon);
                 unsigned addonId = ad->addonId;
                 double pct = w * 100.0f;
                 char* itemName = (char*)((TESForm*)it)->GetFormEditorID();
@@ -796,14 +796,14 @@ void BipedAnim::LoadBipedParts(float weightOverride, char force) {
                                     itemId, pct);
 
                 NiAVObject* clone;  // rdi
-                if (((char*)actor) != *(char**)TESObjectREFR_pPlayerRefr && BSModelDB_GetCached(buf, (char*)&((Struct_140218e50_slot*)slot)->unk80)) {
-                    clone = (NiAVObject*)NiObject_Clone_dc920(((Struct_140218e50_unk80*)(*(char**)&((Struct_140218e50_slot*)slot)->unk80))->unk28, &cp);
+                if (((char*)actor) != *(char**)TESObjectREFR_pPlayerRefr && BSModelDB_GetCached(buf, (char*)&((Struct_140218e50_slot*)slot)->cachedModel)) {
+                    clone = (NiAVObject*)NiObject_Clone_dc920(((Struct_140218e50_unk80*)(*(char**)&((Struct_140218e50_slot*)slot)->cachedModel))->modelNode, &cp);
                 } else if (BSUtilities_HasMorpherController(modelNode)) {
                     clone = 0;
-                } else if (*(char*)bUseBodyMorphs_General && *(char**)&((Struct_140218e50_slot*)slot)->unk18 &&
-                           ((Struct_140218e50_unk18*)((char*)(*(char**)&((Struct_140218e50_slot*)slot)->unk18) + (long long)TESActorBase_GetSex((char*)base)))->unk42 > 1) {
+                } else if (*(char*)bUseBodyMorphs_General && *(char**)&((Struct_140218e50_slot*)slot)->addon &&
+                           ((Struct_140218e50_unk18*)((char*)(*(char**)&((Struct_140218e50_slot*)slot)->addon) + (long long)TESActorBase_GetSex((char*)base)))->weightSliderMode > 1) {
                     // weight-blended model: load the _0 / _1 partner
-                    char* mp = ((FnGet)(*(const TESModel_vtbl**)(*(char**)&((Struct_140218e50_slot*)slot)->unk20))->GetModel)(*(char**)&((Struct_140218e50_slot*)slot)->unk20);
+                    char* mp = ((FnGet)(*(const TESModel_vtbl**)(*(char**)&((Struct_140218e50_slot*)slot)->model))->GetModel)(*(char**)&((Struct_140218e50_slot*)slot)->model);
                     u64 len = 0;
                     while (mp[len]) ++len;
                     char* other = 0;  // rsp+0x70
@@ -886,18 +886,18 @@ void BipedAnim::LoadBipedParts(float weightOverride, char force) {
                 char* (*getRoot)(char*, unsigned char) = ((char* (*)(char*, unsigned char))((const TESObjectREFR_vtbl*)(VT(ref)))->Get3D1);  // class: GUESS (confidence: medium) (read, not recorded)
                 BSShaderProperty_SetFadeNodeRecurse((char*)node, getRoot(ref, isPlayer));
                 if (node) {
-                    *(unsigned*)&node->local.translate.x = ((Struct_140218e50_DAT_14331c458*)NiPoint3_ZERO)->unk00;
-                    *(unsigned*)&node->local.translate.y = ((Struct_140218e50_DAT_14331c458*)NiPoint3_ZERO)->unk04;
-                    *(unsigned*)&node->local.translate.z = ((Struct_140218e50_DAT_14331c458*)NiPoint3_ZERO)->unk08;
+                    *(unsigned*)&node->local.translate.x = ((Struct_140218e50_DAT_14331c458*)NiPoint3_ZERO)->x;
+                    *(unsigned*)&node->local.translate.y = ((Struct_140218e50_DAT_14331c458*)NiPoint3_ZERO)->y;
+                    *(unsigned*)&node->local.translate.z = ((Struct_140218e50_DAT_14331c458*)NiPoint3_ZERO)->z;
                     __m128 rotationRowA = _mm_loadu_ps((const float*)(NiMatrix3_IDENTITY + 0));
                     _mm_storeu_ps((float*)&node->local, rotationRowA);
                     __m128 rotationRowB = _mm_loadu_ps((const float*)&((Struct_140fe8640*)NiMatrix3_IDENTITY)->unk10[0]);
                     _mm_storeu_ps(&node->local.rotate.entry[1][1], rotationRowB);
-                    ((Struct_140218e50_node*)node)->unk68 = ((Struct_140218e50_DAT_1420ced98*)NiMatrix3_IDENTITY)->unk20;
+                    ((Struct_140218e50_node*)node)->rotationZZ = ((Struct_140218e50_DAT_1420ced98*)NiMatrix3_IDENTITY)->rotationZZ;
                     node->local.scale = 1.0f;
                     node->flags &= 0xfffffffeu;
                     bhkWorld::SetMotion(node, 4, 1, 1, 1);
-                    Struct_140218e50_m* m = (Struct_140218e50_m*)(*(char**)&((Struct_140218e50_slot*)slot)->unk20);
+                    Struct_140218e50_m* m = (Struct_140218e50_m*)(*(char**)&((Struct_140218e50_slot*)slot)->model);
                     if (m) {
                         TESModelTextureSwap* x = (TESModelTextureSwap*)((char*)((TESModel*)m)->GetAsModelTextureSwap());
                         if (x)
@@ -910,7 +910,7 @@ void BipedAnim::LoadBipedParts(float weightOverride, char force) {
                         NiAVObject* copyNode = (NiAVObject*)NiObject_Clone_dc920((char*)node, &cp);  // rbp+0
                         if (copyNode)
                             niAddRef((char*)copyNode);
-                        BSModelDB_AddModel(buf, (char**)&copyNode, (char*)&((Struct_140218e50_slot*)slot)->unk80, true);
+                        BSModelDB_AddModel(buf, (char**)&copyNode, (char*)&((Struct_140218e50_slot*)slot)->cachedModel, true);
                         niRelease((char*)copyNode);
                     }
                     char* r = ::BipedAnim_ApplySkinnedObjects((char*)this, (char*)node, idx, isPlayer != 0, 0, 0);
@@ -951,18 +951,18 @@ void BipedAnim::LoadBipedParts(float weightOverride, char force) {
                     BipedAnim* bipedHandle = this;  // rbp+0x10
                     _InterlockedIncrement((volatile long*)this);
                     BipedAnim_AddAddonNodes(modelNode, (char*)node, idx, ref, (char**)&bipedHandle);
-                    if (!*(unsigned char*)&((Struct_140218e50_slot*)slot)->unk78 && (char*)attached->AsNode() && !attached->parent)
+                    if (!*(unsigned char*)&((Struct_140218e50_slot*)slot)->isSkinned && (char*)attached->AsNode() && !attached->parent)
                         this->root->AttachChild((NiAVObject*)attached, true);
                     TESForm* special = (TESForm*)BGSDefaultObjectManager_GetDefaultObject(0x161);
-                    char* oldPart = *(char**)&((Struct_140218e50_slot*)slot)->unk30;
+                    char* oldPart = *(char**)&((Struct_140218e50_slot*)slot)->partNode;
                     if (oldPart != (char*)attached) {
                         if (attached)
                             niAddRef((char*)attached);
-                        *(char**)&((Struct_140218e50_slot*)slot)->unk30 = (char*)attached;
+                        *(char**)&((Struct_140218e50_slot*)slot)->partNode = (char*)attached;
                         niRelease(oldPart);
                     }
                     BipedAnim_CreateAnimationGraphManagerHolder((char*)this, idx, ref);
-                    if (*(char**)&((Struct_140218e50_slot*)slot)->unk10 == (char*)special) {
+                    if (*(char**)&((Struct_140218e50_slot*)slot)->item == (char*)special) {
                         NiAVObject* root = (NiAVObject*)getRoot(ref, 0);
                         if (root && !*(char**)&root->parent) {
                             Opaque_140218e50_z* z = 0;  // rbp+8
@@ -984,8 +984,8 @@ void BipedAnim::LoadBipedParts(float weightOverride, char force) {
 
         if (mainIdx != -1) {
             Struct_140218e50_mainSlot* mainSlot = (Struct_140218e50_mainSlot*)&((Struct_1401944d0_unk00_el*)this)[(long long)mainIdx];  // src: GUESS (medium) slot of the main item
-            if (mainSlot->unk30) {
-                char* it = (char*)mainSlot->unk10;
+            if (mainSlot->partNode) {
+                char* it = (char*)mainSlot->item;
                 if (it && ((TESForm*)it)->formType == 0x1a && (actor->actorState1.lifeState & 0x3c000))
                     Actor_HideShield((char*)actor, 1);
             }

@@ -23,7 +23,7 @@ namespace {
 // Struct_140d81310_v21: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d81310_v21 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d81310_v21) == 0x18, "Struct_140d81310_v21 layout");
 }
@@ -43,7 +43,7 @@ namespace {
 // Struct_140d81310_unk1A0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d81310_unk1A0 {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int tagCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d81310_unk1A0) == 0xC, "Struct_140d81310_unk1A0 layout");
 }
@@ -52,7 +52,7 @@ namespace {
 // Struct_140d81310_unkE8: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d81310_unkE8 {
     unsigned char _pad_0[0x38];
-    unsigned char unk38[0x8];  // 38  src: SHAPE (embedded object: address only)
+    unsigned char waitCondition[0x8];  // 38  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d81310_unkE8) == 0x40, "Struct_140d81310_unkE8 layout");
 }
@@ -61,17 +61,17 @@ namespace {
 // Struct_140d81310_v11: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d81310_v11 {
     void* unk00;                        // 00
-    unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
-    unsigned long long unk18;           // 18
-    unsigned char unk20[0x10];          // 20  src: SHAPE (embedded object: address only)
-    unsigned char unk30[0x10];          // 30  src: SHAPE (embedded object: address only)
-    float unk40;                        // 40
-    float unk44;                        // 44
-    float unk48;                        // 48
-    float unk4C;                        // 4C
-    float unk50;                        // 50
-    float unk54;                        // 54
+    unsigned long long fillStyles;           // 08  src: GUESS (medium)
+    unsigned long long fillStyleCount;           // 10  src: GUESS (low)
+    unsigned long long fillStyleCapacity;           // 18  src: GUESS (low)
+    unsigned char colorTransform[0x10];          // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char colorOffsets[0x10];          // 30  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    float scaleX;                        // 40  src: GUESS (medium)
+    float skewX;                        // 44  src: GUESS (medium)
+    float translateX;                        // 48  src: GUESS (medium)
+    float skewY;                        // 4C  src: GUESS (medium)
+    float scaleY;                        // 50  src: GUESS (medium)
+    float translateY;                        // 54  src: GUESS (medium)
     unsigned long long unk58;           // 58
     unsigned long long unk60;           // 60
 };
@@ -88,7 +88,7 @@ struct Struct_140d81310_v8 {
     unsigned long long pLib;           // 10
     unsigned int unk18;                 // 18
     unsigned char _pad_1C[0x4];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char shape[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d81310_v8) == 0x28, "Struct_140d81310_v8 layout");
 }
@@ -153,7 +153,7 @@ extern "C" void sub_140d81310(GFxMovieDataDef__LoadTaskData* self /* src: GUESS 
         object->RefCount = 1;
         object->unk18 = 0x40000;
         object->__vftable = vtbl_141a2e078;
-        GFxShapeWithStyles_ctor_249e0(&object->unk20, 0x1FF0);
+        GFxShapeWithStyles_ctor_249e0(&object->shape, 0x1FF0);
     } else {
         object = nullptr;
     }
@@ -177,11 +177,11 @@ extern "C" void sub_140d81310(GFxMovieDataDef__LoadTaskData* self /* src: GUESS 
         if (tagStorage) {
             Struct_140d81310_v11* shapeDefinition = (Struct_140d81310_v11*)(tagStorage + 1);
             shapeDefinition->unk00 = vtbl_141a2df90;
-            shapeDefinition->unk08 = 0;
-            shapeDefinition->unk10 = 0;
-            shapeDefinition->unk18 = 0;
-            GRenderer_Cxform_ctor((char*)&shapeDefinition->unk20);
-            GFxMatrix2D_SetIdentity((unsigned long long*)&shapeDefinition->unk40);
+            shapeDefinition->fillStyles = 0;
+            shapeDefinition->fillStyleCount = 0;
+            shapeDefinition->fillStyleCapacity = 0;
+            GRenderer_Cxform_ctor((char*)&shapeDefinition->colorTransform);
+            GFxMatrix2D_SetIdentity((unsigned long long*)&shapeDefinition->scaleX);
             shapeDefinition->unk60 = 0x40000;
             shapeDefinition->unk58 = 0;
 
@@ -216,23 +216,23 @@ extern "C" void sub_140d81310(GFxMovieDataDef__LoadTaskData* self /* src: GUESS 
             bitmapFill.z0[0] = 0;
             bitmapFill.z0[1] = 0;
 
-            GArray_GFxFilterDesc_assign_7c720(&shapeDefinition->unk08, &bitmapFill);
+            GArray_GFxFilterDesc_assign_7c720(&shapeDefinition->fillStyles, &bitmapFill);
 
-            _mm_storeu_ps((float*)&shapeDefinition->unk20, m0);
-            _mm_storeu_ps((float*)&shapeDefinition->unk30, m1);
-            shapeDefinition->unk40 = f0;
-            shapeDefinition->unk44 = f1;
-            shapeDefinition->unk48 = f2;
-            shapeDefinition->unk4C = f3;
-            shapeDefinition->unk50 = f4;
-            shapeDefinition->unk54 = f5;
+            _mm_storeu_ps((float*)&shapeDefinition->colorTransform, m0);
+            _mm_storeu_ps((float*)&shapeDefinition->colorOffsets, m1);
+            shapeDefinition->scaleX = f0;
+            shapeDefinition->skewX = f1;
+            shapeDefinition->translateX = f2;
+            shapeDefinition->skewY = f3;
+            shapeDefinition->scaleY = f4;
+            shapeDefinition->translateY = f5;
             *(uint32_t*)&shapeDefinition->unk58 = 0;
             ((Struct_140d81310_v11_2*)shapeDefinition)->unk5C = 1;
             *(uint32_t*)&shapeDefinition->unk60 = 1;
             ((Struct_140d81310_v11_2*)shapeDefinition)->unk64 = 0x4000000;
             *tagStorage = (uint64_t)shapeDefinition;
             *(uint64_t**)(*(void**)self->Playlist) = tagStorage;
-            ((Struct_140d81310_unk1A0*)(*(void**)self->Playlist))->unk08 = 1;
+            ((Struct_140d81310_unk1A0*)(*(void**)self->Playlist))->tagCount = 1;
 
             GMemoryHeap* g = GMemory_pGlobalHeap;
             g->vtbl->Free(g, nullptr);
@@ -242,11 +242,11 @@ extern "C" void sub_140d81310(GFxMovieDataDef__LoadTaskData* self /* src: GUESS 
     LeaveCriticalSection((LPCRITICAL_SECTION)self->PlaylistLock);
     Struct_140d81310_v21* frameUpdate = (Struct_140d81310_v21*)(*(void**)&self->pFrameUpdate);
     int unk6C = self->Header_FrameCount;
-    GMutex_Lock((char*)&frameUpdate->unk10);
-    char** unk38 = (char**)((Struct_140d81310_unkE8*)(*(void**)&self->pFrameUpdate))->unk38;
+    GMutex_Lock((char*)&frameUpdate->lock);
+    char** unk38 = (char**)((Struct_140d81310_unkE8*)(*(void**)&self->pFrameUpdate))->waitCondition;
     self->LoadingFrame = unk6C;
     self->LoadState = 2;
     GWaitConditionImpl_NotifyAll(unk38);
-    GMutex_Unlock((char*)&frameUpdate->unk10);
+    GMutex_Unlock((char*)&frameUpdate->lock);
     GFxResource_Release_07fb0((void**)object);
 }

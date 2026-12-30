@@ -6,7 +6,7 @@ namespace {
 // Struct_14107a4e0_next: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14107a4e0_next {
     unsigned char _pad_0[0x900];
-    unsigned long long unk900;  // 900
+    unsigned long long nextBlock;  // 900  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14107a4e0_next) == 0x908, "Struct_14107a4e0_next layout");
 }
@@ -14,14 +14,14 @@ static_assert(sizeof(Struct_14107a4e0_next) == 0x908, "Struct_14107a4e0_next lay
 namespace {
 // Struct_14107a4e0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14107a4e0_self {
-    void* unk00;                        // 00
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
+    void* scrapHeap;                        // 00  src: GUESS (medium)
+    unsigned char head[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     void* listHead;                        // 10  src: GUESS (low)
-    unsigned long long unk18;           // 18
-    unsigned long long unk20;           // 20
-    unsigned long long unk28;           // 28
-    unsigned long long unk30;           // 30
-    int unk38;                          // 38
+    unsigned long long writeBlock;           // 18  src: GUESS (low)
+    unsigned long long freeList;           // 20  src: GUESS (medium)
+    unsigned long long writePosition;           // 28  src: GUESS (low)
+    unsigned long long readPosition;           // 30  src: GUESS (medium)
+    int count;                          // 38  src: GUESS (medium)
     unsigned char _pad_3C[0x4];
 };
 static_assert(sizeof(Struct_14107a4e0_self) == 0x40, "Struct_14107a4e0_self layout");
@@ -31,65 +31,65 @@ extern "C" void ScrapHeap_Deallocate(ScrapHeap* heap, void* p);  // 140cdfc60
 extern "C" void ScrapHeapAllocator_Dtor();  // 140ce3f60
 
 extern "C" void sub_14107a4e0(Struct_14107a4e0_self* self /* src: GUESS (medium) */) {
-    u64* listHead = (u64*)&self->unk08;  // src: GUESS (medium)  // list head slot inside self
+    u64* listHead = (u64*)&self->head;  // src: GUESS (medium)  // list head slot inside self
     u64 next;  // src: GUESS (low)
     u64 nextNode;  // src: GUESS (low)
     u64 pendingNext;  // src: GUESS (low)
     u64 pending;  // src: GUESS (low)
-    if (self->unk38) {
+    if (self->count) {
         // counted pass: release up to the counter's worth of nodes
         do {
-            self->unk30 += 0x48;
+            self->readPosition += 0x48;
             u64 node = *listHead;  // src: GUESS (medium)
             u64* nodeLink = (u64*)(node + 0x900);  // src: GUESS (medium)
-            if ((u64)self->unk30 < (u64)nodeLink) {
+            if ((u64)self->readPosition < (u64)nodeLink) {
                 next = node;
             } else {
                 next = *nodeLink;
-                if (node == (u64)self->unk18) {
+                if (node == (u64)self->writeBlock) {
                     // node was the tail: reset the list bookkeeping
-                    self->unk28 = 0;
-                    self->unk30 = 0;
+                    self->writePosition = 0;
+                    self->readPosition = 0;
                     self->listHead = listHead;
-                    self->unk18 = 0;
+                    self->writeBlock = 0;
                 } else {
-                    self->unk30 = next;
+                    self->readPosition = next;
                 }
-                ScrapHeap_Deallocate((ScrapHeap*)self->unk00, (void*)node);
+                ScrapHeap_Deallocate((ScrapHeap*)self->scrapHeap, (void*)node);
                 *listHead = next;
             }
-        } while ((self->unk38)-- != 1);
+        } while ((self->count)-- != 1);
     } else {
         next = *listHead;
     }
     // full walk: release every remaining node in the chain
     if (next) {
         do {
-            nextNode = ((Struct_14107a4e0_next*)next)->unk900;
-            if (next == (u64)self->unk18) {
-                self->unk28 = 0;
-                self->unk30 = 0;
+            nextNode = ((Struct_14107a4e0_next*)next)->nextBlock;
+            if (next == (u64)self->writeBlock) {
+                self->writePosition = 0;
+                self->readPosition = 0;
                 self->listHead = listHead;
-                self->unk18 = 0;
+                self->writeBlock = 0;
             } else {
-                self->unk30 = nextNode;
+                self->readPosition = nextNode;
             }
-            ScrapHeap_Deallocate((ScrapHeap*)self->unk00, (void*)next);
+            ScrapHeap_Deallocate((ScrapHeap*)self->scrapHeap, (void*)next);
             *listHead = nextNode;
             next = nextNode;
         } while (nextNode);
     }
     self->listHead = listHead;
-    self->unk18 = 0;
-    self->unk28 = 0;
-    self->unk30 = 0;
+    self->writeBlock = 0;
+    self->writePosition = 0;
+    self->readPosition = 0;
     // release the separate pending chain rooted at self + 0x20
-    if (self->unk20) {
+    if (self->freeList) {
         do {
-            pending = self->unk20;
-            pendingNext = ((Struct_14107a4e0_next*)pending)->unk900;
-            ScrapHeap_Deallocate((ScrapHeap*)self->unk00, (void*)pending);
-            self->unk20 = pendingNext;
+            pending = self->freeList;
+            pendingNext = ((Struct_14107a4e0_next*)pending)->nextBlock;
+            ScrapHeap_Deallocate((ScrapHeap*)self->scrapHeap, (void*)pending);
+            self->freeList = pendingNext;
         } while (pendingNext);
     }
     ScrapHeapAllocator_Dtor();

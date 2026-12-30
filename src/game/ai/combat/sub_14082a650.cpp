@@ -18,7 +18,7 @@ namespace {
 // Struct_14082a650_candidate: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14082a650_candidate {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14082a650_candidate) == 0x18, "Struct_14082a650_candidate layout");
 }
@@ -27,7 +27,7 @@ namespace {
 // Struct_14082a650_mainHead: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14082a650_mainHead {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14082a650_mainHead) == 0x18, "Struct_14082a650_mainHead layout");
 }
@@ -36,7 +36,7 @@ namespace {
 // Struct_14082a650_prev: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14082a650_prev {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14082a650_prev) == 0x18, "Struct_14082a650_prev layout");
 }
@@ -48,10 +48,10 @@ struct Struct_14082a650_bucket;
 namespace {
 // Struct_14082a650_bucket: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14082a650_bucket {
-    unsigned long long unk00;           // 00
-    int unk08;                          // 08
+    unsigned long long key;           // 00  src: GUESS (medium)
+    int mappedNumber;                          // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    Struct_14082a650_bucket* unk10;  // 10
+    Struct_14082a650_bucket* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14082a650_bucket) == 0x18, "Struct_14082a650_bucket layout");
 }
@@ -75,14 +75,14 @@ extern "C" int sub_14082a650(clib::BSTScatterTableBody* table /* src: GUESS (med
     }
     bucketMask = table->capacity - 1;
     bucket = (Struct_14082a650_bucket*)&((Struct_Holder_cap_el*)entries)[(bucketHash & (unsigned)bucketMask)];
-    if (bucket->unk10) {
+    if (bucket->next) {
         Struct_14082a650_bucket* node = bucket;  // src: GUESS (medium)
         do {
-            if (node->unk00 == *key) {
-                node->unk08 = *value;  // key already present: update value
+            if (node->key == *key) {
+                node->mappedNumber = *value;  // key already present: update value
                 return 1;
             }
-            node = node->unk10;
+            node = node->next;
         } while ((char*)node != (char*)table->sentinel);
         int freeCount = table->free;  // src: GUESS (medium)
         Struct_14082a650_bucket* freeSlot = 0;  // src: GUESS (medium)
@@ -93,37 +93,37 @@ extern "C" int sub_14082a650(clib::BSTScatterTableBody* table /* src: GUESS (med
             freeIndex = (unsigned)bucketMask & (freeIndex - 1);
             table->good = freeIndex;
             Struct_14082a650_candidate* candidate = (Struct_14082a650_candidate*)&((Struct_Holder_cap_el*)entries)[freeIndex];  // src: GUESS (medium)
-            if (candidate->unk10)
+            if (candidate->next)
                 candidate = (Struct_14082a650_candidate*)freeSlot;
             freeSlot = (Struct_14082a650_bucket*)candidate;
         } while (!freeSlot);
         table->free = freeCount - 1;
         unsigned occupantHash;  // src: GUESS (medium)
-        BSCRC32_CRC_8Bytes(&occupantHash, bucket->unk00);
+        BSCRC32_CRC_8Bytes(&occupantHash, bucket->key);
         Struct_14082a650_mainHead* mainHead = (Struct_14082a650_mainHead*)&((Struct_Holder_cap_el*)entries)[(occupantHash & (unsigned)(table->capacity - 1))];  // src: GUESS (medium)
         if ((char*)bucket == (char*)mainHead) {
-            unsigned long long savedNext = (unsigned long long)bucket->unk10;  // src: GUESS (medium)
-            freeSlot->unk00 = *key;
-            freeSlot->unk08 = *value;
-            *(unsigned long long*)&freeSlot->unk10 = savedNext;
-            bucket->unk10 = freeSlot;
+            unsigned long long savedNext = (unsigned long long)bucket->next;  // src: GUESS (medium)
+            freeSlot->key = *key;
+            freeSlot->mappedNumber = *value;
+            *(unsigned long long*)&freeSlot->next = savedNext;
+            bucket->next = freeSlot;
         } else {
             Struct_14082a650_prev* prev;  // src: GUESS (medium)
-            for (prev = (Struct_14082a650_prev*)mainHead->unk10; (char*)prev != (char*)bucket; prev = (Struct_14082a650_prev*)prev->unk10)
+            for (prev = (Struct_14082a650_prev*)mainHead->next; (char*)prev != (char*)bucket; prev = (Struct_14082a650_prev*)prev->next)
                 mainHead = (Struct_14082a650_mainHead*)prev;
             _mm_storeu_si128((__m128i*)freeSlot, _mm_loadu_si128((__m128i*)bucket));
-            freeSlot->unk10 = bucket->unk10;
-            mainHead->unk10 = (char*)freeSlot;
+            freeSlot->next = bucket->next;
+            mainHead->next = (char*)freeSlot;
             char* head = (char*)table->sentinel;  // src: GUESS (medium)
-            bucket->unk00 = *key;
-            bucket->unk08 = *value;
-            *(char**)&bucket->unk10 = head;
+            bucket->key = *key;
+            bucket->mappedNumber = *value;
+            *(char**)&bucket->next = head;
         }
     } else {
         char* head = (char*)table->sentinel;  // src: GUESS (medium)
-        bucket->unk00 = *key;
-        bucket->unk08 = *value;
-        *(char**)&bucket->unk10 = head;
+        bucket->key = *key;
+        bucket->mappedNumber = *value;
+        *(char**)&bucket->next = head;
         --*(int*)&table->free;
     }
     return 1;

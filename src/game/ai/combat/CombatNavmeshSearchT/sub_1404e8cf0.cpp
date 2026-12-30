@@ -18,17 +18,17 @@ namespace {
 // Struct_1404e8cf0_unk00: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 9 accesses, class not known)
 struct Struct_1404e8cf0_unk00 {
     unsigned char _pad_0[0x8];
-    long long unk08;                    // 08
-    long long unk10;                    // 10
+    long long second;                    // 08  src: GUESS (medium)
+    long long next;                    // 10  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_1404e8cf0_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404e8cf0_slot {
-    long long unk00;                    // 00
+    long long key;                    // 00  src: GUESS (medium)
     long long prev;                    // 08  src: GUESS (low)
-    long long unk10;                    // 10
+    long long next;                    // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404e8cf0_slot) == 0x18, "Struct_1404e8cf0_slot layout");
 }
@@ -56,20 +56,20 @@ extern "C" bool sub_1404e8cf0(clib::BSTScatterTableBody* table /* src: GUESS (me
             slot = (Struct_1404e8cf0_slot*)&((Struct_Holder_cap_el*)base)[index];
             if (((Struct_Holder_cap_el*)base)[index].unk10 == 0) {
                 base = (long long)table->sentinel;
-                slot->unk00 = *keyPtr;
+                slot->key = *keyPtr;
                 prev = (long long*)(*valuePtr);
                 slot->prev = (long long)prev;
-                slot->unk10 = base;
+                slot->next = base;
                 table->free = table->free + -1;
                 return true;
             }
             prev = (long long*)slot;
             do {
                 if (*prev == *keyPtr) {
-                    ((Struct_1404e8cf0_unk00*)prev)->unk08 = *valuePtr;
+                    ((Struct_1404e8cf0_unk00*)prev)->second = *valuePtr;
                     return true;
                 }
-                prev = (long long*)((Struct_1404e8cf0_unk00*)prev)->unk10;
+                prev = (long long*)((Struct_1404e8cf0_unk00*)prev)->next;
             } while (prev != (long long*)table->sentinel);
             if (table->free != 0) {
                 freeCursor = table->good;
@@ -85,29 +85,29 @@ extern "C" bool sub_1404e8cf0(clib::BSTScatterTableBody* table /* src: GUESS (me
                 } while (freeEntry == (long long*)0x0);
                 table->free = table->free + -1;
                 if (freeEntry != (long long*)0x0) {
-                    BSCRC32_CRC_8Bytes(hashOut2, slot->unk00);
+                    BSCRC32_CRC_8Bytes(hashOut2, slot->key);
                     prev = (long long*)(base + (unsigned long long)(table->capacity - 1U & hashOut2[0]) * 0x18);
                     if ((long long*)slot == prev) {
-                        base = slot->unk10;
+                        base = slot->next;
                         *freeEntry = *keyPtr;
                         prev = (long long*)(*valuePtr);
-                        ((Struct_1404e8cf0_unk00*)freeEntry)->unk08 = (long long)prev;
-                        ((Struct_1404e8cf0_unk00*)freeEntry)->unk10 = base;
-                        slot->unk10 = (long long)freeEntry;
+                        ((Struct_1404e8cf0_unk00*)freeEntry)->second = (long long)prev;
+                        ((Struct_1404e8cf0_unk00*)freeEntry)->next = base;
+                        slot->next = (long long)freeEntry;
                     } else {
-                        for (chain = (long long*)((Struct_1404e8cf0_unk00*)prev)->unk10; chain != (long long*)slot; chain = (long long*)((Struct_1404e8cf0_unk00*)chain)->unk10) {
+                        for (chain = (long long*)((Struct_1404e8cf0_unk00*)prev)->next; chain != (long long*)slot; chain = (long long*)((Struct_1404e8cf0_unk00*)chain)->next) {
                             prev = chain;
                         }
                         base = slot->prev;
-                        *freeEntry = slot->unk00;
-                        ((Struct_1404e8cf0_unk00*)freeEntry)->unk08 = base;
-                        ((Struct_1404e8cf0_unk00*)freeEntry)->unk10 = slot->unk10;
-                        ((Struct_1404e8cf0_unk00*)prev)->unk10 = (long long)freeEntry;
+                        *freeEntry = slot->key;
+                        ((Struct_1404e8cf0_unk00*)freeEntry)->second = base;
+                        ((Struct_1404e8cf0_unk00*)freeEntry)->next = slot->next;
+                        ((Struct_1404e8cf0_unk00*)prev)->next = (long long)freeEntry;
                         base = (long long)table->sentinel;
-                        slot->unk00 = *keyPtr;
+                        slot->key = *keyPtr;
                         prev = (long long*)(*valuePtr);
                         slot->prev = (long long)prev;
-                        slot->unk10 = base;
+                        slot->next = base;
                     }
                     return true;
                 }

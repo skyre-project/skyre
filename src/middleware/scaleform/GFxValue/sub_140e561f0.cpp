@@ -11,7 +11,7 @@ namespace {
 // Struct_140e561f0_buffer: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140e561f0_buffer {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* registeredProto;  // 08  src: GUESS (low)
 };
 }
 
@@ -38,7 +38,7 @@ namespace {
 // Struct_140e561f0_ctx: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e561f0_ctx {
     unsigned char _pad_0[0x280];
-    unsigned char unk280[0x8];  // 280  src: SHAPE (embedded object: address only)
+    unsigned char constructorName[0x8];  // 280  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e561f0_ctx) == 0x288, "Struct_140e561f0_ctx layout");
 }
@@ -56,8 +56,8 @@ namespace {
 // Struct_140e561f0_a2: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of GASGlobalContext, field names from there)
 struct Struct_140e561f0_a2 {
     unsigned char _pad_0[0x118];
-    unsigned char unk118[0x3E8];        // 118  src: SHAPE (embedded object: address only)
-    unsigned char unk500[0x20];         // 500  src: SHAPE (embedded object: address only)
+    unsigned char className[0x3E8];        // 118  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char Prototypes[0x20];         // 500  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of GASGlobalContext)
     void* pHeap;                       // 520
 };
 static_assert(sizeof(Struct_140e561f0_a2) == 0x528, "Struct_140e561f0_a2 layout");
@@ -67,7 +67,7 @@ namespace {
 // Struct_140e561f0_v12: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e561f0_v12 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e561f0_v12) == 0x14, "Struct_140e561f0_v12 layout");
 }
@@ -76,7 +76,7 @@ namespace {
 // Struct_140e561f0_v15: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e561f0_v15 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e561f0_v15) == 0x14, "Struct_140e561f0_v15 layout");
 }
@@ -85,7 +85,7 @@ namespace {
 // Struct_140e561f0_v21: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e561f0_v21 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e561f0_v21) == 0x14, "Struct_140e561f0_v21 layout");
 }
@@ -94,7 +94,7 @@ namespace {
 // Struct_140e561f0_v23: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e561f0_v23 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e561f0_v23) == 0x14, "Struct_140e561f0_v23 layout");
 }
@@ -120,7 +120,7 @@ namespace {
 // Struct_140e561f0_v10: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e561f0_v10 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140e561f0_v10) == 0x18, "Struct_140e561f0_v10 layout");
@@ -130,9 +130,9 @@ namespace {
 // Struct_140e561f0_v14: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e561f0_v14 {
     unsigned char _pad_0[0x80];
-    Struct_140e561f0_v15* unk80;        // 80
+    Struct_140e561f0_v15* constructorFunction;        // 80  src: GUESS (medium)
     void* frame;                        // 88  src: GUESS (low)
-    char unk90;                         // 90
+    char frameFlags;                         // 90  src: GUESS (low)
     unsigned char _pad_91[0x7];
 };
 static_assert(sizeof(Struct_140e561f0_v14) == 0x98, "Struct_140e561f0_v14 layout");
@@ -154,7 +154,7 @@ struct Struct_140e561f0_v7 {
     unsigned int unk70;                 // 70
     unsigned char _pad_74[0x4];
     unsigned char unk78[0x10];          // 78  src: SHAPE (embedded object: address only)
-    unsigned char unk88[0x8];           // 88  src: SHAPE (embedded object: address only)
+    unsigned char prototypeBase[0x8];           // 88  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e561f0_v7) == 0x90, "Struct_140e561f0_v7 layout");
 }
@@ -244,12 +244,12 @@ extern "C" GASFunctionRef* sub_140e561f0(GASFunctionRef* functionRef, Struct_140
             *(unsigned char*)&nameKey = 3;
             buffer[0] = 0xA;
             typedef void (*VFunc50)(char*, void**, char*, unsigned char*, int*);
-            (*(VFunc50*)vt->unk50)((char*)&pthis->objectInterfaceVtable, &ctx.ctx, (char*)((Struct_140e561f0_ctx*)ctx.ctx)->unk280, buffer, &nameKey);
+            (*(VFunc50*)vt->unk50)((char*)&pthis->objectInterfaceVtable, &ctx.ctx, (char*)((Struct_140e561f0_ctx*)ctx.ctx)->constructorName, buffer, &nameKey);
             GASValue_dtor((char*)buffer);
         }
 
         if (prototype) {
-            prototype->unk10 = (prototype->unk10 + 1) & 0x8FFFFFFF;
+            prototype->refCount = (prototype->refCount + 1) & 0x8FFFFFFF;
         }
 
         Struct_140e561f0_v10_2* unk30 = (Struct_140e561f0_v10_2*)pthis->pProto;
@@ -262,7 +262,7 @@ extern "C" GASFunctionRef* sub_140e561f0(GASFunctionRef* functionRef, Struct_140
         }
 
         pthis->pProto = prototype;
-        Struct_140e561f0_rbx* rbx = (Struct_140e561f0_rbx*)&pthis->unk88;
+        Struct_140e561f0_rbx* rbx = (Struct_140e561f0_rbx*)&pthis->prototypeBase;
         rbx->unk18 = 0;
         rbx->unk08 = 0;
         rbx->unk10 = 0;
@@ -289,18 +289,18 @@ extern "C" GASFunctionRef* sub_140e561f0(GASFunctionRef* functionRef, Struct_140
     storedPrototype = (char*)pthis;
     nameKey = 0x21;
     *(void**)&buffer[0] = &nameKey;
-    ((Struct_140e561f0_buffer*)buffer)->unk08 = &storedPrototype;
+    ((Struct_140e561f0_buffer*)buffer)->registeredProto = &storedPrototype;
 
     uint64_t h3 = (uint64_t)((Struct_140e561f0_nameKey*)(&nameKey))->unk03 * 0x1003F + ((Struct_140e561f0_nameKey*)(&nameKey))->unk02;
     uint64_t h2 = h3 * 0x1003F + ((Struct_140e561f0_nameKey*)(&nameKey))->unk01;
     uint64_t h1 = h2 * 0x1003F + 0xB8908FFCB768F005ULL + (unsigned char)nameKey;
-    GHashSetBase_GHashNode_GASBuiltinType_GASClassRegistration_add((long long**)&object->unk500, &object->unk500, (void**)buffer, h1);
+    GHashSetBase_GHashNode_GASBuiltinType_GASClassRegistration_add((long long**)&object->Prototypes, &object->Prototypes, (void**)buffer, h1);
 
     Struct_140e561f0_v12* oldProto = (Struct_140e561f0_v12*)storedPrototype;
     if (oldProto) {
-        uint32_t unk10 = oldProto->unk10;
+        uint32_t unk10 = oldProto->refCount;
         if ((unk10 & 0x3FFFFFF) != 0) {
-            oldProto->unk10 = unk10 - 1;
+            oldProto->refCount = unk10 - 1;
             GRefCountBaseGC_323_ReleaseInternal((char*)oldProto);
         }
     }
@@ -308,15 +308,15 @@ extern "C" GASFunctionRef* sub_140e561f0(GASFunctionRef* functionRef, Struct_140
     Struct_140e561f0_v14* basePrototype = (Struct_140e561f0_v14*)GASGlobalContext_GetPrototype((char*)object, 0xA);
     RefPair rp;
     rp.flags = 0;
-    Struct_140e561f0_v15* unk80 = basePrototype->unk80;
+    Struct_140e561f0_v15* unk80 = basePrototype->constructorFunction;
     rp.p0 = (char*)unk80;
     if (unk80) {
-        unk80->unk10 = (unk80->unk10 + 1) & 0x8FFFFFFF;
+        unk80->refCount = (unk80->refCount + 1) & 0x8FFFFFFF;
     }
     rp.p1 = nullptr;
     char* localFrame = (char*)basePrototype->frame;
     if (localFrame) {
-        GASFunctionRefBase_SetLocalFrame((char*)&rp, localFrame, basePrototype->unk90 & 1);
+        GASFunctionRefBase_SetLocalFrame((char*)&rp, localFrame, basePrototype->frameFlags & 1);
     }
 
     GASCFunctionObject* cFunctionObject = (GASCFunctionObject*)rp.p0;
@@ -324,16 +324,16 @@ extern "C" GASFunctionRef* sub_140e561f0(GASFunctionRef* functionRef, Struct_140
     Struct_140d17a90* unk20 = (Struct_140d17a90*)cFunctionObject->objectInterfaceVtable;
     unsigned char* value = GASValue_ctor_0baa0(buffer, functionRef);
     typedef void (*VFunc50_2)(char*, void**, char*, unsigned char*, int*);
-    (((VFunc50_2)unk20->unk50))((char*)&cFunctionObject->objectInterfaceVtable, &ctx.ctx, (char*)&object->unk118, value, &nameKey);
+    (((VFunc50_2)unk20->unk50))((char*)&cFunctionObject->objectInterfaceVtable, &ctx.ctx, (char*)&object->className, value, &nameKey);
     GASValue_dtor((char*)buffer);
 
     unsigned char flags = rp.flags;
     if ((flags & 2) == 0) {
         Struct_140e561f0_v21* releasedFunction = (Struct_140e561f0_v21*)rp.p0;
         if (releasedFunction) {
-            uint32_t unk10 = releasedFunction->unk10;
+            uint32_t unk10 = releasedFunction->refCount;
             if ((unk10 & 0x3FFFFFF) != 0) {
-                releasedFunction->unk10 = unk10 - 1;
+                releasedFunction->refCount = unk10 - 1;
                 GRefCountBaseGC_323_ReleaseInternal((char*)releasedFunction);
                 flags = rp.flags;
             }
@@ -344,9 +344,9 @@ extern "C" GASFunctionRef* sub_140e561f0(GASFunctionRef* functionRef, Struct_140
     if ((flags & 1) == 0) {
         Struct_140e561f0_v23* releasedFrame = rp.p1;
         if (releasedFrame) {
-            uint32_t unk10 = releasedFrame->unk10;
+            uint32_t unk10 = releasedFrame->refCount;
             if ((unk10 & 0x3FFFFFF) != 0) {
-                releasedFrame->unk10 = unk10 - 1;
+                releasedFrame->refCount = unk10 - 1;
                 GRefCountBaseGC_323_ReleaseInternal((char*)releasedFrame);
             }
         }

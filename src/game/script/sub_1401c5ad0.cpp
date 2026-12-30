@@ -17,7 +17,7 @@ namespace {
 // Struct_1401c5ad0_freeEnt_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401c5ad0_freeEnt_2 {
     unsigned char _pad_0[0x4];
-    unsigned char unk04;  // 04
+    unsigned char mappedFlag;  // 04  src: GUESS (low)
     unsigned char _pad_5[0x3];
     char* next;  // 08  src: GUESS (low)
 };
@@ -28,7 +28,7 @@ namespace {
 // Struct_1401c5ad0_cand: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401c5ad0_cand {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401c5ad0_cand) == 0x10, "Struct_1401c5ad0_cand layout");
 }
@@ -37,7 +37,7 @@ namespace {
 // Struct_1401c5ad0_i: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401c5ad0_i {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401c5ad0_i) == 0x10, "Struct_1401c5ad0_i layout");
 }
@@ -46,7 +46,7 @@ namespace {
 // Struct_1401c5ad0_mainPos: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401c5ad0_mainPos {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401c5ad0_mainPos) == 0x10, "Struct_1401c5ad0_mainPos layout");
 }
@@ -67,10 +67,10 @@ struct Struct_1401c5ad0_freeEnt;
 namespace {
 // Struct_1401c5ad0_freeEnt: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401c5ad0_freeEnt {
-    unsigned int unk00;                 // 00
-    unsigned char unk04;                // 04
+    unsigned int key;                 // 00  src: GUESS (medium)
+    unsigned char mappedFlag;                // 04  src: GUESS (low)
     unsigned char _pad_5[0x3];
-    Struct_1401c5ad0_freeEnt* unk08;  // 08
+    Struct_1401c5ad0_freeEnt* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401c5ad0_freeEnt) == 0x10, "Struct_1401c5ad0_freeEnt layout");
 }
@@ -78,7 +78,7 @@ static_assert(sizeof(Struct_1401c5ad0_freeEnt) == 0x10, "Struct_1401c5ad0_freeEn
 namespace {
 // Struct_1401c5ad0_valuePtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401c5ad0_valuePtr {
-    unsigned char unk00;  // 00
+    unsigned char mappedFlag;  // 00  src: GUESS (low)
     unsigned char _pad_1[0x7];
 };
 static_assert(sizeof(Struct_1401c5ad0_valuePtr) == 0x8, "Struct_1401c5ad0_valuePtr layout");
@@ -99,23 +99,23 @@ extern "C" char sub_1401c5ad0(clib::BSTScatterTableBody* table /* src: GUESS (me
         }
         unsigned mask = table->capacity - 1;  // src: GUESS (medium)
         Struct_1401c5ad0_freeEnt* slot = (Struct_1401c5ad0_freeEnt*)&((Struct_TES_interiorCell_el_2*)entries)[((unsigned long long)mask & hash)];  // src: GUESS (medium)
-        if (slot->unk08 == nullptr) {
+        if (slot->next == nullptr) {
             // empty main slot: claim it
             char* sentinel = (char*)table->sentinel;  // src: GUESS (medium)
-            slot->unk00 = *keyPtr;
-            slot->unk04 = valuePtr->unk00;
-            *(char**)&slot->unk08 = sentinel;
+            slot->key = *keyPtr;
+            slot->mappedFlag = valuePtr->mappedFlag;
+            *(char**)&slot->next = sentinel;
             --*(int*)&table->free;
             return 1;
         }
         // walk the chain for an existing key
         Struct_1401c5ad0_freeEnt* p = slot;  // src: GUESS (medium)
         do {
-            if (p->unk00 == *keyPtr) {
-                p->unk04 = valuePtr->unk00;
+            if (p->key == *keyPtr) {
+                p->mappedFlag = valuePtr->mappedFlag;
                 return 1;
             }
-            p = p->unk08;
+            p = p->next;
         } while ((char*)p != (char*)table->sentinel);
         int freeCount = table->free;  // src: GUESS (medium)
         if (freeCount == 0) {
@@ -129,30 +129,30 @@ extern "C" char sub_1401c5ad0(clib::BSTScatterTableBody* table /* src: GUESS (me
             cur = (cur - 1) & mask;
             Struct_1401c5ad0_cand* cand = (Struct_1401c5ad0_cand*)&((Struct_TES_interiorCell_el_2*)entries)[cur];  // src: GUESS (low)
             table->good = cur;
-            if (cand->unk08 != 0) cand = (Struct_1401c5ad0_cand*)freeEnt;
+            if (cand->next != 0) cand = (Struct_1401c5ad0_cand*)freeEnt;
             freeEnt = (Struct_1401c5ad0_freeEnt_2*)cand;
         } while (!freeEnt);
         table->free = freeCount - 1;
         unsigned slotHash;  // src: GUESS (low)
-        BSCRC32_CRC_4Bytes(&slotHash, slot->unk00);
+        BSCRC32_CRC_4Bytes(&slotHash, slot->key);
         Struct_1401c5ad0_mainPos* mainPos = (Struct_1401c5ad0_mainPos*)&((Struct_TES_interiorCell_el_2*)entries)[((unsigned long long)(unsigned)(table->capacity - 1) & slotHash)];  // src: GUESS (medium)
         if ((char*)slot == (char*)mainPos) {
             // the occupant is in its own main slot: new key goes to the free entry, chained after it
-            char* next = (char*)slot->unk08;  // src: GUESS (medium)
+            char* next = (char*)slot->next;  // src: GUESS (medium)
             *(unsigned*)freeEnt = *keyPtr;
-            freeEnt->unk04 = valuePtr->unk00;
+            freeEnt->mappedFlag = valuePtr->mappedFlag;
             freeEnt->next = next;
-            *(char**)&slot->unk08 = (char*)freeEnt;
+            *(char**)&slot->next = (char*)freeEnt;
         } else {
             // the occupant belongs elsewhere: move it to the free entry and take the main slot
             Struct_1401c5ad0_prev* prev = (Struct_1401c5ad0_prev*)mainPos;  // src: GUESS (medium)
-            for (Struct_1401c5ad0_i* i = (Struct_1401c5ad0_i*)mainPos->unk08; (char*)i != (char*)slot; i = (Struct_1401c5ad0_i*)i->unk08) prev = (Struct_1401c5ad0_prev*)i;  // src: GUESS (low)
+            for (Struct_1401c5ad0_i* i = (Struct_1401c5ad0_i*)mainPos->next; (char*)i != (char*)slot; i = (Struct_1401c5ad0_i*)i->next) prev = (Struct_1401c5ad0_prev*)i;  // src: GUESS (low)
             _mm_storeu_si128((__m128i*)freeEnt, _mm_loadu_si128((const __m128i*)slot));
             prev->freeEnt = (char*)freeEnt;
             char* sentinel = (char*)table->sentinel;  // src: GUESS (medium)
-            slot->unk00 = *keyPtr;
-            slot->unk04 = valuePtr->unk00;
-            *(char**)&slot->unk08 = sentinel;
+            slot->key = *keyPtr;
+            slot->mappedFlag = valuePtr->mappedFlag;
+            *(char**)&slot->next = sentinel;
         }
         return 1;
     }

@@ -10,7 +10,7 @@ namespace {
 // Struct_1414661a0_a1_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1414661a0_a1_2 {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x158];         // 28  src: SHAPE (embedded object: address only)
+    unsigned char tasksEnd[0x158];         // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char unk180[0x8];          // 180  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1414661a0_a1_2) == 0x188, "Struct_1414661a0_a1_2 layout");
@@ -20,18 +20,18 @@ namespace {
 // Struct_1414661a0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414661a0_a1 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
-    unsigned char unk28[0x18];          // 28  src: SHAPE (embedded object: address only)
-    unsigned char unk40[0xA0];          // 40  src: SHAPE (embedded object: address only)
-    unsigned char unkE0[0xA0];          // E0  src: SHAPE (embedded object: address only)
+    unsigned char tasksBegin[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char tasksEnd[0x18];          // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char inlineTasks[0xA0];          // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char lock[0xA0];          // E0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char unk180[0x20];         // 180  src: SHAPE (embedded object: address only)
-    unsigned char unk1A0[0x2C];         // 1A0  src: SHAPE (embedded object: address only)
-    unsigned char unk1CC[0x4];          // 1CC  src: SHAPE (embedded object: address only)
-    unsigned char unk1D0[0x2052];       // 1D0  src: SHAPE (embedded object: address only)
-    unsigned char unk2222[0x4E];        // 2222  src: SHAPE (embedded object: address only)
-    unsigned char unk2270[0x8];         // 2270  src: SHAPE (embedded object: address only)
-    unsigned char unk2278[0x8];         // 2278  src: SHAPE (embedded object: address only)
-    unsigned char unk2280[0x8];         // 2280  src: SHAPE (embedded object: address only)
+    unsigned char writeLock[0x2C];         // 1A0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char pingIntervalSeconds[0x4];          // 1CC  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char pongIntervalSeconds[0x2052];       // 1D0  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char isClosing[0x4E];        // 2222  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char lastPingTime[0x8];         // 2270  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char lastPongTime[0x8];         // 2278  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char queue[0x8];         // 2280  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1414661a0_a1) == 0x2288, "Struct_1414661a0_a1 layout");
 }
@@ -40,7 +40,7 @@ namespace {
 // Struct_1414661a0_item: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414661a0_item {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char isStarted[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414661a0_item) == 0x18, "Struct_1414661a0_item layout");
 }
@@ -135,7 +135,7 @@ struct CSGuard {
 
 extern "C" void sub_1414661a0(Struct_1414661a0_a1* self /* src: GUESS (medium) */) {
     {
-        char* lock = (char*)&self->unkE0;
+        char* lock = (char*)&self->lock;
         if (lock) {
             reinterpret_cast<void (*)(void*)>(bnet_SharedMutex_lock)(lock);
         }
@@ -145,16 +145,16 @@ extern "C" void sub_1414661a0(Struct_1414661a0_a1* self /* src: GUESS (medium) *
         }
     }
 
-    void** it = *(void***)&self->unk20;
-    if (it == *reinterpret_cast<void***>((char*)((Struct_1414661a0_a1_2*)self)->unk28)) {
-        it = reinterpret_cast<void**>((char*)&self->unk40);
+    void** it = *(void***)&self->tasksBegin;
+    if (it == *reinterpret_cast<void***>((char*)((Struct_1414661a0_a1_2*)self)->tasksEnd)) {
+        it = reinterpret_cast<void**>((char*)&self->inlineTasks);
     }
     for (; it != bnet_FixedVector_end(self); it += 2) {
         Struct_1414661a0_item* item = (Struct_1414661a0_item*)(*it);
         if (!(*reinterpret_cast<bool (**)(void*)>(*reinterpret_cast<char**>(item) + 0x30))(item)) {
-            if (!*(unsigned char*)&item->unk10) {
+            if (!*(unsigned char*)&item->isStarted) {
                 (*reinterpret_cast<void (**)(void*)>(*reinterpret_cast<char**>(item) + 0x10))(item);
-                _InterlockedExchange8(reinterpret_cast<volatile char*>((char*)&item->unk10), 1);
+                _InterlockedExchange8(reinterpret_cast<volatile char*>((char*)&item->isStarted), 1);
             }
             (*reinterpret_cast<void (**)(void*)>(*reinterpret_cast<char**>(item) + 0x18))(item);
         }
@@ -163,10 +163,10 @@ extern "C" void sub_1414661a0(Struct_1414661a0_a1* self /* src: GUESS (medium) *
 
     (*reinterpret_cast<void (**)(void*)>(*reinterpret_cast<char**>(self) + 0x38))(self);
 
-    if (*(unsigned char*)&self->unk2222) {
+    if (*(unsigned char*)&self->isClosing) {
         return;
     }
-    void* obj = *(void**)&self->unk2280;
+    void* obj = *(void**)&self->queue;
     if (!obj) {
         return;
     }
@@ -174,17 +174,17 @@ extern "C" void sub_1414661a0(Struct_1414661a0_a1* self /* src: GUESS (medium) *
         return;
     }
 
-    if (*(int32_t*)&self->unk1CC != 0 && *(int64_t*)&self->unk2270 != 0) {
+    if (*(int32_t*)&self->pingIntervalSeconds != 0 && *(int64_t*)&self->lastPingTime != 0) {
         int64_t freq = crt_Query_perf_frequency();
         int64_t cnt = crt_Query_perf_counter();
         int64_t now = (cnt / freq) * 1000000000LL + ((cnt % freq) * 1000000000LL) / freq;
-        int64_t deadline = static_cast<int64_t>(*(int32_t*)&self->unk1CC) * 1000000000LL + *(int64_t*)&self->unk2270;
+        int64_t deadline = static_cast<int64_t>(*(int32_t*)&self->pingIntervalSeconds) * 1000000000LL + *(int64_t*)&self->lastPingTime;
         if (deadline < now) {
-            *(int64_t*)&self->unk2270 = now;
+            *(int64_t*)&self->lastPingTime = now;
             StrView sv0 = {nullptr, nullptr};
             ResultObj res1;
             {
-                CSGuard cs((char*)&self->unk1A0);
+                CSGuard cs((char*)&self->writeLock);
                 VisitorObj vis;
                 vis.ctx = *reinterpret_cast<void**>((char*)((Struct_1414661a0_a1_2*)self)->unk180);
                 vis.inner_vtbl = vtbl_141b1d920;
@@ -222,13 +222,13 @@ extern "C" void sub_1414661a0(Struct_1414661a0_a1* self /* src: GUESS (medium) *
         }
     }
 
-    if (*(int32_t*)&self->unk1D0 != 0 && *(int64_t*)&self->unk2278 != 0) {
+    if (*(int32_t*)&self->pongIntervalSeconds != 0 && *(int64_t*)&self->lastPongTime != 0) {
         int64_t freq = crt_Query_perf_frequency();
         int64_t cnt = crt_Query_perf_counter();
         int64_t now = (cnt / freq) * 1000000000LL + ((cnt % freq) * 1000000000LL) / freq;
-        int64_t deadline = static_cast<int64_t>(*(int32_t*)&self->unk1D0) * 1000000000LL + *(int64_t*)&self->unk2278;
+        int64_t deadline = static_cast<int64_t>(*(int32_t*)&self->pongIntervalSeconds) * 1000000000LL + *(int64_t*)&self->lastPongTime;
         if (deadline < now) {
-            *(int64_t*)&self->unk2278 = now;
+            *(int64_t*)&self->lastPongTime = now;
             StrView sv1 = {nullptr, nullptr};
             ResultObj res2;
             bnet_WebSocketJobFull_SendControlFrame((char*)self, &res2, &sv1);

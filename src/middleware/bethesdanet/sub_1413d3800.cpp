@@ -14,28 +14,28 @@ static_assert(sizeof(Struct_1413d3800_unk1A70) == 0xB490, "Struct_1413d3800_unk1
 namespace {
 // Struct_1413d3800_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413d3800_a1 {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x4];
     unsigned char unk0C[0x4];           // 0C  src: SHAPE (embedded object: address only)
-    unsigned char unk10[0xA8];          // 10  src: SHAPE (embedded object: address only)
+    unsigned char host[0xA8];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     short port;                        // B8  src: GUESS (low)
     unsigned char _pad_BA[0xA6];
     unsigned char unk160[0x8];          // 160  src: SHAPE (embedded object: address only)
     void* unk168;                       // 168
     unsigned char _pad_170[0x8];
-    unsigned char unk178[0x238];        // 178  src: SHAPE (embedded object: address only)
+    unsigned char requestBuffers[0x238];        // 178  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     int method;                         // 3B0  src: GUESS (low)
     unsigned char _pad_3B4[0x4];
-    void* unk3B8;                       // 3B8
-    void* unk3C0;                       // 3C0
-    void* unk3C8;                       // 3C8
-    void* unk3D0;                       // 3D0
-    short unk3D8;                       // 3D8
+    void* path;                       // 3B8  src: GUESS (medium)
+    void* pathEnd;                       // 3C0  src: GUESS (low)
+    void* pathCapacity;                       // 3C8  src: GUESS (low)
+    void* pathLength;                       // 3D0  src: GUESS (low)
+    short pathInline;                       // 3D8  src: GUESS (low)
     unsigned char _pad_3DA[0xF9E];
-    void* unk1378;                      // 1378
-    void* unk1380;                      // 1380
-    void* unk1388;                      // 1388
-    void* unk1390;                      // 1390
+    void* headersBegin;                      // 1378  src: GUESS (medium)
+    void* headersEnd;                      // 1380  src: GUESS (medium)
+    void* headersCapacity;                      // 1388  src: GUESS (low)
+    void* headerCount;                      // 1390  src: GUESS (medium)
     unsigned char _pad_1398[0x20400];
     unsigned char unk21798[0x10];       // 21798  src: SHAPE (embedded object: address only)
     unsigned char unk217A8[0x8];        // 217A8  src: SHAPE (embedded object: address only)
@@ -69,11 +69,11 @@ static_assert(sizeof(Struct_1413d3800_r) == 0x1A78, "Struct_1413d3800_r layout")
 namespace {
 // Struct_1413d3800_v11: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413d3800_v11 {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
-    void* unk10;                        // 10
-    void* unk18;                        // 18
-    unsigned char unk20[0x80];          // 20  src: SHAPE (embedded object: address only)
+    void* heapBegin;                        // 00  src: GUESS (low)
+    void* heapEnd;                        // 08  src: GUESS (low)
+    void* heapCapacity;                        // 10  src: GUESS (low)
+    void* length;                        // 18  src: GUESS (low)
+    unsigned char inlineChars[0x80];          // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char unkA0[0x8];           // A0  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1413d3800_v11) == 0xA8, "Struct_1413d3800_v11 layout");
@@ -94,16 +94,16 @@ struct EhGuard {
 
 extern "C" void* sub_1413d3800(Struct_1413d3800_a1* self, void* host /* src: GUESS (low) */, short port /* src: GUESS (low) */, void* path /* src: GUESS (medium) */, int method /* src: GUESS (low) */, char a6, char hasLogTexts /* src: GUESS (low) */, char a8) {
     EhGuard g;
-    self->unk00 = DAT_141aed450;
+    self->vtbl = DAT_141aed450;
     *(char*)&self->unk0C = 0;
-    Struct_1413d3800_v11* unk10 = (Struct_1413d3800_v11*)&self->unk10;
+    Struct_1413d3800_v11* unk10 = (Struct_1413d3800_v11*)&self->host;
     *(char*)&unk10->unkA0 = 1;
-    unk10->unk00 = 0;
-    unk10->unk08 = 0;
-    unk10->unk10 = 0;
-    unk10->unk18 = 0;
-    *(char*)&unk10->unk20 = 0;
-    unk10->unk08 = unk10->unk00;
+    unk10->heapBegin = 0;
+    unk10->heapEnd = 0;
+    unk10->heapCapacity = 0;
+    unk10->length = 0;
+    *(char*)&unk10->inlineChars = 0;
+    unk10->heapEnd = unk10->heapBegin;
     FixedString_Assign_OrWarn_d4f30(unk10, host);
     self->port = port;
     *(char*)&self->unk160 = 0;
@@ -111,20 +111,20 @@ extern "C" void* sub_1413d3800(Struct_1413d3800_a1* self, void* host /* src: GUE
     Struct_1413d3800_r* r = (Struct_1413d3800_r*)bnet_GetGlobalContext();
     char* userAgentSource = r->unk1A70->unkB488 + 0x180;
     (*(void (**)(void*))(*(char**)userAgentSource + 0x10))(userAgentSource);
-    bnet_RequestBuffers_ctor(&self->unk178);
+    bnet_RequestBuffers_ctor(&self->requestBuffers);
     self->method = method;
-    self->unk3B8 = 0;
-    self->unk3C0 = 0;
-    self->unk3C8 = 0;
-    self->unk3D0 = 0;
-    self->unk3D8 = 0;
-    self->unk3C0 = self->unk3B8;
+    self->path = 0;
+    self->pathEnd = 0;
+    self->pathCapacity = 0;
+    self->pathLength = 0;
+    self->pathInline = 0;
+    self->pathEnd = self->path;
     unsigned long long n = bnet_StringLength(path);
-    FixedStringW_Assign_Utf8_d6de0(&self->unk3B8, path, n + 1);
-    self->unk1378 = 0;
-    self->unk1380 = 0;
-    self->unk1388 = 0;
-    self->unk1390 = 0;
+    FixedStringW_Assign_Utf8_d6de0(&self->path, path, n + 1);
+    self->headersBegin = 0;
+    self->headersEnd = 0;
+    self->headersCapacity = 0;
+    self->headerCount = 0;
     *(char*)&self->unk21798 = a6;
     *(char*)&self->unk217A8 = 0;
     bnet_RetryDelay_ctor(&self->unk217B0);

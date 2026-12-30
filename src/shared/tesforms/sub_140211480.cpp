@@ -10,7 +10,7 @@ namespace {
 struct Struct_140211480_oldBuckets {
     unsigned char _pad_0[0x8];
     long long unk08;                    // 08
-    long long unk10;                    // 10
+    long long next;                    // 10  src: GUESS (medium)
 };
 }
 
@@ -26,7 +26,7 @@ namespace {
 struct Struct_140211480_home {
     unsigned char _pad_0[0x8];
     long long unk08;                    // 08
-    long long unk10;                    // 10
+    long long next;                    // 10  src: GUESS (medium)
 };
 }
 
@@ -34,7 +34,7 @@ namespace {
 // Struct_140211480_prev: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 2 accesses, class not known)
 struct Struct_140211480_prev {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long next;  // 10  src: GUESS (medium)
 };
 }
 
@@ -42,7 +42,7 @@ namespace {
 // Struct_140211480_walk: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 1 accesses, class not known)
 struct Struct_140211480_walk {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long next;  // 10  src: GUESS (medium)
 };
 }
 extern "C" __declspec(dllimport) int* __cdecl _errno(void);
@@ -57,7 +57,7 @@ namespace {
 struct Struct_140211480_freeNode {
     unsigned char _pad_0[0x8];
     long long unk08;  // +08
-    long long unk10;  // 10
+    long long next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140211480_freeNode) == 0x18, "Struct_140211480_freeNode layout");
 }
@@ -66,7 +66,7 @@ namespace {
 // Struct_140211480_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140211480_slot {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140211480_slot) == 0x18, "Struct_140211480_slot layout");
 }
@@ -97,14 +97,14 @@ extern "C" void* sub_140211480(clib::BSTScatterTableBody* self /* src: GUESS (hi
     if (oldBuckets) {
         for (long long* oldNode = oldBuckets; capacity; oldNode += 3) {  // src: GUESS (medium)
             --capacity;
-            if (((Struct_140211480_oldBuckets*)oldNode)->unk10) {
+            if (((Struct_140211480_oldBuckets*)oldNode)->next) {
                 int oldHash;  // src: GUESS (medium)
                 BSCRC32_CRC_8Bytes(&oldHash, *oldNode);
                 char* buckets = (char*)self->entries;  // src: GUESS (medium)
                 if (buckets) {
                     int mask = self->capacity - 1;  // src: GUESS (medium)
                     long long* home = (long long*)&((Struct_Holder_cap_el*)buckets)[((unsigned)oldHash & (unsigned)mask)];  // src: GUESS (medium)
-                    if (((Struct_140211480_home*)home)->unk10) {
+                    if (((Struct_140211480_home*)home)->next) {
                         int freeCount = self->free;  // src: GUESS (medium)
                         Struct_140211480_freeNode* freeNode = 0;  // src: GUESS (medium)
                         if (freeCount) {
@@ -114,7 +114,7 @@ extern "C" void* sub_140211480(clib::BSTScatterTableBody* self /* src: GUESS (hi
                                 cursor = (unsigned)mask & (cursor - 1);
                                 self->good = cursor;
                                 slot = (Struct_140211480_slot*)&((Struct_Holder_cap_el*)buckets)[cursor];
-                                if (slot->unk10) slot = (Struct_140211480_slot*)freeNode;
+                                if (slot->next) slot = (Struct_140211480_slot*)freeNode;
                                 freeNode = (Struct_140211480_freeNode*)slot;
                             } while (!slot);
                             self->free = freeCount - 1;
@@ -126,36 +126,36 @@ extern "C" void* sub_140211480(clib::BSTScatterTableBody* self /* src: GUESS (hi
                             if (freeNode) {
                                 ((long long*)freeNode)[0] = oldNode[0];
                                 freeNode->unk08 = ((Struct_140211480_oldBuckets*)oldNode)->unk08;
-                                freeNode->unk10 = ((Struct_140211480_oldBuckets*)oldNode)->unk10;
-                                freeNode->unk10 = ((Struct_140211480_home*)home)->unk10;
-                                ((Struct_140211480_home*)home)->unk10 = (long long)freeNode;
+                                freeNode->next = ((Struct_140211480_oldBuckets*)oldNode)->next;
+                                freeNode->next = ((Struct_140211480_home*)home)->next;
+                                ((Struct_140211480_home*)home)->next = (long long)freeNode;
                             } else {
                                 *_errno() = 0x16;
                                 _invalid_parameter_noinfo();
-                                *(long long*)0x10 = ((Struct_140211480_home*)home)->unk10;
-                                ((Struct_140211480_home*)home)->unk10 = 0;
+                                *(long long*)0x10 = ((Struct_140211480_home*)home)->next;
+                                ((Struct_140211480_home*)home)->next = 0;
                             }
                         } else {
-                            for (long long* walk = (long long*)((Struct_140211480_prev*)prev)->unk10; walk != home; walk = (long long*)((Struct_140211480_walk*)walk)->unk10) prev = walk;  // src: GUESS (medium)
+                            for (long long* walk = (long long*)((Struct_140211480_prev*)prev)->next; walk != home; walk = (long long*)((Struct_140211480_walk*)walk)->next) prev = walk;  // src: GUESS (medium)
                             if (freeNode) {
                                 ((long long*)freeNode)[0] = home[0];
                                 freeNode->unk08 = ((Struct_140211480_home*)home)->unk08;
-                                freeNode->unk10 = ((Struct_140211480_home*)home)->unk10;
+                                freeNode->next = ((Struct_140211480_home*)home)->next;
                             } else {
                                 *_errno() = 0x16;
                                 _invalid_parameter_noinfo();
                             }
-                            ((Struct_140211480_prev*)prev)->unk10 = (long long)freeNode;
+                            ((Struct_140211480_prev*)prev)->next = (long long)freeNode;
                             home[0] = oldNode[0];
                             ((Struct_140211480_home*)home)->unk08 = ((Struct_140211480_oldBuckets*)oldNode)->unk08;
-                            ((Struct_140211480_home*)home)->unk10 = ((Struct_140211480_oldBuckets*)oldNode)->unk10;
-                            ((Struct_140211480_home*)home)->unk10 = (long long)self->sentinel;
+                            ((Struct_140211480_home*)home)->next = ((Struct_140211480_oldBuckets*)oldNode)->next;
+                            ((Struct_140211480_home*)home)->next = (long long)self->sentinel;
                         }
                     } else {
                         home[0] = oldNode[0];
                         ((Struct_140211480_home*)home)->unk08 = ((Struct_140211480_oldBuckets*)oldNode)->unk08;
-                        ((Struct_140211480_home*)home)->unk10 = ((Struct_140211480_oldBuckets*)oldNode)->unk10;
-                        ((Struct_140211480_home*)home)->unk10 = (long long)self->sentinel;
+                        ((Struct_140211480_home*)home)->next = ((Struct_140211480_oldBuckets*)oldNode)->next;
+                        ((Struct_140211480_home*)home)->next = (long long)self->sentinel;
                         --*(int*)&self->free;
                     }
                 }

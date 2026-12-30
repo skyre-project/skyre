@@ -14,7 +14,7 @@ namespace {
 // Struct_1409ebc00_chainPrev: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409ebc00_chainPrev {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409ebc00_chainPrev) == 0x18, "Struct_1409ebc00_chainPrev layout");
 }
@@ -23,7 +23,7 @@ namespace {
 // Struct_1409ebc00_freeSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409ebc00_freeSlot {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409ebc00_freeSlot) == 0x18, "Struct_1409ebc00_freeSlot layout");
 }
@@ -32,7 +32,7 @@ namespace {
 // Struct_1409ebc00_it: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409ebc00_it {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409ebc00_it) == 0x18, "Struct_1409ebc00_it layout");
 }
@@ -40,7 +40,7 @@ static_assert(sizeof(Struct_1409ebc00_it) == 0x18, "Struct_1409ebc00_it layout")
 namespace {
 // Struct_1409ebc00_oldVal: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409ebc00_oldVal {
-    long unk00;  // 00
+    long refCount;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0xC];
     unsigned char unk10[0x30];          // 10  src: SHAPE (embedded object: address only)
     unsigned char unk40[0x8];           // 40  src: SHAPE (embedded object: address only)
@@ -59,9 +59,9 @@ struct Opaque_1409ebc00_table;
 namespace {
 // Struct_1409ebc00_bucket: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409ebc00_bucket {
-    unsigned long long unk00;           // 00
+    unsigned long long key;           // 00  src: GUESS (medium)
     void* unk08;                        // 08
-    Struct_1409ebc00_bucket* unk10;     // 10
+    Struct_1409ebc00_bucket* next;     // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409ebc00_bucket) == 0x18, "Struct_1409ebc00_bucket layout");
 }
@@ -69,7 +69,7 @@ static_assert(sizeof(Struct_1409ebc00_bucket) == 0x18, "Struct_1409ebc00_bucket 
 namespace {
 // Struct_1409ebc00_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409ebc00_node {
-    unsigned long long unk00;           // 00
+    unsigned long long key;           // 00  src: GUESS (medium)
     void* unk08;                        // 08
     Struct_1409ebc00_node* next;       // 10  src: GUESS (medium)
 };
@@ -113,17 +113,17 @@ reload:
     }
     mask = (int)self->capacity - 1;
     bucket = (Struct_1409ebc00_bucket*)ARRAY_ELEMENT(Struct_Holder_cap_el, buckets, (hash & (unsigned)mask));
-    if (bucket->unk10) {
+    if (bucket->next) {
         node = (Struct_1409ebc00_node*)ARRAY_ELEMENT(Struct_Holder_cap_el, buckets, (hash & (unsigned)((int)self->capacity - 1)));
         do {
-            if (node->unk00 == *key) {
+            if (node->key == *key) {
                 newVal = *value;
                 oldVal = (Struct_1409ebc00_oldVal*)node->unk08;
-                if (newVal != &oldVal->unk00) {
+                if (newVal != &oldVal->refCount) {
                     if (newVal)
                         _InterlockedIncrement(newVal);
                     *(volatile long**)&node->unk08 = newVal;
-                    if (oldVal && !_InterlockedDecrement(&oldVal->unk00)) {
+                    if (oldVal && !_InterlockedDecrement(&oldVal->refCount)) {
                         BSTHashMap_dtor_9c8f0((char*)&oldVal->unk40);
                         BSTHashMap_dtor_9c8f0((char*)&oldVal->unk10);
                         operator_delete_sized((void*)oldVal, 0x68);
@@ -144,43 +144,43 @@ reload:
             freeIdx = (unsigned)mask & (freeIdx - 1);
             self->good = freeIdx;
             freeSlot = (Struct_1409ebc00_freeSlot*)ARRAY_ELEMENT(Struct_Holder_cap_el, buckets, (size_t)freeIdx);
-            if (freeSlot->unk10)
+            if (freeSlot->next)
                 freeSlot = (Struct_1409ebc00_freeSlot*)candidate;
             candidate = (Struct_1409ebc00_bucket*)freeSlot;
         } while (!freeSlot);
         self->free = freeCount - 1;
-        BSCRC32_CRC_8Bytes(&hashOld, bucket->unk00);
+        BSCRC32_CRC_8Bytes(&hashOld, bucket->key);
         chainPrev = (Struct_1409ebc00_chainPrev*)ARRAY_ELEMENT(Struct_Holder_cap_el, buckets, (size_t)(hashOld & (unsigned)((int)self->capacity - 1)));
         if ((char*)bucket == (char*)chainPrev) {
-            bucketNext = bucket->unk10;
-            candidate->unk00 = *key;
+            bucketNext = bucket->next;
+            candidate->key = *key;
             *(volatile long**)&candidate->unk08 = *value;
             if (*value)
                 _InterlockedIncrement(*value);
-            candidate->unk10 = bucketNext;
-            bucket->unk10 = candidate;
+            candidate->next = bucketNext;
+            bucket->next = candidate;
         } else {
-            for (it = (Struct_1409ebc00_it*)chainPrev->unk10; (char*)it != (char*)bucket; it = (Struct_1409ebc00_it*)it->unk10)
+            for (it = (Struct_1409ebc00_it*)chainPrev->next; (char*)it != (char*)bucket; it = (Struct_1409ebc00_it*)it->next)
                 chainPrev = (Struct_1409ebc00_chainPrev*)it;
-            candidate->unk00 = bucket->unk00;
+            candidate->key = bucket->key;
             candidate->unk08 = bucket->unk08;
-            candidate->unk10 = bucket->unk10;
-            chainPrev->unk10 = (char*)candidate;
+            candidate->next = bucket->next;
+            chainPrev->next = (char*)candidate;
             next = (char*)self->sentinel;
-            bucket->unk00 = *key;
+            bucket->key = *key;
             *(volatile long**)&bucket->unk08 = *value;
             if (*value)
                 _InterlockedIncrement(*value);
-            *(char**)&bucket->unk10 = next;
+            *(char**)&bucket->next = next;
         }
     } else {
         // bucket is empty: write the entry directly
         head = (char*)self->sentinel;
-        bucket->unk00 = *key;
+        bucket->key = *key;
         *(volatile long**)&bucket->unk08 = *value;
         if (*value)
             _InterlockedIncrement(*value);
-        *(char**)&bucket->unk10 = head;
+        *(char**)&bucket->next = head;
         --*(int*)&self->free;
     }
     return 1;

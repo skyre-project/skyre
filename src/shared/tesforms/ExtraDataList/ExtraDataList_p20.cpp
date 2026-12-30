@@ -115,7 +115,7 @@ namespace {
 struct Struct_14015b040_mm {
     unsigned char _pad_0[0xC];
     unsigned int unk0C;                 // 0C
-    void* unk10;                        // 10
+    void* regions;                        // 10  src: GUESS (medium)
 };
 }
 
@@ -123,7 +123,7 @@ namespace {
 // Struct_14015b040_14015b040_2: the fields this code uses; src: SHAPE (7 accesses, class not known)
 struct Struct_14015b040_14015b040_2 {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;                 // 08
+    unsigned int next;                 // 08  src: GUESS (medium)
     unsigned int unk0C;                 // 0C
 };
 }
@@ -1061,7 +1061,7 @@ void ExtraDataList::Load(TESFile* file, TESForm* ctx) {
                         *(unsigned*)&mm->next = 0;
                         ((Struct_14015b040_mm*)mm)->unk0C = 0;
                         FLD<char*>(mm, 0) = vtbl_1417ea818;
-                        ((Struct_14015b040_mm*)mm)->unk10 = regions;
+                        ((Struct_14015b040_mm*)mm)->regions = regions;
                         ExtraDataList_Add(((char*)this), mm);
                     }
                 } else {
@@ -1261,11 +1261,11 @@ void ExtraDataList::Load(TESFile* file, TESForm* ctx) {
             long long* node = 0;
             if (n != 0) {
                 n[0] = *(long long*)&((Struct_14015b040_x*)x)->unk10;
-                ((Struct_14015b040_14015b040_2*)n)->unk08 = 0;
+                ((Struct_14015b040_14015b040_2*)n)->next = 0;
                 ((Struct_14015b040_14015b040_2*)n)->unk0C = 0;
                 node = n;
             }
-            *(long long*)&((Struct_14015b040_14015b040_2*)node)->unk08 = ((Struct_14015b040_x*)x)->unk18;
+            *(long long*)&((Struct_14015b040_14015b040_2*)node)->next = ((Struct_14015b040_x*)x)->unk18;
             *(long long**)&((Struct_14015b040_x*)x)->unk18 = node;
         }
         *(unsigned**)&((Struct_14015b040_x*)x)->unk10 = pr;
@@ -1439,7 +1439,7 @@ void ExtraDataList::Load(TESFile* file, TESForm* ctx) {
                                 n[3] = 0;
                                 node = n;
                             }
-                            *(long long*)&((Struct_14015b040_14015b040_2*)node)->unk08 = ((Struct_14015b040_e*)e)->unk18;
+                            *(long long*)&((Struct_14015b040_14015b040_2*)node)->next = ((Struct_14015b040_e*)e)->unk18;
                             *(unsigned**)&((Struct_14015b040_e*)e)->unk18 = node;
                         }
                         e[4] = vv;
@@ -1476,11 +1476,11 @@ void ExtraDataList::Load(TESFile* file, TESForm* ctx) {
                 long long* node = 0;
                 if (n != 0) {
                     n[0] = *(long long*)&((Struct_14015b040_x*)x)->unk10;
-                    ((Struct_14015b040_14015b040_2*)n)->unk08 = 0;
+                    ((Struct_14015b040_14015b040_2*)n)->next = 0;
                     ((Struct_14015b040_14015b040_2*)n)->unk0C = 0;
                     node = n;
                 }
-                *(long long*)&((Struct_14015b040_14015b040_2*)node)->unk08 = ((Struct_14015b040_x*)x)->unk18;
+                *(long long*)&((Struct_14015b040_14015b040_2*)node)->next = ((Struct_14015b040_x*)x)->unk18;
                 *(long long**)&((Struct_14015b040_x*)x)->unk18 = node;
             }
             *(unsigned**)&((Struct_14015b040_x*)x)->unk10 = pr;

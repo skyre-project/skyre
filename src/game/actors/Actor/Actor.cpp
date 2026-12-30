@@ -2458,13 +2458,13 @@ namespace {
 // Struct_1406b0650_c: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1406b0650_c {
     void* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];           // 10
-    int unk18;                          // 18
+    unsigned char channelName[0x8];           // 10  src: GUESS (medium)
+    int currentValue;                          // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
-    void* unk20;                        // 20
-    void* unk28;                        // 28
+    void* ownerActor;                        // 20  src: GUESS (low)
+    void* channelActor;                        // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1406b0650_c) == 0x30, "Struct_1406b0650_c layout");
 }
@@ -13262,14 +13262,14 @@ char Actor::CreateAnimationChannels(Opaque_1406b0650_channels__p* channels__p /*
   Struct_1406b0650_c* c = (Struct_1406b0650_c*)allocChannel(0x30);  // src: GUESS (medium)
   if (c) {
     char* tbl = (char*)FixedStrings_GetSingleton();  // src: GUESS (medium)
-    c->unk08 = 0;
+    c->refCount = 0;
     c->unk00 = vtbl_141802f70;
-    BSFixedString_ctor_b1040((void**)&c->unk10, (void**)&((FixedStrings*)tbl)->speed.data);
-    c->unk18 = 0;
-    sub_1407c69f0((char*)&c->unk20);
+    BSFixedString_ctor_b1040((void**)&c->channelName, (void**)&((FixedStrings*)tbl)->speed.data);
+    c->currentValue = 0;
+    sub_1407c69f0((char*)&c->ownerActor);
     c->unk00 = vtbl_14191c240;
-    c->unk28 = actor;
-    c->unk18 = 0;
+    c->channelActor = actor;
+    c->currentValue = 0;
   }
   append((char*)channels, (char*)c);
 
@@ -13281,12 +13281,12 @@ char Actor::CreateAnimationChannels(Opaque_1406b0650_channels__p* channels__p /*
     if (c) {
       BSFixedString_ctor_b0f90(&key, "TargetSpeed");
       built = true;
-      c->unk08 = 0;
+      c->refCount = 0;
       c->unk00 = vtbl_141802f70;
-      BSFixedString_ctor_b1040((void**)&c->unk10, (void* const*)&key);
+      BSFixedString_ctor_b1040((void**)&c->channelName, (void* const*)&key);
       c->unk00 = vtbl_14191c260;
-      c->unk20 = actor;
-      c->unk18 = 0;
+      c->ownerActor = actor;
+      c->currentValue = 0;
     }
     append((char*)channels, (char*)c);
     if (built) BSFixedString_Release((clib::BSFixedString*)&key);
@@ -13300,12 +13300,12 @@ char Actor::CreateAnimationChannels(Opaque_1406b0650_channels__p* channels__p /*
     if (c) {
       BSFixedString_ctor_b0f90(&key, "Pitch");
       built = true;
-      c->unk08 = 0;
+      c->refCount = 0;
       c->unk00 = vtbl_141802f70;
-      BSFixedString_ctor_b1040((void**)&c->unk10, (void* const*)&key);
+      BSFixedString_ctor_b1040((void**)&c->channelName, (void* const*)&key);
       c->unk00 = vtbl_14191c280;
-      c->unk20 = actor;
-      c->unk18 = 0;
+      c->ownerActor = actor;
+      c->currentValue = 0;
     }
     append((char*)channels, (char*)c);
     if (built) BSFixedString_Release((clib::BSFixedString*)&key);
@@ -13319,12 +13319,12 @@ char Actor::CreateAnimationChannels(Opaque_1406b0650_channels__p* channels__p /*
     if (c) {
       BSFixedString_ctor_b0f90(&key, "Roll");
       built = true;
-      c->unk08 = 0;
+      c->refCount = 0;
       c->unk00 = vtbl_141802f70;
-      BSFixedString_ctor_b1040((void**)&c->unk10, (void* const*)&key);
+      BSFixedString_ctor_b1040((void**)&c->channelName, (void* const*)&key);
       c->unk00 = vtbl_14191c2a0;
-      c->unk20 = actor;
-      c->unk18 = 0;
+      c->ownerActor = actor;
+      c->currentValue = 0;
     }
     append((char*)channels, (char*)c);
     if (built) BSFixedString_Release((clib::BSFixedString*)&key);
@@ -13334,14 +13334,14 @@ char Actor::CreateAnimationChannels(Opaque_1406b0650_channels__p* channels__p /*
   c = (Struct_1406b0650_c*)allocChannel(0x30);
   if (c) {
     char* tbl = (char*)FixedStrings_GetSingleton();  // src: GUESS (medium)
-    c->unk08 = 0;
+    c->refCount = 0;
     c->unk00 = vtbl_141802f70;
-    BSFixedString_ctor_b1040((void**)&c->unk10, (void**)&((FixedStrings*)tbl)->direction.data);
-    c->unk18 = 0;
-    sub_1407c6d50((char*)&c->unk20);
+    BSFixedString_ctor_b1040((void**)&c->channelName, (void**)&((FixedStrings*)tbl)->direction.data);
+    c->currentValue = 0;
+    sub_1407c6d50((char*)&c->ownerActor);
     c->unk00 = vtbl_14191c2c0;
-    c->unk28 = actor;
-    c->unk18 = 0;
+    c->channelActor = actor;
+    c->currentValue = 0;
   }
   append((char*)channels, (char*)c);
 
@@ -13349,14 +13349,14 @@ char Actor::CreateAnimationChannels(Opaque_1406b0650_channels__p* channels__p /*
   c = (Struct_1406b0650_c*)allocChannel(0x30);
   if (c) {
     char* tbl = (char*)FixedStrings_GetSingleton();  // src: GUESS (medium)
-    c->unk08 = 0;
+    c->refCount = 0;
     c->unk00 = vtbl_141802f70;
-    BSFixedString_ctor_b1040((void**)&c->unk10, (void**)&((FixedStrings*)tbl)->turnDelta.data);
-    c->unk18 = 0;
-    ActorTurnDeltaChannel_Actor_float_ctor((char*)&c->unk20);
+    BSFixedString_ctor_b1040((void**)&c->channelName, (void**)&((FixedStrings*)tbl)->turnDelta.data);
+    c->currentValue = 0;
+    ActorTurnDeltaChannel_Actor_float_ctor((char*)&c->ownerActor);
     c->unk00 = vtbl_14191c2e0;
-    c->unk28 = actor;
-    c->unk18 = 0;
+    c->channelActor = actor;
+    c->currentValue = 0;
   }
   append((char*)channels, (char*)c);
 
@@ -13368,12 +13368,12 @@ char Actor::CreateAnimationChannels(Opaque_1406b0650_channels__p* channels__p /*
     if (c) {
       BSFixedString_ctor_b0f90(&key, "PitchDelta");
       built = true;
-      c->unk08 = 0;
+      c->refCount = 0;
       c->unk00 = vtbl_141802f70;
-      BSFixedString_ctor_b1040((void**)&c->unk10, (void* const*)&key);
+      BSFixedString_ctor_b1040((void**)&c->channelName, (void* const*)&key);
       c->unk00 = vtbl_14191c300;
-      c->unk20 = actor;
-      c->unk18 = 0;
+      c->ownerActor = actor;
+      c->currentValue = 0;
     }
     append((char*)channels, (char*)c);
     if (built) BSFixedString_Release((clib::BSFixedString*)&key);
@@ -13383,12 +13383,12 @@ char Actor::CreateAnimationChannels(Opaque_1406b0650_channels__p* channels__p /*
   c = (Struct_1406b0650_c*)allocChannel(0x28);
   if (c) {
     char* tbl = (char*)FixedStrings_GetSingleton();  // src: GUESS (medium)
-    c->unk08 = 0;
+    c->refCount = 0;
     c->unk00 = vtbl_141802f70;
-    BSFixedString_ctor_b1040((void**)&c->unk10, (void**)&((FixedStrings*)tbl)->weaponSpeedMult.data);
+    BSFixedString_ctor_b1040((void**)&c->channelName, (void**)&((FixedStrings*)tbl)->weaponSpeedMult.data);
     c->unk00 = vtbl_14191c320;
-    c->unk20 = actor;
-    c->unk18 = 0x3f800000;
+    c->ownerActor = actor;
+    c->currentValue = 0x3f800000;
   }
   append((char*)channels, (char*)c);
 
@@ -13396,12 +13396,12 @@ char Actor::CreateAnimationChannels(Opaque_1406b0650_channels__p* channels__p /*
   c = (Struct_1406b0650_c*)allocChannel(0x28);
   if (c) {
     char* tbl = (char*)FixedStrings_GetSingleton();  // src: GUESS (medium)
-    c->unk08 = 0;
+    c->refCount = 0;
     c->unk00 = vtbl_141802f70;
-    BSFixedString_ctor_b1040((void**)&c->unk10, (void**)&((FixedStrings*)tbl)->leftWeaponSpeedMult.data);
+    BSFixedString_ctor_b1040((void**)&c->channelName, (void**)&((FixedStrings*)tbl)->leftWeaponSpeedMult.data);
     c->unk00 = vtbl_14191c340;
-    c->unk20 = actor;
-    c->unk18 = 0x3f800000;
+    c->ownerActor = actor;
+    c->currentValue = 0x3f800000;
   }
   append((char*)channels, (char*)c);
 
@@ -13413,12 +13413,12 @@ char Actor::CreateAnimationChannels(Opaque_1406b0650_channels__p* channels__p /*
     if (c) {
       BSFixedString_ctor_b0f90(&key, "iWantBlock");
       built = true;
-      c->unk08 = 0;
+      c->refCount = 0;
       c->unk00 = vtbl_141802f70;
-      BSFixedString_ctor_b1040((void**)&c->unk10, (void* const*)&key);
+      BSFixedString_ctor_b1040((void**)&c->channelName, (void* const*)&key);
       c->unk00 = vtbl_14191c360;
-      c->unk20 = actor;
-      c->unk18 = 0;
+      c->ownerActor = actor;
+      c->currentValue = 0;
     }
     append((char*)channels, (char*)c);
     if (built) BSFixedString_Release((clib::BSFixedString*)&key);
@@ -13433,12 +13433,12 @@ char Actor::CreateAnimationChannels(Opaque_1406b0650_channels__p* channels__p /*
     if (c) {
       BSFixedString_ctor_b0f90(&key, "bHeadTracking");
       built = true;
-      c->unk08 = 0;
+      c->refCount = 0;
       c->unk00 = vtbl_141802f70;
-      BSFixedString_ctor_b1040((void**)&c->unk10, (void* const*)&key);
-      c->unk18 = 0;
+      BSFixedString_ctor_b1040((void**)&c->channelName, (void* const*)&key);
+      c->currentValue = 0;
       c->unk00 = vtbl_14191c380;
-      c->unk20 = actor;
+      c->ownerActor = actor;
       sub_140bec830((char*)c, &zero);
     }
     append((char*)channels, (char*)c);
@@ -13453,12 +13453,12 @@ char Actor::CreateAnimationChannels(Opaque_1406b0650_channels__p* channels__p /*
     if (c) {
       BSFixedString_ctor_b0f90(&key, "TimeDelta");
       built = true;
-      c->unk08 = 0;
+      c->refCount = 0;
       c->unk00 = vtbl_141802f70;
-      BSFixedString_ctor_b1040((void**)&c->unk10, (void* const*)&key);
+      BSFixedString_ctor_b1040((void**)&c->channelName, (void* const*)&key);
       c->unk00 = vtbl_14191c3a0;
-      c->unk20 = actor;
-      c->unk18 = 0;
+      c->ownerActor = actor;
+      c->currentValue = 0;
     }
     append((char*)channels, (char*)c);
     if (built) BSFixedString_Release((clib::BSFixedString*)&key);

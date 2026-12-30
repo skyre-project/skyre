@@ -16,13 +16,13 @@ namespace {
 // Struct_140dda760_cmd3: the fields this code uses; src: SHAPE (7 accesses, class not known)
 struct Struct_140dda760_cmd3 {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int kind;  // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    void* unk10;                        // 10
-    void* unk18;                        // 18
+    void* character;                        // 10  src: GUESS (medium)
+    void* name;                        // 18  src: GUESS (low)
     unsigned char _pad_20[0x28];
-    unsigned char unk48[0x8];           // 48
-    unsigned char unk50[0x8];           // 50
+    unsigned char callback[0x8];           // 48  src: GUESS (medium)
+    unsigned char arguments[0x8];           // 50  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dda760_cmd3) == 0x58, "Struct_140dda760_cmd3 layout");
 }
@@ -41,7 +41,7 @@ namespace {
 // Struct_140dda760_unkF0: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140dda760_unkF0 {
     unsigned char _pad_0[0x4F8];
-    long long unk4F8;  // 4F8
+    long long stringManager;  // 4F8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dda760_unkF0) == 0x500, "Struct_140dda760_unkF0 layout");
 }
@@ -50,9 +50,9 @@ namespace {
 // Struct_140dda760_v53_p0: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_140dda760_v53_p0 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0xC];
-    unsigned char unk20[0x8];  // 20
+    unsigned char prototypeSource[0x8];  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140dda760_v53_p0) == 0x28, "Struct_140dda760_v53_p0 layout");
 }
@@ -61,7 +61,7 @@ namespace {
 // Struct_140dda760_v53_p1: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140dda760_v53_p1 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dda760_v53_p1) == 0x14, "Struct_140dda760_v53_p1 layout");
 }
@@ -70,7 +70,7 @@ namespace {
 // Struct_140dda760_ctx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dda760_ctx {
     unsigned char _pad_0[0x2510];
-    unsigned char unk2510[0x8];  // 2510  src: SHAPE (embedded object: address only)
+    unsigned char actionQueue[0x8];  // 2510  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dda760_ctx) == 0x2518, "Struct_140dda760_ctx layout");
 }
@@ -79,7 +79,7 @@ namespace {
 // Struct_140dda760_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dda760_p {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+    unsigned char parent[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dda760_p) == 0x38, "Struct_140dda760_p layout");
 }
@@ -91,7 +91,7 @@ namespace {
 // Struct_140dda760_e0: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dda760_e0 {
     unsigned char _pad_0[0xF0];
-    unsigned long long unkF0;  // F0
+    unsigned long long globalContext;  // F0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dda760_e0) == 0xF8, "Struct_140dda760_e0 layout");
 }
@@ -100,7 +100,7 @@ namespace {
 // Struct_140dda760_str: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dda760_str {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140dda760_str) == 0x18, "Struct_140dda760_str layout");
@@ -110,9 +110,9 @@ namespace {
 // Struct_140dda760_obj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140dda760_obj {
     unsigned long long unk00;           // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x24];
-    void* unk30;                        // 30
+    void* parent;                        // 30  src: GUESS (medium)
     unsigned char unk38[0x10];          // 38
     unsigned char unk48[0x10];          // 48
     unsigned int unk58;                 // 58
@@ -122,7 +122,7 @@ struct Struct_140dda760_obj {
     unsigned int unk68;                 // 68
     unsigned int unk6C;                 // 6C
     unsigned char _pad_70[0x26];
-    unsigned short unk96;  // 96
+    unsigned short boolFlags;  // 96  src: GUESS (medium)
     unsigned char _pad_98[0x50];
     unsigned int unkE8;  // E8
     unsigned char _pad_EC[0x4];
@@ -238,7 +238,7 @@ extern "C" Struct_140dda760* sub_140dda760(GFxButtonCharacter* buttonHost /* src
 
                     RefCountObj** slots = (RefCountObj**)buttonHost->unk120;
                     if (obj)
-                        ++obj->unk08;
+                        ++obj->refCount;
                     if (slots[i])
                         GRefCountNTSImpl_Release(slots[i]);
                     slots[i] = reinterpret_cast<RefCountObj*>(obj);
@@ -256,18 +256,18 @@ extern "C" Struct_140dda760* sub_140dda760(GFxButtonCharacter* buttonHost /* src
                     ((void (*)(char*, uint32_t))((const GFxCharacter_vtbl*)obj->unk00)->Unk_09)(  // class: GUESS (confidence: low) (read, not recorded)
                         (char*)obj, entry->d58);
 
-                    Struct_140dda760_p* p = (Struct_140dda760_p*)obj->unk30;
-                    obj->unk96 &= 0xFFFEu;
+                    Struct_140dda760_p* p = (Struct_140dda760_p*)obj->parent;
+                    obj->boolFlags &= 0xFFFEu;
                     while (p) {
                         if (((__int64 (*)(char*))(*(const GFxCharacter_vtbl**)p)->Unk_13)((char*)p)) {  // class: GUESS (confidence: low) (read, not recorded)
-                            obj->unk96 |= 1u;
+                            obj->boolFlags |= 1u;
                             ((void (*)(char*))((const GFxCharacter_vtbl*)obj->unk00)->Unk_14)((char*)obj);  // class: GUESS (confidence: low) (read, not recorded)
                             break;
                         }
-                        p = (Struct_140dda760_p*)*(char**)&p->unk30;
+                        p = (Struct_140dda760_p*)*(char**)&p->parent;
                     }
 
-                    GFxSprite* target = (GFxSprite*)(((*(uint8_t*)&obj->unk96 >> 7) & 1) ? (char*)obj : nullptr);
+                    GFxSprite* target = (GFxSprite*)(((*(uint8_t*)&obj->boolFlags >> 7) & 1) ? (char*)obj : nullptr);
                     if (target) {
                         Struct_140dda760_ctx* ctx = (Struct_140dda760_ctx*)((char* (*)(long long))(*(const GFxButtonCharacter_vtbl**)buttonHost)->GetMovieRoot)((__int64)buttonHost);  // class: GUESS (confidence: medium) (read, not recorded)
                         char* sub = (char*)&target->unk98;
@@ -284,17 +284,17 @@ extern "C" Struct_140dda760* sub_140dda760(GFxButtonCharacter* buttonHost /* src
                                 Struct_140dda760_e0* scriptEnv = (Struct_140dda760_e0*)((long long (*)(long long))(*(const GFxButtonCharacter_vtbl**)buttonHost)->GetASEnvironment_1C)((__int64)buttonHost);  // class: GUESS (confidence: medium) (read, not recorded)
                                 uint64_t raw = *found & ~3ULL;
                                 Struct_140dda760_str* str = (Struct_140dda760_str*)GASStringManager_CreateStringNode_0a130(
-                                    ((Struct_140dda760_unkF0*)scriptEnv->unkF0)->unk4F8,
+                                    ((Struct_140dda760_unkF0*)scriptEnv->globalContext)->stringManager,
                                     (char*)(raw + 0xC),
                                     *reinterpret_cast<uint64_t*>(raw) & 0x7FFFFFFFFFFFFFFFULL);
-                                ++str->unk10;
+                                ++str->refCount;
 
                                 __int64 e0_2 = ((long long (*)(long long))(*(const GFxButtonCharacter_vtbl**)buttonHost)->GetASEnvironment_1C)((__int64)buttonHost);  // class: GUESS (confidence: medium) (read, not recorded)
                                 if (GASGlobalContext_FindRegisteredClass(mgr, (char*)(e0_2 + 0xF0), reinterpret_cast<long long>(&str), reinterpret_cast<long long*>(&fnRef))) {
-                                    char* protoRef = fnRef.p0 ? (char*)((Struct_140dda760_v53_p0*)fnRef.p0)->unk20 : nullptr;
+                                    char* protoRef = fnRef.p0 ? (char*)((Struct_140dda760_v53_p0*)fnRef.p0)->prototypeSource : nullptr;
                                     GFxASCharacter_SetProtoToPrototypeOf((char*)target, protoRef);
 
-                                    GFxDisplayListEntry* cmd1 = (GFxDisplayListEntry*)GFxMovieRoot_ActionQueueType_InsertEntry((char*)&ctx->unk2510, 3);
+                                    GFxDisplayListEntry* cmd1 = (GFxDisplayListEntry*)GFxMovieRoot_ActionQueueType_InsertEntry((char*)&ctx->actionQueue, 3);
                                     if (cmd1) {
                                         cmd1->depth = 2;
                                         int rc = target->RefCount + 1;
@@ -315,7 +315,7 @@ extern "C" Struct_140dda760* sub_140dda760(GFxButtonCharacter* buttonHost /* src
                                         _mm_storeu_si128(reinterpret_cast<__m128i*>((char*)&cmd1->unk20), v);
                                     }
 
-                                    GFxDisplayListEntry* cmd2 = (GFxDisplayListEntry*)GFxMovieRoot_ActionQueueType_InsertEntry((char*)&ctx->unk2510, 3);
+                                    GFxDisplayListEntry* cmd2 = (GFxDisplayListEntry*)GFxMovieRoot_ActionQueueType_InsertEntry((char*)&ctx->actionQueue, 3);
                                     if (cmd2) {
                                         cmd2->depth = 3;
                                         ++target->RefCount;
@@ -335,27 +335,27 @@ extern "C" Struct_140dda760* sub_140dda760(GFxButtonCharacter* buttonHost /* src
                                     strValue.str = (void**)str;
                                     Arr55 argList;
                                     argList.data = 0;
-                                    ++str->unk10;
+                                    ++str->refCount;
                                     argList.size = 0;
                                     argList.cap = 0;
                                     GArrayDataBase_GASValue_ResizeNoConstruct(reinterpret_cast<long long*>(&argList), reinterpret_cast<long long>(&argList), 1);
                                     GASValue_ctor_0b700(reinterpret_cast<char*>(&((unsigned char(*)[0x20])argList.data)[argList.size - 1]), reinterpret_cast<char*>(&strValue));
                                     GASValue_dtor(reinterpret_cast<char*>(&strValue));
 
-                                    Struct_140dda760_cmd3* cmd3 = (Struct_140dda760_cmd3*)static_cast<char*>(GFxMovieRoot_ActionQueueType_InsertEntry((char*)&ctx->unk2510, 3));
+                                    Struct_140dda760_cmd3* cmd3 = (Struct_140dda760_cmd3*)static_cast<char*>(GFxMovieRoot_ActionQueueType_InsertEntry((char*)&ctx->actionQueue, 3));
                                     if (cmd3) {
-                                        cmd3->unk08 = 4;
+                                        cmd3->kind = 4;
                                         ++target->RefCount;
-                                        RefCountObj* old1 = (RefCountObj*)cmd3->unk10;
+                                        RefCountObj* old1 = (RefCountObj*)cmd3->character;
                                         if (old1)
                                             GRefCountNTSImpl_Release(old1);
-                                        cmd3->unk10 = (char*)target;
-                                        RefCountObj* old2 = (RefCountObj*)cmd3->unk18;
+                                        cmd3->character = (char*)target;
+                                        RefCountObj* old2 = (RefCountObj*)cmd3->name;
                                         if (old2)
                                             GRefCountNTSImpl_Release(old2);
-                                        cmd3->unk18 = nullptr;
-                                        *reinterpret_cast<void (**)(char*)>(cmd3->unk48) = GFx_FindClassAndInitializeClassInstance;
-                                        GArray_GASValue_assign((unsigned long long*)(cmd3->unk50), reinterpret_cast<unsigned long long*>(&argList));
+                                        cmd3->name = nullptr;
+                                        *reinterpret_cast<void (**)(char*)>(cmd3->callback) = GFx_FindClassAndInitializeClassInstance;
+                                        GArray_GASValue_assign((unsigned long long*)(cmd3->arguments), reinterpret_cast<unsigned long long*>(&argList));
                                     }
                                     GArray_GASValue_2_GArrayDefaultPolicy_dtor(reinterpret_cast<char*>(&argList));
                                 }
@@ -367,18 +367,18 @@ extern "C" Struct_140dda760* sub_140dda760(GFxButtonCharacter* buttonHost /* src
 
                             uint8_t fl = fnRef.flags;
                             if ((fl & 2) == 0 && fnRef.p0 != 0) {
-                                int rc = ((Struct_140dda760_v53_p0*)fnRef.p0)->unk10;
+                                int rc = ((Struct_140dda760_v53_p0*)fnRef.p0)->refCount;
                                 if ((rc & 0x3FFFFFF) != 0) {
-                                    ((Struct_140dda760_v53_p0*)fnRef.p0)->unk10 = rc - 1;
+                                    ((Struct_140dda760_v53_p0*)fnRef.p0)->refCount = rc - 1;
                                     GRefCountBaseGC_323_ReleaseInternal(reinterpret_cast<char*>(fnRef.p0));
                                     fl = fnRef.flags;
                                 }
                             }
                             fnRef.p0 = 0;
                             if ((fl & 1) == 0 && fnRef.p1 != 0) {
-                                int rc = ((Struct_140dda760_v53_p1*)fnRef.p1)->unk10;
+                                int rc = ((Struct_140dda760_v53_p1*)fnRef.p1)->refCount;
                                 if ((rc & 0x3FFFFFF) != 0) {
-                                    ((Struct_140dda760_v53_p1*)fnRef.p1)->unk10 = rc - 1;
+                                    ((Struct_140dda760_v53_p1*)fnRef.p1)->refCount = rc - 1;
                                     GRefCountBaseGC_323_ReleaseInternal(reinterpret_cast<char*>(fnRef.p1));
                                 }
                             }

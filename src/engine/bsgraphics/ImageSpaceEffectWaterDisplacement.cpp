@@ -21,8 +21,8 @@ namespace {
 // Struct_14155b0f0_slots: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 20 accesses, class not known)
 struct Struct_14155b0f0_slots {
     unsigned char _pad_0[0x8];
-    long long unk08;                    // 08
-    long long unk10;                    // 10
+    long long secondParams;                    // 08  src: GUESS (medium)
+    long long thirdParams;                    // 10  src: GUESS (medium)
     long long unk18;                    // 18
     long long unk20;                    // 20
     long long unk28;                    // 28
@@ -36,9 +36,9 @@ namespace {
 // Struct_14155b0f0_unk28: the fields this code uses; src: SHAPE (9 accesses, class not known)
 struct Struct_14155b0f0_unk28 {
     unsigned char _pad_0[0x2B0];
-    char* unk2B0;                       // 2B0
-    char* unk2B8;                       // 2B8
-    char* unk2C0;                       // 2C0
+    char* firstShader;                       // 2B0  src: GUESS (low)
+    char* secondShader;                       // 2B8  src: GUESS (low)
+    char* thirdShader;                       // 2C0  src: GUESS (low)
     char* unk2C8;                       // 2C8
     char* unk2D0;                       // 2D0
     char* unk2D8;                       // 2D8
@@ -53,7 +53,7 @@ namespace {
 // Struct_14155b0f0_ctx: the fields this code uses; src: SHAPE (9 accesses, class not known)
 struct Struct_14155b0f0_ctx {
     unsigned char _pad_0[0x28];
-    char* unk28;  // 28
+    char* shaders;  // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14155b0f0_ctx) == 0x30, "Struct_14155b0f0_ctx layout");
 }
@@ -198,7 +198,7 @@ void ImageSpaceEffectWaterDisplacement::Setup(char* ctxArg /* src: GUESS (low) *
     NiTArray_SetSize(&this->effectTextures, 2);
     {
         Shared* obj = new Shared;
-        char* target = ((Struct_14155b0f0_unk28*)ctx->unk28)->unk2B0;
+        char* target = ((Struct_14155b0f0_unk28*)ctx->shaders)->firstShader;
         char* desc = target - 0x90;
         if (!target) desc = 0;
         ImageSpaceShaderParam_AllocateConstantGroups(obj, ((BSImagespaceShader*)desc)->vsConstantNames.size - 1, ((BSImagespaceShader*)desc)->psConstantNames.size);
@@ -215,24 +215,24 @@ void ImageSpaceEffectWaterDisplacement::Setup(char* ctxArg /* src: GUESS (low) *
     }
     {
         Shared* obj = new Shared;
-        char* target = ((Struct_14155b0f0_unk28*)ctx->unk28)->unk2B8;
+        char* target = ((Struct_14155b0f0_unk28*)ctx->shaders)->secondShader;
         char* desc = target - 0x90;
         if (!target) desc = 0;
         ImageSpaceShaderParam_AllocateConstantGroups(obj, ((BSImagespaceShader*)desc)->vsConstantNames.size - 1, ((BSImagespaceShader*)desc)->psConstantNames.size);
         if (1) *(&obj->d[12]) = 0;
         long long* slots = (long long*)self->effectParams.data;
         if (self->effectParams.freeIdx > 1) {
-            if (!((Struct_14155b0f0_slots*)slots)->unk08) ++self->effectParams.size;
+            if (!((Struct_14155b0f0_slots*)slots)->secondParams) ++self->effectParams.size;
         } else {
             self->effectParams.freeIdx = 1 + 1;
             ++self->effectParams.size;
         }
-        ((Struct_14155b0f0_slots*)slots)->unk08 = (long long)obj;
+        ((Struct_14155b0f0_slots*)slots)->secondParams = (long long)obj;
         ImageSpaceEffect_SetEffect((char*)self, 1, desc ? (void*)&static_cast<ImageSpaceEffect&>(*(BSImagespaceShader*)desc) : (void*)0, obj, 0);
     }
     {
         Shared* obj = new Shared;
-        char* target = ((Struct_14155b0f0_unk28*)ctx->unk28)->unk2C0;
+        char* target = ((Struct_14155b0f0_unk28*)ctx->shaders)->thirdShader;
         char* desc = target - 0x90;
         if (!target) desc = 0;
         ImageSpaceShaderParam_AllocateConstantGroups(obj, ((BSImagespaceShader*)desc)->vsConstantNames.size - 1, ((BSImagespaceShader*)desc)->psConstantNames.size);
@@ -240,8 +240,8 @@ void ImageSpaceEffectWaterDisplacement::Setup(char* ctxArg /* src: GUESS (low) *
         if (self->effectParams.freeIdx > 2) {
             slots = (long long*)self->effectParams.data;
             if (obj) {
-                if (!((Struct_14155b0f0_slots*)slots)->unk10) ++self->effectParams.size;
-            } else if (((Struct_14155b0f0_slots*)slots)->unk10) {
+                if (!((Struct_14155b0f0_slots*)slots)->thirdParams) ++self->effectParams.size;
+            } else if (((Struct_14155b0f0_slots*)slots)->thirdParams) {
                 --self->effectParams.size;
             }
         } else {
@@ -249,12 +249,12 @@ void ImageSpaceEffectWaterDisplacement::Setup(char* ctxArg /* src: GUESS (low) *
             if (obj) ++self->effectParams.size;
             slots = (long long*)self->effectParams.data;
         }
-        ((Struct_14155b0f0_slots*)slots)->unk10 = (long long)obj;
+        ((Struct_14155b0f0_slots*)slots)->thirdParams = (long long)obj;
         ImageSpaceEffect_SetEffect((char*)self, 2, desc ? (void*)&static_cast<ImageSpaceEffect&>(*(BSImagespaceShader*)desc) : (void*)0, obj, 0);
     }
     {
         Shared* obj = new Shared;
-        char* target = ((Struct_14155b0f0_unk28*)ctx->unk28)->unk2C8;
+        char* target = ((Struct_14155b0f0_unk28*)ctx->shaders)->unk2C8;
         char* desc = target - 0x90;
         if (!target) desc = 0;
         ImageSpaceShaderParam_AllocateConstantGroups(obj, ((BSImagespaceShader*)desc)->vsConstantNames.size - 1, ((BSImagespaceShader*)desc)->psConstantNames.size);
@@ -276,7 +276,7 @@ void ImageSpaceEffectWaterDisplacement::Setup(char* ctxArg /* src: GUESS (low) *
     }
     {
         Shared* obj = new Shared;
-        char* target = ((Struct_14155b0f0_unk28*)ctx->unk28)->unk2D0;
+        char* target = ((Struct_14155b0f0_unk28*)ctx->shaders)->unk2D0;
         char* desc = target - 0x90;
         if (!target) desc = 0;
         ImageSpaceShaderParam_AllocateConstantGroups(obj, ((BSImagespaceShader*)desc)->vsConstantNames.size - 1, ((BSImagespaceShader*)desc)->psConstantNames.size);
@@ -298,7 +298,7 @@ void ImageSpaceEffectWaterDisplacement::Setup(char* ctxArg /* src: GUESS (low) *
     }
     {
         Shared* obj = new Shared;
-        char* target = ((Struct_14155b0f0_unk28*)ctx->unk28)->unk2D8;
+        char* target = ((Struct_14155b0f0_unk28*)ctx->shaders)->unk2D8;
         char* desc = target - 0x90;
         if (!target) desc = 0;
         ImageSpaceShaderParam_AllocateConstantGroups(obj, ((BSImagespaceShader*)desc)->vsConstantNames.size - 1, ((BSImagespaceShader*)desc)->psConstantNames.size);
@@ -320,7 +320,7 @@ void ImageSpaceEffectWaterDisplacement::Setup(char* ctxArg /* src: GUESS (low) *
     }
     {
         Shared* obj = new Shared;
-        char* target = ((Struct_14155b0f0_unk28*)ctx->unk28)->unk2E0;
+        char* target = ((Struct_14155b0f0_unk28*)ctx->shaders)->unk2E0;
         char* desc = target - 0x90;
         if (!target) desc = 0;
         ImageSpaceShaderParam_AllocateConstantGroups(obj, ((BSImagespaceShader*)desc)->vsConstantNames.size - 1, ((BSImagespaceShader*)desc)->psConstantNames.size);
@@ -337,7 +337,7 @@ void ImageSpaceEffectWaterDisplacement::Setup(char* ctxArg /* src: GUESS (low) *
     }
     {
         Shared* obj = new Shared;
-        char* target = ((Struct_14155b0f0_unk28*)ctx->unk28)->unk2E8;
+        char* target = ((Struct_14155b0f0_unk28*)ctx->shaders)->unk2E8;
         char* desc = target - 0x90;
         if (!target) desc = 0;
         ImageSpaceShaderParam_AllocateConstantGroups(obj, ((BSImagespaceShader*)desc)->vsConstantNames.size - 1, ((BSImagespaceShader*)desc)->psConstantNames.size);
@@ -354,7 +354,7 @@ void ImageSpaceEffectWaterDisplacement::Setup(char* ctxArg /* src: GUESS (low) *
     }
     {
         Shared* obj = new Shared;
-        char* target = ((Struct_14155b0f0_unk28*)ctx->unk28)->unk2F0;
+        char* target = ((Struct_14155b0f0_unk28*)ctx->shaders)->unk2F0;
         char* desc = target - 0x90;
         if (!target) desc = 0;
         ImageSpaceShaderParam_AllocateConstantGroups(obj, ((BSImagespaceShader*)desc)->vsConstantNames.size - 1, ((BSImagespaceShader*)desc)->psConstantNames.size);

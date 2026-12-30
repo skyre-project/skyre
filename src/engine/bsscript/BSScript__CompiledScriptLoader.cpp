@@ -36,8 +36,8 @@ namespace {
 // Struct_1414a4970_self: the fields this code uses; src: SHAPE (12 accesses, class not known)
 struct Struct_1414a4970_self {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x1A];          // 18
-    signed char unk32;                  // 32
+    unsigned char stringTable[0x1A];          // 18  src: GUESS (medium)
+    signed char loaderFlags;                  // 32  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414a4970_self) == 0x33, "Struct_1414a4970_self layout");
 }
@@ -46,11 +46,11 @@ namespace {
 // Struct_1414a4970_out: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1414a4970_out {
     unsigned char _pad_0[0x28];
-    unsigned long long unk28;  // 28
+    unsigned long long sourceModTime;  // 28  src: GUESS (medium)
     unsigned char _pad_30[0x8];
-    void* unk38;  // 38
+    void* debugEntries;  // 38  src: GUESS (medium)
     unsigned char _pad_40[0x8];
-    unsigned int unk48;  // 48
+    unsigned int debugCount;  // 48  src: GUESS (medium)
     unsigned char _pad_4C[0x4];
 };
 static_assert(sizeof(Struct_1414a4970_out) == 0x50, "Struct_1414a4970_out layout");
@@ -60,7 +60,7 @@ namespace {
 // Struct_1414a4970_h: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1414a4970_h {
     unsigned char _pad_0[0x38];
-    unsigned int unk38;  // 38
+    unsigned int lineCount;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414a4970_h) == 0x3C, "Struct_1414a4970_h layout");
 }
@@ -69,10 +69,10 @@ namespace {
 // Struct_1414a4970_dbgArr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414a4970_dbgArr {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    unsigned int unk10;                 // 10
+    void* entries;                        // 08  src: GUESS (medium)
+    unsigned int capacity;                 // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414a4970_dbgArr) == 0x20, "Struct_1414a4970_dbgArr layout");
 }
@@ -343,7 +343,7 @@ bool BSScript__CompiledScriptLoader::ReadDebugInfo(char* outArg) {
     char dbgFlag;  // src: GUESS (medium)
     if (!((int (*)(char*, unsigned int, void*))(*(const BSStorage_vtbl**)((char*)self_->scriptStore))->Read)((char*)self_->scriptStore, 1, &b)) {
         hasDbg = b;
-        if (hasDbg && (((Struct_1414a4970_self*)self)->unk32 & 1)) {
+        if (hasDbg && (((Struct_1414a4970_self*)self)->loaderFlags & 1)) {
             dbgFlag = 1;
             goto L7;
         }
@@ -355,17 +355,17 @@ bool BSScript__CompiledScriptLoader::ReadDebugInfo(char* outArg) {
     dbgFlag = 0;
 L7:
     out->dbgFlag = dbgFlag;
-    ((Struct_1414a4970_out*)out)->unk28 = 0;
+    ((Struct_1414a4970_out*)out)->sourceModTime = 0;
     dbgArr = (Struct_1414a4970_dbgArr*)out->dbgArr;
-    if (((Struct_1414a4970_out*)out)->unk38) {
+    if (((Struct_1414a4970_out*)out)->debugEntries) {
         BSScrapArrayAllocator_Deallocate(dbgArr);
-        ((Struct_1414a4970_out*)out)->unk48 = 0;
+        ((Struct_1414a4970_out*)out)->debugCount = 0;
     }
     if (ok && hasDbg) {
         store = self_->scriptStore;
         if (!RDS(store, 8, &srcModTime)) {
-            ((Struct_1414a4970_out*)out)->unk28 = srcModTime;
-            if (store->swapBytes) ((Struct_1414a4970_out*)out)->unk28 = _byteswap_uint64(((Struct_1414a4970_out*)out)->unk28);
+            ((Struct_1414a4970_out*)out)->sourceModTime = srcModTime;
+            if (store->swapBytes) ((Struct_1414a4970_out*)out)->sourceModTime = _byteswap_uint64(((Struct_1414a4970_out*)out)->sourceModTime);
         } else {
             LOG("Error reading debug source modification time from store.");
             ok = false;
@@ -386,11 +386,11 @@ L7:
                 ok = false;
             }
         }
-        if (((Struct_1414a4970_self*)self)->unk32 & 1) {
+        if (((Struct_1414a4970_self*)self)->loaderFlags & 1) {
             void* fn[2];
             fn[0] = vtbl_1417efb40;
             fn[1] = dbgArr;
-            BSTArrayBase_SetAllocSize(&dbgArr->unk18, fn, dbgArr->unk10, fnCount, 8);
+            BSTArrayBase_SetAllocSize(&dbgArr->count, fn, dbgArr->capacity, fnCount, 8);
             fn[0] = vtbl_1417e1408;
         }
         count = fnCount;
@@ -403,22 +403,22 @@ L7:
                 unsigned short cnt16;
                 unsigned char ftype;
                 const char* msg;
-                if (((Struct_1414a4970_self*)self)->unk32 & 1) {
-                    if (!BSScript_Internal_ReadableStringTable_ReadString((CompiledScriptStringTable*)((Struct_1414a4970_self*)self)->unk18, self_->scriptStore, &rec.obj)) {
+                if (((Struct_1414a4970_self*)self)->loaderFlags & 1) {
+                    if (!BSScript_Internal_ReadableStringTable_ReadString((CompiledScriptStringTable*)((Struct_1414a4970_self*)self)->stringTable, self_->scriptStore, &rec.obj)) {
                         LOG("Error reading debug function object name from store.");
                         ok = false;
                     }
-                    if (ok && !BSScript_Internal_ReadableStringTable_ReadString((CompiledScriptStringTable*)((Struct_1414a4970_self*)self)->unk18, self_->scriptStore, &rec.state)) {
+                    if (ok && !BSScript_Internal_ReadableStringTable_ReadString((CompiledScriptStringTable*)((Struct_1414a4970_self*)self)->stringTable, self_->scriptStore, &rec.state)) {
                         LOG("Error reading debug function state name from store.");
                         ok = false;
                     }
-                    if (ok && !BSScript_Internal_ReadableStringTable_ReadString((CompiledScriptStringTable*)((Struct_1414a4970_self*)self)->unk18, self_->scriptStore, &rec.fn)) {
+                    if (ok && !BSScript_Internal_ReadableStringTable_ReadString((CompiledScriptStringTable*)((Struct_1414a4970_self*)self)->stringTable, self_->scriptStore, &rec.fn)) {
                         LOG("Error reading debug function name from store.");
                         ok = false;
                     }
                     if (!ok) goto L41;
-                } else if (!(CompiledScriptLoader_SkipDocString(((Struct_1414a4970_self*)self)->unk18, self_->scriptStore) && CompiledScriptLoader_SkipDocString(((Struct_1414a4970_self*)self)->unk18, self_->scriptStore) &&
-                             CompiledScriptLoader_SkipDocString(((Struct_1414a4970_self*)self)->unk18, self_->scriptStore))) {
+                } else if (!(CompiledScriptLoader_SkipDocString(((Struct_1414a4970_self*)self)->stringTable, self_->scriptStore) && CompiledScriptLoader_SkipDocString(((Struct_1414a4970_self*)self)->stringTable, self_->scriptStore) &&
+                             CompiledScriptLoader_SkipDocString(((Struct_1414a4970_self*)self)->stringTable, self_->scriptStore))) {
                     ok = false;
                     msg = "Error skipping debug information.";
                     goto Llog;
@@ -451,7 +451,7 @@ L7:
                 w = 0;
             L46:
                 lineCount = cnt16;
-                if (((Struct_1414a4970_self*)self)->unk32 & 1) {
+                if (((Struct_1414a4970_self*)self)->loaderFlags & 1) {
                     if (!lineCount || lineCount == rec.size || lineCount <= rec.cap ||
                         (rec.cap ? BSScrapArrayAllocator_Reallocate(&rec.a20, lineCount, rec.size, 0, 0, 4) : BSScrapArrayAllocator_Allocate(&rec.a20, lineCount, 4)))
                         rec.size = lineCount;
@@ -475,13 +475,13 @@ L7:
                                 LOG("Error reading debug instruction line number from store.");
                                 ok = false;
                             }
-                            if (((Struct_1414a4970_self*)self)->unk32 & 1) rec.lines[j] = lines16;
+                            if (((Struct_1414a4970_self*)self)->loaderFlags & 1) rec.lines[j] = lines16;
                             ++j;
                         } while (ok);
                         dbgArr = (Struct_1414a4970_dbgArr*)out->dbgArr;
                     }
                 }
-                if (((Struct_1414a4970_self*)self)->unk32 & 1) {
+                if (((Struct_1414a4970_self*)self)->loaderFlags & 1) {
                     HRec* h = new HRec;
                     {
                         unsigned t = h->type;
@@ -505,8 +505,8 @@ L7:
                     }
                     {
                         unsigned t = rec.size;
-                        rec.size = ((Struct_1414a4970_h*)h)->unk38;
-                        ((Struct_1414a4970_h*)h)->unk38 = t;
+                        rec.size = ((Struct_1414a4970_h*)h)->lineCount;
+                        ((Struct_1414a4970_h*)h)->lineCount = t;
                     }
                     {
                         long long t = rec.a20;
@@ -526,9 +526,9 @@ L7:
                     void* fn[2];
                     fn[0] = vtbl_1417efb40;
                     fn[1] = dbgArr;
-                    unsigned ni = BSTArrayBase_AddUninitialized(&dbgArr->unk18, fn, dbgArr->unk10, 8);
+                    unsigned ni = BSTArrayBase_AddUninitialized(&dbgArr->count, fn, dbgArr->capacity, 8);
                     fn[0] = vtbl_1417e1408;
-                    if (ni != 0xFFFFFFFF) ((HRec**)dbgArr->unk08)[ni] = h;
+                    if (ni != 0xFFFFFFFF) ((HRec**)dbgArr->entries)[ni] = h;
                 }
                 ++idx;
                 if (!ok) return ok;

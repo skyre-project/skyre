@@ -10,7 +10,7 @@ namespace {
 // Struct_140d967b0_unkF0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d967b0_unkF0 {
     unsigned char _pad_0[0x4F8];
-    char* unk4F8;  // 4F8
+    char* stringManager;  // 4F8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d967b0_unkF0) == 0x500, "Struct_140d967b0_unkF0 layout");
 }
@@ -27,9 +27,9 @@ static_assert(sizeof(Struct_140d967b0_unk20) == 0x28, "Struct_140d967b0_unk20 la
 namespace {
 // Struct_140d967b0_a4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d967b0_a4 {
-    unsigned int unk00;                 // 00
-    unsigned int unk04;                 // 04
-    unsigned int unk08;                 // 08
+    unsigned int backgroundColor;                 // 00  src: GUESS (medium)
+    unsigned int textColor;                 // 04  src: GUESS (medium)
+    unsigned int underlineColor;                 // 08  src: GUESS (medium)
     unsigned char flags;                // 0C  src: GUESS (medium)
     unsigned char _pad_D[0x3];
 };
@@ -39,9 +39,9 @@ static_assert(sizeof(Struct_140d967b0_a4) == 0x10, "Struct_140d967b0_a4 layout")
 namespace {
 // Struct_140d967b0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d967b0_a1 {
-    unsigned int unk00;                 // 00
-    unsigned int unk04;                 // 04
-    unsigned int unk08;                 // 08
+    unsigned int backgroundColor;                 // 00  src: GUESS (medium)
+    unsigned int textColor;                 // 04  src: GUESS (medium)
+    unsigned int underlineColor;                 // 08  src: GUESS (medium)
     unsigned char flags;                // 0C  src: GUESS (low)
     unsigned char _pad_D[0x3];
 };
@@ -52,9 +52,9 @@ namespace {
 // Struct_140d967b0_obj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d967b0_obj {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0xC];
-    Struct_140d967b0_unk20* unk20;  // 20
+    Struct_140d967b0_unk20* objectInterface;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d967b0_obj) == 0x28, "Struct_140d967b0_obj layout");
 }
@@ -82,9 +82,9 @@ extern "C" long long* GASValue_ToStringImpl(char* v, long long* out, long long c
 extern "C" unsigned long long GASValue_ToUInt32(char* v, char* env);  // 140d0eff0
 
 extern "C" char* sub_140d967b0(Struct_140d967b0_a1* styleOut /* src: GUESS (medium) */, GASFnCall* fnCall /* src: GUESS (medium) */, int depth /* src: GUESS (medium) */, const Struct_140d967b0_a4* current /* src: GUESS (low) */) {
-    styleOut->unk00 = current->unk00;
-    styleOut->unk04 = current->unk04;
-    styleOut->unk08 = current->unk08;
+    styleOut->backgroundColor = current->backgroundColor;
+    styleOut->textColor = current->textColor;
+    styleOut->underlineColor = current->underlineColor;
     styleOut->flags = current->flags;
 
     if ((*(int32_t*)(uint32_t*)&fnCall->NArgs) < 1)
@@ -97,7 +97,7 @@ extern "C" char* sub_140d967b0(Struct_140d967b0_a1* styleOut /* src: GUESS (medi
 
     Val val;
     val.data[0] = 0;
-    obj->unk10 = (obj->unk10 + 1) & 0x8FFFFFFFu;
+    obj->refCount = (obj->refCount + 1) & 0x8FFFFFFFu;
 
     union {
         Obj* strObj;
@@ -109,11 +109,11 @@ extern "C" char* sub_140d967b0(Struct_140d967b0_a1* styleOut /* src: GUESS (medi
     using GetMemberFn = bool(__fastcall*)(char*, char*, void*, char*);
 
     Struct_140d192f0* env = (Struct_140d192f0*)fnCall->Env;
-    char* pool = ((Struct_140d967b0_unkF0*)env->unkF0)->unk4F8;
+    char* pool = ((Struct_140d967b0_unkF0*)env->unkF0)->stringManager;
     tmp.strObj = (Obj*)GASStringManager_CreateConstStringNode(pool, "textColor", 9u, 0);
     ++tmp.strObj->refCount;
-    bool hasProp = (*(GetMemberFn*)(obj->unk20)->unk20)(
-        (char*)&obj->unk20,
+    bool hasProp = (*(GetMemberFn*)(obj->objectInterface)->unk20)(
+        (char*)&obj->objectInterface,
         (char*)(Struct_140d192f0*)fnCall->Env,
         &tmp,
         val.data);
@@ -134,17 +134,17 @@ extern "C" char* sub_140d967b0(Struct_140d967b0_a1* styleOut /* src: GUESS (medi
             if ((tmp.u & 0x7FF0000000000000ULL) != 0x7FF0000000000000ULL) {
                 uint32_t col = GASValue_ToUInt32(val.data, (char*)(Struct_140d192f0*)fnCall->Env);
                 styleOut->flags |= 0x10u;
-                styleOut->unk04 = col | 0xFF000000u;
+                styleOut->textColor = col | 0xFF000000u;
             }
         }
     }
 
     env = (Struct_140d192f0*)fnCall->Env;
-    pool = ((Struct_140d967b0_unkF0*)env->unkF0)->unk4F8;
+    pool = ((Struct_140d967b0_unkF0*)env->unkF0)->stringManager;
     tmp.strObj = (Obj*)GASStringManager_CreateConstStringNode(pool, "backgroundColor", 15u, 0);
     ++tmp.strObj->refCount;
-    hasProp = (*(GetMemberFn*)(obj->unk20)->unk20)(
-        (char*)&obj->unk20,
+    hasProp = (*(GetMemberFn*)(obj->objectInterface)->unk20)(
+        (char*)&obj->objectInterface,
         (char*)(Struct_140d192f0*)fnCall->Env,
         &tmp,
         val.data);
@@ -165,17 +165,17 @@ extern "C" char* sub_140d967b0(Struct_140d967b0_a1* styleOut /* src: GUESS (medi
             if ((tmp.u & 0x7FF0000000000000ULL) != 0x7FF0000000000000ULL) {
                 uint32_t col = GASValue_ToUInt32(val.data, (char*)(Struct_140d192f0*)fnCall->Env);
                 styleOut->flags |= 0x08u;
-                styleOut->unk00 = col | 0xFF000000u;
+                styleOut->backgroundColor = col | 0xFF000000u;
             }
         }
     }
 
     env = (Struct_140d192f0*)fnCall->Env;
-    pool = ((Struct_140d967b0_unkF0*)env->unkF0)->unk4F8;
+    pool = ((Struct_140d967b0_unkF0*)env->unkF0)->stringManager;
     tmp.strObj = (Obj*)GASStringManager_CreateConstStringNode(pool, "underlineColor", 14u, 0);
     ++tmp.strObj->refCount;
-    hasProp = (*(GetMemberFn*)(obj->unk20)->unk20)(
-        (char*)&obj->unk20,
+    hasProp = (*(GetMemberFn*)(obj->objectInterface)->unk20)(
+        (char*)&obj->objectInterface,
         (char*)(Struct_140d192f0*)fnCall->Env,
         &tmp,
         val.data);
@@ -196,17 +196,17 @@ extern "C" char* sub_140d967b0(Struct_140d967b0_a1* styleOut /* src: GUESS (medi
             if ((tmp.u & 0x7FF0000000000000ULL) != 0x7FF0000000000000ULL) {
                 uint32_t col = GASValue_ToUInt32(val.data, (char*)(Struct_140d192f0*)fnCall->Env);
                 styleOut->flags |= 0x20u;
-                styleOut->unk08 = col | 0xFF000000u;
+                styleOut->underlineColor = col | 0xFF000000u;
             }
         }
     }
 
     env = (Struct_140d192f0*)fnCall->Env;
-    pool = ((Struct_140d967b0_unkF0*)env->unkF0)->unk4F8;
+    pool = ((Struct_140d967b0_unkF0*)env->unkF0)->stringManager;
     tmp.strObj = (Obj*)GASStringManager_CreateConstStringNode(pool, "underlineStyle", 14u, 0);
     ++tmp.strObj->refCount;
-    hasProp = (*(GetMemberFn*)(obj->unk20)->unk20)(
-        (char*)&obj->unk20,
+    hasProp = (*(GetMemberFn*)(obj->objectInterface)->unk20)(
+        (char*)&obj->objectInterface,
         (char*)(Struct_140d192f0*)fnCall->Env,
         &tmp,
         val.data);
@@ -239,9 +239,9 @@ extern "C" char* sub_140d967b0(Struct_140d967b0_a1* styleOut /* src: GUESS (medi
 
     GASValue_dtor(val.data);
 
-    uint32_t rc = obj->unk10;
+    uint32_t rc = obj->refCount;
     if ((rc & 0x3FFFFFFu) != 0) {
-        obj->unk10 = rc - 1;
+        obj->refCount = rc - 1;
         GRefCountBaseGC_323_ReleaseInternal((char*)obj);
     }
 

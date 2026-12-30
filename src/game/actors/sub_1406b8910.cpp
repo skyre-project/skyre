@@ -16,7 +16,7 @@ namespace {
 // Struct_1406b8910_oldValue: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406b8910_oldValue {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406b8910_oldValue) == 0x10, "Struct_1406b8910_oldValue layout");
 }
@@ -25,7 +25,7 @@ namespace {
 // Struct_1406b8910_candidate: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406b8910_candidate {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406b8910_candidate) == 0x18, "Struct_1406b8910_candidate layout");
 }
@@ -34,7 +34,7 @@ namespace {
 // Struct_1406b8910_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406b8910_cur {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406b8910_cur) == 0x18, "Struct_1406b8910_cur layout");
 }
@@ -43,7 +43,7 @@ namespace {
 // Struct_1406b8910_freeNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406b8910_freeNode {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
+    void* refTarget;                        // 08  src: GUESS (medium)
     void* next;                        // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1406b8910_freeNode) == 0x18, "Struct_1406b8910_freeNode layout");
@@ -53,7 +53,7 @@ namespace {
 // Struct_1406b8910_newValue: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406b8910_newValue {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406b8910_newValue) == 0xC, "Struct_1406b8910_newValue layout");
 }
@@ -74,9 +74,9 @@ struct Struct_1406b8910_bucket;
 namespace {
 // Struct_1406b8910_bucket: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406b8910_bucket {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
-    Struct_1406b8910_bucket* unk10;     // 10
+    void* key;                        // 00  src: GUESS (medium)
+    void* refTarget;                        // 08  src: GUESS (medium)
+    Struct_1406b8910_bucket* next;     // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406b8910_bucket) == 0x18, "Struct_1406b8910_bucket layout");
 }
@@ -93,7 +93,7 @@ static_assert(sizeof(Struct_1406b8910_value_unk00) == 0x10, "Struct_1406b8910_va
 namespace {
 // Struct_1406b8910_value: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406b8910_value {
-    Struct_1406b8910_value_unk00* unk00;  // 00
+    Struct_1406b8910_value_unk00* refTarget;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406b8910_value) == 0x8, "Struct_1406b8910_value layout");
 }
@@ -126,23 +126,23 @@ retry:
     bucketMask = hashTable->capacity - 1;
     index = (unsigned)hash & (unsigned)bucketMask;
     bucket = (Struct_1406b8910_bucket*)&((Struct_Holder_cap_el*)bucketArray)[index];
-    if (bucket->unk10) {
+    if (bucket->next) {
         Struct_1406b8910_bucket* node = bucket;  // src: GUESS (medium)
         do {
-            if (node->unk00 == *key) {
+            if (node->key == *key) {
                 // Match: swap in the new refcounted value and release the old one.
-                Struct_1406b8910_newValue* newValue = (Struct_1406b8910_newValue*)value->unk00;  // src: GUESS (medium)
-                void* oldValue = node->unk08;  // src: GUESS (medium)
-                if (value->unk00 != oldValue) {
+                Struct_1406b8910_newValue* newValue = (Struct_1406b8910_newValue*)value->refTarget;  // src: GUESS (medium)
+                void* oldValue = node->refTarget;  // src: GUESS (medium)
+                if (value->refTarget != oldValue) {
                     if (newValue)
-                        _InterlockedIncrement((volatile long*)&newValue->unk08);
-                    node->unk08 = newValue;
-                    if (oldValue && _InterlockedExchangeAdd((volatile long*)((Struct_1406b8910_oldValue*)oldValue)->unk08, -1) == 1)
+                        _InterlockedIncrement((volatile long*)&newValue->refCount);
+                    node->refTarget = newValue;
+                    if (oldValue && _InterlockedExchangeAdd((volatile long*)((Struct_1406b8910_oldValue*)oldValue)->refCount, -1) == 1)
                         ((PolymorphicObject*)oldValue)->DeletingDtor(1);
                 }
                 return 1;
             }
-            node = node->unk10;
+            node = node->next;
         } while ((char*)node != (char*)hashTable->sentinel);
 
         // Collision with no match: take a free node from the free cursor.
@@ -155,46 +155,46 @@ retry:
             freeCursor = (unsigned)bucketMask & (freeCursor - 1);
             hashTable->good = freeCursor;
             Struct_1406b8910_candidate* candidate = (Struct_1406b8910_candidate*)&((Struct_Holder_cap_el*)bucketArray)[freeCursor];  // src: GUESS (medium)
-            if (candidate->unk10)
+            if (candidate->next)
                 candidate = (Struct_1406b8910_candidate*)freeNode;
             freeNode = (Struct_1406b8910_freeNode*)candidate;
         } while (!freeNode);
         hashTable->free = freeSlots - 1;
 
-        BSCRC32_CRC_8Bytes(&hashOut2, (unsigned long long)bucket->unk00);
+        BSCRC32_CRC_8Bytes(&hashOut2, (unsigned long long)bucket->key);
         Struct_1406b8910_prev* prev = (Struct_1406b8910_prev*)&((Struct_Holder_cap_el*)bucketArray)[(hashOut2 & (unsigned)(hashTable->capacity - 1))];  // src: GUESS (medium)
         if ((char*)bucket == (char*)prev) {
             // Occupant belongs to this bucket: chain the new node behind the head.
-            Struct_1406b8910_bucket* savedNext = bucket->unk10;  // src: GUESS (medium)
+            Struct_1406b8910_bucket* savedNext = bucket->next;  // src: GUESS (medium)
             BSFixedString_ctor_b1040((void**)freeNode, key);
-            freeNode->unk08 = value->unk00;
-            if (value->unk00)
-                _InterlockedIncrement((volatile long*)&value->unk00->unk08);
+            freeNode->refTarget = value->refTarget;
+            if (value->refTarget)
+                _InterlockedIncrement((volatile long*)&value->refTarget->unk08);
             freeNode->next = savedNext;
-            *(char**)&bucket->unk10 = (char*)freeNode;
+            *(char**)&bucket->next = (char*)freeNode;
         } else {
             // Occupant belongs elsewhere: move it to the free node and claim the bucket.
             Struct_1406b8910_cur* cur;  // src: GUESS (medium)
-            for (cur = (Struct_1406b8910_cur*)prev->freeNode; (char*)cur != (char*)bucket; cur = (Struct_1406b8910_cur*)cur->unk10)
+            for (cur = (Struct_1406b8910_cur*)prev->freeNode; (char*)cur != (char*)bucket; cur = (Struct_1406b8910_cur*)cur->next)
                 prev = (Struct_1406b8910_prev*)cur;
             _mm_storeu_si128((__m128i*)freeNode, _mm_loadu_si128((__m128i*)bucket));
-            freeNode->next = bucket->unk10;
+            freeNode->next = bucket->next;
             prev->freeNode = (char*)freeNode;
             Struct_1406b8910_bucket* savedHead = (Struct_1406b8910_bucket*)hashTable->sentinel;  // src: GUESS (medium)
             BSFixedString_ctor_b1040((void**)bucket, key);
-            bucket->unk08 = value->unk00;
-            if (value->unk00)
-                _InterlockedIncrement((volatile long*)&value->unk00->unk08);
-            bucket->unk10 = savedHead;
+            bucket->refTarget = value->refTarget;
+            if (value->refTarget)
+                _InterlockedIncrement((volatile long*)&value->refTarget->unk08);
+            bucket->next = savedHead;
         }
     } else {
         // Empty bucket: fill it directly and consume one free slot.
         Struct_1406b8910_bucket* savedHead2 = (Struct_1406b8910_bucket*)hashTable->sentinel;  // src: GUESS (medium)
         BSFixedString_ctor_b1040((void**)&((Struct_Holder_cap_el*)bucketArray)[index], key);
-        bucket->unk08 = value->unk00;
-        if (value->unk00)
-            _InterlockedIncrement((volatile long*)&value->unk00->unk08);
-        bucket->unk10 = savedHead2;
+        bucket->refTarget = value->refTarget;
+        if (value->refTarget)
+            _InterlockedIncrement((volatile long*)&value->refTarget->unk08);
+        bucket->next = savedHead2;
         --*(int*)&hashTable->free;
     }
     return 1;

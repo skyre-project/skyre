@@ -24,7 +24,7 @@ struct Struct_1404b3be0_effect {
     unsigned int unk90;                 // 90
     unsigned int unk94;                 // 94
     unsigned char _pad_98[0xE0];
-    void* unk178;  // 178
+    void* attachedNode;  // 178  src: GUESS (medium)
     unsigned char _pad_180[0x4];
     unsigned char unk184[0x10];         // 184
     unsigned char unk194[0x10];         // 194
@@ -62,7 +62,7 @@ struct Struct_1404b3be0_state {
     unsigned int unk10;                 // 10
     unsigned int unk14;                 // 14
     unsigned char _pad_18[0x10];
-    unsigned char unk28[0x10];          // 28
+    unsigned char attachNode[0x10];          // 28  src: GUESS (medium)
     unsigned long long unk38;           // 38
     unsigned long long unk40;           // 40
     unsigned char _pad_48[0x4];
@@ -77,7 +77,7 @@ struct Struct_1404b3be0_state {
     unsigned int unk88;                 // 88
     unsigned char _pad_8C[0xC];
     unsigned int unk98;                 // 98
-    float unk9C;                        // 9C
+    float decalEpsilon;                        // 9C  src: GUESS (medium)
     unsigned char _pad_A0[0x4];
     unsigned int unkA4;                 // A4
     unsigned int unkA8;                 // A8
@@ -167,14 +167,14 @@ extern "C" P TESObjectREFR_FindReferenceFor3D(P node);  // 1402eece0
 extern "C" float DAT_1420b2f14;
 
 extern "C" void sub_1404b3be0(Struct_1404b3be0_effect* effect /* src: GUESS (medium) */, Struct_1404b3be0_state* state /* src: GUESS (medium) */) {
-    ParentGuard nodeGuard(TESObjectREFR_FindReferenceFor3D((ParentObj*)effect->unk178));  // src: GUESS (medium)
+    ParentGuard nodeGuard(TESObjectREFR_FindReferenceFor3D((ParentObj*)effect->attachedNode));  // src: GUESS (medium)
 
     state->unk80 = effect->unk18;
 
     // Use the node's sub-object if the lookup succeeded, otherwise fall back to the raw pointer at +0x178.
     AssignSmartPtr(
-        (NiRefObj**)(&state->unk28),
-        nodeGuard.p ? nodeGuard.p->GetSub() : SmartPtr(((NiRefObj*)effect->unk178)));
+        (NiRefObj**)(&state->attachNode),
+        nodeGuard.p ? nodeGuard.p->GetSub() : SmartPtr(((NiRefObj*)effect->attachedNode)));
 
     state->unk38 = effect->unk58;
     state->unk40 = effect->unk60;
@@ -197,7 +197,7 @@ extern "C" void sub_1404b3be0(Struct_1404b3be0_effect* effect /* src: GUESS (med
     state->unk88 = effect->unk1BC;
     state->unkBA = effect->unk1C0;
     state->unk98 = effect->unk1C4;
-    state->unk9C = BSTempEffectSimpleDecal_fDecalEpsilon;
+    state->decalEpsilon = BSTempEffectSimpleDecal_fDecalEpsilon;
     state->unkA4 = effect->unk1C8;
     state->unkA8 = effect->unk1CC;
     state->unkAC = effect->unk1D0;

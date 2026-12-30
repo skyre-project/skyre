@@ -8,7 +8,7 @@ namespace {
 // Struct_14147d060_v7: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14147d060_v7 {
     unsigned char _pad_0[0x40];
-    unsigned char unk40[0x8];  // 40  src: SHAPE (embedded object: address only)
+    unsigned char taskNode[0x8];  // 40  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_14147d060_v7) == 0x48, "Struct_14147d060_v7 layout");
 }
@@ -16,7 +16,7 @@ static_assert(sizeof(Struct_14147d060_v7) == 0x48, "Struct_14147d060_v7 layout")
 namespace {
 // Struct_14147d060_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14147d060_a1 {
-    void* unk00;  // 00
+    void* connection;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14147d060_a1) == 0x8, "Struct_14147d060_a1 layout");
 }
@@ -25,11 +25,11 @@ namespace {
 // Struct_14147d060_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14147d060_a2 {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;           // 10
-    unsigned long long unk18;           // 18
+    unsigned long long errorCode;           // 10  src: GUESS (low)
+    unsigned long long errorText;           // 18  src: GUESS (medium)
     unsigned char _pad_20[0x8];
     unsigned long long unk28;           // 28
-    unsigned long long unk30;           // 30
+    unsigned long long errorLength;           // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14147d060_a2) == 0x38, "Struct_14147d060_a2 layout");
 }
@@ -48,7 +48,7 @@ namespace {
 struct Struct_14147d060_v3 {
     unsigned long long unk00;  // 00
     unsigned char _pad_8[0x10];
-    unsigned char unk18[0x130];         // 18
+    unsigned char taskList[0x130];         // 18  src: GUESS (medium)
     unsigned long long unk148;          // 148
     unsigned long long unk150;          // 150
     unsigned long long unk158;          // 158
@@ -59,10 +59,10 @@ struct Struct_14147d060_v3 {
     unsigned long long unk180;  // 180
     unsigned char _pad_188[0x8];
     unsigned char unk190[0x80];         // 190
-    float unk210;                       // 210
+    float retryDelay;                       // 210  src: GUESS (low)
     unsigned char _pad_214[0x4];
-    unsigned char unk218[0x28];          // 218
-    Struct_14147d060_v3_unk240* unk240;  // 240
+    unsigned char operations[0x28];          // 218  src: GUESS (medium)
+    Struct_14147d060_v3_unk240* context;  // 240  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14147d060_v3) == 0x248, "Struct_14147d060_v3 layout");
 }
@@ -70,8 +70,8 @@ static_assert(sizeof(Struct_14147d060_v3) == 0x248, "Struct_14147d060_v3 layout"
 namespace {
 // Struct_14147d060_v4: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14147d060_v4 {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long first;           // 00  src: GUESS (medium)
+    unsigned long long last;           // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
     unsigned long long unk18;           // 18
     unsigned char unk20;                // 20
@@ -130,19 +130,19 @@ struct OpWrap {
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_14147d060(Struct_14147d060_a1* owner /* src: GUESS (low) */, Struct_14147d060_a2* object /* src: GUESS (low) */) {
     MsgGuard guard{(uint64_t*)object};
-    Struct_14147d060_v3* unk00 = (Struct_14147d060_v3*)owner->unk00;
-    if (object->unk10) {
+    Struct_14147d060_v3* unk00 = (Struct_14147d060_v3*)owner->connection;
+    if (object->errorCode) {
         (*(void (**)(char*))(unk00->unk00 + 0x28))((char*)unk00);
-        Struct_14147d060_v4* lastError = (Struct_14147d060_v4*)&unk00->unk240->unk90;
+        Struct_14147d060_v4* lastError = (Struct_14147d060_v4*)&unk00->context->unk90;
         lastError->unk18 = 0;
         lastError->unk20 = 0;
-        lastError->unk08 = lastError->unk00;
-        uint64_t unk18 = object->unk18;
+        lastError->last = lastError->first;
+        uint64_t unk18 = object->errorText;
         if (object->unk28 == unk18)
             unk18 = (uint64_t)((uint64_t*)object + 7);
-        FixedString_512_Append(lastError, unk18, object->unk30);
+        FixedString_512_Append(lastError, unk18, object->errorLength);
     } else {
-        unk00->unk210 = unk00->unk210 + 0.5f;
+        unk00->retryDelay = unk00->retryDelay + 0.5f;
         uint64_t unk170 = unk00->unk170;
         if (unk00->unk180 == unk170)
             unk170 = (uint64_t)(&unk00->unk190);
@@ -162,14 +162,14 @@ extern "C" void sub_14147d060(Struct_14147d060_a1* owner /* src: GUESS (low) */,
         secondHolder.ptr = receiveOperation;
         secondHolder.deleter = &bnet_DeleteObject_7e150;
         {
-            Op* op = receiveOperation ? (Op*)&receiveOperation->unk40 : nullptr;
+            Op* op = receiveOperation ? (Op*)&receiveOperation->taskNode : nullptr;
             OpWrap wrap(op);
-            bnet_MoveListNode_Locked(&unk00->unk218, &wrap);
+            bnet_MoveListNode_Locked(&unk00->operations, &wrap);
         }
         firstHolder.ptr = receiveOperation;
         firstHolder.deleter = &bnet_DeleteObject_7e150;
         secondHolder.ptr = nullptr;
         secondHolder.deleter = nullptr;
-        bnet_TaskList_AddTask(&unk00->unk18, &firstHolder);
+        bnet_TaskList_AddTask(&unk00->taskList, &firstHolder);
     }
 }

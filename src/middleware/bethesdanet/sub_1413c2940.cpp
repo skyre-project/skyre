@@ -26,10 +26,10 @@ static_assert(sizeof(Struct_1413c2940_account) == 0xA8, "Struct_1413c2940_accoun
 
 // Struct_1413c2940_accounts: a vector of account records with room for four inline; src: SHAPE (class not known)
 struct Struct_1413c2940_accounts {
-    Struct_1413c2940_account* unk00;         // 00  heap data
-    Struct_1413c2940_account* unk08;         // 08  equal to unk00 while the inline storage is used
-    void* unk10;                             // 10
-    size_t unk18;                            // 18  count
+    Struct_1413c2940_account* heapBegin;         // 00  heap data  src: GUESS (medium)
+    Struct_1413c2940_account* heapEnd;         // 08  equal to unk00 while the inline storage is used  src: GUESS (low)
+    void* heapCapacity;                             // 10  src: GUESS (low)
+    size_t count;                            // 18  count  src: GUESS (medium)
     Struct_1413c2940_account inlineData[4];  // 20
 };
 static_assert(sizeof(Struct_1413c2940_accounts) == 0x2C0, "Struct_1413c2940_accounts layout");
@@ -37,18 +37,18 @@ static_assert(offsetof(Struct_1413c2940_accounts, inlineData) == 0x20, "inlineDa
 
 // Struct_1413c2940_values: a small vector of JSON value pointers with 32 inline slots; src: SHAPE (class not known)
 struct Struct_1413c2940_values {
-    void** unk00;                       // 00  heap data
-    void** unk08;                       // 08  equal to unk00 while the inline storage is used
-    void* unk10;                        // 10
-    size_t unk18;                       // 18  count
+    void** heapBegin;                       // 00  heap data  src: GUESS (medium)
+    void** heapEnd;                       // 08  equal to unk00 while the inline storage is used  src: GUESS (low)
+    void* heapCapacity;                        // 10  src: GUESS (low)
+    size_t count;                       // 18  count  src: GUESS (medium)
     void* inlineData[32];               // 20
 };
 static_assert(sizeof(Struct_1413c2940_values) == 0x120, "Struct_1413c2940_values layout");
 
 // Struct_1413c2940_text: a JSON text slice the lookup fills; src: SHAPE (class not known)
 struct Struct_1413c2940_text {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long chars;           // 00  src: GUESS (low)
+    unsigned long long length;           // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1413c2940_text) == 0x10, "Struct_1413c2940_text layout");
 
@@ -59,18 +59,18 @@ struct Struct_1413c2940_result {
     unsigned char _pad_0[0x80];
     void* list;                        // 80  account list  src: GUESS (medium)
     Fn_1413c2940_deleter deleter;         // 88  its deleter  src: GUESS (low)
-    unsigned long long unk90;           // 90  result code
+    unsigned long long resultCode;           // 90  result code  src: GUESS (medium)
     unsigned char _pad_98[0x4C8 - 0x98];
-    unsigned char unk4C8;  // 4C8 done flag
+    unsigned char isDone;  // 4C8 done flag  src: GUESS (medium)
     unsigned char _pad_4c9[0x7];
 };
 static_assert(sizeof(Struct_1413c2940_result) == 0x4D0, "Struct_1413c2940_result layout");
-static_assert(offsetof(Struct_1413c2940_result, unk4C8) == 0x4C8, "unk4C8");
+static_assert(offsetof(Struct_1413c2940_result, isDone) == 0x4C8, "unk4C8");
 
 // Struct_1413c2940_out: a shared pointer (object, control block); src: SHAPE (class not known)
 struct Struct_1413c2940_out {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* result;                        // 00  src: GUESS (medium)
+    void* controlBlock;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413c2940_out) == 0x10, "Struct_1413c2940_out layout");
 
@@ -144,22 +144,22 @@ __forceinline void ReportJsonError(Struct_1413c2940_request* self, Struct_1413c2
 }
 
 __forceinline void FreeValues(Struct_1413c2940_values& values) {
-    values.unk08 = values.unk00 != values.unk08 ? values.unk00 : values.unk08;
-    values.unk18 = 0;
-    if (values.unk00 && g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)
-        g_bnet_ModDetails_dtor_ptr(values.unk00);
+    values.heapEnd = values.heapBegin != values.heapEnd ? values.heapBegin : values.heapEnd;
+    values.count = 0;
+    if (values.heapBegin && g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)
+        g_bnet_ModDetails_dtor_ptr(values.heapBegin);
 }
 
 __forceinline void* ValueAt(Struct_1413c2940_values& values, size_t i) {
-    if (i >= values.unk18)
+    if (i >= values.count)
         return values.inlineData[0];
-    return values.unk00 == values.unk08 ? values.inlineData[i] : values.unk00[i];
+    return values.heapBegin == values.heapEnd ? values.inlineData[i] : values.heapBegin[i];
 }
 
 __forceinline Struct_1413c2940_account* AccountAt(Struct_1413c2940_accounts* list, size_t i) {
-    if (i >= list->unk18)
+    if (i >= list->count)
         return list->inlineData;
-    return (list->unk00 != list->unk08 ? list->unk00 : list->inlineData) + i;
+    return (list->heapBegin != list->heapEnd ? list->heapBegin : list->inlineData) + i;
 }
 }  // namespace
 
@@ -174,10 +174,10 @@ extern "C" Struct_1413c2940_out* sub_1413c2940(Struct_1413c2940_request* self /*
     }
 
     Struct_1413c2940_values values;
-    values.unk00 = nullptr;
-    values.unk08 = nullptr;
-    values.unk10 = nullptr;
-    values.unk18 = 0;
+    values.heapBegin = nullptr;
+    values.heapEnd = nullptr;
+    values.heapCapacity = nullptr;
+    values.count = 0;
     if (ReadJsonArray_bfe30(bnet_HttpResponse_GetJson(response), str_accounts, &values)) {
         ReportJsonError(self, out, str_accountsNotFoundInResponse, str_JSONResponseErrorIn_3);
         FreeValues(values);
@@ -185,13 +185,13 @@ extern "C" Struct_1413c2940_out* sub_1413c2940(Struct_1413c2940_request* self /*
     }
 
     Struct_1413c2940_accounts* list = (Struct_1413c2940_accounts*)g_bnet_ModDetails_dtor_pItem(0x2C0);
-    list->unk00 = nullptr;
-    list->unk08 = nullptr;
-    list->unk10 = nullptr;
-    list->unk18 = 0;
-    bnet_FixedVector_0xA8_4_resize(list, values.unk18);
+    list->heapBegin = nullptr;
+    list->heapEnd = nullptr;
+    list->heapCapacity = nullptr;
+    list->count = 0;
+    bnet_FixedVector_0xA8_4_resize(list, values.count);
 
-    for (size_t i = 0; i < values.unk18; ++i) {
+    for (size_t i = 0; i < values.count; ++i) {
         void* json = ValueAt(values, i);
         Struct_1413c2940_text accountId = {0, 0};
         int status = bnet_JsonNode_ReadStringView(json, str_accountId, &accountId);
@@ -212,8 +212,8 @@ extern "C" Struct_1413c2940_out* sub_1413c2940(Struct_1413c2940_request* self /*
         UnescapeJsonText_bf9e0(&externalId, AccountAt(list, i)->externalId);
     }
 
-    Struct_1413c2940_account* first = list->unk00 == list->unk08 ? list->inlineData : list->unk00;
-    Struct_1413c2940_account* last = first + list->unk18;
+    Struct_1413c2940_account* first = list->heapBegin == list->heapEnd ? list->inlineData : list->heapBegin;
+    Struct_1413c2940_account* last = first + list->count;
     std_Sort_unchecked_Account_Less(first, last, last - first, Struct_1413c2940_less());
 
     // hand the list to the result object; the list it held before is deleted
@@ -224,11 +224,11 @@ extern "C" Struct_1413c2940_out* sub_1413c2940(Struct_1413c2940_request* self /*
     pending->list = list;
     if (oldDeleter)
         oldDeleter(oldList);
-    pending->unk4C8 = 1;
-    self->unk23028->unk90 = result;
+    pending->isDone = 1;
+    self->unk23028->resultCode = result;
 
-    out->unk00 = self->unk23028;
-    out->unk08 = self->unk23030;
+    out->result = self->unk23028;
+    out->controlBlock = self->unk23030;
     self->unk23028 = nullptr;
     self->unk23030 = nullptr;
     if (oldDeleter)

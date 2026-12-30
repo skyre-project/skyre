@@ -105,9 +105,9 @@ namespace {
 // Struct_140ceacc0_desc: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ceacc0_desc {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long nextFree;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0xE];
-    unsigned short unk1E;  // 1E
+    unsigned short marker;  // 1E  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ceacc0_desc) == 0x20, "Struct_140ceacc0_desc layout");
 }
@@ -177,14 +177,14 @@ unsigned long long BSSmallBlockAllocator::AllocBlockPage(unsigned long long* out
 L19:
     desc = chunk->unk1FFFF0;
     if (desc) {
-        chunk->unk1FFFF0 = ((Struct_140ceacc0_desc*)desc)->unk08;
+        chunk->unk1FFFF0 = ((Struct_140ceacc0_desc*)desc)->nextFree;
         *out = (unsigned long long)ARRAY_ELEMENT(Struct_BSSmallBlockAllocator_blockPageCommit_el, chunk, ((long long)(desc - (u64)chunk - 0x1FE000) >> 5));
     } else {
         nextIdx = ((Struct_140ceacc0_chunk*)chunk)->unk1FFFFA;
         *out = (unsigned long long)ARRAY_ELEMENT(Struct_BSSmallBlockAllocator_blockPageCommit_el, chunk, nextIdx);
         desc = (unsigned long long)ARRAY_ELEMENT(Struct_140ceacc0_chunk_el, chunk, (nextIdx + 0xFF00));
         ++((Struct_140ceacc0_chunk*)chunk)->unk1FFFFA;
-        ((Struct_140ceacc0_desc*)desc)->unk1E = 0xFEED;
+        ((Struct_140ceacc0_desc*)desc)->marker = 0xFEED;
     }
     if ((((Struct_140ceacc0_chunk*)chunk)->unk1FFFF8)-- == 1) {
         headNow = (char*)this->megaBlockPageList;

@@ -265,33 +265,33 @@ struct Struct_140bc9aa0_self {
     char* unk00;                        // 00
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x58];          // 10  src: SHAPE (embedded object: address only)
-    unsigned char unk68[0x18];          // 68  src: SHAPE (embedded object: address only)
+    unsigned char sinks[0x58];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BShkbAnimationGraph)
+    unsigned char __vftable_BSTEventSource_[0x18];          // 68  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BShkbAnimationGraph)
     unsigned char unk80[0x18];          // 80  src: SHAPE (embedded object: address only)
     unsigned char unk98[0x18];          // 98  src: SHAPE (embedded object: address only)
     unsigned long long unkB0;           // B0
     char unkB8;                         // B8
     unsigned char _pad_B9[0x7];
-    unsigned char unkC0[0xA0];          // C0  src: SHAPE (embedded object: address only)
-    unsigned char unk160[0x18];         // 160  src: SHAPE (embedded object: address only)
-    unsigned char unk178[0x18];         // 178  src: SHAPE (embedded object: address only)
+    unsigned char characterInstance[0xA0];          // C0  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BShkbAnimationGraph)
+    unsigned char boneNodes[0x18];         // 160  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BShkbAnimationGraph)
+    unsigned char fadeControllers[0x18];         // 178  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BShkbAnimationGraph)
     unsigned char unk190[0x18];         // 190  src: SHAPE (embedded object: address only)
     unsigned char unk1A8[0x18];         // 1A8  src: SHAPE (embedded object: address only)
-    unsigned char unk1C0[0x28];         // 1C0  src: SHAPE (embedded object: address only)
-    unsigned int unk1E8;                // 1E8
+    unsigned char stateTags[0x28];         // 1C0  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BShkbAnimationGraph)
+    unsigned int interpolationTimeOffsets;                // 1E8  src: GUESS (low) (field of BShkbAnimationGraph)
     unsigned int unk1EC;                // 1EC
-    unsigned long long unk1F0;          // 1F0
-    unsigned long long unk1F8;          // 1F8
-    unsigned long long unk200;          // 200
-    unsigned long long unk208;          // 208
-    char* unk210;                       // 210
-    unsigned long long unk218;          // 218
-    unsigned long long unk220;          // 220
+    unsigned long long projectName;          // 1F0  src: GUESS (low) (field of BShkbAnimationGraph)
+    unsigned long long projectHandle;          // 1F8  src: GUESS (low) (field of BShkbAnimationGraph)
+    unsigned long long projectDBData;          // 200  src: GUESS (low) (field of BShkbAnimationGraph)
+    unsigned long long behaviorGraph;          // 208  src: GUESS (low) (field of BShkbAnimationGraph)
+    char* holder;                       // 210  src: GUESS (low) (field of BShkbAnimationGraph)
+    unsigned long long rootNode;          // 218  src: GUESS (low) (field of BShkbAnimationGraph)
+    unsigned long long generatorOutputs;          // 220  src: GUESS (low) (field of BShkbAnimationGraph)
     unsigned long long unk228;          // 228
-    unsigned long long unk230;          // 230
-    unsigned long long unk238;          // 238
+    unsigned long long interpolationAmounts;          // 230  src: GUESS (low) (field of BShkbAnimationGraph)
+    unsigned long long physicsWorld;          // 238  src: GUESS (low) (field of BShkbAnimationGraph)
     unsigned int unk240;                // 240
-    unsigned short unk244;              // 244
+    unsigned short numAnimBones;              // 244  src: GUESS (low) (field of BShkbAnimationGraph)
     char unk246;                        // 246
     char unk247;                        // 247
     unsigned short unk248;              // 248
@@ -1642,41 +1642,41 @@ BShkbAnimationGraph* BShkbAnimationGraph::Construct(TESObjectREFR* parent /* src
     // first vtable; replaced by the derived one further down
     self->unk00 = BSIRagdollDriver_vftable;
     self->unk08 = 0;
-    subobjs = (Struct_140bc9aa0_subobjs*)&self->unk10;
+    subobjs = (Struct_140bc9aa0_subobjs*)&self->sinks;
     __assume(subobjs != 0);
     new ((char*)subobjs) Slot;
     new ((char*)&subobjs->unk18) Slot;
     new ((char*)&subobjs->unk30) Slot;
     subobjs->unk48 = 0;
     subobjs->unk50 = 0;
-    new ((char*)&self->unk68) Slot;
+    new ((char*)&self->__vftable_BSTEventSource_) Slot;
     new ((char*)&self->unk80) Slot;
     new ((char*)&self->unk98) Slot;
     self->unkB0 = 0;
     self->unkB8 = 0;
     self->unk00 = BShkbAnimationGraph_vftable;
-    hkbCharacter_ctor_d72f0((char*)&self->unkC0);
-    new ((char*)&self->unk160) Slot;
-    new ((char*)&self->unk178) Slot;
+    hkbCharacter_ctor_d72f0((char*)&self->characterInstance);
+    new ((char*)&self->boneNodes) Slot;
+    new ((char*)&self->fadeControllers) Slot;
     new ((char*)&self->unk190) Slot;
     new ((char*)&self->unk1A8) DSlot(0x80000000u);
-    new ((char*)&self->unk1C0) DSlot2(0x80000000u);
-    self->unk1F0 = 0;
-    self->unk1F8 = 0;
-    self->unk200 = 0;
-    self->unk208 = 0;
-    self->unk210 = (char*)parent;
-    self->unk218 = 0;
-    self->unk220 = 0;
+    new ((char*)&self->stateTags) DSlot2(0x80000000u);
+    self->projectName = 0;
+    self->projectHandle = 0;
+    self->projectDBData = 0;
+    self->behaviorGraph = 0;
+    self->holder = (char*)parent;
+    self->rootNode = 0;
+    self->generatorOutputs = 0;
     self->unk228 = 0;
-    self->unk230 = 0;
-    self->unk238 = 0;
+    self->interpolationAmounts = 0;
+    self->physicsWorld = 0;
     self->unk240 = 0;
-    self->unk244 = 0;
+    self->numAnimBones = 0;
     self->unk246 = 0;
     self->unk247 = flag;
     self->unk248 = 0;
-    self->unk1E8 = 0xFF7FFFFFu;
+    self->interpolationTimeOffsets = 0xFF7FFFFFu;
     self->unk1EC = 0xFF7FFFFFu;
     return (BShkbAnimationGraph*)self;
 }

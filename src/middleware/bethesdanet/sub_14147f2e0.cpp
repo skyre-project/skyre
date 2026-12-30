@@ -9,8 +9,8 @@
 namespace {
 // Struct_14147f2e0_obj_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14147f2e0_obj_2 {
-    unsigned char unk00[0x28];          // 00  src: SHAPE (embedded object: address only)
-    unsigned char unk28[0x20];          // 28  src: SHAPE (embedded object: address only)
+    unsigned char vtbl[0x28];          // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char callback[0x20];          // 28  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char unk48[0xD8];          // 48  src: SHAPE (embedded object: address only)
     unsigned char unk120[0x1028];       // 120  src: SHAPE (embedded object: address only)
     unsigned char unk1148[0x8];         // 1148  src: SHAPE (embedded object: address only)
@@ -25,16 +25,16 @@ struct Struct_14147f2e0_obj {
     unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
     unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
     unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
-    unsigned char unk28[0x10];          // 28  src: SHAPE (embedded object: address only)
-    unsigned char unk38[0x8];           // 38  src: SHAPE (embedded object: address only)
-    unsigned char unk40[0x8];           // 40  src: SHAPE (embedded object: address only)
+    unsigned char timeout[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char callback[0x10];          // 28  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char lock[0x8];           // 38  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char subscription[0x8];           // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char unk48[0x20];          // 48  src: SHAPE (embedded object: address only)
-    unsigned char unk68[0x8];           // 68  src: SHAPE (embedded object: address only)
-    unsigned char unk70[0x8];           // 70  src: SHAPE (embedded object: address only)
-    unsigned char unk78[0x8];           // 78  src: SHAPE (embedded object: address only)
-    unsigned char unk80[0x8];           // 80  src: SHAPE (embedded object: address only)
-    unsigned char unk88[0x8];           // 88  src: SHAPE (embedded object: address only)
+    unsigned char socket[0x8];           // 68  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char onConnect[0x8];           // 70  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char onReceive[0x8];           // 78  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char session[0x8];           // 80  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char onClose[0x8];           // 88  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char unk90[0x30];          // 90  src: SHAPE (embedded object: address only)
     unsigned char unkC0[0x44];          // C0  src: SHAPE (embedded object: address only)
     unsigned char unk104[0x4];          // 104  src: SHAPE (embedded object: address only)
@@ -58,7 +58,7 @@ struct Struct_14147f2e0_p90 {
     unsigned char _pad_0[0x20];
     unsigned char unk20[0x4];           // 20  src: SHAPE (embedded object: address only)
     unsigned char unk24[0x4];           // 24  src: SHAPE (embedded object: address only)
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
+    unsigned char head[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_14147f2e0_p90) == 0x30, "Struct_14147f2e0_p90 layout");
 }
@@ -69,7 +69,7 @@ struct Struct_14147f2e0_pC0 {
     unsigned char _pad_0[0x30];
     unsigned char unk30[0x4];           // 30  src: SHAPE (embedded object: address only)
     unsigned char unk34[0x4];           // 34  src: SHAPE (embedded object: address only)
-    unsigned char unk38[0x8];           // 38  src: SHAPE (embedded object: address only)
+    unsigned char head[0x8];           // 38  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_14147f2e0_pC0) == 0x40, "Struct_14147f2e0_pC0 layout");
 }
@@ -182,32 +182,32 @@ extern "C" void* sub_14147f2e0(
 
     *(uint64_t*)&obj->unk08 = 0;
     *(uint16_t*)&obj->unk10 = 0;
-    *reinterpret_cast<void**>((char*)((Struct_14147f2e0_obj_2*)obj)->unk00) = vtbl_141b20a08;
+    *reinterpret_cast<void**>((char*)((Struct_14147f2e0_obj_2*)obj)->vtbl) = vtbl_141b20a08;
     *(uint16_t*)&obj->unk18 = 0;
-    *(uint64_t*)&obj->unk20 = *timeoutRef;
+    *(uint64_t*)&obj->timeout = *timeoutRef;
 
-    bnet_Callback_MoveToHeap_65000(reinterpret_cast<long long*>(&functor), reinterpret_cast<long long*>((char*)&obj->unk28));
-    bnet_SharedMutex_ctor(&obj->unk38);
-    *reinterpret_cast<void**>((char*)((Struct_14147f2e0_obj_2*)obj)->unk00) = vtbl_141b20a48;
-    bnet_Subscription_ctor(reinterpret_cast<void**>((char*)&obj->unk40));
+    bnet_Callback_MoveToHeap_65000(reinterpret_cast<long long*>(&functor), reinterpret_cast<long long*>((char*)&obj->callback));
+    bnet_SharedMutex_ctor(&obj->lock);
+    *reinterpret_cast<void**>((char*)((Struct_14147f2e0_obj_2*)obj)->vtbl) = vtbl_141b20a48;
+    bnet_Subscription_ctor(reinterpret_cast<void**>((char*)&obj->subscription));
 
-    *reinterpret_cast<void**>((char*)((Struct_14147f2e0_obj_2*)obj)->unk00) = vtbl_141b20a88;
-    *(void**)&obj->unk40 = vtbl_141b20ac8;
-    *(uint64_t*)&obj->unk68 = socket;
-    *(uint64_t*)&obj->unk70 = onConnect;
-    *(uint64_t*)&obj->unk78 = onReceive;
-    *(uint64_t*)&obj->unk80 = v_a5;
-    *(uint64_t*)&obj->unk88 = onClose;
+    *reinterpret_cast<void**>((char*)((Struct_14147f2e0_obj_2*)obj)->vtbl) = vtbl_141b20a88;
+    *(void**)&obj->subscription = vtbl_141b20ac8;
+    *(uint64_t*)&obj->socket = socket;
+    *(uint64_t*)&obj->onConnect = onConnect;
+    *(uint64_t*)&obj->onReceive = onReceive;
+    *(uint64_t*)&obj->session = v_a5;
+    *(uint64_t*)&obj->onClose = onClose;
 
     Struct_14147f2e0_p90* listNode = (Struct_14147f2e0_p90*)&obj->unk90;
     *(uint32_t*)&listNode->unk20 = 0;
     *(uint32_t*)&listNode->unk24 = 2;
-    *(void**)&listNode->unk28 = listNode;
+    *(void**)&listNode->head = listNode;
 
     Struct_14147f2e0_pC0* pC0 = (Struct_14147f2e0_pC0*)&obj->unkC0;
     *(uint32_t*)&pC0->unk30 = 0;
     *(uint32_t*)&pC0->unk34 = 3;
-    *(void**)&pC0->unk38 = pC0;
+    *(void**)&pC0->head = pC0;
 
     *(uint32_t*)&obj->unk104 = 0;
     *(uint64_t*)&obj->unk108 = 0;
@@ -223,8 +223,8 @@ extern "C" void* sub_14147f2e0(
 
     uint64_t taskId = *reinterpret_cast<uint64_t*>((char*)((Struct_14147f2e0_obj_2*)obj)->unk48);
     {
-        LockGuard guard((char*)&obj->unk38);
-        Struct_14147f2e0_v14* shared = (Struct_14147f2e0_v14*)*reinterpret_cast<char**>((char*)((Struct_14147f2e0_obj_2*)obj)->unk28);
+        LockGuard guard((char*)&obj->lock);
+        Struct_14147f2e0_v14* shared = (Struct_14147f2e0_v14*)*reinterpret_cast<char**>((char*)((Struct_14147f2e0_obj_2*)obj)->callback);
         if (shared) {
             *(uint64_t*)&shared->unk78 = taskId;
         }

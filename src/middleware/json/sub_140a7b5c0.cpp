@@ -28,7 +28,7 @@ struct Struct_140a7b5c0_a1 {
     unsigned char _pad_99[0xF];
     unsigned long long unkA8;           // A8
     unsigned long long unkB0;           // B0
-    unsigned int unkB8;                 // B8
+    unsigned int features;                 // B8  src: GUESS (medium)
     unsigned char unkBC;                // BC
     unsigned char _pad_BD[0x3];
 };
@@ -69,7 +69,7 @@ extern "C" void* sub_140a7b5c0(Struct_140a7b5c0_a1* self, unsigned int* features
     ourReader->unkA8 = 0;
     ourReader->unkB0 = 0xF;
     ourReader->unk98 = 0;
-    ourReader->unkB8 = *features;
+    ourReader->features = *features;
     ourReader->unkBC = 0;
     return ourReader;
 }

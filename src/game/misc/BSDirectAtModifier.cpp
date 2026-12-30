@@ -113,7 +113,7 @@ namespace {
 // Struct_140bb6920_mod: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140bb6920_mod {
     unsigned char _pad_0[0xC0];
-    float unkC0;  // C0
+    float targetLocation;  // C0  src: GUESS (low) (field of BSDirectAtModifier)
 };
 static_assert(sizeof(Struct_140bb6920_mod) == 0xC4, "Struct_140bb6920_mod layout");
 }
@@ -122,40 +122,40 @@ namespace {
 struct Struct_140bb6920_self {
     void* unk00;  // 00
     unsigned char _pad_8[0x40];
-    unsigned char unk48;  // 48
+    unsigned char enable;  // 48  src: GUESS (low) (field of BSDirectAtModifier)
     unsigned char _pad_49[0x7];
-    unsigned char unk50;  // 50
+    unsigned char directAtTarget;  // 50  src: GUESS (low) (field of BSDirectAtModifier)
     unsigned char _pad_51[0x1];
-    unsigned short unk52;               // 52
-    unsigned short unk54;               // 54
-    unsigned short unk56;               // 56
-    unsigned int unk58;                 // 58
-    unsigned int unk5C;                 // 5C
-    unsigned int unk60;                 // 60
-    unsigned int unk64;                 // 64
-    unsigned int unk68;                 // 68
-    unsigned int unk6C;                 // 6C
+    unsigned short sourceBoneIndex;               // 52  src: GUESS (low) (field of BSDirectAtModifier)
+    unsigned short startBoneIndex;               // 54  src: GUESS (low) (field of BSDirectAtModifier)
+    unsigned short endBoneIndex;               // 56  src: GUESS (low) (field of BSDirectAtModifier)
+    unsigned int limitHeadingDegrees;                 // 58  src: GUESS (low) (field of BSDirectAtModifier)
+    unsigned int limitPitchDegrees;                 // 5C  src: GUESS (low) (field of BSDirectAtModifier)
+    unsigned int offsetHeadingDegrees;                 // 60  src: GUESS (low) (field of BSDirectAtModifier)
+    unsigned int offsetPitchDegrees;                 // 64  src: GUESS (low) (field of BSDirectAtModifier)
+    unsigned int onGain;                 // 68  src: GUESS (low) (field of BSDirectAtModifier)
+    unsigned int offGain;                 // 6C  src: GUESS (low) (field of BSDirectAtModifier)
     float unk70;                        // 70
     unsigned char _pad_74[0xC];
-    unsigned int unk80;                 // 80
-    unsigned char unk84;                // 84
+    unsigned int userInfo;                 // 80  src: GUESS (low) (field of BSDirectAtModifier)
+    unsigned char directAtCamera;                // 84  src: GUESS (low) (field of BSDirectAtModifier)
     unsigned char _pad_85[0x3];
-    unsigned int unk88;                 // 88
-    unsigned int unk8C;                 // 8C
-    unsigned int unk90;                 // 90
+    unsigned int directAtCameraX;                 // 88  src: GUESS (low) (field of BSDirectAtModifier)
+    unsigned int directAtCameraY;                 // 8C  src: GUESS (low) (field of BSDirectAtModifier)
+    unsigned int directAtCameraZ;                 // 90  src: GUESS (low) (field of BSDirectAtModifier)
     unsigned char unk94;                // 94
     unsigned char _pad_95[0x3];
-    unsigned int unk98;                 // 98
-    unsigned int unk9C;                 // 9C
-    unsigned int unkA0;                 // A0
+    unsigned int currentHeadingOffset;                 // 98  src: GUESS (low) (field of BSDirectAtModifier)
+    unsigned int currentPitchOffset;                 // 9C  src: GUESS (low) (field of BSDirectAtModifier)
+    unsigned int timeStep;                 // A0  src: GUESS (low) (field of BSDirectAtModifier)
     unsigned char _pad_A4[0x4];
-    void* unkA8;                        // A8
-    unsigned char unkB0;                // B0
+    void* skeletonMemory;                        // A8  src: GUESS (low) (field of BSDirectAtModifier)
+    unsigned char hasTarget;                // B0  src: GUESS (low) (field of BSDirectAtModifier)
     unsigned char _pad_B1[0xF];
-    float unkC0;  // C0
+    float targetLocation;  // C0  src: GUESS (low) (field of BSDirectAtModifier)
     unsigned char _pad_C4[0xC];
-    void* unkD0;                        // D0
-    unsigned int unkD8;                 // D8
+    void* boneChainIndicesData;                        // D0  src: GUESS (low) (field of BSDirectAtModifier)
+    unsigned int boneChainIndicesSize;                 // D8  src: GUESS (low) (field of BSDirectAtModifier)
     unsigned int unkDC;                 // DC
 };
 static_assert(sizeof(Struct_140bb6920_self) == 0xE0, "Struct_140bb6920_self layout");
@@ -181,48 +181,48 @@ namespace {
 // Struct_140bb6570_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bb6570_self {
     void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int memSizeAndFlags;                 // 08  src: GUESS (low) (field of BSDirectAtModifier)
     unsigned char _pad_C[0x4];
-    unsigned long long unk10;           // 10
-    unsigned long long unk18;           // 18
+    unsigned long long variableBindingSet;           // 10  src: GUESS (low) (field of BSDirectAtModifier)
+    unsigned long long cachedBindables;           // 18  src: GUESS (low) (field of BSDirectAtModifier)
     unsigned int unk20;                 // 20
     unsigned int unk24;                 // 24
-    unsigned char unk28;                // 28
+    unsigned char areBindablesCached;                // 28  src: GUESS (low) (field of BSDirectAtModifier)
     unsigned char _pad_29[0x7];
-    unsigned long long unk30;           // 30
-    unsigned char unk38[0x8];           // 38
-    unsigned short unk40;               // 40
-    unsigned char unk42;                // 42
+    unsigned long long userData;           // 30  src: GUESS (low) (field of BSDirectAtModifier)
+    unsigned char name[0x8];           // 38  src: GUESS (low) (field of BSDirectAtModifier)
+    unsigned short id;               // 40  src: GUESS (low) (field of BSDirectAtModifier)
+    unsigned char cloneState;                // 42  src: GUESS (low) (field of BSDirectAtModifier)
     unsigned char _pad_43[0x5];
-    unsigned char unk48;  // 48
+    unsigned char enable;  // 48  src: GUESS (low) (field of BSDirectAtModifier)
     unsigned char _pad_49[0x7];
-    unsigned char unk50;  // 50
+    unsigned char directAtTarget;  // 50  src: GUESS (low) (field of BSDirectAtModifier)
     unsigned char _pad_51[0x1];
-    unsigned short unk52;               // 52
-    unsigned short unk54;               // 54
-    unsigned short unk56;               // 56
-    unsigned int unk58;                 // 58
-    unsigned char unk5C[0x8];           // 5C
-    unsigned int unk64;                 // 64
-    unsigned int unk68;                 // 68
-    unsigned int unk6C;                 // 6C
+    unsigned short sourceBoneIndex;               // 52  src: GUESS (low) (field of BSDirectAtModifier)
+    unsigned short startBoneIndex;               // 54  src: GUESS (low) (field of BSDirectAtModifier)
+    unsigned short endBoneIndex;               // 56  src: GUESS (low) (field of BSDirectAtModifier)
+    unsigned int limitHeadingDegrees;                 // 58  src: GUESS (low) (field of BSDirectAtModifier)
+    unsigned char limitPitchDegrees[0x8];           // 5C  src: GUESS (low) (field of BSDirectAtModifier)
+    unsigned int offsetPitchDegrees;                 // 64  src: GUESS (low) (field of BSDirectAtModifier)
+    unsigned int onGain;                 // 68  src: GUESS (low) (field of BSDirectAtModifier)
+    unsigned int offGain;                 // 6C  src: GUESS (low) (field of BSDirectAtModifier)
     unsigned char unk70[0x10];          // 70
-    unsigned int unk80;                 // 80
-    unsigned char unk84;                // 84
+    unsigned int userInfo;                 // 80  src: GUESS (low) (field of BSDirectAtModifier)
+    unsigned char directAtCamera;                // 84  src: GUESS (low) (field of BSDirectAtModifier)
     unsigned char _pad_85[0x3];
-    unsigned long long unk88;           // 88
-    unsigned int unk90;                 // 90
+    unsigned long long directAtCameraX;           // 88  src: GUESS (low) (field of BSDirectAtModifier)
+    unsigned int directAtCameraZ;                 // 90  src: GUESS (low) (field of BSDirectAtModifier)
     unsigned char unk94;                // 94
     unsigned char _pad_95[0x3];
-    unsigned long long unk98;           // 98
-    unsigned int unkA0;                 // A0
+    unsigned long long currentHeadingOffset;           // 98  src: GUESS (low) (field of BSDirectAtModifier)
+    unsigned int timeStep;                 // A0  src: GUESS (low) (field of BSDirectAtModifier)
     unsigned char _pad_A4[0x4];
-    unsigned long long unkA8;           // A8
-    unsigned char unkB0;                // B0
+    unsigned long long skeletonMemory;           // A8  src: GUESS (low) (field of BSDirectAtModifier)
+    unsigned char hasTarget;                // B0  src: GUESS (low) (field of BSDirectAtModifier)
     unsigned char _pad_B1[0xF];
-    unsigned char unkC0[0x10];          // C0
-    unsigned long long unkD0;           // D0
-    unsigned int unkD8;                 // D8
+    unsigned char targetLocation[0x10];          // C0  src: GUESS (low) (field of BSDirectAtModifier)
+    unsigned long long boneChainIndicesData;           // D0  src: GUESS (low) (field of BSDirectAtModifier)
+    unsigned int boneChainIndicesSize;                 // D8  src: GUESS (low) (field of BSDirectAtModifier)
     unsigned int unkDC;                 // DC
 };
 static_assert(sizeof(Struct_140bb6570_self) == 0xE0, "Struct_140bb6570_self layout");
@@ -346,34 +346,34 @@ void* BSDirectAtModifier::Construct_140bb6920(Struct_140adbd30* mod /* name src:
     hkbNode_ctor((void**)self, mod);
     // vtable for the base layer is written first, then the derived vtable replaces it
     self->unk00 = hkbModifier_vftable;
-    self->unk48 = mod->unk48;
+    self->enable = mod->unk48;
     self->unk00 = BSDirectAtModifier_vftable;
-    self->unk50 = mod->unk50;
-    self->unk52 = mod->unk52;
-    self->unk54 = mod->unk54;
-    self->unk56 = mod->unk56;
-    self->unk58 = mod->unk58;
-    self->unk5C = mod->unk5C;
-    self->unk60 = mod->unk60;
-    self->unk64 = mod->unk64;
-    self->unk68 = mod->unk68;
-    self->unk6C = mod->unk6C;
+    self->directAtTarget = mod->unk50;
+    self->sourceBoneIndex = mod->unk52;
+    self->startBoneIndex = mod->unk54;
+    self->endBoneIndex = mod->unk56;
+    self->limitHeadingDegrees = mod->unk58;
+    self->limitPitchDegrees = mod->unk5C;
+    self->offsetHeadingDegrees = mod->unk60;
+    self->offsetPitchDegrees = mod->unk64;
+    self->onGain = mod->unk68;
+    self->offGain = mod->unk6C;
     _mm_store_ps(&self->unk70, _mm_load_ps((const float*)&mod->unk70));
-    self->unk80 = mod->unk80;
-    self->unk84 = mod->unk84;
-    self->unk88 = mod->unk88;
-    self->unk8C = mod->unk8C;
-    self->unk90 = mod->unk90;
+    self->userInfo = mod->unk80;
+    self->directAtCamera = mod->unk84;
+    self->directAtCameraX = mod->unk88;
+    self->directAtCameraY = mod->unk8C;
+    self->directAtCameraZ = mod->unk90;
     self->unk94 = mod->unk94;
-    self->unk98 = mod->unk98;
-    self->unk9C = mod->unk9C;
-    self->unkA0 = mod->unkA0;
+    self->currentHeadingOffset = mod->unk98;
+    self->currentPitchOffset = mod->unk9C;
+    self->timeStep = mod->unkA0;
     // pointer fields are reset rather than copied
-    self->unkA8 = 0;
-    self->unkB0 = mod->unkB0;
-    _mm_store_ps(&self->unkC0, _mm_load_ps(&((Struct_140bb6920_mod*)mod)->unkC0));
-    self->unkD0 = 0;
-    self->unkD8 = 0;
+    self->skeletonMemory = 0;
+    self->hasTarget = mod->unkB0;
+    _mm_store_ps(&self->targetLocation, _mm_load_ps(&((Struct_140bb6920_mod*)mod)->targetLocation));
+    self->boneChainIndicesData = 0;
+    self->boneChainIndicesSize = 0;
     self->unkDC = 0x80000000u;
     return self;
 }
@@ -403,41 +403,41 @@ void BSDirectAtModifier::Destruct_140bb6a60() {
 char* BSDirectAtModifier::Construct_140bb6570() {
     SKD_FN(140bb6570);
     Struct_140bb6570_self* self /* src: GUESS (high) */ = (Struct_140bb6570_self*)this;
-    self->unk08 = 0x1FFFF;
-    self->unk10 = 0;
-    self->unk18 = 0;
+    self->memSizeAndFlags = 0x1FFFF;
+    self->variableBindingSet = 0;
+    self->cachedBindables = 0;
     self->unk20 = 0;
     self->unk24 = 0x80000000;
-    self->unk28 = 0;
+    self->areBindablesCached = 0;
     self->unk00 = hkbNode_vftable;  // vtable pointer
-    self->unk30 = 0;
-    hkStringPtr_ctor_a76c0(&self->unk38);  // src: GUESS (low)
-    self->unk40 = 0xFFFF;
-    self->unk42 = 0;
-    self->unk48 = 1;
+    self->userData = 0;
+    hkStringPtr_ctor_a76c0(&self->name);  // src: GUESS (low)
+    self->id = 0xFFFF;
+    self->cloneState = 0;
+    self->enable = 1;
     self->unk00 = BSDirectAtModifier_vftable;  // vtable pointer, replaces the first one
-    self->unk50 = 1;
-    self->unk52 = 0xFFFF;
-    self->unk54 = 0xFFFF;
-    self->unk56 = 0xFFFF;
-    self->unk58 = 0x42B40000;
-    (*(unsigned long long*)&self->unk5C) = 0x42B40000;
-    self->unk64 = 0;
-    self->unk68 = 0x3D4CCCCD;
-    self->unk6C = 0x3D4CCCCD;
+    self->directAtTarget = 1;
+    self->sourceBoneIndex = 0xFFFF;
+    self->startBoneIndex = 0xFFFF;
+    self->endBoneIndex = 0xFFFF;
+    self->limitHeadingDegrees = 0x42B40000;
+    (*(unsigned long long*)&self->limitPitchDegrees) = 0x42B40000;
+    self->offsetPitchDegrees = 0;
+    self->onGain = 0x3D4CCCCD;
+    self->offGain = 0x3D4CCCCD;
     *(__m128i*)&self->unk70 = _mm_setzero_si128();  // src: GUESS (confidence: low) (read off the code: member Struct_140bb6570_self)
-    self->unk80 = 0;
-    self->unk84 = 0;
-    self->unk88 = 0;
-    self->unk90 = 0;
+    self->userInfo = 0;
+    self->directAtCamera = 0;
+    self->directAtCameraX = 0;
+    self->directAtCameraZ = 0;
     self->unk94 = 0;
-    self->unk98 = 0;
-    self->unkA0 = 0;
-    self->unkA8 = 0;
-    self->unkB0 = 0;
-    *(__m128i*)&self->unkC0 = _mm_setzero_si128();
-    self->unkD0 = 0;
-    self->unkD8 = 0;
+    self->currentHeadingOffset = 0;
+    self->timeStep = 0;
+    self->skeletonMemory = 0;
+    self->hasTarget = 0;
+    *(__m128i*)&self->targetLocation = _mm_setzero_si128();
+    self->boneChainIndicesData = 0;
+    self->boneChainIndicesSize = 0;
     self->unkDC = 0x80000000;
     return (char*)self;  // src: GUESS (low)
 }

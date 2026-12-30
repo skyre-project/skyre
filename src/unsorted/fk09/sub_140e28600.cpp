@@ -6,7 +6,7 @@ namespace {
 // Struct_140e28600_link: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e28600_link {
     unsigned char _pad_0[0xC];
-    unsigned char unk0C[0x4];  // 0C  src: SHAPE (embedded object: address only)
+    unsigned char firstPath[0x4];  // 0C  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e28600_link) == 0x10, "Struct_140e28600_link layout");
 }
@@ -15,7 +15,7 @@ namespace {
 // Struct_140e28600_blk: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e28600_blk {
     unsigned long long link;           // 00  src: GUESS (low)
-    int unk08;                          // 08
+    int byteCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140e28600_blk) == 0x10, "Struct_140e28600_blk layout");
@@ -26,22 +26,22 @@ namespace {
 struct Struct_140e28600_a1 {
     unsigned char _pad_0[0x18];
     void* next;                        // 18  src: GUESS (low)
-    void* unk20;                        // 20
+    void* pageData;                        // 20  src: GUESS (low)
     unsigned char _pad_28[0x8];
     unsigned short off;  // 30  src: GUESS (low)
     unsigned char _pad_32[0x6];
-    unsigned int unk38;                 // 38
-    unsigned int unk3C;                 // 3C
+    unsigned int pathIndex;                 // 38  src: GUESS (medium)
+    unsigned int pathCount;                 // 3C  src: GUESS (medium)
     unsigned char _pad_40[0x14];
-    unsigned int unk54;                 // 54
-    int unk58;                          // 58
-    int unk5C;                          // 5C
+    unsigned int edgeCount;                 // 54  src: GUESS (medium)
+    int moveX;                          // 58  src: GUESS (low)
+    int moveY;                          // 5C  src: GUESS (low)
     unsigned char _pad_60[0x18];
-    float unk78;  // 78
+    float scale;  // 78  src: GUESS (medium)
     unsigned char _pad_7C[0x4];
-    unsigned int unk80;                 // 80
-    float unk84;                        // 84
-    float unk88;                        // 88
+    unsigned int state;                 // 80  src: GUESS (medium)
+    float startX;                        // 84  src: GUESS (medium)
+    float startY;                        // 88  src: GUESS (medium)
     unsigned int unk8C;                 // 8C
     unsigned int unk90;                 // 90
     unsigned int unk94;                 // 94
@@ -91,10 +91,10 @@ extern "C" short GFxPathData_PathsIterator_Skip(void* p);  // 140e2bb90
 extern "C" bool sub_140e28600(Struct_140e28600_a1* iterator /* src: GUESS (medium) */, IterRecord* record /* src: GUESS (medium) */) {
     *record = *(const IterRecord*)((uint8_t*)iterator + 0x80);
 
-    uint32_t st = iterator->unk80;
+    uint32_t st = iterator->state;
     if (st == 2) {
-        if (iterator->unk38 >= iterator->unk3C) {
-            iterator->unk80 = 4;
+        if (iterator->pathIndex >= iterator->pathCount) {
+            iterator->state = 4;
             return record->state != 4;
         }
         const uint8_t* p = (const uint8_t*)iterator->next;
@@ -102,7 +102,7 @@ extern "C" bool sub_140e28600(Struct_140e28600_a1* iterator /* src: GUESS (mediu
             GFxPathData_PathsIterator_Skip((uint8_t*)iterator + 0x10);
             p = (const uint8_t*)iterator->next;
         }
-        iterator->unk80 = 0;
+        iterator->state = 0;
         uint8_t b = *p;
         if ((b & 1) != 0 || (b & 6) == 2) {
             iterator->unk8C = p[1];
@@ -124,31 +124,31 @@ extern "C" bool sub_140e28600(Struct_140e28600_a1* iterator /* src: GUESS (mediu
         DecodeState tmp;
         const DecodeState* res = (const DecodeState*)GFxPathData_EdgesIterator_ctor(&tmp, (uint8_t*)iterator + 0x10);
         *(DecodeState*)((uint8_t*)iterator + 0x48) = *res;
-        iterator->unk84 = (float)iterator->unk58 * iterator->unk78;
-        iterator->unk88 = (float)iterator->unk5C * iterator->unk78;
+        iterator->startX = (float)iterator->moveX * iterator->scale;
+        iterator->startY = (float)iterator->moveY * iterator->scale;
         return record->state != 4;
     }
 
     if (st == 0 || st == 3) {
-        uint32_t total = iterator->unk54;
+        uint32_t total = iterator->edgeCount;
         DecodeState* ds = (DecodeState*)((uint8_t*)iterator + 0x48);
         if (ds->pos >= total) {
-            iterator->unk80 = 2;
+            iterator->state = 2;
             if (ds->pos >= total) {
                 const uint8_t* next = ds->ptr1;
                 if (!next) {
                     next = ds->ptr2;
                 }
                 uintptr_t off = iterator->off;
-                ++iterator->unk38;
-                const Struct_140e28600_blk* blk = (Struct_140e28600_blk*)((const uint8_t*)iterator->unk20 - off);
+                ++iterator->pathIndex;
+                const Struct_140e28600_blk* blk = (Struct_140e28600_blk*)((const uint8_t*)iterator->pageData - off);
                 *(const uint8_t**)&iterator->next = next;
-                if ((intptr_t)(next - (const uint8_t*)blk - 0xC) >= (intptr_t)(const int32_t)blk->unk08) {
+                if ((intptr_t)(next - (const uint8_t*)blk - 0xC) >= (intptr_t)(const int32_t)blk->byteCount) {
                     const Struct_140e28600_link* link = (Struct_140e28600_link*)blk->link;
-                    const uint8_t* p = link ? (const uint8_t*)&link->unk0C : nullptr;
+                    const uint8_t* p = link ? (const uint8_t*)&link->firstPath : nullptr;
                     *(const uint8_t**)&iterator->next = p;
                     if (link) {
-                        *(const uint8_t**)&iterator->unk20 = p;
+                        *(const uint8_t**)&iterator->pageData = p;
                         iterator->off = (uintptr_t)p - (uintptr_t)link;
                     }
                 }
@@ -156,7 +156,7 @@ extern "C" bool sub_140e28600(Struct_140e28600_a1* iterator /* src: GUESS (mediu
         } else {
             DecodeOut out;
             GFxPathData_PathsIterator_EdgesIterator_GetEdge(ds, &out, 0);
-            iterator->unk80 = 3;
+            iterator->state = 3;
             *(DecodeOut*)((uint8_t*)iterator + 0x84) = out;
         }
     }

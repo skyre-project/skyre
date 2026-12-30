@@ -11,7 +11,7 @@ namespace {
 // Struct_140de3aa0_unkF0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140de3aa0_unkF0 {
     unsigned char _pad_0[0x520];
-    char* unk520;  // 520
+    char* heap;  // 520  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140de3aa0_unkF0) == 0x528, "Struct_140de3aa0_unkF0 layout");
 }
@@ -19,9 +19,9 @@ namespace {
 // Struct_140de3aa0_obj_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140de3aa0_obj_2 {
     unsigned char _pad_0[0x8B];
-    unsigned char unk8B;  // 8B
+    unsigned char shadowAlpha;  // 8B  src: GUESS (medium)
     unsigned char _pad_8C[0x3];
-    unsigned char unk8F;  // 8F
+    unsigned char highlightAlpha;  // 8F  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140de3aa0_obj_2) == 0x90, "Struct_140de3aa0_obj_2 layout");
 }
@@ -40,18 +40,18 @@ namespace {
 // field names: those of GASBitmapFilterObject at the same offsets
 struct Struct_140de3aa0_obj {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x54];
     unsigned char Filter_Flags;  // 68
     unsigned char _pad_69[0x1];
-    unsigned short unk6A;               // 6A
+    unsigned short angle;               // 6A  src: GUESS (low)
     unsigned short distance;               // 6C  src: GUESS (low)
     unsigned char _pad_6E[0x2];
     unsigned int Filter_Blur_Mode;                 // 70
     float Filter_Blur_BlurX;                        // 74
     float Filter_Blur_BlurY;                        // 78
-    unsigned int unk7C;                 // 7C
-    float unk80;                        // 80
+    unsigned int quality;                 // 7C  src: GUESS (medium)
+    float offsetX;                        // 80  src: GUESS (medium)
     float Filter_Blur_Offset_y;                        // 84
     unsigned int col;                 // 88  src: GUESS (low)
     unsigned int hcol;                 // 8C  src: GUESS (low)
@@ -63,9 +63,9 @@ static_assert(sizeof(Struct_140de3aa0_obj) == 0x98, "Struct_140de3aa0_obj layout
 namespace {
 // Struct_140de3aa0_strNode: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140de3aa0_strNode {
-    void* unk00;  // 00
+    void* chars;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140de3aa0_strNode) == 0x18, "Struct_140de3aa0_strNode layout");
@@ -121,10 +121,10 @@ void GASGradientBevelFilter::Construct_140de3aa0() {
         char* p = (char*)fnCall->unk10;
         obj = (Struct_140de3aa0_obj*)(p ? (p - 0x20) : nullptr);
         if (obj)
-            obj->unk10 = (obj->unk10 + 1) & 0x8FFFFFFFu;
+            obj->refCount = (obj->refCount + 1) & 0x8FFFFFFFu;
     } else {
         Struct_140d192f0* env = fnCall->unk30;
-        char* heap = ((Struct_140de3aa0_unkF0*)env->unkF0)->unk520;
+        char* heap = ((Struct_140de3aa0_unkF0*)env->unkF0)->heap;
         Struct_140de3aa0_mem* mem = (Struct_140de3aa0_mem*)(*(char* (**)(char*, size_t, size_t))(*(char**)heap + 0x50))(heap, 0x108, 0);
         if (mem) {
             GASBitmapFilterObject_ctor((char*)mem, (char*)fnCall->unk30, 3, 6);
@@ -138,27 +138,27 @@ void GASGradientBevelFilter::Construct_140de3aa0() {
 
     GASValue_SetAsObject((char*)((*(void**)&fnCall->unk08)), (char*)obj);
 
-    obj->unk7C = 1;
+    obj->quality = 1;
     obj->distance = 80;
-    float rad0 = (float)(int16_t)obj->unk6A * 3.1415927f / 1800.0f;
+    float rad0 = (float)(int16_t)obj->angle * 3.1415927f / 1800.0f;
     float offsetX = crt_cosf(rad0) * 80.0f * 0.050000001f;
     float offsetY = crt_sinf(rad0) * 80.0f * 0.050000001f;
-    obj->unk80 = offsetX;
+    obj->offsetX = offsetX;
     obj->Filter_Blur_Offset_y = offsetY;
 
-    obj->unk6A = 450;
+    obj->angle = 450;
     float dist0 = (float)(int16_t)obj->distance;
     float diagOffsetX = crt_cosf(0.78539813f) * dist0 * 0.050000001f;
     float diagOffsetY = crt_sinf(0.78539813f) * dist0 * 0.050000001f;
-    obj->unk80 = diagOffsetX;
+    obj->offsetX = diagOffsetX;
     obj->Filter_Blur_Offset_y = diagOffsetY;
 
     obj->col = 0;
-    ((Struct_140de3aa0_obj_2*)obj)->unk8B = 0xFF;
+    ((Struct_140de3aa0_obj_2*)obj)->shadowAlpha = 0xFF;
     obj->hcol = 0xFFFFFF;
     obj->Filter_Blur_Mode &= 0xFFFFFAFFu;
     obj->Filter_Flags &= 0x9Fu;
-    ((Struct_140de3aa0_obj_2*)obj)->unk8F = 0xFF;
+    ((Struct_140de3aa0_obj_2*)obj)->highlightAlpha = 0xFF;
     obj->Filter_Blur_BlurX = 4.0f;
     obj->Filter_Blur_BlurY = 4.0f;
     obj->Filter_Blur_Strength = 1.0f;
@@ -169,46 +169,46 @@ void GASGradientBevelFilter::Construct_140de3aa0() {
         int16_t d = 20 * GASValue_ToInt32(firstInput, (char*)fnCall->unk30);
         obj->distance = d;
         float df = d;
-        float r = (float)(int16_t)obj->unk6A * 3.1415927f / 1800.0f;
+        float r = (float)(int16_t)obj->angle * 3.1415927f / 1800.0f;
         float ca = crt_cosf(r) * df * 0.050000001f;
         float sa = crt_sinf(r) * df * 0.050000001f;
-        obj->unk80 = ca;
+        obj->offsetX = ca;
         obj->Filter_Blur_Offset_y = sa;
 
         if (((*(int*)&fnCall->unk38)) > 1) {
             Val* secondInput = (Val*)GASFnCall_Arg(fnCall, 1);
             int16_t a = 10 * GASValue_ToInt32(secondInput, (char*)fnCall->unk30);
-            obj->unk6A = a;
+            obj->angle = a;
             float storedDistance = (float)(int16_t)obj->distance;
             float secondAngle = (float)a * 3.1415927f / 1800.0f;
             float secondOffsetX = crt_cosf(secondAngle) * storedDistance * 0.050000001f;
             float secondOffsetY = crt_sinf(secondAngle) * storedDistance * 0.050000001f;
-            obj->unk80 = secondOffsetX;
+            obj->offsetX = secondOffsetX;
             obj->Filter_Blur_Offset_y = secondOffsetY;
 
             if (((*(int*)&fnCall->unk38)) > 2) {
                 Val* thirdInput = (Val*)GASFnCall_Arg(fnCall, 2);
                 uint32_t col = GASValue_ToUInt32(thirdInput, (char*)fnCall->unk30);
-                uint8_t al = ((Struct_140de3aa0_obj_2*)obj)->unk8B;
+                uint8_t al = ((Struct_140de3aa0_obj_2*)obj)->shadowAlpha;
                 obj->col = col;
-                ((Struct_140de3aa0_obj_2*)obj)->unk8B = al;
+                ((Struct_140de3aa0_obj_2*)obj)->shadowAlpha = al;
 
                 if (((*(int*)&fnCall->unk38)) > 3) {
                     Val* fourthInput = (Val*)GASFnCall_Arg(fnCall, 3);
                     float shadowOpacity = GASValue_ToNumber(fourthInput, (char*)fnCall->unk30);
-                    ((Struct_140de3aa0_obj_2*)obj)->unk8B = (uint8_t)(int)(shadowOpacity * 255.0f);
+                    ((Struct_140de3aa0_obj_2*)obj)->shadowAlpha = (uint8_t)(int)(shadowOpacity * 255.0f);
 
                     if (((*(int*)&fnCall->unk38)) > 4) {
                         Val* fifthInput = (Val*)GASFnCall_Arg(fnCall, 4);
                         uint32_t hcol = GASValue_ToUInt32(fifthInput, (char*)fnCall->unk30);
-                        uint8_t hal = ((Struct_140de3aa0_obj_2*)obj)->unk8F;
+                        uint8_t hal = ((Struct_140de3aa0_obj_2*)obj)->highlightAlpha;
                         obj->hcol = hcol;
-                        ((Struct_140de3aa0_obj_2*)obj)->unk8F = hal;
+                        ((Struct_140de3aa0_obj_2*)obj)->highlightAlpha = hal;
 
                         if (((*(int*)&fnCall->unk38)) > 5) {
                             Val* sixthInput = (Val*)GASFnCall_Arg(fnCall, 5);
                             float highlightOpacity = GASValue_ToNumber(sixthInput, (char*)fnCall->unk30);
-                            ((Struct_140de3aa0_obj_2*)obj)->unk8F = (uint8_t)(int)(highlightOpacity * 255.0f);
+                            ((Struct_140de3aa0_obj_2*)obj)->highlightAlpha = (uint8_t)(int)(highlightOpacity * 255.0f);
 
                             if (((*(int*)&fnCall->unk38)) > 6) {
                                 Val* blurWidth = (Val*)GASFnCall_Arg(fnCall, 6);
@@ -224,14 +224,14 @@ void GASGradientBevelFilter::Construct_140de3aa0() {
 
                                         if (((*(int*)&fnCall->unk38)) > 9) {
                                             Val* filterQuality = (Val*)GASFnCall_Arg(fnCall, 9);
-                                            obj->unk7C = (uint32_t)(int64_t)GASValue_ToNumber(filterQuality, (char*)fnCall->unk30);
+                                            obj->quality = (uint32_t)(int64_t)GASValue_ToNumber(filterQuality, (char*)fnCall->unk30);
 
                                             if (((*(int*)&fnCall->unk38)) > 10) {
                                                 long long env10 = (long long)fnCall->unk30;
                                                 char* typeInput = GASFnCall_Arg(fnCall, 10);
                                                 Struct_140de3aa0_strNode* strNode = 0;
                                                 GASValue_ToStringImpl(typeInput, (long long*)&strNode, env10, -1, 0);
-                                                const char* s = (const char*)strNode->unk00;
+                                                const char* s = (const char*)strNode->chars;
                                                 uint32_t flagBits = obj->Filter_Blur_Mode;
                                                 if (memcmp(s, "inner", 6) == 0)
                                                     flagBits |= 0x200u;
@@ -255,7 +255,7 @@ void GASGradientBevelFilter::Construct_140de3aa0() {
                                                     obj->Filter_Flags = flagByte;
                                                 }
 
-                                                if ((strNode->unk10)-- == 1)
+                                                if ((strNode->refCount)-- == 1)
                                                     GASStringNode_ReleaseNode((Obj*)strNode);
                                             }
                                         }
@@ -282,9 +282,9 @@ void GASGradientBevelFilter::Construct_140de3aa0() {
     SetUndefinedProp((char*)obj, (char*)psc, "type", 4);
     SetUndefinedProp((char*)obj, (char*)psc, "quality", 7);
 
-    uint32_t rc = obj->unk10;
+    uint32_t rc = obj->refCount;
     if ((rc & 0x3FFFFFFu) != 0) {
-        obj->unk10 = rc - 1;
+        obj->refCount = rc - 1;
         GRefCountBaseGC_323_ReleaseInternal((char*)obj);
     }
 }

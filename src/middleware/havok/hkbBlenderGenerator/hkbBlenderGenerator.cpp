@@ -53,15 +53,15 @@ namespace {
 // Struct_140b01e50_idx0: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140b01e50_idx0 {
     unsigned char _pad_0[0x30];
-    unsigned long long unk30;  // 30
+    unsigned long long generator;  // 30  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_140b01e50_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b01e50_data_el {
-    char unk00;                         // 00
-    char unk01;                         // 01
+    char isActive;                         // 00  src: GUESS (medium)
+    char needsTimeSync;                         // 01  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140b01e50_data_el) == 0x2, "Struct_140b01e50_data_el layout");
 }
@@ -70,9 +70,9 @@ namespace {
 // Struct_140b01e50_item: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b01e50_item {
     unsigned char _pad_0[0x40];
-    float unk40;  // 40
+    float baseFrequency;  // 40  src: GUESS (medium)
     unsigned char _pad_44[0xB];
-    char unk4F;  // 4F
+    char isAdditive;  // 4F  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b01e50_item) == 0x50, "Struct_140b01e50_item layout");
 }
@@ -83,18 +83,18 @@ namespace {
 // Struct_140b02f20_internalStateOut: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b02f20_internalStateOut {
     unsigned char _pad_0[0x10];
-    void* unk10;                        // 10
-    int unk18;                          // 18
-    int unk1C;                          // 1C
-    void* unk20;                        // 20
-    int unk28;                          // 28
-    int unk2C;                          // 2C
-    int unk30;                          // 30
-    int unk34;                          // 34
-    unsigned short unk38;               // 38
-    unsigned short unk3A;               // 3A
-    unsigned char unk3C;                // 3C
-    unsigned char unk3D;                // 3D
+    void* childStates;                        // 10  src: GUESS (medium)
+    int childStateCount;                          // 18  src: GUESS (medium)
+    int childStateCapacity;                          // 1C  src: GUESS (medium)
+    void* sortedChildren;                        // 20  src: GUESS (medium)
+    int sortedChildCount;                          // 28  src: GUESS (medium)
+    int sortedChildCapacity;                          // 2C  src: GUESS (medium)
+    int endIntervalWeight;                          // 30  src: GUESS (medium)
+    int numActiveChildren;                          // 34  src: GUESS (medium)
+    unsigned short beginIntervalIndex;               // 38  src: GUESS (medium)
+    unsigned short endIntervalIndex;               // 3A  src: GUESS (medium)
+    unsigned char initSync;                // 3C  src: GUESS (medium)
+    unsigned char doSubtractiveBlend;                // 3D  src: GUESS (medium)
     unsigned char _pad_3E[0x2];
 };
 static_assert(sizeof(Struct_140b02f20_internalStateOut) == 0x40, "Struct_140b02f20_internalStateOut layout");
@@ -125,8 +125,8 @@ namespace {
 // Struct_140b01e50_outSync: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b01e50_outSync {
     unsigned char _pad_0[0x40];
-    unsigned long long unk40;           // 40
-    unsigned long long unk48;           // 48
+    unsigned long long baseFrequency;           // 40  src: GUESS (low)
+    unsigned long long playbackSpeed;           // 48  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140b01e50_outSync) == 0x50, "Struct_140b01e50_outSync layout");
 }
@@ -168,10 +168,10 @@ static_assert(sizeof(Struct_140b01990_p) == 0x6C, "Struct_140b01990_p layout");
 namespace {
 // Struct_140b01e50_monCur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b01e50_monCur {
-    char* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    char* timerName;                        // 00  src: GUESS (medium)
+    unsigned int timestamp;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char nextRecord[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140b01e50_monCur) == 0x18, "Struct_140b01e50_monCur layout");
 }
@@ -179,10 +179,10 @@ static_assert(sizeof(Struct_140b01e50_monCur) == 0x18, "Struct_140b01e50_monCur 
 namespace {
 // Struct_140b01e50_monEndCur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b01e50_monEndCur {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* timerName;                        // 00  src: GUESS (medium)
+    unsigned int timestamp;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char nextRecord[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140b01e50_monEndCur) == 0x18, "Struct_140b01e50_monEndCur layout");
 }
@@ -191,7 +191,7 @@ namespace {
 // Struct_140b01e50_v9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b01e50_v9 {
     unsigned char _pad_0[0x58];
-    void* unk58;  // 58
+    void* behaviorGraph;  // 58  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b01e50_v9) == 0x60, "Struct_140b01e50_v9 layout");
 }
@@ -212,9 +212,9 @@ namespace {
 // Struct_140b01e50_mon: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b01e50_mon {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* writeCursor;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    void* unk18;  // 18
+    void* bufferEnd;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b01e50_mon) == 0x20, "Struct_140b01e50_mon layout");
 }
@@ -488,11 +488,11 @@ void hkbBlenderGenerator::updateSync(__int64* contextPtr /* src: GUESS (medium) 
     SKD_FN(140b01e50);
     Struct_140b01e50_outSync* outSync = (Struct_140b01e50_outSync*)syncResult;
     Struct_140b01e50_mon* mon = (Struct_140b01e50_mon*)TlsGetValue((*(unsigned int*)&hkMonitorStream_m_instance));
-    Struct_140b01e50_monCur* monCur = (Struct_140b01e50_monCur*)mon->unk08;
-    if ((char*)monCur < (char*)mon->unk18) {
-        *(const char**)&monCur->unk00 = "TthkbBlenderGenerator::updateSync";
-        monCur->unk08 = (unsigned int)__rdtsc();
-        mon->unk08 = (char*)&monCur->unk10;
+    Struct_140b01e50_monCur* monCur = (Struct_140b01e50_monCur*)mon->writeCursor;
+    if ((char*)monCur < (char*)mon->bufferEnd) {
+        *(const char**)&monCur->timerName = "TthkbBlenderGenerator::updateSync";
+        monCur->timestamp = (unsigned int)__rdtsc();
+        mon->writeCursor = (char*)&monCur->nextRecord;
     }
 
     Struct_140b01e50_v9* ctxState = (Struct_140b01e50_v9*)*contextPtr;
@@ -500,7 +500,7 @@ void hkbBlenderGenerator::updateSync(__int64* contextPtr /* src: GUESS (medium) 
     unsigned int lastActiveIdx = 0xFFFFFFFF;
     int activeSyncCount = 0;
     bool lastFlag4F = false;
-    __int64** r15 = (long long**)ctxState->unk58;
+    __int64** r15 = (long long**)ctxState->behaviorGraph;
     __int64 numChildren = this->children.size;
 
     if ((*(unsigned char*)&this->flags & 1) != 0) {
@@ -533,11 +533,11 @@ void hkbBlenderGenerator::updateSync(__int64* contextPtr /* src: GUESS (medium) 
             char** syncPtr = (char**)childInfos;
             int flagCount = 0;
             for (__int64 i = 0; i < numChildren; ++i, ++curIdx) {
-                if (((Struct_140b01e50_data_el*)this->childrenInternalStates.data)[i].unk00 != 0) {
+                if (((Struct_140b01e50_data_el*)this->childrenInternalStates.data)[i].isActive != 0) {
                     char* childWrap = ((char**)this->children.data)[i];
                     Struct_140b01e50_item* item = (Struct_140b01e50_item*)resolveChildSync(r15, childWrap);
                     *syncPtr = (char*)item;
-                    lastFlag4F = item->unk4F != 0;
+                    lastFlag4F = item->isAdditive != 0;
                     flagCount += lastFlag4F ? 1 : 0;
                     short forcedIdx = (unsigned short)this->indexOfSyncMasterChild;
                     if (forcedIdx == -1) {
@@ -562,20 +562,20 @@ void hkbBlenderGenerator::updateSync(__int64* contextPtr /* src: GUESS (medium) 
                 hkbSyncUtils_blendSyncInfos(childInfos, validCount, (float*)weights, this->referencePoseWeightThreshold, (char)this->initSync != 0, (char*)outSync);
                 this->initSync = 0;
                 do {
-                    if (((Struct_140b01e50_data_el*)this->childrenInternalStates.data)[idx0].unk00 != 0) {
+                    if (((Struct_140b01e50_data_el*)this->childrenInternalStates.data)[idx0].isActive != 0) {
                         char* childWrap = ((char**)this->children.data)[idx0];
                         Struct_140b01e50_item* item = (Struct_140b01e50_item*)resolveChildSync(r15, childWrap);
-                        if (((Struct_140b01e50_data_el*)this->childrenInternalStates.data)[idx0].unk01 != 0 &&
-                            item->unk40 != 0.0f &&
+                        if (((Struct_140b01e50_data_el*)this->childrenInternalStates.data)[idx0].needsTimeSync != 0 &&
+                            item->baseFrequency != 0.0f &&
                             ((hkbGeneratorSyncInfo*)outSync)->baseFrequency != 0.0f) {
                             Req req;
                             hkbGeneratorSyncInfo_findActiveInterval(outSync, ((hkbGeneratorSyncInfo*)outSync)->localTime, &req);
                             float outVal;
                             if (!hkbGeneratorSyncInfo_getLocalTimeFromSyncPosition((char*)item, &req, &outVal)) {
-                                unsigned long long hnd = ((Struct_140b01e50_idx0*)(((char**)this->children.data)[idx0]))->unk30;
+                                unsigned long long hnd = ((Struct_140b01e50_idx0*)(((char**)this->children.data)[idx0]))->generator;
                                 hkbBehaviorGraph_setActiveGeneratorLocalTime(r15, hnd, outVal);
                             }
-                            ((Struct_140b01e50_data_el*)this->childrenInternalStates.data)[idx0].unk01 = 0;
+                            ((Struct_140b01e50_data_el*)this->childrenInternalStates.data)[idx0].needsTimeSync = 0;
                         }
                     }
                     ++idx0;
@@ -583,8 +583,8 @@ void hkbBlenderGenerator::updateSync(__int64* contextPtr /* src: GUESS (medium) 
                 goto release_lifo;
             }
         }
-        outSync->unk48 = 0x3F800000ULL;
-        outSync->unk40 = 0;
+        outSync->playbackSpeed = 0x3F800000ULL;
+        outSync->baseFrequency = 0;
 
     release_lifo:
         hkMemoryRouter* lifoFree2 = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
@@ -605,8 +605,8 @@ void hkbBlenderGenerator::updateSync(__int64* contextPtr /* src: GUESS (medium) 
     } else {
         short forcedIdx = (unsigned short)this->indexOfSyncMasterChild;
         if (forcedIdx == -1) {
-            outSync->unk48 = 0x3F800000ULL;
-            outSync->unk40 = 0;
+            outSync->playbackSpeed = 0x3F800000ULL;
+            outSync->baseFrequency = 0;
         } else {
             char* childWrap = ((char**)this->children.data)[forcedIdx];
             char* item = resolveChildSync(r15, childWrap);
@@ -616,11 +616,11 @@ void hkbBlenderGenerator::updateSync(__int64* contextPtr /* src: GUESS (medium) 
         if (numChildren > 0) {
             unsigned int curIdx = 0;
             for (__int64 i = 0; i < numChildren; ++i, ++curIdx) {
-                if (((Struct_140b01e50_data_el*)this->childrenInternalStates.data)[i].unk00 != 0) {
+                if (((Struct_140b01e50_data_el*)this->childrenInternalStates.data)[i].isActive != 0) {
                     char* childWrap = ((char**)this->children.data)[i];
                     Struct_140b01e50_item* item = (Struct_140b01e50_item*)resolveChildSync(r15, childWrap);
                     lastActiveIdx = curIdx;
-                    lastFlag4F = item->unk4F != 0;
+                    lastFlag4F = item->isAdditive != 0;
                     activeSyncCount += lastFlag4F ? 1 : 0;
                 }
             }
@@ -638,11 +638,11 @@ void hkbBlenderGenerator::updateSync(__int64* contextPtr /* src: GUESS (medium) 
     ((hkbGeneratorSyncInfo*)outSync)->isAdditive = flag9D;
 
     Struct_140b01e50_mon* monEnd = (Struct_140b01e50_mon*)TlsGetValue((*(unsigned int*)&hkMonitorStream_m_instance));
-    Struct_140b01e50_monEndCur* monEndCur = (Struct_140b01e50_monEndCur*)monEnd->unk08;
-    if ((char*)monEndCur < (char*)monEnd->unk18) {
-        monEndCur->unk00 = str_Et;
-        monEndCur->unk08 = (unsigned int)__rdtsc();
-        monEnd->unk08 = (char*)&monEndCur->unk10;
+    Struct_140b01e50_monEndCur* monEndCur = (Struct_140b01e50_monEndCur*)monEnd->writeCursor;
+    if ((char*)monEndCur < (char*)monEnd->bufferEnd) {
+        monEndCur->timerName = str_Et;
+        monEndCur->timestamp = (unsigned int)__rdtsc();
+        monEnd->writeCursor = (char*)&monEndCur->nextRecord;
     }
 }
 
@@ -651,17 +651,17 @@ void hkbBlenderGenerator::updateSync(__int64* contextPtr /* src: GUESS (medium) 
 __int64 hkbBlenderGenerator::getInternalState_02f20(char* internalStateOut /* name src: FO4_PDB */) {
     SKD_FN(140b02f20);
     hkMemoryAllocator* obj = (hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc;
-    int stateCapacity = ((Struct_140b02f20_internalStateOut*)internalStateOut)->unk1C & 0x3FFFFFFF;
+    int stateCapacity = ((Struct_140b02f20_internalStateOut*)internalStateOut)->childStateCapacity & 0x3FFFFFFF;
     if (stateCapacity < this->childrenInternalStates.size) {
-        if (((Struct_140b02f20_internalStateOut*)internalStateOut)->unk1C >= 0)
-            obj->bufFree(((Struct_140b02f20_internalStateOut*)internalStateOut)->unk10, (unsigned int)(2 * stateCapacity));
+        if (((Struct_140b02f20_internalStateOut*)internalStateOut)->childStateCapacity >= 0)
+            obj->bufFree(((Struct_140b02f20_internalStateOut*)internalStateOut)->childStates, (unsigned int)(2 * stateCapacity));
         int requestedBytes = 2 * this->childrenInternalStates.size;
-        ((Struct_140b02f20_internalStateOut*)internalStateOut)->unk10 = obj->bufAlloc(&requestedBytes);
-        ((Struct_140b02f20_internalStateOut*)internalStateOut)->unk1C = requestedBytes / 2;
+        ((Struct_140b02f20_internalStateOut*)internalStateOut)->childStates = obj->bufAlloc(&requestedBytes);
+        ((Struct_140b02f20_internalStateOut*)internalStateOut)->childStateCapacity = requestedBytes / 2;
     }
-    unsigned short* cursor = *(unsigned short**)&((Struct_140b02f20_internalStateOut*)internalStateOut)->unk10;
+    unsigned short* cursor = *(unsigned short**)&((Struct_140b02f20_internalStateOut*)internalStateOut)->childStates;
     long long size = this->childrenInternalStates.size;
-    ((Struct_140b02f20_internalStateOut*)internalStateOut)->unk18 = (int)size;
+    ((Struct_140b02f20_internalStateOut*)internalStateOut)->childStateCount = (int)size;
     if ((int)size > 0) {
         long long stateOffset = (long long)this->childrenInternalStates.data - (long long)cursor;
         do {
@@ -670,17 +670,17 @@ __int64 hkbBlenderGenerator::getInternalState_02f20(char* internalStateOut /* na
             --size;
         } while (size);
     }
-    int sortedCapacity = ((Struct_140b02f20_internalStateOut*)internalStateOut)->unk2C & 0x3FFFFFFF;
+    int sortedCapacity = ((Struct_140b02f20_internalStateOut*)internalStateOut)->sortedChildCapacity & 0x3FFFFFFF;
     if (sortedCapacity < this->sortedChildren.size) {
-        if (((Struct_140b02f20_internalStateOut*)internalStateOut)->unk2C >= 0)
-            obj->bufFree(((Struct_140b02f20_internalStateOut*)internalStateOut)->unk20, (unsigned int)(2 * sortedCapacity));
+        if (((Struct_140b02f20_internalStateOut*)internalStateOut)->sortedChildCapacity >= 0)
+            obj->bufFree(((Struct_140b02f20_internalStateOut*)internalStateOut)->sortedChildren, (unsigned int)(2 * sortedCapacity));
         int requestedBytes = 2 * this->sortedChildren.size;
-        ((Struct_140b02f20_internalStateOut*)internalStateOut)->unk20 = obj->bufAlloc(&requestedBytes);
-        ((Struct_140b02f20_internalStateOut*)internalStateOut)->unk2C = requestedBytes / 2;
+        ((Struct_140b02f20_internalStateOut*)internalStateOut)->sortedChildren = obj->bufAlloc(&requestedBytes);
+        ((Struct_140b02f20_internalStateOut*)internalStateOut)->sortedChildCapacity = requestedBytes / 2;
     }
-    unsigned short* dstCursor = *(unsigned short**)&((Struct_140b02f20_internalStateOut*)internalStateOut)->unk20;
+    unsigned short* dstCursor = *(unsigned short**)&((Struct_140b02f20_internalStateOut*)internalStateOut)->sortedChildren;
     long long reloadedSize = this->sortedChildren.size;
-    ((Struct_140b02f20_internalStateOut*)internalStateOut)->unk28 = (int)reloadedSize;
+    ((Struct_140b02f20_internalStateOut*)internalStateOut)->sortedChildCount = (int)reloadedSize;
     if ((int)reloadedSize > 0) {
         long long sortedOffset = (long long)this->sortedChildren.data - (long long)dstCursor;
         do {
@@ -689,13 +689,13 @@ __int64 hkbBlenderGenerator::getInternalState_02f20(char* internalStateOut /* na
             --reloadedSize;
         } while (reloadedSize);
     }
-    ((Struct_140b02f20_internalStateOut*)internalStateOut)->unk30 = *(int*)&this->endIntervalWeight;
-    ((Struct_140b02f20_internalStateOut*)internalStateOut)->unk34 = this->numActiveChildren;
-    ((Struct_140b02f20_internalStateOut*)internalStateOut)->unk38 = (unsigned short)this->beginIntervalIndex;
-    ((Struct_140b02f20_internalStateOut*)internalStateOut)->unk3A = (unsigned short)this->endIntervalIndex;
-    ((Struct_140b02f20_internalStateOut*)internalStateOut)->unk3C = (unsigned char)this->initSync;
+    ((Struct_140b02f20_internalStateOut*)internalStateOut)->endIntervalWeight = *(int*)&this->endIntervalWeight;
+    ((Struct_140b02f20_internalStateOut*)internalStateOut)->numActiveChildren = this->numActiveChildren;
+    ((Struct_140b02f20_internalStateOut*)internalStateOut)->beginIntervalIndex = (unsigned short)this->beginIntervalIndex;
+    ((Struct_140b02f20_internalStateOut*)internalStateOut)->endIntervalIndex = (unsigned short)this->endIntervalIndex;
+    ((Struct_140b02f20_internalStateOut*)internalStateOut)->initSync = (unsigned char)this->initSync;
     __int64 result = (unsigned char)this->doSubtractiveBlend;
-    ((Struct_140b02f20_internalStateOut*)internalStateOut)->unk3D = (unsigned char)result;
+    ((Struct_140b02f20_internalStateOut*)internalStateOut)->doSubtractiveBlend = (unsigned char)result;
     return result;
 }
 

@@ -29,12 +29,12 @@ namespace {
 struct Struct_141110b30_a1 {
     int unk00;  // 00
     unsigned char _pad_4[0x4];
-    long long unk08;                    // 08
+    long long entries;                    // 08  src: GUESS (medium)
     int count;                          // 10  src: GUESS (low)
-    int unk14;                          // 14
-    void* unk18;                        // 18
-    int unk20;                          // 20
-    int unk24;                          // 24
+    int entriesCapacity;                          // 14  src: GUESS (medium)
+    void* indices;                        // 18  src: GUESS (medium)
+    int indexCount;                          // 20  src: GUESS (medium)
+    int indicesCapacity;                          // 24  src: GUESS (medium)
     int unk28;                          // 28
     int unk2C;                          // 2C
     unsigned char unk30;                // 30
@@ -50,11 +50,11 @@ namespace {
 struct Struct_141110b30_a2 {
     int unk00;  // 00
     unsigned char _pad_4[0x4];
-    long long unk08;                    // 08
-    int unk10;                          // 10
+    long long entries;                    // 08  src: GUESS (medium)
+    int entryCount;                          // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    long long unk18;                    // 18
-    int unk20;                          // 20
+    long long indices;                    // 18  src: GUESS (medium)
+    int indexCount;                          // 20  src: GUESS (medium)
     unsigned char _pad_24[0x4];
     int unk28;                          // 28
     int unk2C;                          // 2C
@@ -75,28 +75,28 @@ extern "C" void* sub_141110b30(Struct_141110b30_a1* self, Struct_141110b30_a2* s
     Struct_141110b30_a1* edge = self;
     Struct_141110b30_a2* copy = src;
     long long index = 0;
-    edge->unk14 = 0x80000000;
-    edge->unk08 = 0;
+    edge->entriesCapacity = 0x80000000;
+    edge->entries = 0;
     edge->count = 0;
-    edge->unk18 = 0;
-    edge->unk20 = 0;
-    edge->unk24 = 0x80000000;
+    edge->indices = 0;
+    edge->indexCount = 0;
+    edge->indicesCapacity = 0x80000000;
     edge->unk00 = copy->unk00;
-    int unk10 = copy->unk10;
+    int unk10 = copy->entryCount;
     int copiedCount = unk10;
     if (unk10 > edge->count)
         copiedCount = edge->count;
-    int capacity = edge->unk14 & 0x3FFFFFFF;
+    int capacity = edge->entriesCapacity & 0x3FFFFFFF;
     if (capacity < unk10) {
         int doubledCapacity = 2 * capacity;
         int reqCap = unk10;
         if (unk10 < doubledCapacity)
             reqCap = doubledCapacity;
-        hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&edge->unk08, reqCap, 0x18);
+        hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&edge->entries, reqCap, 0x18);
     }
-    long long unk08 = edge->unk08;
+    long long unk08 = edge->entries;
     if (copiedCount > 0) {
-        long long sourceOffset = copy->unk08 - unk08;
+        long long sourceOffset = copy->entries - unk08;
         long long entriesLeft = copiedCount;
         do {
             __m128i entryVec = _mm_loadu_si128((__m128i*)(sourceOffset + unk08));
@@ -106,10 +106,10 @@ extern "C" void* sub_141110b30(Struct_141110b30_a1* self, Struct_141110b30_a2* s
             --entriesLeft;
         } while (entriesLeft);
     }
-    Struct_141110b30_v14* cursor = &((Struct_141110b30_v14*)edge->unk08)[copiedCount];
+    Struct_141110b30_v14* cursor = &((Struct_141110b30_v14*)edge->entries)[copiedCount];
     int remaining = unk10 - copiedCount;
     if (remaining > 0) {
-        long long tailOffset = 0x18LL * copiedCount + copy->unk08 - (long long)cursor;
+        long long tailOffset = 0x18LL * copiedCount + copy->entries - (long long)cursor;
         do {
             if (cursor) {
                 _mm_storeu_si128((__m128i*)cursor, _mm_loadu_si128((__m128i*)(tailOffset + (long long)cursor)));
@@ -120,19 +120,19 @@ extern "C" void* sub_141110b30(Struct_141110b30_a1* self, Struct_141110b30_a2* s
         } while (remaining);
     }
     edge->count = unk10;
-    unsigned eax = edge->unk24;
-    if ((int)(eax & 0x3FFFFFFF) < copy->unk20) {
+    unsigned eax = edge->indicesCapacity;
+    if ((int)(eax & 0x3FFFFFFF) < copy->indexCount) {
         if ((int)eax >= 0)
-            ((void (*)(hkMemoryAllocator*, void*, unsigned))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc, edge->unk18, 4 * (eax & 0x3FFFFFFF));
-        int requestedBytes = 4 * copy->unk20;
-        edge->unk18 = ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufAlloc(&requestedBytes);
-        edge->unk24 = requestedBytes / 4;
+            ((void (*)(hkMemoryAllocator*, void*, unsigned))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc, edge->indices, 4 * (eax & 0x3FFFFFFF));
+        int requestedBytes = 4 * copy->indexCount;
+        edge->indices = ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufAlloc(&requestedBytes);
+        edge->indicesCapacity = requestedBytes / 4;
     }
-    int* unk18 = (int*)edge->unk18;
-    long long unk20 = copy->unk20;
-    edge->unk20 = unk20;
+    int* unk18 = (int*)edge->indices;
+    long long unk20 = copy->indexCount;
+    edge->indexCount = unk20;
     if ((int)unk20 > 0) {
-        long long indexOffset = copy->unk18 - (long long)unk18;
+        long long indexOffset = copy->indices - (long long)unk18;
         do {
             ++index;
             *unk18 = *(int*)((char*)unk18 + indexOffset);

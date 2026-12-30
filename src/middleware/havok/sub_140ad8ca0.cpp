@@ -17,7 +17,7 @@ namespace {
 // Struct_140ad8ca0_v11: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ad8ca0_v11 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char raycastInterface[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ad8ca0_v11) == 0x18, "Struct_140ad8ca0_v11 layout");
 }
@@ -35,7 +35,7 @@ namespace {
 // Struct_140ad8ca0_v8_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ad8ca0_v8_2 {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int capacityAndFlags;  // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ad8ca0_v8_2) == 0x10, "Struct_140ad8ca0_v8_2 layout");
 }
@@ -44,7 +44,7 @@ namespace {
 // Struct_140ad8ca0_v10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ad8ca0_v10 {
     unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
+    unsigned short memorySize;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ad8ca0_v10) == 0xA, "Struct_140ad8ca0_v10 layout");
 }
@@ -53,7 +53,7 @@ namespace {
 // Struct_140ad8ca0_v13: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ad8ca0_v13 {
     unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
+    unsigned short memorySize;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ad8ca0_v13) == 0xA, "Struct_140ad8ca0_v13 layout");
 }
@@ -62,7 +62,7 @@ namespace {
 // Struct_140ad8ca0_v14: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ad8ca0_v14 {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* attachments;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ad8ca0_v14) == 0x18, "Struct_140ad8ca0_v14 layout");
 }
@@ -71,7 +71,7 @@ namespace {
 // Struct_140ad8ca0_v17: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ad8ca0_v17 {
     unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
+    unsigned short memorySize;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ad8ca0_v17) == 0xA, "Struct_140ad8ca0_v17 layout");
 }
@@ -80,7 +80,7 @@ namespace {
 // Struct_140ad8ca0_v27: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ad8ca0_v27 {
     unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
+    unsigned short memorySize;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ad8ca0_v27) == 0xA, "Struct_140ad8ca0_v27 layout");
 }
@@ -89,8 +89,8 @@ namespace {
 // Struct_140ad8ca0_v28: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ad8ca0_v28 {
     unsigned char _pad_0[0x10];
-    void* unk10;                        // 10
-    void* unk18;                        // 18
+    void* physicsInterface;                        // 10  src: GUESS (medium)
+    void* physicsWorld;                        // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ad8ca0_v28) == 0x20, "Struct_140ad8ca0_v28 layout");
 }
@@ -99,7 +99,7 @@ namespace {
 // Struct_140ad8ca0_v30: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ad8ca0_v30 {
     unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
+    unsigned short memorySize;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ad8ca0_v30) == 0xA, "Struct_140ad8ca0_v30 layout");
 }
@@ -108,7 +108,7 @@ namespace {
 // Struct_140ad8ca0_v32: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ad8ca0_v32 {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* attachments;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ad8ca0_v32) == 0x18, "Struct_140ad8ca0_v32 layout");
 }
@@ -117,9 +117,9 @@ namespace {
 // Struct_140ad8ca0_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ad8ca0_a2 {
     unsigned char _pad_0[0x10];
-    void* unk10;                        // 10
-    void* unk18;                        // 18
-    unsigned char unk20;                // 20
+    void* physicsInterface;                        // 10  src: GUESS (medium)
+    void* physicsWorld;                        // 18  src: GUESS (low)
+    unsigned char addDefaultModifiers;                // 20  src: GUESS (medium)
     unsigned char unk21;                // 21
     unsigned char _pad_22[0x6];
 };
@@ -130,8 +130,8 @@ namespace {
 // Struct_140ad8ca0_v18: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ad8ca0_v18 {
     unsigned char _pad_0[0x10];
-    void* unk10;                        // 10
-    void* unk18;                        // 18
+    void* physicsInterface;                        // 10  src: GUESS (medium)
+    void* physicsWorld;                        // 18  src: GUESS (low)
     unsigned char unk20;                // 20
     unsigned char _pad_21[0x7];
 };
@@ -141,9 +141,9 @@ static_assert(sizeof(Struct_140ad8ca0_v18) == 0x28, "Struct_140ad8ca0_v18 layout
 namespace {
 // Struct_140ad8ca0_v6: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ad8ca0_v6 {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
-    unsigned int unk0C;                 // 0C
+    void* entries;                        // 00  src: GUESS (medium)
+    unsigned int count;                 // 08  src: GUESS (medium)
+    unsigned int capacityAndFlags;                 // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ad8ca0_v6) == 0x10, "Struct_140ad8ca0_v6 layout");
 }
@@ -151,9 +151,9 @@ static_assert(sizeof(Struct_140ad8ca0_v6) == 0x10, "Struct_140ad8ca0_v6 layout")
 namespace {
 // Struct_140ad8ca0_v8: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ad8ca0_v8 {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* entries;                        // 00  src: GUESS (medium)
+    void* count;                        // 08  src: GUESS (medium)
+    void* lock;                        // 10  src: GUESS (medium)
     void* unk18;                        // 18
     void* unk20;                        // 20
     void* unk28;                        // 28
@@ -253,7 +253,7 @@ extern "C" char* sub_140ad8ca0(hkbWorld* self, Struct_140ad8ca0_a2* cinfo /* nam
     hkCachedHashMap_ctor_b5560((void**)&self->unk108);
 
     (*(__m128*)&self->unk120) = *(__m128*)cinfo;
-    self->unk138 = cinfo->unk10;
+    self->unk138 = cinfo->physicsInterface;
     self->unk140 = 0;
     self->unk148 = 0;
     self->unk158 = cinfo->unk21;
@@ -261,9 +261,9 @@ extern "C" char* sub_140ad8ca0(hkbWorld* self, Struct_140ad8ca0_a2* cinfo /* nam
 
     Struct_140ad8ca0_v6* unk130 = (Struct_140ad8ca0_v6*)TlsAlloc(0x10);
     if (unk130) {
-        unk130->unk00 = 0;
-        unk130->unk08 = 0;
-        unk130->unk0C = 0x80000000;
+        unk130->entries = 0;
+        unk130->count = 0;
+        unk130->capacityAndFlags = 0x80000000;
     } else {
         unk130 = 0;
     }
@@ -271,16 +271,16 @@ extern "C" char* sub_140ad8ca0(hkbWorld* self, Struct_140ad8ca0_a2* cinfo /* nam
 
     Struct_140ad8ca0_v8* unk150 = (Struct_140ad8ca0_v8*)TlsAlloc(0x38);
     if (unk150) {
-        unk150->unk08 = 0;
-        unk150->unk10 = 0;
+        unk150->count = 0;
+        unk150->lock = 0;
         unk150->unk18 = 0;
         unk150->unk20 = 0;
         unk150->unk28 = 0;
         unk150->unk30 = 0;
-        unk150->unk00 = 0;
-        *(unsigned*)&unk150->unk08 = 0;
-        ((Struct_140ad8ca0_v8_2*)unk150)->unk0C = 0x80000000;
-        hkCriticalSection_ctor(&unk150->unk10, 0);
+        unk150->entries = 0;
+        *(unsigned*)&unk150->count = 0;
+        ((Struct_140ad8ca0_v8_2*)unk150)->capacityAndFlags = 0x80000000;
+        hkCriticalSection_ctor(&unk150->lock, 0);
     } else {
         unk150 = 0;
     }
@@ -288,25 +288,25 @@ extern "C" char* sub_140ad8ca0(hkbWorld* self, Struct_140ad8ca0_a2* cinfo /* nam
 
     if (self->unk138) {
         Struct_140ad8ca0_v10* managerMemory = (Struct_140ad8ca0_v10*)TlsAlloc(0x28);
-        managerMemory->unk08 = 0x28;
+        managerMemory->memorySize = 0x28;
         Struct_140ad8ca0_v11* attachmentManager = (Struct_140ad8ca0_v11*)hkbDefaultRaycastInterface_ctor((char*)managerMemory, (char*)self->unk138);
         if (attachmentManager)
-            unk10 = (char*)&attachmentManager->unk10;
+            unk10 = (char*)&attachmentManager->raycastInterface;
         self->unk148 = unk10;
     }
 
-    if (cinfo->unk20) {
+    if (cinfo->addDefaultModifiers) {
         Struct_140ad8ca0_v13* eventMemory = (Struct_140ad8ca0_v13*)TlsAlloc(0x18);
-        eventMemory->unk08 = 0x18;
+        eventMemory->memorySize = 0x18;
         Struct_140ad8ca0_v14* eventStage = (Struct_140ad8ca0_v14*)hkbAttachmentSceneModifier_ctor((char*)eventMemory);
-        eventStage->unk10 = self->unk130;
+        eventStage->attachments = self->unk130;
         Push((char*)self, (char*)eventStage);
 
         Struct_140ad8ca0_v17* physicsMemory = (Struct_140ad8ca0_v17*)TlsAlloc(0x28);
-        physicsMemory->unk08 = 0x28;
+        physicsMemory->memorySize = 0x28;
         Struct_140ad8ca0_v18* physicsStage = (Struct_140ad8ca0_v18*)hkbCharacterControllerSceneModifier_ctor((char*)physicsMemory);
-        physicsStage->unk10 = self->unk138;
-        physicsStage->unk18 = cinfo->unk18;
+        physicsStage->physicsInterface = self->unk138;
+        physicsStage->physicsWorld = cinfo->physicsWorld;
         physicsStage->unk20 = 1;
         Push((char*)self, (char*)physicsStage);
 
@@ -323,16 +323,16 @@ extern "C" char* sub_140ad8ca0(hkbWorld* self, Struct_140ad8ca0_a2* cinfo /* nam
         Push((char*)self, (char*)handIkSceneModifier);
 
         Struct_140ad8ca0_v27* animationMemory = (Struct_140ad8ca0_v27*)TlsAlloc(0x20);
-        animationMemory->unk08 = 0x20;
+        animationMemory->memorySize = 0x20;
         Struct_140ad8ca0_v28* animationStage = (Struct_140ad8ca0_v28*)hkbRagdollSceneModifier_ctor((char*)animationMemory);
-        animationStage->unk10 = self->unk138;
-        animationStage->unk18 = cinfo->unk18;
+        animationStage->physicsInterface = self->unk138;
+        animationStage->physicsWorld = cinfo->physicsWorld;
         Push((char*)self, (char*)animationStage);
 
         Struct_140ad8ca0_v30* finishMemory = (Struct_140ad8ca0_v30*)TlsAlloc(0x18);
-        finishMemory->unk08 = 0x18;
+        finishMemory->memorySize = 0x18;
         Struct_140ad8ca0_v32* finishStage = (Struct_140ad8ca0_v32*)hkbAttachmentFixupSceneModifier_ctor((char*)finishMemory);
-        finishStage->unk10 = self->unk130;
+        finishStage->attachments = self->unk130;
         Push((char*)self, (char*)finishStage);
 
         hkbHandIkFixupSceneModifier* fixupSceneModifier = (hkbHandIkFixupSceneModifier*)TlsAlloc(0x10);

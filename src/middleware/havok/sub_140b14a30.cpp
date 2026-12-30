@@ -13,10 +13,10 @@ struct Struct_140b14a30_a1 {
     unsigned char _pad_8[0x40];
     unsigned char enable;  // 48  src: GUESS (medium)
     unsigned char _pad_49[0x7];
-    long long unk50;                    // 50
+    long long proxyInfo;                    // 50  src: GUESS (low) (field of hkbProxyModifier)
     unsigned int unk58;                 // 58
     unsigned char _pad_5C[0x4];
-    unsigned char unk60[0x10];          // 60  src: SHAPE (embedded object: address only)
+    unsigned char upAxis[0x10];          // 60  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned int unk70;                 // 70
     unsigned int unk74;                 // 74
     unsigned int unk78;                 // 78
@@ -27,12 +27,12 @@ struct Struct_140b14a30_a1 {
     unsigned int unk90;                 // 90
     unsigned char unk94;                // 94
     unsigned char _pad_95[0x53];
-    long long unkE8;                    // E8
-    long long unkF0;                    // F0
+    long long characterProxy;                    // E8  src: GUESS (low) (field of hkbProxyModifier)
+    long long phantom;                    // F0  src: GUESS (low) (field of hkbProxyModifier)
     void* phantomShape;                        // F8  src: GUESS (medium)
-    unsigned char unk100[0x10];         // 100  src: SHAPE (embedded object: address only)
-    long long unk110;                   // 110
-    unsigned char unk118;               // 118
+    unsigned char horizontalDisplacement[0x10];         // 100  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of hkbProxyModifier)
+    long long verticalDisplacement;                   // 110  src: GUESS (low) (field of hkbProxyModifier)
+    unsigned char previousFrameFollowWorldFromModel;               // 118  src: GUESS (low) (field of hkbProxyModifier)
     unsigned char _pad_119[0x7];
 };
 static_assert(sizeof(Struct_140b14a30_a1) == 0x120, "Struct_140b14a30_a1 layout");
@@ -51,7 +51,7 @@ extern "C" char* sub_140b14a30(Struct_140b14a30_a1* self, hkbProxyModifier* prox
     self->unk00 = hkbModifier_vftable;
     self->enable = proxyModifier->enable;
     self->unk00 = hkbProxyModifier_vftable;
-    self->unk50 = 0x3F800000LL;
+    self->proxyInfo = 0x3F800000LL;
     self->unk58 = 0x3DCCCCCDu;
     self->unk70 = 0x3D4CCCCDu;
     self->unk74 = 0x41200000u;
@@ -62,16 +62,16 @@ extern "C" char* sub_140b14a30(Struct_140b14a30_a1* self, hkbProxyModifier* prox
     self->unk8C = 0x3F800000u;
     self->unk90 = 0xAu;
     self->unk94 = 0;
-    (*(__m128*)&self->unk60) = *(__m128*)kVec4_0_1_0_0;
-    self->unkE8 = 0;
-    self->unkF0 = 0;
+    (*(__m128*)&self->upAxis) = *(__m128*)kVec4_0_1_0_0;
+    self->characterProxy = 0;
+    self->phantom = 0;
     char* phantomShape = (char*)proxyModifier->phantomShape;
     if (phantomShape)
         hkReferencedObject_AddReference(phantomShape);
     self->phantomShape = proxyModifier->phantomShape;
-    (*(__m128*)&self->unk100) = *(__m128*)kVec4_Zero_copy2;
-    self->unk110 = 0;
-    self->unk118 = 1;
-    hkString_memCpy((char*)&self->unk50, (char*)&proxyModifier->proxyInfo, (char*)(uintptr_t)0x97);
+    (*(__m128*)&self->horizontalDisplacement) = *(__m128*)kVec4_Zero_copy2;
+    self->verticalDisplacement = 0;
+    self->previousFrameFollowWorldFromModel = 1;
+    hkString_memCpy((char*)&self->proxyInfo, (char*)&proxyModifier->proxyInfo, (char*)(uintptr_t)0x97);
     return (char*)self;
 }

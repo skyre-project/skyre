@@ -7,23 +7,23 @@
 namespace {
 // Struct_140e8e460_vertexPage_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140e8e460_vertexPage_el {
-    float unk00;                        // 00
-    float unk04;                        // 04
+    float x;                        // 00  src: GUESS (medium)
+    float y;                        // 04  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_140e8e460_coordinateBlock_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140e8e460_coordinateBlock_el {
-    float unk00;                        // 00
-    float unk04;                        // 04
+    float x;                        // 00  src: GUESS (medium)
+    float y;                        // 04  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_140e8e460_base_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140e8e460_base_el {
-    unsigned char unk00[0x10];  // 00
+    unsigned char path[0x10];  // 00  src: GUESS (medium)
 };
 }
 
@@ -31,7 +31,7 @@ namespace {
 // Struct_140e8e460_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e8e460_unk00 {
     unsigned char _pad_0[0x20];
-    char* unk20;  // 20
+    char* vertexPages;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e8e460_unk00) == 0x28, "Struct_140e8e460_unk00 layout");
 }
@@ -40,24 +40,24 @@ namespace {
 // Struct_140e8e460_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e8e460_a1 {
     unsigned char _pad_0[0x58];
-    unsigned long long unk58;           // 58
-    unsigned long long unk60;           // 60
+    unsigned long long vertexCount;           // 58  src: GUESS (medium)
+    unsigned long long vertexPageCount;           // 60  src: GUESS (medium)
     unsigned char _pad_68[0x8];
-    void* unk70;                        // 70
-    unsigned long long unk78;           // 78
-    unsigned long long unk80;           // 80
+    void* vertexPages;                        // 70  src: GUESS (medium)
+    unsigned long long pathCount;           // 78  src: GUESS (medium)
+    unsigned long long pathPageCount;           // 80  src: GUESS (medium)
     unsigned char _pad_88[0x8];
-    void* unk90;  // 90
+    void* pathPages;  // 90  src: GUESS (medium)
     unsigned char _pad_98[0x58];
-    unsigned long long unkF0;           // F0
-    unsigned long long unkF8;           // F8
+    unsigned long long vertexIndexCount;           // F0  src: GUESS (medium)
+    unsigned long long indexPageCount;           // F8  src: GUESS (medium)
     unsigned char _pad_100[0x8];
-    void* unk108;  // 108
+    void* vertexIndexPages;  // 108  src: GUESS (medium)
     unsigned char _pad_110[0xA0];
-    float unk1B0;                       // 1B0
-    float unk1B4;                       // 1B4
-    float unk1B8;                       // 1B8
-    float unk1BC;                       // 1BC
+    float minX;                       // 1B0  src: GUESS (medium)
+    float minY;                       // 1B4  src: GUESS (medium)
+    float maxX;                       // 1B8  src: GUESS (medium)
+    float maxY;                       // 1BC  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e8e460_a1) == 0x1C0, "Struct_140e8e460_a1 layout");
 }
@@ -77,52 +77,52 @@ extern "C" void sub_140e8e460(Struct_140e8e460_a1* self, Struct_140e8cd20* path 
     if (savedPath->unk08 >= 2u) {
         unsigned int index = 0;
         Rec rec;
-        rec.f0 = *(int*)&tessellator->unk58;
+        rec.f0 = *(int*)&tessellator->vertexCount;
         do {
-            int vertexBase = *(int*)&tessellator->unk58;
+            int vertexBase = *(int*)&tessellator->vertexCount;
             unsigned int sum = savedPath->unk0C + index;
             unsigned char b = sum;
-            char* vertexPage = ((char**)(((Struct_140e8e460_unk00*)savedPath->unk00)->unk20))[(unsigned long long)(sum >> 8)];
-            unsigned long long unkF0 = tessellator->unkF0;
+            char* vertexPage = ((char**)(((Struct_140e8e460_unk00*)savedPath->unk00)->vertexPages))[(unsigned long long)(sum >> 8)];
+            unsigned long long unkF0 = tessellator->vertexIndexCount;
             unsigned long long indexPage = unkF0 >> 10;
-            float unk1B0 = ((Struct_140e8e460_vertexPage_el*)vertexPage)[(unsigned long long)b].unk00;
-            float unk1B4 = ((Struct_140e8e460_vertexPage_el*)vertexPage)[(unsigned long long)b].unk04;
-            if (indexPage >= tessellator->unkF8) {
-                GArrayPagedBase_allocatePage_8ebe0(&tessellator->unkF0, indexPage);
-                unkF0 = tessellator->unkF0;
+            float unk1B0 = ((Struct_140e8e460_vertexPage_el*)vertexPage)[(unsigned long long)b].x;
+            float unk1B4 = ((Struct_140e8e460_vertexPage_el*)vertexPage)[(unsigned long long)b].y;
+            if (indexPage >= tessellator->indexPageCount) {
+                GArrayPagedBase_allocatePage_8ebe0(&tessellator->vertexIndexCount, indexPage);
+                unkF0 = tessellator->vertexIndexCount;
             }
-            char* blk = ((char**)tessellator->unk108)[indexPage];
+            char* blk = ((char**)tessellator->vertexIndexPages)[indexPage];
             ((int*)blk)[(unkF0 & 0x3ff)] = vertexBase;
-            ++tessellator->unkF0;
-            unsigned long long unk58 = tessellator->unk58;
+            ++tessellator->vertexIndexCount;
+            unsigned long long unk58 = tessellator->vertexCount;
             unsigned long long coordinatePage = unk58 >> 10;
-            if (coordinatePage >= tessellator->unk60) {
-                GArrayPagedBase_allocatePage_8edc0(&tessellator->unk58, coordinatePage);
-                unk58 = tessellator->unk58;
+            if (coordinatePage >= tessellator->vertexPageCount) {
+                GArrayPagedBase_allocatePage_8edc0(&tessellator->vertexCount, coordinatePage);
+                unk58 = tessellator->vertexCount;
             }
             unsigned long long pageOffset = unk58 & 0x3ff;
-            char* coordinateBlock = ((char**)tessellator->unk70)[coordinatePage];
-            ((Struct_140e8e460_coordinateBlock_el*)coordinateBlock)[pageOffset].unk00 = unk1B0;
-            ((Struct_140e8e460_coordinateBlock_el*)coordinateBlock)[pageOffset].unk04 = unk1B4;
-            ++tessellator->unk58;
-            if (tessellator->unk1B0 > unk1B0) tessellator->unk1B0 = unk1B0;
-            if (tessellator->unk1B4 > unk1B4) tessellator->unk1B4 = unk1B4;
-            if (unk1B0 > tessellator->unk1B8) tessellator->unk1B8 = unk1B0;
-            if (unk1B4 > tessellator->unk1BC) tessellator->unk1BC = unk1B4;
+            char* coordinateBlock = ((char**)tessellator->vertexPages)[coordinatePage];
+            ((Struct_140e8e460_coordinateBlock_el*)coordinateBlock)[pageOffset].x = unk1B0;
+            ((Struct_140e8e460_coordinateBlock_el*)coordinateBlock)[pageOffset].y = unk1B4;
+            ++tessellator->vertexCount;
+            if (tessellator->minX > unk1B0) tessellator->minX = unk1B0;
+            if (tessellator->minY > unk1B4) tessellator->minY = unk1B4;
+            if (unk1B0 > tessellator->maxX) tessellator->maxX = unk1B0;
+            if (unk1B4 > tessellator->maxY) tessellator->maxY = unk1B4;
             ++index;
         } while (index < savedPath->unk08);
 
         rec.f2 = addStyle + (int)savedPath->unk10;
-        rec.f1 = *(int*)&tessellator->unk58 - 1;
+        rec.f1 = *(int*)&tessellator->vertexCount - 1;
         rec.f3 = addStyle + (int)savedPath->unk14;
-        unsigned long long unk78 = tessellator->unk78;
+        unsigned long long unk78 = tessellator->pathCount;
         unsigned long long pathPage = unk78 >> 6;
-        if (pathPage >= tessellator->unk80) {
-            GArrayPagedBase_allocatePage_8f0e0(&tessellator->unk78, pathPage);
-            unk78 = tessellator->unk78;
+        if (pathPage >= tessellator->pathPageCount) {
+            GArrayPagedBase_allocatePage_8f0e0(&tessellator->pathCount, pathPage);
+            unk78 = tessellator->pathCount;
         }
-        char* base = ((char**)tessellator->unk90)[pathPage];
-        *(Rec*)&((Struct_140e8e460_base_el*)base)[(unk78 & 0x3f)].unk00[0] = rec;
-        ++tessellator->unk78;
+        char* base = ((char**)tessellator->pathPages)[pathPage];
+        *(Rec*)&((Struct_140e8e460_base_el*)base)[(unk78 & 0x3f)].path[0] = rec;
+        ++tessellator->pathCount;
     }
 }

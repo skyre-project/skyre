@@ -403,7 +403,7 @@ struct Struct_1409217e0_form {
     unsigned char _pad_0[0x14];
     unsigned int formId;  // 14  src: GUESS (low)
     unsigned char _pad_18[0x2];
-    unsigned char unk1A;  // 1A
+    unsigned char formType;  // 1A  src: GUESS (medium)
     unsigned char _pad_1B[0x1];
 };
 static_assert(sizeof(Struct_1409217e0_form) == 0x1C, "Struct_1409217e0_form layout");
@@ -414,9 +414,9 @@ struct Struct_1409217e0_f2 {
     unsigned char _pad_0[0x1A];
     unsigned char ftype;  // 1A  src: GUESS (low)
     unsigned char _pad_1B[0x1ED];
-    char* unk208;  // 208
+    char* weaponTemplate;  // 208  src: GUESS (low)
     unsigned char _pad_210[0x10];
-    char* unk220;  // 220
+    char* armorTemplate;  // 220  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409217e0_f2) == 0x228, "Struct_1409217e0_f2 layout");
 }
@@ -424,8 +424,8 @@ namespace {
 // Struct_1409217e0_DAT_143230778: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409217e0_DAT_143230778 {
     unsigned char _pad_0[0xB8];
-    unsigned char unkB8[0xAF0];         // B8  src: SHAPE (embedded object: address only)
-    void* unkBA8;                       // BA8
+    unsigned char actorValueOwner[0xAF0];         // B8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    void* temperingItem;                       // BA8  src: GUESS (low) (field of PlayerCharacter)
 };
 static_assert(sizeof(Struct_1409217e0_DAT_143230778) == 0xBB0, "Struct_1409217e0_DAT_143230778 layout");
 }
@@ -451,15 +451,15 @@ static_assert(sizeof(Struct_1409217e0_arr) == 0x18, "Struct_1409217e0_arr layout
 namespace {
 // Struct_1409217e0_slot: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1409217e0_slot {
-    void* unk00;  // 00
+    void* inventoryEntry;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    void* unk10;                        // 10
-    float unk18;                        // 18
+    void* recipe;                        // 10  src: GUESS (medium)
+    float healthPercent;                        // 18  src: GUESS (medium)
     float qualityMultiplier;                        // 1C  src: GUESS (low)
     unsigned char _pad_20[0x4];
     unsigned int unk24;                 // 24
-    bool unk28;                         // 28
-    char unk29;                         // 29
+    bool hasRequiredItems;                         // 28  src: GUESS (medium)
+    char isConditionMet;                         // 29  src: GUESS (medium)
     unsigned char unk2A;                // 2A
     unsigned char _pad_2B[0x5];
 };
@@ -470,9 +470,9 @@ namespace {
 struct Struct_1409217e0_slot2 {
     void* pEntry;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x10];
-    float unk18;                        // 18
-    float unk1C;                        // 1C
-    float unk20;                        // 20
+    float healthPercent;                        // 18  src: GUESS (medium)
+    float improvedHealth;                        // 1C  src: GUESS (medium)
+    float currentStat;                        // 20  src: GUESS (low)
     float finalVal;                        // 24  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409217e0_slot2) == 0x28, "Struct_1409217e0_slot2 layout");
@@ -906,7 +906,7 @@ void CraftingSubMenus__SmithingMenu::RefreshItemList() {
             continue;
 
         Struct_1409217e0_form* form = (Struct_1409217e0_form*)*entry;
-        if ((unsigned int)form->unk1A != menu->smithingType)
+        if ((unsigned int)form->formType != menu->smithingType)
             goto destroy_entry;
 
         char* found = nullptr;
@@ -937,11 +937,11 @@ void CraftingSubMenus__SmithingMenu::RefreshItemList() {
             unsigned char ftype = entryForm->ftype;
             Struct_1409217e0_subForm* subForm;
             if (ftype == 0x29) {
-                subForm = (Struct_1409217e0_subForm*)entryForm->unk208;
+                subForm = (Struct_1409217e0_subForm*)entryForm->weaponTemplate;
             } else {
                 if (ftype != 0x1A)
                     goto destroy_entry;
-                subForm = (Struct_1409217e0_subForm*)entryForm->unk220;
+                subForm = (Struct_1409217e0_subForm*)entryForm->armorTemplate;
             }
             if (!subForm)
                 goto destroy_entry;
@@ -986,19 +986,19 @@ void CraftingSubMenus__SmithingMenu::RefreshItemList() {
         uint64_t offset = (uint64_t)idx * 6;
         char* base = (char*)arr->unk00;
         Struct_1409217e0_slot* slot = (Struct_1409217e0_slot*)(base + offset * 8);
-        slot->unk00 = entry;
-        slot->unk10 = found;
-        slot->unk18 = 1.0f;
+        slot->inventoryEntry = entry;
+        slot->recipe = found;
+        slot->healthPercent = 1.0f;
         *(uint64_t*)&slot->qualityMultiplier = 0x3F800000ULL;
         slot->unk24 = 0;
         slot->unk2A = 0;
 
-        ((Struct_1409217e0_DAT_143230778*)g_pPlayer)->unkBA8 = entry;
-        slot->unk18 = InventoryEntryData_GetMaxHealthPercent((char*)slot->unk00);
-        slot->unk28 = BGSConstructibleObject_PlayerHasRequiredItems((char*)slot->unk10);
-        slot->unk29 = BGSConstructibleObject_PlayerPassesConditions((char*)slot->unk10);
+        ((Struct_1409217e0_DAT_143230778*)g_pPlayer)->temperingItem = entry;
+        slot->healthPercent = InventoryEntryData_GetMaxHealthPercent((char*)slot->inventoryEntry);
+        slot->hasRequiredItems = BGSConstructibleObject_PlayerHasRequiredItems((char*)slot->recipe);
+        slot->isConditionMet = BGSConstructibleObject_PlayerPassesConditions((char*)slot->recipe);
 
-        ActorValueOwner* avOwner = (ActorValueOwner*)((Struct_1409217e0_DAT_143230778*)g_pPlayer)->unkB8;  // src: GUESS (confidence: low) (read off the code: avOwner -> ActorValueOwner)
+        ActorValueOwner* avOwner = (ActorValueOwner*)((Struct_1409217e0_DAT_143230778*)g_pPlayer)->actorValueOwner;  // src: GUESS (confidence: low) (read off the code: avOwner -> ActorValueOwner)
         float av = avOwner->GetActorValue(0xA);
         float qualityMultiplier = Smithing_GetQualityMultiplier(av);
         slot->qualityMultiplier = qualityMultiplier;
@@ -1009,7 +1009,7 @@ void CraftingSubMenus__SmithingMenu::RefreshItemList() {
 
         float diff = qualityMultiplier - qualityBaseline;
         if (diff > 0.0f) {
-            BGSEntryPoint_HandleEntryPoint(0x4C, (Obj*)g_pPlayer, *(void**)slot->unk00, &diff);
+            BGSEntryPoint_HandleEntryPoint(0x4C, (Obj*)g_pPlayer, *(void**)slot->inventoryEntry, &diff);
             float d = diff;
             float clamped = _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(d), _mm_setzero_ps()));
             float scaled = (clamped + qualityBaseline) * 10.0f;
@@ -1018,7 +1018,7 @@ void CraftingSubMenus__SmithingMenu::RefreshItemList() {
             slot->qualityMultiplier = (float)rounded * 0.1f;
         }
 
-        ((Struct_1409217e0_DAT_143230778*)g_pPlayer)->unkBA8 = nullptr;
+        ((Struct_1409217e0_DAT_143230778*)g_pPlayer)->temperingItem = nullptr;
 
         char* base2 = (char*)arr->unk00;
         Struct_1409217e0_slot2* slot2 = (Struct_1409217e0_slot2*)(base2 + offset * 8);
@@ -1032,13 +1032,13 @@ void CraftingSubMenus__SmithingMenu::RefreshItemList() {
         unsigned char itemType = itemForm->formType;
         float finalVal;
         if (itemType == 0x29) {
-            slot2->unk20 = GamePlayFormulas_CalculateItemHealthDamageBonus(slot2->unk18);
-            finalVal = GamePlayFormulas_CalculateItemHealthDamageBonus(slot2->unk1C);
+            slot2->currentStat = GamePlayFormulas_CalculateItemHealthDamageBonus(slot2->healthPercent);
+            finalVal = GamePlayFormulas_CalculateItemHealthDamageBonus(slot2->improvedHealth);
         } else {
             if (itemType != 0x1A)
                 continue;
-            slot2->unk20 = GamePlayFormulas_CalculateItemHealthArmorBonus(slot2->unk18, itemForm);
-            finalVal = GamePlayFormulas_CalculateItemHealthArmorBonus(slot2->unk1C, itemForm);
+            slot2->currentStat = GamePlayFormulas_CalculateItemHealthArmorBonus(slot2->healthPercent, itemForm);
+            finalVal = GamePlayFormulas_CalculateItemHealthArmorBonus(slot2->improvedHealth, itemForm);
         }
         slot2->finalVal = finalVal;
     }

@@ -7,8 +7,8 @@
 namespace {
 // Struct_140d3d120_tableData_el: the fields this code uses; src: SHAPE (5 accesses, class not known)
 struct Struct_140d3d120_tableData_el {
-    unsigned char unk00[0x10];          // 00
-    unsigned long long unk10;           // 10
+    unsigned char entry[0x10];          // 00  src: GUESS (low)
+    unsigned long long nextInChain;           // 10  src: GUESS (medium)
     unsigned char _pad_18[0x20];        // 18
 };
 }
@@ -17,7 +17,7 @@ namespace {
 // Struct_140d3d120_unk18: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d3d120_unk18 {
     unsigned char _pad_0[0x14];
-    unsigned int unk14;  // 14
+    unsigned int hashValue;  // 14  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d3d120_unk18) == 0x18, "Struct_140d3d120_unk18 layout");
 }
@@ -26,7 +26,7 @@ namespace {
 // Struct_140d3d120_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d3d120_v8 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long sizeMask;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d3d120_v8) == 0x10, "Struct_140d3d120_v8 layout");
 }
@@ -35,7 +35,7 @@ namespace {
 // Struct_140d3d120_v11: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d3d120_v11 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d3d120_v11) == 0x14, "Struct_140d3d120_v11 layout");
 }
@@ -44,7 +44,7 @@ namespace {
 // Struct_140d3d120_v17: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d3d120_v17 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d3d120_v17) == 0x14, "Struct_140d3d120_v17 layout");
 }
@@ -53,7 +53,7 @@ namespace {
 // Struct_140d3d120_v18: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d3d120_v18 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d3d120_v18) == 0x14, "Struct_140d3d120_v18 layout");
 }
@@ -62,7 +62,7 @@ namespace {
 // Struct_140d3d120_v23: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d3d120_v23 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d3d120_v23) == 0x14, "Struct_140d3d120_v23 layout");
 }
@@ -71,7 +71,7 @@ namespace {
 // Struct_140d3d120_v24: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d3d120_v24 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d3d120_v24) == 0x14, "Struct_140d3d120_v24 layout");
 }
@@ -80,7 +80,7 @@ namespace {
 // Struct_140d3d120_v19: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d3d120_v19 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d3d120_v19) == 0x14, "Struct_140d3d120_v19 layout");
 }
@@ -89,7 +89,7 @@ namespace {
 // Struct_140d3d120_v25: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d3d120_v25 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d3d120_v25) == 0x14, "Struct_140d3d120_v25 layout");
 }
@@ -99,7 +99,7 @@ namespace {
 struct Struct_140d3d120_v15 {
     unsigned char _pad_0[0x10];
     unsigned long long freeIndex;           // 10  src: GUESS (low)
-    unsigned long long unk18;           // 18
+    unsigned long long key;           // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d3d120_v15) == 0x20, "Struct_140d3d120_v15 layout");
 }
@@ -121,50 +121,50 @@ extern "C" void* sub_140d3d120(unsigned long long* self, void* pmemAddr /* src: 
     if (unk10 == 0xFFFFFFFFFFFFFFFEULL) {
         occupiedEntry->freeIndex = 0xFFFFFFFFFFFFFFFFULL;
         Struct_140d3d120_v11* unk18 = (Struct_140d3d120_v11*)key[0];
-        occupiedEntry->unk18 = (uint64_t)unk18;
-        ++unk18->unk10;
+        occupiedEntry->key = (uint64_t)unk18;
+        ++unk18->refCount;
         return GFxMovieRoot_InvokeAliasInfo_ctor((char*)((uint64_t)occupiedEntry + 0x20), key + 1);
     }
 
-    uint64_t unk08 = tableData->unk08;
+    uint64_t unk08 = tableData->sizeMask;
     uint64_t freeIndex = slotIndex;
     do {
         freeIndex = (freeIndex + 1) & unk08;
-    } while (*(uint64_t*)&((Struct_140d3d120_tableData_el*)tableData)[freeIndex].unk10 != 0xFFFFFFFFFFFFFFFEULL);
+    } while (*(uint64_t*)&((Struct_140d3d120_tableData_el*)tableData)[freeIndex].nextInChain != 0xFFFFFFFFFFFFFFFEULL);
 
     Struct_140d3d120_v15* entry = (Struct_140d3d120_v15*)&((Struct_140d3d120_tableData_el*)tableData)[freeIndex];
-    uint64_t naturalIndex = ((Struct_140d3d120_unk18*)occupiedEntry->unk18)->unk14 & unk08;
+    uint64_t naturalIndex = ((Struct_140d3d120_unk18*)occupiedEntry->key)->hashValue & unk08;
     if (naturalIndex == slotIndex) {
         entry->freeIndex = unk10;
-        Struct_140d3d120_v17* unk18 = (Struct_140d3d120_v17*)occupiedEntry->unk18;
-        entry->unk18 = (uint64_t)unk18;
-        ++unk18->unk10;
+        Struct_140d3d120_v17* unk18 = (Struct_140d3d120_v17*)occupiedEntry->key;
+        entry->key = (uint64_t)unk18;
+        ++unk18->refCount;
         GFxMovieRoot_InvokeAliasInfo_ctor((char*)((uint64_t)entry + 0x20), (__int64*)((uint64_t)occupiedEntry + 0x20));
         Struct_140d3d120_v18* keyNode = (Struct_140d3d120_v18*)key[0];
-        ++keyNode->unk10;
-        Struct_140d3d120_v19* dropNodeA = (Struct_140d3d120_v19*)occupiedEntry->unk18;
-        if ((dropNodeA->unk10)-- == 1)
+        ++keyNode->refCount;
+        Struct_140d3d120_v19* dropNodeA = (Struct_140d3d120_v19*)occupiedEntry->key;
+        if ((dropNodeA->refCount)-- == 1)
             GASStringNode_ReleaseNode((Obj*)dropNodeA);
-        occupiedEntry->unk18 = (uint64_t)keyNode;
+        occupiedEntry->key = (uint64_t)keyNode;
         void* res = GFxMovieRoot_InvokeAliasInfo_assign((long long*)((uint64_t)occupiedEntry + 0x20), key + 1);
         occupiedEntry->freeIndex = freeIndex;
         return res;
     } else {
-        unsigned long long* chainLink = (unsigned long long*)&((Struct_140d3d120_tableData_el*)tableData)[naturalIndex].unk10;
+        unsigned long long* chainLink = (unsigned long long*)&((Struct_140d3d120_tableData_el*)tableData)[naturalIndex].nextInChain;
         for (uint64_t i = *chainLink; i != slotIndex; i = *chainLink)
-            chainLink = (unsigned long long*)&((Struct_140d3d120_tableData_el*)tableData)[i].unk10;
+            chainLink = (unsigned long long*)&((Struct_140d3d120_tableData_el*)tableData)[i].nextInChain;
         entry->freeIndex = unk10;
-        Struct_140d3d120_v23* unk18 = (Struct_140d3d120_v23*)occupiedEntry->unk18;
-        entry->unk18 = (uint64_t)unk18;
-        ++unk18->unk10;
+        Struct_140d3d120_v23* unk18 = (Struct_140d3d120_v23*)occupiedEntry->key;
+        entry->key = (uint64_t)unk18;
+        ++unk18->refCount;
         GFxMovieRoot_InvokeAliasInfo_ctor((char*)((uint64_t)entry + 0x20), (__int64*)((uint64_t)occupiedEntry + 0x20));
         *chainLink = freeIndex;
         Struct_140d3d120_v24* reloadedKeyNode = (Struct_140d3d120_v24*)key[0];
-        ++reloadedKeyNode->unk10;
-        Struct_140d3d120_v25* dropNodeB = (Struct_140d3d120_v25*)occupiedEntry->unk18;
-        if ((dropNodeB->unk10)-- == 1)
+        ++reloadedKeyNode->refCount;
+        Struct_140d3d120_v25* dropNodeB = (Struct_140d3d120_v25*)occupiedEntry->key;
+        if ((dropNodeB->refCount)-- == 1)
             GASStringNode_ReleaseNode((Obj*)dropNodeB);
-        occupiedEntry->unk18 = (uint64_t)reloadedKeyNode;
+        occupiedEntry->key = (uint64_t)reloadedKeyNode;
         void* res = GFxMovieRoot_InvokeAliasInfo_assign((long long*)((uint64_t)occupiedEntry + 0x20), key + 1);
         occupiedEntry->freeIndex = 0xFFFFFFFFFFFFFFFFULL;
         return res;

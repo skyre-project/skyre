@@ -40,9 +40,9 @@ namespace {
 // Struct_14105f590_i_c: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_14105f590_i_c {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* ragdollInstance;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x10];
-    char* unk20;  // 20
+    char* penetrations;  // 20  src: GUESS (low)
 };
 }
 
@@ -111,7 +111,7 @@ namespace {
 // Struct_14105f590_unk20_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14105f590_unk20_el {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x10];  // 20
+    unsigned char direction[0x10];  // 20  src: GUESS (medium)
 };
 }
 
@@ -152,7 +152,7 @@ namespace {
 // Struct_14105f590_inner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14105f590_inner {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char collidable[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_14105f590_inner) == 0x28, "Struct_14105f590_inner layout");
 }
@@ -207,9 +207,9 @@ namespace {
 // Struct_14105f590_skel: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14105f590_skel {
     unsigned char _pad_0[0x30];
-    int unk30;  // 30
+    int boneCount;  // 30  src: GUESS (medium)
     unsigned char _pad_34[0x2C];
-    int unk60;  // 60
+    int floatCount;  // 60  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14105f590_skel) == 0x64, "Struct_14105f590_skel layout");
 }
@@ -218,7 +218,7 @@ namespace {
 // Struct_14105f590_referencedObject: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14105f590_referencedObject {
     unsigned char _pad_0[0x430];
-    char* unk430;  // 430
+    char* ownerWorld;  // 430  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14105f590_referencedObject) == 0x438, "Struct_14105f590_referencedObject layout");
 }
@@ -236,8 +236,8 @@ namespace {
 // Struct_14105f590_rb_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14105f590_rb_2 {
     unsigned char _pad_0[0x1C0];
-    unsigned char unk1C0[0x70];         // 1C0  src: SHAPE (embedded object: address only)
-    unsigned char unk230[0x8];          // 230  src: SHAPE (embedded object: address only)
+    unsigned char centerOfMass[0x70];         // 1C0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char linearVelocity[0x8];          // 230  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14105f590_rb_2) == 0x238, "Struct_14105f590_rb_2 layout");
 }
@@ -255,9 +255,9 @@ namespace {
 // Struct_14105e8f0_sh: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14105e8f0_sh {
     unsigned char _pad_0[0x20];
-    long long unk20;  // 20
+    long long shape;  // 20  src: GUESS (medium)
     unsigned char _pad_28[0x1C];
-    unsigned char unk44[0x4];  // 44  src: SHAPE (embedded object: address only)
+    unsigned char broadPhaseHandle[0x4];  // 44  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_14105e8f0_sh) == 0x48, "Struct_14105e8f0_sh layout");
 }
@@ -266,8 +266,8 @@ namespace {
 // Struct_14105f590_curE: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14105f590_curE {
     unsigned char _pad_0[0x18];
-    void* unk18;                        // 18
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
+    void* detector;                        // 18  src: GUESS (medium)
+    unsigned char penetrations[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_14105f590_curE) == 0x28, "Struct_14105f590_curE layout");
 }
@@ -276,7 +276,7 @@ namespace {
 // Struct_14105f590_inner20: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14105f590_inner20 {
     unsigned char _pad_0[0x2C];
-    unsigned int unk2C;  // 2C
+    unsigned int collisionFilterInfo;  // 2C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14105f590_inner20) == 0x30, "Struct_14105f590_inner20 layout");
 }
@@ -293,7 +293,7 @@ static_assert(sizeof(Struct_141060470_refr) == 0x438, "Struct_141060470_refr lay
 namespace {
 // Struct_14105f590_flagArrPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14105f590_flagArrPtr {
-    void* unk00;  // 00
+    void* items;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14105f590_flagArrPtr) == 0x8, "Struct_14105f590_flagArrPtr layout");
 }
@@ -311,7 +311,7 @@ namespace {
 // Struct_14105e8f0_alloc: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14105e8f0_alloc {
     unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
+    unsigned short memSize;  // 08  src: GUESS (medium)
     unsigned char _pad_A[0x6];
 };
 static_assert(sizeof(Struct_14105e8f0_alloc) == 0x10, "Struct_14105e8f0_alloc layout");
@@ -331,8 +331,8 @@ static_assert(sizeof(Struct_14105e8f0_lVar7b) == 0x48, "Struct_14105e8f0_lVar7b 
 namespace {
 // Struct_14105e8f0_plVar8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14105e8f0_plVar8 {
-    long long unk00;                    // 00
-    Struct_14105e8f0_unk08* unk08;      // 08
+    long long sourceObject;                    // 00  src: GUESS (low)
+    Struct_14105e8f0_unk08* ragdoll;      // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14105e8f0_plVar8) == 0x10, "Struct_14105e8f0_plVar8 layout");
 }
@@ -341,7 +341,7 @@ namespace {
 // Struct_14105e8f0_shapeIt: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14105e8f0_shapeIt {
     unsigned char _pad_0[0x88];
-    long long unk88;  // 88
+    long long broadPhase;  // 88  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14105e8f0_shapeIt) == 0x90, "Struct_14105e8f0_shapeIt layout");
 }
@@ -359,7 +359,7 @@ namespace {
 // Struct_14105f590_body: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14105f590_body {
     unsigned char _pad_0[0x160];
-    unsigned char unk160;  // 160
+    unsigned char motionType;  // 160  src: GUESS (medium)
     unsigned char _pad_161[0x7];
 };
 static_assert(sizeof(Struct_14105f590_body) == 0x168, "Struct_14105f590_body layout");
@@ -369,7 +369,7 @@ namespace {
 // Struct_14105f590_curE2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14105f590_curE2 {
     unsigned char _pad_0[0x20];
-    void* unk20;                        // 20
+    void* penetrations;                        // 20  src: GUESS (low)
     int numTargets;                          // 28  src: GUESS (low)
     unsigned char _pad_2C[0x4];
 };
@@ -400,9 +400,9 @@ struct Struct_14105f590_e4 {
     unsigned char _pad_0[0x8];
     Struct_14105f590_e4_unk08* ragdoll;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    Struct_14105f590_e4_unk18* unk18;  // 18
+    Struct_14105f590_e4_unk18* detector;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x10];
-    unsigned char unk30;  // 30
+    unsigned char isPenetrating;  // 30  src: GUESS (medium)
     unsigned char _pad_31[0x7];
 };
 static_assert(sizeof(Struct_14105f590_e4) == 0x38, "Struct_14105f590_e4 layout");
@@ -412,7 +412,7 @@ namespace {
 // Struct_14105f590_o3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14105f590_o3 {
     unsigned char _pad_0[0x28];
-    unsigned char unk28;  // 28
+    unsigned char flags;  // 28  src: GUESS (medium)
     unsigned char _pad_29[0x7];
 };
 static_assert(sizeof(Struct_14105f590_o3) == 0x30, "Struct_14105f590_o3 layout");
@@ -424,9 +424,9 @@ struct Struct_14105f590_rb {
     unsigned char _pad_0[0x18];
     void* wrapper;  // 18  src: GUESS (low)
     unsigned char _pad_20[0x130];
-    Struct_14105f590_unk150* unk150;  // 150
+    Struct_14105f590_unk150* motion;  // 150  src: GUESS (medium)
     unsigned char _pad_158[0xE8];
-    unsigned char unk240[0x8];  // 240  src: SHAPE (embedded object: address only)
+    unsigned char angularVelocity[0x8];  // 240  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14105f590_rb) == 0x248, "Struct_14105f590_rb layout");
 }
@@ -481,7 +481,7 @@ namespace {
 // Struct_14105e8f0_rb: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14105e8f0_rb {
     unsigned char _pad_0[0x430];
-    long long unk430;  // 430
+    long long ownerWorld;  // 430  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14105e8f0_rb) == 0x438, "Struct_14105e8f0_rb layout");
 }
@@ -618,7 +618,7 @@ namespace {
 // Struct_14105f590_curEntry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14105f590_curEntry {
     unsigned char _pad_0[0x8];
-    Struct_14105f590_b0* unk08;         // 08
+    Struct_14105f590_b0* ragdollInstance;         // 08  src: GUESS (medium)
     void* objRigid;                        // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14105f590_curEntry) == 0x18, "Struct_14105f590_curEntry layout");
@@ -628,9 +628,9 @@ namespace {
 // Struct_14105f590_e3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14105f590_e3 {
     unsigned char _pad_0[0x8];
-    Struct_14105f590_b0* unk08;  // 08
+    Struct_14105f590_b0* ragdollInstance;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x20];
-    unsigned char unk30;  // 30
+    unsigned char isPenetrating;  // 30  src: GUESS (medium)
     unsigned char _pad_31[0x7];
 };
 static_assert(sizeof(Struct_14105f590_e3) == 0x38, "Struct_14105f590_e3 layout");
@@ -649,7 +649,7 @@ namespace {
 // Struct_14105f590_w2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14105f590_w2 {
     unsigned char _pad_0[0x430];
-    void* unk430;  // 430
+    void* ownerWorld;  // 430  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14105f590_w2) == 0x438, "Struct_14105f590_w2 layout");
 }
@@ -865,8 +865,8 @@ bool bhkRagdollPenetrationUtil::Initialize(BSFadeNode* apRoot /* name src: FO4_P
                         if (alreadyTracked) break;
                         long long base = (long long)this->activeSystems.data;  // src: GUESS (medium) -- live node array
                         Struct_14105e8f0_plVar8* activeEntry = (Struct_14105e8f0_plVar8*)((long long**)base)[j];  // src: GUESS (low)
-                        if (((long long*)lStack_1b8)[(unsigned long long)idx] == activeEntry->unk00 &&
-                            sA.count == activeEntry->unk08->unk18) {
+                        if (((long long*)lStack_1b8)[(unsigned long long)idx] == activeEntry->sourceObject &&
+                            sA.count == activeEntry->ragdoll->unk18) {
                             allocFunctorA[0] = vtbl_1417efb40;
                             allocFunctorA[1] = &sa_1e0;
                             unsigned u = BSTArrayBase_AddUninitialized(local_1c8, allocFunctorA, outCap, 8);  // src: GUESS (low)
@@ -926,17 +926,17 @@ bool bhkRagdollPenetrationUtil::Initialize(BSFadeNode* apRoot /* name src: FO4_P
                             unsigned long long k = 0;  // src: GUESS (low)
                             do {
                                 Struct_14105e8f0_sh* sh = (Struct_14105e8f0_sh*)((long long*)sA.ptr)[k];  // src: GUESS (low) -- shape
-                                if (sh->unk20 != 0) {
+                                if (sh->shape != 0) {
                                     Struct_14105e8f0_rb* rb = 0;  // src: GUESS (low)
                                     if (*(long long*)((Struct_14105e8f0_lVar7*)newSystem->instanceRef)->unk10 != 0)
                                         rb = (Struct_14105e8f0_rb*)((Struct_14105e8f0_unk10_c*)(*(long long*)((Struct_14105e8f0_lVar7*)newSystem->instanceRef)->unk10))->unk10;
-                                    if (rb != 0 && rb->unk430 != 0) bhkWorld_LockForRead(rb->unk430);  // retail 0x14105ef89
+                                    if (rb != 0 && rb->ownerWorld != 0) bhkWorld_LockForRead(rb->ownerWorld);  // retail 0x14105ef89
                                     float obb[8];  // src: GUESS (low) -- shape bounds
-                                    ((hkpBroadPhase*)shapeIt->unk88)->getAabb(&sh->unk44, obb);
+                                    ((hkpBroadPhase*)shapeIt->broadPhase)->getAabb(&sh->broadPhaseHandle, obb);
                                     mx = _mm_max_ps(mx, _mm_loadu_ps(obb + 4));
                                     mn = _mm_min_ps(mn, _mm_loadu_ps(obb));
                                     if (rb != 0) {
-                                        if (rb->unk430 != 0) bhkWorld_UnlockForRead(rb->unk430);
+                                        if (rb->ownerWorld != 0) bhkWorld_UnlockForRead(rb->ownerWorld);
                                     }  // retail 0x14105efc0
                                 }
                                 unsigned nk = (int)k + 1;
@@ -986,7 +986,7 @@ bool bhkRagdollPenetrationUtil::Initialize(BSFadeNode* apRoot /* name src: FO4_P
                         } cb = {cbOwner, (long long)this, cbWorld};  // src: GUESS (low)
                         hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);  // src: GUESS (low)
                         Struct_14105e8f0_alloc* alloc = (Struct_14105e8f0_alloc*)tls->heap->blockAlloc(0x48);  // src: GUESS (low)
-                        alloc->unk08 = 0x48;
+                        alloc->memSize = 0x48;
                         long long h = hkaDetectRagdollPenetration_ctor(alloc, &cb);  // src: GUESS (low)
                         newSystem->unk18 = h;
                         hkaDetectRagdollPenetration_ResetBoneStates((void*)h);
@@ -1134,23 +1134,23 @@ void bhkRagdollPenetrationUtil::Update() {
         int count = ragdoll->count;
         for (int k = 0; k < count && !hasState4or5; ++k) {
             Struct_14105f590_body* body = (Struct_14105f590_body*)((char**)ragdoll->unk10)[k];
-            uint8_t st = body->unk160;
+            uint8_t st = body->motionType;
             hasState4or5 = (uint8_t)(st - 4) <= 1u;
         }
 
         bhkWorldObject* firstBody = (bhkWorldObject*)*(char**)ragdoll->unk10;
         if (!firstBody)
             continue;
-        if (!firstBody->referencedObject || hasState4or5 || !entry->unk30) {
+        if (!firstBody->referencedObject || hasState4or5 || !entry->isPenetrating) {
             if (firstBody && firstBody->referencedObject)
-                hkaDetectRagdollPenetration_ResetBoneStates(entry->unk18);
+                hkaDetectRagdollPenetration_ResetBoneStates(entry->detector);
             continue;
         }
 
-        hkaDetectRagdollPenetration_ResetBoneStates(entry->unk18);
+        hkaDetectRagdollPenetration_ResetBoneStates(entry->detector);
 
         PoseBuf pose;
-        pose.skel = ((Struct_14105f590_x8*)(((Struct_14105f590_i_c*)(((char**)this->activeSystems.data)[i]))->unk08))->unk40;
+        pose.skel = ((Struct_14105f590_x8*)(((Struct_14105f590_i_c*)(((char**)this->activeSystems.data)[i]))->ragdollInstance))->unk40;
         pose.arr0.data = nullptr;
         pose.arr0.size = 0;
         pose.arr0.capAndFlags = 0x80000000;
@@ -1165,7 +1165,7 @@ void bhkRagdollPenetrationUtil::Update() {
         pose.arr3.size = 0;
         pose.arr3.capAndFlags = 0x80000000;
 
-        int numBones = ((Struct_14105f590_skel*)pose.skel)->unk30;
+        int numBones = ((Struct_14105f590_skel*)pose.skel)->boneCount;
         int alignedBones = (numBones + 3) & ~3;
         if (alignedBones > 0)
             hkArrayUtil_reserve(&hkContainerHeapAllocator_s_alloc, &pose.arr1, alignedBones, 0x30);
@@ -1192,7 +1192,7 @@ void bhkRagdollPenetrationUtil::Update() {
         }
         pose.arr2.size = numBones;
 
-        int numFloats = ((Struct_14105f590_skel*)pose.skel)->unk60;
+        int numFloats = ((Struct_14105f590_skel*)pose.skel)->floatCount;
         int alignedFloats = (numFloats + 3) & ~3;
         if ((pose.arr3.capAndFlags & 0x3FFFFFFF) < alignedFloats)
             hkArrayUtil_reserve(&hkContainerHeapAllocator_s_alloc, &pose.arr3, alignedFloats, 4);
@@ -1209,49 +1209,49 @@ void bhkRagdollPenetrationUtil::Update() {
         pose.arr3.size = numFloats;
 
         Struct_14105f590_flagArrPtr* worldPose = (Struct_14105f590_flagArrPtr*)hkaPose_accessUnsyncedPoseModelSpace(&pose);
-        sub_140bf3c40(((Struct_14105f590_i_b*)(((char**)this->activeSystems.data)[i]))->unk08, (char*)worldPose->unk00);
+        sub_140bf3c40(((Struct_14105f590_i_b*)(((char**)this->activeSystems.data)[i]))->unk08, (char*)worldPose->items);
 
         Struct_14105f590_curEntry* curEntry = (Struct_14105f590_curEntry*)((char**)this->activeSystems.data)[i];
         char* curObj = (char*)curEntry->objRigid;
-        Struct_14105f590_b0* firstBodyRec = (Struct_14105f590_b0*)*(char**)curEntry->unk08->unk10;
+        Struct_14105f590_b0* firstBodyRec = (Struct_14105f590_b0*)*(char**)curEntry->ragdollInstance->unk10;
         char* firstWorld = firstBodyRec ? (char*)firstBodyRec->unk10 : nullptr;
         char* objWorld = (char*)((bhkSerializable*)curObj)->GetWorld1();
         if (firstWorld != objWorld) {
             Struct_14105f590_curEntry* entryRec = (Struct_14105f590_curEntry*)((char**)this->activeSystems.data)[i];
-            bhkWorldObject* secondBody = (bhkWorldObject*)*(char**)entryRec->unk08->unk10;
-            Opaque_14105f590_w1* secondWorld = (Opaque_14105f590_w1*)((secondBody && secondBody->referencedObject) ? ((Struct_14105f590_referencedObject*)secondBody->referencedObject)->unk430 : nullptr);
+            bhkWorldObject* secondBody = (bhkWorldObject*)*(char**)entryRec->ragdollInstance->unk10;
+            Opaque_14105f590_w1* secondWorld = (Opaque_14105f590_w1*)((secondBody && secondBody->referencedObject) ? ((Struct_14105f590_referencedObject*)secondBody->referencedObject)->ownerWorld : nullptr);
             char* objRigid = (char*)entryRec->objRigid;
             ((void (*)(char*, char*))(*(const bhkRigidBody_vtbl**)objRigid)->MoveToWorld)(objRigid, (char*)secondWorld);  // class: GUESS (confidence: medium) (read, not recorded)
             Struct_14105f590_o3* boneInfo = (Struct_14105f590_o3*)((Struct_14105f590_i_b*)(((char**)this->activeSystems.data)[i]))->unk10;
-            if ((boneInfo->unk28 & 0x10) != 0) {
+            if ((boneInfo->flags & 0x10) != 0) {
                 FreePoseBuf(pose);
                 continue;
             }
         }
 
         Struct_14105f590_e3* prevEntry = (Struct_14105f590_e3*)((char**)this->activeSystems.data)[i];
-        uint8_t prevFlag = prevEntry->unk30;
-        Struct_14105f590_b0* prevBody = (Struct_14105f590_b0*)*(char**)prevEntry->unk08->unk10;
+        uint8_t prevFlag = prevEntry->isPenetrating;
+        Struct_14105f590_b0* prevBody = (Struct_14105f590_b0*)*(char**)prevEntry->ragdollInstance->unk10;
         Struct_14105f590_w2* prevWorld = (Struct_14105f590_w2*)(prevBody ? (char*)prevBody->unk10 : nullptr);
         {
             WorldLockGuard guard1(((char*)prevWorld));
-            if (prevWorld && prevWorld->unk430)
-                bhkWorld_LockForWrite((char*)prevWorld->unk430);
+            if (prevWorld && prevWorld->ownerWorld)
+                bhkWorld_LockForWrite((char*)prevWorld->ownerWorld);
             char outFlag = 0;
             Struct_14105f590_curE* curE = (Struct_14105f590_curE*)((char**)this->activeSystems.data)[i];
-            char* res = hkaDetectRagdollPenetration_detectPenetration(curE->unk18, &outFlag, &pose, &curE->unk20);
+            char* res = hkaDetectRagdollPenetration_detectPenetration(curE->detector, &outFlag, &pose, &curE->penetrations);
             ((char**)this->activeSystems.data)[i][0x30] = (*res != 0);
             if (prevWorld) {
-                if (prevWorld->unk430)
-                    bhkWorld_UnlockForWrite((char*)prevWorld->unk430);
+                if (prevWorld->ownerWorld)
+                    bhkWorld_UnlockForWrite((char*)prevWorld->ownerWorld);
                 guard1.world = nullptr;
                 guard1.state = 2;
             }
         }
 
         Struct_14105f590_e4* entryState = (Struct_14105f590_e4*)((char**)this->activeSystems.data)[i];
-        if (entryState->unk30) {
-            Struct_14105f590_flagArrPtr* flagArrPtr = (Struct_14105f590_flagArrPtr*)&entryState->unk18->unk30;
+        if (entryState->isPenetrating) {
+            Struct_14105f590_flagArrPtr* flagArrPtr = (Struct_14105f590_flagArrPtr*)&entryState->detector->unk30;
             int boneCount = entryState->ragdoll->unk40->unk30;
             for (int bIdx = 0; bIdx < boneCount; ++bIdx) {
                 Struct_14105f590_rd* rd = (Struct_14105f590_rd*)((Struct_14105f590_i_b*)(((char**)this->activeSystems.data)[i]))->unk08;
@@ -1265,20 +1265,20 @@ void bhkRagdollPenetrationUtil::Update() {
                 if (!wrapper)
                     continue;
 
-                int* boneFlags = (int*)flagArrPtr->unk00;
+                int* boneFlags = (int*)flagArrPtr->items;
                 Struct_14105f590_inner* inner = (Struct_14105f590_inner*)*(char**)&wrapper->referencedObject;
-                Struct_14105f590_inner20* inner20 = (Struct_14105f590_inner20*)(inner ? (char*)&inner->unk20 : nullptr);
+                Struct_14105f590_inner20* inner20 = (Struct_14105f590_inner20*)(inner ? (char*)&inner->collidable : nullptr);
                 uint32_t curBits = 0;
                 if (boneFlags[bIdx] != 0) {
                     if (inner && inner20)
-                        curBits = inner20->unk2C;
+                        curBits = inner20->collisionFilterInfo;
                     if ((curBits & 0x4000) == 0) {
                         curBits |= 0x4000;
                         HavokCollidableRecord* p = bhkWorldObject_GetCollidable(wrapper);
                         if (p)
                             p->collisionFilterInfo = curBits;
                         bhkWorldObject_UpdateCFilter(wrapper);
-                        boneFlags = (int*)flagArrPtr->unk00;
+                        boneFlags = (int*)flagArrPtr->items;
                     }
                     if (boneFlags[bIdx] != 1)
                         continue;
@@ -1292,15 +1292,15 @@ void bhkRagdollPenetrationUtil::Update() {
                         if (bIdx == (int16_t)targets->unk00) {
                             pos = _mm_loadu_ps(&targets->unk10);
                             curE2 = (Struct_14105f590_curE2*)((char**)this->activeSystems.data)[i];
-                            dir = _mm_loadu_ps((const float*)&ARRAY_ELEMENT(Struct_14105f590_unk20_el, curE2->unk20, t)->unk20[0]);
+                            dir = _mm_loadu_ps((const float*)&ARRAY_ELEMENT(Struct_14105f590_unk20_el, curE2->penetrations, t)->direction[0]);
                         }
                     }
 
-                    __m128 diffPos = _mm_sub_ps(pos, *(__m128*)((Struct_14105f590_rb_2*)rb)->unk1C0);
-                    __m128 angVel = _mm_loadu_ps((const float*)&rb->unk240);
+                    __m128 diffPos = _mm_sub_ps(pos, *(__m128*)((Struct_14105f590_rb_2*)rb)->centerOfMass);
+                    __m128 angVel = _mm_loadu_ps((const float*)&rb->angularVelocity);
                     __m128 angularTerm = _mm_mul_ps(_mm_shuffle_ps(angVel, angVel, 0xC9), _mm_shuffle_ps(diffPos, diffPos, 0xD2));
                     __m128 crossTermB = _mm_mul_ps(_mm_shuffle_ps(angVel, angVel, 0xD2), _mm_shuffle_ps(diffPos, diffPos, 0xC9));
-                    __m128 vel = _mm_add_ps(_mm_sub_ps(angularTerm, crossTermB), *(__m128*)((Struct_14105f590_rb_2*)rb)->unk230);
+                    __m128 vel = _mm_add_ps(_mm_sub_ps(angularTerm, crossTermB), *(__m128*)((Struct_14105f590_rb_2*)rb)->linearVelocity);
                     __m128 sq = _mm_mul_ps(vel, vel);
                     float sumSq = _mm_cvtss_f32(_mm_shuffle_ps(sq, sq, 0x55)) + _mm_cvtss_f32(sq) +
                                   _mm_cvtss_f32(_mm_shuffle_ps(sq, sq, 0xAA));
@@ -1318,7 +1318,7 @@ void bhkRagdollPenetrationUtil::Update() {
                                _mm_cvtss_f32(_mm_shuffle_ps(normVel, normVel, 0xAA));
                     }
 
-                    float mass = bhkRigidBody_GetInverseMass(&rb->unk150);
+                    float mass = bhkRigidBody_GetInverseMass(&rb->motion);
                     float imp = (fDesiredVel_RagdollAnim - len * proj) * mass;
                     float maxImp = fImpulseLimit_RagdollAnim;
                     if (imp > maxImp)
@@ -1328,26 +1328,26 @@ void bhkRagdollPenetrationUtil::Update() {
                         imp = minImp;
                     __m128 impVec = _mm_mul_ps(_mm_shuffle_ps(_mm_set_ss(imp), _mm_set_ss(imp), 0), dir);
 
-                    Struct_14105f590_b0* impulseBody = (Struct_14105f590_b0*)*((Struct_14105f590_x8*)(((Struct_14105f590_i_c*)(((char**)this->activeSystems.data)[i]))->unk08))->unk10;
+                    Struct_14105f590_b0* impulseBody = (Struct_14105f590_b0*)*((Struct_14105f590_x8*)(((Struct_14105f590_i_c*)(((char**)this->activeSystems.data)[i]))->ragdollInstance))->unk10;
                     Struct_14105f590_w2* impulseWorld = (Struct_14105f590_w2*)(impulseBody ? (char*)impulseBody->unk10 : nullptr);
                     {
                         WorldLockGuard guard2(((char*)impulseWorld));
-                        if (impulseWorld && impulseWorld->unk430)
-                            bhkWorld_LockForWrite((char*)impulseWorld->unk430);
+                        if (impulseWorld && impulseWorld->ownerWorld)
+                            bhkWorld_LockForWrite((char*)impulseWorld->ownerWorld);
                         hkpEntity_Activate((char*)rb);
                         // vtable slot 0xA0 applies the computed impulse to the body
-                        ((void (*)(char*, __m128*, __m128*))(*(const hkpMotion_vtbl**)((char*)&rb->unk150))->applyPointImpulse)(  // class: GUESS (confidence: low) (read, not recorded)
-                            (char*)&rb->unk150, &impVec, &pos);
+                        ((void (*)(char*, __m128*, __m128*))(*(const hkpMotion_vtbl**)((char*)&rb->motion))->applyPointImpulse)(  // class: GUESS (confidence: low) (read, not recorded)
+                            (char*)&rb->motion, &impVec, &pos);
                         if (impulseWorld) {
-                            if (impulseWorld->unk430)
-                                bhkWorld_UnlockForWrite((char*)impulseWorld->unk430);
+                            if (impulseWorld->ownerWorld)
+                                bhkWorld_UnlockForWrite((char*)impulseWorld->ownerWorld);
                             guard2.world = nullptr;
                             guard2.state = 2;
                         }
                     }
                 } else {
                     if (inner && inner20)
-                        curBits = inner20->unk2C;
+                        curBits = inner20->collisionFilterInfo;
                     if ((curBits & 0x4000) != 0) {
                         curBits &= ~0x4000u;
                         HavokCollidableRecord* p = bhkWorldObject_GetCollidable(wrapper);
@@ -1358,7 +1358,7 @@ void bhkRagdollPenetrationUtil::Update() {
                 }
             }
         } else if (prevFlag) {
-            hkaDetectRagdollPenetration_ResetBoneStates(entryState->unk18);
+            hkaDetectRagdollPenetration_ResetBoneStates(entryState->detector);
             bhkRagdollPenetrationUtil_ConstrainedSystem_ResetCollisionFilters((bhkRagdollPenetrationUtil*)((char**)this->activeSystems.data)[i]);
         }
 

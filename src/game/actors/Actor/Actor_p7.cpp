@@ -254,7 +254,7 @@ namespace {
 // Struct_14069e1e0_e_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14069e1e0_e_b {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* propertyNode;  // 10  src: GUESS (low)
 };
 }
 
@@ -339,9 +339,9 @@ namespace {
 // Struct_14069e1e0_e: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_14069e1e0_e {
     unsigned char _pad_0[0x10];
-    float unk10;  // 10
+    float hitFraction;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x3C];
-    char* unk50;  // 50
+    char* rootCollidable;  // 50  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14069e1e0_e) == 0x58, "Struct_14069e1e0_e layout");
 }
@@ -350,7 +350,7 @@ namespace {
 // Struct_14069e1e0_col_data_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14069e1e0_col_data_el {
     unsigned char _pad_0[0x10];
-    char* unk10;                        // 10
+    char* cdBody;                        // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];         // 18
 };
 static_assert(sizeof(Struct_14069e1e0_col_data_el) == 0x20, "Struct_14069e1e0_col_data_el layout");
@@ -403,37 +403,37 @@ static_assert(sizeof(Struct_1402e01b0_SetNode_d_b) == 0x30, "Struct_1402e01b0_Se
 namespace {
 // Struct_14069e1e0_d_b: the fields this code uses; src: SHAPE (41 accesses, class not known)
 struct Struct_14069e1e0_d_b {
-    float unk00;                        // 00
-    float unk04;                        // 04
-    float unk08;                        // 08
-    float unk0C;                        // 0C
-    float unk10;                        // 10
-    float unk14;                        // 14
+    float posX;                        // 00  src: GUESS (medium)
+    float posY;                        // 04  src: GUESS (medium)
+    float posZ;                        // 08  src: GUESS (medium)
+    float normalX;                        // 0C  src: GUESS (medium)
+    float normalY;                        // 10  src: GUESS (medium)
+    float normalZ;                        // 14  src: GUESS (medium)
     unsigned char _pad_18[0x10];
-    char* unk28;  // 28
+    char* targetNode;  // 28  src: GUESS (medium)
     unsigned char _pad_30[0x8];
-    char* unk38;  // 38
+    char* textureSet;  // 38  src: GUESS (medium)
     unsigned char _pad_40[0x8];
     unsigned int unk48;                 // 48
-    float unk4C;                        // 4C
-    float unk50;                        // 50
-    unsigned int unk54;                 // 54
-    unsigned char unk58[0x30];          // 58
-    float unk88;                        // 88
+    float decalWidth;                        // 4C  src: GUESS (low)
+    float decalHeight;                        // 50  src: GUESS (low)
+    unsigned int depth;                 // 54  src: GUESS (medium)
+    unsigned char rotation[0x30];          // 58  src: GUESS (medium)
+    float parallaxScale;                        // 88  src: GUESS (medium)
     unsigned char _pad_8C[0xC];
-    float unk98;                        // 98
-    float unk9C;                        // 9C
-    float unkA0;                        // A0
-    float unkA4;                        // A4
-    float unkA8;                        // A8
-    float unkAC;                        // AC
-    unsigned int unkB0;                 // B0
-    unsigned char unkB4;                // B4
+    float shininess;                        // 98  src: GUESS (medium)
+    float angleThreshold;                        // 9C  src: GUESS (medium)
+    float placementRadius;                        // A0  src: GUESS (medium)
+    float colorRed;                        // A4  src: GUESS (medium)
+    float colorGreen;                        // A8  src: GUESS (medium)
+    float colorBlue;                        // AC  src: GUESS (medium)
+    unsigned int limbMask;                 // B0  src: GUESS (medium)
+    unsigned char subtexIndex;                // B4  src: GUESS (medium)
     unsigned char _pad_B5[0x2];
     unsigned char unkB7;                // B7
     unsigned char unkB8;                // B8
     unsigned char unkB9;                // B9
-    unsigned char unkBA;                // BA
+    unsigned char parallaxPasses;                // BA  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14069e1e0_d_b) == 0xC0, "Struct_14069e1e0_d_b layout");
 }
@@ -441,14 +441,14 @@ static_assert(sizeof(Struct_14069e1e0_d_b) == 0xC0, "Struct_14069e1e0_d_b layout
 namespace {
 // Struct_14069e1e0_rcd_b: the fields this code uses; src: SHAPE (16 accesses, class not known)
 struct Struct_14069e1e0_rcd_b {
-    unsigned char unk00[0x10];          // 00
-    unsigned char unk10[0x10];          // 10
+    unsigned char rayStart[0x10];          // 00  src: GUESS (medium)
+    unsigned char rayEnd[0x10];          // 10  src: GUESS (medium)
     unsigned char unk20;                // 20
     unsigned char _pad_21[0x3];
-    unsigned int unk24;  // 24
+    unsigned int filterInfo;  // 24  src: GUESS (medium)
     unsigned char _pad_28[0x18];
-    unsigned int unk40;                 // 40
-    unsigned char unk44[0xC];           // 44
+    unsigned int hitFraction;                 // 40  src: GUESS (medium)
+    unsigned char shapeKeys[0xC];           // 44  src: GUESS (low)
     unsigned int unk50;                 // 50
     unsigned char _pad_54[0x1C];
     unsigned int unk70;  // 70
@@ -459,7 +459,7 @@ struct Struct_14069e1e0_rcd_b {
     unsigned char unkA0[0x8];           // A0
     void* unkA8;                        // A8
     void* unkB0;                        // B0
-    void* unkB8;                        // B8
+    void* hitCollector;                        // B8  src: GUESS (medium)
     unsigned char unkC0;                // C0
 };
 static_assert(sizeof(Struct_14069e1e0_rcd_b) == 0xC8, "Struct_14069e1e0_rcd_b layout");
@@ -511,7 +511,7 @@ namespace {
 // Struct_14069e1e0_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14069e1e0_owner {
     unsigned char _pad_0[0x28];
-    int unk28;  // 28
+    int refCount;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14069e1e0_owner) == 0x2C, "Struct_14069e1e0_owner layout");
 }
@@ -520,7 +520,7 @@ namespace {
 // Struct_14069e1e0_root: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14069e1e0_root {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14069e1e0_root) == 0xC, "Struct_14069e1e0_root layout");
 }
@@ -666,7 +666,7 @@ namespace {
 // Struct_14069e1e0_objectReference: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14069e1e0_objectReference {
     unsigned char _pad_0[0x3A];
-    unsigned char unk3A;  // 3A
+    unsigned char baseFlags;  // 3A  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14069e1e0_objectReference) == 0x3B, "Struct_14069e1e0_objectReference layout");
 }
@@ -675,7 +675,7 @@ namespace {
 // Struct_14069e1e0_DAT_143254a78: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14069e1e0_DAT_143254a78 {
     unsigned char _pad_0[0x5C];
-    unsigned int unk5C;  // 5C
+    unsigned int combatCount;  // 5C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14069e1e0_DAT_143254a78) == 0x60, "Struct_14069e1e0_DAT_143254a78 layout");
 }
@@ -684,7 +684,7 @@ namespace {
 // Struct_14069e1e0_body: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14069e1e0_body {
     unsigned char _pad_0[0x2C];
-    unsigned int unk2C;  // 2C
+    unsigned int collisionFilter;  // 2C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14069e1e0_body) == 0x30, "Struct_14069e1e0_body layout");
 }
@@ -693,7 +693,7 @@ namespace {
 // Struct_14069e1e0_node: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14069e1e0_node {
     unsigned char _pad_0[0x30];
-    char* unk30;  // 30
+    char* parent;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14069e1e0_node) == 0x38, "Struct_14069e1e0_node layout");
 }
@@ -705,9 +705,9 @@ namespace {
 // Struct_14069e1e0_unk20: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14069e1e0_unk20 {
     unsigned char _pad_0[0x10];
-    Struct_14069e1e0_holder* unk10;  // 10
+    Struct_14069e1e0_holder* world;  // 10  src: GUESS (low)
     unsigned char _pad_18[0x8];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char collidable[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14069e1e0_unk20) == 0x28, "Struct_14069e1e0_unk20 layout");
 }
@@ -1707,7 +1707,7 @@ namespace {
 // Struct_14069e1e0_holder: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14069e1e0_holder {
     unsigned char _pad_0[0x430];
-    void* unk430;  // 430
+    void* worldWrapper;  // 430  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14069e1e0_holder) == 0x438, "Struct_14069e1e0_holder layout");
 }
@@ -5132,7 +5132,7 @@ void Actor::CreateBlood(long long a2, Struct_14069e1e0* hitData /* src: GUESS (m
 
     if (bDisableAllGore_General || this->IsChild() || this->criticalStage != 0 ||
         (this->race->data.flags & 0x6000) == 0x6000 ||
-        (((Struct_14069e1e0_objectReference*)this->data.objectReference)->unk3A & 1) != 0) {
+        (((Struct_14069e1e0_objectReference*)this->data.objectReference)->baseFlags & 1) != 0) {
         ReleaseRef(ref1);
         return;
     }
@@ -5175,7 +5175,7 @@ void Actor::CreateBlood(long long a2, Struct_14069e1e0* hitData /* src: GUESS (m
     }
 
     if (Main_iSceneIsComplex != 0) {
-        if (((Struct_14069e1e0_DAT_143254a78*)pCombatManager)->unk5C <= iMaxHiPerfCombatCount_Combat || (char*)this == ((char*)TESObjectREFR_pPlayerRefr) || !ref1 ||
+        if (((Struct_14069e1e0_DAT_143254a78*)pCombatManager)->combatCount <= iMaxHiPerfCombatCount_Combat || (char*)this == ((char*)TESObjectREFR_pPlayerRefr) || !ref1 ||
             ref1 == ((char*)TESObjectREFR_pPlayerRefr)) {
             float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(dx * dx + dy * dy + dz * dz)));
             if (dist > maxDist) {
@@ -5303,35 +5303,35 @@ void Actor::CreateBlood(long long a2, Struct_14069e1e0* hitData /* src: GUESS (m
             if (colCount != 0) {
                 Decal d;
                 DECAL_CREATION_DATA_ctor(d.b);
-                ((Struct_14069e1e0_d_b*)d.b)->unk00 = hit[0];
-                ((Struct_14069e1e0_d_b*)d.b)->unk04 = hit[1];
-                ((Struct_14069e1e0_d_b*)d.b)->unk08 = hit[2];
-                ((Struct_14069e1e0_d_b*)d.b)->unk0C = norm[0];
-                ((Struct_14069e1e0_d_b*)d.b)->unk10 = norm[1];
-                ((Struct_14069e1e0_d_b*)d.b)->unk14 = norm[2];
-                ((Struct_14069e1e0_d_b*)d.b)->unk4C = sz;
-                ((Struct_14069e1e0_d_b*)d.b)->unk50 = sz;
-                char* oldNode = ((Struct_14069e1e0_d_b*)d.b)->unk28;
+                ((Struct_14069e1e0_d_b*)d.b)->posX = hit[0];
+                ((Struct_14069e1e0_d_b*)d.b)->posY = hit[1];
+                ((Struct_14069e1e0_d_b*)d.b)->posZ = hit[2];
+                ((Struct_14069e1e0_d_b*)d.b)->normalX = norm[0];
+                ((Struct_14069e1e0_d_b*)d.b)->normalY = norm[1];
+                ((Struct_14069e1e0_d_b*)d.b)->normalZ = norm[2];
+                ((Struct_14069e1e0_d_b*)d.b)->decalWidth = sz;
+                ((Struct_14069e1e0_d_b*)d.b)->decalHeight = sz;
+                char* oldNode = ((Struct_14069e1e0_d_b*)d.b)->targetNode;
                 if (oldNode != (char*)root) {
-                    _InterlockedIncrement((volatile long*)&root->unk08);
-                    ((Struct_14069e1e0_d_b*)d.b)->unk28 = (char*)root;
+                    _InterlockedIncrement((volatile long*)&root->refCount);
+                    ((Struct_14069e1e0_d_b*)d.b)->targetNode = (char*)root;
                     ReleaseNi(oldNode);
                 }
                 ((Struct_14069e1e0_d_b*)d.b)->unk48 = 0xFFFFFFFF;
-                memcpy(((Struct_14069e1e0_d_b*)d.b)->unk58, rot.m, 0x24);
-                ((Struct_14069e1e0_d_b*)d.b)->unkB4 =
+                memcpy(((Struct_14069e1e0_d_b*)d.b)->rotation, rot.m, 0x24);
+                ((Struct_14069e1e0_d_b*)d.b)->subtexIndex =
                     (impact->dData.data.flags & 8) ? (unsigned char)0xFF : (unsigned char)subtexIdx;
-                ((Struct_14069e1e0_d_b*)d.b)->unk38 = texSet;
+                ((Struct_14069e1e0_d_b*)d.b)->textureSet = texSet;
 
                 for (long long i = 0; i < colCount; ++i) {
-                    Struct_14069e1e0_body* body = (Struct_14069e1e0_body*)((Struct_14069e1e0_col_data_el*)col.data)[i].unk10;
+                    Struct_14069e1e0_body* body = (Struct_14069e1e0_body*)((Struct_14069e1e0_col_data_el*)col.data)[i].cdBody;
                     if (!body)
                         continue;
                     char* node = bhkUtilFunctions_GetNiAVObject((char*)body);
                     Struct_14069e1e0_owner* owner = (Struct_14069e1e0_owner*)TESObjectREFR_FindReferenceFor3D(node);
                     if (owner)
-                        _InterlockedIncrement((volatile long*)&owner->unk28);
-                    if ((unsigned char)(body->unk2C & 0x7F) == 0x1E) {
+                        _InterlockedIncrement((volatile long*)&owner->refCount);
+                    if ((unsigned char)(body->collisionFilter & 0x7F) == 0x1E) {
                         float r = sub_14105df40(shape);
                         __m128 sph = _mm_set_ps(r * hk, hit[2] * hk, hit[1] * hk, hit[0] * hk);
                         bhkRefObject* skel = AnimationUtils_GetClosestBody(node, &sph, 0);
@@ -5339,7 +5339,7 @@ void Actor::CreateBlood(long long a2, Struct_14069e1e0* hitData /* src: GUESS (m
                             u64 out;
                             unsigned long long* e = hkpWorldObject_GetProperty_47d80(&out, (char*)skel->referencedObject, 2);
                             if (*e)
-                                node = ((Struct_14069e1e0_e_b*)(*e))->unk10;
+                                node = ((Struct_14069e1e0_e_b*)(*e))->propertyNode;
                         }
                     }
                     if (owner && (char*)owner == (char*)this) {
@@ -5356,19 +5356,19 @@ void Actor::CreateBlood(long long a2, Struct_14069e1e0* hitData /* src: GUESS (m
                                     limb = j;
                                     break;
                                 }
-                                node = ((Struct_14069e1e0_node*)node)->unk30;
+                                node = ((Struct_14069e1e0_node*)node)->parent;
                                 if (!node)
                                     break;
                             }
                         }
-                        ((Struct_14069e1e0_d_b*)d.b)->unkB0 |= 1u << ((limb + 1) & 0x1F);
+                        ((Struct_14069e1e0_d_b*)d.b)->limbMask |= 1u << ((limb + 1) & 0x1F);
                     }
                     ReleaseRef((char*)owner);
                 }
 
-                ((Struct_14069e1e0_d_b*)d.b)->unkB0 &= ~1u;
+                ((Struct_14069e1e0_d_b*)d.b)->limbMask &= ~1u;
                 TESObjectCELL_AddDecal(this->parentCell, d.b, ref1 && ref1 == ((char*)TESObjectREFR_pPlayerRefr));
-                ReleaseNi(((Struct_14069e1e0_d_b*)d.b)->unk28);
+                ReleaseNi(((Struct_14069e1e0_d_b*)d.b)->targetNode);
             }
             col.vtbl = vtbl_141867f78;
             col.size = 0;
@@ -5395,12 +5395,12 @@ void Actor::CreateBlood(long long a2, Struct_14069e1e0* hitData /* src: GUESS (m
             if (sub) {
                 Struct_1407f1040* found = sub->GetImpactData(this);
                 if (found && found->unk20) {
-                    Struct_14069e1e0_holder* holder = ((Struct_14069e1e0_unk20*)found->unk20)->unk10;
-                    if (holder && holder->unk430)
-                        bhkWorld_LockForRead((char*)holder->unk430);
-                    extra = TESHavokUtilities_FindCollidableObject((char*)((Struct_14069e1e0_unk20*)found->unk20)->unk20);
-                    if (holder && holder->unk430)
-                        bhkWorld_UnlockForRead((char*)holder->unk430);
+                    Struct_14069e1e0_holder* holder = ((Struct_14069e1e0_unk20*)found->unk20)->world;
+                    if (holder && holder->worldWrapper)
+                        bhkWorld_LockForRead((char*)holder->worldWrapper);
+                    extra = TESHavokUtilities_FindCollidableObject((char*)((Struct_14069e1e0_unk20*)found->unk20)->collidable);
+                    if (holder && holder->worldWrapper)
+                        bhkWorld_UnlockForRead((char*)holder->worldWrapper);
                 }
             }
         }
@@ -5452,22 +5452,22 @@ void Actor::CreateBlood(long long a2, Struct_14069e1e0* hitData /* src: GUESS (m
 
                     RayCast rcd;
                     ((Struct_14069e1e0_rcd_b*)rcd.b)->unk20 = 0;
-                    ((Struct_14069e1e0_rcd_b*)rcd.b)->unk40 = 0x3F800000;
-                    *(unsigned long long*)&((Struct_14069e1e0_rcd_b*)rcd.b)->unk44[0] = 0xFFFFFFFFFFFFFFFFull;
+                    ((Struct_14069e1e0_rcd_b*)rcd.b)->hitFraction = 0x3F800000;
+                    *(unsigned long long*)&((Struct_14069e1e0_rcd_b*)rcd.b)->shapeKeys[0] = 0xFFFFFFFFFFFFFFFFull;
                     ((Struct_14069e1e0_rcd_b*)rcd.b)->unk70 = 0;
                     ((Struct_14069e1e0_rcd_b*)rcd.b)->unk50 = 0xFFFFFFFF;
                     ((Struct_14069e1e0_rcd_b*)rcd.b)->unk80 = 0;
                     _mm_store_ps((float*)((Struct_14069e1e0_rcd_b*)rcd.b)->unkA0, _mm_setzero_ps());
                     _mm_store_ps((float*)&((Struct_14069e1e0_rcd_b*)rcd.b)->unkB0, _mm_setzero_ps());
                     ((Struct_14069e1e0_rcd_b*)rcd.b)->unkC0 = 0;
-                    ((Struct_14069e1e0_rcd_b*)rcd.b)->unk24 = 0x2B;
-                    _mm_store_ps((float*)((Struct_14069e1e0_rcd_b*)rcd.b)->unk00, _mm_set_ps(0.0f, hit[2] * hk, hit[1] * hk, hit[0] * hk));
+                    ((Struct_14069e1e0_rcd_b*)rcd.b)->filterInfo = 0x2B;
+                    _mm_store_ps((float*)((Struct_14069e1e0_rcd_b*)rcd.b)->rayStart, _mm_set_ps(0.0f, hit[2] * hk, hit[1] * hk, hit[0] * hk));
                     _mm_store_ps((float*)((Struct_14069e1e0_rcd_b*)rcd.b)->unk90, _mm_loadu_ps((const float*)kVec4_Zero_copy2));
-                    _mm_store_ps((float*)((Struct_14069e1e0_rcd_b*)rcd.b)->unk10, _mm_set_ps(0.0f, endZ * hk, endY * hk, endX * hk));
+                    _mm_store_ps((float*)((Struct_14069e1e0_rcd_b*)rcd.b)->rayEnd, _mm_set_ps(0.0f, endZ * hk, endY * hk, endX * hk));
 
                     HitCollector hc;
                     hkpAllRayHitTempCollector_ctor(&hc);
-                    ((Struct_14069e1e0_rcd_b*)rcd.b)->unkB8 = &hc;
+                    ((Struct_14069e1e0_rcd_b*)rcd.b)->hitCollector = &hc;
                     ((Struct_14069e1e0_rcd_b*)rcd.b)->unkB0 = nullptr;
                     ((Struct_14069e1e0_rcd_b*)rcd.b)->unkA8 = nullptr;
                     ((bhkWorld*)world)->PickObject((void*)rcd.b);
@@ -5476,9 +5476,9 @@ void Actor::CreateBlood(long long a2, Struct_14069e1e0* hitData /* src: GUESS (m
                     s64 nh = hc.size;
                     for (long long i = 0; i < nh; ++i) {
                         char* e = (char*)&((Struct_14069e1e0_hc_data_el*)hc.data)[i];
-                        Struct_14069e1e0_body* body = (Struct_14069e1e0_body*)((Struct_14069e1e0_e*)e)->unk50;
+                        Struct_14069e1e0_body* body = (Struct_14069e1e0_body*)((Struct_14069e1e0_e*)e)->rootCollidable;
                         if (body) {
-                            float fr = ((Struct_14069e1e0_e*)e)->unk10;
+                            float fr = ((Struct_14069e1e0_e*)e)->hitFraction;
                             float sp[3];
                             sp[2] = hit[2] + fr * (endZ - hit[2]);
                             sp[1] = hit[1] + fr * (endY - hit[1]);
@@ -5488,7 +5488,7 @@ void Actor::CreateBlood(long long a2, Struct_14069e1e0* hitData /* src: GUESS (m
                             float hny = _mm_cvtss_f32(_mm_shuffle_ps(hn, hn, 0x55));
                             float hnz = _mm_cvtss_f32(_mm_shuffle_ps(hn, hn, 0xAA));
 
-                            unsigned layer = body->unk2C >> 16;
+                            unsigned layer = body->collisionFilter >> 16;
                             char* node;
                             if (layer == 1) {
                                 NiAVObject* land = TES_GetLandGeometry(((char*)g_tes), sp);
@@ -5506,37 +5506,37 @@ void Actor::CreateBlood(long long a2, Struct_14069e1e0* hitData /* src: GUESS (m
                                 float bsz = BSRandom_Float(blood->dData.data.decalMinWidth, blood->dData.data.decalMaxWidth);
                                 Decal d;
                                 DECAL_CREATION_DATA_ctor(d.b);
-                                ((Struct_14069e1e0_d_b*)d.b)->unk00 = sp[0];
-                                ((Struct_14069e1e0_d_b*)d.b)->unk04 = sp[1];
-                                ((Struct_14069e1e0_d_b*)d.b)->unk08 = sp[2];
-                                ((Struct_14069e1e0_d_b*)d.b)->unk0C = hnx;
-                                ((Struct_14069e1e0_d_b*)d.b)->unk10 = hny;
-                                ((Struct_14069e1e0_d_b*)d.b)->unk14 = hnz;
-                                ((Struct_14069e1e0_d_b*)d.b)->unk4C = bsz;
-                                ((Struct_14069e1e0_d_b*)d.b)->unk50 = bsz;
-                                ((Struct_14069e1e0_d_b*)d.b)->unk54 = 0x42400000;  // 48.0f
-                                memcpy(((Struct_14069e1e0_d_b*)d.b)->unk58, rot.m, 0x24);
-                                ((Struct_14069e1e0_d_b*)d.b)->unkB4 =
+                                ((Struct_14069e1e0_d_b*)d.b)->posX = sp[0];
+                                ((Struct_14069e1e0_d_b*)d.b)->posY = sp[1];
+                                ((Struct_14069e1e0_d_b*)d.b)->posZ = sp[2];
+                                ((Struct_14069e1e0_d_b*)d.b)->normalX = hnx;
+                                ((Struct_14069e1e0_d_b*)d.b)->normalY = hny;
+                                ((Struct_14069e1e0_d_b*)d.b)->normalZ = hnz;
+                                ((Struct_14069e1e0_d_b*)d.b)->decalWidth = bsz;
+                                ((Struct_14069e1e0_d_b*)d.b)->decalHeight = bsz;
+                                ((Struct_14069e1e0_d_b*)d.b)->depth = 0x42400000;  // 48.0f
+                                memcpy(((Struct_14069e1e0_d_b*)d.b)->rotation, rot.m, 0x24);
+                                ((Struct_14069e1e0_d_b*)d.b)->subtexIndex =
                                     (blood->dData.data.flags & 8) ? (unsigned char)0xFF : (unsigned char)subtexIdx;
                                 SetNode(d, node);
-                                ((Struct_14069e1e0_d_b*)d.b)->unk38 = bloodTex;
+                                ((Struct_14069e1e0_d_b*)d.b)->textureSet = bloodTex;
                                 unsigned char bf = blood->dData.data.flags;
                                 ((Struct_14069e1e0_d_b*)d.b)->unkB7 = bf & 1;
-                                ((Struct_14069e1e0_d_b*)d.b)->unk88 = blood->dData.data.parallaxScale;
-                                ((Struct_14069e1e0_d_b*)d.b)->unkBA = blood->dData.data.parallaxPasses;
+                                ((Struct_14069e1e0_d_b*)d.b)->parallaxScale = blood->dData.data.parallaxScale;
+                                ((Struct_14069e1e0_d_b*)d.b)->parallaxPasses = blood->dData.data.parallaxPasses;
                                 ((Struct_14069e1e0_d_b*)d.b)->unkB8 = (bf >> 2) & 1;
                                 ((Struct_14069e1e0_d_b*)d.b)->unkB9 = (bf >> 1) & 1;
-                                ((Struct_14069e1e0_d_b*)d.b)->unk98 = blood->dData.data.shininess;
-                                ((Struct_14069e1e0_d_b*)d.b)->unk9C = blood->data.angleThreshold;
-                                ((Struct_14069e1e0_d_b*)d.b)->unkA0 = blood->data.placementRadius;
+                                ((Struct_14069e1e0_d_b*)d.b)->shininess = blood->dData.data.shininess;
+                                ((Struct_14069e1e0_d_b*)d.b)->angleThreshold = blood->data.angleThreshold;
+                                ((Struct_14069e1e0_d_b*)d.b)->placementRadius = blood->data.placementRadius;
                                 unsigned rgb = *(unsigned int*)&blood->dData.data.color.red;
                                 float k = kFloat_0p003921569;
-                                ((Struct_14069e1e0_d_b*)d.b)->unkA4 = (float)(int)(unsigned char)rgb * k;
-                                ((Struct_14069e1e0_d_b*)d.b)->unkA8 = (float)(int)(unsigned char)(rgb >> 8) * k;
-                                ((Struct_14069e1e0_d_b*)d.b)->unkAC = (float)(int)(unsigned char)(rgb >> 16) * k;
+                                ((Struct_14069e1e0_d_b*)d.b)->colorRed = (float)(int)(unsigned char)rgb * k;
+                                ((Struct_14069e1e0_d_b*)d.b)->colorGreen = (float)(int)(unsigned char)(rgb >> 8) * k;
+                                ((Struct_14069e1e0_d_b*)d.b)->colorBlue = (float)(int)(unsigned char)(rgb >> 16) * k;
                                 TESObjectCELL_AddDecal(tcell, d.b, false);
                                 placed = true;
-                                ReleaseNi(((Struct_14069e1e0_d_b*)d.b)->unk28);
+                                ReleaseNi(((Struct_14069e1e0_d_b*)d.b)->targetNode);
                             }
                             ReleaseRef((char*)href);
                         }

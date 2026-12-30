@@ -75,13 +75,13 @@ namespace {
 // Struct_1410009b0_dstSub_a: the arrays this code reads in it (one element each, the length is not known); src: SHAPE (class not known)
 struct Struct_1410009b0_dstSub_a {
     unsigned char _pad_0[0x4];
-    unsigned int unk04[1];              // 04
-    unsigned int unk08[1];              // 08
-    unsigned int unk0C[1];              // 0C
+    unsigned int positionX[1];              // 04  src: GUESS (medium)
+    unsigned int positionY[1];              // 08  src: GUESS (medium)
+    unsigned int positionZ[1];              // 0C  src: GUESS (medium)
     unsigned char _pad_10[0x54];
-    unsigned int unk64[1];              // 64
-    unsigned int unk68[1];              // 68
-    unsigned int unk6C[1];              // 6C
+    unsigned int directionX[1];              // 64  src: GUESS (low)
+    unsigned int directionY[1];              // 68  src: GUESS (low)
+    unsigned int directionZ[1];              // 6C  src: GUESS (low)
 };
 }
 
@@ -162,13 +162,13 @@ unsigned short* BSDecalPlacementVectorExtraData::CopyMembers(BSDecalPlacementVec
                 curSub = subIdx;
                 subIdx = subIdx + 1;
                 off3 = 3 * curSub;
-                ((Struct_1410009b0_dstSub_a*)dstSub)->unk04[off3] = *(unsigned int*)&srcSub[6 * curSub + 2];
-                ((Struct_1410009b0_dstSub_a*)dstSub)->unk08[off3] = *(unsigned int*)&srcSub[6 * curSub + 4];
-                ((Struct_1410009b0_dstSub_a*)dstSub)->unk0C[off3] = *(unsigned int*)&srcSub[6 * curSub + 6];
-                ((Struct_1410009b0_dstSub_a*)dstSub)->unk64[off3] = *(unsigned int*)&srcSub[6 * curSub + 0x32];
-                ((Struct_1410009b0_dstSub_a*)dstSub)->unk68[off3] = *(unsigned int*)&srcSub[6 * curSub + 0x34];
+                ((Struct_1410009b0_dstSub_a*)dstSub)->positionX[off3] = *(unsigned int*)&srcSub[6 * curSub + 2];
+                ((Struct_1410009b0_dstSub_a*)dstSub)->positionY[off3] = *(unsigned int*)&srcSub[6 * curSub + 4];
+                ((Struct_1410009b0_dstSub_a*)dstSub)->positionZ[off3] = *(unsigned int*)&srcSub[6 * curSub + 6];
+                ((Struct_1410009b0_dstSub_a*)dstSub)->directionX[off3] = *(unsigned int*)&srcSub[6 * curSub + 0x32];
+                ((Struct_1410009b0_dstSub_a*)dstSub)->directionY[off3] = *(unsigned int*)&srcSub[6 * curSub + 0x34];
                 lastEntry = (unsigned short*)(uintptr_t)*(unsigned int*)&srcSub[6 * curSub + 0x36];
-                ((Struct_1410009b0_dstSub_a*)dstSub)->unk6C[off3] = (unsigned int)(uintptr_t)lastEntry;
+                ((Struct_1410009b0_dstSub_a*)dstSub)->directionZ[off3] = (unsigned int)(uintptr_t)lastEntry;
             } while (subIdx < *srcSub);
         }
     }

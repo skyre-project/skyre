@@ -5,7 +5,7 @@
 namespace {
 // Struct_140de6870_valueRef: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140de6870_valueRef {
-    void* unk00;                        // 00
+    void* key;                        // 00  src: GUESS (medium)
     void* valueSlot;                        // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140de6870_valueRef) == 0x10, "Struct_140de6870_valueRef layout");
@@ -15,10 +15,10 @@ namespace {
 // Struct_140de6870_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140de6870_entry {
     unsigned char _pad_0[0x10];
-    long long unk10;                    // 10
-    long long unk18;                    // 18
-    long long unk20;                    // 20
-    long long unk28;                    // 28
+    long long chainNext;                    // 10  src: GUESS (medium)
+    long long homeBucket;                    // 18  src: GUESS (medium)
+    long long key;                    // 20  src: GUESS (medium)
+    long long refObject;                    // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140de6870_entry) == 0x30, "Struct_140de6870_entry layout");
 }
@@ -46,60 +46,60 @@ L6:
     ++QW(map[0], 0);
     table = (char*)map[0];
     Struct_140de6870_entry* entry = (Struct_140de6870_entry*)(table + 0x20 * slotIdx);  // src: GUESS (medium)
-    long long nextLink = entry->unk10;  // src: GUESS (medium)
+    long long nextLink = entry->chainNext;  // src: GUESS (medium)
     // -2 marks an empty slot; -1 marks end of a chain.
     if (nextLink == -2) {
-        entry->unk10 = -1;
-        entry->unk20 = *(long long*)valueRef->unk00;
+        entry->chainNext = -1;
+        entry->key = *(long long*)valueRef->key;
         long long* valueSlot = (long long*)valueRef->valueSlot;  // src: GUESS (medium)
         if (*valueSlot)
             RefCountImpl_AddRef((void*)*valueSlot);
         outValue = *valueSlot;
-        entry->unk28 = outValue;
+        entry->refObject = outValue;
     } else {
         long long probeIdx = slotIdx;  // src: GUESS (medium)
         // Linear probe for a free slot.
         do {
             probeIdx = QW(table, 8) & (probeIdx + 1);
         } while (QW(table, 0x20 * probeIdx + 0x10) != -2);
-        long long homeIdx = entry->unk18;  // src: GUESS (medium)
+        long long homeIdx = entry->homeBucket;  // src: GUESS (medium)
         Struct_140de6870_entry* newEntry = (Struct_140de6870_entry*)(table + 0x20 * probeIdx);  // src: GUESS (medium)
         if (homeIdx == slotIdx) {
-            CopyRefcountedRecord(&newEntry->unk10, &entry->unk10);
-            entry->unk20 = *(long long*)valueRef->unk00;
+            CopyRefcountedRecord(&newEntry->chainNext, &entry->chainNext);
+            entry->key = *(long long*)valueRef->key;
             long long* valueSlot = (long long*)valueRef->valueSlot;  // src: GUESS (medium)
             if (*valueSlot)
                 RefCountImpl_AddRef((void*)*valueSlot);
-            long long oldVal = entry->unk28;  // src: GUESS (medium)
+            long long oldVal = entry->refObject;  // src: GUESS (medium)
             if (oldVal)
                 RefCountImpl_Release((void*)oldVal);
             outValue = *valueSlot;
-            entry->unk28 = outValue;
-            entry->unk10 = probeIdx;
+            entry->refObject = outValue;
+            entry->chainNext = probeIdx;
         } else {
             s64* prevLink = (s64*)(table + 0x10 + 0x20 * homeIdx);  // src: GUESS (medium)
             while (*prevLink != slotIdx)
                 prevLink = (s64*)(table + 0x10 + 0x20 * (*prevLink));
-            newEntry->unk10 = nextLink;
-            newEntry->unk18 = entry->unk18;
-            newEntry->unk20 = entry->unk20;
-            long long oldVal0 = entry->unk28;  // src: GUESS (medium)
+            newEntry->chainNext = nextLink;
+            newEntry->homeBucket = entry->homeBucket;
+            newEntry->key = entry->key;
+            long long oldVal0 = entry->refObject;  // src: GUESS (medium)
             if (oldVal0)
                 RefCountImpl_AddRef((void*)oldVal0);
-            newEntry->unk28 = entry->unk28;
+            newEntry->refObject = entry->refObject;
             *prevLink = probeIdx;
-            entry->unk20 = *(long long*)valueRef->unk00;
+            entry->key = *(long long*)valueRef->key;
             long long* valueSlot = (long long*)valueRef->valueSlot;  // src: GUESS (medium)
             if (*valueSlot)
                 RefCountImpl_AddRef((void*)*valueSlot);
-            long long oldVal = entry->unk28;  // src: GUESS (medium)
+            long long oldVal = entry->refObject;  // src: GUESS (medium)
             if (oldVal)
                 RefCountImpl_Release((void*)oldVal);
             outValue = *valueSlot;
-            entry->unk28 = outValue;
-            entry->unk10 = -1;
+            entry->refObject = outValue;
+            entry->chainNext = -1;
         }
     }
-    entry->unk18 = slotIdx;
+    entry->homeBucket = slotIdx;
     return outValue;  // src: GUESS (low)
 }

@@ -8,8 +8,8 @@ namespace {
 // Struct_141410d60_a2_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141410d60_a2_2 {
     unsigned char _pad_0[0x1830];
-    unsigned char unk1830[0x50];        // 1830  src: SHAPE (embedded object: address only)
-    unsigned char unk1880[0x8];         // 1880  src: SHAPE (embedded object: address only)
+    unsigned char startDateEnd[0x50];        // 1830  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char endDateEnd[0x8];         // 1880  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141410d60_a2_2) == 0x1888, "Struct_141410d60_a2_2 layout");
 }
@@ -18,7 +18,7 @@ namespace {
 // Struct_141410d60_dst_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141410d60_dst_2 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char heapEnd[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_141410d60_dst_2) == 0x10, "Struct_141410d60_dst_2 layout");
 }
@@ -27,29 +27,29 @@ namespace {
 // Struct_141410d60_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141410d60_a2 {
     unsigned char _pad_0[0x80];
-    unsigned char unk80[0x28];          // 80  src: SHAPE (embedded object: address only)
-    unsigned char unkA8[0x8];           // A8  src: SHAPE (embedded object: address only)
-    unsigned char unkB0[0x988];         // B0  src: SHAPE (embedded object: address only)
-    unsigned char unkA38[0x990];        // A38  src: SHAPE (embedded object: address only)
-    unsigned char unk13C8[0xA0];        // 13C8  src: SHAPE (embedded object: address only)
-    unsigned char unk1468[0x60];        // 1468  src: SHAPE (embedded object: address only)
-    unsigned char unk14C8[0x60];        // 14C8  src: SHAPE (embedded object: address only)
-    unsigned char unk1528[0x218];       // 1528  src: SHAPE (embedded object: address only)
-    unsigned char unk1740[0x40];        // 1740  src: SHAPE (embedded object: address only)
-    unsigned char unk1780[0x8];         // 1780  src: SHAPE (embedded object: address only)
-    unsigned char unk1788[0x48];        // 1788  src: SHAPE (embedded object: address only)
-    unsigned char unk17D0[0x8];         // 17D0  src: SHAPE (embedded object: address only)
-    unsigned char unk17D8[0x48];        // 17D8  src: SHAPE (embedded object: address only)
-    unsigned char unk1820[0x8];         // 1820  src: SHAPE (embedded object: address only)
-    unsigned char unk1828[0x8];         // 1828  src: SHAPE (embedded object: address only)
-    unsigned char unk1830[0x10];        // 1830  src: SHAPE (embedded object: address only)
-    unsigned char unk1840[0x8];         // 1840  src: SHAPE (embedded object: address only)
-    unsigned char unk1848[0x28];        // 1848  src: SHAPE (embedded object: address only)
-    unsigned char unk1870[0x8];         // 1870  src: SHAPE (embedded object: address only)
-    unsigned char unk1878[0x8];         // 1878  src: SHAPE (embedded object: address only)
-    unsigned char unk1880[0x10];        // 1880  src: SHAPE (embedded object: address only)
-    unsigned char unk1890[0x8];         // 1890  src: SHAPE (embedded object: address only)
-    unsigned char unk1898[0x8];         // 1898  src: SHAPE (embedded object: address only)
+    unsigned char platforms[0x28];          // 80  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char version[0x8];           // A8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char videos[0x988];         // B0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char images[0x990];        // A38  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char json[0xA0];        // 13C8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char title[0x60];        // 1468  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char entryTitle[0x60];        // 14C8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char body[0x218];       // 1528  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char messageId[0x40];        // 1740  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char createTime[0x8];         // 1780  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char createTimeText[0x48];        // 1788  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char updateTime[0x8];         // 17D0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char updateTimeText[0x48];        // 17D8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char startDate[0x8];         // 1820  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char startDateText[0x8];         // 1828  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char startDateEnd[0x10];        // 1830  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char startDateLength[0x8];         // 1840  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char startDateChars[0x28];        // 1848  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char endDate[0x8];         // 1870  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char endDateText[0x8];         // 1878  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char endDateEnd[0x10];        // 1880  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char endDateLength[0x8];         // 1890  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char endDateChars[0x8];         // 1898  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141410d60_a2) == 0x18A0, "Struct_141410d60_a2 layout");
 }
@@ -58,8 +58,8 @@ namespace {
 // Struct_141410d60_a4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141410d60_a4 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+    unsigned char length[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char chars[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_141410d60_a4) == 0x18, "Struct_141410d60_a4 layout");
 }
@@ -68,9 +68,9 @@ namespace {
 // Struct_141410d60_dst: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141410d60_dst {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x10];          // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
+    unsigned char heapEnd[0x10];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char length[0x8];           // 18  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char chars[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_141410d60_dst) == 0x28, "Struct_141410d60_dst layout");
 }
@@ -200,33 +200,33 @@ extern "C" char sub_141410d60(const char* json /* src: GUESS (low) */, Struct_14
 
     *reinterpret_cast<unsigned long long*>(error) = 0;
 
-    if (!ReadJsonString_ee900(ctx1, "entry_title", &record->unk14C8, false, false))
+    if (!ReadJsonString_ee900(ctx1, "entry_title", &record->entryTitle, false, false))
         return 0;
-    if (!ReadJsonString_0d8e0(((void**)(ctx1)), "ctime", &record->unk1788, 0, 0))
+    if (!ReadJsonString_0d8e0(((void**)(ctx1)), "ctime", &record->createTimeText, 0, 0))
         return 0;
-    if (!ReadJsonDate(ctx2, "ctime", reinterpret_cast<unsigned long long*>((char*)&record->unk1780), false))
+    if (!ReadJsonDate(ctx2, "ctime", reinterpret_cast<unsigned long long*>((char*)&record->createTime), false))
         return 0;
-    if (!ReadJsonString_0d8e0(((void**)(ctx1)), "utime", &record->unk17D8, 0, 0))
+    if (!ReadJsonString_0d8e0(((void**)(ctx1)), "utime", &record->updateTimeText, 0, 0))
         return 0;
-    if (!ReadJsonDate(ctx2, "utime", reinterpret_cast<unsigned long long*>((char*)&record->unk17D0), false))
+    if (!ReadJsonDate(ctx2, "utime", reinterpret_cast<unsigned long long*>((char*)&record->updateTime), false))
         return 0;
-    if (!ReadJsonString_ee180(((void**)(ctx1)), "message_id", &record->unk1740, 0, 0))
+    if (!ReadJsonString_ee180(((void**)(ctx1)), "message_id", &record->messageId, 0, 0))
         return 0;
     if (!ReadJsonInt(ctx4, "version", &version, 0, 0))
         return 0;
 
-    *(int*)&record->unkA8 = version;
+    *(int*)&record->version = version;
 
     ctx1[0] = nullptr;
     ctx1[1] = nullptr;
     if (!bnet_JsonNode_ReadStringView(const_cast<char*>(json), "body", reinterpret_cast<unsigned long long*>(ctx1))) {
-        UnescapeJsonText_0e130(ctx1, &record->unk1528);
+        UnescapeJsonText_0e130(ctx1, &record->body);
     }
 
     ctx1[0] = nullptr;
     ctx1[1] = nullptr;
     if (!bnet_JsonNode_ReadStringView(const_cast<char*>(json), "title", reinterpret_cast<unsigned long long*>(ctx1))) {
-        UnescapeJsonText_f07a0(reinterpret_cast<Src*>(ctx1), &record->unk1468);
+        UnescapeJsonText_f07a0(reinterpret_cast<Src*>(ctx1), &record->title);
     }
 
     SmallStr50 startDateStr;
@@ -240,14 +240,14 @@ extern "C" char sub_141410d60(const char* json /* src: GUESS (low) */, Struct_14
     ctx1[1] = nullptr;
     if (!bnet_JsonNode_ReadStringView(const_cast<char*>(json), "start_date", reinterpret_cast<unsigned long long*>(ctx1))) {
         UnescapeJsonText_0e3e0(ctx1, &startDateStr);
-        *(unsigned long long*)&record->unk1840 = 0;
-        *(char*)&record->unk1848 = 0;
-        *reinterpret_cast<unsigned long long*>((char*)((Struct_141410d60_a2_2*)record)->unk1830) = *(unsigned long long*)&record->unk1828;
+        *(unsigned long long*)&record->startDateLength = 0;
+        *(char*)&record->startDateChars = 0;
+        *reinterpret_cast<unsigned long long*>((char*)((Struct_141410d60_a2_2*)record)->startDateEnd) = *(unsigned long long*)&record->startDateText;
         const char* p = startDateStr.buf;
         if (startDateStr.cap_ptr != startDateStr.data)
             p = startDateStr.data;
-        FixedString_Append_7d9d0(reinterpret_cast<unsigned long long*>((char*)&record->unk1828), p, startDateStr.len);
-        ReadJsonDate(ctx2, "start_date", reinterpret_cast<unsigned long long*>((char*)&record->unk1820), true);
+        FixedString_Append_7d9d0(reinterpret_cast<unsigned long long*>((char*)&record->startDateText), p, startDateStr.len);
+        ReadJsonDate(ctx2, "start_date", reinterpret_cast<unsigned long long*>((char*)&record->startDate), true);
     }
 
     SmallStr50 endDateStr;
@@ -261,14 +261,14 @@ extern "C" char sub_141410d60(const char* json /* src: GUESS (low) */, Struct_14
     ctx1[1] = nullptr;
     if (!bnet_JsonNode_ReadStringView(const_cast<char*>(json), "end_date", reinterpret_cast<unsigned long long*>(ctx1))) {
         UnescapeJsonText_0e3e0(ctx1, &endDateStr);
-        *(unsigned long long*)&record->unk1890 = 0;
-        *(char*)&record->unk1898 = 0;
-        *reinterpret_cast<unsigned long long*>((char*)((Struct_141410d60_a2_2*)record)->unk1880) = *(unsigned long long*)&record->unk1878;
+        *(unsigned long long*)&record->endDateLength = 0;
+        *(char*)&record->endDateChars = 0;
+        *reinterpret_cast<unsigned long long*>((char*)((Struct_141410d60_a2_2*)record)->endDateEnd) = *(unsigned long long*)&record->endDateText;
         const char* p = endDateStr.buf;
         if (endDateStr.cap_ptr != endDateStr.data)
             p = endDateStr.data;
-        FixedString_Append_7d9d0(reinterpret_cast<unsigned long long*>((char*)&record->unk1878), p, endDateStr.len);
-        ReadJsonDate(ctx2, "end_date", reinterpret_cast<unsigned long long*>((char*)&record->unk1870), true);
+        FixedString_Append_7d9d0(reinterpret_cast<unsigned long long*>((char*)&record->endDateText), p, endDateStr.len);
+        ReadJsonDate(ctx2, "end_date", reinterpret_cast<unsigned long long*>((char*)&record->endDate), true);
     }
 
     bnet_Json_ReadStringArray_0c6f0(&ctx5_or_str, "custom_channel_tags", record, 1, 0);
@@ -307,15 +307,15 @@ extern "C" char sub_141410d60(const char* json /* src: GUESS (low) */, Struct_14
 
             unsigned int platformId = bnet_ParsePlatformName(str_ptr);
             *reinterpret_cast<unsigned int*>(ctx1) = platformId;
-            FixedVector_push_back_12a60(reinterpret_cast<long long*>((char*)&record->unk80), reinterpret_cast<unsigned int*>(ctx1));
+            FixedVector_push_back_12a60(reinterpret_cast<long long*>((char*)&record->platforms), reinterpret_cast<unsigned int*>(ctx1));
 
             if (ctx5_or_str.data && g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr) {
                 g_bnet_ModDetails_dtor_ptr(ctx5_or_str.data);
             }
         }
 
-        bnet_Json_ReadArray_0cf40(ctx3, "videos", reinterpret_cast<void*>(&ConvertEntryVideo), &record->unkB0, 1, 0);
-        bnet_Json_ReadArray_0d220(ctx3, "images", reinterpret_cast<void*>(&ConvertEntryImage), &record->unkA38, 1, 0);
+        bnet_Json_ReadArray_0cf40(ctx3, "videos", reinterpret_cast<void*>(&ConvertEntryVideo), &record->videos, 1, 0);
+        bnet_Json_ReadArray_0d220(ctx3, "images", reinterpret_cast<void*>(&ConvertEntryImage), &record->images, 1, 0);
 
         LargeStr410 jsonStr;
         jsonStr.data = nullptr;
@@ -330,10 +330,10 @@ extern "C" char sub_141410d60(const char* json /* src: GUESS (low) */, Struct_14
             if (jsonStr.cap_ptr != jsonStr.data)
                 p = jsonStr.data;
 
-            Struct_141410d60_dst* dst = (Struct_141410d60_dst*)&record->unk13C8;
-            *(unsigned long long*)&dst->unk18 = 0;
-            *(char*)&dst->unk20 = 0;
-            *reinterpret_cast<unsigned long long*>((char*)((Struct_141410d60_dst_2*)dst)->unk08) = *reinterpret_cast<unsigned long long*>(dst);
+            Struct_141410d60_dst* dst = (Struct_141410d60_dst*)&record->json;
+            *(unsigned long long*)&dst->length = 0;
+            *(char*)&dst->chars = 0;
+            *reinterpret_cast<unsigned long long*>((char*)((Struct_141410d60_dst_2*)dst)->heapEnd) = *reinterpret_cast<unsigned long long*>(dst);
 
             if (p) {
                 unsigned long long n = bnet_StringLength(p);
@@ -343,8 +343,8 @@ extern "C" char sub_141410d60(const char* json /* src: GUESS (low) */, Struct_14
             }
         } else {
             *reinterpret_cast<unsigned long long*>(error) = 0x1000000010001ULL;
-            *(unsigned long long*)&request->unk08 = 0;
-            *(char*)&request->unk10 = 0;
+            *(unsigned long long*)&request->length = 0;
+            *(char*)&request->chars = 0;
             unsigned long long n = bnet_StringLength("\"json\" not found in Json");
             FixedString_Append_8baf0((char*)request, "\"json\" not found in Json", n);
 

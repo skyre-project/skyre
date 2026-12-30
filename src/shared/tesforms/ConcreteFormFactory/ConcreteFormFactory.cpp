@@ -269,17 +269,17 @@ namespace {
 struct Struct_1403875f0_obj {
     char* unk00;  // 00
     unsigned char _pad_8[0x12];
-    unsigned char unk1A;  // 1A
+    unsigned char formType;  // 1A  src: GUESS (low) (field of TESShout)
     unsigned char _pad_1B[0x5];
     char* unk20;                        // 20
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
+    unsigned char fullNameString[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (low)
     char* unk30;                        // 30
     unsigned char _pad_38[0x8];
     char* unk40;  // 40
     unsigned char _pad_48[0x8];
     char* unk50;  // 50
     unsigned char _pad_58[0x8];
-    unsigned long long unk60;           // 60
+    unsigned long long variations;           // 60  src: GUESS (low) (field of TESShout)
     unsigned long long unk68;           // 68
     unsigned int unk70;                 // 70
     unsigned char _pad_74[0x4];
@@ -4449,7 +4449,7 @@ TESForm* ConcreteFormFactory::CreateImpl_TESShout() {
     Struct_1403875f0_obj* obj = (Struct_1403875f0_obj*)allocated;  // src: GUESS (medium)
     ((TESForm*)obj)->TESForm::Construct();  // src: GUESS (low)
     obj->unk20 = TESFullName_vftable;
-    BGSLocalizedString_ctor(&obj->unk28);  // src: GUESS (low)
+    BGSLocalizedString_ctor(&obj->fullNameString);  // src: GUESS (low)
     BGSMenuDisplayObject_ctor((char*)&obj->unk30);  // src: GUESS (low)
     ((char* (*)(char* self /* src: GUESS (low) */))BGSEquipType_ctor)((char*)&obj->unk40);  // src: GUESS (low)
     ((TESDescription*)&obj->unk50)->Construct();  // src: GUESS (low)
@@ -4458,7 +4458,7 @@ TESForm* ConcreteFormFactory::CreateImpl_TESShout() {
     obj->unk30 = TESShout_vftable_BGSMenuDisplayObject;
     obj->unk40 = TESShout_vftable_BGSEquipType;
     obj->unk50 = TESShout_vftable_TESDescription;
-    obj->unk60 = 0;
+    obj->variations = 0;
     obj->unk68 = 0;
     obj->unk70 = 0;
     obj->unk78 = 0;
@@ -4467,7 +4467,7 @@ TESForm* ConcreteFormFactory::CreateImpl_TESShout() {
     obj->unk90 = 0;
     obj->unk98 = 0;
     obj->unkA0 = 0;
-    obj->unk1A = 0x77;  // flag byte at +0x1A
+    obj->formType = 0x77;  // flag byte at +0x1A
     return (TESForm*)(obj);  // src: GUESS (low)
 }
 

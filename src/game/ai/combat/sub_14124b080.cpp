@@ -8,7 +8,7 @@ namespace {
 // Struct_14124b080_slotA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14124b080_slotA {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int count;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14124b080_slotA) == 0x14, "Struct_14124b080_slotA layout");
 }
@@ -51,11 +51,11 @@ extern "C" Struct_14124b080* sub_14124b080(Struct_14124b080* self /* src: GUESS 
     Struct_14124fc10* node;  // src: GUESS (medium)
 
     BSTArrayHeapAllocator_ctor(slotA);
-    BSTArrayBase_ctor(&slotA->unk10);
-    slotA->unk10 = 0;
+    BSTArrayBase_ctor(&slotA->count);
+    slotA->count = 0;
     vtFn.vt = (void**)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     vtFn.owner = slotA;
-    BSTArrayBase_InitialReserve(&slotA->unk10, &vtFn, 0x100, 8);
+    BSTArrayBase_InitialReserve(&slotA->count, &vtFn, 0x100, 8);
 
     vtFn.vt = (void**)BSTArrayBase_IAllocatorFunctor_vftable;
     BSTArrayHeapAllocator_ctor(&self->unk28);  // src: GUESS (low)

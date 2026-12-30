@@ -21,8 +21,8 @@ namespace {
 struct Struct_1410b6990_ci {
     void* unk00;  // 00
     unsigned char _pad_8[0x28];
-    unsigned char unk30[0x8];           // 30  src: SHAPE (embedded object: address only)
-    int unk38;                          // 38
+    unsigned char pivots[0x8];           // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    int pivotCount;                          // 38  src: GUESS (medium)
     unsigned char _pad_3C[0x4];
 };
 static_assert(sizeof(Struct_1410b6990_ci) == 0x40, "Struct_1410b6990_ci layout");
@@ -32,7 +32,7 @@ namespace {
 // Struct_1410b6990_constraint: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410b6990_constraint {
     unsigned char _pad_0[0x18];
-    char* unk18;  // 18
+    char* constraintData;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410b6990_constraint) == 0x20, "Struct_1410b6990_constraint layout");
 }
@@ -42,7 +42,7 @@ namespace {
 struct Struct_1410b6990_arr {
     unsigned char _pad_0[0x8];
     int want;                          // 08  src: GUESS (low)
-    int unk0C;                          // 0C
+    int capacityAndFlags;                          // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410b6990_arr) == 0x10, "Struct_1410b6990_arr layout");
 }
@@ -51,8 +51,8 @@ namespace {
 // Struct_1410b6990_data: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410b6990_data {
     unsigned char _pad_0[0x30];
-    void* unk30;                        // 30
-    int unk38;                          // 38
+    void* pivots;                        // 30  src: GUESS (medium)
+    int pivotCount;                          // 38  src: GUESS (medium)
     unsigned char _pad_3C[0x4];
 };
 static_assert(sizeof(Struct_1410b6990_data) == 0x40, "Struct_1410b6990_data layout");
@@ -62,7 +62,7 @@ namespace {
 // Struct_1410b6990_blk: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410b6990_blk {
     void* unk00;                        // 00
-    unsigned char unk08[0x8];           // 08
+    unsigned char cinfo[0x8];           // 08  src: GUESS (medium)
     int unk10;                          // 10
     unsigned char _pad_14[0x4];
     void* unk18;                        // 18
@@ -70,9 +70,9 @@ struct Struct_1410b6990_blk {
     void* unk28;                        // 28
     int unk30;                          // 30
     unsigned int unk34;                 // 34
-    void* unk38;                        // 38
-    int unk40;                          // 40
-    unsigned int unk44;                 // 44
+    void* pivots;                        // 38  src: GUESS (medium)
+    int pivotCount;                          // 40  src: GUESS (medium)
+    unsigned int pivotCapacity;                 // 44  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410b6990_blk) == 0x48, "Struct_1410b6990_blk layout");
 }
@@ -190,7 +190,7 @@ bhkSerializable* bhkBallSocketConstraintChain::GetOrCreateCinfo(bool* created /*
             MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
         ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0);  // src: GUESS (medium) scrap heap of the thread
         Struct_1410b6990_blk* blk = (Struct_1410b6990_blk*)heap->Allocate(0x48, 0x10);  // src: GUESS (medium) new record block
-        Struct_1410b6990_ci* ci = (Struct_1410b6990_ci*)&blk->unk08;  // src: GUESS (medium) cinfo pointer stored at +0x18
+        Struct_1410b6990_ci* ci = (Struct_1410b6990_ci*)&blk->cinfo;  // src: GUESS (medium) cinfo pointer stored at +0x18
         int i = 0;  // src: GUESS (high) pivot copy index
         ci->unk00 = 0;
         blk->unk10 = 1;
@@ -200,20 +200,20 @@ bhkSerializable* bhkBallSocketConstraintChain::GetOrCreateCinfo(bool* created /*
         blk->unk30 = 0;
         blk->unk34 = 0x80000000u;
         blk->unk00 = vtbl_141a8e658;
-        blk->unk38 = 0;
-        blk->unk40 = 0;
-        blk->unk44 = 0x80000000u;
+        blk->pivots = 0;
+        blk->pivotCount = 0;
+        blk->pivotCapacity = 0x80000000u;
         *(char**)&this->serializable = (char*)ci;
         if (this->referencedObject != nullptr) {
             sub_1410ed6c0(this, ci ? (char*)ci - 8 : (char*)0);
             Struct_1410b6990_constraint* constraint = (Struct_1410b6990_constraint*)this->referencedObject;  // src: GUESS (high) live constraint at +0x10
-            int* sizeField = ci ? (int*)&ci->unk38 : (int*)0x40;  // src: GUESS (medium) pivot array count
+            int* sizeField = ci ? (int*)&ci->pivotCount : (int*)0x40;  // src: GUESS (medium) pivot array count
             *sizeField = 0;
-            Struct_1410b6990_data* data = (Struct_1410b6990_data*)constraint->unk18;  // src: GUESS (medium) chain data
-            int n = data->unk38;  // src: GUESS (medium) pivot count
+            Struct_1410b6990_data* data = (Struct_1410b6990_data*)constraint->constraintData;  // src: GUESS (medium) chain data
+            int n = data->pivotCount;  // src: GUESS (medium) pivot count
             int want = n + n;  // src: GUESS (low) required capacity
-            Struct_1410b6990_arr* arr = (Struct_1410b6990_arr*)(ci ? (char*)&ci->unk30 : (char*)0x38);  // src: GUESS (medium) hkArray {data +0, size +8, capacityAndFlags +0xc}
-            int cap = arr->unk0C & 0x3fffffff;  // src: GUESS (medium) current capacity
+            Struct_1410b6990_arr* arr = (Struct_1410b6990_arr*)(ci ? (char*)&ci->pivots : (char*)0x38);  // src: GUESS (medium) hkArray {data +0, size +8, capacityAndFlags +0xc}
+            int cap = arr->capacityAndFlags & 0x3fffffff;  // src: GUESS (medium) current capacity
             if (cap < want) {
                 int r = n;  // src: GUESS (low) new capacity
                 if (want < cap + cap)
@@ -222,15 +222,15 @@ bhkSerializable* bhkBallSocketConstraintChain::GetOrCreateCinfo(bool* created /*
                 hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, arr, r, 0x10);
             }
             arr->want = want;
-            if (data->unk38 > 0) {
+            if (data->pivotCount > 0) {
                 s64 off = 0;  // src: GUESS (medium) byte offset of the copy
                 do {
-                    _mm_storeu_ps((float*)(*(char**)arr + off), _mm_loadu_ps((float*)((char*)data->unk30 + off)));
+                    _mm_storeu_ps((float*)(*(char**)arr + off), _mm_loadu_ps((float*)((char*)data->pivots + off)));
                     _mm_storeu_ps((float*)(*(char**)arr + off + 0x10),
-                                  _mm_loadu_ps((float*)((char*)data->unk30 + off + 0x10)));
+                                  _mm_loadu_ps((float*)((char*)data->pivots + off + 0x10)));
                     ++i;
                     off += 0x20;
-                } while (i < data->unk38);
+                } while (i < data->pivotCount);
             }
         }
     }

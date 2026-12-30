@@ -54,7 +54,7 @@ struct Struct_Expand_a0 {
 namespace {
 // Struct_140c2fc10_unk04_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140c2fc10_unk04_el {
-    unsigned char unk00[0x8];  // 00
+    unsigned char contactPoint[0x8];  // 00  src: GUESS (low)
 };
 }
 
@@ -62,8 +62,8 @@ namespace {
 // Struct_140c2fc10_shape: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c2fc10_shape {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x10];          // 30  src: SHAPE (embedded object: address only)
-    unsigned char unk40[0x8];           // 40  src: SHAPE (embedded object: address only)
+    unsigned char vertexA[0x10];          // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char vertexB[0x8];           // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c2fc10_shape) == 0x48, "Struct_140c2fc10_shape layout");
 }
@@ -72,7 +72,7 @@ namespace {
 // Struct_140c2fc10_rb: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c2fc10_rb {
     unsigned char _pad_0[0x68];
-    float unk68;  // 68
+    float allowedPenetration;  // 68  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c2fc10_rb) == 0x6C, "Struct_140c2fc10_rb layout");
 }
@@ -81,7 +81,7 @@ namespace {
 // Struct_140c2fc10_unk18: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c2fc10_unk18 {
     unsigned char _pad_0[0x10];
-    float unk10;  // 10
+    float tolerance;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c2fc10_unk18) == 0x14, "Struct_140c2fc10_unk18 layout");
 }
@@ -90,7 +90,7 @@ namespace {
 // Struct_140c2fc10_cache_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c2fc10_cache_2 {
     unsigned char _pad_0[0x4];
-    unsigned char unk04[0x4];  // 04  src: SHAPE (embedded object: address only)
+    unsigned char vertexIds[0x4];  // 04  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c2fc10_cache_2) == 0x8, "Struct_140c2fc10_cache_2 layout");
 }
@@ -98,9 +98,9 @@ static_assert(sizeof(Struct_140c2fc10_cache_2) == 0x8, "Struct_140c2fc10_cache_2
 namespace {
 // Struct_140c2fc10_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c2fc10_a3 {
-    unsigned long long unk00;           // 00
-    unsigned int unk08;                 // 08
-    unsigned char unk0C[0x4];           // 0C  src: SHAPE (embedded object: address only)
+    unsigned long long gskCacheIds;           // 00  src: GUESS (low)
+    unsigned int gskCacheCounts;                 // 08  src: GUESS (low)
+    unsigned char manifold[0x4];           // 0C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c2fc10_a3) == 0x10, "Struct_140c2fc10_a3 layout");
 }
@@ -108,8 +108,8 @@ static_assert(sizeof(Struct_140c2fc10_a3) == 0x10, "Struct_140c2fc10_a3 layout")
 namespace {
 // Struct_140c2fc10_b: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c2fc10_b {
-    unsigned long long unk00;           // 00
-    unsigned int unk08;                 // 08
+    unsigned long long gskCacheIds;           // 00  src: GUESS (low)
+    unsigned int gskCacheCounts;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140c2fc10_b) == 0x10, "Struct_140c2fc10_b layout");
@@ -119,7 +119,7 @@ namespace {
 // Struct_140c2fc10_m: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c2fc10_m {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* nextPointSlot;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c2fc10_m) == 0x10, "Struct_140c2fc10_m layout");
 }
@@ -128,7 +128,7 @@ namespace {
 // Struct_140c2fc10_shA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c2fc10_shA {
     unsigned char _pad_0[0x20];
-    float unk20;  // 20
+    float radius;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c2fc10_shA) == 0x24, "Struct_140c2fc10_shA layout");
 }
@@ -137,7 +137,7 @@ namespace {
 // Struct_140c2fc10_shB: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c2fc10_shB {
     unsigned char _pad_0[0x20];
-    float unk20;  // 20
+    float radius;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c2fc10_shB) == 0x24, "Struct_140c2fc10_shB layout");
 }
@@ -145,9 +145,9 @@ static_assert(sizeof(Struct_140c2fc10_shB) == 0x24, "Struct_140c2fc10_shB layout
 namespace {
 // Struct_140c2fc10_cache: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c2fc10_cache {
-    unsigned char unk00;                // 00
-    unsigned char unk01;                // 01
-    unsigned char unk02;                // 02
+    unsigned char vertexCountA;                // 00  src: GUESS (medium)
+    unsigned char vertexCountB;                // 01  src: GUESS (medium)
+    unsigned char contactPointCount;                // 02  src: GUESS (medium)
     unsigned char _pad_3[0x5];
 };
 static_assert(sizeof(Struct_140c2fc10_cache) == 0x8, "Struct_140c2fc10_cache layout");
@@ -157,14 +157,14 @@ namespace {
 // Struct_140c2fc10_cfg: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c2fc10_cfg {
     unsigned char _pad_0[0xC];
-    float unk0C;                        // 0C
-    int unk10;                          // 10
+    float processDistance;                        // 0C  src: GUESS (low)
+    int isContinuousEnabled;                          // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
-    float unk18;                        // 18
-    float unk1C;                        // 1C
+    float minSeparationFactor;                        // 18  src: GUESS (low)
+    float minExtraFactor;                        // 1C  src: GUESS (low)
     unsigned char _pad_20[0x8];
-    float unk28;                        // 28
-    float unk2C;                        // 2C
+    float toiSeparationFactor;                        // 28  src: GUESS (low)
+    float toiExtraFactor;                        // 2C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c2fc10_cfg) == 0x30, "Struct_140c2fc10_cfg layout");
 }
@@ -272,7 +272,7 @@ extern "C" char* sub_140c2fc10(Struct_140c2fc10* fatPair /* src: GUESS (medium) 
     unsigned char fl = ((unsigned char*)agentState)[0xb];
     float distAtT1 = fatPair->unk70;
     CdBody** slots[2] = {(CdBody**)fatPair, (CdBody**)&fatPair->unk08};
-    Struct_140c2fc10_cache* cache = (Struct_140c2fc10_cache*)&agentState->unk0C;
+    Struct_140c2fc10_cache* cache = (Struct_140c2fc10_cache*)&agentState->manifold;
     int capsule[2] = {fl & 1, fl & 2};
     int expanded[2] = {fl & 4, fl & 8};
     CdBody* saved[2] = {0, 0};
@@ -287,7 +287,7 @@ extern "C" char* sub_140c2fc10(Struct_140c2fc10* fatPair /* src: GUESS (medium) 
             continue;
         CdBody* body = *slots[i];
         Struct_140c2fc10_shape* shape = (Struct_140c2fc10_shape*)body->shape;
-        __m128 d = _mm_sub_ps(*(__m128*)shape->unk40, *(__m128*)shape->unk30);
+        __m128 d = _mm_sub_ps(*(__m128*)shape->vertexB, *(__m128*)shape->vertexA);
         __m128 sq = _mm_mul_ps(d, d);
         float len = _mm_cvtss_f32(_mm_shuffle_ps(sq, sq, 0x55)) + _mm_cvtss_f32(sq);
         len = _mm_cvtss_f32(_mm_shuffle_ps(sq, sq, 0xaa)) + len;
@@ -315,7 +315,7 @@ extern "C" char* sub_140c2fc10(Struct_140c2fc10* fatPair /* src: GUESS (medium) 
             ((unsigned char*)agentState)[0xb] |= (unsigned char)(4 << i);
         }
         hkGskManifold_cleanup((unsigned char*)cache, (void**)fatPair->unk20, output->unk08);
-        entry[2] = cache->unk02;
+        entry[2] = cache->contactPointCount;
     }
 
     Struct_140c9a890* cin = (Struct_140c9a890*)fatPair->unk18;
@@ -323,23 +323,23 @@ extern "C" char* sub_140c2fc10(Struct_140c2fc10* fatPair /* src: GUESS (medium) 
     bool done = false;
     int gsk = 0;
     float sepW;
-    if (cfg->unk10 != 0) {
+    if (cfg->isContinuousEnabled != 0) {
         CdBody* ra = (CdBody*)fatPair->unk00;
         while (ra->parent)
             ra = ra->parent;
         CdBody* rb = (CdBody*)fatPair->unk08;
         while (rb->parent)
             rb = rb->parent;
-        float fb = ((Struct_140c2fc10_rb*)rb)->unk68;
-        float fa = ((Struct_140c2fc10_rb*)ra)->unk68;
+        float fb = ((Struct_140c2fc10_rb*)rb)->allowedPenetration;
+        float fa = ((Struct_140c2fc10_rb*)ra)->allowedPenetration;
         float x = fb < fa ? fb : fa;
         float w = ((float*)contactOut)[3];
-        float t2 = x * cfg->unk1C + w;
-        float t0 = x * cfg->unk18;
+        float t2 = x * cfg->minExtraFactor + w;
+        float t0 = x * cfg->minSeparationFactor;
         t2 = t2 < t0 ? t2 : t0;
         if (!(distAtT1 >= t2)) {
-            float t3 = x * cfg->unk2C + w;
-            float t1 = x * cfg->unk28;
+            float t3 = x * cfg->toiExtraFactor + w;
+            float t1 = x * cfg->toiSeparationFactor;
             t3 = t3 < t1 ? t3 : t1;
             havok_processToi((void***)fatPair, x, t2, t3, (unsigned char*)agentState, contactOut, (char*)output);
             sepW = ((float*)&sep)[3];
@@ -347,57 +347,57 @@ extern "C" char* sub_140c2fc10(Struct_140c2fc10* fatPair /* src: GUESS (medium) 
         }
     }
     sepW = ((float*)&sep)[3];
-    if (!(distAtT1 > cfg->unk0C) || (((unsigned char*)agentState)[0xb] & 0x10))
+    if (!(distAtT1 > cfg->processDistance) || (((unsigned char*)agentState)[0xb] & 0x10))
         goto L47;
     if (sepW >= cin->unk10)
         goto L47;
     ((float*)contactOut)[3] = distAtT1;
-    if (cache->unk02 == 0)
+    if (cache->contactPointCount == 0)
         goto L72;
     Expand(expanded, slots, entries, saved);
     {
         CdBody* A = (CdBody*)fatPair->unk00;
         CdBody* B = (CdBody*)fatPair->unk08;
-        float tol = ((Struct_140c2fc10_unk18*)fatPair->unk18)->unk10;
+        float tol = ((Struct_140c2fc10_unk18*)fatPair->unk18)->tolerance;
         gv.tol = tol;
         Struct_140c2fc10_shA* shA = (Struct_140c2fc10_shA*)A->shape;
         Struct_140c2fc10_shB* shB = (Struct_140c2fc10_shB*)B->shape;
         done = true;
-        gv.rA = shA->unk20;
-        gv.rB = shB->unk20;
+        gv.rA = shA->radius;
+        gv.rB = shB->radius;
         float s = (gv.rA + tol) + gv.rB;
         gv.normal = *contactOut;
         gv.sumSq = s * s;
-        if (cache->unk02) {
-            unsigned char nA = cache->unk00;
-            unsigned short* ids = (unsigned short*)&((Struct_140c2fc10_unk04_el*)(((Struct_140c2fc10_cache_2*)cache)->unk04))[(unsigned long long)cache->unk02];
+        if (cache->contactPointCount) {
+            unsigned char nA = cache->vertexCountA;
+            unsigned short* ids = (unsigned short*)&((Struct_140c2fc10_unk04_el*)(((Struct_140c2fc10_cache_2*)cache)->vertexIds))[(unsigned long long)cache->contactPointCount];
             (*(void (**)(char*, unsigned short*, unsigned, __m128*))(*(char**)shA + 0x78))((char*)shA, ids, nA, gv.v);
-            ToWorld(gv.v, (int)cache->unk00 - 1, (const __m128*)A->motion);
-            unsigned nA2 = cache->unk00;
+            ToWorld(gv.v, (int)cache->vertexCountA - 1, (const __m128*)A->motion);
+            unsigned nA2 = cache->vertexCountA;
             __m128* vb = &gv.v[nA2];
-            (*(void (**)(char*, unsigned short*, unsigned, __m128*))(*(char**)shB + 0x78))((char*)shB, ids + nA2, cache->unk01, vb);
-            ToWorld(vb, (int)cache->unk01 - 1, (const __m128*)B->motion);
+            (*(void (**)(char*, unsigned short*, unsigned, __m128*))(*(char**)shB + 0x78))((char*)shB, ids + nA2, cache->vertexCountB, vb);
+            ToWorld(vb, (int)cache->vertexCountB - 1, (const __m128*)B->motion);
         }
         gsk = hkGskManifold_verifyAndGetPoints((unsigned char*)cache, gv.v, 0, (__m128**)output, (int64_t)fatPair->unk20);
         if (gsk != 0 && (((unsigned char*)agentState)[0xb] & 0x80)) {
-            *(long long*)&output->unk00 += (long long)cache->unk02 * -0x30;
+            *(long long*)&output->unk00 += (long long)cache->contactPointCount * -0x30;
             sepW = ((float*)&sep)[3];
             goto L47;
         }
-        unsigned char nc = cache->unk02;
+        unsigned char nc = cache->contactPointCount;
         if (nc) {
             Struct_140c2fc10_m* m = (Struct_140c2fc10_m*)output->unk3090;
             if (m) {
-                *(char**)m->unk08 = (char*)output->unk00 - (long long)nc * 0x30;
-                *(char**)&m->unk08 += 8;
+                *(char**)m->nextPointSlot = (char*)output->unk00 - (long long)nc * 0x30;
+                *(char**)&m->nextPointSlot += 8;
             }
         }
         goto L72;
     }
 
 L47:
-    if (sepW >= ((Struct_140c2fc10_unk18*)fatPair->unk18)->unk10) {
-        if (cache->unk02)
+    if (sepW >= ((Struct_140c2fc10_unk18*)fatPair->unk18)->tolerance) {
+        if (cache->contactPointCount)
             hkGskManifold_cleanup((unsigned char*)cache, (void**)fatPair->unk20, output->unk08);
     } else {
         if (!done)
@@ -407,30 +407,30 @@ L47:
         int e1 = expanded[1];
         if (e0 || e1) {
             Struct_140c2fc10_b* b = (Struct_140c2fc10_b*)&rotDir;
-            b->unk00 = agentState->unk00;
-            b->unk08 = agentState->unk08;
+            b->gskCacheIds = agentState->gskCacheIds;
+            b->gskCacheCounts = agentState->gskCacheCounts;
             hdr = (unsigned char*)b;
             unsigned short* w = (unsigned short*)b;
             unsigned char cl;
             if (e0) {
                 w[0] = (1 - ((w[0] >> 7) & 1)) << 4;
-                cl = *(unsigned char*)&b->unk08;
+                cl = *(unsigned char*)&b->gskCacheCounts;
                 if (cl > 1) {
                     *(uint32_t*)b = 0x10;
                     if (cl == 3) {
                         cl = 2;
-                        *(unsigned char*)&b->unk08 = 2;
+                        *(unsigned char*)&b->gskCacheCounts = 2;
                         w[2] = w[3];
                     }
                 }
             } else {
-                cl = *(unsigned char*)&b->unk08;
+                cl = *(unsigned char*)&b->gskCacheCounts;
             }
             if (e1) {
                 w[cl] = (1 - ((w[cl] >> 7) & 1)) << 4;
                 if (((unsigned char*)b)[9] > 1) {
-                    w[*(unsigned char*)&b->unk08] = 0x10;
-                    w[*(unsigned char*)&b->unk08 + 1] = 0;
+                    w[*(unsigned char*)&b->gskCacheCounts] = 0x10;
+                    w[*(unsigned char*)&b->gskCacheCounts + 1] = 0;
                     unsigned char b9 = ((unsigned char*)b)[9];
                     ((unsigned char*)b)[9] = b9 == 3 ? 2 : b9;
                 }
@@ -449,8 +449,8 @@ L72:
             *slot = s;
         }
     }
-    entry[2] = cache->unk02;
+    entry[2] = cache->contactPointCount;
     MonEnd();
-    long long n = (long long)(int)(2 * (cache->unk00 + cache->unk01 + 4 * cache->unk02) + 4);
+    long long n = (long long)(int)(2 * (cache->vertexCountA + cache->vertexCountB + 4 * cache->contactPointCount) + 4);
     return (char*)agentState + ((n + 0x1b) & ~0xfLL);
 }

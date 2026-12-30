@@ -7,9 +7,9 @@ namespace {
 // Struct_14139bca0_a1_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14139bca0_a1_2 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long last;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long count;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14139bca0_a1_2) == 0x20, "Struct_14139bca0_a1_2 layout");
 }
@@ -17,7 +17,7 @@ static_assert(sizeof(Struct_14139bca0_a1_2) == 0x20, "Struct_14139bca0_a1_2 layo
 namespace {
 // Struct_14139bca0_a1_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14139bca0_a1_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char first[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char _pad_8[0x18];
 };
 static_assert(sizeof(Struct_14139bca0_a1_el) == 0x20, "Struct_14139bca0_a1_el layout");
@@ -73,10 +73,10 @@ struct ElemDeleter {
 }
 
 extern "C" char* sub_14139bca0(Struct_14139bca0_a1_el* list /* src: GUESS (low) */, char* rangeStart /* src: GUESS (low) */, char* rangeEnd /* src: GUESS (low) */) {
-    char* first = (char*)*(unsigned long long*)&list->unk00;
-    char* last = (char*)(((Struct_14139bca0_a1_2*)list)->unk08);
+    char* first = (char*)*(unsigned long long*)&list->first;
+    char* last = (char*)(((Struct_14139bca0_a1_2*)list)->last);
     if (first != last) {
-        size_t count = (((Struct_14139bca0_a1_2*)list)->unk18);
+        size_t count = (((Struct_14139bca0_a1_2*)list)->count);
         char* inlineBuf;
         char* base;
         if (count != 0) {
@@ -94,10 +94,10 @@ extern "C" char* sub_14139bca0(Struct_14139bca0_a1_el* list /* src: GUESS (low) 
         char* startPos = first + ((rangeStart - startBase) & ~31ULL);
         if (startPos != endPos) {
             last = (char*)std_Move(endPos, last, startPos);
-            std_Destroy_range_0x20(list, last, (void**)(((Struct_14139bca0_a1_2*)list)->unk08));
-            (((Struct_14139bca0_a1_2*)list)->unk08) = (uint64_t)last;
-            count = (((Struct_14139bca0_a1_2*)list)->unk18);
-            first = (char*)*(unsigned long long*)&list->unk00;
+            std_Destroy_range_0x20(list, last, (void**)(((Struct_14139bca0_a1_2*)list)->last));
+            (((Struct_14139bca0_a1_2*)list)->last) = (uint64_t)last;
+            count = (((Struct_14139bca0_a1_2*)list)->count);
+            first = (char*)*(unsigned long long*)&list->first;
         }
         char* resBase;
         if (count != 0) {
@@ -108,31 +108,31 @@ extern "C" char* sub_14139bca0(Struct_14139bca0_a1_el* list /* src: GUESS (low) 
         } else {
             resBase = inlineBuf;
         }
-        (((Struct_14139bca0_a1_2*)list)->unk18) = (last - first) >> 5;
+        (((Struct_14139bca0_a1_2*)list)->count) = (last - first) >> 5;
         return resBase + ((startPos - first) & ~31ULL);
     }
 
     char* inlineStart = (char*)((uint64_t*)list + 4);
-    char* pos = (char*)list[(((rangeStart - inlineStart) >> 5) + 1)].unk00;
-    if (rangeStart == inlineStart && rangeEnd == (char*)list[(((Struct_14139bca0_a1_2*)list)->unk18) + 1].unk00) {
+    char* pos = (char*)list[(((rangeStart - inlineStart) >> 5) + 1)].first;
+    if (rangeStart == inlineStart && rangeEnd == (char*)list[(((Struct_14139bca0_a1_2*)list)->count) + 1].first) {
         bnet_SmallVector_DestroyInline30_93de0(list);
-        (((Struct_14139bca0_a1_2*)list)->unk18) = 0;
+        (((Struct_14139bca0_a1_2*)list)->count) = 0;
     } else if (rangeStart != rangeEnd) {
         int64_t eraseCount = (rangeEnd - rangeStart) >> 5;
         Opaque_14139bca0_newEnd* newEnd = (Opaque_14139bca0_newEnd*)std_Move(
             pos + (eraseCount << 5),
-            list[(((Struct_14139bca0_a1_2*)list)->unk18) + 1].unk00,
+            list[(((Struct_14139bca0_a1_2*)list)->count) + 1].first,
             pos);
-        uint64_t count = (((Struct_14139bca0_a1_2*)list)->unk18);
-        if ((char*)newEnd != (char*)list[count + 1].unk00) {
+        uint64_t count = (((Struct_14139bca0_a1_2*)list)->count);
+        if ((char*)newEnd != (char*)list[count + 1].first) {
             ElemDeleter* cur = (ElemDeleter*)((Struct_14139bca0_newEnd*)newEnd)->unk10;
             do {
                 cur->destroy();
                 cur = (ElemDeleter*)((Struct_14139bca0_cur*)cur)->unk20;
-                count = (((Struct_14139bca0_a1_2*)list)->unk18);
+                count = (((Struct_14139bca0_a1_2*)list)->count);
             } while ((char*)cur != (char*)list + (count << 5) + 0x30);
         }
-        (((Struct_14139bca0_a1_2*)list)->unk18) = count - eraseCount;
+        (((Struct_14139bca0_a1_2*)list)->count) = count - eraseCount;
     }
     return pos;
 }

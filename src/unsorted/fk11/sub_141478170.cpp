@@ -8,16 +8,16 @@
 namespace {
 // Struct_141478170_a2_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141478170_a2_2 {
-    unsigned char unk00[0x21];          // 00  src: SHAPE (embedded object: address only)
+    unsigned char entitlementId[0x21];          // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char unk21[0xF];           // 21  src: SHAPE (embedded object: address only)
     unsigned char unk30[0x30];          // 30  src: SHAPE (embedded object: address only)
-    int unk60;                          // 60
+    int status;                          // 60  src: GUESS (medium)
     unsigned char _pad_64[0x4];
-    unsigned char unk68[0x70];          // 68  src: SHAPE (embedded object: address only)
-    unsigned char unkD8[0x110];         // D8  src: SHAPE (embedded object: address only)
-    unsigned char unk1E8[0x48];         // 1E8  src: SHAPE (embedded object: address only)
-    unsigned char unk230[0x1];          // 230  src: SHAPE (embedded object: address only)
-    unsigned char unk231[0x7];          // 231  src: SHAPE (embedded object: address only)
+    unsigned char businessId[0x70];          // 68  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char inGameId[0x110];         // D8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char categoryName[0x48];         // 1E8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char isConsumable[0x1];          // 230  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char isStackable[0x7];          // 231  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141478170_a2_2) == 0x238, "Struct_141478170_a2_2 layout");
 }
@@ -26,7 +26,7 @@ namespace {
 // Struct_141478170_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141478170_a2 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;           // 08
+    unsigned long long name;           // 08  src: GUESS (medium)
     unsigned long long unk10;           // 10
     unsigned long long unk18;           // 18
     unsigned long long unk20;           // 20
@@ -101,11 +101,11 @@ extern "C" void sub_141478170(char* jsonObject /* src: GUESS (low) */, Struct_14
         record->unk20 = 0;
         record->unk28 = 0;
         _ReadWriteBarrier();
-        record->unk10 = record->unk08;
-        init_str((char*)((Struct_141478170_a2_2*)record)->unk68);
+        record->unk10 = record->name;
+        init_str((char*)((Struct_141478170_a2_2*)record)->businessId);
         record->unkE0 = 0;
         record->unkE8 = 0;
-        init_str((char*)((Struct_141478170_a2_2*)record)->unk1E8);
+        init_str((char*)((Struct_141478170_a2_2*)record)->categoryName);
 
         if (FindJsonMemberDefault(jsonObject, "details", (char*)&details) == 0) {
             const char* det = details;
@@ -130,25 +130,25 @@ extern "C" void sub_141478170(char* jsonObject /* src: GUESS (low) */, Struct_14
                 ctx4.path = pathText;
 
                 if (bnet_Json_ReadNumberMember((void**)&ctx4, "id", (long long*)record, 0, 0) &&
-                    (unsigned char)ReadJsonEnum_38460(&ctx1.func, "status", (long long (*)(char*, char*))&bnet_Entitlements_ParseMode, &((Struct_141478170_a2_2*)record)->unk60, 0) &&
-                    ReadJsonString_389a0((char**)&ctx2, "name", &record->unk08, 0, 0) &&
-                    ReadJsonBool((void**)&ctx3, "stackable", (char*)((Struct_141478170_a2_2*)record)->unk231, 0, 0) &&
-                    ReadJsonBool((void**)&ctx3, "consumable", (char*)((Struct_141478170_a2_2*)record)->unk230, 0, 0) &&
-                    bnet_Json_ReadString_Required((char**)&ctx2, "category_name", ((Struct_141478170_a2_2*)record)->unk1E8, 0, 0)) {
+                    (unsigned char)ReadJsonEnum_38460(&ctx1.func, "status", (long long (*)(char*, char*))&bnet_Entitlements_ParseMode, &((Struct_141478170_a2_2*)record)->status, 0) &&
+                    ReadJsonString_389a0((char**)&ctx2, "name", &record->name, 0, 0) &&
+                    ReadJsonBool((void**)&ctx3, "stackable", (char*)((Struct_141478170_a2_2*)record)->isStackable, 0, 0) &&
+                    ReadJsonBool((void**)&ctx3, "consumable", (char*)((Struct_141478170_a2_2*)record)->isConsumable, 0, 0) &&
+                    bnet_Json_ReadString_Required((char**)&ctx2, "category_name", ((Struct_141478170_a2_2*)record)->categoryName, 0, 0)) {
                     ctx1.func = nullptr;
                     ctx1.json = nullptr;
                     if (bnet_JsonNode_ReadStringView((void*)det, "business_id", (unsigned long long*)&ctx1) == 0)
-                        UnescapeJsonText_06b80(&ctx1.func, ((Struct_141478170_a2_2*)record)->unk68, 0, 0);
-                    ReadJsonString_38650(&ctx2.func, "in_game_id", (char*)((Struct_141478170_a2_2*)record)->unkD8, 1, 1);
+                        UnescapeJsonText_06b80(&ctx1.func, ((Struct_141478170_a2_2*)record)->businessId, 0, 0);
+                    ReadJsonString_38650(&ctx2.func, "in_game_id", (char*)((Struct_141478170_a2_2*)record)->inGameId, 1, 1);
                 }
             }
         }
     } else if (type == 1) {
         memset(((Struct_141478170_a2_2*)record)->unk21, 0, 0xB7);
         _ReadWriteBarrier();
-        init_str((char*)((Struct_141478170_a2_2*)record)->unk00);
+        init_str((char*)((Struct_141478170_a2_2*)record)->entitlementId);
         init_str((char*)((Struct_141478170_a2_2*)record)->unk30);
-        init_str((char*)((Struct_141478170_a2_2*)record)->unk68);
+        init_str((char*)((Struct_141478170_a2_2*)record)->businessId);
         if (FindJsonMemberDefault(jsonObject, "details", (char*)&details) == 0 && *(const int*)details != 6)
             ConvertCurrencyInfo_4b3e0(details, (long long*)record, errorOut, pathText);
     }

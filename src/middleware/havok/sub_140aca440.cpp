@@ -15,7 +15,7 @@ namespace {
 // Struct_140aca440_unk80: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140aca440_unk80 {
     unsigned char _pad_0[0x50];
-    char* unk50;  // 50
+    char* setup;  // 50  src: GUESS (medium)
 };
 }
 
@@ -23,7 +23,7 @@ namespace {
 // Struct_140aca440_inOut_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140aca440_inOut_b {
     unsigned char _pad_0[0x50];
-    char* unk50;  // 50
+    char* setup;  // 50  src: GUESS (medium)
 };
 }
 
@@ -31,7 +31,7 @@ namespace {
 // Struct_140aca440_x50: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140aca440_x50 {
     unsigned char _pad_0[0x20];
-    char* unk20;  // 20
+    char* animationSkeleton;  // 20  src: GUESS (medium)
 };
 }
 
@@ -39,7 +39,7 @@ namespace {
 // Struct_140aca440_inOut: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140aca440_inOut {
     unsigned char _pad_0[0x50];
-    char* unk50;  // 50
+    char* setup;  // 50  src: GUESS (medium)
 };
 }
 
@@ -47,8 +47,8 @@ namespace {
 // Struct_140aca440_outputHeader: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140aca440_outputHeader {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x10];          // 10
-    unsigned char unk20[0x8];           // 20
+    unsigned char rotation[0x10];          // 10  src: GUESS (medium)
+    unsigned char scale[0x8];           // 20  src: GUESS (medium)
 };
 }
 
@@ -56,7 +56,7 @@ namespace {
 // Struct_140aca440_pA3_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140aca440_pA3_b {
     unsigned char _pad_0[0x20];
-    float unk20;  // 20
+    float scale;  // 20  src: GUESS (medium)
 };
 }
 
@@ -64,8 +64,8 @@ namespace {
 // Struct_140aca440_secondHeader: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140aca440_secondHeader {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x10];          // 10
-    unsigned char unk20[0x8];           // 20
+    unsigned char rotation[0x10];          // 10  src: GUESS (medium)
+    unsigned char scale[0x8];           // 20  src: GUESS (medium)
 };
 }
 
@@ -73,7 +73,7 @@ namespace {
 // Struct_140aca440_unk40: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140aca440_unk40 {
     unsigned char _pad_0[0x30];
-    int unk30;  // 30
+    int boneCount;  // 30  src: GUESS (medium)
 };
 }
 
@@ -81,7 +81,7 @@ namespace {
 // Struct_140aca440_x50_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140aca440_x50_b {
     unsigned char _pad_0[0x28];
-    void* unk28;  // 28
+    void* ragdollToAnimationMapper;  // 28  src: GUESS (medium)
 };
 }
 
@@ -89,7 +89,7 @@ namespace {
 // Struct_140aca440_v40: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140aca440_v40 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char scale[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140aca440_v40) == 0x28, "Struct_140aca440_v40 layout");
 }
@@ -98,9 +98,9 @@ namespace {
 // Struct_140aca440_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140aca440_a1 {
     unsigned char _pad_0[0x50];
-    unsigned short unk50;               // 50
-    unsigned short unk52;               // 52
-    unsigned short unk54;               // 54
+    unsigned short firstMatchBone;               // 50  src: GUESS (low)
+    unsigned short secondMatchBone;               // 52  src: GUESS (low)
+    unsigned short thirdMatchBone;               // 54  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140aca440_a1) == 0x56, "Struct_140aca440_a1 layout");
 }
@@ -109,7 +109,7 @@ namespace {
 // Struct_140aca440_unk88: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140aca440_unk88 {
     unsigned char _pad_0[0x40];
-    char* unk40;  // 40
+    char* skeleton;  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140aca440_unk88) == 0x48, "Struct_140aca440_unk88 layout");
 }
@@ -118,9 +118,9 @@ namespace {
 // Struct_140aca440_pA3: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140aca440_pA3 {
     unsigned char _pad_0[0x14];
-    short unk14;  // 14
+    short rootTransformOffset;  // 14  src: GUESS (medium)
     unsigned char _pad_16[0x1E];
-    short unk34;  // 34
+    short poseOffset;  // 34  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140aca440_pA3) == 0x36, "Struct_140aca440_pA3 layout");
 }
@@ -147,7 +147,7 @@ namespace {
 // Struct_140aca440_v16: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140aca440_v16 {
     unsigned char _pad_0[0x30];
-    int unk30;  // 30
+    int boneCount;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140aca440_v16) == 0x34, "Struct_140aca440_v16 layout");
 }
@@ -165,9 +165,9 @@ namespace {
 // Struct_140aca440_v27: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140aca440_v27 {
     unsigned char _pad_0[0x30];
-    void* unk30;  // 30
+    void* animationToRagdollMapper;  // 30  src: GUESS (medium)
     unsigned char _pad_38[0x8];
-    Struct_140aca440_v27_unk40* unk40;  // 40
+    Struct_140aca440_v27_unk40* matchingParams;  // 40  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140aca440_v27) == 0x48, "Struct_140aca440_v27 layout");
 }
@@ -191,11 +191,11 @@ namespace {
 // Struct_140aca440_v84: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140aca440_v84 {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* parentIndices;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x10];
     int numTransforms;  // 30  src: GUESS (low)
     unsigned char _pad_34[0x4];
-    void* unk38;  // 38
+    void* referencePose;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140aca440_v84) == 0x40, "Struct_140aca440_v84 layout");
 }
@@ -294,22 +294,22 @@ extern "C" void sub_140aca440(
     int thirdBone /* src: GUESS (medium) */) {
     int unk50 = firstBone;
     if (unk50 == -1) {
-        unk50 = (int16_t)(((Struct_140aca440_a1*)self)->unk50);
+        unk50 = (int16_t)(((Struct_140aca440_a1*)self)->firstMatchBone);
         firstBone = unk50;
     }
     int unk52 = secondBone;
     if (unk52 == -1) {
-        unk52 = (int16_t)(((Struct_140aca440_a1*)self)->unk52);
+        unk52 = (int16_t)(((Struct_140aca440_a1*)self)->secondMatchBone);
     }
     int unk54 = thirdBone;
     if (unk54 == -1) {
-        unk54 = (int16_t)(((Struct_140aca440_a1*)self)->unk54);
+        unk54 = (int16_t)(((Struct_140aca440_a1*)self)->thirdMatchBone);
         thirdBone = unk54;
     }
 
     int unk32 = 0;
     uint32_t numBones = 0;
-    Struct_140aca440_v16* animationSkeletonData = (Struct_140aca440_v16*)((Struct_140aca440_x50*)(((Struct_140aca440_unk80*)self->unk80)->unk50))->unk20;
+    Struct_140aca440_v16* animationSkeletonData = (Struct_140aca440_v16*)((Struct_140aca440_x50*)(((Struct_140aca440_unk80*)self->unk80)->setup))->animationSkeleton;
     hkaSkeleton* skeleton = (hkaSkeleton*)animationSkeletonData;
 
     // retail keeps tempArray at [rsp+0x40] (16-aligned) and reuses it as the hkQsTransform out-buffer of
@@ -319,22 +319,22 @@ extern "C" void sub_140aca440(
     __declspec(align(16)) char storage[0x30];  // retail [rsp+0xa0]
 
     if (matchesPose && unk50 != -1 && unk52 != -1 && unk54 != -1 && sub_140ac6af0(self) && sub_140ac6b20(self)) {
-        int unk30 = animationSkeletonData->unk30;
+        int unk30 = animationSkeletonData->boneCount;
         int32_t partialBytes = (0x30 * unk30 + 0x7F) & ~0x7F;
         void* partialModel = lifoAlloc(hkMemoryRouter_s_memoryRouter, partialBytes, hkLifoAllocator_allocateFromNewSlab);
 
         hkbLodUtils_computeFullPoseModelFromPartialPoseLocal_d8670((char**)object, animationSkeletonData, partialModel);
 
-        Struct_140aca440_v84* unk40 = (Struct_140aca440_v84*)((Struct_140aca440_unk88*)self->unk88)->unk40;
+        Struct_140aca440_v84* unk40 = (Struct_140aca440_v84*)((Struct_140aca440_unk88*)self->unk88)->skeleton;
         int numTransforms = unk40->numTransforms;
         int32_t allocatedBytes = (0x30 * numTransforms + 0x7F) & ~0x7F;
         void* modelPose = lifoAlloc(hkMemoryRouter_s_memoryRouter, allocatedBytes, hkLifoAllocator_allocateFromNewSlab);
 
-        hkaSkeletonUtils_transformLocalPoseToModelPose(numTransforms, unk40->unk18, (long long)unk40->unk38, (__int64)modelPose);
+        hkaSkeletonUtils_transformLocalPoseToModelPose(numTransforms, unk40->parentIndices, (long long)unk40->referencePose, (__int64)modelPose);
 
-        Struct_140aca440_v27* characterSetup = (Struct_140aca440_v27*)((Struct_140aca440_inOut*)(*inOut))->unk50;
-        hkaSkeletonMapper_mapPose_ecaa0(characterSetup->unk30, partialModel, unk40->unk38, modelPose, 2);
-        hkaPoseMatchingUtility_ctor(&tempArray, firstBone, unk52, thirdBone, &characterSetup->unk40->unk30);
+        Struct_140aca440_v27* characterSetup = (Struct_140aca440_v27*)((Struct_140aca440_inOut*)(*inOut))->setup;
+        hkaSkeletonMapper_mapPose_ecaa0(characterSetup->animationToRagdollMapper, partialModel, unk40->referencePose, modelPose, 2);
+        hkaPoseMatchingUtility_ctor(&tempArray, firstBone, unk52, thirdBone, &characterSetup->matchingParams->unk30);
         void* cachedPointer = sub_140ac6cc0(self);
         sub_140bf55d0(&tempArray, modelPose, cachedPointer, storage, &transform);
 
@@ -348,8 +348,8 @@ extern "C" void sub_140aca440(
         Struct_140ad84b0* outputHeader = *object;
         intptr_t unk14 = (int16_t)(short)outputHeader->unk14;
         *(__m128*)((char*)outputHeader + unk14) = transform.v[0];
-        *(__m128*)&((Struct_140aca440_outputHeader*)((char*)outputHeader + unk14))->unk10[0] = transform.v[1];
-        *(__m128*)&((Struct_140aca440_outputHeader*)((char*)outputHeader + unk14))->unk20[0] = transform.v[2];
+        *(__m128*)&((Struct_140aca440_outputHeader*)((char*)outputHeader + unk14))->rotation[0] = transform.v[1];
+        *(__m128*)&((Struct_140aca440_outputHeader*)((char*)outputHeader + unk14))->scale[0] = transform.v[2];
 
         lifoFree(hkMemoryRouter_s_memoryRouter, modelPose, allocatedBytes, hkLifoAllocator_slowBlockFree);
         lifoFree(hkMemoryRouter_s_memoryRouter, partialModel, partialBytes, hkLifoAllocator_slowBlockFree);
@@ -357,7 +357,7 @@ extern "C" void sub_140aca440(
 
     if (sub_140ac6af0(self) && self->unk56 == 4) {
         Struct_140aca440_pA3* pA3 = (Struct_140aca440_pA3*)*object;
-        float f = ((Struct_140aca440_pA3_b*)((char*)pA3 + pA3->unk14))->unk20;
+        float f = ((Struct_140aca440_pA3_b*)((char*)pA3 + pA3->rootTransformOffset))->scale;
         __m128 scaleVec = _mm_set_ss(f);
         hkaRagdollInstance_ComposeBoneWorldTransform((char*)self->unk88, 0, (__m128*)&tempArray);
         hkbRagdollDriver_scaleTransf(nullptr, &tempArray, &transform);
@@ -366,7 +366,7 @@ extern "C" void sub_140aca440(
         intptr_t unk14 = (int16_t)(short)secondHeader->unk14;
         *(__m128*)((char*)secondHeader + unk14) = transform.v[0];
         *(__m128*)((char*)secondHeader + unk14 + 0x10) = middleRow;
-        *(__m128*)&((Struct_140aca440_secondHeader*)((char*)secondHeader + unk14))->unk20[0] = _mm_shuffle_ps(scaleVec, scaleVec, 0);
+        *(__m128*)&((Struct_140aca440_secondHeader*)((char*)secondHeader + unk14))->scale[0] = _mm_shuffle_ps(scaleVec, scaleVec, 0);
     }
 
     Struct_140ad84b0* reloadedHeader = *object;
@@ -382,7 +382,7 @@ extern "C" void sub_140aca440(
     intptr_t remaining = unk32;
     if (unk32 > 0) {
         __m128* dst = savedScales;
-        const __m128* src = (const __m128*)&posePointer->unk20;
+        const __m128* src = (const __m128*)&posePointer->scale;
         intptr_t count = remaining;
         do {
             __m128 val = *src;
@@ -392,7 +392,7 @@ extern "C" void sub_140aca440(
         } while (count);
     }
 
-    int ragdollBoneCount = *(int32_t*)&((Struct_140aca440_unk40*)(((Struct_140aca440_unk88*)self->unk88)->unk40))->unk30;
+    int ragdollBoneCount = *(int32_t*)&((Struct_140aca440_unk40*)(((Struct_140aca440_unk88*)self->unk88)->skeleton))->boneCount;
     int32_t ragdollBytes = (0x30 * ragdollBoneCount + 0x7F) & ~0x7F;
     void* retargeted = lifoAlloc(hkMemoryRouter_s_memoryRouter, ragdollBytes, hkLifoAllocator_allocateFromNewSlab);
 
@@ -405,7 +405,7 @@ extern "C" void sub_140aca440(
     void* poseWorld = lifoAlloc(hkMemoryRouter_s_memoryRouter, worldPoseBytes, hkLifoAllocator_allocateFromNewSlab);
 
     hkbLodUtils_computeFullPoseModelFromPartialPoseLocal_d8670((char**)object, skeleton, poseWorld);
-    hkbGeneratorOutputUtils_setPoseLocalSpaceMapped(retargeted, (char**)object, ((Struct_140aca440_x50_b*)(((Struct_140aca440_inOut_b*)(*inOut))->unk50))->unk28, poseWorld);
+    hkbGeneratorOutputUtils_setPoseLocalSpaceMapped(retargeted, (char**)object, ((Struct_140aca440_x50_b*)(((Struct_140aca440_inOut_b*)(*inOut))->setup))->ragdollToAnimationMapper, poseWorld);
 
     float unkB4, unkB8;
     if (usesPrevious &&
@@ -421,23 +421,23 @@ extern "C" void sub_140aca440(
         float maxVal = _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(value0), _mm_set_ss(value1)));
         float t = kFloat_1_copy10 - maxVal;
         Struct_140aca440_pA3* pA3 = (Struct_140aca440_pA3*)*object;
-        hkaSkeletonUtils_blendPoses(numBones, (long long)poseA, (long long)((char*)pA3 + pA3->unk34), t, poseOut);
+        hkaSkeletonUtils_blendPoses(numBones, (long long)poseA, (long long)((char*)pA3 + pA3->poseOffset), t, poseOut);
 
         pA3 = (Struct_140aca440_pA3*)*object;
-        hkString_memCpy((char*)pA3 + pA3->unk34, (char*)poseOut, (char*)(uintptr_t)(0x30 * numBones));
+        hkString_memCpy((char*)pA3 + pA3->poseOffset, (char*)poseOut, (char*)(uintptr_t)(0x30 * numBones));
 
         lifoFree(hkMemoryRouter_s_memoryRouter, poseOut, blendBytes, hkLifoAllocator_slowBlockFree);
         lifoFree(hkMemoryRouter_s_memoryRouter, poseA, worldPoseBytes, hkLifoAllocator_slowBlockFree);
     } else {
         Struct_140aca440_pA3* pA3 = (Struct_140aca440_pA3*)*object;
-        hkaSkeletonUtils_transformModelPoseToLocalPose(numBones, skeleton->parentIndices.data, poseWorld, (long long)((char*)pA3 + pA3->unk34));
+        hkaSkeletonUtils_transformModelPoseToLocalPose(numBones, skeleton->parentIndices.data, poseWorld, (long long)((char*)pA3 + pA3->poseOffset));
     }
 
     hkbGeneratorOutput_setAllPoseBonesValid((char**)object);
 
     if (remaining > 0) {
         const __m128* src = savedScales;
-        __m128* dst = (__m128*)&posePointer->unk20;
+        __m128* dst = (__m128*)&posePointer->scale;
         do {
             __m128 val = *src++;
             *dst = val;

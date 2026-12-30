@@ -9,31 +9,31 @@ namespace {
 // Struct_1413e4240_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413e4240_a1 {
     unsigned char _pad_0[0x11];
-    unsigned char unk11;  // 11
+    unsigned char isNotified;  // 11  src: GUESS (low)
     unsigned char _pad_12[0x6];
-    unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
-    void* unk20;                        // 20
-    void* unk28;                        // 28
+    unsigned char pendingTasks[0x8];           // 18  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    void* tasksBegin;                        // 20  src: GUESS (medium)
+    void* tasksEnd;                        // 28  src: GUESS (medium)
     unsigned char _pad_30[0x8];
-    long long unk38;                    // 38
-    unsigned char unk40[0xA0];          // 40  src: SHAPE (embedded object: address only)
-    unsigned char unkE0[0xA0];          // E0  src: SHAPE (embedded object: address only)
-    char* unk180;                       // 180
-    char* unk188;                       // 188
+    long long taskCount;                    // 38  src: GUESS (medium)
+    unsigned char inlineTasks[0xA0];          // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char lock[0xA0];          // E0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    char* connectionsBegin;                       // 180  src: GUESS (medium)
+    char* connectionsEnd;                       // 188  src: GUESS (medium)
     unsigned char _pad_190[0x8];
-    long long unk198;                   // 198
-    unsigned char unk1A0[0x82B0];       // 1A0  src: SHAPE (embedded object: address only)
+    long long connectionCount;                   // 198  src: GUESS (medium)
+    unsigned char inlineConnections[0x82B0];       // 1A0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     void* unk8450;                      // 8450
     unsigned char unk8458;              // 8458
     unsigned char _pad_8459[0x7];
     unsigned char unk8460[0x8];         // 8460  src: SHAPE (embedded object: address only)
     unsigned char unk8468[0x8];         // 8468  src: SHAPE (embedded object: address only)
-    unsigned char unk8470;              // 8470
+    unsigned char isStopRequested;              // 8470  src: GUESS (low)
     unsigned char _pad_8471[0x7];
-    unsigned int unk8478;  // 8478
+    unsigned int errorStatus;  // 8478  src: GUESS (low)
     unsigned char _pad_847C[0x4];
     unsigned long long errorCode;         // 8480  src: GUESS (low)
-    unsigned char unk8488[0x10];        // 8488  src: SHAPE (embedded object: address only)
+    unsigned char errorText[0x10];        // 8488  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char unk8498[0x8];         // 8498  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1413e4240_a1) == 0x84A0, "Struct_1413e4240_a1 layout");
@@ -43,8 +43,8 @@ namespace {
 // Struct_1413e4240_str: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413e4240_str {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;           // 08
-    char unk10;                         // 10
+    unsigned long long length;           // 08  src: GUESS (low)
+    char chars;                         // 10  src: GUESS (low)
     unsigned char _pad_11[0x7];
 };
 static_assert(sizeof(Struct_1413e4240_str) == 0x18, "Struct_1413e4240_str layout");
@@ -55,7 +55,7 @@ namespace {
 struct Struct_1413e4240_v8 {
     unsigned char _pad_0[0x8];
     void* unk08;                        // 08
-    unsigned char unk10;                // 10
+    unsigned char isStarted;                // 10  src: GUESS (medium)
     unsigned char _pad_11[0x7];
 };
 static_assert(sizeof(Struct_1413e4240_v8) == 0x18, "Struct_1413e4240_v8 layout");
@@ -111,37 +111,37 @@ __forceinline void PushItem(char* base, Holder&& h) {
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_1413e4240(Struct_1413e4240_a1* self /* src: GUESS (medium) */) {
-    if (!self->unk11) {
+    if (!self->isNotified) {
         void* v2 = (*(void* (**)(char*))(*(char**)self + 0x40))((char*)self);
-        long long v3 = self->unk38;
+        long long v3 = self->taskCount;
         long long c = (*(long long (**)(void*))(*(char**)v2 + 0x28))(v2);
         if (c + v3 == 0) {
             void* f = self->unk8450;
             Holder h;
             (*(void (**)(void*, Holder*, unsigned int))(*(void**)f))(f, &h, self->unk8458);
             if (h.obj) {
-                PushItem((char*)&self->unk18, static_cast<Holder&&>(h));
+                PushItem((char*)&self->pendingTasks, static_cast<Holder&&>(h));
             }
         }
     }
 
     {
-        LockGuard lg((char*)&self->unkE0);
+        LockGuard lg((char*)&self->lock);
         bnet_TaskList_TakeNewTasks_Thunk(self);
     }
 
-    void** v4 = (void**)self->unk20;
-    void** last = (void**)self->unk28;
-    void** begin = (v4 == last) ? (void**)&self->unk40 : v4;
-    void** v7 = ((v4 == last) ? (void**)&self->unk40 : v4) + 2 * self->unk38;
+    void** v4 = (void**)self->tasksBegin;
+    void** last = (void**)self->tasksEnd;
+    void** begin = (v4 == last) ? (void**)&self->inlineTasks : v4;
+    void** v7 = ((v4 == last) ? (void**)&self->inlineTasks : v4) + 2 * self->taskCount;
 
     if (begin != v7) {
-        void** p = (v4 == last) ? (void**)&self->unk40 : v4;
+        void** p = (v4 == last) ? (void**)&self->inlineTasks : v4;
         Struct_1413e4240_v8* task = (Struct_1413e4240_v8*)*p;
         if (!(*(bool (**)(char*))(*(char**)task + 0x30))((char*)task)) {
-            if (!task->unk10) {
+            if (!task->isStarted) {
                 (*(void (**)(char*))(*(char**)task + 0x10))((char*)task);
-                _InterlockedExchange8((volatile char*)&task->unk10, 1);
+                _InterlockedExchange8((volatile char*)&task->isStarted, 1);
             }
             (*(void (**)(char*))(*(char**)task + 0x18))((char*)task);
         }
@@ -153,31 +153,31 @@ extern "C" void sub_1413e4240(Struct_1413e4240_a1* self /* src: GUESS (medium) *
 
     (*(void (**)(char*))(*(char**)self + 0x38))((char*)self);
 
-    if (self->unk8470) {
-        if (!_InterlockedExchange8((volatile char*)&self->unk11, 1)) {
+    if (self->isStopRequested) {
+        if (!_InterlockedExchange8((volatile char*)&self->isNotified, 1)) {
             (*(void (**)(char*))(*(char**)self + 0x20))((char*)self);
         }
     }
 
     unsigned long long errorCode = self->errorCode;
     if (errorCode) {
-        sub_1413e3870((char*)&self->unk8460, self->unk8478, errorCode, (char*)&self->unk8498);
+        sub_1413e3870((char*)&self->unk8460, self->errorStatus, errorCode, (char*)&self->unk8498);
         char buf[0x218];
         memset(buf, 0, sizeof(buf));
         _ReadWriteBarrier();
-        self->unk8478 = 0;
+        self->errorStatus = 0;
         self->errorCode = 0;
-        Struct_1413e4240_str* str = (Struct_1413e4240_str*)&self->unk8488;
-        str->unk08 = 0;
-        str->unk10 = 0;
+        Struct_1413e4240_str* str = (Struct_1413e4240_str*)&self->errorText;
+        str->length = 0;
+        str->chars = 0;
         FixedString_Append_47460((char*)str, buf + 0x20, 0);
     }
 
     if ((*(bool (**)(char*))(*(char**)self + 0x30))((char*)self)) {
-        char* b0 = self->unk180;
-        char* b1 = self->unk188;
-        char* cur = (b0 == b1) ? (char*)&self->unk1A0 : b0;
-        char* end = ((b0 == b1) ? (char*)&self->unk1A0 : b0) + 0x680 * self->unk198;
+        char* b0 = self->connectionsBegin;
+        char* b1 = self->connectionsEnd;
+        char* cur = (b0 == b1) ? (char*)&self->inlineConnections : b0;
+        char* end = ((b0 == b1) ? (char*)&self->inlineConnections : b0) + 0x680 * self->connectionCount;
         for (; cur != end; cur += 0x680) {
             HttpConnection_Close(cur + 0x448);
         }

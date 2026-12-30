@@ -11,7 +11,7 @@ namespace {
 // Struct_140e052a0_unk68: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e052a0_unk68 {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* renderer;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e052a0_unk68) == 0x20, "Struct_140e052a0_unk68 layout");
 }
@@ -28,15 +28,15 @@ static_assert(sizeof(Struct_140e052a0_v9) == 0x20, "Struct_140e052a0_v9 layout")
 namespace {
 // Struct_140e052a0_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e052a0_a2 {
-    void* unk00;                        // 00
-    float unk08;                        // 08
-    float unk0C;                        // 0C
-    float unk10;                        // 10
-    float unk14;                        // 14
+    void* texture;                        // 00  src: GUESS (medium)
+    float scaleX;                        // 08  src: GUESS (medium)
+    float shearX;                        // 0C  src: GUESS (medium)
+    float translateX;                        // 10  src: GUESS (medium)
+    float shearY;                        // 14  src: GUESS (medium)
     float scaledShear;                        // 18  src: GUESS (low)
-    float unk1C;                        // 1C
-    int unk20;                          // 20
-    int unk24;                          // 24
+    float translateY;                        // 1C  src: GUESS (medium)
+    int isClamped;                          // 20  src: GUESS (low)
+    int isSmoothed;                          // 24  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e052a0_a2) == 0x28, "Struct_140e052a0_a2 layout");
 }
@@ -52,7 +52,7 @@ extern "C" char sub_140e052a0(GFxFillStyle* self, Struct_140e052a0_a2* ptexture,
     float matrix[6];  // rsp+0x30 matrix (identity, then fill matrix from the record)
     int imageRect[4];  // rsp+0x20 vtable +0x28 output (origin x, y, ...)
     float m[6];  // rsp+0x48 scale matrix {a4,0,0,0,a4,0}
-    void* unk18 = ((Struct_140e052a0_unk68*)(void*)object->pRenderConfig)->unk18;
+    void* unk18 = ((Struct_140e052a0_unk68*)(void*)object->pRenderConfig)->renderer;
     GFxMatrix2D_SetIdentity(matrix);
     Struct_140e052a0_v9* resource;
     if (self->pImage != 0 || (resource = (Struct_140e052a0_v9*)self->unk18) == 0) {
@@ -87,33 +87,33 @@ extern "C" char sub_140e052a0(GFxFillStyle* self, Struct_140e052a0_a2* ptexture,
     matrix[4] = self->unk30;
     if (s9gImgAdjust) GMatrix2D_Append(matrix, s9gImgAdjust);
     (*(void (**)(void*, int*))((char*)*imageInfo + 0x28))(imageInfo, imageRect);
-    ptexture->unk00 = unk00;
-    GMatrix2D_SetInverse(&ptexture->unk08, matrix);
+    ptexture->texture = unk00;
+    GMatrix2D_SetInverse(&ptexture->scaleX, matrix);
     m[0] = scaleMultiplier;
     m[1] = 0.0f;
     m[2] = 0.0f;
     m[3] = 0.0f;
     m[4] = scaleMultiplier;
     m[5] = 0.0f;
-    GMatrix2D_Prepend(&ptexture->unk08, m);
-    float x0 = (float)imageRect[0] + ptexture->unk10;
-    float x1 = (float)imageRect[1] + ptexture->unk1C;
-    ptexture->unk10 = x0;
-    ptexture->unk1C = x1;
+    GMatrix2D_Prepend(&ptexture->scaleX, m);
+    float x0 = (float)imageRect[0] + ptexture->translateX;
+    float x1 = (float)imageRect[1] + ptexture->translateY;
+    ptexture->translateX = x0;
+    ptexture->translateY = x1;
     float inverseHeight = 1.0f / (float)(*(unsigned (**)(void*))((char*)*imageInfo + 0x10))(imageInfo);
     float imageWidth = (*(unsigned (**)(void*))((char*)*imageInfo + 0x08))(imageInfo);
     float inv = 1.0f / imageWidth;
-    float unk0C = inv * ptexture->unk0C;
-    float unk10 = inv * ptexture->unk10;
-    ptexture->unk08 = inv * ptexture->unk08;
-    float unk14 = inverseHeight * ptexture->unk14;
-    ptexture->unk0C = unk0C;
+    float unk0C = inv * ptexture->shearX;
+    float unk10 = inv * ptexture->translateX;
+    ptexture->scaleX = inv * ptexture->scaleX;
+    float unk14 = inverseHeight * ptexture->shearY;
+    ptexture->shearX = unk0C;
     float scaledShear = inverseHeight * ptexture->scaledShear;
-    ptexture->unk1C = inverseHeight * ptexture->unk1C;
-    ptexture->unk14 = unk14;
+    ptexture->translateY = inverseHeight * ptexture->translateY;
+    ptexture->shearY = unk14;
     ptexture->scaledShear = scaledShear;
-    ptexture->unk10 = unk10;
-    ptexture->unk20 = unk20;
-    ptexture->unk24 = unk24;
+    ptexture->translateX = unk10;
+    ptexture->isClamped = unk20;
+    ptexture->isSmoothed = unk24;
     return 1;
 }

@@ -37,7 +37,7 @@ namespace {
 // Struct_140f6b170_accumArray_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f6b170_accumArray_el {
     unsigned char _pad_0[0x4];
-    unsigned char unk04[0x4];  // 04  src: SHAPE (embedded object: address only)
+    unsigned char deltaTransform[0x4];  // 04  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char _pad_8[0x60];
 };
 static_assert(sizeof(Struct_140f6b170_accumArray_el) == 0x68, "Struct_140f6b170_accumArray_el layout");
@@ -57,11 +57,11 @@ namespace {
 // Struct_140f6b170_kValue: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f6b170_kValue {
     unsigned char _pad_0[0x4];
-    int unk04;                          // 04
-    int unk08;                          // 08
-    float unk0C;                        // 0C
+    int translateY;                          // 04  src: GUESS (low)
+    int translateZ;                          // 08  src: GUESS (low)
+    float rotation;                        // 0C  src: GUESS (low)
     unsigned char _pad_10[0xC];
-    float unk1C;  // 1C
+    float scale;  // 1C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f6b170_kValue) == 0x20, "Struct_140f6b170_kValue layout");
 }
@@ -69,13 +69,13 @@ static_assert(sizeof(Struct_140f6b170_kValue) == 0x20, "Struct_140f6b170_kValue 
 namespace {
 // Struct_140f6b170_v3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f6b170_v3 {
-    float unk00;                        // 00
-    int unk04;                          // 04
-    int unk08;                          // 08
-    unsigned char unk0C[0x4];           // 0C  src: SHAPE (embedded object: address only)
-    float unk10;                        // 10
+    float translateX;                        // 00  src: GUESS (medium)
+    int translateY;                          // 04  src: GUESS (low)
+    int translateZ;                          // 08  src: GUESS (low)
+    unsigned char rotation[0x4];           // 0C  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    float rotationX;                        // 10  src: GUESS (low)
     unsigned char _pad_14[0x8];
-    float unk1C;  // 1C
+    float scale;  // 1C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f6b170_v3) == 0x20, "Struct_140f6b170_v3 layout");
 }
@@ -141,11 +141,11 @@ namespace {
 // Struct_140f6b170_v6: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140f6b170_v6 {
     int unk00;                          // 00
-    int unk04;                          // 04
-    int unk08;                          // 08
-    float unk0C;                        // 0C
+    int translateY;                          // 04  src: GUESS (low)
+    int translateZ;                          // 08  src: GUESS (low)
+    float rotation;                        // 0C  src: GUESS (low)
     unsigned char _pad_10[0xC];
-    float unk1C;  // 1C
+    float scale;  // 1C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f6b170_v6) == 0x20, "Struct_140f6b170_v6 layout");
 }
@@ -471,24 +471,24 @@ char NiBlendAccumTransformInterpolator::GetValue(void* kValue /* name src: FO4_P
     Struct_140f6b170_v3* accumTransform = (Struct_140f6b170_v3*)&this->accumulatedTransformValueTranslate.x;
     unsigned negbits = 0xFF7FFFFFu;
     float neg = *(float*)&negbits;
-    if (accumTransform->unk1C == neg && accumTransform->unk10 == neg && accumTransform->unk00 == neg)
+    if (accumTransform->scale == neg && accumTransform->rotationX == neg && accumTransform->translateX == neg)
         return 0;
     if (this->interpCount == 1) {
         char local[40];
         Struct_140f6b170_v6* hierResult = (Struct_140f6b170_v6*)NiQuatTransform_HierApply(accumTransform, local,
-                                                                                  ((Struct_140f6b170_accumArray_el*)this->accumArray)[(unsigned)this->singleIdx].unk04);
+                                                                                  ((Struct_140f6b170_accumArray_el*)this->accumArray)[(unsigned)this->singleIdx].deltaTransform);
         *(int*)kValue = hierResult->unk00;
-        ((Struct_140f6b170_kValue*)kValue)->unk04 = hierResult->unk04;
-        ((Struct_140f6b170_kValue*)kValue)->unk08 = hierResult->unk08;
-        _mm_storeu_ps(&((Struct_140f6b170_kValue*)kValue)->unk0C, _mm_loadu_ps(&hierResult->unk0C));
-        ((Struct_140f6b170_kValue*)kValue)->unk1C = hierResult->unk1C;
+        ((Struct_140f6b170_kValue*)kValue)->translateY = hierResult->translateY;
+        ((Struct_140f6b170_kValue*)kValue)->translateZ = hierResult->translateZ;
+        _mm_storeu_ps(&((Struct_140f6b170_kValue*)kValue)->rotation, _mm_loadu_ps(&hierResult->rotation));
+        ((Struct_140f6b170_kValue*)kValue)->scale = hierResult->scale;
         return 1;
     } else {
         *(int*)kValue = *(int*)accumTransform;
-        ((Struct_140f6b170_kValue*)kValue)->unk04 = accumTransform->unk04;
-        ((Struct_140f6b170_kValue*)kValue)->unk08 = accumTransform->unk08;
-        _mm_storeu_ps(&((Struct_140f6b170_kValue*)kValue)->unk0C, _mm_loadu_ps((float*)&accumTransform->unk0C));
-        ((Struct_140f6b170_kValue*)kValue)->unk1C = accumTransform->unk1C;
+        ((Struct_140f6b170_kValue*)kValue)->translateY = accumTransform->translateY;
+        ((Struct_140f6b170_kValue*)kValue)->translateZ = accumTransform->translateZ;
+        _mm_storeu_ps(&((Struct_140f6b170_kValue*)kValue)->rotation, _mm_loadu_ps((float*)&accumTransform->rotation));
+        ((Struct_140f6b170_kValue*)kValue)->scale = accumTransform->scale;
         return 1;
     }
 }
@@ -542,7 +542,7 @@ char* NiBlendAccumTransformInterpolator::RemoveInterpInfo(unsigned char slot /* 
     if (this->interpCount == 1) {
         unsigned char blendIdx = this->singleIdx;  // src: GUESS (medium)
         if (slot == blendIdx && (this->accumulatedTransformValueScale != sentinel || this->accumulatedTransformValueRotateX != sentinel || this->accumulatedTransformValueTranslate.x != sentinel)) {
-            float* cacheEntry = (float*)((Struct_140f6b170_accumArray_el*)this->accumArray)[(unsigned long long)blendIdx].unk04;  // src: GUESS (medium)
+            float* cacheEntry = (float*)((Struct_140f6b170_accumArray_el*)this->accumArray)[(unsigned long long)blendIdx].deltaTransform;  // src: GUESS (medium)
             if (cacheEntry[7] != sentinel || cacheEntry[4] != sentinel || cacheEntry[0] != sentinel) {
                 Struct_140f6b3e0_sampled* sampled = (Struct_140f6b3e0_sampled*)NiQuatTransform_HierApply(&this->accumulatedTransformValueTranslate.x, buf, cacheEntry);  // src: GUESS (low)
                 *(unsigned int*)&this->accumulatedTransformValueTranslate.x = sampled->unk00;

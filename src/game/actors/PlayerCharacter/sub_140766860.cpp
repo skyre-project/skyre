@@ -9,7 +9,7 @@ namespace {
 // Struct_140766860_candidate: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140766860_candidate {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140766860_candidate) == 0x18, "Struct_140766860_candidate layout");
 }
@@ -18,7 +18,7 @@ namespace {
 // Struct_140766860_cursor: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140766860_cursor {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140766860_cursor) == 0x18, "Struct_140766860_cursor layout");
 }
@@ -40,10 +40,10 @@ struct Struct_140766860_node;
 namespace {
 // Struct_140766860_bucket: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140766860_bucket {
-    unsigned long long unk00;           // 00
-    unsigned int unk08;                 // 08
-    unsigned int unk0C;                 // 0C
-    Struct_140766860_bucket* unk10;     // 10
+    unsigned long long key;           // 00  src: GUESS (medium)
+    unsigned int payloadLow;                 // 08  src: GUESS (medium)
+    unsigned int payloadHigh;                 // 0C  src: GUESS (medium)
+    Struct_140766860_bucket* next;     // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140766860_bucket) == 0x18, "Struct_140766860_bucket layout");
 }
@@ -51,8 +51,8 @@ static_assert(sizeof(Struct_140766860_bucket) == 0x18, "Struct_140766860_bucket 
 namespace {
 // Struct_140766860_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140766860_node {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long key;           // 00  src: GUESS (medium)
+    unsigned long long payload;           // 08  src: GUESS (medium)
     Struct_140766860_node* next;       // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140766860_node) == 0x18, "Struct_140766860_node layout");
@@ -92,12 +92,12 @@ extern "C" char sub_140766860(clib::BSTScatterTableBody* table /* src: GUESS (me
     }
     mask = table->capacity - 1;
     bucket = (Struct_140766860_bucket*)(buckets + 0x18 * (unsigned long long)(hash & (unsigned int)mask));
-    if (bucket->unk10) {
+    if (bucket->next) {
         node = (Struct_140766860_node*)(buckets + 0x18 * (unsigned long long)(hash & (unsigned int)(table->capacity - 1)));
         do {
             // Existing key: update its payload in place.
-            if (node->unk00 == *key) {
-                node->unk08 = *(unsigned long long*)value;
+            if (node->key == *key) {
+                node->payload = *(unsigned long long*)value;
                 return 1;
             }
             node = node->next;
@@ -112,41 +112,41 @@ extern "C" char sub_140766860(clib::BSTScatterTableBody* table /* src: GUESS (me
             freeIdx = mask & (freeIdx - 1);
             table->good = freeIdx;
             candidate = (Struct_140766860_candidate*)(buckets + 0x18 * (unsigned long long)freeIdx);
-            if (candidate->unk10)
+            if (candidate->next)
                 candidate = (Struct_140766860_candidate*)freeNode;
             freeNode = (Struct_140766860_bucket*)candidate;
         } while (!candidate);
         table->free = freeSlots - 1;
-        BSCRC32_CRC_8Bytes(hashOut, bucket->unk00);
+        BSCRC32_CRC_8Bytes(hashOut, bucket->key);
         prev = (Struct_140766860_prev*)(buckets + 0x18 * (unsigned long long)(hashOut[0] & (unsigned int)(table->capacity - 1)));
         if ((char*)bucket == (char*)prev) {
             // Colliding entry belongs to this bucket: new node goes to the spare slot.
-            next = (char*)bucket->unk10;
-            freeNode->unk00 = *key;
-            freeNode->unk08 = value[0];
-            freeNode->unk0C = value[1];
-            *(char**)&freeNode->unk10 = next;
-            bucket->unk10 = freeNode;
+            next = (char*)bucket->next;
+            freeNode->key = *key;
+            freeNode->payloadLow = value[0];
+            freeNode->payloadHigh = value[1];
+            *(char**)&freeNode->next = next;
+            bucket->next = freeNode;
         } else {
             // Colliding entry is foreign to this bucket: move it out and take the bucket head.
-            for (cursor = (Struct_140766860_cursor*)prev->freeNode; (char*)cursor != (char*)bucket; cursor = (Struct_140766860_cursor*)cursor->unk10)
+            for (cursor = (Struct_140766860_cursor*)prev->freeNode; (char*)cursor != (char*)bucket; cursor = (Struct_140766860_cursor*)cursor->next)
                 prev = (Struct_140766860_prev*)cursor;
             _mm_storeu_si128((__m128i*)freeNode, _mm_loadu_si128((__m128i*)bucket));
-            freeNode->unk10 = bucket->unk10;
+            freeNode->next = bucket->next;
             prev->freeNode = (char*)freeNode;
             head = (char*)table->sentinel;
-            bucket->unk00 = *key;
-            bucket->unk08 = value[0];
-            bucket->unk0C = value[1];
-            *(char**)&bucket->unk10 = head;
+            bucket->key = *key;
+            bucket->payloadLow = value[0];
+            bucket->payloadHigh = value[1];
+            *(char**)&bucket->next = head;
         }
     } else {
         // Empty bucket: write the entry directly.
         head2 = (char*)table->sentinel;
-        bucket->unk00 = *key;
-        bucket->unk08 = value[0];
-        bucket->unk0C = value[1];
-        *(char**)&bucket->unk10 = head2;
+        bucket->key = *key;
+        bucket->payloadLow = value[0];
+        bucket->payloadHigh = value[1];
+        *(char**)&bucket->next = head2;
         --*(int*)&table->free;
     }
     return 1;

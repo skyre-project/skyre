@@ -36,10 +36,10 @@ namespace {
 struct Struct_141110980_a2 {
     int unk00;  // 00
     unsigned char _pad_4[0x4];
-    char* unk08;                        // 08
+    char* entries;                        // 08  src: GUESS (medium)
     int count;                          // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
-    char* unk18;                        // 18
+    char* indices;                        // 18  src: GUESS (medium)
     int length;                          // 20  src: GUESS (low)
     unsigned char _pad_24[0x4];
     int unk28;                          // 28
@@ -57,12 +57,12 @@ namespace {
 struct Struct_141110980_a1 {
     int unk00;  // 00
     unsigned char _pad_4[0x4];
-    Struct_141110980_unk08_el* unk08;   // 08
-    int unk10;                          // 10
-    int unk14;                          // 14
-    void* unk18;                        // 18
+    Struct_141110980_unk08_el* entries;   // 08  src: GUESS (medium)
+    int entryCount;                          // 10  src: GUESS (medium)
+    int entriesCapacity;                          // 14  src: GUESS (medium)
+    void* indices;                        // 18  src: GUESS (medium)
     int length;                          // 20  src: GUESS (low)
-    int unk24;                          // 24
+    int indicesCapacity;                          // 24  src: GUESS (medium)
     int unk28;                          // 28
     int unk2C;                          // 2C
     char unk30;                         // 30
@@ -82,19 +82,19 @@ extern "C" char* sub_141110980(Struct_141110980_a1* dest /* src: GUESS (medium) 
     dest->unk00 = source->unk00;
     int srcCount = source->count;
     int copyCount = srcCount;
-    if (srcCount > dest->unk10)
-        copyCount = dest->unk10;
-    int dstCap = dest->unk14 & 0x3FFFFFFF;
+    if (srcCount > dest->entryCount)
+        copyCount = dest->entryCount;
+    int dstCap = dest->entriesCapacity & 0x3FFFFFFF;
     if (dstCap < srcCount) {
         int doubleCap = 2 * dstCap;
         int reqCap = srcCount;
         if (srcCount < doubleCap)
             reqCap = doubleCap;
-        hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&dest->unk08, reqCap, 0x18);
+        hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&dest->entries, reqCap, 0x18);
     }
-    char* p = (char*)dest->unk08;
+    char* p = (char*)dest->entries;
     if (copyCount > 0) {
-        intptr_t off = source->unk08 - p;
+        intptr_t off = source->entries - p;
         long long n = copyCount;
         do {
             __m128i x = _mm_loadu_si128((__m128i*)(p + off));
@@ -104,10 +104,10 @@ extern "C" char* sub_141110980(Struct_141110980_a1* dest /* src: GUESS (medium) 
             --n;
         } while (n);
     }
-    char* tailPtr = (char*)(dest->unk08)[copyCount].unk00;
+    char* tailPtr = (char*)(dest->entries)[copyCount].unk00;
     int tailLeft = srcCount - copyCount;
     if (tailLeft > 0) {
-        intptr_t off2 = source->unk08 + 0x18LL * copyCount - tailPtr;
+        intptr_t off2 = source->entries + 0x18LL * copyCount - tailPtr;
         do {
             if (tailPtr) {
                 _mm_storeu_si128((__m128i*)tailPtr, _mm_loadu_si128((__m128i*)(tailPtr + off2)));
@@ -117,21 +117,21 @@ extern "C" char* sub_141110980(Struct_141110980_a1* dest /* src: GUESS (medium) 
             --tailLeft;
         } while (tailLeft);
     }
-    dest->unk10 = srcCount;
-    int c24 = dest->unk24;
+    dest->entryCount = srcCount;
+    int c24 = dest->indicesCapacity;
     if ((c24 & 0x3FFFFFFF) < source->length) {
         if (c24 >= 0) {
-            ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(dest->unk18, (unsigned int)(4 * (c24 & 0x3FFFFFFF)));
+            ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(dest->indices, (unsigned int)(4 * (c24 & 0x3FFFFFFF)));
         }
         int byteBudget = 4 * source->length;
-        dest->unk18 = ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufAlloc(&byteBudget);
-        dest->unk24 = byteBudget / 4;
+        dest->indices = ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufAlloc(&byteBudget);
+        dest->indicesCapacity = byteBudget / 4;
     }
     int srcLen = source->length;
     dest->length = srcLen;
-    int* w = (int*)dest->unk18;
+    int* w = (int*)dest->indices;
     if (srcLen > 0) {
-        intptr_t o = source->unk18 - (char*)w;
+        intptr_t o = source->indices - (char*)w;
         long long k = 0;
         long long lim = srcLen;
         do {

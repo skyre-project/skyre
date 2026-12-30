@@ -11,7 +11,7 @@ namespace {
 // Struct_14117f8a0_bagPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14117f8a0_bagPtr {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char stateInterface[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14117f8a0_bagPtr) == 0x18, "Struct_14117f8a0_bagPtr layout");
 }
@@ -29,7 +29,7 @@ namespace {
 // Struct_14117f8a0_stateBag_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14117f8a0_stateBag_2 {
     unsigned char _pad_0[0x38];
-    unsigned char unk38[0x8];  // 38  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x8];  // 38  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14117f8a0_stateBag_2) == 0x40, "Struct_14117f8a0_stateBag_2 layout");
 }
@@ -38,7 +38,7 @@ namespace {
 // Struct_14117f8a0_fontCacheMgr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14117f8a0_fontCacheMgr {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* weakLib;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14117f8a0_fontCacheMgr) == 0x18, "Struct_14117f8a0_fontCacheMgr layout");
 }
@@ -47,7 +47,7 @@ namespace {
 // Struct_14117f8a0_obj20: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14117f8a0_obj20 {
     void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int refCount;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     void* unk10;                        // 10
     void* unk18;                        // 18
@@ -63,9 +63,9 @@ namespace {
 // Struct_14117f8a0_newLog: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14117f8a0_newLog {
     void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int refCount;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned int unk10;  // 10
+    unsigned int stateType;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
     void* unk18;  // 18
 };
@@ -76,12 +76,12 @@ namespace {
 // Struct_14117f8a0_stateBag: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14117f8a0_stateBag {
     void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int refCount;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     void* unk10;  // 10
     unsigned char _pad_18[0x8];
     void* unk20;                        // 20
-    void* unk28;                        // 28
+    void* delegateState;                        // 28  src: GUESS (medium)
     void* unk30;                        // 30
 };
 static_assert(sizeof(Struct_14117f8a0_stateBag) == 0x38, "Struct_14117f8a0_stateBag layout");
@@ -169,17 +169,17 @@ extern "C" GFxDrawTextManager* sub_14117f8a0(GFxDrawTextManager* textManager /* 
     Struct_14117f8a0_stateBag* stateBag = (Struct_14117f8a0_stateBag*)gHeap1->vtbl->Alloc_A(gHeap1, 0x60, nullptr);
     if (stateBag) {
         stateBag->unk00 = vtbl_1418ef390;
-        stateBag->unk08 = 1;
+        stateBag->refCount = 1;
         stateBag->unk00 = vtbl_141a2aa70;
         stateBag->unk10 = vtbl_141a2aa78;
         stateBag->unk20 = vtbl_141a2aaa0;
-        stateBag->unk28 = nullptr;
+        stateBag->delegateState = nullptr;
         stateBag->unk30 = nullptr;
-        GLock_ctor(((Struct_14117f8a0_stateBag_2*)stateBag)->unk38, 0);
-        RefObj* old28 = (RefObj*)stateBag->unk28;
+        GLock_ctor(((Struct_14117f8a0_stateBag_2*)stateBag)->lock, 0);
+        RefObj* old28 = (RefObj*)stateBag->delegateState;
         if (old28)
             RefCountImpl_Release(old28);
-        stateBag->unk28 = nullptr;
+        stateBag->delegateState = nullptr;
     } else {
         stateBag = nullptr;
     }
@@ -199,8 +199,8 @@ extern "C" GFxDrawTextManager* sub_14117f8a0(GFxDrawTextManager* textManager /* 
         Struct_14117f8a0_newLog* newLog = (Struct_14117f8a0_newLog*)gHeap2->vtbl->Alloc_A(gHeap2, 0x20, nullptr);
         if (newLog) {
             newLog->unk00 = vtbl_1418ef390;
-            newLog->unk08 = 1;
-            newLog->unk10 = 4;
+            newLog->refCount = 1;
+            newLog->stateType = 4;
             newLog->unk00 = vtbl_141a9aa50;
             newLog->unk18 = vtbl_141a9aa68;
             logObj = (RefObj*)newLog;
@@ -231,10 +231,10 @@ extern "C" GFxDrawTextManager* sub_14117f8a0(GFxDrawTextManager* textManager /* 
     if (obj20) {
         Struct_14117f8a0_bagPtr* bagPtr = (Struct_14117f8a0_bagPtr*)*(char**)textManager->pImpl;
         obj20->unk00 = vtbl_1418ef390;
-        obj20->unk08 = 1;
+        obj20->refCount = 1;
         obj20->unk00 = vtbl_141a2ac20;
         obj20->unk10 = vtbl_141a2ac28;
-        char* bagSub = bagPtr ? (char*)&bagPtr->unk10 : nullptr;
+        char* bagSub = bagPtr ? (char*)&bagPtr->stateInterface : nullptr;
         obj20->unk18 = nullptr;
         obj20->unk20 = nullptr;
         obj20->unk28 = nullptr;
@@ -340,7 +340,7 @@ extern "C" GFxDrawTextManager* sub_14117f8a0(GFxDrawTextManager* textManager /* 
     Struct_14117f8a0* impl5;
     if (fontCacheMgr) {
         RefCountImpl_AddRef((char*)fontCacheMgr);
-        obj28 = fontCacheMgr->unk10;
+        obj28 = fontCacheMgr->weakLib;
         impl5 = (Struct_14117f8a0*)textManager->pImpl;
         if (obj28)
             RefCountImpl_AddRef(obj28);

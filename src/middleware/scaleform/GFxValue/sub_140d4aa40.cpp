@@ -8,7 +8,7 @@ namespace {
 // Struct_140d4aa40_self: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140d4aa40_self {
     unsigned char _pad_0[0x2B4C];
-    unsigned char unk2B4C;  // 2B4C
+    unsigned char focusGroupIndex;  // 2B4C  src: GUESS (medium)
 };
 }
 
@@ -16,7 +16,7 @@ namespace {
 // Struct_140d4aa40_self_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140d4aa40_self_h {
     unsigned char _pad_0[0x2648];
-    unsigned char unk2648[0x8];  // 2648
+    unsigned char focusGroups[0x8];  // 2648  src: GUESS (medium)
 };
 }
 
@@ -24,7 +24,7 @@ namespace {
 // Struct_140d4aa40_off: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140d4aa40_off {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long sprite;  // 08  src: GUESS (medium)
 };
 }
 
@@ -32,11 +32,11 @@ namespace {
 // Struct_140d4aa40_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d4aa40_a1 {
     unsigned char _pad_0[0x40];
-    long long unk40;                    // 40
-    int unk48;                          // 48
+    long long movieLevels;                    // 40  src: GUESS (medium)
+    int levelCount;                          // 48  src: GUESS (medium)
     unsigned char _pad_4C[0x25FC];
-    unsigned char unk2648[0x504];       // 2648  src: SHAPE (embedded object: address only)
-    unsigned char unk2B4C[0x4];         // 2B4C  src: SHAPE (embedded object: address only)
+    unsigned char focusGroups[0x504];       // 2648  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char focusGroupIndexes[0x4];         // 2B4C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d4aa40_a1) == 0x2B50, "Struct_140d4aa40_a1 layout");
 }
@@ -45,7 +45,7 @@ namespace {
 // Struct_140d4aa40_v25: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d4aa40_v25 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d4aa40_v25) == 0xC, "Struct_140d4aa40_v25 layout");
 }
@@ -54,7 +54,7 @@ namespace {
 // Struct_140d4aa40_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d4aa40_a3 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08;  // 08
+    unsigned char keyboardIndex;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d4aa40_a3) == 0x9, "Struct_140d4aa40_a3 layout");
 }
@@ -63,7 +63,7 @@ namespace {
 // Struct_140d4aa40_v15: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d4aa40_v15 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d4aa40_v15) == 0xC, "Struct_140d4aa40_v15 layout");
 }
@@ -72,7 +72,7 @@ namespace {
 // Struct_140d4aa40_v23: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d4aa40_v23 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d4aa40_v23) == 0xC, "Struct_140d4aa40_v23 layout");
 }
@@ -81,17 +81,17 @@ namespace {
 // Struct_140d4aa40_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d4aa40_p {
     long long focusGroup;                    // 00  src: GUESS (low)
-    long long unk08;                    // 08
+    long long currentFocused;                    // 08  src: GUESS (medium)
     int index;                          // 10  src: GUESS (low)
     int unk14;                          // 14
     float unk18;                        // 18
     float unk1C;                        // 1C
     float unk20;                        // 20
     unsigned short unk24;               // 24
-    char unk26;                         // 26
+    char keyboardIndex;                         // 26  src: GUESS (medium)
     char unk27;                         // 27
     char inclFocusEnabled;                         // 28  src: GUESS (low)
-    char unk29;                         // 29
+    char isInitialized;                         // 29  src: GUESS (medium)
     unsigned char _pad_2A[0x6];
 };
 static_assert(sizeof(Struct_140d4aa40_p) == 0x30, "Struct_140d4aa40_p layout");
@@ -100,9 +100,9 @@ static_assert(sizeof(Struct_140d4aa40_p) == 0x30, "Struct_140d4aa40_p layout");
 namespace {
 // Struct_140d4aa40_v24: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d4aa40_v24 {
-    int unk00;  // 00
+    int refCount;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    long long unk08;  // 08
+    long long character;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d4aa40_v24) == 0x10, "Struct_140d4aa40_v24 layout");
 }
@@ -112,11 +112,11 @@ namespace {
 struct Struct_140d4aa40_v7 {
     unsigned char tabStatus;  // 00  src: GUESS (medium)
     unsigned char _pad_1[0x7];
-    void* unk08;                        // 08
-    long long unk10;                    // 10
+    void* tabableArray;                        // 08  src: GUESS (medium)
+    long long tabableCount;                    // 10  src: GUESS (medium)
     unsigned char _pad_18[0x10];
-    long long unk28;                    // 28
-    long long unk30;                    // 30
+    long long focusedHandle;                    // 28  src: GUESS (medium)
+    long long modalClipHandle;                    // 30  src: GUESS (low)
     unsigned short unk38;               // 38
     unsigned char _pad_3A[0x2];
     int unk3C;                          // 3C
@@ -152,10 +152,10 @@ struct Tmp {
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140d4aa40(Struct_140d4aa40_a1* self, Struct_140d4aa40_p* pfocusInfo /* src: GUESS (medium) */, Struct_140d4aa40_a3* keyEntry /* src: GUESS (medium) */, char inclFocusEnabled /* src: GUESS (medium) */, __int64 pfocusGroup /* src: GUESS (medium) */) {
     Struct_140d4aa40_p* p = pfocusInfo;
-    if (!p->unk29) {
+    if (!p->isInitialized) {
         Struct_140d4aa40_v7* focusGroup = (Struct_140d4aa40_v7*)pfocusGroup;
         if (!pfocusGroup)
-            focusGroup = &((Struct_140d4aa40_v7*)((Struct_140d4aa40_self_h*)self)->unk2648)[((Struct_140d4aa40_self*)((char*)self + keyEntry->unk08))->unk2B4C];
+            focusGroup = &((Struct_140d4aa40_v7*)((Struct_140d4aa40_self_h*)self)->focusGroups)[((Struct_140d4aa40_self*)((char*)self + keyEntry->keyboardIndex))->focusGroupIndex];
         pfocusInfo->focusGroup = (__int64)focusGroup;
         p->unk24 = focusGroup->unk38;
         p->unk14 = focusGroup->unk3C;
@@ -165,35 +165,35 @@ extern "C" void sub_140d4aa40(Struct_140d4aa40_a1* self, Struct_140d4aa40_p* pfo
         Struct_140d4aa40_v7* unk00 = (Struct_140d4aa40_v7*)pfocusInfo->focusGroup;
         p->inclFocusEnabled = inclFocusEnabled;
         p->unk27 = 0;
-        p->unk26 = keyEntry->unk08;
+        p->keyboardIndex = keyEntry->keyboardIndex;
         if (inclFocusEnabled && (unk00->tabStatus & 3) == 1)
             GFxMovieRoot_FocusGroupDescr_ResetTabableArray(unk00);
         if ((unk00->tabStatus & 1) == 0) {
-            __int64 unk30 = unk00->unk30;
+            __int64 unk30 = unk00->modalClipHandle;
             Tmp t;
-            t.v31 = (long long)&unk00->unk08;
+            t.v31 = (long long)&unk00->tabableArray;
             t.v32 = 0;
             t.v34 = 0;
             t.v33 = p->inclFocusEnabled;
             Struct_140d4aa40_v15* character;
             if (unk30 && (character = (Struct_140d4aa40_v15*)GFxCharacterHandle_ResolveCharacter(unk30, (__int64)self)) != 0) {
-                ++character->unk08;
+                ++character->refCount;
                 GRefCountNTSImpl_Release(character);
                 (*(void (**)(void*, Tmp*))(*(char**)character + 0x1C8))(character, &t);
             } else {
-                __int64 n = self->unk48;
+                __int64 n = self->levelCount;
                 if (n > 0) {
                     __int64 off = 0x10 * n - 0x10;
                     do {
-                        __int64 levelMovie = *(__int64*)&((Struct_140d4aa40_off*)((char*)off + self->unk40))->unk08;
+                        __int64 levelMovie = *(__int64*)&((Struct_140d4aa40_off*)((char*)off + self->movieLevels))->sprite;
                         (*(void (**)(void*, Tmp*))(*(char**)levelMovie + 0x1C8))((void*)levelMovie, &t);
                         --n;
                         off -= 0x10;
                     } while (n > 0);
                 }
             }
-            __int64 unk10 = unk00->unk10;
-            __int64* unk08 = (__int64*)&unk00->unk08;
+            __int64 unk10 = unk00->tabableCount;
+            __int64* unk08 = (__int64*)&unk00->tabableArray;
             if (t.v32)
                 G_QuickSort_GArray_FillTabableArray_TabIndex(unk08, 0, unk10, DAT_1432765e7[0]);
             else
@@ -207,31 +207,31 @@ extern "C" void sub_140d4aa40(Struct_140d4aa40_a1* self, Struct_140d4aa40_p* pfo
         unsigned long long index = 0;
         p->index = -1;
         Struct_140d4aa40_v23* focusedCharacter = 0;
-        Struct_140d4aa40_v24* unk28 = (Struct_140d4aa40_v24*)focusGroup->unk28;
+        Struct_140d4aa40_v24* unk28 = (Struct_140d4aa40_v24*)focusGroup->focusedHandle;
         if (unk28) {
-            Struct_140d4aa40_v25* unk08 = (Struct_140d4aa40_v25*)unk28->unk08;
+            Struct_140d4aa40_v25* unk08 = (Struct_140d4aa40_v25*)unk28->character;
             if (unk08) {
                 focusedCharacter = (Struct_140d4aa40_v23*)unk08;
-                focusedCharacter->unk08 = unk08->unk08 + 1;
+                focusedCharacter->refCount = unk08->refCount + 1;
             } else {
-                if ((unk28->unk00)-- == 1)
+                if ((unk28->refCount)-- == 1)
                     GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, unk28);
-                focusGroup->unk28 = 0;
+                focusGroup->focusedHandle = 0;
             }
         }
         if (focusedCharacter)
-            ++focusedCharacter->unk08;
-        __int64 prevFocus = pfocusInfo->unk08;
+            ++focusedCharacter->refCount;
+        __int64 prevFocus = pfocusInfo->currentFocused;
         if (prevFocus)
             GRefCountNTSImpl_Release((void*)prevFocus);
-        pfocusInfo->unk08 = (__int64)focusedCharacter;
+        pfocusInfo->currentFocused = (__int64)focusedCharacter;
         if (focusedCharacter) {
             GRefCountNTSImpl_Release(focusedCharacter);
-            __int64 unk08 = pfocusInfo->unk08;
+            __int64 unk08 = pfocusInfo->currentFocused;
             if (unk08) {
-                unsigned long long unk10 = focusGroup->unk10;
+                unsigned long long unk10 = focusGroup->tabableCount;
                 if (unk10) {
-                    __int64* cursor = (long long*)focusGroup->unk08;
+                    __int64* cursor = (long long*)focusGroup->tabableArray;
                     while (*cursor != unk08) {
                         ++index;
                         ++cursor;
@@ -243,6 +243,6 @@ extern "C" void sub_140d4aa40(Struct_140d4aa40_a1* self, Struct_140d4aa40_p* pfo
             }
         }
     LABEL_38:
-        p->unk29 = 1;
+        p->isInitialized = 1;
     }
 }

@@ -69,21 +69,21 @@ extern "C" unsigned int sub_141218bc0(void* a3, void* a2, void* pos, void* ang);
 namespace {
 // Struct_141236380_record: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141236380_record {
-    int unk00;                          // 00
-    float unk04;                        // 04
-    float unk08;                        // 08
-    float unk0C;                        // 0C
+    int selectionType;                          // 00  src: GUESS (low)
+    float startX;                        // 04  src: GUESS (low)
+    float startY;                        // 08  src: GUESS (low)
+    float startZ;                        // 0C  src: GUESS (low)
     long long unk10;                    // 10
     float unk18;                        // 18
     float unk1C;                        // 1C
     float unk20;                        // 20
     float unk24;                        // 24
-    unsigned char unk28[0x4];           // 28  src: SHAPE (embedded object: address only)
-    unsigned char unk2C[0x4];           // 2C  src: SHAPE (embedded object: address only)
-    unsigned char unk30[0x4];           // 30  src: SHAPE (embedded object: address only)
-    float unk34;                        // 34
-    float unk38;                        // 38
-    float unk3C;                        // 3C
+    unsigned char angleX[0x4];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char angleY[0x4];           // 2C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char angleZ[0x4];           // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    float localEndX;                        // 34  src: GUESS (low)
+    float localEndY;                        // 38  src: GUESS (low)
+    float localEndZ;                        // 3C  src: GUESS (low)
     float unk40;                        // 40
     float unk44;                        // 44
     float unk48;                        // 48
@@ -194,7 +194,7 @@ char MovementHandlerAgentStandard::BuildSelectionData(void* record__p) {
         if (!*bIgnoreThresholds_Pathfinding)
             return 0;
     }
-    record->unk00 = 2;
+    record->selectionType = 2;
     float* endA = (float*)segment->unk10;  // src: GUESS (medium) first end-point
     float* endB = (float*)segment->unk20;  // src: GUESS (medium) second end-point
     float lenA = sqrtf(endA[0] * endA[0] + endA[1] * endA[1] + endA[2] * endA[2]);  // src: GUESS (medium) |endA|
@@ -208,9 +208,9 @@ char MovementHandlerAgentStandard::BuildSelectionData(void* record__p) {
         }
     }
     float* endA2 = (float*)segment->unk10;  // src: GUESS (medium) first end-point again
-    record->unk04 = endA2[0];
-    record->unk08 = endA2[1];
-    record->unk0C = endA2[2];
+    record->startX = endA2[0];
+    record->startY = endA2[1];
+    record->startZ = endA2[2];
     record->unk18 = (*(float (**)(long long))(*(char**)segment->unk00 + 0x30))((long long)segment->unk00);
     record->unk10 = 0;
     float* defaultVec = (float*)NiPoint3_ZERO;  // src: GUESS (medium) shared default vector
@@ -219,13 +219,13 @@ char MovementHandlerAgentStandard::BuildSelectionData(void* record__p) {
     record->unk24 = defaultVec[2];
     float* basisSrc = (float*)segment->unk18;  // src: GUESS (medium) source for basis
     MovementUtils_ComputeRotationFromEulerAngles(basisSrc[2], basisSrc[0], basisSrc[1], basis);
-    NiMatrix3_ToEulerAnglesZXY(basis, &record->unk30, &record->unk28, &record->unk2C);
+    NiMatrix3_ToEulerAnglesZXY(basis, &record->angleZ, &record->angleX, &record->angleY);
     float* endB2 = (float*)segment->unk20;  // src: GUESS (medium) second end-point again
     float bx = endB2[0], by = endB2[1], bz = endB2[2];  // src: GUESS (low) end-point components
     // Transform the second end-point by the basis matrix (row-major 3x3).
-    record->unk34 = (by * basis[3] + bx * basis[0]) + bz * basis[6];
-    record->unk38 = (by * basis[4] + bx * basis[1]) + bz * basis[7];
-    record->unk3C = (by * basis[5] + bx * basis[2]) + bz * basis[8];
+    record->localEndX = (by * basis[3] + bx * basis[0]) + bz * basis[6];
+    record->localEndY = (by * basis[4] + bx * basis[1]) + bz * basis[7];
+    record->localEndZ = (by * basis[5] + bx * basis[2]) + bz * basis[8];
     record->unk40 = defaultVec[0];
     record->unk44 = defaultVec[1];
     record->unk48 = defaultVec[2];

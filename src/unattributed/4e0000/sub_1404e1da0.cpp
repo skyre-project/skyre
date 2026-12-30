@@ -9,7 +9,7 @@ namespace {
 // Struct_1404e1da0_cur_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404e1da0_cur_2 {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404e1da0_cur_2) == 0x18, "Struct_1404e1da0_cur_2 layout");
 }
@@ -18,7 +18,7 @@ namespace {
 // Struct_1404e1da0_candidate: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404e1da0_candidate {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404e1da0_candidate) == 0x18, "Struct_1404e1da0_candidate layout");
 }
@@ -40,10 +40,10 @@ struct Struct_1404e1da0_node;
 namespace {
 // Struct_1404e1da0_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404e1da0_cur {
-    unsigned int unk00;  // 00
+    unsigned int key;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
     unsigned long long unk08;           // 08
-    Struct_1404e1da0_cur* unk10;        // 10
+    Struct_1404e1da0_cur* next;        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404e1da0_cur) == 0x18, "Struct_1404e1da0_cur layout");
 }
@@ -51,7 +51,7 @@ static_assert(sizeof(Struct_1404e1da0_cur) == 0x18, "Struct_1404e1da0_cur layout
 namespace {
 // Struct_1404e1da0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404e1da0_node {
-    unsigned int unk00;  // 00
+    unsigned int key;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
     unsigned long long unk08;           // 08
     Struct_1404e1da0_node* next;       // 10  src: GUESS (medium)
@@ -90,11 +90,11 @@ LOOP:
     }
     mask = self->unk04 - 1;
     homeBucket = (Struct_1404e1da0_cur*)(buckets + 0x18ULL * (hash & (unsigned)mask));
-    if (homeBucket->unk10) {
+    if (homeBucket->next) {
         // Occupied home bucket: look for an existing entry with the same key first.
         node = (Struct_1404e1da0_node*)(buckets + 0x18ULL * (hash & (unsigned)(self->unk04 - 1)));
         do {
-            if (node->unk00 == *key) {
+            if (node->key == *key) {
                 node->unk08 = *val;
                 return 1;
             }
@@ -112,38 +112,38 @@ LOOP:
             freeIndex = (unsigned)mask & (freeIndex - 1);
             self->unk0C = freeIndex;
             candidate = (Struct_1404e1da0_candidate*)(buckets + 0x18ULL * freeIndex);
-            if (candidate->unk10)
+            if (candidate->next)
                 candidate = (Struct_1404e1da0_candidate*)freeSlot;
             freeSlot = (Struct_1404e1da0_cur*)candidate;
         } while (!candidate);
         self->unk08 = freeCount - 1;
-        BSCRC32_CRC_4Bytes(&displacedHashOut, homeBucket->unk00);
+        BSCRC32_CRC_4Bytes(&displacedHashOut, homeBucket->key);
         prevNode = (Struct_1404e1da0_prevNode*)(buckets + 0x18ULL * (displacedHashOut & (unsigned)(self->unk04 - 1)));
         if ((char*)homeBucket == (char*)prevNode) {
             // Colliding entry belongs to this chain: link the new entry in after it.
-            savedNextValue = (unsigned long long)homeBucket->unk10;
-            freeSlot->unk00 = *key;
+            savedNextValue = (unsigned long long)homeBucket->next;
+            freeSlot->key = *key;
             freeSlot->unk08 = *val;
-            *(unsigned long long*)&freeSlot->unk10 = savedNextValue;
-            homeBucket->unk10 = freeSlot;
+            *(unsigned long long*)&freeSlot->next = savedNextValue;
+            homeBucket->next = freeSlot;
         } else {
             // Colliding entry is foreign: move it to the free slot and take its place.
-            for (cur = (Struct_1404e1da0_cur_2*)prevNode->freeSlot; (char*)cur != (char*)homeBucket; cur = (Struct_1404e1da0_cur_2*)cur->unk10)
+            for (cur = (Struct_1404e1da0_cur_2*)prevNode->freeSlot; (char*)cur != (char*)homeBucket; cur = (Struct_1404e1da0_cur_2*)cur->next)
                 prevNode = (Struct_1404e1da0_prevNode*)cur;
             _mm_storeu_si128((__m128i*)freeSlot, _mm_loadu_si128((__m128i*)homeBucket));
-            freeSlot->unk10 = homeBucket->unk10;
+            freeSlot->next = homeBucket->next;
             prevNode->freeSlot = (char*)freeSlot;
             head = (char*)self->unk10;
-            homeBucket->unk00 = *key;
+            homeBucket->key = *key;
             homeBucket->unk08 = *val;
-            *(char**)&homeBucket->unk10 = head;
+            *(char**)&homeBucket->next = head;
         }
     } else {
         // Empty home bucket: store the entry directly.
         savedNext = (char*)self->unk10;
-        homeBucket->unk00 = *key;
+        homeBucket->key = *key;
         homeBucket->unk08 = *val;
-        *(char**)&homeBucket->unk10 = savedNext;
+        *(char**)&homeBucket->next = savedNext;
         --*(int*)&self->unk08;
     }
     return 1;

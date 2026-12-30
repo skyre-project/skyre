@@ -6,7 +6,7 @@
 namespace {
 // Struct_140acaf90_base_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140acaf90_base_el {
-    unsigned char unk00[0x10];          // 00
+    unsigned char eventHeader[0x10];          // 00  src: GUESS (low)
     long long unk10;                    // 10
 };
 }
@@ -15,7 +15,7 @@ namespace {
 // Struct_140acaf90_a2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140acaf90_a2 {
     unsigned char _pad_0[0x8];
-    long long unk08;                    // 08
+    long long payload;                    // 08  src: GUESS (low)
     long long unk10;                    // 10
 };
 static_assert(sizeof(Struct_140acaf90_a2) == 0x18, "Struct_140acaf90_a2 layout");
@@ -25,7 +25,7 @@ namespace {
 // Struct_140acaf90_unk80: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140acaf90_unk80 {
     unsigned char _pad_0[0x18];
-    long long unk18;  // 18
+    long long symbolIdMap;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140acaf90_unk80) == 0x20, "Struct_140acaf90_unk80 layout");
 }
@@ -34,7 +34,7 @@ namespace {
 // Struct_140acaf90_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140acaf90_a1 {
     unsigned char _pad_0[0x20];
-    long long unk20;  // 20
+    long long deferredQueue;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140acaf90_a1) == 0x28, "Struct_140acaf90_a1 layout");
 }
@@ -43,7 +43,7 @@ namespace {
 // Struct_140acaf90_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140acaf90_a3 {
     unsigned char _pad_0[0x80];
-    char* unk80;  // 80
+    char* eventQueue;  // 80  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140acaf90_a3) == 0x88, "Struct_140acaf90_a3 layout");
 }
@@ -52,7 +52,7 @@ namespace {
 // Struct_140acaf90_a4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140acaf90_a4 {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* eventIds;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140acaf90_a4) == 0x18, "Struct_140acaf90_a4 layout");
 }
@@ -61,9 +61,9 @@ namespace {
 // Struct_140acaf90_v12: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140acaf90_v12 {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* eventIdTable;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char eventIdLookup[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140acaf90_v12) == 0x28, "Struct_140acaf90_v12 layout");
 }
@@ -71,13 +71,13 @@ static_assert(sizeof(Struct_140acaf90_v12) == 0x28, "Struct_140acaf90_v12 layout
 namespace {
 // Struct_140acaf90_v11: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140acaf90_v11 {
-    void* unk00;                        // 00
-    int unk08;                          // 08
+    void* entries;                        // 00  src: GUESS (medium)
+    int capacity;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     int index;                          // 10  src: GUESS (low)
-    int unk14;                          // 14
-    Struct_140acaf90_v12* unk18;        // 18
-    char unk20;                         // 20
+    int count;                          // 14  src: GUESS (medium)
+    Struct_140acaf90_v12* symbolIdMap;        // 18  src: GUESS (low)
+    char usesIdTable;                         // 20  src: GUESS (medium)
     unsigned char _pad_21[0x7];
 };
 static_assert(sizeof(Struct_140acaf90_v11) == 0x28, "Struct_140acaf90_v11 layout");
@@ -95,10 +95,10 @@ static_assert(sizeof(Struct_140acaf90_v8_unk00) == 0x28, "Struct_140acaf90_v8_un
 namespace {
 // Struct_140acaf90_v8: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140acaf90_v8 {
-    Struct_140acaf90_v8_unk00* unk00;   // 00
-    int unk08;                          // 08
-    int unk0C;                          // 0C
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+    Struct_140acaf90_v8_unk00* entries;   // 00  src: GUESS (medium)
+    int count;                          // 08  src: GUESS (medium)
+    int capacityAndFlags;                          // 0C  src: GUESS (medium)
+    unsigned char lock[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140acaf90_v8) == 0x18, "Struct_140acaf90_v8 layout");
 }
@@ -106,9 +106,9 @@ static_assert(sizeof(Struct_140acaf90_v8) == 0x18, "Struct_140acaf90_v8 layout")
 namespace {
 // Struct_140acaf90_v9: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140acaf90_v9 {
-    int unk00;  // 00
+    int eventId;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    long long unk08;                    // 08
+    long long payload;                    // 08  src: GUESS (low)
     long long unk10;                    // 10
     long long sender;                    // 18  src: GUESS (low)
 };
@@ -133,62 +133,62 @@ extern "C" char DAT_1420bce08[];
 
 // Locked/unlocked ring-buffer append of a 24-byte record (idx remap, two qwords).
 extern "C" void sub_140acaf90(Struct_140acaf90_a1* object /* src: GUESS (low) */, Struct_140acaf90_a2* event /* src: GUESS (high) */, Struct_140acaf90_a3* sender /* src: GUESS (medium) */, Struct_140acaf90_a4* eventIdMap /* src: GUESS (medium) */) {
-    if (object->unk20) {
+    if (object->deferredQueue) {
         int unk00 = ((int*)event)[0];
         if (unk00 >= 0)
-            unk00 = ((int*)(eventIdMap->unk10))[unk00];
-        long long unk08 = event->unk08;
+            unk00 = ((int*)(eventIdMap->eventIds))[unk00];
+        long long unk08 = event->payload;
         long long unk10 = event->unk10;
         ((int*)event)[0] = unk00;
-        Struct_140acaf90_v8* unk20 = (Struct_140acaf90_v8*)object->unk20;
-        EnterCriticalSection((LPCRITICAL_SECTION)&unk20->unk10);
-        if (unk20->unk08 == (unk20->unk0C & 0x3fffffff))
+        Struct_140acaf90_v8* unk20 = (Struct_140acaf90_v8*)object->deferredQueue;
+        EnterCriticalSection((LPCRITICAL_SECTION)&unk20->lock);
+        if (unk20->count == (unk20->capacityAndFlags & 0x3fffffff))
             hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)unk20, 0x20);
-        Struct_140acaf90_v9* queuedEvent = &((Struct_140acaf90_v9*)unk20->unk00)[unk20->unk08];
+        Struct_140acaf90_v9* queuedEvent = &((Struct_140acaf90_v9*)unk20->entries)[unk20->count];
         if (queuedEvent) {
-            queuedEvent->unk00 = unk00;
-            queuedEvent->unk08 = unk08;
+            queuedEvent->eventId = unk00;
+            queuedEvent->payload = unk08;
             queuedEvent->unk10 = unk10;
             queuedEvent->sender = (long long)sender;
         }
-        ++unk20->unk08;
-        LeaveCriticalSection((LPCRITICAL_SECTION)&unk20->unk10);
+        ++unk20->count;
+        LeaveCriticalSection((LPCRITICAL_SECTION)&unk20->lock);
     } else {
-        if (!((Struct_140acaf90_unk80*)sender->unk80)->unk18) {
+        if (!((Struct_140acaf90_unk80*)sender->eventQueue)->symbolIdMap) {
             int eventId = ((int*)event)[0];
             if (eventId >= 0)
-                eventId = ((int*)(eventIdMap->unk10))[eventId];
+                eventId = ((int*)(eventIdMap->eventIds))[eventId];
             ((int*)event)[0] = eventId;
         }
-        Struct_140acaf90_v11* unk80 = (Struct_140acaf90_v11*)sender->unk80;
-        long long hi = event->unk08;
+        Struct_140acaf90_v11* unk80 = (Struct_140acaf90_v11*)sender->eventQueue;
+        long long hi = event->payload;
         long long tail = event->unk10;
-        Struct_140acaf90_v12* unk18 = unk80->unk18;
+        Struct_140acaf90_v12* unk18 = unk80->symbolIdMap;
         int lo = ((int*)event)[0];
         if (unk18) {
-            if (unk80->unk20) {
+            if (unk80->usesIdTable) {
                 if (lo >= 0)
-                    lo = ((int*)(unk18->unk10))[lo];
+                    lo = ((int*)(unk18->eventIdTable))[lo];
             } else if (lo >= 0) {
-                lo = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(&unk18->unk20, (long long)lo + 1, -1);
+                lo = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(&unk18->eventIdLookup, (long long)lo + 1, -1);
             }
         }
-        int unk08 = unk80->unk08;
+        int unk08 = unk80->capacity;
         Ent16 e;
         e.lo = lo;
         e.pad = 0;
         e.hi = hi;
-        if (unk80->unk14 >= unk08) {
+        if (unk80->count >= unk08) {
             int want = unk08 ? 2 * unk08 : 8;
             hkbEventQueue_Reserve((RingBuf*)unk80, want);
         }
-        if (unk80->index == unk80->unk08)
+        if (unk80->index == unk80->capacity)
             unk80->index = 0;
         long long idx = unk80->index;
-        char* base = (char*)unk80->unk00;
-        *(Ent16*)&((Struct_140acaf90_base_el*)base)[idx].unk00[0] = e;
+        char* base = (char*)unk80->entries;
+        *(Ent16*)&((Struct_140acaf90_base_el*)base)[idx].eventHeader[0] = e;
         ((Struct_140acaf90_base_el*)base)[idx].unk10 = tail;
         ++unk80->index;
-        ++unk80->unk14;
+        ++unk80->count;
     }
 }

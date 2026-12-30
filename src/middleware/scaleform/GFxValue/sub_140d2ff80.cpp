@@ -8,14 +8,14 @@ namespace {
 // Struct_140d2ff80_a1: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140d2ff80_a1 {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long sizeMask;  // 08  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_140d2ff80_unk10_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140d2ff80_unk10_el {
-    unsigned char unk00[0x38];  // 00
+    unsigned char nextInChain[0x38];  // 00  src: GUESS (medium)
 };
 }
 
@@ -23,7 +23,7 @@ namespace {
 // Struct_140d2ff80_base_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d2ff80_base_el {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long nextInChain;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x20];
 };
 static_assert(sizeof(Struct_140d2ff80_base_el) == 0x38, "Struct_140d2ff80_base_el layout");
@@ -33,7 +33,7 @@ namespace {
 // Struct_140d2ff80_base_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d2ff80_base_2 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char entries[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d2ff80_base_2) == 0x18, "Struct_140d2ff80_base_2 layout");
 }
@@ -42,7 +42,7 @@ namespace {
 // Struct_140d2ff80_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d2ff80_base {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long sizeMask;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d2ff80_base) == 0x10, "Struct_140d2ff80_base layout");
 }
@@ -51,10 +51,10 @@ namespace {
 // Struct_140d2ff80_dst: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d2ff80_dst {
     unsigned char _pad_0[0x10];
-    long long unk10;                    // 10
-    long long unk18;                    // 18
-    unsigned char unk20[0x10];          // 20  src: SHAPE (embedded object: address only)
-    unsigned char unk30[0x8];           // 30  src: SHAPE (embedded object: address only)
+    long long nextInChain;                    // 10  src: GUESS (medium)
+    long long homeIndex;                    // 18  src: GUESS (medium)
+    unsigned char eventId[0x10];          // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char handlers[0x8];           // 30  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d2ff80_dst) == 0x38, "Struct_140d2ff80_dst layout");
 }
@@ -64,9 +64,9 @@ namespace {
 struct Struct_140d2ff80_node {
     unsigned char _pad_0[0x10];
     long long probeIndex;                    // 10  src: GUESS (low)
-    long long unk18;                    // 18
-    unsigned char unk20[0x10];          // 20  src: SHAPE (embedded object: address only)
-    unsigned char unk30[0x8];           // 30  src: SHAPE (embedded object: address only)
+    long long homeIndex;                    // 18  src: GUESS (medium)
+    unsigned char eventId[0x10];          // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char handlers[0x8];           // 30  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d2ff80_node) == 0x38, "Struct_140d2ff80_node layout");
 }
@@ -74,8 +74,8 @@ static_assert(sizeof(Struct_140d2ff80_node) == 0x38, "Struct_140d2ff80_node layo
 namespace {
 // Struct_140d2ff80_a3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d2ff80_a3 {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long keyRef;                    // 00  src: GUESS (medium)
+    long long valueRef;                    // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d2ff80_a3) == 0x10, "Struct_140d2ff80_a3 layout");
 }
@@ -83,8 +83,8 @@ static_assert(sizeof(Struct_140d2ff80_a3) == 0x10, "Struct_140d2ff80_a3 layout")
 namespace {
 // Struct_140d2ff80_hdr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d2ff80_hdr {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long entryCount;                    // 00  src: GUESS (medium)
+    long long sizeMask;                    // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d2ff80_hdr) == 0x10, "Struct_140d2ff80_hdr layout");
 }
@@ -99,8 +99,8 @@ extern "C" long long sub_140d2ff80(long long* tableRef /* src: GUESS (medium) */
     long long newCap;
     Struct_140d2ff80_hdr* hdr = (Struct_140d2ff80_hdr*)*tableRef;
     if (hdr) {
-        long long c = hdr->unk08;
-        if ((unsigned long long)(5 * hdr->unk00) <= (unsigned long long)(4 * c + 4))
+        long long c = hdr->sizeMask;
+        if ((unsigned long long)(5 * hdr->entryCount) <= (unsigned long long)(4 * c + 4))
             goto L6;
         newCap = 2 * c + 2;
     } else {
@@ -108,53 +108,53 @@ extern "C" long long sub_140d2ff80(long long* tableRef /* src: GUESS (medium) */
     }
     GHashSetBase_GHashNode_setRawCapacity(tableRef, heapOwner, newCap);
 L6: {
-    long long idx = ((Struct_140d2ff80_a1*)(*tableRef))->unk08 & hash;
+    long long idx = ((Struct_140d2ff80_a1*)(*tableRef))->sizeMask & hash;
     ++*(long long*)*tableRef;
     Struct_140d2ff80_base* base = (Struct_140d2ff80_base*)*tableRef;
     Struct_140d2ff80_node* node = &((Struct_140d2ff80_node*)base)[idx];
     long long k = node->probeIndex;
     if (k == -2) {
         node->probeIndex = -1;
-        _mm_storeu_si128((__m128i*)&node->unk20,
-                         _mm_loadu_si128((__m128i*)key->unk00));
-        result = GArray_GASValue_ctor(&node->unk30, key->unk08);
-        node->unk18 = idx;
+        _mm_storeu_si128((__m128i*)&node->eventId,
+                         _mm_loadu_si128((__m128i*)key->keyRef));
+        result = GArray_GASValue_ctor(&node->handlers, key->valueRef);
+        node->homeIndex = idx;
     } else {
         long long probeIdx = idx;
         do {
-            probeIdx = base->unk08 & (probeIdx + 1);
-        } while (((Struct_140d2ff80_base_el*)base)[probeIdx].unk10 != -2);
-        long long homeIdx = node->unk18;
+            probeIdx = base->sizeMask & (probeIdx + 1);
+        } while (((Struct_140d2ff80_base_el*)base)[probeIdx].nextInChain != -2);
+        long long homeIdx = node->homeIndex;
         Struct_140d2ff80_dst* dst = &((Struct_140d2ff80_dst*)base)[probeIdx];
         if (homeIdx == idx) {
-            dst->unk10 = k;
-            dst->unk18 = node->unk18;
-            _mm_storeu_si128((__m128i*)&dst->unk20,
-                             _mm_loadu_si128((__m128i*)&node->unk20));
-            GArray_GASValue_ctor(&dst->unk30, (long long)&node->unk30);
-            _mm_storeu_si128((__m128i*)&node->unk20,
-                             _mm_loadu_si128((__m128i*)key->unk00));
-            result = GArrayBase_GArrayData_assign(&node->unk30, key->unk08);
+            dst->nextInChain = k;
+            dst->homeIndex = node->homeIndex;
+            _mm_storeu_si128((__m128i*)&dst->eventId,
+                             _mm_loadu_si128((__m128i*)&node->eventId));
+            GArray_GASValue_ctor(&dst->handlers, (long long)&node->handlers);
+            _mm_storeu_si128((__m128i*)&node->eventId,
+                             _mm_loadu_si128((__m128i*)key->keyRef));
+            result = GArrayBase_GArrayData_assign(&node->handlers, key->valueRef);
             node->probeIndex = probeIdx;
         } else {
-            long long* linkRef = (long long*)&((Struct_140d2ff80_unk10_el*)(((Struct_140d2ff80_base_2*)base)->unk10))[homeIdx];
+            long long* linkRef = (long long*)&((Struct_140d2ff80_unk10_el*)(((Struct_140d2ff80_base_2*)base)->entries))[homeIdx];
             long long i = *linkRef;
             while (i != idx) {
-                linkRef = (long long*)&((Struct_140d2ff80_unk10_el*)(((Struct_140d2ff80_base_2*)base)->unk10))[i];
+                linkRef = (long long*)&((Struct_140d2ff80_unk10_el*)(((Struct_140d2ff80_base_2*)base)->entries))[i];
                 i = *linkRef;
             }
-            dst->unk10 = k;
-            dst->unk18 = node->unk18;
-            _mm_storeu_si128((__m128i*)&dst->unk20,
-                             _mm_loadu_si128((__m128i*)&node->unk20));
-            GArray_GASValue_ctor(&dst->unk30, (long long)&node->unk30);
+            dst->nextInChain = k;
+            dst->homeIndex = node->homeIndex;
+            _mm_storeu_si128((__m128i*)&dst->eventId,
+                             _mm_loadu_si128((__m128i*)&node->eventId));
+            GArray_GASValue_ctor(&dst->handlers, (long long)&node->handlers);
             *linkRef = probeIdx;
-            _mm_storeu_si128((__m128i*)&node->unk20,
-                             _mm_loadu_si128((__m128i*)key->unk00));
-            result = GArrayBase_GArrayData_assign(&node->unk30, key->unk08);
+            _mm_storeu_si128((__m128i*)&node->eventId,
+                             _mm_loadu_si128((__m128i*)key->keyRef));
+            result = GArrayBase_GArrayData_assign(&node->handlers, key->valueRef);
             node->probeIndex = -1;
         }
-        node->unk18 = idx;
+        node->homeIndex = idx;
     }
 }
     return result;

@@ -10,10 +10,10 @@ namespace {
 // Struct_14136c7c0_a3: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14136c7c0_a3 {
     unsigned char _pad_0[0xC];
-    int unk0C;                          // 0C
-    int unk10;                          // 10
+    int status;                          // 0C  src: GUESS (medium)
+    int errorCode;                          // 10  src: GUESS (medium)
     unsigned char _pad_14[0x1E1C];
-    void* unk1E30;  // 1E30
+    void* errorContext;  // 1E30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14136c7c0_a3) == 0x1E38, "Struct_14136c7c0_a3 layout");
 }
@@ -22,7 +22,7 @@ namespace {
 // Struct_14136c7c0_v9_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14136c7c0_v9_2 {
     unsigned char _pad_0[0x88];
-    unsigned char unk88[0x8];  // 88  src: SHAPE (embedded object: address only)
+    unsigned char contentDeleter[0x8];  // 88  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14136c7c0_v9_2) == 0x90, "Struct_14136c7c0_v9_2 layout");
 }
@@ -31,7 +31,7 @@ namespace {
 // Struct_14136c7c0_v7: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14136c7c0_v7 {
     unsigned char _pad_0[0x5750];
-    unsigned char unk5750[0x5A8];       // 5750  src: SHAPE (embedded object: address only)
+    unsigned char mediaInfo[0x5A8];       // 5750  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned long long unk5CF8;         // 5CF8
     unsigned long long unk5D00;         // 5D00
     unsigned long long unk5D08;         // 5D08
@@ -42,7 +42,7 @@ struct Struct_14136c7c0_v7 {
     unsigned long long unkA108;         // A108
     unsigned long long unkA110;         // A110
     unsigned char _pad_A118[0x900];
-    unsigned char unkAA18[0x120];       // AA18  src: SHAPE (embedded object: address only)
+    unsigned char lists[0x120];       // AA18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned long long unkAB38;         // AB38
     unsigned long long unkAB40;         // AB40
     unsigned long long unkAB48;         // AB48
@@ -55,9 +55,9 @@ namespace {
 // Struct_14136c7c0_v9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14136c7c0_v9 {
     unsigned char _pad_0[0x80];
-    char* unk80;  // 80
+    char* content;  // 80  src: GUESS (medium)
     unsigned char _pad_88[0x440];
-    unsigned char unk4C8;  // 4C8
+    unsigned char isDone;  // 4C8  src: GUESS (medium)
     unsigned char _pad_4C9[0x7];
 };
 static_assert(sizeof(Struct_14136c7c0_v9) == 0x4D0, "Struct_14136c7c0_v9 layout");
@@ -109,15 +109,15 @@ struct Guard {
 extern "C" void** sub_14136c7c0(unsigned long long* self /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */, char* response /* src: GUESS (medium) */) {
     char* jsonNode = (char*)out;
     bnet_Mods_ContentRequest_StoreErrorMessage(self, response);
-    long long mappedError = bnet_Mods_MapError(((Struct_14136c7c0_a3*)response)->unk0C, ((Struct_14136c7c0_a3*)response)->unk10, ((Struct_14136c7c0_a3*)response)->unk1E30);
+    long long mappedError = bnet_Mods_MapError(((Struct_14136c7c0_a3*)response)->status, ((Struct_14136c7c0_a3*)response)->errorCode, ((Struct_14136c7c0_a3*)response)->errorContext);
     if (bnet_HttpResponse_HasError(response)) {
         (*(void (**)(unsigned long long*, void**, long long))(*self + 0x20))(self, out, mappedError);
     } else {
         Struct_14136c7c0_v7* content = (Struct_14136c7c0_v7*)g_bnet_ModDetails_dtor_pItem(0xAB58);
         memset(content, 0, 0xAB58);
         bnet_Mods_ContentBase_ctor((char*)content);
-        memset(&content->unk5750, 0, 0x5A8);
-        bnet_Mods_MediaInfo_ctor((char*)&content->unk5750);
+        memset(&content->mediaInfo, 0, 0x5A8);
+        bnet_Mods_MediaInfo_ctor((char*)&content->mediaInfo);
         content->unk5CF8 = 0;
         content->unk5D00 = 0;
         content->unk5D08 = 0;
@@ -135,7 +135,7 @@ extern "C" void** sub_14136c7c0(unsigned long long* self /* src: GUESS (medium) 
             struct ArrWrap {
                 Elem elems[12];
             };
-            new ((char*)&content->unkAA18) ArrWrap();
+            new ((char*)&content->lists) ArrWrap();
         }
         content->unkAB38 = 0;
         content->unkAB40 = 0;
@@ -175,16 +175,16 @@ extern "C" void** sub_14136c7c0(unsigned long long* self /* src: GUESS (medium) 
                 g.deleter = nullptr;
             } else {
                 Struct_14136c7c0_v9* targetState = (Struct_14136c7c0_v9*)self[0x4605];
-                void* (*oldDel)(char*) = *(void* (**)(char*))((Struct_14136c7c0_v9_2*)targetState)->unk88;
-                *(void* (**)(char*))((Struct_14136c7c0_v9_2*)targetState)->unk88 = bnet_Mods_DeleteContentResponse;
+                void* (*oldDel)(char*) = *(void* (**)(char*))((Struct_14136c7c0_v9_2*)targetState)->contentDeleter;
+                *(void* (**)(char*))((Struct_14136c7c0_v9_2*)targetState)->contentDeleter = bnet_Mods_DeleteContentResponse;
                 g.deleter = oldDel;
-                char* oldPtr = targetState->unk80;
-                targetState->unk80 = (char*)content;
+                char* oldPtr = targetState->content;
+                targetState->content = (char*)content;
                 g.p = oldPtr;
                 if (oldDel) {
                     oldDel(oldPtr);
                 }
-                targetState->unk4C8 = 1;
+                targetState->isDone = 1;
                 *(long long*)((char*)self[0x4605] + 0x90) = mappedError;
                 unsigned long long resultObject = self[0x4605];
                 self[0x4605] = 0;

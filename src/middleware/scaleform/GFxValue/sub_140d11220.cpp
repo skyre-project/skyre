@@ -7,12 +7,12 @@ namespace {
 // Struct_140d11220_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d11220_p {
     char* unk00;                        // 00
-    void* unk08;                        // 08
-    int unk10;                          // 10
+    void* garbageCollector;                        // 08  src: GUESS (medium)
+    int refCount;                          // 10  src: GUESS (medium)
     unsigned char _pad_14[0xC];
-    char* unk20;                        // 20
+    char* interfaceVtable;                        // 20  src: GUESS (medium)
     long long unk28;                    // 28
-    long long unk30;                    // 30
+    long long proto;                    // 30  src: GUESS (low)
     long long unk38;                    // 38
     long long unk40;                    // 40
     long long unk48;                    // 48
@@ -21,7 +21,7 @@ struct Struct_140d11220_p {
     long long unk58;                    // 58
     unsigned short unk60;               // 60
     unsigned char _pad_62[0x6];
-    char* unk68;                        // 68
+    char* prototypeVtable;                        // 68  src: GUESS (medium)
     long long unk70;                    // 70
     long long unk78;                    // 78
     unsigned char unk80;                // 80
@@ -39,7 +39,7 @@ namespace {
 // Struct_140d11220_v7: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d11220_v7 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140d11220_v7) == 0x18, "Struct_140d11220_v7 layout");
@@ -67,12 +67,12 @@ extern "C" char* sub_140d11220(Struct_140d11220_p* p, long long** stringContext 
         unk08 = GASGlobalContext_GetGC(*stringContext);
     else
         unk08 = 0;
-    p->unk08 = unk08;
-    p->unk10 = 1;
+    p->garbageCollector = unk08;
+    p->refCount = 1;
     p->unk28 = 0;
-    p->unk30 = 0;
+    p->proto = 0;
     p->unk00 = vtbl_141a27f20;
-    p->unk20 = vtbl_141a27f68;
+    p->interfaceVtable = vtbl_141a27f68;
     p->unk38 = 0;
     p->unk50 = 0;
     p->unk40 = 0;
@@ -80,16 +80,16 @@ extern "C" char* sub_140d11220(Struct_140d11220_p* p, long long** stringContext 
     p->unk58 = 0;
     p->unk60 = 0;
     _ReadWriteBarrier();
-    Struct_140d11220_v7* unk30 = (Struct_140d11220_v7*)p->unk30;
+    Struct_140d11220_v7* unk30 = (Struct_140d11220_v7*)p->proto;
     if (unk30) {
-        int unk10 = unk30->unk10;
+        int unk10 = unk30->refCount;
         if (unk10 & 0x3ffffff) {
-            unk30->unk10 = unk10 - 1;
+            unk30->refCount = unk10 - 1;
             GRefCountBaseGC_323_ReleaseInternal((char*)unk30);
         }
     }
     _ReadWriteBarrier();
-    p->unk30 = 0;
+    p->proto = 0;
     p->unk80 = 0;
     p->unk70 = 0;
     p->unk78 = 0;
@@ -98,13 +98,13 @@ extern "C" char* sub_140d11220(Struct_140d11220_p* p, long long** stringContext 
     p->unk90 = 0;
     p->unkA0 = 0;
     p->unk00 = vtbl_141a28148;
-    p->unk20 = vtbl_141a28190;
-    p->unk68 = vtbl_141a28238;
-    GASObject_SetConstMemberRaw((char*)&p->unk68, (char*)p, stringContext, src);
+    p->interfaceVtable = vtbl_141a28190;
+    p->prototypeVtable = vtbl_141a28238;
+    GASObject_SetConstMemberRaw((char*)&p->prototypeVtable, (char*)p, stringContext, src);
     flags = 1;
     p->unk00 = vtbl_141a28240;
-    p->unk20 = vtbl_141a28288;
-    p->unk68 = vtbl_141a28330;
-    GASPrototypeBase_InitFunctionMembers((unsigned long long)&p->unk68, (long long)p, (long long*)stringContext, (long long*)DAT_141a27d50, (unsigned long long)&flags);
+    p->interfaceVtable = vtbl_141a28288;
+    p->prototypeVtable = vtbl_141a28330;
+    GASPrototypeBase_InitFunctionMembers((unsigned long long)&p->prototypeVtable, (long long)p, (long long*)stringContext, (long long*)DAT_141a27d50, (unsigned long long)&flags);
     return (char*)p;
 }

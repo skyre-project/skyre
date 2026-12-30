@@ -9,7 +9,7 @@
 namespace {
 // Struct_140f602e0_outPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f602e0_outPtr {
-    void* unk00;  // 00
+    void* keys;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f602e0_outPtr) == 0x8, "Struct_140f602e0_outPtr layout");
 }
@@ -27,15 +27,15 @@ namespace {
 // Struct_140f602e0_groupPtr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140f602e0_groupPtr {
     unsigned char _pad_0[0x14];
-    int unk14;                          // 14
-    int unk18;                          // 18
-    int unk1C;                          // 1C
-    int unk20;                          // 20
-    int unk24;                          // 24
-    int unk28;                          // 28
-    unsigned char unk2C;                // 2C
-    unsigned char unk2D;                // 2D
-    unsigned char unk2E;                // 2E
+    int xKeyCount;                          // 14  src: GUESS (medium)
+    int yKeyCount;                          // 18  src: GUESS (medium)
+    int zKeyCount;                          // 1C  src: GUESS (medium)
+    int xKeyType;                          // 20  src: GUESS (medium)
+    int yKeyType;                          // 24  src: GUESS (medium)
+    int zKeyType;                          // 28  src: GUESS (medium)
+    unsigned char xKeySize;                // 2C  src: GUESS (medium)
+    unsigned char yKeySize;                // 2D  src: GUESS (medium)
+    unsigned char zKeySize;                // 2E  src: GUESS (medium)
     unsigned char _pad_2F[0x1];
     void* childSetA;                        // 30  src: GUESS (low)
     void* childSetB;                        // 38  src: GUESS (low)
@@ -90,37 +90,37 @@ extern "C" void sub_140f602e0(
         } else {
             group = 0;
         }
-        outPtr->unk00 = group;
+        outPtr->keys = group;
         *outCount = 1;
-        Struct_140f602e0_groupPtr* groupPtr = (Struct_140f602e0_groupPtr*)outPtr->unk00;  // src: GUESS (medium)
+        Struct_140f602e0_groupPtr* groupPtr = (Struct_140f602e0_groupPtr*)outPtr->keys;  // src: GUESS (medium)
         int cnt0 = childCounts[0], cnt1 = childCounts[1], cnt2 = childCounts[2];  // src: GUESS (medium)
         Opaque_140f602e0_s0* childSetA = (Opaque_140f602e0_s0*)childData[0];  // src: GUESS (medium)
         Opaque_140f602e0_s1* childSetB = (Opaque_140f602e0_s1*)childData[1];  // src: GUESS (medium)
         Opaque_140f602e0_s2* childSetC = (Opaque_140f602e0_s2*)childData[2];  // src: GUESS (medium)
         NiEulerRotKey_CleanUp(groupPtr);
-        groupPtr->unk14 = cnt0;
+        groupPtr->xKeyCount = cnt0;
         groupPtr->childSetA = childSetA;
-        groupPtr->unk20 = childTypes[0];
-        groupPtr->unk18 = cnt1;
+        groupPtr->xKeyType = childTypes[0];
+        groupPtr->yKeyCount = cnt1;
         groupPtr->childSetB = childSetB;
-        groupPtr->unk24 = childTypes[1];
-        groupPtr->unk1C = cnt2;
+        groupPtr->yKeyType = childTypes[1];
+        groupPtr->zKeyCount = cnt2;
         groupPtr->childSetC = childSetC;
-        groupPtr->unk28 = childTypes[2];
+        groupPtr->zKeyType = childTypes[2];
         groupPtr->unk48 = 0;
         groupPtr->unk50 = 0;
         if (cnt0)
-            groupPtr->unk2C = NiAnimationKey_ms_keysizes[childTypes[0]];
+            groupPtr->xKeySize = NiAnimationKey_ms_keysizes[childTypes[0]];
         else
-            groupPtr->unk2C = 0;
+            groupPtr->xKeySize = 0;
         if (cnt1)
-            groupPtr->unk2D = NiAnimationKey_ms_keysizes[groupPtr->unk24];
+            groupPtr->yKeySize = NiAnimationKey_ms_keysizes[groupPtr->yKeyType];
         else
-            groupPtr->unk2D = 0;
+            groupPtr->yKeySize = 0;
         if (cnt2)
-            groupPtr->unk2E = NiAnimationKey_ms_keysizes[groupPtr->unk28];
+            groupPtr->zKeySize = NiAnimationKey_ms_keysizes[groupPtr->zKeyType];
         else
-            groupPtr->unk2E = 0;
+            groupPtr->zKeySize = 0;
         return;
     }
 
@@ -137,11 +137,11 @@ extern "C" void sub_140f602e0(
         }
     }
     if (*outCount == 0) {
-        outPtr->unk00 = 0;
+        outPtr->keys = 0;
         return;
     }
     void* out = g_NiEulerRotKey_Copy_data_2[idx](*outCount);  // src: GUESS (medium)
-    outPtr->unk00 = out;
+    outPtr->keys = out;
     void (*copy)(void*, void*) = g_NiEulerRotKey_Copy_data[idx];  // src: GUESS (medium)
     *outCount = 0;
     for (unsigned j = 0; j < count; ++j) {  // src: GUESS (high) scan index
@@ -149,7 +149,7 @@ extern "C" void sub_140f602e0(
         if (*src >= loLimit) {
             if (*src > hiLimit)
                 return;
-            float* dst = (float*)((char*)outPtr->unk00 + (unsigned)(*outCount * stride));  // src: GUESS (medium)
+            float* dst = (float*)((char*)outPtr->keys + (unsigned)(*outCount * stride));  // src: GUESS (medium)
             copy(dst, src);
             *dst = *src - loLimit;
             ++*outCount;

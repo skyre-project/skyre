@@ -19,7 +19,7 @@ namespace {
 // Struct_140e2c900_v14: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e2c900_v14 {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char packParams[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e2c900_v14) == 0x20, "Struct_140e2c900_v14 layout");
 }
@@ -28,24 +28,24 @@ namespace {
 // Struct_140e2c900_v13: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e2c900_v13 {
     void* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     void* ownerStorage;                        // 10  src: GUESS (low)
-    int unk18;                          // 18
-    int unk1C;                          // 1C
-    int unk20;                          // 20
-    int unk24;                          // 24
+    int nominalGlyphSize;                          // 18  src: GUESS (medium)
+    int glyphPadding;                          // 1C  src: GUESS (medium)
+    int textureWidth;                          // 20  src: GUESS (medium)
+    int textureHeight;                          // 24  src: GUESS (medium)
     void* pageSizeLimit;                        // 28  src: GUESS (low)
     void* unk30;                        // 30
     void* fontRef;                        // 38  src: GUESS (low)
     void* glyphRef;                        // 40  src: GUESS (low)
-    void* unk48;                        // 48
-    int unk50;                          // 50
-    int unk54;                          // 54
+    void* packerFlags;                        // 48  src: GUESS (medium)
+    int packWidth;                          // 50  src: GUESS (low)
+    int packHeight;                          // 54  src: GUESS (low)
     unsigned char _pad_58[0xB0];
-    unsigned char unk108[0xA0];         // 108  src: SHAPE (embedded object: address only)
+    unsigned char rasterizer[0xA0];         // 108  src: SHAPE (embedded object: address only); name src: GUESS (low)
     int unk1A8;                         // 1A8
-    int unk1AC;                         // 1AC
+    int curveTolerance;                         // 1AC  src: GUESS (low)
     long long unk1B0;                   // 1B0
     long long unk1B8;                   // 1B8
     long long unk1C0;                   // 1C0
@@ -55,14 +55,14 @@ struct Struct_140e2c900_v13 {
     long long unk1E0;                   // 1E0
     long long unk1E8;                   // 1E8
     long long unk1F0;                   // 1F0
-    int unk1F8;                         // 1F8
-    int unk1FC;                         // 1FC
-    int unk200;                         // 200
+    int minY;                         // 1F8  src: GUESS (low)
+    int maxY;                         // 1FC  src: GUESS (low)
+    int gamma;                         // 200  src: GUESS (low)
     unsigned char _pad_204[0x8];
     int unk20C;                         // 20C
     char unk210;                        // 210
     unsigned char _pad_211[0x7];
-    long long unk218;                   // 218
+    long long glyphHashTable;                   // 218  src: GUESS (medium)
     char useFlag;                        // 220  src: GUESS (low)
     unsigned char _pad_221[0x7];
 };
@@ -86,12 +86,12 @@ extern "C" void sub_140e2c900(void* ownerStorage /* src: GUESS (low) */, void* o
         if (packerObj) {
             packerObj->ownerStorage = ownerStorage;
             packerObj->unk00 = GRefCountImplCore_vftable;
-            packerObj->unk08 = 1;
+            packerObj->refCount = 1;
             packerObj->unk00 = GFxFontGlyphPacker_vftable;
-            packerObj->unk18 = 0x30;
-            packerObj->unk1C = 3;
-            packerObj->unk20 = 0x400;
-            packerObj->unk24 = 0x400;
+            packerObj->nominalGlyphSize = 0x30;
+            packerObj->glyphPadding = 3;
+            packerObj->textureWidth = 0x400;
+            packerObj->textureHeight = 0x400;
             packerObj->pageSizeLimit = pageSizeLimit;
             RefCountImpl_AddRef(object);
             packerObj->unk30 = object;
@@ -101,11 +101,11 @@ extern "C" void sub_140e2c900(void* ownerStorage /* src: GUESS (low) */, void* o
             if (glyphRef)
                 RefCountImpl_AddRef(glyphRef);
             packerObj->glyphRef = glyphRef;
-            packerObj->unk48 = packerFlags;
-            GRectPacker_ctor(&packerObj->unk50);
-            sub_140e853c0((char*)&packerObj->unk108);
+            packerObj->packerFlags = packerFlags;
+            GRectPacker_ctor(&packerObj->packWidth);
+            sub_140e853c0((char*)&packerObj->rasterizer);
             packerObj->unk1A8 = 0x3f800000;
-            packerObj->unk1AC = 0x3d800000;
+            packerObj->curveTolerance = 0x3d800000;
             packerObj->unk1B0 = 0;
             packerObj->unk1B8 = 0;
             packerObj->unk1C0 = 0;
@@ -117,17 +117,17 @@ extern "C" void sub_140e2c900(void* ownerStorage /* src: GUESS (low) */, void* o
             packerObj->unk1F0 = 0;
             packerObj->unk20C = 0;
             packerObj->unk210 = 0;
-            packerObj->unk1F8 = 0x7fffffff;
-            packerObj->unk1FC = 0x80000001;
-            packerObj->unk200 = 0x3f800000;
+            packerObj->minY = 0x7fffffff;
+            packerObj->maxY = 0x80000001;
+            packerObj->gamma = 0x3f800000;
             *(long long*)((Struct_140e2c900_v13_2*)packerObj)->unk204 = 0x3f800000LL;
-            packerObj->unk218 = 0;
+            packerObj->glyphHashTable = 0;
             packerObj->useFlag = useFlag;
             Struct_140e2c900_v14* unk10 = (Struct_140e2c900_v14*)packerObj->ownerStorage;
             if (unk10)
-                *(__m128i*)&packerObj->unk18 = *(__m128i*)&unk10->unk18;
-            packerObj->unk50 = packerObj->unk20;
-            packerObj->unk54 = packerObj->unk24;
+                *(__m128i*)&packerObj->nominalGlyphSize = *(__m128i*)&unk10->packParams;
+            packerObj->packWidth = packerObj->textureWidth;
+            packerObj->packHeight = packerObj->textureHeight;
         } else {
             packerObj = 0;
         }

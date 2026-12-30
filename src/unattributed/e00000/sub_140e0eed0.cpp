@@ -16,7 +16,7 @@ namespace {
 // Struct_140e0eed0_DAT_1420ce310: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140e0eed0_DAT_1420ce310 {
     unsigned char _pad_0[0x50];
-    unsigned char unk50[0x8];  // 50
+    unsigned char alphaScales[0x8];  // 50  src: GUESS (medium)
 };
 }
 
@@ -24,7 +24,7 @@ namespace {
 // Struct_140e0eed0_row: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e0eed0_row {
     unsigned int unk00;                 // 00
-    unsigned char unk04[0x4];           // 04  src: SHAPE (embedded object: address only)
+    unsigned char pixels[0x4];           // 04  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e0eed0_row) == 0x8, "Struct_140e0eed0_row layout");
 }
@@ -90,7 +90,7 @@ extern "C" void sub_140e0eed0(GFxRasterImage* image /* src: GUESS (medium) */) {
             do {
                 nextRow = y + 1;
                 Struct_140e0eed0_row* row = (Struct_140e0eed0_row*)(pad + (unsigned long long)(nextRow * stride));  // src: GUESS (medium)
-                memcpy(&row->unk04, (void*)((unsigned long long)image->pixels + (unsigned long long)(image->unk1C * y)),
+                memcpy(&row->pixels, (void*)((unsigned long long)image->pixels + (unsigned long long)(image->unk1C * y)),
                        (unsigned int)(4 * image->width));
                 row->unk00 = 0;
                 y = nextRow;
@@ -113,7 +113,7 @@ extern "C" void sub_140e0eed0(GFxRasterImage* image /* src: GUESS (medium) */) {
                         Struct_140e0eed0_px* px = (Struct_140e0eed0_px*)(dstRow + o);  // src: GUESS (medium)
                         unsigned char* c = (unsigned char*)(base + o);  // src: GUESS (medium)
                         if (alpha >= 0x10) {
-                            unsigned int w = ((unsigned short*)&((Struct_140e0eed0_DAT_1420ce310*)g_GFx_ApplyAlphaBleed_data)->unk50[0])[alpha];  // src: GUESS (medium)
+                            unsigned int w = ((unsigned short*)&((Struct_140e0eed0_DAT_1420ce310*)g_GFx_ApplyAlphaBleed_data)->alphaScales[0])[alpha];  // src: GUESS (medium)
                             unsigned char clampedFirst = px->unk00 > alpha ? (unsigned char)alpha : px->unk00;  // src: GUESS (medium)
                             px->unk00 = (clampedFirst * w) >> 8;
                             unsigned char clampedSecond = px->unk01 > alpha ? (unsigned char)alpha : px->unk01;  // src: GUESS (medium)

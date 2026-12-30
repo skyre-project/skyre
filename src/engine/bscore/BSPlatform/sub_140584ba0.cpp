@@ -36,14 +36,14 @@ struct Struct_140584ba0_list {
 // field names: those of BSPlatform::BSUserContent at the same offsets
 struct Struct_140584ba0_content {
     const void* vtbl;                   // 000
-    BSStringRaw unk08[9];               // 008
+    BSStringRaw strings[9];               // 008  src: GUESS (medium)
     Struct_140584ba0_rec98 version;       // 098
     BSStringRaw unkB0;                  // 0B0
     unsigned long long unkC0;           // 0C0
     unsigned long long unkC8;           // 0C8
     Struct_140584ba0_recD0 contentId;       // 0D0
     unsigned long long unkF8;           // 0F8
-    unsigned char unk100[0x13];         // 100  nineteen flags
+    unsigned char flags[0x13];         // 100  nineteen flags  src: GUESS (medium)
     unsigned char _pad_113;
     unsigned int unk114;                // 114
     unsigned int unk118;                // 118
@@ -137,7 +137,7 @@ extern "C" Struct_140584ba0_content* sub_140584ba0(Struct_140584ba0_content* sel
                                                    const Struct_140584ba0_content* other /* src: GUESS (high) */) {
     self->vtbl = BSPlatform_BSUserContent_vftable;
     for (int i = 0; i < 9; ++i)
-        CopyString(&self->unk08[i], other->unk08[i]);
+        CopyString(&self->strings[i], other->strings[i]);
     Rec_ctor_e7ac0(&self->version, &other->version);
     CopyString(&self->unkB0, other->unkB0);
     self->unkC0 = other->unkC0;
@@ -145,7 +145,7 @@ extern "C" Struct_140584ba0_content* sub_140584ba0(Struct_140584ba0_content* sel
     BSPlatform_ContentId_ContentId_Copy(&self->contentId, &other->contentId);
     self->unkF8 = other->unkF8;
     for (int i = 0; i < 0x13; ++i)
-        self->unk100[i] = other->unk100[i];
+        self->flags[i] = other->flags[i];
     self->unk114 = other->unk114;
     self->unk118 = other->unk118;
     CopyString(&self->unk120, other->unk120);

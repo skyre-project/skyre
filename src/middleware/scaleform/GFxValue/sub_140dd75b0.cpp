@@ -21,11 +21,11 @@ namespace {
 // Struct_140dd75b0_v11: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dd75b0_v11 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0xDC];
-    unsigned int unkE8;  // E8
+    unsigned int characterFlags;  // E8  src: GUESS (low)
     unsigned char _pad_EC[0x5];
-    unsigned char unkF1;  // F1
+    unsigned char rollOverCount;  // F1  src: GUESS (low)
     unsigned char _pad_F2[0x6];
 };
 static_assert(sizeof(Struct_140dd75b0_v11) == 0xF8, "Struct_140dd75b0_v11 layout");
@@ -35,9 +35,9 @@ namespace {
 // Struct_140dd75b0_v7: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dd75b0_v7 {
     unsigned char _pad_0[0xE8];
-    unsigned int unkE8;  // E8
+    unsigned int characterFlags;  // E8  src: GUESS (low)
     unsigned char _pad_EC[0x5];
-    unsigned char unkF1;  // F1
+    unsigned char rollOverCount;  // F1  src: GUESS (low)
     unsigned char _pad_F2[0x6];
 };
 static_assert(sizeof(Struct_140dd75b0_v7) == 0xF8, "Struct_140dd75b0_v7 layout");
@@ -48,10 +48,10 @@ namespace {
 struct Struct_140dd75b0_a2 {
     unsigned char _pad_0[0x10];
     void* weakProxy;                        // 10  src: GUESS (low)
-    unsigned int unk18;                 // 18
-    unsigned int unk1C;                 // 1C
+    unsigned int buttonsState;                 // 18  src: GUESS (medium)
+    unsigned int previousButtons;                 // 1C  src: GUESS (medium)
     unsigned char _pad_20[0xC];
-    unsigned char unk2C;  // 2C
+    unsigned char stateBits;  // 2C  src: GUESS (low)
     unsigned char _pad_2D[0x3];
 };
 static_assert(sizeof(Struct_140dd75b0_a2) == 0x30, "Struct_140dd75b0_a2 layout");
@@ -118,10 +118,10 @@ extern "C" long long sub_140dd75b0(int mouseIndex /* src: GUESS (low) */, Struct
     Struct_140dd75b0_v11* primaryTarget = (Struct_140dd75b0_v11*)lockWeak((char**)object);
     if (primaryTarget)
         GRefCountNTSImpl_Release(primaryTarget);
-    unsigned result = object->unk18;
+    unsigned result = object->buttonsState;
     unsigned char index = 0;
-    unsigned changedButtons = object->unk1C ^ object->unk18;
-    bool isSet = (object->unk2C & 4) != 0;
+    unsigned changedButtons = object->previousButtons ^ object->buttonsState;
+    bool isSet = (object->stateBits & 4) != 0;
     char wasHandled = 0;
     char focusHandled = 0;
     long long ret = result;
@@ -129,35 +129,35 @@ extern "C" long long sub_140dd75b0(int mouseIndex /* src: GUESS (low) */, Struct
         while (true) {
             unsigned buttonBit = (unsigned char)(1 << index);
             if (((changedButtons >> index) & 1) != 0) {
-                bool toLabel31 = (buttonBit & object->unk1C) == 0;
+                bool toLabel31 = (buttonBit & object->previousButtons) == 0;
                 if (!toLabel31) {
-                    if ((buttonBit & object->unk18) == 0 && focusTarget) {
-                        if ((object->unk2C & 4) != 0) {
+                    if ((buttonBit & object->buttonsState) == 0 && focusTarget) {
+                        if ((object->stateBits & 4) != 0) {
                             fire((char*)focusTarget, index ? 0x100000 : 0x800, index, mouseIndex, 0);
                         } else {
-                            if ((focusTarget->unkE8 & 0x2000) == 0)
+                            if ((focusTarget->characterFlags & 0x2000) == 0)
                                 fire((char*)focusTarget, index ? 0x200000 : 0x1000, index, mouseIndex, 0);
                             wasHandled = 1;
                         }
                     }
                 }
-                if (toLabel31 || (buttonBit & object->unk1C) == 0) {
-                    if ((buttonBit & object->unk18) != 0) {
+                if (toLabel31 || (buttonBit & object->previousButtons) == 0) {
+                    if ((buttonBit & object->buttonsState) != 0) {
                         if (focusTarget)
                             fire((char*)focusTarget, index ? 0x80000 : 0x400, index, mouseIndex, 0);
                         isSet = true;
                     }
                 }
-            } else if ((buttonBit & object->unk18) != 0) {
+            } else if ((buttonBit & object->buttonsState) != 0) {
                 bool done = false;
-                if ((object->unk2C & 4) != 0) {
+                if ((object->stateBits & 4) != 0) {
                     if ((char*)primaryTarget != (char*)focusTarget) {
                         if (focusTarget) {
-                            unsigned char unkF1 = focusTarget->unkF1;
+                            unsigned char unkF1 = focusTarget->rollOverCount;
                             unsigned char nextDepth;
                             if (unkF1) {
                                 nextDepth = unkF1 - 1;
-                                focusTarget->unkF1 = nextDepth;
+                                focusTarget->rollOverCount = nextDepth;
                             } else {
                                 nextDepth = 0xff;
                             }
@@ -167,20 +167,20 @@ extern "C" long long sub_140dd75b0(int mouseIndex /* src: GUESS (low) */, Struct
                     }
                 } else if ((char*)primaryTarget == (char*)focusTarget) {
                     if (focusTarget) {
-                        unsigned char c = focusTarget->unkF1;
-                        focusTarget->unkF1 = c + 1;
+                        unsigned char c = focusTarget->rollOverCount;
+                        focusTarget->rollOverCount = c + 1;
                         fire((char*)focusTarget, index ? 0x400000 : 0x8000, index, mouseIndex, c);
                     }
                     isSet = true;
                 }
-                if ((!focusTarget || (focusTarget->unkE8 & 0x2000) != 0) && primaryTarget && (char*)primaryTarget != (char*)focusTarget &&
-                    (primaryTarget->unkE8 & 0x2000) != 0) {
-                    ++primaryTarget->unk08;
+                if ((!focusTarget || (focusTarget->characterFlags & 0x2000) != 0) && primaryTarget && (char*)primaryTarget != (char*)focusTarget &&
+                    (primaryTarget->characterFlags & 0x2000) != 0) {
+                    ++primaryTarget->refCount;
                     if (focusTarget)
                         GRefCountNTSImpl_Release(focusTarget);
-                    unsigned char c = primaryTarget->unkF1;
+                    unsigned char c = primaryTarget->rollOverCount;
                     focusTarget = (Struct_140dd75b0_v7*)primaryTarget;
-                    primaryTarget->unkF1 = c + 1;
+                    primaryTarget->rollOverCount = c + 1;
                     fire((char*)primaryTarget, index ? 0x400000 : 0x8000, index, mouseIndex, c);
                     isSet = true;
                     done = true;
@@ -189,7 +189,7 @@ extern "C" long long sub_140dd75b0(int mouseIndex /* src: GUESS (low) */, Struct
             }
             ++index;
             if (index >= numButtons) {
-                result = object->unk18;
+                result = object->buttonsState;
                 ret = result;
                 focusHandled = wasHandled;
                 break;
@@ -198,30 +198,30 @@ extern "C" long long sub_140dd75b0(int mouseIndex /* src: GUESS (low) */, Struct
     }
     if (!result && (char*)primaryTarget != (char*)focusTarget) {
         if (!focusHandled && focusTarget) {
-            unsigned char unkF1 = focusTarget->unkF1;
+            unsigned char unkF1 = focusTarget->rollOverCount;
             unsigned char lastDepth;
             if (unkF1) {
                 lastDepth = unkF1 - 1;
-                focusTarget->unkF1 = lastDepth;
+                focusTarget->rollOverCount = lastDepth;
             } else {
                 lastDepth = 0xff;
             }
             fire((char*)focusTarget, 0x4000, 0, mouseIndex, lastDepth);
         }
         if (primaryTarget)
-            ++primaryTarget->unk08;
+            ++primaryTarget->refCount;
         if (focusTarget)
             ret = GRefCountNTSImpl_Release(focusTarget);
         focusTarget = (Struct_140dd75b0_v7*)primaryTarget;
         if (primaryTarget) {
-            unsigned char c = primaryTarget->unkF1;
-            primaryTarget->unkF1 = c + 1;
+            unsigned char c = primaryTarget->rollOverCount;
+            primaryTarget->rollOverCount = c + 1;
             fire((char*)primaryTarget, 0x2000, 0, mouseIndex, c);
         }
         isSet = true;
     }
-    object->unk2C &= (unsigned char)~4u;
-    object->unk2C |= (unsigned char)(4 * isSet);
+    object->stateBits &= (unsigned char)~4u;
+    object->stateBits |= (unsigned char)(4 * isSet);
     if (focusTarget) {
         weakProxy = (Struct_140d8e120*)GRefCountWeakSupportImpl_CreateWeakProxy((char*)focusTarget);
         Struct_140d8e120* unk10 = (Struct_140d8e120*)object->weakProxy;

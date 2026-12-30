@@ -71,7 +71,7 @@ struct Struct_14129f380_callback {
     Struct_14129f380_copyable storage;  // 018
     unsigned char _pad_68[0x10];        // 068
     long long unk78;                    // 078
-    void* unk80;                        // 080
+    void* deleterContext;                        // 080  src: GUESS (medium)
     void (*unk88)(void*);               // 088
     unsigned long long unk90;           // 090
     long long unk98;                    // 098
@@ -97,7 +97,7 @@ static_assert(sizeof(Struct_14129f380_callback) == 0x4D0, "Struct_14129f380_call
 struct Struct_14129f380_pending {
     unsigned long long unk00;           // 00
     unsigned long long requestId;       // 08  // src: GUESS (confidence: medium) (-1 = nothing was sent)
-    void* unk10[3];                     // 10  destroyed by sub_141284e80
+    void* sharedState[3];                     // 10  destroyed by sub_141284e80  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14129f380_pending) == 0x28, "Struct_14129f380_pending layout");
 
@@ -185,7 +185,7 @@ extern "C" Handle* sub_14129f380(Struct_14129f380_service* self /* src: GUESS (h
     DestroyFunction(&second.onResult);
 
     callback.unk78 = -1;
-    _mm_storeu_si128((__m128i*)&callback.unk80, _mm_setzero_si128());
+    _mm_storeu_si128((__m128i*)&callback.deleterContext, _mm_setzero_si128());
     callback.unk90 = 0;
     callback.unk98 = -1;
     callback.unkA8 = 0;
@@ -200,8 +200,8 @@ extern "C" Handle* sub_14129f380(Struct_14129f380_service* self /* src: GUESS (h
 
     // ~Callback
     if (callback.unk88)
-        callback.unk88(callback.unk80);
-    callback.unk80 = nullptr;
+        callback.unk88(callback.deleterContext);
+    callback.deleterContext = nullptr;
     if (callback.destroyCallable)
         callback.destroyCallable(callback.callable);
     callback.callable = nullptr;
@@ -221,6 +221,6 @@ extern "C" Handle* sub_14129f380(Struct_14129f380_service* self /* src: GUESS (h
         BSPlatform_BSAsyncRequestMap_SetRequestName(requestId, str_bnetModsPurchase);
     }
     sub_141274f40(result, requestId);
-    std_shared_ptr_dtor_84e80(pending.unk10);
+    std_shared_ptr_dtor_84e80(pending.sharedState);
     return result;
 }

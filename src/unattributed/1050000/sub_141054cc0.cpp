@@ -5,7 +5,7 @@ namespace {
 // Struct_141054cc0_nextNode: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141054cc0_nextNode {
     unsigned char _pad_0[0x400];
-    unsigned long long unk400;  // 400
+    unsigned long long next;  // 400  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141054cc0_nextNode) == 0x408, "Struct_141054cc0_nextNode layout");
 }
@@ -23,13 +23,13 @@ namespace {
 // Struct_141054cc0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141054cc0_self {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;           // 08
+    unsigned long long headChunk;           // 08  src: GUESS (medium)
     void* headSlot;                        // 10  src: GUESS (low)
-    unsigned long long unk18;           // 18
+    unsigned long long lastChunk;           // 18  src: GUESS (low)
     unsigned long long nodeNext;           // 20  src: GUESS (low)
     unsigned long long unk28;           // 28
-    void* unk30;                        // 30
-    unsigned int unk38;                 // 38
+    void* readCursor;                        // 30  src: GUESS (medium)
+    unsigned int count;                 // 38  src: GUESS (medium)
     unsigned char _pad_3C[0x4];
 };
 static_assert(sizeof(Struct_141054cc0_self) == 0x40, "Struct_141054cc0_self layout");
@@ -42,46 +42,46 @@ typedef void (*Fn2)(char*, void*);
 typedef void (*Fn1)(char*);
 
 extern "C" void sub_141054cc0(Struct_141054cc0_self* self /* src: GUESS (medium) */) {
-    unsigned long long* headSlot = &self->unk08;  // src: GUESS (medium)
+    unsigned long long* headSlot = &self->headChunk;  // src: GUESS (medium)
     unsigned long long nextNode;  // src: GUESS (medium)
     unsigned long long curChunk;  // src: GUESS (medium)
     unsigned long long* chunkEnd;  // src: GUESS (medium)
-    if (self->unk38) {
+    if (self->count) {
         do {
-            NodeShapePair_dtor(self->unk30);
-            *(unsigned long long*)&self->unk30 += 0x20;
+            NodeShapePair_dtor(self->readCursor);
+            *(unsigned long long*)&self->readCursor += 0x20;
             curChunk = *headSlot;
             chunkEnd = (unsigned long long*)(curChunk + 0x400);
-            if ((unsigned long long)self->unk30 < (unsigned long long)chunkEnd) {
+            if ((unsigned long long)self->readCursor < (unsigned long long)chunkEnd) {
                 nextNode = *headSlot;
             } else {
                 nextNode = *chunkEnd;
-                if (curChunk == self->unk18) {
+                if (curChunk == self->lastChunk) {
                     self->unk28 = 0;
-                    *(unsigned long long*)&self->unk30 = 0;
+                    *(unsigned long long*)&self->readCursor = 0;
                     self->headSlot = headSlot;
-                    self->unk18 = 0;
+                    self->lastChunk = 0;
                 } else {
-                    *(unsigned long long*)&self->unk30 = nextNode;
+                    *(unsigned long long*)&self->readCursor = nextNode;
                 }
                 DeallocateFromScrapHeap(self, (void*)curChunk);
                 *headSlot = nextNode;
             }
-        } while ((self->unk38)-- != 1);
+        } while ((self->count)-- != 1);
     } else {
         nextNode = *headSlot;
     }
     if (nextNode) {
         unsigned long long nextAfter;  // src: GUESS (medium)
         do {
-            nextAfter = ((Struct_141054cc0_nextNode*)nextNode)->unk400;
-            if (nextNode == self->unk18) {
+            nextAfter = ((Struct_141054cc0_nextNode*)nextNode)->next;
+            if (nextNode == self->lastChunk) {
                 self->unk28 = 0;
-                *(unsigned long long*)&self->unk30 = 0;
+                *(unsigned long long*)&self->readCursor = 0;
                 self->headSlot = headSlot;
-                self->unk18 = 0;
+                self->lastChunk = 0;
             } else {
-                *(unsigned long long*)&self->unk30 = nextAfter;
+                *(unsigned long long*)&self->readCursor = nextAfter;
             }
             DeallocateFromScrapHeap(self, (void*)nextNode);
             *headSlot = nextAfter;
@@ -89,9 +89,9 @@ extern "C" void sub_141054cc0(Struct_141054cc0_self* self /* src: GUESS (medium)
         } while (nextAfter);
     }
     self->headSlot = headSlot;
-    self->unk18 = 0;
+    self->lastChunk = 0;
     self->unk28 = 0;
-    self->unk30 = nullptr;
+    self->readCursor = nullptr;
     if (self->nodeNext) {
         Struct_141054cc0_node* node;  // src: GUESS (medium)
         unsigned long long nodeNext;  // src: GUESS (medium)

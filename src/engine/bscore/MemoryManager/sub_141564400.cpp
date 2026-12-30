@@ -8,7 +8,7 @@
 namespace {
 // Struct_141564400_unk10_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_141564400_unk10_el {
-    unsigned long long unk00;           // 00
+    unsigned long long next;           // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];         // 08
 };
 }
@@ -17,7 +17,7 @@ namespace {
 // Struct_141564400_home: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 2 accesses, class not known)
 struct Struct_141564400_home {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long next;  // 10  src: GUESS (medium)
 };
 }
 
@@ -25,7 +25,7 @@ namespace {
 // Struct_141564400_x: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 1 accesses, class not known)
 struct Struct_141564400_x {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long next;  // 10  src: GUESS (medium)
 };
 }
 
@@ -42,7 +42,7 @@ namespace {
 // Struct_141564400_entries: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141564400_entries {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141564400_entries) == 0x18, "Struct_141564400_entries layout");
 }
@@ -51,7 +51,7 @@ namespace {
 // Struct_141564400_oldEntry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141564400_oldEntry {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141564400_oldEntry) == 0x18, "Struct_141564400_oldEntry layout");
 }
@@ -59,11 +59,11 @@ static_assert(sizeof(Struct_141564400_oldEntry) == 0x18, "Struct_141564400_oldEn
 namespace {
 // Struct_141564400_freeSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141564400_freeSlot {
-    unsigned int unk00;                 // 00
+    unsigned int key;                 // 00  src: GUESS (medium)
     unsigned int unk04;                 // 04
     unsigned int next;                 // 08  src: GUESS (low)
     unsigned int unk0C;                 // 0C
-    unsigned long long unk10;           // 10
+    unsigned long long nextEntry;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141564400_freeSlot) == 0x18, "Struct_141564400_freeSlot layout");
 }
@@ -71,11 +71,11 @@ static_assert(sizeof(Struct_141564400_freeSlot) == 0x18, "Struct_141564400_freeS
 namespace {
 // Struct_141564400_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141564400_slot {
-    unsigned int unk00;                 // 00
+    unsigned int key;                 // 00  src: GUESS (medium)
     unsigned int unk04;                 // 04
     unsigned int unk08;                 // 08
     unsigned int unk0C;                 // 0C
-    unsigned long long unk10;           // 10
+    unsigned long long next;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141564400_slot) == 0x18, "Struct_141564400_slot layout");
 }
@@ -93,7 +93,7 @@ extern "C" void sub_141564400(clib::BSTScatterTableBody* self) {
     self->good = newCount;
     // clear the occupied flag (+0x10) of every new entry
     if (entries != 0 && newCount != 0) {
-        unsigned long long* flag = &entries->unk10;  // src: GUESS (medium)
+        unsigned long long* flag = &entries->next;  // src: GUESS (medium)
         do {
             *flag = 0;
             flag += 3;
@@ -105,7 +105,7 @@ extern "C" void sub_141564400(clib::BSTScatterTableBody* self) {
     if (oldEntries != 0) {
         while (oldCount != 0) {
             oldCount--;
-            if (((Struct_141564400_oldEntry*)oldEntry)->unk10 != 0) {
+            if (((Struct_141564400_oldEntry*)oldEntry)->next != 0) {
                 unsigned keyHash;  // src: GUESS (medium)
                 BSCRC32_CRC_4Bytes(&keyHash, *oldEntry);
                 entries = (Struct_141564400_entries*)*(char**)&self->entries;
@@ -113,14 +113,14 @@ extern "C" void sub_141564400(clib::BSTScatterTableBody* self) {
                     unsigned mask = self->capacity - 1;  // src: GUESS (medium)
                     unsigned long long bucketIndex = mask & keyHash;  // src: GUESS (medium)
                     Struct_141564400_slot* slot = (Struct_141564400_slot*)((Struct_141564400_entries_el*)entries)[bucketIndex].unk00;  // src: GUESS (medium)
-                    if (((Struct_141564400_unk10_el*)(&entries->unk10))[bucketIndex].unk00 == 0) {
+                    if (((Struct_141564400_unk10_el*)(&entries->next))[bucketIndex].next == 0) {
                         // home bucket is free: place the old entry directly
                         unsigned word1 = oldEntry[1], word2 = oldEntry[2], word3 = oldEntry[3];  // src: GUESS (low)
-                        slot->unk00 = *oldEntry;
+                        slot->key = *oldEntry;
                         slot->unk04 = word1;
                         slot->unk08 = word2;
                         slot->unk0C = word3;
-                        slot->unk10 = (unsigned long long)self->sentinel;
+                        slot->next = (unsigned long long)self->sentinel;
                         *(int*)&self->free -= 1;
                     } else {
                         // home bucket is taken: find a free slot scanning down from the cursor
@@ -132,34 +132,34 @@ extern "C" void sub_141564400(clib::BSTScatterTableBody* self) {
                                 scanIndex = (scanIndex - 1) & mask;
                                 self->good = scanIndex;
                                 freeSlot = (Struct_141564400_freeSlot*)((Struct_141564400_entries_el*)entries)[(unsigned long long)scanIndex].unk00;
-                                if (((Struct_141564400_unk10_el*)(&entries->unk10))[(unsigned long long)scanIndex].unk00 != 0) freeSlot = (Struct_141564400_freeSlot*)prev;
+                                if (((Struct_141564400_unk10_el*)(&entries->next))[(unsigned long long)scanIndex].next != 0) freeSlot = (Struct_141564400_freeSlot*)prev;
                                 prev = (unsigned long long*)freeSlot;
                             } while (freeSlot == 0);
                             *(int*)&self->free -= 1;
                         }
                         unsigned occupantHash;  // src: GUESS (medium)
-                        BSCRC32_CRC_4Bytes(&occupantHash, slot->unk00);
+                        BSCRC32_CRC_4Bytes(&occupantHash, slot->key);
                         unsigned long long* home = (unsigned long long*)((Struct_141564400_entries_el*)entries)[(unsigned long long)((self->capacity - 1U) & occupantHash)].unk00;  // src: GUESS (medium)
                         if ((unsigned long long*)slot == home) {
                             // occupant belongs in its home bucket: move the new entry to the free slot
                             if (freeSlot == 0) {
                                 *_errno() = 0x16;
                                 _invalid_parameter_noinfo();
-                                *(unsigned long long*)0x10 = slot->unk10;
-                                slot->unk10 = 0;
+                                *(unsigned long long*)0x10 = slot->next;
+                                slot->next = 0;
                             } else {
                                 unsigned word1 = oldEntry[1], word2 = oldEntry[2], word3 = oldEntry[3];  // src: GUESS (low)
-                                freeSlot->unk00 = *oldEntry;
+                                freeSlot->key = *oldEntry;
                                 freeSlot->unk04 = word1;
                                 freeSlot->next = word2;
                                 freeSlot->unk0C = word3;
-                                freeSlot->unk10 = slot->unk10;
-                                slot->unk10 = (unsigned long long)freeSlot;
+                                freeSlot->nextEntry = slot->next;
+                                slot->next = (unsigned long long)freeSlot;
                             }
                         } else {
                             // occupant is out of its home bucket: relink it through the free slot
                             // walk the chain from the home bucket to find the predecessor of slot
-                            for (unsigned long long* q = (unsigned long long*)((Struct_141564400_home*)home)->unk10; q != (unsigned long long*)slot; q = (unsigned long long*)((Struct_141564400_x*)q)->unk10) home = q;
+                            for (unsigned long long* q = (unsigned long long*)((Struct_141564400_home*)home)->next; q != (unsigned long long*)slot; q = (unsigned long long*)((Struct_141564400_x*)q)->next) home = q;
                             if (freeSlot == 0) {
                                 *_errno() = 0x16;
                                 _invalid_parameter_noinfo();
@@ -167,15 +167,15 @@ extern "C" void sub_141564400(clib::BSTScatterTableBody* self) {
                                 u64 savedNext = *(unsigned long long*)&slot->unk08;  // src: GUESS (low)
                                 *(unsigned long long*)freeSlot = *(unsigned long long*)slot;
                                 *(unsigned long long*)&freeSlot->next = savedNext;
-                                freeSlot->unk10 = slot->unk10;
+                                freeSlot->nextEntry = slot->next;
                             }
-                            ((Struct_141564400_home*)home)->unk10 = (unsigned long long)freeSlot;
+                            ((Struct_141564400_home*)home)->next = (unsigned long long)freeSlot;
                             unsigned word1 = oldEntry[1], word2 = oldEntry[2], word3 = oldEntry[3];  // src: GUESS (low)
-                            slot->unk00 = *oldEntry;
+                            slot->key = *oldEntry;
                             slot->unk04 = word1;
                             slot->unk08 = word2;
                             slot->unk0C = word3;
-                            slot->unk10 = (unsigned long long)self->sentinel;
+                            slot->next = (unsigned long long)self->sentinel;
                         }
                     }
                 }

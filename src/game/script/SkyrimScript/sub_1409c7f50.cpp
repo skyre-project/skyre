@@ -11,7 +11,7 @@ namespace {
 // Struct_1409c7f50_p: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1409c7f50_p {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08
+    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
 };
 }
 
@@ -19,7 +19,7 @@ namespace {
 // Struct_1409c7f50_entryData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409c7f50_entryData {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409c7f50_entryData) == 0x18, "Struct_1409c7f50_entryData layout");
 }
@@ -27,9 +27,9 @@ static_assert(sizeof(Struct_1409c7f50_entryData) == 0x18, "Struct_1409c7f50_entr
 namespace {
 // Struct_1409c7f50_created: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409c7f50_created {
-    long unk00;  // 00
+    long refCount;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char events[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409c7f50_created) == 0x10, "Struct_1409c7f50_created layout");
 }
@@ -38,7 +38,7 @@ namespace {
 // Struct_1409c7f50_old: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409c7f50_old {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char events[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409c7f50_old) == 0x10, "Struct_1409c7f50_old layout");
 }
@@ -46,9 +46,9 @@ static_assert(sizeof(Struct_1409c7f50_old) == 0x10, "Struct_1409c7f50_old layout
 namespace {
 // Struct_1409c7f50_prev: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409c7f50_prev {
-    long unk00;  // 00
+    long refCount;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char events[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409c7f50_prev) == 0x10, "Struct_1409c7f50_prev layout");
 }
@@ -56,9 +56,9 @@ static_assert(sizeof(Struct_1409c7f50_prev) == 0x10, "Struct_1409c7f50_prev layo
 namespace {
 // Struct_1409c7f50_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409c7f50_slot {
-    long unk00;  // 00
+    long refCount;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char events[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409c7f50_slot) == 0x10, "Struct_1409c7f50_slot layout");
 }
@@ -66,9 +66,9 @@ static_assert(sizeof(Struct_1409c7f50_slot) == 0x10, "Struct_1409c7f50_slot layo
 namespace {
 // Struct_1409c7f50_createdRaw: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409c7f50_createdRaw {
-    long unk00;  // 00
+    long refCount;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char events[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409c7f50_createdRaw) == 0x10, "Struct_1409c7f50_createdRaw layout");
 }
@@ -145,31 +145,31 @@ extern "C" unsigned int sub_1409c7f50(SkyrimScript__QuestCallbackMgr* self /* sr
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         // MemoryManager allocation of the 0x20-byte entry
         createdRaw = (Struct_1409c7f50_createdRaw*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);
-        created = (Struct_1409c7f50_created*)&createdRaw->unk00;
-        entry = &createdRaw->unk00;
+        created = (Struct_1409c7f50_created*)&createdRaw->refCount;
+        entry = &createdRaw->refCount;
         if (createdRaw) {
-            createdRaw->unk00 = 0;
-            entryData = (Struct_1409c7f50_entryData*)&createdRaw->unk08;
+            createdRaw->refCount = 0;
+            entryData = (Struct_1409c7f50_entryData*)&createdRaw->events;
             scopeLock.b = entryData;
             BSTArrayHeapAllocator_ctor((char*)entryData);
-            BSTArrayBase_ctor((char*)&entryData->unk10);
+            BSTArrayBase_ctor((char*)&entryData->count);
         } else {
             created = nullptr;
         }
         if (created)
-            _InterlockedIncrement(&created->unk00);
-        prev = (Struct_1409c7f50_prev*)&slot->unk00;
-        if (&created->unk00 != &slot->unk00) {
+            _InterlockedIncrement(&created->refCount);
+        prev = (Struct_1409c7f50_prev*)&slot->refCount;
+        if (&created->refCount != &slot->refCount) {
             if (created)
-                _InterlockedIncrement(&created->unk00);
-            slot = (Struct_1409c7f50_slot*)&created->unk00;
-            if (prev && _InterlockedExchangeAdd(&prev->unk00, -1) == 1) {
-                BSTArray_dtor_cac50((char*)&prev->unk08);
+                _InterlockedIncrement(&created->refCount);
+            slot = (Struct_1409c7f50_slot*)&created->refCount;
+            if (prev && _InterlockedExchangeAdd(&prev->refCount, -1) == 1) {
+                BSTArray_dtor_cac50((char*)&prev->events);
                 operator_delete_sized((void*)prev, 0x20);
             }
         }
-        if (created && _InterlockedExchangeAdd(&created->unk00, -1) == 1) {
-            BSTArray_dtor_cac50((char*)&created->unk08);
+        if (created && _InterlockedExchangeAdd(&created->refCount, -1) == 1) {
+            BSTArray_dtor_cac50((char*)&created->events);
             operator_delete_sized((void*)created, 0x20);
         }
         BSTHashMap_SetAt_caa60((char*)self->questStartCallbacks, &key, (volatile long**)&slot, &entry);
@@ -181,13 +181,13 @@ extern "C" unsigned int sub_1409c7f50(SkyrimScript__QuestCallbackMgr* self /* sr
             ent.p = refEntry;
             if (refEntry)
                 _InterlockedIncrement((volatile long*)&((BSScript__IVirtualMachine*)refEntry)->_refCount);
-            ScriptEventQueue_PushEntry((char*)&slot->unk08, &ent);
-            if (ent.p && _InterlockedExchangeAdd((volatile long*)&((Struct_1409c7f50_p*)ent.p)->unk08[0], -1) == 1)
+            ScriptEventQueue_PushEntry((char*)&slot->events, &ent);
+            if (ent.p && _InterlockedExchangeAdd((volatile long*)&((Struct_1409c7f50_p*)ent.p)->refCount[0], -1) == 1)
                 ((PolymorphicObject*)ent.p)->DeletingDtor(1);
         }
-        if (slot && _InterlockedExchangeAdd(&slot->unk00, -1) == 1) {
-            volatile Struct_1409c7f50_old* old = (Struct_1409c7f50_old*)&slot->unk00;  // src: GUESS (medium) entry being released
-            BSTArray_dtor_cac50((char*)&old->unk08);
+        if (slot && _InterlockedExchangeAdd(&slot->refCount, -1) == 1) {
+            volatile Struct_1409c7f50_old* old = (Struct_1409c7f50_old*)&slot->refCount;  // src: GUESS (medium) entry being released
+            BSTArray_dtor_cac50((char*)&old->events);
             operator_delete_sized((void*)old, 0x20);
         }
     }

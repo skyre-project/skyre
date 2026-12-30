@@ -8,7 +8,7 @@ namespace {
 // Struct_140de6a70_freeIdx: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140de6a70_freeIdx {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long chainNext;  // 10  src: GUESS (medium)
 };
 }
 
@@ -16,7 +16,7 @@ namespace {
 // Struct_140de6a70_buckets_el: the fields this code uses; src: SHAPE (5 accesses, class not known)
 struct Struct_140de6a70_buckets_el {
     unsigned char unk00[0x10];          // 00
-    unsigned char unk10[0x10];          // 10
+    unsigned char chainNext[0x10];          // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140de6a70_buckets_el) == 0x20, "Struct_140de6a70_buckets_el layout");
 }
@@ -24,7 +24,7 @@ static_assert(sizeof(Struct_140de6a70_buckets_el) == 0x20, "Struct_140de6a70_buc
 namespace {
 // Struct_140de6a70_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140de6a70_entry {
-    void* unk00;                        // 00
+    void* key;                        // 00  src: GUESS (medium)
     void* valueRef;                        // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140de6a70_entry) == 0x10, "Struct_140de6a70_entry layout");
@@ -34,10 +34,10 @@ namespace {
 // Struct_140de6a70_freeNode: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140de6a70_freeNode {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;           // 10
-    unsigned long long unk18;           // 18
-    unsigned long long unk20;           // 20
-    unsigned long long unk28;           // 28
+    unsigned long long chainNext;           // 10  src: GUESS (medium)
+    unsigned long long homeBucket;           // 18  src: GUESS (medium)
+    unsigned long long key;           // 20  src: GUESS (medium)
+    unsigned long long refObject;           // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140de6a70_freeNode) == 0x30, "Struct_140de6a70_freeNode layout");
 }
@@ -69,69 +69,69 @@ LABEL_6:
     ++*(unsigned long long*)table->unk00;
     Struct_140de6a70* buckets = (Struct_140de6a70*)table->unk00;  // src: GUESS (low)
     Struct_140de6a70_freeNode* node = (Struct_140de6a70_freeNode*)&((Struct_140de6a70_buckets_el*)buckets)[bucket];  // src: GUESS (low)
-    unsigned long long nodeNext = node->unk10;  // src: GUESS (medium)
+    unsigned long long nodeNext = node->chainNext;  // src: GUESS (medium)
     if (nodeNext == 0xFFFFFFFFFFFFFFFEULL) {
         // bucket is free: claim it directly
-        node->unk10 = 0xFFFFFFFFFFFFFFFFULL;
-        node->unk20 = *(unsigned long long*)entry->unk00;
+        node->chainNext = 0xFFFFFFFFFFFFFFFFULL;
+        node->key = *(unsigned long long*)entry->key;
         unsigned long long* valueRef = (unsigned long long*)entry->valueRef;  // src: GUESS (medium)
         result = *valueRef;
         if (result) {
             RefCountImpl_AddRef((void*)result);
             result = *valueRef;
         }
-        node->unk28 = result;
+        node->refObject = result;
     } else {
         // bucket taken: find a free slot via the free list
         unsigned long long freeIdx = bucket;  // src: GUESS (medium)
         do
             freeIdx = buckets->unk08 & (freeIdx + 1);
-        while (((Struct_140de6a70_freeIdx*)(&((Struct_140de6a70_buckets_el*)buckets)[freeIdx]))->unk10 != 0xFFFFFFFFFFFFFFFEULL);
-        unsigned long long nodeHash = node->unk18;  // src: GUESS (medium)
+        while (((Struct_140de6a70_freeIdx*)(&((Struct_140de6a70_buckets_el*)buckets)[freeIdx]))->chainNext != 0xFFFFFFFFFFFFFFFEULL);
+        unsigned long long nodeHash = node->homeBucket;  // src: GUESS (medium)
         Struct_140de6a70_freeNode* freeNode = (Struct_140de6a70_freeNode*)&((Struct_140de6a70_buckets_el*)buckets)[freeIdx];  // src: GUESS (low)
         if (nodeHash == bucket) {
             // occupant belongs to this bucket: chain the new node after it
-            sub_140de7040(&freeNode->unk10, &node->unk10);  // src: GUESS (low)
-            node->unk20 = *(unsigned long long*)entry->unk00;
+            sub_140de7040(&freeNode->chainNext, &node->chainNext);  // src: GUESS (low)
+            node->key = *(unsigned long long*)entry->key;
             unsigned long long* valueRef = (unsigned long long*)entry->valueRef;  // src: GUESS (medium)
             if (*valueRef)
                 RefCountImpl_AddRef((void*)*valueRef);
-            unsigned long long oldValue = node->unk28;  // src: GUESS (low)
+            unsigned long long oldValue = node->refObject;  // src: GUESS (low)
             if (oldValue)
                 RefCountImpl_Release((void*)oldValue);
             result = *valueRef;
-            node->unk28 = *valueRef;
-            node->unk10 = freeIdx;
+            node->refObject = *valueRef;
+            node->chainNext = freeIdx;
         } else {
             // occupant belongs elsewhere: move it to the free slot and relink
-            u64* link = (u64*)((Struct_140de6a70_buckets_el*)buckets)[nodeHash].unk10;  // src: GUESS (low)
+            u64* link = (u64*)((Struct_140de6a70_buckets_el*)buckets)[nodeHash].chainNext;  // src: GUESS (low)
             unsigned long long nextIdx = *link;  // src: GUESS (low)
             while (*link != bucket) {
-                link = (u64*)((Struct_140de6a70_buckets_el*)buckets)[nextIdx].unk10;
+                link = (u64*)((Struct_140de6a70_buckets_el*)buckets)[nextIdx].chainNext;
                 nextIdx = *link;
             }
-            freeNode->unk10 = nodeNext;
-            freeNode->unk18 = node->unk18;
-            freeNode->unk20 = node->unk20;
-            unsigned long long oldVal = node->unk28;  // src: GUESS (medium)
+            freeNode->chainNext = nodeNext;
+            freeNode->homeBucket = node->homeBucket;
+            freeNode->key = node->key;
+            unsigned long long oldVal = node->refObject;  // src: GUESS (medium)
             if (oldVal) {
                 RefCountImpl_AddRef((void*)oldVal);
-                oldVal = node->unk28;
+                oldVal = node->refObject;
             }
-            freeNode->unk28 = oldVal;
+            freeNode->refObject = oldVal;
             *link = freeIdx;
-            node->unk20 = *(unsigned long long*)entry->unk00;
+            node->key = *(unsigned long long*)entry->key;
             u64* valueRef2 = (u64*)entry->valueRef;  // src: GUESS (medium)
             if (*valueRef2)
                 RefCountImpl_AddRef((void*)(*valueRef2));
-            unsigned long long oldValue2 = node->unk28;  // src: GUESS (low)
+            unsigned long long oldValue2 = node->refObject;  // src: GUESS (low)
             if (oldValue2)
                 RefCountImpl_Release((void*)oldValue2);
             result = *valueRef2;
-            node->unk28 = *valueRef2;
-            node->unk10 = 0xFFFFFFFFFFFFFFFFULL;
+            node->refObject = *valueRef2;
+            node->chainNext = 0xFFFFFFFFFFFFFFFFULL;
         }
     }
-    node->unk18 = bucket;
+    node->homeBucket = bucket;
     return result;
 }

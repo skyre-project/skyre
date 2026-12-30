@@ -19,7 +19,7 @@ struct Struct_140201f30_self {
     unsigned int index;                 // 48  // src: FO4_PDB (confidence: medium) (DECAL_CREATION_DATA::iIndex)
     unsigned char _pad_4C[0x8];
     unsigned int unk54;                 // 54
-    unsigned long long unk58;           // 58
+    unsigned long long rotation;           // 58  src: GUESS (low)
     unsigned long long unk60;           // 60
     unsigned long long unk68;           // 68
     unsigned long long unk70;           // 70
@@ -84,7 +84,7 @@ char* DECAL_CREATION_DATA::Construct_140201f30() {
     self->unk54 = 0;
     {
         unsigned long long a = NiMatrix3_IDENTITY[0], b = NiMatrix3_IDENTITY[1];
-        self->unk58 = a;
+        self->rotation = a;
         self->unk60 = b;
     }  // src: GUESS (low) (a, b: 16-byte copy temporaries)
     {

@@ -111,17 +111,17 @@ namespace {
 // Struct_140f07f70_rhs: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140f07f70_rhs {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    void* unk10;                        // 10
-    void* unk18;                        // 18
+    void* bones;                        // 08  src: GUESS (medium)
+    void* vertexWeights;                        // 10  src: GUESS (medium)
+    void* vertexMap;                        // 18  src: GUESS (medium)
     void* rhsTail;                        // 20  src: GUESS (low)
-    void* unk28;                        // 28
-    void* unk30;                        // 30
-    unsigned short unk38;               // 38
-    unsigned short unk3A;               // 3A
-    unsigned short unk3C;               // 3C
-    unsigned short unk3E;               // 3E
-    unsigned short unk40;               // 40
+    void* triangles;                        // 28  src: GUESS (medium)
+    void* stripLengths;                        // 30  src: GUESS (medium)
+    unsigned short vertexCount;               // 38  src: GUESS (medium)
+    unsigned short triangleCount;               // 3A  src: GUESS (medium)
+    unsigned short boneCount;               // 3C  src: GUESS (medium)
+    unsigned short stripCount;               // 3E  src: GUESS (medium)
+    unsigned short bonesPerVertex;               // 40  src: GUESS (medium)
     unsigned char _pad_42[0x6];
 };
 static_assert(sizeof(Struct_140f07f70_rhs) == 0x48, "Struct_140f07f70_rhs layout");
@@ -411,25 +411,25 @@ bool NiSkinPartition__Partition::IsEqual(void* rhs__p) {
     Struct_140f07f70_rhs* rhs /* src: GUESS (medium) */ = (Struct_140f07f70_rhs*)rhs__p;
     // Offsets are used as raw bytes: the NiSkinPartition header layout does not match these accesses.
     unsigned short bp = self->unk38;  // src: GUESS (low)
-    if (bp != rhs->unk38) return false;
+    if (bp != rhs->vertexCount) return false;
     unsigned short triangleCount = self->unk3A;  // src: GUESS (low)
-    if (triangleCount != rhs->unk3A) return false;
+    if (triangleCount != rhs->triangleCount) return false;
     unsigned short ax = self->unk3C;  // src: GUESS (low)
-    if (ax != rhs->unk3C) return false;
+    if (ax != rhs->boneCount) return false;
     unsigned short si = self->unk3E;  // src: GUESS (low)
-    if (si != rhs->unk3E) return false;
+    if (si != rhs->stripCount) return false;
     unsigned short bonesPerVertex = self->unk40;  // src: GUESS (low)
-    if (bonesPerVertex != rhs->unk40) return false;
-    if (crt_memcmp((const void*)self->unk08, rhs->unk08, (size_t)ax * 2) != 0) return false;
-    if (crt_memcmp((const void*)self->unk18, rhs->unk18, (size_t)bp * 2) != 0) return false;
-    if (crt_memcmp((const void*)self->unk10, rhs->unk10, (size_t)(unsigned short)bonesPerVertex * bp * 4) != 0) return false;
+    if (bonesPerVertex != rhs->bonesPerVertex) return false;
+    if (crt_memcmp((const void*)self->unk08, rhs->bones, (size_t)ax * 2) != 0) return false;
+    if (crt_memcmp((const void*)self->unk18, rhs->vertexMap, (size_t)bp * 2) != 0) return false;
+    if (crt_memcmp((const void*)self->unk10, rhs->vertexWeights, (size_t)(unsigned short)bonesPerVertex * bp * 4) != 0) return false;
     if (si) {
-        if (crt_memcmp((const void*)self->unk30, rhs->unk30, (size_t)si * 2) != 0) return false;
+        if (crt_memcmp((const void*)self->unk30, rhs->stripLengths, (size_t)si * 2) != 0) return false;
         unsigned int n = NiSkinPartition_Partition_GetStripLengthSum(self);  // src: GUESS (low)
-        if (crt_memcmp((const void*)self->unk28, rhs->unk28, (size_t)n * 2) != 0) return false;
+        if (crt_memcmp((const void*)self->unk28, rhs->triangles, (size_t)n * 2) != 0) return false;
     } else {
         // Without the extra index list, compare the fixed 6-byte records instead.
-        if (crt_memcmp((const void*)self->unk28, rhs->unk28, (size_t)triangleCount * 6) != 0) return false;
+        if (crt_memcmp((const void*)self->unk28, rhs->triangles, (size_t)triangleCount * 6) != 0) return false;
     }
     // Optional trailing block: both must be null or both non-null, and equal when present.
     const Opaque_140f07200_ptr20* lhsTail = (Opaque_140f07200_ptr20*)*(const void**)&self->unk20;  // src: GUESS (low)

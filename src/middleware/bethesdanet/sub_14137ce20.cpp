@@ -5,14 +5,14 @@
 namespace {
 // Struct_14137ce20_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14137ce20_a1 {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
-    long long unk10;                    // 10
-    long long unk18;                    // 18
-    unsigned char unk20;                // 20
+    long long textBegin;                    // 00  src: GUESS (medium)
+    long long textEnd;                    // 08  src: GUESS (medium)
+    long long textLimit;                    // 10  src: GUESS (medium)
+    long long textLength;                    // 18  src: GUESS (medium)
+    unsigned char textChars;                // 20  src: GUESS (medium)
     unsigned char _pad_21[0x7FF];
-    unsigned char unk820[0x40];         // 820  src: SHAPE (embedded object: address only)
-    unsigned char unk860[0xA0];         // 860  src: SHAPE (embedded object: address only)
+    unsigned char secondString[0x40];         // 820  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char thirdString[0xA0];         // 860  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char unk900[0x60];         // 900  src: SHAPE (embedded object: address only)
     long long unk960;                   // 960
 };
@@ -22,14 +22,14 @@ static_assert(sizeof(Struct_14137ce20_a1) == 0x968, "Struct_14137ce20_a1 layout"
 namespace {
 // Struct_14137ce20_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14137ce20_a2 {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
-    long long unk10;                    // 10
-    long long unk18;                    // 18
-    unsigned char unk20;                // 20
+    long long textBegin;                    // 00  src: GUESS (medium)
+    long long textEnd;                    // 08  src: GUESS (medium)
+    long long textLimit;                    // 10  src: GUESS (medium)
+    long long textLength;                    // 18  src: GUESS (medium)
+    unsigned char textChars;                // 20  src: GUESS (medium)
     unsigned char _pad_21[0x7FF];
-    unsigned char unk820[0x40];         // 820  src: SHAPE (embedded object: address only)
-    unsigned char unk860[0xA0];         // 860  src: SHAPE (embedded object: address only)
+    unsigned char secondString[0x40];         // 820  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char thirdString[0xA0];         // 860  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char unk900[0x60];         // 900  src: SHAPE (embedded object: address only)
     long long unk960;                   // 960
 };
@@ -43,30 +43,30 @@ extern "C" void* FixedString_FixedString_Move_7c520(void* self, void* a2);  // 1
 
 extern "C" __int64 sub_14137ce20(Struct_14137ce20_a1* dst /* src: GUESS (medium) */, Struct_14137ce20_a2* src /* src: GUESS (medium) */) {
     try {
-        dst->unk00 = 0;
-        dst->unk08 = 0;
-        dst->unk10 = 0;
-        dst->unk18 = 0;
-        dst->unk20 = 0;
-        dst->unk08 = dst->unk00;
-        if (src->unk10 == src->unk00) {
-            FixedString_2047_Append((long long*)dst, (long long)&src->unk20, src->unk18);
+        dst->textBegin = 0;
+        dst->textEnd = 0;
+        dst->textLimit = 0;
+        dst->textLength = 0;
+        dst->textChars = 0;
+        dst->textEnd = dst->textBegin;
+        if (src->textLimit == src->textBegin) {
+            FixedString_2047_Append((long long*)dst, (long long)&src->textChars, src->textLength);
         } else {
             if ((__int64)dst != (__int64)src) {
-                dst->unk00 = src->unk00;
-                dst->unk08 = src->unk08;
-                dst->unk10 = src->unk10;
-                src->unk00 = 0;
-                src->unk08 = 0;
-                src->unk10 = 0;
+                dst->textBegin = src->textBegin;
+                dst->textEnd = src->textEnd;
+                dst->textLimit = src->textLimit;
+                src->textBegin = 0;
+                src->textEnd = 0;
+                src->textLimit = 0;
             }
-            dst->unk18 = src->unk18;
+            dst->textLength = src->textLength;
         }
-        src->unk18 = 0;
-        src->unk20 = 0;
-        src->unk08 = src->unk00;
-        FixedString_FixedString_Move_7c310((long long)&dst->unk820, (long long)&src->unk820);
-        FixedString_FixedString_Move_7c520(&dst->unk860, &src->unk860);
+        src->textLength = 0;
+        src->textChars = 0;
+        src->textEnd = src->textBegin;
+        FixedString_FixedString_Move_7c310((long long)&dst->secondString, (long long)&src->secondString);
+        FixedString_FixedString_Move_7c520(&dst->thirdString, &src->thirdString);
         FixedString_FixedString_Move_7c470((char*)&dst->unk900, (char*)&src->unk900);
         dst->unk960 = src->unk960;
         return (__int64)dst;

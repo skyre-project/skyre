@@ -643,21 +643,21 @@ namespace {
 // Struct_1415bde20_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415bde20_self {
     unsigned char _pad_0[0x10];
-    long long unk10;                    // 10
-    long long unk18;                    // 18
+    long long firstLength;                    // 10  src: GUESS (medium)
+    long long firstCapacity;                    // 18  src: GUESS (medium)
     unsigned char _pad_20[0x10];
-    long long unk30;                    // 30
-    long long unk38;                    // 38
+    long long secondLength;                    // 30  src: GUESS (medium)
+    long long secondCapacity;                    // 38  src: GUESS (medium)
     unsigned char _pad_40[0x10];
-    long long unk50;                    // 50
-    long long unk58;                    // 58
+    long long thirdLength;                    // 50  src: GUESS (medium)
+    long long thirdCapacity;                    // 58  src: GUESS (medium)
     unsigned char _pad_60[0x10];
     long long unk70;                    // 70
     long long unk78;                    // 78
     long long unk80;                    // 80
     unsigned int unk88;                 // 88
     unsigned char _pad_8C[0x4];
-    unsigned char unk90[0x40];          // 90  src: SHAPE (embedded object: address only)
+    unsigned char contentVersion[0x40];          // 90  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned int unkD0;                 // D0
     unsigned char _pad_D4[0x3C];
     long long unk110;                   // 110
@@ -1325,14 +1325,14 @@ void MarketplaceContent::Destruct_1415bdb80() noexcept {
 void* MarketplaceContent::Construct_1415bde20(s64* pooled /* src: GUESS (medium) */) {
     SKD_FN(1415bde20);
     Struct_1415bde20_self* self /* src: GUESS (medium) */ = (Struct_1415bde20_self*)this;  // retail reads rcx and rdx only (r8 is set before its first use, r9 never read); callers that pass four are harmless
-    self->unk10 = 0;
-    self->unk18 = 0xf;
+    self->firstLength = 0;
+    self->firstCapacity = 0xf;
     *(char*)self = 0;
-    self->unk30 = 0;
-    self->unk38 = 0xf;
+    self->secondLength = 0;
+    self->secondCapacity = 0xf;
     ((char*)self)[0x20] = 0;
-    self->unk50 = 0;
-    self->unk58 = 0xf;
+    self->thirdLength = 0;
+    self->thirdCapacity = 0xf;
     ((char*)self)[0x40] = 0;
     self->unk70 = 0;
     self->unk78 = 0xf;
@@ -1341,7 +1341,7 @@ void* MarketplaceContent::Construct_1415bde20(s64* pooled /* src: GUESS (medium)
     self->unk88 = 0;
     unsigned char* src /* src: GUESS (medium) */ = (*pooled != 0) ? (unsigned char*)(*pooled) : ((unsigned char*)str_Empty_19);
     BSString_Set_0d710(&self->unk80, (const char*)src, 0);  // src: GUESS (low)
-    ((void (*)(void*, int))BSPlatform_ContentVersion_ctor)(&self->unk90, 0);  // src: GUESS (low)
+    ((void (*)(void*, int))BSPlatform_ContentVersion_ctor)(&self->contentVersion, 0);  // src: GUESS (low)
     self->unkD0 = 0;
     self->unk110 = 0;
     self->unk118 = 0;

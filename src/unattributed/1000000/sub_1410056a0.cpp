@@ -22,12 +22,12 @@ struct Struct_1410056a0_dstBase {
     unsigned long long unk20;           // 20
     unsigned short unk28;               // 28
     unsigned short unk2A;               // 2A
-    unsigned int unk2C;                 // 2C
-    unsigned int unk30;                 // 30
-    unsigned int unk34;                 // 34
+    unsigned int pointX;                 // 2C  src: GUESS (low)
+    unsigned int pointY;                 // 30  src: GUESS (low)
+    unsigned int pointZ;                 // 34  src: GUESS (low)
     unsigned int unk38;                 // 38
     unsigned char _pad_3C[0x4];
-    unsigned char unk40[0x1];  // 40 only its address is used: extent unknown
+    unsigned char items[0x1];  // 40 only its address is used: extent unknown  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410056a0_dstBase) == 0x48, "Struct_1410056a0_dstBase layout");
 }
@@ -41,12 +41,12 @@ struct Struct_1410056a0_srcBase {
     unsigned long long unk18;           // 18
     unsigned long long unk20;           // 20
     unsigned int unk28;                 // 28
-    float unk2C;                        // 2C
-    float unk30;                        // 30
-    float unk34;                        // 34
+    float pointX;                        // 2C  src: GUESS (low)
+    float pointY;                        // 30  src: GUESS (low)
+    float pointZ;                        // 34  src: GUESS (low)
     unsigned int unk38;                 // 38
     unsigned char _pad_3C[0x4];
-    unsigned char unk40[0x1];  // 40 only its address is used: extent unknown
+    unsigned char items[0x1];  // 40 only its address is used: extent unknown  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410056a0_srcBase) == 0x48, "Struct_1410056a0_srcBase layout");
 }
@@ -66,9 +66,9 @@ extern "C" long long sub_1410056a0(Struct_1410056a0_srcBase* src /* src: GUESS (
     dstBase->unk10 = srcBase->unk10;
     dstBase->unk18 = srcBase->unk18;
     dstBase->unk20 = srcBase->unk20;
-    dstBase->unk2C = *(uint32_t*)&srcBase->unk2C;
-    dstBase->unk30 = *(uint32_t*)&srcBase->unk30;
-    dstBase->unk34 = *(uint32_t*)&srcBase->unk34;
+    dstBase->pointX = *(uint32_t*)&srcBase->pointX;
+    dstBase->pointY = *(uint32_t*)&srcBase->pointY;
+    dstBase->pointZ = *(uint32_t*)&srcBase->pointZ;
     dstBase->unk38 = srcBase->unk38;
     srcBase->unk00 = 0;
     srcBase->unk18 = 0;
@@ -76,9 +76,9 @@ extern "C" long long sub_1410056a0(Struct_1410056a0_srcBase* src /* src: GUESS (
     srcBase->unk10 = 0;
     srcBase->unk20 = 0;
     srcBase->unk28 = 0;
-    srcBase->unk2C = NiPoint3_ZERO;  // reset to default floats
-    srcBase->unk30 = g_HighProcessData_ctor_float;
-    srcBase->unk34 = g_HighProcessData_ctor_float_2;
+    srcBase->pointX = NiPoint3_ZERO;  // reset to default floats
+    srcBase->pointY = g_HighProcessData_ctor_float;
+    srcBase->pointZ = g_HighProcessData_ctor_float_2;
     srcBase->unk38 = 0;
-    return BSTArray_Assign_06c70(&srcBase->unk40, &dstBase->unk40);
+    return BSTArray_Assign_06c70(&srcBase->items, &dstBase->items);
 }

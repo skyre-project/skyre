@@ -38,7 +38,7 @@ namespace {
 // Struct_140933180_DAT_1432048d0: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140933180_DAT_1432048d0 {
     unsigned char _pad_0[0x130];
-    char* unk130;  // 130
+    char* favorCancelEvent;  // 130  src: GUESS (low)
 };
 }
 
@@ -46,7 +46,7 @@ namespace {
 // Struct_140933180_x_2: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_140933180_x_2 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int messageType;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x2C];
     unsigned char unk40;  // 40
     unsigned char _pad_41[0x3];
@@ -58,7 +58,7 @@ namespace {
 // Struct_140933180_d: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140933180_d {
     unsigned char _pad_0[0x18];
-    char* unk18;  // 18
+    char* userEvent;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140933180_d) == 0x20, "Struct_140933180_d layout");
 }
@@ -75,7 +75,7 @@ static_assert(sizeof(Struct_140933180_ent) == 0x10, "Struct_140933180_ent layout
 namespace {
 // Struct_140933180_DAT_143257c6c: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140933180_DAT_143257c6c {
-    unsigned int unk00;  // 00
+    unsigned int targetCount;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140933180_DAT_143257c6c) == 0x4, "Struct_140933180_DAT_143257c6c layout");
 }
@@ -95,7 +95,7 @@ namespace {
 // Struct_140933180_DAT_1432566b0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140933180_DAT_1432566b0 {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;  // 04
+    unsigned int markerType;  // 04  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140933180_DAT_1432566b0) == 0x8, "Struct_140933180_DAT_1432566b0 layout");
 }
@@ -132,9 +132,9 @@ namespace {
 // Struct_140933180_raw: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140933180_raw {
     unsigned char _pad_0[0x28];
-    double unk28;  // 28
+    double alpha;  // 28  src: GUESS (medium)
     unsigned char _pad_30[0xB0];
-    unsigned short unkE0;  // E0
+    unsigned short setFlags;  // E0  src: GUESS (medium)
     unsigned char _pad_E2[0x6];
 };
 static_assert(sizeof(Struct_140933180_raw) == 0xE8, "Struct_140933180_raw layout");
@@ -144,8 +144,8 @@ struct UIMessageQueue;
 namespace {
 // Struct_140933180_guard: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140933180_guard {
-    unsigned int unk00;                 // 00
-    unsigned int unk04;                 // 04
+    unsigned int ownerThread;                 // 00  src: GUESS (medium)
+    unsigned int lockCount;                 // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140933180_guard) == 0x8, "Struct_140933180_guard layout");
 }
@@ -340,13 +340,13 @@ unsigned HUDMenu::ProcessMessage_140933180(UIMessage* msg) {
         Struct_140933180_guard* lk = guard;
         if (lk) {
             _mm_lfence();
-            if (lk->unk00 == GetCurrentThreadId()) {
-                if (lk->unk04 == 1) {
-                    lk->unk00 = 0;
+            if (lk->ownerThread == GetCurrentThreadId()) {
+                if (lk->lockCount == 1) {
+                    lk->ownerThread = 0;
                     _mm_mfence();
-                    _InterlockedCompareExchange((volatile long*)&lk->unk04, 0, 1);
+                    _InterlockedCompareExchange((volatile long*)&lk->lockCount, 0, 1);
                 } else {
-                    _InterlockedDecrement((volatile long*)&lk->unk04);
+                    _InterlockedDecrement((volatile long*)&lk->lockCount);
                 }
             }
         }
@@ -363,7 +363,7 @@ unsigned HUDMenu::ProcessMessage_140933180(UIMessage* msg) {
             if ((e >> 26) & 1) {
                 if (!((e ^ h) & 0x3f00000) && (((Struct_140933180_unk08*)(*(char**)&((Struct_140933180_ent*)ent)->unk08))->unk08 >> 0xb) == idx) {
                     unsigned hh = h;  // rbp+0x570
-                    Compass_AddTargetEntry(g_FloatingQuestMarker_Update_pGFxValue, g_FloatingQuestMarker_Update_pGFxValue, 0, &hh, ((Struct_140933180_DAT_1432566b0*)g_Compass_int)->unk04);
+                    Compass_AddTargetEntry(g_FloatingQuestMarker_Update_pGFxValue, g_FloatingQuestMarker_Update_pGFxValue, 0, &hh, ((Struct_140933180_DAT_1432566b0*)g_Compass_int)->markerType);
                 }
             }
         }
@@ -391,13 +391,13 @@ unsigned HUDMenu::ProcessMessage_140933180(UIMessage* msg) {
             ++g;
             ++pt;
         }
-        ((Struct_140933180_DAT_143257c6c*)g_HUDMenu_ProcessMessage_index)->unk00 = 0;
+        ((Struct_140933180_DAT_143257c6c*)g_HUDMenu_ProcessMessage_index)->targetCount = 0;
         return 2;
     }
 
     {
         char* d = *(char**)&msg->data;
-        if (*(char**)&((Struct_140933180_d*)d)->unk18 == ((Struct_140933180_DAT_1432048d0*)(*(char**)g_pUserEvents))->unk130) {
+        if (*(char**)&((Struct_140933180_d*)d)->userEvent == ((Struct_140933180_DAT_1432048d0*)(*(char**)g_pUserEvents))->favorCancelEvent) {
             char* r = PlayerCharacter_GetActorDoingPlayerCommand((char*)g_pPlayer);
             if (r)
                 Actor_SetCommandState(r, 0);
@@ -587,8 +587,8 @@ unsigned HUDMenu::ProcessMessage_140933180(UIMessage* msg) {
         DisplayInfo info;  // rbp+0x340
         initDisplayInfo(&info);
         GFxValue_ObjectInterface_GetDisplayInfo(this->root.objectInterface, (void*)this->root.value, &info);
-        ((Struct_140933180_raw*)info.raw)->unkE0 |= 0x20;
-        ((Struct_140933180_raw*)info.raw)->unk28 = *(float*)fHUDOpacity * 100.0f;
+        ((Struct_140933180_raw*)info.raw)->setFlags |= 0x20;
+        ((Struct_140933180_raw*)info.raw)->alpha = *(float*)fHUDOpacity * 100.0f;
         GFxValue_ObjectInterface_SetDisplayInfo(this->root.objectInterface, (void*)this->root.value, &info);
         return 2;
     }
@@ -635,7 +635,7 @@ unsigned HUDMenu::ProcessMessage_140933180(UIMessage* msg) {
                         DisplayInfo info;  // rbp+0x430
                         initDisplayInfo(&info);
                         GFxValue_ObjectInterface_GetDisplayInfo(el.obj, el.value, &info);
-                        ((Struct_140933180_raw*)info.raw)->unkE0 |= 0x40;
+                        ((Struct_140933180_raw*)info.raw)->setFlags |= 0x40;
                         info.raw[0x30] = 0;
                         GFxValue_ObjectInterface_SetDisplayInfo(el.obj, el.value, &info);
                     }
@@ -660,7 +660,7 @@ unsigned HUDMenu::ProcessMessage_140933180(UIMessage* msg) {
             if (m) {
                 ((Struct_140933180_x_2*)m)->unk40 = 0;
                 ((Struct_140933180_x_2*)m)->unk44 = 0;
-                ((Struct_140933180_x_2*)m)->unk10 = 0x18;
+                ((Struct_140933180_x_2*)m)->messageType = 0x18;
                 g_pUIMessageQueue->AddMessage(*(char**)g_pInterfaceStrings + 0xa0, 0, m);
             }
             core1_tlsAllocTag = saved;

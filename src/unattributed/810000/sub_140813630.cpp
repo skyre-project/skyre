@@ -15,9 +15,9 @@ struct BSNavmesh;
 namespace {
 // Struct_140813630_queryBase: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140813630_queryBase {
-    void* unk00;  // 00
+    void* navmesh;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    unsigned char unk10;  // 10
+    unsigned char edgeIndex;  // 10  src: GUESS (medium)
     unsigned char _pad_11[0x7];
 };
 static_assert(sizeof(Struct_140813630_queryBase) == 0x18, "Struct_140813630_queryBase layout");
@@ -72,10 +72,10 @@ extern "C" bool sub_140813630(Struct_140811630* out /* src: GUESS (medium) */, u
     out->unk10 = found->unk08;
     out->unk18 = (int)found->unk10;
     Struct_140813630_queryBase* queryBase = (Struct_140813630_queryBase*)query;  // src: GUESS (low)
-    BSNavmesh* owner = (BSNavmesh*)queryBase->unk00;  // src: GUESS (low)
+    BSNavmesh* owner = (BSNavmesh*)queryBase->navmesh;  // src: GUESS (low)
     int ownerId = owner->QNavmeshID();  // src: GUESS (low)
-    out->unk20 = PathingCoverLocation_ComputeKey(ownerId, query[4], queryBase->unk10);
-    bool hitOk = BSNavmesh_GetEdgeVertices_df7f0((BSNavmesh*)queryBase->unk00, query[4], *(unsigned*)&queryBase->unk10,  // src: GUESS (low)
+    out->unk20 = PathingCoverLocation_ComputeKey(ownerId, query[4], queryBase->edgeIndex);
+    bool hitOk = BSNavmesh_GetEdgeVertices_df7f0((BSNavmesh*)queryBase->navmesh, query[4], *(unsigned*)&queryBase->edgeIndex,  // src: GUESS (low)
                                                  &((*(float*)&out->unk30)), &((*(float*)&out->unk24)));  // src: GUESS (medium)
     float deltaX = ((*(float*)&out->unk34)) - ((*(float*)&out->unk28));  // src: GUESS (low) delta component
     float deltaY = ((*(float*)&out->unk30)) - ((*(float*)&out->unk24));  // src: GUESS (low) delta component

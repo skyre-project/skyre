@@ -26,7 +26,7 @@ namespace {
 // Struct_140df18e0_unk60: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140df18e0_unk60 {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* prev;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140df18e0_unk60) == 0x10, "Struct_140df18e0_unk60 layout");
 }
@@ -35,7 +35,7 @@ namespace {
 // Struct_140df18e0_unk30: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140df18e0_unk30 {
     unsigned char _pad_0[0x18];
-    char* unk18;  // 18
+    char* shapePrev;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140df18e0_unk30) == 0x20, "Struct_140df18e0_unk30 layout");
 }
@@ -43,16 +43,16 @@ static_assert(sizeof(Struct_140df18e0_unk30) == 0x20, "Struct_140df18e0_unk30 la
 namespace {
 // Struct_140df18e0_v3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140df18e0_v3 {
-    char* unk00;  // 00
+    char* nextFree;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     char* ownerShape;                        // 10  src: GUESS (low)
-    int unk18;                          // 18
+    int meshCount;                          // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
-    unsigned char unk20[0x10];          // 20  src: SHAPE (embedded object: address only)
-    char* unk30;                        // 30
-    char* unk38;                        // 38
+    unsigned char meshList[0x10];          // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    char* meshHead;                        // 30  src: GUESS (medium)
+    char* meshTail;                        // 38  src: GUESS (medium)
     unsigned char _pad_40[0x2770];
-    void* unk27B0;  // 27B0
+    void* nextPage;  // 27B0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140df18e0_v3) == 0x27B8, "Struct_140df18e0_v3 layout");
 }
@@ -60,14 +60,14 @@ static_assert(sizeof(Struct_140df18e0_v3) == 0x27B8, "Struct_140df18e0_v3 layout
 namespace {
 // Struct_140df18e0_v10: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140df18e0_v10 {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
-    void* unk10;                        // 10
-    void* unk18;                        // 18
+    void* next;                        // 00  src: GUESS (medium)
+    void* prev;                        // 08  src: GUESS (medium)
+    void* shapeNext;                        // 10  src: GUESS (medium)
+    void* shapePrev;                        // 18  src: GUESS (medium)
     void* meshSet;                        // 20  src: GUESS (low)
-    void* unk28;                        // 28
+    void* shapeEntry;                        // 28  src: GUESS (medium)
     unsigned char _pad_30[0x17A0];
-    void* unk17D0;  // 17D0
+    void* nextPage;  // 17D0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140df18e0_v10) == 0x17D8, "Struct_140df18e0_v10 layout");
 }
@@ -81,14 +81,14 @@ extern "C" unsigned int sub_140df18e0(GFxMeshCache* self, GFxShapeBase* ownerSha
     if (!unk28) {
         unk28 = (Struct_140df18e0_v3*)self->unk98;
         if (unk28) {
-            self->unk98 = unk28->unk00;
+            self->unk98 = unk28->nextFree;
         } else {
             unsigned unk90 = self->unk90;
             if (unk90 >= 0x7F) {
                 char* unkA0 = (char*)self->unkA0;
                 int statId = 0x8A;
                 unk28 = (Struct_140df18e0_v3*)GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, unkA0, 0x27B8, &statId);
-                unk28->unk27B0 = 0;
+                unk28->nextPage = 0;
                 Struct_140df22c0* unk88 = (Struct_140df22c0*)self->unk88;
                 if (unk88)
                     *(char**)&unk88->unk27B0 = (char*)unk28;
@@ -101,9 +101,9 @@ extern "C" unsigned int sub_140df18e0(GFxMeshCache* self, GFxShapeBase* ownerSha
                 self->unk90 = unk90 + 1;
             }
         }
-        unk28->unk18 = 0;
-        unk28->unk30 = (char*)&unk28->unk20;
-        unk28->unk38 = (char*)&unk28->unk20;
+        unk28->meshCount = 0;
+        unk28->meshHead = (char*)&unk28->meshList;
+        unk28->meshTail = (char*)&unk28->meshList;
         unk28->ownerShape = (char*)ownerShape;
         *(void**)&ownerShape->unk28 = unk28;
         ownerShape->unk20 = self;
@@ -111,17 +111,17 @@ extern "C" unsigned int sub_140df18e0(GFxMeshCache* self, GFxShapeBase* ownerSha
     *(void**)&self->pSafetyBag = unk28;
     Struct_140df18e0_v10* unk50 = (Struct_140df18e0_v10*)self->unk50;
     if (unk50) {
-        self->unk50 = unk50->unk00;
+        self->unk50 = unk50->next;
     } else {
         unsigned unk48 = self->unk48;
         if (unk48 >= 0x7F) {
             char* unk58 = (char*)self->unk58;
             int allocTagAlt = 0x8A;
             unk50 = (Struct_140df18e0_v10*)GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, unk58, 0x17D8, &allocTagAlt);
-            unk50->unk17D0 = 0;
+            unk50->nextPage = 0;
             Struct_140df18e0_v10* unk40 = (Struct_140df18e0_v10*)self->unk40;
             if (unk40)
-                unk40->unk17D0 = unk50;
+                unk40->nextPage = unk50;
             else
                 self->unk38 = unk50;
             self->unk40 = unk50;
@@ -132,18 +132,18 @@ extern "C" unsigned int sub_140df18e0(GFxMeshCache* self, GFxShapeBase* ownerSha
         }
     }
     unk50->meshSet = meshSet;
-    unk50->unk28 = unk28;
+    unk50->shapeEntry = unk28;
     char* unk60 = (char*)self->FrameQueue;
-    unk50->unk08 = &self->FrameQueue;
-    unk50->unk00 = unk60;
-    ((Struct_140df18e0_unk60*)self->FrameQueue)->unk08 = (char*)unk50;
+    unk50->prev = &self->FrameQueue;
+    unk50->next = unk60;
+    ((Struct_140df18e0_unk60*)self->FrameQueue)->prev = (char*)unk50;
     self->FrameQueue = unk50;
-    char* unk30 = unk28->unk30;
-    unk50->unk18 = &unk28->unk20;
-    unk50->unk10 = unk30;
-    ((Struct_140df18e0_unk30*)unk28->unk30)->unk18 = (char*)unk50;
-    unk28->unk30 = (char*)unk50;
-    ++unk28->unk18;
+    char* unk30 = unk28->meshHead;
+    unk50->shapePrev = &unk28->meshList;
+    unk50->shapeNext = unk30;
+    ((Struct_140df18e0_unk30*)unk28->meshHead)->shapePrev = (char*)unk50;
+    unk28->meshHead = (char*)unk50;
+    ++unk28->meshCount;
     ++self->NumMeshes;
     unsigned int result = GFxMeshSet_GetNumStrokes((char*)unk50->meshSet);
     *(uint32_t*)&self->NumStrokes += result;

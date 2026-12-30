@@ -28,16 +28,16 @@ static_assert(sizeof(Struct_1413cb3d0_unk00) == 0x28, "Struct_1413cb3d0_unk00 la
 namespace {
 // Struct_1413cb3d0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413cb3d0_a1 {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x9];
-    unsigned char unk11[0x7];           // 11  src: SHAPE (embedded object: address only)
-    void* unk18;                        // 18
+    unsigned char isNotified[0x7];           // 11  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    void* secondVtbl;                        // 18  src: GUESS (medium)
     unsigned char _pad_20[0xC0];
-    unsigned char unkE0[0x40];          // E0  src: SHAPE (embedded object: address only)
-    unsigned char unk120[0x8];          // 120  src: SHAPE (embedded object: address only)
+    unsigned char jobQueue[0x40];          // E0  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char asyncOperation[0x8];          // 120  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     void* unk128;                       // 128
     unsigned char _pad_130[0x18];
-    unsigned char unk148[0x28];         // 148  src: SHAPE (embedded object: address only)
+    unsigned char operation[0x28];         // 148  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     char* unk170;                       // 170
     void* rep;                       // 178  src: GUESS (medium)
     void* unk180;                       // 180
@@ -48,10 +48,10 @@ static_assert(sizeof(Struct_1413cb3d0_a1) == 0x188, "Struct_1413cb3d0_a1 layout"
 namespace {
 // Struct_1413cb3d0_lock_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413cb3d0_lock_obj {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* vtbl;                        // 00  src: GUESS (medium)
+    unsigned int refCount;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413cb3d0_lock_obj) == 0x18, "Struct_1413cb3d0_lock_obj layout");
 }
@@ -61,10 +61,10 @@ static_assert(sizeof(Struct_1413cb3d0_lock_obj) == 0x18, "Struct_1413cb3d0_lock_
 namespace {
 // Struct_1413cb3d0_sub_e0: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413cb3d0_sub_e0 {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* vtbl;                        // 00  src: GUESS (medium)
+    unsigned int count;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char queues[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1413cb3d0_sub_e0) == 0x18, "Struct_1413cb3d0_sub_e0 layout");
 }
@@ -145,36 +145,36 @@ extern "C" void* sub_1413cb3d0(Struct_1413cb3d0_a1* self /* src: GUESS (medium) 
     ScopedArgSharedPtr arg2_guard{pair};
 
     bnet_TaskList_ctor(self);
-    self->unk00 = vtbl_141ae8860;
-    self->unk18 = vtbl_141ae88b0;
+    self->vtbl = vtbl_141ae8860;
+    self->secondVtbl = vtbl_141ae88b0;
 
-    Struct_1413cb3d0_sub_e0* sub_e0 = (Struct_1413cb3d0_sub_e0*)&self->unkE0;
-    sub_e0->unk00 = vtbl_141ae8830;
-    sub_e0->unk08 = 0;
+    Struct_1413cb3d0_sub_e0* sub_e0 = (Struct_1413cb3d0_sub_e0*)&self->jobQueue;
+    sub_e0->vtbl = vtbl_141ae8830;
+    sub_e0->count = 0;
     EHVectorConstructorIterator(
-        &sub_e0->unk10,
+        &sub_e0->queues,
         0x18,
         2,
         reinterpret_cast<void(__cdecl*)(void*)>(&std_vector_ctor_09fe0),
         reinterpret_cast<void(__cdecl*)(void*)>(&std_vector_dtor_0a340));
 
-    self->unk00 = vtbl_141ae88c0;
-    self->unk18 = vtbl_141ae8910;
+    self->vtbl = vtbl_141ae88c0;
+    self->secondVtbl = vtbl_141ae8910;
 
-    bnet::AsyncOperation* sub_120 = (bnet::AsyncOperation*)&self->unk120;
+    bnet::AsyncOperation* sub_120 = (bnet::AsyncOperation*)&self->asyncOperation;
     bnet_AsyncOperation_ctor(sub_120);
     sub_120->vtbl = vtbl_141ae8920;
     sub_120->proxy = nullptr;
 
     Struct_1413cb3d0_lock_obj* lock_obj = (Struct_1413cb3d0_lock_obj*)g_bnet_ModDetails_dtor_pItem(0x38);
-    lock_obj->unk08 = 1;
-    lock_obj->unk00 = vtbl_141ae87c8;
-    bnet_CriticalSection_ctor(&lock_obj->unk10);
+    lock_obj->refCount = 1;
+    lock_obj->vtbl = vtbl_141ae87c8;
+    bnet_CriticalSection_ctor(&lock_obj->lock);
     sub_120->state = (bnet::AsyncOperationState*)lock_obj;
     sub_120->unk20 = nullptr;
 
-    self->unk00 = vtbl_141b09b40;
-    self->unk18 = vtbl_141b09b90;
+    self->vtbl = vtbl_141b09b40;
+    self->secondVtbl = vtbl_141b09b90;
     sub_120->vtbl = vtbl_141b09ba0;
 
     SharedPtr copy_a2{nullptr, nullptr};
@@ -185,7 +185,7 @@ extern "C" void* sub_1413cb3d0(Struct_1413cb3d0_a1* self /* src: GUESS (medium) 
     }
     copy_a2.ptr = pair->ptr;
     copy_a2.rep = rep;
-    bnet_Operation_ctor(reinterpret_cast<void**>((char*)&self->unk148), reinterpret_cast<void**>(&copy_a2));
+    bnet_Operation_ctor(reinterpret_cast<void**>((char*)&self->operation), reinterpret_cast<void**>(&copy_a2));
 
     self->unk170 = source->ptr;
     self->rep = source->rep;
@@ -195,12 +195,12 @@ extern "C" void* sub_1413cb3d0(Struct_1413cb3d0_a1* self /* src: GUESS (medium) 
     self->unk180 = *a3;
     ((Struct_1413cb3d0_unk170*)self->unk170)->unk78 = self->unk128;
 
-    bool need_notify = !sub_141309000(TempSharedPtr((char*)&self->unk148).sp.ptr) &&
-                       !bnet_SharedState_HasObject_AtOffset_0x40(TempSharedPtr((char*)&self->unk148).sp.ptr);
+    bool need_notify = !sub_141309000(TempSharedPtr((char*)&self->operation).sp.ptr) &&
+                       !bnet_SharedState_HasObject_AtOffset_0x40(TempSharedPtr((char*)&self->operation).sp.ptr);
 
     if (need_notify) {
-        if (!_InterlockedExchange8(reinterpret_cast<volatile char*>((char*)&self->unk11), 1)) {
-            (*(void(__fastcall**)(char*))((Struct_1413cb3d0_unk00*)self->unk00)->unk20)((char*)self);
+        if (!_InterlockedExchange8(reinterpret_cast<volatile char*>((char*)&self->isNotified), 1)) {
+            (*(void(__fastcall**)(char*))((Struct_1413cb3d0_unk00*)self->vtbl)->unk20)((char*)self);
         }
     }
 

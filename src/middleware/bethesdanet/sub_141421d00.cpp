@@ -9,7 +9,7 @@ namespace {
 // Struct_141421d00_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141421d00_v8 {
     unsigned char _pad_0[0xC];
-    int unk0C;  // 0C
+    int weakCount;  // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141421d00_v8) == 0x10, "Struct_141421d00_v8 layout");
 }
@@ -26,17 +26,17 @@ static_assert(sizeof(Struct_141421d00_unk50) == 0x80, "Struct_141421d00_unk50 la
 namespace {
 // Struct_141421d00_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141421d00_self {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned long long unk08;           // 08
     unsigned short unk10;               // 10
     unsigned char _pad_12[0x6];
-    void* unk18;                        // 18
+    void* asyncOperation;                        // 18  src: GUESS (medium)
     void* unk20;                        // 20
     unsigned long long unk28;           // 28
-    char* unk30;                        // 30
+    char* sharedMutex;                        // 30  src: GUESS (medium)
     unsigned long long unk38;           // 38
-    unsigned long long unk40;           // 40
-    unsigned long long unk48;           // 48
+    unsigned long long session;           // 40  src: GUESS (medium)
+    unsigned long long sessionControlBlock;           // 48  src: GUESS (medium)
     Struct_141421d00_unk50* unk50;      // 50
     unsigned char _pad_58[0x8];
     unsigned long long unk60;           // 60
@@ -44,8 +44,8 @@ struct Struct_141421d00_self {
     unsigned long long unk70;           // 70
     unsigned long long unk78;           // 78
     unsigned char _pad_80[0x2000];
-    void* unk2080;                      // 2080
-    unsigned char unk2088[0x8];         // 2088  src: SHAPE (embedded object: address only)
+    void* runner;                      // 2080  src: GUESS (medium)
+    unsigned char proxy[0x8];         // 2088  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141421d00_self) == 0x2090, "Struct_141421d00_self layout");
 }
@@ -53,10 +53,10 @@ static_assert(sizeof(Struct_141421d00_self) == 0x2090, "Struct_141421d00_self la
 namespace {
 // Struct_141421d00_v10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141421d00_v10 {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* vtbl;                        // 00  src: GUESS (medium)
+    unsigned int refCount;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141421d00_v10) == 0x18, "Struct_141421d00_v10 layout");
 }
@@ -73,34 +73,34 @@ extern "C" void** bnet_AsyncOperationProxy_AsyncOperationProxy_Empty(void** self
 
 extern "C" void* sub_141421d00(void* operation /* src: GUESS (medium) */, void** session /* src: GUESS (low) */, void** runner /* src: GUESS (low) */, void* callback /* src: GUESS (low) */) {
     Struct_141421d00_self* self = (Struct_141421d00_self*)operation;
-    self->unk00 = bnet_Job_vftable;
+    self->vtbl = bnet_Job_vftable;
     self->unk08 = 0;
     self->unk10 = 0;
-    bnet_AsyncOperation_ctor(&self->unk18);
-    self->unk18 = bnet_impl_Observable_AsyncOperation_vftable;
+    bnet_AsyncOperation_ctor(&self->asyncOperation);
+    self->asyncOperation = bnet_impl_Observable_AsyncOperation_vftable;
     self->unk28 = 0;
     Struct_141421d00_v10* unk30 = (Struct_141421d00_v10*)g_bnet_ModDetails_dtor_pItem(0x38);
-    unk30->unk08 = 1;
-    unk30->unk00 = bnet_impl_SharedMutex_vftable;
-    bnet_CriticalSection_ctor(&unk30->unk10);
-    self->unk30 = (char*)unk30;
+    unk30->refCount = 1;
+    unk30->vtbl = bnet_impl_SharedMutex_vftable;
+    bnet_CriticalSection_ctor(&unk30->lock);
+    self->sharedMutex = (char*)unk30;
     self->unk38 = 0;
-    self->unk00 = DAT_141b133f8;
-    self->unk18 = DAT_141b13430;
-    self->unk40 = 0;
-    self->unk48 = 0;
+    self->vtbl = DAT_141b133f8;
+    self->asyncOperation = DAT_141b13430;
+    self->session = 0;
+    self->sessionControlBlock = 0;
     Struct_141421d00_v8* sessionBlock = (Struct_141421d00_v8*)session[1];
     if (sessionBlock)
-        _InterlockedIncrement((volatile long*)&sessionBlock->unk0C);
-    *(void**)&self->unk40 = session[0];
-    *(void**)&self->unk48 = session[1];
+        _InterlockedIncrement((volatile long*)&sessionBlock->weakCount);
+    *(void**)&self->session = session[0];
+    *(void**)&self->sessionControlBlock = session[1];
     (*(void (**)(void*, void*))(*(char**)callback + 0x18))(callback, &self->unk50);
     self->unk60 = 0;
     self->unk68 = 0;
     self->unk70 = 0;
     self->unk78 = 0;
-    self->unk2080 = *runner;
-    bnet_AsyncOperationProxy_AsyncOperationProxy_Empty((void**)&self->unk2088);
+    self->runner = *runner;
+    bnet_AsyncOperationProxy_AsyncOperationProxy_Empty((void**)&self->proxy);
     self->unk50->unk78 = self->unk20;
     return operation;
 }

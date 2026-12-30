@@ -12,7 +12,7 @@ namespace {
 // Struct_1405f9000_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405f9000_self {
     unsigned char _pad_0[0x48];
-    unsigned char unk48[0x8];  // 48  src: SHAPE (embedded object: address only)
+    unsigned char responseQueue[0x8];  // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405f9000_self) == 0x50, "Struct_1405f9000_self layout");
 }
@@ -21,21 +21,21 @@ namespace {
 // Struct_1405f9000_request: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405f9000_request {
     void* unk00;                        // 00
-    int unk08;                          // 08
-    int unk0C;                          // 0C
-    int unk10;                          // 10
+    int useCount;                          // 08  src: GUESS (medium)
+    int weakCount;                          // 0C  src: GUESS (medium)
+    int requestId;                          // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
-    void* unk18;                        // 18
+    void* name;                        // 18  src: GUESS (medium)
     int unk20;                          // 20
     unsigned char _pad_24[0x4];
-    int unk28;  // 28
+    int key;  // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x4];
     int unk30;                          // 30
     int unk34;                          // 34
     void* unk38;                        // 38
     int unk40;                          // 40
     unsigned char _pad_44[0x4];
-    unsigned char unk48[0x1];  // 48 only its address is used: extent unknown
+    unsigned char taggedNames[0x1];  // 48 only its address is used: extent unknown  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405f9000_request) == 0x50, "Struct_1405f9000_request layout");
 }
@@ -82,21 +82,21 @@ extern "C" void sub_1405f9000(Struct_1405f9000_self* self /* src: GUESS (medium)
     char* ifaceRef;  // src: GUESS (medium) interface pointer inside the response
     void* refPair[2];  // src: GUESS (medium) ref pair handed to sub_1405f7ea0
     if (response) {
-        response->unk08 = 1;  // refcount
-        response->unk0C = 1;  // weak/secondary refcount
+        response->useCount = 1;  // refcount
+        response->weakCount = 1;  // weak/secondary refcount
         response->unk00 = std_Ref_count_obj_BNETRequester_EntitlementListRequestResponse_vftable;  // vtable
-        response->unk10 = *(int*)srcInfo;
-        response->unk18 = 0;
+        response->requestId = *(int*)srcInfo;
+        response->name = 0;
         response->unk20 = 0;
-        BSString_Set_0d710(&response->unk18, nameStr, 0);
-        request->unk28 = key;
+        BSString_Set_0d710(&response->name, nameStr, 0);
+        request->key = key;
         request->unk38 = 0;
         request->unk40 = 0;
-        BSTArray_TaggedNameRecord_ctor(&request->unk48, callback);  // src: GUESS (low)
+        BSTArray_TaggedNameRecord_ctor(&request->taggedNames, callback);  // src: GUESS (low)
     } else {
         request = 0;
     }
-    ifaceRef = (char*)&request->unk10;
+    ifaceRef = (char*)&request->requestId;
     requestGuard.p = (char*)request;
     request->unk30 = srcInfo->unk18;
     request->unk34 = srcInfo->unk1C;
@@ -106,10 +106,10 @@ extern "C" void sub_1405f9000(Struct_1405f9000_self* self /* src: GUESS (medium)
     refPair[0] = 0;
     refPair[1] = 0;
     if (request) {
-        _InterlockedIncrement((volatile long*)&request->unk08);  // extra ref for the callee
-        ifaceRef = (char*)&request->unk10;
+        _InterlockedIncrement((volatile long*)&request->useCount);  // extra ref for the callee
+        ifaceRef = (char*)&request->requestId;
     }
     refPair[0] = ifaceRef;
     refPair[1] = request;
-    BNETRequester_QueueResponse(&self->unk48, refPair);
+    BNETRequester_QueueResponse(&self->responseQueue, refPair);
 }

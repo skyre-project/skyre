@@ -125,7 +125,7 @@ static_assert(sizeof(Struct_1412188a0_src) == 0x78, "Struct_1412188a0_src layout
 namespace {
 // Struct_1412188a0_dst: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1412188a0_dst {
-    unsigned int unk00;  // 00
+    unsigned int correctionType;  // 00  src: GUESS (low) (field of MovementCorrection)
     unsigned char _pad_4[0x4];
     unsigned long long unk08;           // 08
     unsigned long long unk10;           // 10
@@ -142,9 +142,9 @@ struct Struct_1412188a0_dst {
     unsigned long long unk68;           // 68
     unsigned long long unk70;           // 70
     unsigned char _pad_78[0x4];
-    unsigned int unk7C;                 // 7C
-    unsigned int unk80;                 // 80
-    unsigned int unk84;                 // 84
+    unsigned int correctionStartTime;                 // 7C  src: GUESS (low) (field of MovementCorrection)
+    unsigned int correctionEndTime;                 // 80  src: GUESS (low) (field of MovementCorrection)
+    unsigned int correctionStartRotateTime;                 // 84  src: GUESS (low) (field of MovementCorrection)
 };
 static_assert(sizeof(Struct_1412188a0_dst) == 0x88, "Struct_1412188a0_dst layout");
 }
@@ -422,7 +422,7 @@ void* MovementCorrection::Construct_1412188a0(unsigned int* in /* src: GUESS (me
     SKD_FN(1412188a0);
     Struct_1412188a0_dst* out /* src: GUESS (medium) */ = (Struct_1412188a0_dst*)this;
     Struct_1412188a0_dst* self = out;  // src: GUESS (medium)
-    self->unk00 = in[0];
+    self->correctionType = in[0];
     Struct_1412188a0_dst_2* dst = (Struct_1412188a0_dst_2*)self;  // src: GUESS (medium)
     *(unsigned long long*)dst->unk04 = 0;
     dst = (Struct_1412188a0_dst_2*)&dst->unk04;
@@ -440,11 +440,11 @@ void* MovementCorrection::Construct_1412188a0(unsigned int* in /* src: GUESS (me
     dst->unk60 = 0;
     dst->unk68 = 0;
     dst->unk70 = 0;
-    self->unk7C = in[0x1F];
-    self->unk80 = in[0x20];
+    self->correctionStartTime = in[0x1F];
+    self->correctionEndTime = in[0x20];
     unsigned int tail = in[0x21];  // src: GUESS (low) trailing field
     Struct_1412188a0_src* src = (Struct_1412188a0_src*)(in + 1);  // src: GUESS (medium) source block after first field
-    self->unk84 = tail;
+    self->correctionStartRotateTime = tail;
     if (dst) {
         if (src) {
             // Copy 0x78 bytes as 16-byte chunks, then the last 8 bytes.

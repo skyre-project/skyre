@@ -21,41 +21,41 @@ static_assert(sizeof(Struct_1402d06c0_InitMap_map) == 0x20, "Struct_1402d06c0_In
 namespace {
 // Struct_1402d06c0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402d06c0_self {
-    unsigned long long unk00;           // 00
+    unsigned long long portalGraph;           // 00  src: GUESS (low) (field of LOADED_CELL_DATA)
     unsigned long long unk08;           // 08
     unsigned long long unk10;           // 10
     unsigned long long unk18;           // 18
     unsigned long long unk20;           // 20
-    unsigned long long unk28;           // 28
-    unsigned int unk30;                 // 30
+    unsigned long long waterFlowMapNode;           // 28  src: GUESS (low) (field of LOADED_CELL_DATA)
+    unsigned int largeAnimatedRefs;                 // 30  src: GUESS (low) (field of LOADED_CELL_DATA)
     unsigned char _pad_34[0x4];
-    unsigned long long unk38;           // 38
-    unsigned char unk40[0x10];          // 40
+    unsigned long long nextLargeAnimatedRef;           // 38  src: GUESS (low) (field of LOADED_CELL_DATA)
+    unsigned char animatedRefs[0x10];          // 40  src: GUESS (low) (field of LOADED_CELL_DATA)
     unsigned char unk50[0x8];           // 50
-    unsigned char unk58[0x10];          // 58
+    unsigned char flickeringLightRefs[0x10];          // 58  src: GUESS (low) (field of LOADED_CELL_DATA)
     unsigned char unk68[0x8];           // 68
     unsigned char unk70[0x20];          // 70
     unsigned char unk90[0x20];          // 90
-    unsigned char unkB0[0x20];          // B0
+    unsigned char multiboundRefMap[0x20];          // B0  src: GUESS (low) (field of LOADED_CELL_DATA)
     unsigned char unkD0[0x20];          // D0
-    unsigned int unkF0;                 // F0
+    unsigned int activatingRefs;                 // F0  src: GUESS (low) (field of LOADED_CELL_DATA)
     unsigned char _pad_F4[0x4];
-    unsigned long long unkF8;           // F8
+    unsigned long long activatingRefsNext;           // F8  src: GUESS (low) (field of LOADED_CELL_DATA)
     unsigned int unk100;                // 100
     unsigned char _pad_104[0x4];
     unsigned long long unk108;          // 108
     unsigned long long unk110;          // 110
-    unsigned char unk118[0x10];         // 118
+    unsigned char movingRefs[0x10];         // 118  src: GUESS (low) (field of LOADED_CELL_DATA)
     unsigned char unk128[0x8];          // 128
-    unsigned char unk130[0x10];         // 130
+    unsigned char decalRefs[0x10];         // 130  src: GUESS (low) (field of LOADED_CELL_DATA)
     unsigned char unk140[0x8];          // 140
-    unsigned char unk148[0x10];         // 148
+    unsigned char skyActors[0x10];         // 148  src: GUESS (low) (field of LOADED_CELL_DATA)
     unsigned char unk158[0x8];          // 158
-    unsigned long long unk160;          // 160
+    unsigned long long encounterZone;          // 160  src: GUESS (low) (field of LOADED_CELL_DATA)
     unsigned char _pad_168[0x4];
-    unsigned char unk16C[0x8];          // 16C
-    unsigned int unk174;                // 174
-    unsigned int unk178;                // 178
+    unsigned char criticalQueuedRefCount[0x8];          // 16C  src: GUESS (low) (field of LOADED_CELL_DATA)
+    unsigned int queuedDistantRefCount;                // 174  src: GUESS (low) (field of LOADED_CELL_DATA)
+    unsigned int fadeInEndTime;                // 178  src: GUESS (low) (field of LOADED_CELL_DATA)
     unsigned char unk17C;               // 17C
     unsigned char _pad_17D[0x3];
 };
@@ -261,37 +261,37 @@ struct TargetObj {
 char* LOADED_CELL_DATA::Construct_1402d06c0() {
     SKD_FN(1402d06c0);
     Struct_1402d06c0_self* self /* src: GUESS (high) */ = (Struct_1402d06c0_self*)this;
-    self->unk00 = 0;
+    self->portalGraph = 0;
     self->unk08 = 0;
     self->unk10 = 0;
     self->unk18 = 0;
     self->unk20 = 0;
-    self->unk28 = 0;
-    self->unk30 = 0;
-    self->unk38 = 0;
-    BSTArrayHeapAllocator_ctor(&self->unk40);  // src: GUESS (low)
+    self->waterFlowMapNode = 0;
+    self->largeAnimatedRefs = 0;
+    self->nextLargeAnimatedRef = 0;
+    BSTArrayHeapAllocator_ctor(&self->animatedRefs);  // src: GUESS (low)
     BSTArrayBase_ctor(&self->unk50);  // src: GUESS (low)
-    BSTArrayHeapAllocator_ctor(&self->unk58);  // src: GUESS (low)
+    BSTArrayHeapAllocator_ctor(&self->flickeringLightRefs);  // src: GUESS (low)
     BSTArrayBase_ctor(&self->unk68);  // src: GUESS (low)
     InitMap((char*)&self->unk70, vtbl_1418242e0, vtbl_141824320);
     InitMap((char*)&self->unk90, vtbl_141824360, vtbl_1418243a0);
-    InitMap((char*)&self->unkB0, vtbl_1418243e0, vtbl_141824420);
+    InitMap((char*)&self->multiboundRefMap, vtbl_1418243e0, vtbl_141824420);
     InitMap((char*)&self->unkD0, vtbl_141824460, vtbl_1418244a0);
-    self->unkF0 = 0;
-    self->unkF8 = 0;
+    self->activatingRefs = 0;
+    self->activatingRefsNext = 0;
     self->unk100 = 0;
     self->unk108 = 0;
     self->unk110 = 0;
-    BSTArrayHeapAllocator_ctor(&self->unk118);  // src: GUESS (low)
+    BSTArrayHeapAllocator_ctor(&self->movingRefs);  // src: GUESS (low)
     BSTArrayBase_ctor(&self->unk128);  // src: GUESS (low)
-    BSTArrayHeapAllocator_ctor(&self->unk130);  // src: GUESS (low)
+    BSTArrayHeapAllocator_ctor(&self->decalRefs);  // src: GUESS (low)
     BSTArrayBase_ctor(&self->unk140);  // src: GUESS (low)
-    BSTArrayHeapAllocator_ctor(&self->unk148);  // src: GUESS (low)
+    BSTArrayHeapAllocator_ctor(&self->skyActors);  // src: GUESS (low)
     BSTArrayBase_ctor(&self->unk158);  // src: GUESS (low)
-    self->unk160 = 0;
-    (*(unsigned long long*)&self->unk16C) = 0;
-    self->unk174 = 0;
-    self->unk178 = 0xFFFFFFFFu;
+    self->encounterZone = 0;
+    (*(unsigned long long*)&self->criticalQueuedRefCount) = 0;
+    self->queuedDistantRefCount = 0;
+    self->fadeInEndTime = 0xFFFFFFFFu;
     self->unk17C = 0;
     return (char*)self;  // src: GUESS (low)
 }

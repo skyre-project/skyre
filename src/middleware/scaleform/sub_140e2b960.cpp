@@ -15,7 +15,7 @@
 namespace {
 // Struct_140e2b960_unk88_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140e2b960_unk88_el {
-    unsigned char unk00[0x38];  // 00
+    unsigned char fillStyle[0x38];  // 00  src: GUESS (medium)
 };
 }
 
@@ -31,16 +31,16 @@ static_assert(sizeof(Struct_140e2b960_unk00) == 0x18, "Struct_140e2b960_unk00 la
 namespace {
 // Struct_140e2b960_ctx: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e2b960_ctx {
-    int unk00;                          // 00
-    unsigned char unk04[0x8];           // 04  src: SHAPE (embedded object: address only)
+    int leftFill;                          // 00  src: GUESS (low)
+    unsigned char rightFill[0x8];           // 04  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char unk0C[0x8];           // 0C  src: SHAPE (embedded object: address only)
     unsigned char unk14[0xC];           // 14  src: SHAPE (embedded object: address only)
-    long long unk20;                    // 20
+    long long edges;                    // 20  src: GUESS (medium)
     unsigned char _pad_28[0x8];
-    long long unk30;                    // 30
-    long long unk38;                    // 38
-    int unk40;                          // 40
-    short unk44;                        // 44
+    long long edgeCapacity;                    // 30  src: GUESS (low)
+    long long edgeCount;                    // 38  src: GUESS (medium)
+    int lineCount;                          // 40  src: GUESS (medium)
+    short coordBits;                        // 44  src: GUESS (medium)
     unsigned char _pad_46[0x2];
 };
 static_assert(sizeof(Struct_140e2b960_ctx) == 0x48, "Struct_140e2b960_ctx layout");
@@ -51,19 +51,19 @@ namespace {
 // field names: those of GFxShapeWithStyles at the same offsets
 struct Struct_140e2b960_a1 {
     Struct_140e2b960_unk00* unk00;      // 00
-    long long unk08;                    // 08
-    float unk10;                        // 10
-    float unk14;                        // 14
+    long long boundsOrigin;                    // 08  src: GUESS (medium)
+    float boundsRight;                        // 10  src: GUESS (medium)
+    float boundsBottom;                        // 14  src: GUESS (medium)
     unsigned char _pad_18[0x20];
     unsigned char Flags;  // 38
     unsigned char _pad_39[0x1F];
     unsigned char Paths[0x18];          // 58  src: SHAPE (embedded object: address only)
-    long long unk70;                    // 70
+    long long pathAllocator;                    // 70  src: GUESS (medium)
     unsigned char _pad_78[0xA];
     short unk82;  // 82
     unsigned char _pad_84[0x4];
-    void* unk88;                        // 88
-    unsigned long long unk90;           // 90
+    void* fillStyles;                        // 88  src: GUESS (medium)
+    unsigned long long fillStyleCount;           // 90  src: GUESS (medium)
     unsigned char _pad_98[0x20];
     int MaxStrokeExtent;  // B8
     unsigned char _pad_BC[0x4];
@@ -98,13 +98,13 @@ extern "C" long long sub_140e2b960(Struct_140e2b960_a1* self, GFxImageResource* 
     // retail: r13 = [rsp+0x3c] - [rsp+0x34] = rect.bottom - rect.top (ext[3], not ext[5] which is uninitialised)
     imageHeight = ext[3] - ext[1];
     imageWidth = ext[2] - ext[0];
-    unk90 = self->unk90;
+    unk90 = self->fillStyleCount;
     twipsWidth = 0x14 * imageWidth;
     unk14 = 0x14 * imageHeight;
     unk10 = twipsWidth;
-    GArrayDataBase_GFxFillStyle_ResizeNoConstruct((char*)&self->unk88, (long long)&self->unk88, 1);
+    GArrayDataBase_GFxFillStyle_ResizeNoConstruct((char*)&self->fillStyles, (long long)&self->fillStyles, 1);
     if (unk90 < 1) {
-        char* cursor = (char*)&((Struct_140e2b960_unk88_el*)self->unk88)[unk90];
+        char* cursor = (char*)&((Struct_140e2b960_unk88_el*)self->fillStyles)[unk90];
         unsigned long long remaining = 1 - unk90;
         while (remaining) {
             GFxFillStyle_ctor_037f0(cursor);
@@ -114,35 +114,35 @@ extern "C" long long sub_140e2b960(Struct_140e2b960_a1* self, GFxImageResource* 
         twipsWidth = 0x14 * imageWidth;
     }
     GFxMatrix2D_SetIdentity(mtx);
-    GFxFillStyle_SetImageFill((char*)self->unk88, 2 * (bilinear ^ 1) + 0x41, imageResource, mtx);
+    GFxFillStyle_SetImageFill((char*)self->fillStyles, 2 * (bilinear ^ 1) + 0x41, imageResource, mtx);
     self->Flags |= 1u;
-    self->unk10 = unk10;
-    self->unk14 = unk14;
-    self->unk08 = 0;
-    (*(void (**)(void*, void*))(self->unk00)->unk10)(self, &self->unk08);  // retail: rdx = a1+8 (lea rdx,[rsi+8])
+    self->boundsRight = unk10;
+    self->boundsBottom = unk14;
+    self->boundsOrigin = 0;
+    (*(void (**)(void*, void*))(self->unk00)->unk10)(self, &self->boundsOrigin);  // retail: rdx = a1+8 (lea rdx,[rsi+8])
     self->Flags |= 0x10u;
     unsigned char unk38 = self->Flags;
     self->MaxStrokeExtent = 0;
-    if (!self->unk70) {
+    if (!self->pathAllocator) {
         self->unk82 = 0x20;
         unk38 = self->Flags;
     }
     __declspec(align(16)) char ctx[0x50];
     self->Flags = unk38 | 4;
-    ((Struct_140e2b960_ctx*)ctx)->unk30 = 0;
-    *(__m128i*)&((Struct_140e2b960_ctx*)ctx)->unk20 = _mm_setzero_si128();
+    ((Struct_140e2b960_ctx*)ctx)->edgeCapacity = 0;
+    *(__m128i*)&((Struct_140e2b960_ctx*)ctx)->edges = _mm_setzero_si128();
     *(long long*)((Struct_140e2b960_ctx*)ctx)->unk14 = 0;
     *(long long*)((Struct_140e2b960_ctx*)ctx)->unk0C = 0;
-    ((Struct_140e2b960_ctx*)ctx)->unk38 = 0;
-    ((Struct_140e2b960_ctx*)ctx)->unk40 = 0;
-    ((Struct_140e2b960_ctx*)ctx)->unk44 = 0;
-    ((Struct_140e2b960_ctx*)ctx)->unk00 = 0;
-    *(long long*)((Struct_140e2b960_ctx*)ctx)->unk04 = 1;
+    ((Struct_140e2b960_ctx*)ctx)->edgeCount = 0;
+    ((Struct_140e2b960_ctx*)ctx)->lineCount = 0;
+    ((Struct_140e2b960_ctx*)ctx)->coordBits = 0;
+    ((Struct_140e2b960_ctx*)ctx)->leftFill = 0;
+    *(long long*)((Struct_140e2b960_ctx*)ctx)->rightFill = 1;
     GFxPathPacker_SetMoveTo(ctx, 0, 0, 0);
     GFxPathPacker_AddLineTo(ctx, twipsWidth, 0, 0);
     GFxPathPacker_AddLineTo(ctx, 0, 0x14 * imageHeight, 0);
     GFxPathPacker_AddLineTo(ctx, 0xFFFFFFECu * imageWidth, 0, 0);
     GFxPathPacker_AddLineTo(ctx, 0, 0xFFFFFFECu * imageHeight, 0);
-    GFxPathPacker_Pack(ctx, &self->unk70, &self->Paths);
-    return ((long long (*)(void*, long long))GMemory_pGlobalHeap->vtbl->Free)(GMemory_pGlobalHeap, ((Struct_140e2b960_ctx*)ctx)->unk20);
+    GFxPathPacker_Pack(ctx, &self->pathAllocator, &self->Paths);
+    return ((long long (*)(void*, long long))GMemory_pGlobalHeap->vtbl->Free)(GMemory_pGlobalHeap, ((Struct_140e2b960_ctx*)ctx)->edges);
 }

@@ -8,7 +8,7 @@ namespace {
 // Struct_141304c70_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141304c70_a1 {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* callable;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x68];
     long long unk78;  // 78
     unsigned char _pad_80[0x230];
@@ -22,8 +22,8 @@ namespace {
 struct Struct_141304c70_v4 {
     char* unk00;                        // 00
     long long callable;                    // 08  src: GUESS (low)
-    long long unk10;                    // 10
-    unsigned char unk18[0x60];          // 18  src: SHAPE (embedded object: address only)
+    long long callableDeleter;                    // 10  src: GUESS (medium)
+    unsigned char callableStorage[0x60];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     long long unk78;                    // 78
     unsigned char _pad_80[0x8];
     long long unk88;                    // 88
@@ -63,9 +63,9 @@ extern "C" long long* sub_141304c70(Struct_141304c70_a1* self /* src: GUESS (med
     try {
         newTask = (Struct_141304c70_v4*)g_bnet_ModDetails_dtor_pItem(0x2C0);
         newTask->unk00 = bnet_detail_CallbackImpl_1_void_t_Message_vftable;
-        char* unk08 = self->unk08;
+        char* unk08 = self->callable;
         if (unk08) {
-            movedPair = (*(VFn*)(*(char**)unk08 + 0x10))(unk08, &pb, (char*)&newTask->unk18, 0x60, 0);
+            movedPair = (*(VFn*)(*(char**)unk08 + 0x10))(unk08, &pb, (char*)&newTask->callableStorage, 0x60, 0);
             f = 4;
             callable = movedPair->a;
         } else {
@@ -75,7 +75,7 @@ extern "C" long long* sub_141304c70(Struct_141304c70_a1* self /* src: GUESS (med
             callable = 0;
         }
         newTask->callable = callable;
-        newTask->unk10 = movedPair->b;
+        newTask->callableDeleter = movedPair->b;
         movedPair->a = 0;
         movedPair->b = 0;
     } catch (...) {

@@ -148,9 +148,9 @@ struct Struct_140beb790_unk00_el {
 namespace {
 // Struct_14081e070_data_el: the fields this code uses; src: SHAPE (4 accesses, class not known)
 struct Struct_14081e070_data_el {
-    unsigned char unk00[0x8];           // 00
-    unsigned char unk08[0x10];          // 08
-    unsigned long long unk18;           // 18
+    unsigned char weight[0x8];           // 00  src: GUESS (medium)
+    unsigned char position[0x10];          // 08  src: GUESS (medium)
+    unsigned long long space;           // 18  src: GUESS (medium)
 };
 }
 
@@ -158,9 +158,9 @@ namespace {
 // Struct_14081e070_cur_b: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_14081e070_cur_b {
     unsigned char _pad_0[0x4];
-    float unk04;  // 04
+    float weight;  // 04  src: GUESS (medium)
     unsigned char _pad_8[0x4];
-    float unk0C;  // 0C
+    float positionX;  // 0C  src: GUESS (medium)
 };
 }
 
@@ -1458,13 +1458,13 @@ static_assert(sizeof(Struct_14081e070_unk20_el) == 0xC, "Struct_14081e070_unk20_
 namespace {
 // Struct_14081e070_base: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14081e070_base {
-    float unk00;                        // 00
-    float unk04;                        // 04
-    float unk08;                        // 08
+    float positionX;                        // 00  src: GUESS (medium)
+    float positionY;                        // 04  src: GUESS (medium)
+    float positionZ;                        // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned long long unk10;           // 10
-    float unk18;                        // 18
-    float unk1C;                        // 1C
+    unsigned long long space;           // 10  src: GUESS (medium)
+    float startTime;                        // 18  src: GUESS (medium)
+    float duration;                        // 1C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14081e070_base) == 0x20, "Struct_14081e070_base layout");
 }
@@ -1473,32 +1473,32 @@ namespace {
 struct Struct_14081e070_dst {
     float weight;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];
-    float unk08;                        // 08
-    float unk0C;                        // 0C
-    float unk10;                        // 10
+    float positionX;                        // 08  src: GUESS (medium)
+    float positionY;                        // 0C  src: GUESS (medium)
+    float positionZ;                        // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    unsigned long long unk18;  // 18
+    unsigned long long space;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14081e070_dst) == 0x20, "Struct_14081e070_dst layout");
 }
 namespace {
 // Struct_14081e070_posInfo: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14081e070_posInfo {
-    float unk00;                        // 00
-    float unk04;                        // 04
-    float unk08;                        // 08
+    float positionX;                        // 00  src: GUESS (medium)
+    float positionY;                        // 04  src: GUESS (medium)
+    float positionZ;                        // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned long long unk10;  // 10
+    unsigned long long space;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14081e070_posInfo) == 0x18, "Struct_14081e070_posInfo layout");
 }
 namespace {
 // Struct_14081e070_cur: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_14081e070_cur {
-    float unk00;                        // 00
-    float unk04;                        // 04
+    float positionY;                        // 00  src: GUESS (medium)
+    float positionZ;                        // 04  src: GUESS (medium)
     unsigned char _pad_8[0x4];
-    unsigned char unk0C[0x4];  // 0C  src: SHAPE (embedded object: address only)
+    unsigned char space[0x4];  // 0C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_10[0x10];
 };
 static_assert(sizeof(Struct_14081e070_cur) == 0x20, "Struct_14081e070_cur layout");
@@ -1507,7 +1507,7 @@ namespace {
 // Struct_14081e070_hObj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14081e070_hObj {
     unsigned char _pad_0[0x1A];
-    char unk1A;  // 1A
+    char formType;  // 1A  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14081e070_hObj) == 0x1B, "Struct_14081e070_hObj layout");
 }
@@ -1515,9 +1515,9 @@ namespace {
 // Struct_14081e070_lastElem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14081e070_lastElem {
     unsigned char _pad_0[0x8];
-    float unk08;                        // 08
-    float unk0C;                        // 0C
-    float unk10;                        // 10
+    float positionX;                        // 08  src: GUESS (medium)
+    float positionY;                        // 0C  src: GUESS (medium)
+    float positionZ;                        // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_14081e070_lastElem) == 0x18, "Struct_14081e070_lastElem layout");
@@ -1527,8 +1527,8 @@ namespace {
 struct Struct_14081e070_best {
     unsigned char _pad_0[0x8];
     unsigned int unk08;                 // 08
-    float unk0C;                        // 0C
-    float unk10;                        // 10
+    float positionY;                        // 0C  src: GUESS (medium)
+    float positionZ;                        // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
     unsigned long long bestHandle;  // 18  src: GUESS (low)
 };
@@ -1541,18 +1541,18 @@ struct Struct_14081e070_self {
     unsigned char _pad_0[0x20];
     Struct_14081e070_unk20_el* memberArray;  // 20
     unsigned char _pad_28[0x8];
-    unsigned int unk30;  // 30
+    unsigned int memberCount;  // 30  src: GUESS (medium)
     unsigned char _pad_34[0xCC];
-    float unk100;                       // 100
-    float unk104;                       // 104
-    float unk108;                       // 108
+    float searchCenter;                       // 100  src: GUESS (low) (field of CombatGroup)
+    float searchCenterY;                       // 104  src: GUESS (medium)
+    float searchCenterZ;                       // 108  src: GUESS (medium)
     unsigned char _pad_10C[0x4];
     Struct_14081e070_hObj* searchCenterSpace;      // 110
     float searchRadius;                       // 118
     unsigned char _pad_11C[0x4];
     Struct_14081e070_unk120_el* searchLocations;  // 120
     unsigned char _pad_128[0x8];
-    unsigned int unk130;  // 130
+    unsigned int searchLocationCount;  // 130  src: GUESS (medium)
     unsigned char _pad_134[0x4];
 };
 static_assert(sizeof(Struct_14081e070_self) == 0x138, "Struct_14081e070_self layout");
@@ -3475,21 +3475,21 @@ void CombatGroup::UpdateSearchLocations() {
 void CombatGroup::ComputeSearchArea() {
     SKD_FN(14081e070);
     Struct_14081e070_self* self /* src: GUESS (medium) */ = (Struct_14081e070_self*)this;
-    if (self->unk130 == 0 && self->searchCenterSpace != nullptr)
+    if (self->searchLocationCount == 0 && self->searchCenterSpace != nullptr)
         return;
 
     ScrapArrayGuard guard;  // src: GUESS (medium) scratch array of weighted entries, 0x20 bytes each
     unsigned zero_i = 0;  // src: GUESS (low) reset value for the lo index
 
-    if (self->unk130 != 0) {
+    if (self->searchLocationCount != 0) {
         unsigned i = 0;  // src: GUESS (high) loop index over entries at self+0x120
         do {
             Struct_14081e070_base* base = (Struct_14081e070_base*)(self->searchLocations)[i].unk00;  // src: GUESS (medium) current entry
-            float x = base->unk00;
-            float y = base->unk04;
-            float z = base->unk08;
-            uint64_t h = base->unk10;  // src: GUESS (medium) handle
-            float w = base->unk1C - (AITimer_fTimer - base->unk18);  // src: GUESS (medium) weight
+            float x = base->positionX;
+            float y = base->positionY;
+            float z = base->positionZ;
+            uint64_t h = base->space;  // src: GUESS (medium) handle
+            float w = base->duration - (AITimer_fTimer - base->startTime);  // src: GUESS (medium) weight
 
             IAllocatorFunctor_14081e070 func;
             func.vtbl = ((char*)vtbl_1417efb40);
@@ -3499,19 +3499,19 @@ void CombatGroup::ComputeSearchArea() {
             if (idx != 0xFFFFFFFF) {
                 Struct_14081e070_dst* dst = &((Struct_14081e070_dst*)guard.arr.data)[idx];  // src: GUESS (medium) new slot
                 dst->weight = w;
-                dst->unk08 = x;
-                dst->unk0C = y;
-                dst->unk10 = z;
-                dst->unk18 = h;
+                dst->positionX = x;
+                dst->positionY = y;
+                dst->positionZ = z;
+                dst->space = h;
             }
             ++i;
-        } while (i < self->unk130);
+        } while (i < self->searchLocationCount);
 
         zero_i = 0;
         if (self->searchCenterSpace != nullptr) {
-            float x = self->unk100;
-            float y = self->unk104;
-            float z = self->unk108;
+            float x = self->searchCenter;
+            float y = self->searchCenterY;
+            float z = self->searchCenterZ;
             uint64_t h = (uint64_t)self->searchCenterSpace;  // src: GUESS (medium) handle
 
             IAllocatorFunctor_14081e070 func;
@@ -3521,10 +3521,10 @@ void CombatGroup::ComputeSearchArea() {
             if (idx != 0xFFFFFFFF) {
                 Struct_14081e070_dst* dst = &((Struct_14081e070_dst*)guard.arr.data)[idx];  // src: GUESS (medium) new slot
                 *(unsigned*)&dst->weight = 0x41a00000;
-                dst->unk08 = x;
-                dst->unk0C = y;
-                dst->unk10 = z;
-                dst->unk18 = h;
+                dst->positionX = x;
+                dst->positionY = y;
+                dst->positionZ = z;
+                dst->space = h;
             }
         }
     }
@@ -3533,7 +3533,7 @@ void CombatGroup::ComputeSearchArea() {
     if (count == 0) {
         float maxDistSq = fCombatSearchRadiusMemberDistance * fCombatSearchRadiusMemberDistance;  // src: GUESS (medium) squared search range
         unsigned i = 0;  // src: GUESS (high) loop index over handles at self+0x20
-        if (self->unk30 > 0) {
+        if (self->memberCount > 0) {
             do {
                 unsigned memberHandle = self->memberArray[i].unk00;
                 Actor* obj1 = nullptr;  // src: GUESS (medium) resolved object
@@ -3563,15 +3563,15 @@ void CombatGroup::ComputeSearchArea() {
                     unsigned idx = ((unsigned (*)(unsigned* size, IAllocatorFunctor_14081e070* alloc, unsigned cap, unsigned arg))BSTArrayBase_AddUninitialized)(&guard.arr.size, &func, guard.arr.cap, 0x20);  // src: GUESS (medium) allocated slot
                     func.vtbl = ((char*)vtbl_1417e1408);
                     if (idx != 0xFFFFFFFF) {
-                        float px = posInfo->unk00;  // src: GUESS (medium) position x
-                        float py = posInfo->unk04;  // src: GUESS (medium) position y
-                        float pz = posInfo->unk08;  // src: GUESS (medium) position z
+                        float px = posInfo->positionX;  // src: GUESS (medium) position x
+                        float py = posInfo->positionY;  // src: GUESS (medium) position y
+                        float pz = posInfo->positionZ;  // src: GUESS (medium) position z
                         Struct_14081e070_dst* dst = &((Struct_14081e070_dst*)guard.arr.data)[idx];  // src: GUESS (medium) new slot
                         dst->weight = weight;
-                        dst->unk08 = px;
-                        dst->unk0C = py;
-                        dst->unk10 = pz;
-                        dst->unk18 = posInfo->unk10;
+                        dst->positionX = px;
+                        dst->positionY = py;
+                        dst->positionZ = pz;
+                        dst->space = posInfo->space;
                     }
                     if (targetRef) {
                         volatile long* targetRefCount = (volatile long*)&targetRef->_refCount;  // src: GUESS (medium) refcount
@@ -3591,7 +3591,7 @@ void CombatGroup::ComputeSearchArea() {
                     }
                 }
                 ++i;
-            } while (i < self->unk30);
+            } while (i < self->memberCount);
             count = guard.arr.size;
         } else {
             return;
@@ -3642,10 +3642,10 @@ void CombatGroup::ComputeSearchArea() {
     if (count != 0) {
         char* data = guard.arr.data;  // src: GUESS (medium) entry array
         Struct_14081e070_best* best = (Struct_14081e070_best*)&((Struct_14081e070_data_el*)data)[(count - 1)];  // src: GUESS (medium) top-ranked entry
-        float* outPos = &self->unk100;  // src: GUESS (medium) output position
-        *(unsigned int*)&self->unk100 = best->unk08;
-        self->unk104 = best->unk0C;
-        self->unk108 = best->unk10;
+        float* outPos = &self->searchCenter;  // src: GUESS (medium) output position
+        *(unsigned int*)&self->searchCenter = best->unk08;
+        self->searchCenterY = best->positionY;
+        self->searchCenterZ = best->positionZ;
         uint64_t bestHandle = best->bestHandle;  // src: GUESS (medium) handle of best entry
         *(uint64_t*)&self->searchCenterSpace = bestHandle;
 
@@ -3656,28 +3656,28 @@ void CombatGroup::ComputeSearchArea() {
 
         Struct_14081e070_cur* cur = (Struct_14081e070_cur*)(data + 0xc);  // src: GUESS (medium) cursor into entries
         u64 rem = count;  // src: GUESS (medium) remaining entries
-        float curZ = self->unk108;  // src: GUESS (low) z of current entry
+        float curZ = self->searchCenterZ;  // src: GUESS (low) z of current entry
         do {
-            if (*(uint64_t*)cur->unk0C == bestHandle) {
+            if (*(uint64_t*)cur->space == bestHandle) {
                 curZ = outPos[2];
-                float dz = cur->unk04 - curZ;
-                float dy = cur->unk00 - outPos[1];
-                float w = ((Struct_14081e070_cur_b*)cur)[-1].unk04;  // src: GUESS (medium) weight
+                float dz = cur->positionZ - curZ;
+                float dy = cur->positionY - outPos[1];
+                float w = ((Struct_14081e070_cur_b*)cur)[-1].weight;  // src: GUESS (medium) weight
                 float wz = w * dz;
                 float wy = w * dy;
-                float wx = (((Struct_14081e070_cur_b*)cur)[-1].unk0C - outPos[0]) * w;
+                float wx = (((Struct_14081e070_cur_b*)cur)[-1].positionX - outPos[0]) * w;
                 sumX += wx;
                 sumY += wy;
                 sumZ += wz;
                 sumW += w;
             } else {
-                curZ = self->unk108;
+                curZ = self->searchCenterZ;
             }
             ++cur;
             --rem;
         } while (rem != 0);
 
-        float curY = self->unk104;  // src: GUESS (low) y of current entry
+        float curY = self->searchCenterY;  // src: GUESS (low) y of current entry
         float one = kFloat_1_copy10;  // src: GUESS (low) constant 1.0
         float invW = one / sumW;  // src: GUESS (medium) inverse total weight
         sumX *= invW;
@@ -3690,8 +3690,8 @@ void CombatGroup::ComputeSearchArea() {
 
         float maxDistSq = 0.0f;  // src: GUESS (medium) max distance to cluster center
         for (unsigned i = 0; i < count; ++i) {
-            if (*(uint64_t*)&((Struct_14081e070_data_el*)data)[i].unk18 == (uint64_t)self->searchCenterSpace) {
-                float d = ((float (*)(void* a, void* b))BGSWorldLocation_GetDistanceSquared)(outPos, (char*)&((Struct_14081e070_data_el*)data)[i].unk08[0]);  // src: GUESS (medium) distance to center
+            if (*(uint64_t*)&((Struct_14081e070_data_el*)data)[i].space == (uint64_t)self->searchCenterSpace) {
+                float d = ((float (*)(void* a, void* b))BGSWorldLocation_GetDistanceSquared)(outPos, (char*)&((Struct_14081e070_data_el*)data)[i].position[0]);  // src: GUESS (medium) distance to center
                 count = guard.arr.size;
                 data = guard.arr.data;
                 if (!(maxDistSq > d))
@@ -3704,7 +3704,7 @@ void CombatGroup::ComputeSearchArea() {
 
         Struct_14081e070_hObj* hObj = self->searchCenterSpace;  // src: GUESS (medium) object for the best handle
         float minRad, maxRad;  // src: GUESS (medium) radius clamp range
-        if (hObj && hObj->unk1A == 0x3c) {
+        if (hObj && hObj->formType == 0x3c) {
             minRad = fCombatSearchInteriorRadiusMin;
             maxRad = fCombatSearchInteriorRadiusMax;
         } else {
@@ -3736,9 +3736,9 @@ void CombatGroup::ComputeSearchArea() {
                 sumZ = 0.0f;
             }
             Struct_14081e070_lastElem* lastElem = (Struct_14081e070_lastElem*)&((Struct_14081e070_data_el*)data)[(count - 1)];  // src: GUESS (medium) last entry
-            float nz = maxRad * sumZ + lastElem->unk10;
-            float ny = maxRad * sumY + lastElem->unk0C;
-            float nx = maxRad * sumX + lastElem->unk08;
+            float nz = maxRad * sumZ + lastElem->positionZ;
+            float ny = maxRad * sumY + lastElem->positionY;
+            float nx = maxRad * sumX + lastElem->positionX;
             outPos[0] = nx;
             outPos[1] = ny;
             outPos[2] = nz;

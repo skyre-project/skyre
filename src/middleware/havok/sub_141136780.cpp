@@ -25,10 +25,10 @@ namespace {
 // Struct_141136780_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141136780_a1 {
     unsigned char _pad_0[0x10];
-    Struct_141136780_a1_unk10* unk10;   // 10
-    int unk18;                          // 18
-    int unk1C;                          // 1C
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
+    Struct_141136780_a1_unk10* root;   // 10  src: GUESS (medium)
+    int rootIndex;                          // 18  src: GUESS (medium)
+    int leafCount;                          // 1C  src: GUESS (medium)
+    unsigned char nodeManager[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141136780_a1) == 0x28, "Struct_141136780_a1 layout");
 }
@@ -38,7 +38,7 @@ namespace {
 struct Struct_141136780_node {
     unsigned char _pad_0[0x10];
     void* firstPtr;                        // 10  src: GUESS (low)
-    unsigned int unk18;                 // 18
+    unsigned int parentAndLeafFlag;                 // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_141136780_node) == 0x20, "Struct_141136780_node layout");
@@ -90,7 +90,7 @@ extern "C" void sub_141136780(Struct_141136780_a1* tree /* src: GUESS (low) */) 
     arr3.size = 0;
     arr3.capAndFlags = 0x80000000;
 
-    hkAabbTree_hkAabbTreeData_hkAabbTreeAabb16_u32_collectNodes((char*)tree, tree->unk18, &arr3, &arr4);
+    hkAabbTree_hkAabbTreeData_hkAabbTreeAabb16_u32_collectNodes((char*)tree, tree->rootIndex, &arr3, &arr4);
 
     int n3 = arr3.size;
     int i = 0;
@@ -98,8 +98,8 @@ extern "C" void sub_141136780(Struct_141136780_a1* tree /* src: GUESS (low) */) 
         int* idxBuf = (int*)arr3.data;
         do {
             int val = idxBuf[i];
-            if (val != tree->unk18) {
-                hkAabbTreeNodeManager_releaseNode_372a0((char*)&tree->unk20, val);
+            if (val != tree->rootIndex) {
+                hkAabbTreeNodeManager_releaseNode_372a0((char*)&tree->nodeManager, val);
                 n3 = arr3.size;
             }
             ++i;
@@ -107,7 +107,7 @@ extern "C" void sub_141136780(Struct_141136780_a1* tree /* src: GUESS (low) */) 
     }
 
     int count = arr4.size;
-    tree->unk1C = count;
+    tree->leafCount = count;
     if (count != 0) {
         ArrData arr2;
         arr2.data = nullptr;
@@ -118,7 +118,7 @@ extern "C" void sub_141136780(Struct_141136780_a1* tree /* src: GUESS (low) */) 
         }
         arr2.size = count;
 
-        int count2 = tree->unk1C;
+        int count2 = tree->leafCount;
         ArrData arr1;
         arr1.data = nullptr;
         arr1.size = 0;
@@ -129,33 +129,33 @@ extern "C" void sub_141136780(Struct_141136780_a1* tree /* src: GUESS (low) */) 
         arr1.size = count2;
 
         int j = 0;
-        if (tree->unk1C > 0) {
+        if (tree->leafCount > 0) {
             int idx = 0;
             do {
                 int key = ((int*)arr4.data)[idx];
-                SrcElem* src = (SrcElem*)hkAabbTreeNodeManager_getNode_Aabb16_35e50((char*)&tree->unk20, (char*)(uintptr_t)(unsigned int)key);
+                SrcElem* src = (SrcElem*)hkAabbTreeNodeManager_getNode_Aabb16_35e50((char*)&tree->nodeManager, (char*)(uintptr_t)(unsigned int)key);
                 Elem12* dst2 = (Elem12*)arr2.data;
                 ++idx;
                 ++j;
                 dst2[idx - 1].a = src->a;
                 dst2[idx - 1].b = src->b;
                 ((void**)arr1.data)[idx - 1] = src->ptr;
-            } while (j < tree->unk1C);
+            } while (j < tree->leafCount);
         }
 
-        int finalCount = tree->unk1C;
+        int finalCount = tree->leafCount;
         if (finalCount == 1) {
             void* firstPtr = *(void**)arr1.data;
-            Struct_141136780_node* node = (Struct_141136780_node*)tree->unk10;
-            node->unk18 |= 0x80000000;
+            Struct_141136780_node* node = (Struct_141136780_node*)tree->root;
+            node->parentAndLeafFlag |= 0x80000000;
             node->firstPtr = firstPtr;
-            tree->unk10->unk1C = 0x7FFFFFFF;
+            tree->root->unk1C = 0x7FFFFFFF;
         } else {
-            hkAabbTree_hkAabbTreeData_hkAabbTreeAabb16_u32_buildBranch((char*)tree, arr2.data, arr1.data, finalCount, tree->unk10, &arr4, 1);
+            hkAabbTree_hkAabbTreeData_hkAabbTreeAabb16_u32_buildBranch((char*)tree, arr2.data, arr1.data, finalCount, tree->root, &arr4, 1);
         }
 
-        hkAabbTree_hkAabbTreeData_hkAabbTreeAabb16_u32_refitNode((char*)tree, tree->unk10, tree->unk18, 0x7FFFFFFF);
-        hkAabbTree_collectNodePointers((char*)tree, (char*)tree->unk10, 0);
+        hkAabbTree_hkAabbTreeData_hkAabbTreeAabb16_u32_refitNode((char*)tree, tree->root, tree->rootIndex, 0x7FFFFFFF);
+        hkAabbTree_collectNodePointers((char*)tree, (char*)tree->root, 0);
 
         arr1.size = 0;
         if ((int)arr1.capAndFlags >= 0) {

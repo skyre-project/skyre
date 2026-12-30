@@ -46,8 +46,8 @@ namespace {
 // Struct_141618b60_children: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141618b60_children {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* end;                        // 08  src: GUESS (medium)
+    void* capacityEnd;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141618b60_children) == 0x18, "Struct_141618b60_children layout");
 }
@@ -70,10 +70,10 @@ namespace {
 struct Struct_141618b60_imageA {
     void* unk00;  // 00
     unsigned char _pad_8[0x4];
-    unsigned int unk0C;                 // 0C
-    unsigned int unk10;                 // 10
-    unsigned int unk14;                 // 14
-    unsigned int unk18;                 // 18
+    unsigned int left;                 // 0C  src: GUESS (medium)
+    unsigned int top;                 // 10  src: GUESS (medium)
+    unsigned int right;                 // 14  src: GUESS (medium)
+    unsigned int bottom;                 // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x94];
     void* texA;  // B0  src: GUESS (low)
 };
@@ -94,7 +94,7 @@ struct Struct_141618b60_img2_p {
     unsigned int unk84;                 // 84
     unsigned int unk88;                 // 88
     unsigned char _pad_8C[0x24];
-    void* unkB0;  // B0
+    void* texture;  // B0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141618b60_img2_p) == 0xB8, "Struct_141618b60_img2_p layout");
 }
@@ -103,12 +103,12 @@ namespace {
 // Struct_141618b60_textA: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141618b60_textA {
     void* unk00;                        // 00
-    unsigned char unk08;                // 08
+    unsigned char isVisible;                // 08  src: GUESS (medium)
     unsigned char _pad_9[0x9F];
-    float unkA8;  // A8
+    float fontSize;  // A8  src: GUESS (medium)
     unsigned char _pad_AC[0x2C];
-    void* unkD8;                        // D8
-    unsigned char unkE0;                // E0
+    void* textLayout;                        // D8  src: GUESS (medium)
+    unsigned char isUpperCase;                // E0  src: GUESS (medium)
     unsigned char _pad_E1[0x7];
 };
 static_assert(sizeof(Struct_141618b60_textA) == 0xE8, "Struct_141618b60_textA layout");
@@ -239,10 +239,10 @@ label_4:
     tmp.r16.v = kVec4_720_830_3120_1330;
     imageA = (Struct_141618b60_imageA*)menu->unk98;
     if ((char*)imageA->unk00 == vtbl_141b59880) {
-        imageA->unk0C = 0x44340000;
-        imageA->unk10 = 0x444F8000;
-        imageA->unk14 = 0x45430000;
-        imageA->unk18 = 0x44A64000;
+        imageA->left = 0x44340000;
+        imageA->top = 0x444F8000;
+        imageA->right = 0x45430000;
+        imageA->bottom = 0x44A64000;
     } else {
         (*(void (**)(char*, void*))((uint64_t)imageA->unk00 + 0x40))((char*)imageA, &tmp);
     }
@@ -285,24 +285,24 @@ label_12:
     UIComponent_SetLabelText((UI_Text*)(menu->unkA8), (const char*)archiveLabel);
 
     Struct_141618b60_textA* textA = (Struct_141618b60_textA*)menu->unkA8;  // src: GUESS (medium)
-    if (textA->unkA8 != 85.0f) {
-        void* p = textA->unkD8;
+    if (textA->fontSize != 85.0f) {
+        void* p = textA->textLayout;
         if (p)
             GRefCountNTSImpl_Release(p);
-        textA->unkD8 = nullptr;
-        textA->unkA8 = 85.0f;
+        textA->textLayout = nullptr;
+        textA->fontSize = 85.0f;
     }
     textA = (Struct_141618b60_textA*)menu->unkA8;
-    if (textA->unkE0 != 0) {
-        void* p = textA->unkD8;
+    if (textA->isUpperCase != 0) {
+        void* p = textA->textLayout;
         if (p)
             GRefCountNTSImpl_Release(p);
-        textA->unkD8 = nullptr;
-        textA->unkE0 = 0;
+        textA->textLayout = nullptr;
+        textA->isUpperCase = 0;
     }
     textA = (Struct_141618b60_textA*)menu->unkA8;
     if ((char*)textA->unk00 == vtbl_141b599b8) {
-        textA->unk08 = 1;
+        textA->isVisible = 1;
     } else {
         (*(void (**)(char*, bool))((uint64_t)textA->unk00 + 0x28))((char*)textA, true);
     }
@@ -367,12 +367,12 @@ label_12:
     UI_Button3_AddCallback((char*)*btnSlot1, &fn);
 
     Struct_141618b60_children* children = (Struct_141618b60_children*)&menu->unkC0;  // src: GUESS (medium)
-    char* end = (char*)children->unk08;
-    if ((char*)children->unk10 == end) {
+    char* end = (char*)children->end;
+    if ((char*)children->capacityEnd == end) {
         std_vector_T_Emplace_reallocate_37f30((long long*)children, end, (long long*)btnSlot1);
     } else {
         *(char**)end = (char*)*btnSlot1;
-        *(char**)&children->unk08 += 8;
+        *(char**)&children->end += 8;
     }
 
     tmp.r16.v = _mm_setzero_ps();
@@ -430,12 +430,12 @@ label_12:
     fn.self = &fn;
     UI_Button3_AddCallback((char*)*btnSlot2, &fn);
 
-    end = (char*)children->unk08;
-    if ((char*)children->unk10 == end) {
+    end = (char*)children->end;
+    if ((char*)children->capacityEnd == end) {
         std_vector_T_Emplace_reallocate_37f30((long long*)children, end, (long long*)btnSlot2);
     } else {
         *(char**)end = (char*)*btnSlot2;
-        *(char**)&children->unk08 += 8;
+        *(char**)&children->end += 8;
     }
 
     char* itEnd = (char*)menu->unk70;

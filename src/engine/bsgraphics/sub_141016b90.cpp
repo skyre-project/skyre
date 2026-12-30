@@ -45,7 +45,7 @@ struct Struct_NiParticlesData_positions_el {
 namespace {
 // Struct_141016b90_vel_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_141016b90_vel_el {
-    unsigned char unk00[0x20];  // 00
+    unsigned char velocity[0x20];  // 00  src: GUESS (medium)
 };
 }
 
@@ -62,18 +62,18 @@ namespace {
 // Struct_141016b90_node: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141016b90_node {
     unsigned char _pad_0[0x80];
-    unsigned char unk80[0x4];           // 80  src: SHAPE (embedded object: address only)
-    unsigned char unk84[0x4];           // 84  src: SHAPE (embedded object: address only)
-    unsigned char unk88[0x4];           // 88  src: SHAPE (embedded object: address only)
-    unsigned char unk8C[0x4];           // 8C  src: SHAPE (embedded object: address only)
-    unsigned char unk90[0x4];           // 90  src: SHAPE (embedded object: address only)
-    unsigned char unk94[0x4];           // 94  src: SHAPE (embedded object: address only)
-    unsigned char unk98[0x4];           // 98  src: SHAPE (embedded object: address only)
-    unsigned char unk9C[0x4];           // 9C  src: SHAPE (embedded object: address only)
-    unsigned char unkA0[0x4];           // A0  src: SHAPE (embedded object: address only)
-    unsigned char unkA4[0x4];           // A4  src: SHAPE (embedded object: address only)
-    unsigned char unkA8[0x4];           // A8  src: SHAPE (embedded object: address only)
-    unsigned char unkAC[0x4];           // AC  src: SHAPE (embedded object: address only)
+    unsigned char rotateXY[0x4];           // 80  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char rotateXZ[0x4];           // 84  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char rotateYX[0x4];           // 88  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char rotateYY[0x4];           // 8C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char rotateYZ[0x4];           // 90  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char rotateZX[0x4];           // 94  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char rotateZY[0x4];           // 98  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char rotateZZ[0x4];           // 9C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char worldX[0x4];           // A0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char worldY[0x4];           // A4  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char worldZ[0x4];           // A8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char worldScale[0x4];           // AC  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141016b90_node) == 0xB0, "Struct_141016b90_node layout");
 }
@@ -82,9 +82,9 @@ namespace {
 // Struct_141016b90_d: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141016b90_d {
     unsigned char _pad_0[0x89];
-    char unk89;  // 89
+    char isStretchedBySpeed;  // 89  src: GUESS (medium)
     unsigned char _pad_8A[0x6];
-    char* unk90;  // 90
+    char* velocities;  // 90  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141016b90_d) == 0x98, "Struct_141016b90_d layout");
 }
@@ -180,8 +180,8 @@ __forceinline void emit(float* o, __m128 v, float tex, unsigned color) {
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_141016b90(unsigned count, NiParticles* node, char* out) {
     NiParticlesData* d = node->particleData;  // NiParticlesData base; fields read at fixed offsets below
-    float m80 = F((char*)((Struct_141016b90_node*)node)->unk80), m84 = F((char*)((Struct_141016b90_node*)node)->unk84), m88 = F((char*)((Struct_141016b90_node*)node)->unk88), m8c = F((char*)((Struct_141016b90_node*)node)->unk8C);
-    float m90 = F((char*)((Struct_141016b90_node*)node)->unk90), m98 = F((char*)((Struct_141016b90_node*)node)->unk98), m9c = F((char*)((Struct_141016b90_node*)node)->unk9C);
+    float m80 = F((char*)((Struct_141016b90_node*)node)->rotateXY), m84 = F((char*)((Struct_141016b90_node*)node)->rotateXZ), m88 = F((char*)((Struct_141016b90_node*)node)->rotateYX), m8c = F((char*)((Struct_141016b90_node*)node)->rotateYY);
+    float m90 = F((char*)((Struct_141016b90_node*)node)->rotateYZ), m98 = F((char*)((Struct_141016b90_node*)node)->rotateZY), m9c = F((char*)((Struct_141016b90_node*)node)->rotateZZ);
     float c84 = F(g_NiParticles_BuildBillboardQuads_float_2), c80 = F(g_NiParticles_BuildBillboardQuads_float), c88 = F(g_NiParticles_BuildBillboardQuads_float_3);
     float uAxisZ = m84 * c80 + c84 * m90 + m9c * c88;
     float uAxisY = m80 * c80 + c84 * m8c + m98 * c88;
@@ -231,13 +231,13 @@ extern "C" void sub_141016b90(unsigned count, NiParticles* node, char* out) {
             unsigned tex = texIdx ? texIdx[idx] : 0;
             const float* p = (const float*)ARRAY_ELEMENT(Struct_NiParticlesData_positions_el, pos, idx);
             float py = p[1], px = p[0], pz = p[2];
-            float wz = py * F((char*)&node->world.rotate.entry[2][1]) + px * F((char*)&node->world.rotate.entry[2][0]) + pz * F((char*)((Struct_141016b90_node*)node)->unk9C);
-            float wy = py * F((char*)((Struct_141016b90_node*)node)->unk8C) + px * F((char*)((Struct_141016b90_node*)node)->unk88) + pz * F((char*)((Struct_141016b90_node*)node)->unk90);
-            float k = F((char*)((Struct_141016b90_node*)node)->unkAC);
+            float wz = py * F((char*)&node->world.rotate.entry[2][1]) + px * F((char*)&node->world.rotate.entry[2][0]) + pz * F((char*)((Struct_141016b90_node*)node)->rotateZZ);
+            float wy = py * F((char*)((Struct_141016b90_node*)node)->rotateYY) + px * F((char*)((Struct_141016b90_node*)node)->rotateYX) + pz * F((char*)((Struct_141016b90_node*)node)->rotateYZ);
+            float k = F((char*)((Struct_141016b90_node*)node)->worldScale);
             float w[3];
-            w[0] = (py * F((char*)((Struct_141016b90_node*)node)->unk80) + px * F((char*)&node->world) + pz * F((char*)((Struct_141016b90_node*)node)->unk84)) * k + F((char*)((Struct_141016b90_node*)node)->unkA0);
-            w[1] = k * wy + F((char*)((Struct_141016b90_node*)node)->unkA4);
-            w[2] = k * wz + F((char*)((Struct_141016b90_node*)node)->unkA8);
+            w[0] = (py * F((char*)((Struct_141016b90_node*)node)->rotateXY) + px * F((char*)&node->world) + pz * F((char*)((Struct_141016b90_node*)node)->rotateXZ)) * k + F((char*)((Struct_141016b90_node*)node)->worldX);
+            w[1] = k * wy + F((char*)((Struct_141016b90_node*)node)->worldY);
+            w[2] = k * wz + F((char*)((Struct_141016b90_node*)node)->worldZ);
             float alpha = NiParticles_ComputeParticleDistanceFadeSettings((char*)node, fade, w) * c[3];
             unsigned color = packColor(c, alpha, colorScale);
             if (!(alpha > minA)) sz = 0.0f;
@@ -263,7 +263,7 @@ extern "C" void sub_141016b90(unsigned count, NiParticles* node, char* out) {
     } else {
         __m128 B = _mm_sub_ps(U, R);
         __m128 A = _mm_add_ps(R, U);
-        char* vel = ((Struct_141016b90_d*)d)->unk90;
+        char* vel = ((Struct_141016b90_d*)d)->velocities;
         float colorScale = F(kFloat_255);
         for (unsigned long long n = 0; n < count; ++n) {
             unsigned idx = ((unsigned short*)s.order.data)[n];
@@ -273,16 +273,16 @@ extern "C" void sub_141016b90(unsigned count, NiParticles* node, char* out) {
             unsigned tex = texIdx ? texIdx[idx] : 0;
             const float* p = (const float*)ARRAY_ELEMENT(Struct_NiParticlesData_positions_el, pos, idx);
             float py = p[1], px = p[0], pz = p[2];
-            float wz = px * F((char*)((Struct_141016b90_node*)node)->unk94) + py * F((char*)((Struct_141016b90_node*)node)->unk98) + pz * F((char*)((Struct_141016b90_node*)node)->unk9C);
-            float wy = py * F((char*)((Struct_141016b90_node*)node)->unk8C) + px * F((char*)((Struct_141016b90_node*)node)->unk88) + pz * F((char*)((Struct_141016b90_node*)node)->unk90);
-            float k = F((char*)((Struct_141016b90_node*)node)->unkAC);
+            float wz = px * F((char*)((Struct_141016b90_node*)node)->rotateZX) + py * F((char*)((Struct_141016b90_node*)node)->rotateZY) + pz * F((char*)((Struct_141016b90_node*)node)->rotateZZ);
+            float wy = py * F((char*)((Struct_141016b90_node*)node)->rotateYY) + px * F((char*)((Struct_141016b90_node*)node)->rotateYX) + pz * F((char*)((Struct_141016b90_node*)node)->rotateYZ);
+            float k = F((char*)((Struct_141016b90_node*)node)->worldScale);
             float w[3];
-            w[0] = (px * F((char*)&node->world) + py * F((char*)((Struct_141016b90_node*)node)->unk80) + pz * F((char*)((Struct_141016b90_node*)node)->unk84)) * k + F((char*)((Struct_141016b90_node*)node)->unkA0);
-            w[1] = k * wy + F((char*)((Struct_141016b90_node*)node)->unkA4);
-            w[2] = k * wz + F((char*)((Struct_141016b90_node*)node)->unkA8);
+            w[0] = (px * F((char*)&node->world) + py * F((char*)((Struct_141016b90_node*)node)->rotateXY) + pz * F((char*)((Struct_141016b90_node*)node)->rotateXZ)) * k + F((char*)((Struct_141016b90_node*)node)->worldX);
+            w[1] = k * wy + F((char*)((Struct_141016b90_node*)node)->worldY);
+            w[2] = k * wz + F((char*)((Struct_141016b90_node*)node)->worldZ);
             float alpha = NiParticles_ComputeParticleDistanceFadeSettings((char*)node, fade, w) * c[3];
             unsigned color = packColor(c, alpha, colorScale);
-            char stretch = ((Struct_141016b90_d*)d)->unk89;
+            char stretch = ((Struct_141016b90_d*)d)->isStretchedBySpeed;
             const float* v = (const float*)ARRAY_ELEMENT(Struct_141016b90_vel_el, vel, (unsigned long long)idx);
             if (stretch) {
                 __m128 V = _mm_movelh_ps(_mm_castpd_ps(_mm_load_sd((const double*)v)), _mm_set_ss(v[2]));

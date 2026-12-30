@@ -10,9 +10,9 @@ namespace {
 // Struct_140c41e30_nodeMap_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140c41e30_nodeMap_el {
     unsigned char _pad_0[0x4];
-    int unk04;  // 04
+    int newIndex;  // 04  src: GUESS (medium)
     unsigned char _pad_8[0x4];
-    int unk0C;                          // 0C
+    int nextIndex;                          // 0C  src: GUESS (low)
     unsigned char _pad_10[0xC];         // 10
 };
 }
@@ -20,8 +20,8 @@ struct Struct_140c41e30_nodeMap_el {
 namespace {
 // Struct_140c41e30_unkF8_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140c41e30_unkF8_el {
-    int unk00;                          // 00
-    int unk04;                          // 04
+    int outputIndex;                          // 00  src: GUESS (medium)
+    int nodeCount;                          // 04  src: GUESS (medium)
     unsigned char _pad_8[0x4];          // 08
 };
 }
@@ -30,7 +30,7 @@ namespace {
 // Struct_140c41e30_unk98_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140c41e30_unk98_el {
     unsigned char _pad_0[0x85];
-    unsigned char unk85;                // 85
+    unsigned char isGenerator;                // 85  src: GUESS (medium)
     unsigned char _pad_86[0xA];         // 86
 };
 }
@@ -40,8 +40,8 @@ namespace {
 struct Struct_140c41e30_unk60 {
     unsigned char _pad_0[0x24];
     int unk24;                          // 24
-    int unk28;                          // 28
-    int unk2C;                          // 2C
+    int nodeIndex;                          // 28  src: GUESS (low)
+    int outputIndex;                          // 2C  src: GUESS (medium)
     int unk30;                          // 30
 };
 }
@@ -50,7 +50,7 @@ namespace {
 // Struct_140c41e30_unk40: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c41e30_unk40 {
     unsigned char _pad_0[0xA8];
-    void* unkA8;  // A8
+    void* childIndices;  // A8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c41e30_unk40) == 0xB0, "Struct_140c41e30_unk40 layout");
 }
@@ -59,7 +59,7 @@ namespace {
 // Struct_140c41e30_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c41e30_a2 {
     unsigned char _pad_0[0x40];
-    char* unk40;  // 40
+    char* behaviorGraph;  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c41e30_a2) == 0x48, "Struct_140c41e30_a2 layout");
 }
@@ -68,9 +68,9 @@ namespace {
 // Struct_140c41e30_v24: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c41e30_v24 {
     unsigned char _pad_0[0x74];
-    int unk74;  // 74
+    int firstChildIndex;  // 74  src: GUESS (medium)
     unsigned char _pad_78[0xD];
-    unsigned char unk85;  // 85
+    unsigned char isGenerator;  // 85  src: GUESS (medium)
     unsigned char _pad_86[0x2];
 };
 static_assert(sizeof(Struct_140c41e30_v24) == 0x88, "Struct_140c41e30_v24 layout");
@@ -80,8 +80,8 @@ namespace {
 // Struct_140c41e30_v26: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c41e30_v26 {
     unsigned char _pad_0[0x1C];
-    int unk1C;                          // 1C
-    int unk20;                          // 20
+    int firstChildIndex;                          // 1C  src: GUESS (medium)
+    int childCount;                          // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c41e30_v26) == 0x24, "Struct_140c41e30_v26 layout");
 }
@@ -90,14 +90,14 @@ namespace {
 // Struct_140c41e30_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c41e30_a1 {
     unsigned char _pad_0[0x60];
-    void* unk60;  // 60
+    void* jobNodes;  // 60  src: GUESS (low)
     unsigned char _pad_68[0x10];
-    void* unk78;  // 78
+    void* childIndices;  // 78  src: GUESS (medium)
     unsigned char _pad_80[0x22];
-    unsigned short unkA2;  // A2
+    unsigned short childIndicesSize;  // A2  src: GUESS (medium)
     unsigned char _pad_A4[0x2];
-    unsigned char unkA6;                // A6
-    unsigned char unkA7;                // A7
+    unsigned char nodeCount;                // A6  src: GUESS (low)
+    unsigned char externalCount;                // A7  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c41e30_a1) == 0xA8, "Struct_140c41e30_a1 layout");
 }
@@ -106,9 +106,9 @@ namespace {
 // Struct_140c41e30_v5: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c41e30_v5 {
     unsigned char _pad_0[0x98];
-    void* unk98;  // 98
+    void* activeNodes;  // 98  src: GUESS (medium)
     unsigned char _pad_A0[0x58];
-    void* unkF8;  // F8
+    void* outputInfos;  // F8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c41e30_v5) == 0x100, "Struct_140c41e30_v5 layout");
 }
@@ -161,17 +161,17 @@ extern "C" void hkMapBase_unsigned_long_long_unsigned_long_long_init(Map* m, voi
 extern "C" unsigned long long hkMapBase_insert_a6a60(Map* m, void* alloc, unsigned long long key, unsigned long long val);  // 140aa6a60
 
 extern "C" void sub_140c41e30(Struct_140c41e30_a1* targetNode /* src: GUESS (medium) */, Struct_140c41e30_a2* sourceGraph /* src: GUESS (medium) */, char* nodeMap /* src: GUESS (medium) */, int numOfKeys /* src: GUESS (medium) */, int nodeIndex /* src: GUESS (medium) */) {
-    Struct_140c41e30_v5* unk40 = (Struct_140c41e30_v5*)sourceGraph->unk40;
+    Struct_140c41e30_v5* unk40 = (Struct_140c41e30_v5*)sourceGraph->behaviorGraph;
     int roundedKeys = (numOfKeys + 3) & ~3;
-    char* unkF8 = (char*)unk40->unkF8;
-    char** unk98 = (char**)unk40->unk98;
-    int nextIndex = ((Struct_140c41e30_nodeMap_el*)nodeMap)[(int64_t)nodeIndex].unk0C;
-    int childCount = ((Struct_140c41e30_unkF8_el*)unkF8)[(int64_t)nodeIndex].unk04;
+    char* unkF8 = (char*)unk40->outputInfos;
+    char** unk98 = (char**)unk40->activeNodes;
+    int nextIndex = ((Struct_140c41e30_nodeMap_el*)nodeMap)[(int64_t)nodeIndex].nextIndex;
+    int childCount = ((Struct_140c41e30_unkF8_el*)unkF8)[(int64_t)nodeIndex].nodeCount;
 
     hkMemoryRouter* tls0 = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     void* unk78 = hkMemoryRouter_easyAlloc((void**)tls0->temp, roundedKeys * 4);
-    targetNode->unkA2 = roundedKeys << 2;
-    targetNode->unk78 = unk78;
+    targetNode->childIndicesSize = roundedKeys << 2;
+    targetNode->childIndices = unk78;
 
     int reqBytes = hkMapBase_getSizeInBytesFor(numOfKeys);
     Map map;
@@ -191,29 +191,29 @@ extern "C" void sub_140c41e30(Struct_140c41e30_a1* targetNode /* src: GUESS (med
 
     int64_t remaining = childCount;
     int unk1C = 0;
-    int** childTable = (int**)((Struct_140c41e30_unk40*)sourceGraph->unk40)->unkA8;
+    int** childTable = (int**)((Struct_140c41e30_unk40*)sourceGraph->behaviorGraph)->childIndices;
     if (remaining > 0) {
         int64_t writeIndex = 0;
         int64_t offset = 0;
         int64_t position = (int64_t)nodeIndex * 0x90;
         do {
             Struct_140c41e30_v24* sourceNode = (Struct_140c41e30_v24*)(*unk98 + position);
-            if (sourceNode->unk85 != 0) {
-                Struct_140c41e30_v26* childRecord = (Struct_140c41e30_v26*)((char*)targetNode->unk60 + offset);
+            if (sourceNode->isGenerator != 0) {
+                Struct_140c41e30_v26* childRecord = (Struct_140c41e30_v26*)((char*)targetNode->jobNodes + offset);
                 int innerIndex = 0;
                 offset += 0x40;
-                int unk20 = childRecord->unk20;
-                childRecord->unk20 = 0;
-                childRecord->unk1C = unk1C;
+                int unk20 = childRecord->childCount;
+                childRecord->childCount = 0;
+                childRecord->firstChildIndex = unk1C;
                 if (unk20 > 0) {
                     do {
-                        int idx = sourceNode->unk74 + innerIndex;
+                        int idx = sourceNode->firstChildIndex + innerIndex;
                         int64_t childNodeIndex = (*childTable)[idx];
-                        if (*(uint8_t*)&((Struct_140c41e30_unk98_el*)(*unk98))[childNodeIndex].unk85 != 0) {
-                            ++childRecord->unk20;
+                        if (*(uint8_t*)&((Struct_140c41e30_unk98_el*)(*unk98))[childNodeIndex].isGenerator != 0) {
+                            ++childRecord->childCount;
                             int curFound;
                             if ((int)childNodeIndex >= nodeIndex) {
-                                curFound = ((Struct_140c41e30_nodeMap_el*)nodeMap)[childNodeIndex].unk04;
+                                curFound = ((Struct_140c41e30_nodeMap_el*)nodeMap)[childNodeIndex].newIndex;
                             } else {
                                 uint64_t key = (int64_t)((int)childNodeIndex + 1);
                                 uint64_t found = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(&map, key, ~0ULL);
@@ -225,7 +225,7 @@ extern "C" void sub_140c41e30(Struct_140c41e30_a1* targetNode /* src: GUESS (med
                                 }
                             }
                             ++unk1C;
-                            ((int*)targetNode->unk78)[writeIndex++] = curFound;
+                            ((int*)targetNode->childIndices)[writeIndex++] = curFound;
                         }
                         ++innerIndex;
                     } while (innerIndex < unk20);
@@ -237,8 +237,8 @@ extern "C" void sub_140c41e30(Struct_140c41e30_a1* targetNode /* src: GUESS (med
     }
 
     uint8_t numAdded = map.numElems;
-    targetNode->unkA7 += numAdded;
-    targetNode->unkA6 += numAdded;
+    targetNode->externalCount += numAdded;
+    targetNode->nodeCount += numAdded;
 
     int clearedCount = 0;
     int hashMod = map.hashMod;
@@ -260,12 +260,12 @@ extern "C" void sub_140c41e30(Struct_140c41e30_a1* targetNode /* src: GUESS (med
             int64_t value = elems[idx].val;
             uint64_t key = elems[idx].key;
             int64_t recordOffset = value << 6;
-            ((Struct_140c41e30_unk60*)((char*)targetNode->unk60 + recordOffset))->unk24 = 0;
-            ((Struct_140c41e30_unk60*)((char*)targetNode->unk60 + recordOffset))->unk30 = 1;
+            ((Struct_140c41e30_unk60*)((char*)targetNode->jobNodes + recordOffset))->unk24 = 0;
+            ((Struct_140c41e30_unk60*)((char*)targetNode->jobNodes + recordOffset))->unk30 = 1;
             int64_t keyMinus1 = (int)key - 1;
-            ((Struct_140c41e30_unk60*)((char*)targetNode->unk60 + recordOffset))->unk2C = ((Struct_140c41e30_unkF8_el*)unkF8)[keyMinus1].unk00;
+            ((Struct_140c41e30_unk60*)((char*)targetNode->jobNodes + recordOffset))->outputIndex = ((Struct_140c41e30_unkF8_el*)unkF8)[keyMinus1].outputIndex;
             int position = (int)curClearedCount + 1;
-            ((Struct_140c41e30_unk60*)((char*)targetNode->unk60 + recordOffset))->unk28 = (int)(int8_t)value;
+            ((Struct_140c41e30_unk60*)((char*)targetNode->jobNodes + recordOffset))->nodeIndex = (int)(int8_t)value;
 
             int64_t limit = map.hashMod;
             elems = map.elem;

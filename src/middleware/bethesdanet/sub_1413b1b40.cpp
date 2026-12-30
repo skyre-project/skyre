@@ -16,7 +16,7 @@ struct Struct_1413b1b40_a1 {
     unsigned char _pad_20[0x100];
     void* unk120;  // 120
     unsigned char _pad_128[0x30];
-    unsigned char unk158[0x8];  // 158  src: SHAPE (embedded object: address only)
+    unsigned char weakSession[0x8];  // 158  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1413b1b40_a1) == 0x160, "Struct_1413b1b40_a1 layout");
 }
@@ -25,10 +25,10 @@ namespace {
 // Struct_1413b1b40_v10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413b1b40_v10 {
     void* unk00;                        // 00
-    char* unk08;                        // 08
-    void* unk10;                        // 10
-    void* unk18;                        // 18
-    char* unk20;                        // 20
+    char* callable;                        // 08  src: GUESS (medium)
+    void* callableDeleter;                        // 10  src: GUESS (medium)
+    void* callableStorage;                        // 18  src: GUESS (medium)
+    char* owner;                        // 20  src: GUESS (medium)
     unsigned char _pad_28[0x50];
     long long unk78;                    // 78
     long long unk80;                    // 80
@@ -107,10 +107,10 @@ extern "C" char* sub_1413b1b40(Struct_1413b1b40_a1* self, void** session /* src:
     self->unk120 = vtbl_141b04be0;
     unsigned baseLanguage = bnet_User_GetBaseLanguage_Locked((char*)session[0]);
     Struct_1413b1b40_v10* object = (Struct_1413b1b40_v10*)g_bnet_ModDetails_dtor_pItem(0x4D0);
-    object->unk20 = (char*)self;
-    object->unk18 = vtbl_141b04c28;
-    object->unk08 = (char*)&object->unk18;
-    object->unk10 = (void*)DestroyObject_b2110;
+    object->owner = (char*)self;
+    object->callableStorage = vtbl_141b04c28;
+    object->callable = (char*)&object->callableStorage;
+    object->callableDeleter = (void*)DestroyObject_b2110;
     object->unk78 = -1;
     object->unk80 = 0;
     object->unk88 = 0;
@@ -144,7 +144,7 @@ extern "C" char* sub_1413b1b40(Struct_1413b1b40_a1* self, void** session /* src:
     httpTask[0] = 0;
     httpTask[1] = 0;
     Shared sharedStorage;
-    long long sharedObject = *bnet_unknown_GetShared(&self->unk158, &sharedStorage);
+    long long sharedObject = *bnet_unknown_GetShared(&self->weakSession, &sharedStorage);
     Release(sharedStorage.c);
     if (sharedObject) {
         Pair taskCopy;

@@ -46,8 +46,8 @@ namespace {
 // Struct_140b54e20_e_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b54e20_e_2 {
     unsigned char _pad_0[0x44];
-    unsigned char unk44[0x12C];         // 44  src: SHAPE (embedded object: address only)
-    unsigned char unk170[0x8];          // 170  src: SHAPE (embedded object: address only)
+    unsigned char broadPhaseHandle[0x12C];         // 44  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char motionState[0x8];          // 170  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b54e20_e_2) == 0x178, "Struct_140b54e20_e_2 layout");
 }
@@ -56,7 +56,7 @@ namespace {
 // Struct_140b54e20_x: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b54e20_x {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char collidableFilter[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b54e20_x) == 0x18, "Struct_140b54e20_x layout");
 }
@@ -65,11 +65,11 @@ namespace {
 // Struct_140b54e20_e: the part of an object this function uses; src: SHAPE (a view, passed to methods of hkpEntity, field names from there)
 struct Struct_140b54e20_e {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* world;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
-    char* unk20;  // 20
+    char* shape;  // 20  src: GUESS (medium)
     unsigned char _pad_28[0x8];
-    long long unk30;  // 30
+    long long transform;  // 30  src: GUESS (medium)
     unsigned char _pad_38[0x18];
     int unk50;  // 50
     unsigned char _pad_54[0xC];
@@ -87,9 +87,9 @@ static_assert(sizeof(Struct_140b54e20_e) == 0x168, "Struct_140b54e20_e layout");
 namespace {
 // Struct_140b54e20_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b54e20_arr {
-    char* unk00;                        // 00
-    int unk08;                          // 08
-    unsigned int unk0C;                 // 0C
+    char* entries;                        // 00  src: GUESS (medium)
+    int count;                          // 08  src: GUESS (medium)
+    unsigned int capacityAndFlags;                 // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b54e20_arr) == 0x10, "Struct_140b54e20_arr layout");
 }
@@ -98,9 +98,9 @@ namespace {
 // Struct_140b54e20_hv: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b54e20_hv {
     unsigned char _pad_0[0x60];
-    unsigned char unk60[0x8];           // 60  src: SHAPE (embedded object: address only)
-    int unk68;                          // 68
-    unsigned int unk6C;                 // 6C
+    unsigned char entities[0x8];           // 60  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of hkpSimulationIsland)
+    int entityCount;                          // 68  src: GUESS (medium)
+    unsigned int entityCapacity;                 // 6C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b54e20_hv) == 0x70, "Struct_140b54e20_hv layout");
 }
@@ -192,12 +192,12 @@ extern "C" void sub_140b54e20(hkpWorld* self, long long* ents, int n, int mode) 
     hkpSimulationIsland* node = 0;
     if ((char)self->wantSimulationIslands == 0) {
         Struct_140b54e20_hv* hv = (Struct_140b54e20_hv*)*(char**)self->activeSimulationIslands.data;
-        int cap = hv->unk6C & 0x3fffffff;
-        int need = hv->unk68 + n;
+        int cap = hv->entityCapacity & 0x3fffffff;
+        int need = hv->entityCount + n;
         if (cap < need) {
             int dbl = cap * 2;
             if (need < dbl) need = dbl;
-            hkArrayUtil_reserve(&hkContainerHeapAllocator_s_alloc, &hv->unk60, need, 8);
+            hkArrayUtil_reserve(&hkContainerHeapAllocator_s_alloc, &hv->entities, need, 8);
         }
     } else {
         hkMemoryAllocator* a = *(hkMemoryAllocator**)((char*)TlsGetValue(hkMemoryRouter_s_memoryRouter) + 0x58);
@@ -223,10 +223,10 @@ extern "C" void sub_140b54e20(hkpWorld* self, long long* ents, int n, int mode) 
         *(int*)&self->lastEntityUID += 1;
         e->uid = self->lastEntityUID;
         hkReferencedObject_AddReference(e);
-        if (e->unk30 == 0) e->unk30 = (*(long long (**)(void*))(*(char**)e + 0x28))(e);
-        sub_140c02fc0(0.0f, 0.0f, ((Struct_140b54e20_e_2*)e)->unk170);
+        if (e->transform == 0) e->transform = (*(long long (**)(void*))(*(char**)e + 0x28))(e);
+        sub_140c02fc0(0.0f, 0.0f, ((Struct_140b54e20_e_2*)e)->motionState);
         *(unsigned*)&e->unk162 = 0;
-        e->unk10 = (char*)self;
+        e->world = (char*)self;
         unsigned solverCount = (unsigned char)(char)self->dynamicsStepInfo.solverInfo.deactivationIntegrateCounter;
         unsigned b1 = (unsigned char)((char*)e)[0x161];
         unsigned f5 = (unsigned char)(char)self->dynamicsStepInfo.solverInfo.deactivationNumInactiveFramesSelectFlag[0];
@@ -245,15 +245,15 @@ extern "C" void sub_140b54e20(hkpWorld* self, long long* ents, int n, int mode) 
             tgt = node;
         }
         hkpSimulationIsland_internalAddEntity(tgt, e);
-        char* owner = e->unk20;
+        char* owner = e->shape;
         e->unk50 = 1;
         e->unk60 = 0;
         if (owner) {
             long long idx = aabbs.size;
             aabbs.size = (int)idx + 1;
-            char* o2 = e->unk20;
-            (*(void (**)(void*, void*, float, void*))(*(char**)o2 + 0x38))(o2, (void*)e->unk30, cull, (char*)&((Struct_140b54e20_data_el*)aabbs.data)[idx]);
-            ((char**)handles.data)[handles.size] = (char*)((Struct_140b54e20_e_2*)e)->unk44;
+            char* o2 = e->shape;
+            (*(void (**)(void*, void*, float, void*))(*(char**)o2 + 0x38))(o2, (void*)e->transform, cull, (char*)&((Struct_140b54e20_data_el*)aabbs.data)[idx]);
+            ((char**)handles.data)[handles.size] = (char*)((Struct_140b54e20_e_2*)e)->broadPhaseHandle;
             handles.size++;
             hkpEntity_setCachedShapeData(e, self, owner);
         }
@@ -265,9 +265,9 @@ extern "C" void sub_140b54e20(hkpWorld* self, long long* ents, int n, int mode) 
             node->splitCheckFrameCounter = (*(char**)(node->entities.unk00))[0x13c];
             Struct_140b54e20_arr* arr = (Struct_140b54e20_arr*)&self->activeSimulationIslands;
             if (mode != 1) arr = (Struct_140b54e20_arr*)&self->inactiveSimulationIslands;
-            if (arr->unk08 == (int)(arr->unk0C & 0x3fffffff)) hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, arr, 8);
-            ((char**)arr->unk00)[arr->unk08] = (char*)node;
-            arr->unk08 += 1;
+            if (arr->count == (int)(arr->capacityAndFlags & 0x3fffffff)) hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, arr, 8);
+            ((char**)arr->entries)[arr->count] = (char*)node;
+            arr->count += 1;
         } else {
             ((void (*)(void*, int))(*(hkpSimulationIsland_vtbl**)node)->__vecDelDtor)(node, 1);
         }
@@ -278,7 +278,7 @@ extern "C" void sub_140b54e20(hkpWorld* self, long long* ents, int n, int mode) 
     bp->addObjectBatch(&handles, &aabbs, &scrap);
     Zone(str_StCreateAgents);
     Struct_140b54e20_x* x = (Struct_140b54e20_x*)self->collisionFilter;
-    hkpTypedBroadPhaseDispatcher_addPairs(self->broadPhaseDispatcher, scrap.data, scrap.size, x ? (char*)&x->unk10 : 0);
+    hkpTypedBroadPhaseDispatcher_addPairs(self->broadPhaseDispatcher, scrap.data, scrap.size, x ? (char*)&x->collidableFilter : 0);
     Zone(str_StAddedCb);
     long long* q = ents;
     long long k = n;

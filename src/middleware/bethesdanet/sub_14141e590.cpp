@@ -35,7 +35,7 @@ struct Struct_14141e590_task {
     void* vtable;                       // 00
     void* owned;                        // 08  src: GUESS (confidence: medium) (the pointer moved out of the source)
     void* ownedDeleter;                 // 10  src: GUESS (confidence: medium) (its deleter)
-    unsigned char unk18[0x60];          // 18  block filled by the source's slot 2
+    unsigned char inlineStorage[0x60];          // 18  block filled by the source's slot 2  src: GUESS (medium)
     unsigned long long unk78;           // 78
     unsigned long long unk80;           // 80
     unsigned long long unk88;           // 88
@@ -73,7 +73,7 @@ extern "C" void** sub_14141e590(Struct_14141e590_source* a1 /* src: GUESS (high)
     if (a1->source) {
         Struct_14141e590_owned fromCall;  // the result the source fills in
         void** sourceVtable = *(void***)a1->source;
-        Struct_14141e590_owned* moved = ((FillOwnedFn)sourceVtable[2])(a1->source, &fromCall, task->unk18, 0x60u, 0u);
+        Struct_14141e590_owned* moved = ((FillOwnedFn)sourceVtable[2])(a1->source, &fromCall, task->inlineStorage, 0x60u, 0u);
         task->owned = moved->ptr;
         task->ownedDeleter = moved->deleter;
         moved->ptr = nullptr;

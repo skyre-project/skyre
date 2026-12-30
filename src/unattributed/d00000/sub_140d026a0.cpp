@@ -5,22 +5,22 @@
 namespace {
 // Struct_140d026a0_matrix_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d026a0_matrix_2 {
-    float unk00;                        // 00
-    float unk04;                        // 04
-    float unk08;                        // 08
+    float rightX;                        // 00  src: GUESS (medium)
+    float upX;                        // 04  src: GUESS (medium)
+    float forwardX;                        // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    float unk10;                        // 10
-    float unk14;                        // 14
-    float unk18;                        // 18
+    float rightY;                        // 10  src: GUESS (medium)
+    float upY;                        // 14  src: GUESS (medium)
+    float forwardY;                        // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
-    float unk20;                        // 20
-    float unk24;                        // 24
-    float unk28;                        // 28
+    float rightZ;                        // 20  src: GUESS (medium)
+    float upZ;                        // 24  src: GUESS (medium)
+    float forwardZ;                        // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x4];
-    float unk30;                        // 30
-    float unk34;                        // 34
-    float unk38;                        // 38
-    unsigned int unk3C;                 // 3C
+    float translateX;                        // 30  src: GUESS (medium)
+    float translateY;                        // 34  src: GUESS (medium)
+    float translateZ;                        // 38  src: GUESS (medium)
+    unsigned int w;                 // 3C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d026a0_matrix_2) == 0x40, "Struct_140d026a0_matrix_2 layout");
 }
@@ -71,27 +71,27 @@ extern "C" void sub_140d026a0(Struct_140d026a0_matrix* matrix /* src: GUESS (med
     float ux = (float)(rz * fy) - (float)(ry * fz);  // src: GUESS (medium)
     float ry_fx = ry * fx;  // src: GUESS (medium)
     float uy = (float)(rx * fz) - (float)(rz * fx);  // src: GUESS (medium)
-    ((Struct_140d026a0_matrix_2*)matrix)->unk00 = rx;
-    ((Struct_140d026a0_matrix_2*)matrix)->unk10 = ry;
-    ((Struct_140d026a0_matrix_2*)matrix)->unk20 = rz;
+    ((Struct_140d026a0_matrix_2*)matrix)->rightX = rx;
+    ((Struct_140d026a0_matrix_2*)matrix)->rightY = ry;
+    ((Struct_140d026a0_matrix_2*)matrix)->rightZ = rz;
     float ex = rx * eye[0];  // src: GUESS (medium)
     float ey = ry * eye[1];  // src: GUESS (medium)
     float ez = rz * eye[2];  // src: GUESS (medium)
-    ((Struct_140d026a0_matrix_2*)matrix)->unk04 = ux;
-    ((Struct_140d026a0_matrix_2*)matrix)->unk14 = uy;
+    ((Struct_140d026a0_matrix_2*)matrix)->upX = ux;
+    ((Struct_140d026a0_matrix_2*)matrix)->upY = uy;
     float uz = ry_fx - (float)(rx * fy);  // src: GUESS (medium)
-    ((Struct_140d026a0_matrix_2*)matrix)->unk30 = -(float)((float)(ex + ey) + ez);
-    ((Struct_140d026a0_matrix_2*)matrix)->unk24 = uz;
+    ((Struct_140d026a0_matrix_2*)matrix)->translateX = -(float)((float)(ex + ey) + ez);
+    ((Struct_140d026a0_matrix_2*)matrix)->upZ = uz;
     float ux_e = ux * eye[0];  // src: GUESS (medium)
     float uy_e = uy * eye[1];  // src: GUESS (medium)
     float uz_e = uz * eye[2];  // src: GUESS (medium)
-    ((Struct_140d026a0_matrix_2*)matrix)->unk08 = fx;
-    ((Struct_140d026a0_matrix_2*)matrix)->unk18 = fy;
-    ((Struct_140d026a0_matrix_2*)matrix)->unk28 = fz;
-    ((Struct_140d026a0_matrix_2*)matrix)->unk34 = -(float)((float)(ux_e + uy_e) + uz_e);
+    ((Struct_140d026a0_matrix_2*)matrix)->forwardX = fx;
+    ((Struct_140d026a0_matrix_2*)matrix)->forwardY = fy;
+    ((Struct_140d026a0_matrix_2*)matrix)->forwardZ = fz;
+    ((Struct_140d026a0_matrix_2*)matrix)->translateY = -(float)((float)(ux_e + uy_e) + uz_e);
     float fx_e = fx * eye[0];  // src: GUESS (medium)
     float fy_e = fy * eye[1];  // src: GUESS (medium)
     float fz_e = fz * eye[2];  // src: GUESS (medium)
-    ((Struct_140d026a0_matrix_2*)matrix)->unk3C = 0x3F800000;
-    ((Struct_140d026a0_matrix_2*)matrix)->unk38 = -(float)((float)(fx_e + fy_e) + fz_e);
+    ((Struct_140d026a0_matrix_2*)matrix)->w = 0x3F800000;
+    ((Struct_140d026a0_matrix_2*)matrix)->translateZ = -(float)((float)(fx_e + fy_e) + fz_e);
 }

@@ -16,14 +16,14 @@ namespace {
 // Struct_140d3f930_t_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140d3f930_t_h {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20
+    unsigned char chainHeads[0x8];  // 20  src: GUESS (low)
 };
 }
 
 namespace {
 // Struct_140d3f930_t_el_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140d3f930_t_el_b {
-    char* unk00;                        // 00
+    char* firstVariable;                        // 00  src: GUESS (low)
     unsigned char _pad_8[0x10];         // 08
 };
 }
@@ -40,7 +40,7 @@ namespace {
 // Struct_140d3f930_t_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d3f930_t_el {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char chainIndex[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d3f930_t_el) == 0x18, "Struct_140d3f930_t_el layout");
 }
@@ -49,7 +49,7 @@ namespace {
 // Struct_140d3f930_unk24A0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d3f930_unk24A0 {
     unsigned char _pad_0[0x4F8];
-    char* unk4F8;  // 4F8
+    char* stringManager;  // 4F8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d3f930_unk24A0) == 0x500, "Struct_140d3f930_unk24A0 layout");
 }
@@ -58,7 +58,7 @@ namespace {
 // Struct_140d3f930_rcobj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d3f930_rcobj {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d3f930_rcobj) == 0x14, "Struct_140d3f930_rcobj layout");
 }
@@ -87,7 +87,7 @@ namespace {
 // Struct_140d3f930_unk28: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d3f930_unk28 {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* refCountCollector;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d3f930_unk28) == 0x20, "Struct_140d3f930_unk28 layout");
 }
@@ -96,7 +96,7 @@ namespace {
 // Struct_140d3f930_t: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d3f930_t {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long sizeMask;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d3f930_t) == 0x10, "Struct_140d3f930_t layout");
 }
@@ -114,8 +114,8 @@ namespace {
 // Struct_140d3f930_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d3f930_cur {
     Struct_140d3f930_rcobj* rcobj;      // 00  src: GUESS (low)
-    unsigned char unk08[0x20];          // 08  src: SHAPE (embedded object: address only)
-    char* unk28;                        // 28
+    unsigned char variableValue[0x20];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    char* next;                        // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d3f930_cur) == 0x30, "Struct_140d3f930_cur layout");
 }
@@ -135,7 +135,7 @@ struct Struct_140d3f930_link {
     unsigned char _pad_0[0x8];
     Struct_140d3f930_link* next;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x10];
-    Struct_140d3f930_unk20* unk20;  // 20
+    Struct_140d3f930_unk20* loadState;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d3f930_link) == 0x28, "Struct_140d3f930_link layout");
 }
@@ -144,7 +144,7 @@ namespace {
 // Struct_140d3f930_q: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d3f930_q {
     unsigned char _pad_0[0x8];
-    Struct_140d3f930_q* unk08;  // 08
+    Struct_140d3f930_q* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d3f930_q) == 0x10, "Struct_140d3f930_q layout");
 }
@@ -154,7 +154,7 @@ namespace {
 struct Struct_140d3f930_tbl {
     unsigned char _pad_0[0x8];
     unsigned long long mask;           // 08  src: GUESS (low)
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+    unsigned char entries[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d3f930_tbl) == 0x18, "Struct_140d3f930_tbl layout");
 }
@@ -162,9 +162,9 @@ static_assert(sizeof(Struct_140d3f930_tbl) == 0x18, "Struct_140d3f930_tbl layout
 namespace {
 // Struct_140d3f930_arr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d3f930_arr {
-    void* unk00;                        // 00
-    unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    void* items;                        // 00  src: GUESS (medium)
+    unsigned long long itemCount;           // 08  src: GUESS (medium)
+    unsigned long long itemCapacity;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d3f930_arr) == 0x18, "Struct_140d3f930_arr layout");
 }
@@ -251,26 +251,26 @@ extern "C" void sub_140d3f930(GFxMovieRoot* self /* src: GUESS (medium) */) {
     Struct_140d3f930_arr* arr = (Struct_140d3f930_arr*)&self->SpritesWithHitArea;
     self->unk10 = vtbl_141a2b030;
 
-    unsigned long long n = arr->unk08;
+    unsigned long long n = arr->itemCount;
     if (n) {
-        void** p = (void**)arr->unk00 + (n - 1);
+        void** p = (void**)arr->items + (n - 1);
         do {
             if (*p) GRefCountNTSImpl_Release(*p);
             --p;
             --n;
         } while (n);
-        if ((arr->unk10 & ~1ULL) != 0) {
-            void* d = arr->unk00;
+        if ((arr->itemCapacity & ~1ULL) != 0) {
+            void* d = arr->items;
             if (d) {
                 HFree(d);
-                arr->unk00 = 0;
+                arr->items = 0;
             }
-            arr->unk10 = 0;
+            arr->itemCapacity = 0;
         }
-    } else if (arr->unk10 == 0) {
+    } else if (arr->itemCapacity == 0) {
         GArrayDataBase_GPtr_GFxSprite_Reserve(arr, arr, 0);
     }
-    arr->unk08 = 0;
+    arr->itemCount = 0;
 
     char* iface = (char*)&self->unk10;
     char* r6 = (*(char* (**)(char*, int))(*(char**)iface + 0x18))(iface, 0x1b);
@@ -285,7 +285,7 @@ extern "C" void sub_140d3f930(GFxMovieRoot* self /* src: GUESS (medium) */) {
 
     if (self->pLevel0Movie) {
         GFxSprite* obj = self->pLevel0Movie;
-        char* h = ((Struct_140d3f930_unk24A0*)(*(void**)&self->pGlobalContext))->unk4F8;
+        char* h = ((Struct_140d3f930_unk24A0*)(*(void**)&self->pGlobalContext))->stringManager;
         char* nameObj = (char*)(*(void**)&self->pLevel0Def);
         const char* name = (*(const char* (**)(char*))(*(char**)nameObj + 0x60))(nameObj);
         void* v = ((void* (*)(char*))obj->vtbl->vf2A)((char*)obj);
@@ -319,7 +319,7 @@ extern "C" void sub_140d3f930(GFxMovieRoot* self /* src: GUESS (medium) */) {
     char** it;
     if (tbl) {
         unsigned long long mask = tbl->mask;
-        unsigned long long* e = (unsigned long long*)&tbl->unk10;
+        unsigned long long* e = (unsigned long long*)&tbl->entries;
         do {
             if (*e != 0xfffffffffffffffeULL) break;
             ++idx;
@@ -331,23 +331,23 @@ extern "C" void sub_140d3f930(GFxMovieRoot* self /* src: GUESS (medium) */) {
     }
     while (it) {
         Struct_140d3f930_t* t = (Struct_140d3f930_t*)*it;
-        if (!t || (long long)idx > t->unk08) break;
-        char* node = ((Struct_140d3f930_t_el_b*)((Struct_140d3f930_t_h*)t)->unk20)[idx].unk00;
+        if (!t || (long long)idx > t->sizeMask) break;
+        char* node = ((Struct_140d3f930_t_el_b*)((Struct_140d3f930_t_h*)t)->chainHeads)[idx].firstVariable;
         if (node) {
             do {
                 Struct_140d3f930_cur* cur = (Struct_140d3f930_cur*)node;
-                node = cur->unk28;
-                GASValue_dtor((char*)&cur->unk08);
+                node = cur->next;
+                GASValue_dtor((char*)&cur->variableValue);
                 Struct_140d3f930_rcobj* rcobj = cur->rcobj;
-                int old = (rcobj->unk10)--;
+                int old = (rcobj->refCount)--;
                 if (old == 1) GASStringNode_ReleaseNode(rcobj);
                 HFree(cur);
             } while (node);
             t = (Struct_140d3f930_t*)*it;
         }
-        unsigned long long m = t->unk08;
+        unsigned long long m = t->sizeMask;
         if ((long long)idx <= (long long)m && ++idx <= m) {
-            unsigned long long* e = (unsigned long long*)((Struct_140d3f930_t_el*)t)[idx].unk10;
+            unsigned long long* e = (unsigned long long*)((Struct_140d3f930_t_el*)t)[idx].chainIndex;
             do {
                 if (*e != 0xfffffffffffffffeULL) break;
                 ++idx;
@@ -361,7 +361,7 @@ extern "C" void sub_140d3f930(GFxMovieRoot* self /* src: GUESS (medium) */) {
     if (o) {
         if (o->unk00) HFree(o->unk00);
         Struct_140d3f930_rcobj* rcobj = (Struct_140d3f930_rcobj*)o->unk28;
-        int old = (rcobj->unk10)--;
+        int old = (rcobj->refCount)--;
         if (old == 1) GASStringNode_ReleaseNode(rcobj);
         GArrayDataCC_dtor((void**)&o->unk10);
         HFree(o);
@@ -372,7 +372,7 @@ extern "C" void sub_140d3f930(GFxMovieRoot* self /* src: GUESS (medium) */) {
     if (link) {
         do {
             ++total;
-            link->unk20->unkC8 = 1;
+            link->loadState->unkC8 = 1;
             link = link->next;
         } while (link);
         if (total) {
@@ -380,7 +380,7 @@ extern "C" void sub_140d3f930(GFxMovieRoot* self /* src: GUESS (medium) */) {
             do {
                 Struct_140d3f930_q* q = (Struct_140d3f930_q*)self->pLoadQueueMTHead;
                 done = 0;
-                for (; q; q = q->unk08) {
+                for (; q; q = q->next) {
                     if ((*(char (**)(char*))(*(char**)q + 8))((char*)q)) ++done;
                 }
             } while (total > done);
@@ -436,7 +436,7 @@ extern "C" void sub_140d3f930(GFxMovieRoot* self /* src: GUESS (medium) */) {
     while (GFxMovieRoot_ActionQueueIterator_getNext(&iter)) {
     }
     if (iter.prev) GFxMovieRoot_ActionQueueType_AddToFreeList(iter.tbl, iter.prev);
-    GASRefCountCollector_ForceCollect(((Struct_140d3f930_unk28*)(*(void**)&self->MemContext))->unk18);
+    GASRefCountCollector_ForceCollect(((Struct_140d3f930_unk28*)(*(void**)&self->MemContext))->refCountCollector);
 
     if (r6) RefCountImpl_Release(r6);
     if (self->DisplayStats) RefCountImpl_Release(self->DisplayStats);

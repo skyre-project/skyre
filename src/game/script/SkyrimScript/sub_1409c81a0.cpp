@@ -10,7 +10,7 @@ namespace {
 // Struct_1409c81a0_callback: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409c81a0_callback {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409c81a0_callback) == 0xC, "Struct_1409c81a0_callback layout");
 }
@@ -19,7 +19,7 @@ namespace {
 // Struct_1409c81a0_payload: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409c81a0_payload {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409c81a0_payload) == 0x18, "Struct_1409c81a0_payload layout");
 }
@@ -28,9 +28,9 @@ namespace {
 // Struct_1409c81a0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409c81a0_self {
     unsigned char _pad_0[0x90];
-    unsigned char unk90[0x8];           // 90  src: SHAPE (embedded object: address only)
-    unsigned char unk98[0x8];           // 98  src: SHAPE (embedded object: address only)
-    unsigned char unkA0[0x8];           // A0  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x8];           // 90  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char callbackTable[0x8];           // 98  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char callbackTableBody[0x8];           // A0  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409c81a0_self) == 0xA8, "Struct_1409c81a0_self layout");
 }
@@ -38,9 +38,9 @@ static_assert(sizeof(Struct_1409c81a0_self) == 0xA8, "Struct_1409c81a0_self layo
 namespace {
 // Struct_1409c81a0_doomed: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409c81a0_doomed {
-    long unk00;  // 00
+    long refCount;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char events[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409c81a0_doomed) == 0x10, "Struct_1409c81a0_doomed layout");
 }
@@ -48,9 +48,9 @@ static_assert(sizeof(Struct_1409c81a0_doomed) == 0x10, "Struct_1409c81a0_doomed 
 namespace {
 // Struct_1409c81a0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409c81a0_entry {
-    long unk00;  // 00
+    long refCount;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char events[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409c81a0_entry) == 0x10, "Struct_1409c81a0_entry layout");
 }
@@ -58,9 +58,9 @@ static_assert(sizeof(Struct_1409c81a0_entry) == 0x10, "Struct_1409c81a0_entry la
 namespace {
 // Struct_1409c81a0_newEntry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409c81a0_newEntry {
-    long unk00;  // 00
+    long refCount;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char events[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409c81a0_newEntry) == 0x10, "Struct_1409c81a0_newEntry layout");
 }
@@ -68,9 +68,9 @@ static_assert(sizeof(Struct_1409c81a0_newEntry) == 0x10, "Struct_1409c81a0_newEn
 namespace {
 // Struct_1409c81a0_oldEntry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409c81a0_oldEntry {
-    long unk00;  // 00
+    long refCount;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char events[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409c81a0_oldEntry) == 0x10, "Struct_1409c81a0_oldEntry layout");
 }
@@ -78,9 +78,9 @@ static_assert(sizeof(Struct_1409c81a0_oldEntry) == 0x10, "Struct_1409c81a0_oldEn
 namespace {
 // Struct_1409c81a0_fresh: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409c81a0_fresh {
-    long unk00;  // 00
+    long refCount;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char events[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409c81a0_fresh) == 0x10, "Struct_1409c81a0_fresh layout");
 }
@@ -164,41 +164,41 @@ extern "C" unsigned int sub_1409c81a0(Struct_1409c81a0_self* self /* src: GUESS 
     prevState = *threadState;
     *threadState = 0x14;
     {
-        RecGuard guard((char*)&self->unk90);
+        RecGuard guard((char*)&self->lock);
         entry = nullptr;
-        if (sub_1409cb360((char*)&self->unk98, &lookupKey, (void**)&entry) && entry)
+        if (sub_1409cb360((char*)&self->callbackTable, &lookupKey, (void**)&entry) && entry)
             goto LABEL_20;
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         fresh = (Struct_1409c81a0_fresh*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, false);
-        newEntry = (Struct_1409c81a0_newEntry*)&fresh->unk00;
-        allocSlot = &fresh->unk00;
+        newEntry = (Struct_1409c81a0_newEntry*)&fresh->refCount;
+        allocSlot = &fresh->refCount;
         if (fresh) {
-            fresh->unk00 = 0;
-            Struct_1409c81a0_payload* payload = (Struct_1409c81a0_payload*)&fresh->unk08;  // src: GUESS (low)
+            fresh->refCount = 0;
+            Struct_1409c81a0_payload* payload = (Struct_1409c81a0_payload*)&fresh->events;  // src: GUESS (low)
             guard.extra = payload;
             BSTArrayHeapAllocator_ctor((char*)payload);  // src: GUESS (low)
-            BSTArrayBase_ctor((char*)&payload->unk10);  // src: GUESS (low)
+            BSTArrayBase_ctor((char*)&payload->count);  // src: GUESS (low)
         } else {
             newEntry = nullptr;
         }
         if (newEntry)
-            _InterlockedIncrement(&newEntry->unk00);
-        oldEntry = (Struct_1409c81a0_oldEntry*)&entry->unk00;
-        if (&newEntry->unk00 != &oldEntry->unk00) {
+            _InterlockedIncrement(&newEntry->refCount);
+        oldEntry = (Struct_1409c81a0_oldEntry*)&entry->refCount;
+        if (&newEntry->refCount != &oldEntry->refCount) {
             if (newEntry)
-                _InterlockedIncrement(&newEntry->unk00);
-            entry = (Struct_1409c81a0_entry*)&newEntry->unk00;
-            if (oldEntry && _InterlockedExchangeAdd(&oldEntry->unk00, -1) == 1) {
-                BSTArray_dtor_cac50((char*)&oldEntry->unk08);
-                free_obj(&oldEntry->unk00);
+                _InterlockedIncrement(&newEntry->refCount);
+            entry = (Struct_1409c81a0_entry*)&newEntry->refCount;
+            if (oldEntry && _InterlockedExchangeAdd(&oldEntry->refCount, -1) == 1) {
+                BSTArray_dtor_cac50((char*)&oldEntry->events);
+                free_obj(&oldEntry->refCount);
             }
         }
-        if (newEntry && _InterlockedExchangeAdd(&newEntry->unk00, -1) == 1) {
-            BSTArray_dtor_cac50((char*)&newEntry->unk08);
-            free_obj(&newEntry->unk00);
+        if (newEntry && _InterlockedExchangeAdd(&newEntry->refCount, -1) == 1) {
+            BSTArray_dtor_cac50((char*)&newEntry->events);
+            free_obj(&newEntry->refCount);
         }
-        BSTHashMap_InsertOrUpdate_ca490((char*)&self->unkA0, &lookupKey, (void**)&entry, (void**)&allocSlot);
+        BSTHashMap_InsertOrUpdate_ca490((char*)&self->callbackTableBody, &lookupKey, (void**)&entry, (void**)&allocSlot);
         if (entry) {
         LABEL_20:
             recBuf[0] = 0;
@@ -206,15 +206,15 @@ extern "C" unsigned int sub_1409c81a0(Struct_1409c81a0_self* self /* src: GUESS 
             recTag = tag;
             recCallback = (char*)callback;
             if (callback)
-                _InterlockedIncrement((volatile long*)&callback->unk08);
-            ScriptEventQueue_PushEntry((char*)&entry->unk08, recBuf);
+                _InterlockedIncrement((volatile long*)&callback->refCount);
+            ScriptEventQueue_PushEntry((char*)&entry->events, recBuf);
             if (recCallback && _InterlockedExchangeAdd((volatile long*)(recCallback + 8), -1) == 1)
                 ((PolymorphicObject*)recCallback)->DeletingDtor(1);
         }
-        if (entry && _InterlockedExchangeAdd(&entry->unk00, -1) == 1) {
-            doomed = (Struct_1409c81a0_doomed*)&entry->unk00;
-            BSTArray_dtor_cac50((char*)&doomed->unk08);
-            free_obj(&doomed->unk00);
+        if (entry && _InterlockedExchangeAdd(&entry->refCount, -1) == 1) {
+            doomed = (Struct_1409c81a0_doomed*)&entry->refCount;
+            BSTArray_dtor_cac50((char*)&doomed->events);
+            free_obj(&doomed->refCount);
         }
     }
     *threadState = prevState;

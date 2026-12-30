@@ -9,13 +9,13 @@ namespace {
 // Struct_141297da0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141297da0_a1 {
     unsigned char _pad_0[0x28];
-    char* unk28;  // 28
+    char* entryText;  // 28  src: GUESS (low)
     unsigned char _pad_30[0x8];
-    char* unk38;  // 38
+    char* description;  // 38  src: GUESS (low)
     unsigned char _pad_40[0x30];
     unsigned int ordinal;  // 70  src: GUESS (low)
     unsigned char _pad_74[0xC];
-    void* unk80;  // 80
+    void* platforms;  // 80  src: GUESS (medium)
     unsigned char _pad_88[0x8];
     unsigned int count;  // 90  src: GUESS (low)
     unsigned char _pad_94[0x4];
@@ -27,11 +27,11 @@ namespace {
 // Struct_141297da0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141297da0_a2 {
     unsigned char _pad_0[0x120];
-    unsigned char unk120;  // 120
+    unsigned char hasText;  // 120  src: GUESS (medium)
     unsigned char _pad_121[0x7];
-    unsigned char unk128[0x70];         // 128  src: SHAPE (embedded object: address only)
-    unsigned char unk198[0x48];         // 198  src: SHAPE (embedded object: address only)
-    unsigned char unk1E0[0x8];          // 1E0  src: SHAPE (embedded object: address only)
+    unsigned char platformTags[0x70];         // 128  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char description[0x48];         // 198  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char optionalOrdinal[0x8];          // 1E0  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_141297da0_a2) == 0x1E8, "Struct_141297da0_a2 layout");
 }
@@ -40,7 +40,7 @@ namespace {
 // Struct_141297da0_f1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141297da0_f1 {
     unsigned char _pad_0[0x40];
-    unsigned char unk40;  // 40
+    unsigned char isSet;  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141297da0_f1) == 0x41, "Struct_141297da0_f1 layout");
 }
@@ -49,7 +49,7 @@ namespace {
 // Struct_141297da0_f2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141297da0_f2 {
     unsigned char _pad_0[0x68];
-    unsigned char unk68;  // 68
+    unsigned char isSet;  // 68  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141297da0_f2) == 0x69, "Struct_141297da0_f2 layout");
 }
@@ -57,11 +57,11 @@ static_assert(sizeof(Struct_141297da0_f2) == 0x69, "Struct_141297da0_f2 layout")
 namespace {
 // Struct_141297da0_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141297da0_v6 {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long textBegin;           // 00  src: GUESS (medium)
+    unsigned long long textEnd;           // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;           // 18
-    unsigned char unk20;                // 20
+    unsigned long long textLength;           // 18  src: GUESS (medium)
+    unsigned char textBuffer;                // 20  src: GUESS (medium)
     unsigned char _pad_21[0x7];
 };
 static_assert(sizeof(Struct_141297da0_v6) == 0x28, "Struct_141297da0_v6 layout");
@@ -70,11 +70,11 @@ static_assert(sizeof(Struct_141297da0_v6) == 0x28, "Struct_141297da0_v6 layout")
 namespace {
 // Struct_141297da0_v7: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141297da0_v7 {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long textBegin;           // 00  src: GUESS (medium)
+    unsigned long long textEnd;           // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;           // 18
-    unsigned char unk20;                // 20
+    unsigned long long textLength;           // 18  src: GUESS (medium)
+    unsigned char textBuffer;                // 20  src: GUESS (medium)
     unsigned char _pad_21[0x7];
 };
 static_assert(sizeof(Struct_141297da0_v7) == 0x28, "Struct_141297da0_v7 layout");
@@ -194,47 +194,47 @@ struct OptField2 {
 extern "C" void sub_141297da0(Struct_141297da0_a1* entry /* src: GUESS (medium) */, Struct_141297da0_a2* target /* src: GUESS (medium) */) {
     const char* defStr = str_Empty_19;
     const char* s1 = defStr;
-    if (entry->unk28)
-        s1 = entry->unk28;
+    if (entry->entryText)
+        s1 = entry->entryText;
 
-    if (target->unk120) {
+    if (target->hasText) {
         Struct_141297da0_v6* textField = (Struct_141297da0_v6*)bnet_Optional_Get_Checked120((__int64)target);
-        textField->unk18 = 0;
-        textField->unk20 = 0;
-        textField->unk08 = textField->unk00;
+        textField->textLength = 0;
+        textField->textBuffer = 0;
+        textField->textEnd = textField->textBegin;
         FixedString_Assign_OrWarn_70450(textField, s1);
     } else {
         __assume(target != 0);
         new ((void*)target) OptField0(s1);
-        target->unk120 = 1;
+        target->hasText = 1;
     }
 
     const char* s2 = defStr;
-    if (entry->unk38)
-        s2 = entry->unk38;
+    if (entry->description)
+        s2 = entry->description;
 
-    Struct_141297da0_f1* f1 = (Struct_141297da0_f1*)(&target->unk198);
-    if (f1->unk40) {
+    Struct_141297da0_f1* f1 = (Struct_141297da0_f1*)(&target->description);
+    if (f1->isSet) {
         Struct_141297da0_v7* descField = (Struct_141297da0_v7*)bnet_Optional_Get_Checked40(f1);
-        descField->unk18 = 0;
-        descField->unk20 = 0;
-        descField->unk08 = descField->unk00;
+        descField->textLength = 0;
+        descField->textBuffer = 0;
+        descField->textEnd = descField->textBegin;
         bnet_FixedString_Append_9a650((unsigned long long*)descField, s2);
     } else {
         __assume(f1 != 0);
         new ((void*)f1) OptField1(s2);
-        f1->unk40 = 1;
+        f1->isSet = 1;
     }
 
     FixedVec fv;
 
     uint32_t* it = nullptr;
     if (entry->count != 0)
-        it = (uint32_t*)entry->unk80;
+        it = (uint32_t*)entry->platforms;
 
     for (;;) {
         uint32_t cnt = entry->count;
-        uint32_t* endIt = cnt ? ((uint32_t*)entry->unk80 + cnt) : nullptr;
+        uint32_t* endIt = cnt ? ((uint32_t*)entry->platforms + cnt) : nullptr;
         if (it == endIt)
             break;
 
@@ -332,17 +332,17 @@ extern "C" void sub_141297da0(Struct_141297da0_a1* entry /* src: GUESS (medium) 
         ++it;
     }
 
-    Struct_141297da0_f2* f2 = (Struct_141297da0_f2*)(&target->unk128);
-    if (f2->unk68) {
+    Struct_141297da0_f2* f2 = (Struct_141297da0_f2*)(&target->platformTags);
+    if (f2->isSet) {
         __int64 fieldList = bnet_Optional_Get_Checked68((__int64)f2);
         bnet_FixedVector_unsigned_int64_CopyInline((char*)fieldList, (char*)&fv);
     } else {
         __assume(f2 != 0);
         new ((void*)f2) OptField2(&fv);
-        f2->unk68 = 1;
+        f2->isSet = 1;
     }
 
-    uint32_t* f3 = (uint32_t*)&target->unk1E0;
+    uint32_t* f3 = (uint32_t*)&target->optionalOrdinal;
     if (*((uint8_t*)f3 + 4)) {
         uint32_t ordinal = entry->ordinal;
         *(uint32_t*)bnet_Optional_Get_Checked4(f3) = ordinal;

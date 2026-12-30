@@ -8,9 +8,9 @@ namespace {
 // Struct_1406fe930_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406fe930_p {
     unsigned char _pad_0[0x164];
-    float unk164;                       // 164
-    float unk168;                       // 168
-    float unk16C;                       // 16C
+    float targetX;                       // 164  src: GUESS (medium)
+    float targetY;                       // 168  src: GUESS (medium)
+    float targetZ;                       // 16C  src: GUESS (medium)
     float offsetTimer;                       // 170  src: GUESS (low)
     float holdTimer;                       // 174  src: GUESS (low)
 };
@@ -21,9 +21,9 @@ namespace {
 // Struct_1406fe930_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406fe930_target {
     unsigned char _pad_0[0x54];
-    float unk54;                        // 54
-    float unk58;                        // 58
-    float unk5C;                        // 5C
+    float posX;                        // 54  src: GUESS (medium)
+    float posY;                        // 58  src: GUESS (medium)
+    float posZ;                        // 5C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406fe930_target) == 0x60, "Struct_1406fe930_target layout");
 }
@@ -44,7 +44,7 @@ namespace {
 // Struct_1406fe930_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1406fe930_self {
     unsigned char _pad_0[0x10];
-    Struct_1406fe930_self_unk10* unk10;  // 10
+    Struct_1406fe930_self_unk10* tracker;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406fe930_self) == 0x18, "Struct_1406fe930_self layout");
 }
@@ -53,9 +53,9 @@ namespace {
 // Struct_1406fe930_tracker: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1406fe930_tracker {
     unsigned char _pad_0[0x164];
-    float unk164;                       // 164
-    float unk168;                       // 168
-    float unk16C;                       // 16C
+    float targetX;                       // 164  src: GUESS (medium)
+    float targetY;                       // 168  src: GUESS (medium)
+    float targetZ;                       // 16C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406fe930_tracker) == 0x170, "Struct_1406fe930_tracker layout");
 }
@@ -87,17 +87,17 @@ extern "C" float* sub_1406fe930(Struct_1406fe930_self* self /* src: GUESS (mediu
                                 const float* newPos /* src: GUESS (medium) */,
                                 bool useAltTiming /* src: GUESS (medium) */) {
     // self+0x10 holds the tracking data block; bail out with the default vector if absent
-    Struct_1406fe930_tracker* tracker = (Struct_1406fe930_tracker*)self->unk10;  // src: GUESS (low)
+    Struct_1406fe930_tracker* tracker = (Struct_1406fe930_tracker*)self->tracker;  // src: GUESS (low)
     if (!tracker)
         return &NiPoint3_ZERO;
 
     // First-time init: if the stored target is still the zero vector, seed it with newPos
-    if (NiPoint3_ZERO == tracker->unk164 &&
-        g_HighProcessData_ctor_float == tracker->unk168 &&
-        g_HighProcessData_ctor_float_2 == tracker->unk16C) {
-        tracker->unk164 = newPos[0];
-        tracker->unk168 = newPos[1];
-        tracker->unk16C = newPos[2];
+    if (NiPoint3_ZERO == tracker->targetX &&
+        g_HighProcessData_ctor_float == tracker->targetY &&
+        g_HighProcessData_ctor_float_2 == tracker->targetZ) {
+        tracker->targetX = newPos[0];
+        tracker->targetY = newPos[1];
+        tracker->targetZ = newPos[2];
     }
 
     // formType 0x3E gates whether ref is treated as an actor
@@ -124,18 +124,18 @@ extern "C" float* sub_1406fe930(Struct_1406fe930_self* self /* src: GUESS (mediu
     if (actorRef && actorRef->IsMoving())  // src: GUESS (low)
     {
         // Moving actor: snap the tracked position straight to newPos
-        Struct_1406fe930_p* p = (Struct_1406fe930_p*)self->unk10;
-        p->unk164 = newPos[0];
-        p->unk168 = newPos[1];
-        p->unk16C = newPos[2];
+        Struct_1406fe930_p* p = (Struct_1406fe930_p*)self->tracker;
+        p->targetX = newPos[0];
+        p->targetY = newPos[1];
+        p->targetZ = newPos[2];
     } else {
-        Struct_1406fe930_p* p = (Struct_1406fe930_p*)self->unk10;
+        Struct_1406fe930_p* p = (Struct_1406fe930_p*)self->tracker;
         float holdTimer = p->holdTimer;
         if (holdTimer >= thresh_high) {
-            p->unk164 = newPos[0];
-            p->unk168 = newPos[1];
-            p->unk16C = newPos[2];
-            self->unk10->unk174 = 0;
+            p->targetX = newPos[0];
+            p->targetY = newPos[1];
+            p->targetZ = newPos[2];
+            self->tracker->unk174 = 0;
         } else {
             float offsetTimer = p->offsetTimer;
             if (offsetTimer >= t_max && holdTimer >= thresh_low) {
@@ -143,15 +143,15 @@ extern "C" float* sub_1406fe930(Struct_1406fe930_self* self /* src: GUESS (mediu
                 float neg_spread = -spread;
                 float dy = BSRandom_Float(neg_spread, spread);
                 float dx = BSRandom_Float(neg_spread, spread);
-                Struct_1406fe930_tracker* trackerRecord = (Struct_1406fe930_tracker*)self->unk10;
+                Struct_1406fe930_tracker* trackerRecord = (Struct_1406fe930_tracker*)self->tracker;
                 float ny = dy + newPos[1];
                 float nz = newPos[2];
-                trackerRecord->unk164 = dx + newPos[0];
-                trackerRecord->unk16C = nz;
-                trackerRecord->unk168 = ny;
+                trackerRecord->targetX = dx + newPos[0];
+                trackerRecord->targetZ = nz;
+                trackerRecord->targetY = ny;
                 float nt = BSRandom_Float(t_min, t_max);
-                *(float*)((char*)self->unk10 + 0x170) = nt;
-                self->unk10->unk174 = 0;
+                *(float*)((char*)self->tracker + 0x170) = nt;
+                self->tracker->unk174 = 0;
             } else if (offsetTimer < t_max) {
                 p->offsetTimer = offsetTimer + appTimer_2;
             } else {
@@ -161,11 +161,11 @@ extern "C" float* sub_1406fe930(Struct_1406fe930_self* self /* src: GUESS (mediu
     }
 
     // Offset from the target's position to the tracked point, then normalise it
-    Struct_1406fe930_p* p = (Struct_1406fe930_p*)self->unk10;
+    Struct_1406fe930_p* p = (Struct_1406fe930_p*)self->tracker;
     float diff[3];
-    float dz = p->unk16C - target->unk5C;
-    float dy = p->unk168 - target->unk58;
-    float dx = p->unk164 - target->unk54;
+    float dz = p->targetZ - target->posZ;
+    float dy = p->targetY - target->posY;
+    float dx = p->targetX - target->posX;
     diff[2] = dz;
     diff[1] = dy;
     diff[0] = dx;
@@ -174,5 +174,5 @@ extern "C" float* sub_1406fe930(Struct_1406fe930_self* self /* src: GUESS (mediu
     // Notify the target via its virtual slot 0x520 (no payload)
     (*(void (**)(char*, void*))(*(char**)target + 0x520))((char*)target, nullptr);
 
-    return (float*)&self->unk10->unk164;
+    return (float*)&self->tracker->unk164;
 }

@@ -12,8 +12,8 @@ namespace {
 // Struct_140b82800_elem_b: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140b82800_elem_b {
     unsigned char _pad_0[0x60];
-    char* unk60;                        // 60
-    unsigned int unk68;                 // 68
+    char* constraintEntry;                        // 60  src: GUESS (medium)
+    unsigned int uid;                 // 68  src: GUESS (medium)
 };
 }
 
@@ -21,8 +21,8 @@ namespace {
 // Struct_140b82800_base: the fields this code uses; src: SHAPE (5 accesses, class not known)
 struct Struct_140b82800_base {
     unsigned char _pad_0[0x30];
-    char* unk30;                        // 30
-    unsigned short unk38;               // 38
+    char* runtime;                        // 30  src: GUESS (medium)
+    unsigned short runtimeSize;               // 38  src: GUESS (medium)
 };
 }
 
@@ -30,8 +30,8 @@ namespace {
 // Struct_140b82800_elem: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_140b82800_elem {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk10[0x13];          // 10  src: SHAPE (embedded object: address only)
+    unsigned char entityA[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char entityB[0x13];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char elemPrio;                // 23  src: GUESS (low)
     unsigned char _pad_24[0x1C];
 };
@@ -42,7 +42,7 @@ namespace {
 // Struct_140b82800_constraint: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b82800_constraint {
     unsigned char _pad_0[0x18];
-    char* unk18;  // 18
+    char* constraintData;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b82800_constraint) == 0x20, "Struct_140b82800_constraint layout");
 }
@@ -52,7 +52,7 @@ namespace {
 struct Struct_140b82800_curAtoms {
     unsigned short atomType;  // 00  src: GUESS (low)
     unsigned char _pad_2[0x16];
-    void* unk18;  // 18
+    void* originalAtoms;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140b82800_curAtoms) == 0x20, "Struct_140b82800_curAtoms layout");
 }
@@ -61,7 +61,7 @@ namespace {
 // Struct_140b82800_island: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b82800_island {
     unsigned char _pad_0[0x28];
-    int unk28;  // 28
+    int constraintCount;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b82800_island) == 0x2C, "Struct_140b82800_island layout");
 }
@@ -69,9 +69,9 @@ static_assert(sizeof(Struct_140b82800_island) == 0x2C, "Struct_140b82800_island 
 namespace {
 // Struct_140b82800_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b82800_arr {
-    char* unk00;                        // 00
+    char* entries;                        // 00  src: GUESS (medium)
     unsigned short count;               // 08  src: GUESS (low)
-    unsigned short unk0A;               // 0A
+    unsigned short capacityFlags;               // 0A  src: GUESS (low)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140b82800_arr) == 0x10, "Struct_140b82800_arr layout");
@@ -90,8 +90,8 @@ namespace {
 // Struct_140b82800_chosenEnt: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b82800_chosenEnt {
     unsigned char _pad_0[0x100];
-    unsigned char unk100[0x20];         // 100  src: SHAPE (embedded object: address only)
-    unsigned char unk120[0x10];         // 120  src: SHAPE (embedded object: address only)
+    unsigned char masterConstraints[0x20];         // 100  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char runtimeBuffer[0x10];         // 120  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     Struct_140b82800_island* island;    // 130  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140b82800_chosenEnt) == 0x138, "Struct_140b82800_chosenEnt layout");
@@ -101,10 +101,10 @@ namespace {
 // Struct_140b82800_entA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b82800_entA {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* world;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x118];
-    unsigned char unk130[0x30];         // 130  src: SHAPE (embedded object: address only)
-    unsigned char unk160;               // 160
+    unsigned char island[0x30];         // 130  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char motionType;               // 160  src: GUESS (medium)
     unsigned char _pad_161[0x7];
 };
 static_assert(sizeof(Struct_140b82800_entA) == 0x168, "Struct_140b82800_entA layout");
@@ -114,7 +114,7 @@ namespace {
 // Struct_140b82800_otherCur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b82800_otherCur {
     unsigned char _pad_0[0x13C];
-    unsigned int unk13C;  // 13C
+    unsigned int uid;  // 13C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b82800_otherCur) == 0x140, "Struct_140b82800_otherCur layout");
 }
@@ -123,7 +123,7 @@ namespace {
 // Struct_140b82800_otherElem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b82800_otherElem {
     unsigned char _pad_0[0x13C];
-    unsigned int unk13C;  // 13C
+    unsigned int uid;  // 13C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b82800_otherElem) == 0x140, "Struct_140b82800_otherElem layout");
 }
@@ -132,7 +132,7 @@ namespace {
 // Struct_140b82800_otherEnt: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b82800_otherEnt {
     unsigned char _pad_0[0x110];
-    unsigned char unk110[0x8];          // 110  src: SHAPE (embedded object: address only)
+    unsigned char slaveConstraints[0x8];          // 110  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned short islandIndex;              // 118  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b82800_otherEnt) == 0x11A, "Struct_140b82800_otherEnt layout");
@@ -141,9 +141,9 @@ static_assert(sizeof(Struct_140b82800_otherEnt) == 0x11A, "Struct_140b82800_othe
 namespace {
 // Struct_140b82800_rtArr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b82800_rtArr {
-    char* unk00;                        // 00
+    char* bytes;                        // 00  src: GUESS (medium)
     int size;                          // 08  src: GUESS (low)
-    int unk0C;                          // 0C
+    int capacityFlags;                          // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b82800_rtArr) == 0x10, "Struct_140b82800_rtArr layout");
 }
@@ -151,9 +151,9 @@ static_assert(sizeof(Struct_140b82800_rtArr) == 0x10, "Struct_140b82800_rtArr la
 namespace {
 // Struct_140b82800_slaveArr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b82800_slaveArr {
-    void* unk00;                        // 00
-    int unk08;                          // 08
-    int unk0C;                          // 0C
+    void* entries;                        // 00  src: GUESS (medium)
+    int count;                          // 08  src: GUESS (medium)
+    int capacityFlags;                          // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b82800_slaveArr) == 0x10, "Struct_140b82800_slaveArr layout");
 }
@@ -228,20 +228,20 @@ extern "C" void sub_140b82800(void* a1, hkpConstraintInstance* constraintInst /*
     entry.atomsSize = mod ? mod[8] : info.atomsSize;
     entry.priority = constraintInst->priority;
 
-    bool isFixedA = (entA->unk160 == 5);
+    bool isFixedA = (entA->motionType == 5);
     if (!isFixedA) {
-        if (entB->motion.type != 5 && *(uintptr_t*)&entA->unk130 != (uintptr_t)entB->simulationIsland) {
-            hkpWorldOperationUtil_mergeIslands(entA->unk10, (char*)entA, (char*)entB);
+        if (entB->motion.type != 5 && *(uintptr_t*)&entA->island != (uintptr_t)entB->simulationIsland) {
+            hkpWorldOperationUtil_mergeIslands(entA->world, (char*)entA, (char*)entB);
             entA = (Struct_140b82800_entA*)entry.entityA;
         }
-        isFixedA = (entA->unk160 == 5);
+        isFixedA = (entA->motionType == 5);
     }
     entry.idxFlag = isFixedA ? 1 : 0;
 
     Struct_140b82800_chosenEnt* chosenEnt = (Struct_140b82800_chosenEnt*)(&entry.entityA)[entry.idxFlag];
     Struct_140b82800_island* island = chosenEnt->island;
     *(char**)&constraintInst->owner = (char*)island;
-    ++island->unk28;
+    ++island->constraintCount;
 
     Struct_140b82800_curAtoms* curAtoms = (Struct_140b82800_curAtoms*)entry.atoms;
     uint16_t atomType = curAtoms->atomType;
@@ -275,7 +275,7 @@ extern "C" void sub_140b82800(void* a1, hkpConstraintInstance* constraintInst /*
     }
 
     while (curAtoms->atomType >= 0x1Au) {
-        curAtoms = (Struct_140b82800_curAtoms*)curAtoms->unk18;
+        curAtoms = (Struct_140b82800_curAtoms*)curAtoms->originalAtoms;
     }
     if (curAtoms->atomType == 0x19) {
         uint8_t mask = ((hkpEntity*)constraintInst->entities[1])->responseModifierFlags | ((hkpEntity*)constraintInst->entities[0])->responseModifierFlags;
@@ -285,7 +285,7 @@ extern "C" void sub_140b82800(void* a1, hkpConstraintInstance* constraintInst /*
 
     int32_t* isl = (int32_t*)constraintInst->owner;
     int32_t firstMax = info.v0;
-    Struct_140b82800_arr* arr = (Struct_140b82800_arr*)&chosenEnt->unk100;
+    Struct_140b82800_arr* arr = (Struct_140b82800_arr*)&chosenEnt->masterConstraints;
     *(EntryStruct**)&constraintInst->internal = &entry;
     *(uint32_t*)&entry.pad26 = 0;
     int32_t insertIdx = 0;
@@ -316,7 +316,7 @@ extern "C" void sub_140b82800(void* a1, hkpConstraintInstance* constraintInst /*
 
     uint16_t count = arr->count;
     if ((int16_t)count > 0) {
-        Struct_140b82800_elem* elem = (Struct_140b82800_elem*)arr->unk00;
+        Struct_140b82800_elem* elem = (Struct_140b82800_elem*)arr->entries;
         int64_t i = 0;
         uint8_t prio = entry.priority;
         int64_t n = count;
@@ -329,13 +329,13 @@ extern "C" void sub_140b82800(void* a1, hkpConstraintInstance* constraintInst /*
                 break;
             if (prio <= elemPrio) {
                 uint32_t uidA = c->uidA;
-                uint32_t uidB = *(uint32_t*)&((Struct_140b82800_elem_b*)(*(char**)elem))->unk68;
+                uint32_t uidB = *(uint32_t*)&((Struct_140b82800_elem_b*)(*(char**)elem))->uid;
                 if (uidA < uidB)
                     break;
                 if (uidA <= uidB) {
-                    Struct_140b82800_otherElem* otherElem = (Struct_140b82800_otherElem*)(*(uintptr_t*)elem->unk10 ^ *(uintptr_t*)elem->unk08 ^ (uintptr_t)chosenEnt);
+                    Struct_140b82800_otherElem* otherElem = (Struct_140b82800_otherElem*)(*(uintptr_t*)elem->entityB ^ *(uintptr_t*)elem->entityA ^ (uintptr_t)chosenEnt);
                     Struct_140b82800_otherCur* otherCur = (Struct_140b82800_otherCur*)(eB ^ eA ^ (uintptr_t)chosenEnt);
-                    if (otherCur->unk13C < otherElem->unk13C)
+                    if (otherCur->uid < otherElem->uid)
                         break;
                 }
             }
@@ -347,7 +347,7 @@ extern "C" void sub_140b82800(void* a1, hkpConstraintInstance* constraintInst /*
     }
 
     int32_t updateStart = 0;
-    if (count < (arr->unk0A & 0x3FFF))
+    if (count < (arr->capacityFlags & 0x3FFF))
         updateStart = insertIdx;
 
     sub_140b83330((char*)arr, (char*)(uintptr_t)(uint32_t)insertIdx, (char*)&entry);
@@ -355,15 +355,15 @@ extern "C" void sub_140b82800(void* a1, hkpConstraintInstance* constraintInst /*
     if (updateStart < arr->count) {
         int64_t off = (int64_t)updateStart << 6;
         do {
-            char* elem = arr->unk00 + off;
+            char* elem = arr->entries + off;
             ++updateStart;
             off += 0x40;
-            ((Struct_140b82800_elem_b*)(*(char**)elem))->unk60 = elem;
+            ((Struct_140b82800_elem_b*)(*(char**)elem))->constraintEntry = elem;
         } while (updateStart < arr->count);
     }
 
     EntryStruct* ePtr = (EntryStruct*)constraintInst->internal;
-    char* d2 = ((Struct_140b82800_constraint*)ePtr->constraint)->unk18;
+    char* d2 = ((Struct_140b82800_constraint*)ePtr->constraint)->constraintData;
     (*(void (**)(char*, uint32_t, uint32_t*))(*(uintptr_t*)d2 + 0x60))(d2, *(uint8_t*)&constraintInst->wantRuntime, &var48);
 
     uint32_t reqSize = (var48 + 0xF) & 0xFFFFFFF0;
@@ -372,10 +372,10 @@ extern "C" void sub_140b82800(void* a1, hkpConstraintInstance* constraintInst /*
     if ((uint16_t)reqSize == 0) {
         ePtr->runtime = nullptr;
     } else {
-        Struct_140b82800_rtArr* rtArr = (Struct_140b82800_rtArr*)&chosenEnt->unk120;
+        Struct_140b82800_rtArr* rtArr = (Struct_140b82800_rtArr*)&chosenEnt->runtimeBuffer;
         int32_t oldSize = rtArr->size;
-        char* oldBase = rtArr->unk00;
-        int32_t cap = rtArr->unk0C & 0x3FFFFFFF;
+        char* oldBase = rtArr->bytes;
+        int32_t cap = rtArr->capacityFlags & 0x3FFFFFFF;
         tmp50 = rtArr;
         int32_t newSize = oldSize + reqSize;
         if (cap < newSize) {
@@ -383,7 +383,7 @@ extern "C" void sub_140b82800(void* a1, hkpConstraintInstance* constraintInst /*
             reqSize = var48;
             rtArr = (Struct_140b82800_rtArr*)tmp50;
         }
-        char* newBase = rtArr->unk00;
+        char* newBase = rtArr->bytes;
         rtArr->size = oldSize + reqSize;
         ptrdiff_t delta = newBase - oldBase;
         char* rtPos = newBase;
@@ -393,12 +393,12 @@ extern "C" void sub_140b82800(void* a1, hkpConstraintInstance* constraintInst /*
             int64_t off = 0;
             afterIdx = insertIdx;
             do {
-                char* base = arr->unk00;
-                char* rt = ((Struct_140b82800_base*)((char*)base + off))->unk30;
+                char* base = arr->entries;
+                char* rt = ((Struct_140b82800_base*)((char*)base + off))->runtime;
                 if (rt) {
-                    uint16_t sz = *(uint16_t*)&((Struct_140b82800_base*)((char*)base + off))->unk38;
+                    uint16_t sz = *(uint16_t*)&((Struct_140b82800_base*)((char*)base + off))->runtimeSize;
                     rt += delta;
-                    ((Struct_140b82800_base*)((char*)base + off))->unk30 = rt;
+                    ((Struct_140b82800_base*)((char*)base + off))->runtime = rt;
                     rtPos = rt + sz;
                 }
                 off += 0x40;
@@ -415,25 +415,25 @@ extern "C" void sub_140b82800(void* a1, hkpConstraintInstance* constraintInst /*
         if (idx < arr->count) {
             int64_t off = (int64_t)idx << 6;
             do {
-                char* base = arr->unk00;
-                char* rt = ((Struct_140b82800_base*)((char*)base + off))->unk30;
+                char* base = arr->entries;
+                char* rt = ((Struct_140b82800_base*)((char*)base + off))->runtime;
                 if (rt)
                     rt += delta;
-                ((Struct_140b82800_base*)((char*)base + off))->unk30 = rt;
+                ((Struct_140b82800_base*)((char*)base + off))->runtime = rt;
                 ++idx;
                 off += 0x40;
             } while (idx < arr->count);
         }
     }
 
-    hkpConstraintData* d3 = (hkpConstraintData*)((Struct_140b82800_constraint*)ePtr->constraint)->unk18;
+    hkpConstraintData* d3 = (hkpConstraintData*)((Struct_140b82800_constraint*)ePtr->constraint)->constraintData;
     d3->addInstance(constraintInst, ePtr->runtime, ePtr->runtimeSize);
 
     Struct_140b82800_otherEnt* otherEnt = (Struct_140b82800_otherEnt*)(&ePtr->entityA)[1 - ePtr->idxFlag];
-    Struct_140b82800_slaveArr* slaveArr = (Struct_140b82800_slaveArr*)&otherEnt->unk110;
+    Struct_140b82800_slaveArr* slaveArr = (Struct_140b82800_slaveArr*)&otherEnt->slaveConstraints;
     ePtr->islandIdx = otherEnt->islandIndex;
-    if (slaveArr->unk08 == (slaveArr->unk0C & 0x3FFFFFFF)) {
+    if (slaveArr->count == (slaveArr->capacityFlags & 0x3FFFFFFF)) {
         hkArrayUtil_reserveMore((void***)&hkContainerHeapAllocator_s_alloc, (ArrData*)slaveArr, 8);
     }
-    ((char**)slaveArr->unk00)[(slaveArr->unk08)++] = (char*)constraintInst;
+    ((char**)slaveArr->entries)[(slaveArr->count)++] = (char*)constraintInst;
 }

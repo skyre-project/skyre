@@ -14,25 +14,25 @@ namespace {
 // Struct_140ea2540_unk00: the fields this code uses; src: SHAPE (17 accesses, class not known)
 struct Struct_140ea2540_unk00 {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long nextInChain;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
-    unsigned long long unk20;           // 20
-    unsigned short unk28;               // 28
-    unsigned char unk2A;                // 2A
-    unsigned char unk2B;                // 2B
-    unsigned char unk2C;                // 2C
-    unsigned char unk2D;                // 2D
-    unsigned char unk2E;                // 2E
-    unsigned char unk2F;                // 2F
-    long long unk30;                    // 30
+    unsigned long long font;           // 20  src: GUESS (medium)
+    unsigned short glyphIndex;               // 28  src: GUESS (medium)
+    unsigned char fontSize;                // 2A  src: GUESS (medium)
+    unsigned char styleFlags;                // 2B  src: GUESS (medium)
+    unsigned char blurX;                // 2C  src: GUESS (medium)
+    unsigned char blurY;                // 2D  src: GUESS (medium)
+    unsigned char blurStrength;                // 2E  src: GUESS (medium)
+    unsigned char outlineFlags;                // 2F  src: GUESS (low)
+    long long glyphNode;                    // 30  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_140ea2540_tbl_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ea2540_tbl_el {
-    unsigned char unk00[0x10];          // 00  src: SHAPE (embedded object: address only)
-    long long unk10;                    // 10
+    unsigned char entry[0x10];          // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    long long nextInChain;                    // 10  src: GUESS (medium)
     unsigned char _pad_18[0x10];
 };
 static_assert(sizeof(Struct_140ea2540_tbl_el) == 0x28, "Struct_140ea2540_tbl_el layout");
@@ -41,8 +41,8 @@ static_assert(sizeof(Struct_140ea2540_tbl_el) == 0x28, "Struct_140ea2540_tbl_el 
 namespace {
 // Struct_140ea2540_tbl: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ea2540_tbl {
-    long long unk00;                    // 00
-    unsigned long long unk08;           // 08
+    long long entryCount;                    // 00  src: GUESS (medium)
+    unsigned long long sizeMask;           // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ea2540_tbl) == 0x10, "Struct_140ea2540_tbl layout");
 }
@@ -53,8 +53,8 @@ struct Struct_140ea2540_e {
     unsigned char _pad_0[0x10];
     long long freeSlot;                    // 10  src: GUESS (low)
     long long homeSlot;                    // 18  src: GUESS (low)
-    unsigned char unk20[0x10];          // 20  src: SHAPE (embedded object: address only)
-    long long unk30;                    // 30
+    unsigned char glyphKey[0x10];          // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    long long glyphNode;                    // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ea2540_e) == 0x38, "Struct_140ea2540_e layout");
 }
@@ -63,10 +63,10 @@ namespace {
 // Struct_140ea2540_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ea2540_p {
     unsigned char _pad_0[0x10];
-    long long unk10;                    // 10
+    long long nextInChain;                    // 10  src: GUESS (medium)
     long long homeSlot;                    // 18  src: GUESS (medium)
-    unsigned char unk20[0x10];          // 20  src: SHAPE (embedded object: address only)
-    long long unk30;                    // 30
+    unsigned char glyphKey[0x10];          // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    long long glyphNode;                    // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ea2540_p) == 0x38, "Struct_140ea2540_p layout");
 }
@@ -91,8 +91,8 @@ extern "C" char** sub_140ea2540(Struct_140e9e790* self, void* pheapAddr /* src: 
     }
     int tag = 0xC3;
     Struct_140ea2540_tbl* tbl = (Struct_140ea2540_tbl*)(char*)GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, pheapAddr, 0x28 * roundedSize + 0x10, &tag);
-    tbl->unk00 = 0;
-    tbl->unk08 = roundedSize - 1;
+    tbl->entryCount = 0;
+    tbl->sizeMask = roundedSize - 1;
     {
         unsigned long long off = 0;
         unsigned long long n = roundedSize;
@@ -109,53 +109,53 @@ extern "C" char** sub_140ea2540(Struct_140e9e790* self, void* pheapAddr /* src: 
         unsigned long long remaining = self->unk00->unk08 + 1;
         do {
             char* unk00 = (char*)self->unk00;
-            if (((Struct_140ea2540_unk00*)((char*)unk00 + offset))->unk10 != -2) {
-                unsigned long long h = ((unsigned long long)((Struct_140ea2540_unk00*)((char*)unk00 + offset))->unk2D * 2) ^ ((Struct_140ea2540_unk00*)((char*)unk00 + offset))->unk2F ^ ((Struct_140ea2540_unk00*)((char*)unk00 + offset))->unk2E ^ ((Struct_140ea2540_unk00*)((char*)unk00 + offset))->unk2C ^ ((Struct_140ea2540_unk00*)((char*)unk00 + offset))->unk2B ^ ((Struct_140ea2540_unk00*)((char*)unk00 + offset))->unk2A ^ ((Struct_140ea2540_unk00*)((char*)unk00 + offset))->unk28 ^ (((Struct_140ea2540_unk00*)((char*)unk00 + offset))->unk20 >> 6) ^ ((Struct_140ea2540_unk00*)((char*)unk00 + offset))->unk20;
+            if (((Struct_140ea2540_unk00*)((char*)unk00 + offset))->nextInChain != -2) {
+                unsigned long long h = ((unsigned long long)((Struct_140ea2540_unk00*)((char*)unk00 + offset))->blurY * 2) ^ ((Struct_140ea2540_unk00*)((char*)unk00 + offset))->outlineFlags ^ ((Struct_140ea2540_unk00*)((char*)unk00 + offset))->blurStrength ^ ((Struct_140ea2540_unk00*)((char*)unk00 + offset))->blurX ^ ((Struct_140ea2540_unk00*)((char*)unk00 + offset))->styleFlags ^ ((Struct_140ea2540_unk00*)((char*)unk00 + offset))->fontSize ^ ((Struct_140ea2540_unk00*)((char*)unk00 + offset))->glyphIndex ^ (((Struct_140ea2540_unk00*)((char*)unk00 + offset))->font >> 6) ^ ((Struct_140ea2540_unk00*)((char*)unk00 + offset))->font;
                 GHashSetBase_GHashNode_GFxGlyphParam_GFxGlyphNode_CheckExpand((char***)&tbl, pheapAddr);
-                unsigned long long homeSlot = h & tbl->unk08;
-                ++*(unsigned long long*)&tbl->unk00;
-                long long unk10 = ((Struct_140ea2540_tbl_el*)tbl)[homeSlot].unk10;
-                Struct_140ea2540_e* e = (Struct_140ea2540_e*)((Struct_140ea2540_tbl_el*)tbl)[homeSlot].unk00;
+                unsigned long long homeSlot = h & tbl->sizeMask;
+                ++*(unsigned long long*)&tbl->entryCount;
+                long long unk10 = ((Struct_140ea2540_tbl_el*)tbl)[homeSlot].nextInChain;
+                Struct_140ea2540_e* e = (Struct_140ea2540_e*)((Struct_140ea2540_tbl_el*)tbl)[homeSlot].entry;
                 if (unk10 == -2) {
                     e->freeSlot = -1;
-                    _mm_storeu_si128((__m128i*)&e->unk20, _mm_loadu_si128((const __m128i*)&((Struct_140ea2540_unk00*)((char*)unk00 + offset))->unk20));
-                    e->unk30 = ((Struct_140ea2540_unk00*)((char*)unk00 + offset))->unk30;
+                    _mm_storeu_si128((__m128i*)&e->glyphKey, _mm_loadu_si128((const __m128i*)&((Struct_140ea2540_unk00*)((char*)unk00 + offset))->font));
+                    e->glyphNode = ((Struct_140ea2540_unk00*)((char*)unk00 + offset))->glyphNode;
                 } else {
                     unsigned long long freeSlot = homeSlot;
                     do {
-                        freeSlot = tbl->unk08 & (freeSlot + 1);
-                    } while (((Struct_140ea2540_tbl_el*)tbl)[freeSlot].unk10 != -2);
-                    Struct_140ea2540_p* p = (Struct_140ea2540_p*)((Struct_140ea2540_tbl_el*)tbl)[freeSlot].unk00;
+                        freeSlot = tbl->sizeMask & (freeSlot + 1);
+                    } while (((Struct_140ea2540_tbl_el*)tbl)[freeSlot].nextInChain != -2);
+                    Struct_140ea2540_p* p = (Struct_140ea2540_p*)((Struct_140ea2540_tbl_el*)tbl)[freeSlot].entry;
                     long long unk18 = e->homeSlot;
                     if (unk18 == (long long)homeSlot) {
-                        p->unk10 = unk10;
+                        p->nextInChain = unk10;
                         p->homeSlot = e->homeSlot;
-                        _mm_storeu_si128((__m128i*)&p->unk20, _mm_loadu_si128((const __m128i*)&e->unk20));
-                        p->unk30 = e->unk30;
-                        _mm_storeu_si128((__m128i*)&e->unk20, _mm_loadu_si128((const __m128i*)&((Struct_140ea2540_unk00*)((char*)unk00 + offset))->unk20));
-                        long long x = ((Struct_140ea2540_unk00*)((char*)unk00 + offset))->unk30;
+                        _mm_storeu_si128((__m128i*)&p->glyphKey, _mm_loadu_si128((const __m128i*)&e->glyphKey));
+                        p->glyphNode = e->glyphNode;
+                        _mm_storeu_si128((__m128i*)&e->glyphKey, _mm_loadu_si128((const __m128i*)&((Struct_140ea2540_unk00*)((char*)unk00 + offset))->font));
+                        long long x = ((Struct_140ea2540_unk00*)((char*)unk00 + offset))->glyphNode;
                         e->freeSlot = freeSlot;
-                        e->unk30 = x;
+                        e->glyphNode = x;
                     } else {
-                        Struct_140e9ebb0* q = (Struct_140e9ebb0*)(&((Struct_140ea2540_tbl_el*)tbl)[unk18].unk10);
+                        Struct_140e9ebb0* q = (Struct_140e9ebb0*)(&((Struct_140ea2540_tbl_el*)tbl)[unk18].nextInChain);
                         long long i = q->unk00;
                         while (i != (long long)homeSlot) {
-                            q = (Struct_140e9ebb0*)(&((Struct_140ea2540_tbl_el*)tbl)[i].unk10);
+                            q = (Struct_140e9ebb0*)(&((Struct_140ea2540_tbl_el*)tbl)[i].nextInChain);
                             i = q->unk00;
                         }
-                        p->unk10 = unk10;
+                        p->nextInChain = unk10;
                         p->homeSlot = e->homeSlot;
-                        _mm_storeu_si128((__m128i*)&p->unk20, _mm_loadu_si128((const __m128i*)&e->unk20));
-                        p->unk30 = e->unk30;
+                        _mm_storeu_si128((__m128i*)&p->glyphKey, _mm_loadu_si128((const __m128i*)&e->glyphKey));
+                        p->glyphNode = e->glyphNode;
                         q->unk00 = (long long)freeSlot;
-                        _mm_storeu_si128((__m128i*)&e->unk20, _mm_loadu_si128((const __m128i*)&((Struct_140ea2540_unk00*)((char*)unk00 + offset))->unk20));
-                        long long x = ((Struct_140ea2540_unk00*)((char*)unk00 + offset))->unk30;
+                        _mm_storeu_si128((__m128i*)&e->glyphKey, _mm_loadu_si128((const __m128i*)&((Struct_140ea2540_unk00*)((char*)unk00 + offset))->font));
+                        long long x = ((Struct_140ea2540_unk00*)((char*)unk00 + offset))->glyphNode;
                         e->freeSlot = -1;
-                        e->unk30 = x;
+                        e->glyphNode = x;
                     }
                 }
                 e->homeSlot = homeSlot;
-                ((Struct_140ea2540_unk00*)((char*)unk00 + offset))->unk10 = -2;
+                ((Struct_140ea2540_unk00*)((char*)unk00 + offset))->nextInChain = -2;
             }
             offset += 0x28;
             --remaining;

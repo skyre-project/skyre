@@ -9,7 +9,7 @@ namespace {
 // Struct_141470940_p170: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141470940_p170 {
     unsigned char _pad_0[0x88];
-    unsigned long long unk88;  // 88
+    unsigned long long errorCode;  // 88  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141470940_p170) == 0x90, "Struct_141470940_p170 layout");
 }
@@ -18,25 +18,25 @@ namespace {
 // Struct_141470940_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141470940_a1 {
     unsigned char _pad_0[0x11];
-    unsigned char unk11[0x7];           // 11  src: SHAPE (embedded object: address only)
-    void* unk18;                        // 18
+    unsigned char isNotified[0x7];           // 11  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    void* jobVtbl;                        // 18  src: GUESS (low)
     char* dataBegin;                        // 20  src: GUESS (low)
     char* inlineEnd;                        // 28  src: GUESS (low)
     unsigned char _pad_30[0x8];
     unsigned long long queued;           // 38  src: GUESS (low)
-    unsigned char unk40[0x100];         // 40  src: SHAPE (embedded object: address only)
+    unsigned char inlineTasks[0x100];         // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     void* unk140;                       // 140
-    unsigned char unk148[0x28];         // 148  src: SHAPE (embedded object: address only)
+    unsigned char operation[0x28];         // 148  src: SHAPE (embedded object: address only); name src: GUESS (low)
     char* pending;                       // 170  src: GUESS (low)
     unsigned char _pad_178[0x8];
     void* topicRef;                       // 180  src: GUESS (low)
-    unsigned char unk188[0x8];          // 188  src: SHAPE (embedded object: address only)
-    char unk190;                        // 190
+    unsigned char queueSet[0x8];          // 188  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    char isCancelled;                        // 190  src: GUESS (low)
     unsigned char _pad_191[0x3];
     unsigned int unk194;                // 194
-    unsigned char unk198;               // 198
+    unsigned char isRetryScheduled;               // 198  src: GUESS (medium)
     unsigned char _pad_199[0x7];
-    long long unk1A0;  // 1A0
+    long long retryTime;  // 1A0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141470940_a1) == 0x1A8, "Struct_141470940_a1 layout");
 }
@@ -46,7 +46,7 @@ namespace {
 struct Struct_141470940_v7 {
     unsigned char _pad_0[0x8];
     void* unk08;                        // 08
-    unsigned char unk10;                // 10
+    unsigned char isStarted;                // 10  src: GUESS (medium)
     unsigned char _pad_11[0x7];
 };
 static_assert(sizeof(Struct_141470940_v7) == 0x18, "Struct_141470940_v7 layout");
@@ -140,9 +140,9 @@ struct TempContext {
 
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_141470940(Struct_141470940_a1* self /* src: GUESS (low) */) {
-    if (self->unk190 != 0) {
-        _InterlockedExchange8((volatile char*)&self->unk198, 0);
-        if (_InterlockedExchange8((volatile char*)&self->unk11, 1) == 0) {
+    if (self->isCancelled != 0) {
+        _InterlockedExchange8((volatile char*)&self->isRetryScheduled, 0);
+        if (_InterlockedExchange8((volatile char*)&self->isNotified, 1) == 0) {
             (*(void (**)(char*))(*(uint64_t*)self + 0x20))((char*)self);
         }
     }
@@ -154,7 +154,7 @@ extern "C" void sub_141470940(Struct_141470940_a1* self /* src: GUESS (low) */) 
     char* cursor = dataBegin;
     char* end;
     if (dataBegin == inlineEnd) {
-        cursor = (char*)&self->unk40;
+        cursor = (char*)&self->inlineTasks;
         end = (char*)self + ((self->queued + 4) << 4);
     } else {
         end = dataBegin + (self->queued << 4);
@@ -162,13 +162,13 @@ extern "C" void sub_141470940(Struct_141470940_a1* self /* src: GUESS (low) */) 
 
     if (cursor != end) {
         if (dataBegin == inlineEnd) {
-            dataBegin = (char*)&self->unk40;
+            dataBegin = (char*)&self->inlineTasks;
         }
         Struct_141470940_v7* v7 = (Struct_141470940_v7*)*(char**)dataBegin;
         if (!(*(bool (**)(char*))(*(uint64_t*)v7 + 0x30))((char*)v7)) {
-            if (!v7->unk10) {
+            if (!v7->isStarted) {
                 (*(void (**)(char*))(*(uint64_t*)v7 + 0x10))((char*)v7);
-                _InterlockedExchange8((volatile char*)&v7->unk10, 1);
+                _InterlockedExchange8((volatile char*)&v7->isStarted, 1);
             }
             (*(void (**)(char*))(*(uint64_t*)v7 + 0x18))((char*)v7);
         }
@@ -180,14 +180,14 @@ extern "C" void sub_141470940(Struct_141470940_a1* self /* src: GUESS (low) */) 
 
     (*(void (**)(char*))(*(uint64_t*)self + 0x38))((char*)self);
 
-    if (self->unk198 != 0) {
+    if (self->isRetryScheduled != 0) {
         int64_t freq = _Query_perf_frequency();
         int64_t counter = _Query_perf_counter();
         int64_t sec_ns = (counter / freq) * 1000000000LL;
         int64_t rem_ns = ((counter % freq) * 1000000000LL) / freq;
-        if (sec_ns + rem_ns >= (int64_t)self->unk1A0) {
+        if (sec_ns + rem_ns >= (int64_t)self->retryTime) {
             SharedPtr sp;
-            void* handleValue = *std_shared_ptr_shared_ptr_FromAt18(&self->unk148, &sp);
+            void* handleValue = *std_shared_ptr_shared_ptr_FromAt18(&self->operation, &sp);
             volatile long* ctrl = sp.ctrl;
             if (ctrl) {
                 if (_InterlockedExchangeAdd(ctrl + 2, -1) == 1) {
@@ -205,17 +205,17 @@ extern "C" void sub_141470940(Struct_141470940_a1* self /* src: GUESS (low) */) 
                 void* newTask;
                 {
                     TempContext ctx(((char*)self));
-                    newTask = ListenOperation_ctor(raw, (long long*)&self->unk148, topicRef, &zeroId, &ctx);
+                    newTask = ListenOperation_ctor(raw, (long long*)&self->operation, topicRef, &zeroId, &ctx);
                 }
                 void* rec[2];
                 rec[0] = newTask;
                 rec[1] = (void*)bnet_DeleteObject_8be50;
-                ((void (*)(char*, void**))(*(uint64_t*)self->unk18))((char*)&self->unk18, rec);
-                _InterlockedExchange8((volatile char*)&self->unk198, 0);
+                ((void (*)(char*, void**))(*(uint64_t*)self->jobVtbl))((char*)&self->jobVtbl, rec);
+                _InterlockedExchange8((volatile char*)&self->isRetryScheduled, 0);
             } else {
                 self->unk194 = 0;
                 Struct_141470940_p170* pending = (Struct_141470940_p170*)self->pending;
-                pending->unk88 = 0x3000000000002ULL;
+                pending->errorCode = 0x3000000000002ULL;
                 char* p170_call = self->pending;
                 void* res = (*(void* (**)(char*))(*(uint64_t*)p170_call + 0x10))(p170_call);
                 self->unk140 = res;
@@ -223,9 +223,9 @@ extern "C" void sub_141470940(Struct_141470940_a1* self /* src: GUESS (low) */) 
                 self->pending = nullptr;
                 {
                     ScopedTaskRec task(old170, bnet_DeleteObject_09e30);
-                    bnet_JobQueueSet_Push_dd9e0((char**)&self->unk188, (long long*)&task);
+                    bnet_JobQueueSet_Push_dd9e0((char**)&self->queueSet, (long long*)&task);
                 }
-                _InterlockedExchange8((volatile char*)&self->unk198, 0);
+                _InterlockedExchange8((volatile char*)&self->isRetryScheduled, 0);
             }
         }
     } else {
@@ -233,9 +233,9 @@ extern "C" void sub_141470940(Struct_141470940_a1* self /* src: GUESS (low) */) 
         int64_t queued = self->queued;
         int64_t count = (*(int64_t (**)(char*))(*(uint64_t*)queueRef + 0x28))(queueRef);
         if (count + queued == 0) {
-            if (self->unk190 != 0) {
+            if (self->isCancelled != 0) {
                 Struct_141470940_p170* pending = (Struct_141470940_p170*)self->pending;
-                pending->unk88 = 0x200000000000BULL;
+                pending->errorCode = 0x200000000000BULL;
             }
             char* p170_call = self->pending;
             self->unk140 = (*(void* (**)(char*))(*(uint64_t*)p170_call + 0x10))(p170_call);
@@ -243,7 +243,7 @@ extern "C" void sub_141470940(Struct_141470940_a1* self /* src: GUESS (low) */) 
             self->pending = nullptr;
             {
                 ScopedTaskRec task(old170, bnet_DeleteObject_09e30);
-                bnet_JobQueueSet_Push_dd9e0((char**)&self->unk188, (long long*)&task);
+                bnet_JobQueueSet_Push_dd9e0((char**)&self->queueSet, (long long*)&task);
             }
         }
     }

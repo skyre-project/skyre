@@ -959,9 +959,9 @@ namespace {
 // Struct_141075be0_unk50: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141075be0_unk50 {
     unsigned char _pad_0[0x10];
-    void* unk10;                        // 10
+    void* rigidBodies;                        // 10  src: GUESS (medium)
     unsigned char _pad_18[0x28];
-    char* unk40;                        // 40
+    char* skeleton;                        // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141075be0_unk50) == 0x48, "Struct_141075be0_unk50 layout");
 }
@@ -969,7 +969,7 @@ namespace {
 // Struct_141075be0_unk358: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141075be0_unk358 {
     unsigned char _pad_0[0x20];
-    void* unk20;                        // 20
+    void* skeletonMapper;                        // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141075be0_unk358) == 0x28, "Struct_141075be0_unk358 layout");
 }
@@ -977,7 +977,7 @@ namespace {
 // Struct_141075be0_v40_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141075be0_v40_2 {
     unsigned char _pad_0[0x230];
-    float unk230;                       // 230
+    float linearVelocity;                       // 230  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141075be0_v40_2) == 0x234, "Struct_141075be0_v40_2 layout");
 }
@@ -985,7 +985,7 @@ namespace {
 // Struct_141075be0_v29: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141075be0_v29 {
     unsigned char _pad_0[0xCC];
-    int unkCC;                          // CC
+    int motorTargetAngle;                          // CC  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141075be0_v29) == 0xD0, "Struct_141075be0_v29 layout");
 }
@@ -993,14 +993,14 @@ namespace {
 // Struct_141075be0_v40: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141075be0_v40 {
     unsigned char _pad_0[0x21A];
-    unsigned char unk21A;               // 21A
+    unsigned char qualityType;               // 21A  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141075be0_v40) == 0x21B, "Struct_141075be0_v40 layout");
 }
 namespace {
 // Struct_141075be0_v14: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141075be0_v14 {
-    void* unk00;                        // 00
+    void* bones;                        // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141075be0_v14) == 0x8, "Struct_141075be0_v14 layout");
 }
@@ -1008,7 +1008,7 @@ namespace {
 // Struct_141075be0_v18: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141075be0_v18 {
     unsigned char _pad_0[0x10];
-    void* unk10;                        // 10
+    void* world;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141075be0_v18) == 0x18, "Struct_141075be0_v18 layout");
 }
@@ -1032,13 +1032,13 @@ namespace {
 // Struct_141075be0_v24: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141075be0_v24 {
     unsigned char _pad_0[0x10];
-    void* unk10;                        // 10
+    void* rigidBodies;                        // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
-    void* unk20;                        // 20
+    void* constraints;                        // 20  src: GUESS (medium)
     unsigned char _pad_28[0x8];
-    void* unk30;                        // 30
+    void* boneBodyMap;                        // 30  src: GUESS (medium)
     unsigned char _pad_38[0x8];
-    Struct_141075be0_v24_unk40* unk40;  // 40
+    Struct_141075be0_v24_unk40* skeleton;  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141075be0_v24) == 0x48, "Struct_141075be0_v24 layout");
 }
@@ -2354,7 +2354,7 @@ void bhkRagdollController::UpdateConstraintsWorld_14106d290(bool enable /* src: 
 void bhkRagdollController::Update(const char* poseOverride /* src: GUESS (medium) */, float deltaTime /* src: GUESS (medium) */) {
     SKD_FN(141075be0);
     Struct_141075be0* ragdoll = (Struct_141075be0*)this;
-    Struct_141079490* skelData = (Struct_141079490*)((Struct_141075be0_unk50*)ragdoll->unk50)->unk40;
+    Struct_141079490* skelData = (Struct_141079490*)((Struct_141075be0_unk50*)ragdoll->unk50)->skeleton;
     int boneCount = skelData->unk30;
 
     int alignedSize;
@@ -2387,13 +2387,13 @@ void bhkRagdollController::Update(const char* poseOverride /* src: GUESS (medium
         hkaSkeletonUtils_transformLocalPoseToModelPose(boneCount, (long long)skelData->unk18, skelData->unk38, (__int64)buf2.p);
         long long modelBuf = skelData->unk38;
         Struct_141075be0_v14* syncedPose = (Struct_141075be0_v14*)hkaPose_getSyncedPoseModelSpace(ragdoll->unk78);
-        hkaSkeletonMapper_mapPose_ecaa0(((Struct_141075be0_unk358*)ragdoll->unk358)->unk20, (long long)syncedPose->unk00, modelBuf, buf2.p, 2);
+        hkaSkeletonMapper_mapPose_ecaa0(((Struct_141075be0_unk358*)ragdoll->unk358)->skeletonMapper, (long long)syncedPose->bones, modelBuf, buf2.p, 2);
         if (ragdoll->unk10 != 1)
             hkaSkeletonUtils_transformModelPoseToLocalPose(boneCount, (long long)skelData->unk18, (long long)buf2.p, (long long)buf1.p);
     }
 
-    Struct_141075be0_v18* rigidHolder = (Struct_141075be0_v18*)*(char**)((Struct_141075be0_unk50*)ragdoll->unk50)->unk10;
-    char* lockedWorld = rigidHolder ? (char*)rigidHolder->unk10 : nullptr;
+    Struct_141075be0_v18* rigidHolder = (Struct_141075be0_v18*)*(char**)((Struct_141075be0_unk50*)ragdoll->unk50)->rigidBodies;
+    char* lockedWorld = rigidHolder ? (char*)rigidHolder->world : nullptr;
     {
         LockGuard_141075be0 guard(lockedWorld);
         int state = 1;
@@ -2419,24 +2419,24 @@ void bhkRagdollController::Update(const char* poseOverride /* src: GUESS (medium
                 hkaRagdollRigidBodyController_driveToPose(ragdoll->unk58, deltaTime, buf1.p, &ragdoll->unk20[0], buf3.p);
                 doUpdate = false;
                 Struct_141075be0_v24* motorStruct = (Struct_141075be0_v24*)ragdoll->unk50;
-                int motorCount = motorStruct->unk40->unk30;
+                int motorCount = motorStruct->skeleton->unk30;
                 if (motorCount > 0) {
                     int idx = 0;
                     intptr_t off = 0;
                     do {
                         if (doUpdate)
                             break;
-                        intptr_t motorSlot = *(int*)((char*)motorStruct->unk30 + off);
+                        intptr_t motorSlot = *(int*)((char*)motorStruct->boneBodyMap + off);
                         if (motorSlot >= 0) {
-                            Struct_141075be0_v40* motorConstraint = (Struct_141075be0_v40*)((char**)motorStruct->unk10)[motorSlot];
+                            Struct_141075be0_v40* motorConstraint = (Struct_141075be0_v40*)((char**)motorStruct->rigidBodies)[motorSlot];
                             if (motorConstraint) {
-                                __m128 motorVelSq = _mm_loadu_ps(&((Struct_141075be0_v40_2*)motorConstraint)->unk230);
+                                __m128 motorVelSq = _mm_loadu_ps(&((Struct_141075be0_v40_2*)motorConstraint)->linearVelocity);
                                 motorVelSq = _mm_mul_ps(motorVelSq, motorVelSq);
                                 __m128 y = _mm_shuffle_ps(motorVelSq, motorVelSq, 0x55);
                                 __m128 sum = _mm_add_ss(y, motorVelSq);
                                 __m128 z = _mm_shuffle_ps(motorVelSq, motorVelSq, 0xAA);
                                 sum = _mm_add_ss(z, sum);
-                                float thr = str_Empty_11[motorConstraint->unk21A];
+                                float thr = str_Empty_11[motorConstraint->qualityType];
                                 doUpdate = _mm_cvtss_f32(sum) > (thr * thr);
                             }
                         }
@@ -2453,12 +2453,12 @@ void bhkRagdollController::Update(const char* poseOverride /* src: GUESS (medium
             }
         } else if (state == 3) {
             Struct_141075be0_v24* motorOwner = (Struct_141075be0_v24*)ragdoll->unk50;
-            intptr_t count = motorOwner->unk40->unk30;
+            intptr_t count = motorOwner->skeleton->unk30;
             if (count > 0) {
                 for (intptr_t i = 0; i < count; ++i) {
-                    intptr_t motorIndex = ((int*)motorOwner->unk30)[i];
+                    intptr_t motorIndex = ((int*)motorOwner->boneBodyMap)[i];
                     if ((int)motorIndex - 1 >= 0) {
-                        Struct_141075be0_v28* motorTarget = (Struct_141075be0_v28*)*(char**)((char*)motorOwner->unk20 + motorIndex * 8 - 8);
+                        Struct_141075be0_v28* motorTarget = (Struct_141075be0_v28*)*(char**)((char*)motorOwner->constraints + motorIndex * 8 - 8);
                         if (motorTarget) {
                             char* wrappedData = (char*)motorTarget->wrappedData;
                             if ((*(unsigned int (**)(char*))(*(char**)wrappedData + 0x58))(wrappedData) == 0xD)
@@ -2467,7 +2467,7 @@ void bhkRagdollController::Update(const char* poseOverride /* src: GUESS (medium
                                 unsigned int t = (*(unsigned int (**)(char*))(*(char**)wrappedData + 0x58))(wrappedData);
                                 if (t == 2) {
                                     hkpLimitedHingeConstraintData_setMotorEnabled(wrappedData, (char*)motorTarget, (char*)1);
-                                    ((Struct_141075be0_v29*)wrappedData)->unkCC = 0;
+                                    ((Struct_141075be0_v29*)wrappedData)->motorTargetAngle = 0;
                                 } else if (t == 7) {
                                     hkpRagdollConstraintData_setMotorsEnabled(wrappedData, (char*)motorTarget, (char*)1);
                                     hkpRagdollConstraintData_setTarget(wrappedData, hkTransformIdentity);

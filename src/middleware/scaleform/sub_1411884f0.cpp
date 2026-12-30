@@ -9,10 +9,10 @@ namespace {
 // Struct_1411884f0_a1_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1411884f0_a1_2 {
     unsigned char _pad_0[0x4B8];
-    unsigned char unk4B8[0xA0];         // 4B8  src: SHAPE (embedded object: address only)
-    unsigned char unk558[0x40];         // 558  src: SHAPE (embedded object: address only)
-    unsigned char unk598[0x40];         // 598  src: SHAPE (embedded object: address only)
-    unsigned char unk5D8[0x8];          // 5D8  src: SHAPE (embedded object: address only)
+    unsigned char userMatrix[0xA0];         // 4B8  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char viewMatrix[0x40];         // 558  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char projectionMatrix[0x40];         // 598  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char finalMatrix[0x8];          // 5D8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411884f0_a1_2) == 0x5E0, "Struct_1411884f0_a1_2 layout");
 }
@@ -22,29 +22,29 @@ namespace {
 struct Struct_1411884f0_a1 {
     unsigned char _pad_0[0x1C0];
     float combined;                       // 1C0  src: GUESS (low)
-    float unk1C4;                       // 1C4
-    unsigned int unk1C8;                // 1C8
-    float unk1CC;                       // 1CC
-    float unk1D0;                       // 1D0
-    float unk1D4;                       // 1D4
-    unsigned int unk1D8;                // 1D8
-    float unk1DC;                       // 1DC
-    unsigned long long unk1E0;          // 1E0
-    unsigned long long unk1E8;          // 1E8
-    unsigned long long unk1F0;          // 1F0
-    unsigned int unk1F8;                // 1F8
-    unsigned int unk1FC;                // 1FC
+    float shearX;                       // 1C4  src: GUESS (low)
+    unsigned int matrixXz;                // 1C8  src: GUESS (low)
+    float translateX;                       // 1CC  src: GUESS (medium)
+    float shearY;                       // 1D0  src: GUESS (low)
+    float scaleY;                       // 1D4  src: GUESS (low)
+    unsigned int matrixYz;                // 1D8  src: GUESS (low)
+    float translateY;                       // 1DC  src: GUESS (medium)
+    unsigned long long matrixRowZ;          // 1E0  src: GUESS (low)
+    unsigned long long matrixZz;          // 1E8  src: GUESS (low)
+    unsigned long long matrixRowW;          // 1F0  src: GUESS (low)
+    unsigned int matrixWz;                // 1F8  src: GUESS (low)
+    unsigned int matrixWw;                // 1FC  src: GUESS (low)
     unsigned char _pad_200[0x2D0];
-    unsigned char unk4D0[0x10];         // 4D0  src: SHAPE (embedded object: address only)
-    float unk4E0;                       // 4E0
-    float unk4E4;                       // 4E4
+    unsigned char viewportMatrix[0x10];         // 4D0  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    float viewportScaleY;                       // 4E0  src: GUESS (low)
+    float viewportTranslateY;                       // 4E4  src: GUESS (low)
     unsigned char _pad_4E8[0x6C];
-    unsigned char unk554;  // 554
+    unsigned char isMatrixDirty;  // 554  src: GUESS (medium)
     unsigned char _pad_555[0xC3];
-    long long unk618;  // 618
+    long long worldMatrix;  // 618  src: GUESS (low)
     unsigned char _pad_620[0x128];
-    char* unk748;                       // 748
-    long long unk750;                   // 750
+    char* renderTargetStack;                       // 748  src: GUESS (low)
+    long long renderTargetCount;                   // 750  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1411884f0_a1) == 0x758, "Struct_1411884f0_a1 layout");
 }
@@ -66,46 +66,46 @@ extern "C" void GMatrix2D_Prepend(float* v, const float* a2);  // 140d039e0
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_1411884f0(Struct_1411884f0_a1* renderState /* src: GUESS (medium) */, const float* matrix /* src: GUESS (low) */) {
-    if (renderState->unk618) {
-        M* m5d8 = (M*)((Struct_1411884f0_a1_2*)renderState)->unk5D8;
-        M* m598 = (M*)((Struct_1411884f0_a1_2*)renderState)->unk598;
-        M* m558 = (M*)((Struct_1411884f0_a1_2*)renderState)->unk558;
-        if (renderState->unk554) {
-            renderState->unk554 = 0;
+    if (renderState->worldMatrix) {
+        M* m5d8 = (M*)((Struct_1411884f0_a1_2*)renderState)->finalMatrix;
+        M* m598 = (M*)((Struct_1411884f0_a1_2*)renderState)->projectionMatrix;
+        M* m558 = (M*)((Struct_1411884f0_a1_2*)renderState)->viewMatrix;
+        if (renderState->isMatrixDirty) {
+            renderState->isMatrixDirty = 0;
             M t;
-            sub_140d008a0(&t, ((Struct_1411884f0_a1_2*)renderState)->unk4B8);
+            sub_140d008a0(&t, ((Struct_1411884f0_a1_2*)renderState)->userMatrix);
             *m5d8 = t;
             MultiplyMatrix4x4(m5d8, *m5d8, m558);
             MultiplyMatrix4x4(m5d8, *m5d8, m598);
-            if (renderState->unk750)
-                GRenderer_Adjust3DMatrixForRT(renderState, m5d8, m598, renderState->unk748 + 8, &renderState->unk4D0);
+            if (renderState->renderTargetCount)
+                GRenderer_Adjust3DMatrixForRT(renderState, m5d8, m598, renderState->renderTargetStack + 8, &renderState->viewportMatrix);
         }
         M combined;
         sub_140d008a0(&combined, matrix);
-        MultiplyMatrix4x4(&combined, combined, (M*)renderState->unk618);
+        MultiplyMatrix4x4(&combined, combined, (M*)renderState->worldMatrix);
         MultiplyMatrix4x4(&combined, combined, m5d8);
         long long result = Matrix4x4_TransposeInPlace(&combined);
         *(M*)&renderState->combined = combined;
         return result;
     } else {
         V v;
-        *(__m128*)v.f = *(__m128*)renderState->unk4D0;
-        v.f[4] = renderState->unk4E0;
-        v.f[5] = renderState->unk4E4;
+        *(__m128*)v.f = *(__m128*)renderState->viewportMatrix;
+        v.f[4] = renderState->viewportScaleY;
+        v.f[5] = renderState->viewportTranslateY;
         GMatrix2D_Prepend(v.f, matrix);
         renderState->combined = v.f[0];
-        renderState->unk1C4 = v.f[1];
-        renderState->unk1CC = v.f[2];
-        renderState->unk1D0 = v.f[3];
-        renderState->unk1D4 = v.f[4];
-        renderState->unk1DC = v.f[5];
-        renderState->unk1C8 = 0;
-        renderState->unk1D8 = 0;
-        renderState->unk1E0 = 0;
-        renderState->unk1E8 = 0x3f800000;
-        renderState->unk1F0 = 0;
-        renderState->unk1F8 = 0;
-        renderState->unk1FC = 0x3f800000;
+        renderState->shearX = v.f[1];
+        renderState->translateX = v.f[2];
+        renderState->shearY = v.f[3];
+        renderState->scaleY = v.f[4];
+        renderState->translateY = v.f[5];
+        renderState->matrixXz = 0;
+        renderState->matrixYz = 0;
+        renderState->matrixRowZ = 0;
+        renderState->matrixZz = 0x3f800000;
+        renderState->matrixRowW = 0;
+        renderState->matrixWz = 0;
+        renderState->matrixWw = 0x3f800000;
         return 0;
     }
 }

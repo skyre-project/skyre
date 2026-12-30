@@ -10,7 +10,7 @@ namespace {
 // Struct_140df5550_unk28: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140df5550_unk28 {
     unsigned char _pad_0[0x38];
-    char* unk38;  // 38
+    char* bindData;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140df5550_unk28) == 0x40, "Struct_140df5550_unk28 layout");
 }
@@ -46,7 +46,7 @@ namespace {
 // Struct_140df5550_v1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140df5550_v1 {
     unsigned char _pad_0[0x10];
-    Struct_140df5550_v1_unk10* unk10;   // 10
+    Struct_140df5550_v1_unk10* loadStates;   // 10  src: GUESS (medium)
     void* unk18;                        // 18
     unsigned char _pad_20[0x10];
     void* unk30;  // 30
@@ -77,7 +77,7 @@ namespace {
 struct Struct_140df5550_v14 {
     Struct_140df5550_unk00* unk00;  // 00
     unsigned char _pad_8[0x38];
-    Struct_140df5550_v14_unk40* unk40;  // 40
+    Struct_140df5550_v14_unk40* loadData;  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140df5550_v14) == 0x48, "Struct_140df5550_v14 layout");
 }
@@ -132,7 +132,7 @@ extern "C" long long sub_140df5550(GFxMovieImageLoadTask* self) {
             r.j = 1;
         else
             r.j = 0;
-        char* o = loadData->unk10->unk20;
+        char* o = loadData->loadStates->unk20;
         pimage = (*(char* (**)(void*, Req*))(*(char**)o + 8))(o, &r);
         if (pimage) {
             char* resourceMemory = (*(char* (**)(char*, int, int))(*(char**)pimageHeap + 0x50))(pimageHeap, 0x38, 0);
@@ -150,17 +150,17 @@ extern "C" long long sub_140df5550(GFxMovieImageLoadTask* self) {
         Struct_140df5550_v14* unk20 = (Struct_140df5550_v14*)self->unk20;
         char* o2 = (char*)self->unk30;
         int v13 = (*(int (**)(char*))(*(char**)o2 + 0x30))(o2);
-        GFxMovieDataDef_LoadTaskData_InitImageFileMovie((char*)unk20->unk40, v13, pres, true);
+        GFxMovieDataDef_LoadTaskData_InitImageFileMovie((char*)unk20->loadData, v13, pres, true);
         Struct_140df5550_v14* object = (Struct_140df5550_v14*)self->unk20;
-        int unk50 = object->unk40->unk50;
-        char* unk38 = ((Struct_140df5550_unk28*)self->unk28)->unk38;
+        int unk50 = object->loadData->unk50;
+        char* unk38 = ((Struct_140df5550_unk28*)self->unk28)->bindData;
         int imageHeight = (*(int (**)(char*))(object->unk00)->unk70)((char*)object);
         sub_140d82b90(unk38, (char*)(size_t)(unsigned)imageHeight, (char*)(size_t)(unsigned)unk50);
         newState = 0x302;
     } else {
         newState = 4;
     }
-    long long result = GFxMovieDefImpl_BindTaskData_SetBindState(((Struct_140df5550_unk28*)self->unk28)->unk38, newState);
+    long long result = GFxMovieDefImpl_BindTaskData_SetBindState(((Struct_140df5550_unk28*)self->unk28)->bindData, newState);
     if (pimage)
         result = GRefCountNTSImpl_Release(pimage);
     if (builtinImage)

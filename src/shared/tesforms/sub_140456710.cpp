@@ -15,7 +15,7 @@ namespace {
 // Struct_140456710_i_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140456710_i_2 {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140456710_i_2) == 0x18, "Struct_140456710_i_2 layout");
 }
@@ -24,7 +24,7 @@ namespace {
 // Struct_140456710_cand: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140456710_cand {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140456710_cand) == 0x18, "Struct_140456710_cand layout");
 }
@@ -43,7 +43,7 @@ namespace {
 // Struct_140456710_prev_head: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140456710_prev_head {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140456710_prev_head) == 0x18, "Struct_140456710_prev_head layout");
 }
@@ -59,7 +59,7 @@ struct Opaque_140456710_self;
 namespace {
 // Struct_140456710_bucket: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140456710_bucket {
-    unsigned long long unk00;           // 00
+    unsigned long long key;           // 00  src: GUESS (medium)
     void* unk08;                        // 08
     Struct_140456710_i* next;          // 10  src: GUESS (low)
 };
@@ -69,7 +69,7 @@ static_assert(sizeof(Struct_140456710_bucket) == 0x18, "Struct_140456710_bucket 
 namespace {
 // Struct_140456710_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140456710_node {
-    void* unk00;                        // 00
+    void* key;                        // 00  src: GUESS (medium)
     void* unk08;                        // 08
     Struct_140456710_node* next;       // 10  src: GUESS (medium)
 };
@@ -105,7 +105,7 @@ extern "C" char sub_140456710(Opaque_140456710_self* table /* src: GUESS (medium
         if (bucket->next) {
             Struct_140456710_node* node = (Struct_140456710_node*)&((Struct_140456710_new_node_el*)nodes)[(hash & (unsigned)(self_->unk04 - 1))];  // src: GUESS (medium)
             do {
-                if (node->unk00 == (void*)key_ptr->data) {
+                if (node->key == (void*)key_ptr->data) {
                     node->unk08 = value_ptr->unk00;
                     return 1;
                 }
@@ -123,13 +123,13 @@ extern "C" char sub_140456710(Opaque_140456710_self* table /* src: GUESS (medium
                 idx = (unsigned)mask & (idx - 1);
                 self_->unk0C = idx;
                 cand = (Struct_140456710_cand*)&((Struct_140456710_new_node_el*)nodes)[idx];
-                if (cand->unk10)
+                if (cand->next)
                     cand = (Struct_140456710_cand*)new_node;
                 new_node = (Struct_140456710_new_node*)cand;
             } while (!cand);
             self_->unk08 = free_count - 1;
             unsigned key_buf[14];  // src: GUESS (medium)
-            BSCRC32_CRC_8Bytes(key_buf, bucket->unk00);
+            BSCRC32_CRC_8Bytes(key_buf, bucket->key);
             Struct_140456710_prev_head* prev_head = (Struct_140456710_prev_head*)&((Struct_140456710_new_node_el*)nodes)[(key_buf[0] & (unsigned)(self_->unk04 - 1))];  // src: GUESS (medium)
             if ((char*)bucket == (char*)prev_head) {
                 char* next = (char*)bucket->next;  // src: GUESS (medium)
@@ -139,11 +139,11 @@ extern "C" char sub_140456710(Opaque_140456710_self* table /* src: GUESS (medium
                 *(char**)&bucket->next = (char*)new_node;
             } else {
                 Struct_140456710_i_2* i;  // src: GUESS (medium)
-                for (i = (Struct_140456710_i_2*)prev_head->unk10; (char*)i != (char*)bucket; i = (Struct_140456710_i_2*)i->unk10)
+                for (i = (Struct_140456710_i_2*)prev_head->next; (char*)i != (char*)bucket; i = (Struct_140456710_i_2*)i->next)
                     prev_head = (Struct_140456710_prev_head*)i;
                 *(__m128i*)new_node = *(__m128i*)bucket;
                 *(void**)&new_node->next = bucket->next;
-                prev_head->unk10 = (char*)new_node;
+                prev_head->next = (char*)new_node;
                 char* head = (char*)self_->unk10;  // src: GUESS (medium)
                 BSFixedString_ctor_b1040(bucket, key_ptr);
                 bucket->unk08 = value_ptr->unk00;

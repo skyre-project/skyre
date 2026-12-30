@@ -11,7 +11,7 @@ namespace {
 // Struct_1405f8e60_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405f8e60_self {
     unsigned char _pad_0[0x48];
-    unsigned char unk48[0x8];  // 48  src: SHAPE (embedded object: address only)
+    unsigned char responseQueue[0x8];  // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405f8e60_self) == 0x50, "Struct_1405f8e60_self layout");
 }
@@ -20,11 +20,11 @@ namespace {
 // Struct_1405f8e60_response: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405f8e60_response {
     void* unk00;                        // 00
-    int unk08;                          // 08
-    int unk0C;                          // 0C
-    int unk10;                          // 10
+    int useCount;                          // 08  src: GUESS (medium)
+    int weakCount;                          // 0C  src: GUESS (medium)
+    int requestId;                          // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
-    void* unk18;                        // 18
+    void* name;                        // 18  src: GUESS (medium)
     int unk20;                          // 20
     unsigned char _pad_24[0x4];
     int requestType;  // 28  src: GUESS (low)
@@ -34,7 +34,7 @@ struct Struct_1405f8e60_response {
     void* unk38;                        // 38
     int unk40;                          // 40
     unsigned char _pad_44[0x4];
-    unsigned char unk48[0x1];  // 48 only its address is used: extent unknown
+    unsigned char strings[0x1];  // 48 only its address is used: extent unknown  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405f8e60_response) == 0x50, "Struct_1405f8e60_response layout");
 }
@@ -81,21 +81,21 @@ extern "C" void sub_1405f8e60(Struct_1405f8e60_self* self /* src: GUESS (medium)
     char* refPtr;  // src: GUESS (medium) -- response + 0x10, handed out as a ref
     void* refPair[2];  // src: GUESS (medium) -- {refPtr, response} pair for sub_1405f7ea0
     if (request) {
-        request->unk08 = 1;
-        request->unk0C = 1;
+        request->useCount = 1;
+        request->weakCount = 1;
         request->unk00 = std_Ref_count_obj_BNETRequester_StringListRequestResponse_vftable;
-        request->unk10 = *(int*)srcRequest;
-        request->unk18 = 0;
+        request->requestId = *(int*)srcRequest;
+        request->name = 0;
         request->unk20 = 0;
-        BSString_Set_0d710(&request->unk18, name, 0);
+        BSString_Set_0d710(&request->name, name, 0);
         response->requestType = requestType;
         response->unk38 = 0;
         response->unk40 = 0;
-        BSTArray_BSString_ctor(&response->unk48, srcRef);
+        BSTArray_BSString_ctor(&response->strings, srcRef);
     } else {
         response = 0;
     }
-    refPtr = (char*)&response->unk10;
+    refPtr = (char*)&response->requestId;
     guard.p = (char*)response;
     response->unk30 = srcRequest->unk18;
     response->unk34 = srcRequest->unk1C;
@@ -105,10 +105,10 @@ extern "C" void sub_1405f8e60(Struct_1405f8e60_self* self /* src: GUESS (medium)
     refPair[0] = 0;
     refPair[1] = 0;
     if (response) {
-        _InterlockedIncrement((volatile long*)&response->unk08);
-        refPtr = (char*)&response->unk10;
+        _InterlockedIncrement((volatile long*)&response->useCount);
+        refPtr = (char*)&response->requestId;
     }
     refPair[0] = refPtr;
     refPair[1] = response;
-    BNETRequester_QueueResponse(&self->unk48, refPair);
+    BNETRequester_QueueResponse(&self->responseQueue, refPair);
 }

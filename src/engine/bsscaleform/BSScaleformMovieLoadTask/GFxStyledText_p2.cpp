@@ -17,7 +17,7 @@ namespace {
 // Struct_140e3ea10_p: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140e3ea10_p {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e3ea10_p) == 0xC, "Struct_140e3ea10_p layout");
 }
@@ -56,9 +56,9 @@ static_assert(sizeof(Struct_140e3ea10_MfEndBound_f_raw) == 0xA, "Struct_140e3ea1
 namespace {
 // Struct_140e3ea10_dd: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e3ea10_dd {
-    unsigned long long unk00;  // 00
+    unsigned long long sizeAndFlags;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x4];
-    unsigned char unk0C[0x4];  // 0C  src: SHAPE (embedded object: address only)
+    unsigned char chars[0x4];  // 0C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e3ea10_dd) == 0x10, "Struct_140e3ea10_dd layout");
 }
@@ -66,12 +66,12 @@ namespace {
 // Struct_140e3ea10_pf: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e3ea10_pf {
     unsigned char _pad_0[0x10];
-    unsigned short unk10;               // 10
-    short unk12;                        // 12
-    short unk14;                        // 14
-    unsigned short unk16;               // 16
-    unsigned short unk18;               // 18
-    unsigned char unk1A;                // 1A
+    unsigned short blockIndent;               // 10  src: GUESS (medium)
+    short indent;                        // 12  src: GUESS (medium)
+    short leading;                        // 14  src: GUESS (medium)
+    unsigned short leftMargin;               // 16  src: GUESS (medium)
+    unsigned short rightMargin;               // 18  src: GUESS (medium)
+    unsigned char presentMask;                // 1A  src: GUESS (medium)
     unsigned char _pad_1B[0x1];
 };
 static_assert(sizeof(Struct_140e3ea10_pf) == 0x1C, "Struct_140e3ea10_pf layout");
@@ -80,7 +80,7 @@ namespace {
 // Struct_140e3ea10_fmtArr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e3ea10_fmtArr {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long count;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e3ea10_fmtArr) == 0x10, "Struct_140e3ea10_fmtArr layout");
 }
@@ -88,8 +88,8 @@ namespace {
 // Struct_140e3ea10_e: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e3ea10_e {
     unsigned char _pad_0[0x8];
-    long long unk08;                    // 08
-    void* unk10;                        // 10
+    long long length;                    // 08  src: GUESS (medium)
+    void* format;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e3ea10_e) == 0x18, "Struct_140e3ea10_e layout");
 }
@@ -97,14 +97,14 @@ namespace {
 // Struct_140e3ea10_fmt_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e3ea10_fmt_2 {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x20];          // 18  src: SHAPE (embedded object: address only)
-    unsigned char unk38[0x3];           // 38  src: SHAPE (embedded object: address only)
-    unsigned char unk3B;                // 3B
-    short unk3C;                        // 3C
-    unsigned short unk3E;               // 3E
-    unsigned char unk40;                // 40
+    unsigned char url[0x20];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char color[0x3];           // 38  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char alpha;                // 3B  src: GUESS (medium)
+    short letterSpacing;                        // 3C  src: GUESS (medium)
+    unsigned short fontSize;               // 3E  src: GUESS (medium)
+    unsigned char styleFlags;                // 40  src: GUESS (medium)
     unsigned char _pad_41[0x1];
-    unsigned char unk42;  // 42
+    unsigned char presentMask;  // 42  src: GUESS (medium)
     unsigned char _pad_43[0x1];
 };
 static_assert(sizeof(Struct_140e3ea10_fmt_2) == 0x44, "Struct_140e3ea10_fmt_2 layout");
@@ -112,8 +112,8 @@ static_assert(sizeof(Struct_140e3ea10_fmt_2) == 0x44, "Struct_140e3ea10_fmt_2 la
 namespace {
 // Struct_140e3ea10_list: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e3ea10_list {
-    void* unk00;                        // 00
-    int unk08;                          // 08
+    void* paragraphs;                        // 00  src: GUESS (medium)
+    int count;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140e3ea10_list) == 0x10, "Struct_140e3ea10_list layout");
@@ -122,9 +122,9 @@ namespace {
 // Struct_140e3ea10_fmt: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e3ea10_fmt {
     unsigned char _pad_0[0x28];
-    void* unk28;  // 28
+    void* imageDesc;  // 28  src: GUESS (medium)
     unsigned char _pad_30[0x12];
-    unsigned short unk42;  // 42
+    unsigned short presentMask;  // 42  src: GUESS (medium)
     unsigned char _pad_44[0x4];
 };
 static_assert(sizeof(Struct_140e3ea10_fmt) == 0x48, "Struct_140e3ea10_fmt layout");
@@ -133,17 +133,17 @@ namespace {
 // Struct_140e3ea10_img: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e3ea10_img {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x1C];
-    unsigned int unk28;                 // 28
-    unsigned int unk2C;                 // 2C
+    unsigned int width;                 // 28  src: GUESS (medium)
+    unsigned int height;                 // 2C  src: GUESS (medium)
     unsigned char _pad_30[0x18];
-    unsigned long long unk48;           // 48
-    unsigned long long unk50;           // 50
-    int unk58;                          // 58
-    int unk5C;                          // 5C
+    unsigned long long sourceName;           // 48  src: GUESS (medium)
+    unsigned long long imageId;           // 50  src: GUESS (medium)
+    int verticalSpace;                          // 58  src: GUESS (medium)
+    int horizontalSpace;                          // 5C  src: GUESS (medium)
     unsigned char _pad_60[0x4];
-    unsigned char unk64;  // 64
+    unsigned char alignment;  // 64  src: GUESS (medium)
     unsigned char _pad_65[0x3];
 };
 static_assert(sizeof(Struct_140e3ea10_img) == 0x68, "Struct_140e3ea10_img layout");
@@ -151,11 +151,11 @@ static_assert(sizeof(Struct_140e3ea10_img) == 0x68, "Struct_140e3ea10_img layout
 namespace {
 // Struct_140e3ea10_para: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e3ea10_para {
-    void* unk00;                        // 00
+    void* text;                        // 00  src: GUESS (medium)
     unsigned long long length;           // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    Struct_140e3ea10_pf* unk18;         // 18
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
+    Struct_140e3ea10_pf* paragraphFormat;         // 18  src: GUESS (medium)
+    unsigned char formatRuns[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e3ea10_para) == 0x28, "Struct_140e3ea10_para layout");
 }
@@ -331,32 +331,32 @@ struct Struct_140e405e0_a1 {
     unsigned char unk08[0x8];           // 08
     unsigned char unk10[0x8];           // 10
     unsigned char unk18[0x8];           // 18
-    unsigned char unk20[0x8];           // 20
-    unsigned char unk28[0x8];           // 28
-    unsigned char unk30[0x8];           // 30
-    unsigned char unk38[0x8];           // 38
-    unsigned char unk40[0x8];           // 40
+    unsigned char rangeList[0x8];           // 20  src: GUESS (medium)
+    unsigned char rangeArray[0x8];           // 28  src: GUESS (medium)
+    unsigned char rangeIndex[0x8];           // 30  src: GUESS (medium)
+    unsigned char owner[0x8];           // 38  src: GUESS (medium)
+    unsigned char position[0x8];           // 40  src: GUESS (medium)
 };
 }
 namespace {
 // Struct_140e405e0_ranges_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140e405e0_ranges_el {
-    unsigned char unk00[0x8];           // 00
-    unsigned char unk08[0x10];          // 08
+    unsigned char startIndex[0x8];           // 00  src: GUESS (medium)
+    unsigned char length[0x10];          // 08  src: GUESS (medium)
 };
 }
 namespace {
 // Struct_140e405e0_iter_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140e405e0_iter_el {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x10];  // 08
+    unsigned char length[0x10];  // 08  src: GUESS (medium)
 };
 }
 namespace {
 // Struct_140e405e0_iter: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140e405e0_iter {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08
+    unsigned char count[0x8];  // 08  src: GUESS (medium)
 };
 }
 struct IntervalRangeArray;
@@ -364,7 +364,7 @@ namespace {
 // Struct_140e405e0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e405e0_self {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char formatRanges[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e405e0_self) == 0x28, "Struct_140e405e0_self layout");
 }
@@ -428,15 +428,15 @@ void** GFxStyledText::GetHtml(void** outStr /* src: GUESS (medium) */) {
     long long idx = 0;
 
     for (;;) {
-        if (!list || idx < 0 || idx >= (long long)list->unk08)
+        if (!list || idx < 0 || idx >= (long long)list->count)
             break;
         ++counter;
-        Struct_140e3ea10_para* para = (Struct_140e3ea10_para*)((char**)list->unk00)[idx];
+        Struct_140e3ea10_para* para = (Struct_140e3ea10_para*)((char**)list->paragraphs)[idx];
         if (counter == last) {
             u64 len = para->length;
             if (len == 0)
                 goto next;
-            uint16_t* t = (uint16_t*)para->unk00;
+            uint16_t* t = (uint16_t*)para->text;
             u64 li = len - 1;
             uint16_t* p = (t && li < len) ? t + li : nullptr;
             if (*p == 0)
@@ -446,24 +446,24 @@ void** GFxStyledText::GetHtml(void** outStr /* src: GUESS (medium) */) {
         }
         {
             Put(sb, "<TEXTFORMAT");
-            Struct_140e3ea10_pf* pf = para->unk18;
-            if (pf->unk1A & 4)
-                FmtLong(sb, " INDENT=\"{0}\"", pf->unk12);
-            if (pf->unk1A & 2) {
-                unsigned v = pf->unk10;
+            Struct_140e3ea10_pf* pf = para->paragraphFormat;
+            if (pf->presentMask & 4)
+                FmtLong(sb, " INDENT=\"{0}\"", pf->indent);
+            if (pf->presentMask & 2) {
+                unsigned v = pf->blockIndent;
                 FmtU(sb, " BLOCKINDENT=\"{0}\"", &v);
             }
-            if (pf->unk1A & 0x10) {
-                unsigned v = pf->unk16;
+            if (pf->presentMask & 0x10) {
+                unsigned v = pf->leftMargin;
                 FmtU(sb, " LEFTMARGIN=\"{0}\"", &v);
             }
-            if (pf->unk1A & 0x20) {
-                unsigned v = pf->unk18;
+            if (pf->presentMask & 0x20) {
+                unsigned v = pf->rightMargin;
                 FmtU(sb, " RIGHTMARGIN=\"{0}\"", &v);
             }
-            if (pf->unk1A & 8)
-                FmtLong(sb, " LEADING=\"{0}\"", pf->unk14);
-            if (pf->unk1A & 0x40) {
+            if (pf->presentMask & 8)
+                FmtLong(sb, " LEADING=\"{0}\"", pf->leading);
+            if (pf->presentMask & 0x40) {
                 Put(sb, " TABSTOPS=\"");
                 uint32_t cnt;
                 uint32_t* stops = GFxTextParagraphFormat_GetTabStops(pf, &cnt);
@@ -479,9 +479,9 @@ void** GFxStyledText::GetHtml(void** outStr /* src: GUESS (medium) */) {
                 Put(sb, "\"");
             }
             Put(sb, "><");
-            Put(sb, (*(uint16_t*)&pf->unk1A & 0x8080) == 0x8080 ? "LI" : "P");
+            Put(sb, (*(uint16_t*)&pf->presentMask & 0x8080) == 0x8080 ? "LI" : "P");
             Put(sb, " ALIGN=\"");
-            switch ((*(uint16_t*)&pf->unk1A >> 9) & 3) {
+            switch ((*(uint16_t*)&pf->presentMask >> 9) & 3) {
             case 0:
                 Put(sb, "LEFT");
                 break;
@@ -500,8 +500,8 @@ void** GFxStyledText::GetHtml(void** outStr /* src: GUESS (medium) */) {
             RunIt it;
             it.length = 0;
             char fontOpen = 0;
-            it.fmtArr0 = (char*)&para->unk20;
-            it.fmtArr = (char*)&para->unk20;
+            it.fmtArr0 = (char*)&para->formatRuns;
+            it.fmtArr = (char*)&para->formatRuns;
             it.text = nullptr;
             it.index = 0;
             it.fmt = nullptr;
@@ -517,20 +517,20 @@ void** GFxStyledText::GetHtml(void** outStr /* src: GUESS (medium) */) {
                         long long fi = it.fi;
                         u64 pos;
                         uint16_t* text;
-                        if (fi >= 0 && (u64)fi < ((Struct_140e3ea10_fmtArr*)it.fmtArr)->unk08) {
+                        if (fi >= 0 && (u64)fi < ((Struct_140e3ea10_fmtArr*)it.fmtArr)->count) {
                             Struct_140e3ea10_e* e = &((Struct_140e3ea10_e*)(*(char**)it.fmtArr))[fi];
                             u64 start = *(u64*)e;
                             pos = it.pos;
                             text = *(uint16_t**)it.para;
                             if (pos >= start) {
                                 r = (RunIt*)GFxTextParagraph_StyledTextRun_Set((long long*)&it, (long long)(text + start), start,
-                                                                               e->unk08, e->unk10);
+                                                                               e->length, e->format);
                                 goto have_run;
                             }
                             it.length = start - pos;
                         } else {
                             pos = it.pos;
-                            it.length = ((Struct_140e3ea10_fmtArr*)it.para)->unk08 - pos;
+                            it.length = ((Struct_140e3ea10_fmtArr*)it.para)->count - pos;
                             text = *(uint16_t**)it.para;
                         }
                         int* old = it.fmt;
@@ -545,11 +545,11 @@ void** GFxStyledText::GetHtml(void** outStr /* src: GUESS (medium) */) {
                         Struct_140e3ea10_fmt* fmt = (Struct_140e3ea10_fmt*)r->fmt;
                         // Ptr<ImageDesc> img = format has image ? format->pImage : null (temporary AddRef/Release)
                         Struct_140e3ea10_img* img;
-                        if (fmt->unk42 & 0x200) {
-                            char* p = (char*)fmt->unk28;
+                        if (fmt->presentMask & 0x200) {
+                            char* p = (char*)fmt->imageDesc;
                             if (p) {
-                                ++((Struct_140e3ea10_p*)p)->unk08;
-                                p = (char*)fmt->unk28;
+                                ++((Struct_140e3ea10_p*)p)->refCount;
+                                p = (char*)fmt->imageDesc;
                             }
                             img = (Struct_140e3ea10_img*)p;
                             if (p)
@@ -559,29 +559,29 @@ void** GFxStyledText::GetHtml(void** outStr /* src: GUESS (medium) */) {
                         }
 
                         if (img) {
-                            ++img->unk08;
+                            ++img->refCount;
                             if (HasUrl((char*)r->fmt))
-                                FmtStr(sb, "<A HREF=\"{0}\">", (char*)((Struct_140e3ea10_fmt_2*)r->fmt)->unk18);
+                                FmtStr(sb, "<A HREF=\"{0}\">", (char*)((Struct_140e3ea10_fmt_2*)r->fmt)->url);
                             Put(sb, "<IMG SRC=\"");
-                            Struct_140e3ea10_dd* dd = (Struct_140e3ea10_dd*)((u64)img->unk48 & ~3ULL);
-                            Scaleform_StringBuffer_AppendString((long long*)sb, &dd->unk0C, (u64)dd->unk00 & 0x7fffffffffffffffULL);
+                            Struct_140e3ea10_dd* dd = (Struct_140e3ea10_dd*)((u64)img->sourceName & ~3ULL);
+                            Scaleform_StringBuffer_AppendString((long long*)sb, &dd->chars, (u64)dd->sizeAndFlags & 0x7fffffffffffffffULL);
                             Put(sb, "\"");
-                            if (uint32_t w = img->unk28) {
+                            if (uint32_t w = img->width) {
                                 unsigned v = w / 20;
                                 FmtU(sb, " WIDTH=\"{0}\"", &v);
                             }
-                            if (uint32_t h = img->unk2C) {
+                            if (uint32_t h = img->height) {
                                 unsigned v = h / 20;
                                 FmtU(sb, " HEIGHT=\"{0}\"", &v);
                             }
-                            if (int vs = img->unk58)
+                            if (int vs = img->verticalSpace)
                                 FmtLong(sb, " VSPACE=\"{0}\"", vs / 20);
-                            if (int hs = img->unk5C)
+                            if (int hs = img->horizontalSpace)
                                 FmtLong(sb, " HSPACE=\"{0}\"", hs / 20);
-                            if (*(u64*)((u64)img->unk50 & ~3ULL) & 0x7fffffffffffffffULL)
-                                FmtStr(sb, " ID=\"{0}\"", (char*)&img->unk50);
+                            if (*(u64*)((u64)img->imageId & ~3ULL) & 0x7fffffffffffffffULL)
+                                FmtStr(sb, " ID=\"{0}\"", (char*)&img->imageId);
                             Put(sb, " ALIGN=\"");
-                            switch (img->unk64) {
+                            switch (img->alignment) {
                             case 0:
                                 Put(sb, "baseline");
                                 break;
@@ -612,27 +612,27 @@ void** GFxStyledText::GetHtml(void** outStr /* src: GUESS (medium) */) {
                         }
                         if (emit) {
                             Put(sb, "<FONT");
-                            if (((Struct_140e3ea10_fmt_2*)r->fmt)->unk42 & 4) {
+                            if (((Struct_140e3ea10_fmt_2*)r->fmt)->presentMask & 4) {
                                 Struct_140cfea00* face = (Struct_140cfea00*)GFxTextFormat_GetFontList((char*)r->fmt);
                                 FmtStr(sb, " FACE=\"{0}\"", (char*)face);
                             }
-                            if (((Struct_140e3ea10_fmt_2*)r->fmt)->unk42 & 8) {
-                                float sz = (float)(int)((Struct_140e3ea10_fmt_2*)r->fmt)->unk3E / 20.0f;
+                            if (((Struct_140e3ea10_fmt_2*)r->fmt)->presentMask & 8) {
+                                float sz = (float)(int)((Struct_140e3ea10_fmt_2*)r->fmt)->fontSize / 20.0f;
                                 unsigned v = (unsigned)(long long)sz;
                                 FmtU(sb, " SIZE=\"{0}\"", &v);
                             }
-                            if (((Struct_140e3ea10_fmt_2*)r->fmt)->unk42 & 1)
-                                FmtHex(sb, " COLOR=\"#{0:X:.6}\"", *(uint32_t*)((Struct_140e3ea10_fmt_2*)r->fmt)->unk38 & 0xffffff);
-                            if (((Struct_140e3ea10_fmt_2*)r->fmt)->unk42 & 2) {
-                                float ls = (float)(int)((Struct_140e3ea10_fmt_2*)r->fmt)->unk3C / 20.0f;
+                            if (((Struct_140e3ea10_fmt_2*)r->fmt)->presentMask & 1)
+                                FmtHex(sb, " COLOR=\"#{0:X:.6}\"", *(uint32_t*)((Struct_140e3ea10_fmt_2*)r->fmt)->color & 0xffffff);
+                            if (((Struct_140e3ea10_fmt_2*)r->fmt)->presentMask & 2) {
+                                float ls = (float)(int)((Struct_140e3ea10_fmt_2*)r->fmt)->letterSpacing / 20.0f;
                                 FmtDouble(sb, " LETTERSPACING=\"{0}\"", ls);
                             }
-                            if (*(uint16_t*)&((Struct_140e3ea10_fmt_2*)r->fmt)->unk42 & 0x400) {
-                                alpha = ((Struct_140e3ea10_fmt_2*)r->fmt)->unk3B;
+                            if (*(uint16_t*)&((Struct_140e3ea10_fmt_2*)r->fmt)->presentMask & 0x400) {
+                                alpha = ((Struct_140e3ea10_fmt_2*)r->fmt)->alpha;
                                 FmtU(sb, " ALPHA=\"#{0:X:.2}\"", &alpha);
                             }
                             {
-                                char kern = (((Struct_140e3ea10_fmt_2*)r->fmt)->unk40 >> 3) & 1;
+                                char kern = (((Struct_140e3ea10_fmt_2*)r->fmt)->styleFlags >> 3) & 1;
                                 Sink s;
                                 MsgFmt f;
                                 MfBegin(f, s, sb, " KERNING=\"{0:sw:1:0}\"");
@@ -643,12 +643,12 @@ void** GFxStyledText::GetHtml(void** outStr /* src: GUESS (medium) */) {
                             fontOpen = 1;
                         }
                         if (HasUrl((char*)r->fmt))
-                            FmtStr(sb, "<A HREF=\"{0}\">", (char*)((Struct_140e3ea10_fmt_2*)r->fmt)->unk18);
-                        if (((Struct_140e3ea10_fmt_2*)r->fmt)->unk40 & 1)
+                            FmtStr(sb, "<A HREF=\"{0}\">", (char*)((Struct_140e3ea10_fmt_2*)r->fmt)->url);
+                        if (((Struct_140e3ea10_fmt_2*)r->fmt)->styleFlags & 1)
                             Put(sb, "<B>");
-                        if (((Struct_140e3ea10_fmt_2*)r->fmt)->unk40 & 2)
+                        if (((Struct_140e3ea10_fmt_2*)r->fmt)->styleFlags & 2)
                             Put(sb, "<I>");
-                        if (((Struct_140e3ea10_fmt_2*)r->fmt)->unk40 & 4)
+                        if (((Struct_140e3ea10_fmt_2*)r->fmt)->styleFlags & 4)
                             Put(sb, "<U>");
                         if (r->fmt)
                             ++*r->fmt;
@@ -686,11 +686,11 @@ void** GFxStyledText::GetHtml(void** outStr /* src: GUESS (medium) */) {
                         }
                     }
                     if (r->fmt) {
-                        if (((Struct_140e3ea10_fmt_2*)r->fmt)->unk40 & 4)
+                        if (((Struct_140e3ea10_fmt_2*)r->fmt)->styleFlags & 4)
                             Put(sb, "</U>");
-                        if (((Struct_140e3ea10_fmt_2*)r->fmt)->unk40 & 2)
+                        if (((Struct_140e3ea10_fmt_2*)r->fmt)->styleFlags & 2)
                             Put(sb, "</I>");
-                        if (((Struct_140e3ea10_fmt_2*)r->fmt)->unk40 & 1)
+                        if (((Struct_140e3ea10_fmt_2*)r->fmt)->styleFlags & 1)
                             Put(sb, "</B>");
                         if (HasUrl((char*)r->fmt))
                             Put(sb, "</A>");
@@ -698,32 +698,32 @@ void** GFxStyledText::GetHtml(void** outStr /* src: GUESS (medium) */) {
 
                 advance: {
                     long long fi = it.fi;
-                    if (fi < 0 || (u64)fi >= ((Struct_140e3ea10_fmtArr*)it.fmtArr)->unk08) {
-                        it.pos = ((Struct_140e3ea10_fmtArr*)it.para)->unk08;
+                    if (fi < 0 || (u64)fi >= ((Struct_140e3ea10_fmtArr*)it.fmtArr)->count) {
+                        it.pos = ((Struct_140e3ea10_fmtArr*)it.para)->count;
                     } else {
                         Struct_140e3ea10_e* e = &((Struct_140e3ea10_e*)(*(char**)it.fmtArr))[fi];
                         u64 start = *(u64*)e;
                         if (it.pos < start) {
                             it.pos = start;
                         } else {
-                            it.pos += e->unk08;
-                            if (it.fi < *(long long*)&((Struct_140e3ea10_fmtArr*)it.fmtArr)->unk08)
+                            it.pos += e->length;
+                            if (it.fi < *(long long*)&((Struct_140e3ea10_fmtArr*)it.fmtArr)->count)
                                 ++it.fi;
                         }
                     }
                 }
-                } while (it.pos < ((Struct_140e3ea10_fmtArr*)it.para)->unk08);
+                } while (it.pos < ((Struct_140e3ea10_fmtArr*)it.para)->count);
                 if (fontOpen)
                     Put(sb, "</FONT>");
             }
             Put(sb, "</");
-            Put(sb, (*(uint16_t*)&pf->unk1A & 0x8080) == 0x8080 ? "LI" : "P");
+            Put(sb, (*(uint16_t*)&pf->presentMask & 0x8080) == 0x8080 ? "LI" : "P");
             Put(sb, "></TEXTFORMAT>");
             ReleaseFmt(cur);
             ReleaseFmt(it.fmt);
         }
     next:
-        idx = idx >= *(long long*)&list->unk08 ? idx : idx + 1;
+        idx = idx >= *(long long*)&list->count ? idx : idx + 1;
     }
 
     GString_ctor_fc6f0(outStr, sb);  // src: GUESS (low)
@@ -752,23 +752,23 @@ long long* GFxStyledText::GetIteratorAt(long long* iter /* src: GUESS (medium) *
     *(ll*)&((Struct_140e405e0_a1*)iter)->unk08[0] = 0;
     *(ll*)&((Struct_140e405e0_a1*)iter)->unk10[0] = 0;
     *(ll*)&((Struct_140e405e0_a1*)iter)->unk18[0] = 0;
-    *(ll*)&((Struct_140e405e0_a1*)iter)->unk20[0] = (ll)&self->unk20;
-    GRangeDataArray_GetIteratorByNearestIndex((IntervalRangeArray*)&self->unk20, iter + 5, (void*)target);  // src: GUESS (low)
-    *(ll*)&((Struct_140e405e0_a1*)iter)->unk38[0] = (ll)self;
-    *(ll*)&((Struct_140e405e0_a1*)iter)->unk40[0] = 0;
-    unsigned long long rangeIdx = *(ll*)&((Struct_140e405e0_a1*)iter)->unk30[0];  // src: GUESS (medium) current range index
-    if (-1 < (ll)rangeIdx && rangeIdx < (unsigned long long)((ll*)*(ll*)&((Struct_140e405e0_a1*)iter)->unk28[0])[1]) {
-        ll ranges = *(ll*)*(ll*)&((Struct_140e405e0_a1*)iter)->unk28[0];  // src: GUESS (medium) range array base
-        ll rangeStart = *(ll*)&((Struct_140e405e0_ranges_el*)ranges)[rangeIdx].unk00[0];  // src: GUESS (medium) range start
+    *(ll*)&((Struct_140e405e0_a1*)iter)->rangeList[0] = (ll)&self->formatRanges;
+    GRangeDataArray_GetIteratorByNearestIndex((IntervalRangeArray*)&self->formatRanges, iter + 5, (void*)target);  // src: GUESS (low)
+    *(ll*)&((Struct_140e405e0_a1*)iter)->owner[0] = (ll)self;
+    *(ll*)&((Struct_140e405e0_a1*)iter)->position[0] = 0;
+    unsigned long long rangeIdx = *(ll*)&((Struct_140e405e0_a1*)iter)->rangeIndex[0];  // src: GUESS (medium) current range index
+    if (-1 < (ll)rangeIdx && rangeIdx < (unsigned long long)((ll*)*(ll*)&((Struct_140e405e0_a1*)iter)->rangeArray[0])[1]) {
+        ll ranges = *(ll*)*(ll*)&((Struct_140e405e0_a1*)iter)->rangeArray[0];  // src: GUESS (medium) range array base
+        ll rangeStart = *(ll*)&((Struct_140e405e0_ranges_el*)ranges)[rangeIdx].startIndex[0];  // src: GUESS (medium) range start
         if (rangeStart <= target) {
-            if (rangeStart - 1 + *(ll*)&((Struct_140e405e0_ranges_el*)ranges)[rangeIdx].unk08[0] < target) {
+            if (rangeStart - 1 + *(ll*)&((Struct_140e405e0_ranges_el*)ranges)[rangeIdx].length[0] < target) {
                 if (rangeStart < target) {
-                    *(ll*)&((Struct_140e405e0_a1*)iter)->unk40[0] = rangeStart;
-                    *(ll*)&((Struct_140e405e0_a1*)iter)->unk40[0] = *(ll*)&((Struct_140e405e0_iter_el*)(*(ll*)*(ll*)&((Struct_140e405e0_a1*)iter)->unk28[0]))[*(ll*)&((Struct_140e405e0_a1*)iter)->unk30[0]].unk08[0] + rangeStart;
-                    if (*(ll*)&((Struct_140e405e0_a1*)iter)->unk30[0] < *(ll*)&((Struct_140e405e0_iter*)*(ll*)&((Struct_140e405e0_a1*)iter)->unk28[0])->unk08[0]) *(ll*)&((Struct_140e405e0_a1*)iter)->unk30[0] = *(ll*)&((Struct_140e405e0_a1*)iter)->unk30[0] + 1;
+                    *(ll*)&((Struct_140e405e0_a1*)iter)->position[0] = rangeStart;
+                    *(ll*)&((Struct_140e405e0_a1*)iter)->position[0] = *(ll*)&((Struct_140e405e0_iter_el*)(*(ll*)*(ll*)&((Struct_140e405e0_a1*)iter)->rangeArray[0]))[*(ll*)&((Struct_140e405e0_a1*)iter)->rangeIndex[0]].length[0] + rangeStart;
+                    if (*(ll*)&((Struct_140e405e0_a1*)iter)->rangeIndex[0] < *(ll*)&((Struct_140e405e0_iter*)*(ll*)&((Struct_140e405e0_a1*)iter)->rangeArray[0])->count[0]) *(ll*)&((Struct_140e405e0_a1*)iter)->rangeIndex[0] = *(ll*)&((Struct_140e405e0_a1*)iter)->rangeIndex[0] + 1;
                 }
             } else {
-                *(ll*)&((Struct_140e405e0_a1*)iter)->unk40[0] = rangeStart;
+                *(ll*)&((Struct_140e405e0_a1*)iter)->position[0] = rangeStart;
             }
         }
     }

@@ -60,14 +60,14 @@ struct Struct_release_ref_1407ba7e0_a0 {
 namespace {
 // Struct_1407bb190_d: the fields this code uses; src: SHAPE (11 accesses, class not known)
 struct Struct_1407bb190_d {
-    float unk00;                        // 00
-    float unk04;                        // 04
-    float unk08;                        // 08
+    float positionX;                        // 00  src: GUESS (medium)
+    float positionY;                        // 04  src: GUESS (medium)
+    float positionZ;                        // 08  src: GUESS (medium)
     unsigned int unk0C;                 // 0C
     unsigned int unk10;                 // 10
     unsigned int unk14;                 // 14
-    float unk18;                        // 18
-    float unk1C;                        // 1C
+    float radius;                        // 18  src: GUESS (medium)
+    float radiusSquared;                        // 1C  src: GUESS (medium)
     unsigned int unk20;                 // 20
 };
 }
@@ -101,12 +101,12 @@ namespace {
 // Struct_1407bb190_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407bb190_ref {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int formFlags;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0xC];
-    unsigned char unk20[0x34];          // 20  src: SHAPE (embedded object: address only)
-    float unk54;                        // 54
-    float unk58;                        // 58
-    float unk5C;                        // 5C
+    unsigned char refCounter[0x34];          // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    float positionX;                        // 54  src: GUESS (medium)
+    float positionY;                        // 58  src: GUESS (medium)
+    float positionZ;                        // 5C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407bb190_ref) == 0x60, "Struct_1407bb190_ref layout");
 }
@@ -445,7 +445,7 @@ char* FleePackage::CreateAvoidNodeArray() {
     while (cur != end) {
         Struct_1407bb190_ref* ref = 0;  // src: GUESS (medium)
         BSPointerHandleManagerInterface_GetSmartPointer(cur, (char**)&ref);
-        if (!ref || ((ref->unk10 >> 0xB) & 1) ||
+        if (!ref || ((ref->formFlags >> 0xB) & 1) ||
             ((TESObjectREFR*)ref)->IsDead(0)) {
             char* base = (char*)this->avoidRefs.data;
             long long handleIdx = ((long long)cur - (long long)base) >> 2;  // src: GUESS (medium)
@@ -481,8 +481,8 @@ char* FleePackage::CreateAvoidNodeArray() {
                     if (newCount >= (unsigned)recIndex) {
                         char* d = (char*)recArr->unk00;  // src: GUESS (low)
                         unsigned long long o = 9 * recIndex;
-                        *(unsigned long long*)&((Struct_1407bb190_d*)(&((unsigned int*)d)[o]))->unk00 = 0;
-                        *(unsigned long long*)&((Struct_1407bb190_d*)(&((unsigned int*)d)[o]))->unk08 = 0;
+                        *(unsigned long long*)&((Struct_1407bb190_d*)(&((unsigned int*)d)[o]))->positionX = 0;
+                        *(unsigned long long*)&((Struct_1407bb190_d*)(&((unsigned int*)d)[o]))->positionZ = 0;
                         *(unsigned long long*)&((Struct_1407bb190_d*)(&((unsigned int*)d)[o]))->unk10 = 0;
                     }
                 } else {
@@ -498,24 +498,24 @@ char* FleePackage::CreateAvoidNodeArray() {
                 }
             }
             if (store) recArr->unk10 = newCount;
-            float x = ref->unk54;
-            float y = ref->unk58;
-            float z = ref->unk5C;
+            float x = ref->positionX;
+            float y = ref->positionY;
+            float z = ref->positionZ;
             float radiusSq = radius * radius;  // src: GUESS (high)
             float maxR2 = (radiusSq > 100.0f) ? radiusSq : 100.0f;  // src: GUESS (medium)
             char* d = (char*)recArr->unk00;  // src: GUESS (low)
             unsigned long long o = 9 * recIndex;
-            ((Struct_1407bb190_d*)(&((unsigned int*)d)[o]))->unk00 = x;
-            ((Struct_1407bb190_d*)(&((unsigned int*)d)[o]))->unk04 = y;
-            ((Struct_1407bb190_d*)(&((unsigned int*)d)[o]))->unk08 = z;
+            ((Struct_1407bb190_d*)(&((unsigned int*)d)[o]))->positionX = x;
+            ((Struct_1407bb190_d*)(&((unsigned int*)d)[o]))->positionY = y;
+            ((Struct_1407bb190_d*)(&((unsigned int*)d)[o]))->positionZ = z;
             *(unsigned long long*)&((Struct_1407bb190_d*)(&((unsigned int*)d)[o]))->unk0C = 0;
             ((Struct_1407bb190_d*)(&((unsigned int*)d)[o]))->unk14 = 0;
-            ((Struct_1407bb190_d*)(&((unsigned int*)d)[o]))->unk18 = radius;
-            ((Struct_1407bb190_d*)(&((unsigned int*)d)[o]))->unk1C = maxR2;
+            ((Struct_1407bb190_d*)(&((unsigned int*)d)[o]))->radius = radius;
+            ((Struct_1407bb190_d*)(&((unsigned int*)d)[o]))->radiusSquared = maxR2;
             ((Struct_1407bb190_d*)(&((unsigned int*)d)[o]))->unk20 = 0;
         }
         if (ref) {
-            NiRefObject* refCtrl = (NiRefObject*)&ref->unk20;  // src: GUESS (low)
+            NiRefObject* refCtrl = (NiRefObject*)&ref->refCounter;  // src: GUESS (low)
             if ((_InterlockedExchangeAdd((volatile long*)&refCtrl->_refCount, -1) - 1 & 0x3FF) == 0)
                 refCtrl->DeleteThis();
         }

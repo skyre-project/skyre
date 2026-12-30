@@ -9,7 +9,7 @@
 namespace {
 // Struct_140c70790_unk10_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c70790_unk10_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char handle[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char _pad_8[0x8];
 };
 static_assert(sizeof(Struct_140c70790_unk10_el) == 0x10, "Struct_140c70790_unk10_el layout");
@@ -27,20 +27,20 @@ static_assert(sizeof(Struct_140c70790_self_unk10) == 0x18, "Struct_140c70790_sel
 namespace {
 // Struct_140c70790_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c70790_self {
-    long long unk00;                     // 00
-    int unk08;                           // 08
-    int unk0C;                           // 0C
-    Struct_140c70790_self_unk10* unk10;  // 10
-    int unk18;                           // 18
-    unsigned int unk1C;                  // 1C
+    long long entries;                     // 00  src: GUESS (medium)
+    int count;                           // 08  src: GUESS (medium)
+    int hashMask;                           // 0C  src: GUESS (medium)
+    Struct_140c70790_self_unk10* handles;  // 10  src: GUESS (medium)
+    int handleCount;                           // 18  src: GUESS (medium)
+    unsigned int handleCapacity;                  // 1C  src: GUESS (medium)
     void* listener;                         // 20  src: GUESS (low)
-    long long unk28;                     // 28
-    int unk30;                           // 30
-    unsigned int unk34;                  // 34
-    long long unk38;                     // 38
-    int unk40;                           // 40
-    unsigned int unk44;                  // 44
-    unsigned char unk48[0x8];            // 48  src: SHAPE (embedded object: address only)
+    long long objects;                     // 28  src: GUESS (low)
+    int objectCount;                           // 30  src: GUESS (low)
+    unsigned int objectCapacity;                  // 34  src: GUESS (low)
+    long long classes;                     // 38  src: GUESS (low)
+    int classCount;                           // 40  src: GUESS (low)
+    unsigned int classCapacity;                  // 44  src: GUESS (low)
+    unsigned char stringMap[0x8];            // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c70790_self) == 0x50, "Struct_140c70790_self layout");
 }
@@ -55,30 +55,30 @@ extern "C" int hkMapBase_hkDataObject_Handle_int_HandleOps_insert(void* self, vo
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_140c70790(Struct_140c70790_self* table /* src: GUESS (medium) */, void* listener /* name src: FO4_PDB */) {
     Struct_140c70790_self* self = table;
-    self->unk0C = -1;
-    self->unk00 = 0;
-    self->unk08 = 0;
+    self->hashMask = -1;
+    self->entries = 0;
+    self->count = 0;
     _ReadWriteBarrier();
-    self->unk10 = 0;
-    self->unk18 = 0;
-    self->unk1C = 0x80000000;
+    self->handles = 0;
+    self->handleCount = 0;
+    self->handleCapacity = 0x80000000;
     _ReadWriteBarrier();
     self->listener = listener;
-    self->unk28 = 0;
-    self->unk30 = 0;
+    self->objects = 0;
+    self->objectCount = 0;
     _ReadWriteBarrier();
-    self->unk34 = 0x80000000;
-    self->unk38 = 0;
-    self->unk40 = 0;
+    self->objectCapacity = 0x80000000;
+    self->classes = 0;
+    self->classCount = 0;
     _ReadWriteBarrier();
-    self->unk44 = 0x80000000;
-    hkCachedHashMap_ctor_b5560((void**)&self->unk48);
-    if (self->unk18 == ((int)self->unk1C & 0x3fffffff))
-        hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&self->unk10, 0x10);
-    char* unk00 = (char*)((Struct_140c70790_unk10_el*)self->unk10)[(long long)self->unk18].unk00;
+    self->classCapacity = 0x80000000;
+    hkCachedHashMap_ctor_b5560((void**)&self->stringMap);
+    if (self->handleCount == ((int)self->handleCapacity & 0x3fffffff))
+        hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&self->handles, 0x10);
+    char* unk00 = (char*)((Struct_140c70790_unk10_el*)self->handles)[(long long)self->handleCount].handle;
     if (unk00)
         _mm_storeu_si128((__m128i*)unk00, _mm_setzero_si128());
-    ++self->unk18;
+    ++self->handleCount;
     __m128i zeroKey = _mm_setzero_si128();
     hkMapBase_hkDataObject_Handle_int_HandleOps_insert(self, hkContainerHeapAllocator_s_alloc, (unsigned long long*)&zeroKey, 0);
     return table;

@@ -16,7 +16,7 @@ namespace {
 // Struct_140acdd80_unk48: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140acdd80_unk48 {
     unsigned char _pad_0[0x50];
-    long long unk50;  // 50
+    long long characterSetup;  // 50  src: GUESS (low)
 };
 }
 
@@ -24,7 +24,7 @@ namespace {
 // Struct_140acdd80_trackHeader: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140acdd80_trackHeader {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10
+    unsigned char rootRotation[0x8];  // 10  src: GUESS (low)
 };
 }
 
@@ -32,9 +32,9 @@ namespace {
 // Struct_140acdd80_v15: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140acdd80_v15 {
     unsigned char _pad_0[0x4];
-    int unk04;  // 04
+    int trackCount;  // 04  src: GUESS (medium)
     unsigned char _pad_8[0x2A];
-    short unk32;  // 32
+    short boneCount;  // 32  src: GUESS (medium)
 };
 }
 
@@ -42,7 +42,7 @@ namespace {
 // Struct_140acdd80_x50: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140acdd80_x50 {
     unsigned char _pad_0[0x20];
-    long long unk20;  // 20
+    long long skeleton;  // 20  src: GUESS (medium)
 };
 }
 
@@ -50,7 +50,7 @@ namespace {
 // Struct_140acdd80_unk50: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140acdd80_unk50 {
     unsigned char _pad_0[0x34];
-    short unk34;  // 34
+    short poseOffset;  // 34  src: GUESS (medium)
 };
 }
 
@@ -75,7 +75,7 @@ namespace {
 struct Struct_140acdd80_v4 {
     unsigned char _pad_0[0x10];
     unsigned char unk10[0x4];           // 10  src: SHAPE (embedded object: address only)
-    short unk14;                        // 14
+    short headerOffset;                        // 14  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140acdd80_v4) == 0x16, "Struct_140acdd80_v4 layout");
 }
@@ -84,12 +84,12 @@ namespace {
 // Struct_140acdd80_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140acdd80_a2 {
     unsigned char _pad_0[0x48];
-    void* unk48;                        // 48
+    void* context;                        // 48  src: GUESS (low)
     void* outputPtr;                        // 50  src: GUESS (low)
     unsigned char _pad_58[0x8];
-    void* unk60;  // 60
+    void* scratchBuffer;  // 60  src: GUESS (low)
     unsigned char _pad_68[0x12];
-    char unk7A;  // 7A
+    char shouldCopyPose;  // 7A  src: GUESS (low)
     unsigned char _pad_7B[0x5];
 };
 static_assert(sizeof(Struct_140acdd80_a2) == 0x80, "Struct_140acdd80_a2 layout");
@@ -99,9 +99,9 @@ namespace {
 // Struct_140acdd80_v17: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140acdd80_v17 {
     unsigned char _pad_0[0x30];
-    int unk30;  // 30
+    int boneCount;  // 30  src: GUESS (medium)
     unsigned char _pad_34[0x4];
-    void* unk38;  // 38
+    void* referencePose;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140acdd80_v17) == 0x40, "Struct_140acdd80_v17 layout");
 }
@@ -110,12 +110,12 @@ namespace {
 // Struct_140acdd80_v28: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140acdd80_v28 {
     unsigned char _pad_0[0x4];
-    int unk04;  // 04
+    int trackCount;  // 04  src: GUESS (medium)
     unsigned char _pad_8[0xC];
     short unk14;  // 14
     unsigned char _pad_16[0x1C];
-    short unk32;                        // 32
-    short unk34;                        // 34
+    short boneCount;                        // 32  src: GUESS (medium)
+    short poseOffset;                        // 34  src: GUESS (medium)
     unsigned char _pad_36[0x2];
 };
 static_assert(sizeof(Struct_140acdd80_v28) == 0x38, "Struct_140acdd80_v28 layout");
@@ -153,22 +153,22 @@ __forceinline __m128 NormVec(__m128 v5) {
 extern "C" __int64 sub_140acdd80(hkbBehaviorGraph* self, Struct_140acdd80_a2* object /* src: GUESS (low) */) {
     __int64* unk50 = (long long*)object->outputPtr;
     Struct_140acdd80_v4* trackHeader = (Struct_140acdd80_v4*)*unk50;
-    __int64 unk14 = trackHeader->unk14;
-    __m128 rootVec = *(__m128*)&((Struct_140acdd80_trackHeader*)((char*)trackHeader + unk14))->unk10[0];
-    *(__m128*)&((Struct_140acdd80_trackHeader*)((char*)trackHeader + unk14))->unk10[0] = NormVec(rootVec);
+    __int64 unk14 = trackHeader->headerOffset;
+    __m128 rootVec = *(__m128*)&((Struct_140acdd80_trackHeader*)((char*)trackHeader + unk14))->rootRotation[0];
+    *(__m128*)&((Struct_140acdd80_trackHeader*)((char*)trackHeader + unk14))->rootRotation[0] = NormVec(rootVec);
 
     long long* output = (long long*)object->outputPtr;
     int numBones;
-    if (((Struct_140acdd80_v15*)(*output))->unk04 <= 2)
+    if (((Struct_140acdd80_v15*)(*output))->trackCount <= 2)
         numBones = 0;
     else
-        numBones = ((Struct_140acdd80_v15*)(*output))->unk32;
-    Struct_140acdd80_v17* skeleton = (Struct_140acdd80_v17*)*(__int64*)&((Struct_140acdd80_x50*)(*(__int64*)&((Struct_140acdd80_unk48*)(*(__int64*)object->unk48))->unk50))->unk20;
+        numBones = ((Struct_140acdd80_v15*)(*output))->boneCount;
+    Struct_140acdd80_v17* skeleton = (Struct_140acdd80_v17*)*(__int64*)&((Struct_140acdd80_x50*)(*(__int64*)&((Struct_140acdd80_unk48*)(*(__int64*)object->context))->characterSetup))->skeleton;
 
     if (numBones > 0) {
-        hkbGeneratorOutput_FillMissingBones((char*)output, (char*)skeleton->unk38);
+        hkbGeneratorOutput_FillMissingBones((char*)output, (char*)skeleton->referencePose);
         int cnt = numBones;
-        char* p = (char*)(*(long long*)object->outputPtr) + ((Struct_140acdd80_unk50*)(*(long long*)object->outputPtr))->unk34 + 0x10;
+        char* p = (char*)(*(long long*)object->outputPtr) + ((Struct_140acdd80_unk50*)(*(long long*)object->outputPtr))->poseOffset + 0x10;
         do {
             __m128 w = *(__m128*)p;
             *(__m128*)p = NormVec(w);
@@ -177,28 +177,28 @@ extern "C" __int64 sub_140acdd80(hkbBehaviorGraph* self, Struct_140acdd80_a2* ob
         } while (cnt);
     }
 
-    if (object->unk7A && numBones) {
+    if (object->shouldCopyPose && numBones) {
         __int64* outputPtr = (long long*)object->outputPtr;
         Struct_140acdd80_v28* reloadedHeader = (Struct_140acdd80_v28*)*outputPtr;
-        int unk30 = skeleton->unk30;
-        int numPoses = (reloadedHeader->unk04 <= 2) ? 0 : reloadedHeader->unk32;
-        char* srcPose = (char*)((__int64)reloadedHeader + reloadedHeader->unk34);
-        char* dstPose = (char*)hkbCharacter_accessPoseLocal((char*)*(long long*)object->unk48);
+        int unk30 = skeleton->boneCount;
+        int numPoses = (reloadedHeader->trackCount <= 2) ? 0 : reloadedHeader->boneCount;
+        char* srcPose = (char*)((__int64)reloadedHeader + reloadedHeader->poseOffset);
+        char* dstPose = (char*)hkbCharacter_accessPoseLocal((char*)*(long long*)object->context);
         hkString_memCpy(dstPose, srcPose, (char*)(__int64)(0x30 * numPoses));
         if (unk30 != numPoses) {
-            char* unk38 = (char*)skeleton->unk38;
-            char* localPose = (char*)hkbCharacter_accessPoseLocal((char*)*(long long*)object->unk48);
+            char* unk38 = (char*)skeleton->referencePose;
+            char* localPose = (char*)hkbCharacter_accessPoseLocal((char*)*(long long*)object->context);
             hkString_memCpy((char*)ARRAY_ELEMENT(Struct_hkbBehaviorGraph_rootGenerator_el_2, localPose, numPoses), (char*)ARRAY_ELEMENT(Struct_hkbBehaviorGraph_rootGenerator_el_2, unk38, numPoses), (char*)(__int64)(0x30 * (unk30 - numPoses)));
         }
     }
 
-    Struct_140acdd80_result* result = (Struct_140acdd80_result*)object->unk48;
+    Struct_140acdd80_result* result = (Struct_140acdd80_result*)object->context;
     result->unk08 = 0;
-    char* unk60 = (char*)object->unk60;
+    char* unk60 = (char*)object->scratchBuffer;
     if (unk60) {
         hkMemoryRouter* Value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         result = (Struct_140acdd80_result*)hkMemoryAllocator_SizedHeaderFree((char*)Value->heap, unk60);
-        object->unk60 = 0;
+        object->scratchBuffer = 0;
     }
     return (__int64)result;
 }

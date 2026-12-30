@@ -26,9 +26,9 @@ namespace {
 // Struct_1412bdf10_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412bdf10_a1 {
     Struct_1412bdf10_a1_unk00* unk00;   // 00
-    char* unk08;                        // 08
+    char* pageSources;                        // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int pageSourceCount;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1412bdf10_a1) == 0x20, "Struct_1412bdf10_a1 layout");
@@ -38,14 +38,14 @@ namespace {
 // Struct_1412bdf10_v7: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412bdf10_v7 {
     Struct_1412bdf10_unk00* unk00;      // 00
-    int unk08;                          // 08
-    int unk0C;                          // 0C
-    unsigned char unk10[0x58];          // 10  src: SHAPE (embedded object: address only)
-    void* unk68;                        // 68
-    char* unk70;                        // 70
-    unsigned int unk78;                 // 78
+    int refCount;                          // 08  src: GUESS (medium)
+    int weakRefCount;                          // 0C  src: GUESS (medium)
+    unsigned char contentQuery[0x58];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    void* lastRequest;                        // 68  src: GUESS (medium)
+    char* requests;                        // 70  src: GUESS (medium)
+    unsigned int requestCapacity;                 // 78  src: GUESS (medium)
     unsigned char _pad_7C[0x4];
-    unsigned int unk80;  // 80
+    unsigned int requestCount;  // 80  src: GUESS (medium)
     unsigned char _pad_84[0x4];
 };
 static_assert(sizeof(Struct_1412bdf10_v7) == 0x88, "Struct_1412bdf10_v7 layout");
@@ -55,7 +55,7 @@ namespace {
 // Struct_1412bdf10_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412bdf10_v8 {
     unsigned char _pad_0[0x58];
-    unsigned long long unk58;  // 58
+    unsigned long long queryHandle;  // 58  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1412bdf10_v8) == 0x60, "Struct_1412bdf10_v8 layout");
 }
@@ -114,19 +114,19 @@ extern "C" unsigned long long sub_1412bdf10(Struct_1412bdf10_a1* self /* src: GU
             refCountObj = (Struct_1412bdf10_v7*)std_Ref_count_obj_BSPlatform_BNet_ContentQuery_ctor(memory, buffer, &functionRef, &queryFlag, &queryKind);
         else
             refCountObj = 0;
-        unk10 = (Struct_1412bdf10_v8*)&refCountObj->unk10;
+        unk10 = (Struct_1412bdf10_v8*)&refCountObj->contentQuery;
         if (copy) {
             char* r = (copy != buffer) ? (char*)1 : (char*)0;
             (*(void (**)(void*, void*))(*(char**)copy + 0x20))(copy, r);
             copy = 0;
         }
         index = 0;
-        if (self->unk18) {
+        if (self->pageSourceCount) {
             do {
-                void* pageSource = *(void**)(self->unk08 + 8 * (unsigned long long)index);
+                void* pageSource = *(void**)(self->pageSources + 8 * (unsigned long long)index);
                 if (refCountObj) {
-                    _InterlockedIncrement((volatile long*)&refCountObj->unk08);
-                    unk10 = (Struct_1412bdf10_v8*)&refCountObj->unk10;
+                    _InterlockedIncrement((volatile long*)&refCountObj->refCount);
+                    unk10 = (Struct_1412bdf10_v8*)&refCountObj->contentQuery;
                 }
                 paramsStorage[0] = std_Func_impl_no_alloc_lambda_bd4587c5bcdedc284e65124eb2a89b37_void_BSPlatform_BNetResult_unsigned_int64_BSTAr;
                 paramsStorage[1] = unk10;
@@ -136,21 +136,21 @@ extern "C" unsigned long long sub_1412bdf10(Struct_1412bdf10_a1* self /* src: GU
                 // retail: lea rax, [0x1417e16e8] -> functor vtable, reset to 0x1417e1408 after the call (the three
                 // vtables were rotated: the callback object's 0x141ade9b0 stood in for the allocator functor)
                 allocSlots[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-                allocSlots[1] = &refCountObj->unk70;
-                slotIndex = BSTArrayBase_AddUninitialized(&refCountObj->unk80, (IAllocatorFunctor*)allocSlots, refCountObj->unk78, 8u);
+                allocSlots[1] = &refCountObj->requests;
+                slotIndex = BSTArrayBase_AddUninitialized(&refCountObj->requestCount, (IAllocatorFunctor*)allocSlots, refCountObj->requestCapacity, 8u);
                 allocSlots[0] = BSTArrayBase_IAllocatorFunctor_vftable;
                 if (slotIndex != 0xFFFFFFFFu)
-                    *(void**)(refCountObj->unk70 + 8 * (unsigned long long)slotIndex) = unk68;
-                refCountObj->unk68 = unk68;
+                    *(void**)(refCountObj->requests + 8 * (unsigned long long)slotIndex) = unk68;
+                refCountObj->lastRequest = unk68;
                 ++index;
-            } while (index < self->unk18);
+            } while (index < self->pageSourceCount);
             callbackWords = a2;
         }
-        unk58 = unk10->unk58;
+        unk58 = unk10->queryHandle;
         if (refCountObj) {
-            if (_InterlockedExchangeAdd((volatile long*)&refCountObj->unk08, -1) == 1) {
+            if (_InterlockedExchangeAdd((volatile long*)&refCountObj->refCount, -1) == 1) {
                 ((void (*)(void*))((void**)refCountObj->unk00)[0])(refCountObj);
-                if (_InterlockedExchangeAdd((volatile long*)&refCountObj->unk0C, -1) == 1)
+                if (_InterlockedExchangeAdd((volatile long*)&refCountObj->weakRefCount, -1) == 1)
                     (*(void (**)(void*))(refCountObj->unk00)->unk08)(refCountObj);
             }
         }

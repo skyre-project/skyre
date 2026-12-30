@@ -17,24 +17,24 @@ static_assert(sizeof(Struct_140e9d5d0_a1_2) == 0x610, "Struct_140e9d5d0_a1_2 lay
 namespace {
 // Struct_140e9d5d0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e9d5d0_a1 {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long textureSize;                    // 00  src: GUESS (medium)
+    long long textureCount;                    // 08  src: GUESS (medium)
     long long unk10;                    // 10
     int unk18;                          // 18
     unsigned char _pad_1C[0x4];
-    long long unk20;                    // 20
-    long long unk28;                    // 28
-    long long unk30;                    // 30
-    long long unk38;                    // 38
-    long long unk40;                    // 40
-    long long unk48;                    // 48
-    long long unk50;                    // 50
-    long long unk58;                    // 58
+    long long pendingGlyphCount;                    // 20  src: GUESS (medium)
+    long long pendingPageCount;                    // 28  src: GUESS (medium)
+    long long pendingPageCapacity;                    // 30  src: GUESS (low)
+    long long pendingPages;                    // 38  src: GUESS (medium)
+    long long updateRects;                    // 40  src: GUESS (medium)
+    long long updateRectCount;                    // 48  src: GUESS (medium)
+    long long updateRectCapacity;                    // 50  src: GUESS (medium)
+    long long firstTexture;                    // 58  src: GUESS (low)
     long long unk60;                    // 60
-    long long unk68;                    // 68
-    int unk70;                          // 70
+    long long firstHandlerOwner;                    // 68  src: GUESS (low)
+    int firstTextureIndex;                          // 70  src: GUESS (low)
     unsigned char _pad_74[0x4];
-    int unk78;  // 78
+    int firstPendingCount;  // 78  src: GUESS (low)
     unsigned char _pad_7C[0x4];
     long long unk80;                    // 80
     long long unk88;                    // 88
@@ -258,14 +258,14 @@ struct Struct_140e9d5d0_a1 {
     long long unk568;                   // 568
     int unk570;                         // 570
     unsigned char _pad_574[0x4];
-    long long unk578;                   // 578
+    long long knockOutCopy;                   // 578  src: GUESS (medium)
     long long unk580;                   // 580
     long long unk588;                   // 588
     long long unk590;                   // 590
     long long unk598;                   // 598
     long long unk5A0;                   // 5A0
     long long unk5A8;                   // 5A8
-    int unk5B0;                         // 5B0
+    int curveTolerance;                         // 5B0  src: GUESS (low)
     int unk5B4;                         // 5B4
     long long unk5B8;                   // 5B8
     long long unk5C0;                   // 5C0
@@ -283,9 +283,9 @@ struct Struct_140e9d5d0_a1 {
     int unk614;                         // 614
     char unk618;                        // 618
     unsigned char _pad_619[0x7];
-    unsigned char unk620[0x1A0];        // 620  src: SHAPE (embedded object: address only)
-    unsigned char unk7C0[0x200];        // 7C0  src: SHAPE (embedded object: address only)
-    int unk9C0;                         // 9C0
+    unsigned char rasterizer[0x1A0];        // 620  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char levelTables[0x200];        // 7C0  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    int glyphFitter;                         // 9C0  src: GUESS (medium)
     unsigned char _pad_9C4[0x4];
     long long unk9C8;                   // 9C8
     long long unk9D0;                   // 9D0
@@ -309,7 +309,7 @@ struct Struct_140e9d5d0_a1 {
     long long unkA60;                   // A60
     long long unkA68;                   // A68
     unsigned char _pad_A70[0x18];
-    long long unkA88;                   // A88
+    long long slotQueue;                   // A88  src: GUESS (medium)
     long long unkA90;                   // A90
     long long unkA98;                   // A98
     int unkAA0;                         // AA0
@@ -320,13 +320,13 @@ struct Struct_140e9d5d0_a1 {
     unsigned char _pad_ABC[0x4];
     long long unkAC0;                   // AC0
     long long unkAC8;                   // AC8
-    long long unkAD0;                   // AD0
-    long long unkAD8;                   // AD8
+    long long slotListHead;                   // AD0  src: GUESS (medium)
+    long long firstSlot;                   // AD8  src: GUESS (medium)
     int unkAE0;                         // AE0
     unsigned char _pad_AE4[0x4];
-    unsigned char unkAE8[0x28];         // AE8  src: SHAPE (embedded object: address only)
-    long long unkB10;                   // B10
-    long long unkB18;                   // B18
+    unsigned char activeSlotsHead[0x28];         // AE8  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    long long firstActiveSlot;                   // B10  src: GUESS (low)
+    long long lastActiveSlot;                   // B18  src: GUESS (low)
     unsigned char _pad_B20[0x10];
     long long unkB30;                   // B30
     long long unkB38;                   // B38
@@ -350,19 +350,19 @@ extern "C" char vtbl_141a408a8[];
 extern "C" void sub_140e853c0(char* p);
 
 extern "C" char* sub_140e9d5d0(Struct_140e9d5d0_a1* self) {
-    self->unk00 = 0;  // found by the in-retail A/B test (tools/capture/abrun.py): retail clears +0/+8 first
-    self->unk08 = 0;
+    self->textureSize = 0;  // found by the in-retail A/B test (tools/capture/abrun.py): retail clears +0/+8 first
+    self->textureCount = 0;
     self->unk10 = 0;
     self->unk18 = 0;
-    self->unk20 = 0;
-    self->unk28 = 0;
-    self->unk30 = 0;
-    self->unk38 = 0;
-    self->unk40 = 0;
-    self->unk48 = 0;
-    self->unk50 = 0;
-    self->unk68 = 0;
-    self->unk70 = 0xffffffffu;
+    self->pendingGlyphCount = 0;
+    self->pendingPageCount = 0;
+    self->pendingPageCapacity = 0;
+    self->pendingPages = 0;
+    self->updateRects = 0;
+    self->updateRectCount = 0;
+    self->updateRectCapacity = 0;
+    self->firstHandlerOwner = 0;
+    self->firstTextureIndex = 0xffffffffu;
     self->unk60 = (long long)vtbl_141a408a8;
     self->unk88 = (long long)vtbl_141a408a8;
     self->unk90 = 0;
@@ -461,14 +461,14 @@ extern "C" char* sub_140e9d5d0(Struct_140e9d5d0_a1* self) {
     self->unk560 = 0;
     self->unk568 = 0;
     self->unk570 = 0;
-    self->unk578 = 0;
+    self->knockOutCopy = 0;
     self->unk580 = 0;
     self->unk588 = 0;
     self->unk590 = 0;
     self->unk598 = 0;
     self->unk5A0 = 0;
     self->unk5A8 = 0;
-    self->unk5B0 = 0x3f800000;
+    self->curveTolerance = 0x3f800000;
     self->unk5B4 = 0x3d800000;
     self->unk5B8 = 0;
     self->unk5C0 = 0;
@@ -485,9 +485,9 @@ extern "C" char* sub_140e9d5d0(Struct_140e9d5d0_a1* self) {
     *(long long*)((Struct_140e9d5d0_a1_2*)self)->unk60C = 0x3f800000;
     self->unk614 = 0;
     self->unk618 = 0;
-    sub_140e853c0((char*)&self->unk620);
+    sub_140e853c0((char*)&self->rasterizer);
     {
-        unsigned char* p = (unsigned char*)&self->unk7C0;
+        unsigned char* p = (unsigned char*)&self->levelTables;
         for (unsigned i = 0; i < 0x100; ++i) {
             p[-0x100] = (unsigned char)(int)floorf((float)i * 0.47632316f);
             float curveValue = (float)i * 0.050139282f;
@@ -495,7 +495,7 @@ extern "C" char* sub_140e9d5d0(Struct_140e9d5d0_a1* self) {
             p[0xff] = (unsigned char)(int)floorf(curveValue);
         }
     }
-    self->unk9C0 = 0x400;
+    self->glyphFitter = 0x400;
     self->unk9C8 = 0;
     self->unk9D0 = 0;
     self->unk9D8 = 0;
@@ -517,7 +517,7 @@ extern "C" char* sub_140e9d5d0(Struct_140e9d5d0_a1* self) {
     self->unkA58 = 0;
     self->unkA60 = 0;
     self->unkA68 = 0;
-    self->unkA88 = 0xa;
+    self->slotQueue = 0xa;
     self->unkA90 = 0;
     self->unkA98 = 0;
     self->unkAA0 = 0;
@@ -526,11 +526,11 @@ extern "C" char* sub_140e9d5d0(Struct_140e9d5d0_a1* self) {
     self->unkAB8 = 0x7f;
     self->unkAC0 = 0;
     self->unkAC8 = (long long)&self->unkAA8;
-    self->unkAD0 = (long long)&self->unkAD0;
-    self->unkAD8 = (long long)&self->unkAD0;
+    self->slotListHead = (long long)&self->slotListHead;
+    self->firstSlot = (long long)&self->slotListHead;
     self->unkAE0 = 0;
-    self->unkB10 = (long long)&self->unkAE8;
-    self->unkB18 = (long long)&self->unkAE8;
+    self->firstActiveSlot = (long long)&self->activeSlotsHead;
+    self->lastActiveSlot = (long long)&self->activeSlotsHead;
     self->unkB30 = 0;
     self->unkB38 = 0;
     self->unkB40 = 0x7f;
@@ -543,8 +543,8 @@ extern "C" char* sub_140e9d5d0(Struct_140e9d5d0_a1* self) {
     self->unkB78 = 0;
     self->unkB80 = 0;
     self->unkB88 = 0;
-    self->unk58 = 0;
-    self->unk78 = 0;
+    self->firstTexture = 0;
+    self->firstPendingCount = 0;
     self->unk80 = 0;
     self->unkA0 = 0;
     self->unkA8 = 0;

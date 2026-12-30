@@ -12,7 +12,7 @@ namespace {
 // Struct_14110ba80_mgr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14110ba80_mgr {
     unsigned char _pad_0[0x140];
-    unsigned char unk140[0x8];  // 140  src: SHAPE (embedded object: address only)
+    unsigned char criticalSection[0x8];  // 140  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14110ba80_mgr) == 0x148, "Struct_14110ba80_mgr layout");
 }
@@ -21,7 +21,7 @@ namespace {
 // Struct_14110ba80_v26: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14110ba80_v26 {
     unsigned char _pad_0[0x140];
-    unsigned char unk140[0x8];  // 140  src: SHAPE (embedded object: address only)
+    unsigned char criticalSection[0x8];  // 140  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14110ba80_v26) == 0x148, "Struct_14110ba80_v26 layout");
 }
@@ -72,8 +72,8 @@ namespace {
 // Struct_14110ba80_v39: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14110ba80_v39 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;                 // 10
-    int unk14;                          // 14
+    unsigned int dataOffset;                 // 10  src: GUESS (medium)
+    int commandBytes;                          // 14  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14110ba80_v39) == 0x18, "Struct_14110ba80_v39 layout");
 }
@@ -81,7 +81,7 @@ static_assert(sizeof(Struct_14110ba80_v39) == 0x18, "Struct_14110ba80_v39 layout
 namespace {
 // Struct_14110ba80_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14110ba80_a1 {
-    unsigned long long unk00;  // 00
+    unsigned long long world;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0xA8];
     unsigned long long unkB0;           // B0
     unsigned int unkB8;                 // B8
@@ -110,18 +110,18 @@ static_assert(sizeof(Struct_14110ba80_a1) == 0x158, "Struct_14110ba80_a1 layout"
 namespace {
 // Struct_14110ba80_a3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14110ba80_a3 {
-    unsigned char unk00;  // 00
+    unsigned char jobType;  // 00  src: GUESS (medium)
     unsigned char _pad_1[0x17];
     void* unk18;  // 18
     unsigned char _pad_20[0x10];
-    unsigned long long unk30;           // 30
-    unsigned short unk38;               // 38
-    unsigned short unk3A;               // 3A
+    unsigned long long resultHeader;           // 30  src: GUESS (low)
+    unsigned short slotIndex;               // 38  src: GUESS (medium)
+    unsigned short batchCount;               // 3A  src: GUESS (medium)
     unsigned char _pad_3C[0x4];
-    void* unk40;  // 40
+    void* batches;  // 40  src: GUESS (medium)
     unsigned char _pad_48[0x18];
-    void* unk60;                        // 60
-    unsigned short unk68;               // 68
+    void* cacheInfo;                        // 60  src: GUESS (low)
+    unsigned short lastBatchBytes;               // 68  src: GUESS (low)
     unsigned char _pad_6A[0x6];
 };
 static_assert(sizeof(Struct_14110ba80_a3) == 0x70, "Struct_14110ba80_a3 layout");
@@ -282,7 +282,7 @@ extern "C" uint64_t sub_14110ba80(Struct_14110ba80_a1* sectorHeader /* src: GUES
 
     sub_14110c3a0((char*)&f.v105);
 
-    uint8_t unk00 = oldJob->unk00;
+    uint8_t unk00 = oldJob->jobType;
     float max_val = kFloat_3p40282e38;
     f.v107_1 = &f.v99;
     f.v101 = _mm_setzero_si128();
@@ -295,21 +295,21 @@ extern "C" uint64_t sub_14110ba80(Struct_14110ba80_a1* sectorHeader /* src: GUES
         cache.val = 0;
         cache.ptr = nullptr;
         if (unk00 == 0xF) {
-            cache.ptr = (uint64_t*)oldJob->unk60;
+            cache.ptr = (uint64_t*)oldJob->cacheInfo;
             cache.val = *cache.ptr;
             cache.flag = 0;
         }
         f.v98 = (int32_t*)oldJob->unk18;
         RecordTimer("TtNarrowPhase");
 
-        uint32_t unk3A = oldJob->unk3A;
-        uint64_t* unk40 = (uint64_t*)oldJob->unk40;
+        uint32_t unk3A = oldJob->batchCount;
+        uint64_t* unk40 = (uint64_t*)oldJob->batches;
         int32_t remaining = (int32_t)unk3A - 1;
         HavokNarrowPhaseJob* havokNarrowPhaseJob = (HavokNarrowPhaseJob*)*unk40;
         int32_t unk68 = 0x3c0;
         int32_t elementBytes = 0x50 * havokNarrowPhaseJob->entrySizeBlocks;
         if (unk3A <= 1)
-            unk68 = oldJob->unk68;
+            unk68 = oldJob->lastBatchBytes;
         uint64_t elementsEnd = (uint64_t)havokNarrowPhaseJob + (int64_t)unk68;
         f.v97 = elementBytes;
         uint64_t copy = (int64_t)elementBytes + (uint64_t)havokNarrowPhaseJob;
@@ -328,7 +328,7 @@ extern "C" uint64_t sub_14110ba80(Struct_14110ba80_a1* sectorHeader /* src: GUES
             Struct_14110ba80_v26* unk150 = (Struct_14110ba80_v26*)threadContext->mgr;
             uint64_t unk18 = (unsigned long long)havokNarrowPhaseJob->bodyA;
             uint64_t unk20 = (unsigned long long)havokNarrowPhaseJob->unk20;
-            bool is_f = (oldJob->unk00 == 0xF);
+            bool is_f = (oldJob->jobType == 0xF);
             Struct_14110ba80_v91_ptr* v91_ptr = (Struct_14110ba80_v91_ptr*)((unk10 << 6) + f.f_m80 + 0x2750);
             f.v91 = (uint64_t)v91_ptr;
             f.f_m58 = v91_ptr->unk10;
@@ -347,7 +347,7 @@ extern "C" uint64_t sub_14110ba80(Struct_14110ba80_a1* sectorHeader /* src: GUES
                     obj, unk18, unk20, &f.v83, &f.v107_0);
             }
             if (*(float*)&f.v109_u != max_val) {
-                hkpMultiThreadedSimulation_addToiEventWithCriticalSectionLock((char*)unk150, (char*)&f.v107_0, havokNarrowPhaseJob, (LPCRITICAL_SECTION)&unk150->unk140);
+                hkpMultiThreadedSimulation_addToiEventWithCriticalSectionLock((char*)unk150, (char*)&f.v107_0, havokNarrowPhaseJob, (LPCRITICAL_SECTION)&unk150->criticalSection);
             }
             if (f.v102 != 0) {
                 uint32_t off = f.v105;
@@ -385,7 +385,7 @@ extern "C" uint64_t sub_14110ba80(Struct_14110ba80_a1* sectorHeader /* src: GUES
                     } else {
                         sum = *unk40;
                         if (remaining <= 0) {
-                            elementsEnd = sum + oldJob->unk68;
+                            elementsEnd = sum + oldJob->lastBatchBytes;
                         } else {
                             const char* p = (const char*)unk40[1];
                             _mm_prefetch(p, _MM_HINT_T0);
@@ -400,15 +400,15 @@ extern "C" uint64_t sub_14110ba80(Struct_14110ba80_a1* sectorHeader /* src: GUES
             threadContext = sectorHeader;
         } while (havokNarrowPhaseJob != 0);
 
-        uint64_t unk30 = oldJob->unk30;
+        uint64_t unk30 = oldJob->resultHeader;
         if (unk30 != 0) {
-            Struct_14110ba80_v39* commandSlot = (Struct_14110ba80_v39*)*(uint64_t*)(unk30 + 8LL * (int16_t)oldJob->unk38 + 0x20);
+            Struct_14110ba80_v39* commandSlot = (Struct_14110ba80_v39*)*(uint64_t*)(unk30 + 8LL * (int16_t)oldJob->slotIndex + 0x20);
             _mm_storeu_si128((__m128i*)commandSlot, f.v101);
             int32_t unk14 = f.v106;
             if (unk14 != 0) {
                 int32_t* srcCursor = (int32_t*)(f.buf105 + f.v105);
                 int32_t remainingQuads = unk14 >> 4;
-                uint8_t* dstCursorA = (uint8_t*)&commandSlot->unk10 + commandSlot->unk10;
+                uint8_t* dstCursorA = (uint8_t*)&commandSlot->dataOffset + commandSlot->dataOffset;
                 do {
                     int32_t elemOne = srcCursor[1];
                     dstCursorA += 0x10;
@@ -422,12 +422,12 @@ extern "C" uint64_t sub_14110ba80(Struct_14110ba80_a1* sectorHeader /* src: GUES
                     *(int32_t*)(dstCursorA - 0x08) = elemTwo;
                     *(int32_t*)(dstCursorA - 0x04) = elemThree;
                 } while (remainingQuads > 0);
-                commandSlot->unk14 = unk14;
+                commandSlot->commandBytes = unk14;
             }
         } else {
             if ((f.v101_i[0] | f.v101_i[1] | f.v101_i[2] | f.v101_i[3]) != 0 || f.v106 != 0) {
                 int32_t* stagingA = f.v98;
-                ((void(__fastcall*)(void*, void*))sub_140b58bc0)((void*)sectorHeader->unk00, stagingA);
+                ((void(__fastcall*)(void*, void*))sub_140b58bc0)((void*)sectorHeader->world, stagingA);
                 int32_t stagingB = f.v101_i[0];
                 if (stagingA[4] > stagingB)
                     stagingB = stagingA[4];
@@ -436,35 +436,35 @@ extern "C" uint64_t sub_14110ba80(Struct_14110ba80_a1* sectorHeader /* src: GUES
                 stagingA[6] += f.v101_i[2];
                 stagingA[7] += f.v101_i[3];
                 if (f.v106 != 0) {
-                    hkPhysicsCommandMachineProcess((void*)sectorHeader->unk00, f.buf105 + f.v105, f.v106);
+                    hkPhysicsCommandMachineProcess((void*)sectorHeader->world, f.buf105 + f.v105, f.v106);
                 }
-                ((void(__fastcall*)(void*, void*))sub_140b58c00)((void*)sectorHeader->unk00, stagingA);
+                ((void(__fastcall*)(void*, void*))sub_140b58c00)((void*)sectorHeader->world, stagingA);
             }
-            if (oldJob->unk00 == 0xF) {
+            if (oldJob->jobType == 0xF) {
                 if (cache.val != 0) {
                     TlsFreeBlock(cache.val, 0x200);
                     cache.val = 0;
                 }
-                TlsFreeBlock((uint64_t)oldJob->unk60, 0x10);
+                TlsFreeBlock((uint64_t)oldJob->cacheInfo, 0x10);
             }
         }
         RecordTimer("EtNarrowPhase");
     } else {
         RecordTimer("TtNarrowPhaseTOI");
-        bool is_14 = (oldJob->unk00 == 0x14);
+        bool is_14 = (oldJob->jobType == 0x14);
         cache.val = 0;
         cache.ptr = nullptr;
         if (is_14) {
-            cache.ptr = (uint64_t*)oldJob->unk60;
+            cache.ptr = (uint64_t*)oldJob->cacheInfo;
             cache.val = *cache.ptr;
             cache.flag = 0;
         }
         int32_t index = 0;
-        if (oldJob->unk3A != 0) {
+        if (oldJob->batchCount != 0) {
             uint64_t offset = 0;
             while (true) {
-                HavokNarrowPhaseJob* havokNarrowPhaseJob = (HavokNarrowPhaseJob*)*(uint64_t*)(offset + (uint64_t)oldJob->unk40);
-                uint8_t mode = *(uint8_t*)&oldJob->unk68;
+                HavokNarrowPhaseJob* havokNarrowPhaseJob = (HavokNarrowPhaseJob*)*(uint64_t*)(offset + (uint64_t)oldJob->batches);
+                uint8_t mode = *(uint8_t*)&oldJob->lastBatchBytes;
                 if (mode == 0) {
                     f.v91 = f.f_m80 + ((int64_t)(int8_t)havokNarrowPhaseJob->unk10 << 6) + 0x2750;
                 } else if (mode == 1) {
@@ -472,7 +472,7 @@ extern "C" uint64_t sub_14110ba80(Struct_14110ba80_a1* sectorHeader /* src: GUES
                 } else if (mode == 2) {
                     f.v91 = f.f_m80 + 0x2910;
                 }
-                bool cur_14 = (oldJob->unk00 == 0x14);
+                bool cur_14 = (oldJob->jobType == 0x14);
                 f.f_m58 = *(uint32_t*)(((int64_t)(int8_t)havokNarrowPhaseJob->unk10 << 6) + f.f_m80 + 0x2760);
                 f.v107_0 = f.v108;
                 f.v109_u = 0x7f7fffee;
@@ -490,7 +490,7 @@ extern "C" uint64_t sub_14110ba80(Struct_14110ba80_a1* sectorHeader /* src: GUES
                 }
                 if (*(float*)&f.v109_u != max_val) {
                     Struct_14110ba80_mgr* mgr = (Struct_14110ba80_mgr*)sectorHeader->mgr;
-                    hkpMultiThreadedSimulation_addToiEventWithCriticalSectionLock((char*)mgr, (char*)&f.v107_0, havokNarrowPhaseJob, (LPCRITICAL_SECTION)&mgr->unk140);
+                    hkpMultiThreadedSimulation_addToiEventWithCriticalSectionLock((char*)mgr, (char*)&f.v107_0, havokNarrowPhaseJob, (LPCRITICAL_SECTION)&mgr->criticalSection);
                 }
                 if (f.v102 != 0) {
                     uint32_t off = f.v105;
@@ -519,18 +519,18 @@ extern "C" uint64_t sub_14110ba80(Struct_14110ba80_a1* sectorHeader /* src: GUES
                     break;
                 ++index;
                 offset += 8;
-                if (index >= oldJob->unk3A)
+                if (index >= oldJob->batchCount)
                     break;
             }
         }
 
-        Struct_14110ba80_v39* commandSlotB = (Struct_14110ba80_v39*)*(uint64_t*)(oldJob->unk30 + 8LL * (int16_t)oldJob->unk38 + 0x20);
+        Struct_14110ba80_v39* commandSlotB = (Struct_14110ba80_v39*)*(uint64_t*)(oldJob->resultHeader + 8LL * (int16_t)oldJob->slotIndex + 0x20);
         _mm_storeu_si128((__m128i*)commandSlotB, f.v101);
         int32_t unk14 = f.v106;
         if (unk14 != 0) {
             int32_t* cursor = (int32_t*)(f.buf105 + f.v105);
             int32_t remaining = unk14 >> 4;
-            uint8_t* dstCursorB = (uint8_t*)&commandSlotB->unk10 + commandSlotB->unk10;
+            uint8_t* dstCursorB = (uint8_t*)&commandSlotB->dataOffset + commandSlotB->dataOffset;
             do {
                 int32_t elemOne = cursor[1];
                 dstCursorB += 0x10;
@@ -544,7 +544,7 @@ extern "C" uint64_t sub_14110ba80(Struct_14110ba80_a1* sectorHeader /* src: GUES
                 *(int32_t*)(dstCursorB - 0x08) = elemTwo;
                 *(int32_t*)(dstCursorB - 0x04) = elemThree;
             } while (remaining > 0);
-            commandSlotB->unk14 = unk14;
+            commandSlotB->commandBytes = unk14;
         }
         RecordTimer("EtNarrowPhaseTOI");
     }

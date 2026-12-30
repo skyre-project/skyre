@@ -12,7 +12,7 @@ namespace {
 // Struct_1412ba9b0_p2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412ba9b0_p2 {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* callable;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x68];
     long long unk78;  // 78
     unsigned char _pad_80[0x438];
@@ -25,9 +25,9 @@ namespace {
 // Struct_1412ba9b0_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412ba9b0_v4 {
     char* unk00;                        // 00
-    long long unk08;                    // 08
-    long long unk10;                    // 10
-    unsigned char unk18[0x60];          // 18  src: SHAPE (embedded object: address only)
+    long long callable;                    // 08  src: GUESS (medium)
+    long long callableDeleter;                    // 10  src: GUESS (medium)
+    unsigned char callableStorage[0x60];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     long long unk78;                    // 78
     unsigned char unk80;                // 80
     unsigned char _pad_81[0x7];
@@ -69,10 +69,10 @@ extern "C" long long* sub_1412ba9b0(long long* out /* src: GUESS (medium) */, St
     unsigned int cleanupFlags;
     long long copy;
 
-    void* unk08 = source->unk08;
+    void* unk08 = source->callable;
     if (unk08) {
         movedPair = (long long*)(*(void* (**)(void*, void*, void*, int, int))(*(char**)unk08 + 0x10))(
-            unk08, &s12, &newCallback->unk18, 0x60, 0);
+            unk08, &s12, &newCallback->callableStorage, 0x60, 0);
         cleanupFlags = 2;
         copy = *movedPair;
     } else {
@@ -81,8 +81,8 @@ extern "C" long long* sub_1412ba9b0(long long* out /* src: GUESS (medium) */, St
         cleanupFlags = 4;
         copy = 0;
     }
-    newCallback->unk08 = copy;
-    newCallback->unk10 = movedPair[1];
+    newCallback->callable = copy;
+    newCallback->callableDeleter = movedPair[1];
     movedPair[0] = 0;
     movedPair[1] = 0;
     if (cleanupFlags & 4) {

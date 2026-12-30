@@ -13,27 +13,27 @@ static_assert(sizeof(Struct_14017ae00_oldHome) == 0x10, "Struct_14017ae00_oldHom
 namespace {
 // Struct_14017ae00_prev: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14017ae00_prev {
-    int unk00;  // 00
+    int key;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    void* unk08;  // 08
+    void* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14017ae00_prev) == 0x10, "Struct_14017ae00_prev layout");
 }
 namespace {
 // Struct_14017ae00_bucket: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14017ae00_bucket {
-    int unk00;                          // 00
-    unsigned char unk04;                // 04
+    int key;                          // 00  src: GUESS (medium)
+    unsigned char mappedByte;                // 04  src: GUESS (low)
     unsigned char _pad_5[0x3];
-    long long unk08;  // 08
+    long long next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14017ae00_bucket) == 0x10, "Struct_14017ae00_bucket layout");
 }
 namespace {
 // Struct_14017ae00_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14017ae00_node {
-    int unk00;                          // 00
-    unsigned char unk04;                // 04
+    int key;                          // 00  src: GUESS (medium)
+    unsigned char mappedByte;                // 04  src: GUESS (low)
     unsigned char _pad_5[0x3];
     void* next;  // 08  src: GUESS (medium)
 };
@@ -42,7 +42,7 @@ static_assert(sizeof(Struct_14017ae00_node) == 0x10, "Struct_14017ae00_node layo
 namespace {
 // Struct_14017ae00_value: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14017ae00_value {
-    unsigned char unk00;  // 00
+    unsigned char mappedByte;  // 00  src: GUESS (low)
     unsigned char _pad_1[0x7];
 };
 static_assert(sizeof(Struct_14017ae00_value) == 0x8, "Struct_14017ae00_value layout");
@@ -51,8 +51,8 @@ namespace {
 // Struct_14017ae00_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14017ae00_self {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;                 // 04
-    int unk08;                          // 08
+    unsigned int capacity;                 // 04  src: GUESS (medium)
+    int freeCount;                          // 08  src: GUESS (medium)
     unsigned int probeIndex;                 // 0C  src: GUESS (medium)
     void* sentinelRef;                        // 10  src: GUESS (low)
     unsigned char _pad_18[0x1000];
@@ -75,26 +75,26 @@ unsigned long long CRC32Calculator::SizeOf32(int* key /* src: GUESS (medium) */,
     do {
         long long table = self->table;  // src: GUESS (medium) bucket array base
         if (table != 0) {
-            unsigned bucketMask = self->unk04 - 1;  // src: GUESS (medium) capacity - 1
+            unsigned bucketMask = self->capacity - 1;  // src: GUESS (medium) capacity - 1
             Struct_14017ae00_bucket* bucket = (Struct_14017ae00_bucket*)((unsigned long long)(bucketMask & hashKey[0]) * 0x10 + table);  // src: GUESS (medium) home bucket
-            if (bucket->unk08 == 0) {
+            if (bucket->next == 0) {
                 long long sentinelRef = (long long)self->sentinelRef;  // src: GUESS (medium) end-of-chain sentinel
-                bucket->unk00 = *key;
-                bucket->unk04 = value->unk00;
-                bucket->unk08 = sentinelRef;
-                self->unk08 = self->unk08 - 1;
+                bucket->key = *key;
+                bucket->mappedByte = value->mappedByte;
+                bucket->next = sentinelRef;
+                self->freeCount = self->freeCount - 1;
                 return 1;
             }
-            Struct_14017ae00_node* node = (Struct_14017ae00_node*)&bucket->unk00;  // src: GUESS (medium) chain walker
+            Struct_14017ae00_node* node = (Struct_14017ae00_node*)&bucket->key;  // src: GUESS (medium) chain walker
             do {
-                if (node->unk00 == *key) {
-                    node->unk04 = value->unk00;
+                if (node->key == *key) {
+                    node->mappedByte = value->mappedByte;
                     return 1;
                 }
                 node = (Struct_14017ae00_node*)node->next;
-            } while (&node->unk00 != (int*)self->sentinelRef);
+            } while (&node->key != (int*)self->sentinelRef);
 
-            if (self->unk08 != 0) {
+            if (self->freeCount != 0) {
                 unsigned probeIndex = self->probeIndex;  // src: GUESS (medium) free-slot scan cursor
                 int* freeSlot = 0;  // src: GUESS (low) previous candidate during scan
                 Struct_14017ae00_bucket* emptySlot;  // src: GUESS (medium) free bucket found by scan
@@ -102,32 +102,32 @@ unsigned long long CRC32Calculator::SizeOf32(int* key /* src: GUESS (medium) */,
                     probeIndex = (probeIndex - 1) & bucketMask;
                     emptySlot = (Struct_14017ae00_bucket*)((unsigned long long)probeIndex * 0x10 + table);
                     self->probeIndex = probeIndex;
-                    if (emptySlot->unk08 != 0) emptySlot = (Struct_14017ae00_bucket*)freeSlot;
-                    freeSlot = &emptySlot->unk00;
+                    if (emptySlot->next != 0) emptySlot = (Struct_14017ae00_bucket*)freeSlot;
+                    freeSlot = &emptySlot->key;
                 } while (emptySlot == 0);
-                self->unk08 = self->unk08 - 1;
+                self->freeCount = self->freeCount - 1;
 
                 unsigned oldHash[2];  // src: GUESS (medium) hash of the displaced entry's key
-                BSCRC32_CRC_4Bytes(oldHash, bucket->unk00);
-                Struct_14017ae00_oldHome* oldHome = (Struct_14017ae00_oldHome*)((unsigned long long)((self->unk04 - 1) & oldHash[0]) * 0x10 + table);  // src: GUESS (medium) displaced entry's home bucket
-                if (&bucket->unk00 == (int*)oldHome) {
-                    long long next = bucket->unk08;  // src: GUESS (medium) chain link to keep
-                    emptySlot->unk00 = *key;
-                    emptySlot->unk04 = value->unk00;
-                    emptySlot->unk08 = next;
-                    *(int**)&bucket->unk08 = &emptySlot->unk00;
+                BSCRC32_CRC_4Bytes(oldHash, bucket->key);
+                Struct_14017ae00_oldHome* oldHome = (Struct_14017ae00_oldHome*)((unsigned long long)((self->capacity - 1) & oldHash[0]) * 0x10 + table);  // src: GUESS (medium) displaced entry's home bucket
+                if (&bucket->key == (int*)oldHome) {
+                    long long next = bucket->next;  // src: GUESS (medium) chain link to keep
+                    emptySlot->key = *key;
+                    emptySlot->mappedByte = value->mappedByte;
+                    emptySlot->next = next;
+                    *(int**)&bucket->next = &emptySlot->key;
                 } else {
                     Struct_14017ae00_prev* prev;  // src: GUESS (medium) predecessor of the displaced entry in its home chain
-                    for (prev = (Struct_14017ae00_prev*)oldHome->prev; &prev->unk00 != &bucket->unk00; prev = (Struct_14017ae00_prev*)prev->unk08)
-                        oldHome = (Struct_14017ae00_oldHome*)&prev->unk00;
-                    long long next = bucket->unk08;  // src: GUESS (medium) chain link to keep
+                    for (prev = (Struct_14017ae00_prev*)oldHome->prev; &prev->key != &bucket->key; prev = (Struct_14017ae00_prev*)prev->next)
+                        oldHome = (Struct_14017ae00_oldHome*)&prev->key;
+                    long long next = bucket->next;  // src: GUESS (medium) chain link to keep
                     *(long long*)emptySlot = *(long long*)bucket;
-                    emptySlot->unk08 = next;
-                    oldHome->prev = &emptySlot->unk00;
+                    emptySlot->next = next;
+                    oldHome->prev = &emptySlot->key;
                     long long sentinelRef = (long long)self->sentinelRef;  // src: GUESS (medium) end-of-chain sentinel
-                    bucket->unk00 = *key;
-                    bucket->unk04 = value->unk00;
-                    bucket->unk08 = sentinelRef;
+                    bucket->key = *key;
+                    bucket->mappedByte = value->mappedByte;
+                    bucket->next = sentinelRef;
                 }
                 return 1;
             }

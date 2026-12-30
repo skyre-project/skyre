@@ -6,30 +6,30 @@ namespace {
 // Struct_140f2b350_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140f2b350_a1 {
     unsigned char _pad_0[0x1C4];
-    float unk1C4;  // 1C4
+    float extent;  // 1C4  src: GUESS (low)
     unsigned char _pad_1C8[0x14];
-    float unk1DC;                       // 1DC
-    float unk1E0;                       // 1E0
+    float originPosition;                       // 1DC  src: GUESS (low)
+    float otherPosition;                       // 1E0  src: GUESS (low)
     float endDelta;                       // 1E4  src: GUESS (low)
-    float unk1E8;                       // 1E8
-    float unk1EC;                       // 1EC
-    float unk1F0;                       // 1F0
+    float originVelocity;                       // 1E8  src: GUESS (low)
+    float otherVelocity;                       // 1EC  src: GUESS (low)
+    float relativeVelocity;                       // 1F0  src: GUESS (medium)
     float unk1F4;                       // 1F4
     float unk1F8;                       // 1F8
     unsigned char _pad_1FC[0x4];
     float unk200;                       // 200
     float unk204;                       // 204
     unsigned char _pad_208[0x4];
-    float unk20C;                       // 20C
-    float unk210;                       // 210
+    float projectionB;                       // 20C  src: GUESS (low)
+    float projectionC;                       // 210  src: GUESS (low)
     unsigned char _pad_214[0x4];
-    unsigned int unk218;                // 218
-    unsigned char unk21C[0xC];          // 21C  src: SHAPE (embedded object: address only)
-    unsigned char unk228[0xC];          // 228  src: SHAPE (embedded object: address only)
-    unsigned char unk234[0xC];          // 234  src: SHAPE (embedded object: address only)
-    unsigned char unk240[0xC];          // 240  src: SHAPE (embedded object: address only)
-    float unk24C;                       // 24C
-    float unk250;                       // 250
+    unsigned int separatingAxis;                // 218  src: GUESS (medium)
+    unsigned char ownProjection[0xC];          // 21C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char otherProjection[0xC];          // 228  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char ownOrder[0xC];          // 234  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char otherOrder[0xC];          // 240  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    float maxTime;                       // 24C  src: GUESS (medium)
+    float entryTime;                       // 250  src: GUESS (medium)
     unsigned char _pad_254[0x4];
 };
 static_assert(sizeof(Struct_140f2b350_a1) == 0x258, "Struct_140f2b350_a1 layout");
@@ -51,11 +51,11 @@ struct Int3 {
 
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" bool sub_140f2b350(Struct_140f2b350_a1* tracker /* src: GUESS (low) */) {
-    float endDelta = tracker->unk1E0 - tracker->unk1DC;
+    float endDelta = tracker->otherPosition - tracker->originPosition;
     float p0_1 = tracker->unk200 - tracker->unk1F4;
     float p0_2 = tracker->unk204 - tracker->unk1F8;
-    float v = tracker->unk1EC - tracker->unk1E8;
-    float startDelta = endDelta - tracker->unk1C4;
+    float v = tracker->otherVelocity - tracker->originVelocity;
+    float startDelta = endDelta - tracker->extent;
 
     Float3 val1;
     val1.x = startDelta;
@@ -67,10 +67,10 @@ extern "C" bool sub_140f2b350(Struct_140f2b350_a1* tracker /* src: GUESS (low) *
     idx1.y = 2;
     idx1.z = 0;
 
-    tracker->unk20C = p0_1;
-    tracker->unk210 = p0_2;
+    tracker->projectionB = p0_1;
+    tracker->projectionC = p0_2;
     tracker->endDelta = endDelta;
-    tracker->unk1F0 = v;
+    tracker->relativeVelocity = v;
 
     Float3 val0;
     Int3 idx0;
@@ -138,32 +138,32 @@ extern "C" bool sub_140f2b350(Struct_140f2b350_a1* tracker /* src: GUESS (low) *
     }
 
     if (startDelta > max0) {
-        if (v * tracker->unk24C + startDelta > max0) {
+        if (v * tracker->maxTime + startDelta > max0) {
             return false;
         }
         float t = (max0 - startDelta) / v;
-        if (t <= tracker->unk250) {
+        if (t <= tracker->entryTime) {
             return true;
         }
-        tracker->unk250 = t;
+        tracker->entryTime = t;
     } else {
         if (endDelta >= min0) {
             return true;
         }
-        if (v * tracker->unk24C + endDelta < min0) {
+        if (v * tracker->maxTime + endDelta < min0) {
             return false;
         }
         float t = (min0 - endDelta) / v;
-        if (t <= tracker->unk250) {
+        if (t <= tracker->entryTime) {
             return true;
         }
-        tracker->unk250 = t;
+        tracker->entryTime = t;
     }
 
-    tracker->unk218 = 0x10000;
-    (*(Float3*)&tracker->unk21C) = val0;
-    (*(Int3*)&tracker->unk234) = idx0;
-    (*(Float3*)&tracker->unk228) = val1;
-    (*(Int3*)&tracker->unk240) = idx1;
+    tracker->separatingAxis = 0x10000;
+    (*(Float3*)&tracker->ownProjection) = val0;
+    (*(Int3*)&tracker->ownOrder) = idx0;
+    (*(Float3*)&tracker->otherProjection) = val1;
+    (*(Int3*)&tracker->otherOrder) = idx1;
     return true;
 }

@@ -14,7 +14,7 @@ namespace {
 // Struct_1408bbb40_unk158_c: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1408bbb40_unk158_c {
     unsigned char _pad_0[0x20];
-    char* unk20;  // 20
+    char* combatController;  // 20  src: GUESS (medium)
 };
 }
 
@@ -22,14 +22,14 @@ namespace {
 // Struct_1408bbb40_unk158_b: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_1408bbb40_unk158_b {
     unsigned char _pad_0[0x20];
-    char* unk20;  // 20
+    char* combatController;  // 20  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_1408bbb40_arr_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1408bbb40_arr_el {
-    unsigned char unk00[0x48];  // 00
+    unsigned char position[0x48];  // 00  src: GUESS (medium)
 };
 }
 
@@ -37,14 +37,14 @@ namespace {
 // Struct_1408bbb40_x20: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1408bbb40_x20 {
     unsigned char _pad_0[0x18];
-    char* unk18;  // 18
+    char* blackboard;  // 18  src: GUESS (low) (field of CombatController)
 };
 }
 namespace {
 // Struct_1408bbb40_unk20: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408bbb40_unk20 {
     unsigned char _pad_0[0x18];
-    char* unk18;  // 18
+    char* blackboard;  // 18  src: GUESS (low) (field of CombatController)
 };
 static_assert(sizeof(Struct_1408bbb40_unk20) == 0x20, "Struct_1408bbb40_unk20 layout");
 }
@@ -60,7 +60,7 @@ namespace {
 // Struct_1408bbb40_unk6A0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408bbb40_unk6A0 {
     unsigned char _pad_0[0x158];
-    char* unk158;  // 158
+    char* behaviorContext;  // 158  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408bbb40_unk6A0) == 0x160, "Struct_1408bbb40_unk6A0 layout");
 }
@@ -68,7 +68,7 @@ namespace {
 // Struct_1408bbb40_c: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408bbb40_c {
     unsigned char _pad_0[0x158];
-    Struct_1408bbb40_unk158* unk158;  // 158
+    Struct_1408bbb40_unk158* behaviorContext;  // 158  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408bbb40_c) == 0x160, "Struct_1408bbb40_c layout");
 }
@@ -76,7 +76,7 @@ namespace {
 // Struct_1408bbb40_subObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408bbb40_subObj {
     unsigned char _pad_0[0xBA];
-    unsigned short unkBA;  // BA
+    unsigned short flags;  // BA  src: GUESS (medium)
     unsigned char _pad_BC[0x4];
 };
 static_assert(sizeof(Struct_1408bbb40_subObj) == 0xC0, "Struct_1408bbb40_subObj layout");
@@ -85,12 +85,12 @@ namespace {
 // Struct_1408bbb40_tbl2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408bbb40_tbl2 {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int capacity;  // 0C  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    void* unk18;  // 18
+    void* sentinel;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x8];
-    void* unk28;                        // 28
-    void* unk30;                        // 30
+    void* entries;                        // 28  src: GUESS (medium)
+    void* storage;                        // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408bbb40_tbl2) == 0x38, "Struct_1408bbb40_tbl2 layout");
 }
@@ -98,7 +98,7 @@ namespace {
 // Struct_1408bbb40_tls: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408bbb40_tls {
     unsigned char _pad_0[0x6A0];
-    void* unk6A0;  // 6A0
+    void* behaviorThread;  // 6A0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408bbb40_tls) == 0x6A8, "Struct_1408bbb40_tls layout");
 }
@@ -107,7 +107,7 @@ namespace {
 namespace {
 // Struct_1408bbb40_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408bbb40_entry {
-    void* unk00;                        // 00
+    void* key;                        // 00  src: GUESS (medium)
     unsigned int off;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     void* next;  // 10  src: GUESS (medium)
@@ -118,13 +118,13 @@ namespace {
 // Struct_1408bbb40_sub20: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408bbb40_sub20 {
     unsigned char _pad_0[0x28];
-    unsigned int unk28;                 // 28
-    unsigned int unk2C;                 // 2C
+    unsigned int attackerHandle;                 // 28  src: GUESS (low) (field of CombatController)
+    unsigned int targetHandle;                 // 2C  src: GUESS (low) (field of CombatController)
     unsigned char _pad_30[0x98];
-    unsigned int unkC8;  // C8
+    unsigned int cacheCount;  // C8  src: GUESS (low) (field of CombatController)
     unsigned char _pad_CC[0x4];
-    void* unkD0;                        // D0
-    void* unkD8;                        // D8
+    void* cachedAttacker;                        // D0  src: GUESS (low) (field of CombatController)
+    void* cachedTarget;                        // D8  src: GUESS (low) (field of CombatController)
 };
 static_assert(sizeof(Struct_1408bbb40_sub20) == 0xE0, "Struct_1408bbb40_sub20 layout");
 }
@@ -202,23 +202,23 @@ void CombatBehaviorCheckUnreachableTarget::Update() {
     EhGuard ehGuard;
     Struct_1408bbb40_tls* tls = (Struct_1408bbb40_tls*)((char**)__readgsqword(0x58))[_tls_index];
     Struct_1408bbb40_tls* tlsSave = tls;
-    Struct_1408bbb40_c* ctx = (Struct_1408bbb40_c*)tls->unk6A0;
-    Struct_1408bbb40_tbl2* table = (Struct_1408bbb40_tbl2*)((Struct_1408bbb40_unk20*)ctx->unk158->unk20)->unk18;
+    Struct_1408bbb40_c* ctx = (Struct_1408bbb40_c*)tls->behaviorThread;
+    Struct_1408bbb40_tbl2* table = (Struct_1408bbb40_tbl2*)((Struct_1408bbb40_unk20*)ctx->behaviorContext->unk20)->blackboard;
 
     unsigned int hash = 0;
     BSCRC32_CRC_8Bytes(&hash, (unsigned long long)TargetUnreachableDistanceKey);
 
     float val = 0.0f;
-    char* entries = (char*)table->unk28;
+    char* entries = (char*)table->entries;
     if (entries) {
-        unsigned int mask = table->unk0C - 1;
+        unsigned int mask = table->capacity - 1;
         Struct_1408bbb40_entry* entry = &((Struct_1408bbb40_entry*)entries)[(hash & mask)];
         if (entry->next != nullptr) {
-            char* sentinel = (char*)table->unk18;
+            char* sentinel = (char*)table->sentinel;
             do {
-                if ((char*)entry->unk00 == TargetUnreachableDistanceKey) {
+                if ((char*)entry->key == TargetUnreachableDistanceKey) {
                     unsigned int off = entry->off;
-                    val = *(float*)((char*)table->unk30 + off);
+                    val = *(float*)((char*)table->storage + off);
                     goto found_val;
                 }
                 entry = (Struct_1408bbb40_entry*)entry->next;
@@ -229,7 +229,7 @@ void CombatBehaviorCheckUnreachableTarget::Update() {
 
 found_val:
     if (val <= 0.0f) {
-        Struct_1408bbb40_c* c = (Struct_1408bbb40_c*)tls->unk6A0;
+        Struct_1408bbb40_c* c = (Struct_1408bbb40_c*)tls->behaviorThread;
         CombatBehaviorThread_SetStatus((char*)c, (char*)1);
         CombatBehaviorThread_Ascend((char*)c);
         return;
@@ -249,14 +249,14 @@ found_val:
 
         if (state == 4) {
             if (CombatPathManager_GetPath_dcdd0(CombatPathManager_pInstance, (unsigned long long)cur2, &obj28, &obj20)) {
-                Struct_1408bbb40_sub20* sub20 = (Struct_1408bbb40_sub20*)((Struct_1408bbb40_unk158_b*)(((Struct_1408bbb40_unk6A0*)tls->unk6A0)->unk158))->unk20;
+                Struct_1408bbb40_sub20* sub20 = (Struct_1408bbb40_sub20*)((Struct_1408bbb40_unk158_b*)(((Struct_1408bbb40_unk6A0*)tls->behaviorThread)->behaviorContext))->combatController;
                 char* pathActor;
                 unsigned int pathActorId;
-                if (sub20->unkC8 != 0) {
-                    pathActor = (char*)sub20->unkD0;
+                if (sub20->cacheCount != 0) {
+                    pathActor = (char*)sub20->cachedAttacker;
                     pathActorId = 0;
                 } else {
-                    pathActorId = sub20->unk28;
+                    pathActorId = sub20->attackerHandle;
                     pathActor = nullptr;
                 }
                 HandlePair pathActorPair;
@@ -286,14 +286,14 @@ found_val:
                         float dx = obj28->x - pt[0];
                         float distSq = dx * dx + dy * dy;
 
-                        Struct_1408bbb40_sub20* sub20_b = (Struct_1408bbb40_sub20*)((Struct_1408bbb40_unk158_b*)(((Struct_1408bbb40_unk6A0*)tls->unk6A0)->unk158))->unk20;
+                        Struct_1408bbb40_sub20* sub20_b = (Struct_1408bbb40_sub20*)((Struct_1408bbb40_unk158_b*)(((Struct_1408bbb40_unk6A0*)tls->behaviorThread)->behaviorContext))->combatController;
                         char* otherActor;
                         unsigned int otherActorId;
-                        if (sub20_b->unkC8 != 0) {
-                            otherActor = (char*)sub20_b->unkD8;
+                        if (sub20_b->cacheCount != 0) {
+                            otherActor = (char*)sub20_b->cachedTarget;
                             otherActorId = 0;
                         } else {
-                            otherActorId = sub20_b->unk2C;
+                            otherActorId = sub20_b->targetHandle;
                             otherActor = nullptr;
                         }
                         HandlePair otherActorPair;
@@ -316,14 +316,14 @@ found_val:
                         float sum = otherRadius + pathRadius;
                         float threshSq = sum * sum;
 
-                        Struct_1408bbb40_tbl2* tbl2 = (Struct_1408bbb40_tbl2*)((Struct_1408bbb40_x20*)(((Struct_1408bbb40_unk158_c*)(((Struct_1408bbb40_unk6A0*)tls->unk6A0)->unk158))->unk20))->unk18;
+                        Struct_1408bbb40_tbl2* tbl2 = (Struct_1408bbb40_tbl2*)((Struct_1408bbb40_x20*)(((Struct_1408bbb40_unk158_c*)(((Struct_1408bbb40_unk6A0*)tls->behaviorThread)->behaviorContext))->combatController))->blackboard;
                         if (distSq > threshSq) {
                             float d = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(distSq)));
                             BSTHashMap_InsertOrUpdate_64360((char*)tbl2, (unsigned long long)TargetUnreachableDistanceKey, (unsigned int*)&d);
                         } else {
                             unsigned int zero = 0;
                             BSTHashMap_InsertOrUpdate_64360((char*)tbl2, (unsigned long long)TargetUnreachableDistanceKey, &zero);
-                            CombatBehaviorThread_Ascend((char*)tls->unk6A0);
+                            CombatBehaviorThread_Ascend((char*)tls->behaviorThread);
                         }
 
                         if (rbx) {
@@ -362,15 +362,15 @@ found_val:
         }
     } else {
         if ((AITimer_fTimer - this->waitTimer.startTime) > this->waitTimer.targetTime) {
-            Struct_1408bbb40_c* tlsCurrent = (Struct_1408bbb40_c*)tls->unk6A0;
-            Struct_1408bbb40_sub20* sub20_c = (Struct_1408bbb40_sub20*)(tlsCurrent->unk158)->unk20;
+            Struct_1408bbb40_c* tlsCurrent = (Struct_1408bbb40_c*)tls->behaviorThread;
+            Struct_1408bbb40_sub20* sub20_c = (Struct_1408bbb40_sub20*)(tlsCurrent->behaviorContext)->unk20;
             char* waitActor;
             unsigned int waitActorId;
-            if (sub20_c->unkC8 != 0) {
-                waitActor = (char*)sub20_c->unkD0;
+            if (sub20_c->cacheCount != 0) {
+                waitActor = (char*)sub20_c->cachedAttacker;
                 waitActorId = 0;
             } else {
-                waitActorId = sub20_c->unk28;
+                waitActorId = sub20_c->attackerHandle;
                 waitActor = nullptr;
             }
             HandlePair waitActorPair;
@@ -384,19 +384,19 @@ found_val:
                 rdi = waitActorRef.p0;
                 waitActor = rdi;
                 waitActorRef.p1 = rdi;
-                tlsCurrent = (Struct_1408bbb40_c*)tls->unk6A0;
+                tlsCurrent = (Struct_1408bbb40_c*)tls->behaviorThread;
             } else {
                 waitActorRef.p1 = waitActor;
             }
 
-            Struct_1408bbb40_sub20* sub20_d = (Struct_1408bbb40_sub20*)(tlsCurrent->unk158)->unk20;
+            Struct_1408bbb40_sub20* sub20_d = (Struct_1408bbb40_sub20*)(tlsCurrent->behaviorContext)->unk20;
             char* moveTarget;
             unsigned int moveTargetId;
-            if (sub20_d->unkC8 != 0) {
-                moveTarget = (char*)sub20_d->unkD8;
+            if (sub20_d->cacheCount != 0) {
+                moveTarget = (char*)sub20_d->cachedTarget;
                 moveTargetId = 0;
             } else {
-                moveTargetId = sub20_d->unk2C;
+                moveTargetId = sub20_d->targetHandle;
                 moveTarget = nullptr;
             }
             HandlePair moveTargetPair;
@@ -410,12 +410,12 @@ found_val:
                 heldMoveTarget = moveTargetRef.p0;
                 moveTarget = heldMoveTarget;
                 moveTargetRef.p1 = heldMoveTarget;
-                tlsCurrent = (Struct_1408bbb40_c*)tlsSave->unk6A0;
+                tlsCurrent = (Struct_1408bbb40_c*)tlsSave->behaviorThread;
             } else {
                 moveTargetRef.p1 = moveTarget;
             }
 
-            CombatController* sub20_e = (CombatController*)(tlsCurrent->unk158)->unk20;
+            CombatController* sub20_e = (CombatController*)(tlsCurrent->behaviorContext)->unk20;
             unsigned int outBuf[16];
             unsigned int* pos = TESObjectREFR_GetWorldLocation(moveTarget, outBuf);
             if (sub20_e->CheckMovement((Struct_1408c78c0*)pos, 0.0f)) {
@@ -423,7 +423,7 @@ found_val:
                 BSTSmartPointer_CombatPath_Set((volatile long**)this, (volatile long*)res);
                 CombatPath* newCur = (CombatPath*)this->path;
                 Struct_1408bbb40_subObj* subObj = (Struct_1408bbb40_subObj*)newCur->GetRequest();
-                subObj->unkBA |= 1u;
+                subObj->flags |= 1u;
                 CombatPath_Queue(this->path);
                 *(unsigned int*)&this->waitTimer.targetTime = 0;
             } else {

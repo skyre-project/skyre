@@ -11,7 +11,7 @@
 namespace {
 // Struct_140e78a20_unk160_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e78a20_unk160_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char path[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_8[0x30];
 };
 static_assert(sizeof(Struct_140e78a20_unk160_el) == 0x38, "Struct_140e78a20_unk160_el layout");
@@ -32,9 +32,9 @@ namespace {
 // Struct_140e78a20_obj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e78a20_obj {
     void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int refCount;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned int unk10;                 // 10
+    unsigned int curveTolerance;                 // 10  src: GUESS (low)
     unsigned int unk14;                 // 14
     unsigned long long unk18;           // 18
     unsigned long long unk20;           // 20
@@ -138,8 +138,8 @@ extern "C" unsigned int sub_140e78a20(GFxMorphCharacterDef* morph /* src: GUESS 
                 if (obj) {
                     obj->unk00 = vtbl_1418ef390;
                     obj->unk00 = vtbl_141a3ff90;
-                    obj->unk08 = 1;
-                    obj->unk10 = 0x3F800000;
+                    obj->refCount = 1;
+                    obj->curveTolerance = 0x3F800000;
                     obj->unk14 = 0x3D800000;
                     obj->unk18 = 0;
                     obj->unk20 = 0;
@@ -160,23 +160,23 @@ extern "C" unsigned int sub_140e78a20(GFxMorphCharacterDef* morph /* src: GUESS 
                     obj = nullptr;
                 }
 
-                GCompoundShape_SetCurveTolerance(&obj->unk10, 10.0f);
+                GCompoundShape_SetCurveTolerance(&obj->curveTolerance, 10.0f);
 
                 if ((uint64_t)morph->Paths_Size > 0) {
                     uint32_t i = 0;
                     uint64_t idx = 0;
                     do {
-                        GFxMorphCharacterDef__Path* elem = (GFxMorphCharacterDef__Path*)((Struct_140e78a20_unk160_el*)morph->Paths)[idx].unk00;
+                        GFxMorphCharacterDef__Path* elem = (GFxMorphCharacterDef__Path*)((Struct_140e78a20_unk160_el*)morph->Paths)[idx].path;
                         if (elem->NewShape != 0) {
                             if (scaleGrid)
-                                GFxShapeBase_ApplyScale9Grid((char*)&obj->unk10, scaleGrid);
-                            if (GCompoundShape_PointInShape(&obj->unk10, point[0], point[1], nullptr)) {
+                                GFxShapeBase_ApplyScale9Grid((char*)&obj->curveTolerance, scaleGrid);
+                            if (GCompoundShape_PointInShape(&obj->curveTolerance, point[0], point[1], nullptr)) {
                                 res = true;
                                 goto cleanup;
                             }
-                            GCompoundShape_ctor((char*)&obj->unk10);
+                            GCompoundShape_ctor((char*)&obj->curveTolerance);
                         } else {
-                            GFxMorphCharacterDef_Path_AddForTessellation((char*)elem, &obj->unk10);
+                            GFxMorphCharacterDef_Path_AddForTessellation((char*)elem, &obj->curveTolerance);
                         }
                         ++i;
                         idx = i;
@@ -184,8 +184,8 @@ extern "C" unsigned int sub_140e78a20(GFxMorphCharacterDef* morph /* src: GUESS 
                 }
 
                 if (scaleGrid)
-                    GFxShapeBase_ApplyScale9Grid((char*)&obj->unk10, scaleGrid);
-                res = GCompoundShape_PointInShape(&obj->unk10, point[0], point[1], nullptr);
+                    GFxShapeBase_ApplyScale9Grid((char*)&obj->curveTolerance, scaleGrid);
+                res = GCompoundShape_PointInShape(&obj->curveTolerance, point[0], point[1], nullptr);
 
             cleanup:
                 if (obj)

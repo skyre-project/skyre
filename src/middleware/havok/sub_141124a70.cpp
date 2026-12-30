@@ -8,10 +8,10 @@ namespace {
 struct Struct_141124a70_a4 {
     int unk00;  // 00
     unsigned char _pad_4[0xC];
-    unsigned short unk10;               // 10
+    unsigned short jobType;               // 10  src: GUESS (low)
     unsigned char unk12;                // 12
     unsigned char _pad_13[0x1];
-    unsigned short unk14;               // 14
+    unsigned short jobSize;               // 14  src: GUESS (low)
     short unk16;                        // 16
     unsigned char _pad_18[0x8];
     long long unk20;                    // 20
@@ -35,20 +35,20 @@ static_assert(sizeof(Struct_141124a70_a4) == 0x80, "Struct_141124a70_a4 layout")
 namespace {
 // Struct_141124a70_v10: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141124a70_v10 {
-    unsigned short unk00;               // 00
+    unsigned short jobType;               // 00  src: GUESS (low)
     unsigned char unk02;                // 02
     unsigned char _pad_3[0x1];
-    unsigned short unk04;               // 04
+    unsigned short jobSize;               // 04  src: GUESS (low)
     short unk06;                        // 06
     unsigned char _pad_8[0x8];
     long long unk10;                    // 10
-    void* unk18;                        // 18
+    void* pendingJobCount;                        // 18  src: GUESS (low)
     long long unk20;                    // 20
     long long unk28;                    // 28
-    int unk30;                          // 30
+    int batchSize;                          // 30  src: GUESS (medium)
     unsigned char _pad_34[0x4];
     long long unk38;                    // 38
-    int unk40;                          // 40
+    int commandCount;                          // 40  src: GUESS (medium)
     unsigned char _pad_44[0x4];
     long long unk48;                    // 48
     int unk50;                          // 50
@@ -88,11 +88,11 @@ extern "C" int sub_141124a70(void* self, void* queue /* src: GUESS (medium) */, 
         }
         if (*unk18)
             return 1;
-        if ((&jobIn->unk10)) {
+        if ((&jobIn->jobType)) {
             long long rcHandle = (long long)data->unk18;
-            jobIn->unk10 = 0x303;
+            jobIn->jobType = 0x303;
             jobIn->unk12 = 2;
-            jobIn->unk14 = 0x70;
+            jobIn->jobSize = 0x70;
             jobIn->unk16 = -1;
             jobIn->unk20 = 0;
             jobIn->unk30 = 0;
@@ -119,7 +119,7 @@ extern "C" int sub_141124a70(void* self, void* queue /* src: GUESS (medium) */, 
             hkpRayCastQueryJob_atomicIncrementAndReleaseSemaphore(data, unk18);
         return 1;
     case 7: {
-        Struct_141124a70_v10* unk10 = (Struct_141124a70_v10*)(&jobIn->unk10);
+        Struct_141124a70_v10* unk10 = (Struct_141124a70_v10*)(&jobIn->jobType);
         if (unk10) {
             long long unk98 = data->unk98;
             long long unkA0 = data->unkA0;
@@ -127,18 +127,18 @@ extern "C" int sub_141124a70(void* self, void* queue /* src: GUESS (medium) */, 
             long long unk88 = data->unk88;
             int unk70 = data->unk70;
             int* unk90 = (int*)data->unk90;
-            unk10->unk00 = 0x301;
+            unk10->jobType = 0x301;
             unk10->unk02 = 2;
-            unk10->unk04 = 0x80;
+            unk10->jobSize = 0x80;
             unk10->unk06 = -1;
             unk10->unk20 = 0;
             unk10->unk02 = 1;
             unk10->unk28 = unk88;
-            unk10->unk18 = unk90;
-            unk10->unk30 = 0x40;
+            unk10->pendingJobCount = unk90;
+            unk10->batchSize = 0x40;
             unk10->unk10 = unk98;
             unk10->unk38 = unk68;
-            unk10->unk40 = unk70;
+            unk10->commandCount = unk70;
             unk10->unk58 = unkA0;
             int numCommands = unk70 ? (unk70 - 1) / 0x40 + 1 : 1;
             *unk90 = numCommands;

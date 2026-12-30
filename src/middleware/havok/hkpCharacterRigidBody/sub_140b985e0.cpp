@@ -47,9 +47,9 @@ struct Struct_140b985e0_a2 {
     float unk44;                        // 44
     float unk48;                        // 48
     float unk4C;                        // 4C
-    unsigned char unk50;                // 50
+    unsigned char upAxis;                // 50  src: GUESS (medium)
     unsigned char _pad_51[0xF];
-    float unk60;                        // 60
+    float maxSlope;                        // 60  src: GUESS (medium)
     int maxForce;                          // 64  src: GUESS (medium)
     int unweldingHeightOffsetFactor;                          // 68  src: GUESS (medium)
     int maxSpeedForSimplexSolver;                          // 6C  src: GUESS (medium)
@@ -111,8 +111,8 @@ extern "C" hkpCharacterRigidBody* sub_140b985e0(hkpCharacterRigidBody* self /* s
     zero3[2] = _mm_setzero_ps();
     sub_140b4ce30(rigidBody, zero3);
     hkpWorldObject_SetProperty(self->character, 0x1130, (void*)(intptr_t)cinfo->unk78);
-    *(__m128*)&self->up = *(__m128*)&cinfo->unk50;
-    float c = crt_cosf(cinfo->unk60);
+    *(__m128*)&self->up = *(__m128*)&cinfo->upAxis;
+    float c = crt_cosf(cinfo->maxSlope);
     char* characterBody = (char*)self->character;
     self->maxSlopeCosine = c;
     *(int*)&self->supportDistance = cinfo->supportDistance;

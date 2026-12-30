@@ -9,7 +9,7 @@ namespace {
 // Struct_140a95710_st_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140a95710_st_h {
     unsigned char _pad_0[0x88];
-    unsigned char unk88[0x8];  // 88
+    unsigned char lengths[0x8];  // 88  src: GUESS (medium)
 };
 }
 
@@ -20,8 +20,8 @@ struct Struct_140a95710_unk20 {
     unsigned int unk08;                 // 08
     unsigned int unk0C;                 // 0C
     unsigned char _pad_10[0x2C];
-    unsigned int unk3C;                 // 3C
-    unsigned int unk40;                 // 40
+    unsigned int hasHeaderCrc;                 // 3C  src: GUESS (low)
+    unsigned int headerDone;                 // 40  src: GUESS (medium)
 };
 }
 
@@ -55,14 +55,14 @@ namespace {
 // Struct_140a95710_st: the fields this code uses; src: SHAPE (36 accesses, class not known)
 struct Struct_140a95710_st {
     unsigned char _pad_0[0x20];
-    long long unk20;  // 20
+    long long gzipHeader;  // 20  src: GUESS (medium)
     unsigned char _pad_28[0x10];
-    long long unk38;  // 38
+    long long window;  // 38  src: GUESS (medium)
     unsigned char _pad_40[0x18];
-    long long unk58;                    // 58
-    long long unk60;                    // 60
+    long long lengthCode;                    // 58  src: GUESS (medium)
+    long long distanceCode;                    // 60  src: GUESS (medium)
     unsigned char _pad_68[0x18];
-    unsigned* unk80;  // 80
+    unsigned* nextCode;  // 80  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a95710_st) == 0x88, "Struct_140a95710_st layout");
 }
@@ -71,13 +71,13 @@ namespace {
 // Struct_140a95710_head: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140a95710_head {
     unsigned char _pad_0[0x10];
-    long long unk10;                    // 10
-    unsigned char unk18[0x4];           // 18  src: SHAPE (embedded object: address only)
-    unsigned char unk1C[0x4];           // 1C  src: SHAPE (embedded object: address only)
-    long long unk20;                    // 20
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
-    long long unk30;                    // 30
-    unsigned char unk38[0x8];           // 38  src: SHAPE (embedded object: address only)
+    long long extraBuffer;                    // 10  src: GUESS (medium)
+    unsigned char extraLength[0x4];           // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char extraCapacity[0x4];           // 1C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    long long nameBuffer;                    // 20  src: GUESS (medium)
+    unsigned char nameCapacity[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    long long commentBuffer;                    // 30  src: GUESS (medium)
+    unsigned char commentCapacity[0x8];           // 38  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a95710_head) == 0x40, "Struct_140a95710_head layout");
 }
@@ -97,7 +97,7 @@ namespace {
 // Struct_140a95710_st_a: the arrays this code reads in it (one element each, the length is not known); src: SHAPE (class not known)
 struct Struct_140a95710_st_a {
     unsigned char _pad_0[0x88];
-    unsigned short unk88[1];  // 88
+    unsigned short lengths[1];  // 88  src: GUESS (medium)
 };
 }
 
@@ -156,8 +156,8 @@ extern "C" int sub_140a95710(ZStream* stream, int flushMode /* src: GUESS (high)
                 out0 = left;
             } else {
                 st[4] = 0;
-                if (*(long long*)&((Struct_140a95710_st*)st)->unk20 != 0) {
-                    ((Struct_140a95710_unk20*)(*(long long*)&((Struct_140a95710_st*)st)->unk20))->unk40 = 0xffffffff;
+                if (*(long long*)&((Struct_140a95710_st*)st)->gzipHeader != 0) {
+                    ((Struct_140a95710_unk20*)(*(long long*)&((Struct_140a95710_st*)st)->gzipHeader))->headerDone = 0xffffffff;
                     wrap = st[2];
                 }
                 if ((wrap & 1) != 0) {
@@ -220,7 +220,7 @@ extern "C" int sub_140a95710(ZStream* stream, int flushMode /* src: GUESS (high)
                 state = 0x1d;
                 continue;
             }
-            if (*(unsigned**)&((Struct_140a95710_st*)st)->unk20 != 0) **(unsigned**)&((Struct_140a95710_st*)st)->unk20 = hold >> 8 & 1;
+            if (*(unsigned**)&((Struct_140a95710_st*)st)->gzipHeader != 0) **(unsigned**)&((Struct_140a95710_st*)st)->gzipHeader = hold >> 8 & 1;
             if ((st[4] >> 9 & 1) != 0) {
                 unsigned short v = hold;
                 st[6] = crc32(st[6], &v, 2);
@@ -236,7 +236,7 @@ extern "C" int sub_140a95710(ZStream* stream, int flushMode /* src: GUESS (high)
                 hold += (u4)*next << (bits & 0x1f);
                 next++;
             }
-            if (*(long long*)&((Struct_140a95710_st*)st)->unk20 != 0) *(u4*)(*(long long*)&((Struct_140a95710_st*)st)->unk20 + 4) = hold;
+            if (*(long long*)&((Struct_140a95710_st*)st)->gzipHeader != 0) *(u4*)(*(long long*)&((Struct_140a95710_st*)st)->gzipHeader + 4) = hold;
             if ((st[4] & 0x200) != 0) {
                 unsigned char v[4];
                 v[0] = hold;
@@ -256,9 +256,9 @@ extern "C" int sub_140a95710(ZStream* stream, int flushMode /* src: GUESS (high)
                 hold += (u4)*next << (bits & 0x1f);
                 next++;
             }
-            if (*(long long*)&((Struct_140a95710_st*)st)->unk20 != 0) {
-                ((Struct_140a95710_unk20*)(*(long long*)&((Struct_140a95710_st*)st)->unk20))->unk08 = hold & 0xff;
-                ((Struct_140a95710_unk20*)(*(long long*)&((Struct_140a95710_st*)st)->unk20))->unk0C = hold >> 8;
+            if (*(long long*)&((Struct_140a95710_st*)st)->gzipHeader != 0) {
+                ((Struct_140a95710_unk20*)(*(long long*)&((Struct_140a95710_st*)st)->gzipHeader))->unk08 = hold & 0xff;
+                ((Struct_140a95710_unk20*)(*(long long*)&((Struct_140a95710_st*)st)->gzipHeader))->unk0C = hold >> 8;
             }
             if ((st[4] & 0x200) != 0) {
                 unsigned short v = hold;
@@ -270,7 +270,7 @@ extern "C" int sub_140a95710(ZStream* stream, int flushMode /* src: GUESS (high)
         }  // fall through
         case 4: {  // EXLEN
             if ((st[4] & 0x400) == 0) {
-                if (*(long long*)&((Struct_140a95710_st*)st)->unk20 != 0) *(u8*)(*(long long*)&((Struct_140a95710_st*)st)->unk20 + 0x10) = 0;
+                if (*(long long*)&((Struct_140a95710_st*)st)->gzipHeader != 0) *(u8*)(*(long long*)&((Struct_140a95710_st*)st)->gzipHeader + 0x10) = 0;
             } else {
                 for (; bits < 0x10; bits += 8) {
                     if (have == 0) goto leave;
@@ -279,7 +279,7 @@ extern "C" int sub_140a95710(ZStream* stream, int flushMode /* src: GUESS (high)
                     next++;
                 }
                 st[0x12] = hold;
-                if (*(long long*)&((Struct_140a95710_st*)st)->unk20 != 0) *(u4*)(*(long long*)&((Struct_140a95710_st*)st)->unk20 + 0x18) = hold;
+                if (*(long long*)&((Struct_140a95710_st*)st)->gzipHeader != 0) *(u4*)(*(long long*)&((Struct_140a95710_st*)st)->gzipHeader + 0x18) = hold;
                 if ((st[4] & 0x200) != 0) {
                     unsigned short v = hold;
                     st[6] = crc32(st[6], &v, 2);
@@ -293,12 +293,12 @@ extern "C" int sub_140a95710(ZStream* stream, int flushMode /* src: GUESS (high)
                 u4 copy = st[0x12];
                 u4 n = (copy <= have) ? copy : have;
                 if (n != 0) {
-                    Struct_140a95710_head* head = (Struct_140a95710_head*)*(long long*)&((Struct_140a95710_st*)st)->unk20;
-                    if (head != 0 && head->unk10 != 0) {
-                        u4 len = *(u4*)head->unk18 - copy;
+                    Struct_140a95710_head* head = (Struct_140a95710_head*)*(long long*)&((Struct_140a95710_st*)st)->gzipHeader;
+                    if (head != 0 && head->extraBuffer != 0) {
+                        u4 len = *(u4*)head->extraLength - copy;
                         u4 cc = n;
-                        if (*(u4*)head->unk1C < n + len) cc = *(u4*)head->unk1C - len;
-                        memcpy((void*)((u8)len + head->unk10), next, cc);
+                        if (*(u4*)head->extraCapacity < n + len) cc = *(u4*)head->extraCapacity - len;
+                        memcpy((void*)((u8)len + head->extraBuffer), next, cc);
                     }
                     if ((st[4] >> 9 & 1) != 0) st[6] = crc32(st[6], next, n);
                     have -= n;
@@ -318,9 +318,9 @@ extern "C" int sub_140a95710(ZStream* stream, int flushMode /* src: GUESS (high)
                     do {
                         c = next[copy];
                         copy++;
-                        Struct_140a95710_head* head = (Struct_140a95710_head*)*(long long*)&((Struct_140a95710_st*)st)->unk20;
-                        if (head != 0 && head->unk20 != 0 && st[0x12] < *(u4*)head->unk28) {
-                            *(unsigned char*)((u8)st[0x12] + head->unk20) = c;
+                        Struct_140a95710_head* head = (Struct_140a95710_head*)*(long long*)&((Struct_140a95710_st*)st)->gzipHeader;
+                        if (head != 0 && head->nameBuffer != 0 && st[0x12] < *(u4*)head->nameCapacity) {
+                            *(unsigned char*)((u8)st[0x12] + head->nameBuffer) = c;
                             st[0x12]++;
                         }
                     } while (c != 0 && (u4)copy < have);
@@ -330,8 +330,8 @@ extern "C" int sub_140a95710(ZStream* stream, int flushMode /* src: GUESS (high)
                     if (c != 0) goto leave;
                 } else
                     goto leave;
-            } else if (*(long long*)&((Struct_140a95710_st*)st)->unk20 != 0)
-                *(u8*)(*(long long*)&((Struct_140a95710_st*)st)->unk20 + 0x20) = 0;
+            } else if (*(long long*)&((Struct_140a95710_st*)st)->gzipHeader != 0)
+                *(u8*)(*(long long*)&((Struct_140a95710_st*)st)->gzipHeader + 0x20) = 0;
             st[0x12] = 0;
             *st = 7;
         }  // fall through
@@ -343,9 +343,9 @@ extern "C" int sub_140a95710(ZStream* stream, int flushMode /* src: GUESS (high)
                     do {
                         c = next[copy];
                         copy++;
-                        Struct_140a95710_head* head = (Struct_140a95710_head*)*(long long*)&((Struct_140a95710_st*)st)->unk20;
-                        if (head != 0 && head->unk30 != 0 && st[0x12] < *(u4*)head->unk38) {
-                            *(unsigned char*)((u8)st[0x12] + head->unk30) = c;
+                        Struct_140a95710_head* head = (Struct_140a95710_head*)*(long long*)&((Struct_140a95710_st*)st)->gzipHeader;
+                        if (head != 0 && head->commentBuffer != 0 && st[0x12] < *(u4*)head->commentCapacity) {
+                            *(unsigned char*)((u8)st[0x12] + head->commentBuffer) = c;
                             st[0x12]++;
                         }
                     } while (c != 0 && (u4)copy < have);
@@ -355,8 +355,8 @@ extern "C" int sub_140a95710(ZStream* stream, int flushMode /* src: GUESS (high)
                     if (c != 0) goto leave;
                 } else
                     goto leave;
-            } else if (*(long long*)&((Struct_140a95710_st*)st)->unk20 != 0)
-                *(u8*)(*(long long*)&((Struct_140a95710_st*)st)->unk20 + 0x30) = 0;
+            } else if (*(long long*)&((Struct_140a95710_st*)st)->gzipHeader != 0)
+                *(u8*)(*(long long*)&((Struct_140a95710_st*)st)->gzipHeader + 0x30) = 0;
             *st = 8;
             out0 = left;
         }  // fall through
@@ -378,9 +378,9 @@ extern "C" int sub_140a95710(ZStream* stream, int flushMode /* src: GUESS (high)
                 hold = 0;
                 bits = 0;
             }
-            if (*(long long*)&((Struct_140a95710_st*)st)->unk20 != 0) {
-                ((Struct_140a95710_unk20*)(*(long long*)&((Struct_140a95710_st*)st)->unk20))->unk3C = (int)st[4] >> 9 & 1;
-                ((Struct_140a95710_unk20*)(*(long long*)&((Struct_140a95710_st*)st)->unk20))->unk40 = 1;
+            if (*(long long*)&((Struct_140a95710_st*)st)->gzipHeader != 0) {
+                ((Struct_140a95710_unk20*)(*(long long*)&((Struct_140a95710_st*)st)->gzipHeader))->hasHeaderCrc = (int)st[4] >> 9 & 1;
+                ((Struct_140a95710_unk20*)(*(long long*)&((Struct_140a95710_st*)st)->gzipHeader))->headerDone = 1;
             }
             st[6] = crc32(0, 0, 0);
             stream->adler = st[6];
@@ -449,8 +449,8 @@ extern "C" int sub_140a95710(ZStream* stream, int flushMode /* src: GUESS (high)
                 *st = 0xd;
             } else if (type == 1) {
                 st[0x1a] = 9;
-                *(long long*)&((Struct_140a95710_st*)st)->unk58 = (long long)Table_inflate_95710;
-                *(long long*)&((Struct_140a95710_st*)st)->unk60 = (long long)Table_inflate_95710_2;
+                *(long long*)&((Struct_140a95710_st*)st)->lengthCode = (long long)Table_inflate_95710;
+                *(long long*)&((Struct_140a95710_st*)st)->distanceCode = (long long)Table_inflate_95710_2;
                 st[0x1b] = 5;
                 *st = 0x13;
                 if (flushMode == 6) {
@@ -549,18 +549,18 @@ extern "C" int sub_140a95710(ZStream* stream, int flushMode /* src: GUESS (high)
                     hold += (u4)*next << (bits & 0x1f);
                     next++;
                 }
-                ((Struct_140a95710_st_a*)st)->unk88[(u8)ByteTable_10001100[st[0x1f]]] = hold & 7;
+                ((Struct_140a95710_st_a*)st)->lengths[(u8)ByteTable_10001100[st[0x1f]]] = hold & 7;
                 hold >>= 3;
                 bits -= 3;
                 st[0x1f]++;
             }
             while (st[0x1f] < 0x13) {
-                ((Struct_140a95710_st_a*)st)->unk88[(u8)ByteTable_10001100[st[0x1f]]] = 0;
+                ((Struct_140a95710_st_a*)st)->lengths[(u8)ByteTable_10001100[st[0x1f]]] = 0;
                 st[0x1f]++;
             }
             st[0x1a] = 7;
-            *(unsigned**)&((Struct_140a95710_st*)st)->unk58 = st + 0x152;
-            *(unsigned**)&((Struct_140a95710_st*)st)->unk80 = st + 0x152;
+            *(unsigned**)&((Struct_140a95710_st*)st)->lengthCode = st + 0x152;
+            *(unsigned**)&((Struct_140a95710_st*)st)->nextCode = st + 0x152;
             ret = inflate_table(0, st + 0x22, 0x13, st + 0x20, st + 0x1a, st + 0xc2);
             if (ret != 0) {
                 stream->msg = "invalid code lengths set";
@@ -577,7 +577,7 @@ extern "C" int sub_140a95710(ZStream* stream, int flushMode /* src: GUESS (high)
             put = putCopy;
             while (st[0x1f] < st[0x1e] + st[0x1d]) {
                 u4 mask = (1u << (st[0x1a] & 0x1f)) - 1;
-                u4 here = ((u4*)(*(long long*)&((Struct_140a95710_st*)st)->unk58))[(u8)(mask & hold)];
+                u4 here = ((u4*)(*(long long*)&((Struct_140a95710_st*)st)->lengthCode))[(u8)(mask & hold)];
                 u4 hbits = (here >> 8) & 0xff;
                 unsigned short hval = here >> 0x10;
                 while (bits < hbits) {
@@ -586,14 +586,14 @@ extern "C" int sub_140a95710(ZStream* stream, int flushMode /* src: GUESS (high)
                     hold += (u4)*next << (bits & 0x1f);
                     next++;
                     bits += 8;
-                    here = ((u4*)(*(long long*)&((Struct_140a95710_st*)st)->unk58))[(u8)(mask & hold)];
+                    here = ((u4*)(*(long long*)&((Struct_140a95710_st*)st)->lengthCode))[(u8)(mask & hold)];
                     hbits = (here >> 8) & 0xff;
                     hval = here >> 0x10;
                 }
                 if (hval < 0x10) {
                     hold >>= (unsigned char)hbits;
                     bits -= hbits;
-                    *(short*)&((Struct_140a95710_st_a*)st)->unk88[(u8)st[0x1f]] = here >> 0x10;
+                    *(short*)&((Struct_140a95710_st_a*)st)->lengths[(u8)st[0x1f]] = here >> 0x10;
                     st[0x1f]++;
                     continue;
                 }
@@ -619,7 +619,7 @@ extern "C" int sub_140a95710(ZStream* stream, int flushMode /* src: GUESS (high)
                     bits -= 2;
                     rep = (hold & 3) + 3;
                     hold >>= 2;
-                    fill = ((Struct_140a95710_st_a*)st)->unk88[(u8)(st[0x1f] - 1)];
+                    fill = ((Struct_140a95710_st_a*)st)->lengths[(u8)(st[0x1f] - 1)];
                 } else if (hval == 0x11) {
                     for (; bits < hbits + 3; bits += 8) {
                         if (have == 0) goto leave;
@@ -649,7 +649,7 @@ extern "C" int sub_140a95710(ZStream* stream, int flushMode /* src: GUESS (high)
                 }
                 if (st[0x1f] + rep <= st[0x1e] + st[0x1d]) {
                     do {
-                        ((Struct_140a95710_st_a*)st)->unk88[(u8)st[0x1f]] = fill;
+                        ((Struct_140a95710_st_a*)st)->lengths[(u8)st[0x1f]] = fill;
                         st[0x1f]++;
                         rep--;
                     } while (rep != 0);
@@ -667,14 +667,14 @@ extern "C" int sub_140a95710(ZStream* stream, int flushMode /* src: GUESS (high)
                     stream->msg = "invalid code -- missing end-of-block";
                     *st = 0x1d;
                 } else {
-                    *(unsigned**)&((Struct_140a95710_st*)st)->unk80 = st + 0x152;
-                    *(unsigned**)&((Struct_140a95710_st*)st)->unk58 = st + 0x152;
+                    *(unsigned**)&((Struct_140a95710_st*)st)->nextCode = st + 0x152;
+                    *(unsigned**)&((Struct_140a95710_st*)st)->lengthCode = st + 0x152;
                     st[0x1a] = 9;
                     ret = inflate_table(1, st + 0x22, st[0x1d], st + 0x20, st + 0x1a, st + 0xc2);
                     if (ret == 0) {
-                        *(u8*)&((Struct_140a95710_st*)st)->unk60 = *(u8*)&((Struct_140a95710_st*)st)->unk80;
+                        *(u8*)&((Struct_140a95710_st*)st)->distanceCode = *(u8*)&((Struct_140a95710_st*)st)->nextCode;
                         st[0x1b] = 6;
-                        ret = inflate_table(2, (void*)&((Struct_140a95710_st_el*)((Struct_140a95710_st_h*)st)->unk88)[(u8)st[0x1d]], st[0x1e], st + 0x20, st + 0x1b, st + 0xc2);
+                        ret = inflate_table(2, (void*)&((Struct_140a95710_st_el*)((Struct_140a95710_st_h*)st)->lengths)[(u8)st[0x1d]], st[0x1e], st + 0x20, st + 0x1b, st + 0xc2);
                         if (ret == 0) {
                             *st = 0x13;
                             if (flushMode != 6) break;
@@ -716,7 +716,7 @@ extern "C" int sub_140a95710(ZStream* stream, int flushMode /* src: GUESS (high)
                 if (*st == 0xb) st[0x6f7] = 0xffffffff;
                 break;
             }
-            long long tbl = *(long long*)&((Struct_140a95710_st*)st)->unk58;
+            long long tbl = *(long long*)&((Struct_140a95710_st*)st)->lengthCode;
             u4 mask = (1u << (st[0x1a] & 0x1f)) - 1;
             st[0x6f7] = 0;
             u4 here = ((u4*)tbl)[(u8)(mask & hold)];
@@ -793,7 +793,7 @@ extern "C" int sub_140a95710(ZStream* stream, int flushMode /* src: GUESS (high)
             *st = 0x16;
         }  // fall through
         case 0x16: {  // DIST
-            long long tbl = *(long long*)&((Struct_140a95710_st*)st)->unk60;
+            long long tbl = *(long long*)&((Struct_140a95710_st*)st)->distanceCode;
             u4 mask = (1u << (st[0x1b] & 0x1f)) - 1;
             u4 here = ((u4*)tbl)[(u8)(mask & hold)];
             while (bits < (here >> 8 & 0xff)) {
@@ -873,7 +873,7 @@ extern "C" int sub_140a95710(ZStream* stream, int flushMode /* src: GUESS (high)
                     wn = st[0xb];
                 }
                 copy = st[0x12];
-                from = (u8)(wn - d) + *(long long*)&((Struct_140a95710_st*)st)->unk38;
+                from = (u8)(wn - d) + *(long long*)&((Struct_140a95710_st*)st)->window;
                 if (d <= copy) copy = d;
             } else {
                 copy = st[0x12];

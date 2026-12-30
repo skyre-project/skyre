@@ -119,38 +119,38 @@ namespace {
 // Struct_140814900_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140814900_a1 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int coverHeightSteps;  // 10  src: GUESS (low) (field of CombatCoverLocation)
     unsigned char _pad_14[0x4];
-    unsigned long long unk18;           // 18
-    unsigned short unk20;               // 20
+    unsigned long long coverEdgeEdgeHandle;           // 18  src: GUESS (low) (field of CombatCoverLocation)
+    unsigned short coverEdgeTriangle;               // 20  src: GUESS (low) (field of CombatCoverLocation)
     unsigned char _pad_22[0x6];
-    unsigned int unk28;  // 28
+    unsigned int coverEdgeEdgeIndex;  // 28  src: GUESS (low) (field of CombatCoverLocation)
     unsigned char _pad_2C[0x4];
-    unsigned int unk30;                 // 30
-    unsigned int unk34;                 // 34
+    unsigned int coverEdgeCoverKey;                 // 30  src: GUESS (low) (field of CombatCoverLocation)
+    unsigned int coverEdgeVertexArray;                 // 34  src: GUESS (low) (field of CombatCoverLocation)
     unsigned int unk38;                 // 38
     unsigned int unk3C;                 // 3C
     unsigned int unk40;                 // 40
     unsigned int unk44;                 // 44
     unsigned int unk48;                 // 48
-    unsigned int unk4C;                 // 4C
+    unsigned int coverEdgeNormal;                 // 4C  src: GUESS (low) (field of CombatCoverLocation)
     unsigned int unk50;                 // 50
     unsigned int unk54;                 // 54
-    unsigned int unk58;                 // 58
+    unsigned int coverEdgeEdgeVector;                 // 58  src: GUESS (low) (field of CombatCoverLocation)
     unsigned int unk5C;                 // 5C
     unsigned int unk60;                 // 60
-    unsigned int unk64;                 // 64
-    unsigned int unk68;                 // 68
-    float unk6C;                        // 6C
+    unsigned int coverEdgeLength;                 // 64  src: GUESS (low) (field of CombatCoverLocation)
+    unsigned int actorHandle;                 // 68  src: GUESS (low) (field of CombatCoverLocation)
+    float coverLocation;                        // 6C  src: GUESS (low) (field of CombatCoverLocation)
     float unk70;                        // 70
     float unk74;                        // 74
-    float unk78;                        // 78
+    float attackLocation;                        // 78  src: GUESS (low) (field of CombatCoverLocation)
     float unk7C;                        // 7C
     float unk80;                        // 80
     unsigned char _pad_84[0x4];
     unsigned int unk88;  // 88
     unsigned char _pad_8C[0x4];
-    unsigned int unk90;                 // 90
+    unsigned int coverMapKey;                 // 90  src: GUESS (low) (field of CombatCoverLocation)
     unsigned int flags;                 // 94  src: GUESS (medium)
     float radius;                        // 98  src: GUESS (low)
     unsigned char _pad_9C[0x4];
@@ -324,32 +324,32 @@ CombatCoverLocation* CombatCoverLocation::Construct_140814900(void* a2__p, const
     _InterlockedIncrement(&NiRefObject_ms_uiObjects);
 
     *(void**)self = vtbl_1419452d8;
-    self->unk10 = edge->unk00;
-    self->unk18 = edge->unk08;
-    self->unk20 = edge->unk10;
-    self->unk28 = edge->unk18;
-    self->unk30 = edge->unk20;
-    self->unk34 = edge->unk24;
+    self->coverHeightSteps = edge->unk00;
+    self->coverEdgeEdgeHandle = edge->unk08;
+    self->coverEdgeTriangle = edge->unk10;
+    self->coverEdgeEdgeIndex = edge->unk18;
+    self->coverEdgeCoverKey = edge->unk20;
+    self->coverEdgeVertexArray = edge->unk24;
     self->unk38 = edge->unk28;
     self->unk3C = edge->unk2C;
     self->unk40 = edge->unk30;
     self->unk44 = edge->unk34;
     self->unk48 = edge->unk38;
-    self->unk4C = edge->unk3C;
+    self->coverEdgeNormal = edge->unk3C;
     self->unk50 = edge->unk40;
     self->unk54 = edge->unk44;
-    self->unk58 = edge->unk48;
+    self->coverEdgeEdgeVector = edge->unk48;
     self->unk5C = edge->unk4C;
     self->unk60 = edge->unk50;
-    self->unk64 = edge->unk54;
+    self->coverEdgeLength = edge->unk54;
 
-    self->unk68 = 0;
+    self->actorHandle = 0;
 
-    self->unk6C = NiPoint3_ZERO;
+    self->coverLocation = NiPoint3_ZERO;
     self->unk70 = g_HighProcessData_ctor_float;
     self->unk74 = g_HighProcessData_ctor_float_2;
 
-    self->unk78 = NiPoint3_ZERO;
+    self->attackLocation = NiPoint3_ZERO;
     self->unk7C = g_HighProcessData_ctor_float;
     self->unk80 = g_HighProcessData_ctor_float_2;
 
@@ -360,11 +360,11 @@ CombatCoverLocation* CombatCoverLocation::Construct_140814900(void* a2__p, const
 
     _ReadWriteBarrier();
 
-    self->unk68 = segment->unk00;
+    self->actorHandle = segment->unk00;
     ((Struct_140814900_a1_2*)self)->unk84 = segment->unk28;
     self->unk88 = segment->unk2C;
     ((Struct_140814900_a1_2*)self)->unk8C = segment->unk30;
-    self->unk90 = edge->unk20;
+    self->coverMapKey = edge->unk20;
 
     uint32_t flags = self->flags;
     if (((Struct_140814900_a2_b*)edge)->unk03 != 0)

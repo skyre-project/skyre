@@ -7,7 +7,7 @@ namespace {
 // Struct_140e73df0_nodeBase_el: the fields this code uses; src: SHAPE (6 accesses, class not known)
 struct Struct_140e73df0_nodeBase_el {
     unsigned char unk00[0x10];          // 00
-    unsigned long long unk10;           // 10
+    unsigned long long chainNext;           // 10  src: GUESS (medium)
     unsigned char _pad_18[0x18];        // 18
 };
 }
@@ -31,8 +31,8 @@ namespace {
 struct Struct_140e73df0_node {
     unsigned char _pad_0[0x10];
     unsigned long long freeSlot;           // 10  src: GUESS (low)
-    unsigned long long unk18;           // 18
-    unsigned long long unk20;           // 20
+    unsigned long long homeBucket;           // 18  src: GUESS (medium)
+    unsigned long long key;           // 20  src: GUESS (medium)
     unsigned long long unk28;           // 28
     unsigned int unk30;                 // 30
     unsigned int unk34;                 // 34
@@ -65,7 +65,7 @@ extern "C" unsigned long long sub_140e73df0(Struct_140e73df0_table* table /* src
     if (node->freeSlot == 0xFFFFFFFFFFFFFFFEull) {
         // empty home slot: write the entry directly
         node->freeSlot = 0xFFFFFFFFFFFFFFFFull;
-        GStringLH_CopyConstructHelper(&node->unk20, entry);
+        GStringLH_CopyConstructHelper(&node->key, entry);
         GString_ctor_fc640((GString*)&node->unk28, &entry->unk08);
         node->unk30 = ((unsigned int*)entry)[4];
         node->unk34 = ((unsigned int*)entry)[5];
@@ -76,12 +76,12 @@ extern "C" unsigned long long sub_140e73df0(Struct_140e73df0_table* table /* src
         unsigned long long freeSlot = bucket;  // src: GUESS (medium)
         do {
             freeSlot = ((Struct_140e73df0_unk00*)nodeBase)->unk08 & (freeSlot + 1);
-        } while (((Struct_140e73df0_nodeBase_el*)nodeBase)[freeSlot].unk10 != 0xFFFFFFFFFFFFFFFEull);
-        unsigned long long homeBucket = node->unk18;  // src: GUESS (medium)
+        } while (((Struct_140e73df0_nodeBase_el*)nodeBase)[freeSlot].chainNext != 0xFFFFFFFFFFFFFFFEull);
+        unsigned long long homeBucket = node->homeBucket;  // src: GUESS (medium)
         if (homeBucket == bucket) {
             // occupant belongs to its own chain: move it to the free slot, take this one
-            GHashsetCachedNodeEntry_ctor_74190((char*)&((Struct_140e73df0_nodeBase_el*)nodeBase)[freeSlot].unk10, &node->freeSlot);
-            GString_assign_fd1f0(&node->unk20, entry);
+            GHashsetCachedNodeEntry_ctor_74190((char*)&((Struct_140e73df0_nodeBase_el*)nodeBase)[freeSlot].chainNext, &node->freeSlot);
+            GString_assign_fd1f0(&node->key, entry);
             GString_assign_fd1f0(&node->unk28, &entry->unk08);
             node->unk30 = ((unsigned int*)entry)[4];
             node->unk3C = ((unsigned int*)entry)[7];
@@ -91,15 +91,15 @@ extern "C" unsigned long long sub_140e73df0(Struct_140e73df0_table* table /* src
             node->freeSlot = freeSlot;
         } else {
             // occupant is foreign: walk its chain to relink the predecessor
-            u64* link = (u64*)&((Struct_140e73df0_nodeBase_el*)nodeBase)[homeBucket].unk10;  // src: GUESS (medium)
+            u64* link = (u64*)&((Struct_140e73df0_nodeBase_el*)nodeBase)[homeBucket].chainNext;  // src: GUESS (medium)
             unsigned long long next = *link;  // src: GUESS (medium)
             while (*link != bucket) {
-                link = (u64*)&((Struct_140e73df0_nodeBase_el*)nodeBase)[next].unk10;
+                link = (u64*)&((Struct_140e73df0_nodeBase_el*)nodeBase)[next].chainNext;
                 next = *link;
             }
-            GHashsetCachedNodeEntry_ctor_74190((char*)&((Struct_140e73df0_nodeBase_el*)nodeBase)[freeSlot].unk10, &node->freeSlot);
+            GHashsetCachedNodeEntry_ctor_74190((char*)&((Struct_140e73df0_nodeBase_el*)nodeBase)[freeSlot].chainNext, &node->freeSlot);
             *link = freeSlot;
-            GString_assign_fd1f0(&node->unk20, entry);
+            GString_assign_fd1f0(&node->key, entry);
             GString_assign_fd1f0(&node->unk28, &entry->unk08);
             node->unk30 = ((unsigned int*)entry)[4];
             node->unk3C = ((unsigned int*)entry)[7];
@@ -109,6 +109,6 @@ extern "C" unsigned long long sub_140e73df0(Struct_140e73df0_table* table /* src
             node->freeSlot = 0xFFFFFFFFFFFFFFFFull;
         }
     }
-    node->unk18 = bucket;
+    node->homeBucket = bucket;
     return returnWord;  // src: GUESS (low)
 }

@@ -14,20 +14,20 @@ struct Struct_1413283c0_self {
     unsigned char _pad_0[0xC];
     char unk0C;                         // 0C
     unsigned char _pad_D[0x3];
-    void* unk10;                        // 10
+    void* firstBuffer;                        // 10  src: GUESS (medium)
     unsigned char _pad_18[0x98];
-    char unkB0;                         // B0
+    char hasFirstBuffer;                         // B0  src: GUESS (medium)
     unsigned char _pad_B1[0xF];
-    void* unkC0;                        // C0
+    void* secondBuffer;                        // C0  src: GUESS (medium)
     unsigned char _pad_C8[0x98];
-    char unk160;                        // 160
+    char hasSecondBuffer;                        // 160  src: GUESS (medium)
     unsigned char _pad_161[0x257];
-    void* unk3B8;                       // 3B8
+    void* thirdBuffer;                       // 3B8  src: GUESS (medium)
     unsigned char _pad_3C0[0xFB8];
-    char* unk1378;                      // 1378
-    char* unk1380;                      // 1380
-    void* unk1388;                      // 1388
-    unsigned long long unk1390;         // 1390
+    char* headerPairs;                      // 1378  src: GUESS (medium)
+    char* headerPairsEnd;                      // 1380  src: GUESS (medium)
+    void* headerPairsLimit;                      // 1388  src: GUESS (medium)
+    unsigned long long headerCount;         // 1390  src: GUESS (medium)
     unsigned char _pad_1398[0x20410];
     char unk217A8;                      // 217A8
     unsigned char _pad_217A9[0x4F];
@@ -65,53 +65,53 @@ extern "C" void sub_1413283c0(char* self) {
     if (((Struct_1413283c0_self*)self)->unk217A8 != 0) ((Struct_1413283c0_self*)self)->unk217A8 = 0;
 
     {
-        char* p = ((Struct_1413283c0_self*)self)->unk1378;
-        char* e = ((Struct_1413283c0_self*)self)->unk1380;
+        char* p = ((Struct_1413283c0_self*)self)->headerPairs;
+        char* e = ((Struct_1413283c0_self*)self)->headerPairsEnd;
         if (p == e) {
             unsigned long long i = 0;
-            if (((Struct_1413283c0_self*)self)->unk1390 > 0) {
+            if (((Struct_1413283c0_self*)self)->headerCount > 0) {
                 char* q = self + 0x1398;
                 do {
                     TRY(bnet_HeaderPair_dtor(q));
                     ++i;
                     q += 0x2040;
-                } while (i < ((Struct_1413283c0_self*)self)->unk1390);
+                } while (i < ((Struct_1413283c0_self*)self)->headerCount);
             }
         } else {
             do {
                 if (p) TRY(bnet_HeaderPair_dtor(p));
                 p += 0x2040;
             } while (p != e);
-            ((Struct_1413283c0_self*)self)->unk1380 = ((Struct_1413283c0_self*)self)->unk1378;
+            ((Struct_1413283c0_self*)self)->headerPairsEnd = ((Struct_1413283c0_self*)self)->headerPairs;
         }
-        ((Struct_1413283c0_self*)self)->unk1390 = 0;
+        ((Struct_1413283c0_self*)self)->headerCount = 0;
     }
     {
-        char* p = ((Struct_1413283c0_self*)self)->unk1378;
+        char* p = ((Struct_1413283c0_self*)self)->headerPairs;
         if (p) {
-            char* e = ((Struct_1413283c0_self*)self)->unk1380;
+            char* e = ((Struct_1413283c0_self*)self)->headerPairsEnd;
             if (p != e) {
                 do {
                     if (p) TRY(bnet_HeaderPair_dtor(p));
                     p += 0x2040;
                 } while (p != e);
-                p = ((Struct_1413283c0_self*)self)->unk1378;
+                p = ((Struct_1413283c0_self*)self)->headerPairs;
             }
             HOOKFREE(p);
-            ((Struct_1413283c0_self*)self)->unk1378 = nullptr;
-            ((Struct_1413283c0_self*)self)->unk1380 = nullptr;
-            ((Struct_1413283c0_self*)self)->unk1388 = 0;
+            ((Struct_1413283c0_self*)self)->headerPairs = nullptr;
+            ((Struct_1413283c0_self*)self)->headerPairsEnd = nullptr;
+            ((Struct_1413283c0_self*)self)->headerPairsLimit = 0;
         }
     }
-    if (((Struct_1413283c0_self*)self)->unk3B8 != 0) FREEVEC(self + 0x3b8);
+    if (((Struct_1413283c0_self*)self)->thirdBuffer != 0) FREEVEC(self + 0x3b8);
     TRY(bnet_HttpConnection_dtor(self + 0x178));
-    if (((Struct_1413283c0_self*)self)->unk160 != 0) {
-        if (((Struct_1413283c0_self*)self)->unkC0 != 0) FREEVEC(self + 0xc0);
-        ((Struct_1413283c0_self*)self)->unk160 = 0;
+    if (((Struct_1413283c0_self*)self)->hasSecondBuffer != 0) {
+        if (((Struct_1413283c0_self*)self)->secondBuffer != 0) FREEVEC(self + 0xc0);
+        ((Struct_1413283c0_self*)self)->hasSecondBuffer = 0;
     }
-    if (((Struct_1413283c0_self*)self)->unkB0 != 0) {
-        if (((Struct_1413283c0_self*)self)->unk10 != 0) FREEVEC(self + 0x10);
-        ((Struct_1413283c0_self*)self)->unkB0 = 0;
+    if (((Struct_1413283c0_self*)self)->hasFirstBuffer != 0) {
+        if (((Struct_1413283c0_self*)self)->firstBuffer != 0) FREEVEC(self + 0x10);
+        ((Struct_1413283c0_self*)self)->hasFirstBuffer = 0;
     }
     if (((Struct_1413283c0_self*)self)->unk0C != 0) ((Struct_1413283c0_self*)self)->unk0C = 0;
 }

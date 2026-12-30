@@ -13,7 +13,7 @@ namespace {
 // Struct_140d44cc0_self_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140d44cc0_self_h {
     unsigned char _pad_0[0x9D0];
-    unsigned char unk9D0[0x8];  // 9D0
+    unsigned char mouseStates[0x8];  // 9D0  src: GUESS (medium)
 };
 }
 
@@ -30,7 +30,7 @@ struct Struct_push_a0_2 {
 namespace {
 // Struct_140d44cc0_self_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140d44cc0_self_el {
-    unsigned int unk00;                 // 00
+    unsigned int cursorType;                 // 00  src: GUESS (medium)
     unsigned char _pad_4[0x2C];         // 04
 };
 }
@@ -39,7 +39,7 @@ namespace {
 // Struct_140d44cc0_t: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d44cc0_t {
     unsigned char _pad_0[0x8];
-    double unk08;  // 08
+    double numberValue;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d44cc0_t) == 0x10, "Struct_140d44cc0_t layout");
 }
@@ -48,9 +48,9 @@ namespace {
 // Struct_140d44cc0_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d44cc0_v8 {
     unsigned char _pad_0[0xE8];
-    unsigned char unkE8[0x468];         // E8  src: SHAPE (embedded object: address only)
-    char* unk550;                       // 550
-    unsigned char unk558;               // 558
+    unsigned char mouseName[0x468];         // E8  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    char* globalObject;                       // 550  src: GUESS (medium)
+    unsigned char gfxExtensions;               // 558  src: GUESS (low)
     unsigned char _pad_559[0x7];
 };
 static_assert(sizeof(Struct_140d44cc0_v8) == 0x560, "Struct_140d44cc0_v8 layout");
@@ -60,7 +60,7 @@ namespace {
 // Struct_140d44cc0_v9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d44cc0_v9 {
     unsigned char _pad_0[0x20];
-    char* unk20;  // 20
+    char* objectInterface;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d44cc0_v9) == 0x28, "Struct_140d44cc0_v9 layout");
 }
@@ -78,12 +78,12 @@ namespace {
 // Struct_140d44cc0_v7: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d44cc0_v7 {
     unsigned char _pad_0[0x10];
-    void* unk10;                        // 10
-    unsigned long long unk18;           // 18
+    void* stackTop;                        // 10  src: GUESS (medium)
+    unsigned long long pageStart;           // 18  src: GUESS (medium)
     unsigned char _pad_20[0x18];
-    int unk38;  // 38
+    int pageCount;  // 38  src: GUESS (medium)
     unsigned char _pad_3C[0xB4];
-    Struct_140d44cc0_v7_unkF0* unkF0;  // F0
+    Struct_140d44cc0_v7_unkF0* globalContext;  // F0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d44cc0_v7) == 0xF8, "Struct_140d44cc0_v7 layout");
 }
@@ -164,18 +164,18 @@ extern "C" long long sub_140d44cc0(GFxMovieRoot* self, unsigned mouseIdx, unsign
     unsigned long long mouseIndex = mouseIdx;
     Struct_140d44cc0_v7* stack = (Struct_140d44cc0_v7*)((char* (*)(void*))self->pLevel0Movie->vtbl->vf1C)(self->pLevel0Movie);
     Struct_140d44cc0_v8* unkF0;
-    if ((self->Flags & 0x1000) != 0 && (unkF0 = (Struct_140d44cc0_v8*)stack->unkF0, unkF0->unk558 == 1)) {
+    if ((self->Flags & 0x1000) != 0 && (unkF0 = (Struct_140d44cc0_v8*)stack->globalContext, unkF0->gfxExtensions == 1)) {
         Val32 value;
         value.b[0] = 0;
-        char* h = unkF0->unk550 + 0x20;
-        if ((*(unsigned char (**)(char*, char*, char*, void*))(*(char**)h + 0x58))(h, (char*)&stack->unkF0, (char*)&unkF0->unkE8, value.b)) {
+        char* h = unkF0->globalObject + 0x20;
+        if ((*(unsigned char (**)(char*, char*, char*, void*))(*(char**)h + 0x58))(h, (char*)&stack->globalContext, (char*)&unkF0->mouseName, value.b)) {
             Struct_140d44cc0_v9* mouseObject = (Struct_140d44cc0_v9*)GASValue_ToObject((char*)value.b, (long long*)stack);
             if (mouseObject) {
-                char* unk20 = (char*)&mouseObject->unk20;
+                char* unk20 = (char*)&mouseObject->objectInterface;
                 Val32 functionValue;
                 functionValue.b[0] = 0;
-                if ((*(unsigned char (**)(char*, char*, char*, void*))(mouseObject->unk20 + 0x20))(
-                        unk20, (char*)stack, (char*)&stack->unkF0->unk450, functionValue.b)) {
+                if ((*(unsigned char (**)(char*, char*, char*, void*))(mouseObject->objectInterface + 0x20))(
+                        unk20, (char*)stack, (char*)&stack->globalContext->unk450, functionValue.b)) {
                     Ref3 reference;
                     GASValue_ToFunction((char*)functionValue.b, (long long*)&reference, stack);
                     char* functionObject = reference.a;
@@ -183,13 +183,13 @@ extern "C" long long sub_140d44cc0(GFxMovieRoot* self, unsigned mouseIdx, unsign
                         Val32 callResult;
                         Struct_140d44cc0_t* t = (Struct_140d44cc0_t*)push((char*)stack);
                         callResult.b[0] = 0;
-                        t->unk08 = (double)(long long)mouseIndex;
+                        t->numberValue = (double)(long long)mouseIndex;
                         *(char*)t = 3;
                         t = (Struct_140d44cc0_t*)push((char*)stack);
-                        t->unk08 = (double)(long long)(unsigned long long)newCursorType;
+                        t->numberValue = (double)(long long)(unsigned long long)newCursorType;
                         *(char*)t = 3;
-                        int unk38 = stack->unk38;
-                        int firstArgument = ((long long)((long long)stack->unk10 - (long long)stack->unk18) >> 5) - 0x20;
+                        int unk38 = stack->pageCount;
+                        int firstArgument = ((long long)((long long)stack->stackTop - (long long)stack->pageStart) >> 5) - 0x20;
                         Params p;
                         p.vt = vtbl_141a23588;
                         p.ret = callResult.b;
@@ -208,19 +208,19 @@ extern "C" long long sub_140d44cc0(GFxMovieRoot* self, unsigned mouseIdx, unsign
                         }
                         (*(void (**)(char*, Params*, char*, long long))(*(char**)reference.a + 0x50))(reference.a, &p, reference.b, 0);
                         GASFnCall_dtor((char*)&p);
-                        char* unk10 = (char*)stack->unk10;
-                        if ((unsigned long long)(unk10 - 0x40) >= stack->unk18) {
+                        char* unk10 = (char*)stack->stackTop;
+                        if ((unsigned long long)(unk10 - 0x40) >= stack->pageStart) {
                             GASValue_dtor(unk10);
-                            *(long long*)&stack->unk10 -= 0x20;
-                            GASValue_dtor((char*)stack->unk10);
-                            *(long long*)&stack->unk10 -= 0x20;
+                            *(long long*)&stack->stackTop -= 0x20;
+                            GASValue_dtor((char*)stack->stackTop);
+                            *(long long*)&stack->stackTop -= 0x20;
                         } else {
                             int remaining = 2;
                             do {
-                                GASValue_dtor((char*)stack->unk10);
-                                *(long long*)&stack->unk10 -= 0x20;
-                                if ((unsigned long long)stack->unk10 < stack->unk18)
-                                    GASPagedStack_GASValue_32_PopPage((long long*)&stack->unk10);
+                                GASValue_dtor((char*)stack->stackTop);
+                                *(long long*)&stack->stackTop -= 0x20;
+                                if ((unsigned long long)stack->stackTop < stack->pageStart)
+                                    GASPagedStack_GASValue_32_PopPage((long long*)&stack->stackTop);
                                 --remaining;
                             } while (remaining);
                         }
@@ -234,9 +234,9 @@ extern "C" long long sub_140d44cc0(GFxMovieRoot* self, unsigned mouseIdx, unsign
         }
         GASValue_dtor((char*)value.b);
     } else {
-        if (newCursorType != *(unsigned*)&((Struct_140d44cc0_self_el*)((Struct_140d44cc0_self_h*)self)->unk9D0)[mouseIndex].unk00)
+        if (newCursorType != *(unsigned*)&((Struct_140d44cc0_self_el*)((Struct_140d44cc0_self_h*)self)->mouseStates)[mouseIndex].cursorType)
             GASMouseCtorFunction_SetCursorType_c1ae0(self, mouseIndex, newCursorType);
     }
-    *(unsigned*)&((Struct_140d44cc0_self_el*)((Struct_140d44cc0_self_h*)self)->unk9D0)[mouseIndex].unk00 = newCursorType;
+    *(unsigned*)&((Struct_140d44cc0_self_el*)((Struct_140d44cc0_self_h*)self)->mouseStates)[mouseIndex].cursorType = newCursorType;
     return 6 * mouseIndex;
 }

@@ -21,7 +21,7 @@ struct Struct_Release_a0_3 {
 namespace {
 // Struct_140df00a0_unk4C_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140df00a0_unk4C_el {
-    unsigned char unk00[0x10];  // 00
+    unsigned char matrixRow[0x10];  // 00  src: GUESS (medium)
 };
 }
 
@@ -29,7 +29,7 @@ namespace {
 // Struct_140df00a0_rt: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140df00a0_rt {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140df00a0_rt) == 0xC, "Struct_140df00a0_rt layout");
 }
@@ -38,7 +38,7 @@ namespace {
 // Struct_140df00a0_f_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140df00a0_f_2 {
     unsigned char _pad_0[0x23];
-    unsigned char unk23;  // 23
+    unsigned char colorAlpha;  // 23  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140df00a0_f_2) == 0x24, "Struct_140df00a0_f_2 layout");
 }
@@ -46,23 +46,23 @@ static_assert(sizeof(Struct_140df00a0_f_2) == 0x24, "Struct_140df00a0_f_2 layout
 namespace {
 // Struct_140df00a0_f: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140df00a0_f {
-    unsigned char unk00;  // 00
+    unsigned char filterFlags;  // 00  src: GUESS (medium)
     unsigned char _pad_1[0x7];
-    unsigned int unk08;                 // 08
-    float unk0C;                        // 0C
-    float unk10;                        // 10
-    unsigned int unk14;                 // 14
-    float unk18;                        // 18
-    float unk1C;                        // 1C
-    unsigned int unk20;                 // 20
-    unsigned int unk24;                 // 24
-    float unk28;                        // 28
-    unsigned char unk2C[0x20];          // 2C  src: SHAPE (embedded object: address only)
-    unsigned char unk4C[0x40];          // 4C  src: SHAPE (embedded object: address only)
-    float unk8C;                        // 8C
-    float unk90;                        // 90
-    float unk94;                        // 94
-    float unk98;                        // 98
+    unsigned int modeFlags;                 // 08  src: GUESS (medium)
+    float blurX;                        // 0C  src: GUESS (medium)
+    float blurY;                        // 10  src: GUESS (medium)
+    unsigned int quality;                 // 14  src: GUESS (low)
+    float offsetX;                        // 18  src: GUESS (medium)
+    float offsetY;                        // 1C  src: GUESS (medium)
+    unsigned int color;                 // 20  src: GUESS (medium)
+    unsigned int secondColor;                 // 24  src: GUESS (low)
+    float strength;                        // 28  src: GUESS (medium)
+    unsigned char colorTransform[0x20];          // 2C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char colorMatrix[0x40];          // 4C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    float redOffset;                        // 8C  src: GUESS (medium)
+    float greenOffset;                        // 90  src: GUESS (medium)
+    float blueOffset;                        // 94  src: GUESS (medium)
+    float alphaOffset;                        // 98  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140df00a0_f) == 0x9C, "Struct_140df00a0_f layout");
 }
@@ -70,7 +70,7 @@ static_assert(sizeof(Struct_140df00a0_f) == 0x9C, "Struct_140df00a0_f layout");
 namespace {
 // Struct_140df00a0_a4: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140df00a0_a4 {
-    Struct_140df00a0_f* unk00;          // 00
+    Struct_140df00a0_f* filters;          // 00  src: GUESS (medium)
     unsigned int count;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
 };
@@ -128,17 +128,17 @@ extern "C" long long sub_140df00a0(GFxDisplayContext* displayContext /* src: GUE
         unsigned last = flag ? count : count - 1;
         unsigned i = 0;
         do {
-            Struct_140df00a0_f* f = &rec->unk00[(unsigned long long)i];
+            Struct_140df00a0_f* f = &rec->filters[(unsigned long long)i];
             unsigned char type;
             bool bigBlur = false;
-            if (f->unk0C > 1.0f || f->unk10 > 1.0f) {
-                type = f->unk00 & 0xf;
+            if (f->blurX > 1.0f || f->blurY > 1.0f) {
+                type = f->filterFlags & 0xf;
                 if (type == 1)
                     bigBlur = true;
             } else {
-                type = f->unk00 & 0xf;
+                type = f->filterFlags & 0xf;
             }
-            unsigned char f23 = ((Struct_140df00a0_f_2*)f)->unk23;
+            unsigned char f23 = ((Struct_140df00a0_f_2*)f)->colorAlpha;
             bool t0 = f23 && type == 0;
             bool t3 = f23 && type == 3;
             bool t2 = f23 && type == 2;
@@ -151,7 +151,7 @@ extern "C" long long sub_140df00a0(GFxDisplayContext* displayContext /* src: GUE
                     rt = (Struct_140df00a0_rt*)((void* (*)(void*, void*, unsigned, unsigned, unsigned char))VT(r)[0x50 / 8])(
                         r, &displayContext->mcRect_Left, displayContext->mcWidth, displayContext->mcHeight, 0);
                     if (rt)
-                        _InterlockedExchangeAdd((volatile long*)&rt->unk08, 1);
+                        _InterlockedExchangeAdd((volatile long*)&rt->refCount, 1);
                 }
                 if (!rt) {
                     if (i != last) {
@@ -167,43 +167,43 @@ extern "C" long long sub_140df00a0(GFxDisplayContext* displayContext /* src: GUE
                         const float* cx = (const float*)(void*)displayContext->pRealParentCxform;
                         float m[20];  // rbp+0x20
                         for (int row = 0; row < 5; ++row) {
-                            const float* s = (const float*)&((Struct_140df00a0_unk4C_el*)(&f->unk4C))[row];
+                            const float* s = (const float*)&((Struct_140df00a0_unk4C_el*)(&f->colorMatrix))[row];
                             m[row * 4 + 0] = (cx[0] * s[0]) * cx[6];
                             m[row * 4 + 1] = (s[1] * cx[2]) * cx[6];
                             m[row * 4 + 2] = (s[2] * cx[4]) * cx[6];
                             m[row * 4 + 3] = s[3] * cx[6];
                         }
-                        m[16] = (cx[1] / 255.0f + f->unk8C) * cx[6];
-                        m[17] = (cx[3] / 255.0f + f->unk90) * cx[6];
-                        m[18] = (cx[5] / 255.0f + f->unk94) * cx[6];
-                        m[19] = (cx[7] / 255.0f + f->unk98) * cx[6];
+                        m[16] = (cx[1] / 255.0f + f->redOffset) * cx[6];
+                        m[17] = (cx[3] / 255.0f + f->greenOffset) * cx[6];
+                        m[18] = (cx[5] / 255.0f + f->blueOffset) * cx[6];
+                        m[19] = (cx[7] / 255.0f + f->alphaOffset) * cx[6];
                         RectF rc = TargetRect((char*)displayContext);  // rsp+0x40
                         ((void (*)(void*, void*, RectF*, void*, float*, unsigned char))VT(r)[0x168 / 8])(
                             r, displayContext->pFilterRTT, &rc, &displayContext->mcRect_Left, m, 1);
                     } else {
                         RectF rc = TargetRect((char*)displayContext);  // rsp+0x50
                         ((void (*)(void*, void*, RectF*, void*, void*, unsigned char))VT(r)[0x168 / 8])(
-                            r, displayContext->pFilterRTT, &rc, &displayContext->mcRect_Left, &f->unk4C, 0);
+                            r, displayContext->pFilterRTT, &rc, &displayContext->mcRect_Left, &f->colorMatrix, 0);
                     }
                 } else {
                     BlurParams bp;
-                    bp.f08 = f->unk08;
-                    bp.f14 = f->unk14;
-                    bp.f20 = f->unk20;
-                    bp.f24 = f->unk24;
-                    bp.f28 = f->unk28;
+                    bp.f08 = f->modeFlags;
+                    bp.f14 = f->quality;
+                    bp.f20 = f->color;
+                    bp.f24 = f->secondColor;
+                    bp.f28 = f->strength;
                     const unsigned char* col = (i == last) ? (const unsigned char*)(void*)displayContext->pRealParentCxform
-                                                           : (const unsigned char*)&f->unk2C;
+                                                           : (const unsigned char*)&f->colorTransform;
                     for (int b = 0; b < 0x20; ++b)
                         bp.color[b] = col[b];
                     float sx = displayContext->scrXScale * 20.0f;
                     float sy = displayContext->scrYScale * 20.0f;
-                    float bx = f->unk0C * sx;
+                    float bx = f->blurX * sx;
                     bp.blurX = (1.0f > bx) ? 1.0f : bx;
-                    float by = f->unk10 * sy;
+                    float by = f->blurY * sy;
                     bp.blurY = (1.0f > by) ? 1.0f : by;
-                    bp.offY = f->unk1C * sy;
-                    bp.offX = f->unk18 * sx;
+                    bp.offY = f->offsetY * sy;
+                    bp.offX = f->offsetX * sx;
                     RectF rc = TargetRect((char*)displayContext);  // rsp+0x60
                     ((void (*)(void*, void*, RectF*, void*, BlurParams*, unsigned char))VT(r)[0x160 / 8])(
                         r, displayContext->pFilterRTT, &rc, &displayContext->mcRect_Left, &bp, i == last);
@@ -212,7 +212,7 @@ extern "C" long long sub_140df00a0(GFxDisplayContext* displayContext /* src: GUE
                 if (i != last) {
                     ((void (*)(void*))VT(r)[0x48 / 8])(r);
                     if (rt)
-                        _InterlockedExchangeAdd((volatile long*)&rt->unk08, 1);
+                        _InterlockedExchangeAdd((volatile long*)&rt->refCount, 1);
                     Release((char*)displayContext->pFilterRTT);
                     displayContext->pFilterRTT = rt;
                 }

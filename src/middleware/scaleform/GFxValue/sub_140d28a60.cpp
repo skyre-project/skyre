@@ -22,7 +22,7 @@ namespace {
 // Struct_140d28a60_a1: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140d28a60_a1 {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* stackTop;  // 10  src: GUESS (medium)
 };
 }
 
@@ -30,7 +30,7 @@ namespace {
 // Struct_140d28a60_c: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d28a60_c {
     unsigned char _pad_0[0xF0];
-    unsigned char unkF0[0x8];  // F0  src: SHAPE (embedded object: address only)
+    unsigned char stringContext[0x8];  // F0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d28a60_c) == 0xF8, "Struct_140d28a60_c layout");
 }
@@ -39,12 +39,12 @@ namespace {
 // Struct_140d28a60_vm: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d28a60_vm {
     unsigned char _pad_0[0x10];
-    void* unk10;                        // 10
-    unsigned long long unk18;           // 18
+    void* stackTop;                        // 10  src: GUESS (medium)
+    unsigned long long pageStart;           // 18  src: GUESS (medium)
     unsigned char _pad_20[0x8];
     void* countVal;                        // 28  src: GUESS (low)
     void* pages;                        // 30  src: GUESS (low)
-    int unk38;                          // 38
+    int pageCount;                          // 38  src: GUESS (medium)
     unsigned char _pad_3C[0x4];
 };
 static_assert(sizeof(Struct_140d28a60_vm) == 0x40, "Struct_140d28a60_vm layout");
@@ -105,30 +105,30 @@ extern "C" void sub_140d28a60(void** ctxRef /* src: GUESS (medium) */) {
     char tmpVal[32];
     char topVal[32];
 
-    GASValue_ctor_0b700(topVal, ((Struct_140d28a60_a1*)(*ctxRef))->unk10);
+    GASValue_ctor_0b700(topVal, ((Struct_140d28a60_a1*)(*ctxRef))->stackTop);
 
     Struct_140d28a60_vm* ctx = (Struct_140d28a60_vm*)(*ctxRef);
-    uintptr_t sp = (uintptr_t)ctx->unk10;
+    uintptr_t sp = (uintptr_t)ctx->stackTop;
     Val* countVal = (Val*)(sp - 0x20);
-    if (sp <= (uintptr_t)ctx->unk18) {
+    if (sp <= (uintptr_t)ctx->pageStart) {
         countVal = (Val*)ctx->countVal;
     }
     unsigned int count = GASValue_ToInt32(countVal, (char*)ctx);
 
     Struct_140d28a60_vm* vm = (Struct_140d28a60_vm*)(*ctxRef);
-    uintptr_t curSp = (uintptr_t)vm->unk10;
-    if (curSp - 0x40 >= (uintptr_t)vm->unk18) {
+    uintptr_t curSp = (uintptr_t)vm->stackTop;
+    if (curSp - 0x40 >= (uintptr_t)vm->pageStart) {
         GASValue_dtor((char*)curSp);
-        *(uintptr_t*)&vm->unk10 -= 0x20;
-        GASValue_dtor((char*)vm->unk10);
-        *(uintptr_t*)&vm->unk10 -= 0x20;
+        *(uintptr_t*)&vm->stackTop -= 0x20;
+        GASValue_dtor((char*)vm->stackTop);
+        *(uintptr_t*)&vm->stackTop -= 0x20;
     } else {
         int n = 2;
         do {
-            GASValue_dtor((char*)vm->unk10);
-            *(uintptr_t*)&vm->unk10 -= 0x20;
-            if ((uintptr_t)vm->unk10 < (uintptr_t)vm->unk18) {
-                GASPagedStack_GASValue_32_PopPage((long long*)&vm->unk10);
+            GASValue_dtor((char*)vm->stackTop);
+            *(uintptr_t*)&vm->stackTop -= 0x20;
+            if ((uintptr_t)vm->stackTop < (uintptr_t)vm->pageStart) {
+                GASPagedStack_GASValue_32_PopPage((long long*)&vm->stackTop);
             }
             --n;
         } while (n != 0);
@@ -141,7 +141,7 @@ extern "C" void sub_140d28a60(void** ctxRef /* src: GUESS (medium) */) {
             Struct_140d28a60_c* c = (Struct_140d28a60_c*)*ctxRef;
             tmpVal[0] = 0;
             char* obj = targetRef.p0 + 0x20;
-            char* env = (char*)&c->unkF0;
+            char* env = (char*)&c->stringContext;
             char* strArg = *(char**)env + 0x278;
             typedef unsigned char(__fastcall * VCall58)(char*, char*, char*, char*);
             if ((*(VCall58*)(*(char**)obj + 0x58))(obj, env, strArg, tmpVal)) {
@@ -154,8 +154,8 @@ extern "C" void sub_140d28a60(void** ctxRef /* src: GUESS (medium) */) {
                         Struct_140d28a60_vm* curVm = (Struct_140d28a60_vm*)(*ctxRef);
                         char* itemVal = nullptr;
                         unsigned int depth =
-                            (((intptr_t)curVm->unk10 - (intptr_t)curVm->unk18) >> 5) +
-                            (curVm->unk38 << 5) - 0x20;
+                            (((intptr_t)curVm->stackTop - (intptr_t)curVm->pageStart) >> 5) +
+                            (curVm->pageCount << 5) - 0x20;
                         if (i <= depth) {
                             unsigned int idx = depth - i;
                             char** pages = (char**)curVm->pages;
@@ -178,10 +178,10 @@ extern "C" void sub_140d28a60(void** ctxRef /* src: GUESS (medium) */) {
 
     Struct_140d28a60_vm* vmEnd = (Struct_140d28a60_vm*)(*ctxRef);
     for (; count != 0; --count) {
-        GASValue_dtor((char*)vmEnd->unk10);
-        *(uintptr_t*)&vmEnd->unk10 -= 0x20;
-        if ((uintptr_t)vmEnd->unk10 < (uintptr_t)vmEnd->unk18) {
-            GASPagedStack_GASValue_32_PopPage((long long*)&vmEnd->unk10);
+        GASValue_dtor((char*)vmEnd->stackTop);
+        *(uintptr_t*)&vmEnd->stackTop -= 0x20;
+        if ((uintptr_t)vmEnd->stackTop < (uintptr_t)vmEnd->pageStart) {
+            GASPagedStack_GASValue_32_PopPage((long long*)&vmEnd->stackTop);
         }
     }
     GASValue_dtor(topVal);

@@ -8,7 +8,7 @@ namespace {
 // Struct_140551570_node: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140551570_node {
     unsigned char _pad_0[0x300];
-    unsigned long long unk300;  // 300
+    unsigned long long next;  // 300  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140551570_node) == 0x308, "Struct_140551570_node layout");
 }
@@ -17,15 +17,15 @@ namespace {
 // Struct_140551570_alloc: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140551570_alloc {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
+    unsigned char headChunk[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned long long freeListHead;           // 10  src: GUESS (low)
-    unsigned long long unk18;           // 18
+    unsigned long long lastChunk;           // 18  src: GUESS (low)
     void* nextPooled;                        // 20  src: GUESS (low)
     unsigned long long unk28;           // 28
-    unsigned long long unk30;           // 30
-    int unk38;                          // 38
+    unsigned long long readCursor;           // 30  src: GUESS (medium)
+    int count;                          // 38  src: GUESS (medium)
     unsigned char _pad_3C[0x4];
-    unsigned char unk40[0x8];  // 40  src: SHAPE (embedded object: address only)
+    unsigned char scrapBuffer[0x8];  // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140551570_alloc) == 0x48, "Struct_140551570_alloc layout");
 }
@@ -44,44 +44,44 @@ struct TeardownGuard {
 
 extern "C" void sub_140551570(Struct_140551570_alloc* alloc) {  // src: GUESS (medium)
     TeardownGuard guard(((char*)alloc));  // src: GUESS (medium) — RAII cleanup on unwind
-    MemoryManager_AutoScrapBuffer_dtor(&alloc->unk40);
-    unsigned long long* freeListHead = (unsigned long long*)&alloc->unk08;  // src: GUESS (medium)
+    MemoryManager_AutoScrapBuffer_dtor(&alloc->scrapBuffer);
+    unsigned long long* freeListHead = (unsigned long long*)&alloc->headChunk;  // src: GUESS (medium)
     unsigned long long node;  // src: GUESS (medium)
-    if (alloc->unk38) {
+    if (alloc->count) {
         do {
-            unsigned long long nextCursor = alloc->unk30 + 0x18;  // src: GUESS (low)
-            alloc->unk30 = nextCursor;
+            unsigned long long nextCursor = alloc->readCursor + 0x18;  // src: GUESS (low)
+            alloc->readCursor = nextCursor;
             u64* limit = (u64*)(*freeListHead + 0x300);  // src: GUESS (low)
             if (nextCursor < (unsigned long long)limit) {
                 node = *freeListHead;
             } else {
                 node = *limit;
-                if (*freeListHead == alloc->unk18) {
+                if (*freeListHead == alloc->lastChunk) {
                     alloc->unk28 = 0;
-                    alloc->unk30 = 0;
+                    alloc->readCursor = 0;
                     alloc->freeListHead = (unsigned long long)freeListHead;
-                    alloc->unk18 = 0;
+                    alloc->lastChunk = 0;
                 } else {
-                    alloc->unk30 = node;
+                    alloc->readCursor = node;
                 }
                 DeallocateFromScrapHeap(alloc, (void*)*freeListHead);
                 *freeListHead = node;
             }
-        } while ((alloc->unk38)-- != 1);
+        } while ((alloc->count)-- != 1);
     } else {
         node = *freeListHead;
     }
     if (node) {
         unsigned long long nextNode;  // src: GUESS (medium)
         do {
-            nextNode = ((Struct_140551570_node*)node)->unk300;
-            if (node == alloc->unk18) {
+            nextNode = ((Struct_140551570_node*)node)->next;
+            if (node == alloc->lastChunk) {
                 alloc->unk28 = 0;
-                alloc->unk30 = 0;
+                alloc->readCursor = 0;
                 alloc->freeListHead = (unsigned long long)freeListHead;
-                alloc->unk18 = 0;
+                alloc->lastChunk = 0;
             } else {
-                alloc->unk30 = nextNode;
+                alloc->readCursor = nextNode;
             }
             DeallocateFromScrapHeap(alloc, (void*)node);
             *freeListHead = nextNode;
@@ -89,9 +89,9 @@ extern "C" void sub_140551570(Struct_140551570_alloc* alloc) {  // src: GUESS (m
         } while (nextNode);
     }
     alloc->freeListHead = (unsigned long long)freeListHead;
-    alloc->unk18 = 0;
+    alloc->lastChunk = 0;
     alloc->unk28 = 0;
-    alloc->unk30 = 0;
+    alloc->readCursor = 0;
     if (alloc->nextPooled) {
         unsigned long long nextPooled;  // src: GUESS (medium)
         do {

@@ -10,9 +10,9 @@ namespace {
 // Struct_140d31c00_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d31c00_a1 {
     unsigned char _pad_0[0x38];
-    unsigned char unk38[0x10];          // 38  src: SHAPE (embedded object: address only)
-    unsigned char unk48[0x98];          // 48  src: SHAPE (embedded object: address only)
-    unsigned char unkE0[0x8];           // E0  src: SHAPE (embedded object: address only)
+    unsigned char colorTransformA[0x10];          // 38  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char colorTransformB[0x98];          // 48  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char eventHandlers[0x8];           // E0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d31c00_a1) == 0xE8, "Struct_140d31c00_a1 layout");
 }
@@ -33,7 +33,7 @@ struct Struct_140d31c00_a2 {
     unsigned int unk6C;                 // 6C
     unsigned char _pad_70[0x68];
     void* geomDataType;                        // D8  src: GUESS (low)
-    unsigned char unkE0[0x8];           // E0  src: SHAPE (embedded object: address only)
+    unsigned char eventHandlers[0x8];           // E0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d31c00_a2) == 0xE8, "Struct_140d31c00_a2 layout");
 }
@@ -45,8 +45,8 @@ extern "C" void* GFxASCharacter_SetGeomData(void* self, void* p);  // 140d375c0
 extern "C" void* sub_140d31c00(Struct_140d31c00* self /* src: GUESS (medium) */, Struct_140d31c00_a2* source /* src: GUESS (high) */) {
     self->unk24 = source->unk24;
     Struct_140d64fa0* vt = (Struct_140d64fa0*)self->unk00;
-    _mm_storeu_si128((__m128i*)((Struct_140d31c00_a1*)self)->unk38, _mm_loadu_si128((const __m128i*)&source->unk38));
-    _mm_storeu_si128((__m128i*)((Struct_140d31c00_a1*)self)->unk48, _mm_loadu_si128((const __m128i*)&source->unk48));
+    _mm_storeu_si128((__m128i*)((Struct_140d31c00_a1*)self)->colorTransformA, _mm_loadu_si128((const __m128i*)&source->unk38));
+    _mm_storeu_si128((__m128i*)((Struct_140d31c00_a1*)self)->colorTransformB, _mm_loadu_si128((const __m128i*)&source->unk48));
     (((void (*)(void*))vt->unk08))(self);
     self->unk58 = source->unk58;
     self->unk5C = source->unk5C;
@@ -54,7 +54,7 @@ extern "C" void* sub_140d31c00(Struct_140d31c00* self /* src: GUESS (medium) */,
     self->unk64 = source->unk64;
     self->unk68 = source->unk68;
     self->unk6C = source->unk6C;
-    void* result = GFxASCharacter_EventHandlerTable_Assign(((Struct_140d31c00_a1*)self)->unkE0, &source->unkE0);
+    void* result = GFxASCharacter_EventHandlerTable_Assign(((Struct_140d31c00_a1*)self)->eventHandlers, &source->eventHandlers);
     void* geomDataType = source->geomDataType;
     if (geomDataType)
         return GFxASCharacter_SetGeomData(self, geomDataType);

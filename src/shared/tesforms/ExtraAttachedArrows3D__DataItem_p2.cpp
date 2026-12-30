@@ -13,7 +13,7 @@ namespace {
 // Struct_14018adb0_lookupRes: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14018adb0_lookupRes {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* sceneObject;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14018adb0_lookupRes) == 0x18, "Struct_14018adb0_lookupRes layout");
 }
@@ -31,14 +31,14 @@ namespace {
 struct Struct_14018adb0_form {
     long long unk00;  // 00
     unsigned char _pad_8[0x40];
-    unsigned long long unk48;           // 48
+    unsigned long long rotation;           // 48  src: GUESS (low)
     unsigned long long unk50;           // 50
     unsigned long long unk58;           // 58
     unsigned long long unk60;           // 60
     unsigned int unk68;                 // 68
-    float unk6C;                        // 6C
-    float unk70;                        // 70
-    float unk74;                        // 74
+    float translateX;                        // 6C  src: GUESS (medium)
+    float translateY;                        // 70  src: GUESS (medium)
+    float translateZ;                        // 74  src: GUESS (medium)
     float range;                        // 78  src: GUESS (low)
     unsigned char _pad_7C[0x7C];
     unsigned long long packedKey;  // F8  src: GUESS (low)
@@ -85,11 +85,11 @@ void ExtraAttachedArrows3D__DataItem::FinishLoadGame(NiNode* manager /* src: GUE
         return;
 
     unsigned long long packedKey = form->packedKey;  // src: GUESS (low) (low 16 bits used as id)
-    float savedX = form->unk6C;  // src: GUESS (low) (saved transform float)
-    float savedY = form->unk70;  // src: GUESS (low) (saved transform float)
-    float savedZ = form->unk74;  // src: GUESS (low) (saved transform float)
+    float savedX = form->translateX;  // src: GUESS (low) (saved transform float)
+    float savedY = form->translateY;  // src: GUESS (low) (saved transform float)
+    float savedZ = form->translateZ;  // src: GUESS (low) (saved transform float)
     float savedRange = form->range;  // src: GUESS (low) (saved transform float)
-    unsigned long long saved48 = form->unk48;  // src: GUESS (low) (saved field)
+    unsigned long long saved48 = form->rotation;  // src: GUESS (low) (saved field)
     unsigned long long saved50 = form->unk50;  // src: GUESS (low) (saved field)
     unsigned long long saved58 = form->unk58;  // src: GUESS (low) (saved field)
     unsigned long long saved60 = form->unk60;  // src: GUESS (low) (saved field)
@@ -131,18 +131,18 @@ void ExtraAttachedArrows3D__DataItem::FinishLoadGame(NiNode* manager /* src: GUE
         TESHavokUtilities_RemoveHavokFromSceneGraph((long long)self->arrow3D);
         Struct_14018adb0_lookupRes* lookupRes = (Struct_14018adb0_lookupRes*)GetCollisionObjectByIndexInSceneGraph(manager, packedKey & 0xffff, 1, 1, 1);  // src: GUESS (low) (lookup in manager)
         long long* target;  // src: GUESS (low) (object to re-home projectile into)
-        if (lookupRes == 0 || lookupRes->unk10 == nullptr ||
-            (target = (long long*)(*(long long (**)(long long))(*(long long*)lookupRes->unk10 + 0x18))(
-                 (long long)lookupRes->unk10)) == 0) {
+        if (lookupRes == 0 || lookupRes->sceneObject == nullptr ||
+            (target = (long long*)(*(long long (**)(long long))(*(long long*)lookupRes->sceneObject + 0x18))(
+                 (long long)lookupRes->sceneObject)) == 0) {
             ExtraAttachedArrows3D_DataItem_Release(self);
         } else {
             (*(void (**)(long long*, long long, int))(*target + 0x1a8))(target, (long long)self->arrow3D, 1);
             Struct_14018adb0_form* ref = (Struct_14018adb0_form*)self->arrow3D;  // src: GUESS (high) (reloaded slot ref)
-            ref->unk6C = savedX;
-            ref->unk70 = savedY;
-            ref->unk74 = savedZ;
+            ref->translateX = savedX;
+            ref->translateY = savedY;
+            ref->translateZ = savedZ;
             ref = (Struct_14018adb0_form*)self->arrow3D;
-            ref->unk48 = saved48;
+            ref->rotation = saved48;
             ref->unk50 = saved50;
             ref->unk58 = saved58;
             ref->unk60 = saved60;

@@ -41,11 +41,11 @@ namespace {
 // Struct_140a1a0f0_unk30: the fields this code uses; src: SHAPE (9 accesses, class not known)
 struct Struct_140a1a0f0_unk30 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;           // 08
+    unsigned long long firstParamType;           // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;           // 18
+    unsigned long long secondParamType;           // 18  src: GUESS (medium)
     unsigned char _pad_20[0x8];
-    unsigned long long unk28;           // 28
+    unsigned long long thirdParamType;           // 28  src: GUESS (medium)
     unsigned char _pad_30[0x8];
     unsigned long long unk38;           // 38
     unsigned char _pad_40[0x8];
@@ -65,11 +65,11 @@ namespace {
 // Struct_140a1a0f0_unk30_2: the fields this code uses; src: SHAPE (5 accesses, class not known)
 struct Struct_140a1a0f0_unk30_2 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;           // 08
+    unsigned long long firstParamType;           // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;           // 18
+    unsigned long long secondParamType;           // 18  src: GUESS (medium)
     unsigned char _pad_20[0x8];
-    unsigned long long unk28;           // 28
+    unsigned long long thirdParamType;           // 28  src: GUESS (medium)
     unsigned char _pad_30[0x8];
     unsigned long long unk38;           // 38
 };
@@ -79,9 +79,9 @@ namespace {
 // Struct_140a65770_unk30: the fields this code uses; src: SHAPE (16 accesses, class not known)
 struct Struct_140a65770_unk30 {
     unsigned char _pad_0[0x8];
-    long long unk08;                    // 08
+    long long firstParamType;                    // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    long long unk18;                    // 18
+    long long secondParamType;                    // 18  src: GUESS (medium)
 };
 }
 struct BSScript__IVirtualMachine;
@@ -657,12 +657,12 @@ namespace {
 // Struct_140a1a0f0_showFunc: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140a1a0f0_showFunc {
     unsigned char _pad_0[0x28];
-    unsigned long long unk28;           // 28
-    char* unk30;                        // 30
+    unsigned long long returnType;           // 28  src: GUESS (medium)
+    char* params;                        // 30  src: GUESS (medium)
     unsigned char _pad_38[0xA];
-    unsigned char unk42;                // 42
+    unsigned char isLatent;                // 42  src: GUESS (medium)
     unsigned char _pad_43[0xD];
-    void* unk50;                        // 50
+    void* callback;                        // 50  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a1a0f0_showFunc) == 0x58, "Struct_140a1a0f0_showFunc layout");
 }
@@ -670,10 +670,10 @@ namespace {
 // Struct_140a1a0f0_showHelpFunc: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140a1a0f0_showHelpFunc {
     unsigned char _pad_0[0x28];
-    unsigned long long unk28;           // 28
-    char* unk30;                        // 30
+    unsigned long long returnType;           // 28  src: GUESS (medium)
+    char* params;                        // 30  src: GUESS (medium)
     unsigned char _pad_38[0x18];
-    void* unk50;                        // 50
+    void* callback;                        // 50  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a1a0f0_showHelpFunc) == 0x58, "Struct_140a1a0f0_showHelpFunc layout");
 }
@@ -1323,12 +1323,12 @@ namespace {
 // Struct_140a65770_native: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140a65770_native {
     unsigned char _pad_0[0x28];
-    long long unk28;  // +28
-    long long unk30;  // +30
+    long long returnType;  // +28  src: GUESS (medium)
+    long long params;  // +30  src: GUESS (medium)
     unsigned char _pad_38[0xA];
-    unsigned char unk42;                // 42
+    unsigned char isLatent;                // 42  src: GUESS (medium)
     unsigned char _pad_43[0xD];
-    void* unk50;                        // 50
+    void* callback;                        // 50  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a65770_native) == 0x58, "Struct_140a65770_native layout");
 }
@@ -2109,23 +2109,23 @@ long long SkyrimScript::BindBGSMessageToScript(void** owner /* src: GUESS (mediu
   if (showFunc) {
     ((void* (*)(void* self, const char* name, const char* cls, unsigned char isStatic, unsigned int np))BSScript_NF_util_NativeFunctionBase_ctor)(showFunc, "Show", "Message", false, 9);
     *(void**)showFunc = vtbl_14199b7b8;
-    ((Struct_140a1a0f0_showFunc*)showFunc)->unk50 = (void*)Papyrus_Message_Show;
+    ((Struct_140a1a0f0_showFunc*)showFunc)->callback = (void*)Papyrus_Message_Show;
     unsigned savedTag = core1_tlsAllocTag;  // src: GUESS (medium)
     core1_tlsAllocTag = 0x14;
-    PUT(((Struct_140a1a0f0_showFunc*)showFunc)->unk28, 5);
-    PUT(((Struct_140a1a0f0_unk30*)(((Struct_140a1a0f0_showFunc*)showFunc)->unk30))->unk08, 4);
-    PUT(((Struct_140a1a0f0_unk30*)(((Struct_140a1a0f0_showFunc*)showFunc)->unk30))->unk18, 4);
-    PUT(((Struct_140a1a0f0_unk30*)(((Struct_140a1a0f0_showFunc*)showFunc)->unk30))->unk28, 4);
-    PUT(((Struct_140a1a0f0_unk30*)(((Struct_140a1a0f0_showFunc*)showFunc)->unk30))->unk38, 4);
-    PUT(((Struct_140a1a0f0_unk30*)(((Struct_140a1a0f0_showFunc*)showFunc)->unk30))->unk48, 4);
-    PUT(((Struct_140a1a0f0_unk30*)(((Struct_140a1a0f0_showFunc*)showFunc)->unk30))->unk58, 4);
-    PUT(((Struct_140a1a0f0_unk30*)(((Struct_140a1a0f0_showFunc*)showFunc)->unk30))->unk68, 4);
-    PUT(((Struct_140a1a0f0_unk30*)(((Struct_140a1a0f0_showFunc*)showFunc)->unk30))->unk78, 4);
-    PUT(((Struct_140a1a0f0_unk30*)(((Struct_140a1a0f0_showFunc*)showFunc)->unk30))->unk88, 4);
+    PUT(((Struct_140a1a0f0_showFunc*)showFunc)->returnType, 5);
+    PUT(((Struct_140a1a0f0_unk30*)(((Struct_140a1a0f0_showFunc*)showFunc)->params))->firstParamType, 4);
+    PUT(((Struct_140a1a0f0_unk30*)(((Struct_140a1a0f0_showFunc*)showFunc)->params))->secondParamType, 4);
+    PUT(((Struct_140a1a0f0_unk30*)(((Struct_140a1a0f0_showFunc*)showFunc)->params))->thirdParamType, 4);
+    PUT(((Struct_140a1a0f0_unk30*)(((Struct_140a1a0f0_showFunc*)showFunc)->params))->unk38, 4);
+    PUT(((Struct_140a1a0f0_unk30*)(((Struct_140a1a0f0_showFunc*)showFunc)->params))->unk48, 4);
+    PUT(((Struct_140a1a0f0_unk30*)(((Struct_140a1a0f0_showFunc*)showFunc)->params))->unk58, 4);
+    PUT(((Struct_140a1a0f0_unk30*)(((Struct_140a1a0f0_showFunc*)showFunc)->params))->unk68, 4);
+    PUT(((Struct_140a1a0f0_unk30*)(((Struct_140a1a0f0_showFunc*)showFunc)->params))->unk78, 4);
+    PUT(((Struct_140a1a0f0_unk30*)(((Struct_140a1a0f0_showFunc*)showFunc)->params))->unk88, 4);
     core1_tlsAllocTag = savedTag;
     *(void**)showFunc = vtbl_14199b878;
-    PUT(((Struct_140a1a0f0_showFunc*)showFunc)->unk28, 3);
-    ((Struct_140a1a0f0_showFunc*)showFunc)->unk42 = 1;
+    PUT(((Struct_140a1a0f0_showFunc*)showFunc)->returnType, 3);
+    ((Struct_140a1a0f0_showFunc*)showFunc)->isLatent = 1;
   } else {
     showFunc = 0;
   }
@@ -2137,14 +2137,14 @@ long long SkyrimScript::BindBGSMessageToScript(void** owner /* src: GUESS (mediu
   if (showHelpFunc) {
     ((void* (*)(void* self, const char* name, const char* cls, unsigned char isStatic, unsigned int np))BSScript_NF_util_NativeFunctionBase_ctor)(showHelpFunc, "ShowAsHelpMessage", "Message", false, 4);
     *(void**)showHelpFunc = vtbl_14199b938;
-    ((Struct_140a1a0f0_showHelpFunc*)showHelpFunc)->unk50 = (void*)Papyrus_Message_ShowAsHelpMessage;
+    ((Struct_140a1a0f0_showHelpFunc*)showHelpFunc)->callback = (void*)Papyrus_Message_ShowAsHelpMessage;
     unsigned savedTag2 = core1_tlsAllocTag;  // src: GUESS (medium)
     core1_tlsAllocTag = 0x14;
-    ((Struct_140a1a0f0_showHelpFunc*)showHelpFunc)->unk28 = 0;
-    PUT(((Struct_140a1a0f0_unk30_2*)(((Struct_140a1a0f0_showHelpFunc*)showHelpFunc)->unk30))->unk08, 2);
-    PUT(((Struct_140a1a0f0_unk30_2*)(((Struct_140a1a0f0_showHelpFunc*)showHelpFunc)->unk30))->unk18, 4);
-    PUT(((Struct_140a1a0f0_unk30_2*)(((Struct_140a1a0f0_showHelpFunc*)showHelpFunc)->unk30))->unk28, 4);
-    PUT(((Struct_140a1a0f0_unk30_2*)(((Struct_140a1a0f0_showHelpFunc*)showHelpFunc)->unk30))->unk38, 3);
+    ((Struct_140a1a0f0_showHelpFunc*)showHelpFunc)->returnType = 0;
+    PUT(((Struct_140a1a0f0_unk30_2*)(((Struct_140a1a0f0_showHelpFunc*)showHelpFunc)->params))->firstParamType, 2);
+    PUT(((Struct_140a1a0f0_unk30_2*)(((Struct_140a1a0f0_showHelpFunc*)showHelpFunc)->params))->secondParamType, 4);
+    PUT(((Struct_140a1a0f0_unk30_2*)(((Struct_140a1a0f0_showHelpFunc*)showHelpFunc)->params))->thirdParamType, 4);
+    PUT(((Struct_140a1a0f0_unk30_2*)(((Struct_140a1a0f0_showHelpFunc*)showHelpFunc)->params))->unk38, 3);
     core1_tlsAllocTag = savedTag2;
   } else {
     showHelpFunc = 0;
@@ -2157,11 +2157,11 @@ long long SkyrimScript::BindBGSMessageToScript(void** owner /* src: GUESS (mediu
   if (resetFunc) {
     ((void* (*)(void* self, const char* name, const char* cls, unsigned char isStatic, unsigned int np))BSScript_NF_util_NativeFunctionBase_ctor)(resetFunc, "ResetHelpMessage", "Message", true, 1);
     *(void**)resetFunc = vtbl_14199b9f8;
-    ((Struct_140a1a0f0_showHelpFunc*)resetFunc)->unk50 = (void*)sub_140a1b010;
+    ((Struct_140a1a0f0_showHelpFunc*)resetFunc)->callback = (void*)sub_140a1b010;
     unsigned savedTag3 = core1_tlsAllocTag;  // src: GUESS (medium)
     core1_tlsAllocTag = 0x14;
-    ((Struct_140a1a0f0_showHelpFunc*)resetFunc)->unk28 = 0;
-    PUT(((Struct_140a1a0f0_unk30_2*)(((Struct_140a1a0f0_showHelpFunc*)resetFunc)->unk30))->unk08, 2);
+    ((Struct_140a1a0f0_showHelpFunc*)resetFunc)->returnType = 0;
+    PUT(((Struct_140a1a0f0_unk30_2*)(((Struct_140a1a0f0_showHelpFunc*)resetFunc)->params))->firstParamType, 2);
     core1_tlsAllocTag = savedTag3;
   } else {
     resetFunc = 0;
@@ -3025,15 +3025,15 @@ long long SkyrimScript::BindUtilityToScript(void** owner /* src: GUESS (medium) 
     if (native) {
       ((void* (*)(void* self, const char* name, const char* cls, bool isStatic, int np))BSScript_NF_util_NativeFunctionBase_ctor)(native, "GameTimeToString", "Utility", true, 1);
       *(void**)native = vtbl_1419b2548;
-      native->unk50 = (void*)Papyrus_Utility_GameTimeToString;
+      native->callback = (void*)Papyrus_Utility_GameTimeToString;
       unsigned savedTag = core1_tlsAllocTag;  // src: GUESS (high)
       core1_tlsAllocTag = 0x14;
-      native->unk28 = 5;
-      ((Struct_140a65770_unk30*)native->unk30)->unk08 = 4;
+      native->returnType = 5;
+      ((Struct_140a65770_unk30*)native->params)->firstParamType = 4;
       core1_tlsAllocTag = savedTag;
       *(void**)native = vtbl_1419b2608;
-      native->unk28 = 2;
-      native->unk42 = 1;
+      native->returnType = 2;
+      native->isLatent = 1;
     } else {
       native = 0;
     }
@@ -3046,9 +3046,9 @@ long long SkyrimScript::BindUtilityToScript(void** owner /* src: GUESS (medium) 
     if (native) {
       ((void* (*)(void* self, const char* name, const char* cls, bool isStatic, int np))BSScript_NF_util_NativeFunctionBase_ctor)(native, "GetCurrentGameTime", "Utility", true, 0);
       *(void**)native = vtbl_1419a0818;
-      native->unk50 = (void*)Calendar_GetDaysPassedExact_On;
+      native->callback = (void*)Calendar_GetDaysPassedExact_On;
       unsigned savedTag = core1_tlsAllocTag;  // src: GUESS (high)
-      native->unk28 = 4;
+      native->returnType = 4;
       core1_tlsAllocTag = savedTag;
     } else {
       native = 0;
@@ -3062,9 +3062,9 @@ long long SkyrimScript::BindUtilityToScript(void** owner /* src: GUESS (medium) 
     if (native) {
       ((void* (*)(void* self, const char* name, const char* cls, bool isStatic, int np))BSScript_NF_util_NativeFunctionBase_ctor)(native, "GetCurrentRealTime", "Utility", true, 0);
       *(void**)native = vtbl_1419a0818;
-      native->unk50 = (void*)Papyrus_Utility_GetCurrentRealTime;
+      native->callback = (void*)Papyrus_Utility_GetCurrentRealTime;
       unsigned savedTag = core1_tlsAllocTag;  // src: GUESS (high)
-      native->unk28 = 4;
+      native->returnType = 4;
       core1_tlsAllocTag = savedTag;
     } else {
       native = 0;
@@ -3078,9 +3078,9 @@ long long SkyrimScript::BindUtilityToScript(void** owner /* src: GUESS (medium) 
     if (native) {
       ((void* (*)(void* self, const char* name, const char* cls, bool isStatic, int np))BSScript_NF_util_NativeFunctionBase_ctor)(native, "IsInMenuMode", "Utility", true, 0);
       *(void**)native = vtbl_14199dce0;
-      native->unk50 = (void*)sub_140a66830;
+      native->callback = (void*)sub_140a66830;
       unsigned savedTag = core1_tlsAllocTag;  // src: GUESS (high)
-      native->unk28 = 5;
+      native->returnType = 5;
       core1_tlsAllocTag = savedTag;
     } else {
       native = 0;
@@ -3094,12 +3094,12 @@ long long SkyrimScript::BindUtilityToScript(void** owner /* src: GUESS (medium) 
     if (native) {
       ((void* (*)(void* self, const char* name, const char* cls, bool isStatic, int np))BSScript_NF_util_NativeFunctionBase_ctor)(native, "RandomInt", "Utility", true, 2);
       *(void**)native = vtbl_1419b26c8;
-      native->unk50 = (void*)Papyrus_Utility_RandomInt;
+      native->callback = (void*)Papyrus_Utility_RandomInt;
       unsigned savedTag = core1_tlsAllocTag;  // src: GUESS (high)
       core1_tlsAllocTag = 0x14;
-      native->unk28 = 3;
-      ((Struct_140a65770_unk30*)native->unk30)->unk08 = 3;
-      ((Struct_140a65770_unk30*)native->unk30)->unk18 = 3;
+      native->returnType = 3;
+      ((Struct_140a65770_unk30*)native->params)->firstParamType = 3;
+      ((Struct_140a65770_unk30*)native->params)->secondParamType = 3;
       core1_tlsAllocTag = savedTag;
     } else {
       native = 0;
@@ -3113,12 +3113,12 @@ long long SkyrimScript::BindUtilityToScript(void** owner /* src: GUESS (medium) 
     if (native) {
       ((void* (*)(void* self, const char* name, const char* cls, bool isStatic, int np))BSScript_NF_util_NativeFunctionBase_ctor)(native, "RandomFloat", "Utility", true, 2);
       *(void**)native = vtbl_1419a28a0;
-      native->unk50 = (void*)Papyrus_Utility_RandomFloat;
+      native->callback = (void*)Papyrus_Utility_RandomFloat;
       unsigned savedTag = core1_tlsAllocTag;  // src: GUESS (high)
       core1_tlsAllocTag = 0x14;
-      native->unk28 = 4;
-      ((Struct_140a65770_unk30*)native->unk30)->unk08 = 4;
-      ((Struct_140a65770_unk30*)native->unk30)->unk18 = 4;
+      native->returnType = 4;
+      ((Struct_140a65770_unk30*)native->params)->firstParamType = 4;
+      ((Struct_140a65770_unk30*)native->params)->secondParamType = 4;
       core1_tlsAllocTag = savedTag;
     } else {
       native = 0;
@@ -3132,12 +3132,12 @@ long long SkyrimScript::BindUtilityToScript(void** owner /* src: GUESS (medium) 
     if (native) {
       ((void* (*)(void* self, const char* name, const char* cls, bool isStatic, int np))BSScript_NF_util_NativeFunctionBase_ctor)(native, "SetINIBool", "Utility", true, 2);
       *(void**)native = vtbl_1419b2788;
-      native->unk50 = (void*)Papyrus_Utility_SetINIBool;
+      native->callback = (void*)Papyrus_Utility_SetINIBool;
       unsigned savedTag = core1_tlsAllocTag;  // src: GUESS (high)
       core1_tlsAllocTag = 0x14;
-      native->unk28 = 0;
-      ((Struct_140a65770_unk30*)native->unk30)->unk08 = 2;
-      ((Struct_140a65770_unk30*)native->unk30)->unk18 = 5;
+      native->returnType = 0;
+      ((Struct_140a65770_unk30*)native->params)->firstParamType = 2;
+      ((Struct_140a65770_unk30*)native->params)->secondParamType = 5;
       core1_tlsAllocTag = savedTag;
     } else {
       native = 0;
@@ -3151,12 +3151,12 @@ long long SkyrimScript::BindUtilityToScript(void** owner /* src: GUESS (medium) 
     if (native) {
       ((void* (*)(void* self, const char* name, const char* cls, bool isStatic, int np))BSScript_NF_util_NativeFunctionBase_ctor)(native, "SetINIFloat", "Utility", true, 2);
       *(void**)native = vtbl_14199f9d8;
-      native->unk50 = (void*)Papyrus_Utility_SetINIFloat;
+      native->callback = (void*)Papyrus_Utility_SetINIFloat;
       unsigned savedTag = core1_tlsAllocTag;  // src: GUESS (high)
       core1_tlsAllocTag = 0x14;
-      native->unk28 = 0;
-      ((Struct_140a65770_unk30*)native->unk30)->unk08 = 2;
-      ((Struct_140a65770_unk30*)native->unk30)->unk18 = 4;
+      native->returnType = 0;
+      ((Struct_140a65770_unk30*)native->params)->firstParamType = 2;
+      ((Struct_140a65770_unk30*)native->params)->secondParamType = 4;
       core1_tlsAllocTag = savedTag;
     } else {
       native = 0;
@@ -3170,12 +3170,12 @@ long long SkyrimScript::BindUtilityToScript(void** owner /* src: GUESS (medium) 
     if (native) {
       ((void* (*)(void* self, const char* name, const char* cls, bool isStatic, int np))BSScript_NF_util_NativeFunctionBase_ctor)(native, "SetINIInt", "Utility", true, 2);
       *(void**)native = vtbl_1419a08d8;
-      native->unk50 = (void*)Papyrus_Utility_SetINIInt;
+      native->callback = (void*)Papyrus_Utility_SetINIInt;
       unsigned savedTag = core1_tlsAllocTag;  // src: GUESS (high)
       core1_tlsAllocTag = 0x14;
-      native->unk28 = 0;
-      ((Struct_140a65770_unk30*)native->unk30)->unk08 = 2;
-      ((Struct_140a65770_unk30*)native->unk30)->unk18 = 3;
+      native->returnType = 0;
+      ((Struct_140a65770_unk30*)native->params)->firstParamType = 2;
+      ((Struct_140a65770_unk30*)native->params)->secondParamType = 3;
       core1_tlsAllocTag = savedTag;
     } else {
       native = 0;
@@ -3189,12 +3189,12 @@ long long SkyrimScript::BindUtilityToScript(void** owner /* src: GUESS (medium) 
     if (native) {
       ((void* (*)(void* self, const char* name, const char* cls, bool isStatic, int np))BSScript_NF_util_NativeFunctionBase_ctor)(native, "SetINIString", "Utility", true, 2);
       *(void**)native = vtbl_14199db60;
-      native->unk50 = (void*)Papyrus_Utility_SetINIString;
+      native->callback = (void*)Papyrus_Utility_SetINIString;
       unsigned savedTag = core1_tlsAllocTag;  // src: GUESS (high)
       core1_tlsAllocTag = 0x14;
-      native->unk28 = 0;
-      ((Struct_140a65770_unk30*)native->unk30)->unk08 = 2;
-      ((Struct_140a65770_unk30*)native->unk30)->unk18 = 2;
+      native->returnType = 0;
+      ((Struct_140a65770_unk30*)native->params)->firstParamType = 2;
+      ((Struct_140a65770_unk30*)native->params)->secondParamType = 2;
       core1_tlsAllocTag = savedTag;
     } else {
       native = 0;
@@ -3208,15 +3208,15 @@ long long SkyrimScript::BindUtilityToScript(void** owner /* src: GUESS (medium) 
     if (native) {
       ((void* (*)(void* self, const char* name, const char* cls, bool isStatic, int np))BSScript_NF_util_NativeFunctionBase_ctor)(native, "Wait", "Utility", true, 1);
       *(void**)native = vtbl_1419b2548;
-      native->unk50 = (void*)Papyrus_Utility_Wait;
+      native->callback = (void*)Papyrus_Utility_Wait;
       unsigned savedTag = core1_tlsAllocTag;  // src: GUESS (high)
       core1_tlsAllocTag = 0x14;
-      native->unk28 = 5;
-      ((Struct_140a65770_unk30*)native->unk30)->unk08 = 4;
+      native->returnType = 5;
+      ((Struct_140a65770_unk30*)native->params)->firstParamType = 4;
       core1_tlsAllocTag = savedTag;
       *(void**)native = vtbl_1419b2848;
-      native->unk28 = 0;
-      native->unk42 = 1;
+      native->returnType = 0;
+      native->isLatent = 1;
     } else {
       native = 0;
     }
@@ -3229,15 +3229,15 @@ long long SkyrimScript::BindUtilityToScript(void** owner /* src: GUESS (medium) 
     if (native) {
       ((void* (*)(void* self, const char* name, const char* cls, bool isStatic, int np))BSScript_NF_util_NativeFunctionBase_ctor)(native, "WaitGameTime", "Utility", true, 1);
       *(void**)native = vtbl_1419b2548;
-      native->unk50 = (void*)Papyrus_Utility_WaitGameTime;
+      native->callback = (void*)Papyrus_Utility_WaitGameTime;
       unsigned savedTag = core1_tlsAllocTag;  // src: GUESS (high)
       core1_tlsAllocTag = 0x14;
-      native->unk28 = 5;
-      ((Struct_140a65770_unk30*)native->unk30)->unk08 = 4;
+      native->returnType = 5;
+      ((Struct_140a65770_unk30*)native->params)->firstParamType = 4;
       core1_tlsAllocTag = savedTag;
       *(void**)native = vtbl_1419b2848;
-      native->unk28 = 0;
-      native->unk42 = 1;
+      native->returnType = 0;
+      native->isLatent = 1;
     } else {
       native = 0;
     }
@@ -3250,15 +3250,15 @@ long long SkyrimScript::BindUtilityToScript(void** owner /* src: GUESS (medium) 
     if (native) {
       ((void* (*)(void* self, const char* name, const char* cls, bool isStatic, int np))BSScript_NF_util_NativeFunctionBase_ctor)(native, "WaitMenuMode", "Utility", true, 1);
       *(void**)native = vtbl_1419b2548;
-      native->unk50 = (void*)Papyrus_Utility_WaitMenuMode;
+      native->callback = (void*)Papyrus_Utility_WaitMenuMode;
       unsigned savedTag = core1_tlsAllocTag;  // src: GUESS (high)
       core1_tlsAllocTag = 0x14;
-      native->unk28 = 5;
-      ((Struct_140a65770_unk30*)native->unk30)->unk08 = 4;
+      native->returnType = 5;
+      ((Struct_140a65770_unk30*)native->params)->firstParamType = 4;
       core1_tlsAllocTag = savedTag;
       *(void**)native = vtbl_1419b2848;
-      native->unk28 = 0;
-      native->unk42 = 1;
+      native->returnType = 0;
+      native->isLatent = 1;
     } else {
       native = 0;
     }

@@ -11,7 +11,7 @@ namespace {
 // Struct_140b838a0_unkB0: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140b838a0_unkB0 {
     unsigned char _pad_0[0xC];
-    unsigned char unk0C[0x8];  // 0C
+    unsigned char deltaAngle[0x8];  // 0C  src: GUESS (medium)
 };
 }
 
@@ -19,7 +19,7 @@ namespace {
 // Struct_140b838a0_m_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140b838a0_m_h {
     unsigned char _pad_0[0x10C];
-    unsigned char unk10C[0x8];  // 10C
+    unsigned char maxEnergies[0x8];  // 10C  src: GUESS (medium)
 };
 }
 
@@ -27,7 +27,7 @@ namespace {
 // Struct_140b838a0_solverInfo_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140b838a0_solverInfo_h {
     unsigned char _pad_0[0x74];
-    unsigned char unk74[0x8];  // 74
+    unsigned char distanceThresholds[0x8];  // 74  src: GUESS (medium)
 };
 }
 
@@ -35,7 +35,7 @@ namespace {
 // Struct_140b838a0_m_hh: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140b838a0_m_hh {
     unsigned char _pad_0[0x120];
-    unsigned char unk120[0x8];  // 120
+    unsigned char packedRotations[0x8];  // 120  src: GUESS (medium)
 };
 }
 
@@ -43,7 +43,7 @@ namespace {
 // Struct_140b838a0_solverInfo_hh: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140b838a0_solverInfo_hh {
     unsigned char _pad_0[0x7C];
-    unsigned char unk7C[0x8];  // 7C
+    unsigned char rotationThresholds[0x8];  // 7C  src: GUESS (medium)
 };
 }
 
@@ -51,14 +51,14 @@ namespace {
 // Struct_140b838a0_m_hhh: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140b838a0_m_hhh {
     unsigned char _pad_0[0x12];
-    unsigned char unk12[0x8];  // 12
+    unsigned char deactivationCounters[0x8];  // 12  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_140b838a0_m_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140b838a0_m_el {
-    unsigned char unk00[0x10];  // 00
+    unsigned char maxEnergy[0x10];  // 00  src: GUESS (low)
 };
 }
 
@@ -66,7 +66,7 @@ namespace {
 // Struct_140b838a0_a1: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140b838a0_a1 {
     unsigned char _pad_0[0x125];
-    unsigned char unk125;  // 125
+    unsigned char deactivationFlag;  // 125  src: GUESS (low)
 };
 }
 
@@ -74,34 +74,34 @@ namespace {
 // Struct_140b838a0_m: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b838a0_m {
     unsigned char _pad_0[0x10];
-    unsigned char unk10;  // +10
-    unsigned char unk11;  // +11
-    unsigned short unk12;               // 12
-    unsigned short unk14;               // 14
+    unsigned char motionType;  // +10  src: GUESS (medium)
+    unsigned char deactivationTick;  // +11  src: GUESS (medium)
+    unsigned short highFrequencyCounter;               // 12  src: GUESS (medium)
+    unsigned short lowFrequencyCounter;               // 14  src: GUESS (medium)
     unsigned char _pad_16[0xA];
-    unsigned char unk20[0x10];          // 20  src: SHAPE (embedded object: address only)
-    unsigned char unk30[0x10];          // 30  src: SHAPE (embedded object: address only)
-    unsigned char unk40[0x10];          // 40  src: SHAPE (embedded object: address only)
-    unsigned char unk50[0x10];          // 50  src: SHAPE (embedded object: address only)
-    unsigned char unk60[0xC];           // 60  src: SHAPE (embedded object: address only)
-    unsigned int unk6C;                 // 6C
-    unsigned char unk70[0xC];           // 70  src: SHAPE (embedded object: address only)
-    unsigned int unk7C;                 // 7C
-    unsigned char unk80[0x10];          // 80  src: SHAPE (embedded object: address only)
-    unsigned char unk90[0x10];          // 90  src: SHAPE (embedded object: address only)
-    unsigned char unkA0[0x10];          // A0  src: SHAPE (embedded object: address only)
-    unsigned char unkB0[0x14];          // B0  src: SHAPE (embedded object: address only)
-    short unkC4;                        // C4
-    short unkC6;                        // C6
-    short unkC8;                        // C8
-    unsigned char unkCA;  // +CA
-    unsigned char unkCB;  // +CB
-    unsigned char unkCC;  // +CC
+    unsigned char rotation[0x10];          // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char rotationAxisY[0x10];          // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char rotationAxisZ[0x10];          // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char translation[0x10];          // 50  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char previousCenter[0xC];           // 60  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned int startTime;                 // 6C  src: GUESS (medium)
+    unsigned char center[0xC];           // 70  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned int invDeltaTime;                 // 7C  src: GUESS (medium)
+    unsigned char previousOrientation[0x10];          // 80  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char orientation[0x10];          // 90  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char localCenter[0x10];          // A0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char deltaRotation[0x14];          // B0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    short linearDamping;                        // C4  src: GUESS (medium)
+    short angularDamping;                        // C6  src: GUESS (medium)
+    short timeFactor;                        // C8  src: GUESS (medium)
+    unsigned char maxLinearSpeed;  // +CA  src: GUESS (medium)
+    unsigned char maxAngularSpeed;  // +CB  src: GUESS (medium)
+    unsigned char deactivationClass;  // +CC  src: GUESS (medium)
     unsigned char _pad_CD[0x3];
-    unsigned char unkD0[0x10];          // D0  src: SHAPE (embedded object: address only)
-    unsigned char unkE0[0x10];          // E0  src: SHAPE (embedded object: address only)
-    unsigned char unkF0[0x42];          // F0  src: SHAPE (embedded object: address only)
-    short unk132;                       // 132
+    unsigned char inverseInertia[0x10];          // D0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char linearVelocity[0x10];          // E0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char angularVelocity[0x42];          // F0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    short gravityFactor;                       // 132  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b838a0_m) == 0x134, "Struct_140b838a0_m layout");
 }
@@ -109,10 +109,10 @@ static_assert(sizeof(Struct_140b838a0_m) == 0x134, "Struct_140b838a0_m layout");
 namespace {
 // Struct_140b838a0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b838a0_a2 {
-    unsigned int unk00;  // 00
+    unsigned int startTime;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    unsigned char unk08[0x4];           // 08  src: SHAPE (embedded object: address only)
-    unsigned int unk0C;                 // 0C
+    unsigned char deltaTime[0x4];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned int invDeltaTime;                 // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b838a0_a2) == 0x10, "Struct_140b838a0_a2 layout");
 }
@@ -207,10 +207,10 @@ extern "C" uint32_t sub_140b838a0(
 
     do {
         Struct_140b838a0_m* m = (Struct_140b838a0_m*)(*a4 + offset);
-        __m128 gravScale = load_shuf16(m->unk132);
+        __m128 gravScale = load_shuf16(m->gravityFactor);
         gravScale = _mm_shuffle_ps(gravScale, gravScale, 0);
 
-        uint8_t type = m->unk10;
+        uint8_t type = m->motionType;
         __m128* pAngVel;
 
         if (type == 4) {
@@ -220,22 +220,22 @@ extern "C" uint32_t sub_140b838a0(
             goto LABEL_NEXT;
         }
         if (type == 6) {
-            pAngVel = (__m128*)&m->unkF0;
-            *(__m128*)m->unkE0 = _mm_add_ps(_mm_mul_ps(*a3, gravScale), *(__m128*)m->unkE0);
+            pAngVel = (__m128*)&m->angularVelocity;
+            *(__m128*)m->linearVelocity = _mm_add_ps(_mm_mul_ps(*a3, gravScale), *(__m128*)m->linearVelocity);
 
-            __m128 dt = load_scalar((const float*)&a2->unk08);
+            __m128 dt = load_scalar((const float*)&a2->deltaTime);
 
-            __m128 linDamp = _mm_max_ss(_mm_sub_ss(c_one, _mm_mul_ss(load_shuf16(m->unkC4), dt)), c_zero);
-            *(__m128*)m->unkE0 = _mm_mul_ps(_mm_shuffle_ps(linDamp, linDamp, 0), *(__m128*)m->unkE0);
+            __m128 linDamp = _mm_max_ss(_mm_sub_ss(c_one, _mm_mul_ss(load_shuf16(m->linearDamping), dt)), c_zero);
+            *(__m128*)m->linearVelocity = _mm_mul_ps(_mm_shuffle_ps(linDamp, linDamp, 0), *(__m128*)m->linearVelocity);
 
-            __m128 angDamp = _mm_max_ss(_mm_sub_ss(c_one, _mm_mul_ss(load_shuf16(m->unkC6), dt)), c_zero);
+            __m128 angDamp = _mm_max_ss(_mm_sub_ss(c_one, _mm_mul_ss(load_shuf16(m->angularDamping), dt)), c_zero);
             __m128 w = _mm_mul_ps(_mm_shuffle_ps(angDamp, angDamp, 0), *pAngVel);
             *pAngVel = w;
 
-            __m128 col0 = *(__m128*)m->unk20;
-            __m128 col1 = *(__m128*)m->unk30;
-            __m128 col2 = *(__m128*)m->unk40;
-            __m128 invI = *(__m128*)m->unkD0;
+            __m128 col0 = *(__m128*)m->rotation;
+            __m128 col1 = *(__m128*)m->rotationAxisY;
+            __m128 col2 = *(__m128*)m->rotationAxisZ;
+            __m128 invI = *(__m128*)m->inverseInertia;
 
             __m128 u_lo = _mm_unpacklo_ps(col0, col1);
             __m128 u_hi = _mm_unpackhi_ps(col0, col1);
@@ -251,44 +251,44 @@ extern "C" uint32_t sub_140b838a0(
             __m128 t2 = _mm_mul_ps(r2, _mm_shuffle_ps(w, w, 0xAA));
             local30 = _mm_mul_ps(_mm_add_ps(_mm_add_ps(t1, t0), t2), nr);
 
-            hkVector4_setRotatedDir(&local50, (const __m128*)&m->unk20, &local30);
+            hkVector4_setRotatedDir(&local50, (const __m128*)&m->rotation, &local30);
 
-            __m128 v_lin = *(__m128*)m->unkE0;
+            __m128 v_lin = *(__m128*)m->linearVelocity;
             __m128 v_ang = *pAngVel;
             __m128 abs_lin = _mm_and_ps(v_lin, V128(kMask_AllA_copy2));
             __m128 abs_ang = _mm_and_ps(v_ang, V128(kMask_AllA_copy2));
             __m128 cmp_ang = _mm_cmplt_ps(abs_ang, k_DAT_141a0d860);
             __m128 cmp_lin = _mm_cmplt_ps(abs_lin, k_DAT_141a0d860);
 
-            __m128 step_s = _mm_mul_ss(load_shuf16(m->unkC8), load_scalar((const float*)&a2->unk08));
+            __m128 step_s = _mm_mul_ss(load_shuf16(m->timeFactor), load_scalar((const float*)&a2->deltaTime));
             __m128 step_v = _mm_shuffle_ps(step_s, step_s, 0);
 
             __m128 mask = _mm_and_ps(
                 _mm_and_ps(_mm_and_ps(cmp_ang, cmp_lin), _mm_cmpeq_ps(v_lin, v_lin)),
                 _mm_cmpeq_ps(v_ang, v_ang));
             if ((_mm_movemask_ps(mask) & 7) != 7) {
-                *(__m128*)m->unkE0 = V128(hkTransformIdentity);
+                *(__m128*)m->linearVelocity = V128(hkTransformIdentity);
                 *pAngVel = V128(hkTransformIdentity);
             }
 
-            *(__m128*)m->unk60 = *(__m128*)m->unk70;
-            m->unk6C = a2->unk00;
+            *(__m128*)m->previousCenter = *(__m128*)m->center;
+            m->startTime = a2->startTime;
 
-            __m128 cur_lin = *(__m128*)m->unkE0;
+            __m128 cur_lin = *(__m128*)m->linearVelocity;
             float linSq = dot3_spilled(cur_lin, &spill20);
-            __m128 maxLin = load_scalar(&maxVelTable[m->unkCA]);
+            __m128 maxLin = load_scalar(&maxVelTable[m->maxLinearSpeed]);
             if (_mm_comigt_ss(_mm_load_ss(&linSq), _mm_mul_ss(maxLin, maxLin))) {
                 __m128 sq = _mm_sqrt_ss(_mm_load_ss(&linSq));
                 __m128 sc = _mm_div_ss(maxLin, sq);
-                *(__m128*)m->unkE0 = _mm_mul_ps(_mm_shuffle_ps(sc, sc, 0), cur_lin);
+                *(__m128*)m->linearVelocity = _mm_mul_ps(_mm_shuffle_ps(sc, sc, 0), cur_lin);
             }
 
-            *(__m128*)m->unk70 = _mm_add_ps(_mm_mul_ps(*(__m128*)m->unkE0, step_v), *(__m128*)m->unk70);
-            m->unk7C = a2->unk0C;
+            *(__m128*)m->center = _mm_add_ps(_mm_mul_ps(*(__m128*)m->linearVelocity, step_v), *(__m128*)m->center);
+            m->invDeltaTime = a2->invDeltaTime;
 
-            __m128 q_old = *(__m128*)m->unk90;
-            uint8_t maxAngIdx = m->unkCB;
-            *(__m128*)m->unk80 = q_old;
+            __m128 q_old = *(__m128*)m->orientation;
+            uint8_t maxAngIdx = m->maxAngularSpeed;
+            *(__m128*)m->previousOrientation = q_old;
 
             __m128 cur_ang = *pAngVel;
             __m128 half_step = _mm_mul_ps(_mm_shuffle_ps(V128(hkQuadRealHalf), V128(hkQuadRealHalf), 0), step_v);
@@ -330,7 +330,7 @@ extern "C" uint32_t sub_140b838a0(
             __m128 c1 = _mm_mul_ps(_mm_shuffle_ps(q_old, q_old, 0xD2), _mm_shuffle_ps(dq_full, dq_full, 0xC9));
             __m128 c2 = _mm_mul_ps(_mm_shuffle_ps(q_old, q_old, 0xC9), _mm_shuffle_ps(dq_full, dq_full, 0xD2));
             __m128 q_mul = _mm_mul_ps(q_old, dq_full);
-            *(__m128*)m->unkB0 = _mm_add_ps(dq_full, dq_full);
+            *(__m128*)m->deltaRotation = _mm_add_ps(dq_full, dq_full);
 
             __m128 xyz = _mm_add_ps(
                 _mm_add_ps(_mm_sub_ps(c1, c2), _mm_mul_ps(q_old, _mm_shuffle_ps(dq_w, dq_w, 0))),
@@ -354,23 +354,23 @@ extern "C" uint32_t sub_140b838a0(
             __m128 q_scale = _mm_andnot_ps(is_zero, nr_q);
 
             __m128 ang_vel_mag = _mm_mul_ss(_mm_sqrt_ss(ang_len_sq), load_scalar((const float*)kFloat_3p141593));
-            _mm_store_ss((float*)&((Struct_140b838a0_unkB0*)m->unkB0)->unk0C[0], ang_vel_mag);
-            *(__m128*)m->unk90 = _mm_mul_ps(q_new, _mm_shuffle_ps(q_scale, q_scale, 0));
+            _mm_store_ss((float*)&((Struct_140b838a0_unkB0*)m->deltaRotation)->deltaAngle[0], ang_vel_mag);
+            *(__m128*)m->orientation = _mm_mul_ps(q_new, _mm_shuffle_ps(q_scale, q_scale, 0));
 
-            hkRotation_set((float*)&m->unk20, (const float*)&m->unk90);
+            hkRotation_set((float*)&m->rotation, (const float*)&m->orientation);
 
-            __m128 com = *(__m128*)m->unkA0;
+            __m128 com = *(__m128*)m->localCenter;
             __m128 p_saved = local50;
             __m128 rot_com = _mm_add_ps(
                 _mm_add_ps(
-                    _mm_mul_ps(_mm_shuffle_ps(com, com, 0x55), *(__m128*)m->unk30),
-                    _mm_mul_ps(_mm_shuffle_ps(com, com, 0x00), *(__m128*)m->unk20)),
-                _mm_mul_ps(_mm_shuffle_ps(com, com, 0xAA), *(__m128*)m->unk40));
-            *(__m128*)m->unk50 = _mm_sub_ps(*(__m128*)m->unk70, rot_com);
+                    _mm_mul_ps(_mm_shuffle_ps(com, com, 0x55), *(__m128*)m->rotationAxisY),
+                    _mm_mul_ps(_mm_shuffle_ps(com, com, 0x00), *(__m128*)m->rotation)),
+                _mm_mul_ps(_mm_shuffle_ps(com, com, 0xAA), *(__m128*)m->rotationAxisZ));
+            *(__m128*)m->translation = _mm_sub_ps(*(__m128*)m->center, rot_com);
 
-            __m128 nc0 = *(__m128*)m->unk20;
-            __m128 nc1 = *(__m128*)m->unk30;
-            __m128 nc2 = *(__m128*)m->unk40;
+            __m128 nc0 = *(__m128*)m->rotation;
+            __m128 nc1 = *(__m128*)m->rotationAxisY;
+            __m128 nc2 = *(__m128*)m->rotationAxisZ;
             __m128 nu_lo = _mm_unpacklo_ps(nc0, nc1);
             __m128 nu_hi = _mm_unpackhi_ps(nc0, nc1);
             __m128 nr0 = _mm_movelh_ps(nu_lo, nc2);
@@ -380,79 +380,79 @@ extern "C" uint32_t sub_140b838a0(
             __m128 pt1 = _mm_mul_ps(nr1, _mm_shuffle_ps(p_saved, p_saved, 0x55));
             __m128 pt0 = _mm_mul_ps(_mm_shuffle_ps(p_saved, p_saved, 0x00), nr0);
             __m128 pt2 = _mm_mul_ps(_mm_shuffle_ps(p_saved, p_saved, 0xAA), nr2);
-            local30 = _mm_mul_ps(_mm_add_ps(_mm_add_ps(pt1, pt0), pt2), *(__m128*)m->unkD0);
+            local30 = _mm_mul_ps(_mm_add_ps(_mm_add_ps(pt1, pt0), pt2), *(__m128*)m->inverseInertia);
 
-            hkVector4_setRotatedDir(pAngVel, (const __m128*)&m->unk20, &local30);
+            hkVector4_setRotatedDir(pAngVel, (const __m128*)&m->rotation, &local30);
 
-            __m128 fin_lin = *(__m128*)m->unkE0;
+            __m128 fin_lin = *(__m128*)m->linearVelocity;
             float finLinSq = dot3_spilled(fin_lin, &spill20);
             float finAngSq = dot3_spilled(*pAngVel, &spill24);
 
-            __m128 maxAng2 = load_scalar(&maxVelTable[m->unkCB]);
+            __m128 maxAng2 = load_scalar(&maxVelTable[m->maxAngularSpeed]);
             __m128 maxAng2Sq = _mm_mul_ss(maxAng2, maxAng2);
-            __m128 maxLin2 = load_scalar(&maxVelTable[m->unkCA]);
+            __m128 maxLin2 = load_scalar(&maxVelTable[m->maxLinearSpeed]);
             if (_mm_comigt_ss(_mm_load_ss(&finLinSq), _mm_mul_ss(maxLin2, maxLin2))) {
                 __m128 sq = _mm_sqrt_ss(_mm_load_ss(&finLinSq));
                 __m128 sc = _mm_div_ss(maxLin2, sq);
-                *(__m128*)m->unkE0 = _mm_mul_ps(_mm_shuffle_ps(sc, sc, 0), fin_lin);
+                *(__m128*)m->linearVelocity = _mm_mul_ps(_mm_shuffle_ps(sc, sc, 0), fin_lin);
             }
             if (_mm_comigt_ss(_mm_load_ss(&finAngSq), maxAng2Sq)) {
                 __m128 sq = _mm_sqrt_ss(_mm_load_ss(&finAngSq));
-                __m128 sc = _mm_div_ss(load_scalar(&maxVelTable[m->unkCB]), sq);
+                __m128 sc = _mm_div_ss(load_scalar(&maxVelTable[m->maxAngularSpeed]), sq);
                 *pAngVel = _mm_mul_ps(_mm_shuffle_ps(sc, sc, 0), *pAngVel);
             }
         } else {
             if (type != 7) {
-                *(__m128*)m->unkE0 = _mm_add_ps(_mm_mul_ps(*a3, gravScale), *(__m128*)m->unkE0);
+                *(__m128*)m->linearVelocity = _mm_add_ps(_mm_mul_ps(*a3, gravScale), *(__m128*)m->linearVelocity);
             }
-            __m128 dt = load_scalar((const float*)&a2->unk08);
+            __m128 dt = load_scalar((const float*)&a2->deltaTime);
 
-            __m128 linDamp = _mm_max_ss(_mm_sub_ss(c_one, _mm_mul_ss(load_shuf16(m->unkC4), dt)), c_zero);
-            *(__m128*)m->unkE0 = _mm_mul_ps(_mm_shuffle_ps(linDamp, linDamp, 0), *(__m128*)m->unkE0);
+            __m128 linDamp = _mm_max_ss(_mm_sub_ss(c_one, _mm_mul_ss(load_shuf16(m->linearDamping), dt)), c_zero);
+            *(__m128*)m->linearVelocity = _mm_mul_ps(_mm_shuffle_ps(linDamp, linDamp, 0), *(__m128*)m->linearVelocity);
 
-            __m128 angDamp = _mm_max_ss(_mm_sub_ss(c_one, _mm_mul_ss(load_shuf16(m->unkC6), dt)), c_zero);
-            *(__m128*)m->unkF0 = _mm_mul_ps(_mm_shuffle_ps(angDamp, angDamp, 0), *(__m128*)m->unkF0);
+            __m128 angDamp = _mm_max_ss(_mm_sub_ss(c_one, _mm_mul_ss(load_shuf16(m->angularDamping), dt)), c_zero);
+            *(__m128*)m->angularVelocity = _mm_mul_ps(_mm_shuffle_ps(angDamp, angDamp, 0), *(__m128*)m->angularVelocity);
 
         LABEL_KEYFRAMED:
-            pAngVel = (__m128*)&m->unkF0;
-            __m128 v_lin = *(__m128*)m->unkE0;
+            pAngVel = (__m128*)&m->angularVelocity;
+            __m128 v_lin = *(__m128*)m->linearVelocity;
             __m128 v_ang = *pAngVel;
             __m128 abs_lin = _mm_and_ps(v_lin, V128(kMask_AllA_copy2));
             __m128 abs_ang = _mm_and_ps(v_ang, V128(kMask_AllA_copy2));
             __m128 cmp_ang = _mm_cmplt_ps(abs_ang, k_DAT_141a0d860);
             __m128 cmp_lin = _mm_cmplt_ps(abs_lin, k_DAT_141a0d860);
 
-            uint32_t raw_c8 = (int32_t)(m->unkC8) << 16;
+            uint32_t raw_c8 = (int32_t)(m->timeFactor) << 16;
             spill24 = *(float*)&raw_c8;
-            __m128 step_s = _mm_mul_ss(_mm_load_ss((const float*)&spill24), load_scalar((const float*)&a2->unk08));
+            __m128 step_s = _mm_mul_ss(_mm_load_ss((const float*)&spill24), load_scalar((const float*)&a2->deltaTime));
             __m128 step_v = _mm_shuffle_ps(step_s, step_s, 0);
 
             __m128 mask = _mm_and_ps(
                 _mm_and_ps(_mm_and_ps(cmp_ang, cmp_lin), _mm_cmpeq_ps(v_lin, v_lin)),
                 _mm_cmpeq_ps(v_ang, v_ang));
             if ((_mm_movemask_ps(mask) & 7) != 7) {
-                *(__m128*)m->unkE0 = V128(hkTransformIdentity);
+                *(__m128*)m->linearVelocity = V128(hkTransformIdentity);
                 *pAngVel = V128(hkTransformIdentity);
             }
 
-            *(__m128*)m->unk60 = *(__m128*)m->unk70;
-            m->unk6C = a2->unk00;
+            *(__m128*)m->previousCenter = *(__m128*)m->center;
+            m->startTime = a2->startTime;
 
-            __m128 cur_lin = *(__m128*)m->unkE0;
+            __m128 cur_lin = *(__m128*)m->linearVelocity;
             float linSq = dot3_spilled(cur_lin, &spill24);
-            __m128 maxLin = load_scalar(&maxVelTable[m->unkCA]);
+            __m128 maxLin = load_scalar(&maxVelTable[m->maxLinearSpeed]);
             if (_mm_comigt_ss(_mm_load_ss(&linSq), _mm_mul_ss(maxLin, maxLin))) {
                 __m128 sq = _mm_sqrt_ss(_mm_load_ss(&linSq));
                 __m128 sc = _mm_div_ss(maxLin, sq);
-                *(__m128*)m->unkE0 = _mm_mul_ps(_mm_shuffle_ps(sc, sc, 0), cur_lin);
+                *(__m128*)m->linearVelocity = _mm_mul_ps(_mm_shuffle_ps(sc, sc, 0), cur_lin);
             }
 
-            *(__m128*)m->unk70 = _mm_add_ps(_mm_mul_ps(*(__m128*)m->unkE0, step_v), *(__m128*)m->unk70);
-            m->unk7C = a2->unk0C;
+            *(__m128*)m->center = _mm_add_ps(_mm_mul_ps(*(__m128*)m->linearVelocity, step_v), *(__m128*)m->center);
+            m->invDeltaTime = a2->invDeltaTime;
 
-            __m128 q_old = *(__m128*)m->unk90;
-            uint8_t maxAngIdx = m->unkCB;
-            *(__m128*)m->unk80 = q_old;
+            __m128 q_old = *(__m128*)m->orientation;
+            uint8_t maxAngIdx = m->maxAngularSpeed;
+            *(__m128*)m->previousOrientation = q_old;
 
             __m128 cur_ang = *pAngVel;
             __m128 half_step = _mm_mul_ps(_mm_shuffle_ps(V128(hkQuadRealHalf), V128(hkQuadRealHalf), 0), step_v);
@@ -500,7 +500,7 @@ extern "C" uint32_t sub_140b838a0(
             __m128 c1 = _mm_mul_ps(_mm_shuffle_ps(q_old, q_old, 0xD2), _mm_shuffle_ps(dq_full, dq_full, 0xC9));
             __m128 c2 = _mm_mul_ps(_mm_shuffle_ps(q_old, q_old, 0xC9), _mm_shuffle_ps(dq_full, dq_full, 0xD2));
             __m128 q_mul = _mm_mul_ps(q_old, dq_full);
-            *(__m128*)m->unkB0 = _mm_add_ps(dq_full, dq_full);
+            *(__m128*)m->deltaRotation = _mm_add_ps(dq_full, dq_full);
 
             __m128 xyz = _mm_add_ps(
                 _mm_add_ps(_mm_sub_ps(c1, c2), _mm_mul_ps(_mm_shuffle_ps(dq_w, dq_w, 0), q_old)),
@@ -520,65 +520,65 @@ extern "C" uint32_t sub_140b838a0(
             __m128 is_zero = _mm_cmpeq_ss(q_len2, _mm_move_ss(_mm_setzero_ps(), c_zero));
 
             __m128 ang_vel_mag = _mm_mul_ss(_mm_sqrt_ss(ang_len_sq), load_scalar((const float*)kFloat_3p141593));
-            _mm_store_ss((float*)&((Struct_140b838a0_unkB0*)m->unkB0)->unk0C[0], ang_vel_mag);
+            _mm_store_ss((float*)&((Struct_140b838a0_unkB0*)m->deltaRotation)->deltaAngle[0], ang_vel_mag);
 
             __m128 nr_q = _mm_mul_ss(
                 _mm_mul_ss(load_scalar((const float*)kFloat_0p5_copy3), rsq),
                 _mm_sub_ss(load_scalar((const float*)kFloat_3_copy2), _mm_mul_ss(_mm_mul_ss(q_len2, rsq), rsq)));
             __m128 q_scale = _mm_andnot_ps(is_zero, nr_q);
-            *(__m128*)m->unk90 = _mm_mul_ps(q_new, _mm_shuffle_ps(q_scale, q_scale, 0));
+            *(__m128*)m->orientation = _mm_mul_ps(q_new, _mm_shuffle_ps(q_scale, q_scale, 0));
 
-            hkRotation_set((float*)&m->unk20, (const float*)&m->unk90);
+            hkRotation_set((float*)&m->rotation, (const float*)&m->orientation);
 
-            __m128 com = *(__m128*)m->unkA0;
+            __m128 com = *(__m128*)m->localCenter;
             __m128 rot_com = _mm_add_ps(
                 _mm_add_ps(
-                    _mm_mul_ps(_mm_shuffle_ps(com, com, 0x55), *(__m128*)m->unk30),
-                    _mm_mul_ps(_mm_shuffle_ps(com, com, 0x00), *(__m128*)m->unk20)),
-                _mm_mul_ps(_mm_shuffle_ps(com, com, 0xAA), *(__m128*)m->unk40));
-            *(__m128*)m->unk50 = _mm_sub_ps(*(__m128*)m->unk70, rot_com);
+                    _mm_mul_ps(_mm_shuffle_ps(com, com, 0x55), *(__m128*)m->rotationAxisY),
+                    _mm_mul_ps(_mm_shuffle_ps(com, com, 0x00), *(__m128*)m->rotation)),
+                _mm_mul_ps(_mm_shuffle_ps(com, com, 0xAA), *(__m128*)m->rotationAxisZ));
+            *(__m128*)m->translation = _mm_sub_ps(*(__m128*)m->center, rot_com);
         }
 
-        uint32_t frameCnt = (uint32_t)(m->unk11) + 1;
-        m->unk11 = frameCnt;
+        uint32_t frameCnt = (uint32_t)(m->deactivationTick) + 1;
+        m->deactivationTick = frameCnt;
         if ((frameCnt & 3) == 0) {
             uintptr_t deactIdx;
             if ((frameCnt & 0xF) != 0) {
                 deactIdx = 0;
             } else if (frameCnt == 0x100) {
-                m->unk11 = 0xFF;
+                m->deactivationTick = 0xFF;
                 goto LABEL_DEACT_DONE;
             } else {
-                m->unk11 = 0;
+                m->deactivationTick = 0;
                 deactIdx = 1;
             }
 
-            float vLinSq = dot3_spilled(*(__m128*)m->unkE0, &spill20);
+            float vLinSq = dot3_spilled(*(__m128*)m->linearVelocity, &spill20);
             float vAngSq = dot3_spilled(*pAngVel, &spill24);
-            __m128 rad = _mm_min_ss(load_scalar((const float*)&m->unkB0[16]), c_one);
+            __m128 rad = _mm_min_ss(load_scalar((const float*)&m->deltaRotation[16]), c_one);
             __m128 radSq = _mm_mul_ss(rad, rad);
             __m128 energy = _mm_add_ss(
                 _mm_mul_ss(radSq, _mm_load_ss(&vAngSq)),
                 _mm_load_ss(&vLinSq));
-            float* maxEnergySlot = (float*)&((Struct_140b838a0_m_el*)((Struct_140b838a0_m_h*)m)->unk10C)[deactIdx];
+            float* maxEnergySlot = (float*)&((Struct_140b838a0_m_el*)((Struct_140b838a0_m_h*)m)->maxEnergies)[deactIdx];
             _mm_store_ss(maxEnergySlot, _mm_max_ss(energy, load_scalar(maxEnergySlot)));
 
-            __m128 posDiff = _mm_sub_ps(((__m128*)m)[(deactIdx + 0x10)], *(__m128*)m->unk70);
+            __m128 posDiff = _mm_sub_ps(((__m128*)m)[(deactIdx + 0x10)], *(__m128*)m->center);
             float posDiffSq = dot3_spilled(posDiff, &spill24);
 
-            uintptr_t solverInfo = a1 + 0x1CULL * (m->unkCC);
-            if (_mm_comigt_ss(_mm_load_ss(&posDiffSq), load_scalar(&((const float*)((Struct_140b838a0_solverInfo_h*)solverInfo)->unk74)[deactIdx]))) {
+            uintptr_t solverInfo = a1 + 0x1CULL * (m->deactivationClass);
+            if (_mm_comigt_ss(_mm_load_ss(&posDiffSq), load_scalar(&((const float*)((Struct_140b838a0_solverInfo_h*)solverInfo)->distanceThresholds)[deactIdx]))) {
                 goto LABEL_RESET_DEACT;
             }
 
             {
-                uint32_t packedQ = ((uint32_t*)((Struct_140b838a0_m_hh*)m)->unk120)[deactIdx];
+                uint32_t packedQ = ((uint32_t*)((Struct_140b838a0_m_hh*)m)->packedRotations)[deactIdx];
                 int32_t qx = (int32_t)(uint8_t)(packedQ & 0xFF) - 0x80;
                 int32_t qy = (int32_t)(uint8_t)((packedQ >> 8) & 0xFF) - 0x80;
                 int32_t qz = (int32_t)(uint8_t)((packedQ >> 16) & 0xFF) - 0x80;
                 int32_t qw = (int32_t)(uint8_t)(packedQ >> 24) - 0x80;
 
-                uint32_t rotThreshRaw = (int32_t)(((int16_t*)((Struct_140b838a0_solverInfo_hh*)solverInfo)->unk7C)[deactIdx]) << 16;
+                uint32_t rotThreshRaw = (int32_t)(((int16_t*)((Struct_140b838a0_solverInfo_hh*)solverInfo)->rotationThresholds)[deactIdx]) << 16;
                 spill20 = *(float*)&rotThreshRaw;
 
                 _mm_store_ss((float*)&local40 + 0, _mm_mul_ss(_mm_cvtsi32_ss(_mm_setzero_ps(), qx), c_unpack));
@@ -586,7 +586,7 @@ extern "C" uint32_t sub_140b838a0(
                 _mm_store_ss((float*)&local40 + 2, _mm_mul_ss(_mm_cvtsi32_ss(_mm_setzero_ps(), qz), c_unpack));
                 _mm_store_ss((float*)&local40 + 3, _mm_mul_ss(_mm_cvtsi32_ss(_mm_setzero_ps(), qw), c_unpack));
 
-                __m128 qDiff = _mm_sub_ps(local40, *(__m128*)m->unk90);
+                __m128 qDiff = _mm_sub_ps(local40, *(__m128*)m->orientation);
                 __m128 qDiff2 = _mm_mul_ps(qDiff, qDiff);
                 __m128 qSum1 = _mm_add_ps(_mm_shuffle_ps(qDiff2, qDiff2, 0x4E), qDiff2);
                 __m128 qSum2 = _mm_add_ps(_mm_shuffle_ps(qSum1, qSum1, 0xB1), qSum1);
@@ -596,25 +596,25 @@ extern "C" uint32_t sub_140b838a0(
                     goto LABEL_RESET_DEACT;
                 }
 
-                uint16_t curFlag = ((uint16_t*)((Struct_140b838a0_m_hhh*)m)->unk12)[deactIdx] & 0x7F;
+                uint16_t curFlag = ((uint16_t*)((Struct_140b838a0_m_hhh*)m)->deactivationCounters)[deactIdx] & 0x7F;
                 uint16_t nextCnt = curFlag - ((int32_t)curFlag >> 6) + 1;
-                uint16_t hiBits = (((uint16_t)(*(uint8_t*)&((Struct_140b838a0_a1*)((char*)a1 + deactIdx))->unk125) << 7) | curFlag) << 7;
-                ((uint16_t*)((Struct_140b838a0_m_hhh*)m)->unk12)[deactIdx] = nextCnt | hiBits;
+                uint16_t hiBits = (((uint16_t)(*(uint8_t*)&((Struct_140b838a0_a1*)((char*)a1 + deactIdx))->deactivationFlag) << 7) | curFlag) << 7;
+                ((uint16_t*)((Struct_140b838a0_m_hhh*)m)->deactivationCounters)[deactIdx] = nextCnt | hiBits;
                 goto LABEL_DEACT_DONE;
             }
 
         LABEL_RESET_DEACT: {
-            uint16_t curFlag = ((uint16_t*)((Struct_140b838a0_m_hhh*)m)->unk12)[deactIdx] & 0x7F;
-            uint16_t hiBits = (((uint16_t)(*(uint8_t*)&((Struct_140b838a0_a1*)((char*)a1 + deactIdx))->unk125) << 7) | curFlag) << 7;
-            ((uint16_t*)((Struct_140b838a0_m_hhh*)m)->unk12)[deactIdx] = hiBits;
-            ((__m128*)m)[(deactIdx + 0x10)] = _mm_and_ps(*(__m128*)m->unk70, V128(kMask_FFF0_copy2));
-            ((uint32_t*)((Struct_140b838a0_m_hh*)m)->unk120)[deactIdx] = hkVector4Util_packQuaternionIntoInt32(&m->unk90);
+            uint16_t curFlag = ((uint16_t*)((Struct_140b838a0_m_hhh*)m)->deactivationCounters)[deactIdx] & 0x7F;
+            uint16_t hiBits = (((uint16_t)(*(uint8_t*)&((Struct_140b838a0_a1*)((char*)a1 + deactIdx))->deactivationFlag) << 7) | curFlag) << 7;
+            ((uint16_t*)((Struct_140b838a0_m_hhh*)m)->deactivationCounters)[deactIdx] = hiBits;
+            ((__m128*)m)[(deactIdx + 0x10)] = _mm_and_ps(*(__m128*)m->center, V128(kMask_FFF0_copy2));
+            ((uint32_t*)((Struct_140b838a0_m_hh*)m)->packedRotations)[deactIdx] = hkVector4Util_packQuaternionIntoInt32(&m->orientation);
         }
         }
 
     LABEL_DEACT_DONE: {
-        int32_t d1 = m->unk14 & 0x7F;
-        int32_t d0 = m->unk12 & 0x7F;
+        int32_t d1 = m->lowFrequencyCounter & 0x7F;
+        int32_t d0 = m->highFrequencyCounter & 0x7F;
         maxVelTable = (const float*)str_Empty_11;
         if (d0 > d1) {
             d1 = d0;

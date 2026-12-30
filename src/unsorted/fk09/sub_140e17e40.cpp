@@ -8,7 +8,7 @@ namespace {
 // Struct_140e17e40_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e17e40_a1 {
     void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int refCount;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     unsigned long long unk10;           // 10
     unsigned long long unk18;           // 18
@@ -18,9 +18,9 @@ struct Struct_140e17e40_a1 {
     unsigned long long unk38;           // 38
     unsigned long long unk40;           // 40
     void* unk48;                        // 48
-    unsigned int unk50;                 // 50
+    unsigned int sinkRefCount;                 // 50  src: GUESS (low)
     unsigned char _pad_54[0x4];
-    void* unk58;  // 58
+    void* state;  // 58  src: GUESS (low)
     unsigned char _pad_60[0x10];
     unsigned long long unk70;           // 70
     unsigned long long unk78;           // 78
@@ -52,7 +52,7 @@ extern "C" void* sub_140e17e40(Struct_140e17e40_a1* object /* src: GUESS (medium
     object->unk00 = baseVtbl;
     _ReadWriteBarrier();
     object->unk00 = vtbl_141a3dfd0;
-    object->unk08 = 1;
+    object->refCount = 1;
     object->unk10 = 0;
     object->unk18 = 0;
     object->unk20 = 0;
@@ -70,8 +70,8 @@ extern "C" void* sub_140e17e40(Struct_140e17e40_a1* object /* src: GUESS (medium
     object->unk48 = baseVtbl;
     _ReadWriteBarrier();
     object->unk48 = vtbl_141a3dfc8;
-    object->unk50 = 1;
-    object->unk58 = sub28;
+    object->sinkRefCount = 1;
+    object->state = sub28;
 
     object->unk70 = 0;
     object->unk78 = 0;

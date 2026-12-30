@@ -14,7 +14,7 @@ namespace {
 // Struct_140ada580_reloadedDriver: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140ada580_reloadedDriver {
     unsigned char _pad_0[0x40];
-    char* unk40;  // 40
+    char* skeleton;  // 40  src: GUESS (medium)
 };
 }
 
@@ -22,7 +22,7 @@ namespace {
 // Struct_140ada580_unk140_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140ada580_unk140_b {
     unsigned char _pad_0[0x20];
-    long long unk20;  // 20
+    long long sharedEventQueue;  // 20  src: GUESS (low) (field of hkbContext)
 };
 }
 
@@ -30,7 +30,7 @@ namespace {
 // Struct_140ada580_x40: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140ada580_x40 {
     unsigned char _pad_0[0x30];
-    int unk30;  // 30
+    int boneCount;  // 30  src: GUESS (medium)
 };
 }
 
@@ -45,7 +45,7 @@ namespace {
 // Struct_140ada580_offset: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140ada580_offset {
     unsigned char _pad_0[0x58];
-    char* unk58;  // 58
+    char* behaviorGraph;  // 58  src: GUESS (medium)
 };
 }
 
@@ -88,11 +88,11 @@ namespace {
 // Struct_140ada580_unk140: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ada580_unk140 {
     unsigned char _pad_0[0x8];
-    long long unk08;                    // 08
-    long long unk10;                    // 10
-    long long unk18;                    // 18
-    int unk20;                          // 20
-    float unk24;                        // 24
+    long long generatorOutputs;                    // 08  src: GUESS (medium)
+    long long jobs;                    // 10  src: GUESS (medium)
+    long long lock;                    // 18  src: GUESS (medium)
+    int characterCount;                          // 20  src: GUESS (medium)
+    float deltaTime;                        // 24  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ada580_unk140) == 0x28, "Struct_140ada580_unk140 layout");
 }
@@ -110,7 +110,7 @@ namespace {
 // Struct_140ada580_ob: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ada580_ob {
     unsigned char _pad_0[0x20];
-    int unk20;  // 20
+    int characterCount;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ada580_ob) == 0x24, "Struct_140ada580_ob layout");
 }
@@ -119,7 +119,7 @@ namespace {
 // Struct_140ada580_v17: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ada580_v17 {
     unsigned char _pad_0[0x12C];
-    char unk12C;  // 12C
+    char isActive;  // 12C  src: GUESS (low) (field of hkbBehaviorGraph)
 };
 static_assert(sizeof(Struct_140ada580_v17) == 0x12D, "Struct_140ada580_v17 layout");
 }
@@ -146,7 +146,7 @@ namespace {
 // Struct_140ada580_v54: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ada580_v54 {
     unsigned char _pad_0[0x98];
-    Struct_140ada580_unk98_2* unk98;  // 98
+    Struct_140ada580_unk98_2* activeNodes;  // 98  src: GUESS (low) (field of hkbBehaviorGraph)
 };
 static_assert(sizeof(Struct_140ada580_v54) == 0xA0, "Struct_140ada580_v54 layout");
 }
@@ -202,7 +202,7 @@ namespace {
 struct Struct_140ada580_v16 {
     unsigned char _pad_0[0x50];
     Struct_140ada580_v20* setup;        // 50  src: GUESS (low)
-    Struct_140ada580_v17* unk58;        // 58
+    Struct_140ada580_v17* behaviorGraph;        // 58  src: GUESS (medium)
     unsigned char _pad_60[0x8];
     Struct_140ada580_v19* unk68;  // 68
 };
@@ -213,10 +213,10 @@ namespace {
 // Struct_140ada580_v18: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ada580_v18 {
     unsigned char _pad_0[0x20];
-    long long unk20;  // 20
+    long long animationSkeleton;  // 20  src: GUESS (medium)
     unsigned char _pad_28[0x10];
     void* unk38;                        // 38
-    Struct_140ada580_w* unk40;          // 40
+    Struct_140ada580_w* characterData;          // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ada580_v18) == 0x48, "Struct_140ada580_v18 layout");
 }
@@ -225,12 +225,12 @@ namespace {
 // Struct_140ada580_v39: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ada580_v39 {
     unsigned char _pad_0[0x20];
-    short unk20;  // 20
+    short lodLevel;  // 20  src: GUESS (medium)
     unsigned char _pad_22[0xE];
-    long long unk30;  // 30
+    long long ragdollDriver;  // 30  src: GUESS (medium)
     unsigned char _pad_38[0x18];
-    void* unk50;                        // 50
-    void* unk58;                        // 58
+    void* setup;                        // 50  src: GUESS (medium)
+    void* behaviorGraph;                        // 58  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ada580_v39) == 0x60, "Struct_140ada580_v39 layout");
 }
@@ -260,9 +260,9 @@ namespace {
 // Struct_140ada580_v41: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ada580_v41 {
     unsigned char _pad_0[0x20];
-    Struct_140ada580_v41_unk20* unk20;  // 20
+    Struct_140ada580_v41_unk20* animationSkeleton;  // 20  src: GUESS (medium)
     unsigned char _pad_28[0x18];
-    Struct_140ada580_v41_unk40* unk40;  // 40
+    Struct_140ada580_v41_unk40* characterData;  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ada580_v41) == 0x48, "Struct_140ada580_v41 layout");
 }
@@ -270,21 +270,21 @@ static_assert(sizeof(Struct_140ada580_v41) == 0x48, "Struct_140ada580_v41 layout
 namespace {
 // Struct_140ada580_v53: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ada580_v53 {
-    long long unk00;                    // 00
-    int unk08;                          // 08
-    int unk0C;                          // 0C
-    long long unk10;                    // 10
-    int unk18;                          // 18
+    long long stackEntries;                    // 00  src: GUESS (low)
+    int stackCount;                          // 08  src: GUESS (low)
+    int stackCapacity;                          // 0C  src: GUESS (low)
+    long long stackStorage;                    // 10  src: GUESS (low)
+    int stackStorageCapacity;                          // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
-    long long unk20;                    // 20
-    int unk28;                          // 28
-    int unk2C;                          // 2C
-    void* unk30;                        // 30
-    int unk38;                          // 38
+    long long nodeOutputs;                    // 20  src: GUESS (medium)
+    int nodeOutputCount;                          // 28  src: GUESS (medium)
+    int nodeOutputCapacity;                          // 2C  src: GUESS (medium)
+    void* nodeOutputStorage;                        // 30  src: GUESS (medium)
+    int nodeCount;                          // 38  src: GUESS (medium)
     unsigned char _pad_3C[0x4];
-    void* unk40;                        // 40
+    void* behaviorGraph;                        // 40  src: GUESS (medium)
     void* jobTable;                        // 48  src: GUESS (low)
-    void* unk50;                        // 50
+    void* generatorOutput;                        // 50  src: GUESS (medium)
     long long unk58;                    // 58
     long long unk60;                    // 60
     long long unk68;                    // 68
@@ -379,12 +379,12 @@ extern "C" long long sub_140ada580(Struct_140ad9980* self, float deltaTime) {
             do {
                 long long unk20 = (long long)self->unk20;
                 Struct_140ada580_v16* scannedCharacter = (Struct_140ada580_v16*)*(char**)(unk20 + scanOffset);
-                Struct_140ada580_v17* unk58 = scannedCharacter->unk58;
+                Struct_140ada580_v17* unk58 = scannedCharacter->behaviorGraph;
                 bool take = false;
                 if (unk58) {
                     Struct_140ada580_v18* unk50 = (Struct_140ada580_v18*)scannedCharacter->setup;
-                    if (unk50->unk20 && unk58->unk12C) {
-                        Struct_140ada580_w* w = unk50->unk40;
+                    if (unk50->animationSkeleton && unk58->isActive) {
+                        Struct_140ada580_w* w = unk50->characterData;
                         if (w->unk98->unk38 == 0) {
                             take = true;
                         } else {
@@ -416,17 +416,17 @@ extern "C" long long sub_140ada580(Struct_140ad9980* self, float deltaTime) {
         Struct_140ada580_ob* ob = (Struct_140ada580_ob*)tls_alloc(t, 0x28);
         int unk20 = reloadedSize;
         self->unk140 = ob;
-        ob->unk20 = unk20;
-        ((Struct_140ada580_unk140*)self->unk140)->unk24 = deltaTime;
+        ob->characterCount = unk20;
+        ((Struct_140ada580_unk140*)self->unk140)->deltaTime = deltaTime;
     }
     {
         char* t = (char*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         char* cs = (char*)tls_alloc(t, 0x28);
         long long unk18 = cs ? (long long)hkCriticalSection_ctor(cs, 0) : 0;
-        ((Struct_140ada580_unk140*)self->unk140)->unk18 = unk18;
+        ((Struct_140ada580_unk140*)self->unk140)->lock = unk18;
     }
 
-    if (((Struct_140ada580_unk140*)self->unk140)->unk20) {
+    if (((Struct_140ada580_unk140*)self->unk140)->characterCount) {
         int savedReloadedSize = reloadedSize;
         hkMemoryRouter* t3 = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         long long contexts = (long long)tls_alloc((char*)t3, 0x50 * savedReloadedSize);
@@ -444,7 +444,7 @@ extern "C" long long sub_140ada580(Struct_140ad9980* self, float deltaTime) {
                                     (char*)self->unk130, 0);
                 ++contextIndex;
                 characterOffset += 8;
-                ((Struct_140ada580_unk140_b*)((char*)(*(char**)(self->unk140)) + contextOffset))->unk20 = (long long)self->unk150;
+                ((Struct_140ada580_unk140_b*)((char*)(*(char**)(self->unk140)) + contextOffset))->sharedEventQueue = (long long)self->unk150;
                 contextOffset += 0x50;
                 liveCount = reloadedSize;
             } while (contextIndex < reloadedSize);
@@ -452,37 +452,37 @@ extern "C" long long sub_140ada580(Struct_140ad9980* self, float deltaTime) {
 
         hkMemoryRouter* t4 = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         int outputIndex = 0;
-        ((Struct_140ada580_unk140*)self->unk140)->unk08 = (long long)tls_alloc((char*)t4, 0x10 * liveCount);
+        ((Struct_140ada580_unk140*)self->unk140)->generatorOutputs = (long long)tls_alloc((char*)t4, 0x10 * liveCount);
         int activeCount = reloadedSize;
         if (reloadedSize > 0) {
             long long outputOffset = 0;
             do {
                 Struct_140ada580_v39* activeCharacter = (Struct_140ada580_v39*)*(long long*)(charList + outputOffset);
-                short unk20 = activeCharacter->unk20;
-                Struct_140ada580_v41* unk50 = (Struct_140ada580_v41*)activeCharacter->unk50;
+                short unk20 = activeCharacter->lodLevel;
+                Struct_140ada580_v41* unk50 = (Struct_140ada580_v41*)activeCharacter->setup;
                 int unk30;
                 if (unk20 == (short)-1)
-                    unk30 = unk50->unk20->unk30;
+                    unk30 = unk50->animationSkeleton->unk30;
                 else
-                    unk30 = ((int*)unk50->unk40->unk70)[unk20];
-                long long ragdollDriver = activeCharacter->unk30;
+                    unk30 = ((int*)unk50->characterData->unk70)[unk20];
+                long long ragdollDriver = activeCharacter->ragdollDriver;
                 int numRagdollPoses;
                 if (ragdollDriver && hkbRagdollDriver_getRagdoll((char*)ragdollDriver)) {
-                    long long reloadedDriver = activeCharacter->unk30;
+                    long long reloadedDriver = activeCharacter->ragdollDriver;
                     if (reloadedDriver)
-                        numRagdollPoses = ((Struct_140ada580_x40*)(((Struct_140ada580_reloadedDriver*)(hkbRagdollDriver_getRagdoll((char*)reloadedDriver)))->unk40))->unk30;
+                        numRagdollPoses = ((Struct_140ada580_x40*)(((Struct_140ada580_reloadedDriver*)(hkbRagdollDriver_getRagdoll((char*)reloadedDriver)))->skeleton))->boneCount;
                     else
                         numRagdollPoses = 0;
                 } else {
                     numRagdollPoses = 0;
                 }
-                int numAttributes = hkbBehaviorGraph_getNumAttributes((char*)activeCharacter->unk58);
-                char* outputMemory = (char*)&((Struct_140ada580_a0_el*)(((Struct_140ada580_unk140*)self->unk140)->unk08))[outputIndex];
+                int numAttributes = hkbBehaviorGraph_getNumAttributes((char*)activeCharacter->behaviorGraph);
+                char* outputMemory = (char*)&((Struct_140ada580_a0_el*)(((Struct_140ada580_unk140*)self->unk140)->generatorOutputs))[outputIndex];
                 if (outputMemory)
                     hkbGeneratorOutput_hkbGeneratorOutput_ForSkeleton((void**)outputMemory, unk30, numRagdollPoses, numAttributes,
-                                                                      (unsigned)(int)unk50->unk40->unkAC,
+                                                                      (unsigned)(int)unk50->characterData->unkAC,
                                                                       0x15,
-                                                                      (unsigned)(int)unk50->unk40->unkAE);
+                                                                      (unsigned)(int)unk50->characterData->unkAE);
                 activeCount = reloadedSize;
                 ++outputIndex;
                 outputOffset += 8;
@@ -491,7 +491,7 @@ extern "C" long long sub_140ada580(Struct_140ad9980* self, float deltaTime) {
 
         hkMemoryRouter* t5 = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         int jobIndex = 0;
-        ((Struct_140ada580_unk140*)self->unk140)->unk10 = (long long)tls_alloc((char*)t5, activeCount << 7);
+        ((Struct_140ada580_unk140*)self->unk140)->jobs = (long long)tls_alloc((char*)t5, activeCount << 7);
         int v51_init = 0;
         (void)v51_init;
         curReloadedSize = reloadedSize;
@@ -502,14 +502,14 @@ extern "C" long long sub_140ada580(Struct_140ad9980* self, float deltaTime) {
                 Struct_140ada580* unk140 = (Struct_140ada580*)self->unk140;
                 Struct_140ada580_v53* jobData = (Struct_140ada580_v53*)(jobOffset + (long long)unk140->unk10);
                 if (jobData) {
-                    Struct_140ada580_v54* unk40 = (Struct_140ada580_v54*)((Struct_140ada580_offset*)(*(long long*)(charList + offset)))->unk58;
+                    Struct_140ada580_v54* unk40 = (Struct_140ada580_v54*)((Struct_140ada580_offset*)(*(long long*)(charList + offset)))->behaviorGraph;
                     char* unk00 = (char*)((Struct_140ada580_unk08_el*)unk140->unk08)[jobIndex].unk00;
                     char* jobTable = (char*)((Struct_140ada580_unk00_el*)unk140->unk00)[jobIndex].unk00;
-                    jobData->unk00 = 0;
-                    jobData->unk08 = 0;
+                    jobData->stackEntries = 0;
+                    jobData->stackCount = 0;
                     char* unk50 = unk00;
-                    jobData->unk0C = 0x80000000u;
-                    jobData->unk18 = 0xA;
+                    jobData->stackCapacity = 0x80000000u;
+                    jobData->stackStorageCapacity = 0xA;
                     hkMemoryRouter* tl = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
                     long long current = (long long)tl->stack.cur;
                     unsigned long long newJobCurrent = (unsigned long long)current + 0x80;
@@ -517,14 +517,14 @@ extern "C" long long sub_140ada580(Struct_140ad9980* self, float deltaTime) {
                         current = (long long)hkLifoAllocator_allocateFromNewSlab((Lifo*)tl, 0x80);
                     else
                         *(long long*)&tl->stack.cur = newJobCurrent;
-                    jobData->unk00 = current;
-                    jobData->unk0C = 0x8000000Au;
-                    jobData->unk10 = current;
-                    int unk08 = unk40->unk98->unk08;
-                    jobData->unk20 = 0;
-                    jobData->unk28 = 0;
-                    jobData->unk2C = 0x80000000u;
-                    jobData->unk38 = unk08;
+                    jobData->stackEntries = current;
+                    jobData->stackCapacity = 0x8000000Au;
+                    jobData->stackStorage = current;
+                    int unk08 = unk40->activeNodes->unk08;
+                    jobData->nodeOutputs = 0;
+                    jobData->nodeOutputCount = 0;
+                    jobData->nodeOutputCapacity = 0x80000000u;
+                    jobData->nodeCount = unk08;
                     long long unk20;
                     if (unk08) {
                         hkMemoryRouter* t6 = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
@@ -540,33 +540,33 @@ extern "C" long long sub_140ada580(Struct_140ad9980* self, float deltaTime) {
                     } else {
                         unk20 = 0;
                     }
-                    jobData->unk2C = unk08 | (int)0x80000000u;
-                    jobData->unk20 = unk20;
-                    *(long long*)&jobData->unk30 = unk20;
-                    int unk38 = jobData->unk38;
+                    jobData->nodeOutputCapacity = unk08 | (int)0x80000000u;
+                    jobData->nodeOutputs = unk20;
+                    *(long long*)&jobData->nodeOutputStorage = unk20;
+                    int unk38 = jobData->nodeCount;
                     jobData->jobTable = jobTable;
-                    jobData->unk50 = unk50;
+                    jobData->generatorOutput = unk50;
                     jobData->unk78 = -1;
-                    jobData->unk40 = unk40;
+                    jobData->behaviorGraph = unk40;
                     jobData->unk58 = 0;
                     jobData->unk60 = 0;
                     jobData->unk68 = 0;
                     jobData->unk70 = 0;
                     jobData->unk7A = 0x101;
-                    int eventCapacity = jobData->unk2C & 0x3FFFFFFF;
+                    int eventCapacity = jobData->nodeOutputCapacity & 0x3FFFFFFF;
                     if (eventCapacity < unk38) {
                         int doubledCapacity = 2 * eventCapacity;
                         int jobCap = unk38;
                         if (unk38 < doubledCapacity) jobCap = doubledCapacity;
-                        hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&jobData->unk20, jobCap, 8);
+                        hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&jobData->nodeOutputs, jobCap, 8);
                     }
-                    jobData->unk28 = unk38;
-                    unsigned n8 = (unsigned)(unk40->unk98)->unk08 << 3;
-                    hkString_memSet((char*)jobData->unk30, 0, (char*)(uintptr_t)n8);
+                    jobData->nodeOutputCount = unk38;
+                    unsigned n8 = (unsigned)(unk40->activeNodes)->unk08 << 3;
+                    hkString_memSet((char*)jobData->nodeOutputStorage, 0, (char*)(uintptr_t)n8);
                 }
                 ++jobIndex;
                 offset += 8;
-                *(char*)&((Struct_140ada580_unk10*)((char*)(((Struct_140ada580_unk140*)self->unk140)->unk10) + jobOffset))->unk7A = 0;
+                *(char*)&((Struct_140ada580_unk10*)((char*)(((Struct_140ada580_unk140*)self->unk140)->jobs) + jobOffset))->unk7A = 0;
                 jobOffset += 0x80;
                 curReloadedSize = reloadedSize;
             } while (jobIndex < reloadedSize);

@@ -14,14 +14,14 @@ namespace {
 // Struct_140981670_unk5C_b: the fields this code uses; src: SHAPE (6 accesses, class not known)
 struct Struct_140981670_unk5C_b {
     unsigned char _pad_0[0x4];
-    float unk04;                        // 04
-    float unk08;                        // 08
+    float rotateXy;                        // 04  src: GUESS (medium)
+    float rotateXz;                        // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    float unk10;                        // 10
-    float unk14;                        // 14
+    float rotateYy;                        // 10  src: GUESS (medium)
+    float rotateYz;                        // 14  src: GUESS (medium)
     unsigned char _pad_18[0x4];
-    float unk1C;                        // 1C
-    float unk20;                        // 20
+    float rotateZy;                        // 1C  src: GUESS (medium)
+    float rotateZz;                        // 20  src: GUESS (medium)
 };
 }
 
@@ -29,9 +29,9 @@ namespace {
 // Struct_140981670_unk5C: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_140981670_unk5C {
     unsigned char _pad_0[0x24];
-    float unk24;                        // 24
-    float unk28;                        // 28
-    float unk2C;                        // 2C
+    float translateX;                        // 24  src: GUESS (medium)
+    float translateY;                        // 28  src: GUESS (medium)
+    float translateZ;                        // 2C  src: GUESS (medium)
 };
 }
 
@@ -39,7 +39,7 @@ namespace {
 // Struct_140981670_s_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140981670_s_b {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20
+    unsigned char refCount[0x8];  // 20  src: GUESS (medium)
 };
 }
 namespace {
@@ -56,7 +56,7 @@ namespace {
 // Struct_140981670_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140981670_unk00 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140981670_unk00) == 0x28, "Struct_140981670_unk00 layout");
 }
@@ -76,13 +76,13 @@ struct Struct_140981670_self {
     void* unk00;                        // 00
     char* menu;                        // 08  src: GUESS (low)
     void* unk10;                        // 10
-    void* unk18;                        // 18
+    void* star;                        // 18  src: GUESS (medium)
     unsigned long long dirX;           // 20  src: GUESS (low)
     unsigned int dirZ;                 // 28  src: GUESS (low)
     unsigned char _pad_2C[0x8];
-    unsigned int unk34;  // 34
+    unsigned int originZ;  // 34  src: GUESS (low)
     unsigned char _pad_38[0x24];
-    unsigned char unk5C[0x30];          // 5C  src: SHAPE (embedded object: address only)
+    unsigned char transform[0x30];          // 5C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned int unk8C;                 // 8C
     void* unk90;                        // 90
 };
@@ -99,7 +99,7 @@ struct Opaque_140981670_mat;
 namespace {
 // Struct_140981670_star: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140981670_star {
-    Struct_140981670_s* unk00;  // 00
+    Struct_140981670_s* node;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140981670_star) == 0x8, "Struct_140981670_star layout");
 }
@@ -118,20 +118,20 @@ extern "C" _A0xd9af04ff__StatsStarSelector* sub_140981670(Struct_140981670_self*
     self->menu = (char*)menu;
     self->unk00 = vtbl_141980338;
     self->unk10 = nullptr;
-    self->unk18 = star->unk00;
-    if (star->unk00)
-        _InterlockedIncrement((volatile long*)((Struct_140981670_unk00*)star->unk00)->unk20);
+    self->star = star->node;
+    if (star->node)
+        _InterlockedIncrement((volatile long*)((Struct_140981670_unk00*)star->node)->refCount);
     float lo, hi;  // src: GUESS (medium)
     memcpy(&lo, &dir2D, 4);
     memcpy(&hi, &((float*)&dir2D)[1], 4);
     self->dirX = 0;
     self->dirZ = 0;
     *(unsigned long long*)((Struct_140981670_self_2*)self)->unk2C = 0;
-    self->unk34 = 0;
-    memcpy(&self->unk5C, mat, 0x24);
-    ((Struct_140981670_unk5C*)self->unk5C)->unk24 = axis[0];
-    ((Struct_140981670_unk5C*)self->unk5C)->unk28 = axis[1];
-    ((Struct_140981670_unk5C*)self->unk5C)->unk2C = axis[2];
+    self->originZ = 0;
+    memcpy(&self->transform, mat, 0x24);
+    ((Struct_140981670_unk5C*)self->transform)->translateX = axis[0];
+    ((Struct_140981670_unk5C*)self->transform)->translateY = axis[1];
+    ((Struct_140981670_unk5C*)self->transform)->translateZ = axis[2];
     self->unk8C = a8;
     ((Struct_140981670_self_b*)self)->unk99 = a9;
     self->unk90 = nullptr;
@@ -141,9 +141,9 @@ extern "C" _A0xd9af04ff__StatsStarSelector* sub_140981670(Struct_140981670_self*
     *(unsigned int*)&self->dirX = 0;
     float y = ((_A0xd9af04ff__StatsStarSelector*)self)->directionY;  // src: GUESS (medium)
     float x = *(float*)&self->dirZ;  // src: GUESS (medium)
-    float dirX = hi * ((Struct_140981670_unk5C_b*)self->unk5C)->unk04 + lo * ((Struct_140981670_unk5C_b*)self->unk5C)->unk08;  // src: GUESS (medium)
-    float dirZ = x * ((Struct_140981670_unk5C_b*)self->unk5C)->unk20 + y * ((Struct_140981670_unk5C_b*)self->unk5C)->unk1C;  // src: GUESS (medium)
-    float dirY = x * ((Struct_140981670_unk5C_b*)self->unk5C)->unk14 + y * ((clib::NiMatrix3*)self->unk5C)->entry[1][1];  // src: GUESS (medium)
+    float dirX = hi * ((Struct_140981670_unk5C_b*)self->transform)->rotateXy + lo * ((Struct_140981670_unk5C_b*)self->transform)->rotateXz;  // src: GUESS (medium)
+    float dirZ = x * ((Struct_140981670_unk5C_b*)self->transform)->rotateZz + y * ((Struct_140981670_unk5C_b*)self->transform)->rotateZy;  // src: GUESS (medium)
+    float dirY = x * ((Struct_140981670_unk5C_b*)self->transform)->rotateYz + y * ((clib::NiMatrix3*)self->transform)->entry[1][1];  // src: GUESS (medium)
     *(float*)&self->dirX = dirX;
     *(float*)&self->dirZ = dirZ;
     ((_A0xd9af04ff__StatsStarSelector*)self)->directionY = dirY;
@@ -163,12 +163,12 @@ extern "C" _A0xd9af04ff__StatsStarSelector* sub_140981670(Struct_140981670_self*
     ((_A0xd9af04ff__StatsStarSelector*)self)->unk54 = yzTerm;
     float xySquared = xPart * xPart + yPart * yPart;  // src: GUESS (medium)
     ((_A0xd9af04ff__StatsStarSelector*)self)->unk58 = xySquared;
-    char* s = (char*)star->unk00;  // src: GUESS (medium)
+    char* s = (char*)star->node;  // src: GUESS (medium)
     float anchorY = pos[1], originX = pos[0], originZ = pos[2];  // src: GUESS (medium)
     ((_A0xd9af04ff__StatsStarSelector*)self)->origin.x = (anchorY * ((_A0xd9af04ff__StatsStarSelector*)self)->unk3C + originX * ((_A0xd9af04ff__StatsStarSelector*)self)->unk38) + originZ * ((_A0xd9af04ff__StatsStarSelector*)self)->unk40;
     ((_A0xd9af04ff__StatsStarSelector*)self)->origin.y = (originX * ((_A0xd9af04ff__StatsStarSelector*)self)->unk44 + anchorY * ((_A0xd9af04ff__StatsStarSelector*)self)->unk48) + originZ * ((_A0xd9af04ff__StatsStarSelector*)self)->unk4C;
-    *(float*)&self->unk34 = (originX * xzTerm + anchorY * yzTerm) + originZ * xySquared;
-    if (s && _InterlockedExchangeAdd((volatile long*)&((Struct_140981670_s_b*)s)->unk20[0], -1) == 1)
+    *(float*)&self->originZ = (originX * xzTerm + anchorY * yzTerm) + originZ * xySquared;
+    if (s && _InterlockedExchangeAdd((volatile long*)&((Struct_140981670_s_b*)s)->refCount[0], -1) == 1)
         ((PolymorphicObject*)s)->DeletingDtor(1);
     return (_A0xd9af04ff__StatsStarSelector*)self;
 }

@@ -5,7 +5,7 @@ namespace {
 // Struct_140aeb760_srcBase_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140aeb760_srcBase_h {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10
+    unsigned char entries[0x8];  // 10  src: GUESS (low)
 };
 }
 
@@ -13,7 +13,7 @@ namespace {
 // Struct_140aeb760_dstBase_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140aeb760_dstBase_h {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10
+    unsigned char entries[0x8];  // 10  src: GUESS (low)
 };
 }
 
@@ -21,7 +21,7 @@ namespace {
 // Struct_140aeb760_dstTable: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140aeb760_dstTable {
     unsigned char _pad_0[0x4];
-    int unk04;  // 04
+    int entryCount;  // 04  src: GUESS (medium)
 };
 }
 
@@ -29,7 +29,7 @@ namespace {
 // Struct_140aeb760_srcBase: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140aeb760_srcBase {
     unsigned char _pad_0[0x14];
-    short unk14;  // 14
+    short dataOffset;  // 14  src: GUESS (medium)
 };
 }
 
@@ -37,19 +37,19 @@ namespace {
 // Struct_140aeb760_dstBase: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140aeb760_dstBase {
     unsigned char _pad_0[0x14];
-    short unk14;  // 14
+    short dataOffset;  // 14  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_140aeb760_srcBase_el: the fields this code uses; src: SHAPE (8 accesses, class not known)
 struct Struct_140aeb760_srcBase_el {
-    short unk00;                        // 00
-    short unk02;                        // 02
+    short capacity;                        // 00  src: GUESS (medium)
+    short count;                        // 02  src: GUESS (medium)
     unsigned char _pad_4[0x2];
-    short unk06;                        // 06
-    float unk08;                        // 08
-    unsigned char unk0C;                // 0C
+    short elementSize;                        // 06  src: GUESS (medium)
+    float weight;                        // 08  src: GUESS (medium)
+    unsigned char flags;                // 0C  src: GUESS (low)
     unsigned char _pad_D[0x3];          // 0D
 };
 }
@@ -57,11 +57,11 @@ struct Struct_140aeb760_srcBase_el {
 namespace {
 // Struct_140aeb760_dstBase_el: the fields this code uses; src: SHAPE (6 accesses, class not known)
 struct Struct_140aeb760_dstBase_el {
-    short unk00;                        // 00
-    short unk02;                        // 02
+    short capacity;                        // 00  src: GUESS (medium)
+    short count;                        // 02  src: GUESS (medium)
     unsigned char _pad_4[0x2];
-    short unk06;                        // 06
-    float unk08;                        // 08
+    short elementSize;                        // 06  src: GUESS (medium)
+    float weight;                        // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];          // 0C
 };
 }
@@ -128,7 +128,7 @@ namespace {
 // Struct_140aeb760_srcTable: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140aeb760_srcTable {
     unsigned char _pad_0[0x3C];
-    unsigned char unk3C;  // 3C
+    unsigned char boolFlags;  // 3C  src: GUESS (low)
 };
 }
 // sub_140aeb760 -- copy per-record data planes between two record tables (a1 -> a2): for every record (0x10 bytes,
@@ -141,7 +141,7 @@ extern "C" int hkbGeneratorOutput_GetMaskSize(int a);  // 140aedb60
 extern "C" long long sub_140aeb760(s64* srcTable /* src: GUESS (medium) */,
                                    s64* dstTable /* src: GUESS (medium) */) {
     int recordIndex = 0;  // src: GUESS (medium) (index into the 0x10-byte record array)
-    long long remaining = ((Struct_140aeb760_dstTable*)(*dstTable))->unk04;  // src: GUESS (medium) (record count)
+    long long remaining = ((Struct_140aeb760_dstTable*)(*dstTable))->entryCount;  // src: GUESS (medium) (record count)
     long long loopCount = remaining;  // src: GUESS (medium) (mirror of the countdown)
     long long recordOffset = 0;  // src: GUESS (medium) (byte offset of current record)
     if (remaining <= 0)
@@ -149,15 +149,15 @@ extern "C" long long sub_140aeb760(s64* srcTable /* src: GUESS (medium) */,
     for (;;) {
         char* srcBase = (char*)(*srcTable);  // src: GUESS (low)
         char* dstBase = (char*)(*dstTable);  // src: GUESS (low)
-        char* srcPlane = srcBase + ((Struct_140aeb760_srcBase*)((char*)srcBase + recordOffset))->unk14;  // src: GUESS (medium)
-        char* dstPlane = dstBase + ((Struct_140aeb760_dstBase*)((char*)dstBase + recordOffset))->unk14;  // src: GUESS (medium)
-        float gate = ((Struct_140aeb760_srcBase_el*)((Struct_140aeb760_srcBase_h*)srcBase)->unk10)[recordIndex].unk08;  // src: GUESS (medium)
-        ((Struct_140aeb760_dstBase_el*)((Struct_140aeb760_dstBase_h*)dstBase)->unk10)[recordIndex].unk08 = gate;
+        char* srcPlane = srcBase + ((Struct_140aeb760_srcBase*)((char*)srcBase + recordOffset))->dataOffset;  // src: GUESS (medium)
+        char* dstPlane = dstBase + ((Struct_140aeb760_dstBase*)((char*)dstBase + recordOffset))->dataOffset;  // src: GUESS (medium)
+        float gate = ((Struct_140aeb760_srcBase_el*)((Struct_140aeb760_srcBase_h*)srcBase)->entries)[recordIndex].weight;  // src: GUESS (medium)
+        ((Struct_140aeb760_dstBase_el*)((Struct_140aeb760_dstBase_h*)dstBase)->entries)[recordIndex].weight = gate;
         if (gate > 0.0f) {
-            unsigned int widthField = ((Struct_140aeb760_srcBase_el*)((Struct_140aeb760_srcBase_h*)srcBase)->unk10)[recordIndex].unk02;  // src: GUESS (medium)
+            unsigned int widthField = ((Struct_140aeb760_srcBase_el*)((Struct_140aeb760_srcBase_h*)srcBase)->entries)[recordIndex].count;  // src: GUESS (medium)
             int* dstWords = (int*)(dstPlane + 8);  // src: GUESS (medium)
             int widthCopy = widthField;  // src: GUESS (medium)
-            int blockCount = (int)((int)widthField * ((Struct_140aeb760_srcBase_el*)((Struct_140aeb760_srcBase_h*)srcBase)->unk10)[recordIndex].unk06 + 0xF) >> 4;  // src: GUESS (medium)
+            int blockCount = (int)((int)widthField * ((Struct_140aeb760_srcBase_el*)((Struct_140aeb760_srcBase_h*)srcBase)->entries)[recordIndex].elementSize + 0xF) >> 4;  // src: GUESS (medium)
             long long planeDelta = srcPlane - dstPlane;  // src: GUESS (medium)
             do {
                 int copyPrev = ((Struct_140aeb760_dstWords*)((char*)dstWords + planeDelta))[-1].unk04;  // src: GUESS (low)
@@ -189,26 +189,26 @@ extern "C" long long sub_140aeb760(s64* srcTable /* src: GUESS (medium) */,
                 } while (extraBlocks > 0);
                 widthField = widthCopy;
                 // propagate the "flag bit 0" state from source table to destination table
-                if ((((Struct_140aeb760_srcTable*)(*srcTable))->unk3C & 1) != 0)
+                if ((((Struct_140aeb760_srcTable*)(*srcTable))->boolFlags & 1) != 0)
                     *(unsigned char*)(*dstTable + 0x3C) |= 1u;
             }
-            unsigned char flags = ((Struct_140aeb760_srcBase_el*)((Struct_140aeb760_srcBase_h*)srcBase)->unk10)[recordIndex].unk0C;  // src: GUESS (medium)
+            unsigned char flags = ((Struct_140aeb760_srcBase_el*)((Struct_140aeb760_srcBase_h*)srcBase)->entries)[recordIndex].flags;  // src: GUESS (medium)
             if ((flags & 2) != 0) {
-                unsigned int copyLen = ((Struct_140aeb760_srcBase_el*)((Struct_140aeb760_srcBase_h*)srcBase)->unk10)[recordIndex].unk00;  // src: GUESS (low)
-                long long planeLen = (long long)(int)(copyLen * ((Struct_140aeb760_srcBase_el*)((Struct_140aeb760_srcBase_h*)srcBase)->unk10)[recordIndex].unk06 + 0xF);  // src: GUESS (low)
+                unsigned int copyLen = ((Struct_140aeb760_srcBase_el*)((Struct_140aeb760_srcBase_h*)srcBase)->entries)[recordIndex].capacity;  // src: GUESS (low)
+                long long planeLen = (long long)(int)(copyLen * ((Struct_140aeb760_srcBase_el*)((Struct_140aeb760_srcBase_h*)srcBase)->entries)[recordIndex].elementSize + 0xF);  // src: GUESS (low)
                 hkString_memCpy(
-                    dstPlane + ((((Struct_140aeb760_dstBase_el*)((Struct_140aeb760_dstBase_h*)dstBase)->unk10)[recordIndex].unk00 * ((Struct_140aeb760_dstBase_el*)((Struct_140aeb760_dstBase_h*)dstBase)->unk10)[recordIndex].unk06 + 0xF) & 0xFFFFFFFFFFFFFFF0ULL),
+                    dstPlane + ((((Struct_140aeb760_dstBase_el*)((Struct_140aeb760_dstBase_h*)dstBase)->entries)[recordIndex].capacity * ((Struct_140aeb760_dstBase_el*)((Struct_140aeb760_dstBase_h*)dstBase)->entries)[recordIndex].elementSize + 0xF) & 0xFFFFFFFFFFFFFFF0ULL),
                     srcPlane + (planeLen & 0xFFFFFFFFFFFFFFF0ULL),
                     (char*)(unsigned long long)copyLen);
             } else if ((flags & 4) != 0) {
                 unsigned int copyLen = widthField;  // src: GUESS (low)
-                long long planeLen = ((Struct_140aeb760_srcBase_el*)((Struct_140aeb760_srcBase_h*)srcBase)->unk10)[recordIndex].unk06 * ((Struct_140aeb760_srcBase_el*)((Struct_140aeb760_srcBase_h*)srcBase)->unk10)[recordIndex].unk00 + 0xF;  // src: GUESS (low)
+                long long planeLen = ((Struct_140aeb760_srcBase_el*)((Struct_140aeb760_srcBase_h*)srcBase)->entries)[recordIndex].elementSize * ((Struct_140aeb760_srcBase_el*)((Struct_140aeb760_srcBase_h*)srcBase)->entries)[recordIndex].capacity + 0xF;  // src: GUESS (low)
                 hkString_memCpy(
-                    dstPlane + ((((Struct_140aeb760_dstBase_el*)((Struct_140aeb760_dstBase_h*)dstBase)->unk10)[recordIndex].unk00 * ((Struct_140aeb760_dstBase_el*)((Struct_140aeb760_dstBase_h*)dstBase)->unk10)[recordIndex].unk06 + 0xF) & 0xFFFFFFFFFFFFFFF0ULL),
+                    dstPlane + ((((Struct_140aeb760_dstBase_el*)((Struct_140aeb760_dstBase_h*)dstBase)->entries)[recordIndex].capacity * ((Struct_140aeb760_dstBase_el*)((Struct_140aeb760_dstBase_h*)dstBase)->entries)[recordIndex].elementSize + 0xF) & 0xFFFFFFFFFFFFFFF0ULL),
                     srcPlane + (planeLen & 0xFFFFFFFFFFFFFFF0ULL),
                     (char*)(unsigned long long)copyLen);
             }
-            ((Struct_140aeb760_dstBase_el*)((Struct_140aeb760_dstBase_h*)dstBase)->unk10)[recordIndex].unk02 = widthCopy;
+            ((Struct_140aeb760_dstBase_el*)((Struct_140aeb760_dstBase_h*)dstBase)->entries)[recordIndex].count = widthCopy;
         }
         ++recordIndex;
         loopCount = --remaining;

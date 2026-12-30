@@ -21,7 +21,7 @@ namespace {
 // Struct_1411520d0_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411520d0_v6 {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* prev;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411520d0_v6) == 0x10, "Struct_1411520d0_v6 layout");
 }
@@ -29,9 +29,9 @@ static_assert(sizeof(Struct_1411520d0_v6) == 0x10, "Struct_1411520d0_v6 layout")
 namespace {
 // Struct_1411520d0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411520d0_a1 {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
-    int unk10;                          // 10
+    void* pool;                        // 00  src: GUESS (medium)
+    void* head;                        // 08  src: GUESS (medium)
+    int count;                          // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1411520d0_a1) == 0x18, "Struct_1411520d0_a1 layout");
@@ -62,7 +62,7 @@ extern "C" Struct_1411520d0* hkGeometryProcessing_PoolAllocator_allocateNewPool_
 extern "C" Struct_141152400* sub_1411520d0(Struct_1411520d0_a1* self, Struct_1411520d0_a2* src) {
     Struct_1411520d0_a1* object = self;
     Struct_1411520d0_a2* savedSrc = src;
-    Struct_1411520d0* unk00 = (Struct_1411520d0*)object->unk00;
+    Struct_1411520d0* unk00 = (Struct_1411520d0*)object->pool;
     if (!unk00 || !unk00->unk1000)
         unk00 = hkGeometryProcessing_PoolAllocator_allocateNewPool_52400(object);
     Struct_141152400* unk1000 = (Struct_141152400*)unk00->unk1000;
@@ -80,11 +80,11 @@ extern "C" Struct_141152400* sub_1411520d0(Struct_1411520d0_a1* self, Struct_141
     unk1000->unk60 = savedSrc->unk60;
     unk1000->unk68 = savedSrc->unk68;
     unk1000->unk08 = 0;
-    *(char**)&unk1000->unk00 = (char*)object->unk08;
-    Struct_1411520d0_v6* unk08 = (Struct_1411520d0_v6*)object->unk08;
+    *(char**)&unk1000->unk00 = (char*)object->head;
+    Struct_1411520d0_v6* unk08 = (Struct_1411520d0_v6*)object->head;
     if (unk08)
-        unk08->unk08 = (char*)unk1000;
-    ++object->unk10;
-    object->unk08 = unk1000;
+        unk08->prev = (char*)unk1000;
+    ++object->count;
+    object->head = unk1000;
     return unk1000;
 }

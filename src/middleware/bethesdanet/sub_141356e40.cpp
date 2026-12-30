@@ -24,7 +24,7 @@ namespace {
 // Struct_141356e40_sub_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141356e40_sub_2 {
     unsigned char _pad_0[0x88];
-    unsigned char unk88[0x8];  // 88  src: SHAPE (embedded object: address only)
+    unsigned char answerDeleter[0x8];  // 88  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141356e40_sub_2) == 0x90, "Struct_141356e40_sub_2 layout");
 }
@@ -32,8 +32,8 @@ static_assert(sizeof(Struct_141356e40_sub_2) == 0x90, "Struct_141356e40_sub_2 la
 namespace {
 // Struct_141356e40_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141356e40_obj {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long textBegin;           // 00  src: GUESS (low)
+    unsigned long long textEnd;           // 08  src: GUESS (low)
     unsigned long long unk10;           // 10
     unsigned long long unk18;           // 18
     unsigned char unk20;                // 20
@@ -47,9 +47,9 @@ namespace {
 // Struct_141356e40_sub: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141356e40_sub {
     unsigned char _pad_0[0x80];
-    void* unk80;  // 80
+    void* answer;  // 80  src: GUESS (medium)
     unsigned char _pad_88[0x440];
-    unsigned char unk4C8;  // 4C8
+    unsigned char isDone;  // 4C8  src: GUESS (medium)
     unsigned char _pad_4C9[0x7];
 };
 static_assert(sizeof(Struct_141356e40_sub) == 0x4D0, "Struct_141356e40_sub layout");
@@ -122,13 +122,13 @@ extern "C" void** sub_141356e40(void** self /* src: GUESS (medium) */, void** ou
             *(uint16_t*)((Struct_141356e40_obj_2*)obj)->unk45 = 0;
             obj->unk47 = 0;
             _ReadWriteBarrier();
-            obj->unk00 = 0;
-            obj->unk08 = 0;
+            obj->textBegin = 0;
+            obj->textEnd = 0;
             obj->unk10 = 0;
             obj->unk18 = 0;
             obj->unk20 = 0;
             _ReadWriteBarrier();
-            obj->unk08 = obj->unk00;
+            obj->textEnd = obj->textBegin;
 
             UniquePtr guard;
             guard.ptr = obj;
@@ -147,19 +147,19 @@ extern "C" void** sub_141356e40(void** self /* src: GUESS (medium) */, void** ou
                 guard.deleter = nullptr;
             } else {
                 Struct_141356e40_sub* sub = (Struct_141356e40_sub*)self[0x4605];
-                void* (*oldDel)(void**) = *(void* (**)(void**))((Struct_141356e40_sub_2*)sub)->unk88;
-                *(void* (**)(void**))((Struct_141356e40_sub_2*)sub)->unk88 = Delete_VectorHolder_568c0;
+                void* (*oldDel)(void**) = *(void* (**)(void**))((Struct_141356e40_sub_2*)sub)->answerDeleter;
+                *(void* (**)(void**))((Struct_141356e40_sub_2*)sub)->answerDeleter = Delete_VectorHolder_568c0;
                 guard.deleter = oldDel;
 
-                void* oldPtr = sub->unk80;
-                sub->unk80 = obj;
+                void* oldPtr = sub->answer;
+                sub->answer = obj;
                 guard.ptr = oldPtr;
 
                 if (oldDel) {
                     oldDel((void**)oldPtr);
                 }
 
-                sub->unk4C8 = 1;
+                sub->isDone = 1;
                 *(uint64_t*)((char*)self[0x4605] + 0x90) = 0;
                 void* res = self[0x4605];
                 self[0x4605] = nullptr;

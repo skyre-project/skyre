@@ -38,10 +38,10 @@ namespace {
 // Struct_141064d20_a1: the fields this code uses; src: SHAPE (6 accesses, class not known)
 struct Struct_141064d20_a1 {
     unsigned char _pad_0[0x4];
-    float unk04;                        // 04
-    float unk08;                        // 08
+    float pitch;                        // 04  src: GUESS (medium)
+    float roll;                        // 08  src: GUESS (medium)
     unsigned char _pad_C[0x10];
-    float unk1C;  // 1C
+    float speed;  // 1C  src: GUESS (low)
 };
 }
 
@@ -49,8 +49,8 @@ namespace {
 // Struct_141064d20_vel: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_141064d20_vel {
     unsigned char _pad_0[0x4];
-    float unk04;                        // 04
-    float unk08;                        // 08
+    float velocityY;                        // 04  src: GUESS (medium)
+    float velocityZ;                        // 08  src: GUESS (medium)
 };
 }
 
@@ -100,7 +100,7 @@ namespace {
 // Struct_141064d20_cs: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_141064d20_cs {
     unsigned char _pad_0[0x28];
-    signed char unk28;  // 28
+    signed char broadPhaseType;  // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141064d20_cs) == 0x29, "Struct_141064d20_cs layout");
 }
@@ -157,12 +157,12 @@ static_assert(sizeof(Struct_141067d50_base) == 0x238, "Struct_141067d50_base lay
 namespace {
 // Struct_141064d20_sd: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141064d20_sd {
-    float unk00;  // 00
+    float deltaTime;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x8];
-    float unk0C;                        // 0C
-    float unk10;                        // 10
-    float unk14;                        // 14
-    float unk18;                        // 18
+    float heading;                        // 0C  src: GUESS (medium)
+    float velocityX;                        // 10  src: GUESS (medium)
+    float velocityY;                        // 14  src: GUESS (medium)
+    float velocityZ;                        // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141064d20_sd) == 0x1C, "Struct_141064d20_sd layout");
 }
@@ -171,7 +171,7 @@ namespace {
 // Struct_141064d20_self_2: the part of an object this function uses; src: SHAPE (a view, used as bhkCharacterController by the code it comes from or goes to, field names from there)
 struct Struct_141064d20_self_2 {
     unsigned char _pad_0[0x224];
-    unsigned char unk224[0xE0];         // 224  src: SHAPE (embedded object: address only)
+    unsigned char rotMod[0xE0];         // 224  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of bhkCharacterController)
     unsigned char surfaceMaterial[0x4];          // 304  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_141064d20_self_2) == 0x308, "Struct_141064d20_self_2 layout");
@@ -256,36 +256,36 @@ namespace {
 // Struct_141064d20_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141064d20_self {
     unsigned char _pad_0[0x70];
-    unsigned char unk70[0x1C];          // 70  src: SHAPE (embedded object: address only)
-    float unk8C;                        // 8C
+    unsigned char forwardVec[0x1C];          // 70  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of bhkCharacterController)
+    float inverseStepTime;                        // 8C  src: GUESS (medium)
     unsigned char _pad_90[0x8];
     int unk98;  // 98
     unsigned char _pad_9C[0x4];
-    unsigned char unkA0[0x10];          // A0  src: SHAPE (embedded object: address only)
-    float unkB0;                        // B0
-    float unkB4;                        // B4
-    float unkB8;                        // B8
-    int unkBC;                          // BC
+    unsigned char initialVelocity[0x10];          // A0  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of bhkCharacterController)
+    float velocityMod;                        // B0  src: GUESS (low) (field of bhkCharacterController)
+    float moveVelocityY;                        // B4  src: GUESS (medium)
+    float moveVelocityZ;                        // B8  src: GUESS (medium)
+    int moveVelocityW;                          // BC  src: GUESS (medium)
     unsigned char _pad_C0[0x8];
     unsigned int unkC8;  // C8
     unsigned char _pad_CC[0x4];
-    unsigned char unkD0[0x40];          // D0  src: SHAPE (embedded object: address only)
-    unsigned char unk110[0x70];         // 110  src: SHAPE (embedded object: address only)
+    unsigned char rotCenter[0x40];          // D0  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of bhkCharacterController)
+    unsigned char supportNorm[0x70];         // 110  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of bhkCharacterController)
     float normVelX;                       // 180  src: GUESS (low)
     float stepData;                       // 184  src: GUESS (low)
-    float unk188;                       // 188
+    float normVelZ;                       // 188  src: GUESS (medium)
     unsigned char _pad_18C[0x14];
-    int unk1A0;  // 1A0
+    int surfaceInfo;  // 1A0  src: GUESS (low) (field of bhkCharacterController)
     unsigned char _pad_1A4[0x3C];
-    unsigned char unk1E0[0x18];         // 1E0  src: SHAPE (embedded object: address only)
+    unsigned char context[0x18];         // 1E0  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of bhkCharacterController)
     char* table;                       // 1F8  src: GUESS (low)
     unsigned char _pad_200[0x1C];
-    int unk21C;                         // 21C
-    int unk220;                         // 220
+    int wantState;                         // 21C  src: GUESS (low) (field of bhkCharacterController)
+    int velocityTime;                         // 220  src: GUESS (low) (field of bhkCharacterController)
     unsigned char _pad_224[0x10];
-    unsigned int unk234;  // 234
+    unsigned int center;  // 234  src: GUESS (low) (field of bhkCharacterController)
     unsigned char _pad_238[0x80];
-    unsigned int unk2B8;  // 2B8
+    unsigned int bumpedForce;  // 2B8  src: GUESS (low) (field of bhkCharacterController)
     unsigned char _pad_2BC[0x4];
 };
 static_assert(sizeof(Struct_141064d20_self) == 0x2C0, "Struct_141064d20_self layout");
@@ -970,28 +970,28 @@ int bhkCharacterController::Move(char* sd) {
     unsigned savedTag = core1_tlsAllocTag;  // src: GUESS (high) (restored before return)
     core1_tlsAllocTag = 0x36;
     int ret = 0;  // src: GUESS (high) (state code returned to caller)
-    char* st = (char*)&self->unk1E0;  // src: GUESS (medium) (state sub-object)
+    char* st = (char*)&self->context;  // src: GUESS (medium) (state sub-object)
     const float k = 0.014287499710917473f;  // src: GUESS (medium) (velocity-to-position scale)
     Frame f;  // src: GUESS (medium) (scratch frame for transforms and quaternions)
 
     if (hkpCharacterContext_getState(st) == 4) {
         hkTimer(kTtUpdate);
-        this->pitchAngle = ((Struct_141064d20_a1*)sd)->unk04;
-        this->rollAngle = ((Struct_141064d20_a1*)sd)->unk08;
+        this->pitchAngle = ((Struct_141064d20_a1*)sd)->pitch;
+        this->rollAngle = ((Struct_141064d20_a1*)sd)->roll;
         ((void (*)(char*, __m128*))((const bhkCharacterController_vtbl*)(vt((char*)self)))->GetTransformImpl)((char*)self, f.T);  // class: GUESS (confidence: medium) (read, not recorded)
         __m128 rowX = f.T[0], r1 = f.T[1], r2 = f.T[2];  // src: GUESS (medium) (transform rows)
-        float vx = ((Struct_141064d20_sd*)sd)->unk10, vy = ((Struct_141064d20_sd*)sd)->unk14, vz = ((Struct_141064d20_sd*)sd)->unk18;  // src: GUESS (medium) (velocity components)
+        float vx = ((Struct_141064d20_sd*)sd)->velocityX, vy = ((Struct_141064d20_sd*)sd)->velocityY, vz = ((Struct_141064d20_sd*)sd)->velocityZ;  // src: GUESS (medium) (velocity components)
         float nz = _mm_cvtss_f32(_mm_shuffle_ps(rowX, rowX, 0xaa)) * vx + _mm_cvtss_f32(_mm_shuffle_ps(r1, r1, 0xaa)) * vy +
                    _mm_cvtss_f32(_mm_shuffle_ps(r2, r2, 0xaa)) * vz;  // src: GUESS (medium) (velocity rotated to world z)
         float ny = _mm_cvtss_f32(_mm_shuffle_ps(rowX, rowX, 0x55)) * vx + _mm_cvtss_f32(_mm_shuffle_ps(r1, r1, 0x55)) * vy +
                    _mm_cvtss_f32(_mm_shuffle_ps(r2, r2, 0x55)) * vz;  // src: GUESS (medium) (velocity rotated to world y)
         float nx = _mm_cvtss_f32(rowX) * vx + _mm_cvtss_f32(r1) * vy + _mm_cvtss_f32(r2) * vz;  // src: GUESS (medium) (velocity rotated to world x)
-        ((Struct_141064d20_sd*)sd)->unk10 = nx;
-        ((Struct_141064d20_sd*)sd)->unk14 = ny;
-        ((Struct_141064d20_sd*)sd)->unk18 = nz;
+        ((Struct_141064d20_sd*)sd)->velocityX = nx;
+        ((Struct_141064d20_sd*)sd)->velocityY = ny;
+        ((Struct_141064d20_sd*)sd)->velocityZ = nz;
         f.out[3] = 0.0f;
         __m128 pos = _mm_add_ps(f.T[3], _mm_setr_ps(nx * k, ny * k, nz * k, 0.0f));  // src: GUESS (medium) (new translation)
-        NiMatrix3_FromEulerAnglesZXY(f.M, ((Struct_141064d20_sd*)sd)->unk0C, ((Struct_141064d20_a1*)sd)->unk04, ((Struct_141064d20_a1*)sd)->unk08);
+        NiMatrix3_FromEulerAnglesZXY(f.M, ((Struct_141064d20_sd*)sd)->heading, ((Struct_141064d20_a1*)sd)->pitch, ((Struct_141064d20_a1*)sd)->roll);
         f.t30[3] = 0.0f;
         f.t40[3] = 0.0f;
         f.t50[3] = 0.0f;
@@ -1009,9 +1009,9 @@ int bhkCharacterController::Move(char* sd) {
         float dt = F(sd, 0);  // src: GUESS (high) (step dt at sd+0x00)
         if (dt > 0.0f) {
             float inv = 1.0f / dt;  // src: GUESS (medium) (reciprocal dt)
-            a2 = inv * ((Struct_141064d20_sd*)sd)->unk18;
-            stepData = inv * ((Struct_141064d20_sd*)sd)->unk14;
-            normVelX = inv * ((Struct_141064d20_sd*)sd)->unk10;
+            a2 = inv * ((Struct_141064d20_sd*)sd)->velocityZ;
+            stepData = inv * ((Struct_141064d20_sd*)sd)->velocityY;
+            normVelX = inv * ((Struct_141064d20_sd*)sd)->velocityX;
         } else {
             normVelX = gf(NiPoint3_ZERO);
             stepData = gf(g_HighProcessData_ctor_float);
@@ -1019,10 +1019,10 @@ int bhkCharacterController::Move(char* sd) {
         }
         self->normVelX = normVelX;
         self->stepData = stepData;
-        self->unk188 = a2;
+        self->normVelZ = a2;
         this->outVelocity.unk00 = normVelX * k;
         this->outVelocity.unk04 = self->stepData * k;
-        this->outVelocity.unk08 = self->unk188 * k;
+        this->outVelocity.unk08 = self->normVelZ * k;
         this->outVelocity.unk0C = 0;
         ((void (*)(char*))((const bhkCharacterController_vtbl*)(vt((char*)self)))->PostIntegrateImpl)((char*)self);  // class: GUESS (confidence: medium) (read, not recorded)
         hkTimer(str_Et_2);
@@ -1034,10 +1034,10 @@ int bhkCharacterController::Move(char* sd) {
     bhkCharacterController_ClearHurtfulHits((char*)self);
     if (this->bumpedBody) hkReferencedObject_RemoveReference(this->bumpedBody);
     this->bumpedBody = nullptr;
-    self->unk2B8 = 0;
+    self->bumpedForce = 0;
     if (this->bumpedCharCollisionObject) hkReferencedObject_RemoveReference(this->bumpedCharCollisionObject);
     this->bumpedCharCollisionObject = nullptr;
-    this->speedPct = ((Struct_141064d20_a1*)sd)->unk1C / gf(bhkCharacterController_fGravFrictionDampSpeed);
+    this->speedPct = ((Struct_141064d20_a1*)sd)->speed / gf(bhkCharacterController_fGravFrictionDampSpeed);
     {
         const float stepDt = F(sd, 0);  // xmm14  // src: GUESS (medium) (step dt kept across the update)
         Opaque_141064d20_world* world = (Opaque_141064d20_world*)((char* (*)(char*))((const bhkCharacterController_vtbl*)(vt((char*)self)))->GetWorldImpl)((char*)self);  // src: GUESS (medium) (world object); class: GUESS (confidence: medium) (read, not recorded)
@@ -1053,7 +1053,7 @@ int bhkCharacterController::Move(char* sd) {
         }
         bool slow = ((fl >> 0x14) & 1) != 0;  // src: GUESS (medium) (slow-speed flag)
         if (!slow && !((fl >> 2) & 1)) {
-            float x = ((Struct_141064d20_sd*)sd)->unk10, y = ((Struct_141064d20_sd*)sd)->unk14, z = ((Struct_141064d20_sd*)sd)->unk18;  // src: GUESS (medium) (velocity components)
+            float x = ((Struct_141064d20_sd*)sd)->velocityX, y = ((Struct_141064d20_sd*)sd)->velocityY, z = ((Struct_141064d20_sd*)sd)->velocityZ;  // src: GUESS (medium) (velocity components)
             float velSqMag = x * x + y * y + z * z;  // src: GUESS (medium) (squared speed)
             slow = gf(bhkCharacterController_fMultipleStepSpeedSquared) > velSqMag;
         }
@@ -1061,28 +1061,28 @@ int bhkCharacterController::Move(char* sd) {
         bool settled;  // [rbp+0xe0]  // src: GUESS (medium) (controller at rest)
         {
             __m128 am = absmask();  // src: GUESS (medium) (abs mask)
-            float dx = _mm_cvtss_f32(_mm_and_ps(_mm_set_ss(((Struct_141064d20_sd*)sd)->unk10 - gf(NiPoint3_ZERO)), am));  // src: GUESS (low) (velocity delta x)
+            float dx = _mm_cvtss_f32(_mm_and_ps(_mm_set_ss(((Struct_141064d20_sd*)sd)->velocityX - gf(NiPoint3_ZERO)), am));  // src: GUESS (low) (velocity delta x)
             bool moving = dx > eps;  // src: GUESS (medium) (moving this step)
             if (!moving) {
-                float dy = _mm_cvtss_f32(_mm_and_ps(_mm_set_ss(((Struct_141064d20_sd*)sd)->unk14 - gf(g_HighProcessData_ctor_float)), am));  // src: GUESS (low) (velocity delta y)
+                float dy = _mm_cvtss_f32(_mm_and_ps(_mm_set_ss(((Struct_141064d20_sd*)sd)->velocityY - gf(g_HighProcessData_ctor_float)), am));  // src: GUESS (low) (velocity delta y)
                 moving = dy > eps;
             }
             if (!moving) {
-                float dz = _mm_cvtss_f32(_mm_and_ps(_mm_set_ss(((Struct_141064d20_sd*)sd)->unk18 - gf(g_HighProcessData_ctor_float_2)), am));  // src: GUESS (low) (velocity delta z)
+                float dz = _mm_cvtss_f32(_mm_and_ps(_mm_set_ss(((Struct_141064d20_sd*)sd)->velocityZ - gf(g_HighProcessData_ctor_float_2)), am));  // src: GUESS (low) (velocity delta z)
                 moving = dz > eps;
             }
             if (!moving) {
-                if (near3(_mm_loadu_ps((float*)&self->unkA0), _mm_setzero_ps(), 7)) {
+                if (near3(_mm_loadu_ps((float*)&self->initialVelocity), _mm_setzero_ps(), 7)) {
                     settled = true;
                     this->flags = fl & 0xfffffff7;
                     goto L_616;
                 }
             } else {
                 if ((int)this->pushCount != 0) {
-                    _mm_storeu_ps((float*)&self->unkD0, _mm_setzero_ps());
+                    _mm_storeu_ps((float*)&self->rotCenter, _mm_setzero_ps());
                     this->pushCount = 0;
                 }
-                *(unsigned long long*)((Struct_141064d20_self_2*)self)->unk224 = 0;
+                *(unsigned long long*)((Struct_141064d20_self_2*)self)->rotMod = 0;
             }
             settled = false;
             this->flags = fl | 8;
@@ -1091,20 +1091,20 @@ int bhkCharacterController::Move(char* sd) {
         hkTimer(kTtMove);
         if ((this->flags >> 0x11) & 1) {
             // L_df7: keyframed-velocity path
-            __m128 sc = sincosf_a8050(((Struct_141064d20_sd*)sd)->unk0C, 0.0f, ((Struct_141064d20_sd*)sd)->unk0C);  // src: GUESS (medium) (sin/cos of heading)
+            __m128 sc = sincosf_a8050(((Struct_141064d20_sd*)sd)->heading, 0.0f, ((Struct_141064d20_sd*)sd)->heading);  // src: GUESS (medium) (sin/cos of heading)
             float sa = _mm_cvtss_f32(sc);  // src: GUESS (medium) (sin of heading)
             float ca = _mm_cvtss_f32(_mm_shuffle_ps(sc, sc, 0x01));  // src: GUESS (medium) (cos of heading)
-            float vy = ((Struct_141064d20_sd*)sd)->unk14, vx = ((Struct_141064d20_sd*)sd)->unk10, vz = ((Struct_141064d20_sd*)sd)->unk18;  // src: GUESS (medium) (velocity components)
+            float vy = ((Struct_141064d20_sd*)sd)->velocityY, vx = ((Struct_141064d20_sd*)sd)->velocityX, vz = ((Struct_141064d20_sd*)sd)->velocityZ;  // src: GUESS (medium) (velocity components)
             float ny = vy * ca - vx * sa;  // src: GUESS (medium) (rotated velocity y)
             float nx = vx * ca + vy * sa;  // src: GUESS (medium) (rotated velocity x)
-            ((Struct_141064d20_sd*)sd)->unk10 = nx;
-            ((Struct_141064d20_sd*)sd)->unk14 = ny;
-            ((Struct_141064d20_sd*)sd)->unk18 = vz;
+            ((Struct_141064d20_sd*)sd)->velocityX = nx;
+            ((Struct_141064d20_sd*)sd)->velocityY = ny;
+            ((Struct_141064d20_sd*)sd)->velocityZ = vz;
             ((void (*)(char*, __m128*, bool))((const bhkCharacterController_vtbl*)(vt((char*)self)))->GetPositionImpl)((char*)self, &f.q60, true);  // class: GUESS (confidence: medium) (read, not recorded)
             __m128 V = f.q60;  // src: GUESS (medium) (velocity vector)
-            float px = ((Struct_141064d20_sd*)sd)->unk10, py = ((Struct_141064d20_sd*)sd)->unk14, pz = ((Struct_141064d20_sd*)sd)->unk18;  // src: GUESS (medium) (velocity components)
-            float h = bhkCharacterController_ApplyRotationModifier((char*)self, ((Struct_141064d20_sd*)sd)->unk0C, F(sd, 0));  // src: GUESS (medium) (heading angle)
-            ((Struct_141064d20_sd*)sd)->unk0C = h;
+            float px = ((Struct_141064d20_sd*)sd)->velocityX, py = ((Struct_141064d20_sd*)sd)->velocityY, pz = ((Struct_141064d20_sd*)sd)->velocityZ;  // src: GUESS (medium) (velocity components)
+            float h = bhkCharacterController_ApplyRotationModifier((char*)self, ((Struct_141064d20_sd*)sd)->heading, F(sd, 0));  // src: GUESS (medium) (heading angle)
+            ((Struct_141064d20_sd*)sd)->heading = h;
             hkQuaternion_setAxisAngle((float*)&f.q70, bhkCharacterController_UpVecSC, -h);
             bhkCharacterController_ApplyRotation((char*)self, (float*)&f.q70);
             const float c = 69.99124908447266f;  // src: GUESS (medium) (velocity scale)
@@ -1121,7 +1121,7 @@ int bhkCharacterController::Move(char* sd) {
         int steps;  // r15d  // src: GUESS (medium) (sub-step count)
         {
             char* cs = ((char* (*)(char*))((const bhkCharacterController_vtbl*)(vt((char*)self)))->GetBodyImpl)((char*)self) + 0x20;  // src: GUESS (low) (support state block); class: GUESS (confidence: medium) (read, not recorded)
-            if (((Struct_141064d20_cs*)cs)->unk28 == 1) {
+            if (((Struct_141064d20_cs*)cs)->broadPhaseType == 1) {
                 support = (Opaque_141064d20_support*)((long long)(signed char)cs[0x20] + cs);
                 if (support) {
                     steps = 1;
@@ -1136,18 +1136,18 @@ int bhkCharacterController::Move(char* sd) {
         if (!settled && steps > 1 && !slow) {
             if (steps > 2) steps = 2;
             float inv = 1.0f / (float)steps;  // src: GUESS (medium) (reciprocal sub-step count)
-            ((Struct_141064d20_sd*)sd)->unk10 = inv * ((Struct_141064d20_sd*)sd)->unk10;
-            ((Struct_141064d20_sd*)sd)->unk14 = inv * ((Struct_141064d20_sd*)sd)->unk14;
-            ((Struct_141064d20_sd*)sd)->unk18 = inv * ((Struct_141064d20_sd*)sd)->unk18;
-            ((Struct_141064d20_sd*)sd)->unk00 = inv * F(sd, 0);
+            ((Struct_141064d20_sd*)sd)->velocityX = inv * ((Struct_141064d20_sd*)sd)->velocityX;
+            ((Struct_141064d20_sd*)sd)->velocityY = inv * ((Struct_141064d20_sd*)sd)->velocityY;
+            ((Struct_141064d20_sd*)sd)->velocityZ = inv * ((Struct_141064d20_sd*)sd)->velocityZ;
+            ((Struct_141064d20_sd*)sd)->deltaTime = inv * F(sd, 0);
         } else {
             steps = 1;
         }
         bhkCharacterController_ChangeSize((char*)self, stepDt);
         if (!support) *(unsigned long long*)((Struct_141064d20_self_2*)self)->surfaceMaterial = 0;
         {
-            float h = bhkCharacterController_ApplyRotationModifier((char*)self, ((Struct_141064d20_sd*)sd)->unk0C, F(sd, 0));  // src: GUESS (medium) (heading angle)
-            ((Struct_141064d20_sd*)sd)->unk0C = h;
+            float h = bhkCharacterController_ApplyRotationModifier((char*)self, ((Struct_141064d20_sd*)sd)->heading, F(sd, 0));  // src: GUESS (medium) (heading angle)
+            ((Struct_141064d20_sd*)sd)->heading = h;
             hkQuaternion_setAxisAngle((float*)&f.q50, bhkCharacterController_UpVecSC, -h);
         }
         {
@@ -1158,33 +1158,33 @@ int bhkCharacterController::Move(char* sd) {
             else
                 stepTime = F(sd, 0);
             this->stepInfo.unk08 = stepTime;
-            self->unk8C = 1.0f / stepTime;
+            self->inverseStepTime = 1.0f / stepTime;
         }
         {
-            float vx = ((Struct_141064d20_sd*)sd)->unk10, vy = ((Struct_141064d20_sd*)sd)->unk14, vz = ((Struct_141064d20_sd*)sd)->unk18;  // src: GUESS (medium) (velocity components)
+            float vx = ((Struct_141064d20_sd*)sd)->velocityX, vy = ((Struct_141064d20_sd*)sd)->velocityY, vz = ((Struct_141064d20_sd*)sd)->velocityZ;  // src: GUESS (medium) (velocity components)
             if (hkpCharacterContext_getState(st) != 5 && !((this->flags >> 0xb) & 1)) vz = 0.0f;
-            float s = self->unk8C;  // src: GUESS (medium) (reciprocal step length)
-            self->unkB0 = s * vx * k;
-            self->unkB4 = s * vy * k;
-            self->unkB8 = s * vz * k;
-            self->unkBC = 0;
+            float s = self->inverseStepTime;  // src: GUESS (medium) (reciprocal step length)
+            self->velocityMod = s * vx * k;
+            self->moveVelocityY = s * vy * k;
+            self->moveVelocityZ = s * vz * k;
+            self->moveVelocityW = 0;
         }
         if (hkpCharacterContext_getState(st) - 4 <= 2) {
-            float pitch = ((Struct_141064d20_a1*)sd)->unk04;  // src: GUESS (high) (pitch at sd+0x04)
+            float pitch = ((Struct_141064d20_a1*)sd)->pitch;  // src: GUESS (high) (pitch at sd+0x04)
             float ap = _mm_cvtss_f32(_mm_and_ps(_mm_set_ss(pitch), absmask()));  // src: GUESS (medium) (absolute pitch)
             if (ap > tiny) {
                 f.q70 = _mm_setr_ps(-1.0f, 0.0f, 0.0f, 0.0f);
                 hkQuaternion_setAxisAngle((float*)&f.q60, &f.q70, pitch);
-                _mm_storeu_ps(&self->unkB0, qrot(f.q60, _mm_loadu_ps(&self->unkB0)));
+                _mm_storeu_ps(&self->velocityMod, qrot(f.q60, _mm_loadu_ps(&self->velocityMod)));
             }
         }
-        self->unkC8 = self->unk234;
+        self->unkC8 = self->center;
         bhkCharacterController_ApplyRotation((char*)self, (float*)&f.q50);
         {
             __m128 fwd = qrot(f.q50, _mm_setr_ps(0.0f, -1.0f, 0.0f, 0.0f));  // src: GUESS (medium) (forward vector)
-            if (!settled || !near3(fwd, _mm_loadu_ps((float*)&self->unk70), 7))
+            if (!settled || !near3(fwd, _mm_loadu_ps((float*)&self->forwardVec), 7))
                 this->calculatePitchTimer = gf(bhkCharacterController_fCalculatePitchTimeOut);
-            _mm_storeu_ps((float*)&self->unk70, fwd);
+            _mm_storeu_ps((float*)&self->forwardVec, fwd);
         }
         if (steps != 0) {
             char* vel = (char*)&this->outVelocity;  // src: GUESS (medium) (velocity vector)
@@ -1194,17 +1194,17 @@ int bhkCharacterController::Move(char* sd) {
                 ((void (*)(char*, char*))((const bhkCharacterController_vtbl*)(vt((char*)self)))->GetLinearVelocityImpl)((char*)self, vel);  // class: GUESS (confidence: medium) (read, not recorded)
                 if (settled && hkpCharacterContext_getState(st) != 2) self->unk98 = 0;
                 self->normVelX = F(vel, 0) * c;
-                self->stepData = ((Struct_141064d20_vel*)vel)->unk04 * c;
-                self->unk188 = ((Struct_141064d20_vel*)vel)->unk08 * c;
+                self->stepData = ((Struct_141064d20_vel*)vel)->velocityY * c;
+                self->normVelZ = ((Struct_141064d20_vel*)vel)->velocityZ * c;
                 bool skip = false;  // src: GUESS (medium) (skip the state-flag update)
-                if (((Struct_141064d20_sd_v*)sd)->unk20 == 0 && hkpCharacterContext_getState(st) == 0 && !ne(gf(NiPoint3_ZERO), ((Struct_141064d20_sd*)sd)->unk10) &&
-                    !ne(gf(g_HighProcessData_ctor_float), ((Struct_141064d20_sd*)sd)->unk14) && !ne(gf(g_HighProcessData_ctor_float_2), ((Struct_141064d20_sd*)sd)->unk18)) {
+                if (((Struct_141064d20_sd_v*)sd)->unk20 == 0 && hkpCharacterContext_getState(st) == 0 && !ne(gf(NiPoint3_ZERO), ((Struct_141064d20_sd*)sd)->velocityX) &&
+                    !ne(gf(g_HighProcessData_ctor_float), ((Struct_141064d20_sd*)sd)->velocityY) && !ne(gf(g_HighProcessData_ctor_float_2), ((Struct_141064d20_sd*)sd)->velocityZ)) {
                     bool upOk = true;  // src: GUESS (medium) (velocity points along up axis)
                     if (support) {
                         float dd = dot3(_mm_mul_ps(_mm_loadu_ps((float*)vel), _mm_loadu_ps((float*)g_bhkCharacterController_Move_vector)));  // src: GUESS (medium) (dot with up)
                         upOk = !ne(dd, 0.0f);
                     }
-                    if (upOk && near3(_mm_loadu_ps((float*)&self->unk110), _mm_setzero_ps(), 0xf)) skip = true;
+                    if (upOk && near3(_mm_loadu_ps((float*)&self->supportNorm), _mm_setzero_ps(), 0xf)) skip = true;
                 }
                 if (!skip) {
                     this->flags &= 0xfffffdff;
@@ -1214,7 +1214,7 @@ int bhkCharacterController::Move(char* sd) {
                     ((void (*)(char*))((const bhkCharacterController_vtbl*)(vt((char*)self)))->CheckSupportImpl)((char*)self);  // class: GUESS (confidence: medium) (read, not recorded)
                     unsigned flagsCopy = this->flags & ~0x10000u;  // src: GUESS (medium) (flags after update)
                     this->flags = flagsCopy;
-                    bool onGround = self->unk1A0 == 2 && ((Struct_141064d20_self_v*)self)->unk31C == 0;  // src: GUESS (medium) (on-ground test)
+                    bool onGround = self->surfaceInfo == 2 && ((Struct_141064d20_self_v*)self)->unk31C == 0;  // src: GUESS (medium) (on-ground test)
                     unsigned e;  // src: GUESS (medium) (new flags)
                     if ((flagsCopy >> 0xd) & 1) {
                         e = flagsCopy;
@@ -1227,8 +1227,8 @@ int bhkCharacterController::Move(char* sd) {
                                 float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(l)));  // src: GUESS (medium) (length)
                                 if (len > 0.0f) {
                                     __m128 n = _mm_mul_ps(v, _mm_set1_ps(1.0f / len));  // src: GUESS (medium) (unit velocity)
-                                    if (onGround && ((flagsCopy >> 9) & 1) && !((*(float*)&((bhkCharacterController*)self)->maxSlope) > ((float*)self->unk110)[2])) {
-                                        float dd = dot3(_mm_mul_ps(_mm_loadu_ps((float*)&self->unk110), n));  // src: GUESS (low) (projection onto surface)
+                                    if (onGround && ((flagsCopy >> 9) & 1) && !((*(float*)&((bhkCharacterController*)self)->maxSlope) > ((float*)self->supportNorm)[2])) {
+                                        float dd = dot3(_mm_mul_ps(_mm_loadu_ps((float*)&self->supportNorm), n));  // src: GUESS (low) (projection onto surface)
                                         if (!(dd > eps)) e &= ~(1u << 13);
                                     }
                                 }
@@ -1258,7 +1258,7 @@ int bhkCharacterController::Move(char* sd) {
                 hkTimer(str_Et_2);
                 bool ok = ((unsigned char (*)(char*))((const bhkCharacterController_vtbl*)(vt((char*)self)))->IntegrateStepImpl)((char*)self) != 0;  // src: GUESS (medium) (step result); class: GUESS (confidence: medium) (read, not recorded)
                 ret = ok ? 0 : 3;
-                self->unk21C = 0xb;
+                self->wantState = 0xb;
             } while (steps != 0);
         }
         if (!(0.0f >= ((bhkCharacterController*)self)->calculatePitchTimer) && ((Struct_141064d20_self_v*)self)->calculatePitch != 0) {
@@ -1275,13 +1275,13 @@ int bhkCharacterController::Move(char* sd) {
         ((void (*)(char*))((const bhkCharacterController_vtbl*)(vt((char*)self)))->PostIntegrateImpl)((char*)self);  // class: GUESS (confidence: medium) (read, not recorded)
         hkTimer(str_Et_2);
         {
-            float t = *(float*)&self->unk220;  // src: GUESS (medium) (countdown timer)
+            float t = *(float*)&self->velocityTime;  // src: GUESS (medium) (countdown timer)
             if (t > 0.0f) {
                 t = t - stepDt;
                 this->velocityTime = t;
                 if (!(t > 0.0f)) {
-                    self->unk220 = 0;
-                    _mm_storeu_ps((float*)&self->unkA0, _mm_setzero_ps());
+                    self->velocityTime = 0;
+                    _mm_storeu_ps((float*)&self->initialVelocity, _mm_setzero_ps());
                 }
             }
             float u = ((bhkCharacterController*)self)->calculatePitchTimer;  // src: GUESS (medium) (countdown timer)

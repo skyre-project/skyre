@@ -7,9 +7,9 @@
 namespace {
 // Struct_1412f52b0_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412f52b0_v4 {
-    long long unk00;  // 00
+    long long callable;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char callableStorage[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412f52b0_v4) == 0x18, "Struct_1412f52b0_v4 layout");
 }
@@ -18,7 +18,7 @@ namespace {
 // Struct_1412f52b0_a1: a record only this function uses, as far as it is known; src: SHAPE (the class is CallbackImpl, field names from there)
 struct Struct_1412f52b0_a1 {
     void* __vftable;                        // 00
-    unsigned char unk08[0x70];          // 08  src: SHAPE (embedded object: address only)
+    unsigned char callable[0x70];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     long long unk78;                    // 78
     long long unk80;                    // 80
     long long unk88;                    // 88
@@ -55,7 +55,7 @@ struct Holder {
 
 extern "C" __int64 sub_1412f52b0(Struct_1412f52b0_a1* self /* src: GUESS (medium) */, __int64* source /* src: GUESS (medium) */) {
     self->__vftable = bnet_detail_CallbackImpl_1_bnet_Telemetry_EventResponse_bnet_HttpResponseInfo_vftable;
-    Struct_1412f52b0_v4* unk08 = (Struct_1412f52b0_v4*)&self->unk08;
+    Struct_1412f52b0_v4* unk08 = (Struct_1412f52b0_v4*)&self->callable;
     __int64* movedPair;
     unsigned char cleanupFlags;
     __int64 unk00;
@@ -64,7 +64,7 @@ extern "C" __int64 sub_1412f52b0(Struct_1412f52b0_a1* self /* src: GUESS (medium
     __int64 callable = source[1];
     if (callable) {
         movedPair = (__int64*)(*(__int64 (**)(__int64, void*, void*, unsigned int))(*(char**)callable + 0x10))(
-            callable, &h2, &unk08->unk10, 0x60);
+            callable, &h2, &unk08->callableStorage, 0x60);
         cleanupFlags = 1;
         unk00 = *movedPair;
     } else {
@@ -73,7 +73,7 @@ extern "C" __int64 sub_1412f52b0(Struct_1412f52b0_a1* self /* src: GUESS (medium
         cleanupFlags = 2;
         unk00 = 0;
     }
-    unk08->unk00 = unk00;
+    unk08->callable = unk00;
     *((__int64*)unk08 + 1) = movedPair[1];
     movedPair[0] = 0;
     movedPair[1] = 0;

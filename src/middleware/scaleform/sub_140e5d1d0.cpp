@@ -7,8 +7,8 @@
 namespace {
 // Struct_140e5d1d0_table_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e5d1d0_table_el {
-    unsigned char unk00[0x10];          // 00  src: SHAPE (embedded object: address only)
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+    unsigned char keyValuePair[0x10];          // 00  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char chainNode[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_18[0x8];
 };
 static_assert(sizeof(Struct_140e5d1d0_table_el) == 0x20, "Struct_140e5d1d0_table_el layout");
@@ -18,7 +18,7 @@ namespace {
 // Struct_140e5d1d0_table: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e5d1d0_table {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long sizeMask;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e5d1d0_table) == 0x10, "Struct_140e5d1d0_table layout");
 }
@@ -27,7 +27,7 @@ namespace {
 // Struct_140e5d1d0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e5d1d0_a1 {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* entries;  // 10  src: GUESS (low)
     unsigned char _pad_18[0x10];
     void* table;  // 28  src: GUESS (low)
 };
@@ -50,8 +50,8 @@ namespace {
 // Struct_140e5d1d0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e5d1d0_entry {
     unsigned long long index;           // 00  src: GUESS (low)
-    unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long hashValue;           // 08  src: GUESS (medium)
+    unsigned long long key;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e5d1d0_entry) == 0x18, "Struct_140e5d1d0_entry layout");
 }
@@ -60,12 +60,12 @@ namespace {
 // Struct_140e5d1d0_obj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e5d1d0_obj {
     void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int refCount;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     unsigned long long unk10;           // 10
     unsigned int unk18;                 // 18
     unsigned char _pad_1C[0x4];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char name[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e5d1d0_obj) == 0x28, "Struct_140e5d1d0_obj layout");
 }
@@ -73,8 +73,8 @@ static_assert(sizeof(Struct_140e5d1d0_obj) == 0x28, "Struct_140e5d1d0_obj layout
 namespace {
 // Struct_140e5d1d0_slot: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e5d1d0_slot {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long key;           // 00  src: GUESS (medium)
+    unsigned long long mappedRef;           // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e5d1d0_slot) == 0x10, "Struct_140e5d1d0_slot layout");
 }
@@ -101,11 +101,11 @@ extern "C" void sub_140e5d1d0(Struct_140e5d1d0_a1* stats /* src: GUESS (low) */,
     (*(ReadFn*)(*(char**)stream + 0x50))(stream, &count1, 4);
     uint32_t n1 = count1;
     uint64_t loop1 = count1;
-    BSTArray_Resize_5fb20((char*)&stats->unk10, count1);
+    BSTArray_Resize_5fb20((char*)&stats->entries, count1);
     if (n1) {
         uint64_t offset = 0;
         do {
-            char* base = (char*)stats->unk10;
+            char* base = (char*)stats->entries;
             uint64_t v38 = 0;
             Struct_140e5d1d0_elem* elem = (Struct_140e5d1d0_elem*)(base + offset);
             (*(ReadFn*)(*(char**)stream + 0x50))(stream, &v38, 8);
@@ -139,11 +139,11 @@ extern "C" void sub_140e5d1d0(Struct_140e5d1d0_a1* stats /* src: GUESS (low) */,
             Struct_140e5d1d0_obj* obj = (Struct_140e5d1d0_obj*)(*(AllocFn*)(*(char**)GMemory_pGlobalHeap + 0x70))(GMemory_pGlobalHeap, stats, 0x28, &allocInfo);
             if (obj) {
                 obj->unk00 = vtbl_1418ef390;
-                obj->unk08 = 1;
+                obj->refCount = 1;
                 obj->unk00 = vtbl_141a3fa48;
                 obj->unk10 = 0;
                 obj->unk18 = 0;
-                GStringLH_ctor_fd1b0(&obj->unk20);
+                GStringLH_ctor_fd1b0(&obj->name);
             } else {
                 obj = 0;
             }
@@ -163,7 +163,7 @@ extern "C" void sub_140e5d1d0(Struct_140e5d1d0_a1* stats /* src: GUESS (low) */,
                 do {
                     char ch = 0;
                     (*(ReadFn*)(*(char**)stream + 0x50))(stream, &ch, 1);
-                    GString_AppendChar((unsigned long long*)&obj->unk20, (unsigned int)(int)ch);
+                    GString_AppendChar((unsigned long long*)&obj->name, (unsigned int)(int)ch);
                     --charLoop;
                 } while (charLoop);
             }
@@ -181,33 +181,33 @@ extern "C" void sub_140e5d1d0(Struct_140e5d1d0_a1* stats /* src: GUESS (low) */,
                 goto insert_new;
 
             {
-                uint64_t masked = hash & table->unk08;
+                uint64_t masked = hash & table->sizeMask;
                 int64_t idx = masked;
-                Struct_140e5d1d0_entry* entry = (Struct_140e5d1d0_entry*)((Struct_140e5d1d0_table_el*)table)[masked].unk10;
-                if ((int64_t)entry->index == -2 || (uint64_t)entry->unk08 != masked)
+                Struct_140e5d1d0_entry* entry = (Struct_140e5d1d0_entry*)((Struct_140e5d1d0_table_el*)table)[masked].chainNode;
+                if ((int64_t)entry->index == -2 || (uint64_t)entry->hashValue != masked)
                     goto insert_new;
 
-                while ((uint64_t)entry->unk08 != masked || (int64_t)entry->unk10 != key) {
+                while ((uint64_t)entry->hashValue != masked || (int64_t)entry->key != key) {
                     idx = entry->index;
                     if (idx == -1)
                         goto insert_new;
-                    entry = (Struct_140e5d1d0_entry*)((Struct_140e5d1d0_table_el*)table)[idx].unk10;
+                    entry = (Struct_140e5d1d0_entry*)((Struct_140e5d1d0_table_el*)table)[idx].chainNode;
                 }
 
                 if (idx >= 0) {
-                    Struct_140e5d1d0_slot* slot = (Struct_140e5d1d0_slot*)((Struct_140e5d1d0_table_el*)table)[idx + 1].unk00;
-                    slot->unk00 = key;
+                    Struct_140e5d1d0_slot* slot = (Struct_140e5d1d0_slot*)((Struct_140e5d1d0_table_el*)table)[idx + 1].keyValuePair;
+                    slot->key = key;
                     long long newVal = val;
                     if (newVal) {
                         RefCountImpl_AddRef((char*)newVal);
                         newVal = val;
                     }
-                    RefObj* oldVal = (RefObj*)slot->unk08;
+                    RefObj* oldVal = (RefObj*)slot->mappedRef;
                     if (oldVal) {
                         RefCountImpl_Release(oldVal);
                         newVal = val;
                     }
-                    slot->unk08 = newVal;
+                    slot->mappedRef = newVal;
                 } else {
                 insert_new:
                     sub_140e57540((long long*)&stats->table, (unsigned long long)&stats->table, pair, hash);

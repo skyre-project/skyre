@@ -9,11 +9,11 @@ namespace {
 // Struct_140c00e90_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c00e90_p {
     void* unk00;                        // 00
-    long long unk08;                    // 08
-    long long unk10;                    // 10
-    long long unk18;                    // 18
-    long long unk20;                    // 20
-    long long unk28;                    // 28
+    long long sizeAndRefCount;                    // 08  src: GUESS (low)
+    long long indices;                    // 10  src: GUESS (medium)
+    long long indexCount;                    // 18  src: GUESS (low)
+    long long indexMap;                    // 20  src: GUESS (medium)
+    long long mapCountAndMask;                    // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c00e90_p) == 0x30, "Struct_140c00e90_p layout");
 }
@@ -21,11 +21,11 @@ static_assert(sizeof(Struct_140c00e90_p) == 0x30, "Struct_140c00e90_p layout");
 namespace {
 // Struct_140c00e90_a: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c00e90_a {
-    void* unk00;                        // 00
-    int unk08;                          // 08
-    unsigned int unk0C;                 // 0C
+    void* strings;                        // 00  src: GUESS (medium)
+    int stringCount;                          // 08  src: GUESS (medium)
+    unsigned int stringCapacity;                 // 0C  src: GUESS (medium)
     unsigned char _pad_10[0x10];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char stringIndexMap[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c00e90_a) == 0x28, "Struct_140c00e90_a layout");
 }
@@ -33,9 +33,9 @@ static_assert(sizeof(Struct_140c00e90_a) == 0x28, "Struct_140c00e90_a layout");
 namespace {
 // Struct_140c00e90_arr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c00e90_arr {
-    void* unk00;                        // 00
-    int unk08;                          // 08
-    unsigned int unk0C;                 // 0C
+    void* entries;                        // 00  src: GUESS (medium)
+    int count;                          // 08  src: GUESS (medium)
+    unsigned int capacityAndFlags;                 // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c00e90_arr) == 0x10, "Struct_140c00e90_arr layout");
 }
@@ -43,9 +43,9 @@ static_assert(sizeof(Struct_140c00e90_arr) == 0x10, "Struct_140c00e90_arr layout
 namespace {
 // Struct_140c00e90_mp: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c00e90_mp {
-    long long unk00;                    // 00
-    unsigned int unk08;                 // 08
-    unsigned int unk0C;                 // 0C
+    long long entries;                    // 00  src: GUESS (medium)
+    unsigned int count;                 // 08  src: GUESS (medium)
+    unsigned int hashMask;                 // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c00e90_mp) == 0x10, "Struct_140c00e90_mp layout");
 }
@@ -65,24 +65,24 @@ extern "C" char* sub_140c00e90(Struct_140c00e90_a* a, unsigned long long* keys, 
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* mm = tls->heap;
     Struct_140c00e90_p* p = (Struct_140c00e90_p*)(char*)mm->blockAlloc(0x30);
-    Struct_140c00e90_arr* arr = (Struct_140c00e90_arr*)&p->unk10;
+    Struct_140c00e90_arr* arr = (Struct_140c00e90_arr*)&p->indices;
     long long z = 0;
-    p->unk08 = z;
-    p->unk10 = z;
-    p->unk18 = z;
-    p->unk20 = z;
-    p->unk28 = z;
+    p->sizeAndRefCount = z;
+    p->indices = z;
+    p->indexCount = z;
+    p->indexMap = z;
+    p->mapCountAndMask = z;
     p->unk00 = vtbl_1419e56d8;
-    Struct_140c00e90_mp* mp = (Struct_140c00e90_mp*)&p->unk20;
-    *(unsigned int*)&p->unk08 = 0x1ffff;
-    arr->unk00 = 0;
-    arr->unk08 = 0;
-    arr->unk0C = 0x80000000;
-    mp->unk00 = 0;
-    mp->unk08 = 0;
-    mp->unk0C = 0xffffffff;
-    int need = a->unk08 + (int)n;
-    unsigned cap = a->unk0C & 0x3fffffff;
+    Struct_140c00e90_mp* mp = (Struct_140c00e90_mp*)&p->indexMap;
+    *(unsigned int*)&p->sizeAndRefCount = 0x1ffff;
+    arr->entries = 0;
+    arr->count = 0;
+    arr->capacityAndFlags = 0x80000000;
+    mp->entries = 0;
+    mp->count = 0;
+    mp->hashMask = 0xffffffff;
+    int need = a->stringCount + (int)n;
+    unsigned cap = a->stringCapacity & 0x3fffffff;
     if ((int)cap < need) {
         int dbl = (int)cap * 2;
         hkArrayUtil_reserve(ptr_1420bce08, a, need < dbl ? dbl : need, 8);
@@ -91,20 +91,20 @@ extern "C" char* sub_140c00e90(Struct_140c00e90_a* a, unsigned long long* keys, 
     long long i = 0;
     do {
         unsigned long long key = *keys;
-        unsigned idx = hkCachedHashMap_getWithDefault(&a->unk20, key, -1LL);
+        unsigned idx = hkCachedHashMap_getWithDefault(&a->stringIndexMap, key, -1LL);
         if (idx == 0xffffffffu) {
-            idx = a->unk08;
-            if (idx == (a->unk0C & 0x3fffffff)) hkArrayUtil_reserveMore(ptr_1420bce08, a, 8);
-            char* slot = (char*)&((unsigned long long*)a->unk00)[(long long)a->unk08];
+            idx = a->stringCount;
+            if (idx == (a->stringCapacity & 0x3fffffff)) hkArrayUtil_reserveMore(ptr_1420bce08, a, 8);
+            char* slot = (char*)&((unsigned long long*)a->strings)[(long long)a->stringCount];
             if (slot != 0) hkStringPtr_ctor_a76c0(slot);
-            long long sz = a->unk08;
-            a->unk08 = (int)sz + 1;
-            hkStringPtr_set(&((unsigned long long*)a->unk00)[sz], key, -1, 0);
-            hkCachedHashMap_insert_b5b10(&a->unk20, ((unsigned long long*)a->unk00)[(long long)(int)idx] & ~1ULL, (long long)(int)idx);
+            long long sz = a->stringCount;
+            a->stringCount = (int)sz + 1;
+            hkStringPtr_set(&((unsigned long long*)a->strings)[sz], key, -1, 0);
+            hkCachedHashMap_insert_b5b10(&a->stringIndexMap, ((unsigned long long*)a->strings)[(long long)(int)idx] & ~1ULL, (long long)(int)idx);
         }
-        if ((unsigned int)arr->unk08 == (arr->unk0C & 0x3fffffff)) hkArrayUtil_reserveMore(ptr_1420bce08, arr, 4);
-        ((unsigned*)arr->unk00)[arr->unk08] = idx;
-        arr->unk08 = arr->unk08 + 1;
+        if ((unsigned int)arr->count == (arr->capacityAndFlags & 0x3fffffff)) hkArrayUtil_reserveMore(ptr_1420bce08, arr, 4);
+        ((unsigned*)arr->entries)[arr->count] = idx;
+        arr->count = arr->count + 1;
         hkMapBase_insert_a6a60(mp, ptr_1420bce08, (long long)(int)(idx + 1), i);
         ++i;
         ++keys;

@@ -12,7 +12,7 @@ namespace {
 // Struct_1402178d0_refAt20: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402178d0_refAt20 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402178d0_refAt20) == 0x10, "Struct_1402178d0_refAt20 layout");
 }
@@ -20,7 +20,7 @@ namespace {
 // Struct_1402178d0_refAt60: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402178d0_refAt60 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402178d0_refAt60) == 0xC, "Struct_1402178d0_refAt60 layout");
 }
@@ -69,7 +69,7 @@ namespace {
 // Struct_140217a50_newAux: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140217a50_newAux {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140217a50_newAux) == 0xC, "Struct_140217a50_newAux layout");
 }
@@ -77,7 +77,7 @@ namespace {
 // Struct_140217a50_newRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140217a50_newRef {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140217a50_newRef) == 0xC, "Struct_140217a50_newRef layout");
 }
@@ -85,7 +85,7 @@ namespace {
 // Struct_140217a50_oldAux: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140217a50_oldAux {
     void* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140217a50_oldAux) == 0x10, "Struct_140217a50_oldAux layout");
@@ -94,7 +94,7 @@ namespace {
 // Struct_140217a50_oldRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140217a50_oldRef {
     void* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140217a50_oldRef) == 0x10, "Struct_140217a50_oldRef layout");
@@ -103,15 +103,15 @@ namespace {
 // Struct_140217a50_dst: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140217a50_dst {
     unsigned char _pad_0[0x8];
-    long long unk08;  // +08
-    long long unk10;  // +10
-    long long unk18;  // +18
-    long long unk20;  // +20
+    long long addon;  // +08  src: GUESS (medium)
+    long long part;  // +10  src: GUESS (medium)
+    long long skinTexture;  // +18  src: GUESS (medium)
+    long long partClone;  // +20  src: GUESS (medium)
     unsigned char _pad_28[0x38];
-    long long unk60;  // +60
-    char unk68;  // 68
+    long long weaponManager;  // +60  src: GUESS (medium)
+    char isSkinned;  // 68  src: GUESS (medium)
     unsigned char _pad_69[0x7];
-    long long unk70;  // 70
+    long long partHandle;  // 70  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140217a50_dst) == 0x78, "Struct_140217a50_dst layout");
 }
@@ -141,14 +141,14 @@ void BIPOBJECT::Clear() {
     Struct_1402178d0_refAt20* refAt20 = (Struct_1402178d0_refAt20*)self->partClone;  // src: GUESS (medium)
     if (refAt20) {
         self->partClone = 0;
-        if (_InterlockedExchangeAdd((volatile long*)&refAt20->unk08, -1) == 1)
+        if (_InterlockedExchangeAdd((volatile long*)&refAt20->refCount, -1) == 1)
             ((NiRefObject*)refAt20)->DeleteThis();
     }
     // +0x60: refcounted object, released via vfunc +0 with flag 1 when the count hits zero
     Struct_1402178d0_refAt60* refAt60 = (Struct_1402178d0_refAt60*)self->weaponManager;  // src: GUESS (medium)
     if (refAt60) {
         self->weaponManager = 0;
-        if (_InterlockedExchangeAdd((volatile long*)&refAt60->unk08, -1) == 1)
+        if (_InterlockedExchangeAdd((volatile long*)&refAt60->refCount, -1) == 1)
             ((PolymorphicObject*)refAt60)->DeletingDtor(1);
     }
     self->skinned = 0;
@@ -230,36 +230,36 @@ void* BIPOBJECT::sub_140217a50(long long* src /* src: GUESS (high) */) {
     SKD_FN(140217a50);
     long long* dst /* src: GUESS (high) */ = (long long*)this;
     dst[0] = src[0];
-    ((Struct_140217a50_dst*)dst)->unk08 = ((Struct_140217a50_dst*)src)->unk08;
-    ((Struct_140217a50_dst*)dst)->unk10 = ((Struct_140217a50_dst*)src)->unk10;
-    ((Struct_140217a50_dst*)dst)->unk18 = ((Struct_140217a50_dst*)src)->unk18;
+    ((Struct_140217a50_dst*)dst)->addon = ((Struct_140217a50_dst*)src)->addon;
+    ((Struct_140217a50_dst*)dst)->part = ((Struct_140217a50_dst*)src)->part;
+    ((Struct_140217a50_dst*)dst)->skinTexture = ((Struct_140217a50_dst*)src)->skinTexture;
     // first smart pointer: addref new, release old (refcount at +8)
-    Struct_140217a50_oldRef* oldRef = (Struct_140217a50_oldRef*)((Struct_140217a50_dst*)dst)->unk20;  // src: GUESS (medium)
-    Struct_140217a50_newRef* newRef = (Struct_140217a50_newRef*)((Struct_140217a50_dst*)src)->unk20;  // src: GUESS (medium)
+    Struct_140217a50_oldRef* oldRef = (Struct_140217a50_oldRef*)((Struct_140217a50_dst*)dst)->partClone;  // src: GUESS (medium)
+    Struct_140217a50_newRef* newRef = (Struct_140217a50_newRef*)((Struct_140217a50_dst*)src)->partClone;  // src: GUESS (medium)
     if ((char*)oldRef != (char*)newRef) {
-        if (newRef) _InterlockedIncrement((volatile long*)&newRef->unk08);
-        ((Struct_140217a50_dst*)dst)->unk20 = (long long)newRef;
-        if (oldRef && _InterlockedExchangeAdd((volatile long*)&oldRef->unk08, -1) == 1)
+        if (newRef) _InterlockedIncrement((volatile long*)&newRef->refCount);
+        ((Struct_140217a50_dst*)dst)->partClone = (long long)newRef;
+        if (oldRef && _InterlockedExchangeAdd((volatile long*)&oldRef->refCount, -1) == 1)
             ((NiRefObject*)oldRef)->DeleteThis();  // class: GUESS (confidence: high) (read, not recorded)
     }
     // second smart pointer: same refcount pattern, release via vtbl slot 0
-    Struct_140217a50_newAux* newAux = (Struct_140217a50_newAux*)((Struct_140217a50_dst*)src)->unk60;  // src: GUESS (medium)
-    Struct_140217a50_oldAux* oldAux = (Struct_140217a50_oldAux*)((Struct_140217a50_dst*)dst)->unk60;  // src: GUESS (medium)
+    Struct_140217a50_newAux* newAux = (Struct_140217a50_newAux*)((Struct_140217a50_dst*)src)->weaponManager;  // src: GUESS (medium)
+    Struct_140217a50_oldAux* oldAux = (Struct_140217a50_oldAux*)((Struct_140217a50_dst*)dst)->weaponManager;  // src: GUESS (medium)
     if ((char*)newAux != (char*)oldAux) {
-        if (newAux) _InterlockedIncrement((volatile long*)&newAux->unk08);
-        ((Struct_140217a50_dst*)dst)->unk60 = (long long)newAux;
-        if (oldAux && _InterlockedExchangeAdd((volatile long*)&oldAux->unk08, -1) == 1)
+        if (newAux) _InterlockedIncrement((volatile long*)&newAux->refCount);
+        ((Struct_140217a50_dst*)dst)->weaponManager = (long long)newAux;
+        if (oldAux && _InterlockedExchangeAdd((volatile long*)&oldAux->refCount, -1) == 1)
             ((PolymorphicObject*)oldAux)->DeletingDtor(1);
     }
-    ((Struct_140217a50_dst*)dst)->unk68 = ((Struct_140217a50_dst*)src)->unk68;
+    ((Struct_140217a50_dst*)dst)->isSkinned = ((Struct_140217a50_dst*)src)->isSkinned;
     // third smart pointer (refcount at +0xc); extra ref kept until after the swap
-    Struct_140152b50* newSp = (Struct_140152b50*)((Struct_140217a50_dst*)src)->unk70;  // src: GUESS (medium)
+    Struct_140152b50* newSp = (Struct_140152b50*)((Struct_140217a50_dst*)src)->partHandle;  // src: GUESS (medium)
     Struct_140152b50* tmpSp = newSp;  // src: GUESS (low)
     if (newSp) _InterlockedIncrement((volatile long*)&newSp->unk0C);
-    Struct_140152b50* oldSp = (Struct_140152b50*)((Struct_140217a50_dst*)dst)->unk70;  // src: GUESS (medium)
+    Struct_140152b50* oldSp = (Struct_140152b50*)((Struct_140217a50_dst*)dst)->partHandle;  // src: GUESS (medium)
     if (newSp != oldSp) {
         tmpSp = 0;
-        ((Struct_140217a50_dst*)dst)->unk70 = (long long)newSp;
+        ((Struct_140217a50_dst*)dst)->partHandle = (long long)newSp;
         BSModelDB_ReleaseEntry(oldSp);
     }
     BSModelDB_ReleaseEntry(tmpSp);

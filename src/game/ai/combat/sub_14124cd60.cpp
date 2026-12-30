@@ -49,8 +49,8 @@ namespace {
 // Struct_14124cd60_tri: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14124cd60_tri {
     unsigned char _pad_0[0x6];
-    unsigned char unk06[0x6];           // 06  src: SHAPE (embedded object: address only)
-    unsigned int unk0C;                 // 0C
+    unsigned char edgeLinks[0x6];           // 06  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned int flags;                 // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14124cd60_tri) == 0x10, "Struct_14124cd60_tri layout");
 }
@@ -61,11 +61,11 @@ extern "C" void sub_14124cd60(Struct_14124b080* self /* src: GUESS (medium) */, 
     for (unsigned i = 0; i < ((BSNavmeshObstacleUndoData*)self->unk50)->touchedTriangles.size; ++i) {  // src: GUESS (high) loop index over triangle list
         BSNavmeshObstacleUndoData* list = (BSNavmeshObstacleUndoData*)self->unk50;  // src: GUESS (medium) triangle id list
         Struct_14124cd60_tri* tri = (Struct_14124cd60_tri*)&((clib::BSNavmeshTriangle*)(((BSNavmesh*)self->navmesh)->triangles.data))[((unsigned short*)list->touchedTriangles.data)[i]];  // src: GUESS (medium) current triangle record
-        tri->unk0C &= 0xfffffeffu;  // clear the visited flag before expanding
-        unsigned short* link = (unsigned short*)&tri->unk06;  // src: GUESS (medium) first neighbour link
+        tri->flags &= 0xfffffeffu;  // clear the visited flag before expanding
+        unsigned short* link = (unsigned short*)&tri->edgeLinks;  // src: GUESS (medium) first neighbour link
         unsigned mask = 1;  // src: GUESS (high) flag bit for the current link
         for (int k = 0; k < 3; ++k, ++link, mask = _rotl(mask, 1)) {  // src: GUESS (high) three neighbour links
-            if (tri->unk0C & mask)
+            if (tri->flags & mask)
                 continue;
             unsigned short nb = *link;  // src: GUESS (medium) neighbour triangle id
             if (nb == 0xffff)

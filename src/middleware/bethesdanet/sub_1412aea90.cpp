@@ -9,9 +9,9 @@ namespace {
 // Struct_1412aea90_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412aea90_v4 {
     char* unk00;                        // 00
-    long long unk08;                    // 08
-    long long unk10;                    // 10
-    unsigned char unk18[0x60];          // 18  src: SHAPE (embedded object: address only)
+    long long callable;                    // 08  src: GUESS (medium)
+    long long callableDeleter;                    // 10  src: GUESS (medium)
+    unsigned char callableStorage[0x60];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     long long unk78;                    // 78
     long long unk80;                    // 80
     long long unk88;                    // 88
@@ -56,7 +56,7 @@ extern "C" void** sub_1412aea90(Struct_14127e0a0* self /* src: GUESS (medium) */
     unsigned int cleanupFlags;
     long long copy;
     if (unk08) {
-        movedPair = (long long*)(*(void* (**)(void*, void*, void*, unsigned int, int))(*(char**)unk08 + 0x10))(unk08, &copySlot, &newCallback->unk18, 0x60u, 0);
+        movedPair = (long long*)(*(void* (**)(void*, void*, void*, unsigned int, int))(*(char**)unk08 + 0x10))(unk08, &copySlot, &newCallback->callableStorage, 0x60u, 0);
         cleanupFlags = 4;
         copy = *movedPair;
     } else {
@@ -65,8 +65,8 @@ extern "C" void** sub_1412aea90(Struct_14127e0a0* self /* src: GUESS (medium) */
         cleanupFlags = 8;
         copy = 0;
     }
-    newCallback->unk08 = copy;
-    newCallback->unk10 = movedPair[1];
+    newCallback->callable = copy;
+    newCallback->callableDeleter = movedPair[1];
     movedPair[0] = 0;
     movedPair[1] = 0;
     if ((cleanupFlags & 8) != 0) {

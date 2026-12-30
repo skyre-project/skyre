@@ -13,7 +13,7 @@ namespace {
 // Struct_14110ac40_v19_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14110ac40_v19_b {
     unsigned char _pad_0[0xF8];
-    unsigned int unkF8;  // F8
+    unsigned int accumulatorOffset;  // F8  src: GUESS (medium)
 };
 }
 
@@ -21,7 +21,7 @@ namespace {
 // Struct_14110ac40_v19_c: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14110ac40_v19_c {
     unsigned char _pad_0[0xF8];
-    unsigned int unkF8;  // F8
+    unsigned int accumulatorOffset;  // F8  src: GUESS (medium)
 };
 }
 
@@ -29,7 +29,7 @@ namespace {
 // Struct_14110ac40_unkA8: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14110ac40_unkA8 {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* atomInfo;  // 08  src: GUESS (low)
 };
 }
 
@@ -37,7 +37,7 @@ namespace {
 // Struct_14110ac40_v19: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14110ac40_v19 {
     unsigned char _pad_0[0x22];
-    unsigned char unk22[0x6];  // 22  src: SHAPE (embedded object: address only)
+    unsigned char callbackFlags[0x6];  // 22  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14110ac40_v19) == 0x28, "Struct_14110ac40_v19 layout");
 }
@@ -46,7 +46,7 @@ namespace {
 // Struct_14110ac40_v22: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14110ac40_v22 {
     unsigned char _pad_0[0x10];
-    unsigned short unk10;  // 10
+    unsigned short size;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14110ac40_v22) == 0x12, "Struct_14110ac40_v22 layout");
 }
@@ -55,7 +55,7 @@ namespace {
 // Struct_14110ac40_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14110ac40_a1 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char stepInfo[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_14110ac40_a1) == 0x18, "Struct_14110ac40_a1 layout");
 }
@@ -66,7 +66,7 @@ struct Struct_14110ac40_Value {
     unsigned char _pad_0[0x8];
     unsigned long long startTime;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long end;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14110ac40_Value) == 0x20, "Struct_14110ac40_Value layout");
 }
@@ -74,10 +74,10 @@ static_assert(sizeof(Struct_14110ac40_Value) == 0x20, "Struct_14110ac40_Value la
 namespace {
 // Struct_14110ac40_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14110ac40_p {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* name;                        // 00  src: GUESS (medium)
+    unsigned int timestamp;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    void* unk10;  // 10
+    void* sectionName;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14110ac40_p) == 0x18, "Struct_14110ac40_p layout");
 }
@@ -85,8 +85,8 @@ static_assert(sizeof(Struct_14110ac40_p) == 0x18, "Struct_14110ac40_p layout");
 namespace {
 // Struct_14110ac40_p2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14110ac40_p2 {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* name;                        // 00  src: GUESS (medium)
+    unsigned int timestamp;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_14110ac40_p2) == 0x10, "Struct_14110ac40_p2 layout");
@@ -114,10 +114,10 @@ namespace {
 // Struct_14110ac40_t: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14110ac40_t {
     unsigned char _pad_0[0x18];
-    void* unk18;                        // 18
+    void* constraintData;                        // 18  src: GUESS (medium)
     void* endRec;                        // 20  src: GUESS (low)
-    Struct_14110ac40_t_unk28* unk28;    // 28
-    Struct_14110ac40_t_unk30* unk30;    // 30
+    Struct_14110ac40_t_unk28* entityA;    // 28  src: GUESS (medium)
+    Struct_14110ac40_t_unk30* entityB;    // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14110ac40_t) == 0x38, "Struct_14110ac40_t layout");
 }
@@ -125,9 +125,9 @@ static_assert(sizeof(Struct_14110ac40_t) == 0x38, "Struct_14110ac40_t layout");
 namespace {
 // Struct_14110ac40_v20: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14110ac40_v20 {
-    unsigned short unk00;  // 00
+    unsigned short atomType;  // 00  src: GUESS (medium)
     unsigned char _pad_2[0x16];
-    void* unk18;  // 18
+    void* child;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14110ac40_v20) == 0x20, "Struct_14110ac40_v20 layout");
 }
@@ -137,7 +137,7 @@ namespace {
 struct Struct_14110ac40_v23 {
     void* endRec;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x20];
-    unsigned short unk28;  // 28
+    unsigned short size;  // 28  src: GUESS (low)
     unsigned char _pad_2A[0x6];
 };
 static_assert(sizeof(Struct_14110ac40_v23) == 0x30, "Struct_14110ac40_v23 layout");
@@ -149,7 +149,7 @@ struct Struct_14110ac40_v27 {
     unsigned char _pad_0[0x8];
     unsigned long long stopTime;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long end;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14110ac40_v27) == 0x20, "Struct_14110ac40_v27 layout");
 }
@@ -169,17 +169,17 @@ extern "C" __int64 sub_14110ac40(Struct_14110ac40_a1* a1, Opaque_14110ac40_a2* l
     Struct_14110a1b0* o = (Struct_14110a1b0*)jobIn->unk20;
     __m128i loc[10];
     for (int k = 0; k < 10; k++)
-        loc[k] = _mm_loadu_si128(&((__m128i*)(&a1->unk10))[k]);
+        loc[k] = _mm_loadu_si128(&((__m128i*)(&a1->stepInfo))[k]);
     unsigned long long* q = (unsigned long long*)loc;
 
     if (o->unkB0 > 0) {
         Struct_14110ac40_Value* Value = (Struct_14110ac40_Value*)TlsGetValue(hkMonitorStream_m_instance);
         unsigned long long startTime = Value->startTime;
-        if (startTime < Value->unk18) {
+        if (startTime < Value->end) {
             Struct_14110ac40_p* p = (Struct_14110ac40_p*)startTime;
-            p->unk00 = str_LtIntegrate;
-            p->unk10 = str_StConstraintCallbacks;
-            p->unk08 = __rdtsc();
+            p->name = str_LtIntegrate;
+            p->sectionName = str_StConstraintCallbacks;
+            p->timestamp = __rdtsc();
             Value->startTime = startTime + 0x18;
         }
         int cnt = 0;
@@ -190,24 +190,24 @@ extern "C" __int64 sub_14110ac40(Struct_14110ac40_a1* a1, Opaque_14110ac40_a2* l
                 Struct_14110ac40_t* t = (Struct_14110ac40_t*)((char**)conRec)[0];
                 q[14] = (unsigned long long)((char**)conRec)[0];
                 q[15] = (unsigned long long)((char**)conRec)[6];
-                q[6] = o->unk40 + ((Struct_14110ac40_v19_b*)(((char**)conRec)[1]))->unkF8;
-                q[7] = o->unk40 + ((Struct_14110ac40_v19_c*)(((char**)conRec)[2]))->unkF8;
-                q[8] = t->unk28->unk30;
-                q[9] = t->unk30->unk30;
-                if ((*(unsigned char*)&conRec->unk22 & 9) != 0) {
+                q[6] = o->unk40 + ((Struct_14110ac40_v19_b*)(((char**)conRec)[1]))->accumulatorOffset;
+                q[7] = o->unk40 + ((Struct_14110ac40_v19_c*)(((char**)conRec)[2]))->accumulatorOffset;
+                q[8] = t->entityA->unk30;
+                q[9] = t->entityB->unk30;
+                if ((*(unsigned char*)&conRec->callbackFlags & 9) != 0) {
                     Struct_14110ac40_v20* chainEnd = (Struct_14110ac40_v20*)((char**)conRec)[3];
                     char* ii = (char*)t->endRec;
-                    for (; chainEnd->unk00 >= 0x1A; chainEnd = (Struct_14110ac40_v20*)chainEnd->unk18);
-                    hkSimpleContactConstraintData_fireCallbacks(t->unk18, loc, chainEnd, 2);
+                    for (; chainEnd->atomType >= 0x1A; chainEnd = (Struct_14110ac40_v20*)chainEnd->child);
+                    hkSimpleContactConstraintData_fireCallbacks(t->constraintData, loc, chainEnd, 2);
                     Struct_14110ac40_v22* endRec = (Struct_14110ac40_v22*)t->endRec;
                     if (ii != (char*)endRec) {
-                        Struct_14110ac40_v23* slotRec = (Struct_14110ac40_v23*)((Struct_14110ac40_unkA8*)((char*)o->unkA8 + off))->unk08;
+                        Struct_14110ac40_v23* slotRec = (Struct_14110ac40_v23*)((Struct_14110ac40_unkA8*)((char*)o->unkA8 + off))->atomInfo;
                         slotRec->endRec = endRec;
-                        slotRec->unk28 = endRec->unk10;
+                        slotRec->size = endRec->size;
                     }
                 }
-                if ((*(unsigned char*)&conRec->unk22 & 4) != 0) {
-                    char* obj = (char*)t->unk18;
+                if ((*(unsigned char*)&conRec->callbackFlags & 4) != 0) {
+                    char* obj = (char*)t->constraintData;
                     (*(void (**)(void*, void*, void*))(*(char**)obj + 0x88))(obj, loc, Value);
                 }
                 ++cnt;
@@ -223,10 +223,10 @@ extern "C" __int64 sub_14110ac40(Struct_14110ac40_a1* a1, Opaque_14110ac40_a2* l
         o->unkB0 = 0;
         Struct_14110ac40_v27* stopRec = (Struct_14110ac40_v27*)TlsGetValue(hkMonitorStream_m_instance);
         unsigned long long stopTime = stopRec->stopTime;
-        if (stopTime < stopRec->unk18) {
+        if (stopTime < stopRec->end) {
             Struct_14110ac40_p2* markRec = (Struct_14110ac40_p2*)stopTime;
-            markRec->unk00 = str_lt;
-            markRec->unk08 = __rdtsc();
+            markRec->name = str_lt;
+            markRec->timestamp = __rdtsc();
             stopRec->stopTime = stopTime + 0x10;
         }
     }

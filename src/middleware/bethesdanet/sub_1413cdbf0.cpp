@@ -48,9 +48,9 @@ namespace {
 // Struct_1413cdbf0_state: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413cdbf0_state {
     unsigned char _pad_0[0x80];
-    void* unk80;  // 80
+    void* items;  // 80  src: GUESS (medium)
     unsigned char _pad_88[0x440];
-    unsigned char unk4C8;  // 4C8
+    unsigned char isDone;  // 4C8  src: GUESS (medium)
     unsigned char _pad_4C9[0x7];
 };
 static_assert(sizeof(Struct_1413cdbf0_state) == 0x4D0, "Struct_1413cdbf0_state layout");
@@ -234,13 +234,13 @@ extern "C" uint64_t* sub_1413cdbf0(uint64_t* self /* src: GUESS (medium) */, uin
     void* (*oldDel)(void*) = *(void* (**)(void*))((uint64_t)state + 0x88);
     *(void* (**)(void*))((uint64_t)state + 0x88) = Delete_cbcf0;
     guard.deleter = oldDel;
-    __int64* oldVec = (long long*)state->unk80;
-    state->unk80 = vec;
+    __int64* oldVec = (long long*)state->items;
+    state->items = vec;
     guard.ptr = oldVec;
     if (oldDel) {
         oldDel(oldVec);
     }
-    state->unk4C8 = 1;
+    state->isDone = 1;
     uint64_t res = self[0x4605];
     self[0x4605] = 0;
     out[0] = res;

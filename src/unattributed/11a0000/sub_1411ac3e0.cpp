@@ -7,49 +7,49 @@ namespace {
 // Struct_1411ac3e0_png_ptr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411ac3e0_png_ptr {
     unsigned char _pad_0[0x14C];
-    unsigned int unk14C;                // 14C
+    unsigned int mode;                // 14C  src: GUESS (low)
     unsigned int flags;                // 150  src: GUESS (low)
     unsigned char _pad_154[0x4];
-    unsigned char unk158[0x10];         // 158
-    void* unk168;                       // 168
-    unsigned int unk170;                // 170
+    unsigned char zstream[0x10];         // 158  src: GUESS (medium)
+    void* nextOutput;                       // 168  src: GUESS (medium)
+    unsigned int outputAvailable;                // 170  src: GUESS (medium)
     unsigned char _pad_174[0x14];
-    void* unk188;                       // 188
-    void* unk190;                       // 190
-    void* unk198;                       // 198
+    void* zalloc;                       // 188  src: GUESS (medium)
+    void* zfree;                       // 190  src: GUESS (medium)
+    void* allocOpaque;                       // 198  src: GUESS (medium)
     unsigned int unk1A0;                // 1A0
     unsigned char _pad_1A4[0xC];
-    void* unk1B0;                       // 1B0
-    unsigned int unk1B8;                // 1B8
+    void* outputBuffer;                       // 1B0  src: GUESS (medium)
+    unsigned int outputBufferSize;                // 1B8  src: GUESS (medium)
     unsigned char _pad_1BC[0x4];
-    unsigned int unk1C0;                // 1C0
-    unsigned int unk1C4;                // 1C4
-    unsigned int unk1C8;                // 1C8
-    unsigned int unk1CC;                // 1CC
-    unsigned int unk1D0;                // 1D0
-    unsigned int unk1D4;                // 1D4
+    unsigned int compressionLevel;                // 1C0  src: GUESS (medium)
+    unsigned int compressionMethod;                // 1C4  src: GUESS (medium)
+    unsigned int windowBits;                // 1C8  src: GUESS (medium)
+    unsigned int memLevel;                // 1CC  src: GUESS (medium)
+    unsigned int strategy;                // 1D0  src: GUESS (medium)
+    unsigned int width;                // 1D4  src: GUESS (medium)
     unsigned int height;                // 1D8  src: GUESS (low)
     unsigned char _pad_1DC[0x4];
-    unsigned int unk1E0;                // 1E0
+    unsigned int usableWidth;                // 1E0  src: GUESS (low)
     unsigned int rowbytes;                // 1E4  src: GUESS (low)
     unsigned char _pad_1E8[0x50];
     unsigned int crc;  // 238  src: GUESS (low)
     unsigned char _pad_23C[0x17];
-    unsigned char unk253;  // 253
+    unsigned char interlaceType;  // 253  src: GUESS (medium)
     unsigned char _pad_254[0x1];
-    unsigned char unk255;               // 255
-    unsigned char unk256;               // 256
-    unsigned char unk257;               // 257
-    unsigned char unk258;               // 258
-    unsigned char unk259;               // 259
-    unsigned char unk25A;               // 25A
-    unsigned char unk25B;               // 25B
+    unsigned char rowFilters;               // 255  src: GUESS (medium)
+    unsigned char colorType;               // 256  src: GUESS (medium)
+    unsigned char bitDepth;               // 257  src: GUESS (medium)
+    unsigned char usableBitDepth;               // 258  src: GUESS (low)
+    unsigned char pixelDepth;               // 259  src: GUESS (medium)
+    unsigned char channels;               // 25A  src: GUESS (medium)
+    unsigned char usableChannels;               // 25B  src: GUESS (low)
     unsigned char _pad_25C[0x1B4];
-    unsigned int unk410;  // 410
+    unsigned int mngFeatures;  // 410  src: GUESS (low)
     unsigned char _pad_414[0x4];
-    unsigned char unk418;  // 418
+    unsigned char filterType;  // 418  src: GUESS (medium)
     unsigned char _pad_419[0x3F];
-    unsigned char unk458;  // 458
+    unsigned char compressionType;  // 458  src: GUESS (medium)
     unsigned char _pad_459[0x7];
 };
 static_assert(sizeof(Struct_1411ac3e0_png_ptr) == 0x460, "Struct_1411ac3e0_png_ptr layout");
@@ -83,27 +83,27 @@ extern "C" void sub_1411ac3e0(
         if (bit_depth != 1 && bit_depth != 2 && bit_depth != 4 &&
             bit_depth != 8 && bit_depth != 16)
             png_error((char*)png_ptr, "Invalid bit depth for grayscale image");
-        png_ptr->unk25A = 1;
+        png_ptr->channels = 1;
         break;
     case 2:
         if (bit_depth != 8 && bit_depth != 16)
             png_error((char*)png_ptr, "Invalid bit depth for RGB image");
-        png_ptr->unk25A = 3;
+        png_ptr->channels = 3;
         break;
     case 3:
         if (bit_depth != 1 && bit_depth != 2 && bit_depth != 4 && bit_depth != 8)
             png_error((char*)png_ptr, "Invalid bit depth for paletted image");
-        png_ptr->unk25A = 1;
+        png_ptr->channels = 1;
         break;
     case 4:
         if (bit_depth != 8 && bit_depth != 16)
             png_error((char*)png_ptr, "Invalid bit depth for grayscale+alpha image");
-        png_ptr->unk25A = 2;
+        png_ptr->channels = 2;
         break;
     case 6:
         if (bit_depth != 8 && bit_depth != 16)
             png_error((char*)png_ptr, "Invalid bit depth for RGBA image");
-        png_ptr->unk25A = 4;
+        png_ptr->channels = 4;
         break;
     default:
         png_error((char*)png_ptr, "Invalid image color type specified");
@@ -117,8 +117,8 @@ extern "C" void sub_1411ac3e0(
     }
 
     // Filter type 64 is only allowed under the MNG-style flag checks below.
-    if (!((png_ptr->unk410 & 4) &&
-          !(png_ptr->unk14C & 0x1000) &&
+    if (!((png_ptr->mngFeatures & 4) &&
+          !(png_ptr->mode & 0x1000) &&
           (color_type == 2 || color_type == 6) &&
           filter_type == 64) &&
         filter_type != 0) {
@@ -132,17 +132,17 @@ extern "C" void sub_1411ac3e0(
     }
 
     // Store the validated header fields into the png struct.
-    png_ptr->unk257 = bit_depth;
-    png_ptr->unk256 = color_type;
-    png_ptr->unk253 = interlace_type;
-    png_ptr->unk418 = filter_type;
-    png_ptr->unk458 = compression_type;
-    png_ptr->unk1D4 = width;
+    png_ptr->bitDepth = bit_depth;
+    png_ptr->colorType = color_type;
+    png_ptr->interlaceType = interlace_type;
+    png_ptr->filterType = filter_type;
+    png_ptr->compressionType = compression_type;
+    png_ptr->width = width;
     png_ptr->height = height;
 
-    uint8_t channels = png_ptr->unk25A;  // src: GUESS (high) read back from the case above
+    uint8_t channels = png_ptr->channels;  // src: GUESS (high) read back from the case above
     uint8_t pixel_depth = bit_depth * channels;  // src: GUESS (high) bits per pixel
-    png_ptr->unk259 = pixel_depth;
+    png_ptr->pixelDepth = pixel_depth;
 
     // Row bytes: whole bytes for depth >= 8, otherwise packed bits rounded up.
     uint32_t rowbytes;  // src: GUESS (high) bytes per row
@@ -152,9 +152,9 @@ extern "C" void sub_1411ac3e0(
         rowbytes = (width * (uint32_t)pixel_depth + 7) >> 3;
     png_ptr->rowbytes = rowbytes;
 
-    png_ptr->unk1E0 = width;
-    png_ptr->unk258 = bit_depth;
-    png_ptr->unk25B = channels;
+    png_ptr->usableWidth = width;
+    png_ptr->usableBitDepth = bit_depth;
+    png_ptr->usableChannels = channels;
 
     // Serialize the IHDR payload big-endian.
     buf[0] = (width >> 24) & 0xff;
@@ -189,51 +189,51 @@ extern "C" void sub_1411ac3e0(
     png_write_data_a1850((char*)png_ptr, length_crc_buf, (size_t)4);
 
     // Install the I/O and allocator callbacks; the struct itself is the user pointer.
-    png_ptr->unk188 = (void*)png_zalloc;
-    png_ptr->unk190 = (void*)png_free_Thunk;
-    png_ptr->unk198 = png_ptr;
+    png_ptr->zalloc = (void*)png_zalloc;
+    png_ptr->zfree = (void*)png_free_Thunk;
+    png_ptr->allocOpaque = png_ptr;
 
     // Default filter selection: none for palette or depth < 8, otherwise all filters.
-    if (png_ptr->unk255 == 0) {
-        if (png_ptr->unk256 == 3 || png_ptr->unk257 < 8)
-            png_ptr->unk255 = 0x08;
+    if (png_ptr->rowFilters == 0) {
+        if (png_ptr->colorType == 3 || png_ptr->bitDepth < 8)
+            png_ptr->rowFilters = 0x08;
         else
-            png_ptr->unk255 = 0xf8;
+            png_ptr->rowFilters = 0xf8;
     }
 
     // Apply application-set defaults only where the user did not set the flag.
     uint32_t flags = png_ptr->flags;  // src: GUESS (medium) user-set option bits
     if (!(flags & 0x01)) {
-        if (png_ptr->unk255 != 0x08)
-            png_ptr->unk1D0 = 1;
+        if (png_ptr->rowFilters != 0x08)
+            png_ptr->strategy = 1;
         else
-            png_ptr->unk1D0 = 0;
+            png_ptr->strategy = 0;
     }
     if (!(flags & 0x02))
-        png_ptr->unk1C0 = 0xffffffff;
+        png_ptr->compressionLevel = 0xffffffff;
     if (!(flags & 0x04))
-        png_ptr->unk1CC = 8;
+        png_ptr->memLevel = 8;
     if (!(flags & 0x08))
-        png_ptr->unk1C8 = 15;
+        png_ptr->windowBits = 15;
     if (!(flags & 0x10))
-        png_ptr->unk1C4 = 8;
+        png_ptr->compressionMethod = 8;
 
     // Initialise the embedded zlib stream; 0x58 is the struct size passed to it.
     if (deflateInit2(
-            (char*)&png_ptr->unk158,
-            png_ptr->unk1C0,
-            png_ptr->unk1C4,
-            png_ptr->unk1C8,
-            png_ptr->unk1CC,
-            png_ptr->unk1D0,
+            (char*)&png_ptr->zstream,
+            png_ptr->compressionLevel,
+            png_ptr->compressionMethod,
+            png_ptr->windowBits,
+            png_ptr->memLevel,
+            png_ptr->strategy,
             "1.2.3",
             0x58) != 0) {
         png_error((char*)png_ptr, "zlib failed to initialize compressor");
     }
 
     // Carry the saved values into the working fields and reset the state flag.
-    png_ptr->unk168 = png_ptr->unk1B0;
-    png_ptr->unk170 = png_ptr->unk1B8;
+    png_ptr->nextOutput = png_ptr->outputBuffer;
+    png_ptr->outputAvailable = png_ptr->outputBufferSize;
     png_ptr->unk1A0 = 0;
-    png_ptr->unk14C = 1;
+    png_ptr->mode = 1;
 }

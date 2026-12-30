@@ -36,10 +36,10 @@ static_assert(sizeof(Struct_140b35320_p_2) == 0x2948, "Struct_140b35320_p_2 layo
 namespace {
 // Struct_140b35320_a: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b35320_a {
-    float unk00;                        // 00
-    unsigned int unk04;                 // 04
-    float unk08;                        // 08
-    float unk0C;                        // 0C
+    float gravityLength;                        // 00  src: GUESS (low)
+    unsigned int tolerance;                 // 04  src: GUESS (medium)
+    float expectedDeltaTime;                        // 08  src: GUESS (medium)
+    float minDeltaTime;                        // 0C  src: GUESS (low)
     float unk10;                        // 10
     float unk14;                        // 14
     float unk18;                        // 18
@@ -48,7 +48,7 @@ struct Struct_140b35320_a {
     unsigned short unk22;               // 22
     unsigned short unk24;               // 24
     unsigned short unk26;               // 26
-    unsigned char unk28;                // 28
+    unsigned char enableContinuous;                // 28  src: GUESS (low)
     unsigned char unk29;                // 29
     unsigned char unk2A;                // 2A
     unsigned char unk2B;                // 2B
@@ -177,8 +177,8 @@ struct Struct_140b35320_p {
     unsigned int unk2918;               // 2918
     unsigned int unk291C;               // 291C
     unsigned char _pad_2920[0x68];
-    unsigned int unk2988;               // 2988
-    unsigned int unk298C;               // 298C
+    unsigned int minDeltaTime;               // 2988  src: GUESS (low)
+    unsigned int expectedDeltaTime;               // 298C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b35320_p) == 0x2990, "Struct_140b35320_p layout");
 }
@@ -189,16 +189,16 @@ extern "C" __int64 sub_140b35320(Struct_140b35320_p* world /* src: GUESS (low) *
     Struct_140b35320_a* a = worldInfo;
     float gravityDistance;
     float firstRatio, firstSlope, firstDamping, secondRatio, secondSlope, secondDamping, thirdRatio, thirdDamping, reloadedThirdRatio, unk2884, unk1C, unk28AC, fourthRatio, unk28C4;
-    p->unk298C = *(unsigned int*)&a->unk08;
-    p->unk2988 = *(unsigned int*)&a->unk0C;
-    gravityDistance = (float)((float)(a->unk00 * 0.5f) * a->unk08) * a->unk08;
+    p->expectedDeltaTime = *(unsigned int*)&a->expectedDeltaTime;
+    p->minDeltaTime = *(unsigned int*)&a->minDeltaTime;
+    gravityDistance = (float)((float)(a->gravityLength * 0.5f) * a->expectedDeltaTime) * a->expectedDeltaTime;
     p->unk27CE = a->unk2B;
-    p->unk2790 = a->unk04;
-    p->unk2794 = a->unk04;
-    *(unsigned int*)&p->unk279C = a->unk04;
+    p->unk2790 = a->tolerance;
+    p->unk2794 = a->tolerance;
+    *(unsigned int*)&p->unk279C = a->tolerance;
     if (a->unk29)
         p->unk279C = gravityDistance * -2.0f;
-    *(unsigned int*)&p->unk2798 = a->unk04;
+    *(unsigned int*)&p->unk2798 = a->tolerance;
     if (a->unk2A)
         p->unk2798 = gravityDistance * -1.0f;
     p->unk27C4 = 0x7F7FFFEE;
@@ -246,10 +246,10 @@ extern "C" __int64 sub_140b35320(Struct_140b35320_p* world /* src: GUESS (low) *
         *(__m128*)&p->unk28B0 = copyRowB4;
         *(__m128*)&p->unk28C0 = copyRowC4;
     }
-    p->unk291C = a->unk04;
-    p->unk2914 = a->unk04;
-    p->unk2918 = a->unk04;
-    if (a->unk28) {
+    p->unk291C = a->tolerance;
+    p->unk2914 = a->tolerance;
+    p->unk2918 = a->tolerance;
+    if (a->enableContinuous) {
         p->unk27E8 = 0xBF000000;
         firstRatio = a->unk10 - 1.0f;
         p->unk27F8 = 0xBE800000;
@@ -259,13 +259,13 @@ extern "C" __int64 sub_140b35320(Struct_140b35320_p* world /* src: GUESS (low) *
         p->firstSlope = firstSlope;
         p->unk2800 = firstSlope * -0.30000001f;
         p->unk2804 = firstDamping * -1.0f;
-        p->unk27F0 = 5.0f / a->unk0C;
-        p->unk27F4 = 0.0049999999f / a->unk0C;
-        p->unk2808 = (float)(firstDamping * -2.0f) / a->unk0C;
+        p->unk27F0 = 5.0f / a->minDeltaTime;
+        p->unk27F4 = 0.0049999999f / a->minDeltaTime;
+        p->unk2808 = (float)(firstDamping * -2.0f) / a->minDeltaTime;
         p->unk280C = a->unk22;
         p->unk27E0 = 1;
         p->unk27E4 = 1;
-        if (a->unk28) {
+        if (a->enableContinuous) {
             p->unk2828 = 0xBF000000;
             secondRatio = a->unk14 - 1.0f;
             p->unk2838 = 0xBE800000;
@@ -275,12 +275,12 @@ extern "C" __int64 sub_140b35320(Struct_140b35320_p* world /* src: GUESS (low) *
             p->secondSlope = secondSlope;
             p->unk2840 = secondSlope * -0.30000001f;
             p->unk2844 = secondDamping * -1.0f;
-            p->unk2830 = 5.0f / a->unk0C;
-            p->unk2834 = 0.0049999999f / a->unk0C;
-            p->unk2848 = (float)(secondDamping * -2.0f) / a->unk0C;
+            p->unk2830 = 5.0f / a->minDeltaTime;
+            p->unk2834 = 0.0049999999f / a->minDeltaTime;
+            p->unk2848 = (float)(secondDamping * -2.0f) / a->minDeltaTime;
             p->unk284C = a->unk22;
             p->unk2820 = 1;
-            if (a->unk28) {
+            if (a->enableContinuous) {
                 p->unk2868 = 0xBF000000;
                 thirdRatio = a->unk18 - 1.0f;
                 p->unk2878 = 0xBE800000;
@@ -291,16 +291,16 @@ extern "C" __int64 sub_140b35320(Struct_140b35320_p* world /* src: GUESS (low) *
                 p->unk2884 = unk2884;
                 p->unk287C = -0.34999999f / reloadedThirdRatio;
                 p->unk2880 = (float)(-0.34999999f / reloadedThirdRatio) * -0.30000001f;
-                p->unk2870 = 5.0f / a->unk0C;
-                p->unk2874 = 0.0049999999f / a->unk0C;
-                p->unk2888 = unk2884 / a->unk0C;
+                p->unk2870 = 5.0f / a->minDeltaTime;
+                p->unk2874 = 0.0049999999f / a->minDeltaTime;
+                p->unk2888 = unk2884 / a->minDeltaTime;
                 p->unk288C = a->unk24;
                 p->unk2860 = 1;
             }
         }
     }
-    p->unk2890 = a->unk04;
-    if (a->unk28) {
+    p->unk2890 = a->tolerance;
+    if (a->enableContinuous) {
         p->unk28A8 = 0xBECCCCCD;
         unk1C = a->unk1C;
         p->unk28B8 = 0xBE4CCCCD;
@@ -311,9 +311,9 @@ extern "C" __int64 sub_140b35320(Struct_140b35320_p* world /* src: GUESS (low) *
         p->unk28C4 = unk28C4;
         p->unk28BC = -0.41999999f / fourthRatio;
         p->unk28C0 = (float)(-0.41999999f / fourthRatio) * -0.30000001f;
-        p->unk28B0 = 5.0f / a->unk0C;
-        p->unk28B4 = 0.0049999999f / a->unk0C;
-        p->unk28C8 = unk28C4 / a->unk0C;
+        p->unk28B0 = 5.0f / a->minDeltaTime;
+        p->unk28B4 = 0.0049999999f / a->minDeltaTime;
+        p->unk28C8 = unk28C4 / a->minDeltaTime;
         p->unk28CC = a->unk26;
         p->unk28A0 = 1;
     }
@@ -321,8 +321,8 @@ extern "C" __int64 sub_140b35320(Struct_140b35320_p* world /* src: GUESS (low) *
     *(__m128*)((Struct_140b35320_p_2*)p)->unk28E0 = *(__m128*)&p->unk28A0;
     *(__m128*)((Struct_140b35320_p_2*)p)->unk28F0 = *(__m128*)&p->unk28B0;
     *(__m128*)((Struct_140b35320_p_2*)p)->unk2900 = *(__m128*)&p->unk28C0;
-    p->unk28DC = a->unk04;
-    p->unk28D8 = a->unk04;
+    p->unk28DC = a->tolerance;
+    p->unk28D8 = a->tolerance;
     memset(&p->unk26E0, 1, 0x64);
     p->unk26E0 = 0x2010000;
     p->unk26E8 = 0x306;

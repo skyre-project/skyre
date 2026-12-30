@@ -14,9 +14,9 @@ namespace {
 // Struct_140af10b0_a2: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_140af10b0_a2 {
     unsigned char _pad_0[0x58];
-    char* unk58;  // 58
+    char* behaviorGraph;  // 58  src: GUESS (medium)
     unsigned char _pad_60[0x20];
-    unsigned long long unk80;  // 80
+    unsigned long long eventQueue;  // 80  src: GUESS (medium)
 };
 }
 
@@ -24,7 +24,7 @@ namespace {
 // Struct_140af10b0_nodeInfos_el: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_140af10b0_nodeInfos_el {
     unsigned char unk00[0x58];          // 00
-    char* unk58;                        // 58
+    char* nodeClone;                        // 58  src: GUESS (medium)
     unsigned char _pad_60[0x28];
     unsigned char unk88;                // 88
     unsigned char _pad_89[0x7];         // 89
@@ -35,9 +35,9 @@ namespace {
 // Struct_140af10b0_data: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140af10b0_data {
     unsigned char _pad_0[0x9];
-    unsigned char unk09;  // 09
+    unsigned char passReactivate;  // 09  src: GUESS (medium)
     unsigned char _pad_A[0x1];
-    unsigned char unk0B;  // 0B
+    unsigned char isSynchronized;  // 0B  src: GUESS (medium)
 };
 }
 
@@ -45,12 +45,12 @@ namespace {
 // Struct_140af10b0_data_el: the fields this code uses; src: SHAPE (8 accesses, class not known)
 struct Struct_140af10b0_data_el {
     unsigned char unk00[0x6C];          // 00
-    int unk6C;                          // 6C
+    int parentCount;                          // 6C  src: GUESS (medium)
     unsigned char _pad_70[0x4];
-    int unk74;                          // 74
-    int unk78;                          // 78
+    int firstChildIndex;                          // 74  src: GUESS (medium)
+    int primaryParentIndex;                          // 78  src: GUESS (medium)
     unsigned char _pad_7C[0xB];
-    unsigned char unk87;                // 87
+    unsigned char isSynchronized;                // 87  src: GUESS (medium)
     unsigned char _pad_88[0x8];         // 88
 };
 }
@@ -61,7 +61,7 @@ struct Struct_140af10b0_data_b {
     unsigned char _pad_0[0x8];
     unsigned char unk08;  // 08
     unsigned char _pad_9[0x1];
-    unsigned char unk0A;  // 0A
+    unsigned char definesPrimaryParent;  // 0A  src: GUESS (low)
 };
 }
 
@@ -69,7 +69,7 @@ namespace {
 // Struct_140af10b0_data_c: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140af10b0_data_c {
     unsigned char _pad_0[0x7C];
-    int unk7C;  // 7C
+    int parentIndex;  // 7C  src: GUESS (medium)
     unsigned char _pad_80[0x4];
     unsigned char unk84;  // 84
 };
@@ -79,9 +79,9 @@ namespace {
 // Struct_140af10b0_data_d: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140af10b0_data_d {
     unsigned char _pad_0[0x78];
-    int unk78;  // 78
+    int primaryParentIndex;  // 78  src: GUESS (medium)
     unsigned char _pad_7C[0xA];
-    unsigned char unk86;  // 86
+    unsigned char hasPrimaryParent;  // 86  src: GUESS (low)
 };
 }
 
@@ -89,7 +89,7 @@ namespace {
 // Struct_140af10b0_cur: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140af10b0_cur {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int timestamp;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140af10b0_cur) == 0xC, "Struct_140af10b0_cur layout");
 }
@@ -100,7 +100,7 @@ namespace {
 // Struct_140af10b0_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140af10b0_a3 {
     unsigned char _pad_0[0xB8];
-    unsigned long long unkB8;  // B8
+    unsigned long long symbolIdMap;  // B8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140af10b0_a3) == 0xC0, "Struct_140af10b0_a3 layout");
 }
@@ -109,7 +109,7 @@ namespace {
 // Struct_140af10b0_rec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140af10b0_rec {
     unsigned char _pad_0[0x85];
-    unsigned char unk85;  // 85
+    unsigned char isGenerator;  // 85  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140af10b0_rec) == 0x86, "Struct_140af10b0_rec layout");
 }
@@ -118,8 +118,8 @@ namespace {
 // Struct_140af10b0_v24: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140af10b0_v24 {
     unsigned char _pad_0[0x18];
-    unsigned long long unk18;           // 18
-    unsigned char unk20;                // 20
+    unsigned long long symbolIdMap;           // 18  src: GUESS (medium)
+    unsigned char usesIdTable;                // 20  src: GUESS (medium)
     unsigned char _pad_21[0x7];
 };
 static_assert(sizeof(Struct_140af10b0_v24) == 0x28, "Struct_140af10b0_v24 layout");
@@ -141,18 +141,18 @@ struct Struct_140af10b0_v59 {
     unsigned char unk4E;  // 4E
     unsigned char _pad_4F[0x1];
     void* keyPtr;                        // 50  src: GUESS (low)
-    void* unk58;                        // 58
-    void* unk60;                        // 60
+    void* nodeClone;                        // 58  src: GUESS (medium)
+    void* behaviorGraph;                        // 60  src: GUESS (medium)
     int unk68;                          // 68
-    int unk6C;                          // 6C
-    int unk70;                          // 70
-    unsigned char unk74;                // 74
+    int parentCount;                          // 6C  src: GUESS (medium)
+    int childCount;                          // 70  src: GUESS (medium)
+    unsigned char firstChildIndex;                // 74  src: GUESS (medium)
     unsigned char _pad_75[0x7];
-    int unk7C;                          // 7C
-    int unk80;                          // 80
+    int parentIndex;                          // 7C  src: GUESS (medium)
+    int consumedCount;                          // 80  src: GUESS (medium)
     unsigned char unk84;                // 84
-    unsigned char unk85;                // 85
-    unsigned char unk86;                // 86
+    unsigned char isGenerator;                // 85  src: GUESS (medium)
+    unsigned char hasPrimaryParent;                // 86  src: GUESS (low)
     unsigned char _pad_87[0x1];
     unsigned char unk88;  // 88
     unsigned char _pad_89[0x7];
@@ -226,7 +226,7 @@ extern "C" __int64 sub_140af10b0(
     if ((unsigned char)((char*)nodeRef)[0x42] == 2) {
         if ((*(unsigned char(__fastcall**)(char*))(*(uint64_t*)nodeRef + 0x98))((char*)nodeRef) &&
             nodeRef->referenceCount == 1) {
-            hkbBehaviorGraph_addSelfClone(((Struct_140af10b0_a2*)(*walkCtx))->unk58, nodeRef);
+            hkbBehaviorGraph_addSelfClone(((Struct_140af10b0_a2*)(*walkCtx))->behaviorGraph, nodeRef);
             hkReferencedObject_AddReference((char*)nodeRef);
         }
     } else if ((int)oldNodeIndex == -1) {
@@ -234,20 +234,20 @@ extern "C" __int64 sub_140af10b0(
         Struct_140af10b0_cur* cur = (Struct_140af10b0_cur*)tls[1];
         if ((uint64_t)cur < tls[3]) {
             *(const char**)cur = "Ttclone";
-            cur->unk08 = __rdtsc();
+            cur->timestamp = __rdtsc();
             tls[1] = (uint64_t)cur + 0x10;
         }
-        nodeRef = (hkReferencedObject*)hkbBehaviorGraph_getOrCreateNodeClone(((Struct_140af10b0_a2*)(*walkCtx))->unk58, keyPtr);
+        nodeRef = (hkReferencedObject*)hkbBehaviorGraph_getOrCreateNodeClone(((Struct_140af10b0_a2*)(*walkCtx))->behaviorGraph, keyPtr);
         unk58 = (char*)nodeRef;
         uint64_t* tls2 = (uint64_t*)TlsGetValue(hkMonitorStream_m_instance);
         Struct_140af10b0_cur* cur2 = (Struct_140af10b0_cur*)tls2[1];
         if ((uint64_t)cur2 < tls2[3]) {
             *(char**)cur2 = str_Et;
-            cur2->unk08 = __rdtsc();
+            cur2->timestamp = __rdtsc();
             tls2[1] = (uint64_t)cur2 + 0x10;
         }
     } else {
-        nodeRef = (hkReferencedObject*)((Struct_140af10b0_nodeInfos_el*)(*nodeInfos))[(int)oldNodeIndex].unk58;
+        nodeRef = (hkReferencedObject*)((Struct_140af10b0_nodeInfos_el*)(*nodeInfos))[(int)oldNodeIndex].nodeClone;
         unk58 = (char*)nodeRef;
     }
 
@@ -258,13 +258,13 @@ extern "C" __int64 sub_140af10b0(
     char* unk60 = (char*)rootNode;
     Struct_140af10b0_v24* eventQueue = (Struct_140af10b0_v24*)walkCtx[3];
     walkCtx[1] = (uint64_t)rootNode;
-    uint64_t unkB8 = rootNode->unkB8;
+    uint64_t unkB8 = rootNode->symbolIdMap;
     if (!eventQueue)
-        eventQueue = (Struct_140af10b0_v24*)*(uint64_t*)&((Struct_140af10b0_a2*)(*walkCtx))->unk80;
+        eventQueue = (Struct_140af10b0_v24*)*(uint64_t*)&((Struct_140af10b0_a2*)(*walkCtx))->eventQueue;
 
     bool isNewNode = true;
-    eventQueue->unk18 = unkB8;
-    eventQueue->unk20 = 1;
+    eventQueue->symbolIdMap = unkB8;
+    eventQueue->usesIdTable = 1;
 
     if ((int)savedOldIndex != -1) {
         if (forceActivate) {
@@ -272,7 +272,7 @@ extern "C" __int64 sub_140af10b0(
             Struct_140af10b0_cur* cur = (Struct_140af10b0_cur*)tls[1];
             if ((uint64_t)cur < tls[3]) {
                 *(const char**)cur = "Ttdeact";
-                cur->unk08 = __rdtsc();
+                cur->timestamp = __rdtsc();
                 tls[1] = (uint64_t)cur + 0x10;
             }
             (*(void(__fastcall**)(char*, uint64_t*))(*(uint64_t*)nodeRef + 0x38))((char*)nodeRef, walkCtx);
@@ -280,7 +280,7 @@ extern "C" __int64 sub_140af10b0(
             Struct_140af10b0_cur* cur2 = (Struct_140af10b0_cur*)tls2[1];
             if ((uint64_t)cur2 < tls2[3]) {
                 *(char**)cur2 = str_Et;
-                cur2->unk08 = __rdtsc();
+                cur2->timestamp = __rdtsc();
                 tls2[1] = (uint64_t)cur2 + 0x10;
             }
         } else {
@@ -294,7 +294,7 @@ extern "C" __int64 sub_140af10b0(
         Struct_140af10b0_cur* cur = (Struct_140af10b0_cur*)tls[1];
         if ((uint64_t)cur < tls[3]) {
             *(const char**)cur = "Ttupdate:activateAndSyncVars";
-            cur->unk08 = __rdtsc();
+            cur->timestamp = __rdtsc();
             tls[1] = (uint64_t)cur + 0x10;
         }
         bool isSet = hkbBindable_copyVariablesToMembers((char*)nodeRef, walkCtx, false);
@@ -305,7 +305,7 @@ extern "C" __int64 sub_140af10b0(
         Struct_140af10b0_cur* cur2 = (Struct_140af10b0_cur*)tls2[1];
         if ((uint64_t)cur2 < tls2[3]) {
             *(char**)cur2 = str_Et;
-            cur2->unk08 = __rdtsc();
+            cur2->timestamp = __rdtsc();
             tls2[1] = (uint64_t)cur2 + 0x10;
         }
     }
@@ -367,15 +367,15 @@ extern "C" __int64 sub_140af10b0(
                 if (childNode) {
                     int childIndex = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(table, childNode, 0xFFFFFFFFFFFFFFFFULL);
                     if (childIndex == -1) {
-                        bool isSet = forceActivate || (childInfo.f1 && ((Struct_140af10b0_data*)((char*)localArr.data + offset))->unk09);
+                        bool isSet = forceActivate || (childInfo.f1 && ((Struct_140af10b0_data*)((char*)localArr.data + offset))->passReactivate);
                         childIndex = sub_140af10b0(childNode, walkCtx, (Struct_140af10b0_a3*)unk60, childIdxArr, nodeInfos, object, recArr, table, isSet);
                     }
                     childIdxBuf[index] = childIndex;
-                    ++((Struct_140af10b0_data_el*)recArr->data)[childIndex].unk6C;
+                    ++((Struct_140af10b0_data_el*)recArr->data)[childIndex].parentCount;
                     bool isSynchronized = childInfo.f3 &&
-                                          ((Struct_140af10b0_data_el*)recArr->data)[childIndex].unk87 &&
-                                          ((Struct_140af10b0_data*)((char*)localArr.data + offset))->unk0B;
-                    ((Struct_140af10b0_data_el*)recArr->data)[childIndex].unk87 = isSynchronized ? 1 : 0;
+                                          ((Struct_140af10b0_data_el*)recArr->data)[childIndex].isSynchronized &&
+                                          ((Struct_140af10b0_data*)((char*)localArr.data + offset))->isSynchronized;
+                    ((Struct_140af10b0_data_el*)recArr->data)[childIndex].isSynchronized = isSynchronized ? 1 : 0;
                     reloadedCurrent = childIdxBuf;
                 } else {
                     reloadedCurrent[index] = -1;
@@ -397,17 +397,17 @@ extern "C" __int64 sub_140af10b0(
     int reloadedOldIndex = savedOldIndex;
     recArr->size = (int)reloadedSize + 1;
     Struct_140af10b0_v59* recEntry = (Struct_140af10b0_v59*)&((Struct_140af10b0_data_el*)recArr->data)[reloadedSize];
-    recEntry->unk58 = unk58;
-    recEntry->unk60 = unk60;
-    recEntry->unk70 = unk70;
+    recEntry->nodeClone = unk58;
+    recEntry->behaviorGraph = unk60;
+    recEntry->childCount = unk70;
     recEntry->keyPtr = keyPtr;
-    recEntry->unk6C = 0;
-    *(uint64_t*)&recEntry->unk74 = 0xFFFFFFFFFFFFFFFFULL;
-    recEntry->unk7C = -1;
+    recEntry->parentCount = 0;
+    *(uint64_t*)&recEntry->firstChildIndex = 0xFFFFFFFFFFFFFFFFULL;
+    recEntry->parentIndex = -1;
     recEntry->unk84 = 0;
-    recEntry->unk85 = unk85;
-    recEntry->unk80 = 0;
-    *(uint32_t*)&recEntry->unk86 = 0x10100;
+    recEntry->isGenerator = unk85;
+    recEntry->consumedCount = 0;
+    *(uint32_t*)&recEntry->hasPrimaryParent = 0x10100;
     recEntry->unk68 = -1;
 
     if (reloadedOldIndex != -1) {
@@ -431,7 +431,7 @@ extern "C" __int64 sub_140af10b0(
     if (unk70 > 0) {
         ArrData* childIndices = childIdxArr;
         __int64 childTotal = savedSize;
-        ((Struct_140af10b0_data_el*)recArr->data)[parentIdx].unk74 = childIndices->size;
+        ((Struct_140af10b0_data_el*)recArr->data)[parentIdx].firstChildIndex = childIndices->size;
         __int64 index = 0;
         if (childTotal > 0) {
             do {
@@ -447,15 +447,15 @@ extern "C" __int64 sub_140af10b0(
                     bool isSet = childInfo.f0 && ((Struct_140af10b0_data_b*)((char*)localArr.data + childOffset))->unk08;
                     __int64 childRecordOffset = 0x90LL * appendedChild;
                     ((Struct_140af10b0_data_c*)((char*)recArr->data + childRecordOffset))->unk84 = isSet ? 1 : 0;
-                    ((Struct_140af10b0_data_c*)((char*)recArr->data + childRecordOffset))->unk7C = parentIdx;
+                    ((Struct_140af10b0_data_c*)((char*)recArr->data + childRecordOffset))->parentIndex = parentIdx;
                 }
-                if (childInfo.f2 && ((Struct_140af10b0_data_b*)((char*)localArr.data + childOffset))->unk0A) {
+                if (childInfo.f2 && ((Struct_140af10b0_data_b*)((char*)localArr.data + childOffset))->definesPrimaryParent) {
                     __int64 parentRecordOffset = 0x90LL * appendedChild;
-                    ((Struct_140af10b0_data_d*)((char*)recArr->data + parentRecordOffset))->unk78 = parentIdx;
-                    ((Struct_140af10b0_data_d*)((char*)recArr->data + parentRecordOffset))->unk86 = 1;
+                    ((Struct_140af10b0_data_d*)((char*)recArr->data + parentRecordOffset))->primaryParentIndex = parentIdx;
+                    ((Struct_140af10b0_data_d*)((char*)recArr->data + parentRecordOffset))->hasPrimaryParent = 1;
                 }
-                if (((Struct_140af10b0_data_el*)recArr->data)[appendedChild].unk78 == -1)
-                    *(int*)&((Struct_140af10b0_data_el*)recArr->data)[appendedChild].unk78 = parentIdx;
+                if (((Struct_140af10b0_data_el*)recArr->data)[appendedChild].primaryParentIndex == -1)
+                    *(int*)&((Struct_140af10b0_data_el*)recArr->data)[appendedChild].primaryParentIndex = parentIdx;
                 ++index;
                 childOffset += 0x10;
             } while (index < childTotal);
@@ -466,7 +466,7 @@ extern "C" __int64 sub_140af10b0(
     // r8 = recArr->data + 0x90*(size-1) live into the call (e.g. 0x140adc030 writes [r8+0x40]/[r8+0x48]); Hex-Rays
     // printed two arguments and ours left r8 stale (swap run: write AV at 0x48 inside 0x140adc030).
     Struct_140af10b0_rec* rec = (Struct_140af10b0_rec*)&((Struct_140af10b0_data_el*)recArr->data)[(recArr->size - 1)];
-    if (rec->unk85)
+    if (rec->isGenerator)
         (*(void(__fastcall**)(char*, uint64_t*, char*))(*(uint64_t*)unk58 + 0xC8))(unk58, walkCtx, (char*)rec);
 
     hkMemoryRouter* lifo3 = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);

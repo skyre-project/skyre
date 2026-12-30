@@ -77,7 +77,7 @@ namespace {
 // Struct_140be94d0_queuedRecord_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140be94d0_queuedRecord_2 {
     unsigned char _pad_0[0x4];
-    unsigned char unk04[0x4];  // 04  src: SHAPE (embedded object: address only)
+    unsigned char fileKey[0x4];  // 04  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140be94d0_queuedRecord_2) == 0x8, "Struct_140be94d0_queuedRecord_2 layout");
 }
@@ -96,14 +96,14 @@ namespace {
 struct Struct_140be94d0_p {
     unsigned char _pad_0[0x20];
     unsigned char currentAnimation[0x8];           // 20  src: SHAPE (embedded object: address only)
-    unsigned int unk28;                 // 28
-    unsigned int unk2C;                 // 2C
-    unsigned int unk30;                 // 30
+    unsigned int currentKeyLow;                 // 28  src: GUESS (medium)
+    unsigned int currentKeyHigh;                 // 2C  src: GUESS (medium)
+    unsigned int currentKeyExtra;                 // 30  src: GUESS (medium)
     unsigned char _pad_34[0x4];
     unsigned char queuedAnimations[0x10];          // 38  src: SHAPE (embedded object: address only)
-    unsigned char unk48[0x8];           // 48  src: SHAPE (embedded object: address only)
+    unsigned char queuedSize[0x8];           // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char loadedAnimations[0x10];          // 50  src: SHAPE (embedded object: address only)
-    unsigned char unk60[0x8];           // 60  src: SHAPE (embedded object: address only)
+    unsigned char loadedCount[0x8];           // 60  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140be94d0_p) == 0x68, "Struct_140be94d0_p layout");
 }
@@ -113,7 +113,7 @@ namespace {
 struct Struct_140be94d0_queuedRecord {
     int tailType;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x8];
-    unsigned int unk0C;  // 0C
+    unsigned int extraKey;  // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140be94d0_queuedRecord) == 0x10, "Struct_140be94d0_queuedRecord layout");
 }
@@ -122,7 +122,7 @@ namespace {
 // Struct_140be94d0_result: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140be94d0_result {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int stateFlags;  // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140be94d0_result) == 0x10, "Struct_140be94d0_result layout");
 }
@@ -269,11 +269,11 @@ struct Entry24 {
 namespace {
 // Struct_140be94d0_slot: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140be94d0_slot {
-    long long unk00;                    // 00
-    unsigned int unk08;                 // 08
-    unsigned int unk0C;                 // 0C
-    unsigned int unk10;                 // 10
-    unsigned short unk14;               // 14
+    long long animation;                    // 00  src: GUESS (medium)
+    unsigned int keyLow;                 // 08  src: GUESS (medium)
+    unsigned int keyHigh;                 // 0C  src: GUESS (medium)
+    unsigned int keyExtra;                 // 10  src: GUESS (medium)
+    unsigned short counter;               // 14  src: GUESS (medium)
     unsigned char _pad_16[0x2];
 };
 static_assert(sizeof(Struct_140be94d0_slot) == 0x18, "Struct_140be94d0_slot layout");
@@ -772,7 +772,7 @@ long long AnimationFileManagerSingleton::ProcessQueuedAnimations() {
     Struct_140be94d0_p* p = (Struct_140be94d0_p*)this;  // src: GUESS (medium) base pointer for raw field offsets
     Struct_140be94d0_result* result = (Struct_140be94d0_result*)*(long long*)&self->currentAnimation.unk00;  // src: GUESS (medium) current record handle
     if (result) {
-        unsigned flagBits = (result->unk0C & 0x70000000u) + 0xD0000000u;  // src: GUESS (low)
+        unsigned flagBits = (result->stateFlags & 0x70000000u) + 0xD0000000u;  // src: GUESS (low)
         if ((flagBits & 0xEFFFFFFFu) != 0)
             return tag.old;
     }
@@ -780,18 +780,18 @@ long long AnimationFileManagerSingleton::ProcessQueuedAnimations() {
         long long functor[2];  // src: GUESS (medium) allocator functor for the array
         functor[0] = (long long)vtbl_1417e16e8;
         functor[1] = (long long)&p->loadedAnimations;
-        unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&p->unk60, (IAllocatorFunctor*)functor,  // src: GUESS (low) new slot index
+        unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&p->loadedCount, (IAllocatorFunctor*)functor,  // src: GUESS (low) new slot index
                                                      self->loadedAnimations.capacity, 0x18);
         result = (Struct_140be94d0_result*)(int)idx;
         if (idx != 0xFFFFFFFFu) {
             char* arr = (char*)self->loadedAnimations.data;  // src: GUESS (medium)
             Struct_140be94d0_slot* slot = ARRAY_ELEMENT(Struct_140be94d0_slot, arr, (unsigned)idx);  // src: GUESS (medium) new loaded record
-            slot->unk00 = (long long)self->currentAnimation.unk00;
+            slot->animation = (long long)self->currentAnimation.unk00;
             self->currentAnimation.unk00 = nullptr;
-            slot->unk08 = p->unk28;
-            slot->unk0C = p->unk2C;
-            slot->unk10 = p->unk30;
-            slot->unk14 = self->currentAnimation.counter;
+            slot->keyLow = p->currentKeyLow;
+            slot->keyHigh = p->currentKeyHigh;
+            slot->keyExtra = p->currentKeyExtra;
+            slot->counter = self->currentAnimation.counter;
         }
     }
     Key12 key;  // src: GUESS (medium) {id64, extra32} key popped from the queue
@@ -805,10 +805,10 @@ long long AnimationFileManagerSingleton::ProcessQueuedAnimations() {
             break;
         Struct_140be94d0_queuedRecord* queuedRecord = (Struct_140be94d0_queuedRecord*)self->queuedAnimations.data;  // src: GUESS (high) first queued entry
         tailType = queuedRecord->tailType;
-        key.extra = queuedRecord->unk0C;
-        key.id = *(long long*)((Struct_140be94d0_queuedRecord_2*)queuedRecord)->unk04;
+        key.extra = queuedRecord->extraKey;
+        key.id = *(long long*)((Struct_140be94d0_queuedRecord_2*)queuedRecord)->fileKey;
         if (queuedCount == 1) {
-            BSTArrayBase_MoveItems(&p->unk48, (char*)queuedRecord, 0, 1, 0, 0x10);
+            BSTArrayBase_MoveItems(&p->queuedSize, (char*)queuedRecord, 0, 1, 0, 0x10);
             --*(int*)&self->queuedAnimations.size;
         } else {
             MemSwapViaTemp(queuedRecord, ARRAY_ELEMENT(Struct_140be94d0_queuedRecord_el, queuedRecord, (queuedCount - 1)), Src, 0x10u);
@@ -817,16 +817,16 @@ long long AnimationFileManagerSingleton::ProcessQueuedAnimations() {
         }
         result = (Struct_140be94d0_result*)key.extra;
         if (self->currentAnimation.unk00) {
-            if (p->unk30 == key.extra) {
+            if (p->currentKeyExtra == key.extra) {
                 result = (Struct_140be94d0_result*)(unsigned)key.id;
-                if (*(long long*)&p->unk28 == key.id)
+                if (*(long long*)&p->currentKeyLow == key.id)
                     ++self->currentAnimation.counter;
             }
         } else {
-            p->unk30 = key.extra;
+            p->currentKeyExtra = key.extra;
             int hi = key.id >> 32;  // src: GUESS (medium) high half of id
-            p->unk28 = key.id;
-            p->unk2C = hi;
+            p->currentKeyLow = key.id;
+            p->currentKeyHigh = hi;
             self->currentAnimation.counter = tailType;
             result = (Struct_140be94d0_result*)BShkbHkxDB_Request_c5230(&key.id, (long long*)&p->currentAnimation, 0, 0, (long long)g_AnimationFileManager_UpdateKeyedRecord_data);
         }

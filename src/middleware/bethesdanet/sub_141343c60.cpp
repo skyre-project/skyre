@@ -66,45 +66,45 @@ struct Struct_141343c60_request {
     unsigned char _pad_10[0x110];
     void** unk120;  // 120 embedded object (vtable only)
     unsigned char _pad_128[0x38];
-    volatile char unk160;               // 160
-    volatile char unk161;               // 161
+    volatile char isFinished;               // 160  src: GUESS (medium)
+    volatile char hasReportedError;               // 161  src: GUESS (medium)
     unsigned char _pad_162[0x6];
-    void** unk168;  // 168 owner object
+    void** owner;  // 168 owner object  src: GUESS (medium)
     unsigned char _pad_170[0x20];
     unsigned long long unk190;          // 190
-    unsigned char unk198[0x70];         // 198 completion queue
-    volatile long unk208;               // 208  // src: GUESS (confidence: medium) (state)
-    unsigned int unk20C;                // 20C
-    char* unk210;                       // 210
-    char* unk218;                       // 218
+    unsigned char completionQueue[0x70];         // 198 completion queue  src: GUESS (medium)
+    volatile long state;               // 208  // src: GUESS (confidence: medium) (state); name src: GUESS (medium)
+    unsigned int resultKind;                // 20C  src: GUESS (low)
+    char* headersBegin;                       // 210  src: GUESS (medium)
+    char* headersEnd;                       // 218  src: GUESS (medium)
     unsigned char _pad_220[0x10];
-    char unk230[0xFA0];                 // 230 inline buffer
-    char* unk11D0;                      // 11D0
-    char* unk11D8;                      // 11D8
+    char headersInline[0xFA0];                 // 230 inline buffer  src: GUESS (medium)
+    char* contentBegin;                      // 11D0  src: GUESS (medium)
+    char* contentEnd;                      // 11D8  src: GUESS (medium)
     unsigned char _pad_11E0[0x8];
     unsigned long long contentLength;         // 11E8  src: GUESS (low)
-    char unk11F0[0x1FA8];               // 11F0 inline buffer
+    char contentInline[0x1FA8];               // 11F0 inline buffer  src: GUESS (medium)
     unsigned int unk3198;               // 3198
-    unsigned int unk319C;               // 319C  // src: GUESS (confidence: medium) (Windows error number)
+    unsigned int windowsError;               // 319C  // src: GUESS (confidence: medium) (Windows error number); name src: GUESS (medium)
     unsigned char _pad_31A0[0x1];
     unsigned char unk31A1;              // 31A1
-    volatile char unk31A2;              // 31A2  // src: GUESS (confidence: medium) (an answer is waiting)
+    volatile char isCompletionPending;              // 31A2  // src: GUESS (confidence: medium) (an answer is waiting); name src: GUESS (medium)
     unsigned char _pad_31A3[0x5];
 };
 static_assert(offsetof(Struct_141343c60_request, unk120) == 0x120, "layout");
-static_assert(offsetof(Struct_141343c60_request, unk160) == 0x160, "layout");
-static_assert(offsetof(Struct_141343c60_request, unk168) == 0x168, "layout");
+static_assert(offsetof(Struct_141343c60_request, isFinished) == 0x160, "layout");
+static_assert(offsetof(Struct_141343c60_request, owner) == 0x168, "layout");
 static_assert(offsetof(Struct_141343c60_request, unk190) == 0x190, "layout");
-static_assert(offsetof(Struct_141343c60_request, unk198) == 0x198, "layout");
-static_assert(offsetof(Struct_141343c60_request, unk208) == 0x208, "layout");
-static_assert(offsetof(Struct_141343c60_request, unk210) == 0x210, "layout");
-static_assert(offsetof(Struct_141343c60_request, unk230) == 0x230, "layout");
-static_assert(offsetof(Struct_141343c60_request, unk11D0) == 0x11D0, "layout");
+static_assert(offsetof(Struct_141343c60_request, completionQueue) == 0x198, "layout");
+static_assert(offsetof(Struct_141343c60_request, state) == 0x208, "layout");
+static_assert(offsetof(Struct_141343c60_request, headersBegin) == 0x210, "layout");
+static_assert(offsetof(Struct_141343c60_request, headersInline) == 0x230, "layout");
+static_assert(offsetof(Struct_141343c60_request, contentBegin) == 0x11D0, "layout");
 static_assert(offsetof(Struct_141343c60_request, contentLength) == 0x11E8, "layout");
-static_assert(offsetof(Struct_141343c60_request, unk11F0) == 0x11F0, "layout");
+static_assert(offsetof(Struct_141343c60_request, contentInline) == 0x11F0, "layout");
 static_assert(offsetof(Struct_141343c60_request, unk3198) == 0x3198, "layout");
 static_assert(offsetof(Struct_141343c60_request, unk31A1) == 0x31A1, "layout");
-static_assert(offsetof(Struct_141343c60_request, unk31A2) == 0x31A2, "layout");
+static_assert(offsetof(Struct_141343c60_request, isCompletionPending) == 0x31A2, "layout");
 static_assert(sizeof(Struct_141343c60_request) == 0x31A8, "layout");
 
 }  // namespace
@@ -181,26 +181,26 @@ __forceinline void DestroyResponse(Struct_141343c60_response* response) {
 
 extern "C" void sub_141343c60(Struct_141343c60_request* self /* src: GUESS (medium) */) {
     if (!self->unk31A1) {
-        if (self->unk319C && !self->unk8)
-            Report(self, ErrorFromWindows(self->unk319C));
+        if (self->windowsError && !self->unk8)
+            Report(self, ErrorFromWindows(self->windowsError));
         if (self->unk8) {
             unsigned long long error = self->unk8;
-            if (_InterlockedExchange8(&self->unk161, 1))
+            if (_InterlockedExchange8(&self->hasReportedError, 1))
                 return;
             Struct_141343c60_callback done;
-            ((void (*)(void*, Struct_141343c60_callback*, unsigned long long))(*(void***)self->unk168)[0x20 / 8])(self->unk168, &done, error);
+            ((void (*)(void*, Struct_141343c60_callback*, unsigned long long))(*(void***)self->owner)[0x20 / 8])(self->owner, &done, error);
             Report(self, error);
-            bnet_JobQueueSet_Push_dd9e0(self->unk198, &done);
+            bnet_JobQueueSet_Push_dd9e0(self->completionQueue, &done);
             RunCallback(&done);
             return;
         }
     }
 
-    if (self->unk208 == 2) {
+    if (self->state == 2) {
         Report(self, 0x200000000000BULL);
         return;
     }
-    if (!_InterlockedExchange8(&self->unk31A2, 0))
+    if (!_InterlockedExchange8(&self->isCompletionPending, 0))
         return;
 
     Struct_141343c60_lock* lock = bnet_GetNetwork_B618_dd780();
@@ -208,7 +208,7 @@ extern "C" void sub_141343c60(Struct_141343c60_request* self /* src: GUESS (medi
     if (locked)
         lock->unk20 = lock->unk10;
     if (!locked) {
-        _InterlockedExchange8(&self->unk31A2, 1);
+        _InterlockedExchange8(&self->isCompletionPending, 1);
         return;
     }
 
@@ -220,18 +220,18 @@ extern "C" void sub_141343c60(Struct_141343c60_request* self /* src: GUESS (medi
     done.context = nullptr;
     done.fn = nullptr;
 
-    if (self->unk20C == 3) {
+    if (self->resultKind == 3) {
         Struct_141343c60_lock* arena = lock;
         unsigned long long contentLength = self->contentLength;
-        const char* content = DataOrInline(self->unk11D0, self->unk11D8, self->unk11F0);
-        const char* headers = DataOrInline(self->unk210, self->unk218, self->unk230);
+        const char* content = DataOrInline(self->contentBegin, self->contentEnd, self->contentInline);
+        const char* headers = DataOrInline(self->headersBegin, self->headersEnd, self->headersInline);
         long long number = ((long long (*)(void*))self->unk120[0x10 / 8])(&self->unk120);
         Struct_141343c60_response response;
         HttpResponse_ctor(&response, number, headers, content, contentLength, &arena);
-        char* owner = (char*)self->unk168;
+        char* owner = (char*)self->owner;
         bnet_HttpResponse_Log(&response, owner + 0x21bc8, owner + 0x21db0);
         if (sub_1413e2380(&response))
-            bnet_LogNetworkError(&response, self->unk168);
+            bnet_LogNetworkError(&response, self->owner);
         bnet_WinHttpTransport_CloseRequestHandle(self);
         Struct_141343c60_callback temp;
         TakeCallback(&done, sub_1413dca90(self, &temp, &shared, &response), &temp);
@@ -242,12 +242,12 @@ extern "C" void sub_141343c60(Struct_141343c60_request* self /* src: GUESS (medi
     }
 
     if (!self->unk190) {
-        _InterlockedExchange(&self->unk208, 4);
-        bnet_JobQueueSet_Push_dd9e0(self->unk198, &done);
-        _InterlockedExchange8(&self->unk160, 1);
+        _InterlockedExchange(&self->state, 4);
+        bnet_JobQueueSet_Push_dd9e0(self->completionQueue, &done);
+        _InterlockedExchange8(&self->isFinished, 1);
     } else {
-        _InterlockedExchange(&self->unk208, 0);
-        bnet_JobQueueSet_Push_dd9e0(self->unk198, &done);
+        _InterlockedExchange(&self->state, 0);
+        bnet_JobQueueSet_Push_dd9e0(self->completionQueue, &done);
     }
     RunCallback(&done);
     ReleaseShared(&shared);

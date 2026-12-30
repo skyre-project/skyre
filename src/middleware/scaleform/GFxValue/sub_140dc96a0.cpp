@@ -19,7 +19,7 @@ namespace {
 // Struct_140dc96a0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dc96a0_obj {
     unsigned char _pad_0[0x20];
-    long long unk20;  // 20
+    long long objectInterface;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dc96a0_obj) == 0x28, "Struct_140dc96a0_obj layout");
 }
@@ -28,22 +28,22 @@ namespace {
 // Struct_140dc96a0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140dc96a0_a1 {
     unsigned char _pad_0[0x48];
-    unsigned char unk48[0x18];          // 48  src: SHAPE (embedded object: address only)
-    unsigned long long unk60;           // 60
+    unsigned char textFormat[0x18];          // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned long long url;           // 60  src: GUESS (medium)
     unsigned char _pad_68[0x18];
-    unsigned int unk80;                 // 80
-    unsigned short unk84;               // 84
-    unsigned short unk86;               // 86
-    unsigned char unk88;                // 88
+    unsigned int color;                 // 80  src: GUESS (medium)
+    unsigned short letterSpacing;               // 84  src: GUESS (medium)
+    unsigned short fontSize;               // 86  src: GUESS (medium)
+    unsigned char styleFlags;                // 88  src: GUESS (medium)
     unsigned char _pad_89[0x1];
-    unsigned short unk8A;  // 8A
+    unsigned short presentMask;  // 8A  src: GUESS (medium)
     unsigned char _pad_8C[0x4];
-    unsigned char unk90[0x10];          // 90  src: SHAPE (embedded object: address only)
-    unsigned short unkA0;               // A0
-    unsigned short unkA2;               // A2
-    unsigned short unkA4;               // A4
-    unsigned short unkA6;               // A6
-    unsigned short unkA8;               // A8
+    unsigned char paragraphFormat[0x10];          // 90  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned short blockIndent;               // A0  src: GUESS (medium)
+    unsigned short indent;               // A2  src: GUESS (medium)
+    unsigned short leading;               // A4  src: GUESS (medium)
+    unsigned short leftMargin;               // A6  src: GUESS (medium)
+    unsigned short rightMargin;               // A8  src: GUESS (medium)
     unsigned short flags;               // AA  src: GUESS (low)
     unsigned char _pad_AC[0x4];
 };
@@ -53,7 +53,7 @@ static_assert(sizeof(Struct_140dc96a0_a1) == 0xB0, "Struct_140dc96a0_a1 layout")
 namespace {
 // Struct_140dc96a0_a4: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140dc96a0_a4 {
-    char unk00;  // 00
+    char T;  // 00  src: GUESS (low) (field of GASValue)
     unsigned char _pad_1[0x7];
 };
 static_assert(sizeof(Struct_140dc96a0_a4) == 0x8, "Struct_140dc96a0_a4 layout");
@@ -75,7 +75,7 @@ namespace {
 struct Struct_140dc96a0_strObj {
     long long alignStr;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
-    int unk10;  // 10
+    int RefCount;  // 10  src: GUESS (low) (field of GASStringNode)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140dc96a0_strObj) == 0x18, "Struct_140dc96a0_strObj layout");
@@ -154,11 +154,11 @@ extern "C" unsigned int sub_140dc96a0(Struct_140dc96a0_a1* formatObject /* src: 
                 stagedValue.type = 1;
             }
         }
-        if (--strObj->unk10 == 0) {
+        if (--strObj->RefCount == 0) {
             GASStringNode_ReleaseNode((Obj*)strObj);
         }
     } else if (strcmp(propName, "blockIndent") == 0) {
-        uint8_t t = src->unk00;
+        uint8_t t = src->T;
         if (t > 1 && t != 10) {
             int val = GASValue_ToInt32((Val*)src, (char*)env);
             if (stagedValue.type >= 5) {
@@ -172,27 +172,27 @@ extern "C" unsigned int sub_140dc96a0(Struct_140dc96a0_a1* formatObject /* src: 
                 clamped = val;
             }
             formatObject->flags |= 2u;
-            formatObject->unkA0 = clamped;
+            formatObject->blockIndent = clamped;
         } else {
-            formatObject->unkA0 = 0;
+            formatObject->blockIndent = 0;
             formatObject->flags &= 0xFFFDu;
             goto clear_v81_to_null;
         }
     } else if (strcmp(propName, "bold") == 0) {
-        uint8_t t = src->unk00;
+        uint8_t t = src->T;
         if (t > 1 && t != 10) {
             bool b = GASValue_ToBool((char*)src, (long long)env);
             GASValue_DropRefs(&stagedValue.type);
             stagedValue.type = 2;
             stagedValue.b = b;
-            GFxTextFormat_SetEnabled((char*)&formatObject->unk48, b);
+            GFxTextFormat_SetEnabled((char*)&formatObject->textFormat, b);
         } else {
-            formatObject->unk88 &= 0xFEu;
-            formatObject->unk8A &= 0xFFEFu;
+            formatObject->styleFlags &= 0xFEu;
+            formatObject->presentMask &= 0xFFEFu;
             goto clear_v81_to_null;
         }
     } else if (strcmp(propName, "bullet") == 0) {
-        uint8_t t = src->unk00;
+        uint8_t t = src->T;
         if (t > 1 && t != 10) {
             bool b = GASValue_ToBool((char*)src, (long long)env);
             GASValue_DropRefs(&stagedValue.type);
@@ -208,24 +208,24 @@ extern "C" unsigned int sub_140dc96a0(Struct_140dc96a0_a1* formatObject /* src: 
             goto clear_v81_to_null;
         }
     } else if (strcmp(propName, "color") == 0) {
-        uint8_t t = src->unk00;
+        uint8_t t = src->T;
         if (t > 1 && t != 10) {
             int val = GASValue_ToInt32((Val*)src, (char*)env);
             if (stagedValue.type >= 5) {
                 GASValue_DropRefs(&stagedValue.type);
             }
-            formatObject->unk80 &= 0xFF000000u;
+            formatObject->color &= 0xFF000000u;
             stagedValue.type = 3;
-            formatObject->unk80 |= (uint32_t)(val & 0xFFFFFF);
-            formatObject->unk8A |= 1u;
+            formatObject->color |= (uint32_t)(val & 0xFFFFFF);
+            formatObject->presentMask |= 1u;
             stagedValue.num = (double)(uint32_t)val;
         } else {
-            formatObject->unk80 = 0xFF000000u;
-            formatObject->unk8A &= 0xFFFEu;
+            formatObject->color = 0xFF000000u;
+            formatObject->presentMask &= 0xFFFEu;
             goto clear_v81_to_null;
         }
     } else if (strcmp(propName, "font") == 0) {
-        uint8_t t = src->unk00;
+        uint8_t t = src->T;
         if (t > 1 && t != 10) {
             GASValue_ToStringImpl((char*)src, (long long*)&strObj, (long long)env, -1, 0);
             if (stagedValue.type >= 5) {
@@ -233,17 +233,17 @@ extern "C" unsigned int sub_140dc96a0(Struct_140dc96a0_a1* formatObject /* src: 
             }
             stagedValue.type = 5;
             stagedValue.str = (long long*)strObj;
-            ++strObj->unk10;
-            GFxTextFormat_SetFontList_003e0((char*)&formatObject->unk48, (const char*)strObj->alignStr, ~0ULL);
-            if (--strObj->unk10 == 0) {
+            ++strObj->RefCount;
+            GFxTextFormat_SetFontList_003e0((char*)&formatObject->textFormat, (const char*)strObj->alignStr, ~0ULL);
+            if (--strObj->RefCount == 0) {
                 GASStringNode_ReleaseNode((Obj*)strObj);
             }
         } else {
-            formatObject->unk8A &= 0xEFFBu;
+            formatObject->presentMask &= 0xEFFBu;
             goto clear_v81_to_null;
         }
     } else if (strcmp(propName, "indent") == 0) {
-        uint8_t t = src->unk00;
+        uint8_t t = src->T;
         if (t > 1 && t != 10) {
             int val = GASValue_ToInt32((Val*)src, (char*)env);
             if (stagedValue.type >= 5) {
@@ -257,27 +257,27 @@ extern "C" unsigned int sub_140dc96a0(Struct_140dc96a0_a1* formatObject /* src: 
                 if (val > 720) clamped = 720;
             }
             formatObject->flags |= 4u;
-            formatObject->unkA2 = clamped;
+            formatObject->indent = clamped;
         } else {
-            formatObject->unkA2 = 0;
+            formatObject->indent = 0;
             formatObject->flags &= 0xFFFBu;
             goto clear_v81_to_null;
         }
     } else if (strcmp(propName, "italic") == 0) {
-        uint8_t t = src->unk00;
+        uint8_t t = src->T;
         if (t > 1 && t != 10) {
             bool b = GASValue_ToBool((char*)src, (long long)env);
             GASValue_DropRefs(&stagedValue.type);
             stagedValue.type = 2;
             stagedValue.b = b;
-            GFxTextFormat_SetItalic((char*)&formatObject->unk48, b);
+            GFxTextFormat_SetItalic((char*)&formatObject->textFormat, b);
         } else {
-            formatObject->unk88 &= 0xFDu;
-            formatObject->unk8A &= 0xFFDFu;
+            formatObject->styleFlags &= 0xFDu;
+            formatObject->presentMask &= 0xFFDFu;
             goto clear_v81_to_null;
         }
     } else if (strcmp(propName, "leading") == 0) {
-        uint8_t t = src->unk00;
+        uint8_t t = src->T;
         if (t > 1 && t != 10) {
             int val = GASValue_ToInt32((Val*)src, (char*)env);
             if (stagedValue.type >= 5) {
@@ -291,14 +291,14 @@ extern "C" unsigned int sub_140dc96a0(Struct_140dc96a0_a1* formatObject /* src: 
                 if (val > 720) clamped = 720;
             }
             formatObject->flags |= 8u;
-            formatObject->unkA4 = clamped;
+            formatObject->leading = clamped;
         } else {
-            formatObject->unkA4 = 0;
+            formatObject->leading = 0;
             formatObject->flags &= 0xFFF7u;
             goto clear_v81_to_null;
         }
     } else if (strcmp(propName, "leftMargin") == 0) {
-        uint8_t t = src->unk00;
+        uint8_t t = src->T;
         if (t > 1 && t != 10) {
             int val = GASValue_ToInt32((Val*)src, (char*)env);
             if (stagedValue.type >= 5) {
@@ -312,14 +312,14 @@ extern "C" unsigned int sub_140dc96a0(Struct_140dc96a0_a1* formatObject /* src: 
                 clamped = val;
             }
             formatObject->flags |= 0x10u;
-            formatObject->unkA6 = clamped;
+            formatObject->leftMargin = clamped;
         } else {
-            formatObject->unkA6 = 0;
+            formatObject->leftMargin = 0;
             formatObject->flags &= 0xFFEFu;
             goto clear_v81_to_null;
         }
     } else if (strcmp(propName, "rightMargin") == 0) {
-        uint8_t t = src->unk00;
+        uint8_t t = src->T;
         if (t > 1 && t != 10) {
             int val = GASValue_ToInt32((Val*)src, (char*)env);
             if (stagedValue.type >= 5) {
@@ -333,14 +333,14 @@ extern "C" unsigned int sub_140dc96a0(Struct_140dc96a0_a1* formatObject /* src: 
                 clamped = val;
             }
             formatObject->flags |= 0x20u;
-            formatObject->unkA8 = clamped;
+            formatObject->rightMargin = clamped;
         } else {
-            formatObject->unkA8 = 0;
+            formatObject->rightMargin = 0;
             formatObject->flags &= 0xFFDFu;
             goto clear_v81_to_null;
         }
     } else if (strcmp(propName, "size") == 0) {
-        uint8_t t = src->unk00;
+        uint8_t t = src->T;
         if (t > 1 && t != 10) {
             int val = GASValue_ToInt32((Val*)src, (char*)env);
             if (stagedValue.type >= 5) {
@@ -350,27 +350,27 @@ extern "C" unsigned int sub_140dc96a0(Struct_140dc96a0_a1* formatObject /* src: 
             stagedValue.num = val;
             if (val >= 0) {
                 if (val < 128) {
-                    GFxTextFormat_SetFontSize((char*)&formatObject->unk48, val);
+                    GFxTextFormat_SetFontSize((char*)&formatObject->textFormat, val);
                 } else {
-                    GFxTextFormat_SetFontSize((char*)&formatObject->unk48, 127.0f);
+                    GFxTextFormat_SetFontSize((char*)&formatObject->textFormat, 127.0f);
                 }
             }
         } else {
-            formatObject->unk86 = 0;
-            formatObject->unk8A &= 0xFFF7u;
+            formatObject->fontSize = 0;
+            formatObject->presentMask &= 0xFFF7u;
             goto clear_v81_to_null;
         }
     } else if (strcmp(propName, "tabStops") == 0) {
-        uint8_t t = src->unk00;
+        uint8_t t = src->T;
         if (t <= 1 || t == 10) {
-            GFxTextParagraphFormat_FreeTabStops((char*)&formatObject->unk90);
+            GFxTextParagraphFormat_FreeTabStops((char*)&formatObject->paragraphFormat);
             formatObject->flags &= 0xFFBFu;
             goto clear_v81_to_null;
         } else if (t == 6) {
             Struct_140dc96a0_obj* obj = (Struct_140dc96a0_obj*)GASValue_ToObject((char*)src, (long long*)env);
-            if ((*(unsigned int (**)(long long))(obj->unk20 + 0x10))((long long)&obj->unk20) == 7) {
+            if ((*(unsigned int (**)(long long))(obj->objectInterface + 0x10))((long long)&obj->objectInterface) == 7) {
                 Struct_140dc96a0_arrObj* arrObj = (Struct_140dc96a0_arrObj*)GASValue_ToObject((char*)src, (long long*)env);
-                char* tabStops = (char*)&formatObject->unk90;
+                char* tabStops = (char*)&formatObject->paragraphFormat;
                 GFxTextParagraphFormat_AllocTabStops(tabStops, arrObj->count);
                 formatObject->flags |= 0x40u;
                 int count = arrObj->count;
@@ -392,20 +392,20 @@ extern "C" unsigned int sub_140dc96a0(Struct_140dc96a0_a1* formatObject /* src: 
             }
         }
     } else if (strcmp(propName, "underline") == 0) {
-        uint8_t t = src->unk00;
+        uint8_t t = src->T;
         if (t > 1 && t != 10) {
             bool b = GASValue_ToBool((char*)src, (long long)env);
             GASValue_DropRefs(&stagedValue.type);
             stagedValue.type = 2;
             stagedValue.b = b;
-            GFxTextFormat_SetUnderline((char*)&formatObject->unk48, b);
+            GFxTextFormat_SetUnderline((char*)&formatObject->textFormat, b);
         } else {
-            formatObject->unk88 &= 0xFBu;
-            formatObject->unk8A &= 0xFFBFu;
+            formatObject->styleFlags &= 0xFBu;
+            formatObject->presentMask &= 0xFFBFu;
             goto clear_v81_to_null;
         }
     } else if (strcmp(propName, "url") == 0) {
-        uint8_t t = src->unk00;
+        uint8_t t = src->T;
         if (t > 1 && t != 10) {
             GASValue_ToStringImpl((char*)src, (long long*)&strObj, (long long)env, -1, 0);
             if (stagedValue.type >= 5) {
@@ -413,20 +413,20 @@ extern "C" unsigned int sub_140dc96a0(Struct_140dc96a0_a1* formatObject /* src: 
             }
             stagedValue.type = 5;
             stagedValue.str = (long long*)strObj;
-            ++strObj->unk10;
-            GFxTextFormat_SetUrl_009d0((char*)&formatObject->unk48, (const char*)strObj->alignStr, ~0ULL);
-            if (--strObj->unk10 == 0) {
+            ++strObj->RefCount;
+            GFxTextFormat_SetUrl_009d0((char*)&formatObject->textFormat, (const char*)strObj->alignStr, ~0ULL);
+            if (--strObj->RefCount == 0) {
                 GASStringNode_ReleaseNode((Obj*)strObj);
             }
         } else {
-            GString_Clear(&formatObject->unk60);
-            formatObject->unk8A &= 0xFEFFu;
+            GString_Clear(&formatObject->url);
+            formatObject->presentMask &= 0xFEFFu;
             goto clear_v81_to_null;
         }
     } else {
         if (env->StringContext_SWFVersion >= 8) {
             if (strcmp(propName, "letterSpacing") == 0) {
-                uint8_t t = src->unk00;
+                uint8_t t = src->T;
                 if (t > 1 && t != 10) {
                     int val = GASValue_ToInt32((Val*)src, (char*)env);
                     if (stagedValue.type >= 5) {
@@ -439,25 +439,25 @@ extern "C" unsigned int sub_140dc96a0(Struct_140dc96a0_a1* formatObject /* src: 
                         clamped = val;
                         if (val > 720) clamped = 720;
                     }
-                    formatObject->unk8A |= 2u;
-                    formatObject->unk84 = (uint16_t)(int)((float)clamped * 20.0f);
+                    formatObject->presentMask |= 2u;
+                    formatObject->letterSpacing = (uint16_t)(int)((float)clamped * 20.0f);
                 } else {
-                    formatObject->unk84 = 0;
-                    formatObject->unk8A &= 0xFFFDu;
+                    formatObject->letterSpacing = 0;
+                    formatObject->presentMask &= 0xFFFDu;
                     GASValue_DropRefs(&stagedValue.type);
                     stagedValue.type = 1;
                 }
             } else if (strcmp(propName, "kerning") == 0) {
-                uint8_t t = src->unk00;
+                uint8_t t = src->T;
                 if (t > 1 && t != 10) {
                     bool b = GASValue_ToBool((char*)src, (long long)env);
                     GASValue_DropRefs(&stagedValue.type);
                     stagedValue.type = 2;
                     stagedValue.b = b;
-                    GFxTextFormat_SetKerning((char*)&formatObject->unk48, b);
+                    GFxTextFormat_SetKerning((char*)&formatObject->textFormat, b);
                 } else {
-                    formatObject->unk88 &= 0xF7u;
-                    formatObject->unk8A &= 0xFF7Fu;
+                    formatObject->styleFlags &= 0xF7u;
+                    formatObject->presentMask &= 0xFF7Fu;
                     GASValue_DropRefs(&stagedValue.type);
                     stagedValue.type = 1;
                 }
@@ -465,7 +465,7 @@ extern "C" unsigned int sub_140dc96a0(Struct_140dc96a0_a1* formatObject /* src: 
         }
         if (*(uint8_t*)&((Struct_GASEnvironment_StringContext_pContext*)(*(int64_t*)&env->StringContext_pContext))->unk558 == 1) {
             if (strcmp(*(const char**)propertyName->pNode, "alpha") == 0) {
-                uint8_t t = src->unk00;
+                uint8_t t = src->T;
                 if (t > 1 && t != 10) {
                     int val = GASValue_ToInt32((Val*)src, (char*)env);
                     if (stagedValue.type >= 5) {
@@ -478,13 +478,13 @@ extern "C" unsigned int sub_140dc96a0(Struct_140dc96a0_a1* formatObject /* src: 
                         if (val > 100) val = 100;
                         clamped = val;
                     }
-                    formatObject->unk80 &= 0xFFFFFFu;
+                    formatObject->color &= 0xFFFFFFu;
                     uint8_t alphaByte = (uint8_t)(int)((double)clamped * 255.0 / 100.0);
-                    formatObject->unk80 |= ((uint32_t)alphaByte << 24);
-                    formatObject->unk8A |= 0x400u;
+                    formatObject->color |= ((uint32_t)alphaByte << 24);
+                    formatObject->presentMask |= 0x400u;
                 } else {
-                    formatObject->unk80 |= 0xFF000000u;
-                    formatObject->unk8A &= 0xFBFFu;
+                    formatObject->color |= 0xFF000000u;
+                    formatObject->presentMask &= 0xFBFFu;
                     goto clear_v81_to_null;
                 }
             }

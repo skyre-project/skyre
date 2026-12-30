@@ -8,7 +8,7 @@ namespace {
 // Struct_1410d9f90_r14: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410d9f90_r14 {
     void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* lock;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410d9f90_r14) == 0x10, "Struct_1410d9f90_r14 layout");
 }
@@ -17,7 +17,7 @@ namespace {
 // Struct_1410d9f90_rsi: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410d9f90_rsi {
     void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* lock;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410d9f90_rsi) == 0x10, "Struct_1410d9f90_rsi layout");
 }
@@ -26,7 +26,7 @@ namespace {
 // Struct_1410d9f90_rdi: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410d9f90_rdi {
     void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* simulation;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410d9f90_rdi) == 0x10, "Struct_1410d9f90_rdi layout");
 }
@@ -45,29 +45,29 @@ namespace {
 struct Struct_1410d9f90_a1 {
     void* unk00;  // 00
     unsigned char _pad_8[0x10];
-    Struct_1410d9f90_a1_unk18* unk18;  // 18
+    Struct_1410d9f90_a1_unk18* world;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x50];
-    unsigned char unk70[0x8];           // 70  src: SHAPE (embedded object: address only)
+    unsigned char entityListener[0x8];           // 70  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     void* mtSim;                        // 78  src: GUESS (low)
-    unsigned char unk80[0x8];           // 80  src: SHAPE (embedded object: address only)
-    void* unk88;                        // 88
-    unsigned char unk90[0x8];           // 90  src: SHAPE (embedded object: address only)
-    void* unk98;                        // 98
+    unsigned char phantomListener[0x8];           // 80  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    void* phantomListenerLock;                        // 88  src: GUESS (medium)
+    unsigned char borderListener[0x8];           // 90  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    void* borderListenerLock;                        // 98  src: GUESS (medium)
     unsigned char unkA0;                // A0
     unsigned char _pad_A1[0x7];
     void* unkA8;                        // A8
     unsigned int unkB0;                 // B0
     unsigned int unkB4;                 // B4
-    unsigned char unkB8[0x28];          // B8  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x28];          // B8  src: SHAPE (embedded object: address only); name src: GUESS (low)
     void* unkE0;                        // E0
     unsigned int unkE8;                 // E8
     unsigned int unkEC;                 // EC
-    unsigned char unkF0[0x28];          // F0  src: SHAPE (embedded object: address only)
+    unsigned char secondLock[0x28];          // F0  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char unk118[0x10];         // 118  src: SHAPE (embedded object: address only)
     void* unk128;                       // 128
     unsigned char _pad_130[0x10];
-    unsigned char unk140[0x40];         // 140  src: SHAPE (embedded object: address only)
-    unsigned char unk180[0x8];          // 180  src: SHAPE (embedded object: address only)
+    unsigned char thirdLock[0x40];         // 140  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char listenerLock[0x8];          // 180  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410d9f90_a1) == 0x188, "Struct_1410d9f90_a1 layout");
 }
@@ -85,37 +85,37 @@ extern "C" void* sub_1410d9f90(Struct_1410d9f90_a1* self, hkpWorld* world /* src
     Struct_1410d9f90_a1* mtSim = self;
     hkpContinuousSimulation_ctor(self, world);
     mtSim->unk00 = hkpMultiThreadedSimulation_vftable;
-    Struct_1410d9f90_rdi* rdi = (Struct_1410d9f90_rdi*)&mtSim->unk70;
-    rdi->unk08 = 0;
+    Struct_1410d9f90_rdi* rdi = (Struct_1410d9f90_rdi*)&mtSim->entityListener;
+    rdi->simulation = 0;
     rdi->unk00 = hkpMultiThreadedSimulation_MtEntityEntityBroadPhaseListener_vftable;
-    Struct_1410d9f90_rsi* rsi = (Struct_1410d9f90_rsi*)&mtSim->unk80;
-    rsi->unk08 = 0;
+    Struct_1410d9f90_rsi* rsi = (Struct_1410d9f90_rsi*)&mtSim->phantomListener;
+    rsi->lock = 0;
     rsi->unk00 = hkpMultiThreadedSimulation_MtPhantomBroadPhaseListener_vftable;
-    Struct_1410d9f90_r14* r14 = (Struct_1410d9f90_r14*)&mtSim->unk90;
-    r14->unk08 = 0;
+    Struct_1410d9f90_r14* r14 = (Struct_1410d9f90_r14*)&mtSim->borderListener;
+    r14->lock = 0;
     r14->unk00 = hkpMultiThreadedSimulation_MtBroadPhaseBorderListener_vftable;
     mtSim->unkA8 = 0;
     mtSim->unkB0 = 0;
     mtSim->unkB4 = 0x80000000u;
-    hkCriticalSection_ctor(&mtSim->unkB8, 0xfa0);
+    hkCriticalSection_ctor(&mtSim->lock, 0xfa0);
     mtSim->unkE0 = 0;
     mtSim->unkE8 = 0;
     mtSim->unkEC = 0x80000000u;
-    hkCriticalSection_ctor(&mtSim->unkF0, 0xfa0);
+    hkCriticalSection_ctor(&mtSim->secondLock, 0xfa0);
     sub_140b531b0((char*)&mtSim->unk118);
-    hkCriticalSection_ctor(&mtSim->unk140, 0xfa0);
-    char* rbx = (char*)&mtSim->unk180;
+    hkCriticalSection_ctor(&mtSim->thirdLock, 0xfa0);
+    char* rbx = (char*)&mtSim->listenerLock;
     hkCriticalSection_ctor(rbx, 0xfa0);
     mtSim->unk128 = 0;
     mtSim->unkA0 = 0;
-    hkpBroadPhase_enableMultiThreading(mtSim->unk18->unk88, 0x2710);
-    mtSim->unk88 = rbx;
+    hkpBroadPhase_enableMultiThreading(mtSim->world->unk88, 0x2710);
+    mtSim->phantomListenerLock = rbx;
     mtSim->mtSim = mtSim;
     *(char**)&world->broadPhaseDispatcher->broadPhaseListeners[1][1] = (char*)rdi;
     *(char**)&world->broadPhaseDispatcher->broadPhaseListeners[2][1] = (char*)rsi;
     *(char**)&world->broadPhaseDispatcher->broadPhaseListeners[1][2] = (char*)rsi;
     *(char**)((char*)world->broadPhaseDispatcher + offsetof(hkpTypedBroadPhaseDispatcher, broadPhaseListeners[2][2])) = (char*)rsi;
-    mtSim->unk98 = rbx;
+    mtSim->borderListenerLock = rbx;
     *(char**)&world->broadPhaseDispatcher->broadPhaseListeners[1][3] = (char*)r14;
     *(char**)&world->broadPhaseDispatcher->broadPhaseListeners[3][1] = (char*)r14;
     *(char**)&world->broadPhaseDispatcher->broadPhaseListeners[2][3] = (char*)r14;

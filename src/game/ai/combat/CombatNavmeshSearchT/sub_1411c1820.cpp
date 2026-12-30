@@ -14,7 +14,7 @@ namespace {
 // Struct_1411c1820_triArray_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1411c1820_triArray_h {
     unsigned char _pad_0[0x6];
-    unsigned char unk06[0x8];  // 06
+    unsigned char edgeLinks[0x8];  // 06  src: GUESS (medium)
 };
 }
 
@@ -37,7 +37,7 @@ namespace {
 // Struct_1411c1820_nextNav: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1411c1820_nextNav {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08
+    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
 };
 }
 
@@ -56,9 +56,9 @@ namespace {
 // Struct_1411c1820_nav: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1411c1820_nav {
     unsigned char _pad_0[0x40];
-    long long unk40;  // 40
+    long long extraEdgeInfo;  // 40  src: GUESS (low) (field of BSNavmesh)
     unsigned char _pad_48[0x8];
-    unsigned int unk50;  // 50
+    unsigned int extraEdgeInfoCount;  // 50  src: GUESS (medium)
     unsigned char _pad_54[0x4];
 };
 static_assert(sizeof(Struct_1411c1820_nav) == 0x58, "Struct_1411c1820_nav layout");
@@ -71,7 +71,7 @@ namespace {
 // Struct_1411c1820_walk: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411c1820_walk {
     Struct_1411c1820_startState* startState;  // 00  src: GUESS (low)
-    void* unk08;                         // 08
+    void* targetPosition;                         // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411c1820_walk) == 0x10, "Struct_1411c1820_walk layout");
 }
@@ -79,13 +79,13 @@ static_assert(sizeof(Struct_1411c1820_walk) == 0x10, "Struct_1411c1820_walk layo
 namespace {
 // Struct_1411c1820_startState: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411c1820_startState {
-    long long unk00;                    // 00
+    long long navmesh;                    // 00  src: GUESS (medium)
     unsigned short tri;               // 08  src: GUESS (medium)
     unsigned char _pad_A[0x6];
     unsigned int edge;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    float unk18;                        // 18
-    float unk1C;                        // 1C
+    float positionX;                        // 18  src: GUESS (medium)
+    float positionY;                        // 1C  src: GUESS (medium)
     float endZ;                        // 20  src: GUESS (low)
     unsigned char _pad_24[0x4];
 };
@@ -96,8 +96,8 @@ namespace {
 // Struct_1411c1820_owner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411c1820_owner {
     unsigned char _pad_0[0x8];
-    long long unk08;                    // 08
-    unsigned int unk10;                 // 10
+    long long entries;                    // 08  src: GUESS (medium)
+    unsigned int capacity;                 // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
     int count;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
@@ -163,16 +163,16 @@ inline void nudge(float* p, long long nav, unsigned tri) {
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_1411c1820(Struct_1411c1820_walk* walk /* src: GUESS (medium) */, s64* scrap /* src: GUESS (medium) */, unsigned char (*filter)(void*, void*, long long) /* src: GUESS (medium) */, Struct_1411c1820_startState* outState /* src: GUESS (medium) */) {
     Struct_1411c1820_startState* startState = walk->startState;  // src: GUESS (medium)
-    long long startNav = startState->unk00;  // src: GUESS (medium)
+    long long startNav = startState->navmesh;  // src: GUESS (medium)
     unsigned char ok = startNav != 0;  // src: GUESS (medium)
     if (!startNav)
         return ok;  // src: GUESS (low)
     float cur[3];
     float tgt[3];
-    cur[0] = startState->unk18;
-    cur[1] = startState->unk1C;
+    cur[0] = startState->positionX;
+    cur[1] = startState->positionY;
     cur[2] = startState->endZ;
-    float* tp = (float*)walk->unk08;
+    float* tp = (float*)walk->targetPosition;
     tgt[0] = tp[0];
     tgt[1] = tp[1];
     tgt[2] = tp[2];
@@ -181,8 +181,8 @@ extern "C" long long sub_1411c1820(Struct_1411c1820_walk* walk /* src: GUESS (me
     S.tri = startState->tri;
     unsigned edge = startState->edge;  // src: GUESS (medium)
     S.c = edge;
-    S.pos[0] = startState->unk18;
-    S.pos[1] = startState->unk1C;
+    S.pos[0] = startState->positionX;
+    S.pos[1] = startState->positionY;
     S.pos[2] = startState->endZ;
     unsigned steps = 0;  // src: GUESS (medium)
     Next N;
@@ -209,9 +209,9 @@ extern "C" long long sub_1411c1820(Struct_1411c1820_walk* walk /* src: GUESS (me
                 long long triArray = (long long)((BSNavmesh*)S.nav)->triangles.data;  // src: GUESS (medium)
                 int mask = ((Struct_BSNavmesh_triangles_data_el_2*)triArray)[(unsigned long long)S.tri].unk0C;
                 if ((mask >> edge) & 1) {
-                    unsigned neighbourIdx = ((unsigned short*)((Struct_1411c1820_triArray_h*)triArray)->unk06)[((int)edge + 8LL * S.tri)];  // src: GUESS (medium)
-                    if (neighbourIdx < ((Struct_1411c1820_nav*)S.nav)->unk50)
-                        edgeRec = ((Struct_1411c1820_nav*)S.nav)->unk40 + 0xCLL * (unsigned short)neighbourIdx;
+                    unsigned neighbourIdx = ((unsigned short*)((Struct_1411c1820_triArray_h*)triArray)->edgeLinks)[((int)edge + 8LL * S.tri)];  // src: GUESS (medium)
+                    if (neighbourIdx < ((Struct_1411c1820_nav*)S.nav)->extraEdgeInfoCount)
+                        edgeRec = ((Struct_1411c1820_nav*)S.nav)->extraEdgeInfo + 0xCLL * (unsigned short)neighbourIdx;
                 }
             }
             long long nextNav = 0;  // src: GUESS (medium)
@@ -224,15 +224,15 @@ extern "C" long long sub_1411c1820(Struct_1411c1820_walk* walk /* src: GUESS (me
             } else {
                 Struct_1411c1820_owner* owner = (Struct_1411c1820_owner*)(*scrap);  // src: GUESS (medium)
                 int count = owner->count;  // src: GUESS (medium)
-                if (!count || (cand = nextNav, ((long long*)owner->unk08)[(unsigned)(count - 1)] != nextNav)) {
+                if (!count || (cand = nextNav, ((long long*)owner->entries)[(unsigned)(count - 1)] != nextNav)) {
                     ScrapFunctor f;
                     f.vt = vtbl_1417efb40;
                     f.owner = (long long)owner;
-                    unsigned slot = BSTArrayBase_AddUninitialized((unsigned*)&owner->count, &f, owner->unk10, 8u);  // src: GUESS (medium)
+                    unsigned slot = BSTArrayBase_AddUninitialized((unsigned*)&owner->count, &f, owner->capacity, 8u);  // src: GUESS (medium)
                     if (slot != 0xFFFFFFFF) {
-                        ((long long*)owner->unk08)[slot] = nextNav;
+                        ((long long*)owner->entries)[slot] = nextNav;
                         if (nextNav)
-                            _InterlockedIncrement((volatile long*)&((Struct_1411c1820_nextNav*)nextNav)->unk08[0]);
+                            _InterlockedIncrement((volatile long*)&((Struct_1411c1820_nextNav*)nextNav)->refCount[0]);
                     }
                     cand = nextNav;
                 }
@@ -240,7 +240,7 @@ extern "C" long long sub_1411c1820(Struct_1411c1820_walk* walk /* src: GUESS (me
                 N.tri = nextTri;
                 N.c = nextEdge;
             }
-            if (cand && _InterlockedExchangeAdd((volatile long*)&((Struct_1411c1820_nextNav*)cand)->unk08[0], -1) == 1)
+            if (cand && _InterlockedExchangeAdd((volatile long*)&((Struct_1411c1820_nextNav*)cand)->refCount[0], -1) == 1)
                 ((PolymorphicObject*)cand)->DeletingDtor(1);
             if (!crossed || !filter(&S, &N, edgeRec))
                 break;
@@ -286,18 +286,18 @@ extern "C" long long sub_1411c1820(Struct_1411c1820_walk* walk /* src: GUESS (me
 LABEL_42:
     edge = S.c;
 LABEL_43:
-    outState->unk00 = S.nav;
+    outState->navmesh = S.nav;
     outState->tri = S.tri;
     outState->edge = edge;
-    outState->unk18 = S.pos[0];
-    outState->unk1C = S.pos[1];
+    outState->positionX = S.pos[0];
+    outState->positionY = S.pos[1];
     outState->endZ = S.pos[2];
     if (ok) {
         outState->edge = 0xFFFFFFFF;
         float endZ = tgt[2];  // src: GUESS (medium)
-        BSNavmesh_ComputeTriangleZForLocation(outState->unk00, outState->tri, tgt, &endZ);
-        outState->unk18 = tgt[0];
-        outState->unk1C = tgt[1];
+        BSNavmesh_ComputeTriangleZForLocation(outState->navmesh, outState->tri, tgt, &endZ);
+        outState->positionX = tgt[0];
+        outState->positionY = tgt[1];
         outState->endZ = endZ;
     }
     return ok;  // src: GUESS (low)

@@ -26,9 +26,9 @@ namespace {
 // Struct_140d15060_env: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d15060_env {
     unsigned char _pad_0[0x10];
-    long long unk10;                    // 10
-    long long unk18;                    // 18
-    unsigned long long unk20;           // 20
+    long long stackTop;                    // 10  src: GUESS (medium)
+    long long pageStart;                    // 18  src: GUESS (medium)
+    unsigned long long pageEnd;           // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d15060_env) == 0x28, "Struct_140d15060_env layout");
 }
@@ -37,7 +37,7 @@ namespace {
 // Struct_140d15060_v29: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d15060_v29 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d15060_v29) == 0x14, "Struct_140d15060_v29 layout");
 }
@@ -46,7 +46,7 @@ namespace {
 // Struct_140d15060_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d15060_v4 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d15060_v4) == 0x14, "Struct_140d15060_v4 layout");
 }
@@ -55,11 +55,11 @@ namespace {
 // Struct_140d15060_arr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d15060_arr {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0xC];
-    Struct_140d15060_unk20* unk20;  // 20
+    Struct_140d15060_unk20* objectInterface;  // 20  src: GUESS (medium)
     unsigned char _pad_28[0x48];
-    long long unk70;                    // 70
+    long long elements;                    // 70  src: GUESS (medium)
     int pushedCount;                          // 78  src: GUESS (low)
     unsigned char _pad_7C[0x4];
 };
@@ -106,7 +106,7 @@ inline void ReleaseMasked(long long p) {
 
 // Fill the frame like retail: vtbl, ret, this, zeroed ref pair, env, pushed count, base index of the pushed args.
 inline void InitFrame(FrameCall& f, unsigned char* ret, long long thisp, char* env, int count) {
-    int stackCount = (((Struct_140d15060_env*)env)->unk10 - ((Struct_140d15060_env*)env)->unk18) >> 5;
+    int stackCount = (((Struct_140d15060_env*)env)->stackTop - ((Struct_140d15060_env*)env)->pageStart) >> 5;
     int base = stackCount + 0x20 * *(int*)&((GASEnvironment*)env)->Stack_Pages_Size - 0x20;
     f.ret = ret;
     f.base = base;
@@ -146,7 +146,7 @@ extern "C" void sub_140d15060(GASFnCall* fnCall /* src: GUESS (medium) */) {
             unsigned int kind = (*(unsigned int (**)(long long))(*(char**)t + 0x10))(t);
             if (kind - 2 > 3) {
                 objectRef = (Struct_140d15060_v4*)(t - 0x20);
-                if (objectRef) objectRef->unk10 = (objectRef->unk10 + 1) & 0x8fffffff;
+                if (objectRef) objectRef->refCount = (objectRef->refCount + 1) & 0x8fffffff;
             } else {
                 characterSlot = (GFxValueSlot*)GASObjectInterface_ToASCharacter_14730((void*)t);
                 characterHold = characterSlot;
@@ -159,21 +159,21 @@ extern "C" void sub_140d15060(GASFnCall* fnCall /* src: GUESS (medium) */) {
         Struct_140d15060_arr* arr = (Struct_140d15060_arr*)GASValue_ToObject(GASFnCall_Arg((char*)fnCall, 1), (long long*)(*(void**)&fnCall->Env));
         if (arr) {
             Struct_140d15060_arr* av = arr;
-            if ((*(unsigned int (**)(char*))(av->unk20)->unk10)((char*)&av->unk20) == 7) {
+            if ((*(unsigned int (**)(char*))(av->objectInterface)->unk10)((char*)&av->objectInterface) == 7) {
                 arrayRef = (long long)arr;
-                arr->unk10 = (arr->unk10 + 1) & 0x8fffffff;
+                arr->refCount = (arr->refCount + 1) & 0x8fffffff;
                 pushedCount = arr->pushedCount;
                 if (pushedCount > 0) {
                     long long idx = pushedCount - 1;
                     if (pushedCount - 1 >= 0) {
                         do {
                             Struct_140d15060_env* env = (Struct_140d15060_env*)(*(void**)&fnCall->Env);
-                            long long elem = ((long long*)arr->unk70)[idx];
-                            env->unk10 += 0x20;
-                            long long top = env->unk10;
-                            if ((unsigned long long)top >= env->unk20) {
-                                GASPagedStack_GASValue_32_PushPage(&env->unk10);
-                                top = env->unk10;
+                            long long elem = ((long long*)arr->elements)[idx];
+                            env->stackTop += 0x20;
+                            long long top = env->stackTop;
+                            if ((unsigned long long)top >= env->pageEnd) {
+                                GASPagedStack_GASValue_32_PushPage(&env->stackTop);
+                                top = env->stackTop;
                             }
                             GASValue_ctor_0b700((char*)top, (char*)elem);
                             --idx;
@@ -199,7 +199,7 @@ extern "C" void sub_140d15060(GASFnCall* fnCall /* src: GUESS (medium) */) {
         char* o = (char*)(*(int64_t*)&fnCall->ThisPtr);
         Struct_140d15060_v29* receiver = (Struct_140d15060_v29*)(o - 0x20);
         if (!o) receiver = 0;
-        if (receiver) receiver->unk10 = (receiver->unk10 + 1) & 0x8fffffff;
+        if (receiver) receiver->refCount = (receiver->refCount + 1) & 0x8fffffff;
         FrameCall f;
         InitFrame(f, resultBuf, thisInterface, (char*)(*(void**)&fnCall->Env), pushedCount);
         (*(void (**)(char*, FrameCall*, long long, int))(*(char**)receiver + 0x50))((char*)receiver, &f, 0, 0);
@@ -210,9 +210,9 @@ extern "C" void sub_140d15060(GASFnCall* fnCall /* src: GUESS (medium) */) {
     if (pushedCount > 0) {
         Struct_140d15060_env* env = (Struct_140d15060_env*)(*(void**)&fnCall->Env);
         do {
-            GASValue_dtor((char*)env->unk10);
-            env->unk10 -= 0x20;
-            if (env->unk10 < *(unsigned long long*)&env->unk18) GASPagedStack_GASValue_32_PopPage(&env->unk10);
+            GASValue_dtor((char*)env->stackTop);
+            env->stackTop -= 0x20;
+            if (env->stackTop < *(unsigned long long*)&env->pageStart) GASPagedStack_GASValue_32_PopPage(&env->stackTop);
             --pushedCount;
         } while (pushedCount);
     }

@@ -12,11 +12,11 @@
 namespace {
 // Struct_140af2690_p1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140af2690_p1 {
-    char* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    char* timerName;                        // 00  src: GUESS (medium)
+    unsigned int timestamp;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    char* unk10;                        // 10
-    unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
+    char* sectionName;                        // 10  src: GUESS (medium)
+    unsigned char nextRecord[0x8];           // 18  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140af2690_p1) == 0x20, "Struct_140af2690_p1 layout");
 }
@@ -24,10 +24,10 @@ static_assert(sizeof(Struct_140af2690_p1) == 0x20, "Struct_140af2690_p1 layout")
 namespace {
 // Struct_140af2690_p2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140af2690_p2 {
-    char* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    char* timerName;                        // 00  src: GUESS (medium)
+    unsigned int timestamp;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char nextRecord[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140af2690_p2) == 0x18, "Struct_140af2690_p2 layout");
 }
@@ -35,10 +35,10 @@ static_assert(sizeof(Struct_140af2690_p2) == 0x18, "Struct_140af2690_p2 layout")
 namespace {
 // Struct_140af2690_p3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140af2690_p3 {
-    char* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    char* timerName;                        // 00  src: GUESS (medium)
+    unsigned int timestamp;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char nextRecord[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140af2690_p3) == 0x18, "Struct_140af2690_p3 layout");
 }
@@ -46,10 +46,10 @@ static_assert(sizeof(Struct_140af2690_p3) == 0x18, "Struct_140af2690_p3 layout")
 namespace {
 // Struct_140af2690_p4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140af2690_p4 {
-    char* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    char* timerName;                        // 00  src: GUESS (medium)
+    unsigned int timestamp;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char nextRecord[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140af2690_p4) == 0x18, "Struct_140af2690_p4 layout");
 }
@@ -58,9 +58,9 @@ namespace {
 // Struct_140af2690_v20: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140af2690_v20 {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* idArray;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char idHashMap[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140af2690_v20) == 0x28, "Struct_140af2690_v20 layout");
 }
@@ -69,9 +69,9 @@ namespace {
 // Struct_140af2690_tls1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140af2690_tls1 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long writeCursor;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long bufferEnd;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140af2690_tls1) == 0x20, "Struct_140af2690_tls1 layout");
 }
@@ -114,12 +114,12 @@ extern "C" void sub_140af2690(hkbStateMachine* machine /* src: GUESS (medium) */
         return;
 
     Struct_140af2690_tls1* tls1 = (Struct_140af2690_tls1*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140af2690_p1* updateSlot = (Struct_140af2690_p1*)tls1->unk08;
-    if ((uint64_t)updateSlot < tls1->unk18) {
-        updateSlot->unk00 = "LthkbStateMachine::update";
-        updateSlot->unk10 = "StUpdateStateListeners";
-        updateSlot->unk08 = __rdtsc();
-        tls1->unk08 = (uint64_t)&updateSlot->unk18;
+    Struct_140af2690_p1* updateSlot = (Struct_140af2690_p1*)tls1->writeCursor;
+    if ((uint64_t)updateSlot < tls1->bufferEnd) {
+        updateSlot->timerName = "LthkbStateMachine::update";
+        updateSlot->sectionName = "StUpdateStateListeners";
+        updateSlot->timestamp = __rdtsc();
+        tls1->writeCursor = (uint64_t)&updateSlot->nextRecord;
     }
 
     hkbBehaviorGraph* graph = context->character->behaviorGraph;
@@ -130,21 +130,21 @@ extern "C" void sub_140af2690(hkbStateMachine* machine /* src: GUESS (medium) */
     self_->timeInState = timestep + self_->timeInState;
 
     Struct_140af2690_tls1* tls2 = (Struct_140af2690_tls1*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140af2690_p2* transitionSlot = (Struct_140af2690_p2*)tls2->unk08;
-    if ((uint64_t)transitionSlot < tls2->unk18) {
-        transitionSlot->unk00 = "StUpdateActiveTransitions";
-        transitionSlot->unk08 = __rdtsc();
-        tls2->unk08 = (uint64_t)&transitionSlot->unk10;
+    Struct_140af2690_p2* transitionSlot = (Struct_140af2690_p2*)tls2->writeCursor;
+    if ((uint64_t)transitionSlot < tls2->bufferEnd) {
+        transitionSlot->timerName = "StUpdateActiveTransitions";
+        transitionSlot->timestamp = __rdtsc();
+        tls2->writeCursor = (uint64_t)&transitionSlot->nextRecord;
     }
 
     hkbStateMachine_updateActiveTransitions(machine, context, tls2);
 
     Struct_140af2690_tls1* tls3 = (Struct_140af2690_tls1*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140af2690_p3* listenerSlot = (Struct_140af2690_p3*)tls3->unk08;
-    if ((uint64_t)listenerSlot < tls3->unk18) {
-        listenerSlot->unk00 = "StUpdateTransitions";
-        listenerSlot->unk08 = __rdtsc();
-        tls3->unk08 = (uint64_t)&listenerSlot->unk10;
+    Struct_140af2690_p3* listenerSlot = (Struct_140af2690_p3*)tls3->writeCursor;
+    if ((uint64_t)listenerSlot < tls3->bufferEnd) {
+        listenerSlot->timerName = "StUpdateTransitions";
+        listenerSlot->timestamp = __rdtsc();
+        tls3->writeCursor = (uint64_t)&listenerSlot->nextRecord;
     }
 
     bool shouldSkip = ReturnFalse_f8cc0((char*)machine, (char*)graph, timestep);
@@ -168,10 +168,10 @@ extern "C" void sub_140af2690(hkbStateMachine* machine /* src: GUESS (medium) */
             if (eventMap) {
                 if (q->mapType) {
                     if ((int32_t)eventId >= 0)
-                        eventId = ((int32_t*)eventMap->unk10)[eventId];
+                        eventId = ((int32_t*)eventMap->idArray)[eventId];
                 } else {
                     if ((int32_t)eventId >= 0)
-                        eventId = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(&eventMap->unk20, (int32_t)eventId + 1, -1);
+                        eventId = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(&eventMap->idHashMap, (int32_t)eventId + 1, -1);
                 }
             }
             int32_t cap = q->cap;
@@ -193,10 +193,10 @@ extern "C" void sub_140af2690(hkbStateMachine* machine /* src: GUESS (medium) */
     }
 
     Struct_140af2690_tls1* tls4 = (Struct_140af2690_tls1*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140af2690_p4* tailSlot = (Struct_140af2690_p4*)tls4->unk08;
-    if ((uint64_t)tailSlot < tls4->unk18) {
-        tailSlot->unk00 = "lt";
-        tailSlot->unk08 = __rdtsc();
-        tls4->unk08 = (uint64_t)&tailSlot->unk10;
+    Struct_140af2690_p4* tailSlot = (Struct_140af2690_p4*)tls4->writeCursor;
+    if ((uint64_t)tailSlot < tls4->bufferEnd) {
+        tailSlot->timerName = "lt";
+        tailSlot->timestamp = __rdtsc();
+        tls4->writeCursor = (uint64_t)&tailSlot->nextRecord;
     }
 }

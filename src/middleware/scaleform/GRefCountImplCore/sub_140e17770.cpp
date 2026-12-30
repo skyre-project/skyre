@@ -7,7 +7,7 @@
 namespace {
 // Struct_140e17770_b2_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e17770_b2_el {
-    unsigned long long unk00;  // 00
+    unsigned long long nextInChain;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
 };
 static_assert(sizeof(Struct_140e17770_b2_el) == 0x10, "Struct_140e17770_b2_el layout");
@@ -17,7 +17,7 @@ namespace {
 // Struct_140e17770_a3: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e17770_a3 {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* pairValue;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e17770_a3) == 0x10, "Struct_140e17770_a3 layout");
 }
@@ -26,7 +26,7 @@ namespace {
 // Struct_140e17770_b2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e17770_b2 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long sizeMask;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e17770_b2) == 0x10, "Struct_140e17770_b2 layout");
 }
@@ -44,8 +44,8 @@ namespace {
 // Struct_140e17770_v12: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e17770_v12 {
     unsigned long long freeIndex;           // 00  src: GUESS (low)
-    unsigned short unk08;               // 08
-    unsigned short unk0A;               // 0A
+    unsigned short key;               // 08  src: GUESS (medium)
+    unsigned short mappedValue;               // 0A  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140e17770_v12) == 0x10, "Struct_140e17770_v12 layout");
@@ -54,9 +54,9 @@ static_assert(sizeof(Struct_140e17770_v12) == 0x10, "Struct_140e17770_v12 layout
 namespace {
 // Struct_140e17770_v18: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e17770_v18 {
-    unsigned long long unk00;           // 00
-    unsigned short unk08;               // 08
-    unsigned short unk0A;               // 0A
+    unsigned long long nextInChain;           // 00  src: GUESS (medium)
+    unsigned short key;               // 08  src: GUESS (medium)
+    unsigned short mappedValue;               // 0A  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140e17770_v18) == 0x10, "Struct_140e17770_v18 layout");
@@ -88,39 +88,39 @@ L6:;
         uint16_t* result;
         if (unk00 == 0xFFFFFFFFFFFFFFFEULL) {
             element->freeIndex = 0xFFFFFFFFFFFFFFFFULL;
-            element->unk08 = **(uint16_t**)keyValuePair;
-            result = (uint16_t*)((Struct_140e17770_a3*)keyValuePair)->unk08;
-            element->unk0A = *result;
+            element->key = **(uint16_t**)keyValuePair;
+            result = (uint16_t*)((Struct_140e17770_a3*)keyValuePair)->pairValue;
+            element->mappedValue = *result;
         } else {
-            unsigned long long unk08 = b2->unk08;
+            unsigned long long unk08 = b2->sizeMask;
             unsigned long long freeIndex = maskedBits;
             do {
                 freeIndex = unk08 & (freeIndex + 1);
-            } while (((Struct_140e17770_b2_el*)b2)[freeIndex + 1].unk00 != 0xFFFFFFFFFFFFFFFEULL);
-            unsigned long long naturalIndex = (uint16_t)(unk08 & element->unk08);
+            } while (((Struct_140e17770_b2_el*)b2)[freeIndex + 1].nextInChain != 0xFFFFFFFFFFFFFFFEULL);
+            unsigned long long naturalIndex = (uint16_t)(unk08 & element->key);
             Struct_140e17770_v18* freeEntry = &((Struct_140e17770_v18*)b2)[freeIndex + 1];
             if (naturalIndex == maskedBits) {
-                freeEntry->unk00 = unk00;
-                freeEntry->unk08 = element->unk08;
-                freeEntry->unk0A = element->unk0A;
-                element->unk08 = **(uint16_t**)keyValuePair;
-                result = (uint16_t*)((Struct_140e17770_a3*)keyValuePair)->unk08;
-                element->unk0A = *result;
+                freeEntry->nextInChain = unk00;
+                freeEntry->key = element->key;
+                freeEntry->mappedValue = element->mappedValue;
+                element->key = **(uint16_t**)keyValuePair;
+                result = (uint16_t*)((Struct_140e17770_a3*)keyValuePair)->pairValue;
+                element->mappedValue = *result;
                 element->freeIndex = freeIndex;
             } else {
-                unsigned long long* chainLink = &((Struct_140e17770_b2_el*)b2)[naturalIndex + 1].unk00;
+                unsigned long long* chainLink = &((Struct_140e17770_b2_el*)b2)[naturalIndex + 1].nextInChain;
                 unsigned long long i = *chainLink;
                 while (*chainLink != maskedBits) {
-                    chainLink = &((Struct_140e17770_b2_el*)b2)[i + 1].unk00;
+                    chainLink = &((Struct_140e17770_b2_el*)b2)[i + 1].nextInChain;
                     i = *chainLink;
                 }
-                freeEntry->unk00 = unk00;
-                freeEntry->unk08 = element->unk08;
-                freeEntry->unk0A = element->unk0A;
+                freeEntry->nextInChain = unk00;
+                freeEntry->key = element->key;
+                freeEntry->mappedValue = element->mappedValue;
                 *chainLink = freeIndex;
-                element->unk08 = **(uint16_t**)keyValuePair;
-                result = (uint16_t*)((Struct_140e17770_a3*)keyValuePair)->unk08;
-                element->unk0A = *result;
+                element->key = **(uint16_t**)keyValuePair;
+                result = (uint16_t*)((Struct_140e17770_a3*)keyValuePair)->pairValue;
+                element->mappedValue = *result;
                 element->freeIndex = 0xFFFFFFFFFFFFFFFFULL;
             }
         }

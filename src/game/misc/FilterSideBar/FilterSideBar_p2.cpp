@@ -26,7 +26,7 @@ namespace {
 struct Struct_14161e830_unkB8 {
     unsigned char _pad_0[0x58];
     unsigned char unk58;                // 58
-    unsigned char unk59;                // 59
+    unsigned char isSliced;                // 59  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14161e830_unkB8) == 0x5A, "Struct_14161e830_unkB8 layout");
 }
@@ -35,7 +35,7 @@ namespace {
 // Struct_14161e830_dial_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14161e830_dial_2 {
     unsigned char _pad_0[0x84];
-    unsigned char unk84[0x4];  // 84  src: SHAPE (embedded object: address only)
+    unsigned char fadeElapsed[0x4];  // 84  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_14161e830_dial_2) == 0x88, "Struct_14161e830_dial_2 layout");
 }
@@ -53,10 +53,10 @@ namespace {
 // Struct_14161e830_dial: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14161e830_dial {
     unsigned char _pad_0[0x70];
-    float unk70;                        // 70
+    float fadeAlpha;                        // 70  src: GUESS (low)
     float prev;                        // 74  src: GUESS (low)
-    float unk78;                        // 78
-    unsigned int unk7C;                 // 7C
+    float targetAlpha;                        // 78  src: GUESS (low)
+    unsigned int fadeEasing;                 // 7C  src: GUESS (low)
     float alt;                        // 80  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14161e830_dial) == 0x84, "Struct_14161e830_dial layout");
@@ -253,8 +253,8 @@ namespace {
 struct Struct_14161e830_elemA {
     Struct_14161da80_vftable* unk00;  // 00
     unsigned char _pad_8[0x4];
-    unsigned char unk0C[0x8];           // 0C
-    unsigned int unk14;                 // 14
+    unsigned char topLeft[0x8];           // 0C  src: GUESS (medium)
+    unsigned int rightEdge;                 // 14  src: GUESS (medium)
     float screenH;                        // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
@@ -265,17 +265,17 @@ namespace {
 struct Struct_14161e830_elemB {
     Struct_14161da80_vftable* unk00;  // 00
     unsigned char _pad_8[0x4];
-    unsigned char unk0C[0x8];           // 0C
-    unsigned int unk14;                 // 14
+    unsigned char topLeft[0x8];           // 0C  src: GUESS (medium)
+    unsigned int rightEdge;                 // 14  src: GUESS (medium)
     float screenH;                        // 18  src: GUESS (low)
     unsigned char _pad_1C[0x50];
-    unsigned int unk6C;  // 6C
+    unsigned int leftBorder;  // 6C  src: GUESS (low)
     unsigned char _pad_70[0x4];
-    unsigned int unk74;  // 74
+    unsigned int topBorder;  // 74  src: GUESS (low)
     unsigned char _pad_78[0x4];
-    unsigned int unk7C;  // 7C
+    unsigned int rightBorder;  // 7C  src: GUESS (low)
     unsigned char _pad_80[0x4];
-    float unk84;  // 84
+    float bottomBorder;  // 84  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14161e830_elemB) == 0x88, "Struct_14161e830_elemB layout");
 }
@@ -293,7 +293,7 @@ namespace {
 // Struct_14161eac0_scrollerBRaw: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14161eac0_scrollerBRaw {
     Struct_14161eac0_unk00* unk00;      // 00
-    unsigned char unk08;                // 08
+    unsigned char isVisible;                // 08  src: GUESS (medium)
     unsigned char _pad_9[0x7];
 };
 static_assert(sizeof(Struct_14161eac0_scrollerBRaw) == 0x10, "Struct_14161eac0_scrollerBRaw layout");
@@ -302,11 +302,11 @@ namespace {
 // Struct_14161eac0_scrollerARaw: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14161eac0_scrollerARaw {
     Struct_14161eac0_unk00* unk00;      // 00
-    unsigned char unk08;                // 08
+    unsigned char isVisible;                // 08  src: GUESS (medium)
     unsigned char _pad_9[0x3];
-    float unk0C;  // 0C
+    float left;  // 0C  src: GUESS (medium)
     unsigned char _pad_10[0x4];
-    float unk14;  // 14
+    float right;  // 14  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14161eac0_scrollerARaw) == 0x18, "Struct_14161eac0_scrollerARaw layout");
 }
@@ -735,8 +735,8 @@ void FilterSideBar::UpdateLayout_14161e830() {
         Struct_14161e830_elemA* elemA = (Struct_14161e830_elemA*)this->unkB0;  // src: GUESS (medium) first child element
         if ((char*)elemA->unk00 == vtbl_141b59880) {
             elemA->screenH = screenH;
-            (*(uint64_t*)&elemA->unk0C) = 0;
-            elemA->unk14 = 0x45728000;
+            (*(uint64_t*)&elemA->topLeft) = 0;
+            elemA->rightEdge = 0x45728000;
         } else {
             (*(void (**)(void*, Rect_14161e830*))(elemA->unk00)->unk40)(elemA, &rect);
         }
@@ -747,13 +747,13 @@ void FilterSideBar::UpdateLayout_14161e830() {
         rect.xy = 0;
         if ((char*)elemB->unk00 == vtbl_141b59880) {
             elemB->screenH = screenH;
-            (*(uint64_t*)&elemB->unk0C) = 0;
-            elemB->unk14 = 0x44834000;
+            (*(uint64_t*)&elemB->topLeft) = 0;
+            elemB->rightEdge = 0x44834000;
         } else {
             (*(void (**)(void*, Rect_14161e830*))(elemB->unk00)->unk40)(elemB, &rect);
         }
 
-        ((Struct_14161e830_unkB8*)this->unkB8)->unk59 = 1;
+        ((Struct_14161e830_unkB8*)this->unkB8)->isSliced = 1;
         ((Struct_14161e830_unkB8*)this->unkB8)->unk58 = 0;
         uint32_t* elemBWords = (uint32_t*)this->unkB8;  // src: GUESS (low) word view of elemB
         elemBWords[0x1C] = 0x3DCCCCCD;
@@ -761,30 +761,30 @@ void FilterSideBar::UpdateLayout_14161e830() {
         elemBWords[0x20] = 0x3DCCCCCD;
         elemBWords[0x22] = 0x3DCCCCCD;
         Struct_14161e830_elemB* elemB2 = (Struct_14161e830_elemB*)this->unkB8;  // src: GUESS (low) same element as elemB
-        elemB2->unk84 = screenH - 1950.0f;
-        elemB2->unk6C = 0x42D20000;
-        elemB2->unk74 = 0x43520000;
-        elemB2->unk7C = 0x42D20000;
+        elemB2->bottomBorder = screenH - 1950.0f;
+        elemB2->leftBorder = 0x42D20000;
+        elemB2->topBorder = 0x43520000;
+        elemB2->rightBorder = 0x42D20000;
     }
 
     Struct_14161e830_dial* dial = (Struct_14161e830_dial*)this->unkD0;  // src: GUESS (medium) dial element
     int slot = 0;  // src: GUESS (low) index multiplier
     float pickVal = 0.25f;  // src: GUESS (low) selected value
     this->unk9C = 0;
-    if (dial->unk78 != 0.25f) {
-        float prev = dial->unk70;  // src: GUESS (low) previous value
+    if (dial->targetAlpha != 0.25f) {
+        float prev = dial->fadeAlpha;  // src: GUESS (low) previous value
         float alt = 0.25f;  // src: GUESS (low) alternate value
         if (prev == 0.25f) {
             alt = 0.0f;
         } else {
             pickVal = prev;
         }
-        dial->unk70 = pickVal;
+        dial->fadeAlpha = pickVal;
         dial->prev = prev;
         dial->alt = alt;
-        *(uint32_t*)&dial->unk78 = 0x3E800000;
-        dial->unk7C = 1;
-        *(uint64_t*)((Struct_14161e830_dial_2*)dial)->unk84 = 0;
+        *(uint32_t*)&dial->targetAlpha = 0x3E800000;
+        dial->fadeEasing = 1;
+        *(uint64_t*)((Struct_14161e830_dial_2*)dial)->fadeElapsed = 0;
         slot = this->unk9C;
     }
 
@@ -936,7 +936,7 @@ void* FilterSideBar::Construct_14161eac0(MenuPageHost* parent /* src: GUESS (hig
     UIFrame_InitLayout((char*)scrollerA, 0);
     Struct_14161eac0_scrollerARaw* scrollerARaw = (Struct_14161eac0_scrollerARaw*)this->unkD0;  // src: GUESS (low)
     if (scrollerARaw->unk00 == (void*)vtbl_141b59b80)
-        scrollerARaw->unk08 = 0;
+        scrollerARaw->isVisible = 0;
     else
         (*(void (**)(unsigned char*, unsigned int))(scrollerARaw->unk00)->unk28)((unsigned char*)scrollerARaw, false);
 
@@ -945,13 +945,13 @@ void* FilterSideBar::Construct_14161eac0(MenuPageHost* parent /* src: GUESS (hig
     UIFrame_InitLayout((char*)scrollerB, 1);
     Struct_14161eac0_scrollerBRaw* scrollerBRaw = (Struct_14161eac0_scrollerBRaw*)this->unkD8;  // src: GUESS (low)
     if (scrollerBRaw->unk00 == (void*)vtbl_141b59b80)
-        scrollerBRaw->unk08 = 1;
+        scrollerBRaw->isVisible = 1;
     else
         (*(void (**)(unsigned char*, unsigned int))(scrollerBRaw->unk00)->unk28)((unsigned char*)scrollerBRaw, true);
 
     Struct_14161eac0_scrollerARaw* scrollerAChar = (Struct_14161eac0_scrollerARaw*)this->unkD0;  // src: GUESS (low)
-    scrollerAChar->unk0C += 10.0f;
-    scrollerAChar->unk14 += 10.0f;
+    scrollerAChar->left += 10.0f;
+    scrollerAChar->right += 10.0f;
     (this->unkA8) = 0x101;
     return this->InitSortOptions();
 }

@@ -9,7 +9,7 @@ namespace {
 // Struct_14107ae80_curBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14107ae80_curBlock {
     unsigned char _pad_0[0x900];
-    unsigned char unk900[0x8];  // 900  src: SHAPE (embedded object: address only)
+    unsigned char nextBlock[0x8];  // 900  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14107ae80_curBlock) == 0x908, "Struct_14107ae80_curBlock layout");
 }
@@ -18,7 +18,7 @@ namespace {
 // Struct_14107ae80_subNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14107ae80_subNode {
     unsigned char _pad_0[0x48];
-    unsigned char unk48[0x8];  // 48  src: SHAPE (embedded object: address only)
+    unsigned char localTransform[0x8];  // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14107ae80_subNode) == 0x50, "Struct_14107ae80_subNode layout");
 }
@@ -27,7 +27,7 @@ namespace {
 // Struct_14107ae80_block: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14107ae80_block {
     unsigned char _pad_0[0x48];
-    unsigned char unk48[0x8B8];         // 48  src: SHAPE (embedded object: address only)
+    unsigned char items[0x8B8];         // 48  src: SHAPE (embedded object: address only); name src: GUESS (low)
     char* freeList;                       // 900  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14107ae80_block) == 0x908, "Struct_14107ae80_block layout");
@@ -37,8 +37,8 @@ namespace {
 // Struct_14107ae80_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14107ae80_node {
     unsigned char _pad_0[0x48];
-    unsigned char unk48[0xE8];          // 48  src: SHAPE (embedded object: address only)
-    char* unk130;                       // 130
+    unsigned char localTransform[0xE8];          // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    char* bones;                       // 130  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14107ae80_node) == 0x138, "Struct_14107ae80_node layout");
 }
@@ -47,11 +47,11 @@ namespace {
 // Struct_14107ae80_node1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14107ae80_node1 {
     unsigned char _pad_0[0x48];
-    unsigned char unk48[0x10];          // 48  src: SHAPE (embedded object: address only)
-    unsigned char unk58[0x10];          // 58  src: SHAPE (embedded object: address only)
-    int unk68;                          // 68
+    unsigned char rotation[0x10];          // 48  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char rotationMiddle[0x10];          // 58  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    int rotationTail;                          // 68  src: GUESS (low)
     unsigned char _pad_6C[0xC4];
-    char* unk130;  // 130
+    char* bones;  // 130  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14107ae80_node1) == 0x138, "Struct_14107ae80_node1 layout");
 }
@@ -60,11 +60,11 @@ namespace {
 // Struct_14107ae80_node2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14107ae80_node2 {
     unsigned char _pad_0[0x6C];
-    int unk6C;                          // 6C
-    int unk70;                          // 70
-    int unk74;                          // 74
+    int translateX;                          // 6C  src: GUESS (low)
+    int translateY;                          // 70  src: GUESS (low)
+    int translateZ;                          // 74  src: GUESS (low)
     unsigned char _pad_78[0xB8];
-    char* unk130;  // 130
+    char* bones;  // 130  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14107ae80_node2) == 0x138, "Struct_14107ae80_node2 layout");
 }
@@ -73,11 +73,11 @@ namespace {
 // Struct_14107ae80_entry1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14107ae80_entry1 {
     unsigned char _pad_0[0x10];
-    float unk10;  // 10
+    float rotationMiddle;  // 10  src: GUESS (low)
     unsigned char _pad_14[0xC];
-    int unk20;  // 20
+    int rotationTail;  // 20  src: GUESS (low)
     unsigned char _pad_24[0x4C];
-    void* unk70;  // 70
+    void* node;  // 70  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14107ae80_entry1) == 0x78, "Struct_14107ae80_entry1 layout");
 }
@@ -95,11 +95,11 @@ namespace {
 // Struct_14107ae80_entry2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14107ae80_entry2 {
     unsigned char _pad_0[0x24];
-    int unk24;                          // 24
-    int unk28;                          // 28
-    int unk2C;                          // 2C
+    int translateX;                          // 24  src: GUESS (low)
+    int translateY;                          // 28  src: GUESS (low)
+    int translateZ;                          // 2C  src: GUESS (low)
     unsigned char _pad_30[0x40];
-    void* unk70;  // 70
+    void* node;  // 70  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14107ae80_entry2) == 0x78, "Struct_14107ae80_entry2 layout");
 }
@@ -108,14 +108,14 @@ namespace {
 // Struct_14107ae80_srcState: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14107ae80_srcState {
     unsigned char _pad_0[0x30];
-    void* unk30;  // 30
+    void* replacement;  // 30  src: GUESS (low)
     unsigned char _pad_38[0x10];
-    unsigned char unk48[0x10];          // 48
-    unsigned char unk58[0x10];          // 58
-    int unk68;                          // 68
-    int unk6C;                          // 6C
-    int unk70;                          // 70
-    int unk74;                          // 74
+    unsigned char rotation[0x10];          // 48  src: GUESS (low)
+    unsigned char rotationMiddle[0x10];          // 58  src: GUESS (low)
+    int rotationTail;                          // 68  src: GUESS (low)
+    int translateX;                          // 6C  src: GUESS (low)
+    int translateY;                          // 70  src: GUESS (low)
+    int translateZ;                          // 74  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14107ae80_srcState) == 0x78, "Struct_14107ae80_srcState layout");
 }
@@ -204,7 +204,7 @@ extern "C" __int64 __fastcall sub_14107ae80(Context* ctx /* src: GUESS (high) */
     Struct_14107ae80_srcState* srcState = (Struct_14107ae80_srcState*)request;  // src: GUESS (medium)
     StringGuard key((void* const*)&request->unk10);
     if (key.ptr == ctx->specialKey) {
-        srcState = (Struct_14107ae80_srcState*)srcState->unk30;
+        srcState = (Struct_14107ae80_srcState*)srcState->replacement;
     }
 
     NodeRefUnion ref;
@@ -217,11 +217,11 @@ extern "C" __int64 __fastcall sub_14107ae80(Context* ctx /* src: GUESS (high) */
         if (node) {
             int nodeIdx = ref.s.idx;  // src: GUESS (medium)
             if (nodeIdx < 0) {
-                srcData = (const TransformData*)&node->unk48;
+                srcData = (const TransformData*)&node->localTransform;
             } else {
-                Struct_14107ae80_nodeEntry* nodeEntry = (Struct_14107ae80_nodeEntry*)(node->unk130 + ((int64_t)nodeIdx << 7));  // src: GUESS (medium)
+                Struct_14107ae80_nodeEntry* nodeEntry = (Struct_14107ae80_nodeEntry*)(node->bones + ((int64_t)nodeIdx << 7));  // src: GUESS (medium)
                 Struct_14107ae80_subNode* subNode = (Struct_14107ae80_subNode*)nodeEntry->subNode;  // src: GUESS (medium)
-                srcData = (const TransformData*)&subNode->unk48;
+                srcData = (const TransformData*)&subNode->localTransform;
                 if (!subNode) {
                     srcData = (const TransformData*)nodeEntry;
                 }
@@ -240,7 +240,7 @@ extern "C" __int64 __fastcall sub_14107ae80(Context* ctx /* src: GUESS (high) */
         PagedQueue* queue = ctx->queue;
         Struct_14107ae80_curBlock* curBlock = (Struct_14107ae80_curBlock*)queue->curBlock;
         Struct_14107ae80_block* block;  // src: GUESS (medium)
-        if (!curBlock || (block = (Struct_14107ae80_block*)queue->writePtr, (char*)block == (char*)&curBlock->unk900)) {
+        if (!curBlock || (block = (Struct_14107ae80_block*)queue->writePtr, (char*)block == (char*)&curBlock->nextBlock)) {
             block = (Struct_14107ae80_block*)queue->freeList;
             if (block) {
                 queue->freeList = block->freeList;
@@ -256,7 +256,7 @@ extern "C" __int64 __fastcall sub_14107ae80(Context* ctx /* src: GUESS (high) */
                 queue->firstBlock = (char*)block;
             }
         }
-        queue->writePtr = (char*)&block->unk48;
+        queue->writePtr = (char*)&block->items;
         ++queue->count;
 
         QueueItem* item = (QueueItem*)block;  // src: GUESS (medium)
@@ -271,17 +271,17 @@ extern "C" __int64 __fastcall sub_14107ae80(Context* ctx /* src: GUESS (high) */
 
         Struct_14107ae80_node1* node1 = (Struct_14107ae80_node1*)ref.s.ptr;  // src: GUESS (medium)
         if (node1) {
-            __m128 savedPos = _mm_loadu_ps((const float*)&srcState->unk48);  // src: GUESS (low)
+            __m128 savedPos = _mm_loadu_ps((const float*)&srcState->rotation);  // src: GUESS (low)
             int idx1 = ref.s.idx;  // src: GUESS (medium)
             Struct_14107ae80_entry1* entry1;  // src: GUESS (medium)
-            if (idx1 < 0 || (entry1 = (Struct_14107ae80_entry1*)(node1->unk130 + ((int64_t)idx1 << 7)), (node1 = (Struct_14107ae80_node1*)entry1->unk70) != nullptr)) {
-                _mm_storeu_ps((float*)&node1->unk48, savedPos);
-                _mm_storeu_ps((float*)&node1->unk58, _mm_loadu_ps((const float*)&srcState->unk58));
-                node1->unk68 = srcState->unk68;
+            if (idx1 < 0 || (entry1 = (Struct_14107ae80_entry1*)(node1->bones + ((int64_t)idx1 << 7)), (node1 = (Struct_14107ae80_node1*)entry1->node) != nullptr)) {
+                _mm_storeu_ps((float*)&node1->rotation, savedPos);
+                _mm_storeu_ps((float*)&node1->rotationMiddle, _mm_loadu_ps((const float*)&srcState->rotationMiddle));
+                node1->rotationTail = srcState->rotationTail;
             } else {
                 _mm_storeu_ps((float*)entry1, savedPos);
-                _mm_storeu_ps(&entry1->unk10, _mm_loadu_ps((const float*)&srcState->unk58));
-                entry1->unk20 = srcState->unk68;
+                _mm_storeu_ps(&entry1->rotationMiddle, _mm_loadu_ps((const float*)&srcState->rotationMiddle));
+                entry1->rotationTail = srcState->rotationTail;
             }
 
             _ReadWriteBarrier();
@@ -290,21 +290,21 @@ extern "C" __int64 __fastcall sub_14107ae80(Context* ctx /* src: GUESS (high) */
                 int idx2 = ref.s.idx;  // src: GUESS (medium)
                 int val0;  // src: GUESS (low)
                 if (idx2 < 0) {
-                    val0 = srcState->unk6C;
+                    val0 = srcState->translateX;
                 } else {
-                    Struct_14107ae80_entry2* entry2 = (Struct_14107ae80_entry2*)(node2->unk130 + ((int64_t)idx2 << 7));  // src: GUESS (medium)
-                    node2 = (Struct_14107ae80_node2*)entry2->unk70;
-                    val0 = srcState->unk6C;
+                    Struct_14107ae80_entry2* entry2 = (Struct_14107ae80_entry2*)(node2->bones + ((int64_t)idx2 << 7));  // src: GUESS (medium)
+                    node2 = (Struct_14107ae80_node2*)entry2->node;
+                    val0 = srcState->translateX;
                     if (!node2) {
-                        entry2->unk24 = val0;
-                        entry2->unk28 = srcState->unk70;
-                        entry2->unk2C = srcState->unk74;
+                        entry2->translateX = val0;
+                        entry2->translateY = srcState->translateY;
+                        entry2->translateZ = srcState->translateZ;
                         return 0;
                     }
                 }
-                node2->unk6C = val0;
-                node2->unk70 = srcState->unk70;
-                node2->unk74 = srcState->unk74;
+                node2->translateX = val0;
+                node2->translateY = srcState->translateY;
+                node2->translateZ = srcState->translateZ;
             }
         }
     }

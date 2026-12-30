@@ -18,7 +18,7 @@ namespace {
 // Struct_14136e1f0_hw_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14136e1f0_hw_2 {
     unsigned char _pad_0[0x20];
-    unsigned long long unk20;  // 20
+    unsigned long long inlineEntries;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14136e1f0_hw_2) == 0x28, "Struct_14136e1f0_hw_2 layout");
 }
@@ -27,7 +27,7 @@ namespace {
 // Struct_14136e1f0_cats_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14136e1f0_cats_2 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char inlineEntries[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14136e1f0_cats_2) == 0x28, "Struct_14136e1f0_cats_2 layout");
 }
@@ -38,7 +38,7 @@ struct Struct_14136e1f0_cats {
     unsigned char _pad_0[0x8];
     char* unk08;  // 08
     unsigned char _pad_10[0x190];
-    unsigned char unk1A0;  // 1A0
+    unsigned char hasValue;  // 1A0  src: GUESS (medium)
     unsigned char _pad_1A1[0x7];
 };
 static_assert(sizeof(Struct_14136e1f0_cats) == 0x1A8, "Struct_14136e1f0_cats layout");
@@ -50,7 +50,7 @@ struct Struct_14136e1f0_dlc {
     unsigned char _pad_0[0x8];
     char* unk08;  // 08
     unsigned char _pad_10[0x290];
-    unsigned char unk2A0;  // 2A0
+    unsigned char hasValue;  // 2A0  src: GUESS (medium)
     unsigned char _pad_2A1[0x7];
 };
 static_assert(sizeof(Struct_14136e1f0_dlc) == 0x2A8, "Struct_14136e1f0_dlc layout");
@@ -62,7 +62,7 @@ struct Struct_14136e1f0_hw {
     unsigned char _pad_0[0x8];
     void* unk08;  // 08
     unsigned char _pad_10[0x58];
-    unsigned char unk68;  // 68
+    unsigned char hasValue;  // 68  src: GUESS (medium)
     unsigned char _pad_69[0x7];
 };
 static_assert(sizeof(Struct_14136e1f0_hw) == 0x70, "Struct_14136e1f0_hw layout");
@@ -74,7 +74,7 @@ struct Struct_14136e1f0_mods {
     unsigned char _pad_0[0x8];
     char* unk08;  // 08
     unsigned char _pad_10[0x130];
-    unsigned char unk140;  // 140
+    unsigned char hasValue;  // 140  src: GUESS (medium)
     unsigned char _pad_141[0x7];
 };
 static_assert(sizeof(Struct_14136e1f0_mods) == 0x148, "Struct_14136e1f0_mods layout");
@@ -84,7 +84,7 @@ namespace {
 // Struct_14136e1f0_sup: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14136e1f0_sup {
     unsigned char _pad_0[0x68];
-    unsigned char unk68;  // 68
+    unsigned char hasValue;  // 68  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14136e1f0_sup) == 0x69, "Struct_14136e1f0_sup layout");
 }
@@ -93,53 +93,53 @@ namespace {
 // Struct_14136e1f0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14136e1f0_a2 {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* titleText;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
     void* unk18;  // 18
     unsigned char _pad_20[0x8];
-    unsigned char unk28[0x40];          // 28  src: SHAPE (embedded object: address only)
-    unsigned char unk68;                // 68
+    unsigned char inlineTitle[0x40];          // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char hasTitle;                // 68  src: GUESS (medium)
     unsigned char _pad_69[0x7];
-    void* unk70;  // 70
+    void* descriptionText;  // 70  src: GUESS (medium)
     unsigned char _pad_78[0x8];
     void* unk80;  // 80
     unsigned char _pad_88[0x8];
-    unsigned char unk90[0x100];         // 90  src: SHAPE (embedded object: address only)
-    unsigned char unk190;               // 190
+    unsigned char inlineDescription[0x100];         // 90  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char hasDescription;               // 190  src: GUESS (medium)
     unsigned char _pad_191[0x7];
-    void* unk198;  // 198
+    void* overviewText;  // 198  src: GUESS (medium)
     unsigned char _pad_1A0[0x8];
     void* unk1A8;  // 1A8
     unsigned char _pad_1B0[0x8];
-    unsigned char unk1B8[0x100];        // 1B8  src: SHAPE (embedded object: address only)
-    unsigned char unk2B8;               // 2B8
+    unsigned char inlineOverview[0x100];        // 1B8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char hasOverview;               // 2B8  src: GUESS (medium)
     unsigned char _pad_2B9[0x7];
-    void* unk2C0;  // 2C0
+    void* contentTypeText;  // 2C0  src: GUESS (medium)
     unsigned char _pad_2C8[0x8];
     void* unk2D0;  // 2D0
     unsigned char _pad_2D8[0x8];
-    unsigned char unk2E0[0x40];         // 2E0  src: SHAPE (embedded object: address only)
-    unsigned char unk320;               // 320
+    unsigned char inlineContentType[0x40];         // 2E0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char hasContentType;               // 320  src: GUESS (medium)
     unsigned char _pad_321[0x7];
-    void* unk328;  // 328
+    void* customDataText;  // 328  src: GUESS (medium)
     unsigned char _pad_330[0x8];
     void* unk338;  // 338
     unsigned char _pad_340[0x8];
-    unsigned char unk348[0x100];        // 348  src: SHAPE (embedded object: address only)
-    unsigned char unk448;               // 448
+    unsigned char inlineCustomData[0x100];        // 348  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char hasCustomData;               // 448  src: GUESS (medium)
     unsigned char _pad_449[0x7];
-    unsigned int unk450;                // 450
-    unsigned char unk454;               // 454
+    unsigned int defaultLocale;                // 450  src: GUESS (medium)
+    unsigned char hasDefaultLocale;               // 454  src: GUESS (medium)
     unsigned char _pad_455[0x3];
-    unsigned char unk458[0x70];         // 458  src: SHAPE (embedded object: address only)
-    unsigned char unk4C8[0x2A8];        // 4C8  src: SHAPE (embedded object: address only)
-    unsigned char unk770[0x148];        // 770  src: SHAPE (embedded object: address only)
-    unsigned char unk8B8[0x1A8];        // 8B8  src: SHAPE (embedded object: address only)
-    unsigned char unkA60[0x70];         // A60  src: SHAPE (embedded object: address only)
-    unsigned char unkAD0[0x2];          // AD0  src: SHAPE (embedded object: address only)
-    unsigned char unkAD2[0x6];          // AD2  src: SHAPE (embedded object: address only)
-    unsigned long long unkAD8;          // AD8
-    unsigned char unkAE0;               // AE0
+    unsigned char supportedLocales[0x70];         // 458  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char requiredDlc[0x2A8];        // 4C8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char requiredMods[0x148];        // 770  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char categories[0x1A8];        // 8B8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char hardwarePlatforms[0x70];         // A60  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char beta[0x2];          // AD0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char maintenance[0x6];          // AD2  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned long long authorPrice;          // AD8  src: GUESS (medium)
+    unsigned char hasAuthorPrice;               // AE0  src: GUESS (medium)
     unsigned char _pad_AE1[0x7];
 };
 static_assert(sizeof(Struct_14136e1f0_a2) == 0xAE8, "Struct_14136e1f0_a2 layout");
@@ -234,47 +234,47 @@ extern "C" void sub_14136e1f0(Struct_14136e1f0_a1* owner /* src: GUESS (medium) 
     char* writer = (char*)&owner->unk21FB8;
     JsonWriter_BeginObject(writer);
 
-    if (entry->unk68) {
-        char* s = (char*)entry->unk08;
+    if (entry->hasTitle) {
+        char* s = (char*)entry->titleText;
         if ((char*)entry->unk18 == s)
-            s = (char*)&entry->unk28;
+            s = (char*)&entry->inlineTitle;
         JsonWriter_WriteTextMember(writer, "title", s);
     }
 
-    if (entry->unk190) {
-        char* s = (char*)entry->unk70;
+    if (entry->hasDescription) {
+        char* s = (char*)entry->descriptionText;
         if ((char*)entry->unk80 == s)
-            s = (char*)&entry->unk90;
+            s = (char*)&entry->inlineDescription;
         JsonWriter_WriteTextMember(writer, "description", s);
     }
 
-    if (entry->unk2B8) {
-        char* s = (char*)entry->unk198;
+    if (entry->hasOverview) {
+        char* s = (char*)entry->overviewText;
         if ((char*)entry->unk1A8 == s)
-            s = (char*)&entry->unk1B8;
+            s = (char*)&entry->inlineOverview;
         JsonWriter_WriteTextMember(writer, "overview", s);
     }
 
-    if (entry->unk320) {
-        char* s = (char*)entry->unk2C0;
+    if (entry->hasContentType) {
+        char* s = (char*)entry->contentTypeText;
         if ((char*)entry->unk2D0 == s)
-            s = (char*)&entry->unk2E0;
+            s = (char*)&entry->inlineContentType;
         JsonWriter_WriteTextMember(writer, "content_type", s);
     }
 
-    if (entry->unk448) {
-        char* s = (char*)entry->unk328;
+    if (entry->hasCustomData) {
+        char* s = (char*)entry->customDataText;
         if ((char*)entry->unk338 == s)
-            s = (char*)&entry->unk348;
+            s = (char*)&entry->inlineCustomData;
         JsonWriter_WriteKeyAndText(writer, "custom_data", s);
     }
 
-    Struct_14136e1f0_hw* hw = (Struct_14136e1f0_hw*)&entry->unkA60;
-    if (hw->unk68) {
+    Struct_14136e1f0_hw* hw = (Struct_14136e1f0_hw*)&entry->hardwarePlatforms;
+    if (hw->hasValue) {
         JsonWriter_BeginArray_Named(writer, "hardware_platforms");
         uint64_t* it = *(uint64_t**)hw;
         if (it == (uint64_t*)hw->unk08)
-            it = &((Struct_14136e1f0_hw_2*)hw)->unk20;
+            it = &((Struct_14136e1f0_hw_2*)hw)->inlineEntries;
         for (; it != (uint64_t*)bnet_SmallVector_end_6d5c0(hw); ++it) {
             const char* name = GetPlatformName_d2850(*it);
             JsonWriter_WriteString((__int64*)writer, name);
@@ -282,24 +282,24 @@ extern "C" void sub_14136e1f0(Struct_14136e1f0_a1* owner /* src: GUESS (medium) 
         JsonWriter_EndArray((long long*)writer);
     }
 
-    Struct_14136e1f0_cats* cats = (Struct_14136e1f0_cats*)&entry->unk8B8;
-    if (cats->unk1A0) {
+    Struct_14136e1f0_cats* cats = (Struct_14136e1f0_cats*)&entry->categories;
+    if (cats->hasValue) {
         JsonWriter_BeginArray_Named(writer, "categories");
         char* it = *(char**)cats;
         if (it == cats->unk08)
-            it = (char*)((Struct_14136e1f0_cats_2*)cats)->unk20;
+            it = (char*)((Struct_14136e1f0_cats_2*)cats)->inlineEntries;
         for (; it != (char*)bnet_SmallVector_end_50c70(cats); it += 0x60) {
             JsonWriter_WriteString((__int64*)writer, it + 0x10);
         }
         JsonWriter_EndArray((long long*)writer);
     }
 
-    Struct_14136e1f0_dlc* dlc = (Struct_14136e1f0_dlc*)&entry->unk4C8;
-    if (dlc->unk2A0) {
+    Struct_14136e1f0_dlc* dlc = (Struct_14136e1f0_dlc*)&entry->requiredDlc;
+    if (dlc->hasValue) {
         JsonWriter_BeginArray_Named(writer, "required_dlc");
         char* it = *(char**)dlc;
         if (it == dlc->unk08)
-            it = (char*)((Struct_14136e1f0_cats_2*)dlc)->unk20;
+            it = (char*)((Struct_14136e1f0_cats_2*)dlc)->inlineEntries;
         for (; it != (char*)sub_141350ca0(dlc); it += 0xa0) {
             const char* s = *(const char**)it;
             if (*(const char**)(it + 0x10) == s)
@@ -309,12 +309,12 @@ extern "C" void sub_14136e1f0(Struct_14136e1f0_a1* owner /* src: GUESS (medium) 
         JsonWriter_EndArray((long long*)writer);
     }
 
-    Struct_14136e1f0_mods* mods = (Struct_14136e1f0_mods*)&entry->unk770;
-    if (mods->unk140) {
+    Struct_14136e1f0_mods* mods = (Struct_14136e1f0_mods*)&entry->requiredMods;
+    if (mods->hasValue) {
         JsonWriter_BeginArray_Named(writer, "required_mods");
         char* it = *(char**)mods;
         if (it == mods->unk08)
-            it = (char*)((Struct_14136e1f0_cats_2*)mods)->unk20;
+            it = (char*)((Struct_14136e1f0_cats_2*)mods)->inlineEntries;
         for (; it != (char*)BSSmallArray_GetEnd(mods); it += 0x48) {
             const char* s = *(const char**)it;
             if (*(const char**)(it + 0x10) == s)
@@ -324,13 +324,13 @@ extern "C" void sub_14136e1f0(Struct_14136e1f0_a1* owner /* src: GUESS (medium) 
         JsonWriter_EndArray((long long*)writer);
     }
 
-    if (entry->unk454) {
-        const char* loc = bnet_GetLanguageTag_Thunk(entry->unk450);
+    if (entry->hasDefaultLocale) {
+        const char* loc = bnet_GetLanguageTag_Thunk(entry->defaultLocale);
         JsonWriter_WriteTextMember(writer, "default_locale", (void*)loc);
     }
 
-    Struct_14136e1f0_sup* sup = (Struct_14136e1f0_sup*)&entry->unk458;
-    if (sup->unk68) {
+    Struct_14136e1f0_sup* sup = (Struct_14136e1f0_sup*)&entry->supportedLocales;
+    if (sup->hasValue) {
         LocaleVec vec(((char*)sup));
         JsonWriter_BeginArray_Named(writer, "supported_locales");
         char* it = vec.inline_buf;
@@ -343,13 +343,13 @@ extern "C" void sub_14136e1f0(Struct_14136e1f0_a1* owner /* src: GUESS (medium) 
         JsonWriter_EndArray((long long*)writer);
     }
 
-    JsonWriter_WriteMember_6cb90(writer, "beta", (const unsigned char*)&entry->unkAD0);
-    JsonWriter_WriteMember_6cb90(writer, "maintenance", (const unsigned char*)&entry->unkAD2);
+    JsonWriter_WriteMember_6cb90(writer, "beta", (const unsigned char*)&entry->beta);
+    JsonWriter_WriteMember_6cb90(writer, "maintenance", (const unsigned char*)&entry->maintenance);
 
-    if (entry->unkAE0) {
+    if (entry->hasAuthorPrice) {
         JsonWriter_BeginMember(writer);
         JsonWriter_WriteKey(writer, "author_price");
-        TempPriceStr tmp(entry->unkAD8);
+        TempPriceStr tmp(entry->authorPrice);
         const char* s = (const char*)tmp.p0;
         if (tmp.p2 == tmp.p0)
             s = tmp.buf;

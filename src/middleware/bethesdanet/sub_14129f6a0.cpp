@@ -19,7 +19,7 @@ static_assert(sizeof(Struct_14129f6a0_string) == 0x60, "Struct_14129f6a0_string 
 struct Struct_14129f6a0_request {
     unsigned long long unk00;           // 00
     Struct_14129f6a0_string unk08;      // 08  from unk1
-    Struct_14129f6a0_string unk68;      // 68  from the text of unk3
+    Struct_14129f6a0_string typeName;      // 68  from the text of unk3  src: GUESS (low)
     unsigned long long unkC8;           // C8
     Struct_14129f6a0_string unkD0;      // D0  from unk2
 };
@@ -67,7 +67,7 @@ struct Struct_14129f6a0_callback {
     Struct_14129f6a0_callable storage;    // 18
     unsigned char _pad_68[0x10];
     long long unk78;                    // 78
-    void* unk80;                        // 80
+    void* deleterContext;                        // 80  src: GUESS (medium)
     void (*unk88)(void*);               // 88
     unsigned long long unk90;           // 90
     long long unk98;                    // 98
@@ -91,7 +91,7 @@ static_assert(offsetof(Struct_14129f6a0_callback, unk4C0) == 0x4C0, "Struct_1412
 struct Struct_14129f6a0_operation {
     unsigned long long unk00;           // 00
     unsigned long long handle;          // 08  // src: GUESS (confidence: medium) (-1 = no operation)
-    void* unk10[3];                     // 10  link node, destroyed by sub_141284e80
+    void* sharedState[3];                     // 10  link node, destroyed by sub_141284e80  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14129f6a0_operation) == 0x28, "Struct_14129f6a0_operation layout");
 
@@ -99,7 +99,7 @@ static_assert(sizeof(Struct_14129f6a0_operation) == 0x28, "Struct_14129f6a0_oper
 struct Struct_14129f6a0_asyncRequest {
     void** vtbl;  // 00
     unsigned char _pad_8[0x78];
-    void* unk80;  // 80  impl of the callback function member
+    void* callbackImpl;  // 80  impl of the callback function member  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14129f6a0_asyncRequest) == 0x88, "Struct_14129f6a0_asyncRequest layout");
 }
@@ -171,12 +171,12 @@ extern "C" Opaque_14129f6a0_handle* sub_14129f6a0(Struct_14129f6a0_service* self
     Struct_14129f6a0_request request;
     request.unk00 = 0;
     InitString(request.unk08);
-    InitString(request.unk68);
+    InitString(request.typeName);
     request.unkC8 = 0;
     InitString(request.unkD0);
     bnet_FixedString_assign_a2130(&request.unk08, unk1);
     bnet_FixedString_assign_a2130(&request.unkD0, unk2);
-    bnet_FixedString_assign_a2130(&request.unk68, sub_141286ab0(unk3));
+    bnet_FixedString_assign_a2130(&request.typeName, sub_141286ab0(unk3));
 
     Struct_14129f6a0_lambda lambda;
     lambda.self = self;
@@ -196,7 +196,7 @@ extern "C" Opaque_14129f6a0_handle* sub_14129f6a0(Struct_14129f6a0_service* self
     DestroyFunction(moved.onResult);
 
     callback.unk78 = -1;
-    callback.unk80 = nullptr;
+    callback.deleterContext = nullptr;
     callback.unk88 = nullptr;
     callback.unk90 = 0;
     callback.unk98 = -1;
@@ -212,8 +212,8 @@ extern "C" Opaque_14129f6a0_handle* sub_14129f6a0(Struct_14129f6a0_service* self
     sub_1413124e0(&operation, *GetGlobal_a3860(), &request, &callback);
 
     if (callback.unk88)
-        callback.unk88(callback.unk80);
-    callback.unk80 = nullptr;
+        callback.unk88(callback.deleterContext);
+    callback.deleterContext = nullptr;
     if (callback.destroyCallable)
         callback.destroyCallable(callback.callable);
     callback.callable = nullptr;
@@ -229,16 +229,16 @@ extern "C" Opaque_14129f6a0_handle* sub_14129f6a0(Struct_14129f6a0_service* self
             BSAsyncRequestBase_ctor((void**)memory, (void**)&operation);
             asyncRequest = (Struct_14129f6a0_asyncRequest*)memory;
             asyncRequest->vtbl = vtbl_141ad47d8;
-            asyncRequest->unk80 = nullptr;
+            asyncRequest->callbackImpl = nullptr;
         }
         BSPlatform_BSAsyncRequestMap_Add(handle, (unsigned long long)asyncRequest);
         BSPlatform_BSAsyncRequestMap_SetRequestName((void*)handle, str_bnetWalletPurchasePreview);
     }
     sub_141274f40(result, handle);
-    std_shared_ptr_dtor_84e80(operation.unk10);
+    std_shared_ptr_dtor_84e80(operation.sharedState);
 
     FreeString(request.unkD0);
-    FreeString(request.unk68);
+    FreeString(request.typeName);
     FreeString(request.unk08);
     return result;
 }

@@ -13,8 +13,8 @@ struct Struct_140e5c8f0_self {
     unsigned long long unk20;           // 20
     unsigned int unk28;                 // 28
     unsigned char _pad_2C[0x4];
-    void* unk30;                        // 30
-    unsigned long long unk38;           // 38
+    void* children;                        // 30  src: GUESS (medium)
+    unsigned long long childCount;           // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e5c8f0_self) == 0x40, "Struct_140e5c8f0_self layout");
 }
@@ -23,14 +23,14 @@ namespace {
 // Struct_140e5c8f0_v16: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e5c8f0_v16 {
     void* unk00;                        // 00
-    unsigned long long unk08;           // 08
+    unsigned long long refCount;           // 08  src: GUESS (medium)
     unsigned long long unk10;           // 10
     unsigned long long unk18;           // 18
     unsigned long long unk20;           // 20
     unsigned long long unk28;           // 28
-    unsigned long long unk30;           // 30
-    unsigned long long unk38;           // 38
-    unsigned long long unk40;           // 40
+    unsigned long long children;           // 30  src: GUESS (medium)
+    unsigned long long childCount;           // 38  src: GUESS (medium)
+    unsigned long long childCapacity;           // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e5c8f0_v16) == 0x48, "Struct_140e5c8f0_v16 layout");
 }
@@ -63,45 +63,45 @@ extern "C" void sub_140e5c8f0(void* item /* src: GUESS (medium) */, void** strea
     unsigned int newSize = 0;
     (*(void (**)(void*, void*, int))((char*)*stream + 0x50))(stream, &newSize, 4);
     unsigned long long copy = newSize;
-    unsigned long long unk38 = self->unk38;
-    GArrayDataBase_GPtr_FuncTreeItem_ResizeNoConstruct(&self->unk30, &self->unk30, newSize);
+    unsigned long long unk38 = self->childCount;
+    GArrayDataBase_GPtr_FuncTreeItem_ResizeNoConstruct(&self->children, &self->children, newSize);
     if (copy > unk38) {
         unsigned long long newChildCount = copy - unk38;
         if (newChildCount) {
-            unsigned long long* q = (unsigned long long*)(self->unk30) + unk38;
+            unsigned long long* q = (unsigned long long*)(self->children) + unk38;
             for (unsigned long long k = 0; k < newChildCount; ++k)
                 q[k] = 0;
         }
     }
 
-    for (unsigned long long i = 0; i < self->unk38; ++i) {
+    for (unsigned long long i = 0; i < self->childCount; ++i) {
         int statId = 2;
         GMemoryHeap* mm = GMemory_pGlobalHeap;
         Struct_140e5c8f0_v16* object = (Struct_140e5c8f0_v16*)mm->vtbl->AllocAutoHeap_E(mm, item, 0x48, &statId);
         if (object) {
-            object->unk08 = 0;
+            object->refCount = 0;
             object->unk10 = 0;
             object->unk18 = 0;
             object->unk20 = 0;
             object->unk28 = 0;
-            object->unk30 = 0;
-            object->unk38 = 0;
-            object->unk40 = 0;
+            object->children = 0;
+            object->childCount = 0;
+            object->childCapacity = 0;
             object->unk00 = GRefCountImplCore_vftable;
-            *(unsigned int*)&object->unk08 = 1;
+            *(unsigned int*)&object->refCount = 1;
             object->unk00 = DAT_141a3b338;
-            object->unk30 = 0;
-            object->unk38 = 0;
-            object->unk40 = 0;
+            object->children = 0;
+            object->childCount = 0;
+            object->childCapacity = 0;
         } else {
             object = 0;
         }
-        char* base = (char*)self->unk30;
+        char* base = (char*)self->children;
         void* old = ((void**)base)[i];
         void** slot = &((void**)base)[i];
         if (old)
             RefCountImpl_Release(old);
         *slot = object;
-        sub_140e5c8f0(((void**)(self->unk30))[i], stream, version);
+        sub_140e5c8f0(((void**)(self->children))[i], stream, version);
     }
 }

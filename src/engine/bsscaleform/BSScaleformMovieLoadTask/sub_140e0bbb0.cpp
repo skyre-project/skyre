@@ -55,12 +55,12 @@ namespace {
 // Struct_140e0bbb0_stream: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e0bbb0_stream {
     unsigned char _pad_0[0x29];
-    char unk29;  // 29
+    char unusedBits;  // 29  src: GUESS (low)
     unsigned char _pad_2A[0x22];
     unsigned int readPos;                 // 4C  src: GUESS (low)
-    int unk50;                          // 50
+    int dataSize;                          // 50  src: GUESS (medium)
     unsigned char _pad_54[0xC];
-    char* unk60;  // 60
+    char* buffer;  // 60  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e0bbb0_stream) == 0x68, "Struct_140e0bbb0_stream layout");
 }
@@ -119,13 +119,13 @@ extern "C" void sub_140e0bbb0(Struct_140dda710* loader /* src: GUESS (medium) */
     if (!stream)
         stream = (Struct_140e0bbb0_stream*)&loader->unk48;
     unsigned readPos = stream->readPos;  // src: GUESS (medium)
-    int avail = stream->unk50 - (int)readPos;  // src: GUESS (medium)
-    stream->unk29 = 0;
+    int avail = stream->dataSize - (int)readPos;  // src: GUESS (medium)
+    stream->unusedBits = 0;
     if (avail < 1) {
         GFxStream_PopulateBuffer1((char*)stream);
         readPos = stream->readPos;
     }
-    int format = *(unsigned char*)(readPos + stream->unk60);  // src: GUESS (medium)
+    int format = *(unsigned char*)(readPos + stream->buffer);  // src: GUESS (medium)
     stream->readPos = readPos + 1;
     long long width = (unsigned short)GFxLoadProcess_ReadU16((char*)loader);  // src: GUESS (medium)
     int height = (unsigned short)GFxLoadProcess_ReadU16((char*)loader);  // src: GUESS (medium)

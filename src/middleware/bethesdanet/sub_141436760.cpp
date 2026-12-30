@@ -10,7 +10,7 @@ namespace {
 // Struct_141436760_target_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141436760_target_2 {
     unsigned char _pad_0[0x88];
-    unsigned char unk88[0x8];  // 88  src: SHAPE (embedded object: address only)
+    unsigned char resultDeleter[0x8];  // 88  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141436760_target_2) == 0x90, "Struct_141436760_target_2 layout");
 }
@@ -58,9 +58,9 @@ namespace {
 // Struct_141436760_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141436760_target {
     unsigned char _pad_0[0x80];
-    void* unk80;  // 80
+    void* result;  // 80  src: GUESS (medium)
     unsigned char _pad_88[0x440];
-    unsigned char unk4C8;  // 4C8
+    unsigned char isDone;  // 4C8  src: GUESS (medium)
     unsigned char _pad_4C9[0x7];
 };
 static_assert(sizeof(Struct_141436760_target) == 0x4D0, "Struct_141436760_target layout");
@@ -184,19 +184,19 @@ extern "C" uint64_t* sub_141436760(uint64_t* client /* src: GUESS (medium) */, u
             (*(void(__fastcall**)(uint64_t*, uint64_t*, uint64_t))(*client + 0x20))(client, errCode, err_code);
         } else {
             Struct_141436760_target* target = (Struct_141436760_target*)client[0x4605];
-            void* (*old_del)(void*) = *(void* (**)(void*))((Struct_141436760_target_2*)target)->unk88;
-            *(void* (**)(void*))((Struct_141436760_target_2*)target)->unk88 = guard.deleter;
+            void* (*old_del)(void*) = *(void* (**)(void*))((Struct_141436760_target_2*)target)->resultDeleter;
+            *(void* (**)(void*))((Struct_141436760_target_2*)target)->resultDeleter = guard.deleter;
             guard.deleter = old_del;
 
-            void* old_ptr = target->unk80;
-            target->unk80 = obj;
+            void* old_ptr = target->result;
+            target->result = obj;
             guard.ptr = old_ptr;
 
             if (old_ptr) {
                 old_del(old_ptr);
             }
 
-            target->unk4C8 = 1;
+            target->isDone = 1;
             *(long long*)(client[0x4605] + 0x90) = status;
             errCode[0] = client[0x4605];
             errCode[1] = client[0x4606];

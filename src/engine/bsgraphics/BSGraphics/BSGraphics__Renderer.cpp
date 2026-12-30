@@ -27,7 +27,7 @@ namespace {
 // Struct_14100a590_self_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14100a590_self_h {
     unsigned char _pad_0[0xA58];
-    unsigned char unkA58[0x8];  // A58
+    unsigned char renderTargets[0x8];  // A58  src: GUESS (medium)
 };
 }
 
@@ -48,7 +48,7 @@ struct Struct_14100a590_self_el {
 namespace {
 // Struct_14100a590_self_el_b: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_14100a590_self_el_b {
-    void* unk00;                        // 00
+    void* texture;                        // 00  src: GUESS (medium)
     unsigned char _pad_8[0x28];         // 08
 };
 }
@@ -426,9 +426,9 @@ namespace {
 // Struct_14100a590_desc: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14100a590_desc {
     unsigned char _pad_0[0xC];
-    unsigned char unk0C[0x1];           // 0C  src: SHAPE (embedded object: address only)
-    unsigned char unk0D[0x1];           // 0D  src: SHAPE (embedded object: address only)
-    unsigned char unk0E[0x2];           // 0E  src: SHAPE (embedded object: address only)
+    unsigned char hasCopy[0x1];           // 0C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char hasUnorderedAccess[0x1];           // 0D  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char allowMipGeneration[0x2];           // 0E  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14100a590_desc) == 0x10, "Struct_14100a590_desc layout");
 }
@@ -436,12 +436,12 @@ namespace {
 // Struct_14100a590_slotBase: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14100a590_slotBase {
     unsigned char _pad_0[0xA58];
-    void* unkA58;                       // A58
-    void* unkA60;                       // A60
-    unsigned char unkA68[0x8];          // A68
-    unsigned char unkA70[0x8];          // A70
-    unsigned char unkA78[0x8];          // A78
-    unsigned char unkA80[0x8];          // A80
+    void* texture;                       // A58  src: GUESS (medium)
+    void* textureCopy;                       // A60  src: GUESS (medium)
+    unsigned char renderTargetView[0x8];          // A68  src: GUESS (medium)
+    unsigned char shaderResourceView[0x8];          // A70  src: GUESS (medium)
+    unsigned char copyShaderResourceView[0x8];          // A78  src: GUESS (medium)
+    unsigned char unorderedAccessView[0x8];          // A80  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14100a590_slotBase) == 0xA88, "Struct_14100a590_slotBase layout");
 }
@@ -1403,11 +1403,11 @@ void BSGraphics__Renderer::CreateRenderTarget(unsigned int slot /* src: GUESS (h
     char* self /* src: GUESS (medium) */ = (char*)this;
     if (desc[4] == -1) {
         Desc viewDesc;  // src: GUESS (medium)
-        char eFlag = *((char*)((Struct_14100a590_desc*)desc)->unk0E);  // src: GUESS (low)
+        char eFlag = *((char*)((Struct_14100a590_desc*)desc)->allowMipGeneration);  // src: GUESS (low)
         viewDesc.a = desc[0];
         viewDesc.b = desc[1];
         viewDesc.d = 1;
-        bool bigFmt = *((char*)((Struct_14100a590_desc*)desc)->unk0D) != 0;  // src: GUESS (low)
+        bool bigFmt = *((char*)((Struct_14100a590_desc*)desc)->hasUnorderedAccess) != 0;  // src: GUESS (low)
         viewDesc.c = (eFlag == 0);
         viewDesc.e = desc[2];
         int stride = 0x28;  // src: GUESS (low)
@@ -1419,19 +1419,19 @@ void BSGraphics__Renderer::CreateRenderTarget(unsigned int slot /* src: GUESS (h
         viewDesc.k = (eFlag != 0);
         char* slotBase = (char*)&((Struct_14100a590_self_el*)self)[slot];  // src: GUESS (medium)
         void* dev = (*(void**)&BSGraphics_pDevice);  // src: GUESS (medium)
-        ((Fn)(*(const ID3D11Device_vtbl**)dev)->CreateTexture2D)(dev, &viewDesc, 0, (char*)&((Struct_14100a590_slotBase*)slotBase)->unkA58);  // class: GUESS (confidence: medium) (read, not recorded)
+        ((Fn)(*(const ID3D11Device_vtbl**)dev)->CreateTexture2D)(dev, &viewDesc, 0, (char*)&((Struct_14100a590_slotBase*)slotBase)->texture);  // class: GUESS (confidence: medium) (read, not recorded)
         dev = (*(void**)&BSGraphics_pDevice);
-        ((Fn)(*(const ID3D11Device_vtbl**)dev)->CreateRenderTargetView)(dev, ((Struct_14100a590_slotBase*)slotBase)->unkA58, 0, (char*)&((Struct_14100a590_slotBase*)slotBase)->unkA68[0]);  // class: GUESS (confidence: medium) (read, not recorded)
+        ((Fn)(*(const ID3D11Device_vtbl**)dev)->CreateRenderTargetView)(dev, ((Struct_14100a590_slotBase*)slotBase)->texture, 0, (char*)&((Struct_14100a590_slotBase*)slotBase)->renderTargetView[0]);  // class: GUESS (confidence: medium) (read, not recorded)
         dev = (*(void**)&BSGraphics_pDevice);
-        ((Fn)(*(const ID3D11Device_vtbl**)dev)->CreateShaderResourceView)(dev, ((Struct_14100a590_slotBase*)slotBase)->unkA58, 0, (char*)&((Struct_14100a590_slotBase*)slotBase)->unkA70[0]);  // class: GUESS (confidence: medium) (read, not recorded)
-        if (*((char*)((Struct_14100a590_desc*)desc)->unk0C)) {
+        ((Fn)(*(const ID3D11Device_vtbl**)dev)->CreateShaderResourceView)(dev, ((Struct_14100a590_slotBase*)slotBase)->texture, 0, (char*)&((Struct_14100a590_slotBase*)slotBase)->shaderResourceView[0]);  // class: GUESS (confidence: medium) (read, not recorded)
+        if (*((char*)((Struct_14100a590_desc*)desc)->hasCopy)) {
             viewDesc.i = 8;
             dev = (*(void**)&BSGraphics_pDevice);
-            ((Fn)(*(const ID3D11Device_vtbl**)dev)->CreateTexture2D)(dev, &viewDesc, 0, (char*)&((Struct_14100a590_slotBase*)slotBase)->unkA60);  // class: GUESS (confidence: medium) (read, not recorded)
+            ((Fn)(*(const ID3D11Device_vtbl**)dev)->CreateTexture2D)(dev, &viewDesc, 0, (char*)&((Struct_14100a590_slotBase*)slotBase)->textureCopy);  // class: GUESS (confidence: medium) (read, not recorded)
             dev = (*(void**)&BSGraphics_pDevice);
-            ((Fn)(*(const ID3D11Device_vtbl**)dev)->CreateShaderResourceView)(dev, ((Struct_14100a590_slotBase*)slotBase)->unkA60, 0, (char*)&((Struct_14100a590_slotBase*)slotBase)->unkA78[0]);  // class: GUESS (confidence: medium) (read, not recorded)
+            ((Fn)(*(const ID3D11Device_vtbl**)dev)->CreateShaderResourceView)(dev, ((Struct_14100a590_slotBase*)slotBase)->textureCopy, 0, (char*)&((Struct_14100a590_slotBase*)slotBase)->copyShaderResourceView[0]);  // class: GUESS (confidence: medium) (read, not recorded)
         }
-        if (*((char*)((Struct_14100a590_desc*)desc)->unk0D)) {
+        if (*((char*)((Struct_14100a590_desc*)desc)->hasUnorderedAccess)) {
             Desc5 mipDesc;  // src: GUESS (low)
             mipDesc.a = desc[2];
             mipDesc.b = 4;
@@ -1439,7 +1439,7 @@ void BSGraphics__Renderer::CreateRenderTarget(unsigned int slot /* src: GUESS (h
             mipDesc.d = 0;
             mipDesc.e = 0;
             dev = (*(void**)&BSGraphics_pDevice);
-            ((Fn)(*(const ID3D11Device_vtbl**)dev)->CreateUnorderedAccessView)(dev, ((Struct_14100a590_slotBase*)slotBase)->unkA58, &mipDesc, (char*)&((Struct_14100a590_slotBase*)slotBase)->unkA80[0]);  // class: GUESS (confidence: medium) (read, not recorded)
+            ((Fn)(*(const ID3D11Device_vtbl**)dev)->CreateUnorderedAccessView)(dev, ((Struct_14100a590_slotBase*)slotBase)->texture, &mipDesc, (char*)&((Struct_14100a590_slotBase*)slotBase)->unorderedAccessView[0]);  // class: GUESS (confidence: medium) (read, not recorded)
         }
     } else {
         Desc5 srcDesc;  // src: GUESS (low)
@@ -1450,15 +1450,15 @@ void BSGraphics__Renderer::CreateRenderTarget(unsigned int slot /* src: GUESS (h
         srcDesc.e = 0;
         char* slotBase = (char*)&((Struct_14100a590_self_el*)self)[slot];  // src: GUESS (medium)
         void* dev = (*(void**)&BSGraphics_pDevice);  // src: GUESS (low)
-        ((Fn)(*(const ID3D11Device_vtbl**)dev)->CreateRenderTargetView)(dev, ((Struct_14100a590_self_el_b*)((Struct_14100a590_self_h*)self)->unkA58)[(unsigned)desc[5]].unk00, &srcDesc, (char*)&((Struct_14100a590_slotBase*)slotBase)->unkA68[0]);  // class: GUESS (confidence: medium) (read, not recorded)
+        ((Fn)(*(const ID3D11Device_vtbl**)dev)->CreateRenderTargetView)(dev, ((Struct_14100a590_self_el_b*)((Struct_14100a590_self_h*)self)->renderTargets)[(unsigned)desc[5]].texture, &srcDesc, (char*)&((Struct_14100a590_slotBase*)slotBase)->renderTargetView[0]);  // class: GUESS (confidence: medium) (read, not recorded)
         Desc5 copyDesc;  // src: GUESS (low)
         copyDesc.a = desc[2];
         copyDesc.b = 4;
         copyDesc.c = desc[4];
         copyDesc.d = 1;
         dev = (*(void**)&BSGraphics_pDevice);
-        ((Fn)(*(const ID3D11Device_vtbl**)dev)->CreateShaderResourceView)(dev, ((Struct_14100a590_self_el_b*)((Struct_14100a590_self_h*)self)->unkA58)[(unsigned)desc[5]].unk00, &copyDesc, (char*)&((Struct_14100a590_slotBase*)slotBase)->unkA70[0]);  // class: GUESS (confidence: medium) (read, not recorded)
-        if (*((char*)((Struct_14100a590_desc*)desc)->unk0D)) {
+        ((Fn)(*(const ID3D11Device_vtbl**)dev)->CreateShaderResourceView)(dev, ((Struct_14100a590_self_el_b*)((Struct_14100a590_self_h*)self)->renderTargets)[(unsigned)desc[5]].texture, &copyDesc, (char*)&((Struct_14100a590_slotBase*)slotBase)->shaderResourceView[0]);  // class: GUESS (confidence: medium) (read, not recorded)
+        if (*((char*)((Struct_14100a590_desc*)desc)->hasUnorderedAccess)) {
             Desc5 lastDesc;  // src: GUESS (low)
             lastDesc.a = desc[2];
             lastDesc.b = 4;
@@ -1466,7 +1466,7 @@ void BSGraphics__Renderer::CreateRenderTarget(unsigned int slot /* src: GUESS (h
             lastDesc.d = 0;
             lastDesc.e = 0;
             dev = (*(void**)&BSGraphics_pDevice);
-            ((Fn)(*(const ID3D11Device_vtbl**)dev)->CreateUnorderedAccessView)(dev, ((Struct_14100a590_self_el_b*)((Struct_14100a590_self_h*)self)->unkA58)[(unsigned)desc[5]].unk00, &lastDesc, (char*)&((Struct_14100a590_slotBase*)slotBase)->unkA80[0]);  // class: GUESS (confidence: medium) (read, not recorded)
+            ((Fn)(*(const ID3D11Device_vtbl**)dev)->CreateUnorderedAccessView)(dev, ((Struct_14100a590_self_el_b*)((Struct_14100a590_self_h*)self)->renderTargets)[(unsigned)desc[5]].texture, &lastDesc, (char*)&((Struct_14100a590_slotBase*)slotBase)->unorderedAccessView[0]);  // class: GUESS (confidence: medium) (read, not recorded)
         }
     }
 }

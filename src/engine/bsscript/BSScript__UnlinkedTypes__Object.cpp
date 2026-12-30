@@ -8,7 +8,7 @@
 namespace {
 // Struct_1414db7c0_state_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1414db7c0_state_b {
-    void* unk00;  // 00
+    void* allocator;  // 00  src: GUESS (medium)
 };
 }
 
@@ -47,7 +47,7 @@ namespace {
 // Struct_1414db7c0_initEntry_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1414db7c0_initEntry_2 {
     unsigned char _pad_0[0xC];
-    unsigned char unk0C[0x4];  // 0C  src: SHAPE (embedded object: address only)
+    unsigned char stringValue[0x4];  // 0C  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1414db7c0_initEntry_2) == 0x10, "Struct_1414db7c0_initEntry_2 layout");
 }
@@ -55,7 +55,7 @@ namespace {
 // Struct_1414db7c0_state: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414db7c0_state {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char functionTable[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1414db7c0_state) == 0x10, "Struct_1414db7c0_state layout");
 }
@@ -63,7 +63,7 @@ namespace {
 // Struct_1414db7c0_varSlot: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_1414db7c0_varSlot {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* next;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
 };
 static_assert(sizeof(Struct_1414db7c0_varSlot) == 0x20, "Struct_1414db7c0_varSlot layout");
@@ -73,7 +73,7 @@ namespace {
 struct Struct_1414db7c0_propEntry {
     unsigned char _pad_0[0x8];
     void* prop;                        // 08  src: GUESS (low)
-    void* unk10;                        // 10
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414db7c0_propEntry) == 0x18, "Struct_1414db7c0_propEntry layout");
 }
@@ -82,7 +82,7 @@ namespace {
 struct Struct_1414db7c0_stateEntry {
     unsigned char _pad_0[0x8];
     char* state;                        // 08  src: GUESS (low)
-    void* unk10;                        // 10
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414db7c0_stateEntry) == 0x18, "Struct_1414db7c0_stateEntry layout");
 }
@@ -90,9 +90,9 @@ namespace {
 // Struct_1414db7c0_initEntry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1414db7c0_initEntry {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int valueType;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0xC];
-    void* unk18;  // 18
+    void* next;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414db7c0_initEntry) == 0x20, "Struct_1414db7c0_initEntry layout");
 }
@@ -109,28 +109,28 @@ struct Struct_1414db7c0_self {
     unsigned int userFlags;                 // 98
     unsigned char _pad_9C[0x10];
     unsigned int varRemaining;                 // AC  src: GUESS (low)
-    void* unkB0;                        // B0
+    void* varFreeCount;                        // B0  src: GUESS (low)
     unsigned char _pad_B8[0x8];
-    void* unkC0;                        // C0
+    void* varAllocator;                        // C0  src: GUESS (medium)
     void* varEntry;                        // C8  src: GUESS (low)
     unsigned char _pad_D0[0xC];
     unsigned int propRemaining;                 // DC  src: GUESS (low)
-    void* unkE0;                        // E0
+    void* propFreeCount;                        // E0  src: GUESS (low)
     unsigned char _pad_E8[0x8];
-    void* unkF0;                        // F0
+    void* propAllocator;                        // F0  src: GUESS (medium)
     void* propEntry;                        // F8  src: GUESS (low)
-    unsigned char unk100[0x30];         // 100
-    unsigned char unk130[0x3C];         // 130
+    unsigned char globalFunctions[0x30];         // 100  src: GUESS (low)
+    unsigned char memberFunctions[0x3C];         // 130  src: GUESS (low)
     unsigned int stateRemaining;                // 16C  src: GUESS (low)
-    void* unk170;                       // 170
+    void* stateFreeCount;                       // 170  src: GUESS (low)
     unsigned char _pad_178[0x8];
-    void* unk180;                       // 180
+    void* stateAllocator;                       // 180  src: GUESS (medium)
     void* stateEntry;                       // 188  src: GUESS (low)
     unsigned char _pad_190[0x14];
     unsigned int initRemaining;                // 1A4  src: GUESS (low)
-    void* unk1A8;                       // 1A8
+    void* initFreeCount;                       // 1A8  src: GUESS (low)
     unsigned char _pad_1B0[0x8];
-    void* unk1B8;                       // 1B8
+    void* initAllocator;                       // 1B8  src: GUESS (medium)
     void* initEntry;                       // 1C0  src: GUESS (low)
     unsigned char autoState[0x1];       // 1C8 only its address is used: extent unknown  // src: FO4_PDB (confidence: medium) (BSScript::UnlinkedTypes::Object::sAutoState)
 };
@@ -213,9 +213,9 @@ void* BSScript__UnlinkedTypes__Object::ClearClassInfo() {
             Struct_1414db7c0_varSlot* varSlot = (Struct_1414db7c0_varSlot*)(varEntry + 8);  // src: GUESS (medium) (paired slot, +8 from entry)
             do {
                 --varRemaining;
-                if (varSlot->unk10) {
+                if (varSlot->next) {
                     EmptyFunction_a8760(varEntry, varSlot);
-                    varSlot->unk10 = 0;
+                    varSlot->next = 0;
                     BSFixedString_Release(varSlot);
                     BSFixedString_Release(varEntry);
                 }
@@ -224,11 +224,11 @@ void* BSScript__UnlinkedTypes__Object::ClearClassInfo() {
             } while (varRemaining);
             varEntry = (char*)self->varEntry;
         }
-        ScrapHeap_Deallocate(self->unkC0, varEntry);
+        ScrapHeap_Deallocate(self->varAllocator, varEntry);
         self->varEntry = 0;
     }
     self->varRemaining = 0;
-    self->unkB0 = 0;
+    self->varFreeCount = 0;
 
     // properties (stride 0x18)
     Struct_1414db7c0_propEntry* propEntry = (Struct_1414db7c0_propEntry*)self->propEntry;  // src: GUESS (medium) (first entry of the property table)
@@ -237,24 +237,24 @@ void* BSScript__UnlinkedTypes__Object::ClearClassInfo() {
         if (propRemaining) {
             do {
                 --propRemaining;
-                if (propEntry->unk10) {
+                if (propEntry->next) {
                     Opaque_1414db7c0_prop* prop = (Opaque_1414db7c0_prop*)propEntry->prop;  // src: GUESS (medium) (property object)
                     if (prop) UnlinkedTypes_Property_dtor(prop, 1);
-                    propEntry->unk10 = 0;
+                    propEntry->next = 0;
                     BSFixedString_Release(propEntry);
                 }
                 ++propEntry;
             } while (propRemaining);
             propEntry = (Struct_1414db7c0_propEntry*)self->propEntry;
         }
-        ScrapHeap_Deallocate(self->unkF0, propEntry);
+        ScrapHeap_Deallocate(self->propAllocator, propEntry);
         self->propEntry = 0;
     }
     self->propRemaining = 0;
-    self->unkE0 = 0;
+    self->propFreeCount = 0;
 
-    UnlinkedTypes_Object_ClearFunctionTable(&self->unk100, 1);
-    UnlinkedTypes_Object_ClearFunctionTable(&self->unk130, 1);
+    UnlinkedTypes_Object_ClearFunctionTable(&self->globalFunctions, 1);
+    UnlinkedTypes_Object_ClearFunctionTable(&self->memberFunctions, 1);
 
     // states (stride 0x18)
     Struct_1414db7c0_stateEntry* stateEntry = (Struct_1414db7c0_stateEntry*)self->stateEntry;  // src: GUESS (medium) (first entry of the state table)
@@ -263,25 +263,25 @@ void* BSScript__UnlinkedTypes__Object::ClearClassInfo() {
         if (stateRemaining) {
             do {
                 --stateRemaining;
-                if (stateEntry->unk10) {
+                if (stateEntry->next) {
                     Struct_1414db7c0_state* state = (Struct_1414db7c0_state*)stateEntry->state;  // src: GUESS (medium) (state object)
                     if (state) {
                         UnlinkedTypes_Object_ClearFunctionTable(state, 1);
-                        BSTScatterTable_Clear_a8220(&state->unk08);
-                        ScrapHeap_Deallocate(((Struct_1414db7c0_state_b*)state)[-1].unk00, (char*)state - 8);
+                        BSTScatterTable_Clear_a8220(&state->functionTable);
+                        ScrapHeap_Deallocate(((Struct_1414db7c0_state_b*)state)[-1].allocator, (char*)state - 8);
                     }
-                    stateEntry->unk10 = 0;
+                    stateEntry->next = 0;
                     BSFixedString_Release(stateEntry);
                 }
                 ++stateEntry;
             } while (stateRemaining);
             stateEntry = (Struct_1414db7c0_stateEntry*)self->stateEntry;
         }
-        ScrapHeap_Deallocate(self->unk180, stateEntry);
+        ScrapHeap_Deallocate(self->stateAllocator, stateEntry);
         self->stateEntry = 0;
     }
     self->stateRemaining = 0;
-    self->unk170 = 0;
+    self->stateFreeCount = 0;
 
     // variable initial values (stride 0x20, occupied marker at +0x18)
     Struct_1414db7c0_initEntry* initEntry = (Struct_1414db7c0_initEntry*)self->initEntry;  // src: GUESS (medium) (first entry of the initial-value table)
@@ -290,20 +290,20 @@ void* BSScript__UnlinkedTypes__Object::ClearClassInfo() {
         if (initRemaining) {
             do {
                 --initRemaining;
-                if (initEntry->unk18) {
-                    EmptyFunction_dcc50(initEntry, &initEntry->unk08);
-                    initEntry->unk18 = 0;
-                    if ((unsigned)(initEntry->unk08 - 1) <= 1) BSFixedString_Release(((Struct_1414db7c0_initEntry_2*)initEntry)->unk0C);
+                if (initEntry->next) {
+                    EmptyFunction_dcc50(initEntry, &initEntry->valueType);
+                    initEntry->next = 0;
+                    if ((unsigned)(initEntry->valueType - 1) <= 1) BSFixedString_Release(((Struct_1414db7c0_initEntry_2*)initEntry)->stringValue);
                     BSFixedString_Release(initEntry);
                 }
                 ++initEntry;
             } while (initRemaining);
             initEntry = (Struct_1414db7c0_initEntry*)self->initEntry;
         }
-        ScrapHeap_Deallocate(self->unk1B8, initEntry);
+        ScrapHeap_Deallocate(self->initAllocator, initEntry);
         self->initEntry = 0;
     }
     self->initRemaining = 0;
-    self->unk1A8 = 0;
+    self->initFreeCount = 0;
     return BSFixedString_assign_b11e0(&self->autoState, GetEmptyUserEvent());
 }

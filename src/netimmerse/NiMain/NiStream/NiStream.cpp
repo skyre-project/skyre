@@ -47,50 +47,50 @@ namespace {
 // Struct_140ee3980_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ee3980_self {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;                 // 08
+    unsigned int header;                 // 08  src: GUESS (low) (field of NiStream)
     char unk0C;                         // 0C
     unsigned char _pad_D[0x3F];
     char unk4C;  // 4C
     unsigned char _pad_4D[0x3F];
     char unk8C;  // 8C
     unsigned char _pad_8D[0x43];
-    unsigned int unkD0;  // D0
+    unsigned int groups;  // D0  src: GUESS (low) (field of NiStream)
     unsigned char _pad_D4[0x2C];
-    unsigned int unk100;                // 100
-    unsigned int unk104;                // 104
-    char unk108;                        // 108
+    unsigned int nifMaxVersion;                // 100  src: GUESS (low) (field of NiStream)
+    unsigned int nifMaxUserDefinedVersion;                // 104  src: GUESS (low) (field of NiStream)
+    char inputFilePath;                        // 108  src: GUESS (low) (field of NiStream)
     unsigned char _pad_109[0x103];
-    unsigned short unk20C;  // 20C
+    unsigned short saveLittleEndian;  // 20C  src: GUESS (low) (field of NiStream)
     unsigned char _pad_20E[0x22];
-    unsigned int unk230;                // 230
-    unsigned int unk234;                // 234
+    unsigned int objectCount;                // 230  src: GUESS (low)
+    unsigned int objectGrowSize;                // 234  src: GUESS (low)
     unsigned char _pad_238[0x18];
-    unsigned int unk250;                // 250
-    unsigned int unk254;                // 254
+    unsigned int objectSizeCount;                // 250  src: GUESS (low)
+    unsigned int objectSizeGrowSize;                // 254  src: GUESS (low)
     unsigned char _pad_258[0x18];
-    unsigned int unk270;                // 270
-    unsigned int unk274;                // 274
+    unsigned int topObjectCount;                // 270  src: GUESS (low)
+    unsigned int topObjectGrowSize;                // 274  src: GUESS (low)
     unsigned char _pad_278[0x18];
-    unsigned int unk290;                // 290
-    unsigned int unk294;                // 294
+    unsigned int fixedStringCount;                // 290  src: GUESS (low)
+    unsigned int fixedStringGrowSize;                // 294  src: GUESS (low)
     unsigned char _pad_298[0x20];
-    unsigned int unk2B8;  // 2B8
+    unsigned int registerHashSize;  // 2B8  src: GUESS (medium)
     unsigned char _pad_2BC[0xC];
-    unsigned int unk2C8;  // 2C8
+    unsigned int registerCount;  // 2C8  src: GUESS (low)
     unsigned char _pad_2CC[0x4];
-    unsigned int unk2D0;                // 2D0
-    unsigned short unk2D4;              // 2D4
+    unsigned int niAVObjectFlags;                // 2D0  src: GUESS (low) (field of NiStream)
+    unsigned short niPropertyFlags;              // 2D4  src: GUESS (low) (field of NiStream)
     unsigned char _pad_2D6[0x2];
-    unsigned int unk2D8;                // 2D8
-    char unk2DC;                        // 2DC
+    unsigned int backgroundLoadStatus;                // 2D8  src: GUESS (low) (field of NiStream)
+    char backgroundLoadExitStatus;                        // 2DC  src: GUESS (low) (field of NiStream)
     unsigned char _pad_2DD[0xB];
-    unsigned int unk2E8;  // 2E8
+    unsigned int postLink;  // 2E8  src: GUESS (low) (field of NiStream)
     unsigned char _pad_2EC[0x14];
     unsigned int unk300;  // 300
     unsigned char _pad_304[0x8];
-    unsigned char unk30C[0x104];        // 30C  src: SHAPE (embedded object: address only)
-    unsigned int unk410;                // 410
-    char unk414;                        // 414
+    unsigned char lastLoadedRTTI[0x104];        // 30C  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of NiStream)
+    unsigned int lastError;                // 410  src: GUESS (low) (field of NiStream)
+    char lastErrorMessage;                        // 414  src: GUESS (low) (field of NiStream)
     unsigned char _pad_415[0x3];
 };
 static_assert(sizeof(Struct_140ee3980_self) == 0x418, "Struct_140ee3980_self layout");
@@ -344,67 +344,67 @@ NiStream* NiStream::Construct() {
     SKD_FN(140ee3980);
     Struct_140ee3980_self* self /* src: GUESS (medium) */ = (Struct_140ee3980_self*)this;
     *(void**)self = NiStream_vftable;
-    self->unk08 = 100;
+    self->header = 100;
     self->unk0C = 0;
     self->unk4C = 0;
     self->unk8C = 0;
-    self->unkD0 = 0x80000000;
+    self->groups = 0x80000000;
     BSTArrayBase_ctor((void**)self + 0x1f);  // src: GUESS (low)
     void* allocArgs[2];  // src: GUESS (high) -- functor vtable + pointer to the counter at 0xd0
     allocArgs[0] = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_32_vftable;
-    allocArgs[1] = &self->unkD0;
+    allocArgs[1] = &self->groups;
     BSTArrayBase_InitialReserve((void**)self + 0x1f, allocArgs, 0, 8);  // src: GUESS (low)
     *(void**)&((NiStream*)self)->objects.capacity = 0;
-    self->unk234 = 0x400;
-    self->unk230 = 0;
+    self->objectGrowSize = 0x400;
+    self->objectCount = 0;
     ((NiStream*)self)->objects.data = nullptr;
     ((NiStream*)self)->objects.__vftable = NiTLargeObjectArray_NiPointer_NiObject_vftable;
     *(void**)&((NiStream*)self)->objectSizes.capacity = 0;
-    self->unk254 = 1;
-    self->unk250 = 0;
+    self->objectSizeGrowSize = 1;
+    self->objectSizeCount = 0;
     ((NiStream*)self)->objectSizes.data = nullptr;
     ((NiStream*)self)->objectSizes.__vftable = NiTLargePrimitiveArray_int_vftable;
     *(void**)&((NiStream*)self)->topObjects.capacity = 0;
-    self->unk274 = 1;
-    self->unk270 = 0;
+    self->topObjectGrowSize = 1;
+    self->topObjectCount = 0;
     ((NiStream*)self)->topObjects.data = nullptr;
     ((NiStream*)self)->topObjects.__vftable = NiTLargeObjectArray_NiPointer_NiObject_vftable;
     *(void**)&((NiStream*)self)->fixedStrings.capacity = 0;
-    self->unk294 = 0x80;
-    self->unk290 = 0;
+    self->fixedStringGrowSize = 0x80;
+    self->fixedStringCount = 0;
     ((NiStream*)self)->fixedStrings.data = nullptr;
     ((NiStream*)self)->fixedStrings.__vftable = NiTLargeObjectArray_BSFixedString_vftable;
     ((NiStream*)self)->registerMap.unk00 = NiTMapBase_NiTPointerAllocator_int64_NiObject_Ptr_int_vftable;
-    self->unk2B8 = 0x25;
-    self->unk2C8 = 0;
+    self->registerHashSize = 0x25;
+    self->registerCount = 0;
     Opaque_140ee3980_table* table = (Opaque_140ee3980_table*)crt_NiMalloc(0x128);  // src: GUESS (medium) -- hash bucket array, sized by count at 0x2b8
     ((NiStream*)self)->registerMap.unk10 = table;
-    memset(table, 0, (unsigned long long)self->unk2B8 << 3);
+    memset(table, 0, (unsigned long long)self->registerHashSize << 3);
     ((NiStream*)self)->registerMap.unk00 = NiTPointerMap_NiObject_Ptr_int_vftable;
     ((NiStream*)self)->unk2F0 = nullptr;
     ((NiStream*)self)->backgroundLoadProcedure = nullptr;
     self->unk300 = 2;
     *(unsigned long long*)((Struct_140ee3980_self_2*)self)->unk304 = 0xffffffffffffffffull;
-    self->unk410 = 0;
-    self->unk414 = 0;
+    self->lastError = 0;
+    self->lastErrorMessage = 0;
     ((NiStream*)self)->iStr = nullptr;
     ((NiStream*)self)->oStr = nullptr;
-    self->unk100 = NiStream_ms_uiNifMaxVersion;
-    self->unk104 = NiStream_ms_uiNifMaxUserDefinedVersion;
-    self->unk20C = 0x101;
-    self->unk108 = 0;
+    self->nifMaxVersion = NiStream_ms_uiNifMaxVersion;
+    self->nifMaxUserDefinedVersion = NiStream_ms_uiNifMaxUserDefinedVersion;
+    self->saveLittleEndian = 0x101;
+    self->inputFilePath = 0;
     *(void**)&((NiStream*)self)->linkIndex = 0;
     NiStream_bUseDefaultPath = 1;
-    self->unk2D8 = 0;
-    self->unk410 = 0;
-    self->unk414 = 0;
+    self->backgroundLoadStatus = 0;
+    self->lastError = 0;
+    self->lastErrorMessage = 0;
     ((NiStream*)self)->searchPath = 0;
-    self->unk2D0 = 0;
-    self->unk2D4 = 0;
-    self->unk2DC = 0;
+    self->niAVObjectFlags = 0;
+    self->niPropertyFlags = 0;
+    self->backgroundLoadExitStatus = 0;
     *(void**)&((NiStream*)self)->load = 0;
-    self->unk2E8 = 0;
-    memset(&self->unk30C, 0, 0x104);
+    self->postLink = 0;
+    memset(&self->lastLoadedRTTI, 0, 0x104);
     memset((void**)self + 0xa3, 0, 0x104);
     return (NiStream*)self;  // src: GUESS (low)
 }

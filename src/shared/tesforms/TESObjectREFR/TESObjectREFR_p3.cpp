@@ -813,28 +813,28 @@ namespace {
 // Struct_1402e2520_r: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402e2520_r {
     unsigned char _pad_0[0x8];
-    Struct_1402e2520_r* unk08;  // 08
+    Struct_1402e2520_r* baseRtti;  // 08  src: GUESS (medium)
 };
 }
 namespace {
 // Struct_1402e2520_root: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402e2520_root {
     unsigned char _pad_0[0x1A];
-    unsigned char unk1A;  // 1A
+    unsigned char formType;  // 1A  src: GUESS (medium)
     unsigned char _pad_1B[0x2D];
-    float unk48;                        // 48
-    float unk4C;                        // 4C
-    float unk50;                        // 50
-    float unk54;                        // 54
-    float unk58;                        // 58
-    float unk5C;                        // 5C
+    float angleX;                        // 48  src: GUESS (medium)
+    float angleY;                        // 4C  src: GUESS (medium)
+    float angleZ;                        // 50  src: GUESS (medium)
+    float positionX;                        // 54  src: GUESS (medium)
+    float positionY;                        // 58  src: GUESS (medium)
+    float positionZ;                        // 5C  src: GUESS (medium)
 };
 }
 namespace {
 // Struct_1402e2520_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402e2520_p {
     unsigned char _pad_0[0x19];
-    unsigned char unk19;  // 19
+    unsigned char flags;  // 19  src: GUESS (low)
 };
 }
 namespace {
@@ -844,10 +844,10 @@ namespace {
 // Struct_1402e2520_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402e2520_arr {
     unsigned char _pad_0[0x8];
-    Struct_1402e2520_e* unk08;          // 08
-    unsigned int unk10;                 // 10
+    Struct_1402e2520_e* entries;          // 08  src: GUESS (medium)
+    unsigned int capacity;                 // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 }
 namespace {
@@ -857,9 +857,9 @@ namespace {
 // Struct_1402e2520_ctx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402e2520_ctx {
     unsigned char _pad_0[0x10];
-    Struct_1402e2520_st* unk10;         // 10
-    Struct_1402e2520_arr* unk18;        // 18
-    int unk20;                          // 20
+    Struct_1402e2520_st* recordInfo;         // 10  src: GUESS (low)
+    Struct_1402e2520_arr* savedBodies;        // 18  src: GUESS (low)
+    int mismatchCount;                          // 20  src: GUESS (low)
     unsigned char _pad_24[0x4];
 };
 }
@@ -870,18 +870,18 @@ struct Struct_1402e2520_e {
     float startY;                        // 04  src: GUESS (low)
     float startZ;                        // 08  src: GUESS (low)
     float endX;                        // 0C  src: GUESS (low)
-    float unk10;                        // 10
-    float unk14;                        // 14
-    void* unk18;                        // 18
-    void* unk20;                        // 20
+    float endY;                        // 10  src: GUESS (medium)
+    float endZ;                        // 14  src: GUESS (medium)
+    void* rigidBody;                        // 18  src: GUESS (medium)
+    void* sceneObject;                        // 20  src: GUESS (medium)
 };
 }
 namespace {
 // Struct_1402e2520_st: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402e2520_st {
-    unsigned char unk00;  // 00
+    unsigned char flags;  // 00  src: GUESS (medium)
     unsigned char _pad_1[0xF];
-    Struct_1402e2520_root* unk10;  // 10
+    Struct_1402e2520_root* ref;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x10];
     void* buffer;  // 28  src: GUESS (low)
 };
@@ -927,9 +927,9 @@ namespace {
 // Struct_1402f5cd0_child: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402f5cd0_child {
     unsigned char _pad_0[0xE4];
-    float unkE4;                        // E4
-    float unkE8;                        // E8
-    float unkEC;                        // EC
+    float centerX;                        // E4  src: GUESS (medium)
+    float centerY;                        // E8  src: GUESS (medium)
+    float centerZ;                        // EC  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402f5cd0_child) == 0xF0, "Struct_1402f5cd0_child layout");
 }
@@ -937,11 +937,11 @@ namespace {
 // Struct_1402f5cd0_shape: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402f5cd0_shape {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x38];          // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk40[0x10];          // 40  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x38];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char rotation[0x10];          // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char unk50[0x10];          // 50  src: SHAPE (embedded object: address only)
     unsigned int unk60;                 // 60
-    bool unk64;                         // 64
+    bool isAxisAligned;                         // 64  src: GUESS (medium)
     unsigned char _pad_65[0x3];
 };
 static_assert(sizeof(Struct_1402f5cd0_shape) == 0x68, "Struct_1402f5cd0_shape layout");
@@ -967,14 +967,14 @@ namespace {
 struct Struct_1402f5cd0_obj {
     Struct_1402f5cd0_unk00* unk00;  // 00
     unsigned char _pad_8[0x74];
-    float unk7C;  // 7C
+    float worldRotation;  // 7C  src: GUESS (medium)
     unsigned char _pad_80[0xC];
     float unk8C;  // 8C
     unsigned char _pad_90[0xC];
     unsigned int unk9C;                 // 9C
-    float unkA0;                        // A0
-    float unkA4;                        // A4
-    float unkA8;                        // A8
+    float worldPositionX;                        // A0  src: GUESS (medium)
+    float worldPositionY;                        // A4  src: GUESS (medium)
+    float worldPositionZ;                        // A8  src: GUESS (medium)
     float scale;                        // AC  src: GUESS (low)
     unsigned char _pad_B0[0x68];
     void* children;  // 118  src: GUESS (low)
@@ -998,9 +998,9 @@ namespace {
 // Struct_1402f5cd0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402f5cd0_node {
     unsigned char _pad_0[0x118];
-    void* unk118;  // 118
+    void* children;  // 118  src: GUESS (medium)
     unsigned char _pad_120[0x2];
-    unsigned short unk122;  // 122
+    unsigned short childCount;  // 122  src: GUESS (medium)
     unsigned char _pad_124[0x4];
 };
 static_assert(sizeof(Struct_1402f5cd0_node) == 0x128, "Struct_1402f5cd0_node layout");
@@ -2234,15 +2234,15 @@ void TESObjectREFR::LoadHavokDataForCollisionObject(bhkCollisionObject* self, vo
     SKD_FN(1402e2520);
     Struct_1402e2520_ctx* ctx /* src: GUESS (low) */ = (Struct_1402e2520_ctx*)ctx__p;
     bhkNiCollisionObject* const collObj = self;  // src: GUESS (high) same object viewed as collision object
-    Struct_1402e2520_st* st = ctx->unk10;  // src: GUESS (medium) load-game state
-    Struct_1402e2520_arr* arr = ctx->unk18;  // src: GUESS (medium) scrap array
+    Struct_1402e2520_st* st = ctx->recordInfo;  // src: GUESS (medium) load-game state
+    Struct_1402e2520_arr* arr = ctx->savedBodies;  // src: GUESS (medium) scrap array
     BGSLoadGameBuffer* buf = (BGSLoadGameBuffer*)st->buffer;  // src: GUESS (medium) BGSLoadGameBuffer
     char* obj = (char*)collObj->body;  // src: GUESS (high) physics body at +0x20
     *(unsigned short*)&self->flags &= 0xffbf;
     if (!obj) return;
 
     bool kind = false;
-    for (Struct_1402e2520_r* r = (Struct_1402e2520_r*)(*(char* (***)(char*))obj)[0x10 / 8](obj); r; r = r->unk08) {
+    for (Struct_1402e2520_r* r = (Struct_1402e2520_r*)(*(char* (***)(char*))obj)[0x10 / 8](obj); r; r = r->baseRtti) {
         if ((char*)r == bhkRigidBody_ms_RTTI) {
             kind = true;
             break;
@@ -2251,20 +2251,20 @@ void TESObjectREFR::LoadHavokDataForCollisionObject(bhkCollisionObject* self, vo
     bhkRefObject* body = (bhkRefObject*)(kind ? obj : 0);
     if (!body) return;
 
-    Struct_1402e2520_root* root = st->unk10;  // src: GUESS (medium) 3D root
+    Struct_1402e2520_root* root = st->ref;  // src: GUESS (medium) 3D root
     Vec3 pos;
     pos.x = 0;
     pos.y = 0;
     pos.z = 0;
     float q[4];
-    unsigned char stateFlags = st->unk00;
+    unsigned char stateFlags = st->flags;
     if (stateFlags & 2) {
-        st->unk00 = stateFlags & 0xfd;
-        pos.x = root->unk54;
-        pos.y = root->unk58;
-        pos.z = root->unk5C;
-        char* rootRef = (root->unk1A == 0x3e) ? (char*)root : 0;
-        float ex = root->unk48, ey = root->unk4C, ez = root->unk50;
+        st->flags = stateFlags & 0xfd;
+        pos.x = root->positionX;
+        pos.y = root->positionY;
+        pos.z = root->positionZ;
+        char* rootRef = (root->formType == 0x3e) ? (char*)root : 0;
+        float ex = root->angleX, ey = root->angleY, ez = root->angleZ;
         M3 m;
         if (rootRef)
             NiMatrix3_FromEulerAnglesXYZ(&m, 0.0f, 0.0f, ez);
@@ -2276,7 +2276,7 @@ void TESObjectREFR::LoadHavokDataForCollisionObject(bhkCollisionObject* self, vo
         rd((char*)buf, q, 0x10);
     }
 
-    unsigned char updateFlags = st->unk00;
+    unsigned char updateFlags = st->flags;
     unsigned char moved = updateFlags & 1;
     bool toRoot = false;
     if (updateFlags & 4) {
@@ -2286,10 +2286,10 @@ void TESObjectREFR::LoadHavokDataForCollisionObject(bhkCollisionObject* self, vo
         if (fb & 2) bhkRigidBody_SetMotionType(body, 4);
         toRoot = (fb & 4) != 0;
     }
-    if (toRoot != (((*(unsigned short*)&self->flags) >> 10 & 1) != 0)) ++ctx->unk20;
+    if (toRoot != (((*(unsigned short*)&self->flags) >> 10 & 1) != 0)) ++ctx->mismatchCount;
     if (toRoot) {
         Struct_1402e2520_p* p = (Struct_1402e2520_p*)(char*)self->AsBhkBlendCollisionObject();
-        if (!p || (p->unk19 & 1) || !(*(char (***)(char*))p)[0x178 / 8]((char*)p)) {
+        if (!p || (p->flags & 1) || !(*(char (***)(char*))p)[0x178 / 8]((char*)p)) {
             NiAVObject* t = collObj->sceneObject;
             t->local.translate.x = pos.x;
             t->local.translate.y = pos.y;
@@ -2298,9 +2298,9 @@ void TESObjectREFR::LoadHavokDataForCollisionObject(bhkCollisionObject* self, vo
         }
         bhkNiCollisionObject_ForceNoSync(collObj);
     } else {
-        float dx = root->unk54 - pos.x;
-        float dy = root->unk58 - pos.y;
-        float dz = root->unk5C - pos.z;
+        float dx = root->positionX - pos.x;
+        float dy = root->positionY - pos.y;
+        float dz = root->positionZ - pos.z;
         float lim = CELL_WIDTH_FLOAT;
         if (!((dx * dx + dy * dy) + dz * dz >= lim * lim)) {
             __m128 v = _mm_set_ps(q[0], q[3], q[2], q[1]);
@@ -2350,17 +2350,17 @@ void TESObjectREFR::LoadHavokDataForCollisionObject(bhkCollisionObject* self, vo
     void* functor[2];
     functor[0] = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
     functor[1] = arr;
-    unsigned idx = ((unsigned (*)(unsigned* size, void* alloc, unsigned cap, unsigned arg))BSTArrayBase_AddUninitialized)((unsigned*)&arr->unk18, functor, arr->unk10, 0x28);
+    unsigned idx = ((unsigned (*)(unsigned* size, void* alloc, unsigned cap, unsigned arg))BSTArrayBase_AddUninitialized)((unsigned*)&arr->count, functor, arr->capacity, 0x28);
     if (idx == 0xffffffffu) return;
-    Struct_1402e2520_e* e = &arr->unk08[(unsigned long long)idx];
+    Struct_1402e2520_e* e = &arr->entries[(unsigned long long)idx];
     e->startX = startX;
     e->startY = startY;
     e->startZ = startZ;
     e->endX = endX;
-    e->unk10 = b1;
-    e->unk14 = b2;
-    e->unk18 = stored;
-    e->unk20 = root3d;
+    e->endY = b1;
+    e->endZ = b2;
+    e->rigidBody = stored;
+    e->sceneObject = root3d;
 }
 
 // sub_1402f5cd0  name: TESObjectREFR::UpdateMultiboundShapeTransformsRecursive  // src: FO4_PDB (order: between 1402f58a0 and 1402f60c0; bytes partly alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 1089, here 989)
@@ -2386,7 +2386,7 @@ bool TESObjectREFR::UpdateMultiboundShapeTransformsRecursive(void* obj__p) {
         float yAngle;  // src: GUESS (medium)
         float xAngle;  // src: GUESS (medium)
         float wAngle;  // src: GUESS (medium)
-        NiMatrix3_ExtractAngleAndAxis(&obj->unk7C, &zAngle, &yAngle, &xAngle, &wAngle);
+        NiMatrix3_ExtractAngleAndAxis(&obj->worldRotation, &zAngle, &yAngle, &xAngle, &wAngle);
 
         bool hasRot = fabs(zAngle) > kInt4_88e368f1_3ee4f8b5_eb1c432d_3f1a36e2;  // src: GUESS (medium)
         Struct_1402f5cd0_multiBound* multiBound = obj->multiBound;  // src: GUESS (medium)
@@ -2425,14 +2425,14 @@ bool TESObjectREFR::UpdateMultiboundShapeTransformsRecursive(void* obj__p) {
                 aabb = nullptr;
                 shape = (Struct_1402f5cd0_shape*)(new OBBAlloc());
                 obb = (float*)shape;
-                (*(__m128*)&shape->unk40) = _mm_loadu_ps(&obj->unk7C);
+                (*(__m128*)&shape->rotation) = _mm_loadu_ps(&obj->worldRotation);
                 (*(__m128*)&shape->unk50) = _mm_loadu_ps(&obj->unk8C);
                 shape->unk60 = obj->unk9C;
-                shape->unk64 = BSMultiBoundOBB_IsRotationAxisAligned((const float*)shape);
+                shape->isAxisAligned = BSMultiBoundOBB_IsRotationAxisAligned((const float*)shape);
 
                 NiRefObject* oldShape = (NiRefObject*)multiBound->shape;  // src: GUESS (medium)
                 if (((char*)oldShape) != (char*)shape) {
-                    _InterlockedIncrement((volatile long*)&shape->unk08);
+                    _InterlockedIncrement((volatile long*)&shape->refCount);
                     multiBound->shape = shape;
                     if (oldShape) {
                         if (_InterlockedExchangeAdd((volatile long*)&oldShape->_refCount, -1) == 1) {
@@ -2444,9 +2444,9 @@ bool TESObjectREFR::UpdateMultiboundShapeTransformsRecursive(void* obj__p) {
         }
 
         float center[3];  // src: GUESS (medium)
-        center[0] = obj->unkA0;
-        center[1] = obj->unkA4;
-        center[2] = obj->unkA8;
+        center[0] = obj->worldPositionX;
+        center[1] = obj->worldPositionY;
+        center[2] = obj->worldPositionZ;
 
         if (obj->unk124 == 1) {
             unsigned int i = 0;  // src: GUESS (medium)
@@ -2456,9 +2456,9 @@ bool TESObjectREFR::UpdateMultiboundShapeTransformsRecursive(void* obj__p) {
                 while (true) {
                     Struct_1402f5cd0_child* child = (Struct_1402f5cd0_child*)children[i];  // src: GUESS (medium)
                     if (child) {
-                        center[0] = child->unkE4;
-                        center[1] = child->unkE8;
-                        center[2] = child->unkEC;
+                        center[0] = child->centerX;
+                        center[1] = child->centerY;
+                        center[2] = child->centerZ;
                         break;
                     }
                     if (++i >= count)
@@ -2491,15 +2491,15 @@ bool TESObjectREFR::UpdateMultiboundShapeTransformsRecursive(void* obj__p) {
 
 check_children:
     Struct_1402f5cd0_node* node = (Struct_1402f5cd0_node*)(*(char*(__fastcall**)(char*))(obj->unk00)->unk18)((char*)obj);  // src: GUESS (medium)
-    if (!node || idx >= node->unk122)
+    if (!node || idx >= node->childCount)
         return result;
 
     do {
-        char* child = ((char**)node->unk118)[idx];  // src: GUESS (medium)
+        char* child = ((char**)node->children)[idx];  // src: GUESS (medium)
         if (TESObjectREFR_UpdateMultiboundShapeTransformsRecursive(ctx, (Struct_1402f5cd0_obj*)child))
             return true;
         ++idx;
-    } while (idx < node->unk122);
+    } while (idx < node->childCount);
 
     return result;
 }

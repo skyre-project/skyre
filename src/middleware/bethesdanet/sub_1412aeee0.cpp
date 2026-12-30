@@ -10,9 +10,9 @@ namespace {
 // Struct_1412aeee0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412aeee0_obj {
     char* unk00;                        // 00
-    char* unk08;                        // 08
-    char* unk10;                        // 10
-    unsigned char unk18[0x60];          // 18  src: SHAPE (embedded object: address only)
+    char* callable;                        // 08  src: GUESS (medium)
+    char* callableDeleter;                        // 10  src: GUESS (medium)
+    unsigned char callableStorage[0x60];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     long long unk78;                    // 78
     unsigned char _pad_80[0x8];
     long long unk88;                    // 88
@@ -34,8 +34,8 @@ static_assert(sizeof(Struct_1412aeee0_obj) == 0x4C8, "Struct_1412aeee0_obj layou
 namespace {
 // Struct_1412aeee0_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412aeee0_v6 {
-    char* unk00;                        // 00
-    char* unk08;                        // 08
+    char* callable;                        // 00  src: GUESS (medium)
+    char* callableDeleter;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412aeee0_v6) == 0x10, "Struct_1412aeee0_v6 layout");
 }
@@ -62,19 +62,19 @@ extern "C" long long* sub_1412aeee0(long long* source /* src: GUESS (medium) */,
     char* unk00;
     char* fn = (char*)source[1];
     if (fn) {
-        movedPair = (Struct_1412aeee0_v6*)(*(void* (**)(void*, void*, void*, int, int))(*(char**)fn + 0x10))(fn, &s2, &obj->unk18, 0x60, 0);
+        movedPair = (Struct_1412aeee0_v6*)(*(void* (**)(void*, void*, void*, int, int))(*(char**)fn + 0x10))(fn, &s2, &obj->callableStorage, 0x60, 0);
         cleanupFlags = 4;
-        unk00 = movedPair->unk00;
+        unk00 = movedPair->callable;
     } else {
         s1.f = 0;
         movedPair = (Struct_1412aeee0_v6*)&s1;
         cleanupFlags = 8;
         unk00 = 0;
     }
-    obj->unk08 = unk00;
-    obj->unk10 = movedPair->unk08;
-    movedPair->unk00 = 0;
-    movedPair->unk08 = 0;
+    obj->callable = unk00;
+    obj->callableDeleter = movedPair->callableDeleter;
+    movedPair->callable = 0;
+    movedPair->callableDeleter = 0;
     if (cleanupFlags & 8) {
         cleanupFlags &= ~8u;
         if (s1.f)

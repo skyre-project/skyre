@@ -16,9 +16,9 @@ namespace {
 // Struct_141620590_content: the MarketplaceContent the row shows; src: SHAPE (unk<offset>)
 struct Struct_141620590_content {
     unsigned char _pad_0[0xB0];
-    unsigned long long unkB0;  // B0  its size in bytes (read as 32 bits)
+    unsigned long long byteSize;  // B0  its size in bytes (read as 32 bits)  src: GUESS (medium)
     unsigned char _pad_B8[0x2D];
-    bool unkE5;  // E5  installed
+    bool isInstalled;  // E5  installed  src: GUESS (medium)
     unsigned char _pad_E6[0x8A];
 };
 static_assert(sizeof(Struct_141620590_content) == 0x170, "Struct_141620590_content layout");
@@ -27,25 +27,25 @@ static_assert(sizeof(Struct_141620590_content) == 0x170, "Struct_141620590_conte
 struct Struct_141620590_row {
     const void* vtbl;  // 00
     unsigned char _pad_8[0x4];
-    float unk0C;                        // 0C  left
-    float unk10;                        // 10  top
-    float unk14;                        // 14  right
-    float unk18;                        // 18  bottom
+    float left;                        // 0C  left  src: GUESS (low) (field of LoadOrderEntry_CC)
+    float top;                        // 10  top  src: GUESS (low) (field of LoadOrderEntry_CC)
+    float right;                        // 14  right  src: GUESS (low) (field of LoadOrderEntry_CC)
+    float bottom;                        // 18  bottom  src: GUESS (low) (field of LoadOrderEntry_CC)
     unsigned char _pad_1C[0x34];
-    int unk50;  // 50
+    int kind;  // 50  src: GUESS (medium)
     unsigned char _pad_54[0x4];
-    UI_Text3* unk58;                    // 58  the title
-    UI_Text3* unk60;                    // 60  the size
+    UI_Text3* title;                    // 58  the title  src: GUESS (medium)
+    UI_Text3* sizeText;                    // 60  the size  src: GUESS (medium)
     unsigned char _pad_68[0x8];
-    UI_Text3* unk70;                    // 70  the description
+    UI_Text3* descriptionText;                    // 70  the description  src: GUESS (medium)
     UI_image* icon;                    // 78  the icon  src: GUESS (low)
     unsigned char _pad_80[0x8];
     void* unk88;                        // 88
     UI_image* highlight;                    // 90  the highlight frame  src: GUESS (low)
-    bool unk98;                         // 98
+    bool isHighlighted;                         // 98  src: GUESS (low)
     unsigned char _pad_99[0x7];
-    Struct_141620590_content* unkA0;    // A0
-    bool unkA8;                         // A8
+    Struct_141620590_content* content;    // A0  src: GUESS (medium)
+    bool hasBuiltinIcon;                         // A8  src: GUESS (low)
     unsigned char _pad_A9[0x7];
     void* unkB0;                        // B0
     void* unkB8;                        // B8
@@ -105,33 +105,33 @@ void* LoadOrderEntry_CC::Construct_141620590(void* box /* src: GUESS (high) */) 
     row->unkC0 = nullptr;
     row->unkC8 = nullptr;
     row->unkD0 = nullptr;
-    row->unk50 = kKind_3;
+    row->kind = kKind_3;
     row->unk88 = nullptr;
-    row->unk98 = false;
+    row->isHighlighted = false;
     row->unkD8 = false;
-    row->unkA0 = nullptr;
-    row->unkA8 = false;
+    row->content = nullptr;
+    row->hasBuiltinIcon = false;
     row->vtbl = vtbl_141b5b908;
     LoadOrderEntry_MakeTexts(row);
 
     void* room = game::Allocate(sizeof(Struct_141620590_content));
-    row->unkA0 = room ? MarketplaceContent_ctor_bdf90(room) : nullptr;
-    row->unkA0->unkB0 = 0;
-    row->unkA0->unkE5 = true;
-    row->unk98 = false;
+    row->content = room ? MarketplaceContent_ctor_bdf90(room) : nullptr;
+    row->content->byteSize = 0;
+    row->content->isInstalled = true;
+    row->isHighlighted = false;
 
     msvc::String sizeText;
     InitEmpty(&sizeText);
-    const unsigned int bytes = (unsigned int)row->unkA0->unkB0;
+    const unsigned int bytes = (unsigned int)row->content->byteSize;
     const float size = (float)bytes;
     MemoryStats_FormatSize(&sizeText, size * (1.0f / 1024.0f), size * (1.0f / 1048576.0f), size * (1.0f / 1073741824.0f),
                            (double)bytes * (1.0 / 1099511627776.0), bytes);
-    row->unk0C = 0.0f;
-    row->unk10 = 0.0f;
-    row->unk14 = 1855.0f;
-    row->unk18 = 260.0f;
-    UIComponent_SetLabelText(row->unk58, (const char*)StringInternMap_GetOrInsert("CREATION CLUB CONTENT"));
-    UI_Text_SetText(row->unk60, &sizeText);
+    row->left = 0.0f;
+    row->top = 0.0f;
+    row->right = 1855.0f;
+    row->bottom = 260.0f;
+    UIComponent_SetLabelText(row->title, (const char*)StringInternMap_GetOrInsert("CREATION CLUB CONTENT"));
+    UI_Text_SetText(row->sizeText, &sizeText);
 
     msvc::String description;
     InitEmpty(&description);
@@ -140,8 +140,8 @@ void* LoadOrderEntry_CC::Construct_141620590(void* box /* src: GUESS (high) */) 
     std_string_append_14530(&description, "\n\n", 2);
     const char* second = (const char*)StringInternMap_GetOrInsert("Creations_CC_Content_LoadOrder_Desc");
     std_string_append_14530(&description, second, strlen(second));
-    UI_Text_SetText(row->unk70, &description);
-    ui::ShowPlain(row->unk70);
+    UI_Text_SetText(row->descriptionText, &description);
+    ui::ShowPlain(row->descriptionText);
 
     UI_image* highlight = ui::NewImage((UI_element*)row);
     row->highlight = highlight;

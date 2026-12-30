@@ -28,9 +28,9 @@ namespace {
 // Struct_14154ddd0_posOut: the fields this code uses; src: SHAPE (4 accesses, class not known)
 struct Struct_14154ddd0_posOut {
     unsigned char _pad_0[0x4];
-    float unk04;                        // 04
-    float unk08;                        // 08
-    float unk0C;                        // 0C
+    float y;                        // 04  src: GUESS (medium)
+    float z;                        // 08  src: GUESS (medium)
+    float radius;                        // 0C  src: GUESS (medium)
 };
 }
 
@@ -38,7 +38,7 @@ namespace {
 // Struct_14154ddd0_j: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14154ddd0_j {
     unsigned char _pad_0[0x14];
-    float unk14;  // 14
+    float dimmer;  // 14  src: GUESS (low)
 };
 }
 
@@ -46,16 +46,16 @@ namespace {
 // Struct_14154ddd0_colOut: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_14154ddd0_colOut {
     unsigned char _pad_0[0x4];
-    float unk04;                        // 04
-    float unk08;                        // 08
-    unsigned int unk0C;                 // 0C
+    float green;                        // 04  src: GUESS (medium)
+    float blue;                        // 08  src: GUESS (medium)
+    unsigned int alpha;                 // 0C  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_14154ddd0_g_BSBloodSplatterShader_SetupTechnique_data_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14154ddd0_g_BSBloodSplatterShader_SetupTechnique_data_el {
-    char* unk00;                        // 00
+    char* texture;                        // 00  src: GUESS (medium)
     unsigned char _pad_8[0x28];         // 08
 };
 }
@@ -63,14 +63,14 @@ struct Struct_14154ddd0_g_BSBloodSplatterShader_SetupTechnique_data_el {
 namespace {
 // Struct_14154ddd0_DAT_1420cfc00: the fields this code uses; src: SHAPE (169 accesses, class not known)
 struct Struct_14154ddd0_DAT_1420cfc00 {
-    unsigned int unk00;                 // 00
-    unsigned int unk04;                 // 04
-    unsigned int unk08;                 // 08
+    unsigned int dirtyFlags;                 // 00  src: GUESS (medium)
+    unsigned int textureDirtyFlags;                 // 04  src: GUESS (medium)
+    unsigned int samplerDirtyFlags;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x7C];
-    unsigned int unk88;                 // 88
-    unsigned int unk8C;                 // 8C
-    unsigned int unk90;                 // 90
-    unsigned int unk94;                 // 94
+    unsigned int depthMode;                 // 88  src: GUESS (low)
+    unsigned int previousDepthMode;                 // 8C  src: GUESS (low)
+    unsigned int stencilMode;                 // 90  src: GUESS (low)
+    unsigned int stencilRef;                 // 94  src: GUESS (low)
     unsigned char _pad_98[0x8];
     unsigned int unkA0;  // A0
     unsigned char _pad_A4[0x1C];
@@ -127,10 +127,10 @@ static_assert(sizeof(Struct_14154ddd0_DAT_1420cfff0) == 0x4, "Struct_14154ddd0_D
 namespace {
 // Struct_14154ddd0_DAT_1434364b0: the fields this code uses; src: SHAPE (4 accesses, class not known)
 struct Struct_14154ddd0_DAT_1434364b0 {
-    float unk00;                        // 00
-    float unk04;                        // 04
-    float unk08;                        // 08
-    float unk0C;                        // 0C
+    float x;                        // 00  src: GUESS (medium)
+    float y;                        // 04  src: GUESS (medium)
+    float z;                        // 08  src: GUESS (medium)
+    float w;                        // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14154ddd0_DAT_1434364b0) == 0x10, "Struct_14154ddd0_DAT_1434364b0 layout");
 }
@@ -150,9 +150,9 @@ namespace {
 // Struct_14154ddd0_ps: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_14154ddd0_ps {
     unsigned char _pad_0[0x50];
-    unsigned char unk50;                // 50
-    unsigned char unk51;                // 51
-    unsigned char unk52;                // 52
+    unsigned char specMaskParamsOffset;                // 50  src: GUESS (low) (field of BSPixelShaderState)
+    unsigned char lightPositionOffset;                // 51  src: GUESS (medium)
+    unsigned char lightColorOffset;                // 52  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14154ddd0_ps) == 0x53, "Struct_14154ddd0_ps layout");
 }
@@ -191,7 +191,7 @@ namespace {
 // Struct_14154ddd0_DAT_1433345d0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14154ddd0_DAT_1433345d0 {
     unsigned char _pad_0[0xE0];
-    char* unkE0;  // E0
+    char* defaultTexture;  // E0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14154ddd0_DAT_1433345d0) == 0xE8, "Struct_14154ddd0_DAT_1433345d0 layout");
 }
@@ -200,7 +200,7 @@ namespace {
 // Struct_14154ddd0_DAT_1433329b0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14154ddd0_DAT_1433329b0 {
     unsigned char _pad_0[0x38];
-    char* unk38;  // 38
+    char* texture;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14154ddd0_DAT_1433329b0) == 0x40, "Struct_14154ddd0_DAT_1433329b0 layout");
 }
@@ -209,7 +209,7 @@ namespace {
 // Struct_14154ddd0_DAT_143334380: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14154ddd0_DAT_143334380 {
     unsigned char _pad_0[0x88];
-    char* unk88;  // 88
+    char* texture;  // 88  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14154ddd0_DAT_143334380) == 0x90, "Struct_14154ddd0_DAT_143334380 layout");
 }
@@ -231,7 +231,7 @@ struct Struct_14154ddd0_entry {
     unsigned char _pad_0[0x48];
     void* light;  // 48  src: GUESS (low)
     unsigned char _pad_50[0x12];
-    unsigned char unk62;  // 62
+    unsigned char isPointLight;  // 62  src: GUESS (low)
     unsigned char _pad_63[0x5];
 };
 static_assert(sizeof(Struct_14154ddd0_entry) == 0x68, "Struct_14154ddd0_entry layout");
@@ -240,7 +240,7 @@ static_assert(sizeof(Struct_14154ddd0_entry) == 0x68, "Struct_14154ddd0_entry la
 namespace {
 // Struct_14154ddd0_psBuf: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14154ddd0_psBuf {
-    void* unk00;                        // 00
+    void* buffer;                        // 00  src: GUESS (medium)
     void* pData;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14154ddd0_psBuf) == 0x10, "Struct_14154ddd0_psBuf layout");
@@ -250,16 +250,16 @@ namespace {
 // Struct_14154ddd0_light: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14154ddd0_light {
     unsigned char _pad_0[0xA0];
-    float unkA0;                        // A0
-    float unkA4;                        // A4
-    float unkA8;                        // A8
+    float positionX;                        // A0  src: GUESS (medium)
+    float positionY;                        // A4  src: GUESS (medium)
+    float positionZ;                        // A8  src: GUESS (medium)
     unsigned char _pad_AC[0x70];
-    float unk11C;                       // 11C
-    float unk120;                       // 120
-    float unk124;                       // 124
-    float unk128;                       // 128
+    float red;                       // 11C  src: GUESS (medium)
+    float green;                       // 120  src: GUESS (medium)
+    float blue;                       // 124  src: GUESS (medium)
+    float radius;                       // 128  src: GUESS (medium)
     unsigned char _pad_12C[0x8];
-    float unk134;  // 134
+    float fadeScale;  // 134  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14154ddd0_light) == 0x138, "Struct_14154ddd0_light layout");
 }
@@ -347,15 +347,15 @@ void BSWaterShader::SetupGeometry(char* passArg) {
     BSShaderProgramData* vsHolder = (BSShaderProgramData*)*(char**)BSGraphics_pDefaultContext;  // rsp+0x50
     BSPixelShaderState* psHolder = (BSPixelShaderState*)*(char**)g_BSGraphics_SetPixelShader_pBSPixelShaderState;  // rsp+0x30
     Struct_14154ddd0_psBuf* vsBuf = (Struct_14154ddd0_psBuf*)&vsHolder->perGeometryBuffer;  // r13
-    if (vsBuf->unk00) {
+    if (vsBuf->buffer) {
         Mapped mp;  // rbp-0x70
-        ((MapFn)(*(void***)ctx())[0x70 / 8])(ctx(), (char*)vsBuf->unk00, 0, 4, 0, &mp);
+        ((MapFn)(*(void***)ctx())[0x70 / 8])(ctx(), (char*)vsBuf->buffer, 0, 4, 0, &mp);
         vsBuf->pData = mp.pData;
     }
     Struct_14154ddd0_psBuf* psBuf = (Struct_14154ddd0_psBuf*)&psHolder->perGeometryBuffer;  // rbx / rsp+0x40
-    if (psBuf->unk00) {
+    if (psBuf->buffer) {
         Mapped mp;  // rbp-0x60
-        ((MapFn)(*(void***)ctx())[0x70 / 8])(ctx(), (char*)psBuf->unk00, 0, 4, 0, &mp);
+        ((MapFn)(*(void***)ctx())[0x70 / 8])(ctx(), (char*)psBuf->buffer, 0, 4, 0, &mp);
         psBuf->pData = mp.pData;
     }
 
@@ -438,9 +438,9 @@ void BSWaterShader::SetupGeometry(char* passArg) {
     if (nLights) {
         char* d = (char*)psBuf->pData;
         char* ps = (char*)psHolder;
-        char* posOut = (char*)&((Struct_BSPixelShaderState_unk38_el*)d)[(unsigned long long)((Struct_14154ddd0_ps*)ps)->unk51];
-        char* colOut = (char*)&((Struct_BSPixelShaderState_unk38_el*)d)[(unsigned long long)((Struct_14154ddd0_ps*)ps)->unk52];
-        ((Struct_BSPixelShaderState_unk38_el*)d)[(unsigned long long)((Struct_14154ddd0_ps*)ps)->unk50].unk00 = (float)(unsigned long long)nLights;
+        char* posOut = (char*)&((Struct_BSPixelShaderState_unk38_el*)d)[(unsigned long long)((Struct_14154ddd0_ps*)ps)->lightPositionOffset];
+        char* colOut = (char*)&((Struct_BSPixelShaderState_unk38_el*)d)[(unsigned long long)((Struct_14154ddd0_ps*)ps)->lightColorOffset];
+        ((Struct_BSPixelShaderState_unk38_el*)d)[(unsigned long long)((Struct_14154ddd0_ps*)ps)->specMaskParamsOffset].unk00 = (float)(unsigned long long)nLights;
         unsigned i = 0;
         unsigned n = nLights;
         do {
@@ -448,27 +448,27 @@ void BSWaterShader::SetupGeometry(char* passArg) {
             Struct_14154ddd0_entry* entry = (Struct_14154ddd0_entry*)BSRenderPass_QLights((char*)pass)[j];
             Struct_14154ddd0_light* light = (Struct_14154ddd0_light*)(entry->light);
             unsigned long long o = (unsigned long long)i * 16;
-            if (entry->unk62 && light) {
-                float x = light->unkA0;
-                float y = light->unkA4;
-                float z = light->unkA8;
-                float w = light->unk128;
+            if (entry->isPointLight && light) {
+                float x = light->positionX;
+                float y = light->positionY;
+                float z = light->positionZ;
+                float w = light->radius;
                 *(float*)(posOut + o) = x;
-                ((Struct_14154ddd0_posOut*)((char*)posOut + o))->unk04 = y;
-                ((Struct_14154ddd0_posOut*)((char*)posOut + o))->unk08 = z;
-                ((Struct_14154ddd0_posOut*)((char*)posOut + o))->unk0C = w;
-                float k = light->unk134 * ((Struct_14154ddd0_j*)(BSRenderPass_QLights((char*)pass)[j]))->unk14;
-                float r = light->unk11C;
-                float g = light->unk120;
-                float b = light->unk124;
+                ((Struct_14154ddd0_posOut*)((char*)posOut + o))->y = y;
+                ((Struct_14154ddd0_posOut*)((char*)posOut + o))->z = z;
+                ((Struct_14154ddd0_posOut*)((char*)posOut + o))->radius = w;
+                float k = light->fadeScale * ((Struct_14154ddd0_j*)(BSRenderPass_QLights((char*)pass)[j]))->dimmer;
+                float r = light->red;
+                float g = light->green;
+                float b = light->blue;
                 float s = mat->unkAC;
                 *(float*)(colOut + o) = r * k * s;
-                ((Struct_14154ddd0_colOut*)((char*)colOut + o))->unk04 = g * k * s;
-                ((Struct_14154ddd0_colOut*)((char*)colOut + o))->unk08 = b * k * s;
-                ((Struct_14154ddd0_colOut*)((char*)colOut + o))->unk0C = 0;
+                ((Struct_14154ddd0_colOut*)((char*)colOut + o))->green = g * k * s;
+                ((Struct_14154ddd0_colOut*)((char*)colOut + o))->blue = b * k * s;
+                ((Struct_14154ddd0_colOut*)((char*)colOut + o))->alpha = 0;
             } else {
                 *(unsigned long long*)(posOut + o) = 0;
-                *(unsigned long long*)&((Struct_14154ddd0_posOut*)((char*)posOut + o))->unk08 = 0;
+                *(unsigned long long*)&((Struct_14154ddd0_posOut*)((char*)posOut + o))->z = 0;
                 _mm_storeu_ps((float*)(colOut + o), _mm_loadu_ps((const float*)g_BSShaderAccumulator_SelectActiveLights_vector));
             }
             i = j;
@@ -480,10 +480,10 @@ void BSWaterShader::SetupGeometry(char* passArg) {
         u64 idx = vsHolder->unk5B;
         float* d = (float*)vsBuf->pData;
         if (flags & 0x40) {
-            d[idx] = ((Struct_14154ddd0_DAT_1434364b0*)g_TESWaterSystem_UpdateWaterDisplacementGeometry_float_6)->unk00;
-            d[idx + 1] = ((Struct_14154ddd0_DAT_1434364b0*)g_TESWaterSystem_UpdateWaterDisplacementGeometry_float_6)->unk04;
-            d[idx + 2] = ((Struct_14154ddd0_DAT_1434364b0*)g_TESWaterSystem_UpdateWaterDisplacementGeometry_float_6)->unk08;
-            d[idx + 3] = ((Struct_14154ddd0_DAT_1434364b0*)g_TESWaterSystem_UpdateWaterDisplacementGeometry_float_6)->unk0C;
+            d[idx] = ((Struct_14154ddd0_DAT_1434364b0*)g_TESWaterSystem_UpdateWaterDisplacementGeometry_float_6)->x;
+            d[idx + 1] = ((Struct_14154ddd0_DAT_1434364b0*)g_TESWaterSystem_UpdateWaterDisplacementGeometry_float_6)->y;
+            d[idx + 2] = ((Struct_14154ddd0_DAT_1434364b0*)g_TESWaterSystem_UpdateWaterDisplacementGeometry_float_6)->z;
+            d[idx + 3] = ((Struct_14154ddd0_DAT_1434364b0*)g_TESWaterSystem_UpdateWaterDisplacementGeometry_float_6)->w;
         } else {
             d[idx] = geom->flowX;
             d[idx + 1] =
@@ -493,29 +493,29 @@ void BSWaterShader::SetupGeometry(char* passArg) {
         }
     }
 
-    if (vsBuf->unk00)
-        ((UnmapFn)(*(void***)ctx())[0x78 / 8])(ctx(), (char*)vsBuf->unk00, 0);
-    if (psBuf->unk00)
-        ((UnmapFn)(*(void***)ctx())[0x78 / 8])(ctx(), (char*)psBuf->unk00, 0);
+    if (vsBuf->buffer)
+        ((UnmapFn)(*(void***)ctx())[0x78 / 8])(ctx(), (char*)vsBuf->buffer, 0);
+    if (psBuf->buffer)
+        ((UnmapFn)(*(void***)ctx())[0x78 / 8])(ctx(), (char*)psBuf->buffer, 0);
     ((SetCBFn)(*(void***)ctx())[0x38 / 8])(ctx(), 2, 1, (char**)vsBuf);
     ((SetCBFn)(*(void***)ctx())[0x80 / 8])(ctx(), 2, 1, (char**)psBuf);
 
     // ---- pixel-shader technique / blend state ----
-    unsigned dirty = ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unk00;  // edx
+    unsigned dirty = ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->dirtyFlags;  // edx
     unsigned tech = geom->stencilMask;
     if ((unsigned)(pass->passEnum - 0x5c00006f) <= 1) {
-        if (((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unk88 != 1) {
-            ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unk88 = 1;
-            if (((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unk8C == 1)
+        if (((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->depthMode != 1) {
+            ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->depthMode = 1;
+            if (((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->previousDepthMode == 1)
                 dirty &= 0xfffffffbu;
             else
                 dirty |= 4;
-            ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unk00 = dirty;
+            ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->dirtyFlags = dirty;
         }
         if (((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unkA0 != 1) {
             ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unkA0 = 1;
             dirty |= 0x40;
-            ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unk00 = dirty;
+            ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->dirtyFlags = dirty;
         }
         unsigned ps;
         switch (tech) {
@@ -533,25 +533,25 @@ void BSWaterShader::SetupGeometry(char* passArg) {
             want = 0;
         else
             want = (nLights ? 0xe : 0x20) + ps;
-        if (((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unk90 != want || ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unk94 != 0xff) {
-            ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unk90 = want;
-            ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unk94 = 0xff;
+        if (((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->stencilMode != want || ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->stencilRef != 0xff) {
+            ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->stencilMode = want;
+            ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->stencilRef = 0xff;
             dirty |= 8;
-            ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unk00 = dirty;
+            ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->dirtyFlags = dirty;
         }
     } else if (flags & 0x40) {
-        if (((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unk88 != 1) {
-            ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unk88 = 1;
-            if (((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unk8C == 1)
+        if (((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->depthMode != 1) {
+            ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->depthMode = 1;
+            if (((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->previousDepthMode == 1)
                 dirty &= 0xfffffffbu;
             else
                 dirty |= 4;
-            ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unk00 = dirty;
+            ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->dirtyFlags = dirty;
         }
         if (((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unkA0 != 1) {
             ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unkA0 = 1;
             dirty |= 0x40;
-            ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unk00 = dirty;
+            ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->dirtyFlags = dirty;
         }
         unsigned want, want2;
         switch (tech) {
@@ -588,20 +588,20 @@ void BSWaterShader::SetupGeometry(char* passArg) {
             want2 = 0xff;
             break;
         }
-        if (((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unk90 != want || ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unk94 != want2) {
-            ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unk90 = want;
-            ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unk94 = want2;
+        if (((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->stencilMode != want || ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->stencilRef != want2) {
+            ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->stencilMode = want;
+            ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->stencilRef = want2;
             dirty |= 8;
-            ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unk00 = dirty;
+            ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->dirtyFlags = dirty;
         }
     } else if (lights == 0xa) {
-        if (((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unk88 != 3) {
-            ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unk88 = 3;
-            if (((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unk8C == 3)
+        if (((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->depthMode != 3) {
+            ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->depthMode = 3;
+            if (((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->previousDepthMode == 3)
                 dirty &= 0xfffffffbu;
             else
                 dirty |= 4;
-            ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unk00 = dirty;
+            ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->dirtyFlags = dirty;
         }
         unsigned want, want2;
         switch (tech) {
@@ -642,175 +642,175 @@ void BSWaterShader::SetupGeometry(char* passArg) {
             want2 = 0xff;
             break;
         }
-        if (((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unk90 != want || ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unk94 != want2) {
-            ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unk90 = want;
-            ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unk94 = want2;
+        if (((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->stencilMode != want || ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->stencilRef != want2) {
+            ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->stencilMode = want;
+            ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->stencilRef = want2;
             dirty |= 8;
-            ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unk00 = dirty;
+            ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->dirtyFlags = dirty;
         }
     } else {
-        if (((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unk88 != 1) {
-            ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unk88 = 1;
-            if (((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unk8C == 1)
+        if (((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->depthMode != 1) {
+            ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->depthMode = 1;
+            if (((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->previousDepthMode == 1)
                 dirty &= 0xfffffffbu;
             else
                 dirty |= 4;
-            ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unk00 = dirty;
+            ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->dirtyFlags = dirty;
         }
-        if (((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unk90 != 0x1e || ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unk94 != 1) {
-            ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unk90 = 0x1e;
-            ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unk94 = 1;
+        if (((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->stencilMode != 0x1e || ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->stencilRef != 1) {
+            ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->stencilMode = 0x1e;
+            ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->stencilRef = 1;
             dirty |= 8;
-            ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unk00 = dirty;
+            ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->dirtyFlags = dirty;
         }
     }
 
     // ---- textures / samplers ----
-    unsigned tdirty = ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unk04;  // r9d
+    unsigned tdirty = ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->textureDirtyFlags;  // r9d
     unsigned sdirty;  // r8d
     if (flags & 4) {
         char* t = ((Struct_14154ddd0_DAT_143333a90*)g_BSGraphics_RenderImageSpaceEffect_data)->unk390;
         if (((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unk190 != t) {
             ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unk190 = t;
             tdirty |= 0x400;
-            ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unk04 = tdirty;
+            ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->textureDirtyFlags = tdirty;
         }
         t = ((Struct_14154ddd0_DAT_143333a90*)g_BSGraphics_RenderImageSpaceEffect_data)->unk3C0;
         if (((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unk198 != t) {
             ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unk198 = t;
             tdirty |= 0x800;
-            ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unk04 = tdirty;
+            ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->textureDirtyFlags = tdirty;
         }
         t = *(char**)g_ImageSpaceEffectDepthOfField_Render_3e620_qword;
         if (((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unk1A0 != t) {
             ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unk1A0 = t;
             tdirty |= 0x1000;
-            ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unk04 = tdirty;
+            ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->textureDirtyFlags = tdirty;
         }
-        sdirty = ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unk08;
+        sdirty = ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->samplerDirtyFlags;
         if (((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unkE4 != 0) {
             ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unkE4 = 0;
             sdirty |= 0x400;
-            ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unk08 = sdirty;
+            ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->samplerDirtyFlags = sdirty;
         }
         if (((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unk124 != 1) {
             ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unk124 = 1;
             sdirty |= 0x400;
-            ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unk08 = sdirty;
+            ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->samplerDirtyFlags = sdirty;
         }
         if (((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unkE8 != 0) {
             ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unkE8 = 0;
             sdirty |= 0x800;
-            ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unk08 = sdirty;
+            ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->samplerDirtyFlags = sdirty;
         }
         if (((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unk128 != 1) {
             ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unk128 = 1;
             sdirty |= 0x800;
-            ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unk08 = sdirty;
+            ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->samplerDirtyFlags = sdirty;
         }
         if (((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unkEC != 0) {
             ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unkEC = 0;
             sdirty |= 0x1000;
-            ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unk08 = sdirty;
+            ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->samplerDirtyFlags = sdirty;
         }
         if (((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unk12C != 0) {
             ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unk12C = 0;
             sdirty |= 0x1000;
-            ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unk08 = sdirty;
+            ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->samplerDirtyFlags = sdirty;
         }
         char* tex;
         if (mat->unk17D) {
             tex = texOf(g_pNiSourceTexture_6);
         } else {
             char* src = (char*)mat->unk38;
-            tex = src ? texOf((NiSourceTexture*)src) : ((Struct_14154ddd0_DAT_1433345d0*)g_BSParticleShader_SetupGeometry_qword_2)->unkE0;
+            tex = src ? texOf((NiSourceTexture*)src) : ((Struct_14154ddd0_DAT_1433345d0*)g_BSParticleShader_SetupGeometry_qword_2)->defaultTexture;
         }
         if (((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unk158 != tex) {
             tdirty |= 8;
             ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unk158 = tex;
-            ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unk04 = tdirty;
+            ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->textureDirtyFlags = tdirty;
         }
         if (((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unkC8 != 0) {
             ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unkC8 = 0;
             sdirty |= 8;
-            ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unk08 = sdirty;
+            ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->samplerDirtyFlags = sdirty;
         }
         if (((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unk108 != 1) {
             ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unk108 = 1;
             sdirty |= 8;
-            ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unk08 = sdirty;
+            ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->samplerDirtyFlags = sdirty;
         }
     } else {
-        sdirty = ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unk08;
+        sdirty = ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->samplerDirtyFlags;
     }
     if (flags & 8) {
-        char* t = ((Struct_14154ddd0_DAT_1433329b0*)g_BSBloodSplatterShader_SetupTechnique_data)->unk38;
+        char* t = ((Struct_14154ddd0_DAT_1433329b0*)g_BSBloodSplatterShader_SetupTechnique_data)->texture;
         if (((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unk148 != t) {
             ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unk148 = t;
             tdirty |= 2;
-            ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unk04 = tdirty;
+            ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->textureDirtyFlags = tdirty;
         }
         if (((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unkC0 != 0) {
             ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unkC0 = 0;
             sdirty |= 2;
-            ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unk08 = sdirty;
+            ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->samplerDirtyFlags = sdirty;
         }
         if (((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unk100 != 1) {
             ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unk100 = 1;
             sdirty |= 2;
-            ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unk08 = sdirty;
+            ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->samplerDirtyFlags = sdirty;
         }
     }
     if ((flags & 0x90) == 0x10) {
-        char* t = ((Struct_14154ddd0_DAT_143334380*)g_BSShaderAccumulator_RenderBatches_1ef40_ptr)->unk88;
+        char* t = ((Struct_14154ddd0_DAT_143334380*)g_BSShaderAccumulator_RenderBatches_1ef40_ptr)->texture;
         if (((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unk178 != t) {
             ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unk178 = t;
             tdirty |= 0x80;
-            ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unk04 = tdirty;
+            ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->textureDirtyFlags = tdirty;
             dirty |= 1;
         }
         if (((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unkD8 != 0) {
             ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unkD8 = 0;
             sdirty |= 0x80;
-            ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unk08 = sdirty;
+            ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->samplerDirtyFlags = sdirty;
         }
         if (((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unk118 != 0) {
             ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unk118 = 0;
             sdirty |= 0x80;
-            ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unk08 = sdirty;
+            ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->samplerDirtyFlags = sdirty;
         }
     } else if (((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unk178 != 0) {
         ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unk178 = nullptr;
         tdirty |= 0x80;
-        ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unk04 = tdirty;
+        ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->textureDirtyFlags = tdirty;
         dirty |= 1;
     }
-    ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unk00 = dirty | 1;
+    ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->dirtyFlags = dirty | 1;
     *(unsigned char*)g_BSGraphics_ExecuteImagespacePass_flag = 0;
     if (flags & 0x40) {
-        char* t = ((Struct_14154ddd0_g_BSBloodSplatterShader_SetupTechnique_data_el*)g_BSBloodSplatterShader_SetupTechnique_data)[(long long)*(int*)g_TESWaterSystem_UpdateWaterDisplacementSimulation_index].unk00;
+        char* t = ((Struct_14154ddd0_g_BSBloodSplatterShader_SetupTechnique_data_el*)g_BSBloodSplatterShader_SetupTechnique_data)[(long long)*(int*)g_TESWaterSystem_UpdateWaterDisplacementSimulation_index].texture;
         if (((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unk150 != t) {
             ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unk150 = t;
             tdirty |= 4;
-            ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unk04 = tdirty;
+            ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->textureDirtyFlags = tdirty;
         }
         if (((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unkC4 != 3) {
             ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unkC4 = 3;
             sdirty |= 4;
-            ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unk08 = sdirty;
+            ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->samplerDirtyFlags = sdirty;
         }
         if (((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unk104 != 1) {
             ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unk104 = 1;
             sdirty |= 4;
-            ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unk08 = sdirty;
+            ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->samplerDirtyFlags = sdirty;
         }
     }
 
     NiSourceTexture* def = g_pNiSourceTexture_12;  // rbp+0x1e0
     if (def) {
         _InterlockedIncrement((volatile long*)&*(int*)&def->_refCount);
-        sdirty = ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unk08;
-        tdirty = ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unk04;
+        sdirty = ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->samplerDirtyFlags;
+        tdirty = ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->textureDirtyFlags;
     }
     if (vp) {
         NiSourceTexture* dt = g_pRefObj_9;
@@ -819,17 +819,17 @@ void BSWaterShader::SetupGeometry(char* passArg) {
             if (((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unk180 != t) {
                 ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unk180 = t;
                 tdirty |= 0x100;
-                ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unk04 = tdirty;
+                ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->textureDirtyFlags = tdirty;
             }
             if (((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unkDC != 3) {
                 ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unkDC = 3;
                 sdirty |= 0x100;
-                ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unk08 = sdirty;
+                ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->samplerDirtyFlags = sdirty;
             }
             if (((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unk11C != 0) {
                 ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unk11C = 0;
                 sdirty |= 0x100;
-                ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unk08 = sdirty;
+                ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->samplerDirtyFlags = sdirty;
             }
         }
         char* src = mat->unk58 ? (char*)mat->unk58 : (char*)def;
@@ -837,34 +837,34 @@ void BSWaterShader::SetupGeometry(char* passArg) {
         if (((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unk188 != t) {
             ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unk188 = t;
             tdirty |= 0x200;
-            ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unk04 = tdirty;
+            ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->textureDirtyFlags = tdirty;
         }
         if (((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unkE0 != 3) {
             ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unkE0 = 3;
             sdirty |= 0x200;
-            ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unk08 = sdirty;
+            ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->samplerDirtyFlags = sdirty;
         }
         if (((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unk120 != 3) {
             ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unk120 = 3;
             sdirty |= 0x200;
-            ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unk08 = sdirty;
+            ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->samplerDirtyFlags = sdirty;
         }
         src = mat->unk40 ? (char*)mat->unk40 : (char*)def;
         t = texOf((NiSourceTexture*)src);
         if (((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unk160 != t) {
             ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unk160 = t;
             tdirty |= 0x10;
-            ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unk04 = tdirty;
+            ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->textureDirtyFlags = tdirty;
         }
         if (((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unkCC != 3) {
             ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unkCC = 3;
             sdirty |= 0x10;
-            ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unk08 = sdirty;
+            ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->samplerDirtyFlags = sdirty;
         }
         if (((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unk10C != 3) {
             ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unk10C = 3;
             sdirty |= 0x10;
-            ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unk08 = sdirty;
+            ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->samplerDirtyFlags = sdirty;
         }
     }
     if ((flags & 0x600) != 0x200 || ((lights < 8) ? lights : 0) != 0) {
@@ -873,51 +873,51 @@ void BSWaterShader::SetupGeometry(char* passArg) {
         if (((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unk160 != t) {
             ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unk160 = t;
             tdirty |= 0x10;
-            ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unk04 = tdirty;
+            ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->textureDirtyFlags = tdirty;
         }
         if (((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unkCC != 3) {
             ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unkCC = 3;
             sdirty |= 0x10;
-            ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unk08 = sdirty;
+            ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->samplerDirtyFlags = sdirty;
         }
         if (((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unk10C != 3) {
             ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unk10C = 3;
             sdirty |= 0x10;
-            ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unk08 = sdirty;
+            ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->samplerDirtyFlags = sdirty;
         }
         src = mat->unk48 ? (char*)mat->unk48 : (char*)def;
         t = texOf((NiSourceTexture*)src);
         if (((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unk168 != t) {
             ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unk168 = t;
             tdirty |= 0x20;
-            ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unk04 = tdirty;
+            ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->textureDirtyFlags = tdirty;
         }
         if (((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unkD0 != 3) {
             ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unkD0 = 3;
             sdirty |= 0x20;
-            ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unk08 = sdirty;
+            ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->samplerDirtyFlags = sdirty;
         }
         if (((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unk110 != 3) {
             ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unk110 = 3;
             sdirty |= 0x20;
-            ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unk08 = sdirty;
+            ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->samplerDirtyFlags = sdirty;
         }
         src = mat->unk50 ? (char*)mat->unk50 : (char*)def;
         t = texOf((NiSourceTexture*)src);
         if (((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unk170 != t) {
             ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unk170 = t;
             tdirty |= 0x40;
-            ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unk04 = tdirty;
+            ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->textureDirtyFlags = tdirty;
         }
         if (((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unkD4 != 3) {
             ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unkD4 = 3;
             sdirty |= 0x40;
-            ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unk08 = sdirty;
+            ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->samplerDirtyFlags = sdirty;
         }
         if (((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unk114 != 3) {
             ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unk114 = 3;
             sdirty |= 0x40;
-            ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unk08 = sdirty;
+            ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->samplerDirtyFlags = sdirty;
         }
     }
     if (def && _InterlockedExchangeAdd((volatile long*)&*(int*)&def->_refCount, -1) == 1)

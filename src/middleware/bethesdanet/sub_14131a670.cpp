@@ -5,11 +5,11 @@
 namespace {
 // Struct_14131a670_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14131a670_p {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
-    unsigned long long unk18;           // 18
-    unsigned char unk20;                // 20
+    unsigned long long textBegin;           // 00  src: GUESS (medium)
+    unsigned long long textEnd;           // 08  src: GUESS (medium)
+    unsigned long long textLimit;           // 10  src: GUESS (medium)
+    unsigned long long textLength;           // 18  src: GUESS (medium)
+    unsigned char textChars;                // 20  src: GUESS (medium)
     unsigned char _pad_21[0x7];
 };
 static_assert(sizeof(Struct_14131a670_p) == 0x28, "Struct_14131a670_p layout");
@@ -18,11 +18,11 @@ static_assert(sizeof(Struct_14131a670_p) == 0x28, "Struct_14131a670_p layout");
 namespace {
 // Struct_14131a670_q: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14131a670_q {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
-    unsigned long long unk18;           // 18
-    unsigned char unk20;                // 20
+    unsigned long long textBegin;           // 00  src: GUESS (medium)
+    unsigned long long textEnd;           // 08  src: GUESS (medium)
+    unsigned long long textLimit;           // 10  src: GUESS (medium)
+    unsigned long long textLength;           // 18  src: GUESS (medium)
+    unsigned char textChars;                // 20  src: GUESS (medium)
     unsigned char _pad_21[0x7];
 };
 static_assert(sizeof(Struct_14131a670_q) == 0x28, "Struct_14131a670_q layout");
@@ -34,28 +34,28 @@ extern "C" void* sub_14131a670(void* self, void* source /* src: GUESS (high) */)
     Struct_14131a670_p* p = (Struct_14131a670_p*)self;
     Struct_14131a670_q* q = (Struct_14131a670_q*)source;
     try {
-        p->unk00 = 0;
-        p->unk08 = 0;
-        p->unk10 = 0;
-        p->unk18 = 0;
-        p->unk20 = 0;
-        p->unk08 = p->unk00;
-        if (q->unk10 == q->unk00) {
-            FixedString_Append_1b000(self, &q->unk20, q->unk18);
+        p->textBegin = 0;
+        p->textEnd = 0;
+        p->textLimit = 0;
+        p->textLength = 0;
+        p->textChars = 0;
+        p->textEnd = p->textBegin;
+        if (q->textLimit == q->textBegin) {
+            FixedString_Append_1b000(self, &q->textChars, q->textLength);
         } else {
             if (self != source) {
-                p->unk00 = q->unk00;
-                p->unk08 = q->unk08;
-                p->unk10 = q->unk10;
-                q->unk00 = 0;
-                q->unk08 = 0;
-                q->unk10 = 0;
+                p->textBegin = q->textBegin;
+                p->textEnd = q->textEnd;
+                p->textLimit = q->textLimit;
+                q->textBegin = 0;
+                q->textEnd = 0;
+                q->textLimit = 0;
             }
-            p->unk18 = q->unk18;
+            p->textLength = q->textLength;
         }
-        q->unk18 = 0;
-        q->unk20 = 0;
-        q->unk08 = q->unk00;
+        q->textLength = 0;
+        q->textChars = 0;
+        q->textEnd = q->textBegin;
     } catch (...) {
         throw;
     }

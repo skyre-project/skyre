@@ -46,10 +46,10 @@ struct Struct_1410fbbe0_triangle {
     Struct_1410fbbe0_triangle* prev;    // 08  // src: GUESS (confidence: high)
     uint64_t vertices[3];               // 10  // src: GUESS (confidence: high) (remapped through the vertex map)
     uint64_t links[3];                  // 28  // src: GUESS (confidence: high) (triangle pointer + edge index in the low 2 bits)
-    unsigned char unk40[0x10];          // 40
-    unsigned char unk50[0x10];          // 50
+    unsigned char planeNormal[0x10];          // 40  src: GUESS (medium)
+    unsigned char planeOffset[0x10];          // 50  src: GUESS (medium)
     uint32_t unk60;                     // 60
-    uint32_t unk64;                     // 64
+    uint32_t triangleIndex;                     // 64  src: GUESS (low)
     unsigned char _pad_68[0x8];
     void* block;  // 70  // src: GUESS (confidence: high)
     unsigned char _pad_78[0x8];
@@ -92,7 +92,7 @@ static_assert(sizeof(Struct_1410fbbe0_elem10) == 0x10, "Struct_1410fbbe0_elem10 
 
 // the hull implementation object, 0x1D0 bytes; src: SHAPE (unk<offset>)
 struct Struct_1410fbbe0_hull {
-    unsigned char unk00[0x10];  // 00
+    unsigned char options[0x10];  // 00  src: GUESS (low)
     unsigned char _pad_10[0x10];
     Struct_1410fbbe0_vertexBlock* vertexBlocks;  // 20  // src: GUESS (confidence: high)
     Struct_1410fbbe0_vertex* vertices;           // 28  // src: GUESS (confidence: high)
@@ -102,30 +102,30 @@ struct Struct_1410fbbe0_hull {
     Struct_1410fbbe0_triangle* triangles;            // 40  // src: GUESS (confidence: high)
     int numTriangles;                                // 48  // src: GUESS (confidence: high)
     unsigned char _pad_4C[0x4];
-    Struct_1410fbbe0_elem40* unk50;     // 50  hkArray data
-    int unk58;                          // 58  size
-    int unk5C;                          // 5C  capacity and flags
-    Struct_1410fbbe0_elem10* unk60;     // 60  hkArray data
-    int unk68;                          // 68  size
-    int unk6C;                          // 6C  capacity and flags
+    Struct_1410fbbe0_elem40* points;     // 50  hkArray data  src: GUESS (medium)
+    int pointCount;                          // 58  size  src: GUESS (medium)
+    int pointCapacity;                          // 5C  capacity and flags  src: GUESS (medium)
+    Struct_1410fbbe0_elem10* planes;     // 60  hkArray data  src: GUESS (medium)
+    int planeCount;                          // 68  size  src: GUESS (medium)
+    int planeCapacity;                          // 6C  capacity and flags  src: GUESS (medium)
     unsigned char _pad_70[0x70];
-    float unkE0[10][4];  // E0
+    float massProperties[10][4];  // E0  src: GUESS (low)
     unsigned char _pad_180[0x30];
-    uint32_t unk1B0;                    // 1B0
-    uint32_t unk1B4;                    // 1B4
-    uint32_t unk1B8;                    // 1B8
-    uint32_t unk1BC;                    // 1BC
+    uint32_t volume;                    // 1B0  src: GUESS (medium)
+    uint32_t surfaceArea;                    // 1B4  src: GUESS (medium)
+    uint32_t dimension;                    // 1B8  src: GUESS (medium)
+    uint32_t visitMark;                    // 1BC  src: GUESS (medium)
     unsigned char _pad_1C0[0x4];
-    unsigned char unk1C4;  // 1C4
+    unsigned char hasMassProperties;  // 1C4  src: GUESS (medium)
     unsigned char _pad_1C5;
-    unsigned char unk1C6;  // 1C6
+    unsigned char hasPlanes;  // 1C6  src: GUESS (medium)
     unsigned char _pad_1C7[0x9];
 };
 static_assert(sizeof(Struct_1410fbbe0_hull) == 0x1D0, "Struct_1410fbbe0_hull layout");
-static_assert(offsetof(Struct_1410fbbe0_hull, unk50) == 0x50, "hull unk50");
-static_assert(offsetof(Struct_1410fbbe0_hull, unkE0) == 0xE0, "hull unkE0");
-static_assert(offsetof(Struct_1410fbbe0_hull, unk1B0) == 0x1B0, "hull unk1B0");
-static_assert(offsetof(Struct_1410fbbe0_hull, unk1C6) == 0x1C6, "hull unk1C6");
+static_assert(offsetof(Struct_1410fbbe0_hull, points) == 0x50, "hull unk50");
+static_assert(offsetof(Struct_1410fbbe0_hull, massProperties) == 0xE0, "hull unkE0");
+static_assert(offsetof(Struct_1410fbbe0_hull, volume) == 0x1B0, "hull unk1B0");
+static_assert(offsetof(Struct_1410fbbe0_hull, hasPlanes) == 0x1C6, "hull unk1C6");
 
 // hkPointerMap storage (hkMapBase<u64,u64>); src: SHAPE
 struct Struct_1410fbbe0_map {
@@ -231,31 +231,31 @@ extern "C" Struct_1410fbbe0_hull* sub_1410fbbe0(Struct_1410fbbe0_hull* source /*
     Struct_1410fbbe0_hull* hull = memory ? (Struct_1410fbbe0_hull*)hkgpConvexHullImpl_ctor(memory) : nullptr;
 
     // settings
-    Copy16Unaligned(hull->unk00, source->unk00);
+    Copy16Unaligned(hull->options, source->options);
     for (int i = 0; i < 10; ++i)
-        Copy16Aligned(hull->unkE0[i], source->unkE0[i]);
-    hull->unk1B0 = source->unk1B0;
-    hull->unk1B4 = source->unk1B4;
-    hull->unk1B8 = source->unk1B8;
-    hull->unk1BC = source->unk1BC;
-    hull->unk1C4 = source->unk1C4;
-    hull->unk1C6 = source->unk1C6;
+        Copy16Aligned(hull->massProperties[i], source->massProperties[i]);
+    hull->volume = source->volume;
+    hull->surfaceArea = source->surfaceArea;
+    hull->dimension = source->dimension;
+    hull->visitMark = source->visitMark;
+    hull->hasMassProperties = source->hasMassProperties;
+    hull->hasPlanes = source->hasPlanes;
 
     // array of 0x40-byte elements
-    int count = source->unk58;
-    if ((hull->unk5C & 0x3FFFFFFF) < count)
-        hkArrayUtil_reserve(&hkContainerHeapAllocator_s_alloc, &hull->unk50, GrownCapacity(hull->unk5C, count), 0x40);
-    Struct_1410fbbe0_elem40* constructed = hull->unk50 + hull->unk58;
-    for (long long left = count - hull->unk58; left > 0; --left, ++constructed) {
+    int count = source->pointCount;
+    if ((hull->pointCapacity & 0x3FFFFFFF) < count)
+        hkArrayUtil_reserve(&hkContainerHeapAllocator_s_alloc, &hull->points, GrownCapacity(hull->pointCapacity, count), 0x40);
+    Struct_1410fbbe0_elem40* constructed = hull->points + hull->pointCount;
+    for (long long left = count - hull->pointCount; left > 0; --left, ++constructed) {
         if (constructed) {
             constructed->unk2C = 0;
             constructed->unk34 = -1;
         }
     }
-    hull->unk58 = count;
-    for (int i = 0; i < source->unk58; ++i) {
-        const Struct_1410fbbe0_elem40* from = &source->unk50[i];
-        Struct_1410fbbe0_elem40* to = &hull->unk50[i];
+    hull->pointCount = count;
+    for (int i = 0; i < source->pointCount; ++i) {
+        const Struct_1410fbbe0_elem40* from = &source->points[i];
+        Struct_1410fbbe0_elem40* to = &hull->points[i];
         Copy16Aligned(to->unk10, from->unk10);
         to->unk20 = from->unk20;
         to->unk24 = from->unk24;
@@ -266,12 +266,12 @@ extern "C" Struct_1410fbbe0_hull* sub_1410fbbe0(Struct_1410fbbe0_hull* source /*
     }
 
     // array of 0x10-byte elements
-    count = source->unk68;
-    if ((hull->unk6C & 0x3FFFFFFF) < count)
-        hkArrayUtil_reserve(&hkContainerHeapAllocator_s_alloc, &hull->unk60, GrownCapacity(hull->unk6C, count), 0x10);
-    hull->unk68 = count;
-    for (int i = 0; i < source->unk68; ++i)
-        Copy16Aligned(hull->unk60[i].unk00, source->unk60[i].unk00);
+    count = source->planeCount;
+    if ((hull->planeCapacity & 0x3FFFFFFF) < count)
+        hkArrayUtil_reserve(&hkContainerHeapAllocator_s_alloc, &hull->planes, GrownCapacity(hull->planeCapacity, count), 0x10);
+    hull->planeCount = count;
+    for (int i = 0; i < source->planeCount; ++i)
+        Copy16Aligned(hull->planes[i].unk00, source->planes[i].unk00);
 
     // vertices: copy in order, remembering old vertex -> new vertex
     Struct_1410fbbe0_map vertexMap;
@@ -320,10 +320,10 @@ extern "C" Struct_1410fbbe0_hull* sub_1410fbbe0(Struct_1410fbbe0_hull* source /*
                 to->vertices[2] = from->vertices[2];
                 Copy16Unaligned(&to->links[0], &from->links[0]);
                 to->links[2] = from->links[2];
-                Copy16Unaligned(to->unk40, from->unk40);
-                Copy16Unaligned(to->unk50, from->unk50);
+                Copy16Unaligned(to->planeNormal, from->planeNormal);
+                Copy16Unaligned(to->planeOffset, from->planeOffset);
                 to->unk60 = from->unk60;
-                to->unk64 = from->unk64;
+                to->triangleIndex = from->triangleIndex;
                 to->prev = nullptr;
                 to->next = hull->triangles;
                 if (hull->triangles)

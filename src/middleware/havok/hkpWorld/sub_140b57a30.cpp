@@ -23,7 +23,7 @@ namespace {
 // Struct_140b57a30_unk20: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140b57a30_unk20 {
     unsigned char _pad_0[0x2A];
-    signed char unk2A;  // 2A
+    signed char qualityType;  // 2A  src: GUESS (medium)
 };
 }
 
@@ -31,7 +31,7 @@ namespace {
 // Struct_140b57a30_unk18: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140b57a30_unk18 {
     unsigned char _pad_0[0x2A];
-    signed char unk2A;  // 2A
+    signed char qualityType;  // 2A  src: GUESS (medium)
 };
 }
 
@@ -39,8 +39,8 @@ namespace {
 // Struct_140b57a30_e: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b57a30_e {
     unsigned char _pad_0[0x60];
-    char* unk60;                        // 60
-    int unk68;                          // 68
+    char* entities;                        // 60  src: GUESS (medium)
+    int entityCount;                          // 68  src: GUESS (medium)
     unsigned char _pad_6C[0x4];
 };
 static_assert(sizeof(Struct_140b57a30_e) == 0x70, "Struct_140b57a30_e layout");
@@ -50,7 +50,7 @@ namespace {
 // Struct_140b57a30_collisionFilter: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b57a30_collisionFilter {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char pairFilter[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b57a30_collisionFilter) == 0x18, "Struct_140b57a30_collisionFilter layout");
 }
@@ -58,10 +58,10 @@ static_assert(sizeof(Struct_140b57a30_collisionFilter) == 0x18, "Struct_140b57a3
 namespace {
 // Struct_140b57a30_ps: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b57a30_ps {
-    short unk00;  // 00
+    short lastSectorBytes;  // 00  src: GUESS (medium)
     unsigned char _pad_2[0x6];
-    char* unk08;                        // 08
-    unsigned int unk10;                 // 10
+    char* sectors;                        // 08  src: GUESS (medium)
+    unsigned int sectorCount;                 // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140b57a30_ps) == 0x18, "Struct_140b57a30_ps layout");
@@ -71,14 +71,14 @@ namespace {
 // Struct_140b57a30_rec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b57a30_rec {
     unsigned char _pad_0[0x3];
-    unsigned char unk03;  // 03
+    unsigned char entrySize;  // 03  src: GUESS (medium)
     unsigned char _pad_4[0xC];
-    unsigned char unk10;  // 10
+    unsigned char collisionQuality;  // 10  src: GUESS (medium)
     unsigned char _pad_11[0x7];
-    void* unk18;                        // 18
-    void* unk20;                        // 20
+    void* collidableA;                        // 18  src: GUESS (medium)
+    void* collidableB;                        // 20  src: GUESS (medium)
     unsigned char _pad_28[0x398];
-    unsigned char unk3C0[0x8];  // 3C0  src: SHAPE (embedded object: address only)
+    unsigned char sectorEnd[0x8];  // 3C0  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140b57a30_rec) == 0x3C8, "Struct_140b57a30_rec layout");
 }
@@ -135,13 +135,13 @@ extern "C" void sub_140b57a30(hkpWorld* self, int mode, int flag) {
             do {
                 int i = 0;
                 Struct_140b57a30_e* e = (Struct_140b57a30_e*)*(char**)((char*)self->activeSimulationIslands.data + off);
-                if (0 < e->unk68) {
+                if (0 < e->entityCount) {
                     long long o2 = 0;
                     do {
-                        hkpWorld_updateCollisionFilterOnEntity(self, *(void**)(e->unk60 + o2), 0, flag);
+                        hkpWorld_updateCollisionFilterOnEntity(self, *(void**)(e->entities + o2), 0, flag);
                         i = i + 1;
                         o2 = o2 + 8;
-                    } while (i < e->unk68);
+                    } while (i < e->entityCount);
                 }
                 n = (int)a + 1;
                 a = n;
@@ -154,13 +154,13 @@ extern "C" void sub_140b57a30(hkpWorld* self, int mode, int flag) {
             do {
                 int i = 0;
                 Struct_140b57a30_e* e = (Struct_140b57a30_e*)*(char**)((char*)self->inactiveSimulationIslands.data + off);
-                if (0 < e->unk68) {
+                if (0 < e->entityCount) {
                     long long o2 = 0;
                     do {
-                        hkpWorld_updateCollisionFilterOnEntity(self, *(void**)(e->unk60 + o2), 0, flag);
+                        hkpWorld_updateCollisionFilterOnEntity(self, *(void**)(e->entities + o2), 0, flag);
                         i = i + 1;
                         o2 = o2 + 8;
-                    } while (i < e->unk68);
+                    } while (i < e->entityCount);
                 }
                 n = (int)a + 1;
                 a = n;
@@ -206,29 +206,29 @@ extern "C" void sub_140b57a30(hkpWorld* self, int mode, int flag) {
                         unsigned long long boff = 0;
                         Struct_140b57a30_ps* ps = (Struct_140b57a30_ps*)lists[bi + 2];
                         T.size = 0;
-                        unsigned N = ps->unk10;
+                        unsigned N = ps->sectorCount;
                         unsigned long long k = boff;
                         unsigned k2;
                         if (0 < (int)N) {
                             do {
                                 k2 = (int)k + 1;
-                                Struct_140b57a30_rec* rec = (Struct_140b57a30_rec*)*(char**)(boff + ps->unk08);
+                                Struct_140b57a30_rec* rec = (Struct_140b57a30_rec*)*(char**)(boff + ps->sectors);
                                 boff = boff + 8;
                                 char* end;
                                 if (k2 == N)
-                                    end = (char*)rec + (unsigned short)ps->unk00;
+                                    end = (char*)rec + (unsigned short)ps->lastSectorBytes;
                                 else
-                                    end = (char*)&rec->unk3C0;
-                                for (; (char*)rec < end; rec = (Struct_140b57a30_rec*)((char*)rec + rec->unk03)) {
-                                    char** hk = (char**)((Struct_140b57a30_collisionFilter*)self->collisionFilter)->unk10;
+                                    end = (char*)&rec->sectorEnd;
+                                for (; (char*)rec < end; rec = (Struct_140b57a30_rec*)((char*)rec + rec->entrySize)) {
+                                    char** hk = (char**)((Struct_140b57a30_collisionFilter*)self->collisionFilter)->pairFilter;
                                     char tmp[8];
-                                    char* res = (*(char* (**)(void*, void*, void*, void*))(*hk + 8))(hk, tmp, rec->unk18, rec->unk20);
+                                    char* res = (*(char* (**)(void*, void*, void*, void*))(*hk + 8))(hk, tmp, rec->collidableA, rec->collidableB);
                                     char c;
                                     if (*res == 0 ||
-                                        (c = *(char*)((long long)*(char*)&((Struct_140b57a30_unk20*)rec->unk20)->unk2A + (long long)*(char*)&((Struct_140b57a30_unk18*)rec->unk18)->unk2A * 10 +
+                                        (c = *(char*)((long long)*(char*)&((Struct_140b57a30_unk20*)rec->collidableB)->qualityType + (long long)*(char*)&((Struct_140b57a30_unk18*)rec->collidableA)->qualityType * 10 +
                                                       0x26e0 + (long long)self->collisionDispatcher),
                                          c == 0) ||
-                                        (int)c != (unsigned)rec->unk10) {
+                                        (int)c != (unsigned)rec->collisionQuality) {
                                         if (T.size == (T.cap & 0x3fffffff)) hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, &T, 8);
                                         ((char**)T.data)[(long long)(int)T.size] = (char*)rec;
                                         T.size = T.size + 1;
@@ -238,7 +238,7 @@ extern "C" void sub_140b57a30(hkpWorld* self, int mode, int flag) {
                                         hkAgentNnMachine_UpdateShapeCollectionFilter(rec, self->collisionInput, ent);
                                     }
                                 }
-                                N = ps->unk10;
+                                N = ps->sectorCount;
                                 k = k2;
                             } while ((int)k2 < (int)N);
                         }

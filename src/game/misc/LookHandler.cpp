@@ -125,7 +125,7 @@ struct Struct_1407b4d10_out {
     int device;                          // 20  src: GUESS (medium)
     int eventType;                          // 24  src: GUESS (medium)
     long long next;                    // 28  src: GUESS (medium)
-    unsigned char unk30[0x8];           // 30
+    unsigned char userEvent[0x8];           // 30  src: GUESS (medium)
     int idCode;                          // 38  src: GUESS (medium)
     unsigned char _pad_3C[0x4];
     int unk40;  // 40
@@ -377,7 +377,7 @@ long long LookHandler::ResetSixaxis(int sourceDevice /* src: GUESS (low) */, int
     out->device = built->device;
     out->eventType = built->eventType;
     out->next = (long long)built->next;
-    BSFixedString_MoveAssign(&out->unk30, &built->userEvent);
+    BSFixedString_MoveAssign(&out->userEvent, &built->userEvent);
     out->idCode = built->idCode;
     out->unk40 = (*(int*)&built->data);
     out->unk48 = ((Struct_1407b4d10_built*)built)->unk30;

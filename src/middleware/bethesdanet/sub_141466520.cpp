@@ -12,39 +12,39 @@ struct Struct_141466520_job {
     unsigned char _pad_0[0x11];
     unsigned char aborted;  // 11  src: GUESS (confidence: medium) (nonzero: the job was aborted before it started)
     unsigned char _pad_12[0x6];
-    void* unk18;  // 18  object whose vtable slot 0 takes the callback; its address is used
+    void* handler;  // 18  object whose vtable slot 0 takes the callback; its address is used  src: GUESS (low)
     unsigned char _pad_20[0x138];
-    void* unk158;  // 158 address used as the first argument of sub_14145f2b0
+    void* owner;  // 158 address used as the first argument of sub_14145f2b0  src: GUESS (low)
     unsigned char _pad_160[0x20];
-    void* unk180;  // 180 begin of a 16-bit text
+    void* nameBegin;  // 180 begin of a 16-bit text  src: GUESS (medium)
     unsigned char _pad_188[0x8];
-    void* unk190;  // 190 end of that text
+    void* nameEnd;  // 190 end of that text  src: GUESS (medium)
     unsigned char _pad_198[0x8];
-    unsigned char unk1A0[0x20];  // 1A0 inline buffer the text falls back to
+    unsigned char inlineName[0x20];  // 1A0 inline buffer the text falls back to  src: GUESS (medium)
     unsigned char _pad_1C0[0x200];
-    unsigned short unk3C0;  // 3C0 address used as the key argument
+    unsigned short key;  // 3C0 address used as the key argument  src: GUESS (medium)
 };
 static_assert(offsetof(Struct_141466520_job, aborted) == 0x11, "Struct_141466520_job aborted");
-static_assert(offsetof(Struct_141466520_job, unk18) == 0x18, "Struct_141466520_job unk18");
-static_assert(offsetof(Struct_141466520_job, unk158) == 0x158, "Struct_141466520_job unk158");
-static_assert(offsetof(Struct_141466520_job, unk180) == 0x180, "Struct_141466520_job unk180");
-static_assert(offsetof(Struct_141466520_job, unk190) == 0x190, "Struct_141466520_job unk190");
-static_assert(offsetof(Struct_141466520_job, unk1A0) == 0x1A0, "Struct_141466520_job unk1A0");
-static_assert(offsetof(Struct_141466520_job, unk3C0) == 0x3C0, "Struct_141466520_job unk3C0");
+static_assert(offsetof(Struct_141466520_job, handler) == 0x18, "Struct_141466520_job unk18");
+static_assert(offsetof(Struct_141466520_job, owner) == 0x158, "Struct_141466520_job unk158");
+static_assert(offsetof(Struct_141466520_job, nameBegin) == 0x180, "Struct_141466520_job unk180");
+static_assert(offsetof(Struct_141466520_job, nameEnd) == 0x190, "Struct_141466520_job unk190");
+static_assert(offsetof(Struct_141466520_job, inlineName) == 0x1A0, "Struct_141466520_job unk1A0");
+static_assert(offsetof(Struct_141466520_job, key) == 0x3C0, "Struct_141466520_job unk3C0");
 
 // Struct_141466520_text: the message object passed to Operation::Fail; src: SHAPE (class not known)
 struct Struct_141466520_text {
-    void* unk00;                        // 00  owned buffer, released through DAT_143356370
-    unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
-    unsigned long long unk18;           // 18
-    unsigned char unk20;                // 20
+    void* heapBegin;                        // 00  owned buffer, released through DAT_143356370  src: GUESS (low)
+    unsigned long long heapEnd;           // 08  src: GUESS (low)
+    unsigned long long heapCapacity;           // 10  src: GUESS (low)
+    unsigned long long length;           // 18  src: GUESS (medium)
+    unsigned char inlineChars;                // 20  src: GUESS (medium)
 };
-static_assert(offsetof(Struct_141466520_text, unk20) == 0x20, "Struct_141466520_text unk20");
+static_assert(offsetof(Struct_141466520_text, inlineChars) == 0x20, "Struct_141466520_text unk20");
 
 // Struct_141466520_callback: the continuation handed to the object at +0x18; src: SHAPE (class not known)
 struct Struct_141466520_callback {
-    unsigned long long unk00;           // 00  result of sub_14145f2b0
+    unsigned long long result;           // 00  result of sub_14145f2b0  src: GUESS (low)
     void (*unk08)(void*);               // 08  sub_14145d100
     unsigned long long unk10;           // 10  0xFFFFFFFFFFFFFFFE
     unsigned long long unk18;           // 18
@@ -71,31 +71,31 @@ extern "C" unsigned long long sub_141466520(Struct_141466520_job* self /* src: G
 
     if (self->aborted) {
         Struct_141466520_text text;
-        text.unk00 = nullptr;
-        text.unk08 = 0;
-        text.unk10 = 0;
-        text.unk18 = 0;
-        text.unk20 = 0;
+        text.heapBegin = nullptr;
+        text.heapEnd = 0;
+        text.heapCapacity = 0;
+        text.length = 0;
+        text.inlineChars = 0;
         unsigned long long length = bnet_StringLength(str_InitJobWasAbortedBeforeStarting);
         FixedString_512_Append(&text, str_InitJobWasAbortedBeforeStarting, length);
         unsigned long long result = bnet_WebSocketJob_Fail(self, 0x2000000000012ull, &text);
-        if (text.unk00 && g_bnet_ModDetails_dtor_pItem) {
+        if (text.heapBegin && g_bnet_ModDetails_dtor_pItem) {
             result = (unsigned long long)g_bnet_ModDetails_dtor_ptr;
             if (g_bnet_ModDetails_dtor_ptr)
-                return ((unsigned long long (*)(void*))g_bnet_ModDetails_dtor_ptr)(text.unk00);
+                return ((unsigned long long (*)(void*))g_bnet_ModDetails_dtor_ptr)(text.heapBegin);
         }
         return result;
     }
 
-    void* name = self->unk180;
-    long long span = (unsigned long long)self->unk190 - (unsigned long long)self->unk180;
+    void* name = self->nameBegin;
+    long long span = (unsigned long long)self->nameEnd - (unsigned long long)self->nameBegin;
     if ((span >> 1) == 0)
-        name = self->unk1A0;
+        name = self->inlineName;
     void* job = self;
     unsigned long long extra = 0;
-    callback.unk00 = sub_14145f2b0(&self->unk158, &name, &self->unk3C0, &extra, &job);
+    callback.result = sub_14145f2b0(&self->owner, &name, &self->key, &extra, &job);
     callback.unk08 = bnet_DeleteObject_5d100;
     callback.unk18 = 0;
     callback.unk20 = 0;
-    return ((unsigned long long (*)(void*, void*))VTable(&self->unk18)[0])(&self->unk18, &callback);
+    return ((unsigned long long (*)(void*, void*))VTable(&self->handler)[0])(&self->handler, &callback);
 }

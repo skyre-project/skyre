@@ -39,7 +39,7 @@ namespace {
 // Struct_1401870f0_rec_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401870f0_rec_2 {
     unsigned char _pad_0[0x14];
-    int unk14;  // 14
+    int endY;  // 14  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1401870f0_rec_2) == 0x18, "Struct_1401870f0_rec_2 layout");
 }
@@ -47,15 +47,15 @@ namespace {
 // Struct_1401870f0_n: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401870f0_n {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401870f0_n) == 0x10, "Struct_1401870f0_n layout");
 }
 namespace {
 // Struct_1401870f0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401870f0_node {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long breadcrumb;                    // 00  src: GUESS (medium)
+    long long next;                    // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401870f0_node) == 0x10, "Struct_1401870f0_node layout");
 }
@@ -64,27 +64,27 @@ namespace {
 struct Struct_1401870f0_obj {
     unsigned char _pad_0[0x10];
     int leaderState;                    // 10  // src: FO4_PDB (confidence: medium) (ExtraFollowerSwimBreadcrumbs::eLeaderState)
-    int unk14;                          // 14
-    int unk18;                          // 18
-    int unk1C;                          // 1C
+    int leaderX;                          // 14  src: GUESS (low)
+    int leaderY;                          // 18  src: GUESS (low)
+    int leaderZ;                          // 1C  src: GUESS (low)
     int leaderNavMeshID;                // 20  // src: FO4_PDB (confidence: medium) (ExtraFollowerSwimBreadcrumbs::LeaderNavMeshID)
     unsigned char _pad_24[0x4];
-    unsigned char unk28[0x8];  // +28
-    void* unk30;  // 30
+    unsigned char breadcrumbs[0x8];  // +28  src: GUESS (medium)
+    void* nextBreadcrumbNode;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401870f0_obj) == 0x38, "Struct_1401870f0_obj layout");
 }
 namespace {
 // Struct_1401870f0_rec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401870f0_rec {
-    int unk00;                          // 00
-    int unk04;                          // 04
-    int unk08;                          // 08
+    int startX;                          // 00  src: GUESS (low)
+    int startY;                          // 04  src: GUESS (low)
+    int startZ;                          // 08  src: GUESS (low)
     int leaderNavMeshID;                          // 0C  src: GUESS (medium)
-    long long unk10;                    // 10
-    int unk18;                          // 18
-    int unk1C;                          // 1C
-    bool unk20;                         // 20
+    long long endX;                    // 10  src: GUESS (low)
+    int endZ;                          // 18  src: GUESS (low)
+    int endNavMeshId;                          // 1C  src: GUESS (medium)
+    bool isSwimming;                         // 20  src: GUESS (low)
     unsigned char _pad_21[0x7];
 };
 static_assert(sizeof(Struct_1401870f0_rec) == 0x28, "Struct_1401870f0_rec layout");
@@ -181,41 +181,41 @@ unsigned long long ExtraFollowerSwimBreadcrumbs::UpdateLeaderInfo(int newState /
         if (newState != obj->leaderState && obj->leaderState != 0) {
             Struct_1401870f0_rec* rec = (Struct_1401870f0_rec*)MMAlloc(0x24);  // src: GUESS (medium)
             if (rec != 0) {
-                rec->unk00 = 0;
-                rec->unk08 = 0;
-                rec->unk10 = 0;
-                rec->unk18 = 0;
+                rec->startX = 0;
+                rec->startZ = 0;
+                rec->endX = 0;
+                rec->endZ = 0;
             }
-            rec->unk00 = obj->unk14;
-            rec->unk04 = obj->unk18;
-            rec->unk08 = obj->unk1C;
+            rec->startX = obj->leaderX;
+            rec->startY = obj->leaderY;
+            rec->startZ = obj->leaderZ;
             rec->leaderNavMeshID = obj->leaderNavMeshID;
-            *(int*)&rec->unk10 = newVals[0];
-            ((Struct_1401870f0_rec_2*)rec)->unk14 = newVals[1];
-            rec->unk18 = newVals[2];
-            rec->unk1C = newExtra;
-            rec->unk20 = (newState == 2);
+            *(int*)&rec->endX = newVals[0];
+            ((Struct_1401870f0_rec_2*)rec)->endY = newVals[1];
+            rec->endZ = newVals[2];
+            rec->endNavMeshId = newExtra;
+            rec->isSwimming = (newState == 2);
 
-            Struct_1401870f0_node* tail = (Struct_1401870f0_node*)&obj->unk28[0];  // src: GUESS (medium)
-            for (Struct_1401870f0_n* n = (Struct_1401870f0_n*)obj->unk30; n != 0; n = (Struct_1401870f0_n*)n->unk08)  // src: GUESS (medium)
+            Struct_1401870f0_node* tail = (Struct_1401870f0_node*)&obj->breadcrumbs[0];  // src: GUESS (medium)
+            for (Struct_1401870f0_n* n = (Struct_1401870f0_n*)obj->nextBreadcrumbNode; n != 0; n = (Struct_1401870f0_n*)n->next)  // src: GUESS (medium)
                 tail = (Struct_1401870f0_node*)n;
-            if (tail->unk00 == 0) {
-                tail->unk00 = (long long)rec;
+            if (tail->breadcrumb == 0) {
+                tail->breadcrumb = (long long)rec;
             } else {
                 Struct_1401870f0_node* node = (Struct_1401870f0_node*)MMAlloc(0x10);  // src: GUESS (medium)
                 if (node == 0) {
-                    tail->unk08 = 0;
+                    tail->next = 0;
                 } else {
-                    node->unk00 = (long long)rec;
-                    node->unk08 = 0;
-                    tail->unk08 = (long long)node;
+                    node->breadcrumb = (long long)rec;
+                    node->next = 0;
+                    tail->next = (long long)node;
                 }
             }
             result = 1;
         }
-        obj->unk14 = newVals[0];
-        obj->unk18 = newVals[1];
-        obj->unk1C = newVals[2];
+        obj->leaderX = newVals[0];
+        obj->leaderY = newVals[1];
+        obj->leaderZ = newVals[2];
         obj->leaderNavMeshID = newExtra;
         obj->leaderState = newState;
     }

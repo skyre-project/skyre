@@ -68,7 +68,7 @@ namespace {
 // Struct_140d66250_result: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140d66250_result {
     unsigned char _pad_0[0x1];
-    unsigned char unk01;  // 01
+    unsigned char secondCharacter;  // 01  src: GUESS (medium)
 };
 }
 
@@ -113,7 +113,7 @@ namespace {
 // Struct_140d66250_v20: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d66250_v20 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d66250_v20) == 0x14, "Struct_140d66250_v20 layout");
 }
@@ -122,7 +122,7 @@ namespace {
 // Struct_140d66250_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d66250_obj {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d66250_obj) == 0xC, "Struct_140d66250_obj layout");
 }
@@ -131,7 +131,7 @@ namespace {
 // Struct_140d66250_v21: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d66250_v21 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d66250_v21) == 0x14, "Struct_140d66250_v21 layout");
 }
@@ -140,7 +140,7 @@ namespace {
 // Struct_140d66250_v22: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d66250_v22 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d66250_v22) == 0x14, "Struct_140d66250_v22 layout");
 }
@@ -149,7 +149,7 @@ namespace {
 // Struct_140d66250_v25: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d66250_v25 {
     unsigned char _pad_0[0x8];
-    float unk08;  // 08
+    float numberValue;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d66250_v25) == 0xC, "Struct_140d66250_v25 layout");
 }
@@ -158,7 +158,7 @@ namespace {
 // Struct_140d66250_v37: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d66250_v37 {
     unsigned char _pad_0[0x6C];
-    unsigned char unk6C;  // 6C
+    unsigned char presentFlags;  // 6C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d66250_v37) == 0x6D, "Struct_140d66250_v37 layout");
 }
@@ -175,9 +175,9 @@ static_assert(sizeof(Struct_140d66250_a1_unk20) == 0x60, "Struct_140d66250_a1_un
 namespace {
 // Struct_140d66250_proxy: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d66250_proxy {
-    int unk00;  // 00
+    int refCount;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    Struct_140d66250_obj* unk08;  // 08
+    Struct_140d66250_obj* character;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d66250_proxy) == 0x10, "Struct_140d66250_proxy layout");
 }
@@ -186,9 +186,9 @@ namespace {
 // Struct_140d66250_v16: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d66250_v16 {
     unsigned char _pad_0[0x4C8];
-    void* unk4C8;                       // 4C8
-    void* unk4D0;                       // 4D0
-    void* unk4D8;                       // 4D8
+    void* textMemberName;                       // 4C8  src: GUESS (low)
+    void* numberMemberName;                       // 4D0  src: GUESS (low)
+    void* arrayMemberName;                       // 4D8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d66250_v16) == 0x4E0, "Struct_140d66250_v16 layout");
 }
@@ -215,12 +215,12 @@ namespace {
 // Struct_140d66250_v30: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d66250_v30 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0xC];
-    Struct_140d66250_v30_unk20* unk20;  // 20
+    Struct_140d66250_v30_unk20* objectInterface;  // 20  src: GUESS (medium)
     unsigned char _pad_28[0x48];
-    Struct_140d66250_v30_unk70* unk70;  // 70
-    long long unk78;                    // 78
+    Struct_140d66250_v30_unk70* elements;  // 70  src: GUESS (medium)
+    long long elementCount;                    // 78  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d66250_v30) == 0x80, "Struct_140d66250_v30 layout");
 }
@@ -255,9 +255,9 @@ namespace {
 // Struct_140d66250_v9: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d66250_v9 {
     Struct_140d66250_v9_unk00* unk00;   // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x334];
-    Struct_140d66250_v9_unk340* unk340;  // 340
+    Struct_140d66250_v9_unk340* textOverrides;  // 340  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d66250_v9) == 0x348, "Struct_140d66250_v9 layout");
 }
@@ -310,18 +310,18 @@ extern "C" long long sub_140d66250(GASMovieClipObject* self, void** stringContex
     float Src[16];
     Struct_140d66250_proxy* proxy = (Struct_140d66250_proxy*)self->pSprite;
     if (proxy) {
-        Struct_140d66250_obj* obj = proxy->unk08;
+        Struct_140d66250_obj* obj = proxy->character;
         if (obj) {
             targetCharacter = (Struct_140d66250_v9*)obj;
-            targetCharacter->unk08 = obj->unk08 + 1;
-            targetCharacter->unk08 = targetCharacter->unk08 + 1;
+            targetCharacter->refCount = obj->refCount + 1;
+            targetCharacter->refCount = targetCharacter->refCount + 1;
             GRefCountNTSImpl_Release(targetCharacter);
             typedef char* (*VFn)(char*, int);
             result = (long long)(*(VFn*)((Struct_140d66250_unk00*)targetCharacter->unk00)->unkD0)((char*)targetCharacter, 0);
             if ((char*)result == (char*)targetCharacter)
                 goto L15;
         } else {
-            if (--proxy->unk00 == 0) {
+            if (--proxy->refCount == 0) {
                 char** al = (char**)GMemory_pGlobalHeap;
                 typedef void (*FreeFn)(void*, void*);
                 (*(FreeFn*)(*al + 0x60))(al, proxy);
@@ -330,7 +330,7 @@ extern "C" long long sub_140d66250(GASMovieClipObject* self, void** stringContex
         }
     }
     result = (long long)name->pNode;
-    if (name->pNode->Size > 2u && **(unsigned char**)result == 0x6f && ((Struct_140d66250_result*)(*(char**)result))->unk01 == 0x6e) {
+    if (name->pNode->Size > 2u && **(unsigned char**)result == 0x6f && ((Struct_140d66250_result*)(*(char**)result))->secondCharacter == 0x6e) {
         alignas(8) unsigned char v41_ff[0x20];  // frame_fix: retail frame object v41 (v41), class 20
         typedef MemVal v41_ff_t;
         v41_ff_t& memberValue = *reinterpret_cast<v41_ff_t*>(v41_ff + 0x0);
@@ -349,44 +349,44 @@ L15:
         if ((int)node->HashFlags < 0) {
             Struct_140d66250_v16* globalContext = (Struct_140d66250_v16*)*(char**)stringContext;
             typedef char* (*GetCtx)(char*);
-            if ((char*)node == (char*)globalContext->unk4C8) {
+            if ((char*)node == (char*)globalContext->textMemberName) {
                 char* textContext = (*(GetCtx*)((Struct_140d66250_unk00*)targetCharacter->unk00)->unkE0)((char*)targetCharacter);
                 GASValue_ToStringImpl(value, &valueText, textContext, 0xffffffffu, 0);
                 char* textStorage = getExt((char*)targetCharacter);
                 Struct_140d66250_v20* savedValueText = (Struct_140d66250_v20*)valueText;
-                ++savedValueText->unk10;
+                ++savedValueText->refCount;
                 Struct_140d66250_v21* oldText = (Struct_140d66250_v21*)*(long long*)textStorage;
-                if (--oldText->unk10 == 0)
+                if (--oldText->refCount == 0)
                     GASStringNode_ReleaseNode(oldText);
                 *(long long*)textStorage = (long long)savedValueText;
-                targetCharacter->unk340->unk6C |= 1;
-                targetCharacter->unk340->unk50 = **(long long**)targetCharacter->unk340;
+                targetCharacter->textOverrides->unk6C |= 1;
+                targetCharacter->textOverrides->unk50 = **(long long**)targetCharacter->textOverrides;
                 Struct_140d66250_v22* textNode = (Struct_140d66250_v22*)valueText;
-                if (--textNode->unk10 == 0)
+                if (--textNode->refCount == 0)
                     GASStringNode_ReleaseNode(textNode);
-            } else if ((char*)node == (char*)globalContext->unk4D0) {
+            } else if ((char*)node == (char*)globalContext->numberMemberName) {
                 char* env = (*(GetCtx*)((Struct_140d66250_unk00*)targetCharacter->unk00)->unkE0)((char*)targetCharacter);
                 double numberValue = GASValue_ToNumber(value, env);
                 Struct_140d66250_v25* numberStorage = (Struct_140d66250_v25*)getExt((char*)targetCharacter);
                 float unk08 = numberValue;
-                numberStorage->unk08 = unk08;
-                targetCharacter->unk340->unk6C |= 2;
-                targetCharacter->unk340->unk58 = (char*)&targetCharacter->unk340->unk08;
-            } else if ((char*)node == (char*)globalContext->unk4D8) {
+                numberStorage->numberValue = unk08;
+                targetCharacter->textOverrides->unk6C |= 2;
+                targetCharacter->textOverrides->unk58 = (char*)&targetCharacter->textOverrides->unk08;
+            } else if ((char*)node == (char*)globalContext->arrayMemberName) {
                 char* environment = (*(GetCtx*)((Struct_140d66250_unk00*)targetCharacter->unk00)->unkE0)((char*)targetCharacter);
                 Struct_140d66250_v30* arrayObject = (Struct_140d66250_v30*)GASValue_ToObject(value, environment);
                 if (arrayObject) {
-                    arrayObject->unk10 = (arrayObject->unk10 + 1) & 0x8fffffffu;
+                    arrayObject->refCount = (arrayObject->refCount + 1) & 0x8fffffffu;
                     typedef int (*TypeFn)(char*);
-                    if ((*(TypeFn*)((Struct_140d66250_unk20_2*)arrayObject->unk20)->unk10)((char*)&arrayObject->unk20) == 7) {
-                        long long unk78 = arrayObject->unk78;
+                    if ((*(TypeFn*)((Struct_140d66250_unk20_2*)arrayObject->objectInterface)->unk10)((char*)&arrayObject->objectInterface) == 7) {
+                        long long unk78 = arrayObject->elementCount;
                         unsigned index = 0;
                         if ((int)unk78 > 0x10)
                             unk78 = 0x10;
                         if ((int)unk78) {
                             float* cursor = Src;
                             do {
-                                void* arrayElement = ((void**)arrayObject->unk70)[(int)index];
+                                void* arrayElement = ((void**)arrayObject->elements)[(int)index];
                                 char* elementEnvironment = (*(GetCtx*)((Struct_140d66250_unk00*)targetCharacter->unk00)->unkE0)((char*)targetCharacter);
                                 ++cursor;
                                 float elementNumber = GASValue_ToNumber(arrayElement, elementEnvironment);
@@ -395,14 +395,14 @@ L15:
                             } while (index < (unsigned)unk78);
                         }
                         Struct_140d66250_v37* memberCache = (Struct_140d66250_v37*)getExt((char*)targetCharacter);
-                        memberCache->unk6C |= 3;
-                        memcpy(&targetCharacter->unk340->unk0C, Src, 4ull * (unsigned)unk78);
-                        targetCharacter->unk340->unk60 = (char*)&targetCharacter->unk340->unk0C;
-                        targetCharacter->unk340->unk68 = unk78;
+                        memberCache->presentFlags |= 3;
+                        memcpy(&targetCharacter->textOverrides->unk0C, Src, 4ull * (unsigned)unk78);
+                        targetCharacter->textOverrides->unk60 = (char*)&targetCharacter->textOverrides->unk0C;
+                        targetCharacter->textOverrides->unk68 = unk78;
                     }
-                    unsigned unk10 = arrayObject->unk10;
+                    unsigned unk10 = arrayObject->refCount;
                     if (unk10 & 0x3ffffff) {
-                        arrayObject->unk10 = unk10 - 1;
+                        arrayObject->refCount = unk10 - 1;
                         GRefCountBaseGC_323_ReleaseInternal(arrayObject);
                     }
                 }

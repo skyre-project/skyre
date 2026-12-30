@@ -8,7 +8,7 @@ namespace {
 // Struct_1411f2e50_headEmbed: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411f2e50_headEmbed {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411f2e50_headEmbed) == 0x18, "Struct_1411f2e50_headEmbed layout");
 }
@@ -17,7 +17,7 @@ namespace {
 // Struct_1411f2e50_tailEmbed: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411f2e50_tailEmbed {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411f2e50_tailEmbed) == 0x18, "Struct_1411f2e50_tailEmbed layout");
 }
@@ -48,7 +48,7 @@ struct Struct_1411f2e50_queue {
     unsigned long long unk1080;         // 1080
     unsigned int unk1088;               // 1088
     unsigned char _pad_108C[0x4];
-    unsigned int unk1090;  // 1090
+    unsigned int lock;  // 1090  src: GUESS (medium)
     unsigned char _pad_1094[0x10];
     unsigned char unk10A4[0x8];         // 10A4
     unsigned int unk10AC;               // 10AC
@@ -95,7 +95,7 @@ extern "C" char sub_1411f2e50(Struct_1411f2e50* outQueue /* src: GUESS (medium) 
         queue->unk08 = 0;
         Struct_1411f2e50_headEmbed* headEmbed = (Struct_1411f2e50_headEmbed*)&queue->unk10;  // src: GUESS (low)
         BSTArrayHeapAllocator_ctor(headEmbed);
-        BSTArrayBase_ctor(&headEmbed->unk10);
+        BSTArrayBase_ctor(&headEmbed->count);
         queue->unk28 = 0;
         queue->unk30 = 0;
         queue->unk38 = 0;
@@ -111,14 +111,14 @@ extern "C" char sub_1411f2e50(Struct_1411f2e50* outQueue /* src: GUESS (medium) 
         queue->unk870 = vtable;
         queue->unk1080 = 0;
         queue->unk1088 = 0;
-        BSReadWriteLock_ctor(&queue->unk1090);
+        BSReadWriteLock_ctor(&queue->lock);
         (*(unsigned long long*)&queue->unk10A4) = 0;
         queue->unk10AC = 0;
         queue->unk10B0 = g_CreateMessageQueue_data;
         queue->unk10C0 = 0;
         Struct_1411f2e50_tailEmbed* tailEmbed = (Struct_1411f2e50_tailEmbed*)&queue->unk10C8;  // src: GUESS (low)
         BSTArrayHeapAllocator_ctor(tailEmbed);
-        BSTArrayBase_ctor(&tailEmbed->unk10);
+        BSTArrayBase_ctor(&tailEmbed->count);
     }
     *(void**)&outQueue->impl = queue;
     char result = 0;  // src: GUESS (medium)

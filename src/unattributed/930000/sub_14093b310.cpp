@@ -6,7 +6,7 @@ namespace {
 struct Struct_14093b310_self_2 {
     unsigned char _pad_0[0x14A0];
     unsigned char unk14A0[0x10];        // 14A0  src: SHAPE (embedded object: address only)
-    unsigned char unk14B0[0x8];         // 14B0  src: SHAPE (embedded object: address only)
+    unsigned char trackedCount[0x8];         // 14B0  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_14093b310_self_2) == 0x14B8, "Struct_14093b310_self_2 layout");
 }
@@ -177,7 +177,7 @@ extern "C" char* sub_14093b310(Struct_14093b310_self* self /* src: GUESS (high) 
         self->unk1490 = 0;
         self->unk1498 = 0;
         BSTArrayHeapAllocator_ctor((char*)((Struct_14093b310_self_2*)self)->unk14A0);  // src: GUESS (low)
-        BSTArrayBase_ctor((char*)((Struct_14093b310_self_2*)self)->unk14B0);  // src: GUESS (low)
+        BSTArrayBase_ctor((char*)((Struct_14093b310_self_2*)self)->trackedCount);  // src: GUESS (low)
         self->unk14B8 = 0;
         self->unk14C0 = 0;
         return (char*)self;  // src: GUESS (low)

@@ -90,9 +90,9 @@ namespace {
 // Struct_14108a770_strips: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14108a770_strips {
     unsigned char _pad_0[0x4];
-    float unk04;                        // 04
-    unsigned char unk08[0x8];           // 08
-    Struct_14108a770_unk10_el* unk10;   // 10
+    float radius;                        // 04  src: GUESS (medium)
+    unsigned char strips[0x8];           // 08  src: GUESS (low)
+    Struct_14108a770_unk10_el* stripsData;   // 10  src: GUESS (medium)
     unsigned char _pad_18[0x4];
     unsigned int count;  // 1C  src: GUESS (low)
     unsigned char _pad_20[0x10];
@@ -429,7 +429,7 @@ void bhkNiTriStripsShape::SaveBinary(NiStream* stream /* src: GUESS (high) */) {
     TempStripsArray tempArr;
     int count = strips->count;
     for (int idx = 0; idx < count; ++idx) {
-        __int64* elem = (__int64*)(strips->unk10)[(unsigned int)idx].unk00;
+        __int64* elem = (__int64*)(strips->stripsData)[(unsigned int)idx].unk00;
         unsigned int curSize = tempArr.m_uiSize;
         if (curSize >= tempArr.m_uiMaxSize) {
             NiTLargeObjectArray_SetSize((char*)&tempArr, curSize + tempArr.m_uiGrowBy);
@@ -440,7 +440,7 @@ void bhkNiTriStripsShape::SaveBinary(NiStream* stream /* src: GUESS (high) */) {
     unsigned int clearIdx = 0;
     if (strips->count != 0) {
         do {
-            char* elem = (char*)(strips->unk10)[clearIdx].unk00;
+            char* elem = (char*)(strips->stripsData)[clearIdx].unk00;
             NiRefObject* ptr = (NiRefObject*)*(void**)elem;
             if (ptr) {
                 *(void**)elem = nullptr;
@@ -454,11 +454,11 @@ void bhkNiTriStripsShape::SaveBinary(NiStream* stream /* src: GUESS (high) */) {
     }
 
     *(unsigned long long*)&strips->count = 0;
-    NiTLargeObjectArray_SetSize((char*)&strips->unk08, 0);
-    strips->unk04 = kFloat_0p005;
+    NiTLargeObjectArray_SetSize((char*)&strips->strips, 0);
+    strips->radius = kFloat_0p005;
 
     if (stream->saveLittleEndian != 1) {
-        *(unsigned int*)&strips->unk04 = _byteswap_ulong((*(unsigned int*)&strips->unk04));
+        *(unsigned int*)&strips->radius = _byteswap_ulong((*(unsigned int*)&strips->radius));
         strips->unk30 = _byteswap_ulong(strips->unk30);
         strips->unk34 = _byteswap_ulong(strips->unk34);
         strips->unk38 = _byteswap_ulong(strips->unk38);
@@ -491,7 +491,7 @@ void bhkNiTriStripsShape::SaveBinary(NiStream* stream /* src: GUESS (high) */) {
     }
 
     if (stream->saveLittleEndian != 1) {
-        *(unsigned int*)&strips->unk04 = _byteswap_ulong((*(unsigned int*)&strips->unk04));
+        *(unsigned int*)&strips->radius = _byteswap_ulong((*(unsigned int*)&strips->radius));
         strips->unk30 = _byteswap_ulong(strips->unk30);
         strips->unk34 = _byteswap_ulong(strips->unk34);
         strips->unk38 = _byteswap_ulong(strips->unk38);

@@ -12,7 +12,7 @@
 namespace {
 // Struct_140a696a0_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140a696a0_data_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char record[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char _pad_8[0x30];
 };
 static_assert(sizeof(Struct_140a696a0_data_el) == 0x38, "Struct_140a696a0_data_el layout");
@@ -23,12 +23,12 @@ namespace {
 struct Struct_140a696a0_inElem {
     unsigned int unk00;                 // 00
     unsigned int unk04;                 // 04
-    char* unk08;                        // 08
+    char* name;                        // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    char* unk18;  // 18
+    char* altName;  // 18  src: GUESS (low)
     unsigned char _pad_20[0x8];
     void* rightChars;                        // 28  src: GUESS (low)
-    char unk30;                         // 30
+    char isEnabled;                         // 30  src: GUESS (medium)
     unsigned char _pad_31[0x7];
 };
 static_assert(sizeof(Struct_140a696a0_inElem) == 0x38, "Struct_140a696a0_inElem layout");
@@ -49,9 +49,9 @@ static_assert(sizeof(Struct_140a696a0_found) == 0xB0, "Struct_140a696a0_found la
 namespace {
 // Struct_140a696a0_listPtr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a696a0_listPtr {
-    void* unk00;  // 00
+    void* entries;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int entryCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140a696a0_listPtr) == 0x18, "Struct_140a696a0_listPtr layout");
@@ -67,7 +67,7 @@ struct Struct_140a696a0_cur {
     unsigned char _pad_58[0x8];
     void* altName;  // 60  src: GUESS (low)
     unsigned char _pad_68[0x30];
-    void* unk98;  // 98
+    void* matchName;  // 98  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140a696a0_cur) == 0xA0, "Struct_140a696a0_cur layout");
 }
@@ -136,8 +136,8 @@ extern "C" uint8_t sub_140a696a0(Struct_140a67fa0* self /* src: GUESS (medium) *
         while (true) {
             if (idx < self->unk20) {
                 Struct_140a696a0_cur* cur = (Struct_140a696a0_cur*)*(char**)((char*)self->unk10 + 8ULL * idx);
-                Struct_140a696a0_inElem* inElem = (Struct_140a696a0_inElem*)((Struct_140a696a0_data_el*)inRecs->data)[idx].unk00;
-                const uint8_t* sA = (const uint8_t*)cur->unk98;
+                Struct_140a696a0_inElem* inElem = (Struct_140a696a0_inElem*)((Struct_140a696a0_data_el*)inRecs->data)[idx].record;
+                const uint8_t* sA = (const uint8_t*)cur->matchName;
                 bool eq;
                 if (sA && *sA && *(const uint8_t*)inElem->rightChars) {
                     const uint8_t* sB = (const uint8_t*)inElem->rightChars;
@@ -194,10 +194,10 @@ extern "C" uint8_t sub_140a696a0(Struct_140a67fa0* self /* src: GUESS (medium) *
     Struct_140a696a0_listPtr* listPtr = (Struct_140a696a0_listPtr*)&self->unk10;
     if (inRecs->size) {
         do {
-            Struct_140a696a0_inElem* inElem = (Struct_140a696a0_inElem*)((Struct_140a696a0_data_el*)inRecs->data)[secondIndex].unk00;
+            Struct_140a696a0_inElem* inElem = (Struct_140a696a0_inElem*)((Struct_140a696a0_data_el*)inRecs->data)[secondIndex].record;
             Struct_140a762e0* found = sub_140a76dd0((char*)inElem->rightChars, listPtr);
             if (found) {
-                char flag = inElem->unk30;
+                char flag = inElem->isEnabled;
                 if ((char)found->unkA9 != flag) {
                     SetContentEntryEnabled(found, flag);
                     changed = 1;
@@ -226,7 +226,7 @@ extern "C" uint8_t sub_140a696a0(Struct_140a67fa0* self /* src: GUESS (medium) *
     uint32_t rebuildIndex = 0;
     if (inRecs->size) {
         do {
-            Struct_140a696a0_inElem* inElem = (Struct_140a696a0_inElem*)((Struct_140a696a0_data_el*)inRecs->data)[rebuildIndex].unk00;
+            Struct_140a696a0_inElem* inElem = (Struct_140a696a0_inElem*)((Struct_140a696a0_data_el*)inRecs->data)[rebuildIndex].record;
             char** item = nullptr;
             if ((uint32_t)BSFixedString_length((char* const*)&inElem->rightChars))
                 item = (char**)sub_140a76dd0((char*)inElem->rightChars, &arrOld);
@@ -237,11 +237,11 @@ extern "C" uint8_t sub_140a696a0(Struct_140a67fa0* self /* src: GUESS (medium) *
                 temp1.f4 = inElem->unk04;
                 temp1.s1.data = nullptr;
                 temp1.s1.len = 0;
-                const char* leftChars = inElem->unk08;
+                const char* leftChars = inElem->name;
                 BSString_Set_0d710(&temp1.s1, leftChars ? leftChars : &str_Empty_19, 0);
                 temp1.s2.data = nullptr;
                 temp1.s2.len = 0;
-                const char* rightChars = inElem->unk18;
+                const char* rightChars = inElem->altName;
                 BSString_Set_0d710(&temp1.s2, rightChars ? rightChars : &str_Empty_19, 0);
 
                 if (BSPlatform_ContentId_IsSet_AndRelease((int*)&temp1)) {
@@ -250,11 +250,11 @@ extern "C" uint8_t sub_140a696a0(Struct_140a67fa0* self /* src: GUESS (medium) *
                     temp2.f4 = inElem->unk04;
                     temp2.s1.data = nullptr;
                     temp2.s1.len = 0;
-                    const char* incomingName = inElem->unk08;
+                    const char* incomingName = inElem->name;
                     BSString_Set_0d710(&temp2.s1, incomingName ? incomingName : &str_Empty_19, 0);
                     temp2.s2.data = nullptr;
                     temp2.s2.len = 0;
-                    const char* incomingAltName = inElem->unk18;
+                    const char* incomingAltName = inElem->altName;
                     BSString_Set_0d710(&temp2.s2, incomingAltName ? incomingAltName : &str_Empty_19, 0);
 
                     item = (char**)FindEntryByNameAndId(&temp2, &arrOld);
@@ -316,9 +316,9 @@ extern "C" uint8_t sub_140a696a0(Struct_140a67fa0* self /* src: GUESS (medium) *
         }
     }
 
-    if (listPtr->unk00) {
+    if (listPtr->entries) {
         BSTArrayHeapAllocator_Deallocate((void**)listPtr);
-        listPtr->unk10 = 0;
+        listPtr->entryCount = 0;
     }
     BSTArrayBase_CopyAssign(&arrNew, listPtr);
     RefreshActivePlugins((char*)self);

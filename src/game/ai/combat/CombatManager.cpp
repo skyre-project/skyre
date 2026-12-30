@@ -784,8 +784,8 @@ namespace {
 // Struct_140853970_blk: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140853970_blk {
     unsigned char _pad_0[0x690];
-    unsigned char unk690[0x8];          // 690  src: SHAPE (embedded object: address only)
-    unsigned char unk698[0x8];          // 698  src: SHAPE (embedded object: address only)
+    unsigned char scratchArrays[0x8];          // 690  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char scratchMap[0x8];          // 698  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140853970_blk) == 0x6A0, "Struct_140853970_blk layout");
 }
@@ -801,11 +801,11 @@ namespace {
 // Struct_140853970_q: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140853970_q {
     unsigned char _pad_0[0xC];
-    unsigned char unk0C[0x8];           // 0C  src: SHAPE (embedded object: address only)
+    unsigned char capacity[0x8];           // 0C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned int unk14;                 // 14
-    char* unk18;                        // 18
+    char* terminator;                        // 18  src: GUESS (medium)
     unsigned char _pad_20[0x8];
-    unsigned long long unk28;           // 28
+    unsigned long long entries;           // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140853970_q) == 0x30, "Struct_140853970_q layout");
 }
@@ -823,7 +823,7 @@ namespace {
 // Struct_140853970_cur: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140853970_cur {
     unsigned char _pad_0[0x10];
-    void* unk10;                        // 10
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140853970_cur) == 0x18, "Struct_140853970_cur layout");
 }
@@ -833,7 +833,7 @@ struct Struct_140853970_record {
     unsigned char _pad_0[0x8];
     char* combatGroupsBase;                        // 08
     unsigned char _pad_10[0x2];
-    unsigned short unk12;               // 12
+    unsigned short groupCount;               // 12  src: GUESS (medium)
     unsigned char _pad_14[0xC];
     Struct_140853970_unk20* localActorTargetingMap;                        // 20
     void* threatMap;                        // 28
@@ -841,7 +841,7 @@ struct Struct_140853970_record {
     unsigned char combatMusicStartedTimeStamp[0x4]; // 48  src: SHAPE (embedded object: address only)  // src: FO4_PDB (confidence: medium) (CombatManager::fCombatMusicStartedTimeStamp)
     unsigned char combatMusicStopTimer[0x8]; // 4C  src: SHAPE (embedded object: address only)  // src: FO4_PDB (confidence: medium) (CombatManager::CombatMusicStopTimer)
     unsigned char combatMusicUpdateTimer[0xC]; // 54  src: SHAPE (embedded object: address only)  // src: FO4_PDB (confidence: medium) (CombatManager::CombatMusicUpdateTimer)
-    unsigned char unk60[0x8];           // 60  src: SHAPE (embedded object: address only)
+    unsigned char nextGroupID[0x8];           // 60  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of CombatManager)
 };
 static_assert(sizeof(Struct_140853970_record) == 0x68, "Struct_140853970_record layout");
 }
@@ -1774,24 +1774,24 @@ long long CombatManager::SaveGame(BGSSaveGameBuffer* saveBuf /* src: GUESS (medi
 
   char* tls = (char*)__readgsqword(0x58);  // src: GUESS (high)
   Struct_140853970_blk* blk = (Struct_140853970_blk*)*(char**)(tls + (uint64_t)g_tls_index * 8);  // src: GUESS (medium)
-  void** slot690 = (void**)&blk->unk690;  // src: GUESS (high)
+  void** slot690 = (void**)&blk->scratchArrays;  // src: GUESS (high)
   *slot690 = &sc;
   // 0x30-byte scope object (retail rbp-0x29): TLS +0x698 publishes its base, the hash map lives at +8 (capacity +0xc,
   // sentinel +0x18 = DAT_1420b6e20, entries +0x28) and sub_1406ba980 tears it down.  The old code published an
   // unrelated 8-byte marker and passed a struct whose +0x20/+4 (entries/capacity) were uninitialised padding.
   __declspec(align(16)) char q[0x30];  // src: GUESS (medium)
-  *(unsigned long long*)((Struct_140853970_q*)q)->unk0C = 0;
+  *(unsigned long long*)((Struct_140853970_q*)q)->capacity = 0;
   ((Struct_140853970_q*)q)->unk14 = 0;
-  ((Struct_140853970_q*)q)->unk18 = BSTScatterTableKernel_QTerminatorAddr_deadbeef_13;
-  ((Struct_140853970_q*)q)->unk28 = 0;
-  void** slot698 = (void**)&blk->unk698;  // src: GUESS (high)
+  ((Struct_140853970_q*)q)->terminator = BSTScatterTableKernel_QTerminatorAddr_deadbeef_13;
+  ((Struct_140853970_q*)q)->entries = 0;
+  void** slot698 = (void**)&blk->scratchMap;  // src: GUESS (high)
   *slot698 = q;
 
-  BGSSaveGameBuffer_SaveDataEndian(saveBuf, &record->unk60, 4, 4, 0);
+  BGSSaveGameBuffer_SaveDataEndian(saveBuf, &record->nextGroupID, 4, 4, 0);
   unsigned count = 0;  // src: GUESS (medium)
   unsigned pos = saveBuf->StartVariableSizedValue();  // src: GUESS (medium)
   unsigned i = 0;  // src: GUESS (high)
-  if (record->unk12) {
+  if (record->groupCount) {
     do {
       unsigned* e = *(unsigned**)(record->combatGroupsBase + 8ull * i);  // src: GUESS (medium)
       if (e) {
@@ -1801,7 +1801,7 @@ long long CombatManager::SaveGame(BGSSaveGameBuffer* saveBuf /* src: GUESS (medi
         ++count;
       }
       ++i;
-    } while (i < record->unk12);
+    } while (i < record->groupCount);
   }
   BGSSaveGameBuffer_WriteVariableSizedInt(saveBuf, count, pos, 0);
   CombatThreatMap_SaveGame(record->threatMap, saveBuf, 0, 0);
@@ -1819,7 +1819,7 @@ long long CombatManager::SaveGame(BGSSaveGameBuffer* saveBuf /* src: GUESS (medi
     cur = (Struct_140853970_cur*)base;
     do {
       if ((char*)cur >= end) break;
-      if (cur->unk10)
+      if (cur->next)
         hit = true;
       else
         ++cur;
@@ -1839,7 +1839,7 @@ long long CombatManager::SaveGame(BGSSaveGameBuffer* saveBuf /* src: GUESS (medi
       (*(void(__fastcall**)(void*))(*(long long*)&static_cast<BSHandleRefObject&>(*out) + 8))(&static_cast<BSHandleRefObject&>(*out));
     do {
       ++cur;
-    } while ((char*)cur < end && !cur->unk10);
+    } while ((char*)cur < end && !cur->next);
   }
   AITimeStamp_SaveGame((float*)&record->combatMusicStartedTimeStamp, saveBuf);
   AITimer_SaveGame((float*)&record->combatMusicStopTimer, saveBuf);

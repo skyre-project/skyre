@@ -37,18 +37,18 @@ static_assert(sizeof(Struct_140af0850_local_array) == 0x20, "Struct_140af0850_lo
 struct Struct_140af0850_children {  // hkbNode::ChildrenInfo  src: GUESS (confidence: medium)
     Struct_140af0850_local_array* childInfos;  // 00
     bool unk08;                                // 08 with ChildInfo::unk08
-    bool unk09;                                // 09 with ChildInfo::unk09
-    bool unk0A;                                // 0A with ChildInfo::unk0A
-    bool unk0B;                                // 0B with ChildInfo::unk0B
+    bool passReactivate;                                // 09 with ChildInfo::unk09  src: GUESS (medium)
+    bool definesPrimaryParent;                                // 0A with ChildInfo::unk0A  src: GUESS (low)
+    bool isSynchronized;                                // 0B with ChildInfo::unk0B  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140af0850_children) == 0x10, "Struct_140af0850_children layout");
 
 // What a node keeps of an earlier run (the values of hkbUtils' third map).
 struct Struct_140af0850_saved {
     unsigned char unk00[0x10];
-    unsigned char unk10[0x50];  // 10 the start of the node's record
+    unsigned char nodeRecord[0x50];  // 10 the start of the node's record  src: GUESS (medium)
     void* unk60;
-    void* unk68;  // 68
+    void* internalState;  // 68  src: GUESS (medium)
     unsigned char unk70[2];
     bool unk72;  // 72
 };
@@ -168,9 +168,9 @@ extern "C" void sub_140af0850(Node* node /* src: GUESS (high) */, hkbBehaviorGra
                 if (savedById) {
                     saved = LookupPointer<const Struct_140af0850_saved>(savedById, (unsigned long long)(long long)node->id);
                     if (saved) {
-                        if (saved->unk68) {
+                        if (saved->internalState) {
                             clone->vtbl->vf80(clone);
-                            clone->vtbl->vf88(clone, context, saved->unk68, savedById);
+                            clone->vtbl->vf88(clone, context, saved->internalState, savedById);
                         }
                         hkMapBase_unsigned_long_long_unsigned_long_long_remove_ByKey(savedById, (unsigned long long)(long long)node->id);
                     }
@@ -197,9 +197,9 @@ extern "C" void sub_140af0850(Node* node /* src: GUESS (high) */, hkbBehaviorGra
     Struct_140af0850_children childrenInfo;
     childrenInfo.childInfos = &childInfos;
     childrenInfo.unk08 = false;
-    childrenInfo.unk09 = false;
-    childrenInfo.unk0A = false;
-    childrenInfo.unk0B = false;
+    childrenInfo.passReactivate = false;
+    childrenInfo.definesPrimaryParent = false;
+    childrenInfo.isSynchronized = false;
     clone->vtbl->getChildren(clone, flags, &childrenInfo);
 
     const int numChildren = childInfos.size;
@@ -214,13 +214,13 @@ extern "C" void sub_140af0850(Node* node /* src: GUESS (high) */, hkbBehaviorGra
                 continue;
             }
             if (hkMapBase_findKey(nodeToInfo, childNode) > nodeToInfo->hashMod) {
-                const bool passOn = reactivate || (childrenInfo.unk09 && child.unk09);
+                const bool passOn = reactivate || (childrenInfo.passReactivate && child.unk09);
                 sub_140af0850(childNode, graph, flags, infos, nodeToInfo, children, previousInfos, previousNodeToInfo, context, callSlot25, passOn, savedById);
             }
             const int index = Lookup(nodeToInfo, childNode, -1);
             childIndex[i] = index;
             ++infos->items[index].numParents;
-            infos->items[index].unk87 = childrenInfo.unk0B && infos->items[index].unk87 && child.unk0B;
+            infos->items[index].unk87 = childrenInfo.isSynchronized && infos->items[index].unk87 && child.unk0B;
         }
         for (int i = 0; i < numChildren; ++i) {
             const int index = childIndex[i];
@@ -251,7 +251,7 @@ extern "C" void sub_140af0850(Node* node /* src: GUESS (high) */, hkbBehaviorGra
     info.unk89 = false;
     info.unk68 = -1;
     if (saved) {
-        hkString_memCpy(&info, saved->unk10, 0x50);
+        hkString_memCpy(&info, saved->nodeRecord, 0x50);
         info.unk4E = false;
         info.unk88 = saved->unk72;
     } else if (previousInfos) {
@@ -272,7 +272,7 @@ extern "C" void sub_140af0850(Node* node /* src: GUESS (high) */, hkbBehaviorGra
             const int index = childIndex[i];
             ReserveOneMore<4>(*children);
             children->items[children->size++] = index;
-            if (childrenInfo.unk0A && childInfos.data[i].unk0A) {
+            if (childrenInfo.definesPrimaryParent && childInfos.data[i].unk0A) {
                 infos->items[index].unk78 = infos->size - 1;
                 infos->items[index].unk86 = true;
             }

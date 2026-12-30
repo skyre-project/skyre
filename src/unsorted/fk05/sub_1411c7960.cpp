@@ -10,13 +10,13 @@ struct Struct_1411c7960_a1 {
     float baseY;                        // 1C  src: GUESS (low)
     float baseZ;                        // 20  src: GUESS (low)
     unsigned char _pad_24[0x4];
-    float unk28;                        // 28
-    float unk2C;                        // 2C
-    float unk30;                        // 30
-    float unk34;                        // 34
-    float unk38;                        // 38
-    float unk3C;                        // 3C
-    float unk40;                        // 40
+    float sideX;                        // 28  src: GUESS (medium)
+    float sideY;                        // 2C  src: GUESS (medium)
+    float sideZ;                        // 30  src: GUESS (medium)
+    float forwardX;                        // 34  src: GUESS (medium)
+    float forwardY;                        // 38  src: GUESS (medium)
+    float forwardZ;                        // 3C  src: GUESS (medium)
+    float stepDistance;                        // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411c7960_a1) == 0x44, "Struct_1411c7960_a1 layout");
 }
@@ -31,7 +31,7 @@ struct Struct_1411c7960_a2 {
     unsigned char _pad_14[0x4];
     float outX;                        // 18  src: GUESS (low)
     float outY;                        // 1C  src: GUESS (low)
-    float unk20;                        // 20
+    float outZ;                        // 20  src: GUESS (medium)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_1411c7960_a2) == 0x28, "Struct_1411c7960_a2 layout");
@@ -80,13 +80,13 @@ extern "C" char sub_1411c7960(const Struct_1411c7960_a1* query /* src: GUESS (lo
     StepLoc loc2;
     char dummy;
 
-    float dist1 = query->unk40;
+    float dist1 = query->stepDistance;
     walkQuery.startLoc = query;
-    float firstStepX = dist1 * query->unk34;
+    float firstStepX = dist1 * query->forwardX;
     walkQuery.endPos = &firstPoint;
     *(uint64_t*)&loc1.pos.x = 0;
-    float firstStepY = dist1 * query->unk38;
-    float firstStepZ = dist1 * query->unk3C;
+    float firstStepY = dist1 * query->forwardY;
+    float firstStepZ = dist1 * query->forwardZ;
     loc1.pos.z = 0.0f;
     firstPoint.x = firstStepX + query->baseX;
     firstPoint.y = firstStepY + query->baseY;
@@ -94,14 +94,14 @@ extern "C" char sub_1411c7960(const Struct_1411c7960_a1* query /* src: GUESS (lo
 
     char res = CombatNavmeshSearch_WalkStraightLine(&walkQuery, &dummy, &dummy, &loc1);
     if (res) {
-        float dist2 = query->unk40;
+        float dist2 = query->stepDistance;
         walkQuery.startLoc = &loc1;
-        float secondStepX = dist2 * query->unk34;
+        float secondStepX = dist2 * query->forwardX;
         walkQuery.endPos = &fourthPoint;
         *(uint64_t*)&loc2.pos.x = 0;
-        float secondStepY = dist2 * query->unk38;
+        float secondStepY = dist2 * query->forwardY;
         loc2.pos.z = 0.0f;
-        float secondStepZ = dist2 * query->unk3C;
+        float secondStepZ = dist2 * query->forwardZ;
         fourthPoint.x = secondStepX + firstPoint.x;
         fourthPoint.y = secondStepY + firstPoint.y;
         fourthPoint.z = secondStepZ + firstPoint.z;
@@ -111,14 +111,14 @@ extern "C" char sub_1411c7960(const Struct_1411c7960_a1* query /* src: GUESS (lo
             float baseX = query->baseX;
             float baseY = query->baseY;
             float baseZ = query->baseZ;
-            float dist3 = query->unk40;
+            float dist3 = query->stepDistance;
             secondQuery.endPos = &thirdPoint;
-            float sx = dist3 * query->unk28;
+            float sx = dist3 * query->sideX;
             secondQuery.startLoc = query;
             walkQuery.startLoc = query;
-            float sy = dist3 * query->unk2C;
+            float sy = dist3 * query->sideY;
             walkQuery.endPos = &secondPoint;
-            float sz = dist3 * query->unk30;
+            float sz = dist3 * query->sideZ;
             *(uint64_t*)&loc3.pos.x = 0;
             loc3.pos.z = 0.0f;
             *(uint64_t*)&loc4.pos.x = 0;
@@ -135,16 +135,16 @@ extern "C" char sub_1411c7960(const Struct_1411c7960_a1* query /* src: GUESS (lo
             if (!(uint8_t)CombatNavmeshSearch_WalkStraightLine(&secondQuery, &dummy, &dummy, &loc4))
                 return 0;
 
-            float dist4 = query->unk40 * 1.5f;
+            float dist4 = query->stepDistance * 1.5f;
             fourthQuery.startLoc = &loc4;
             loc3.f10 = 0xFFFFFFFF;
             fourthQuery.endPos = (const Vec3*)&secondQuery;
             loc4.f10 = 0xFFFFFFFF;
-            float fx = dist4 * query->unk34;
+            float fx = dist4 * query->forwardX;
             thirdQuery.startLoc = &loc3;
             thirdQuery.endPos = (const Vec3*)&walkQuery;
-            float fy = dist4 * query->unk38;
-            float fz = dist4 * query->unk3C;
+            float fy = dist4 * query->forwardY;
+            float fz = dist4 * query->forwardZ;
 
             *(float*)&walkQuery.startLoc = fx + secondPoint.x;
             *(float*)&secondQuery.startLoc = fx + thirdPoint.x;
@@ -162,7 +162,7 @@ extern "C" char sub_1411c7960(const Struct_1411c7960_a1* query /* src: GUESS (lo
                 output->unk08 = loc1.f08;
                 output->unk10 = loc1.f10;
                 output->outX = outX;
-                output->unk20 = loc1.pos.z;
+                output->outZ = loc1.pos.z;
                 output->outY = outY;
                 return 1;
             }

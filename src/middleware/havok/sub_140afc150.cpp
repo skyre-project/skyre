@@ -12,15 +12,15 @@ namespace {
 // Struct_140afc150_a4: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140afc150_a4 {
     unsigned char _pad_0[0x10];
-    void* unk10;                        // 10
-    void* unk18;                        // 18
-    void* unk20;                        // 20
-    unsigned short unk28;               // 28
+    void* attacherFrame;                        // 10  src: GUESS (low)
+    void* attacherBody;                        // 18  src: GUESS (low)
+    void* attacherCharacter;                        // 20  src: GUESS (low)
+    unsigned short attacherBoneIndex;               // 28  src: GUESS (low)
     unsigned char _pad_2A[0x16];
-    void* unk40;                        // 40
-    void* unk48;                        // 48
-    void* unk50;                        // 50
-    unsigned short unk58;               // 58
+    void* attacheeFrame;                        // 40  src: GUESS (low)
+    void* attacheeBody;                        // 48  src: GUESS (low)
+    void* attacheeCharacter;                        // 50  src: GUESS (low)
+    unsigned short attacheeBoneIndex;               // 58  src: GUESS (low)
     unsigned char _pad_5A[0x6];
 };
 static_assert(sizeof(Struct_140afc150_a4) == 0x60, "Struct_140afc150_a4 layout");
@@ -59,14 +59,14 @@ extern "C" Struct_140afc150* sub_140afc150(Opaque_140afc150_a1* self, Opaque_140
         attachment = 0;
     }
     attachment->unk00 = setup;
-    attachment->unk18 = targets->unk10;
-    attachment->unk20 = targets->unk18;
-    attachment->unk28 = targets->unk20;
-    attachment->unk30 = targets->unk28;
-    attachment->unk48 = targets->unk40;
-    attachment->unk50 = targets->unk48;
-    attachment->unk58 = targets->unk50;
-    attachment->unk60 = targets->unk58;
+    attachment->unk18 = targets->attacherFrame;
+    attachment->unk20 = targets->attacherBody;
+    attachment->unk28 = targets->attacherCharacter;
+    attachment->unk30 = targets->attacherBoneIndex;
+    attachment->unk48 = targets->attacheeFrame;
+    attachment->unk50 = targets->attacheeBody;
+    attachment->unk58 = targets->attacheeCharacter;
+    attachment->unk60 = targets->attacheeBoneIndex;
     attachment->unk68 = 0;
     attachment->unk70 = 0;
     char* unk20 = (char*)attachment->unk20;

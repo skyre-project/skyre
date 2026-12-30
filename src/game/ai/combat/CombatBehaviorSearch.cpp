@@ -39,7 +39,7 @@ struct Struct_NavMeshPtr_p {
 namespace {
 // Struct_1408c69a0_unk20_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1408c69a0_unk20_el {
-    unsigned int unk00;                 // 00
+    unsigned int actorHandle;                 // 00  src: GUESS (medium)
     unsigned char _pad_4[0x8];          // 04
 };
 }
@@ -55,7 +55,7 @@ namespace {
 // Struct_1408c69a0_unk158_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408c69a0_unk158_2 {
     unsigned char _pad_0[0x20];
-    char* unk20;  // 20
+    char* combatController;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408c69a0_unk158_2) == 0x28, "Struct_1408c69a0_unk158_2 layout");
 }
@@ -63,9 +63,9 @@ namespace {
 // Struct_1408c69a0_obj1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408c69a0_obj1 {
     void* unk00;                        // 00
-    int unk08;                          // 08
+    int _refCount;                          // 08  src: GUESS (low) (field of CombatPath)
     unsigned char _pad_C[0x2C];
-    unsigned char unk38[0x8];  // 38  src: SHAPE (embedded object: address only)
+    unsigned char destination[0x8];  // 38  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408c69a0_obj1) == 0x40, "Struct_1408c69a0_obj1 layout");
 }
@@ -73,7 +73,7 @@ namespace {
 // Struct_1408c69a0_subObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408c69a0_subObj {
     void* unk00;                        // 00
-    unsigned char unk08[0x40];          // 08  src: SHAPE (embedded object: address only)
+    unsigned char destination[0x40];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char unk48[0x8];           // 48  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1408c69a0_subObj) == 0x50, "Struct_1408c69a0_subObj layout");
@@ -82,7 +82,7 @@ namespace {
 // Struct_1408c69a0_v58: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408c69a0_v58 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408c69a0_v58) == 0xC, "Struct_1408c69a0_v58 layout");
 }
@@ -90,7 +90,7 @@ namespace {
 // Struct_1408c69a0_v60: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408c69a0_v60 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408c69a0_v60) == 0xC, "Struct_1408c69a0_v60 layout");
 }
@@ -98,7 +98,7 @@ namespace {
 // Struct_1408c69a0_v68: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408c69a0_v68 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408c69a0_v68) == 0xC, "Struct_1408c69a0_v68 layout");
 }
@@ -117,7 +117,7 @@ namespace {
 // Struct_1408c69a0_e0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408c69a0_e0 {
     unsigned char _pad_0[0x80];
-    unsigned char unk80[0x8];  // 80  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 80  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408c69a0_e0) == 0x88, "Struct_1408c69a0_e0 layout");
 }
@@ -133,7 +133,7 @@ namespace {
 // Struct_1408c69a0_t6a0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408c69a0_t6a0 {
     unsigned char _pad_0[0x158];
-    char* unk158;  // 158
+    char* behaviorContext;  // 158  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408c69a0_t6a0) == 0x160, "Struct_1408c69a0_t6a0 layout");
 }
@@ -152,7 +152,7 @@ namespace {
 // Struct_1408c69a0_tls6a0: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408c69a0_tls6a0 {
     unsigned char _pad_0[0x158];
-    Struct_1408c69a0_unk158* unk158;  // 158
+    Struct_1408c69a0_unk158* behaviorContext;  // 158  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408c69a0_tls6a0) == 0x160, "Struct_1408c69a0_tls6a0 layout");
 }
@@ -160,11 +160,11 @@ namespace {
 // Struct_1408c69a0_searchCtx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408c69a0_searchCtx {
     unsigned char _pad_0[0x28];
-    unsigned int unk28;  // 28
+    unsigned int attackerHandle;  // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x9C];
-    unsigned int unkC8;  // C8
+    unsigned int isActorCached;  // C8  src: GUESS (medium)
     unsigned char _pad_CC[0x4];
-    void* unkD0;  // D0
+    void* cachedAttacker;  // D0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408c69a0_searchCtx) == 0xD8, "Struct_1408c69a0_searchCtx layout");
 }
@@ -402,7 +402,7 @@ void CombatBehaviorSearch::Enter() {
     ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[_tls_index];
     Struct_1408c69a0_tls6a0* tls6a0 = (Struct_1408c69a0_tls6a0*)tls->unk6A0;
     // per-thread combat search context
-    Struct_1408c69a0_searchCtx* searchCtx = (tls6a0->unk158)->unk20;  // src: GUESS (low)
+    Struct_1408c69a0_searchCtx* searchCtx = (tls6a0->behaviorContext)->unk20;  // src: GUESS (low)
 
     struct {
         unsigned int h;
@@ -410,11 +410,11 @@ void CombatBehaviorSearch::Enter() {
         char* p;
     } hpair;
 
-    if (searchCtx->unkC8 != 0) {
-        hpair.p = (char*)searchCtx->unkD0;
+    if (searchCtx->isActorCached != 0) {
+        hpair.p = (char*)searchCtx->cachedAttacker;
         hpair.h = 0;
     } else {
-        hpair.h = searchCtx->unk28;
+        hpair.h = searchCtx->attackerHandle;
         hpair.p = nullptr;
     }
 
@@ -426,7 +426,7 @@ void CombatBehaviorSearch::Enter() {
         tls6a0 = (Struct_1408c69a0_tls6a0*)tls->unk6A0;
     }
 
-    Struct_1408c69a0* groupState = (Struct_1408c69a0*)*(char**)tls6a0->unk158->unk20;
+    Struct_1408c69a0* groupState = (Struct_1408c69a0*)*(char**)tls6a0->behaviorContext->unk20;
 
     float posBuf[36];
     targetRef->GetWorldLocation(posBuf);
@@ -463,7 +463,7 @@ void CombatBehaviorSearch::Enter() {
             Opaque_1408c69a0_e0* groupTable = (Opaque_1408c69a0_e0*)groupState->unkE0;
             sa.data.ptr8 = groupTable;
             if (groupTable != nullptr) {
-                _InterlockedIncrement((volatile long*)((Struct_1408c69a0_e0*)groupTable)->unk80);
+                _InterlockedIncrement((volatile long*)((Struct_1408c69a0_e0*)groupTable)->refCount);
             }
             BSTArrayHeapAllocator_ctor((char*)&sa.data.arrData);
             BSTArrayBase_ctor((char*)sa.data.arrBase);
@@ -478,7 +478,7 @@ void CombatBehaviorSearch::Enter() {
                 *(uint64_t*)&pt[0] = 0;
                 pt[2] = 0.0f;
 
-                unsigned int elemHandle = ARRAY_ELEMENT(Struct_1408c69a0_unk20_el, groupState->unk20, i)->unk00;
+                unsigned int elemHandle = ARRAY_ELEMENT(Struct_1408c69a0_unk20_el, groupState->unk20, i)->actorHandle;
                 Actor* elemRef = nullptr;
                 BSPointerHandleManagerInterface_GetSmartPointer_676c0(&elemHandle, (char**)&elemRef);
                 if (elemRef != nullptr) {
@@ -530,12 +530,12 @@ void CombatBehaviorSearch::Enter() {
                 tsi.unk48 = zero128.vec;
                 ehFlags = 0x10;
                 CombatPath_ctor(obj1, targetRef);
-                Struct_1408c69a0_subObj* subObj = (Struct_1408c69a0_subObj*)&obj1->unk38;
+                Struct_1408c69a0_subObj* subObj = (Struct_1408c69a0_subObj*)&obj1->destination;
                 subObj->unk00 = tsi.ptr0;
                 if (tsi.ptr0 != nullptr) {
                     _InterlockedIncrement((volatile long*)(tsi.ptr0)->unk08);
                 }
-                VCombatPathDestinationNone_ctor((char*)&subObj->unk08, tsi.area);
+                VCombatPathDestinationNone_ctor((char*)&subObj->destination, tsi.area);
                 _mm_storeu_si128((__m128i*)&subObj->unk48, tsi.unk48);
                 obj1->unk00 = vtbl_141964e48;
             } else {
@@ -558,7 +558,7 @@ void CombatBehaviorSearch::Enter() {
             NiRefObject* oldObj = searchBase->unk00;
             if (((char*)oldObj) != (char*)obj1) {
                 if (obj1 != nullptr) {
-                    _InterlockedIncrement((volatile long*)&obj1->unk08);
+                    _InterlockedIncrement((volatile long*)&obj1->_refCount);
                 }
                 searchBase->unk00 = (CombatPath*)obj1;
                 if (oldObj != nullptr) {
@@ -588,7 +588,7 @@ void CombatBehaviorSearch::Enter() {
                 PathingLockData* lockData = (PathingLockData*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x48, 0, false);
                 if (lockData != nullptr) {
                     Struct_1408c69a0_t6a0* t6a0 = (Struct_1408c69a0_t6a0*)tls->unk6A0;
-                    Struct_1408c69a0_tctx* tctx = (Struct_1408c69a0_tctx*)((Struct_1408c69a0_unk158_2*)t6a0->unk158)->unk20;
+                    Struct_1408c69a0_tctx* tctx = (Struct_1408c69a0_tctx*)((Struct_1408c69a0_unk158_2*)t6a0->behaviorContext)->combatController;
                     unsigned int lockId = tctx->lockId;
                     lockData->Construct_1404e2480(&lockId, 1);
                     *(void**)lockData = vtbl_141964b18;
@@ -615,7 +615,7 @@ void CombatBehaviorSearch::Enter() {
             if (ehFlags & 8) {
                 ehFlags &= ~8u;
                 if (lockTertiary != nullptr) {
-                    if (_InterlockedExchangeAdd((volatile long*)&lockTertiary->unk08, -1) == 1) {
+                    if (_InterlockedExchangeAdd((volatile long*)&lockTertiary->refCount, -1) == 1) {
                         ((PolymorphicObject*)lockTertiary)->DeletingDtor(1);
                     }
                 }
@@ -623,7 +623,7 @@ void CombatBehaviorSearch::Enter() {
             if (ehFlags & 4) {
                 ehFlags &= ~4u;
                 if (lockSecondary != nullptr) {
-                    if (_InterlockedExchangeAdd((volatile long*)&lockSecondary->unk08, -1) == 1) {
+                    if (_InterlockedExchangeAdd((volatile long*)&lockSecondary->refCount, -1) == 1) {
                         ((PolymorphicObject*)lockSecondary)->DeletingDtor(1);
                     }
                 }
@@ -631,7 +631,7 @@ void CombatBehaviorSearch::Enter() {
             if (ehFlags & 2) {
                 ehFlags &= ~2u;
                 if (lockPrimary != nullptr) {
-                    if (_InterlockedExchangeAdd((volatile long*)&lockPrimary->unk08, -1) == 1) {
+                    if (_InterlockedExchangeAdd((volatile long*)&lockPrimary->refCount, -1) == 1) {
                         ((PolymorphicObject*)lockPrimary)->DeletingDtor(1);
                     }
                 }

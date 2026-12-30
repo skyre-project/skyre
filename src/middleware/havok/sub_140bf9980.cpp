@@ -45,10 +45,10 @@ struct Struct_140bf9980_140bf9980 {
 namespace {
 // Struct_140bf9980_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bf9980_cur {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* label;                        // 00  src: GUESS (medium)
+    unsigned int timestamp;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char nextRecord[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bf9980_cur) == 0x18, "Struct_140bf9980_cur layout");
 }
@@ -56,10 +56,10 @@ static_assert(sizeof(Struct_140bf9980_cur) == 0x18, "Struct_140bf9980_cur layout
 namespace {
 // Struct_140bf9980_cur2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bf9980_cur2 {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* label;                        // 00  src: GUESS (medium)
+    unsigned int timestamp;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char nextRecord[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bf9980_cur2) == 0x18, "Struct_140bf9980_cur2 layout");
 }
@@ -68,9 +68,9 @@ namespace {
 // Struct_140bf9980_tv: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bf9980_tv {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* cursor;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    void* unk18;  // 18
+    void* end;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bf9980_tv) == 0x20, "Struct_140bf9980_tv layout");
 }
@@ -79,9 +79,9 @@ namespace {
 // Struct_140bf9980_tv2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bf9980_tv2 {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* cursor;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    void* unk18;  // 18
+    void* end;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bf9980_tv2) == 0x20, "Struct_140bf9980_tv2 layout");
 }
@@ -89,11 +89,11 @@ static_assert(sizeof(Struct_140bf9980_tv2) == 0x20, "Struct_140bf9980_tv2 layout
 namespace {
 // Struct_140bf9980_v14: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bf9980_v14 {
-    void* unk00;                        // 00
+    void* entries;                        // 00  src: GUESS (medium)
     unsigned int entryCount;                 // 08  src: GUESS (low)
-    int unk0C;                          // 0C
+    int head;                          // 0C  src: GUESS (medium)
     unsigned char _pad_10[0x4];
-    int unk14;  // 14
+    int count;  // 14  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bf9980_v14) == 0x18, "Struct_140bf9980_v14 layout");
 }
@@ -113,11 +113,11 @@ extern "C" unsigned int sub_140bf9980(hkJobQueue* lpCriticalSection, unsigned ch
     char jobScratch[256];
     char lockStorage[688];
     Struct_140bf9980_tv* tv = (Struct_140bf9980_tv*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140bf9980_cur* cur = (Struct_140bf9980_cur*)tv->unk08;
-    if ((char*)cur < (char*)tv->unk18) {
-        cur->unk00 = str_TtGetNextJob;
-        cur->unk08 = __rdtsc();
-        tv->unk08 = &cur->unk10;
+    Struct_140bf9980_cur* cur = (Struct_140bf9980_cur*)tv->cursor;
+    if ((char*)cur < (char*)tv->end) {
+        cur->label = str_TtGetNextJob;
+        cur->timestamp = __rdtsc();
+        tv->cursor = &cur->nextRecord;
     }
     unsigned int jobResult;
     do {
@@ -132,14 +132,14 @@ extern "C" unsigned int sub_140bf9980(hkJobQueue* lpCriticalSection, unsigned ch
                     hkQueue_hkJobQueue_JobQueueEntry_enqueue(queueEntry, jobScratch);
                 } else {
                     unsigned int entryCount = queueEntry->entryCount;
-                    if (queueEntry->unk14 >= (int)entryCount) {
+                    if (queueEntry->count >= (int)entryCount) {
                         unsigned int cap = entryCount ? 2 * entryCount : 8;
                         hkQueue_hkJobQueue_JobQueueEntry_setCapacity(queueEntry, cap);
                     }
-                    if (!queueEntry->unk0C)
-                        queueEntry->unk0C = queueEntry->entryCount;
-                    --queueEntry->unk0C;
-                    char* p = (char*)&((Struct_140bf9980_unk00_el*)queueEntry->unk00)[(long long)queueEntry->unk0C];
+                    if (!queueEntry->head)
+                        queueEntry->head = queueEntry->entryCount;
+                    --queueEntry->head;
+                    char* p = (char*)&((Struct_140bf9980_unk00_el*)queueEntry->entries)[(long long)queueEntry->head];
                     const char* s = jobScratch;
                     int c = 2;
                     do {
@@ -154,7 +154,7 @@ extern "C" unsigned int sub_140bf9980(hkJobQueue* lpCriticalSection, unsigned ch
                         p += 0x80;
                         s += 0x80;
                     } while (--c != 0);
-                    ++queueEntry->unk14;
+                    ++queueEntry->count;
                 }
             }
             --((unsigned short*)lockedQueue)[oldJob[1]];
@@ -163,11 +163,11 @@ extern "C" unsigned int sub_140bf9980(hkJobQueue* lpCriticalSection, unsigned ch
         jobResult = hkJobQueue_findJobInternal(lpCriticalSection, idx, lockedQueue, waitStatus, jobOut);
     } while (jobResult == 0xFFFFFFFFu);
     Struct_140bf9980_tv2* tv2 = (Struct_140bf9980_tv2*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140bf9980_cur2* cur2 = (Struct_140bf9980_cur2*)tv2->unk08;
-    if ((char*)cur2 < (char*)tv2->unk18) {
-        cur2->unk00 = str_Et;
-        cur2->unk08 = __rdtsc();
-        tv2->unk08 = &cur2->unk10;
+    Struct_140bf9980_cur2* cur2 = (Struct_140bf9980_cur2*)tv2->cursor;
+    if ((char*)cur2 < (char*)tv2->end) {
+        cur2->label = str_Et;
+        cur2->timestamp = __rdtsc();
+        tv2->cursor = &cur2->nextRecord;
     }
     return jobResult;
 }

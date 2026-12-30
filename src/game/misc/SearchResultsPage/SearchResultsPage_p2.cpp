@@ -28,7 +28,7 @@ namespace {
 // Struct_141616410_img1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141616410_img1 {
     unsigned char _pad_0[0xB0];
-    void* unkB0;  // B0
+    void* imageSlot;  // B0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141616410_img1) == 0xB8, "Struct_141616410_img1 layout");
 }
@@ -73,8 +73,8 @@ namespace {
 // Struct_141616410_icon1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141616410_icon1 {
     unsigned char _pad_0[0x8];
-    float unk08;                        // 08
-    float unk0C;                        // 0C
+    float width;                        // 08  src: GUESS (medium)
+    float height;                        // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141616410_icon1) == 0x10, "Struct_141616410_icon1 layout");
 }
@@ -83,9 +83,9 @@ namespace {
 struct Struct_141616410_innerCtrl2 {
     void* unk00;  // 00
     unsigned char _pad_8[0x4];
-    unsigned int unk0C;                 // 0C
-    unsigned int unk10;                 // 10
-    unsigned char unk14[0x4];           // 14
+    unsigned int left;                 // 0C  src: GUESS (low)
+    unsigned int top;                 // 10  src: GUESS (low)
+    unsigned char right[0x4];           // 14  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141616410_innerCtrl2) == 0x18, "Struct_141616410_innerCtrl2 layout");
 }
@@ -93,12 +93,12 @@ namespace {
 // Struct_141616410_headerLabel: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141616410_headerLabel {
     void* unk00;                        // 00
-    char unk08;                         // 08
-    char unk09;                         // 09
+    char visible;                         // 08  src: GUESS (low) (field of UI_Text3)
+    char enabled;                         // 09  src: GUESS (low) (field of UI_Text3)
     unsigned char _pad_A[0x8E];
-    unsigned int unk98;  // 98
+    unsigned int color;  // 98  src: GUESS (medium)
     unsigned char _pad_9C[0xC];
-    float unkA8;  // A8
+    float fontSize;  // A8  src: GUESS (low) (field of UI_Text3)
     unsigned char _pad_AC[0x2C];
     void* ref;  // D8  src: GUESS (low)
 };
@@ -109,9 +109,9 @@ namespace {
 struct Struct_141616410_innerCtrl1 {
     void* unk00;  // 00
     unsigned char _pad_8[0x4];
-    unsigned char unk0C[0x8];           // 0C
-    unsigned int unk14;                 // 14
-    unsigned int unk18;                 // 18
+    unsigned char origin[0x8];           // 0C  src: GUESS (low)
+    unsigned int right;                 // 14  src: GUESS (low)
+    unsigned int bottom;                 // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_141616410_innerCtrl1) == 0x20, "Struct_141616410_innerCtrl1 layout");
@@ -357,29 +357,29 @@ void SearchResultsPage::InitLayout(MenuPageHost* parent /* src: GUESS (medium) *
 
     Struct_141616410_headerLabel* headerLabel = (Struct_141616410_headerLabel*)new ObjF8(this, "Search results for: ");  // src: GUESS (medium)
     this->unkA8 = (UI_Text3*)headerLabel;
-    if (headerLabel->unkA8 != 56.0f) {
+    if (headerLabel->fontSize != 56.0f) {
         void* previousRef = headerLabel->ref;  // src: GUESS (low)
         if (previousRef)
             GRefCountNTSImpl_Release(previousRef);
         headerLabel->ref = nullptr;
-        headerLabel->unkA8 = 56.0f;
+        headerLabel->fontSize = 56.0f;
     }
     headerLabel = (Struct_141616410_headerLabel*)this->unkA8;
-    if (headerLabel->unk98 != 0xFFFFFFFF) {
+    if (headerLabel->color != 0xFFFFFFFF) {
         void* previousRef = headerLabel->ref;  // src: GUESS (low)
         if (previousRef)
             GRefCountNTSImpl_Release(previousRef);
         headerLabel->ref = nullptr;
-        headerLabel->unk98 = 0xFFFFFFFF;
+        headerLabel->color = 0xFFFFFFFF;
     }
     headerLabel = (Struct_141616410_headerLabel*)this->unkA8;
     if ((void**)headerLabel->unk00 == vtbl_141b599b8)
-        headerLabel->unk08 = 1;
+        headerLabel->visible = 1;
     else
         (*(void (**)(char*, bool))((void**)headerLabel->unk00 + 5))((char*)headerLabel, true);
     headerLabel = (Struct_141616410_headerLabel*)this->unkA8;
     if ((void**)headerLabel->unk00 == vtbl_141b599b8)
-        headerLabel->unk09 = 1;
+        headerLabel->enabled = 1;
     else
         (*(void (**)(char*, bool))((void**)headerLabel->unk00 + 6))((char*)headerLabel, true);
 
@@ -417,12 +417,12 @@ void SearchResultsPage::InitLayout(MenuPageHost* parent /* src: GUESS (medium) *
 
     ObjB8* img1 = new ObjB8();  // src: GUESS (low)
     Struct_141616410_icon1* icon1 = (Struct_141616410_icon1*)FindIcon(0x1C);  // src: GUESS (low)
-    ((Struct_141616410_img1*)img1)->unkB0 = icon1;
+    ((Struct_141616410_img1*)img1)->imageSlot = icon1;
     float searchIconWidth = 50.0f;  // src: GUESS (low)
     float searchIconHeight = 50.0f;  // src: GUESS (low)
     if (icon1) {
-        searchIconHeight = icon1->unk0C;
-        searchIconWidth = icon1->unk08;
+        searchIconHeight = icon1->height;
+        searchIconWidth = icon1->width;
     }
     struct RectF {
         uint64_t xy;
@@ -439,9 +439,9 @@ void SearchResultsPage::InitLayout(MenuPageHost* parent /* src: GUESS (medium) *
     Struct_141616410_innerCtrl1* innerCtrl1 = (Struct_141616410_innerCtrl1*)this->unkD0->image3;  // src: GUESS (low)
     alignas(16) __m128 r_c290 = kVec4_0_0_160_70;  // src: GUESS (low)
     if ((void**)innerCtrl1->unk00 == vtbl_141b59880) {
-        (*(uint64_t*)&innerCtrl1->unk0C) = 0;
-        innerCtrl1->unk14 = 0x43200000;
-        innerCtrl1->unk18 = 0x428C0000;
+        (*(uint64_t*)&innerCtrl1->origin) = 0;
+        innerCtrl1->right = 0x43200000;
+        innerCtrl1->bottom = 0x428C0000;
     } else {
         (*(void (**)(char*, __m128*))((void**)innerCtrl1->unk00 + 8))((char*)innerCtrl1, &r_c290);
     }
@@ -459,12 +459,12 @@ void SearchResultsPage::InitLayout(MenuPageHost* parent /* src: GUESS (medium) *
 
     ObjB8* img2 = new ObjB8();  // src: GUESS (low)
     Struct_141616410_icon1* icon2 = (Struct_141616410_icon1*)FindIcon(0x1C);  // src: GUESS (low)
-    ((Struct_141616410_img1*)img2)->unkB0 = icon2;
+    ((Struct_141616410_img1*)img2)->imageSlot = icon2;
     float sortIconWidth = 50.0f;  // src: GUESS (low)
     float sortIconHeight = 50.0f;  // src: GUESS (low)
     if (icon2) {
-        sortIconHeight = icon2->unk0C;
-        sortIconWidth = icon2->unk08;
+        sortIconHeight = icon2->height;
+        sortIconWidth = icon2->width;
     }
     RectF rect2;  // src: GUESS (low)
     rect2.xy = 0;
@@ -477,9 +477,9 @@ void SearchResultsPage::InitLayout(MenuPageHost* parent /* src: GUESS (medium) *
     alignas(16) __m128 r_c0f0 = kVec4_0_70_160_0;  // src: GUESS (low)
     Struct_141616410_innerCtrl2* innerCtrl2 = (Struct_141616410_innerCtrl2*)this->unkE0->image3;  // src: GUESS (low)
     if ((void**)innerCtrl2->unk00 == vtbl_141b59880) {
-        innerCtrl2->unk0C = 0;
-        innerCtrl2->unk10 = 0x428C0000;
-        *(uint64_t*)&innerCtrl2->unk14 = 0x43200000;
+        innerCtrl2->left = 0;
+        innerCtrl2->top = 0x428C0000;
+        *(uint64_t*)&innerCtrl2->right = 0x43200000;
     } else {
         (*(void (**)(char*, __m128*))((void**)innerCtrl2->unk00 + 8))((char*)innerCtrl2, &r_c0f0);
     }

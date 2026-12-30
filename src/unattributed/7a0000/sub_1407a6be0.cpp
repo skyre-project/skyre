@@ -10,7 +10,7 @@ namespace {
 // Struct_1407a6be0_candidate: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407a6be0_candidate {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407a6be0_candidate) == 0x18, "Struct_1407a6be0_candidate layout");
 }
@@ -28,7 +28,7 @@ namespace {
 // Struct_1407a6be0_walk: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407a6be0_walk {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407a6be0_walk) == 0x18, "Struct_1407a6be0_walk layout");
 }
@@ -41,7 +41,7 @@ struct Struct_1407a6be0_freeNode;
 namespace {
 // Struct_1407a6be0_cursor: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407a6be0_cursor {
-    unsigned int unk00;  // 00
+    unsigned int key;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
     unsigned long long unk08;           // 08
     Struct_1407a6be0_cursor* next;     // 10  src: GUESS (medium)
@@ -52,10 +52,10 @@ static_assert(sizeof(Struct_1407a6be0_cursor) == 0x18, "Struct_1407a6be0_cursor 
 namespace {
 // Struct_1407a6be0_freeNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407a6be0_freeNode {
-    unsigned int unk00;  // 00
+    unsigned int key;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
     unsigned long long unk08;           // 08
-    Struct_1407a6be0_freeNode* unk10;   // 10
+    Struct_1407a6be0_freeNode* next;   // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407a6be0_freeNode) == 0x18, "Struct_1407a6be0_freeNode layout");
 }
@@ -79,10 +79,10 @@ extern "C" char sub_1407a6be0(Struct_1407a6be0* self /* src: GUESS (medium) map 
     }
     unsigned mask = self->unk04 - 1;  // src: GUESS (high) bucket count minus one
     Struct_1407a6be0_freeNode* homeNode = (Struct_1407a6be0_freeNode*)(nodes + 0x18ULL * (hash & mask));  // src: GUESS (medium) home slot for key
-    if (homeNode->unk10) {
+    if (homeNode->next) {
         Struct_1407a6be0_cursor* cursor = (Struct_1407a6be0_cursor*)(nodes + 0x18ULL * (hash & (self->unk04 - 1)));  // src: GUESS (medium) chain walk cursor
         do {
-            if (cursor->unk00 == *key) {
+            if (cursor->key == *key) {
                 cursor->unk08 = *value;
                 return 1;
             }
@@ -97,36 +97,36 @@ extern "C" char sub_1407a6be0(Struct_1407a6be0* self /* src: GUESS (medium) map 
             freeCursor = mask & (freeCursor - 1);
             self->unk0C = freeCursor;
             Struct_1407a6be0_candidate* candidate = (Struct_1407a6be0_candidate*)(nodes + 0x18ULL * freeCursor);  // src: GUESS (medium) free slot candidate
-            if (candidate->unk10)
+            if (candidate->next)
                 candidate = (Struct_1407a6be0_candidate*)freeNode;
             freeNode = (Struct_1407a6be0_freeNode*)candidate;
         } while (!freeNode);
         self->unk08 = freeCount - 1;
-        BSCRC32_CRC_4Bytes(&homeHash, homeNode->unk00);
+        BSCRC32_CRC_4Bytes(&homeHash, homeNode->key);
         Struct_1407a6be0_prev* prev = (Struct_1407a6be0_prev*)(nodes + 0x18ULL * (homeHash & (self->unk04 - 1)));  // src: GUESS (medium) predecessor walk start
         if ((char*)homeNode == (char*)prev) {
-            Struct_1407a6be0_freeNode* savedNext = homeNode->unk10;  // src: GUESS (medium) saved chain link [retyped savedNext -> Struct_1407a6be0_freeNode: GUESS (confidence: low), read off the code]
-            freeNode->unk00 = *key;
+            Struct_1407a6be0_freeNode* savedNext = homeNode->next;  // src: GUESS (medium) saved chain link [retyped savedNext -> Struct_1407a6be0_freeNode: GUESS (confidence: low), read off the code]
+            freeNode->key = *key;
             freeNode->unk08 = *value;
-            freeNode->unk10 = savedNext;
-            homeNode->unk10 = freeNode;
+            freeNode->next = savedNext;
+            homeNode->next = freeNode;
         } else {
             Struct_1407a6be0_walk* walk;  // src: GUESS (medium) chain walk to predecessor
-            for (walk = (Struct_1407a6be0_walk*)prev->freeNode; (char*)walk != (char*)homeNode; walk = (Struct_1407a6be0_walk*)walk->unk10)
+            for (walk = (Struct_1407a6be0_walk*)prev->freeNode; (char*)walk != (char*)homeNode; walk = (Struct_1407a6be0_walk*)walk->next)
                 prev = (Struct_1407a6be0_prev*)walk;
             _mm_storeu_si128((__m128i*)freeNode, _mm_loadu_si128((__m128i*)homeNode));
-            freeNode->unk10 = homeNode->unk10;
+            freeNode->next = homeNode->next;
             prev->freeNode = (char*)freeNode;
             char* sentinel = (char*)self->unk10;  // src: GUESS (medium) chain end sentinel
-            homeNode->unk00 = *key;
+            homeNode->key = *key;
             homeNode->unk08 = *value;
-            *(char**)&homeNode->unk10 = sentinel;
+            *(char**)&homeNode->next = sentinel;
         }
     } else {
         unsigned long long sentinelLink = self->unk10;  // src: GUESS (medium) chain end sentinel
-        homeNode->unk00 = *key;
+        homeNode->key = *key;
         homeNode->unk08 = *value;
-        *(unsigned long long*)&homeNode->unk10 = sentinelLink;
+        *(unsigned long long*)&homeNode->next = sentinelLink;
         --*(int*)&self->unk08;
     }
     return 1;

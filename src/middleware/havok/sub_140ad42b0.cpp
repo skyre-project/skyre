@@ -15,18 +15,18 @@ namespace {
 // Struct_140ad42b0_elems: the fields this code uses; src: SHAPE (11 accesses, class not known)
 struct Struct_140ad42b0_elems {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x10];          // 10
-    unsigned char unk20[0x10];          // 20
-    float unk30;                        // 30
-    float unk34;                        // 34
-    float unk38;                        // 38
-    float unk3C;                        // 3C
-    float unk40;                        // 40
-    float unk44;                        // 44
+    unsigned char kneeAxis[0x10];          // 10  src: GUESS (low)
+    unsigned char footEndOffset[0x10];          // 20  src: GUESS (low)
+    float plantedAnkleHeight;                        // 30  src: GUESS (medium)
+    float raisedAnkleHeight;                        // 34  src: GUESS (low)
+    float maxAnkleHeight;                        // 38  src: GUESS (low)
+    float minAnkleHeight;                        // 3C  src: GUESS (low)
+    float maxKneeAngleDegrees;                        // 40  src: GUESS (low)
+    float minKneeAngleDegrees;                        // 44  src: GUESS (low)
     unsigned char _pad_48[0x4];
-    short unk4C;                        // 4C
-    short unk4E;                        // 4E
-    short unk50;                        // 50
+    short hipBone;                        // 4C  src: GUESS (medium)
+    short kneeBone;                        // 4E  src: GUESS (medium)
+    short ankleBone;                        // 50  src: GUESS (medium)
 };
 }
 
@@ -34,7 +34,7 @@ namespace {
 // Struct_140ad42b0_unk10: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140ad42b0_unk10 {
     unsigned char _pad_0[0x20];
-    void* unk20;  // 20
+    void* solver;  // 20  src: GUESS (medium)
 };
 }
 
@@ -42,7 +42,7 @@ namespace {
 // Struct_140ad42b0_unk88: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ad42b0_unk88 {
     unsigned char _pad_0[0x20];
-    float unk20;  // 20
+    float scale;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ad42b0_unk88) == 0x24, "Struct_140ad42b0_unk88 layout");
 }
@@ -51,7 +51,7 @@ namespace {
 // Struct_140ad42b0_s40: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ad42b0_s40 {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+    unsigned char modelUpAxis[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ad42b0_s40) == 0x38, "Struct_140ad42b0_s40 layout");
 }
@@ -62,7 +62,7 @@ namespace {
 // Struct_140ad42b0_s50: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ad42b0_s50 {
     unsigned char _pad_0[0x40];
-    Struct_140ad42b0_s40* unk40;  // 40
+    Struct_140ad42b0_s40* characterData;  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ad42b0_s50) == 0x48, "Struct_140ad42b0_s50 layout");
 }
@@ -80,7 +80,7 @@ namespace {
 // Struct_140ad42b0_sub50: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ad42b0_sub50 {
     unsigned char _pad_0[0x40];
-    Struct_140ad42b0_sub40* unk40;  // 40
+    Struct_140ad42b0_sub40* characterData;  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ad42b0_sub50) == 0x48, "Struct_140ad42b0_sub50 layout");
 }
@@ -159,7 +159,7 @@ struct OutEntry {
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140ad42b0(Struct_140ad42b0* self /* src: GUESS (medium) */, void** context /* src: GUESS (medium) */, void* skeleton /* src: GUESS (low) */) {
     Struct_140ad5030* root = (Struct_140ad5030*)*context;
-    float scale = ((Struct_140ad42b0_unk88*)root->unk88)->unk20;
+    float scale = ((Struct_140ad42b0_unk88*)root->unk88)->scale;
     float mul = 1.0f;
     if (BSIFootIkRaycastInterfaceDB_pInstanceS) {
         mul = (*(float (**)(void*))(*(void***)BSIFootIkRaycastInterfaceDB_pInstanceS + 2))(BSIFootIkRaycastInterfaceDB_pInstanceS);
@@ -167,7 +167,7 @@ extern "C" void sub_140ad42b0(Struct_140ad42b0* self /* src: GUESS (medium) */, 
     scale *= mul;
 
     Struct_140ad42b0_sub50* sub50 = (Struct_140ad42b0_sub50*)*(char**)&((Struct_140ad5030*)(*context))->unk50;
-    Struct_140ad42b0_sub40* sub40 = sub50->unk40;
+    Struct_140ad42b0_sub40* sub40 = sub50->characterData;
     DataDesc* desc = (DataDesc*)sub40->description;
     int64_t count = desc->count;
 
@@ -180,34 +180,34 @@ extern "C" void sub_140ad42b0(Struct_140ad42b0* self /* src: GUESS (medium) */, 
         size_t inOff = 0;
         float deg2rad = kFloat_0p01745329;
         do {
-            int16_t i0 = *(int16_t*)&((Struct_140ad42b0_elems*)((char*)desc->elems + inOff))->unk4C;
+            int16_t i0 = *(int16_t*)&((Struct_140ad42b0_elems*)((char*)desc->elems + inOff))->hipBone;
             cinfo.idx0 = i0;
-            int16_t i1 = *(int16_t*)&((Struct_140ad42b0_elems*)((char*)desc->elems + inOff))->unk4E;
+            int16_t i1 = *(int16_t*)&((Struct_140ad42b0_elems*)((char*)desc->elems + inOff))->kneeBone;
             cinfo.idx1 = i1;
-            int16_t i2 = *(int16_t*)&((Struct_140ad42b0_elems*)((char*)desc->elems + inOff))->unk50;
+            int16_t i2 = *(int16_t*)&((Struct_140ad42b0_elems*)((char*)desc->elems + inOff))->ankleBone;
             cinfo.idx2 = i2;
 
             if (i0 >= 0 && i1 >= 0 && i2 >= 0) {
                 cinfo.field_00 = skeleton;
-                cinfo.vec_10 = *(__m128*)&((Struct_140ad42b0_elems*)((char*)desc->elems + inOff))->unk10[0];
-                __m128 offsetVec = *(__m128*)&((Struct_140ad42b0_elems*)((char*)desc->elems + inOff))->unk20[0];
+                cinfo.vec_10 = *(__m128*)&((Struct_140ad42b0_elems*)((char*)desc->elems + inOff))->kneeAxis[0];
+                __m128 offsetVec = *(__m128*)&((Struct_140ad42b0_elems*)((char*)desc->elems + inOff))->footEndOffset[0];
                 cinfo.vec_20 = offsetVec;
                 cinfo.vec_30 = *hkbContext_getWorldUpWS(context);
                 Struct_140ad5030* r = (Struct_140ad5030*)*context;
                 Struct_140ad42b0_s50* s50 = (Struct_140ad42b0_s50*)r->unk50;
-                Struct_140ad42b0_s40* s40 = s50->unk40;
-                cinfo.vec_40 = *(__m128*)&s40->unk30;
+                Struct_140ad42b0_s40* s40 = s50->characterData;
+                cinfo.vec_40 = *(__m128*)&s40->modelUpAxis;
                 cinfo.field_50 = desc->f28;
 
                 __m128 vScale = _mm_set_ss(scale);
                 cinfo.vec_20 = _mm_mul_ps(cinfo.vec_20, _mm_shuffle_ps(vScale, vScale, 0));
 
-                cinfo.field_60 = scale * ((Struct_140ad42b0_elems*)((char*)desc->elems + inOff))->unk3C;
-                cinfo.field_5C = scale * ((Struct_140ad42b0_elems*)((char*)desc->elems + inOff))->unk38;
-                cinfo.field_54 = scale * ((Struct_140ad42b0_elems*)((char*)desc->elems + inOff))->unk30;
-                cinfo.field_58 = scale * ((Struct_140ad42b0_elems*)((char*)desc->elems + inOff))->unk34;
-                cinfo.field_64 = cosf(((Struct_140ad42b0_elems*)((char*)desc->elems + inOff))->unk40 * deg2rad);
-                cinfo.field_68 = cosf(((Struct_140ad42b0_elems*)((char*)desc->elems + inOff))->unk44 * deg2rad);
+                cinfo.field_60 = scale * ((Struct_140ad42b0_elems*)((char*)desc->elems + inOff))->minAnkleHeight;
+                cinfo.field_5C = scale * ((Struct_140ad42b0_elems*)((char*)desc->elems + inOff))->maxAnkleHeight;
+                cinfo.field_54 = scale * ((Struct_140ad42b0_elems*)((char*)desc->elems + inOff))->plantedAnkleHeight;
+                cinfo.field_58 = scale * ((Struct_140ad42b0_elems*)((char*)desc->elems + inOff))->raisedAnkleHeight;
+                cinfo.field_64 = cosf(((Struct_140ad42b0_elems*)((char*)desc->elems + inOff))->maxKneeAngleDegrees * deg2rad);
+                cinfo.field_68 = cosf(((Struct_140ad42b0_elems*)((char*)desc->elems + inOff))->minKneeAngleDegrees * deg2rad);
                 cinfo.field_6C = scale * desc->f20;
                 cinfo.field_70 = scale * desc->f24;
                 cinfo.field_74 = desc->flag40 != 0;
@@ -218,7 +218,7 @@ extern "C" void sub_140ad42b0(Struct_140ad42b0* self /* src: GUESS (medium) */, 
                 mem->memSizeAndFlags = 0xF0;
                 void* created = hkaFootPlacementIkSolver_ctor(mem, &cinfo);
 
-                ((Struct_140ad42b0_unk10*)((char*)self->unk10 + outOff))->unk20 = created;
+                ((Struct_140ad42b0_unk10*)((char*)self->unk10 + outOff))->solver = created;
                 *(__m128*)((char*)self->unk10 + outOff) = _mm_setzero_ps();
             }
 

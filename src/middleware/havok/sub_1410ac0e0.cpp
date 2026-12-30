@@ -9,7 +9,7 @@
 namespace {
 // Struct_1410ac0e0_a1_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1410ac0e0_a1_el {
-    unsigned char unk00[0x20];  // 00
+    unsigned char geometry[0x20];  // 00  src: GUESS (medium)
 };
 }
 
@@ -49,7 +49,7 @@ namespace {
 // Struct_1410ac0e0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410ac0e0_a1 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int subpartCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410ac0e0_a1) == 0xC, "Struct_1410ac0e0_a1 layout");
 }
@@ -165,7 +165,7 @@ extern "C" void* sub_1410ac0e0(Struct_1410ac0e0_a1* subpartSet /* src: GUESS (lo
     p->unk10 = kFloat_1em7;
 
     hkpCompressedMeshShape* mesh = hkpCompressedMeshShapeBuilder_createMeshShape((char*)&o, kFloat_0p001, 1, 0x11);
-    for (int i = 0; i < subpartSet->unk08; ++i) {
+    for (int i = 0; i < subpartSet->subpartCount; ++i) {
         int subpartId = hkpCompressedMeshShapeBuilder_beginSubpart((char*)&o, (char*)mesh);
         hkpCompressedMeshShapeBuilder_addGeometry(&o, (char*)ARRAY_ELEMENT(Struct_1410ac0e0_a1_el, (*(void**)subpartSet), i), hkMatrix4Identity, mesh);
         hkpCompressedMeshShapeBuilder_endSubpart(&o, mesh);

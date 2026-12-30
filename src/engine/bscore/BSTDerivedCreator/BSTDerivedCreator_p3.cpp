@@ -127,13 +127,13 @@ namespace {
 // Struct_14085e3f0_combatObject: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14085e3f0_combatObject {
     void* unk00;                        // 00
-    int unk08;                          // 08
+    int _refCount;                          // 08  src: GUESS (low) (field of CombatPath)
     unsigned char _pad_C[0x4];
-    int unk10;  // 10
+    int actor;  // 10  src: GUESS (low) (field of CombatPath)
     unsigned char _pad_14[0xC];
-    unsigned long long unk20;           // 20
-    unsigned long long unk28;           // 28
-    unsigned long long unk30;           // 30
+    unsigned long long retryTimer;           // 20  src: GUESS (low) (field of CombatPath)
+    unsigned long long waitTimer;           // 28  src: GUESS (low) (field of CombatPath)
+    unsigned long long pathController;           // 30  src: GUESS (low) (field of CombatPath)
     unsigned long long unk38;           // 38
     unsigned char _pad_40[0x10];
     unsigned long long unk50;           // 50
@@ -148,9 +148,9 @@ struct Struct_14085e3f0_combatObject {
     unsigned char _pad_7C[0xC];
     int unk88;  // 88
     unsigned char _pad_8C[0x4];
-    float unk90;                        // 90
-    float unk94;                        // 94
-    float unk98;                        // 98
+    float pointX;                        // 90  src: GUESS (low)
+    float pointY;                        // 94  src: GUESS (low)
+    float pointZ;                        // 98  src: GUESS (low)
     unsigned char _pad_9C[0x4];
     unsigned long long unkA0;           // A0
     float unkA8;                        // A8
@@ -163,13 +163,13 @@ namespace {
 // Struct_140893c60_path: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140893c60_path {
     void* unk00;                        // 00
-    int unk08;                          // 08
+    int _refCount;                          // 08  src: GUESS (low) (field of CombatPath)
     unsigned char _pad_C[0x4];
-    int unk10;  // 10
+    int actor;  // 10  src: GUESS (low) (field of CombatPath)
     unsigned char _pad_14[0xC];
-    unsigned long long unk20;           // 20
-    unsigned long long unk28;           // 28
-    unsigned long long unk30;           // 30
+    unsigned long long retryTimer;           // 20  src: GUESS (low) (field of CombatPath)
+    unsigned long long waitTimer;           // 28  src: GUESS (low) (field of CombatPath)
+    unsigned long long pathController;           // 30  src: GUESS (low) (field of CombatPath)
     unsigned long long unk38;           // 38
     unsigned long long unk40;           // 40
     unsigned long long unk48;           // 48
@@ -180,9 +180,9 @@ struct Struct_140893c60_path {
     unsigned char _pad_6A[0x1];
     unsigned char unk6B;  // 6B
     unsigned char _pad_6C[0xC];
-    float unk78;                        // 78
-    float unk7C;                        // 7C
-    float unk80;                        // 80
+    float pointX;                        // 78  src: GUESS (low)
+    float pointY;                        // 7C  src: GUESS (low)
+    float pointZ;                        // 80  src: GUESS (low)
     unsigned char _pad_84[0x4];
     unsigned long long unk88;           // 88
     float unk90;                        // 90
@@ -243,13 +243,13 @@ namespace {
 // Struct_1408bd910_obj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408bd910_obj {
     void* unk00;                        // 00
-    int unk08;                          // 08
+    int _refCount;                          // 08  src: GUESS (low) (field of CombatPath)
     unsigned char _pad_C[0x4];
-    int unk10;  // 10
+    int actor;  // 10  src: GUESS (low) (field of CombatPath)
     unsigned char _pad_14[0xC];
-    unsigned long long unk20;           // 20
-    unsigned long long unk28;           // 28
-    unsigned long long unk30;           // 30
+    unsigned long long retryTimer;           // 20  src: GUESS (low) (field of CombatPath)
+    unsigned long long waitTimer;           // 28  src: GUESS (low) (field of CombatPath)
+    unsigned long long pathController;           // 30  src: GUESS (low) (field of CombatPath)
     unsigned long long unk38;           // 38
     unsigned char _pad_40[0x10];
     unsigned long long unk50;           // 50
@@ -264,9 +264,9 @@ struct Struct_1408bd910_obj {
     unsigned char _pad_82[0x1];
     unsigned char unk83;  // 83
     unsigned char _pad_84[0xC];
-    float unk90;                        // 90
-    float unk94;                        // 94
-    float unk98;                        // 98
+    float pointX;                        // 90  src: GUESS (low)
+    float pointY;                        // 94  src: GUESS (low)
+    float pointZ;                        // 98  src: GUESS (low)
     unsigned char _pad_9C[0x4];
     unsigned long long unkA0;           // A0
     float unkA8;                        // A8
@@ -3526,15 +3526,15 @@ CombatObject* BSTDerivedCreator::CreateImpl_14085e3f0() {
         return 0;
     // first vtable is a placeholder while the fields are set up
     combatObject->unk00 = NiRefObject_vftable;
-    combatObject->unk08 = 0;
+    combatObject->_refCount = 0;
     _InterlockedIncrement(&(*(volatile long*)&NiRefObject_ms_uiObjects));
     combatObject->unk00 = CombatPath_vftable_2;
-    combatObject->unk10 = 0;
-    combatObject->unk20 = 0;
-    combatObject->unk28 = 0;
+    combatObject->actor = 0;
+    combatObject->retryTimer = 0;
+    combatObject->waitTimer = 0;
     combatObject->unk50 = 0;
     combatObject->unk58 = 0;
-    combatObject->unk30 = 0;
+    combatObject->pathController = 0;
     combatObject->unk38 = 0;
     combatObject->unk60 = 0;
     combatObject->unk68 = 0;
@@ -3542,9 +3542,9 @@ CombatObject* BSTDerivedCreator::CreateImpl_14085e3f0() {
     combatObject->unk78 = 0;
     combatObject->unk7B = 0;
     combatObject->unk88 = 0;
-    combatObject->unk90 = NiPoint3_ZERO;
-    combatObject->unk94 = g_HighProcessData_ctor_float;
-    combatObject->unk98 = g_HighProcessData_ctor_float_2;
+    combatObject->pointX = NiPoint3_ZERO;
+    combatObject->pointY = g_HighProcessData_ctor_float;
+    combatObject->pointZ = g_HighProcessData_ctor_float_2;
     combatObject->unkA0 = 0;
     combatObject->unkA8 = kFloat_Neg1_copy2;
     *(uint64_t*)&combatObject->unkAC = 0;
@@ -3609,23 +3609,23 @@ CombatObject* BSTDerivedCreator::CreateImpl_CombatPathingGoalPolicyFlankDistant(
         return 0;
     // first vtable write is the base-class vtable; overwritten below by the final one
     path->unk00 = NiRefObject_vftable;
-    path->unk08 = 0;
+    path->_refCount = 0;
     _InterlockedIncrement(&(*(volatile long*)&NiRefObject_ms_uiObjects));
     path->unk00 = CombatPath_vftable_2;
-    path->unk10 = 0;
-    path->unk20 = 0;
-    path->unk28 = 0;
+    path->actor = 0;
+    path->retryTimer = 0;
+    path->waitTimer = 0;
     path->unk40 = 0;
     path->unk48 = 0;
     path->unk50 = 0;
-    path->unk30 = 0;
+    path->pathController = 0;
     path->unk38 = 0;
     path->unk60 = 0;
     path->unk68 = 0;
     path->unk6B = 0;
-    path->unk78 = NiPoint3_ZERO;
-    path->unk7C = g_HighProcessData_ctor_float;
-    path->unk80 = g_HighProcessData_ctor_float_2;
+    path->pointX = NiPoint3_ZERO;
+    path->pointY = g_HighProcessData_ctor_float;
+    path->pointZ = g_HighProcessData_ctor_float_2;
     path->unk88 = 0;
     path->unk90 = kFloat_Neg1_copy2;
     // final vtable for the fully constructed CombatPath
@@ -3736,26 +3736,26 @@ CombatObject* BSTDerivedCreator::CreateImpl_CombatPathingGoalPolicyReturnToComba
         return 0;
     // first vtable write; overwritten below by the final vtable
     obj->unk00 = NiRefObject_vftable;
-    obj->unk08 = 0;
+    obj->_refCount = 0;
     _InterlockedIncrement(&(*(long*)&NiRefObject_ms_uiObjects));
     // final vtable for this class
     obj->unk00 = CombatPath_vftable_2;
-    obj->unk10 = 0;
-    obj->unk20 = 0;
-    obj->unk28 = 0;
+    obj->actor = 0;
+    obj->retryTimer = 0;
+    obj->waitTimer = 0;
     obj->unk50 = 0;
     obj->unk58 = 0;
     obj->unk68 = 0;
     obj->unk70 = 0;
-    obj->unk30 = 0;
+    obj->pathController = 0;
     obj->unk38 = 0;
     obj->unk60 = 0;
     obj->unk78 = 0;
     obj->unk80 = 0;
     obj->unk83 = 0;
-    obj->unk90 = NiPoint3_ZERO;
-    obj->unk94 = g_HighProcessData_ctor_float;
-    obj->unk98 = g_HighProcessData_ctor_float_2;
+    obj->pointX = NiPoint3_ZERO;
+    obj->pointY = g_HighProcessData_ctor_float;
+    obj->pointZ = g_HighProcessData_ctor_float_2;
     obj->unkA0 = 0;
     obj->unkA8 = kFloat_Neg1_copy2;
     obj->unk00 = CombatPathT_CombatPathingGoalPolicyReturnToCombatArea_CombatPathingSearchPolic_vftable;

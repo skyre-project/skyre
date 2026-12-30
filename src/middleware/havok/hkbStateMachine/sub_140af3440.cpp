@@ -11,14 +11,14 @@
 namespace {
 // Struct_140af3440_data_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140af3440_data_el {
-    unsigned char unk00[0x48];  // 00
+    unsigned char transitionInfo[0x48];  // 00  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_140af3440_unk10_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140af3440_unk10_el {
-    unsigned char unk00[0x48];  // 00
+    unsigned char transitionInfo[0x48];  // 00  src: GUESS (medium)
 };
 }
 
@@ -26,7 +26,7 @@ namespace {
 // Struct_140af3440_context: the fields this code uses; src: SHAPE (4 accesses, class not known)
 struct Struct_140af3440_context {
     unsigned char _pad_0[0x58];
-    char* unk58;  // 58
+    char* behaviorGraph;  // 58  src: GUESS (medium)
 };
 }
 
@@ -34,7 +34,7 @@ namespace {
 // Struct_140af3440_unk10: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140af3440_unk10 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long internalState;  // 08  src: GUESS (medium)
 };
 }
 
@@ -42,7 +42,7 @@ namespace {
 // Struct_140af3440_toIdx: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140af3440_toIdx {
     unsigned char _pad_0[0x58];
-    void* unk58;  // 58
+    void* generator;  // 58  src: GUESS (medium)
 };
 }
 
@@ -50,7 +50,7 @@ namespace {
 // Struct_140af3440_fromIdx: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140af3440_fromIdx {
     unsigned char _pad_0[0x58];
-    void* unk58;  // 58
+    void* generator;  // 58  src: GUESS (medium)
 };
 }
 
@@ -67,7 +67,7 @@ namespace {
 // Struct_140af3440_behavior: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140af3440_behavior {
     unsigned char _pad_0[0xB0];
-    char* unkB0;  // B0
+    char* nodeMaps;  // B0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140af3440_behavior) == 0xB8, "Struct_140af3440_behavior layout");
 }
@@ -75,9 +75,9 @@ static_assert(sizeof(Struct_140af3440_behavior) == 0xB8, "Struct_140af3440_behav
 namespace {
 // Struct_140af3440_effect: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140af3440_effect {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x38];
-    unsigned short unk40;  // 40
+    unsigned short uniqueId;  // 40  src: GUESS (medium)
     unsigned char _pad_42[0x6];
 };
 static_assert(sizeof(Struct_140af3440_effect) == 0x48, "Struct_140af3440_effect layout");
@@ -96,7 +96,7 @@ namespace {
 // Struct_140af3440_state: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140af3440_state {
     unsigned char _pad_0[0x50];
-    Struct_140af3440_wildcardTransitions* unk50;  // 50
+    Struct_140af3440_wildcardTransitions* transitions;  // 50  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140af3440_state) == 0x58, "Struct_140af3440_state layout");
 }
@@ -105,7 +105,7 @@ namespace {
 // Struct_140af3440_tmpl: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140af3440_tmpl {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* transitionStates;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140af3440_tmpl) == 0x18, "Struct_140af3440_tmpl layout");
 }
@@ -114,13 +114,13 @@ namespace {
 // Struct_140af3440_rec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140af3440_rec {
     void* effect;                        // 00  src: GUESS (low)
-    void* unk08;                        // 08
+    void* internalState;                        // 08  src: GUESS (medium)
     unsigned char _pad_10[0x6];
     short stateIndex;                        // 16  src: GUESS (low)
-    short unk18;                        // 18
+    short transitionIndex;                        // 18  src: GUESS (medium)
     short smIndex;                        // 1A  src: GUESS (low)
-    int unk1C;                          // 1C
-    int unk20;                          // 20
+    int fromStateId;                          // 1C  src: GUESS (medium)
+    int toStateId;                          // 20  src: GUESS (medium)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_140af3440_rec) == 0x28, "Struct_140af3440_rec layout");
@@ -136,7 +136,7 @@ struct Opaque_140af3440_map;  // src: SHAPE (opaque placeholder: the pointer is 
 extern "C" void sub_140af3440(hkbStateMachine* self, void** context /* name src: FO4_PDB */, Struct_140af3440_tmpl* tmpl, Opaque_140af3440_map* nodeIdToInternalState /* name src: FO4_PDB */) {
     long long i = 0;
     long long count = self->activeTransitions.size;
-    Struct_140af3440_behavior* behavior = (Struct_140af3440_behavior*)((Struct_140af3440_context*)(*context))->unk58;
+    Struct_140af3440_behavior* behavior = (Struct_140af3440_behavior*)((Struct_140af3440_context*)(*context))->behaviorGraph;
     if (count <= 0)
         return;
     do {
@@ -150,35 +150,35 @@ extern "C" void sub_140af3440(hkbStateMachine* self, void** context /* name src:
             if (smIdx == -1)
                 owner = self;
             else
-                owner = (hkbStateMachine*)hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(behavior->unkB0 + 0x50, (unsigned long long)(long long)smIdx, 0);
-            long long t = rec->unk18;
+                owner = (hkbStateMachine*)hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(behavior->nodeMaps + 0x50, (unsigned long long)(long long)smIdx, 0);
+            long long t = rec->transitionIndex;
             info = (Struct_140af3440_info*)&((Struct_140af3440_data_el*)owner->wildcardTransitions->transitions.data)[t];
         } else {
             Struct_140af3440_state* state = (Struct_140af3440_state*)((char**)self->states.data)[(long long)stateIdx];
-            long long t = rec->unk18;
-            info = (Struct_140af3440_info*)&((Struct_140af3440_unk10_el*)state->unk50->unk10)[t];
+            long long t = rec->transitionIndex;
+            info = (Struct_140af3440_info*)&((Struct_140af3440_unk10_el*)state->transitions->unk10)[t];
         }
         char* srcEffect = info->effect;
-        Struct_140af3440_effect* effect = (Struct_140af3440_effect*)((char* (*)(char*, char*))(*(void***)srcEffect)[0x60 / 8])(srcEffect, ((Struct_140af3440_context*)(*context))->unk58);
-        effect->unk40 = hkbBehaviorGraph_getUniqueIdForTransitionEffect(((Struct_140af3440_context*)(*context))->unk58);
+        Struct_140af3440_effect* effect = (Struct_140af3440_effect*)((char* (*)(char*, char*))(*(void***)srcEffect)[0x60 / 8])(srcEffect, ((Struct_140af3440_context*)(*context))->behaviorGraph);
+        effect->uniqueId = hkbBehaviorGraph_getUniqueIdForTransitionEffect(((Struct_140af3440_context*)(*context))->behaviorGraph);
         rec->effect = effect;
-        unsigned long long val = ((Struct_140af3440_unk10*)((char*)tmpl->unk10 + off))->unk08;
+        unsigned long long val = ((Struct_140af3440_unk10*)((char*)tmpl->transitionStates + off))->internalState;
         if (val) {
-            hkMapBase_insert_a6a60(nodeIdToInternalState, hkContainerHeapAllocator_s_alloc, (unsigned long long)(long long)(short)effect->unk40, val);
-            rec->unk08 = 0;
+            hkMapBase_insert_a6a60(nodeIdToInternalState, hkContainerHeapAllocator_s_alloc, (unsigned long long)(long long)(short)effect->uniqueId, val);
+            rec->internalState = 0;
         }
-        int toIdx = hkbStateMachine_getStateIndex(self, rec->unk20);
-        ((void (*)(char*, void*))((void**)effect->unk00)[0xf0 / 8])(
-            (char*)effect, ((Struct_140af3440_toIdx*)(((char**)self->states.data)[(long long)toIdx]))->unk58);
+        int toIdx = hkbStateMachine_getStateIndex(self, rec->toStateId);
+        ((void (*)(char*, void*))((void**)effect->vtbl)[0xf0 / 8])(
+            (char*)effect, ((Struct_140af3440_toIdx*)(((char**)self->states.data)[(long long)toIdx]))->generator);
         void* from;
         if (i == 0) {
-            int fromIdx = hkbStateMachine_getStateIndex(self, rec->unk1C);
-            from = ((Struct_140af3440_fromIdx*)(((char**)self->states.data)[(long long)fromIdx]))->unk58;
+            int fromIdx = hkbStateMachine_getStateIndex(self, rec->fromStateId);
+            from = ((Struct_140af3440_fromIdx*)(((char**)self->states.data)[(long long)fromIdx]))->generator;
         } else {
             from = *(void**)((char*)self->activeTransitions.data + i * 0x28 - 0x28);
         }
-        ((void (*)(char*, void*))((void**)effect->unk00)[0xe8 / 8])((char*)effect, from);
-        behavior = (Struct_140af3440_behavior*)((Struct_140af3440_context*)(*context))->unk58;  // retail reloads its saved copy (rsp+0x60) of the same value read at entry
+        ((void (*)(char*, void*))((void**)effect->vtbl)[0xe8 / 8])((char*)effect, from);
+        behavior = (Struct_140af3440_behavior*)((Struct_140af3440_context*)(*context))->behaviorGraph;  // retail reloads its saved copy (rsp+0x60) of the same value read at entry
         ++i;
     } while (i < count);
 }

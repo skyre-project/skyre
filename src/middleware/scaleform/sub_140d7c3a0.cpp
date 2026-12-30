@@ -8,7 +8,7 @@ namespace {
 // Struct_140d7c3a0_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d7c3a0_v4 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d7c3a0_v4) == 0x18, "Struct_140d7c3a0_v4 layout");
 }
@@ -26,7 +26,7 @@ namespace {
 // Struct_140d7c3a0_v3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d7c3a0_v3 {
     unsigned char _pad_0[0xE8];
-    Struct_140d7c3a0_v3_unkE8* unkE8;  // E8
+    Struct_140d7c3a0_v3_unkE8* updateSync;  // E8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d7c3a0_v3) == 0xF0, "Struct_140d7c3a0_v3 layout");
 }
@@ -59,16 +59,16 @@ namespace {
 // Struct_140d7c3a0_v1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d7c3a0_v1 {
     unsigned char _pad_0[0x18];
-    Struct_140d7c3a0_v1_unk18* unk18;   // 18
-    void* unk20;                        // 20
+    Struct_140d7c3a0_v1_unk18* dataResource;   // 18  src: GUESS (low)
+    void* movieDef;                        // 20  src: GUESS (medium)
     unsigned char _pad_28[0x20];
-    unsigned char unk48[0x30];          // 48  src: SHAPE (embedded object: address only)
+    unsigned char resourceLock[0x30];          // 48  src: SHAPE (embedded object: address only); name src: GUESS (low)
     void* unk78;                        // 78
     unsigned char _pad_80[0x18];
-    unsigned char unk98[0x40];          // 98  src: SHAPE (embedded object: address only)
-    unsigned int unkD8;                 // D8
+    unsigned char movieDefLock[0x40];          // 98  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned int bindState;                 // D8  src: GUESS (medium)
     unsigned char _pad_DC[0x14];
-    char unkF0;  // F0
+    char isBindingCanceled;  // F0  src: GUESS (medium)
     unsigned char _pad_F1[0x7];
 };
 static_assert(sizeof(Struct_140d7c3a0_v1) == 0xF8, "Struct_140d7c3a0_v1 layout");
@@ -88,20 +88,20 @@ extern "C" void* sub_140d7c3a0(Struct_140d7c3a0_a1* self) {
     Struct_140d7c3a0_v1* unk38 = (Struct_140d7c3a0_v1*)self->pBindData;
     self->unk00 = DAT_141a2de68;
     self->unk18 = DAT_141a2df50;
-    EnterCriticalSection((LPCRITICAL_SECTION)&unk38->unk48);
+    EnterCriticalSection((LPCRITICAL_SECTION)&unk38->resourceLock);
     unk38->unk78 = 0;
-    LeaveCriticalSection((LPCRITICAL_SECTION)&unk38->unk48);
-    EnterCriticalSection((LPCRITICAL_SECTION)&unk38->unk98);
-    unk38->unk20 = 0;
-    LeaveCriticalSection((LPCRITICAL_SECTION)&unk38->unk98);
-    unsigned char c = unk38->unkD8;
+    LeaveCriticalSection((LPCRITICAL_SECTION)&unk38->resourceLock);
+    EnterCriticalSection((LPCRITICAL_SECTION)&unk38->movieDefLock);
+    unk38->movieDef = 0;
+    LeaveCriticalSection((LPCRITICAL_SECTION)&unk38->movieDefLock);
+    unsigned char c = unk38->bindState;
     if ((c & 0xf) <= 1)
-        unk38->unkF0 = 1;
-    Struct_140d7c3a0_v3* unk40 = (Struct_140d7c3a0_v3*)unk38->unk18->unk40;
-    Struct_140d7c3a0_v4* unkE8 = (Struct_140d7c3a0_v4*)unk40->unkE8;
-    GMutex_Lock((char*)&unkE8->unk10);
-    GWaitConditionImpl_NotifyAll((char**)&unk40->unkE8->unk38);
-    GMutex_Unlock((char*)&unkE8->unk10);
+        unk38->isBindingCanceled = 1;
+    Struct_140d7c3a0_v3* unk40 = (Struct_140d7c3a0_v3*)unk38->dataResource->unk40;
+    Struct_140d7c3a0_v4* unkE8 = (Struct_140d7c3a0_v4*)unk40->updateSync;
+    GMutex_Lock((char*)&unkE8->lock);
+    GWaitConditionImpl_NotifyAll((char**)&unk40->updateSync->unk38);
+    GMutex_Unlock((char*)&unkE8->lock);
     void* oldBindData = self->pBindData;
     if (oldBindData)
         RefCountImpl_Release(oldBindData);

@@ -22,7 +22,7 @@ struct Struct_1415f3850_img {
     int unk84;                          // 84
     int unk88;                          // 88
     unsigned char _pad_8C[0x24];
-    void* unkB0;  // B0
+    void* texture;  // B0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415f3850_img) == 0xB8, "Struct_1415f3850_img layout");
 }
@@ -31,8 +31,8 @@ namespace {
 // Struct_1415f3850_tex: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1415f3850_tex {
     unsigned char _pad_0[0x8];
-    float unk08;                        // 08
-    float unk0C;                        // 0C
+    float width;                        // 08  src: GUESS (medium)
+    float height;                        // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415f3850_tex) == 0x10, "Struct_1415f3850_tex layout");
 }
@@ -231,12 +231,12 @@ void StorageSpaceBar::InitLayout() {
     {
         Struct_1415f3850_tex* tex = (Struct_1415f3850_tex*)FindTex(0xB);  // src: GUESS (medium)
         Struct_1415f3850_img* img = (Struct_1415f3850_img*)this->unk58;  // src: GUESS (medium)
-        img->unkB0 = tex;
+        img->texture = tex;
         float w = 50.0f;  // src: GUESS (low)
         float h = 50.0f;  // src: GUESS (low)
         if (tex) {
-            h = tex->unk0C;
-            w = tex->unk08;
+            h = tex->height;
+            w = tex->width;
         }
         Rect4 rect = {0.0f, 0.0f, w, h};  // src: GUESS (low)
         (*(void (**)(void*, Rect4*))(*(char**)img + 0x40))(img, &rect);
@@ -249,8 +249,8 @@ void StorageSpaceBar::InitLayout() {
         float w = 50.0f;  // src: GUESS (low)
         float h = 50.0f;  // src: GUESS (low)
         if (tex) {
-            h = tex->unk0C;
-            w = tex->unk08;
+            h = tex->height;
+            w = tex->width;
         }
         Rect4 rect = {0.0f, 0.0f, w, h};  // src: GUESS (low)
         img->vf8(&rect);
@@ -263,8 +263,8 @@ void StorageSpaceBar::InitLayout() {
         float w = 50.0f;  // src: GUESS (low)
         float h = 50.0f;  // src: GUESS (low)
         if (tex) {
-            h = tex->unk0C;
-            w = tex->unk08;
+            h = tex->height;
+            w = tex->width;
         }
         Rect4 rect = {0.0f, 0.0f, w, h};  // src: GUESS (low)
         img->vf8(&rect);

@@ -15,7 +15,7 @@ namespace {
 // Struct_141182f20_unk18: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141182f20_unk18 {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* movieDef;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141182f20_unk18) == 0x10, "Struct_141182f20_unk18 layout");
 }
@@ -24,7 +24,7 @@ namespace {
 // Struct_141182f20_log1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141182f20_log1 {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char log[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141182f20_log1) == 0x20, "Struct_141182f20_log1 layout");
 }
@@ -48,9 +48,9 @@ namespace {
 // Struct_141182f20_dst: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141182f20_dst {
     unsigned char _pad_0[0x38];
-    float unk38;  // 38
+    float transX;  // 38  src: GUESS (medium)
     unsigned char _pad_3C[0x8];
-    float unk44;  // 44
+    float transY;  // 44  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141182f20_dst) == 0x48, "Struct_141182f20_dst layout");
 }
@@ -59,7 +59,7 @@ namespace {
 // Struct_141182f20_elem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141182f20_elem {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* imageShape;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141182f20_elem) == 0x18, "Struct_141182f20_elem layout");
 }
@@ -68,7 +68,7 @@ namespace {
 // Struct_141182f20_imgInfo: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141182f20_imgInfo {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int refCount;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_141182f20_imgInfo) == 0x10, "Struct_141182f20_imgInfo layout");
@@ -77,7 +77,7 @@ static_assert(sizeof(Struct_141182f20_imgInfo) == 0x10, "Struct_141182f20_imgInf
 namespace {
 // Struct_141182f20_entries: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141182f20_entries {
-    unsigned long long unk00;           // 00
+    unsigned long long items;           // 00  src: GUESS (medium)
     unsigned long long count;           // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141182f20_entries) == 0x10, "Struct_141182f20_entries layout");
@@ -87,11 +87,11 @@ namespace {
 // Struct_141182f20_allocRes: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141182f20_allocRes {
     void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int refCount;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     unsigned long long unk10;           // 10
-    Struct_141182f20_imgInfo* unk18;    // 18
-    unsigned char unk20[0x10];          // 20  src: SHAPE (embedded object: address only)
+    Struct_141182f20_imgInfo* imageInfo;    // 18  src: GUESS (medium)
+    unsigned char resourceKey[0x10];          // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned int unk30;                 // 30
     unsigned char _pad_34[0x4];
 };
@@ -141,7 +141,7 @@ extern "C" void sub_141182f20(Struct_140e4b740* self /* src: GUESS (medium) */, 
     char* stateBag = (char*)&taskState->unk10;
     uint64_t count = entries->count;
     RefObj* imgLoader = nullptr;
-    GFxMovieDefImpl* movieDef = (GFxMovieDefImpl*)((Struct_141182f20_unk18*)taskState->unk18)->unk08;
+    GFxMovieDefImpl* movieDef = (GFxMovieDefImpl*)((Struct_141182f20_unk18*)taskState->unk18)->movieDef;
 
     RefObj* tmpC = (*(RefObj * (**)(char*, unsigned int))(*(char**)stateBag + 0x18))(stateBag, 0xC);
     if (tmpC) {
@@ -169,7 +169,7 @@ extern "C" void sub_141182f20(Struct_140e4b740* self /* src: GUESS (medium) */, 
         uint64_t offset = 0;
         do {
             bool loadedFromDef = false;
-            uint64_t base = entries->unk00;
+            uint64_t base = entries->items;
             Struct_141182f20_imgRes* imgRes = nullptr;
             Struct_140cfea00* strPtr = (Struct_140cfea00*)(base + offset + 8);
 
@@ -200,7 +200,7 @@ extern "C" void sub_141182f20(Struct_140e4b740* self /* src: GUESS (medium) */, 
                     if (!imgLoader) {
                         RefObj* log1 = (*(RefObj * (**)(char*, unsigned int))(*(char**)stateBag + 0x18))(stateBag, 4);
                         GFxLogBase_GFxLog_LogScriptWarning(
-                            ((Struct_141182f20_log1*)log1)->unk18,
+                            ((Struct_141182f20_log1*)log1)->log,
                             "GFxDrawText::ProcessImageTags - No GFxImageLoader found for loading '%s'\n",
                             url);
                         if (log1)
@@ -215,16 +215,16 @@ extern "C" void sub_141182f20(Struct_140e4b740* self /* src: GUESS (medium) */, 
                     if (allocRes) {
                         allocRes->unk10 = 0;
                         allocRes->unk00 = vtbl_141a2b938;
-                        allocRes->unk08 = 1;
+                        allocRes->refCount = 1;
                         allocRes->unk00 = vtbl_141a3be78;
-                        allocRes->unk18 = 0;
-                        GFxResourceKey_ctor_06980((char*)&allocRes->unk20);
+                        allocRes->imageInfo = 0;
+                        GFxResourceKey_ctor_06980((char*)&allocRes->resourceKey);
                         if (imgInfo)
-                            ++imgInfo->unk08;
-                        Struct_141182f20_imgInfo* oldInfo = allocRes->unk18;
+                            ++imgInfo->refCount;
+                        Struct_141182f20_imgInfo* oldInfo = allocRes->imageInfo;
                         if (oldInfo)
                             GRefCountNTSImpl_Release(oldInfo);
-                        allocRes->unk18 = imgInfo;
+                        allocRes->imageInfo = imgInfo;
                         allocRes->unk30 = 1;
                     } else {
                         imgRes = nullptr;
@@ -262,10 +262,10 @@ extern "C" void sub_141182f20(Struct_140e4b740* self /* src: GUESS (medium) */, 
             Struct_141182f20_elem* elem = (Struct_141182f20_elem*)*(char**)(base + offset);
             if (imgDesc)
                 GFxResource_AddRef_26370(imgDesc);
-            void* oldDesc = elem->unk10;
+            void* oldDesc = elem->imageShape;
             if (oldDesc)
                 GFxResource_Release_2b2b0(oldDesc);
-            elem->unk10 = imgDesc;
+            elem->imageShape = imgDesc;
 
             int rect[4];
             void* imgBase = imgRes->imgBase;
@@ -290,8 +290,8 @@ extern "C" void sub_141182f20(Struct_140e4b740* self /* src: GUESS (medium) */, 
             float scaleY = targetH / origH;
 
             Struct_141182f20_dst* dst = (Struct_141182f20_dst*)*(char**)(base + offset);
-            dst->unk38 = dst->unk38 + 0.0f;
-            dst->unk44 = dst->unk44 - ((origH - 20.0f) + baseLineY);
+            dst->transX = dst->transX + 0.0f;
+            dst->transY = dst->transY - ((origH - 20.0f) + baseLineY);
 
             float* m = *(float**)(base + offset);
             float scaledA = scaleX * m[12];
@@ -317,7 +317,7 @@ extern "C" void sub_141182f20(Struct_140e4b740* self /* src: GUESS (medium) */, 
             const char* url2 = (const char*)((strPtr->unk00 & ~3ULL) + 0xC);
             RefObj* log2 = (*(RefObj * (**)(char*, unsigned int))(*(char**)stateBag + 0x18))(stateBag, 4);
             GFxLogBase_GFxLog_LogScriptWarning(
-                ((Struct_141182f20_log1*)log2)->unk18,
+                ((Struct_141182f20_log1*)log2)->log,
                 "GFxDrawText::ProcessImageTags - Unable to load '%s'\n",
                 url2);
             if (log2)

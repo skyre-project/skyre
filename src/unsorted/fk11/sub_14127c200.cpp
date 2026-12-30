@@ -13,7 +13,7 @@ namespace {
 // Struct_14127c200_g: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14127c200_g {
     unsigned char _pad_0[0xA];
-    unsigned char unk0A;  // 0A
+    unsigned char isEnabled;  // 0A  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14127c200_g) == 0xB, "Struct_14127c200_g layout");
 }
@@ -22,7 +22,7 @@ namespace {
 // Struct_14127c200_req_base_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14127c200_req_base_2 {
     unsigned char _pad_0[0x359];
-    unsigned char unk359;  // 359
+    unsigned char hasValue;  // 359  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14127c200_req_base_2) == 0x35A, "Struct_14127c200_req_base_2 layout");
 }
@@ -31,13 +31,13 @@ namespace {
 // Struct_14127c200_cb_buf: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14127c200_cb_buf {
     void* unk00;                        // 00
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* callbackContext;                        // 08  src: GUESS (low)
+    void* destroyContext;                        // 10  src: GUESS (low)
     void* unk18;                        // 18
     unsigned char _pad_20[0x58];
     unsigned long long unk78;           // 78
-    unsigned long long unk80;           // 80
-    unsigned long long unk88;           // 88
+    unsigned long long extraContext;           // 80  src: GUESS (low)
+    unsigned long long destroyExtra;           // 88  src: GUESS (low)
     unsigned long long unk90;           // 90
     unsigned long long unk98;           // 98
     unsigned char _pad_A0[0x8];
@@ -58,7 +58,7 @@ namespace {
 // Struct_14127c200_v10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14127c200_v10 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;           // 08
+    unsigned long long length;           // 08  src: GUESS (low)
     unsigned char unk10;                // 10
     unsigned char _pad_11[0x7];
 };
@@ -68,7 +68,7 @@ static_assert(sizeof(Struct_14127c200_v10) == 0x18, "Struct_14127c200_v10 layout
 namespace {
 // Struct_14127c200_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14127c200_a2 {
-    void* unk00;  // 00
+    void* items;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
@@ -80,7 +80,7 @@ namespace {
 // Struct_14127c200_a3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14127c200_a3 {
     unsigned char _pad_0[0x38];
-    unsigned long long unk38;  // 38
+    unsigned long long implementation;  // 38  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14127c200_a3) == 0x40, "Struct_14127c200_a3 layout");
 }
@@ -100,18 +100,18 @@ struct Struct_14127c200_req_base {
     unsigned long long count;           // 30  src: GUESS (low)
     unsigned char unk38;                // 38
     unsigned char _pad_39[0x7];
-    unsigned char unk40[0x8];           // 40
+    unsigned char name[0x8];           // 40  src: GUESS (medium)
     unsigned long long unk48;           // 48
     unsigned char unk50;                // 50
     unsigned char _pad_51[0xFF];
-    unsigned char unk150;  // 150
+    unsigned char hasName;  // 150  src: GUESS (medium)
     unsigned char _pad_151[0x15F];
     long long unk2B0;  // 2B0
     unsigned char _pad_2B8[0xA0];
     unsigned short unk358;  // 358
     unsigned char _pad_35A[0x6];
     unsigned char _pad_360[0x40];
-    unsigned char unk3A0[0x1];  // 3A0 only its address is used: extent unknown
+    unsigned char itemIds[0x1];  // 3A0 only its address is used: extent unknown  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14127c200_req_base) == 0x3A8, "Struct_14127c200_req_base layout");
 }
@@ -219,23 +219,23 @@ extern "C" uint64_t sub_14127c200(u64 a1, Struct_14127c200_a2* request /* src: G
     uint64_t resultHandle = ~0ULL;
 
     Struct_14127c200_g* g = (Struct_14127c200_g*)g_pBSPlatform_BSBethesdaPlatform;
-    if (!g || !g->unk0A || request->count == 0)
+    if (!g || !g->isEnabled || request->count == 0)
         return resultHandle;
 
     ReqObj req;
     Struct_14127c200_req_base* req_base = (Struct_14127c200_req_base*)req.data;
 
     uint64_t nameText = sub_1412b4b20();
-    if (req_base->unk150) {
-        Struct_14127c200_v10* optionalName = (Struct_14127c200_v10*)bnet_Optional_value_84170((char*)&req_base->unk40);
-        optionalName->unk08 = 0;
+    if (req_base->hasName) {
+        Struct_14127c200_v10* optionalName = (Struct_14127c200_v10*)bnet_Optional_value_84170((char*)&req_base->name);
+        optionalName->length = 0;
         optionalName->unk10 = 0;
         FixedString_Assign_OrWarn_70690((char*)optionalName, (char*)nameText);
     } else {
         req_base->unk48 = 0;
         req_base->unk50 = 0;
-        FixedString_Assign_OrWarn_70690((char*)&req_base->unk40, (char*)nameText);
-        req_base->unk150 = 1;
+        FixedString_Assign_OrWarn_70690((char*)&req_base->name, (char*)nameText);
+        req_base->hasName = 1;
     }
 
     long long temp_val = (long long)(uint64_t)sub_1412e28b0();
@@ -264,10 +264,10 @@ extern "C" uint64_t sub_14127c200(u64 a1, Struct_14127c200_a2* request /* src: G
     fv.v.end = nullptr;
     fv.v.count = 0;
 
-    uint64_t* cur = count ? (uint64_t*)request->unk00 : nullptr;
+    uint64_t* cur = count ? (uint64_t*)request->items : nullptr;
     while (true) {
         uint32_t cur_cnt = request->count;
-        uint64_t* end_ptr = cur_cnt ? ((uint64_t*)request->unk00 + cur_cnt) : nullptr;
+        uint64_t* end_ptr = cur_cnt ? ((uint64_t*)request->items + cur_cnt) : nullptr;
         if (cur == end_ptr)
             break;
 
@@ -337,7 +337,7 @@ extern "C" uint64_t sub_14127c200(u64 a1, Struct_14127c200_a2* request /* src: G
         }
     }
 
-    Vec64* dst_vec = (Vec64*)&req_base->unk3A0;
+    Vec64* dst_vec = (Vec64*)&req_base->itemIds;
     uint64_t* d_last = dst_vec->last;
     if (dst_vec->first != d_last)
         d_last = dst_vec->first;
@@ -352,7 +352,7 @@ extern "C" uint64_t sub_14127c200(u64 a1, Struct_14127c200_a2* request /* src: G
     }
     dst_vec->count = copied_cnt;
 
-    if (((Struct_14127c200_req_base_2*)req_base)->unk359) {
+    if (((Struct_14127c200_req_base_2*)req_base)->hasValue) {
         *(uint8_t*)bnet_Optional_value_841e0((char*)&req_base->unk358) = 1;
     } else {
         req_base->unk358 = 0x101;
@@ -360,11 +360,11 @@ extern "C" uint64_t sub_14127c200(u64 a1, Struct_14127c200_a2* request /* src: G
 
     char cb_buf[0x4D0];
     ((Struct_14127c200_cb_buf*)cb_buf)->unk18 = vtbl_141ad1c88;
-    ((Struct_14127c200_cb_buf*)cb_buf)->unk08 = cb_buf + 0x18;
-    ((Struct_14127c200_cb_buf*)cb_buf)->unk10 = (void*)&DestroyObject_84e70;
+    ((Struct_14127c200_cb_buf*)cb_buf)->callbackContext = cb_buf + 0x18;
+    ((Struct_14127c200_cb_buf*)cb_buf)->destroyContext = (void*)&DestroyObject_84e70;
     ((Struct_14127c200_cb_buf*)cb_buf)->unk78 = ~0ULL;
-    ((Struct_14127c200_cb_buf*)cb_buf)->unk80 = 0;
-    ((Struct_14127c200_cb_buf*)cb_buf)->unk88 = 0;
+    ((Struct_14127c200_cb_buf*)cb_buf)->extraContext = 0;
+    ((Struct_14127c200_cb_buf*)cb_buf)->destroyExtra = 0;
     ((Struct_14127c200_cb_buf*)cb_buf)->unk90 = 0;
     ((Struct_14127c200_cb_buf*)cb_buf)->unk98 = ~0ULL;
     ((Struct_14127c200_cb_buf*)cb_buf)->unkA8 = 0;
@@ -381,13 +381,13 @@ extern "C" uint64_t sub_14127c200(u64 a1, Struct_14127c200_a2* request /* src: G
 
     void (*fn1)(uint64_t) = *(void (**)(uint64_t))(cb_buf + 0x88);
     if (fn1)
-        fn1(((Struct_14127c200_cb_buf*)cb_buf)->unk80);
-    ((Struct_14127c200_cb_buf*)cb_buf)->unk80 = 0;
+        fn1(((Struct_14127c200_cb_buf*)cb_buf)->extraContext);
+    ((Struct_14127c200_cb_buf*)cb_buf)->extraContext = 0;
 
     void (*fn2)(void*) = *(void (**)(void*))(cb_buf + 0x10);
     if (fn2)
-        fn2(((Struct_14127c200_cb_buf*)cb_buf)->unk08);
-    ((Struct_14127c200_cb_buf*)cb_buf)->unk08 = nullptr;
+        fn2(((Struct_14127c200_cb_buf*)cb_buf)->callbackContext);
+    ((Struct_14127c200_cb_buf*)cb_buf)->callbackContext = nullptr;
 
     resultHandle = res.handle;
     if (resultHandle != ~0ULL) {
@@ -399,19 +399,19 @@ extern "C" uint64_t sub_14127c200(u64 a1, Struct_14127c200_a2* request /* src: G
             BSAsyncRequestBase_ctor((void**)mem, (void**)&res);
             *mem = (uint64_t)vtbl_141ad1920;
             Struct_14127c200_a3* dst_fn = (Struct_14127c200_a3*)(mem + 9);
-            dst_fn->unk38 = 0;
-            uint64_t src_fn = callback->unk38;
+            dst_fn->implementation = 0;
+            uint64_t src_fn = callback->implementation;
             if (src_fn) {
                 if (src_fn != (uint64_t)callback) {
-                    dst_fn->unk38 = src_fn;
-                    callback->unk38 = 0;
+                    dst_fn->implementation = src_fn;
+                    callback->implementation = 0;
                 } else {
-                    dst_fn->unk38 = (*(uint64_t (**)(uint64_t, uint64_t*))(*(uint64_t*)src_fn + 8))(src_fn, (uint64_t*)dst_fn);
-                    uint64_t src_fn2 = callback->unk38;
+                    dst_fn->implementation = (*(uint64_t (**)(uint64_t, uint64_t*))(*(uint64_t*)src_fn + 8))(src_fn, (uint64_t*)dst_fn);
+                    uint64_t src_fn2 = callback->implementation;
                     if (src_fn2) {
                         bool ne = (src_fn2 != (uint64_t)callback);
                         (*(void (**)(uint64_t, bool))(*(uint64_t*)src_fn2 + 0x20))(src_fn2, ne);
-                        callback->unk38 = 0;
+                        callback->implementation = 0;
                     }
                 }
             }

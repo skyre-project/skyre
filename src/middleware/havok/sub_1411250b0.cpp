@@ -9,17 +9,17 @@ namespace {
 // Struct_1411250b0_unk20: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1411250b0_unk20 {
     unsigned char _pad_0[0x10];
-    float unk10;  // 10
+    float tolerance;  // 10  src: GUESS (low)
 };
 }
 
 namespace {
 // Struct_1411250b0_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411250b0_cur {
-    void* unk00;                        // 00
+    void* name;                        // 00  src: GUESS (medium)
     unsigned int tsc;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char nextCommand[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1411250b0_cur) == 0x18, "Struct_1411250b0_cur layout");
 }
@@ -27,10 +27,10 @@ static_assert(sizeof(Struct_1411250b0_cur) == 0x18, "Struct_1411250b0_cur layout
 namespace {
 // Struct_1411250b0_cur2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411250b0_cur2 {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* name;                        // 00  src: GUESS (medium)
+    unsigned int timestamp;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char nextCommand[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1411250b0_cur2) == 0x18, "Struct_1411250b0_cur2 layout");
 }
@@ -39,15 +39,15 @@ namespace {
 // Struct_1411250b0_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411250b0_a2 {
     unsigned char _pad_0[0x20];
-    void* unk20;  // 20
+    void* input;  // 20  src: GUESS (medium)
     unsigned char _pad_28[0x8];
-    void* unk30;                        // 30
-    void* unk38;                        // 38
+    void* broadPhase;                        // 30  src: GUESS (medium)
+    void* aabbTree;                        // 38  src: GUESS (medium)
     void* aabbQuery;                        // 40  src: GUESS (low)
     float maxDistance;                        // 48  src: GUESS (medium)
     unsigned char _pad_4C[0x4];
     void* entries;                        // 50  src: GUESS (low)
-    int unk58;                          // 58
+    int entryCount;                          // 58  src: GUESS (medium)
     unsigned char _pad_5C[0x4];
 };
 static_assert(sizeof(Struct_1411250b0_a2) == 0x60, "Struct_1411250b0_a2 layout");
@@ -98,9 +98,9 @@ namespace {
 // Struct_1411250b0_tls: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411250b0_tls {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long streamCurrent;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long streamEnd;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411250b0_tls) == 0x20, "Struct_1411250b0_tls layout");
 }
@@ -109,9 +109,9 @@ namespace {
 // Struct_1411250b0_tls2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411250b0_tls2 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long streamCurrent;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long streamEnd;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411250b0_tls2) == 0x20, "Struct_1411250b0_tls2 layout");
 }
@@ -186,18 +186,18 @@ struct JobEntry {
 struct Opaque_1411250b0_lpCriticalSection;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 extern "C" unsigned int sub_1411250b0(Opaque_1411250b0_lpCriticalSection* lpCriticalSection, Struct_1411250b0_a2* queryJob /* src: GUESS (medium) */) {
     Struct_1411250b0_tls* tls = (Struct_1411250b0_tls*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_1411250b0_cur* cur = (Struct_1411250b0_cur*)tls->unk08;
-    if ((uint64_t)cur < tls->unk18) {
-        cur->unk00 = str_TtCollQueryWorldGetClosestPoints;
+    Struct_1411250b0_cur* cur = (Struct_1411250b0_cur*)tls->streamCurrent;
+    if ((uint64_t)cur < tls->streamEnd) {
+        cur->name = str_TtCollQueryWorldGetClosestPoints;
         uint64_t tsc = __rdtsc();
         cur->tsc = tsc;
-        tls->unk08 = (uint64_t)&cur->unk10;
+        tls->streamCurrent = (uint64_t)&cur->nextCommand;
     }
 
-    Struct_1411250b0_input* input = (Struct_1411250b0_input*)queryJob->unk20;
-    void* broadphase0 = queryJob->unk30;
+    Struct_1411250b0_input* input = (Struct_1411250b0_input*)queryJob->input;
+    void* broadphase0 = queryJob->broadPhase;
     int idx = 0;
-    __m128* broadphase1 = (__m128*)queryJob->unk38;
+    __m128* broadphase1 = (__m128*)queryJob->aabbTree;
 
     FixedBufferCollector fixedCol;
     __m128 aabb[2];
@@ -231,7 +231,7 @@ extern "C" unsigned int sub_1411250b0(Opaque_1411250b0_lpCriticalSection* lpCrit
 
     AabbQuery* aabbQuery = (AabbQuery*)queryJob->aabbQuery;
 
-    if (queryJob->unk58 > 0) {
+    if (queryJob->entryCount > 0) {
         float scale = kFloat_0p5_copy3;
         do {
             JobEntry* entries = (JobEntry*)queryJob->entries;
@@ -246,7 +246,7 @@ extern "C" unsigned int sub_1411250b0(Opaque_1411250b0_lpCriticalSection* lpCrit
             Struct_1411250b0_col* col = (Struct_1411250b0_col*)entry->collidable;
             Struct_1411250b0_shape* shape = (Struct_1411250b0_shape*)col->shape;
             void* motion = col->motion;
-            float tolerance = queryJob->maxDistance - (((Struct_1411250b0_unk20*)queryJob->unk20)->unk10 * scale);
+            float tolerance = queryJob->maxDistance - (((Struct_1411250b0_unk20*)queryJob->input)->tolerance * scale);
 
             (*(void (**)(void*, void*, float, __m128*))(shape->unk00 + 0x38))(
                 shape, motion, tolerance, aabb);
@@ -268,16 +268,16 @@ extern "C" unsigned int sub_1411250b0(Opaque_1411250b0_lpCriticalSection* lpCrit
 
             entry->numResults = fixedCol.numPoints;
             ++idx;
-        } while (idx < queryJob->unk58);
+        } while (idx < queryJob->entryCount);
     }
 
     Struct_1411250b0_tls2* tls2 = (Struct_1411250b0_tls2*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_1411250b0_cur2* cur2 = (Struct_1411250b0_cur2*)tls2->unk08;
-    if ((uint64_t)cur2 < tls2->unk18) {
-        cur2->unk00 = str_Et;
+    Struct_1411250b0_cur2* cur2 = (Struct_1411250b0_cur2*)tls2->streamCurrent;
+    if ((uint64_t)cur2 < tls2->streamEnd) {
+        cur2->name = str_Et;
         uint64_t tsc2 = __rdtsc();
-        cur2->unk08 = tsc2;
-        tls2->unk08 = (uint64_t)&cur2->unk10;
+        cur2->timestamp = tsc2;
+        tls2->streamCurrent = (uint64_t)&cur2->nextCommand;
     }
 
     return hkJobQueue_finishJobAndGetNextJob(lpCriticalSection, (unsigned char*)queryJob, queryJob, 0);

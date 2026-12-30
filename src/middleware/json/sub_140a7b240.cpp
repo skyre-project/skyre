@@ -7,7 +7,7 @@ namespace {
 // Struct_140a7b240_a1_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140a7b240_a1_2 {
     unsigned char _pad_0[0xBC];
-    unsigned char unkBC[0x4];  // BC  src: SHAPE (embedded object: address only)
+    unsigned char features[0x4];  // BC  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a7b240_a1_2) == 0xC0, "Struct_140a7b240_a1_2 layout");
 }
@@ -15,7 +15,7 @@ static_assert(sizeof(Struct_140a7b240_a1_2) == 0xC0, "Struct_140a7b240_a1_2 layo
 namespace {
 // Struct_140a7b240_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a7b240_a1 {
-    void* unk00;                        // 00
+    void* containerProxy;                        // 00  src: GUESS (low)
     unsigned long long unk08;           // 08
     unsigned long long unk10;           // 10
     unsigned long long unk18;           // 18
@@ -61,15 +61,15 @@ extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 1401
 extern "C" void* sub_140a7b240(Struct_140a7b240_a1* jsonDoc /* src: GUESS (medium) */, Struct_140a7b240_a2* featuresParam /* src: GUESS (medium) */) {
     Struct_140a7b240_a1* json = jsonDoc;
     Struct_140a7b240_a2* features = featuresParam;
-    json->unk00 = 0;
+    json->containerProxy = 0;
     json->unk08 = 0;
     json->unk10 = 0;
     json->unk18 = 0;
     json->unk20 = 0;
     void* memory = MemoryManager_Allocate_0b9f0(0x10);
-    json->unk00 = memory;
+    json->containerProxy = memory;
     _mm_storeu_ps((float*)memory, _mm_setzero_ps());
-    *(void**)json->unk00 = json;
+    *(void**)json->containerProxy = json;
     json->unk28 = 0;
     json->unk30 = 0;
     json->unk38 = 0;
@@ -90,7 +90,7 @@ extern "C" void* sub_140a7b240(Struct_140a7b240_a1* jsonDoc /* src: GUESS (mediu
     json->unkA8 = 0;
     json->unkB0 = 0xF;
     json->unk98 = 0;
-    *(double*)((Struct_140a7b240_a1_2*)json)->unkBC = features->unk00;
+    *(double*)((Struct_140a7b240_a1_2*)json)->features = features->unk00;
     json->unkC4 = features->unk08;
     json->unkC8 = 0;
     return json;

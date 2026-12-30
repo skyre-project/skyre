@@ -15,7 +15,7 @@ namespace {
 // Struct_140e0a7e0_obj78: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e0a7e0_obj78 {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+    unsigned char font[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e0a7e0_obj78) == 0x38, "Struct_140e0a7e0_obj78 layout");
 }
@@ -24,7 +24,7 @@ namespace {
 // Struct_140e0a7e0_v30: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e0a7e0_v30 {
     unsigned char _pad_0[0x6];
-    unsigned char unk06;  // 06
+    unsigned char glyphFlags;  // 06  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e0a7e0_v30) == 0x7, "Struct_140e0a7e0_v30 layout");
 }
@@ -36,7 +36,7 @@ namespace {
 // Struct_140e0a7e0_v29: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e0a7e0_v29 {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* font;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e0a7e0_v29) == 0x20, "Struct_140e0a7e0_v29 layout");
 }
@@ -45,7 +45,7 @@ namespace {
 // Struct_140e0a7e0_v47: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e0a7e0_v47 {
     unsigned char _pad_0[0x1E0];
-    void* unk1E0;  // 1E0
+    void* highlighter;  // 1E0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e0a7e0_v47) == 0x1E8, "Struct_140e0a7e0_v47 layout");
 }
@@ -53,7 +53,7 @@ static_assert(sizeof(Struct_140e0a7e0_v47) == 0x1E8, "Struct_140e0a7e0_v47 layou
 namespace {
 // Struct_140e0a7e0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e0a7e0_a1 {
-    unsigned long long unk00;           // 00
+    unsigned long long entries;           // 00  src: GUESS (low)
     unsigned long long count;           // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e0a7e0_a1) == 0x10, "Struct_140e0a7e0_a1 layout");
@@ -63,18 +63,18 @@ namespace {
 // Struct_140e0a7e0_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e0a7e0_a2 {
     unsigned long long unk00;           // 00
-    float unk08;                        // 08
-    float unk0C;                        // 0C
-    float unk10;                        // 10
-    float unk14;                        // 14
-    float unk18;                        // 18
+    float scaleX;                        // 08  src: GUESS (medium)
+    float shearX;                        // 0C  src: GUESS (medium)
+    float translateX;                        // 10  src: GUESS (medium)
+    float shearY;                        // 14  src: GUESS (medium)
+    float scaleY;                        // 18  src: GUESS (medium)
     float baselineY;                        // 1C  src: GUESS (low)
     unsigned char _pad_20[0x18];
-    unsigned long long unk38;           // 38
-    unsigned long long unk40;           // 40
-    float unk48;                        // 48
-    unsigned int unk4C;                 // 4C
-    unsigned char unk50;                // 50
+    unsigned long long font;           // 38  src: GUESS (medium)
+    unsigned long long lineGlyphIndex;           // 40  src: GUESS (medium)
+    float fontSize;                        // 48  src: GUESS (medium)
+    unsigned int color;                 // 4C  src: GUESS (low)
+    unsigned char isSelected;                // 50  src: GUESS (medium)
     unsigned char _pad_51[0x7];
 };
 static_assert(sizeof(Struct_140e0a7e0_a2) == 0x58, "Struct_140e0a7e0_a2 layout");
@@ -83,16 +83,16 @@ static_assert(sizeof(Struct_140e0a7e0_a2) == 0x58, "Struct_140e0a7e0_a2 layout")
 namespace {
 // Struct_140e0a7e0_v21: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e0a7e0_v21 {
-    unsigned int unk00;                 // 00
-    unsigned int unk04;                 // 04
+    unsigned int sizeAndFlags;                 // 00  src: GUESS (low)
+    unsigned int glyphCount;                 // 04  src: GUESS (medium)
     unsigned char _pad_8[0x4];
-    int unk0C;                          // 0C
-    int unk10;                          // 10
+    int offsetX;                          // 0C  src: GUESS (medium)
+    int offsetY;                          // 10  src: GUESS (medium)
     unsigned char _pad_14[0x8];
-    unsigned char unk1C;                // 1C
-    unsigned char unk1D;                // 1D
+    unsigned char shortGlyphCount;                // 1C  src: GUESS (medium)
+    unsigned char shortBaseline;                // 1D  src: GUESS (medium)
     unsigned char _pad_1E[0xA];
-    unsigned short unk28;  // 28
+    unsigned short baseline;  // 28  src: GUESS (medium)
     unsigned char _pad_2A[0x6];
 };
 static_assert(sizeof(Struct_140e0a7e0_v21) == 0x30, "Struct_140e0a7e0_v21 layout");
@@ -158,7 +158,7 @@ extern "C" void sub_140e0a7e0(Struct_140e0a7e0_a1* textDisplay /* src: GUESS (me
     size_t offset = 0;
     do {
         float sum = 0.0f;
-        uintptr_t record = *(uintptr_t*)(textDisplay->unk00 + offset);
+        uintptr_t record = *(uintptr_t*)(textDisplay->entries + offset);
         float* transform = (float*)(record + 0x58);
         float scaleX = transform[0];
         float skewX = transform[1];
@@ -182,23 +182,23 @@ extern "C" void sub_140e0a7e0(Struct_140e0a7e0_a1* textDisplay /* src: GUESS (me
             Struct_140e0a7e0_v21* glyphRecord = (Struct_140e0a7e0_v21*)*(uintptr_t*)(*lineArray + 8 * idx);
             u64 unk40 = 0;
 
-            float f_c = glyphRecord->unk0C;
+            float f_c = glyphRecord->offsetX;
             sum = (f_c < sum) ? f_c : sum;
 
-            uint32_t flags = glyphRecord->unk00 >> 31;
+            uint32_t flags = glyphRecord->sizeAndFlags >> 31;
             int32_t unk1D;
             if ((uint8_t)flags)
-                unk1D = (int8_t)glyphRecord->unk1D;
+                unk1D = (int8_t)glyphRecord->shortBaseline;
             else
-                unk1D = (int16_t)glyphRecord->unk28;
+                unk1D = (int16_t)glyphRecord->baseline;
 
-            float lineX = glyphRecord->unk10 + unk1D;
+            float lineX = glyphRecord->offsetY + unk1D;
 
             uint32_t unk1C;
             if ((uint8_t)flags)
-                unk1C = glyphRecord->unk1C;
+                unk1C = glyphRecord->shortGlyphCount;
             else
-                unk1C = glyphRecord->unk04;
+                unk1C = glyphRecord->glyphCount;
 
             uintptr_t formatOffset = (uint8_t)flags ? 0x1E : 0x2A;
             uint16_t* glyphCursor = (uint16_t*)((uintptr_t)glyphRecord + formatOffset);
@@ -230,19 +230,19 @@ extern "C" void sub_140e0a7e0(Struct_140e0a7e0_a1* textDisplay /* src: GUESS (me
 
             GFxTextLineBuffer_GlyphIterator_UpdateDesc((char*)&iter);
 
-            Struct_140e0a7e0_v29* fontInfo = (Struct_140e0a7e0_v29*)(iter.obj78 ? *(uintptr_t*)((Struct_140e0a7e0_obj78*)iter.obj78)->unk30 : 0);
-            glyphOut->unk38 = (uintptr_t)fontInfo->unk18;
-            glyphOut->unk4C = iter.f68;
+            Struct_140e0a7e0_v29* fontInfo = (Struct_140e0a7e0_v29*)(iter.obj78 ? *(uintptr_t*)((Struct_140e0a7e0_obj78*)iter.obj78)->font : 0);
+            glyphOut->font = (uintptr_t)fontInfo->font;
+            glyphOut->color = iter.f68;
 
             uint16_t* current = iter.cur;
             while (current && current < iter.end) {
                 Struct_140e0a7e0_v30* copy = (Struct_140e0a7e0_v30*)current;
                 if (index >= startIndex && index < endIndex) {
-                    glyphOut->unk40 = unk40;
+                    glyphOut->lineGlyphIndex = unk40;
                     float unk48 = current[2] & 0xFFF;
-                    if ((((Struct_140e0a7e0_v30*)current)->unk06 & 0x10) != 0)
+                    if ((((Struct_140e0a7e0_v30*)current)->glyphFlags & 0x10) != 0)
                         unk48 *= 0.0625f;
-                    glyphOut->unk48 = unk48;
+                    glyphOut->fontSize = unk48;
 
                     Mat2x3 mat;
                     GFxMatrix2D_SetIdentity((unsigned long long*)&mat);
@@ -261,11 +261,11 @@ extern "C" void sub_140e0a7e0(Struct_140e0a7e0_a1* textDisplay /* src: GUESS (me
 
                     float unk10 = mat.m[2] + (originX + sum);
                     float baselineY = mat.m[5] + (originY + lineX);
-                    glyphOut->unk08 = mat.m[0];
-                    glyphOut->unk0C = mat.m[1];
-                    glyphOut->unk14 = mat.m[3];
-                    glyphOut->unk10 = unk10;
-                    glyphOut->unk18 = mat.m[4];
+                    glyphOut->scaleX = mat.m[0];
+                    glyphOut->shearX = mat.m[1];
+                    glyphOut->shearY = mat.m[3];
+                    glyphOut->translateX = unk10;
+                    glyphOut->scaleY = mat.m[4];
                     glyphOut->baselineY = baselineY;
                     mat.m[2] = unk10;
                     mat.m[5] = baselineY;
@@ -274,7 +274,7 @@ extern "C" void sub_140e0a7e0(Struct_140e0a7e0_a1* textDisplay /* src: GUESS (me
                     uint32_t glyphIndex = (glyphCode == 0xFFFF) ? 0xFFFFFFFFu : (uint32_t)glyphCode;
 
                     float bounds_in[4] = {0.0f, 0.0f, 0.0f, 0.0f};
-                    void* font_obj = fontInfo->unk18;
+                    void* font_obj = fontInfo->font;
                     (*(void (**)(void*, uint32_t, float*))(*(uintptr_t*)font_obj + 0x60))(font_obj, glyphIndex, bounds_in);
 
                     float bounds_out[4] = {0.0f, 0.0f, 0.0f, 0.0f};
@@ -292,9 +292,9 @@ extern "C" void sub_140e0a7e0(Struct_140e0a7e0_a1* textDisplay /* src: GUESS (me
                     if (textDisplay->count > 0) {
                         uint64_t highlightOffset = 0;
                         do {
-                            uintptr_t base = textDisplay->unk00;
+                            uintptr_t base = textDisplay->entries;
                             Struct_140e0a7e0_v47* highlightEntry = (Struct_140e0a7e0_v47*)*(uintptr_t*)(base + highlightOffset);
-                            GFxTextHighlighter* sel_obj = (GFxTextHighlighter*)highlightEntry->unk1E0;  // src: GUESS (confidence: low) (read off the code: sel_obj -> GFxTextHighlighter)
+                            GFxTextHighlighter* sel_obj = (GFxTextHighlighter*)highlightEntry->highlighter;  // src: GUESS (confidence: low) (read off the code: sel_obj -> GFxTextHighlighter)
                             if (sel_obj) {
                                 if ((highlightStart <= index && index < highlightStart + *(uint64_t*)(base + highlightOffset + 8)) ||
                                     (highlightStart >= index && highlightStart < highlightEnd)) {
@@ -308,7 +308,7 @@ extern "C" void sub_140e0a7e0(Struct_140e0a7e0_a1* textDisplay /* src: GUESS (me
                                         goto invoke_cb;
                                     }
                                 }
-                                highlightStart += *(uint64_t*)(textDisplay->unk00 + highlightOffset + 8);
+                                highlightStart += *(uint64_t*)(textDisplay->entries + highlightOffset + 8);
                             }
                             ++highlightCount;
                             highlightOffset += 0x10;
@@ -325,14 +325,14 @@ extern "C" void sub_140e0a7e0(Struct_140e0a7e0_a1* textDisplay /* src: GUESS (me
                     }
 
                 invoke_cb:
-                    glyphOut->unk50 = unk50;
+                    glyphOut->isSelected = unk50;
                     (*(void (**)(uintptr_t))((uintptr_t)glyphOut->unk00 + 8))((uintptr_t)glyphOut);
                     current = iter.cur;
                     ++unk40;
                 }
 
                 int32_t advance = ((uint16_t*)copy)[1];
-                if (((copy->unk06 >> 6) & 1) != 0)
+                if (((copy->glyphFlags >> 6) & 1) != 0)
                     advance = -advance;
                 ++index;
                 sum += (float)advance;

@@ -10,7 +10,7 @@ namespace {
 // Struct_14134d980_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14134d980_a1 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;           // 08
+    unsigned long long firstEnd;           // 08  src: GUESS (low)
     unsigned long long unk10;           // 10
     unsigned long long unk18;           // 18
     unsigned char unk20;                // 20
@@ -18,14 +18,14 @@ struct Struct_14134d980_a1 {
     unsigned long long unk50;           // 50
     unsigned char unk58;                // 58
     unsigned char _pad_59[0xFF];
-    unsigned long long unk158;          // 158
-    unsigned long long unk160;          // 160
+    unsigned long long secondBegin;          // 158  src: GUESS (low)
+    unsigned long long secondEnd;          // 160  src: GUESS (low)
     unsigned long long unk168;          // 168
     unsigned long long unk170;          // 170
     unsigned char unk178;               // 178
     unsigned char _pad_179[0x3F];
-    unsigned long long unk1B8;          // 1B8
-    unsigned long long unk1C0;          // 1C0
+    unsigned long long thirdBegin;          // 1B8  src: GUESS (low)
+    unsigned long long thirdEnd;          // 1C0  src: GUESS (low)
     unsigned long long unk1C8;          // 1C8
     unsigned long long unk1D0;          // 1D0
     unsigned char unk1D8;               // 1D8
@@ -86,7 +86,7 @@ struct Struct_14134d980_a1 {
     unsigned long long unk898;          // 898
     unsigned long long unk8A0;          // 8A0
     unsigned char _pad_8A8[0x48];
-    unsigned char unk8F0[0x8];  // 8F0  src: SHAPE (embedded object: address only)
+    unsigned char mediaInfo[0x8];  // 8F0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_8F8[0x5A0];
     unsigned long long unkE98;          // E98
     unsigned long long unkEA0;          // EA0
@@ -106,28 +106,28 @@ extern "C" void bnet_Mods_MediaInfo_ctor(void* p);  // 14134ddb0
 
 extern "C" char* sub_14134d980(Struct_14134d980_a1* self /* src: GUESS (high) */) {
     (*(unsigned long long*)self) = 0;
-    (self->unk08) = 0;
+    (self->firstEnd) = 0;
     (self->unk10) = 0;
     (self->unk18) = 0;
     (self->unk20) = 0;
     _ReadWriteBarrier();
-    (self->unk08) = (*(unsigned long long*)self);
+    (self->firstEnd) = (*(unsigned long long*)self);
     (self->unk50) = 0;
     (self->unk58) = 0;
-    (self->unk158) = 0;
-    (self->unk160) = 0;
+    (self->secondBegin) = 0;
+    (self->secondEnd) = 0;
     (self->unk168) = 0;
     (self->unk170) = 0;
     (self->unk178) = 0;
     _ReadWriteBarrier();
-    (self->unk160) = (self->unk158);
-    (self->unk1B8) = 0;
-    (self->unk1C0) = 0;
+    (self->secondEnd) = (self->secondBegin);
+    (self->thirdBegin) = 0;
+    (self->thirdEnd) = 0;
     (self->unk1C8) = 0;
     (self->unk1D0) = 0;
     (self->unk1D8) = 0;
     _ReadWriteBarrier();
-    (self->unk1C0) = (self->unk1B8);
+    (self->thirdEnd) = (self->thirdBegin);
     (self->unk2D8) = 0;
     (self->unk2E0) = 0;
     (self->unk2E8) = 0;
@@ -181,8 +181,8 @@ extern "C" char* sub_14134d980(Struct_14134d980_a1* self /* src: GUESS (high) */
     (self->unk890) = 0;
     (self->unk898) = 0;
     (self->unk8A0) = 0;
-    memset(&self->unk8F0, 0, 0x5A8);
-    bnet_Mods_MediaInfo_ctor(&self->unk8F0);
+    memset(&self->mediaInfo, 0, 0x5A8);
+    bnet_Mods_MediaInfo_ctor(&self->mediaInfo);
     (self->unkE98) = 0;
     (self->unkEA0) = 0;
     (self->unkEA8) = 0;

@@ -12,15 +12,15 @@ namespace {
 // Struct_14086bbd0_unk28_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14086bbd0_unk28_h {
     unsigned char _pad_0[0x6];
-    unsigned char unk06[0x8];  // 06
+    unsigned char edgeLinks[0x8];  // 06  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_14086bbd0_unk28_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_14086bbd0_unk28_el {
-    unsigned char unk00[0xC];           // 00
-    unsigned int unk0C;                 // 0C
+    unsigned char vertexIndices[0xC];           // 00  src: GUESS (low)
+    unsigned int flags;                 // 0C  src: GUESS (medium)
 };
 }
 
@@ -36,7 +36,7 @@ struct Struct_toward_verts_el {
 namespace {
 // Struct_14086bbd0_unk40_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14086bbd0_unk40_el {
-    unsigned char unk00[0xC];  // 00
+    unsigned char edgeInfo[0xC];  // 00  src: GUESS (medium)
 };
 }
 
@@ -57,9 +57,9 @@ struct Struct_14086bbd0_out {
     unsigned char _pad_A[0x6];
     unsigned int edge;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
-    unsigned int unk18;                 // 18
-    unsigned int unk1C;                 // 1C
-    unsigned int unk20;                 // 20
+    unsigned int positionX;                 // 18  src: GUESS (low)
+    unsigned int positionY;                 // 1C  src: GUESS (low)
+    unsigned int positionZ;                 // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14086bbd0_out) == 0x24, "Struct_14086bbd0_out layout");
 }
@@ -72,9 +72,9 @@ struct Struct_14086bbd0_st {
     unsigned char _pad_A[0x6];
     unsigned int edge;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
-    float unk18;                        // 18
-    float unk1C;                        // 1C
-    float unk20;                        // 20
+    float positionX;                        // 18  src: GUESS (medium)
+    float positionY;                        // 1C  src: GUESS (medium)
+    float positionZ;                        // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14086bbd0_st) == 0x24, "Struct_14086bbd0_st layout");
 }
@@ -82,8 +82,8 @@ static_assert(sizeof(Struct_14086bbd0_st) == 0x24, "Struct_14086bbd0_st layout")
 namespace {
 // Struct_14086bbd0_in: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14086bbd0_in {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long startLocation;                    // 00  src: GUESS (medium)
+    long long targetPosition;                    // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14086bbd0_in) == 0x10, "Struct_14086bbd0_in layout");
 }
@@ -108,7 +108,7 @@ static __forceinline void toward(float* p /* src: GUESS (high) */, BSNavmesh* me
 }
 
 extern "C" char sub_14086bbd0(Struct_14086bbd0_in* in, void*, void*, Struct_14086bbd0_out* out) {
-    Struct_14086bbd0_st* st = (Struct_14086bbd0_st*)in->unk00;  // src: GUESS (high)
+    Struct_14086bbd0_st* st = (Struct_14086bbd0_st*)in->startLocation;  // src: GUESS (high)
     // ONE 0x18 edge record {mesh; u16 poly @8; u32 edge @0x10} (retail rsp0-0x120): sub_1411e0100 reads poly/edge
     // from it through rcx
     struct {
@@ -123,11 +123,11 @@ extern "C" char sub_14086bbd0(Struct_14086bbd0_in* in, void*, void*, Struct_1408
     char ok = mesh != 0;  // src: GUESS (medium)
     if (mesh == 0) return 0;
     float pos[3];  // src: GUESS (high)
-    pos[0] = st->unk18;
-    float* tg = (float*)in->unk08;  // src: GUESS (medium)
+    pos[0] = st->positionX;
+    float* tg = (float*)in->targetPosition;  // src: GUESS (medium)
     unsigned int iter = 0;  // src: GUESS (medium)
-    pos[1] = st->unk1C;
-    pos[2] = st->unk20;
+    pos[1] = st->positionY;
+    pos[2] = st->positionZ;
     float tgt[3];  // src: GUESS (high)
     tgt[0] = tg[0];
     tgt[1] = tg[1];
@@ -137,9 +137,9 @@ extern "C" char sub_14086bbd0(Struct_14086bbd0_in* in, void*, void*, Struct_1408
     unsigned int& edge = cur.edge;  // src: GUESS (high)
     edge = st->edge;
     float start[3];  // src: GUESS (medium)
-    *(unsigned int*)&start[0] = *(long long*)&st->unk18;
-    *(unsigned int*)&start[1] = *(unsigned int*)&st->unk1C;
-    *(unsigned int*)&start[2] = *(long long*)&st->unk20;
+    *(unsigned int*)&start[0] = *(long long*)&st->positionX;
+    *(unsigned int*)&start[1] = *(unsigned int*)&st->positionY;
+    *(unsigned int*)&start[2] = *(long long*)&st->positionZ;
     // ONE 0x18 edge record {mesh; u16 poly @8; u32 edge @0x10} (retail rsp0-0xd8): sub_1411e0100 fills all three
     struct {
         long long mesh;
@@ -168,8 +168,8 @@ extern "C" char sub_14086bbd0(Struct_14086bbd0_in* in, void*, void*, Struct_1408
                 // portal = link record for a crossing edge flagged in the poly's edge mask
                 int* portal = 0;  // src: GUESS (medium)
                 if (edge < 3) {
-                    if ((((Struct_14086bbd0_unk28_el*)((*(long long*)&((BSNavmesh*)mesh)->triangles.data)))[(unsigned long long)poly].unk0C >> (edge & 0x1f) & 1) != 0) {
-                        unsigned short link = ((unsigned short*)((Struct_14086bbd0_unk28_h*)((*(long long*)&((BSNavmesh*)mesh)->triangles.data)))->unk06)[((long long)(int)edge + (unsigned long long)poly * 8)];  // src: GUESS (medium)
+                    if ((((Struct_14086bbd0_unk28_el*)((*(long long*)&((BSNavmesh*)mesh)->triangles.data)))[(unsigned long long)poly].flags >> (edge & 0x1f) & 1) != 0) {
+                        unsigned short link = ((unsigned short*)((Struct_14086bbd0_unk28_h*)((*(long long*)&((BSNavmesh*)mesh)->triangles.data)))->edgeLinks)[((long long)(int)edge + (unsigned long long)poly * 8)];  // src: GUESS (medium)
                         if ((unsigned int)link < ((BSNavmesh*)mesh)->extraEdgeInfo.size) portal = (int*)&((Struct_14086bbd0_unk40_el*)((*(long long*)&((BSNavmesh*)mesh)->extraEdgeInfo.data)))[(unsigned long long)link];
                     }
                 }
@@ -225,15 +225,15 @@ finish:
     *(long long*)out = mesh;
     out->edge = edge;
     out->poly = poly;
-    out->unk18 = *(unsigned int*)&start[0];
-    out->unk20 = *(unsigned int*)&start[2];
-    out->unk1C = *(unsigned int*)&start[1];
+    out->positionX = *(unsigned int*)&start[0];
+    out->positionZ = *(unsigned int*)&start[2];
+    out->positionY = *(unsigned int*)&start[1];
     if (ok == 0) return 0;
     res[0] = tgt[2];
     out->edge = 0xffffffffu;
     BSNavmesh_ComputeTriangleZForLocation(*(long long*)out, *(long long*)&out->poly, &tgt[0], res);
-    *(float*)&out->unk18 = tgt[0];
-    *(float*)&out->unk20 = res[0];
-    *(float*)&out->unk1C = tgt[1];
+    *(float*)&out->positionX = tgt[0];
+    *(float*)&out->positionZ = res[0];
+    *(float*)&out->positionY = tgt[1];
     return ok;
 }

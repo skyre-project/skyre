@@ -37,9 +37,9 @@ struct TESDataHandler;
 namespace {
 // Struct_1402143a0_v21: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402143a0_v21 {
-    int unk00;  // 00
+    int formID;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    long long unk08;  // 08
+    long long next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402143a0_v21) == 0x10, "Struct_1402143a0_v21 layout");
 }
@@ -60,7 +60,7 @@ namespace {
 // Struct_1402143a0_j: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402143a0_j {
     unsigned char _pad_0[0x8];
-    Struct_1402143a0_j* unk08;  // 08
+    Struct_1402143a0_j* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402143a0_j) == 0x10, "Struct_1402143a0_j layout");
 }
@@ -78,9 +78,9 @@ namespace {
 // Struct_1402143a0_extra: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402143a0_extra {
     unsigned char _pad_0[0x20];
-    long long unk20;  // 20
+    long long handleRef;  // 20  src: GUESS (medium)
     unsigned char _pad_28[0x18];
-    Struct_1402143a0_unk40* unk40;  // 40
+    Struct_1402143a0_unk40* baseObject;  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402143a0_extra) == 0x48, "Struct_1402143a0_extra layout");
 }
@@ -101,10 +101,10 @@ namespace {
 // Struct_1402143a0_v38: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402143a0_v38 {
     unsigned char _pad_0[0x148];
-    long long unk148;  // 148
+    long long vertexDesc;  // 148  src: GUESS (medium)
     unsigned char _pad_150[0x8];
-    unsigned short unk158;              // 158
-    unsigned short unk15A;              // 15A
+    unsigned short triangleCount;              // 158  src: GUESS (low)
+    unsigned short vertexCount;              // 15A  src: GUESS (medium)
     unsigned char _pad_15C[0x4];
 };
 static_assert(sizeof(Struct_1402143a0_v38) == 0x160, "Struct_1402143a0_v38 layout");
@@ -115,13 +115,13 @@ namespace {
 struct Struct_1402143a0_base {
     long long unk00;  // 00
     unsigned char _pad_8[0x8];
-    void* unk10;  // 10
+    void* name;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0xE0];
-    Struct_1402143a0_extra* unkF8;  // F8
+    Struct_1402143a0_extra* ownerRef;  // F8  src: GUESS (low)
     unsigned char _pad_100[0x18];
-    long long unk118;  // 118
+    long long children;  // 118  src: GUESS (medium)
     unsigned char _pad_120[0x2];
-    unsigned short unk122;  // 122
+    unsigned short childCount;  // 122  src: GUESS (medium)
     unsigned char _pad_124[0x4];
 };
 static_assert(sizeof(Struct_1402143a0_base) == 0x128, "Struct_1402143a0_base layout");
@@ -226,8 +226,8 @@ extern "C" int sub_1402143a0(Struct_140214180* ctx /* src: GUESS (low) */, long 
     model: {
         Struct_1402143a0_v38* modelInfo = (Struct_1402143a0_v38*)(*(long long (**)(long long))(skinObj->unk00 + 0x48))((long long)skinObj);
         if (modelInfo) {
-            stats[7] += modelInfo->unk158;
-            stats[9] += modelInfo->unk15A * ((4 * (unsigned char)modelInfo->unk148) & 0x3C);
+            stats[7] += modelInfo->triangleCount;
+            stats[9] += modelInfo->vertexCount * ((4 * (unsigned char)modelInfo->vertexDesc) & 0x3C);
         }
     }
     tail: {
@@ -244,10 +244,10 @@ extern "C" int sub_1402143a0(Struct_140214180* ctx /* src: GUESS (low) */, long 
     }
 
     {
-        const char* nm = (const char*)base->unk10;
+        const char* nm = (const char*)base->name;
         if (nm && _strnicmp(nm, "FurnitureMarker", 0xF) == 0)
             return 0;
-        nm = (const char*)base->unk10;
+        nm = (const char*)base->name;
         if (nm && _strnicmp(nm, "AnimInteractionMarker", 0x15) == 0)
             return 0;
     }
@@ -277,37 +277,37 @@ extern "C" int sub_1402143a0(Struct_140214180* ctx /* src: GUESS (low) */, long 
     childOffset = 0;
     if (!result)
         goto recurse;
-    extra = base->unkF8;
+    extra = base->ownerRef;
     if (extra) {
         _InterlockedIncrement((volatile long*)((long long)extra + 0x28));
-        TESObject* markerObj = (TESObject*)extra->unk40;
+        TESObject* markerObj = (TESObject*)extra->baseObject;
         if (!markerObj || !markerObj->IsMarker()) {
             ++*stats;
             if (TESObjectREFR_HasTimeControllers(node)) {
                 ++stats[2];
                 Struct_1402143a0_v21* listHead = (Struct_1402143a0_v21*)&g_TESForm_InitializeWithItems_data;
                 int* probeNode = &g_TESForm_InitializeWithItems_data;
-                while (*probeNode != extra->unk40->unk14) {
+                while (*probeNode != extra->baseObject->unk14) {
                     probeNode = *(int**)((long long*)probeNode + 1);
                     if (!probeNode) {
                         ++stats[3];
-                        int key = extra->unk40->unk14;
+                        int key = extra->baseObject->unk14;
                         if (key) {
-                            for (Struct_1402143a0_j* j = (Struct_1402143a0_j*)g_pListNode; j; j = j->unk08)
+                            for (Struct_1402143a0_j* j = (Struct_1402143a0_j*)g_pListNode; j; j = j->next)
                                 listHead = (Struct_1402143a0_v21*)j;
-                            if (listHead->unk00) {
+                            if (listHead->formID) {
                                 if (MemoryManager_Instance_uiinitFence != 2)
                                     MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
                                 Struct_1402143a0_v21* node2 = (Struct_1402143a0_v21*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);
                                 if (node2) {
-                                    node2->unk00 = key;
-                                    node2->unk08 = 0;
-                                    listHead->unk08 = (long long)node2;
+                                    node2->formID = key;
+                                    node2->next = 0;
+                                    listHead->next = (long long)node2;
                                 } else {
-                                    listHead->unk08 = 0;
+                                    listHead->next = 0;
                                 }
                             } else {
-                                listHead->unk00 = key;
+                                listHead->formID = key;
                             }
                         }
                         break;
@@ -315,7 +315,7 @@ extern "C" int sub_1402143a0(Struct_140214180* ctx /* src: GUESS (low) */, long 
                 }
                 flagged = 0;
             }
-            TESObject* ent = (TESObject*)extra->unk40;
+            TESObject* ent = (TESObject*)extra->baseObject;
             if ((unsigned char)(ent->formType - 0x2B) <= 1u) {
                 ++stats[1];
                 flagged = 1;
@@ -342,16 +342,16 @@ extern "C" int sub_1402143a0(Struct_140214180* ctx /* src: GUESS (low) */, long 
     }
     if (extra) {
         if (((_InterlockedExchangeAdd((volatile long*)((long long)extra + 0x28), -1) - 1) & 0x3FF) == 0)
-            ((NiRefObject*)&extra->unk20)->DeleteThis();
+            ((NiRefObject*)&extra->handleRef)->DeleteThis();
     }
     if (flagged && !forceRecurse)
         goto end;
 recurse: {
-    unsigned short n = base->unk122;
+    unsigned short n = base->childCount;
     if (n) {
         s64 cnt = n;
         do {
-            sub_1402143a0(ctx, *(long long**)(childOffset + base->unk118), statsOverride, 0, (long long)base);
+            sub_1402143a0(ctx, *(long long**)(childOffset + base->children), statsOverride, 0, (long long)base);
             childOffset += 8;
             --cnt;
         } while (cnt);

@@ -8,9 +8,9 @@
 namespace {
 // Struct_140e96cd0_unkF8_el: the fields this code uses; src: SHAPE (4 accesses, class not known)
 struct Struct_140e96cd0_unkF8_el {
-    signed char unk00;  // 00
+    signed char fillType;  // 00  src: GUESS (medium)
     unsigned char _pad_1[0x7];
-    unsigned int unk08;                 // 08
+    unsigned int color;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x2C];         // 0C
 };
 }
@@ -19,7 +19,7 @@ namespace {
 // Struct_140e96cd0_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e96cd0_a3 {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char indices[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e96cd0_a3) == 0x20, "Struct_140e96cd0_a3 layout");
 }
@@ -28,8 +28,8 @@ namespace {
 // Struct_140e96cd0_a2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e96cd0_a2 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;           // 08
-    void* unk10;                        // 10
+    unsigned long long vertices;           // 08  src: GUESS (medium)
+    void* vertexFormat;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e96cd0_a2) == 0x18, "Struct_140e96cd0_a2 layout");
 }
@@ -38,7 +38,7 @@ namespace {
 // Struct_140e96cd0_rec: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e96cd0_rec {
     unsigned char _pad_0[0x4];
-    float unk04;                        // 04
+    float y;                        // 04  src: GUESS (medium)
     unsigned int flags;                 // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e96cd0_rec) == 0xC, "Struct_140e96cd0_rec layout");
@@ -47,18 +47,18 @@ static_assert(sizeof(Struct_140e96cd0_rec) == 0xC, "Struct_140e96cd0_rec layout"
 namespace {
 // Struct_140e96cd0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e96cd0_a1 {
-    unsigned int unk00;  // 00
+    unsigned int vertexCount;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x14];
-    void* unk18;  // 18
+    void* vertexPages;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x98];
-    unsigned int unkB8;  // B8
+    unsigned int triangleCount;  // B8  src: GUESS (medium)
     unsigned char _pad_BC[0x14];
-    void* unkD0;  // D0
+    void* trianglePages;  // D0  src: GUESS (medium)
     unsigned char _pad_D8[0x20];
-    unsigned long long unkF8;           // F8
-    int unk100;                         // 100
+    unsigned long long fills;           // F8  src: GUESS (medium)
+    int fillCount;                         // 100  src: GUESS (medium)
     unsigned char _pad_104[0x8];
-    unsigned int unk10C;  // 10C
+    unsigned int factorColor;  // 10C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e96cd0_a1) == 0x110, "Struct_140e96cd0_a1 layout");
 }
@@ -67,8 +67,8 @@ namespace {
 // Struct_140e96cd0_info: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e96cd0_info {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;                 // 04
-    void* unk08;                        // 08
+    unsigned int vertexSize;                 // 04  src: GUESS (medium)
+    void* vertexWriter;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e96cd0_info) == 0x10, "Struct_140e96cd0_info layout");
 }
@@ -116,41 +116,41 @@ inline void pushU16(void** v, unsigned short value) {
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char sub_140e96cd0(Struct_140e96cd0_a1* shapeData /* src: GUESS (medium) */, Struct_140e96cd0_a2* vertexArray /* src: GUESS (medium) */, Struct_140e96cd0_a3* indexArray /* src: GUESS (medium) */, float scale /* src: GUESS (medium) */) {
-    GFxVertexArray_Resize((unsigned int*)vertexArray, shapeData->unk00);
-    int type = *(int*)vertexArray->unk10;
-    int styleCount = shapeData->unkF8 ? shapeData->unk100 : 0;
+    GFxVertexArray_Resize((unsigned int*)vertexArray, shapeData->vertexCount);
+    int type = *(int*)vertexArray->vertexFormat;
+    int styleCount = shapeData->fills ? shapeData->fillCount : 0;
     unsigned int i = 0;
-    if (shapeData->unk00) {
+    if (shapeData->vertexCount) {
         do {
-            char* page = ((char**)shapeData->unk18)[i >> 8];
+            char* page = ((char**)shapeData->vertexPages)[i >> 8];
             Struct_140e96cd0_rec* rec = &((Struct_140e96cd0_rec*)page)[(unsigned char)i];
-            Struct_140e96cd0_info* info = (Struct_140e96cd0_info*)*(char**)&vertexArray->unk10;
-            char* ptr = (char*)(vertexArray->unk08) + (unsigned int)(info->unk04 * i);
-            void* obj = info->unk08;
+            Struct_140e96cd0_info* info = (Struct_140e96cd0_info*)*(char**)&vertexArray->vertexFormat;
+            char* ptr = (char*)(vertexArray->vertices) + (unsigned int)(info->vertexSize * i);
+            void* obj = info->vertexWriter;
             Struct_140e96cd0_vt* vt = (Struct_140e96cd0_vt*)*(void***)obj;
-            ((EmitFn)vt->unk08)(obj, ptr, scale * *(float*)rec, scale * rec->unk04, 0);
+            ((EmitFn)vt->unk08)(obj, ptr, scale * *(float*)rec, scale * rec->y, 0);
 
             unsigned int flags = rec->flags;
             unsigned int idx = flags & 0xffffff;
             char hasStyle;
-            if ((int)idx >= styleCount || *(char*)&((Struct_140e96cd0_unkF8_el*)shapeData->unkF8)[idx].unk00 == 0)
+            if ((int)idx >= styleCount || *(char*)&((Struct_140e96cd0_unkF8_el*)shapeData->fills)[idx].fillType == 0)
                 hasStyle = 1;
             else
                 hasStyle = 0;
             if ((int)flags >= 0) {
                 if ((int)idx < styleCount) {
                     if (hasStyle) {
-                        unsigned int w = ((Struct_140e96cd0_unkF8_el*)shapeData->unkF8)[idx].unk08;
+                        unsigned int w = ((Struct_140e96cd0_unkF8_el*)shapeData->fills)[idx].color;
                         ((ColorFn)vt->unk20)(obj, ptr, swapRB(w));
                     }
                 } else {
                     ((ColorFn)vt->unk20)(obj, ptr, 0xffffffffu);
                 }
-                ((ColorFn)vt->unk28)(obj, ptr, shapeData->unk10C | 0xff000000u);
+                ((ColorFn)vt->unk28)(obj, ptr, shapeData->factorColor | 0xff000000u);
             } else if (type == 3) {
                 if ((int)idx < styleCount) {
                     if (hasStyle) {
-                        unsigned int w = ((Struct_140e96cd0_unkF8_el*)shapeData->unkF8)[idx].unk08;
+                        unsigned int w = ((Struct_140e96cd0_unkF8_el*)shapeData->fills)[idx].color;
                         ((ColorFn)vt->unk20)(obj, ptr, swapRB(w) & 0xffffff);
                     }
                 } else {
@@ -159,34 +159,34 @@ extern "C" char sub_140e96cd0(Struct_140e96cd0_a1* shapeData /* src: GUESS (medi
             } else {
                 if ((int)idx >= styleCount) {
                     ((ColorFn)vt->unk20)(obj, ptr, 0xffffffffu);
-                    ((ColorFn)vt->unk28)(obj, ptr, shapeData->unk10C);
+                    ((ColorFn)vt->unk28)(obj, ptr, shapeData->factorColor);
                 } else if (hasStyle) {
-                    unsigned int w = ((Struct_140e96cd0_unkF8_el*)shapeData->unkF8)[idx].unk08;
+                    unsigned int w = ((Struct_140e96cd0_unkF8_el*)shapeData->fills)[idx].color;
                     ((ColorFn)vt->unk20)(obj, ptr, swapRB(w));
-                    ((ColorFn)vt->unk28)(obj, ptr, shapeData->unk10C);
+                    ((ColorFn)vt->unk28)(obj, ptr, shapeData->factorColor);
                 } else {
                     ((ColorFn)vt->unk28)(obj, ptr, 0xffffff);
                 }
             }
             ++i;
-        } while (i < shapeData->unk00);
+        } while (i < shapeData->vertexCount);
     }
 
-    unsigned int n = shapeData->unkB8;
+    unsigned int n = shapeData->triangleCount;
     if (n) {
-        void** out = (void**)&indexArray->unk18;
+        void** out = (void**)&indexArray->indices;
         unsigned int j = 0;
         do {
-            char* page = ((char**)shapeData->unkD0)[j >> 8];
+            char* page = ((char**)shapeData->trianglePages)[j >> 8];
             Struct_140e96cd0_rec* rec = &((Struct_140e96cd0_rec*)page)[(unsigned char)j];
             unsigned short thirdIdx = *(unsigned short*)&rec->flags;
-            unsigned short secondIdx = *(unsigned short*)&rec->unk04;
+            unsigned short secondIdx = *(unsigned short*)&rec->y;
             unsigned short firstIdx = *(unsigned short*)rec;
             pushU16(out, firstIdx);
             pushU16(out, secondIdx);
             pushU16(out, thirdIdx);
             ++j;
-        } while (j < shapeData->unkB8);
+        } while (j < shapeData->triangleCount);
     }
     return 1;
 }

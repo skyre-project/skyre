@@ -10,14 +10,14 @@ namespace {
 // Struct_1411838a0_rec: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1411838a0_rec {
     unsigned char _pad_0[0x4];
-    float unk04;                        // 04
-    float unk08;                        // 08
-    float unk0C;                        // 0C
+    float blurX;                        // 04  src: GUESS (medium)
+    float blurY;                        // 08  src: GUESS (medium)
+    float strength;                        // 0C  src: GUESS (medium)
     unsigned int color;                 // 10  src: GUESS (low)
     unsigned char shadowFlags;                // 14  src: GUESS (medium)
     unsigned char _pad_15[0x3];
-    float unk18;                        // 18
-    float unk1C;                        // 1C
+    float angle;                        // 18  src: GUESS (medium)
+    float distance;                        // 1C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411838a0_rec) == 0x20, "Struct_1411838a0_rec layout");
 }
@@ -127,16 +127,16 @@ extern "C" void sub_1411838a0(GFxDrawTextImpl* self, GFxDrawText__Filter* filter
         do {
             int type = *(int*)rec;  // src: GUESS (high)
             if (type == 1) {
-                st.f.blurX = ToFixed(rec->unk04);
-                st.f.blurY = ToFixed(rec->unk08);
-                st.f.blurStrength = StrengthToFixed(rec->unk0C);
+                st.f.blurX = ToFixed(rec->blurX);
+                st.f.blurY = ToFixed(rec->blurY);
+                st.f.blurStrength = StrengthToFixed(rec->strength);
             } else if (type == 2) {
                 st.f.shadowFlags = rec->shadowFlags;
-                float dist = rec->unk1C * 20.0f;  // src: GUESS (medium)
-                st.f.shadowBlurX = ToFixed(rec->unk04);
-                st.f.shadowBlurY = ToFixed(rec->unk08);
-                st.f.shadowStrength = StrengthToFixed(rec->unk0C);
-                float ang = rec->unk18 * 10.0f;  // src: GUESS (medium)
+                float dist = rec->distance * 20.0f;  // src: GUESS (medium)
+                st.f.shadowBlurX = ToFixed(rec->blurX);
+                st.f.shadowBlurY = ToFixed(rec->blurY);
+                st.f.shadowStrength = StrengthToFixed(rec->strength);
+                float ang = rec->angle * 10.0f;  // src: GUESS (medium)
                 unsigned color = rec->color;  // src: GUESS (high)
                 st.f.color = color;
                 st.f.shadowAlpha = color >> 24;
@@ -152,9 +152,9 @@ extern "C" void sub_1411838a0(GFxDrawTextImpl* self, GFxDrawText__Filter* filter
             } else if (type == 3) {
                 st.f.shadowFlags = rec->shadowFlags;
                 *(unsigned*)&st.f.angle = 0;  // retail zeroes angle and distance with one dword store
-                st.f.shadowBlurX = ToFixed(rec->unk04);
-                st.f.shadowBlurY = ToFixed(rec->unk08);
-                st.f.shadowStrength = StrengthToFixed(rec->unk0C);
+                st.f.shadowBlurX = ToFixed(rec->blurX);
+                st.f.shadowBlurY = ToFixed(rec->blurY);
+                st.f.shadowStrength = StrengthToFixed(rec->strength);
                 unsigned color = rec->color;  // src: GUESS (high)
                 st.f.shadowAlpha = color >> 24;
                 st.f.color = color;

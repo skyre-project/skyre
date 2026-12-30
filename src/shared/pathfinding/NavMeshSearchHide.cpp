@@ -62,8 +62,8 @@ namespace {
 // Struct_1404eded0_ctx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404eded0_ctx {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x88];          // 10  src: SHAPE (embedded object: address only)
-    void* unk98;                        // 98
+    unsigned char position[0x88];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    void* avoidNodes;                        // 98  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404eded0_ctx) == 0xA0, "Struct_1404eded0_ctx layout");
 }
@@ -73,7 +73,7 @@ struct Struct_1404eded0_nav {
     unsigned char _pad_0[0x10];
     void* verts;  // 10  src: GUESS (low)
     unsigned char _pad_18[0x10];
-    char* unk28;  // 28
+    char* triangles;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404eded0_nav) == 0x30, "Struct_1404eded0_nav layout");
 }
@@ -94,8 +94,8 @@ namespace {
 // Struct_1404eded0_finalNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404eded0_finalNode {
     unsigned char _pad_0[0x50];
-    void* unk50;                        // 50
-    Struct_1404eded0_finalNode* unk58;  // 58
+    void* prevLink;                        // 50  src: GUESS (medium)
+    Struct_1404eded0_finalNode* next;  // 58  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404eded0_finalNode) == 0x60, "Struct_1404eded0_finalNode layout");
 }
@@ -111,8 +111,8 @@ namespace {
 // Struct_1404eded0_found: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404eded0_found {
     unsigned char _pad_0[0x50];
-    void* unk50;                          // 50
-    Struct_1404eded0_found_unk58* unk58;  // 58
+    void* prevLink;                          // 50  src: GUESS (medium)
+    Struct_1404eded0_found_unk58* next;  // 58  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404eded0_found) == 0x60, "Struct_1404eded0_found layout");
 }
@@ -120,11 +120,11 @@ namespace {
 // Struct_1404eded0_ctx2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404eded0_ctx2 {
     unsigned char _pad_0[0x98];
-    void* unk98;  // 98
+    void* avoidNodes;  // 98  src: GUESS (medium)
     unsigned char _pad_A0[0x60];
-    unsigned int unk100;                // 100
-    unsigned int unk104;                // 104
-    unsigned int unk108;                // 108
+    unsigned int originX;                // 100  src: GUESS (low)
+    unsigned int originY;                // 104  src: GUESS (low)
+    unsigned int originZ;                // 108  src: GUESS (low)
     unsigned char _pad_10C[0x4];
 };
 static_assert(sizeof(Struct_1404eded0_ctx2) == 0x110, "Struct_1404eded0_ctx2 layout");
@@ -133,31 +133,31 @@ namespace {
 // Struct_1404eded0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404eded0_self {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x68];          // 08
-    unsigned char unk70[0x8];           // 70
-    unsigned char unk78[0xA0];          // 78
-    void* unk118;                       // 118
+    unsigned char nodeHeap[0x68];          // 08  src: GUESS (medium)
+    unsigned char openList[0x8];           // 70  src: GUESS (medium)
+    unsigned char openBuckets[0xA0];          // 78  src: GUESS (medium)
+    void* bestNode;                       // 118  src: GUESS (low)
     void* finalNode;                       // 120  src: GUESS (low)
     void* chosen;                       // 128  src: GUESS (low)
     unsigned char _pad_130[0x28];
-    char unk158;  // 158
+    char isTaskletThread;  // 158  src: GUESS (medium)
     unsigned char _pad_159[0x47];
-    void* unk1A0;  // 1A0
+    void* searchFilter;  // 1A0  src: GUESS (medium)
     unsigned char _pad_1A8[0x8];
     void* currentHideRequest;           // 1B0  // src: FO4_PDB (confidence: high) (NavMeshSearchHide::rCurrentHideRequest)
     void* navmesh;                       // 1B8  src: GUESS (medium)
     unsigned short triIndex;              // 1C0  src: GUESS (medium)
     unsigned char _pad_1C2[0x6];
-    unsigned int unk1C8;                // 1C8
-    unsigned int unk1CC;                // 1CC
-    unsigned int unk1D0;                // 1D0
+    unsigned int startX;                // 1C8  src: GUESS (low)
+    unsigned int startY;                // 1CC  src: GUESS (low)
+    unsigned int startZ;                // 1D0  src: GUESS (low)
     unsigned char _pad_1D4[0x4];
     void* badNodes;                     // 1D8  // src: FO4_PDB (confidence: medium) (NavMeshSearchHide::rBadNodes)
     void* highLevelSolution;            // 1E0  // src: FO4_PDB (confidence: medium) (NavMeshSearchHide::rHighLevelSolution)
-    float unk1E8;                       // 1E8
+    float avoidCenter;                       // 1E8  src: GUESS (medium)
     unsigned char _pad_1EC[0x8];
     float distanceUpperBound;           // 1F4  // src: FO4_PDB (confidence: medium) (NavMeshSearchHide::fDistanceUpperBound)
-    unsigned int unk1F8;                // 1F8
+    unsigned int filterOrigin;                // 1F8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1404eded0_self) == 0x200, "Struct_1404eded0_self layout");
 }
@@ -297,22 +297,22 @@ bool NavMeshSearchHide::BuildNodePath_1404eded0(void* triInfo__p, NavmeshPathRes
     const TriInfo* triInfo /* src: GUESS (medium) */ = (const TriInfo*)triInfo__p;
     self->navmesh = triInfo->navmesh;
     self->triIndex = triInfo->triIdx;
-    self->unk1C8 = *(const unsigned int*)((const char*)triInfo + 0x10);
-    self->unk1CC = *(const unsigned int*)((const char*)triInfo + 0x14);
-    self->unk1D0 = *(const unsigned int*)((const char*)triInfo + 0x18);
+    self->startX = *(const unsigned int*)((const char*)triInfo + 0x10);
+    self->startY = *(const unsigned int*)((const char*)triInfo + 0x14);
+    self->startZ = *(const unsigned int*)((const char*)triInfo + 0x18);
 
-    float* hidePt = &self->unk1E8;  // src: GUESS (medium) hide point stored in self
+    float* hidePt = &self->avoidCenter;  // src: GUESS (medium) hide point stored in self
     hidePt[0] = NiPoint3_ZERO;
     hidePt[1] = g_HighProcessData_ctor_float;
     hidePt[2] = g_HighProcessData_ctor_float_2;
     *(unsigned int*)&self->distanceUpperBound = 0;
 
     Struct_1404eded0_ctx* ctx = (Struct_1404eded0_ctx*)self->currentHideRequest;  // src: GUESS (medium) search context
-    Opaque_1404eded0_arr* arr = (Opaque_1404eded0_arr*)ctx->unk98;
+    Opaque_1404eded0_arr* arr = (Opaque_1404eded0_arr*)ctx->avoidNodes;
     float zero = 0.0f;  // src: GUESS (low) zero constant
     float weight = 0.0f;  // src: GUESS (medium) distance-weighted score
     if (arr) {
-        weight = BSPathingAvoidNodeArray_ComputeCenter((long long*)arr, (float*)&ctx->unk10, hidePt);
+        weight = BSPathingAvoidNodeArray_ComputeCenter((long long*)arr, (float*)&ctx->position, hidePt);
         self->distanceUpperBound = weight;
     }
 
@@ -324,7 +324,7 @@ bool NavMeshSearchHide::BuildNodePath_1404eded0(void* triInfo__p, NavmeshPathRes
     unsigned short triIdx = triInfo->triIdx;  // src: GUESS (medium) triangle index
     localTri.triIdx = triIdx;
 
-    unsigned short* tri = (unsigned short*)(nav->unk28 + ((size_t)triIdx << 4));  // src: GUESS (medium) triangle indices
+    unsigned short* tri = (unsigned short*)(nav->triangles + ((size_t)triIdx << 4));  // src: GUESS (medium) triangle indices
     float* verts = (float*)nav->verts;  // src: GUESS (medium) vertex array
     size_t offsetA = (size_t)tri[0] * 3;  // src: GUESS (low) vertex offset
     size_t offsetB = (size_t)tri[1] * 3;  // src: GUESS (low) vertex offset
@@ -353,7 +353,7 @@ bool NavMeshSearchHide::BuildNodePath_1404eded0(void* triInfo__p, NavmeshPathRes
 
     Struct_1404eded0_chosen* node = nullptr;  // src: GUESS (medium) out node from search
     PairArg pair;  // src: GUESS (medium) argument pair for search
-    pair.a = &self->unk08;
+    pair.a = &self->nodeHeap;
     pair.b = &localTri;
 
     int res = NavMeshSearch_AddNode(self, packedId, 0.0f, &pair, (void**)&node);  // src: GUESS (medium) search result code
@@ -361,7 +361,7 @@ bool NavMeshSearchHide::BuildNodePath_1404eded0(void* triInfo__p, NavmeshPathRes
     if (res == 0) {
         chosen = node;
         chosen->weight = weight;
-        CombatNavmeshSearchT_InsertNodeIntoBucket(&self->unk70, chosen);
+        CombatNavmeshSearchT_InsertNodeIntoBucket(&self->openList, chosen);
     } else if (res == 1) {
         chosen = node;
     } else {
@@ -373,21 +373,21 @@ bool NavMeshSearchHide::BuildNodePath_1404eded0(void* triInfo__p, NavmeshPathRes
     }
 
     Struct_1404eded0_ctx2* ctx2 = (Struct_1404eded0_ctx2*)self->currentHideRequest;  // src: GUESS (medium) search context, reloaded
-    unsigned int* origDst = &self->unk1F8;  // src: GUESS (medium) origin storage
-    origDst[0] = ctx2->unk100;
-    origDst[1] = ctx2->unk104;
-    origDst[2] = ctx2->unk108;
+    unsigned int* origDst = &self->filterOrigin;  // src: GUESS (medium) origin storage
+    origDst[0] = ctx2->originX;
+    origDst[1] = ctx2->originY;
+    origDst[2] = ctx2->originZ;
 
     HideFilter filter((char*)self->currentHideRequest, self->highLevelSolution, self->badNodes, origDst);  // src: GUESS (medium) hide filter scoped to this search
-    self->unk1A0 = &filter;
+    self->searchFilter = &filter;
 
     BSWin32TaskletManager* mgr = BSTaskletManager_QInstance();  // src: GUESS (low) manager singleton
     DWORD tid = GetCurrentThreadId();  // src: GUESS (medium) current thread id
-    self->unk158 = mgr->IsTaskletThread(tid);
+    self->isTaskletThread = mgr->IsTaskletThread(tid);
 
     Struct_1404eded0_found* found = nullptr;  // src: GUESS (medium) node taken from free list
     unsigned int idx = 0;  // src: GUESS (medium) slot index
-    char** slot = (char**)&self->unk78;  // src: GUESS (medium) slot array cursor
+    char** slot = (char**)&self->openBuckets;  // src: GUESS (medium) slot array cursor
     while (!*slot) {
         ++idx;
         ++slot;
@@ -395,24 +395,24 @@ bool NavMeshSearchHide::BuildNodePath_1404eded0(void* triInfo__p, NavmeshPathRes
             goto after_find;
     }
     found = (Struct_1404eded0_found*)*slot;
-    if (found->unk58) {
-        found->unk58->unk50 = slot;
+    if (found->next) {
+        found->next->unk50 = slot;
         *slot = *(char**)(*slot + 0x58);
     } else {
         *slot = nullptr;
     }
-    found->unk50 = nullptr;
-    found->unk58 = nullptr;
+    found->prevLink = nullptr;
+    found->next = nullptr;
 
 after_find:
     self->finalNode = found;
-    self->unk118 = found;
+    self->bestNode = found;
 
     int loops = 0;  // src: GUESS (medium) poll counter
     bool done;  // src: GUESS (medium) search finished flag
     do {
         done = CombatNavmeshSearchT_AdvanceSearch((long long*)self);
-        if (self->unk158 != 0) {
+        if (self->isTaskletThread != 0) {
             if (++loops == 50) {
                 loops = 0;
                 Sleep(1);
@@ -421,11 +421,11 @@ after_find:
     } while (!done);
 
     Struct_1404eded0_finalNode* finalNode = (Struct_1404eded0_finalNode*)self->finalNode;  // src: GUESS (medium) final node
-    if (finalNode || (finalNode = (Struct_1404eded0_finalNode*)self->unk118) != 0) {
+    if (finalNode || (finalNode = (Struct_1404eded0_finalNode*)self->bestNode) != 0) {
         CombatNavmeshSearchT_FlattenHitList((long long)self, (long long)finalNode, outRes, contactArray);
     }
 
-    self->unk1A0 = nullptr;
+    self->searchFilter = nullptr;
     bool result = (int)outRes->nodes.size != 0;  // src: GUESS (low) result flag
     return result;
 }

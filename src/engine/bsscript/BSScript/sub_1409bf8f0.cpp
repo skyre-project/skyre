@@ -16,7 +16,7 @@ namespace {
 // Struct_1409bf8f0_cand: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409bf8f0_cand {
     unsigned char _pad_0[0x18];
-    unsigned long long unk18;  // 18
+    unsigned long long next;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409bf8f0_cand) == 0x20, "Struct_1409bf8f0_cand layout");
 }
@@ -25,7 +25,7 @@ namespace {
 // Struct_1409bf8f0_it: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409bf8f0_it {
     unsigned char _pad_0[0x18];
-    char* unk18;  // 18
+    char* next;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409bf8f0_it) == 0x20, "Struct_1409bf8f0_it layout");
 }
@@ -33,9 +33,9 @@ static_assert(sizeof(Struct_1409bf8f0_it) == 0x20, "Struct_1409bf8f0_it layout")
 namespace {
 // Struct_1409bf8f0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409bf8f0_node {
-    unsigned long long unk00;           // 00
-    unsigned char unk08[0x10];          // 08  src: SHAPE (embedded object: address only)
-    char* unk18;                        // 18
+    unsigned long long key;           // 00  src: GUESS (medium)
+    unsigned char variable[0x10];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    char* next;                        // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409bf8f0_node) == 0x20, "Struct_1409bf8f0_node layout");
 }
@@ -59,10 +59,10 @@ struct Opaque_1409bf8f0_value;
 namespace {
 // Struct_1409bf8f0_bucket: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409bf8f0_bucket {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
-    Struct_1409bf8f0_freeSlot* unk18;   // 18
+    unsigned long long key;           // 00  src: GUESS (medium)
+    unsigned long long varType;           // 08  src: GUESS (low)
+    unsigned long long varPayload;           // 10  src: GUESS (low)
+    Struct_1409bf8f0_freeSlot* next;   // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409bf8f0_bucket) == 0x20, "Struct_1409bf8f0_bucket layout");
 }
@@ -71,8 +71,8 @@ namespace {
 // Struct_1409bf8f0_freeSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409bf8f0_freeSlot {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long varType;           // 08  src: GUESS (low)
+    unsigned long long varPayload;           // 10  src: GUESS (low)
     Struct_1409bf8f0_freeSlot* next;   // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409bf8f0_freeSlot) == 0x20, "Struct_1409bf8f0_freeSlot layout");
@@ -123,14 +123,14 @@ top:
     }
     mask = self->capacity - 1;
     bucket = (Struct_1409bf8f0_bucket*)ARRAY_ELEMENT(Struct_Holder_cap_el, buckets, ((unsigned)hashVal & (unsigned)mask));
-    if (bucket->unk18) {
+    if (bucket->next) {
         node = (Struct_1409bf8f0_node*)ARRAY_ELEMENT(Struct_Holder_cap_el, buckets, ((unsigned)hashVal & (unsigned)(self->capacity - 1)));
         do {
-            if (node->unk00 == *key) {
-                BSScript_Variable_Assign(&node->unk08, value);
+            if (node->key == *key) {
+                BSScript_Variable_Assign(&node->variable, value);
                 return 1;
             }
-            node = (Struct_1409bf8f0_node*)node->unk18;
+            node = (Struct_1409bf8f0_node*)node->next;
         } while ((char*)node != (char*)self->sentinel);
         freeSlot = 0;
         count = self->free;
@@ -143,42 +143,42 @@ top:
             freeIdx = (unsigned)mask & (freeIdx - 1);
             self->good = freeIdx;
             cand = (Struct_1409bf8f0_cand*)ARRAY_ELEMENT(Struct_Holder_cap_el, buckets, (unsigned long long)freeIdx);
-            if (cand->unk18)
+            if (cand->next)
                 cand = (Struct_1409bf8f0_cand*)freeSlot;
             freeSlot = (Struct_1409bf8f0_freeSlot*)cand;
         } while (!cand);
         self->free = count - 1;
-        BSCRC32_CRC_8Bytes(&dstHash, bucket->unk00);
+        BSCRC32_CRC_8Bytes(&dstHash, bucket->key);
         prev = (Struct_1409bf8f0_prev*)ARRAY_ELEMENT(Struct_Holder_cap_el, buckets, (unsigned long long)(dstHash & (unsigned)(self->capacity - 1)));
         if ((char*)bucket == (char*)prev) {
-            savedNext = (unsigned long long)bucket->unk18;
+            savedNext = (unsigned long long)bucket->next;
             BSFixedString_ctor_b1040(freeSlot, g.p);
-            freeSlot->unk08 = 0;
-            freeSlot->unk10 = 0;
-            BSScript_Variable_Assign(&freeSlot->unk08, value);
+            freeSlot->varType = 0;
+            freeSlot->varPayload = 0;
+            BSScript_Variable_Assign(&freeSlot->varType, value);
             *(unsigned long long*)&freeSlot->next = savedNext;
-            bucket->unk18 = freeSlot;
+            bucket->next = freeSlot;
         } else {
             // Occupant belongs to another chain: move it to the free slot and take its place.
-            for (it = (Struct_1409bf8f0_it*)prev->freeSlot; (char*)it != (char*)bucket; it = (Struct_1409bf8f0_it*)it->unk18)
+            for (it = (Struct_1409bf8f0_it*)prev->freeSlot; (char*)it != (char*)bucket; it = (Struct_1409bf8f0_it*)it->next)
                 prev = (Struct_1409bf8f0_prev*)it;
             _mm_storeu_si128((__m128i*)freeSlot, _mm_loadu_si128((const __m128i*)bucket));
-            _mm_storeu_si128((__m128i*)&freeSlot->unk10, _mm_loadu_si128((const __m128i*)&bucket->unk10));
+            _mm_storeu_si128((__m128i*)&freeSlot->varPayload, _mm_loadu_si128((const __m128i*)&bucket->varPayload));
             prev->freeSlot = (char*)freeSlot;
             savedHead = (char*)self->sentinel;
             BSFixedString_ctor_b1040(bucket, g.p);
-            bucket->unk08 = 0;
-            bucket->unk10 = 0;
-            BSScript_Variable_Assign(&bucket->unk08, value);
-            *(char**)&bucket->unk18 = savedHead;
+            bucket->varType = 0;
+            bucket->varPayload = 0;
+            BSScript_Variable_Assign(&bucket->varType, value);
+            *(char**)&bucket->next = savedHead;
         }
     } else {
         savedHead2 = (char*)self->sentinel;
         BSFixedString_ctor_b1040(bucket, g.p);
-        bucket->unk08 = 0;
-        bucket->unk10 = 0;
-        BSScript_Variable_Assign(&bucket->unk08, value);
-        *(char**)&bucket->unk18 = savedHead2;
+        bucket->varType = 0;
+        bucket->varPayload = 0;
+        BSScript_Variable_Assign(&bucket->varType, value);
+        *(char**)&bucket->next = savedHead2;
         --*(int*)&self->free;
     }
     return 1;

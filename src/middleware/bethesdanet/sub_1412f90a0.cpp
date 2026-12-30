@@ -13,47 +13,47 @@ struct Struct_1412f90a0_a1 {
     unsigned char _pad_0[0xB7B8];
     int unkB7B8;  // B7B8
     unsigned char _pad_B7BC[0x4];
-    void* unkB7C0;  // B7C0
+    void* userJob;  // B7C0  src: GUESS (medium)
     unsigned char _pad_B7C8[0x10];
     void* unkB7D8;  // B7D8
     unsigned char _pad_B7E0[0x158];
-    void* unkB938;                      // B938
+    void* userThreadFunc;                      // B938  src: GUESS (medium)
     unsigned long long unkB940;         // B940
     int unkB948;                        // B948
     unsigned char _pad_B94C[0x4];
-    long long unkB950;                  // B950
+    long long userThreadError;                  // B950  src: GUESS (medium)
     unsigned char unkB958;              // B958
     unsigned char unkB959;              // B959
     unsigned char _pad_B95A[0x2];
     int unkB95C;                        // B95C
     int unkB960;                        // B960
-    int unkB964;                        // B964
+    int randomIndex;                        // B964  src: GUESS (medium)
     unsigned int ticks;               // B968  src: GUESS (low)
-    unsigned char unkB96C[0x137C];      // B96C  src: SHAPE (embedded object: address only)
+    unsigned char randomState[0x137C];      // B96C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     int unkCCE8;                        // CCE8
     unsigned char _pad_CCEC[0x4];
-    char* unkCCF0;                      // CCF0
+    char* owner;                      // CCF0  src: GUESS (low)
     unsigned long long unkCCF8;         // CCF8
-    unsigned char unkCD00[0x8];         // CD00  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x8];         // CD00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned long long unkCD08;         // CD08
     unsigned long long unkCD10;         // CD10
     unsigned long long unkCD18;         // CD18
     unsigned long long unkCD20;         // CD20
     unsigned char _pad_CD28[0xB00];
-    void* unkD828;  // D828
+    void* queueJob;  // D828  src: GUESS (medium)
     unsigned char _pad_D830[0x10];
     void* unkD840;  // D840
     unsigned char _pad_D848[0x158];
-    void* unkD9A0;                      // D9A0
+    void* queueThreadFunc;                      // D9A0  src: GUESS (medium)
     unsigned long long unkD9A8;         // D9A8
     int unkD9B0;                        // D9B0
     unsigned char _pad_D9B4[0x4];
-    long long unkD9B8;                  // D9B8
+    long long queueThreadError;                  // D9B8  src: GUESS (medium)
     int unkD9C0;                        // D9C0
     unsigned char _pad_D9C4[0x4];
     long long unkD9C8;                  // D9C8
-    unsigned char unkD9D0[0x48];        // D9D0  src: SHAPE (embedded object: address only)
-    long long unkDA18;                  // DA18
+    unsigned char uuid[0x48];        // D9D0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    long long startTicks;                  // DA18  src: GUESS (medium)
     unsigned short unkDA20;             // DA20
     unsigned char _pad_DA22[0x6];
     unsigned long long unkDA28;  // DA28
@@ -78,12 +78,12 @@ struct Struct_1412f90a0_a4 {
     unsigned char _pad_5[0x2B];
     int unk30;  // 30
     unsigned char _pad_34[0x114];
-    int unk148;  // 148
+    int queuePriority;  // 148  src: GUESS (medium)
     unsigned char _pad_14C[0x4];
-    unsigned long long unk150;          // 150
-    int unk158;                         // 158
+    unsigned long long queueAffinity;          // 150  src: GUESS (medium)
+    int userPriority;                         // 158  src: GUESS (medium)
     unsigned char _pad_15C[0x4];
-    unsigned long long unk160;  // 160
+    unsigned long long userAffinity;  // 160  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412f90a0_a4) == 0x168, "Struct_1412f90a0_a4 layout");
 }
@@ -122,20 +122,20 @@ extern "C" char* sub_1412f90a0(Struct_1412f90a0_a1* self /* src: GUESS (medium) 
     CRT_EHVectorDestructorIterator(tmp.raw, 0x448, 0x14, (void (*)(void*))bnet_ServerAddress_dtor);
 
     self->unkB7B8 = options->unk30;
-    bnet_CompositeJob_ctor(&self->unkB7C0);
-    self->unkB7C0 = vtbl_141ae65f8;
+    bnet_CompositeJob_ctor(&self->userJob);
+    self->userJob = vtbl_141ae65f8;
     self->unkB7D8 = vtbl_141ae6648;
 
-    int prio1 = options->unk158;
-    unsigned long long aff1 = options->unk160;
+    int prio1 = options->userPriority;
+    unsigned long long aff1 = options->userAffinity;
     void** cb1 = (void**)g_bnet_ModDetails_dtor_pItem(0x18);
     cb1[0] = vtbl_141ae6c30;
     cb1[1] = (void*)bnet_Thread_WaitUntilReady_B7C0;
     cb1[2] = self;
-    self->unkB938 = cb1;
+    self->userThreadFunc = cb1;
     self->unkB940 = 0;
     self->unkB948 = 0;
-    self->unkB950 = bnet_Thread_Start(&self->unkB938, aff1, prio1, str_BDKUserThread);
+    self->userThreadError = bnet_Thread_Start(&self->userThreadFunc, aff1, prio1, str_BDKUserThread);
     self->unkB958 = options->unk04;
     self->unkB959 = 0;
     self->unkB95C = options->unk00;
@@ -146,7 +146,7 @@ extern "C" char* sub_1412f90a0(Struct_1412f90a0_a1* self /* src: GUESS (medium) 
     self->ticks = ticks;
     {
         unsigned int i = 1;
-        unsigned int* p = (unsigned int*)&self->unkB96C;
+        unsigned int* p = (unsigned int*)&self->randomState;
         long long n = 0x26F;
         do {
             ticks = i + 0x6C078965u * (ticks ^ (ticks >> 0x1E));
@@ -156,40 +156,40 @@ extern "C" char* sub_1412f90a0(Struct_1412f90a0_a1* self /* src: GUESS (medium) 
             --n;
         } while (n);
     }
-    self->unkB964 = 0x270;
+    self->randomIndex = 0x270;
 
-    self->unkCCF0 = (char*)self;
+    self->owner = (char*)self;
     self->unkCCF8 = 1;
-    bnet_SharedMutex_ctor(&self->unkCD00);
+    bnet_SharedMutex_ctor(&self->lock);
     self->unkCD08 = 0;
     self->unkCD10 = 0;
     self->unkCD18 = 0;
     self->unkCD20 = 0;
 
-    bnet_CompositeJob_ctor(&self->unkD828);
-    self->unkD828 = vtbl_141ae6658;
+    bnet_CompositeJob_ctor(&self->queueJob);
+    self->queueJob = vtbl_141ae6658;
     self->unkD840 = vtbl_141ae66a8;
-    int prio2 = options->unk148;
-    unsigned long long aff2 = options->unk150;
+    int prio2 = options->queuePriority;
+    unsigned long long aff2 = options->queueAffinity;
     void** cb2 = (void**)g_bnet_ModDetails_dtor_pItem(0x18);
     cb2[0] = vtbl_141ae6c30;
     cb2[1] = (void*)bnet_Thread_WaitUntilReady_D828;
     cb2[2] = self;
-    self->unkD9A0 = cb2;
+    self->queueThreadFunc = cb2;
     self->unkD9A8 = 0;
     self->unkD9B0 = 0;
-    self->unkD9B8 = bnet_Thread_Start(&self->unkD9A0, aff2, prio2, str_BDKQueueThread);
+    self->queueThreadError = bnet_Thread_Start(&self->queueThreadFunc, aff2, prio2, str_BDKQueueThread);
     self->unkD9C0 = settings->unkB7C0;
     self->unkD9C8 = -1;
-    bnet_Utilities_GenerateUUID((char*)&self->unkD9D0);
-    self->unkDA18 = crt_Xtime_get_ticks();
+    bnet_Utilities_GenerateUUID((char*)&self->uuid);
+    self->startTicks = crt_Xtime_get_ticks();
     self->unkDA20 = 0;
     self->unkDA28 = 0;
 
-    void* t1 = (void*)self->unkB950;
+    void* t1 = (void*)self->userThreadError;
     if (t1)
         bnet_Client_AddEvent((char*)self, 3, t1, "User Processor thread creation failed");
-    void* t2 = (void*)self->unkD9B8;
+    void* t2 = (void*)self->queueThreadError;
     if (t2)
         bnet_Client_AddEvent((char*)self, 3, t2, "Job Processor thread creation failed");
 

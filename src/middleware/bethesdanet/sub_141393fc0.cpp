@@ -7,8 +7,8 @@ namespace {
 struct Struct_141393fc0_obj {
     void* unk00;                        // 00
     long long callable;                    // 08  src: GUESS (low)
-    long long unk10;                    // 10
-    unsigned char unk18[0x60];          // 18  src: SHAPE (embedded object: address only)
+    long long callableDeleter;                    // 10  src: GUESS (medium)
+    unsigned char callableStorage[0x60];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char unk78[0x8];           // 78  src: SHAPE (embedded object: address only)
     unsigned char unk80[0x8];           // 80  src: SHAPE (embedded object: address only)
     unsigned char unk88[0x8];           // 88  src: SHAPE (embedded object: address only)
@@ -47,7 +47,7 @@ extern "C" long long* sub_141393fc0(long long* source /* src: GUESS (medium) */,
     obj->unk00 = bnet_detail_CallbackImpl_1_NotificationResponse_vftable;
     void* src = (void*)source[1];
     if (src) {
-        pairPointer = (long long*)(*(void* (**)(void*, void*, void*, int, int))(*(char**)src + 0x10))(src, &callResult, &obj->unk18, 0x60, 0);
+        pairPointer = (long long*)(*(void* (**)(void*, void*, void*, int, int))(*(char**)src + 0x10))(src, &callResult, &obj->callableStorage, 0x60, 0);
         cleanupFlags = 4;
         savedCallable = *pairPointer;
     } else {
@@ -57,7 +57,7 @@ extern "C" long long* sub_141393fc0(long long* source /* src: GUESS (medium) */,
         savedCallable = 0;
     }
     obj->callable = savedCallable;
-    obj->unk10 = pairPointer[1];
+    obj->callableDeleter = pairPointer[1];
     pairPointer[0] = 0;
     pairPointer[1] = 0;
     if ((cleanupFlags & 8) != 0) {

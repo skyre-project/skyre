@@ -13,7 +13,7 @@ namespace {
 // Struct_140de2820_v12_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140de2820_v12_2 {
     unsigned char _pad_0[0x7C];
-    unsigned char unk7C[0x4];  // 7C  src: SHAPE (embedded object: address only)
+    unsigned char quality[0x4];  // 7C  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140de2820_v12_2) == 0x80, "Struct_140de2820_v12_2 layout");
 }
@@ -22,7 +22,7 @@ namespace {
 // Struct_140de2820_p0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140de2820_p0 {
     unsigned char _pad_0[0x280];
-    unsigned char unk280[0x8];  // 280  src: SHAPE (embedded object: address only)
+    unsigned char constructorName[0x8];  // 280  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140de2820_p0) == 0x288, "Struct_140de2820_p0 layout");
 }
@@ -31,8 +31,8 @@ namespace {
 // Struct_140de2820_a2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140de2820_a2 {
     unsigned char _pad_0[0x150];
-    unsigned char unk150[0x3B0];        // 150  src: SHAPE (embedded object: address only)
-    unsigned char unk500[0x8];          // 500  src: SHAPE (embedded object: address only)
+    unsigned char className[0x3B0];        // 150  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char Prototypes[0x8];          // 500  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of GASGlobalContext)
 };
 static_assert(sizeof(Struct_140de2820_a2) == 0x508, "Struct_140de2820_a2 layout");
 }
@@ -41,7 +41,7 @@ namespace {
 // Struct_140de2820_unk548: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140de2820_unk548 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char objectInterface[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140de2820_unk548) == 0x28, "Struct_140de2820_unk548 layout");
 }
@@ -50,7 +50,7 @@ namespace {
 // Struct_140de2820_v29: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140de2820_v29 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140de2820_v29) == 0x14, "Struct_140de2820_v29 layout");
 }
@@ -59,7 +59,7 @@ namespace {
 // Struct_140de2820_v13: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140de2820_v13 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140de2820_v13) == 0x14, "Struct_140de2820_v13 layout");
 }
@@ -70,7 +70,7 @@ namespace {
 // Struct_140de2820_v17: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140de2820_v17 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140de2820_v17) == 0x14, "Struct_140de2820_v17 layout");
 }
@@ -79,7 +79,7 @@ namespace {
 // Struct_140de2820_v5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140de2820_v5 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140de2820_v5) == 0x14, "Struct_140de2820_v5 layout");
 }
@@ -88,7 +88,7 @@ namespace {
 // Struct_140de2820_v7: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140de2820_v7 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140de2820_v7) == 0x14, "Struct_140de2820_v7 layout");
 }
@@ -122,16 +122,16 @@ struct Struct_140de2820_v12 {
     unsigned char _pad_28[0x8];
     GASObject* pProto;  // 30
     unsigned char _pad_38[0x38];
-    unsigned int unk70;                 // 70
-    unsigned int unk74;                 // 74
-    unsigned int unk78;                 // 78
+    unsigned int Filter_Blur_Mode;                 // 70  src: GUESS (low) (field of GASBitmapFilterObject)
+    unsigned int Filter_Blur_BlurX;                 // 74  src: GUESS (low) (field of GASBitmapFilterObject)
+    unsigned int Filter_Blur_BlurY;                 // 78  src: GUESS (low) (field of GASBitmapFilterObject)
     unsigned char _pad_7C[0x8];
-    unsigned int unk84;  // 84
+    unsigned int Filter_Blur_Offset_y;  // 84  src: GUESS (low) (field of GASBitmapFilterObject)
     unsigned char _pad_88[0x8];
-    unsigned int unk90;                 // 90
-    unsigned char unk94[0x4];           // 94  src: SHAPE (embedded object: address only)
+    unsigned int Filter_Blur_Strength;                 // 90  src: GUESS (low) (field of GASBitmapFilterObject)
+    unsigned char Filter_Blur_cxform[0x4];           // 94  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of GASBitmapFilterObject)
     unsigned char _pad_98[0x70];
-    unsigned char unk108[0x8];  // 108  src: SHAPE (embedded object: address only)
+    unsigned char prototypeBase[0x8];  // 108  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140de2820_v12) == 0x110, "Struct_140de2820_v12 layout");
 }
@@ -185,16 +185,16 @@ extern "C" GASFunctionRef* sub_140de2820(GASFunctionRef* functionRef, Struct_140
     char* flags;
 
     className = (Struct_140de2820_v29*)object->unk138;
-    className->unk10 += 1;
+    className->refCount += 1;
     if (!GASGlobalContext_GetBuiltinClassRegistrar((char*)object, (long long*)&className)) {
         GASBitmapFilterCtorFunction_Register((char*)&valueHolder, object);
         unsigned char valueFlags = valueHolder.b10;
         if ((valueFlags & 2) == 0) {
             Struct_140de2820_v5* releasedFunction = (Struct_140de2820_v5*)valueHolder.p0;
             if (releasedFunction) {
-                int unk10 = releasedFunction->unk10;
+                int unk10 = releasedFunction->refCount;
                 if ((unk10 & 0x3FFFFFF) != 0) {
-                    releasedFunction->unk10 = unk10 - 1;
+                    releasedFunction->refCount = unk10 - 1;
                     GRefCountBaseGC_323_ReleaseInternal((char*)releasedFunction);
                     valueFlags = valueHolder.b10;
                 }
@@ -204,9 +204,9 @@ extern "C" GASFunctionRef* sub_140de2820(GASFunctionRef* functionRef, Struct_140
         if ((valueFlags & 1) == 0) {
             Struct_140de2820_v7* releasedFrame = (Struct_140de2820_v7*)valueHolder.p8;
             if (releasedFrame) {
-                int unk10 = releasedFrame->unk10;
+                int unk10 = releasedFrame->refCount;
                 if ((unk10 & 0x3FFFFFF) != 0) {
-                    releasedFrame->unk10 = unk10 - 1;
+                    releasedFrame->refCount = unk10 - 1;
                     GRefCountBaseGC_323_ReleaseInternal((char*)releasedFrame);
                 }
             }
@@ -237,13 +237,13 @@ extern "C" GASFunctionRef* sub_140de2820(GASFunctionRef* functionRef, Struct_140
         GASObject_ctor_10ff0((Obj*)pthis, &stack.p0);
         pthis->__vftable = vtbl_141a399a8;
         pthis->objectInterfaceVtable = vtbl_141a399f0;
-        pthis->unk70 = 0;
-        pthis->unk74 = 0x40A00000;
-        pthis->unk78 = 0x40A00000;
-        *(uint64_t*)((Struct_140de2820_v12_2*)pthis)->unk7C = 1;
-        pthis->unk84 = 0;
-        pthis->unk90 = 0x3F800000;
-        GRenderer_Cxform_ctor((char*)&pthis->unk94);
+        pthis->Filter_Blur_Mode = 0;
+        pthis->Filter_Blur_BlurX = 0x40A00000;
+        pthis->Filter_Blur_BlurY = 0x40A00000;
+        *(uint64_t*)((Struct_140de2820_v12_2*)pthis)->quality = 1;
+        pthis->Filter_Blur_Offset_y = 0;
+        pthis->Filter_Blur_Strength = 0x3F800000;
+        GRenderer_Cxform_ctor((char*)&pthis->Filter_Blur_cxform);
         if (!pthis->pProto) {
             char* unk20 = (char*)pthis->objectInterfaceVtable;
             *(unsigned char*)&className = 3;
@@ -251,13 +251,13 @@ extern "C" GASFunctionRef* sub_140de2820(GASFunctionRef* functionRef, Struct_140
             (*(void(__fastcall**)(char*, void**, char*, void**, long long*))(unk20 + 0x50))(
                 (char*)&pthis->objectInterfaceVtable,
                 &stack.p0,
-                (char*)((Struct_140de2820_p0*)stack.p0)->unk280,
+                (char*)((Struct_140de2820_p0*)stack.p0)->constructorName,
                 &valueHolder.p0,
                 (long long*)&className);
             GASValue_dtor((char*)&valueHolder);
         }
         if (prototype) {
-            prototype->unk10 = (prototype->unk10 + 1) & 0x8FFFFFFF;
+            prototype->refCount = (prototype->refCount + 1) & 0x8FFFFFFF;
         }
         GASObject* unk30 = pthis->pProto;
         if (unk30) {
@@ -268,7 +268,7 @@ extern "C" GASFunctionRef* sub_140de2820(GASFunctionRef* functionRef, Struct_140
             }
         }
         *(uint64_t*)&pthis->pProto = (uint64_t)prototype;
-        Struct_140de2820_rbx* rbx = (Struct_140de2820_rbx*)&pthis->unk108;
+        Struct_140de2820_rbx* rbx = (Struct_140de2820_rbx*)&pthis->prototypeBase;
         rbx->unk18 = 0;
         rbx->unk08 = 0;
         rbx->unk10 = 0;
@@ -299,13 +299,13 @@ extern "C" GASFunctionRef* sub_140de2820(GASFunctionRef* functionRef, Struct_140
     uint64_t h = (uint64_t)kb[3] * 0x1003Full + kb[2];
     h = h * 0x1003Full + kb[1];
     h = h * 0x1003Full + 0xB8908FFCB768F005ull + (unsigned char)key;
-    GHashSetBase_GHashNode_GASBuiltinType_GASClassRegistration_add((long long**)((Struct_140de2820_a2*)object)->unk500, ((Struct_140de2820_a2*)object)->unk500, &valueHolder.p0, h);
+    GHashSetBase_GHashNode_GASBuiltinType_GASClassRegistration_add((long long**)((Struct_140de2820_a2*)object)->Prototypes, ((Struct_140de2820_a2*)object)->Prototypes, &valueHolder.p0, h);
 
     Struct_140de2820_v17* releasedFlags = (Struct_140de2820_v17*)flags;
     if (releasedFlags) {
-        int unk10 = releasedFlags->unk10;
+        int unk10 = releasedFlags->refCount;
         if ((unk10 & 0x3FFFFFF) != 0) {
-            releasedFlags->unk10 = unk10 - 1;
+            releasedFlags->refCount = unk10 - 1;
             GRefCountBaseGC_323_ReleaseInternal((char*)releasedFlags);
         }
     }
@@ -315,9 +315,9 @@ extern "C" GASFunctionRef* sub_140de2820(GASFunctionRef* functionRef, Struct_140
     char* globalVtable = (char*)unk548->unk20;
     unsigned char* constructorValue = GASValue_ctor_0baa0((unsigned char*)&valueHolder, functionRef);
     (*(void(__fastcall**)(char*, void**, char*, unsigned char*, long long*))(globalVtable + 0x50))(
-        (char*)((Struct_140de2820_unk548*)object->unk548)->unk20,
+        (char*)((Struct_140de2820_unk548*)object->unk548)->objectInterface,
         &stack.p0,
-        (char*)((Struct_140de2820_a2*)object)->unk150,
+        (char*)((Struct_140de2820_a2*)object)->className,
         constructorValue,
         (long long*)&className);
     GASValue_dtor((char*)&valueHolder);

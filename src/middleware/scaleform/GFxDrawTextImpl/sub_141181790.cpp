@@ -9,7 +9,7 @@ namespace {
 // Struct_141181790_unk18: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_141181790_unk18 {
     unsigned char _pad_0[0x98];
-    char* unk98;  // 98
+    char* renderConfig;  // 98  src: GUESS (low)
 };
 }
 
@@ -17,7 +17,7 @@ namespace {
 // Struct_141181790_x98: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_141181790_x98 {
     unsigned char _pad_0[0x18];
-    char* unk18;  // 18
+    char* renderer;  // 18  src: GUESS (medium)
 };
 }
 
@@ -25,7 +25,7 @@ namespace {
 // Struct_141181790_filter: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141181790_filter {
     unsigned char _pad_0[0x50];
-    unsigned char unk50[0x8];  // 50  src: SHAPE (embedded object: address only)
+    unsigned char filterParams[0x8];  // 50  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_141181790_filter) == 0x58, "Struct_141181790_filter layout");
 }
@@ -34,7 +34,7 @@ namespace {
 // Struct_141181790_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141181790_unk00 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char stateBag[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141181790_unk00) == 0x18, "Struct_141181790_unk00 layout");
 }
@@ -43,11 +43,11 @@ namespace {
 // Struct_141181790_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141181790_self {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x20];          // 20  src: SHAPE (embedded object: address only)
-    unsigned char unk40[0x3B];          // 40  src: SHAPE (embedded object: address only)
-    unsigned char unk7B;                // 7B
+    unsigned char matrix[0x20];          // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char viewRect[0x3B];          // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char borderAlpha;                // 7B  src: GUESS (medium)
     unsigned char _pad_7C[0x3];
-    unsigned char unk7F;  // 7F
+    unsigned char backgroundAlpha;  // 7F  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141181790_self) == 0x80, "Struct_141181790_self layout");
 }
@@ -56,7 +56,7 @@ namespace {
 // Struct_141181790_unk98: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141181790_unk98 {
     unsigned char _pad_0[0x18];
-    char* unk18;  // 18
+    char* renderer;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141181790_unk98) == 0x20, "Struct_141181790_unk98 layout");
 }
@@ -65,7 +65,7 @@ namespace {
 // Struct_141181790_mgr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141181790_mgr {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+    unsigned char stateBag[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     char* impl;                        // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141181790_mgr) == 0x20, "Struct_141181790_mgr layout");
@@ -94,7 +94,7 @@ namespace {
 // Struct_141181790_mgr2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141181790_mgr2 {
     unsigned char _pad_0[0x18];
-    Struct_141181790_mgr2_unk18* unk18;  // 18
+    Struct_141181790_mgr2_unk18* impl;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141181790_mgr2) == 0x20, "Struct_141181790_mgr2 layout");
 }
@@ -134,7 +134,7 @@ extern "C" void sub_141181790(GFxDrawTextImpl* self) {
     Struct_14117f660* impl = (Struct_14117f660*)mgr->impl;  // src: GUESS (medium) manager implementation
     if ((impl->unk370 & 1) == 0) {
         // Display without BeginDisplay: report the error and bail out.
-        char* logState = (char*)((Struct_141181790_unk00*)impl->unk00)->unk10;  // src: GUESS (low)
+        char* logState = (char*)((Struct_141181790_unk00*)impl->unk00)->stateBag;  // src: GUESS (low)
         RefObj* log = (*(RefObj * (**)(void*, int))(*(char**)logState + 0x18))(logState, 4);  // src: GUESS (low)
         if (!log) {
             return;
@@ -146,7 +146,7 @@ extern "C" void sub_141181790(GFxDrawTextImpl* self) {
 
     Struct_141181790_rc* rc = (Struct_141181790_rc*)impl->unk98;  // src: GUESS (low)
     void** renderer = (void**)rc->renderer;  // src: GUESS (medium) draw renderer
-    char* stateBag = (char*)&mgr->unk10;  // src: GUESS (low)
+    char* stateBag = (char*)&mgr->stateBag;  // src: GUESS (low)
     RefObj* texState = (*(RefObj * (**)(void*, int))(*(char**)stateBag + 0x18))(stateBag, 0x10);  // src: GUESS (low)
     if (texState) {
         void** target = GFxMeshCacheManager_GetEventHandler((char*)texState);  // src: GUESS (low)
@@ -160,11 +160,11 @@ extern "C" void sub_141181790(GFxDrawTextImpl* self) {
     }
 
     Struct_141181790_mgr2* mgr2 = (Struct_141181790_mgr2*)self->unk10;  // src: GUESS (medium) reloaded after calls
-    Struct_14117f660* impl2 = (Struct_14117f660*)mgr2->unk18;  // src: GUESS (medium)
+    Struct_14117f660* impl2 = (Struct_14117f660*)mgr2->impl;  // src: GUESS (medium)
     void* savedCx = impl2->unk40;  // src: GUESS (low) saved color transform
-    char* rectPtr = (char*)((Struct_141181790_self*)self)->unk40;  // src: GUESS (medium) bounds rect inside this
+    char* rectPtr = (char*)((Struct_141181790_self*)self)->viewRect;  // src: GUESS (medium) bounds rect inside this
 
-    if (((Struct_141181790_self*)self)->unk7B > 0 || ((Struct_141181790_self*)self)->unk7F > 0) {
+    if (((Struct_141181790_self*)self)->borderAlpha > 0 || ((Struct_141181790_self*)self)->backgroundAlpha > 0) {
         (*(void (**)(void*, void*))((char*)*renderer + 0x80))(renderer, rectPtr);
 
         Matrix2F mat;  // src: GUESS (medium) 2x3 text matrix
@@ -240,25 +240,25 @@ extern "C" void sub_141181790(GFxDrawTextImpl* self) {
     Struct_141181790_filter* filter = (Struct_141181790_filter*)(self->unk68);  // src: GUESS (medium) optional filter object
     bool pushedFilter;  // src: GUESS (medium) whether a filter was pushed
     if (filter) {
-        char* r2 = mgr2->unk18->unk98->unk18;  // src: GUESS (low)
-        pushedFilter = (*(bool (**)(void*, void*))(*(char**)r2 + 0x98))(r2, &filter->unk50);
+        char* r2 = mgr2->impl->unk98->renderer;  // src: GUESS (low)
+        pushedFilter = (*(bool (**)(void*, void*))(*(char**)r2 + 0x98))(r2, &filter->filterParams);
         mgr2 = (Struct_141181790_mgr2*)self->unk10;
     } else {
         pushedFilter = false;
     }
 
-    GFxTextDocView_Display((self->unk18), &mgr2->unk18->unk30, &self->unk20, rectPtr, 0);
+    GFxTextDocView_Display((self->unk18), &mgr2->impl->unk30, &self->unk20, rectPtr, 0);
 
     if (pushedFilter) {
         // Pop the filter pushed above.
-        char* r3 = ((Struct_141181790_x98*)(((Struct_141181790_unk18*)(((Struct_141181790_unk98*)self->unk10)->unk18))->unk98))->unk18;  // src: GUESS (low)
+        char* r3 = ((Struct_141181790_x98*)(((Struct_141181790_unk18*)(((Struct_141181790_unk98*)self->unk10)->renderer))->renderConfig))->renderer;  // src: GUESS (low)
         (*(void (**)(void*))(*(char**)r3 + 0xA0))(r3);
     }
 
     if (savedCx == (void*)g_GMatrix3D_MatrixInverse_vector) {
         savedCx = nullptr;
     }
-    char* r4 = ((Struct_141181790_unk98*)impl2->unk98)->unk18;  // src: GUESS (low)
+    char* r4 = ((Struct_141181790_unk98*)impl2->unk98)->renderer;  // src: GUESS (low)
     (*(void (**)(void*, void*))(*(char**)r4 + 0xB8))(r4, savedCx);
 
     if (texState) {

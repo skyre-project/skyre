@@ -122,10 +122,10 @@ static_assert(sizeof(Struct_1409daf60_lockWord) == 0x8, "Struct_1409daf60_lockWo
 namespace {
 // Struct_1409da5f0_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409da5f0_cur {
-    long unk00;  // 00
+    long refCount;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0xC];
-    unsigned char unk10[0x30];          // 10  src: SHAPE (embedded object: address only)
-    unsigned char unk40[0x8];           // 40  src: SHAPE (embedded object: address only)
+    unsigned char formIDs[0x30];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char formListIDs[0x8];           // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409da5f0_cur) == 0x48, "Struct_1409da5f0_cur layout");
 }
@@ -133,10 +133,10 @@ static_assert(sizeof(Struct_1409da5f0_cur) == 0x48, "Struct_1409da5f0_cur layout
 namespace {
 // Struct_1409da5f0_newNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409da5f0_newNode {
-    long unk00;  // 00
+    long refCount;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0xC];
-    unsigned char unk10[0x30];          // 10  src: SHAPE (embedded object: address only)
-    unsigned char unk40[0x8];           // 40  src: SHAPE (embedded object: address only)
+    unsigned char formIDs[0x30];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char formListIDs[0x8];           // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409da5f0_newNode) == 0x48, "Struct_1409da5f0_newNode layout");
 }
@@ -616,19 +616,19 @@ struct TagScope_1409da3a0 {
 namespace {
 // Struct_1409da5f0_mem: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1409da5f0_mem {
-    unsigned int unk00;  // 00
+    unsigned int refCount;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x10];
-    unsigned char unk14[0x8];           // 14
-    unsigned int unk1C;                 // 1C
-    void* unk20;                        // 20
+    unsigned char formCapacity[0x8];           // 14  src: GUESS (low)
+    unsigned int formFreeIndex;                 // 1C  src: GUESS (low)
+    void* formSentinel;                        // 20  src: GUESS (medium)
     unsigned char _pad_28[0x8];
-    unsigned long long unk30;  // 30
+    unsigned long long formEntries;  // 30  src: GUESS (medium)
     unsigned char _pad_38[0xC];
-    unsigned char unk44[0x8];           // 44
-    unsigned int unk4C;                 // 4C
-    void* unk50;                        // 50
+    unsigned char listCapacity[0x8];           // 44  src: GUESS (low)
+    unsigned int listFreeIndex;                 // 4C  src: GUESS (low)
+    void* listSentinel;                        // 50  src: GUESS (medium)
     unsigned char _pad_58[0x8];
-    unsigned long long unk60;  // 60
+    unsigned long long listEntries;  // 60  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409da5f0_mem) == 0x68, "Struct_1409da5f0_mem layout");
 }
@@ -1897,39 +1897,39 @@ void SkyrimVM::IndexFormByKey(unsigned long long key /* src: GUESS (low) */, TES
         Struct_1409da5f0_mem* mem = (Struct_1409da5f0_mem*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x68, 0, false);  // src: GUESS (medium) new node memory
         volatile Struct_1409da5f0_newNode* newNode = (Struct_1409da5f0_newNode*)mem;  // src: GUESS (medium) new refcounted node
         if (mem) {
-            mem->unk00 = 0;
-            (*(unsigned long long*)&mem->unk14) = 0;
-            mem->unk1C = 0;
-            mem->unk20 = BSTScatterTableKernel_QTerminatorAddr_deadbeef_3;
-            mem->unk30 = 0;
-            (*(unsigned long long*)&mem->unk44) = 0;
-            mem->unk4C = 0;
-            mem->unk50 = BSTScatterTableKernel_QTerminatorAddr_deadbeef_3;
-            mem->unk60 = 0;
-            _InterlockedIncrement(&newNode->unk00);
+            mem->refCount = 0;
+            (*(unsigned long long*)&mem->formCapacity) = 0;
+            mem->formFreeIndex = 0;
+            mem->formSentinel = BSTScatterTableKernel_QTerminatorAddr_deadbeef_3;
+            mem->formEntries = 0;
+            (*(unsigned long long*)&mem->listCapacity) = 0;
+            mem->listFreeIndex = 0;
+            mem->listSentinel = BSTScatterTableKernel_QTerminatorAddr_deadbeef_3;
+            mem->listEntries = 0;
+            _InterlockedIncrement(&newNode->refCount);
             cur = (Struct_1409da5f0_cur*)nodeGuard.p;
         } else {
             newNode = nullptr;
         }
-        if (&newNode->unk00 != &cur->unk00) {
+        if (&newNode->refCount != &cur->refCount) {
             volatile Struct_1409da5f0_newNode* old = (Struct_1409da5f0_newNode*)cur;  // src: GUESS (medium) previous node being replaced
             if (newNode)
-                _InterlockedIncrement(&newNode->unk00);
-            cur = (Struct_1409da5f0_cur*)&newNode->unk00;
-            nodeGuard.p = &newNode->unk00;
+                _InterlockedIncrement(&newNode->refCount);
+            cur = (Struct_1409da5f0_cur*)&newNode->refCount;
+            nodeGuard.p = &newNode->refCount;
             if (old) {
-                if (_InterlockedExchangeAdd(&old->unk00, -1) == 1) {
-                    BSTHashMap_dtor_9c8f0((char*)&old->unk40);
-                    BSTHashMap_dtor_9c8f0((char*)&old->unk10);
+                if (_InterlockedExchangeAdd(&old->refCount, -1) == 1) {
+                    BSTHashMap_dtor_9c8f0((char*)&old->formListIDs);
+                    BSTHashMap_dtor_9c8f0((char*)&old->formIDs);
                     ((void (*)(__int64 aw1))operator_delete_sized)((__int64)old);
                 }
                 cur = (Struct_1409da5f0_cur*)nodeGuard.p;
             }
         }
         if (newNode) {
-            if (_InterlockedExchangeAdd(&newNode->unk00, -1) == 1) {
-                BSTHashMap_dtor_9c8f0((char*)&newNode->unk40);
-                BSTHashMap_dtor_9c8f0((char*)&newNode->unk10);
+            if (_InterlockedExchangeAdd(&newNode->refCount, -1) == 1) {
+                BSTHashMap_dtor_9c8f0((char*)&newNode->formListIDs);
+                BSTHashMap_dtor_9c8f0((char*)&newNode->formIDs);
                 ((void (*)(__int64 aw1))operator_delete_sized)((__int64)newNode);
             }
             cur = (Struct_1409da5f0_cur*)nodeGuard.p;
@@ -1939,10 +1939,10 @@ void SkyrimVM::IndexFormByKey(unsigned long long key /* src: GUESS (low) */, TES
     // form lists go into the +0x40 list, everything else into +0x10
     if (object->formType == FormType::kFormList) {
         unsigned val1 = object->formID;  // src: GUESS (medium) form ID to insert
-        BSTHashSet_Insert((char*)&cur->unk40, &val1);
+        BSTHashSet_Insert((char*)&cur->formListIDs, &val1);
     } else {
         unsigned val2 = object->formID;  // src: GUESS (medium) form ID to insert
-        BSTHashSet_Insert((char*)&cur->unk10, &val2);
+        BSTHashSet_Insert((char*)&cur->formIDs, &val2);
     }
 }
 

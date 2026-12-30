@@ -7,7 +7,7 @@ namespace {
 // Struct_140671c80_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140671c80_node {
     unsigned char _pad_0[0x80];
-    unsigned long long unk80;  // 80
+    unsigned long long next;  // 80  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140671c80_node) == 0x88, "Struct_140671c80_node layout");
 }
@@ -16,8 +16,8 @@ namespace {
 // Struct_140671c80_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140671c80_obj {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x30];          // 28  src: SHAPE (embedded object: address only)
-    unsigned int unk58;                 // 58
+    unsigned char queue[0x30];          // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned int queuedCount;                 // 58  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140671c80_obj) == 0x5C, "Struct_140671c80_obj layout");
 }
@@ -25,7 +25,7 @@ static_assert(sizeof(Struct_140671c80_obj) == 0x5C, "Struct_140671c80_obj layout
 namespace {
 // Struct_140671c80_handle: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140671c80_handle {
-    void* unk00;  // 00
+    void* destList;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140671c80_handle) == 0x8, "Struct_140671c80_handle layout");
 }
@@ -35,10 +35,10 @@ extern "C" void Free_e3eb0(Struct_14021eab0* unused, Struct_140218000* p);  // 1
 extern "C" void NiPointer_Release_9adc0(void* p);  // 14019adc0
 
 extern "C" char sub_140671c80(Struct_140671c80_handle* handle /* src: GUESS (low) */, Struct_140671c80_obj* obj /* src: GUESS (medium) */) {
-    if (obj->unk58 == 0)
+    if (obj->queuedCount == 0)
         return 1;
-    Struct_14021eab0* nodeList = (Struct_14021eab0*)&obj->unk28;  // src: GUESS (medium) intrusive list header
-    TransferQueueItems(nodeList, handle->unk00);
+    Struct_14021eab0* nodeList = (Struct_14021eab0*)&obj->queue;  // src: GUESS (medium) intrusive list header
+    TransferQueueItems(nodeList, handle->destList);
     Struct_140218000* head;  // src: GUESS (medium) current first node
     unsigned long long nextHead;  // src: GUESS (medium) node after head
     unsigned long long nextLink;  // src: GUESS (medium) link read from node+0x80
@@ -75,14 +75,14 @@ extern "C" char sub_140671c80(Struct_140671c80_handle* handle /* src: GUESS (low
     }
     if (node) {
         do {
-            nextNode = node->unk80;
+            nextNode = node->next;
             if ((unsigned long long)node == (unsigned long long)nodeList->unk10) {
                 nodeList->unk20 = 0;
                 nextLink = 0;
                 nodeList->unk08 = nodeList;
                 nodeList->unk10 = 0;
             } else {
-                nextLink = node->unk80;
+                nextLink = node->next;
             }
             *(unsigned long long*)&nodeList->unk28 = nextLink;
             Free_e3eb0(nodeList, nodeList->unk00);

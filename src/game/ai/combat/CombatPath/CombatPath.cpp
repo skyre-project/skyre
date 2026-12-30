@@ -206,8 +206,8 @@ namespace {
 // Struct_1408d9320_ownerRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408d9320_ownerRef {
     char* unk00;                        // 00
-    unsigned char unk08[0x90];          // 08  src: SHAPE (embedded object: address only)
-    char* unk98;                        // 98
+    unsigned char refCount[0x90];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    char* pathRecords;                        // 98  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408d9320_ownerRef) == 0xA0, "Struct_1408d9320_ownerRef layout");
 }
@@ -366,8 +366,8 @@ static_assert(sizeof(Struct_140882fb0_tbl) == 0x38, "Struct_140882fb0_tbl layout
 namespace {
 // Struct_1408d8c20_bucket: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408d8c20_bucket {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long key;                    // 00  src: GUESS (medium)
+    long long pathMembers;                    // 08  src: GUESS (low)
     long long unk10;                    // 10
     long long unk18;                    // 18
     long long nxt;                    // 20  src: GUESS (low)
@@ -379,12 +379,12 @@ namespace {
 // Struct_1408d8c20_registry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408d8c20_registry {
     unsigned char _pad_0[0x1C];
-    int unk1C;                          // 1C
-    int unk20;                          // 20
+    int capacity;                          // 1C  src: GUESS (medium)
+    int freeCount;                          // 20  src: GUESS (medium)
     unsigned char _pad_24[0x4];
     void* nxt;  // 28  src: GUESS (medium)
     unsigned char _pad_30[0x8];
-    long long unk38;  // 38
+    long long entries;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408d8c20_registry) == 0x40, "Struct_1408d8c20_registry layout");
 }
@@ -903,34 +903,34 @@ void CombatPath::Destruct(void* lockCtx /* src: GUESS (low) */, void* lockArg3 /
         unsigned hashBits[2];  // src: GUESS (low) (output of SizeOf64 hash)
         BSCRC32_CRC_8Bytes(hashBits, (unsigned long long)this);
         Struct_1408d8c20_bucket* bucket;  // src: GUESS (medium) (hash chain slot)
-        if (registry->unk38 != 0 &&
-            (bucket = (Struct_1408d8c20_bucket*)(registry->unk38 +
-                                                 (unsigned long long)(registry->unk1C - 1U & hashBits[0]) * 0x28),
+        if (registry->entries != 0 &&
+            (bucket = (Struct_1408d8c20_bucket*)(registry->entries +
+                                                 (unsigned long long)(registry->capacity - 1U & hashBits[0]) * 0x28),
              bucket->nxt != 0)) {
             Struct_1408d8c20_bucket* prev = 0;  // src: GUESS (medium) (preceding node in chain)
             do {
-                if ((CombatPath*)bucket->unk00 == this) {
+                if ((CombatPath*)bucket->key == this) {
                     Struct_1408d8c20_bucket* nxt = (Struct_1408d8c20_bucket*)bucket->nxt;  // src: GUESS (medium) (next node in chain)
                     if ((long long*)nxt == (long long*)registry->nxt) {
                         if (prev != 0)
                             prev->nxt = (long long)registry->nxt;
                         bucket->nxt = 0;
-                        CombatPath_ReleaseMembers(&bucket->unk08);
+                        CombatPath_ReleaseMembers(&bucket->pathMembers);
                     } else {
                         bucket->nxt = 0;
-                        CombatPath_ReleaseMembers(&bucket->unk08);
+                        CombatPath_ReleaseMembers(&bucket->pathMembers);
                         if (nxt == 0) {
-                            bucket->unk00 = 0;
-                            bucket->unk08 = 0;
+                            bucket->key = 0;
+                            bucket->pathMembers = 0;
                             bucket->unk10 = 0;
                             bucket->unk18 = 0;
                             bucket->nxt = 0;
                             *_errno() = 0x16;
                             _invalid_parameter_noinfo();
                         } else {
-                            long long t = nxt->unk08;  // src: GUESS (low) (scratch for node relocation)
-                            bucket->unk00 = nxt->unk00;
-                            bucket->unk08 = t;
+                            long long t = nxt->pathMembers;  // src: GUESS (low) (scratch for node relocation)
+                            bucket->key = nxt->key;
+                            bucket->pathMembers = t;
                             t = nxt->unk18;
                             bucket->unk10 = nxt->unk10;
                             bucket->unk18 = t;
@@ -938,7 +938,7 @@ void CombatPath::Destruct(void* lockCtx /* src: GUESS (low) */, void* lockArg3 /
                         }
                         nxt->nxt = 0;
                     }
-                    registry->unk20 = registry->unk20 + 1;
+                    registry->freeCount = registry->freeCount + 1;
                     break;
                 }
                 prev = bucket;
@@ -1036,8 +1036,8 @@ long long CombatPath::AddPathRecord(unsigned* record /* src: GUESS (medium) */) 
     retVal = (long long)ownerRef;
     if (ownerRef) {
         // take a temporary ref on the owner for the duration of this call
-        _InterlockedIncrement((volatile long*)&ownerRef->unk08);
-        Struct_1407a9f20* holder = (Struct_1407a9f20*)ownerRef->unk98;  // src: GUESS (medium)
+        _InterlockedIncrement((volatile long*)&ownerRef->refCount);
+        Struct_1407a9f20* holder = (Struct_1407a9f20*)ownerRef->pathRecords;  // src: GUESS (medium)
         if (!holder) {
             if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
                 MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
@@ -1052,11 +1052,11 @@ long long CombatPath::AddPathRecord(unsigned* record /* src: GUESS (medium) */) 
             }
             if (holder)
                 _InterlockedIncrement((volatile long*)&holder->unk18);
-            Struct_1407a9f20* oldHolder = (Struct_1407a9f20*)ownerRef->unk98;  // src: GUESS (medium) [retyped oldHolder -> Struct_1407a9f20: GUESS (confidence: low), read off the code]
+            Struct_1407a9f20* oldHolder = (Struct_1407a9f20*)ownerRef->pathRecords;  // src: GUESS (medium) [retyped oldHolder -> Struct_1407a9f20: GUESS (confidence: low), read off the code]
             if (oldHolder != holder) {
                 if (holder)
                     _InterlockedIncrement((volatile long*)&holder->unk18);
-                ownerRef->unk98 = (char*)holder;
+                ownerRef->pathRecords = (char*)holder;
                 // drop the owner's previous holder ref; free it when the last ref goes
                 if (oldHolder && _InterlockedExchangeAdd((volatile long*)&oldHolder->unk18, -1) == 1) {
                     BSTArray_dtor_6cf60((long long*)oldHolder);
@@ -1093,7 +1093,7 @@ long long CombatPath::AddPathRecord(unsigned* record /* src: GUESS (medium) */) 
     }
     if (ownerRef) {
         // drop the temporary owner ref; if it was the last one, run the owner's vtable slot 0
-        int prevCount = _InterlockedExchangeAdd((volatile long*)&ownerRef->unk08, -1);  // src: GUESS (medium)
+        int prevCount = _InterlockedExchangeAdd((volatile long*)&ownerRef->refCount, -1);  // src: GUESS (medium)
         if (prevCount == 1)
             return (long long)((PolymorphicObject*)ownerRef)->DeletingDtor(prevCount);
     }

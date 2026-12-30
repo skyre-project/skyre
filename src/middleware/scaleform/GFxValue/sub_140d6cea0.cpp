@@ -15,7 +15,7 @@ namespace {
 // Struct_140d6cea0_DAT_141a2c480: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140d6cea0_DAT_141a2c480 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int flagValue;  // 08  src: GUESS (medium)
 };
 }
 
@@ -23,7 +23,7 @@ namespace {
 // Struct_140d6cea0_v30: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d6cea0_v30 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d6cea0_v30) == 0x14, "Struct_140d6cea0_v30 layout");
 }
@@ -50,7 +50,7 @@ namespace {
 // Struct_140d6cea0_v14_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d6cea0_v14_2 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d6cea0_v14_2) == 0x14, "Struct_140d6cea0_v14_2 layout");
 }
@@ -59,10 +59,10 @@ namespace {
 // Struct_140d6cea0_a2: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of GASGlobalContext, field names from there)
 struct Struct_140d6cea0_a2 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x260];         // 20  src: SHAPE (embedded object: address only)
-    unsigned char unk280[0x278];        // 280  src: SHAPE (embedded object: address only)
+    unsigned char className[0x260];         // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char protoName[0x278];        // 280  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     void* StringManager;                       // 4F8
-    unsigned char unk500[0x20];         // 500  src: SHAPE (embedded object: address only)
+    unsigned char builtinClasses[0x20];         // 500  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     void* pHeap;                       // 520
     unsigned char _pad_528[0x28];
     char* pGlobal;  // 550
@@ -74,7 +74,7 @@ namespace {
 // Struct_140d6cea0_v18: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d6cea0_v18 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d6cea0_v18) == 0x14, "Struct_140d6cea0_v18 layout");
 }
@@ -99,7 +99,7 @@ struct Struct_140d6cea0_v13 {
     int unk90;                          // 90
     unsigned char unk94;                // 94
     unsigned char _pad_95[0x3];
-    void* unk98;                        // 98
+    void* membersVtable;                        // 98  src: GUESS (low)
     long long unkA0;                    // A0
     long long unkA8;                    // A8
     unsigned char unkB0;                // B0
@@ -117,7 +117,7 @@ namespace {
 // Struct_140d6cea0_v14: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d6cea0_v14 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140d6cea0_v14) == 0x18, "Struct_140d6cea0_v14 layout");
@@ -192,16 +192,16 @@ extern "C" GASFunctionRef* sub_140d6cea0(GASFunctionRef* functionRef, Struct_140
                 unsigned char propertyFlags;
                 Struct_140d6cea0_v30* constStringNode;
                 unsigned long long position = -1;
-                intVal.i = ((Struct_140d6cea0_DAT_141a2c480*)((char*)GASArray_SortFlagTable + off))->unk08;
+                intVal.i = ((Struct_140d6cea0_DAT_141a2c480*)((char*)GASArray_SortFlagTable + off))->flagValue;
                 propertyFlags = 3;
                 intVal.type = 4;
                 do
                     ++position;
                 while (flagName[position]);
                 constStringNode = (Struct_140d6cea0_v30*)GASStringManager_CreateConstStringNode(object->StringManager, flagName, position, 0);
-                ++constStringNode->unk10;
+                ++constStringNode->refCount;
                 (*(MemberFn*)((Struct_140d6cea0_unk20*)arrayCtorFunction->unk20)->unk50)(&arrayCtorFunction->unk20, &ctx, &constStringNode, &intVal, &propertyFlags);
-                if (--constStringNode->unk10 == 0)
+                if (--constStringNode->refCount == 0)
                     GASStringNode_ReleaseNode(constStringNode);
                 GASValue_dtor(&intVal);
                 ++constantIndex;
@@ -233,16 +233,16 @@ extern "C" GASFunctionRef* sub_140d6cea0(GASFunctionRef* functionRef, Struct_140
             Val undefinedSlot;
             unsigned char propertyFlags = 3;
             undefinedSlot.type = 0xa;
-            (*(MemberFn*)((Struct_140d6cea0_unk20*)pthis->objectInterfaceVtable)->unk50)(&pthis->objectInterfaceVtable, &ctx, &object->unk280, &undefinedSlot, &propertyFlags);
+            (*(MemberFn*)((Struct_140d6cea0_unk20*)pthis->objectInterfaceVtable)->unk50)(&pthis->objectInterfaceVtable, &ctx, &object->protoName, &undefinedSlot, &propertyFlags);
             GASValue_dtor(&undefinedSlot);
         }
         if (prototype)
-            prototype->unk10 = (prototype->unk10 + 1) & 0x8fffffffu;
+            prototype->refCount = (prototype->refCount + 1) & 0x8fffffffu;
         Struct_140d6cea0_v14* unk30 = (Struct_140d6cea0_v14*)pthis->pProto;
         if (unk30) {
-            unsigned unk10 = unk30->unk10;
+            unsigned unk10 = unk30->refCount;
             if (unk10 & 0x3ffffff) {
-                unk30->unk10 = unk10 - 1;
+                unk30->refCount = unk10 - 1;
                 GRefCountBaseGC_323_ReleaseInternal(unk30);
             }
         }
@@ -256,13 +256,13 @@ extern "C" GASFunctionRef* sub_140d6cea0(GASFunctionRef* functionRef, Struct_140
         pthis->unkD0 = 0;
         pthis->__vftable = vtbl_141a2c760;
         pthis->objectInterfaceVtable = vtbl_141a2c7a8;
-        pthis->unk98 = vtbl_141a2c850;
-        GASObject_SetConstMemberRaw((char*)&pthis->unk98, (char*)pthis, &ctx, (char*)functionRef);
+        pthis->membersVtable = vtbl_141a2c850;
+        GASObject_SetConstMemberRaw((char*)&pthis->membersVtable, (char*)pthis, &ctx, (char*)functionRef);
         unsigned char flags = 1;
         pthis->__vftable = vtbl_141a2c858;
         pthis->objectInterfaceVtable = vtbl_141a2c8a0;
-        pthis->unk98 = vtbl_141a2c948;
-        GASPrototypeBase_InitFunctionMembers((char*)&pthis->unk98, (char*)pthis, &ctx, DAT_141a2c4f0, &flags);
+        pthis->membersVtable = vtbl_141a2c948;
+        GASPrototypeBase_InitFunctionMembers((char*)&pthis->membersVtable, (char*)pthis, &ctx, DAT_141a2c4f0, &flags);
         pthis->RefCount = (pthis->RefCount + 1) & 0x8fffffffu;
     } else {
         pthis = 0;
@@ -274,13 +274,13 @@ extern "C" GASFunctionRef* sub_140d6cea0(GASFunctionRef* functionRef, Struct_140
     pair.b = &savedPthis;
     unsigned char* kb = (unsigned char*)&hashKey;
     unsigned long long h = ((((unsigned long long)kb[3] * 0x1003f + kb[2]) * 0x1003f + kb[1]) * 0x1003f) + 0xb8908ffcb768f005ull + kb[0];
-    GHashSetBase_GHashNode_GASBuiltinType_GASClassRegistration_add((char*)&object->unk500, (char*)&object->unk500, &pair, h);
+    GHashSetBase_GHashNode_GASBuiltinType_GASClassRegistration_add((char*)&object->builtinClasses, (char*)&object->builtinClasses, &pair, h);
     {
         Struct_140d6cea0_v18* releasedContext = (Struct_140d6cea0_v18*)savedPthis;
         if (releasedContext) {
-            unsigned unk10 = releasedContext->unk10;
+            unsigned unk10 = releasedContext->refCount;
             if (unk10 & 0x3ffffff) {
-                releasedContext->unk10 = unk10 - 1;
+                releasedContext->refCount = unk10 - 1;
                 GRefCountBaseGC_323_ReleaseInternal(releasedContext);
             }
         }
@@ -293,7 +293,7 @@ extern "C" GASFunctionRef* sub_140d6cea0(GASFunctionRef* functionRef, Struct_140
         char tmp_room[0x20];
     };  // stackobj: retail rsp0-0x58 next 0x40 room 0x40; sub_140d0baa0 touches 0x19 through it
     void* constructorValue = GASValue_ctor_0baa0(&tmp, functionRef);
-    (((MemberFn)unk20->unk50))(&unk550->objectInterfaceVtable, &ctx, &object->unk20, constructorValue, &flag);
+    (((MemberFn)unk20->unk50))(&unk550->objectInterfaceVtable, &ctx, &object->className, constructorValue, &flag);
     GASValue_dtor(&tmp);
     if (pthis) {
         unsigned unk10 = pthis->RefCount;

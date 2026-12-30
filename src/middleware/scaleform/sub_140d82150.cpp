@@ -21,7 +21,7 @@ namespace {
 // Struct_140d82150_unk18: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140d82150_unk18 {
     unsigned char _pad_0[0x40];
-    char* unk40;  // 40
+    char* loadData;  // 40  src: GUESS (medium)
 };
 }
 
@@ -29,7 +29,7 @@ namespace {
 // Struct_140d82150_x40: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140d82150_x40 {
     unsigned char _pad_0[0x110];
-    char* unk110;  // 110
+    char* fontList;  // 110  src: GUESS (medium)
 };
 }
 
@@ -37,9 +37,9 @@ namespace {
 // Struct_140d82150_unk38: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d82150_unk38 {
     unsigned char _pad_0[0x18];
-    char* unk18;  // 18
+    char* dataDef;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x10];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+    unsigned char resourceBinding[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d82150_unk38) == 0x38, "Struct_140d82150_unk38 layout");
 }
@@ -57,8 +57,8 @@ static_assert(sizeof(Struct_140d82150_unk00) == 0x80, "Struct_140d82150_unk00 la
 namespace {
 // Struct_140d82150_v12: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d82150_v12 {
-    unsigned long long unk00;           // 00
-    unsigned int unk08;                 // 08
+    unsigned long long symbolName;           // 00  src: GUESS (medium)
+    unsigned int characterId;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140d82150_v12) == 0x10, "Struct_140d82150_v12 layout");
@@ -68,7 +68,7 @@ namespace {
 // Struct_140d82150_v14: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d82150_v14 {
     unsigned char _pad_0[0x40];
-    char* unk40;  // 40
+    char* loadData;  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d82150_v14) == 0x48, "Struct_140d82150_v14 layout");
 }
@@ -77,10 +77,10 @@ namespace {
 // Struct_140d82150_v23: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d82150_v23 {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    unsigned int unk10;                 // 10
+    void* font;                        // 08  src: GUESS (medium)
+    unsigned int fontId;                 // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    void* unk18;  // 18
+    void* next;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d82150_v23) == 0x20, "Struct_140d82150_v23 layout");
 }
@@ -90,7 +90,7 @@ namespace {
 struct Struct_140d82150_v25 {
     Struct_140d82150_unk00* unk00;  // 00
     unsigned char _pad_8[0x14];
-    unsigned int unk1C;  // 1C
+    unsigned int fontFlags;  // 1C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d82150_v25) == 0x20, "Struct_140d82150_v25 layout");
 }
@@ -145,12 +145,12 @@ extern "C" void sub_140d82150(GFxMovieDefImpl__BindTaskData* self, Struct_140d82
             resBindingPair.res = nullptr;
             resBindingPair.bind = nullptr;
             if (GFxMovieDefImpl_GetExportedResource(pdefImpl, &resBindingPair.res, (uint64_t)symbol, nullptr)) {
-                unsigned int id = symbol->unk08;
+                unsigned int id = symbol->characterId;
                 rid = id;
                 Struct_140d82150_v14* unk18 = (Struct_140d82150_v14*)(void*)self->pDataDef;
                 phandle.type = 0;
                 phandle.ptr = nullptr;
-                if (GFxMovieDataDef_LoadTaskData_GetResourceHandle(unk18->unk40, (char*)&phandle, &rid)) {
+                if (GFxMovieDataDef_LoadTaskData_GetResourceHandle(unk18->loadData, (char*)&phandle, &rid)) {
                     GFxResourceBinding_SetBindData((Obj*)&self->ResourceBinding_pHeap, (unsigned int)(uintptr_t)phandle.ptr, &resBindingPair.res);
                     if (phandle.type == 0 && phandle.ptr)
                         GFxResource_Release_07fb0((void**)phandle.ptr);
@@ -166,7 +166,7 @@ extern "C" void sub_140d82150(GFxMovieDefImpl__BindTaskData* self, Struct_140d82
                     GFxLogBase_LogError_FromSubobject(
                         (char*)(logger + 0x18),
                         "Import error: GFxResource '%s' is not exported from movie '%s'\n",
-                        ((GString__DataDesc*)(symbol->unk00 & ~3ULL))->Data,
+                        ((GString__DataDesc*)(symbol->symbolName & ~3ULL))->Data,
                         ((GString__DataDesc*)(pimport->unk18 & ~3ULL))->Data);
                 }
             }
@@ -235,31 +235,31 @@ AFTER_LOCK:
     }
 
     Struct_140d82150_v23* fontNode = (Struct_140d82150_v23*)(char*)((GFxMovieDataDef__LoadTaskData*)((char*)((GFxMovieDataDef*)((void*)self->pDataDef))->pData))->BindData_pFonts;
-    char* i = ((Struct_140d82150_x40*)(((Struct_140d82150_unk18*)(((Struct_140d82150_unk38*)(*(void**)&pdefImpl->pBindData))->unk18))->unk40))->unk110;
-    for (; fontNode; fontNode = (Struct_140d82150_v23*)fontNode->unk18) {
-        Struct_140d82150_v25* unk08 = (Struct_140d82150_v25*)fontNode->unk08;
+    char* i = ((Struct_140d82150_x40*)(((Struct_140d82150_unk18*)(((Struct_140d82150_unk38*)(*(void**)&pdefImpl->pBindData))->dataDef))->loadData))->fontList;
+    for (; fontNode; fontNode = (Struct_140d82150_v23*)fontNode->next) {
+        Struct_140d82150_v25* unk08 = (Struct_140d82150_v25*)fontNode->font;
         int hasData = (*(int (**)(void*))(unk08->unk00)->unk70)(unk08);
         if (!hasData || wasInList) {
             Struct_140d82150_v23* unk18 = (Struct_140d82150_v23*)i;
             if (i) {
                 while (true) {
-                    Struct_140d82150_v25* importedFont = (Struct_140d82150_v25*)unk18->unk08;
+                    Struct_140d82150_v25* importedFont = (Struct_140d82150_v25*)unk18->font;
                     if ((*(int (**)(void*))(importedFont->unk00)->unk70)(importedFont)) {
-                        unsigned int unk1C = importedFont->unk1C;
+                        unsigned int unk1C = importedFont->fontFlags;
                         const char* fontName = (*(const char* (**)(void*))(importedFont->unk00)->unk78)(importedFont);
                         unsigned int styleMask = (unk1C & 0x300) ? 0x303u : 3u;
-                        if ((unk08->unk1C & styleMask) == (unk1C & 0x303u)) {
+                        if ((unk08->fontFlags & styleMask) == (unk1C & 0x303u)) {
                             const char* candidateName = (*(const char* (**)(void*))(unk08->unk00)->unk78)(unk08);
                             if (((int (*)(const char*, const char*))GString_CompareNoCase)(candidateName, fontName) == 0)
                                 break;
                         }
                     }
-                    unk18 = (Struct_140d82150_v23*)unk18->unk18;
+                    unk18 = (Struct_140d82150_v23*)unk18->next;
                     if (!unk18)
                         goto NEXT_FONT;
                 }
-                unsigned int unk10 = unk18->unk10;
-                GFxResourceBinding* resourceBinding = (GFxResourceBinding*)((Struct_140d82150_unk38*)(*(void**)&pdefImpl->pBindData))->unk30;
+                unsigned int unk10 = unk18->fontId;
+                GFxResourceBinding* resourceBinding = (GFxResourceBinding*)((Struct_140d82150_unk38*)(*(void**)&pdefImpl->pBindData))->resourceBinding;
                 bindingPair.res = nullptr;
                 bindingPair.bind = nullptr;
                 void* res;
@@ -277,7 +277,7 @@ AFTER_LOCK:
                     res = bindingPair.res;
                 }
                 if (res) {
-                    GFxResourceBinding_SetBindData((Obj*)&self->ResourceBinding_pHeap, fontNode->unk10, &bindingPair.res);
+                    GFxResourceBinding_SetBindData((Obj*)&self->ResourceBinding_pHeap, fontNode->fontId, &bindingPair.res);
                     if (bindingPair.res)
                         GFxResource_Release_07fb0((void**)bindingPair.res);
                 }

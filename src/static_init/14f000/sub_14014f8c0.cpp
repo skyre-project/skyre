@@ -10,7 +10,7 @@ namespace {
 // Struct_14014f8c0_home: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 7 accesses, class not known)
 struct Struct_14014f8c0_home {
     unsigned char _pad_0[0x8];
-    long long unk08;                    // 08
+    long long next;                    // 08  src: GUESS (medium)
 };
 }
 
@@ -25,7 +25,7 @@ namespace {
 // Struct_14014f8c0_slot: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 3 accesses, class not known)
 struct Struct_14014f8c0_slot {
     unsigned char _pad_0[0x8];
-    long long unk08;                    // 08
+    long long next;                    // 08  src: GUESS (medium)
 };
 }
 
@@ -33,7 +33,7 @@ namespace {
 // Struct_14014f8c0_hb: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 2 accesses, class not known)
 struct Struct_14014f8c0_hb {
     unsigned char _pad_0[0x8];
-    long long unk08;                    // 08
+    long long next;                    // 08  src: GUESS (medium)
 };
 }
 
@@ -41,7 +41,7 @@ namespace {
 // Struct_14014f8c0_it: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 1 accesses, class not known)
 struct Struct_14014f8c0_it {
     unsigned char _pad_0[0x8];
-    long long unk08;                    // 08
+    long long next;                    // 08  src: GUESS (medium)
 };
 }
 
@@ -49,10 +49,10 @@ namespace {
 // Struct_14014f8c0_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14014f8c0_p {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;                 // 04
-    int unk08;                          // 08
-    unsigned int unk0C;                 // 0C
-    long long unk10;                    // 10
+    unsigned int capacity;                 // 04  src: GUESS (medium)
+    int freeCount;                          // 08  src: GUESS (medium)
+    unsigned int freeCursor;                 // 0C  src: GUESS (medium)
+    long long sentinel;                    // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
     long long table;                    // 20  src: GUESS (low)
 };
@@ -70,54 +70,54 @@ extern "C" char sub_14014f8c0(long long set /* src: GUESS (low) */, long long* k
     for (;;) {
         long long tbl = p->table;
         if (tbl != 0) {
-            unsigned   mask = p->unk04 - 1;
+            unsigned   mask = p->capacity - 1;
             long long* home = (long long*)((unsigned long long)(mask & hv) * 0x10 + tbl);
 
-            if (((Struct_14014f8c0_home*)home)->unk08 == 0) {
+            if (((Struct_14014f8c0_home*)home)->next == 0) {
                 home[0] = *key;
-                ((Struct_14014f8c0_home*)home)->unk08 = p->unk10;
-                p->unk08 -= 1;
+                ((Struct_14014f8c0_home*)home)->next = p->sentinel;
+                p->freeCount -= 1;
                 return 1;
             }
 
             long long* cur = home;
             do {
                 if (cur[0] == *key) return 1;
-                cur = (long long*)((Struct_14014f8c0_home*)cur)->unk08;
-            } while (cur != (long long*)p->unk10);
+                cur = (long long*)((Struct_14014f8c0_home*)cur)->next;
+            } while (cur != (long long*)p->sentinel);
 
-            if (p->unk08 != 0) {
-                unsigned   cursor = p->unk0C;
+            if (p->freeCount != 0) {
+                unsigned   cursor = p->freeCursor;
                 long long* slot = 0;
                 long long* cand;
                 do {
                     cursor = (cursor - 1) & mask;
                     cand = (long long*)&((Struct_14014f8c0_tbl_el*)tbl)[(unsigned long long)cursor];
-                    p->unk0C = cursor;
-                    if (((Struct_14014f8c0_slot*)cand)->unk08 != 0) cand = slot;
+                    p->freeCursor = cursor;
+                    if (((Struct_14014f8c0_slot*)cand)->next != 0) cand = slot;
                     slot = cand;
                 } while (cand == 0);
 
-                p->unk08 -= 1;
+                p->freeCount -= 1;
                 if (cand != 0) {
                     unsigned h2[2];
                     BSCRC32_CRC_8Bytes(h2, home[0]);
                     long long* hb = (long long*)((unsigned long long)(mask & h2[0]) * 0x10 + tbl);
                     if (home == hb) {
-                        long long nx = ((Struct_14014f8c0_home*)home)->unk08;
+                        long long nx = ((Struct_14014f8c0_home*)home)->next;
                         cand[0] = *key;
-                        ((Struct_14014f8c0_slot*)cand)->unk08 = nx;
-                        ((Struct_14014f8c0_home*)home)->unk08 = (long long)cand;
+                        ((Struct_14014f8c0_slot*)cand)->next = nx;
+                        ((Struct_14014f8c0_home*)home)->next = (long long)cand;
                     } else {
                         long long* pred = hb;
-                        for (long long* it = (long long*)((Struct_14014f8c0_hb*)hb)->unk08; it != home; it = (long long*)((Struct_14014f8c0_it*)it)->unk08)
+                        for (long long* it = (long long*)((Struct_14014f8c0_hb*)hb)->next; it != home; it = (long long*)((Struct_14014f8c0_it*)it)->next)
                             pred = it;
-                        long long nx = ((Struct_14014f8c0_home*)home)->unk08;
+                        long long nx = ((Struct_14014f8c0_home*)home)->next;
                         cand[0] = home[0];
-                        ((Struct_14014f8c0_slot*)cand)->unk08 = nx;
-                        ((Struct_14014f8c0_hb*)pred)->unk08 = (long long)cand;
+                        ((Struct_14014f8c0_slot*)cand)->next = nx;
+                        ((Struct_14014f8c0_hb*)pred)->next = (long long)cand;
                         home[0] = *key;
-                        ((Struct_14014f8c0_home*)home)->unk08 = p->unk10;
+                        ((Struct_14014f8c0_home*)home)->next = p->sentinel;
                     }
                     return 1;
                 }

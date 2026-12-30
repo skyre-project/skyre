@@ -14,8 +14,8 @@
 namespace {
 // Struct_1415351a0_pSlot_b: the fields this code uses; src: SHAPE (5 accesses, class not known)
 struct Struct_1415351a0_pSlot_b {
-    float unk00;                        // 00
-    unsigned int unk04;                 // 04
+    float positionX;                        // 00  src: GUESS (medium)
+    unsigned int positionY;                 // 04  src: GUESS (low)
 };
 }
 
@@ -23,7 +23,7 @@ namespace {
 // Struct_1415351a0_textureAnims: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1415351a0_textureAnims {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;  // 04
+    unsigned int frameRate;  // 04  src: GUESS (medium)
 };
 }
 
@@ -31,7 +31,7 @@ namespace {
 // Struct_1415351a0_pTex: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1415351a0_pTex {
     unsigned char _pad_0[0x4];
-    float unk04;                        // 04
+    float positionX;                        // 04  src: GUESS (medium)
     unsigned char _pad_8[0x28];         // 08
 };
 }
@@ -40,15 +40,15 @@ namespace {
 // Struct_1415351a0_animArr: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1415351a0_animArr {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;  // 04
+    unsigned int frameRate;  // 04  src: GUESS (medium)
 };
 }
 namespace {
 // Struct_1415351a0_particle: the fields this code uses; src: SHAPE (class not known)
 struct Struct_1415351a0_particle {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x24];          // 08
-    unsigned char unk2C[4];             // 2C
+    unsigned char particleSlots[0x24];          // 08  src: GUESS (medium)
+    unsigned char atlasCell[4];             // 2C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415351a0_particle) == 0x30, "Struct_1415351a0_particle layout");
 }
@@ -65,12 +65,12 @@ static_assert(sizeof(Struct_141534ef0_self) == 0x38, "Struct_141534ef0_self layo
 namespace {
 // Struct_1415351a0_pSlot: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_1415351a0_pSlot {
-    unsigned int unk00;                 // 00
+    unsigned int positionZ;                 // 00  src: GUESS (low)
     float age;                        // 04  src: GUESS (low)
-    float unk08;                        // 08
-    float unk0C;                        // 0C
-    unsigned int unk10;                 // 10
-    float unk14;                        // 14
+    float velocityX;                        // 08  src: GUESS (medium)
+    float velocityY;                        // 0C  src: GUESS (medium)
+    unsigned int velocityZ;                 // 10  src: GUESS (low)
+    float ageScale;                        // 14  src: GUESS (medium)
     unsigned char _pad_18[0x18];
 };
 static_assert(sizeof(Struct_1415351a0_pSlot) == 0x30, "Struct_1415351a0_pSlot layout");
@@ -89,10 +89,10 @@ namespace {
 // Struct_1415351a0_c2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1415351a0_c2 {
     unsigned char _pad_0[0x8C];
-    float unk8C;  // 8C
+    float particleLifetime;  // 8C  src: GUESS (low) (field of BSParticleShaderProperty)
     unsigned char _pad_90[0x28];
-    float unkB8;                        // B8
-    float unkBC;                        // BC
+    float birthPositionOffset;                        // B8  src: GUESS (low) (field of BSParticleShaderProperty)
+    float birthPositionVarianceOffset;                        // BC  src: GUESS (low) (field of BSParticleShaderProperty)
 };
 static_assert(sizeof(Struct_1415351a0_c2) == 0xC0, "Struct_1415351a0_c2 layout");
 }
@@ -236,21 +236,21 @@ uint64_t BSParticleShaderEmitter::UpdateParticles(float dt /* src: GUESS (low) *
     int toSpawn = (int)(long long)spawnAcc;  // src: GUESS (medium) whole spawns this tick
     ((BSParticleShaderCollisionEmitter*)this)->generateReminder = spawnAcc - (float)(unsigned)toSpawn;
 
-    Struct_1415351a0_pSlot* pSlot = (Struct_1415351a0_pSlot*)((Struct_1415351a0_particle*)this->instanceData)[0].unk08;  // src: GUESS (high) first particle slot
+    Struct_1415351a0_pSlot* pSlot = (Struct_1415351a0_pSlot*)((Struct_1415351a0_particle*)this->instanceData)[0].particleSlots;  // src: GUESS (high) first particle slot
     int64_t animOff = 0;  // src: GUESS (medium) byte offset into texture anim array
     ptrdiff_t count = 0x4E;  // src: GUESS (high) 78 slots
 
     do {
         float newAge = dt + pSlot->age;  // src: GUESS (medium) advanced slot age
         BSParticleShaderProperty* curCfg = ((BSParticleShaderCollisionEmitter*)this)->property;  // src: GUESS (medium) emitter property block
-        if (newAge < 0.0f || (newAge * pSlot->unk14) > curCfg->particleLifetime) {
-            if (((Struct_1415351a0_pSlot_b*)pSlot)[-1].unk00 != fltMax) {
-                *(uint32_t*)&((Struct_1415351a0_pSlot_b*)pSlot)[-1].unk00 = 0x7F7FFFFF;
-                *(uint32_t*)&((Struct_1415351a0_pSlot_b*)pSlot)[-1].unk04 = 0x7F7FFFFF;
-                pSlot->unk00 = 0x7F7FFFFF;
+        if (newAge < 0.0f || (newAge * pSlot->ageScale) > curCfg->particleLifetime) {
+            if (((Struct_1415351a0_pSlot_b*)pSlot)[-1].positionX != fltMax) {
+                *(uint32_t*)&((Struct_1415351a0_pSlot_b*)pSlot)[-1].positionX = 0x7F7FFFFF;
+                *(uint32_t*)&((Struct_1415351a0_pSlot_b*)pSlot)[-1].positionY = 0x7F7FFFFF;
+                pSlot->positionZ = 0x7F7FFFFF;
                 pSlot->age = neg10000;
-                *(uint64_t*)&pSlot->unk08 = 0;
-                pSlot->unk10 = 0;
+                *(uint64_t*)&pSlot->velocityX = 0;
+                pSlot->velocityZ = 0;
                 --(((BSParticleShaderCollisionEmitter*)this)->particleCount);
             }
             if (toSpawn && ((BSParticleShaderCollisionEmitter*)this)->particleCount < (uint32_t)maxCount) {
@@ -267,16 +267,16 @@ uint64_t BSParticleShaderEmitter::UpdateParticles(float dt /* src: GUESS (low) *
                     float vy = vel.y;  // src: GUESS (medium) velocity y
                     float vz = vel.z;  // src: GUESS (medium) velocity z
                     Struct_1415351a0_c2* config = (Struct_1415351a0_c2*)((BSParticleShaderCollisionEmitter*)this)->property;  // src: GUESS (medium) emitter property block
-                    float scale = ((((float)r * 0.000030518509f) - 0.5f) * config->unkBC) + config->unkB8;  // src: GUESS (low) randomised speed scale
+                    float scale = ((((float)r * 0.000030518509f) - 0.5f) * config->birthPositionVarianceOffset) + config->birthPositionOffset;  // src: GUESS (low) randomised speed scale
 
-                    pSlot->unk08 = vx;
-                    pSlot->unk0C = vy;
-                    *(float*)&pSlot->unk10 = vz;
+                    pSlot->velocityX = vx;
+                    pSlot->velocityY = vy;
+                    *(float*)&pSlot->velocityZ = vz;
                     *(uint32_t*)&pSlot->age = 0;
 
-                    ((Struct_1415351a0_pSlot_b*)pSlot)[-1].unk00 = (vx * scale) + pos.x;
-                    *(float*)&((Struct_1415351a0_pSlot_b*)pSlot)[-1].unk04 = (vy * scale) + pos.y;
-                    *(float*)&pSlot->unk00 = (vz * scale) + pos.z;
+                    ((Struct_1415351a0_pSlot_b*)pSlot)[-1].positionX = (vx * scale) + pos.x;
+                    *(float*)&((Struct_1415351a0_pSlot_b*)pSlot)[-1].positionY = (vy * scale) + pos.y;
+                    *(float*)&pSlot->positionZ = (vz * scale) + pos.z;
 
                     if (((BSParticleShaderCollisionEmitter*)this)->textureAnims) {
                         BSParticleShaderProperty* frameConfig = ((BSParticleShaderCollisionEmitter*)this)->property;  // src: GUESS (medium) emitter property block
@@ -284,7 +284,7 @@ uint64_t BSParticleShaderEmitter::UpdateParticles(float dt /* src: GUESS (low) *
                         unsigned int varRate = *(unsigned int*)&frameConfig->animatedFrameCountVariance;  // src: GUESS (low) anim rate variance
                         unsigned* rng1 = (unsigned*)GetSharedRandomGenerator();  // src: GUESS (low) RNG state
                         unsigned int rateJitter = BSRandom_UnsignedInt(rng1, varRate);  // src: GUESS (low) random rate offset
-                        ((Struct_1415351a0_textureAnims*)((char*)(((BSParticleShaderCollisionEmitter*)this)->textureAnims) + animOff))->unk04 = baseRate + rateJitter;
+                        ((Struct_1415351a0_textureAnims*)((char*)(((BSParticleShaderCollisionEmitter*)this)->textureAnims) + animOff))->frameRate = baseRate + rateJitter;
 
                         BSParticleShaderProperty* startConfig = ((BSParticleShaderCollisionEmitter*)this)->property;  // src: GUESS (medium) emitter property block
                         int baseFrame = *(int*)&startConfig->animatedStartFrame;  // src: GUESS (low) base start frame
@@ -307,7 +307,7 @@ uint64_t BSParticleShaderEmitter::UpdateParticles(float dt /* src: GUESS (low) *
 
     if (((BSParticleShaderCollisionEmitter*)this)->textureAnims) {
         int* c = (int*)((BSParticleShaderCollisionEmitter*)this)->property;  // src: GUESS (medium) emitter property block as int array
-        char* pTex = (char*)((Struct_1415351a0_particle*)this->instanceData)[0].unk2C;  // src: GUESS (medium) texture frame field of first slot
+        char* pTex = (char*)((Struct_1415351a0_particle*)this->instanceData)[0].atlasCell;  // src: GUESS (medium) texture frame field of first slot
         unsigned int varLoop = *(int*)&((BSParticleShaderProperty*)c)->animatedLoopStartVariance;  // src: GUESS (low) loop variance
         int baseLoop = *(int*)&((BSParticleShaderProperty*)c)->animatedLoopStartFrame;  // src: GUESS (low) base loop count
         unsigned int gridDim = *(int*)&((BSParticleShaderProperty*)c)->textureCountU;  // src: GUESS (low) texture grid dimension
@@ -316,10 +316,10 @@ uint64_t BSParticleShaderEmitter::UpdateParticles(float dt /* src: GUESS (low) *
         ptrdiff_t loopCount = 0x4E;  // src: GUESS (high) 78 slots
 
         do {
-            if (((Struct_1415351a0_pTex*)pTex)[-1].unk04 != fltMax) {
+            if (((Struct_1415351a0_pTex*)pTex)[-1].positionX != fltMax) {
                 char* animArr = (char*)((BSParticleShaderCollisionEmitter*)this)->textureAnims;  // src: GUESS (medium) texture anim array
                 Struct_1415351a0_c2* config = (Struct_1415351a0_c2*)((BSParticleShaderCollisionEmitter*)this)->property;  // src: GUESS (medium) emitter property block
-                float curFrame = (((float)((Struct_1415351a0_animArr*)((char*)animArr + off))->unk04 / config->unk8C) * absA2) + *(float*)(animArr + off);  // src: GUESS (medium) current frame
+                float curFrame = (((float)((Struct_1415351a0_animArr*)((char*)animArr + off))->frameRate / config->particleLifetime) * absA2) + *(float*)(animArr + off);  // src: GUESS (medium) current frame
                 if (curFrame > maxFrame) {
                     unsigned* rng = (unsigned*)GetSharedRandomGenerator();  // src: GUESS (low) RNG state
                     int r = BSRandom_UnsignedInt(rng, varLoop);  // src: GUESS (low) loop jitter

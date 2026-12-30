@@ -690,7 +690,7 @@ namespace {
 // Struct_14061e5d0_DAT_1432303b8: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14061e5d0_DAT_1432303b8 {
     unsigned char _pad_0[0x108];
-    unsigned char unk108[0x8];  // 108  src: SHAPE (embedded object: address only)
+    unsigned char activeImageSpaceModifiers[0x8];  // 108  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TES)
 };
 static_assert(sizeof(Struct_14061e5d0_DAT_1432303b8) == 0x110, "Struct_14061e5d0_DAT_1432303b8 layout");
 }
@@ -700,7 +700,7 @@ namespace {
 struct Struct_14061e5d0_entry {
     long unk00;  // 00
     unsigned char _pad_4[0x4];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x8];
     int unk14;  // 14
 };
@@ -709,8 +709,8 @@ static_assert(sizeof(Struct_14061e5d0_entry) == 0x18, "Struct_14061e5d0_entry la
 namespace {
 // Struct_14061e5d0_listNode: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14061e5d0_listNode {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* item;                        // 00  src: GUESS (medium)
+    void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14061e5d0_listNode) == 0x10, "Struct_14061e5d0_listNode layout");
 }
@@ -1576,55 +1576,55 @@ long long BGSSaveLoadGlobalData::RevertEffects() {
     NiRefObject* owned;  // src: GUESS (low) item whose last reference is dropped
     ((void (*)(void* p))ScreenSplatter_Clear)((*(void**)&g_ScreenSplatter_Init_pScreenSplatter));
     status = ((long long (*)(NiNode* p))BSParticleSystemManager_ClearAllParticles)((NiNode*)NiPointer_BSParticleSystemManager_BSParticleSystemManager_spInstance);  // src: GUESS (low)
-    listNode = (Struct_14061e5d0_listNode*)((Struct_14061e5d0_DAT_1432303b8*)g_tes)->unk108;
+    listNode = (Struct_14061e5d0_listNode*)((Struct_14061e5d0_DAT_1432303b8*)g_tes)->activeImageSpaceModifiers;
     if (listNode) {
         do {
-            entry = (Struct_14061e5d0_entry*)listNode->unk00;
+            entry = (Struct_14061e5d0_entry*)listNode->item;
             if (entry) {
                 if (!(*((volatile unsigned char*)entry + 0x24) & 1)) {
                     // pin the entry with an extra reference while the list is edited
-                    _InterlockedIncrement((volatile long*)&entry->unk08);
-                    nextItem = (Struct_14061e5d0_listNode*)listNode->unk08;
-                    if (nextItem || listNode->unk00) {
+                    _InterlockedIncrement((volatile long*)&entry->refCount);
+                    nextItem = (Struct_14061e5d0_listNode*)listNode->next;
+                    if (nextItem || listNode->item) {
                         cur = listNode;
                         prev = listNode;
-                        while (cur->unk00 != (void*)entry) {
+                        while (cur->item != (void*)entry) {
                             prev = cur;
-                            cur = (Struct_14061e5d0_listNode*)cur->unk08;
+                            cur = (Struct_14061e5d0_listNode*)cur->next;
                             if (!cur)
                                 goto LABEL_18;
                         }
                         if ((void**)cur == (void**)listNode) {
                             if (nextItem) {
-                                listNode->unk08 = nextItem->unk08;
+                                listNode->next = nextItem->next;
                                 ((void* (*)(void* a, void* b))NiPointer_ImageSpaceModifierInstance_assign)(listNode, nextItem);
-                                nextItem->unk08 = 0;
+                                nextItem->next = 0;
                                 cur = nextItem;
                                 goto LABEL_17;
                             }
-                            owned = (NiRefObject*)listNode->unk00;
+                            owned = (NiRefObject*)listNode->item;
                             if (owned) {
-                                listNode->unk00 = 0;
+                                listNode->item = 0;
                                 if (_InterlockedExchangeAdd((volatile long*)&owned->_refCount, -1) == 1)
                                     owned->DeleteThis();
                             }
                         } else {
-                            prev->unk08 = cur->unk08;
-                            cur->unk08 = 0;
+                            prev->next = cur->next;
+                            cur->next = 0;
                         LABEL_17:
                             ((void* (*)(void* self, unsigned int flags))BSSimpleList_delete_a5460)(cur, 1);
                         }
                     }
                 LABEL_18:
                     // drop the pin; destroy the entry if that was the last reference
-                    status = (unsigned int)_InterlockedExchangeAdd((volatile long*)&entry->unk08, -1);
+                    status = (unsigned int)_InterlockedExchangeAdd((volatile long*)&entry->refCount, -1);
                     if ((unsigned int)status == 1)
                         status = ((long long (*)(volatile long*))(*(const NiRefObject_vtbl**)&entry->unk00)->DeleteThis)(&entry->unk00);
                     continue;
                 }
                 entry->unk14 = 0;
             }
-            listNode = (Struct_14061e5d0_listNode*)listNode->unk08;
+            listNode = (Struct_14061e5d0_listNode*)listNode->next;
         } while (listNode);
     }
     return status;  // src: GUESS (low)

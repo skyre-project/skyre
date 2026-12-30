@@ -40,7 +40,7 @@ namespace {
 // Struct_1404ab410_unk0E: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 1 accesses, class not known)
 struct Struct_1404ab410_unk0E {
     unsigned char _pad_0[0x28];
-    unsigned long long unk28;  // 28
+    unsigned long long indices;  // 28  src: GUESS (medium)
 };
 }
 
@@ -48,7 +48,7 @@ namespace {
 // Struct_1404ab410_dstV: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1404ab410_dstV {
     unsigned char _pad_0[0x2];
-    unsigned short unk02;  // 02
+    unsigned short texCoordV;  // 02  src: GUESS (medium)
 };
 }
 
@@ -56,7 +56,7 @@ namespace {
 // Struct_1404ab410_v4: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1404ab410_v4 {
     unsigned char _pad_0[0x90];
-    unsigned long long unk90;  // 90
+    unsigned long long partitions;  // 90  src: GUESS (low) (field of BSDismemberSkinInstance)
 };
 static_assert(sizeof(Struct_1404ab410_v4) == 0x98, "Struct_1404ab410_v4 layout");
 }
@@ -65,7 +65,7 @@ namespace {
 // Struct_1404ab410_pPart: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404ab410_pPart {
     unsigned char _pad_0[0xE];
-    unsigned char unk0E[0x2];  // 0E  src: SHAPE (embedded object: address only)
+    unsigned char triData[0x2];  // 0E  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1404ab410_pPart) == 0x10, "Struct_1404ab410_pPart layout");
 }
@@ -74,7 +74,7 @@ namespace {
 // Struct_1404ab410_texSet: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404ab410_texSet {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+    unsigned char textureSet[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404ab410_texSet) == 0x38, "Struct_1404ab410_texSet layout");
 }
@@ -83,7 +83,7 @@ namespace {
 // Struct_1404ab410_partitions: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404ab410_partitions {
     unsigned char _pad_0[0x3A];
-    unsigned char unk3A[0xE];           // 3A  src: SHAPE (embedded object: address only)
+    unsigned char triangleCount[0xE];           // 3A  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     char* vbHolder;                        // 48  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1404ab410_partitions) == 0x50, "Struct_1404ab410_partitions layout");
@@ -93,14 +93,14 @@ namespace {
 // Struct_1404ab410_refNode: a record only this function uses, as far as it is known; src: SHAPE (used as BSGeometry by the code it comes from or goes to, field names from there)
 struct Struct_1404ab410_refNode {
     unsigned char _pad_0[0x48];
-    unsigned char unk48[0x10];          // 48  src: SHAPE (embedded object: address only)
+    unsigned char local[0x10];          // 48  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BSGeometry)
     unsigned char unk58[0x10];          // 58  src: SHAPE (embedded object: address only)
     unsigned int unk68;                 // 68
     unsigned int unk6C;                 // 6C
     unsigned int unk70;                 // 70
     unsigned int unk74;                 // 74
     float unk78;                        // 78
-    unsigned char unk7C[0x10];          // 7C  src: SHAPE (embedded object: address only)
+    unsigned char world[0x10];          // 7C  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BSGeometry)
     unsigned char unk8C[0x10];          // 8C  src: SHAPE (embedded object: address only)
     unsigned int unk9C;                 // 9C
     unsigned int unkA0;                 // A0
@@ -116,9 +116,9 @@ static_assert(sizeof(Struct_1404ab410_refNode) == 0x138, "Struct_1404ab410_refNo
 namespace {
 // Struct_1404ab410_vtx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404ab410_vtx {
-    float unk00;                        // 00
-    float unk04;                        // 04
-    float unk08;                        // 08
+    float x;                        // 00  src: GUESS (medium)
+    float y;                        // 04  src: GUESS (medium)
+    float z;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404ab410_vtx) == 0xC, "Struct_1404ab410_vtx layout");
 }
@@ -132,9 +132,9 @@ struct Opaque_1404ab410_srcV;
 namespace {
 // Struct_1404ab410_bIdx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404ab410_bIdx {
-    unsigned char unk00;                // 00
-    unsigned char unk01;                // 01
-    unsigned char unk02;                // 02
+    unsigned char firstBone;                // 00  src: GUESS (medium)
+    unsigned char secondBone;                // 01  src: GUESS (medium)
+    unsigned char thirdBone;                // 02  src: GUESS (medium)
     unsigned char unk03;                // 03
     unsigned char _pad_4[0x4];
 };
@@ -144,9 +144,9 @@ static_assert(sizeof(Struct_1404ab410_bIdx) == 0x8, "Struct_1404ab410_bIdx layou
 namespace {
 // Struct_1404ab410_nrm: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404ab410_nrm {
-    unsigned char unk00;                // 00
-    unsigned char unk01;                // 01
-    unsigned char unk02;                // 02
+    unsigned char x;                // 00  src: GUESS (medium)
+    unsigned char y;                // 01  src: GUESS (medium)
+    unsigned char z;                // 02  src: GUESS (medium)
     unsigned char _pad_3[0x5];
 };
 static_assert(sizeof(Struct_1404ab410_nrm) == 0x8, "Struct_1404ab410_nrm layout");
@@ -155,9 +155,9 @@ namespace {
 // Struct_1404ab410_triShape: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404ab410_triShape {
     unsigned long long unk00;           // 00
-    long unk08;                         // 08
+    long _refCount;                         // 08  src: GUESS (low) (field of BSSkinnedDecalTriShape)
     unsigned char _pad_C[0x3C];
-    float unk48;  // 48
+    float local;  // 48  src: GUESS (low) (field of BSSkinnedDecalTriShape)
     unsigned char _pad_4C[0xC];
     float unk58;  // 58
     unsigned char _pad_5C[0xC];
@@ -166,7 +166,7 @@ struct Struct_1404ab410_triShape {
     unsigned int unk70;                 // 70
     unsigned int unk74;                 // 74
     float unk78;                        // 78
-    float unk7C;                        // 7C
+    float world;                        // 7C  src: GUESS (low) (field of BSSkinnedDecalTriShape)
     unsigned char _pad_80[0xC];
     float unk8C;  // 8C
     unsigned char _pad_90[0xC];
@@ -176,7 +176,7 @@ struct Struct_1404ab410_triShape {
     unsigned int unkA8;                 // A8
     float unkAC;                        // AC
     unsigned char _pad_B0[0x78];
-    void* unk128;                       // 128
+    void* shaderProperty;                       // 128  src: GUESS (low) (field of BSSkinnedDecalTriShape)
     void* skin;                       // 130  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404ab410_triShape) == 0x138, "Struct_1404ab410_triShape layout");
@@ -354,11 +354,11 @@ void BSTempEffectGeometryDecal::DecalProjection() {
 
     if (numPartitions) {
         u64 off4 = 0;
-        uint16_t* pTriCount = (uint16_t*)&partitions->unk3A;
+        uint16_t* pTriCount = (uint16_t*)&partitions->triangleCount;
         for (uint32_t i = 0; i < numPartitions; ++i) {
             uint8_t active = 1;
             if (dismemberInstance) {
-                active = *(uint8_t*)(dismemberInstance->unk90 + off4);
+                active = *(uint8_t*)(dismemberInstance->partitions + off4);
             }
             if (active) {
                 anyActive = true;
@@ -375,10 +375,10 @@ void BSTempEffectGeometryDecal::DecalProjection() {
             uint16_t* idxBuf = (uint16_t*)ScrapAlloc(2ull * maxIndices);
 
             u64 prevVB = 0;
-            Struct_1404ab410_pPart* pPart = (Struct_1404ab410_pPart*)&partitions->unk3A;
+            Struct_1404ab410_pPart* pPart = (Struct_1404ab410_pPart*)&partitions->triangleCount;
             for (uint32_t i = 0; i < numPartitions; ++i) {
                 if (partActive[i]) {
-                    u64* triData = *(u64**)pPart->unk0E;
+                    u64* triData = *(u64**)pPart->triData;
                     if (prevVB && *triData != prevVB) {
                         ScrapFree(idxBuf);
                         ScrapFree(partActive);
@@ -386,7 +386,7 @@ void BSTempEffectGeometryDecal::DecalProjection() {
                     }
                     prevVB = *triData;
                     uint32_t partIndices = 3u * (*(uint16_t*)pPart);
-                    crt_memcpy_s_0c240(idxBuf + curIndices, 2ull * (maxIndices - curIndices), (const void*)*(u64*)&((Struct_1404ab410_unk0E*)triData)->unk28, 2ull * partIndices);
+                    crt_memcpy_s_0c240(idxBuf + curIndices, 2ull * (maxIndices - curIndices), (const void*)*(u64*)&((Struct_1404ab410_unk0E*)triData)->indices, 2ull * partIndices);
                     curIndices += partIndices;
                 }
                 pPart += 5;
@@ -409,16 +409,16 @@ void BSTempEffectGeometryDecal::DecalProjection() {
 
             for (uint32_t i = 0; i < numVerts; ++i) {
                 Struct_1404ab410_vtx* vtx = (Struct_1404ab410_vtx*)(rawVerts + i * vertStride);
-                posBuf[i * 4 + 0] = vtx->unk00;
-                posBuf[i * 4 + 1] = vtx->unk04;
-                posBuf[i * 4 + 2] = vtx->unk08;
+                posBuf[i * 4 + 0] = vtx->x;
+                posBuf[i * 4 + 1] = vtx->y;
+                posBuf[i * 4 + 2] = vtx->z;
                 posBuf[i * 4 + 3] = 1.0f;
 
                 if (hasNormalsMask) {
                     Struct_1404ab410_nrm* nrm = (Struct_1404ab410_nrm*)((char*)vtx + (normShift & 0x3c));
-                    normBuf[i * 4 + 0] = (float)nrm->unk00 * kFloat_0p007843138 - kFloat_1_copy10;
-                    normBuf[i * 4 + 1] = (float)nrm->unk01 * kFloat_0p007843138 - kFloat_1_copy10;
-                    normBuf[i * 4 + 2] = (float)nrm->unk02 * kFloat_0p007843138 - kFloat_1_copy10;
+                    normBuf[i * 4 + 0] = (float)nrm->x * kFloat_0p007843138 - kFloat_1_copy10;
+                    normBuf[i * 4 + 1] = (float)nrm->y * kFloat_0p007843138 - kFloat_1_copy10;
+                    normBuf[i * 4 + 2] = (float)nrm->z * kFloat_0p007843138 - kFloat_1_copy10;
                     *(uint32_t*)&normBuf[i * 4 + 3] = 0;
                 }
 
@@ -429,9 +429,9 @@ void BSTempEffectGeometryDecal::DecalProjection() {
                 weightBuf[i * 4 + 3] = Float16ToFloat32(wgt[3]);
 
                 Struct_1404ab410_bIdx* bIdx = (Struct_1404ab410_bIdx*)((char*)vtx + skinOff + 8);
-                boneIdxBuf[i * 4 + 0] = bIdx->unk00;
-                boneIdxBuf[i * 4 + 1] = bIdx->unk01;
-                boneIdxBuf[i * 4 + 2] = bIdx->unk02;
+                boneIdxBuf[i * 4 + 0] = bIdx->firstBone;
+                boneIdxBuf[i * 4 + 1] = bIdx->secondBone;
+                boneIdxBuf[i * 4 + 2] = bIdx->thirdBone;
                 boneIdxBuf[i * 4 + 3] = bIdx->unk03;
             }
 
@@ -568,7 +568,7 @@ void BSTempEffectGeometryDecal::DecalProjection() {
                             }
                         }
                         *(uint16_t*)(dstV + uvOff + 0) = ConvertFloatToHalfFloat(uvwBuf[i * 3 + 0]);
-                        *(uint16_t*)&((Struct_1404ab410_dstV*)((char*)dstV + uvOff))->unk02 = ConvertFloatToHalfFloat(uvwBuf[i * 3 + 1]);
+                        *(uint16_t*)&((Struct_1404ab410_dstV*)((char*)dstV + uvOff))->texCoordV = ConvertFloatToHalfFloat(uvwBuf[i * 3 + 1]);
                     }
                 }
 
@@ -581,7 +581,7 @@ void BSTempEffectGeometryDecal::DecalProjection() {
                 NiObjectNET_SetName(triShape, g_strSkinnedDecal);
 
                 volatile long* texSet = nullptr;
-                BSTextureSet* matSource = (BSTextureSet*)((Struct_1404ab410_texSet*)this->texSet)->unk30;
+                BSTextureSet* matSource = (BSTextureSet*)((Struct_1404ab410_texSet*)this->texSet)->textureSet;
                 ((void(__fastcall*)(char*, u64, volatile long**))(*(const BSTextureSet_vtbl**)matSource)->SetTexture)((char*)matSource, 0, &texSet);  // class: GUESS (confidence: medium) (read, not recorded)
 
                 BSEffectShaderProperty* shaderMem = (BSEffectShaderProperty*)MMAlloc(0xa0);
@@ -598,7 +598,7 @@ void BSTempEffectGeometryDecal::DecalProjection() {
                             ((void(__fastcall*)(volatile long*))(*(const NiRefObject_vtbl**)oldTex)->DeleteThis)(oldTex);  // class: GUESS (confidence: high) (read, not recorded)
                     }
 
-                    BSTextureSet* matSrc2 = (BSTextureSet*)((Struct_1404ab410_texSet*)this->texSet)->unk30;
+                    BSTextureSet* matSrc2 = (BSTextureSet*)((Struct_1404ab410_texSet*)this->texSet)->textureSet;
                     const char* rawStr = ((const char*(__fastcall*)(char*, u64))(*(const BSTextureSet_vtbl**)matSrc2)->GetTexturePath)((char*)matSrc2, 0);  // class: GUESS (confidence: medium) (read, not recorded)
                     {
                         FixedStrTemp tmpStr(rawStr);
@@ -610,11 +610,11 @@ void BSTempEffectGeometryDecal::DecalProjection() {
                     if (shaderProp)
                         ((void(__fastcall*)(char*, char*))(*(const BSGeometry_vtbl**)shaderProp)->AttachProperty)((char*)shaderProp, (char*)triShape);  // class: GUESS (confidence: medium) (read, not recorded)
 
-                    volatile long* oldProp = (volatile long*)triShape->unk128;
+                    volatile long* oldProp = (volatile long*)triShape->shaderProperty;
                     if (oldProp != (volatile long*)shaderProp) {
                         if (shaderProp)
                             _InterlockedIncrement((volatile long*)&shaderProp->_refCount);
-                        triShape->unk128 = shaderProp;
+                        triShape->shaderProperty = shaderProp;
                         if (oldProp && _InterlockedExchangeAdd(oldProp + 2, -1) == 1)
                             ((void(__fastcall*)(volatile long*))(*(const NiRefObject_vtbl**)oldProp)->DeleteThis)(oldProp);  // class: GUESS (confidence: high) (read, not recorded)
                     }
@@ -642,7 +642,7 @@ void BSTempEffectGeometryDecal::DecalProjection() {
 
                     volatile BSGeometry* oldShape = this->decal;
                     if ((volatile long*)oldShape != (volatile long*)triShape) {
-                        _InterlockedIncrement(&triShape->unk08);
+                        _InterlockedIncrement(&triShape->_refCount);
                         *(char**)&this->decal = (char*)triShape;
                         if (oldShape && _InterlockedExchangeAdd((volatile long*)&oldShape->_refCount, -1) == 1)
                             ((void(__fastcall*)(volatile long*))(*(const NiRefObject_vtbl**)oldShape)->DeleteThis)((volatile long*)oldShape);  // class: GUESS (confidence: high) (read, not recorded)
@@ -654,7 +654,7 @@ void BSTempEffectGeometryDecal::DecalProjection() {
                     triShape->unk74 = refNode->unk74;
 
                     refNode = (Struct_1404ab410_refNode*)this->attachedGeometry;
-                    _mm_storeu_ps(&triShape->unk48, _mm_loadu_ps((const float*)&refNode->unk48));
+                    _mm_storeu_ps(&triShape->local, _mm_loadu_ps((const float*)&refNode->local));
                     _mm_storeu_ps(&triShape->unk58, _mm_loadu_ps((const float*)&refNode->unk58));
                     triShape->unk68 = refNode->unk68;
 
@@ -667,7 +667,7 @@ void BSTempEffectGeometryDecal::DecalProjection() {
                     triShape->unkA8 = refNode->unkA8;
 
                     refNode = (Struct_1404ab410_refNode*)this->attachedGeometry;
-                    _mm_storeu_ps(&triShape->unk7C, _mm_loadu_ps((const float*)&refNode->unk7C));
+                    _mm_storeu_ps(&triShape->world, _mm_loadu_ps((const float*)&refNode->world));
                     _mm_storeu_ps(&triShape->unk8C, _mm_loadu_ps((const float*)&refNode->unk8C));
                     triShape->unk9C = refNode->unk9C;
 

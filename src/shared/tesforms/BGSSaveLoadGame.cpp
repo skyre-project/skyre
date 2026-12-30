@@ -600,7 +600,7 @@ static_assert(sizeof(Struct_1406170c0_data_el) == 0x8, "Struct_1406170c0_data_el
 namespace {
 // Struct_1406170c0_node_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406170c0_node_el {
-    unsigned long long unk00;  // 00
+    unsigned long long key;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
 };
 static_assert(sizeof(Struct_1406170c0_node_el) == 0x10, "Struct_1406170c0_node_el layout");
@@ -609,7 +609,7 @@ namespace {
 // Struct_1406170c0_cur: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406170c0_cur {
     unsigned char _pad_0[0x18];
-    unsigned long long unk18;  // 18
+    unsigned long long next;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406170c0_cur) == 0x20, "Struct_1406170c0_cur layout");
 }
@@ -617,8 +617,8 @@ namespace {
 // Struct_1406170c0_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406170c0_entry {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x10];          // 08  src: SHAPE (embedded object: address only)
-    unsigned long long unk18;           // 18
+    unsigned char changeInfo[0x10];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned long long next;           // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406170c0_entry) == 0x20, "Struct_1406170c0_entry layout");
 }
@@ -628,10 +628,10 @@ struct Struct_1406170c0_n {
     unsigned char _pad_0[0x8];
     unsigned int unk08;  // 08
     unsigned char _pad_C[0x34];
-    void* unk40;                        // 40
+    void* children;                        // 40  src: GUESS (medium)
     unsigned long long unk48;           // 48
     unsigned char _pad_50[0x18];
-    unsigned int unk68;  // 68
+    unsigned int height;  // 68  src: GUESS (low)
     unsigned char _pad_6C[0x4];
 };
 static_assert(sizeof(Struct_1406170c0_n) == 0x70, "Struct_1406170c0_n layout");
@@ -640,7 +640,7 @@ namespace {
 // Struct_1406170c0_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406170c0_a1 {
     unsigned char _pad_0[0xF8];
-    unsigned char unkF8[0x8];  // F8  src: SHAPE (embedded object: address only)
+    unsigned char referenceArrays[0x8];  // F8  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1406170c0_a1) == 0x100, "Struct_1406170c0_a1 layout");
 }
@@ -656,7 +656,7 @@ namespace {
 // Struct_1406170c0_buf: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406170c0_buf {
     unsigned char _pad_0[0x1];
-    unsigned char unk01[0x7];  // 01  src: SHAPE (embedded object: address only)
+    unsigned char version[0x7];  // 01  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406170c0_buf) == 0x8, "Struct_1406170c0_buf layout");
 }
@@ -664,14 +664,14 @@ namespace {
 // Struct_1406170c0_changeQueue: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406170c0_changeQueue {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char changes[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406170c0_changeQueue) == 0x10, "Struct_1406170c0_changeQueue layout");
 }
 namespace {
 // Struct_1406170c0_e2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406170c0_e2 {
-    unsigned int unk00;  // 00
+    unsigned int key;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
     unsigned long long unk08;           // 08
     unsigned long long unk10;           // 10
@@ -684,7 +684,7 @@ namespace {
 struct Struct_1406170c0_next {
     unsigned char _pad_0[0x10];
     unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
-    unsigned long long unk18;           // 18
+    unsigned long long next;           // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406170c0_next) == 0x20, "Struct_1406170c0_next layout");
 }
@@ -721,9 +721,9 @@ namespace {
 // Struct_1406170c0_rootNode: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1406170c0_rootNode {
     unsigned char _pad_0[0x40];
-    unsigned long long unk40;  // 40
+    unsigned long long children;  // 40  src: GUESS (medium)
     unsigned char _pad_48[0x20];
-    unsigned int unk68;  // 68
+    unsigned int height;  // 68  src: GUESS (low)
     unsigned char _pad_6C[0x4];
 };
 static_assert(sizeof(Struct_1406170c0_rootNode) == 0x70, "Struct_1406170c0_rootNode layout");
@@ -1663,7 +1663,7 @@ void BGSSaveLoadGame::CleanupExpiredData() {
         do {
             if ((char*)cur >= end)
                 break;
-            if (cur->unk18)
+            if (cur->next)
                 found = 1;
             else
                 ++cur;
@@ -1686,7 +1686,7 @@ void BGSSaveLoadGame::CleanupExpiredData() {
         }
         do {
             ++cur;
-        } while ((char*)cur < end && !cur->unk18);
+        } while ((char*)cur < end && !cur->next);
     }
 
     // Expiry tree keyed by (cell coords << 32 | formId).
@@ -1697,8 +1697,8 @@ void BGSSaveLoadGame::CleanupExpiredData() {
     tree.root = nullptr;
     tree.freeList = nullptr;
     Struct_1406170c0_rootNode* rootNode = (Struct_1406170c0_rootNode*)((void* (*)(char* a, unsigned int b))AllocateFromScrapHeap)((char*)&tree, 0x80);
-    rootNode->unk68 = 0;
-    rootNode->unk40 = 0;
+    rootNode->height = 0;
+    rootNode->children = 0;
     tree.root = rootNode;
 
     unsigned int currentHours = Calendar_GetHoursPassed(Calendar_pInstance);  // src: GUESS (medium)
@@ -1717,12 +1717,12 @@ void BGSSaveLoadGame::CleanupExpiredData() {
         char* buckets = ((char*)ht->changes.entries);
         if (buckets) {
             Struct_1406170c0_entry* entry = (Struct_1406170c0_entry*)(buckets + 0x20ULL * (hash & (ht->changes.capacity - 1)));
-            for (bool done = (entry->unk18 == 0); !done; done = ((char*)entry == ((char*)ht->changes.sentinel))) {
+            for (bool done = (entry->next == 0); !done; done = ((char*)entry == ((char*)ht->changes.sentinel))) {
                 if (*(unsigned int*)entry == formId) {
-                    val = *(Val*)entry->unk08;
+                    val = *(Val*)entry->changeInfo;
                     break;
                 }
-                entry = (Struct_1406170c0_entry*)*(char**)&entry->unk18;
+                entry = (Struct_1406170c0_entry*)*(char**)&entry->next;
             }
         }
 
@@ -1767,14 +1767,14 @@ void BGSSaveLoadGame::CleanupExpiredData() {
                 if (!rNode) {
                     Struct_1406170c0_n* n = (Struct_1406170c0_n*)tree.freeList;
                     if (n) {
-                        tree.freeList = n->unk40;
+                        tree.freeList = n->children;
                     } else {
                         n = (Struct_1406170c0_n*)((void* (*)(char* a, unsigned int b))AllocateFromScrapHeap)((char*)&tree, 0x80);
                         tree.unkC += 4;
                     }
-                    n->unk68 = 0;
+                    n->height = 0;
                     tree.root = n;
-                    n->unk40 = nullptr;
+                    n->children = nullptr;
                     rNode = (Opaque_1406170c0_rNode*)tree.root;
                 }
 
@@ -1791,13 +1791,13 @@ void BGSSaveLoadGame::CleanupExpiredData() {
                 if (didSplit) {
                     Struct_1406170c0_n* n = (Struct_1406170c0_n*)tree.freeList;
                     if (n) {
-                        tree.freeList = n->unk40;
+                        tree.freeList = n->children;
                     } else {
                         n = (Struct_1406170c0_n*)((void* (*)(char* a, unsigned int b))AllocateFromScrapHeap)((char*)&tree, 0x80);
                         tree.unkC += 4;
                     }
-                    n->unk68 = 1;
-                    n->unk40 = rNode;
+                    n->height = 1;
+                    n->children = rNode;
                     *(uint64_t*)n = splitInfo.a;
                     n->unk08 = splitInfo.b;
                     n->unk48 = splitInfo.c;
@@ -1829,12 +1829,12 @@ void BGSSaveLoadGame::CleanupExpiredData() {
             char* buckets = ((char*)ht->changes.entries);
             if (buckets) {
                 Struct_1406170c0_entry* entry = (Struct_1406170c0_entry*)(buckets + 0x20ULL * (hash & (ht->changes.capacity - 1)));
-                for (bool done = (entry->unk18 == 0); !done; done = ((char*)entry == ((char*)ht->changes.sentinel))) {
+                for (bool done = (entry->next == 0); !done; done = ((char*)entry == ((char*)ht->changes.sentinel))) {
                     if (*(unsigned int*)entry == formId) {
-                        val = *(Val*)entry->unk08;
+                        val = *(Val*)entry->changeInfo;
                         break;
                     }
-                    entry = (Struct_1406170c0_entry*)*(char**)&entry->unk18;
+                    entry = (Struct_1406170c0_entry*)*(char**)&entry->next;
                 }
             }
 
@@ -1932,13 +1932,13 @@ void BGSSaveLoadGame::CleanupExpiredData() {
                 unsigned int hi = nKeys;
                 while (lo < hi) {
                     unsigned int mid = (lo + hi) >> 1;
-                    uint64_t k = ((Struct_1406170c0_node_el*)node)[mid].unk00;
+                    uint64_t k = ((Struct_1406170c0_node_el*)node)[mid].key;
                     if (searchKey > k)
                         lo = mid + 1;
                     else
                         hi = mid;
                 }
-                if (hi < nKeys && ((Struct_1406170c0_node_el*)node)[hi].unk00 == searchKey) {
+                if (hi < nKeys && ((Struct_1406170c0_node_el*)node)[hi].key == searchKey) {
                     foundKey = true;
                     break;
                 }
@@ -1964,7 +1964,7 @@ void BGSSaveLoadGame::CleanupExpiredData() {
                     if (targetSpace && targetSpace->formType == FormType::kWorldSpace) {
                         ((void (*)(void* saveGame, unsigned int a2, unsigned int a3, void* a4))BGSSaveLoadReferencesMap_RemoveReference)(&saveGame->references, moveInfo.id, formId, moveInfo.pos);
                     } else {
-                        ((void (*)(void* saveGame, unsigned int a2, unsigned int a3))KeyedIntArrayMap_RemoveValue)(((Struct_1406170c0_a1*)saveGame)->unkF8, moveInfo.id, formId);
+                        ((void (*)(void* saveGame, unsigned int a2, unsigned int a3))KeyedIntArrayMap_RemoveValue)(((Struct_1406170c0_a1*)saveGame)->referenceArrays, moveInfo.id, formId);
                     }
                 }
 
@@ -1979,7 +1979,7 @@ void BGSSaveLoadGame::CleanupExpiredData() {
                         if (bucketEntry->next) {
                             Struct_1406170c0_prev* prev = nullptr;
                             bool found = true;
-                            while (bucketEntry->unk00 != formId) {
+                            while (bucketEntry->key != formId) {
                                 prev = (Struct_1406170c0_prev*)bucketEntry;
                                 bucketEntry = (Struct_1406170c0_e2*)bucketEntry->next;
                                 if ((char*)bucketEntry == (char*)changesTable->changes.sentinel) {
@@ -2007,7 +2007,7 @@ void BGSSaveLoadGame::CleanupExpiredData() {
                                         *_errno() = 0x16;
                                         _invalid_parameter_noinfo();
                                     }
-                                    next->unk18 = 0;
+                                    next->next = 0;
                                 }
                                 ++changesTable->changes.free;
                             }
@@ -2024,7 +2024,7 @@ void BGSSaveLoadGame::CleanupExpiredData() {
                     if (val.buf && t) {
                         unsigned int bufSize = BGSUnloadedFormBuffer_GetUncompressedSize((unsigned char**)&val.buf);
                         if (bufSize) {
-                            char ver = *((char*)((Struct_1406170c0_buf*)val.buf)->unk01);
+                            char ver = *((char*)((Struct_1406170c0_buf*)val.buf)->version);
                             TempBuf tmp;
                             BGSSaveLoadUtilities_ScrapBuffer_4096_ctor(tmp.buf, bufSize);
                             BGSUnloadedFormBuffer_CopyData(&val.buf, tmp.ptr, bufSize);
@@ -2043,7 +2043,7 @@ void BGSSaveLoadGame::CleanupExpiredData() {
                         ++partialRemoved;
                     }
                     val.flags &= 0xFFFFFFF3;
-                    BSTScatterTable_Insert_140613a40((Map*)((Struct_1406170c0_changeQueue*)saveGame->changesMap)->unk08, &curFormId, &val, &pScrap);
+                    BSTScatterTable_Insert_140613a40((Map*)((Struct_1406170c0_changeQueue*)saveGame->changesMap)->changes, &curFormId, &val, &pScrap);
                 }
                 if (refObj)
                     TESObjectREFR_MoveToEditorLocation((long long*)refObj, nullptr, 0);
@@ -2052,7 +2052,7 @@ void BGSSaveLoadGame::CleanupExpiredData() {
                 if (val.buf && t) {
                     unsigned int bufSize = BGSUnloadedFormBuffer_GetUncompressedSize((unsigned char**)&val.buf);
                     if (bufSize) {
-                        char ver = *((char*)((Struct_1406170c0_buf*)val.buf)->unk01);
+                        char ver = *((char*)((Struct_1406170c0_buf*)val.buf)->version);
                         TempBuf tmp;
                         BGSSaveLoadUtilities_ScrapBuffer_4096_ctor(tmp.buf, bufSize);
                         BGSUnloadedFormBuffer_CopyData(&val.buf, tmp.ptr, bufSize);
@@ -2070,7 +2070,7 @@ void BGSSaveLoadGame::CleanupExpiredData() {
                             MemoryManager_Instance_cbuffer.Deallocate(oldBuf, false);
                             val.buf = nullptr;
                             BGSUnloadedFormBuffer_Initialize(&val.buf, tmp.ptr, newSize, 0x3E, ver);
-                            BSTScatterTable_Insert_140613a40((Map*)((Struct_1406170c0_changeQueue*)saveGame->changesMap)->unk08, &curFormId, &val, &pScrap);
+                            BSTScatterTable_Insert_140613a40((Map*)((Struct_1406170c0_changeQueue*)saveGame->changesMap)->changes, &curFormId, &val, &pScrap);
                             ++totalRemoved;
                             ++partialRemoved;
                         }

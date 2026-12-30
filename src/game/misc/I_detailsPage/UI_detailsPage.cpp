@@ -33,7 +33,7 @@ namespace {
 // Struct_1415c8860_unk68: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1415c8860_unk68 {
     unsigned char _pad_0[0x100];
-    unsigned long long unk100;  // 100
+    unsigned long long textureKey;  // 100  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415c8860_unk68) == 0x108, "Struct_1415c8860_unk68 layout");
 }
@@ -45,8 +45,8 @@ namespace {
 // Struct_1415c8860_node: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1415c8860_node {
     unsigned char _pad_0[0x28];
-    Struct_1415c8860_val* unk28;        // 28
-    Struct_1415c8860_node* unk30;       // 30
+    Struct_1415c8860_val* picture;        // 28  src: GUESS (medium)
+    Struct_1415c8860_node* next;       // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415c8860_node) == 0x38, "Struct_1415c8860_node layout");
 }
@@ -65,7 +65,7 @@ namespace {
 // Struct_1415c8860_found: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1415c8860_found {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int itemFlags;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415c8860_found) == 0xC, "Struct_1415c8860_found layout");
 }
@@ -77,9 +77,9 @@ namespace {
 // Struct_1415c8860_item: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1415c8860_item {
     unsigned char _pad_0[0x10];
-    float unk10;  // 10
+    float offsetY;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x1C];
-    Struct_1415c8860_p* unk30;  // 30
+    Struct_1415c8860_p* parent;  // 30  src: GUESS (medium)
     unsigned char _pad_38[0x64];
     unsigned int unk9C;  // 9C
 };
@@ -90,7 +90,7 @@ namespace {
 // Struct_1415c8860_unk138: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1415c8860_unk138 {
     unsigned char _pad_0[0xC];
-    float unk0C;  // 0C
+    float positionX;  // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415c8860_unk138) == 0x10, "Struct_1415c8860_unk138 layout");
 }
@@ -99,10 +99,10 @@ namespace {
 // Struct_1415c8860_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1415c8860_p {
     unsigned char _pad_0[0xC];
-    float unk0C;                        // 0C
-    float unk10;                        // 10
+    float offsetX;                        // 0C  src: GUESS (medium)
+    float offsetY;                        // 10  src: GUESS (medium)
     unsigned char _pad_14[0x1C];
-    Struct_1415c8860_p* unk30;  // 30
+    Struct_1415c8860_p* parent;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415c8860_p) == 0x38, "Struct_1415c8860_p layout");
 }
@@ -111,10 +111,10 @@ namespace {
 // Struct_1415c8860_layoutRect: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1415c8860_layoutRect {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x4];           // 08  src: SHAPE (embedded object: address only)
-    unsigned int unk0C;                 // 0C
+    unsigned char targetOffset[0x4];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned int easingMode;                 // 0C  src: GUESS (low)
     unsigned char _pad_10[0x4];
-    unsigned int unk14;  // 14
+    unsigned int elapsedTime;  // 14  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415c8860_layoutRect) == 0x18, "Struct_1415c8860_layoutRect layout");
 }
@@ -132,17 +132,17 @@ namespace {
 // Struct_1415c73e0_res: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1415c73e0_res {
     unsigned char _pad_0[0x70];
-    float unk70;                        // 70
-    float unk74;                        // 74
-    float unk78;                        // 78
-    int unk7C;                          // 7C
-    float unk80;                        // 80
-    unsigned char unk84[0x4C];          // 84  src: SHAPE (embedded object: address only)
-    float unkD0;                        // D0
-    float unkD4;                        // D4
-    float unkD8;                        // D8
-    unsigned char unkDC[0x8];           // DC  src: SHAPE (embedded object: address only)
-    unsigned char unkE4[0x4];           // E4  src: SHAPE (embedded object: address only)
+    float fadeAlpha;                        // 70  src: GUESS (medium)
+    float previousAlpha;                        // 74  src: GUESS (medium)
+    float targetAlpha;                        // 78  src: GUESS (medium)
+    int fadeEasing;                          // 7C  src: GUESS (low)
+    float fadeDuration;                        // 80  src: GUESS (medium)
+    unsigned char fadeElapsed[0x4C];          // 84  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    float boxFadeAlpha;                        // D0  src: GUESS (medium)
+    float previousBoxAlpha;                        // D4  src: GUESS (medium)
+    float targetBoxAlpha;                        // D8  src: GUESS (medium)
+    unsigned char boxFadeEasing[0x8];           // DC  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char boxFadeElapsed[0x4];           // E4  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415c73e0_res) == 0xE8, "Struct_1415c73e0_res layout");
 }
@@ -169,7 +169,7 @@ namespace {
 // Struct_1415c8860_unk180: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1415c8860_unk180 {
     unsigned char _pad_0[0x68];
-    void* unk68;  // 68
+    void* image;  // 68  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415c8860_unk180) == 0x70, "Struct_1415c8860_unk180 layout");
 }
@@ -178,7 +178,7 @@ namespace {
 // Struct_1415c8860_unk58: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1415c8860_unk58 {
     unsigned char _pad_0[0x70];
-    void* unk70;  // 70
+    void* sizer;  // 70  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415c8860_unk58) == 0x78, "Struct_1415c8860_unk58 layout");
 }
@@ -187,7 +187,7 @@ namespace {
 // Struct_1415c8860_obj1E0: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415c8860_obj1E0 {
     unsigned char _pad_0[0xB0];
-    void* unkB0;  // B0
+    void* texture;  // B0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415c8860_obj1E0) == 0xB8, "Struct_1415c8860_obj1E0 layout");
 }
@@ -241,11 +241,11 @@ namespace {
 struct Struct_1415c8860_v132 {
     void* unk00;  // 00
     unsigned char _pad_8[0x4];
-    unsigned char unk0C[0x8];           // 0C
+    unsigned char topLeft[0x8];           // 0C  src: GUESS (medium)
     float measuredWidth;                        // 14  src: GUESS (low)
-    float unk18;                        // 18
+    float bottomEdge;                        // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x14];
-    Struct_1415c8860_p* unk30;  // 30
+    Struct_1415c8860_p* parent;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415c8860_v132) == 0x38, "Struct_1415c8860_v132 layout");
 }
@@ -254,14 +254,14 @@ namespace {
 // Struct_1415c8860_v45: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415c8860_v45 {
     unsigned char _pad_0[0xCC];
-    int unkCC;  // CC
+    int price;  // CC  src: GUESS (medium)
     unsigned char _pad_D0[0x4];
     char unkD4;                         // D4
     char unkD5;                         // D5
     unsigned char _pad_D6[0x3];
     char unkD9;  // D9
     unsigned char _pad_DA[0x1];
-    char unkDB;  // DB
+    char isOwned;  // DB  src: GUESS (medium)
     unsigned char _pad_DC[0x2];
     char unkDE;  // DE
     unsigned char _pad_DF[0x2];
@@ -472,34 +472,34 @@ enum { kFocus_Buttons = 0,
 // Struct_1415c7e60_input: the keys pressed since the last frame, as the menu keeps them; src: SHAPE (unk<offset>, no class identity)
 struct Struct_1415c7e60_input {
     unsigned char _pad_0[0x8];
-    int unk08;                          // 08  the wheel turned up so many times
-    int unk0C;                          // 0C  and down
+    int wheelUpCount;                          // 08  the wheel turned up so many times  src: GUESS (medium)
+    int wheelDownCount;                          // 0C  and down  src: GUESS (medium)
     unsigned char _pad_10[0x17];
-    bool unk27;  // 27  a controller is in use
+    bool isUsingController;  // 27  a controller is in use  src: GUESS (medium)
     unsigned char _pad_28[0x10];
-    bool unk38;  // 38  left
+    bool isLeftPressed;  // 38  left  src: GUESS (medium)
     unsigned char _pad_39[0x13];
-    bool unk4C;  // 4C  right
+    bool isRightPressed;  // 4C  right  src: GUESS (medium)
     unsigned char _pad_4D[0x13];
-    bool unk60;  // 60  up
+    bool isUpPressed;  // 60  up  src: GUESS (medium)
     unsigned char _pad_61[0x13];
-    bool unk74;  // 74  down
+    bool isDownPressed;  // 74  down  src: GUESS (medium)
     unsigned char _pad_75[0x13];
-    bool unk88;  // 88
+    bool isPageFivePressed;  // 88  src: GUESS (low)
     unsigned char _pad_89[0x27];
-    bool unkB0;  // B0
+    bool isActionPressed;  // B0  src: GUESS (low)
     unsigned char _pad_B1[0x13];
-    bool unkC4;  // C4
+    bool isPageTwoPressed;  // C4  src: GUESS (low)
     unsigned char _pad_C5[0x13];
-    bool unkD8;  // D8
+    bool isPageThreePressed;  // D8  src: GUESS (low)
     unsigned char _pad_D9[0x3B];
-    bool unk114;  // 114
+    bool isPageSevenPressed;  // 114  src: GUESS (low)
     unsigned char _pad_115[0x63];
-    bool unk178;  // 178  Cancel
+    bool isCancelPressed;  // 178  Cancel  src: GUESS (medium)
     unsigned char _pad_179[0x13];
-    bool unk18C;  // 18C  Accept
+    bool isAcceptPressed;  // 18C  Accept  src: GUESS (medium)
     unsigned char _pad_18D[0x63];
-    bool unk1F0;  // 1F0  the key came from the stick of the controller
+    bool isFromStick;  // 1F0  the key came from the stick of the controller  src: GUESS (medium)
     unsigned char _pad_1F1[0x3];
 };
 static_assert(sizeof(Struct_1415c7e60_input) == 0x1F4, "Struct_1415c7e60_input layout");
@@ -551,17 +551,17 @@ struct Struct_1415c7e60_page {
     unsigned char _pad_0[0x60];
     Struct_1415c7e60_history* history;  // 60  src: GUESS (low)
     unsigned char _pad_68[0x8];
-    Struct_1415c7e60_button** unk70;  // 70  the buttons
+    Struct_1415c7e60_button** buttons;  // 70  the buttons  src: GUESS (medium)
     unsigned char _pad_78[0x10];
-    int unk88;                          // 88  where the player is
-    int unk8C;                          // 8C  where the player was before the screenshots
+    int focusArea;                          // 88  where the player is  src: GUESS (medium)
+    int previousFocusArea;                          // 8C  where the player was before the screenshots  src: GUESS (medium)
     unsigned char _pad_90[0x40];
-    int unkD0;                          // D0  the chosen button
+    int selectedIndex;                          // D0  the chosen button  src: GUESS (medium)
     int count;                          // D4  how many there are  src: GUESS (low)
     unsigned char _pad_D8[0x8];
-    Struct_1415c7e60_button* unkE0;  // E0  the button below them
+    Struct_1415c7e60_button* bottomButton;  // E0  the button below them  src: GUESS (medium)
     unsigned char _pad_E8[0x18];
-    Struct_1415c7e60_description* unk100;  // 100
+    Struct_1415c7e60_description* description;  // 100  src: GUESS (medium)
     unsigned char _pad_108[0x88];
     DetailsPageEntry* screenshots;  // 190  src: GUESS (low)
 };
@@ -595,7 +595,7 @@ __forceinline bool Take(bool& key) {
 }
 
 // Retail reads the index as an unsigned number.
-__forceinline Struct_1415c7e60_button* Button(Struct_1415c7e60_page* page, unsigned int index) { return page->unk70[index]; }
+__forceinline Struct_1415c7e60_button* Button(Struct_1415c7e60_page* page, unsigned int index) { return page->buttons[index]; }
 
 __forceinline void PlaySound(const char* sound) { ((void (*)(unsigned int code, const char* sound))SendMarketplaceEvent_c1cc0)(kEvent_Sound, sound); }
 
@@ -603,15 +603,15 @@ __forceinline void PlaySound(const char* sound) { ((void (*)(unsigned int code, 
 __forceinline bool SameOrNaN(float a, float b) { return !(a < b || a > b); }
 
 __forceinline void Accept(Struct_1415c7e60_page* page) {
-    if (page->unk88 == kFocus_LowerButton) {
-        ((void (*)(Struct_1415c7e60_button* button))UI_Button3_Activate)(page->unkE0);
-    } else if (page->unk88 == kFocus_Buttons) {
-        if (page->unkD0 >= page->count) {
+    if (page->focusArea == kFocus_LowerButton) {
+        ((void (*)(Struct_1415c7e60_button* button))UI_Button3_Activate)(page->bottomButton);
+    } else if (page->focusArea == kFocus_Buttons) {
+        if (page->selectedIndex >= page->count) {
             ((void (*)(DetailsPageEntry* screenshots, bool compact))ImageScroller_SetCompact)(page->screenshots, false);
-            page->unk8C = page->unk88;
-            page->unk88 = kFocus_Screenshots;
+            page->previousFocusArea = page->focusArea;
+            page->focusArea = kFocus_Screenshots;
         } else {
-            Struct_1415c7e60_button* button = Button(page, page->unkD0);
+            Struct_1415c7e60_button* button = Button(page, page->selectedIndex);
             if (!button->unk09)
                 return;
             ((void (*)(Struct_1415c7e60_button* button))UI_Button3_Activate)(button);
@@ -644,8 +644,8 @@ __forceinline void FadeSecondButton(Struct_1415c7e60_page* page) {
 }
 
 __forceinline void Cancel(Struct_1415c7e60_page* page) {
-    if (page->unk88 == kFocus_Screenshots) {
-        page->unk88 = page->unk8C;
+    if (page->focusArea == kFocus_Screenshots) {
+        page->focusArea = page->previousFocusArea;
         ((void (*)(DetailsPageEntry* screenshots, bool compact))ImageScroller_SetCompact)(page->screenshots, true);
         ((void (*)(DetailsPageEntry* screenshots, bool focused))I_detailsPage_SetFocused)(page->screenshots, true);
     } else {
@@ -659,12 +659,12 @@ __forceinline void Cancel(Struct_1415c7e60_page* page) {
 
 // Up from the first button goes to the button below them all.
 __forceinline void Up(Struct_1415c7e60_page* page, bool withSound) {
-    const int index = page->unkD0;
+    const int index = page->selectedIndex;
     const int above = index - 1;
     if (above < 0) {
         ((void (*)(Struct_1415c7e60_button* button, bool chosen))UI_Button3_SetHighlighted)(Button(page, index), false);
-        ((void (*)(Struct_1415c7e60_button* button, bool chosen))UI_Button3_SetHighlighted)(page->unkE0, true);
-        page->unk88 = kFocus_LowerButton;
+        ((void (*)(Struct_1415c7e60_button* button, bool chosen))UI_Button3_SetHighlighted)(page->bottomButton, true);
+        page->focusArea = kFocus_LowerButton;
         if (withSound)
             PlaySound("UIMenuFocus");
         return;
@@ -673,22 +673,22 @@ __forceinline void Up(Struct_1415c7e60_page* page, bool withSound) {
         return;
     if (withSound)
         PlaySound("UIMenuFocus");
-    if (page->unkD0 < page->count) {
-        ((void (*)(Struct_1415c7e60_button* button, bool chosen))UI_Button3_SetHighlighted)(Button(page, page->unkD0), false);
-        page->unkD0 = above;
+    if (page->selectedIndex < page->count) {
+        ((void (*)(Struct_1415c7e60_button* button, bool chosen))UI_Button3_SetHighlighted)(Button(page, page->selectedIndex), false);
+        page->selectedIndex = above;
         ((void (*)(Struct_1415c7e60_button* button, bool chosen))UI_Button3_SetHighlighted)(Button(page, above), true);
         return;
     }
-    page->unkD0 = page->count - 1;
-    ((void (*)(Struct_1415c7e60_button* button, bool chosen))UI_Button3_SetHighlighted)(Button(page, page->unkD0), true);
+    page->selectedIndex = page->count - 1;
+    ((void (*)(Struct_1415c7e60_button* button, bool chosen))UI_Button3_SetHighlighted)(Button(page, page->selectedIndex), true);
     ((void (*)(DetailsPageEntry* screenshots, bool focused))I_detailsPage_SetFocused)(page->screenshots, false);
 }
 
 // Below the last button are the screenshots.
 __forceinline void Down(Struct_1415c7e60_page* page, int below) {
     const int count = page->count;
-    ((void (*)(Struct_1415c7e60_button* button, bool chosen))UI_Button3_SetHighlighted)(Button(page, page->unkD0), false);
-    page->unkD0 = below;
+    ((void (*)(Struct_1415c7e60_button* button, bool chosen))UI_Button3_SetHighlighted)(Button(page, page->selectedIndex), false);
+    page->selectedIndex = below;
     if (below < count)
         ((void (*)(Struct_1415c7e60_button* button, bool chosen))UI_Button3_SetHighlighted)(Button(page, below), true);
     else
@@ -696,17 +696,17 @@ __forceinline void Down(Struct_1415c7e60_page* page, int below) {
 }
 
 __forceinline void DownWithController(Struct_1415c7e60_page* page) {
-    if (page->unk88 == kFocus_LowerButton) {
-        page->unk88 = kFocus_Buttons;
-        ((void (*)(Struct_1415c7e60_button* button, bool chosen))UI_Button3_SetHighlighted)(page->unkE0, false);
-        page->unkD0 = 0;
+    if (page->focusArea == kFocus_LowerButton) {
+        page->focusArea = kFocus_Buttons;
+        ((void (*)(Struct_1415c7e60_button* button, bool chosen))UI_Button3_SetHighlighted)(page->bottomButton, false);
+        page->selectedIndex = 0;
         ((void (*)(Struct_1415c7e60_button* button, bool chosen))UI_Button3_SetHighlighted)(Button(page, 0), true);
         PlaySound("UIMenuFocus");
         return;
     }
-    if (page->unk88 != kFocus_Buttons)
+    if (page->focusArea != kFocus_Buttons)
         return;
-    const int index = page->unkD0;
+    const int index = page->selectedIndex;
     const int below = index + 1 <= page->count ? index + 1 : page->count;
     if (below == index)
         return;
@@ -715,19 +715,19 @@ __forceinline void DownWithController(Struct_1415c7e60_page* page) {
 }
 
 __forceinline void DownWithKeys(Struct_1415c7e60_page* page) {
-    if (page->unk88 == kFocus_LowerButton) {
-        page->unk88 = kFocus_Buttons;
-        ((void (*)(Struct_1415c7e60_button* button, bool chosen))UI_Button3_SetHighlighted)(page->unkE0, false);
-        ((void (*)(Struct_1415c7e60_button* button, bool chosen))UI_Button3_SetHighlighted)(Button(page, page->unkD0), true);
+    if (page->focusArea == kFocus_LowerButton) {
+        page->focusArea = kFocus_Buttons;
+        ((void (*)(Struct_1415c7e60_button* button, bool chosen))UI_Button3_SetHighlighted)(page->bottomButton, false);
+        ((void (*)(Struct_1415c7e60_button* button, bool chosen))UI_Button3_SetHighlighted)(Button(page, page->selectedIndex), true);
         return;
     }
-    if (page->unk88 == kFocus_Description) {
-        ScrollBar_StepForward(page->unk100);
+    if (page->focusArea == kFocus_Description) {
+        ScrollBar_StepForward(page->description);
         return;
     }
-    if (page->unk88 != kFocus_Buttons)
+    if (page->focusArea != kFocus_Buttons)
         return;
-    const int index = page->unkD0;
+    const int index = page->selectedIndex;
     const int below = index + 1 > page->count ? 4 : index + 1;  // retail jumps to 4 here, not to the count
     if (below == index)
         return;
@@ -750,7 +750,7 @@ __forceinline void ShowScreenshot(Struct_1415c7e60_page* page, bool next) {
 }
 
 __forceinline bool OnScreenshots(const Struct_1415c7e60_page* page) {
-    return page->unk88 == kFocus_Screenshots || page->unkD0 >= page->count;
+    return page->focusArea == kFocus_Screenshots || page->selectedIndex >= page->count;
 }
 
 // With the keys, left goes from the description back to the buttons and lights the frame up at once.
@@ -759,9 +759,9 @@ __forceinline void Left(Struct_1415c7e60_page* page) {
         ShowScreenshot(page, false);
         return;
     }
-    page->unk88 = kFocus_Buttons;
-    ((void (*)(Struct_1415c7e60_button* button, bool chosen))UI_Button3_SetHighlighted)(Button(page, page->unkD0), true);
-    page->unk100->unkD0.Set(0.6f, 3);
+    page->focusArea = kFocus_Buttons;
+    ((void (*)(Struct_1415c7e60_button* button, bool chosen))UI_Button3_SetHighlighted)(Button(page, page->selectedIndex), true);
+    page->description->unkD0.Set(0.6f, 3);
 }
 
 // And right goes from the buttons to the description, whose frame fades to full brightness.
@@ -770,9 +770,9 @@ __forceinline void Right(Struct_1415c7e60_page* page) {
         ShowScreenshot(page, true);
         return;
     }
-    page->unk88 = kFocus_Description;
-    ((void (*)(Struct_1415c7e60_button* button, bool chosen))UI_Button3_SetHighlighted)(Button(page, page->unkD0), false);
-    ui::Tween& frame = page->unk100->unkD0;
+    page->focusArea = kFocus_Description;
+    ((void (*)(Struct_1415c7e60_button* button, bool chosen))UI_Button3_SetHighlighted)(Button(page, page->selectedIndex), false);
+    ui::Tween& frame = page->description->unkD0;
     const float current = frame.value;
     const bool there = SameOrNaN(current, 1.0f);
     frame.value = there ? 1.0f : current;
@@ -812,7 +812,7 @@ namespace {
 // Struct_1415cc240_arr210: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415cc240_arr210 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415cc240_arr210) == 0x18, "Struct_1415cc240_arr210 layout");
 }
@@ -820,7 +820,7 @@ namespace {
 // Struct_1415cc240_da: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415cc240_da {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415cc240_da) == 0x18, "Struct_1415cc240_da layout");
 }
@@ -828,9 +828,9 @@ namespace {
 // Struct_1415cc240_sub: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1415cc240_sub {
     unsigned char _pad_0[0x98];
-    unsigned int unk98;  // 98
+    unsigned int textColor;  // 98  src: GUESS (medium)
     unsigned char _pad_9C[0x3C];
-    void* unkD8;  // D8
+    void* textLayout;  // D8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415cc240_sub) == 0xE0, "Struct_1415cc240_sub layout");
 }
@@ -871,7 +871,7 @@ namespace {
 // Struct_1415cc240_p178: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1415cc240_p178 {
     unsigned char _pad_0[0xC];
-    unsigned char unk0C[0x4];  // 0C  src: SHAPE (embedded object: address only)
+    unsigned char bounds[0x4];  // 0C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415cc240_p178) == 0x10, "Struct_1415cc240_p178 layout");
 }
@@ -881,7 +881,7 @@ struct Struct_1415cc240_p180 {
     unsigned char _pad_0[0x10];
     float barLeft;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
-    float unk18;  // 18
+    float barRight;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415cc240_p180) == 0x1C, "Struct_1415cc240_p180 layout");
 }
@@ -889,10 +889,10 @@ namespace {
 // Struct_1415cc240_p1E0: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415cc240_p1E0 {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;                 // 0C
-    unsigned int unk10;                 // 10
-    unsigned int unk14;                 // 14
-    unsigned int unk18;                 // 18
+    unsigned int left;                 // 0C  src: GUESS (medium)
+    unsigned int top;                 // 10  src: GUESS (medium)
+    unsigned int right;                 // 14  src: GUESS (medium)
+    unsigned int bottom;                 // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415cc240_p1E0) == 0x1C, "Struct_1415cc240_p1E0 layout");
 }
@@ -906,18 +906,18 @@ namespace {
 // Struct_1415cc240_curBtn: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415cc240_curBtn {
     unsigned char _pad_0[0x68];
-    void* unk68;  // 68
+    void* label;  // 68  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415cc240_curBtn) == 0x70, "Struct_1415cc240_curBtn layout");
 }
 namespace {
 // Struct_1415cc240_valSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415cc240_valSlot {
-    void* unk00;                        // 00
+    void* content;                        // 00  src: GUESS (medium)
     unsigned long long unk08;           // 08
     unsigned int unk10;                 // 10
     unsigned char _pad_14[0x14];
-    void* unk28;  // 28
+    void* sizer;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415cc240_valSlot) == 0x30, "Struct_1415cc240_valSlot layout");
 }
@@ -930,18 +930,18 @@ struct Opaque_1415c9a40_ctx;
 namespace {
 // Struct_1415cc240_arr70: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415cc240_arr70 {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* entries;                        // 00  src: GUESS (medium)
+    unsigned int capacity;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned unk10;  // 10
+    unsigned count;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415cc240_arr70) == 0x18, "Struct_1415cc240_arr70 layout");
 }
 namespace {
 // Struct_1415cc240_bs: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415cc240_bs {
-    unsigned long long unk00;           // 00
-    unsigned int unk08;                 // 08
+    unsigned long long text;           // 00  src: GUESS (medium)
+    unsigned int textLength;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1415cc240_bs) == 0x10, "Struct_1415cc240_bs layout");
@@ -959,7 +959,7 @@ namespace {
 struct Struct_1415cc240_s148 {
     Struct_1415cc240_unk00* unk00;  // 00
     unsigned char _pad_8[0x50];
-    Struct_1415cc240_s148_unk58* unk58;  // 58
+    Struct_1415cc240_s148_unk58* items;  // 58  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415cc240_s148) == 0x60, "Struct_1415cc240_s148 layout");
 }
@@ -968,9 +968,9 @@ namespace {
 struct Struct_1415cc240_img1D0 {
     void* unk00;  // 00
     unsigned char _pad_8[0x4];
-    unsigned char unk0C[0x8];           // 0C
-    unsigned int unk14;                 // 14
-    unsigned int unk18;                 // 18
+    unsigned char topLeft[0x8];           // 0C  src: GUESS (medium)
+    unsigned int right;                 // 14  src: GUESS (medium)
+    unsigned int bottom;                 // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1415cc240_img1D0) == 0x20, "Struct_1415cc240_img1D0 layout");
@@ -980,14 +980,14 @@ namespace {
 struct Struct_1415cc240_btn {
     void* unk00;  // 00
     unsigned char _pad_8[0x4];
-    unsigned char unk0C[0x8];           // 0C
-    unsigned int unk14;                 // 14
-    unsigned int unk18;                 // 18
+    unsigned char topLeft[0x8];           // 0C  src: GUESS (medium)
+    unsigned int right;                 // 14  src: GUESS (medium)
+    unsigned int bottom;                 // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x3C];
     float buttonValue;                        // 58  src: GUESS (low)
     float unk5C;                        // 5C
     unsigned char _pad_60[0x8];
-    void* unk68;  // 68
+    void* label;  // 68  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415cc240_btn) == 0x70, "Struct_1415cc240_btn layout");
 }
@@ -997,8 +997,8 @@ struct Struct_1415cc240_item {
     void* saleWidget;                        // 00  src: GUESS (low)
     unsigned long long unk08;           // 08
     unsigned int unk10;                 // 10
-    unsigned char unk14[0x8];           // 14
-    unsigned char unk1C[0x8];           // 1C
+    unsigned char bounds[0x8];           // 14  src: GUESS (medium)
+    unsigned char boundsBottomRight[0x8];           // 1C  src: GUESS (low)
     unsigned char _pad_24[0x4];
     void* textSizer;  // 28  src: GUESS (low)
 };
@@ -1331,32 +1331,32 @@ void UI_detailsPage::ProcessMessage(char* msg__p /* src: GUESS (medium) */) {
 
     {
         Struct_1415c73e0_res* res = (Struct_1415c73e0_res*)msg->data;  // src: GUESS (low)
-        if (res && res->unk78 != 1.0f) {
+        if (res && res->targetAlpha != 1.0f) {
             float fadeStart2 = 1.0f;  // src: GUESS (low)
-            float fadeCur2 = res->unk70;  // src: GUESS (low)
+            float fadeCur2 = res->fadeAlpha;  // src: GUESS (low)
             float fadeTime2 = 0.25f;  // src: GUESS (low)
             if (fadeCur2 == 1.0f)
                 fadeTime2 = 0.0f;
             else
                 fadeStart2 = fadeCur2;
-            res->unk70 = fadeStart2;
-            *(uint64_t*)res->unk84 = 0;
-            res->unk74 = fadeCur2;
-            res->unk80 = fadeTime2;
-            res->unk78 = 1.0f;
-            res->unk7C = 1;
+            res->fadeAlpha = fadeStart2;
+            *(uint64_t*)res->fadeElapsed = 0;
+            res->previousAlpha = fadeCur2;
+            res->fadeDuration = fadeTime2;
+            res->targetAlpha = 1.0f;
+            res->fadeEasing = 1;
         }
         return;
     }
 
 LABEL_30:
     Struct_1415c73e0_res* res = (Struct_1415c73e0_res*)self->unk100;  // src: GUESS (low)
-    float blend = res->unkD0;  // src: GUESS (low)
-    res->unkD0 = 0.6f;
-    res->unkD4 = blend;
-    res->unkD8 = 0.6f;
-    *(uint64_t*)res->unkDC = 3;
-    *(uint64_t*)res->unkE4 = 0;
+    float blend = res->boxFadeAlpha;  // src: GUESS (low)
+    res->boxFadeAlpha = 0.6f;
+    res->previousBoxAlpha = blend;
+    res->targetBoxAlpha = 0.6f;
+    *(uint64_t*)res->boxFadeEasing = 3;
+    *(uint64_t*)res->boxFadeElapsed = 0;
 }
 
 // sub_1415c78b0  name: I_detailsPage::ShowCreationsRequestError  // src: GUESS (confidence: medium) (formats failure string, shows error notification)
@@ -1654,9 +1654,9 @@ void UI_detailsPage::RefreshDisplay(float alpha /* src: GUESS (medium) */) {
     UIImageListMenu_UpdateImageLayout(this->unk190, alpha, this->unk68);
 
     Struct_1415c8860_v45* owner = (Struct_1415c8860_v45*)this->unk68;  // src: GUESS (medium)
-    bool vis = ((int)this->unkD0 == 1) && (this->unk88 == 0) && (owner->unkDB != 0 || owner->unkCC == 0) && (owner->unkDE == 0);
+    bool vis = ((int)this->unkD0 == 1) && (this->unk88 == 0) && (owner->isOwned != 0 || owner->price == 0) && (owner->unkDE == 0);
 
-    Opaque_1415c8860_img0* img0 = (Opaque_1415c8860_img0*)((Struct_1415c8860_unk180*)this->unk180)->unk68;
+    Opaque_1415c8860_img0* img0 = (Opaque_1415c8860_img0*)((Struct_1415c8860_unk180*)this->unk180)->image;
     UIImage_SetVisible(img0, vis);
 
     void* obj180 = this->unk180;
@@ -1665,7 +1665,7 @@ void UI_detailsPage::RefreshDisplay(float alpha /* src: GUESS (medium) */) {
     Struct_1415c8860_layoutRect* layoutRect = (Struct_1415c8860_layoutRect*)&this->unk11C;  // src: GUESS (low)
     AnimatedFloat_Update((char*)layoutRect, alpha);
 
-    void* obj58_70 = ((Struct_1415c8860_unk58*)this->unk58)->unk70;
+    void* obj58_70 = ((Struct_1415c8860_unk58*)this->unk58)->sizer;
     (*(void(__fastcall**)(void*))(*(uint64_t*)obj58_70 + 0xB0))(obj58_70);
 
     void* obj58 = this->unk58;
@@ -1675,7 +1675,7 @@ void UI_detailsPage::RefreshDisplay(float alpha /* src: GUESS (medium) */) {
     UI_Text3* objD8 = this->unkD8;
     objD8->vf8(&rectTmp);
 
-    UIImageTextureSlot* textureSlot = (UIImageTextureSlot*)RecordCache_GetTexture(((Struct_1415c8860_unk68*)this->unk68)->unk100);
+    UIImageTextureSlot* textureSlot = (UIImageTextureSlot*)RecordCache_GetTexture(((Struct_1415c8860_unk68*)this->unk68)->textureKey);
     Struct_1415c8860_obj1A8* obj1A8 = (Struct_1415c8860_obj1A8*)this->unk1A8;
     obj1A8->textureSlot = (long long)textureSlot;
 
@@ -1699,13 +1699,13 @@ void UI_detailsPage::RefreshDisplay(float alpha /* src: GUESS (medium) */) {
         Struct_1415c8860_val* val = nullptr;
         while (node) {
             if (*(int*)node == 1) {
-                val = node->unk28;
+                val = node->picture;
                 break;
             }
-            node = node->unk30;
+            node = node->next;
         }
         Struct_1415c8860_obj1E0* obj1E0 = (Struct_1415c8860_obj1E0*)this->unk1E0;
-        obj1E0->unkB0 = val;
+        obj1E0->texture = val;
         float pictureWidth = 50.0f;
         float pictureHeight = 50.0f;
         if (val) {
@@ -1722,10 +1722,10 @@ void UI_detailsPage::RefreshDisplay(float alpha /* src: GUESS (medium) */) {
         void* val = nullptr;
         while (node) {
             if (*(int*)node == 0x13) {
-                val = node->unk28;
+                val = node->picture;
                 break;
             }
-            node = node->unk30;
+            node = node->next;
         }
         UI_image_SetTexture(this->unk1E0, val);
     }
@@ -1750,7 +1750,7 @@ void UI_detailsPage::RefreshDisplay(float alpha /* src: GUESS (medium) */) {
         } else {
             found = (Struct_1415c8860_found*)(*(char*(__fastcall**)(void*, void*))(*sizer + 0xD8))(sizer, target);
         }
-        found->unk08 &= ~0x800u;
+        found->itemFlags &= ~0x800u;
     } else {
         void* target = this->unk1E0;
         uint64_t* sizer = (uint64_t*)this->unk170;
@@ -1767,7 +1767,7 @@ void UI_detailsPage::RefreshDisplay(float alpha /* src: GUESS (medium) */) {
         } else {
             found = (Struct_1415c8860_found*)(*(char*(__fastcall**)(void*, void*))(*sizer + 0xD8))(sizer, target);
         }
-        found->unk08 |= 0x800u;
+        found->itemFlags |= 0x800u;
     }
 
     __m128 childRect = kVec4_0_0_55_55;
@@ -1792,7 +1792,7 @@ void UI_detailsPage::RefreshDisplay(float alpha /* src: GUESS (medium) */) {
     }
 
     Struct_1415c8860_v45* itemStatus = (Struct_1415c8860_v45*)this->unk68;
-    if (!itemStatus->unkDB && (itemStatus->unkCC || itemStatus->unkE8)) {
+    if (!itemStatus->isOwned && (itemStatus->price || itemStatus->unkE8)) {
         SetupChildImageFromSource(&ctx, 0, ((int)this->unkD0 == 1) ? 1.0f : alpha30);
         uint32_t col = ((int)this->unkD0 == 1 && !this->unk208) ? 0xFFFFFFFFu : 0x66FFFFFFu;
         UI_Text3* priceLabel = this->unkE8;
@@ -1818,7 +1818,7 @@ void UI_detailsPage::RefreshDisplay(float alpha /* src: GUESS (medium) */) {
     }
 
     Struct_1415c8860_v45* itemPricing = (Struct_1415c8860_v45*)this->unk68;
-    if (itemPricing->unkCC > 0 && itemPricing->unkDB) {
+    if (itemPricing->price > 0 && itemPricing->isOwned) {
         UI_Text3* ownedLabel = this->unkE8;
         if (ownedLabel->unk98 != 0xFFFFFFFFu) {
             if (ownedLabel->debugText)
@@ -1900,12 +1900,12 @@ void UI_detailsPage::RefreshDisplay(float alpha /* src: GUESS (medium) */) {
 
     int selectedIndex = this->unkD0;
     if (selectedIndex < this->unkD4 && this->unk88 == 0) {
-        float highlightLeft = ((Struct_1415c8860_unk138*)this->unk138)->unk0C - 56.0f;
+        float highlightLeft = ((Struct_1415c8860_unk138*)this->unk138)->positionX - 56.0f;
         float highlightRight = highlightLeft + 50.0f;
         Struct_1415c8860_item* item = (Struct_1415c8860_item*)((char**)this->unk70.data)[selectedIndex];
-        float y = item->unk10;
-        for (Struct_1415c8860_p* p = item->unk30; p; p = p->unk30)
-            y += p->unk10;
+        float y = item->offsetY;
+        for (Struct_1415c8860_p* p = item->parent; p; p = p->parent)
+            y += p->offsetY;
         float highlightTop = y + 5.0f;
         float highlightBottom = highlightTop + 55.0f;
         rect142[0] = highlightLeft;
@@ -1918,13 +1918,13 @@ void UI_detailsPage::RefreshDisplay(float alpha /* src: GUESS (medium) */) {
         UI_Button3* item = this->unkE0;
         float x = item->left;
         char* chainItem = ((char*)item->button3);
-        for (Struct_1415c8860_p* p = (Struct_1415c8860_p*)chainItem; p; p = p->unk30)
-            x += p->unk0C;
+        for (Struct_1415c8860_p* p = (Struct_1415c8860_p*)chainItem; p; p = p->parent)
+            x += p->offsetX;
         float highlightLeft = x - 45.0f;
         float highlightRight = highlightLeft + 43.0f;
         float y = item->top;
-        for (Struct_1415c8860_p* p = (Struct_1415c8860_p*)chainItem; p; p = p->unk30)
-            y += p->unk10;
+        for (Struct_1415c8860_p* p = (Struct_1415c8860_p*)chainItem; p; p = p->parent)
+            y += p->offsetY;
         float highlightTop = y + 8.0f;
         float highlightBottom = highlightTop + 49.5f;
         rect142[0] = highlightLeft;
@@ -1964,11 +1964,11 @@ void UI_detailsPage::RefreshDisplay(float alpha /* src: GUESS (medium) */) {
             }
             ((float*)layoutRect)[0] = scrollTarget;
             ((float*)layoutRect)[1] = scrollPos;
-            *(float*)&layoutRect->unk08 = diff;
-            layoutRect->unk0C = 0;
+            *(float*)&layoutRect->targetOffset = diff;
+            layoutRect->easingMode = 0;
             ((float*)layoutRect)[6] = 2.0f;
             ((float*)layoutRect)[4] = scrollStep;
-            layoutRect->unk14 = 0;
+            layoutRect->elapsedTime = 0;
         } else if (animTime <= 0.0f || (animTime - this->unk130) == 0.0f) {
             float easeStep = 0.01f;
             float scrollOffset = *(float*)layoutRect;
@@ -1980,10 +1980,10 @@ void UI_detailsPage::RefreshDisplay(float alpha /* src: GUESS (medium) */) {
             }
             ((float*)layoutRect)[0] = v11_2;
             ((float*)layoutRect)[1] = scrollOffset;
-            *(uint64_t*)layoutRect->unk08 = 0;
+            *(uint64_t*)layoutRect->targetOffset = 0;
             ((float*)layoutRect)[6] = 1.5f;
             ((float*)layoutRect)[4] = easeStep;
-            layoutRect->unk14 = 0;
+            layoutRect->elapsedTime = 0;
         }
 
         UI_Text3* titleText = this->unkD8;
@@ -2085,16 +2085,16 @@ void UI_detailsPage::RefreshDisplay(float alpha /* src: GUESS (medium) */) {
         UI_Text3* priceAnchor = this->unkE8;
         float py = priceAnchor->top;
         float px = priceAnchor->left;
-        for (Struct_1415c8860_p* p = (Struct_1415c8860_p*)*(char**)&priceAnchor->button3; p; p = p->unk30) {
-            px += p->unk0C;
-            py += p->unk10;
+        for (Struct_1415c8860_p* p = (Struct_1415c8860_p*)*(char**)&priceAnchor->button3; p; p = p->parent) {
+            px += p->offsetX;
+            py += p->offsetY;
         }
 
         Struct_1415c8860* saleBox = this->unk178;
         Struct_1415c8860_v132* saleRect = (Struct_1415c8860_v132*)saleBox->unk58;
-        for (Struct_1415c8860_p* p = saleRect->unk30; p; p = p->unk30) {
-            px -= p->unk0C;
-            py -= p->unk10;
+        for (Struct_1415c8860_p* p = saleRect->parent; p; p = p->parent) {
+            px -= p->offsetX;
+            py -= p->offsetY;
         }
 
         float* rTmp = (float*)&rectTmp;
@@ -2102,9 +2102,9 @@ void UI_detailsPage::RefreshDisplay(float alpha /* src: GUESS (medium) */) {
         rTmp[2] = measuredWidth;
         rTmp[3] = 20.0f;
         if (saleRect->unk00 == (void*)vtbl_141b59880) {
-            (*(uint64_t*)&saleRect->unk0C) = 0;
+            (*(uint64_t*)&saleRect->topLeft) = 0;
             saleRect->measuredWidth = measuredWidth;
-            saleRect->unk18 = 20.0f;
+            saleRect->bottomEdge = 20.0f;
         } else {
             (*(void(__fastcall**)(void*, __m128*))((uint64_t)saleRect->unk00 + 0x40))(saleRect, &rectTmp);
         }
@@ -2175,64 +2175,64 @@ void UI_detailsPage::ProcessInput(void* input__p) {
     SKD_FN(1415c7e60);
     Struct_1415c7e60_page* page /* src: GUESS (high) */ = (Struct_1415c7e60_page*)this;
     Struct_1415c7e60_input* input /* src: GUESS (high) */ = (Struct_1415c7e60_input*)input__p;
-    if (Take(input->unk18C))
+    if (Take(input->isAcceptPressed))
         Accept(page);
-    if (Take(input->unk178))
+    if (Take(input->isCancelPressed))
         Cancel(page);
 
-    if (Take(input->unk60)) {
-        if (input->unk27) {
-            if (Take(input->unk1F0))
-                I_detailsPage_StepToPrevIndex(page->unk100);
-            else if (page->unk88 == kFocus_Buttons)
+    if (Take(input->isUpPressed)) {
+        if (input->isUsingController) {
+            if (Take(input->isFromStick))
+                I_detailsPage_StepToPrevIndex(page->description);
+            else if (page->focusArea == kFocus_Buttons)
                 Up(page, true);
-        } else if (page->unk88 == kFocus_Buttons) {
+        } else if (page->focusArea == kFocus_Buttons) {
             Up(page, false);
-        } else if (page->unk88 == kFocus_Description) {
-            I_detailsPage_StepToPrevIndex(page->unk100);
+        } else if (page->focusArea == kFocus_Description) {
+            I_detailsPage_StepToPrevIndex(page->description);
         }
     }
 
-    if (Take(input->unk74)) {
-        if (!input->unk27)
+    if (Take(input->isDownPressed)) {
+        if (!input->isUsingController)
             DownWithKeys(page);
-        else if (Take(input->unk1F0))
-            ScrollBar_StepForward(page->unk100);
+        else if (Take(input->isFromStick))
+            ScrollBar_StepForward(page->description);
         else
             DownWithController(page);
     }
 
     // With a controller, left and right only page through the screenshots.
-    if (Take(input->unk38)) {
-        if (!input->unk27)
+    if (Take(input->isLeftPressed)) {
+        if (!input->isUsingController)
             Left(page);
-        else if (!Take(input->unk1F0) && OnScreenshots(page))
+        else if (!Take(input->isFromStick) && OnScreenshots(page))
             ShowScreenshot(page, false);
     }
-    if (Take(input->unk4C)) {
-        if (!input->unk27)
+    if (Take(input->isRightPressed)) {
+        if (!input->isUsingController)
             Right(page);
-        else if (!Take(input->unk1F0) && OnScreenshots(page))
+        else if (!Take(input->isFromStick) && OnScreenshots(page))
             ShowScreenshot(page, true);
     }
 
-    if (Take(input->unk88))
+    if (Take(input->isPageFivePressed))
         GoToPage(page, kPage_5);
-    if (Take(input->unk114))
+    if (Take(input->isPageSevenPressed))
         GoToPage(page, kPage_7);
-    if (Take(input->unkB0)) {
+    if (Take(input->isActionPressed)) {
         SendMarketplaceEvent(kAction_4B);
         PlaySound("UIMenuOK");
     }
-    if (Take(input->unkC4))
+    if (Take(input->isPageTwoPressed))
         GoToPage(page, kPage_2);
-    if (Take(input->unkD8))
+    if (Take(input->isPageThreePressed))
         GoToPage(page, kPage_3);
 
-    for (; input->unk08 > 0; --input->unk08)
-        ScrollUp(page->unk100);
-    for (; input->unk0C > 0; --input->unk0C)
-        ScrollBar_ScrollToNextStep(page->unk100);
+    for (; input->wheelUpCount > 0; --input->wheelUpCount)
+        ScrollUp(page->description);
+    for (; input->wheelDownCount > 0; --input->wheelDownCount)
+        ScrollBar_ScrollToNextStep(page->description);
 }
 
 // sub_1415cc240  name: UI_detailsPage::UI_detailsPage  // src: GUESS (confidence: high) (writes the page vtable to a1, initializes member arrays, and builds child text, button, image, and s)
@@ -2246,7 +2246,7 @@ UI_detailsPage* UI_detailsPage::Construct_1415cc240() {
 
     Struct_1415cc240_arr70* arr70 = (Struct_1415cc240_arr70*)&this->unk70;
     BSTArrayHeapAllocator_ctor((char*)arr70);
-    BSTArrayBase_ctor((char*)&arr70->unk10);
+    BSTArrayBase_ctor((char*)&arr70->count);
 
     this->unk98 = 0;
     this->unkA0 = 0;
@@ -2262,7 +2262,7 @@ UI_detailsPage* UI_detailsPage::Construct_1415cc240() {
 
     Struct_1415cc240_arr210* arr210 = (Struct_1415cc240_arr210*)&this->unk210;
     BSTArrayHeapAllocator_ctor((char*)arr210);
-    BSTArrayBase_ctor((char*)&arr210->unk10);
+    BSTArrayBase_ctor((char*)&arr210->count);
 
     *(void**)&this->unk20 = g_MenuManager_UpdateViewportLayout_vector_4;
     this->unk68 = 0;
@@ -2353,12 +2353,12 @@ UI_detailsPage* UI_detailsPage::Construct_1415cc240() {
     if (b_e0->unk98 != 0xFFFFFFFF) {
         *(uint32_t*)&b_e0->unk98 = 0xFFFFFFFF;
         Struct_1415cc240_sub* sub = (Struct_1415cc240_sub*)*(char**)&b_e0->unk68;
-        if (sub && sub->unk98 != 0xFFFFFFFF) {
-            RefCountObj* rc = (RefCountObj*)sub->unkD8;
+        if (sub && sub->textColor != 0xFFFFFFFF) {
+            RefCountObj* rc = (RefCountObj*)sub->textLayout;
             if (rc)
                 ((void (*)(RefCountObj* self))GRefCountNTSImpl_Release)(rc);
-            sub->unkD8 = nullptr;
-            sub->unk98 = 0xFFFFFFFF;
+            sub->textLayout = nullptr;
+            sub->textColor = 0xFFFFFFFF;
         }
     }
     b_e0 = this->unkE0;
@@ -2385,13 +2385,13 @@ UI_detailsPage* UI_detailsPage::Construct_1415cc240() {
         void* vt = btn->unk00;
         void (*fn40)(void*, __m128*) = *(void (**)(void*, __m128*))((Struct_1415cc240_vt*)vt)->unk40;
         if (vt == vtbl_141b59cc8) {
-            (*(uint64_t*)&btn->unk0C) = 0;
-            btn->unk14 = 0x44960000;
-            btn->unk18 = 0x42820000;
+            (*(uint64_t*)&btn->topLeft) = 0;
+            btn->right = 0x44960000;
+            btn->bottom = 0x42820000;
             float buttonValue = btn->buttonValue;  // src: GUESS (confidence: low)
             float diff = limit - buttonValue;
             float v5c = btn->unk5C;
-            char* sub = (char*)btn->unk68;
+            char* sub = (char*)btn->label;
             if (sub) {
                 struct {
                     float a;
@@ -2408,12 +2408,12 @@ UI_detailsPage* UI_detailsPage::Construct_1415cc240() {
         IAllocatorFunctor_1415cc240 af;
         af.vt = vtbl_1417e16e8;
         af.alloc = arr70;
-        unsigned idx = ((unsigned (*)(unsigned* size, IAllocatorFunctor_1415cc240* alloc, unsigned cap, unsigned arg))BSTArrayBase_AddUninitialized)(&arr70->unk10, &af, arr70->unk08, 8);
+        unsigned idx = ((unsigned (*)(unsigned* size, IAllocatorFunctor_1415cc240* alloc, unsigned cap, unsigned arg))BSTArrayBase_AddUninitialized)(&arr70->count, &af, arr70->capacity, 8);
         af.vt = vtbl_1417e1408;
         if (idx != 0xFFFFFFFF)
-            ((char**)arr70->unk00)[idx] = (char*)btn;
-        Struct_1415cc240_curBtn* curBtn = (Struct_1415cc240_curBtn*)((char**)arr70->unk00)[i];
-        UI_detailsPage_SetTextStyle(curBtn, (char*)curBtn->unk68, nullptr, 0x35, 0);
+            ((char**)arr70->entries)[idx] = (char*)btn;
+        Struct_1415cc240_curBtn* curBtn = (Struct_1415cc240_curBtn*)((char**)arr70->entries)[i];
+        UI_detailsPage_SetTextStyle(curBtn, (char*)curBtn->label, nullptr, 0x35, 0);
     }
 
     struct {
@@ -2439,18 +2439,18 @@ UI_detailsPage* UI_detailsPage::Construct_1415cc240() {
     __m128 imageRect = kVec4_0_0_55_55;
     Struct_1415cc240_img1D0* p1B8 = (Struct_1415cc240_img1D0*)this->unk1B8;
     if (p1B8->unk00 == vtbl_141b59880) {
-        (*(uint64_t*)&p1B8->unk0C) = 0;
-        p1B8->unk14 = 0x425C0000;
-        p1B8->unk18 = 0x425C0000;
+        (*(uint64_t*)&p1B8->topLeft) = 0;
+        p1B8->right = 0x425C0000;
+        p1B8->bottom = 0x425C0000;
     } else {
         (*(void (**)(void*, __m128*))((Struct_1415cc240_vt*)p1B8->unk00)->unk40)(p1B8, &imageRect);
     }
 
     Opaque_1415cc240_tempSlot* tempSlot;
-    SetParentInline(((char**)arr70->unk00)[0], (char*)this->unk140, vtbl_141b59cc8, (void**)&tempSlot);
+    SetParentInline(((char**)arr70->entries)[0], (char*)this->unk140, vtbl_141b59cc8, (void**)&tempSlot);
 
     char* imageSizer = (char*)this->unk140;
-    (*(void (**)(void*, void*, int, int, int))(*(char**)imageSizer + 0x78))(imageSizer, ((char**)arr70->unk00)[0], 1, 0x20, 0);
+    (*(void (**)(void*, void*, int, int, int))(*(char**)imageSizer + 0x78))(imageSizer, ((char**)arr70->entries)[0], 1, 0x20, 0);
     imageSizer = (char*)this->unk140;
     (*(void (**)(void*, void*, int, int, int))(*(char**)imageSizer + 0x78))(imageSizer, this->unk1B8, 0, 0, 0);
 
@@ -2460,20 +2460,20 @@ UI_detailsPage* UI_detailsPage::Construct_1415cc240() {
 
     imageRect = kVec4_0_0_55_55;
     if (img1C0->unk00 == vtbl_141b59880) {
-        (*(uint64_t*)&img1C0->unk0C) = 0;
-        img1C0->unk14 = 0x425C0000;
-        img1C0->unk18 = 0x425C0000;
+        (*(uint64_t*)&img1C0->topLeft) = 0;
+        img1C0->right = 0x425C0000;
+        img1C0->bottom = 0x425C0000;
     } else {
         (*(void (**)(void*, __m128*))((Struct_1415cc240_vt*)img1C0->unk00)->unk40)(img1C0, &imageRect);
     }
 
-    SetParentInline(((char**)arr70->unk00)[1], ((char*)this->unk148), vtbl_141b59cc8, (void**)&tempSlot);
+    SetParentInline(((char**)arr70->entries)[1], ((char*)this->unk148), vtbl_141b59cc8, (void**)&tempSlot);
     SetParentInline((char*)this->unkF8, ((char*)this->unk148), vtbl_141b599b8, (void**)&tempSlot);
     SetParentInline((char*)this->unkE8, ((char*)this->unk148), vtbl_141b599b8, (void**)&tempSlot);
     SetParentInline((char*)this->unkF0, ((char*)this->unk148), vtbl_141b599b8, (void**)&tempSlot);
 
     Struct_1415cc240_s148* textSizer = (Struct_1415cc240_s148*)(*(char**)&this->unk148);
-    (*(void (**)(void*, void*, int, int, int))(textSizer->unk00)->unk78)(textSizer, ((char**)arr70->unk00)[1], 1, 0x20, 0);
+    (*(void (**)(void*, void*, int, int, int))(textSizer->unk00)->unk78)(textSizer, ((char**)arr70->entries)[1], 1, 0x20, 0);
     textSizer = (Struct_1415cc240_s148*)(*(char**)&this->unk148);
     (*(void (**)(void*, void*, int, int, int))(textSizer->unk00)->unk78)(textSizer, this->unkF8, 0, 0x410, 0xF);
     textSizer = (Struct_1415cc240_s148*)(*(char**)&this->unk148);
@@ -2492,17 +2492,17 @@ UI_detailsPage* UI_detailsPage::Construct_1415cc240() {
     imageRect = kVec4_0_0_55_55;
     Struct_1415cc240_img1D0* p1C8 = (Struct_1415cc240_img1D0*)this->unk1C8;
     if (p1C8->unk00 == vtbl_141b59880) {
-        (*(uint64_t*)&p1C8->unk0C) = 0;
-        p1C8->unk14 = 0x425C0000;
-        p1C8->unk18 = 0x425C0000;
+        (*(uint64_t*)&p1C8->topLeft) = 0;
+        p1C8->right = 0x425C0000;
+        p1C8->bottom = 0x425C0000;
     } else {
         (*(void (**)(void*, __m128*))((Struct_1415cc240_vt*)p1C8->unk00)->unk40)(p1C8, &imageRect);
     }
 
-    char* btn2 = ((char**)arr70->unk00)[2];
+    char* btn2 = ((char**)arr70->entries)[2];
     (*(void (**)(void*, void*))(*(char**)btn2 + 0x48))(btn2, this->unk150);
     char* thumbSizer = ((char*)this->unk150);
-    (*(void (**)(void*, void*, int, int, int))(*(char**)thumbSizer + 0x78))(thumbSizer, ((char**)arr70->unk00)[2], 1, 0x20, 0);
+    (*(void (**)(void*, void*, int, int, int))(*(char**)thumbSizer + 0x78))(thumbSizer, ((char**)arr70->entries)[2], 1, 0x20, 0);
     thumbSizer = ((char*)this->unk150);
     (*(void (**)(void*, void*, int, int, int))(*(char**)thumbSizer + 0x78))(thumbSizer, this->unk1C8, 0, 0, 0);
 
@@ -2512,17 +2512,17 @@ UI_detailsPage* UI_detailsPage::Construct_1415cc240() {
 
     imageRect = kVec4_0_0_55_55;
     if (img1D0->unk00 == vtbl_141b59880) {
-        (*(uint64_t*)&img1D0->unk0C) = 0;
-        img1D0->unk14 = 0x425C0000;
-        img1D0->unk18 = 0x425C0000;
+        (*(uint64_t*)&img1D0->topLeft) = 0;
+        img1D0->right = 0x425C0000;
+        img1D0->bottom = 0x425C0000;
     } else {
         (*(void (**)(void*, __m128*))((Struct_1415cc240_vt*)img1D0->unk00)->unk40)(img1D0, &imageRect);
     }
 
-    char* btn3 = ((char**)arr70->unk00)[3];
+    char* btn3 = ((char**)arr70->entries)[3];
     (*(void (**)(void*, void*))(*(char**)btn3 + 0x48))(btn3, this->unk158);
     char* extraSizer = ((char*)this->unk158);
-    (*(void (**)(void*, void*, int, int, int))(*(char**)extraSizer + 0x78))(extraSizer, ((char**)arr70->unk00)[3], 1, 0x20, 0);
+    (*(void (**)(void*, void*, int, int, int))(*(char**)extraSizer + 0x78))(extraSizer, ((char**)arr70->entries)[3], 1, 0x20, 0);
     extraSizer = ((char*)this->unk158);
     (*(void (**)(void*, void*, int, int, int))(*(char**)extraSizer + 0x78))(extraSizer, this->unk1D0, 0, 0, 0);
 
@@ -2555,10 +2555,10 @@ UI_detailsPage* UI_detailsPage::Construct_1415cc240() {
     __m128 portraitRect = kVec4_Neg5_Neg4_54_55;
     Struct_1415cc240_p1E0* p1E0 = (Struct_1415cc240_p1E0*)this->unk1E0;
     if (*(void**)p1E0 == vtbl_141b59880) {
-        p1E0->unk0C = 0xC0A00000;
-        p1E0->unk10 = 0xC0800000;
-        p1E0->unk14 = 0x42580000;
-        p1E0->unk18 = 0x425C0000;
+        p1E0->left = 0xC0A00000;
+        p1E0->top = 0xC0800000;
+        p1E0->right = 0x42580000;
+        p1E0->bottom = 0x425C0000;
     } else {
         (*(void (**)(void*, __m128*))(*(char**)p1E0 + 0x40))(p1E0, &portraitRect);
     }
@@ -2596,9 +2596,9 @@ UI_detailsPage* UI_detailsPage::Construct_1415cc240() {
     __m128 r1d0 = kVec4_0_0_40_40;
     Struct_1415cc240_img1D0* p1D8 = (Struct_1415cc240_img1D0*)(*(char**)&this->unk1D8);
     if (p1D8->unk00 == vtbl_141b59880) {
-        (*(uint64_t*)&p1D8->unk0C) = 0;
-        p1D8->unk14 = 0x42200000;
-        p1D8->unk18 = 0x42200000;
+        (*(uint64_t*)&p1D8->topLeft) = 0;
+        p1D8->right = 0x42200000;
+        p1D8->bottom = 0x42200000;
     } else {
         (*(void (**)(void*, __m128*))((Struct_1415cc240_vt*)p1D8->unk00)->unk40)(p1D8, &r1d0);
     }
@@ -2636,7 +2636,7 @@ UI_detailsPage* UI_detailsPage::Construct_1415cc240() {
     float barLeft = storageBar->barLeft;
     float dx = kFloat_1370 - barLeft;
     storageBar->barLeft = barLeft + dx;
-    storageBar->unk18 = dx + storageBar->unk18;
+    storageBar->barRight = dx + storageBar->barRight;
 
     DownloadProgressBar* dlBar = (DownloadProgressBar*)MemoryManager_Allocate_size_align_aligned((MemoryManager*)MemoryManager_func_0b9b0(), 0xA0, 0, false);
     if (dlBar) {
@@ -2647,12 +2647,12 @@ UI_detailsPage* UI_detailsPage::Construct_1415cc240() {
         dlBar->unk6C = 0x44D84000;
         dlBar->unk70 = 0;
         Struct_1415cc240_bs* bs = (Struct_1415cc240_bs*)&dlBar->unk78;
-        bs->unk00 = 0;
-        bs->unk08 = 0;
+        bs->text = 0;
+        bs->textLength = 0;
         BSString_Set_0d710((BSStr*)bs, str_Empty_19, 0);
         Struct_1415cc240_da* da = (Struct_1415cc240_da*)&dlBar->unk88;
         BSTArrayHeapAllocator_ctor((char*)da);
-        BSTArrayBase_ctor((char*)&da->unk10);
+        BSTArrayBase_ctor((char*)&da->count);
         dlBar->unk58 = AllocImage3_Heap(dlBar);
         dlBar->unk60 = (UI_image*)AllocImage3_Heap(dlBar);
     } else {
@@ -2686,18 +2686,18 @@ UI_detailsPage* UI_detailsPage::Construct_1415cc240() {
         Struct_1415cc240_item* item = (Struct_1415cc240_item*)MemoryManager_Allocate_size_align_aligned((MemoryManager*)MemoryManager_func_0b9b0(), 0x30, 0, false);
         if (item) {
             item->saleWidget = saleWidget;
-            (*(uint64_t*)&item->unk14) = 0;
-            (*(uint64_t*)&item->unk1C) = 0;
+            (*(uint64_t*)&item->bounds) = 0;
+            (*(uint64_t*)&item->boundsBottomRight) = 0;
             item->textSizer = textSizer;
             item->unk08 = 0;
             item->unk10 = 0;
-            *(__m128*)&item->unk14 = *(__m128*)saleWidget->unk0C;
+            *(__m128*)&item->bounds = *(__m128*)saleWidget->bounds;
         } else {
             item = nullptr;
         }
         Struct_1415cc240_valSlot* valSlot = (Struct_1415cc240_valSlot*)item;
         Opaque_1415cc240_outSlot* outSlot;
-        std_vector_Insert_one((char*)&textSizer->unk58, (void**)&outSlot, (void**)&textSizer->unk58->unk08, (void**)&valSlot);
+        std_vector_Insert_one((char*)&textSizer->items, (void**)&outSlot, (void**)&textSizer->items->unk08, (void**)&valSlot);
     } else {
         fn88(textSizer, 1, saleWidget, 0, 0, 0);
     }

@@ -22,7 +22,7 @@
 namespace {
 // Struct_14040c220_slotPtr_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14040c220_slotPtr_b {
-    char* unk00;                        // 00
+    char* cloudNode;                        // 00  src: GUESS (medium)
     unsigned char _pad_8[0x1F8];        // 08
 };
 }
@@ -38,14 +38,14 @@ namespace {
 // Struct_14040c220_i: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14040c220_i {
     unsigned char _pad_0[0x128];
-    char* unk128;  // 128
+    char* shaderProperty;  // 128  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_14040c220_colors_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14040c220_colors_el {
-    float unk00;                        // 00
+    float red;                        // 00  src: GUESS (medium)
     unsigned char _pad_4[0x8];          // 04
 };
 }
@@ -53,7 +53,7 @@ struct Struct_14040c220_colors_el {
 namespace {
 // Struct_14040c220_green_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14040c220_green_el {
-    float unk00;                        // 00
+    float green;                        // 00  src: GUESS (medium)
     unsigned char _pad_4[0x8];          // 04
 };
 }
@@ -61,7 +61,7 @@ struct Struct_14040c220_green_el {
 namespace {
 // Struct_14040c220_blue_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14040c220_blue_el {
-    float unk00;                        // 00
+    float blue;                        // 00  src: GUESS (medium)
     unsigned char _pad_4[0x8];          // 04
 };
 }
@@ -70,9 +70,9 @@ namespace {
 // Struct_14040c220_weather: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_14040c220_weather {
     unsigned char _pad_0[0x220];
-    unsigned char unk220;  // 220
+    unsigned char cloudLayerSpeedY;  // 220  src: GUESS (low) (field of TESWeather)
     unsigned char _pad_221[0x1F];
-    unsigned char unk240;  // 240
+    unsigned char cloudLayerSpeedX;  // 240  src: GUESS (low) (field of TESWeather)
 };
 }
 
@@ -80,18 +80,18 @@ namespace {
 // Struct_14040c220_lastWeather_b: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_14040c220_lastWeather_b {
     unsigned char _pad_0[0x220];
-    unsigned char unk220;  // 220
+    unsigned char cloudLayerSpeedY;  // 220  src: GUESS (low) (field of TESWeather)
     unsigned char _pad_221[0x1F];
-    unsigned char unk240;  // 240
+    unsigned char cloudLayerSpeedX;  // 240  src: GUESS (low) (field of TESWeather)
 };
 }
 
 namespace {
 // Struct_14040c220_slotPtr: the fields this code uses; src: SHAPE (5 accesses, class not known)
 struct Struct_14040c220_slotPtr {
-    char* unk00;  // 00
+    char* cloudNode;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0xF8];
-    char* unk100;                       // 100
+    char* pooledHandleNode;                       // 100  src: GUESS (low)
     unsigned char _pad_108[0xF8];       // 108
 };
 }
@@ -100,7 +100,7 @@ namespace {
 // Struct_14040c220_x200: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14040c220_x200 {
     unsigned char _pad_0[0xF4];
-    unsigned int unkF4;  // F4
+    unsigned int nodeFlags;  // F4  src: GUESS (medium)
 };
 }
 
@@ -126,8 +126,8 @@ namespace {
 // Struct_14040c220_prop_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14040c220_prop_2 {
     unsigned char _pad_0[0x98];
-    void* unk98;                        // 98
-    void* unkA0;                        // A0
+    void* baseTexture;                        // 98  src: GUESS (medium)
+    void* blendTexture;                        // A0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14040c220_prop_2) == 0xA8, "Struct_14040c220_prop_2 layout");
 }
@@ -145,7 +145,7 @@ namespace {
 // Struct_14040c220_prop2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14040c220_prop2 {
     unsigned char _pad_0[0x88];
-    float unk88;  // 88
+    float kBlendColor;  // 88  src: GUESS (low) (field of BSSkyShaderProperty)
 };
 static_assert(sizeof(Struct_14040c220_prop2) == 0x8C, "Struct_14040c220_prop2 layout");
 }
@@ -186,7 +186,7 @@ struct Struct_14040c220_prop {
     unsigned char _pad_0[0x34];
     unsigned int unk34;  // 34
     unsigned char _pad_38[0x80];
-    float unkB8;  // B8
+    float blendWeight;  // B8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14040c220_prop) == 0xBC, "Struct_14040c220_prop layout");
 }
@@ -195,7 +195,7 @@ namespace {
 // Struct_14040c220_lastWeather: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14040c220_lastWeather {
     unsigned char _pad_0[0x660];
-    unsigned int unk660;  // 660
+    unsigned int cloudLayerDisabledBits;  // 660  src: GUESS (low) (field of TESWeather)
     unsigned char _pad_664[0x16C];
     int lastLayerCount;  // 7D0  src: GUESS (low)
 };
@@ -233,7 +233,7 @@ namespace {
 // Struct_14040c220_targetNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14040c220_targetNode {
     unsigned char _pad_0[0xF4];
-    unsigned int unkF4;  // F4
+    unsigned int nodeFlags;  // F4  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14040c220_targetNode) == 0xF8, "Struct_14040c220_targetNode layout");
 }
@@ -552,13 +552,13 @@ void Clouds::Update(Sky* sky /* src: GUESS (high) */, float frameTime /* src: GU
                 if (prop) {
                     Opaque_14040c220_rtti* rtti = (Opaque_14040c220_rtti*)((NiProperty*)prop)->GetRTTI();
                     if (rtti == (void*)BSSkyShaderProperty_ms_RTTI) {
-                        Struct_14040c220_prop2* prop2 = (Struct_14040c220_prop2*)((Struct_14040c220_i*)(((char**)(&this->clouds[0]))[(int64_t)i]))->unk128;
+                        Struct_14040c220_prop2* prop2 = (Struct_14040c220_prop2*)((Struct_14040c220_i*)(((char**)(&this->clouds[0]))[(int64_t)i]))->shaderProperty;
                         if (prop2) {
-                            float x = ((Struct_14040c220_colors_el*)(&this->colors[0]))[(int64_t)i].unk00;
-                            float y = ((Struct_14040c220_green_el*)(&this->colors[0].green))[(int64_t)i].unk00;
-                            float z = ((Struct_14040c220_blue_el*)(&this->colors[0].blue))[(int64_t)i].unk00;
+                            float x = ((Struct_14040c220_colors_el*)(&this->colors[0]))[(int64_t)i].red;
+                            float y = ((Struct_14040c220_green_el*)(&this->colors[0].green))[(int64_t)i].green;
+                            float z = ((Struct_14040c220_blue_el*)(&this->colors[0].blue))[(int64_t)i].blue;
                             float w = ((float*)(&this->alphas[0]))[(int64_t)i];
-                            float* dst = &prop2->unk88;
+                            float* dst = &prop2->kBlendColor;
                             dst[0] = x;
                             dst[1] = y;
                             dst[2] = z;
@@ -574,8 +574,8 @@ void Clouds::Update(Sky* sky /* src: GUESS (high) */, float frameTime /* src: GU
                 int layerCount = weather->numCloudLayers;  // src: GUESS (low)
                 if (layerCount > 0) {
                     int idx = (i < layerCount) ? i : 0;
-                    layerValueA = ((Struct_14040c220_weather*)((char*)weather + idx))->unk220;
-                    layerValueB = ((Struct_14040c220_weather*)((char*)weather + idx))->unk240;
+                    layerValueA = ((Struct_14040c220_weather*)((char*)weather + idx))->cloudLayerSpeedY;
+                    layerValueB = ((Struct_14040c220_weather*)((char*)weather + idx))->cloudLayerSpeedX;
                 }
                 float span = maxVal - minVal;
                 float val1 = (float)layerValueB * span * 0.0039370079f + minVal;
@@ -591,8 +591,8 @@ void Clouds::Update(Sky* sky /* src: GUESS (high) */, float frameTime /* src: GU
                     float weightedValueB = pct * val2;
                     if (lastLayerCount > 0) {
                         int idx = (i < lastLayerCount) ? i : 0;
-                        lastLayerValueA = ((Struct_14040c220_lastWeather_b*)((char*)lastWeather + idx))->unk220;
-                        lastLayerValueB = ((Struct_14040c220_lastWeather_b*)((char*)lastWeather + idx))->unk240;
+                        lastLayerValueA = ((Struct_14040c220_lastWeather_b*)((char*)lastWeather + idx))->cloudLayerSpeedY;
+                        lastLayerValueB = ((Struct_14040c220_lastWeather_b*)((char*)lastWeather + idx))->cloudLayerSpeedX;
                     }
                     float span2 = maxVal - minVal2;
                     float invPct = 1.0f - pct;
@@ -665,7 +665,7 @@ void Clouds::Update(Sky* sky /* src: GUESS (high) */, float frameTime /* src: GU
                             const char* finalStr = path.data ? path.data : str_Empty_19;
                             BSTextureDB_Request(finalStr, &((long long*)this)[((int64_t)i + 0x22)], true, 0, 3, 0, 0);
                         }
-                    } else if ((lastWeather->unk660 & mask) == 0) {
+                    } else if ((lastWeather->cloudLayerDisabledBits & mask) == 0) {
                         AssignRef(slotPtr, g_pNiSourceTexture_11);
                     }
                     ++i;
@@ -687,48 +687,48 @@ void Clouds::Update(Sky* sky /* src: GUESS (high) */, float frameTime /* src: GU
     if (this->numLayers != 0) {
         volatile signed __int32** slotPtr = (volatile signed __int32**)&this->transTexture[0];
         do {
-            Struct_14040c220_node* node = (Struct_14040c220_node*)((Struct_14040c220_slotPtr*)slotPtr)[-1].unk00;
+            Struct_14040c220_node* node = (Struct_14040c220_node*)((Struct_14040c220_slotPtr*)slotPtr)[-1].cloudNode;
             Struct_14040c220_prop* prop = (Struct_14040c220_prop*)node->prop;
             if (lastWeather) {
                 uint32_t currentDisabled = weather->cloudLayerDisabledBits & mask;  // src: GUESS (low)
-                uint32_t lastDisabled = lastWeather->unk660 & mask;
+                uint32_t lastDisabled = lastWeather->cloudLayerDisabledBits & mask;
                 if (!currentDisabled) {
                     if (!lastDisabled) {
                         if (!*slotPtr)
                             BSTextureDB_GetTextureFromHandle(&((volatile signed __int32**)this)[((int64_t)idx + 0x42)], &((__int64*)(&this->transTextureHandle[0]))[(int64_t)idx]);
                         if (*slotPtr) {
-                            AssignRefNonNull((volatile signed __int32**)&((Struct_14040c220_prop_2*)prop)->unkA0, *slotPtr);
+                            AssignRefNonNull((volatile signed __int32**)&((Struct_14040c220_prop_2*)prop)->blendTexture, *slotPtr);
                             prop->unk34 = 0x7FFFFFFF;
                         }
                     } else {
                         if (!*slotPtr)
                             BSTextureDB_GetTextureFromHandle(&((volatile signed __int32**)this)[((int64_t)idx + 0x42)], &((__int64*)(&this->transTextureHandle[0]))[(int64_t)idx]);
                         if (*slotPtr) {
-                            AssignRef((volatile signed __int32**)&((Struct_14040c220_prop_2*)prop)->unk98, g_pNiSourceTexture_11);
-                            AssignRef((volatile signed __int32**)&((Struct_14040c220_prop_2*)prop)->unkA0, *slotPtr);
-                            ((Struct_14040c220_x200*)(((Struct_14040c220_slotPtr_b*)slotPtr)[-1].unk00))->unkF4 &= ~1u;
+                            AssignRef((volatile signed __int32**)&((Struct_14040c220_prop_2*)prop)->baseTexture, g_pNiSourceTexture_11);
+                            AssignRef((volatile signed __int32**)&((Struct_14040c220_prop_2*)prop)->blendTexture, *slotPtr);
+                            ((Struct_14040c220_x200*)(((Struct_14040c220_slotPtr_b*)slotPtr)[-1].cloudNode))->nodeFlags &= ~1u;
                             prop->unk34 = 0x7FFFFFFF;
                         }
                     }
                     float v = sky->currentWeatherPct;
-                    prop->unkB8 = (v > 0.0000099999997f) ? v : 0.0000099999997f;
+                    prop->blendWeight = (v > 0.0000099999997f) ? v : 0.0000099999997f;
                 } else if (!lastDisabled) {
                     if (!this->lastWeather) {
-                        AssignRef((volatile signed __int32**)&((Struct_14040c220_prop_2*)prop)->unkA0, g_pNiSourceTexture_11);
+                        AssignRef((volatile signed __int32**)&((Struct_14040c220_prop_2*)prop)->blendTexture, g_pNiSourceTexture_11);
                         prop->unk34 = 0x7FFFFFFF;
                     }
                     float v = sky->currentWeatherPct;
-                    prop->unkB8 = (v > 0.0000099999997f) ? v : 0.0000099999997f;
+                    prop->blendWeight = (v > 0.0000099999997f) ? v : 0.0000099999997f;
                 }
             } else {
                 if (frameTime != 0.0f || *(uint8_t*)&this->needsTransTextureLoad != 0) {
                     if (!*slotPtr)
                         BSTextureDB_GetTextureFromHandle(&((volatile signed __int32**)this)[((int64_t)idx + 0x42)], &((__int64*)(&this->transTextureHandle[0]))[(int64_t)idx]);
                     if (*slotPtr) {
-                        AssignRefNonNull((volatile signed __int32**)&((Struct_14040c220_prop_2*)prop)->unk98, *slotPtr);
-                        NiRefObject* handleNode = (NiRefObject*)((Struct_14040c220_slotPtr*)slotPtr)[-1].unk100;
+                        AssignRefNonNull((volatile signed __int32**)&((Struct_14040c220_prop_2*)prop)->baseTexture, *slotPtr);
+                        NiRefObject* handleNode = (NiRefObject*)((Struct_14040c220_slotPtr*)slotPtr)[-1].pooledHandleNode;
                         if (handleNode) {
-                            ((Struct_14040c220_slotPtr*)slotPtr)[-1].unk100 = nullptr;
+                            ((Struct_14040c220_slotPtr*)slotPtr)[-1].pooledHandleNode = nullptr;
                             ReleasePooledNodeRef(handleNode);
                         }
                         volatile signed __int32* cur = *slotPtr;
@@ -736,13 +736,13 @@ void Clouds::Update(Sky* sky /* src: GUESS (high) */, float frameTime /* src: GU
                             *slotPtr = nullptr;
                             ReleaseRef(cur);
                         }
-                        AssignRef((volatile signed __int32**)&((Struct_14040c220_prop_2*)prop)->unkA0, g_pNiSourceTexture_11);
-                        Struct_14040c220_targetNode* targetNode = (Struct_14040c220_targetNode*)((Struct_14040c220_slotPtr*)slotPtr)[-1].unk00;
+                        AssignRef((volatile signed __int32**)&((Struct_14040c220_prop_2*)prop)->blendTexture, g_pNiSourceTexture_11);
+                        Struct_14040c220_targetNode* targetNode = (Struct_14040c220_targetNode*)((Struct_14040c220_slotPtr*)slotPtr)[-1].cloudNode;
                         if ((weather->cloudLayerDisabledBits & mask) != 0)
-                            targetNode->unkF4 |= 1u;
+                            targetNode->nodeFlags |= 1u;
                         else
-                            targetNode->unkF4 &= ~1u;
-                        *(uint32_t*)&prop->unkB8 = 0;
+                            targetNode->nodeFlags &= ~1u;
+                        *(uint32_t*)&prop->blendWeight = 0;
                         prop->unk34 = 0x7FFFFFFF;
                     }
                 }

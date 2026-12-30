@@ -25,9 +25,9 @@ namespace {
 // Struct_1410bdfe0_rec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410bdfe0_rec {
     unsigned char _pad_0[0x30];
-    float unk30;  // 30
+    float position;  // 30  src: GUESS (medium)
     unsigned char _pad_34[0xC];
-    float unk40;  // 40
+    float normal;  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410bdfe0_rec) == 0x44, "Struct_1410bdfe0_rec layout");
 }
@@ -45,11 +45,11 @@ namespace {
 // Struct_1410bdfe0_DAT_1420d2510: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410bdfe0_DAT_1420d2510 {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int capacity;  // 0C  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    char* unk18;  // 18
+    char* sentinel;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x8];
-    char* unk28;  // 28
+    char* entries;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410bdfe0_DAT_1420d2510) == 0x30, "Struct_1410bdfe0_DAT_1420d2510 layout");
 }
@@ -58,7 +58,7 @@ namespace {
 // Struct_1410bdfe0_referencedObject: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410bdfe0_referencedObject {
     unsigned char _pad_0[0x40];
-    float unk40;  // 40
+    float appliedForce;  // 40  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410bdfe0_referencedObject) == 0x44, "Struct_1410bdfe0_referencedObject layout");
 }
@@ -76,7 +76,7 @@ namespace {
 // Struct_1410bdfe0_pts: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410bdfe0_pts {
     unsigned char _pad_0[0x4];
-    unsigned short unk04;  // 04
+    unsigned short pointCount;  // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410bdfe0_pts) == 0x6, "Struct_1410bdfe0_pts layout");
 }
@@ -90,7 +90,7 @@ struct Struct_1410bdfe0_oe;
 namespace {
 // Struct_1410bdfe0_head: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410bdfe0_head {
-    Struct_1410bdfe0_nd* unk00;  // 00
+    Struct_1410bdfe0_nd* next;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410bdfe0_head) == 0x8, "Struct_1410bdfe0_head layout");
 }
@@ -110,9 +110,9 @@ static_assert(sizeof(Struct_1410bdfe0_nd_unk10) == 0x18, "Struct_1410bdfe0_nd_un
 namespace {
 // Struct_1410bdfe0_nd: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410bdfe0_nd {
-    Struct_1410bdfe0_nd* unk00;  // 00
+    Struct_1410bdfe0_nd* next;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    Struct_1410bdfe0_nd_unk10* unk10;  // 10
+    Struct_1410bdfe0_nd_unk10* neighbor;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410bdfe0_nd) == 0x18, "Struct_1410bdfe0_nd layout");
 }
@@ -121,7 +121,7 @@ namespace {
 // Struct_1410bdfe0_oa: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410bdfe0_oa {
     unsigned char _pad_0[0x30];
-    Struct_1410bdfe0_oe* unk30;  // 30
+    Struct_1410bdfe0_oe* entity;  // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410bdfe0_oa) == 0x38, "Struct_1410bdfe0_oa layout");
 }
@@ -130,7 +130,7 @@ namespace {
 // Struct_1410bdfe0_oe: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410bdfe0_oe {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* body;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410bdfe0_oe) == 0x20, "Struct_1410bdfe0_oe layout");
 }
@@ -138,7 +138,7 @@ static_assert(sizeof(Struct_1410bdfe0_oe) == 0x20, "Struct_1410bdfe0_oe layout")
 namespace {
 // Struct_1410bdfe0_ring: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410bdfe0_ring {
-    Struct_1410bdfe0_head* unk00;  // 00
+    Struct_1410bdfe0_head* head;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410bdfe0_ring) == 0x8, "Struct_1410bdfe0_ring layout");
 }
@@ -147,9 +147,9 @@ namespace {
 // Struct_1410bdfe0_co: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410bdfe0_co {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* body;  // 10  src: GUESS (low)
     unsigned char _pad_18[0x18];
-    void* unk30;  // 30
+    void* sceneObject;  // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410bdfe0_co) == 0x38, "Struct_1410bdfe0_co layout");
 }
@@ -157,8 +157,8 @@ static_assert(sizeof(Struct_1410bdfe0_co) == 0x38, "Struct_1410bdfe0_co layout")
 namespace {
 // Struct_1410bdfe0_e: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410bdfe0_e {
-    unsigned long long unk00;           // 00
-    void* unk08;                        // 08
+    unsigned long long key;           // 00  src: GUESS (medium)
+    void* neighborRing;                        // 08  src: GUESS (low)
     void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410bdfe0_e) == 0x18, "Struct_1410bdfe0_e layout");
@@ -169,8 +169,8 @@ namespace {
 struct Struct_1410bdfe0_data {
     Struct_1410bdfe0_unk00* unk00;  // 00
     unsigned char _pad_8[0x10];
-    void* unk18;                        // 18
-    int unk20;                          // 20
+    void* entryFlags;                        // 18  src: GUESS (low)
+    int entryCount;                          // 20  src: GUESS (low)
     unsigned char _pad_24[0x1C];
     Struct_1410bdfe0_pts* pts;  // 40  src: GUESS (low)
 };
@@ -501,8 +501,8 @@ void bhkLiquidAction::Update(float dt /* src: GUESS (medium) */) {
     }
     if (!this->targetObject) {
         Struct_1410bdfe0_co* co = (Struct_1410bdfe0_co*)bhkNiCollisionObject_Getbhk((char*)body->referencedObject);  // src: GUESS (low)
-        if (co && (co = (Struct_1410bdfe0_co*)co->unk10) && co->unk30)
-            bhkLiquidAction_SetTargetObject(this, co->unk30);
+        if (co && (co = (Struct_1410bdfe0_co*)co->body) && co->sceneObject)
+            bhkLiquidAction_SetTargetObject(this, co->sceneObject);
     }
     alignas(16) char tmp[0x10];  // src: GUESS (low)
     const __m128* pos = (*(const __m128* (**)(char*, void*))(*(char**)body + 0x198))((char*)body, tmp);  // src: GUESS (medium)
@@ -534,16 +534,16 @@ void bhkLiquidAction::Update(float dt /* src: GUESS (medium) */) {
             if (layer != 1 && layer != 0xd)
                 continue;
             Struct_1410bdfe0_pts* pts = data->pts;  // src: GUESS (low)
-            if (!(pts->unk04 > 0))
+            if (!(pts->pointCount > 0))
                 continue;
-            int k = data->unk20 - 1;  // src: GUESS (low)
+            int k = data->entryCount - 1;  // src: GUESS (low)
             for (; k >= 0; --k)
-                if (*(unsigned char*)((char*)data->unk18 + k) == 0)
+                if (*(unsigned char*)((char*)data->entryFlags + k) == 0)
                     break;
-            unsigned idx = *(unsigned char*)((char*)data->unk18 + (unsigned short)k);  // src: GUESS (low)
+            unsigned idx = *(unsigned char*)((char*)data->entryFlags + (unsigned short)k);  // src: GUESS (low)
             Struct_1410bdfe0_rec* rec = (Struct_1410bdfe0_rec*)((char*)pts + ((unsigned long long)idx << 5));  // src: GUESS (low)
-            __m128 n = _mm_loadu_ps(&rec->unk40);  // src: GUESS (medium)
-            __m128 q = _mm_loadu_ps(&rec->unk30);  // src: GUESS (medium)
+            __m128 n = _mm_loadu_ps(&rec->normal);  // src: GUESS (medium)
+            __m128 q = _mm_loadu_ps(&rec->position);  // src: GUESS (medium)
             if (!(n.m128_f32[2] < 0.5f))
                 continue;
             this->stickPoint.y = q.m128_f32[1] * toGame;
@@ -581,26 +581,26 @@ void bhkLiquidAction::Update(float dt /* src: GUESS (medium) */) {
         unsigned long long key = (unsigned long long)this->targetObject;  // src: GUESS (low)
         unsigned hash;  // src: GUESS (low)
         BSCRC32_CRC_8Bytes(&hash, key);
-        char* ents = ((Struct_1410bdfe0_DAT_1420d2510*)g_bhkLiquidAction_Update_data)->unk28;  // src: GUESS (low)
+        char* ents = ((Struct_1410bdfe0_DAT_1420d2510*)g_bhkLiquidAction_Update_data)->entries;  // src: GUESS (low)
         if (ents) {
-            Struct_1410bdfe0_e* e = (Struct_1410bdfe0_e*)(ents + (unsigned long long)((((Struct_1410bdfe0_DAT_1420d2510*)g_bhkLiquidAction_Update_data)->unk0C - 1) & hash) * 0x18);  // src: GUESS (low)
+            Struct_1410bdfe0_e* e = (Struct_1410bdfe0_e*)(ents + (unsigned long long)((((Struct_1410bdfe0_DAT_1420d2510*)g_bhkLiquidAction_Update_data)->capacity - 1) & hash) * 0x18);  // src: GUESS (low)
             if (e->next) {
                 for (;;) {
-                    if (e->unk00 == key)
+                    if (e->key == key)
                         break;
                     e = (Struct_1410bdfe0_e*)e->next;
-                    if ((char*)e == ((Struct_1410bdfe0_DAT_1420d2510*)g_bhkLiquidAction_Update_data)->unk18) {
+                    if ((char*)e == ((Struct_1410bdfe0_DAT_1420d2510*)g_bhkLiquidAction_Update_data)->sentinel) {
                         e = 0;
                         break;
                     }
                 }
-                Struct_1410bdfe0_ring* ring = (Struct_1410bdfe0_ring*)(e ? (char**)e->unk08 : 0);  // src: GUESS (low)
-                Struct_1410bdfe0_head* head = (Struct_1410bdfe0_head*)(ring ? (char*)ring->unk00 : 0);  // src: GUESS (low)
-                if (head && (char*)head->unk00 != (char*)head) {
-                    for (Struct_1410bdfe0_nd* nd = head->unk00; (char*)nd != (char*)ring->unk00; nd = nd->unk00) {  // src: GUESS (low)
-                        Struct_1410bdfe0_oa* oa = nd->unk10->unk10;  // src: GUESS (low)
-                        Struct_1410bdfe0_oe* oe = (Struct_1410bdfe0_oe*)(oa ? (char*)oa->unk30 : 0);  // src: GUESS (low)
-                        char* ob = oe ? (char*)oe->unk18 : 0;  // src: GUESS (low)
+                Struct_1410bdfe0_ring* ring = (Struct_1410bdfe0_ring*)(e ? (char**)e->neighborRing : 0);  // src: GUESS (low)
+                Struct_1410bdfe0_head* head = (Struct_1410bdfe0_head*)(ring ? (char*)ring->head : 0);  // src: GUESS (low)
+                if (head && (char*)head->next != (char*)head) {
+                    for (Struct_1410bdfe0_nd* nd = head->next; (char*)nd != (char*)ring->head; nd = nd->next) {  // src: GUESS (low)
+                        Struct_1410bdfe0_oa* oa = nd->neighbor->unk10;  // src: GUESS (low)
+                        Struct_1410bdfe0_oe* oe = (Struct_1410bdfe0_oe*)(oa ? (char*)oa->entity : 0);  // src: GUESS (low)
+                        char* ob = oe ? (char*)oe->body : 0;  // src: GUESS (low)
                         alignas(16) char posBuf[0x10];  // src: GUESS (low)
                         __m128 o = _mm_loadu_ps((const float*)(*(const __m128* (**)(char*, void*))(*(char**)ob + 0x198))(ob, posBuf));  // src: GUESS (medium)
                         float ddy = py - o.m128_f32[1] * toGame;  // src: GUESS (medium)
@@ -651,7 +651,7 @@ void bhkLiquidAction::Update(float dt /* src: GUESS (medium) */) {
     }
     {
         const float h = 0.0142875f;  // src: GUESS (low)
-        _mm_storeu_ps(&((Struct_1410bdfe0_referencedObject*)this->referencedObject)->unk40, _mm_set_ps(0.0f, fz * h, fy * h, fx * h));
+        _mm_storeu_ps(&((Struct_1410bdfe0_referencedObject*)this->referencedObject)->appliedForce, _mm_set_ps(0.0f, fz * h, fy * h, fx * h));
     }
     if (!(fx == NiPoint3_ZERO[0] && fy == NiPoint3_ZERO[1] && fz == NiPoint3_ZERO[2]))
         bhkRigidBody_SetActive(body, 1);

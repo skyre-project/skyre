@@ -90,7 +90,7 @@ namespace {
 // Struct_140f71d40_kfData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f71d40_kfData {
     unsigned char _pad_0[0x12];
-    unsigned short unk12;  // 12
+    unsigned short positionKeyCount;  // 12  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140f71d40_kfData) == 0x18, "Struct_140f71d40_kfData layout");
@@ -99,7 +99,7 @@ namespace {
 // Struct_140f71d40_kfData3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f71d40_kfData3 {
     unsigned char _pad_0[0x14];
-    unsigned short unk14;  // 14
+    unsigned short scaleKeyCount;  // 14  src: GUESS (medium)
     unsigned char _pad_16[0x2];
 };
 static_assert(sizeof(Struct_140f71d40_kfData3) == 0x18, "Struct_140f71d40_kfData3 layout");
@@ -108,11 +108,11 @@ namespace {
 // Struct_140f71d40_kfData2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140f71d40_kfData2 {
     unsigned char _pad_0[0x12];
-    unsigned short unk12;  // 12
+    unsigned short positionKeyCount;  // 12  src: GUESS (medium)
     unsigned char _pad_14[0x8];
-    unsigned int unk1C;  // 1C
+    unsigned int positionKeyType;  // 1C  src: GUESS (medium)
     unsigned char _pad_20[0x10];
-    void* unk30;  // 30
+    void* positionKeys;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f71d40_kfData2) == 0x38, "Struct_140f71d40_kfData2 layout");
 }
@@ -120,11 +120,11 @@ namespace {
 // Struct_140f71d40_kfData4: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140f71d40_kfData4 {
     unsigned char _pad_0[0x14];
-    unsigned short unk14;  // 14
+    unsigned short scaleKeyCount;  // 14  src: GUESS (medium)
     unsigned char _pad_16[0xA];
-    unsigned int unk20;  // 20
+    unsigned int scaleKeyType;  // 20  src: GUESS (medium)
     unsigned char _pad_24[0x14];
-    void* unk38;  // 38
+    void* scaleKeys;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f71d40_kfData4) == 0x40, "Struct_140f71d40_kfData4 layout");
 }
@@ -133,9 +133,9 @@ namespace {
 struct Struct_140f71d40_interp {
     Struct_140f71d40_unk00* unk00;  // 00
     unsigned char _pad_8[0x10];
-    unsigned short unk18;  // 18
+    unsigned short flags;  // 18  src: GUESS (medium)
     unsigned char _pad_1A[0x6];
-    void* unk20;  // 20
+    void* lookAtTarget;  // 20  src: GUESS (low)
     unsigned char _pad_28[0x28];
     void* posInterp;  // 50  src: GUESS (medium)
     unsigned char _pad_58[0x8];
@@ -464,28 +464,28 @@ void NiOldAnimationConverter::ConvertLookAtController(NiTimeControllerRecord* pk
     }
 
     Struct_140f71d40_interp* interp = (Struct_140f71d40_interp*)new Obj68();  // src: GUESS (medium) new interpolator object
-    interp->unk20 = pkController->unk50;
+    interp->lookAtTarget = pkController->unk50;
     NiLookAtInterpolator_assign_LookAtName((char*)interp, g_EmptyFS);
     if (pkController->flags & 1)
-        interp->unk18 |= 1;
+        interp->flags |= 1;
     else
-        interp->unk18 &= 0xFFFEu;
-    interp->unk18 ^= (*(uint16_t*)&pkController->flags ^ interp->unk18) & 6;
+        interp->flags &= 0xFFFEu;
+    interp->flags ^= (*(uint16_t*)&pkController->flags ^ interp->flags) & 6;
 
     RefObj* oldInterp = (RefObj*)(*(void* (**)(void*, uint32_t))((char*)*ctrl + 0x198))(ctrl, 0);
     NiPtrGuard guard(oldInterp);
 
     if (IsExactOrDerived(oldInterp, NiTransformInterpolator_ms_RTTI)) {
         Struct_140f71d40_kfData* kfData = (Struct_140f71d40_kfData*)oldInterp->unk38;
-        if (kfData && kfData->unk12 != 0) {
+        if (kfData && kfData->positionKeyCount != 0) {
             NiPoint3Interpolator* posInterp = (NiPoint3Interpolator*)new Obj38();
             Struct_140f71d40_kfData2* kfData2 = (Struct_140f71d40_kfData2*)oldInterp->unk38;
             uint16_t numPosKeys;
             uint32_t posKeyType;
             Opaque_140f71d40_posKeys* posKeys;
-            if (kfData2 && (numPosKeys = kfData2->unk12,
-                            posKeyType = kfData2->unk1C,
-                            posKeys = (Opaque_140f71d40_posKeys*)kfData2->unk30,
+            if (kfData2 && (numPosKeys = kfData2->positionKeyCount,
+                            posKeyType = kfData2->positionKeyType,
+                            posKeys = (Opaque_140f71d40_posKeys*)kfData2->positionKeys,
                             numPosKeys != 0)) {
                 if (posInterp->point3Data == nullptr) {
                     RefObj* newPosData = (RefObj*)new NiPosDataObj();
@@ -516,15 +516,15 @@ void NiOldAnimationConverter::ConvertLookAtController(NiTimeControllerRecord* pk
         }
 
         Struct_140f71d40_kfData3* kfData3 = (Struct_140f71d40_kfData3*)oldInterp->unk38;
-        if (kfData3 && kfData3->unk14 != 0) {
+        if (kfData3 && kfData3->scaleKeyCount != 0) {
             NiFloatInterpolator* scaleInterp = (NiFloatInterpolator*)new Obj30();
             Struct_140f71d40_kfData4* kfData4 = (Struct_140f71d40_kfData4*)oldInterp->unk38;
             uint16_t numScaleKeys;
             uint32_t scaleKeyType;
             Opaque_140f71d40_scaleKeys* scaleKeys;
-            if (kfData4 && (numScaleKeys = kfData4->unk14,
-                            scaleKeyType = kfData4->unk20,
-                            scaleKeys = (Opaque_140f71d40_scaleKeys*)kfData4->unk38,
+            if (kfData4 && (numScaleKeys = kfData4->scaleKeyCount,
+                            scaleKeyType = kfData4->scaleKeyType,
+                            scaleKeys = (Opaque_140f71d40_scaleKeys*)kfData4->scaleKeys,
                             numScaleKeys != 0)) {
                 if (scaleInterp->floatData == nullptr) {
                     RefObj* newFloatData = (RefObj*)new NiFloatDataObj();

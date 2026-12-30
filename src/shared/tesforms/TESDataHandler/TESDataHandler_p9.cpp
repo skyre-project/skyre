@@ -90,14 +90,14 @@ struct Struct_1401b6530_a0 {
     unsigned char _pad_0[0xD00];
     void** regionList;                      // D00
     void* interiorCells;                       // D08
-    void* unkD10;                       // D10
+    void* interiorCellBuckets;                       // D10  src: GUESS (low)
     unsigned char _pad_D18[0x8];
     void* addonNodes;                       // D20
-    void* unkD28;                       // D28
+    void* addonNodeBuckets;                       // D28  src: GUESS (low)
     unsigned char _pad_D30[0x8];
-    void** unkD38;                      // D38
-    void* unkD40;                       // D40
-    unsigned int unkD48;                // D48
+    void** pendingNodes;                      // D38  src: GUESS (medium)
+    void* pendingNodesTail;                       // D40  src: GUESS (low)
+    unsigned int pendingNodeCount;                // D48  src: GUESS (medium)
     unsigned char _pad_D4C[0x64];
     void** regionDataManager;                      // DB0
     char* merchantInventory;                       // DB8
@@ -107,11 +107,11 @@ namespace {
 // Struct_1401b6530_pool: the fields this code uses; src: SHAPE (6 accesses, class not known)
 struct Struct_1401b6530_pool {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;                 // 0C
-    unsigned int unk10;                 // 10
-    unsigned int unk14;                 // 14
+    unsigned int capacity;                 // 0C  src: GUESS (medium)
+    unsigned int freeCount;                 // 10  src: GUESS (low)
+    unsigned int lastFree;                 // 14  src: GUESS (low)
     unsigned char _pad_18[0x10];
-    char* unk28;  // 28
+    char* entries;  // 28  src: GUESS (medium)
 };
 }
 namespace {
@@ -126,7 +126,7 @@ namespace {
 struct Struct_1401b6530_entry {
     unsigned char _pad_0[0x8];
     unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
-    void* unk10;                        // 10
+    void* next;                        // 10  src: GUESS (medium)
     unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1401b6530_entry) == 0x20, "Struct_1401b6530_entry layout");
@@ -135,9 +135,9 @@ namespace {
 // Struct_1401b6530_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401b6530_self {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0xD50];         // 10  src: SHAPE (embedded object: address only)
-    unsigned char unkD60[0x10];         // D60  src: SHAPE (embedded object: address only)
-    unsigned char unkD70[0x50];         // D70  src: SHAPE (embedded object: address only)
+    unsigned char formArrays[0xD50];         // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char fileList[0x10];         // D60  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char fileCollection[0x50];         // D70  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char unkDC0[0x10];         // DC0  src: SHAPE (embedded object: address only)
     unsigned char unkDD0[0x8];          // DD0  src: SHAPE (embedded object: address only)
 };
@@ -698,7 +698,7 @@ void TESDataHandler::Destruct_1401b6530() {
         }
         {
             TagScope inner(0x59);
-            TESFile_DeleteFileList(&self->unkD60);
+            TESFile_DeleteFileList(&self->fileList);
         }
         TESDataHandler_CloseAllRegisteredArchives(self);
         void** obj = ((Struct_1401b6530_a0*)self)->regionList;  // src: GUESS (low) owned object, released with flag 1
@@ -714,26 +714,26 @@ void TESDataHandler::Destruct_1401b6530() {
         pCameraPathManager = 0;
         uint count = 0;  // src: GUESS (medium) live entries after the pass
         if (pool != 0) {
-            Struct_1401b6530_entry* entry = (Struct_1401b6530_entry*)((Struct_1401b6530_pool*)pool)->unk28;  // src: GUESS (medium) first 24-byte entry
+            Struct_1401b6530_entry* entry = (Struct_1401b6530_entry*)((Struct_1401b6530_pool*)pool)->entries;  // src: GUESS (medium) first 24-byte entry
             if (entry == 0) {
-                ((Struct_1401b6530_pool*)pool)->unk0C = 0;
+                ((Struct_1401b6530_pool*)pool)->capacity = 0;
             } else {
-                int remaining = ((Struct_1401b6530_pool*)pool)->unk0C;  // src: GUESS (medium) entries left to visit
+                int remaining = ((Struct_1401b6530_pool*)pool)->capacity;  // src: GUESS (medium) entries left to visit
                 count = 0;
                 if (remaining != 0) {
                     do {
                         remaining = remaining - 1;
-                        if (entry->unk10 != 0) {
+                        if (entry->next != 0) {
                             BSTScatterTableKernel_NoOpFunctor_c8150(entry, &entry->unk08);
-                            entry->unk10 = 0;
+                            entry->next = 0;
                         }
                         entry = (Struct_1401b6530_entry*)&entry->unk18;
                     } while (remaining != 0);
-                    count = ((Struct_1401b6530_pool*)pool)->unk0C;
+                    count = ((Struct_1401b6530_pool*)pool)->capacity;
                 }
             }
-            ((Struct_1401b6530_pool*)pool)->unk10 = count;
-            ((Struct_1401b6530_pool*)pool)->unk14 = count;
+            ((Struct_1401b6530_pool*)pool)->freeCount = count;
+            ((Struct_1401b6530_pool*)pool)->lastFree = count;
         }
     }  // allocation tag restored
     if (*(void**)&self->unkDC0[0] != 0) {
@@ -742,23 +742,23 @@ void TESDataHandler::Destruct_1401b6530() {
     }
     BSTArrayBase_dtor_e0ca0(&self->unkDD0);
     BSTArrayHeapAllocator_dtor(&self->unkDC0);
-    TESFileCollection_dtor(&self->unkD70);
-    BSSimpleList_Clear_c63b0(&self->unkD60);
-    void** node = ((Struct_1401b6530_a0*)self)->unkD38;  // src: GUESS (medium) head of pending-node list
+    TESFileCollection_dtor(&self->fileCollection);
+    BSSimpleList_Clear_c63b0(&self->fileList);
+    void** node = ((Struct_1401b6530_a0*)self)->pendingNodes;  // src: GUESS (medium) head of pending-node list
     while (node != 0) {
         void** next = (void**)*node;  // src: GUESS (high) singly linked, next at +0
         ((Struct_1401b6530_node*)node)->unk10 = 0;
         operator_delete_sized(node, 0x18);
         node = next;
     }
-    ((Struct_1401b6530_a0*)self)->unkD48 = 0;
-    *(void**)&((Struct_1401b6530_a0*)self)->unkD38 = 0;
-    ((Struct_1401b6530_a0*)self)->unkD40 = 0;
+    ((Struct_1401b6530_a0*)self)->pendingNodeCount = 0;
+    *(void**)&((Struct_1401b6530_a0*)self)->pendingNodes = 0;
+    ((Struct_1401b6530_a0*)self)->pendingNodesTail = 0;
     ((Struct_1401b6530_a0*)self)->addonNodes = vtbl_1417f5d88;
-    crt_NiFree((const char*)((Struct_1401b6530_a0*)self)->unkD28);
+    crt_NiFree((const char*)((Struct_1401b6530_a0*)self)->addonNodeBuckets);
     ((Struct_1401b6530_a0*)self)->interiorCells = vtbl_1417f5d68;
-    crt_NiFree((const char*)((Struct_1401b6530_a0*)self)->unkD10);
-    CRT_EHVectorDestructorIterator(&self->unk10, 0x18, 0x8a, (void (*)())BSTArray_dtor_c64b0);
+    crt_NiFree((const char*)((Struct_1401b6530_a0*)self)->interiorCellBuckets);
+    CRT_EHVectorDestructorIterator(&self->formArrays, 0x18, 0x8a, (void (*)())BSTArray_dtor_c64b0);
     g_pTESDataHandler = 0;
 }
 

@@ -9,7 +9,7 @@ namespace {
 // Struct_1414812c0_sub_e8_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1414812c0_sub_e8_2 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char jobShards[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414812c0_sub_e8_2) == 0x18, "Struct_1414812c0_sub_e8_2 layout");
 }
@@ -34,7 +34,7 @@ namespace {
 // Struct_1414812c0_mgr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414812c0_mgr {
     unsigned char _pad_0[0x1A70];
-    void* unk1A70;  // 1A70
+    void* securityContext;  // 1A70  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414812c0_mgr) == 0x1A78, "Struct_1414812c0_mgr layout");
 }
@@ -66,23 +66,23 @@ struct Struct_1414812c0_self {
     unsigned char _pad_8[0x10];
     void* unk18;  // 18
     unsigned char _pad_20[0xC0];
-    unsigned char unkE0[0x8];           // E0
-    unsigned char unkE8[0x90];          // E8
+    unsigned char lock[0x8];           // E0  src: GUESS (medium)
+    unsigned char jobQueue[0x90];          // E8  src: GUESS (low)
     void* unk178;                       // 178
     void* unk180;                       // 180
     unsigned char _pad_188[0x18];
-    unsigned char unk1A0[0x10];         // 1A0
-    unsigned char unk1B0[0x10];         // 1B0
-    unsigned long long unk1C0;          // 1C0
-    unsigned long long unk1C8;          // 1C8
-    void* unk1D0;                       // 1D0
-    unsigned long long unk1D8;          // 1D8
-    unsigned long long unk1E0;          // 1E0
-    void* unk1E8;                       // 1E8
+    unsigned char socketOperation[0x10];         // 1A0  src: GUESS (medium)
+    unsigned char functionTable[0x10];         // 1B0  src: GUESS (medium)
+    unsigned long long credHandleLow;          // 1C0  src: GUESS (low)
+    unsigned long long credHandleHigh;          // 1C8  src: GUESS (low)
+    void* credFunctions;                       // 1D0  src: GUESS (low)
+    unsigned long long contextHandleLow;          // 1D8  src: GUESS (low)
+    unsigned long long contextHandleHigh;          // 1E0  src: GUESS (low)
+    void* contextFunctions;                       // 1E8  src: GUESS (low)
     unsigned char _pad_1F0[0x18];
-    unsigned char unk208[0x1030];            // 208
+    unsigned char readBuffer[0x1030];            // 208  src: GUESS (low)
     void* unk1238;                           // 1238
-    Struct_1414812c0_self_unk1240* unk1240;  // 1240
+    Struct_1414812c0_self_unk1240* channelSlot;  // 1240  src: GUESS (low)
     unsigned char _pad_1248[0x8];
     unsigned char unk1250;  // 1250
     unsigned char _pad_1251[0x7];
@@ -189,15 +189,15 @@ char* SSPIChannelHandler::Construct_1414812c0(void* a2__p, void* provider /* src
     self->unk00 = vtbl_141ae6418;
     self->unk18 = vtbl_141ae6468;
 
-    bnet_SharedMutex_ctor(&self->unkE0);
+    bnet_SharedMutex_ctor(&self->lock);
     self->unk00 = vtbl_141ae64a8;
     self->unk18 = vtbl_141ae64f8;
 
-    Struct_1414812c0_sub_e8* sub_e8 = (Struct_1414812c0_sub_e8*)&self->unkE8;
+    Struct_1414812c0_sub_e8* sub_e8 = (Struct_1414812c0_sub_e8*)&self->jobQueue;
     *(void**)sub_e8 = vtbl_141ae6478;
     sub_e8->unk08 = 0;
     EHVectorConstructorIterator(
-        ((Struct_1414812c0_sub_e8_2*)sub_e8)->unk10,
+        ((Struct_1414812c0_sub_e8_2*)sub_e8)->jobShards,
         0x40,
         2,
         (void(__cdecl*)(void*)) & bnet_JobShard_ctor_f9660,
@@ -215,24 +215,24 @@ char* SSPIChannelHandler::Construct_1414812c0(void* a2__p, void* provider /* src
         CallbackTemp cb(((char*)self));
         Opaque_1414812c0_zero_arg* zero_arg = nullptr;
         CreateSocketOperation_795f0(
-            (void***)&self->unk1A0,
+            (void***)&self->socketOperation,
             (void (***)(void*, void*))&self->unk18,
             (void**)&zero_arg,
             &cb);
     }
 
     Struct_1414812c0_mgr* mgr = (Struct_1414812c0_mgr*)bnet_GetGlobalContext();
-    void** dll_slot = (void**)&self->unk1B0;
-    bnet_SecurityContext_GetSharedFunctionTable((char*)mgr->unk1A70, dll_slot);
+    void** dll_slot = (void**)&self->functionTable;
+    bnet_SecurityContext_GetSharedFunctionTable((char*)mgr->securityContext, dll_slot);
 
-    self->unk1D0 = *dll_slot;
-    self->unk1C8 = ~0ULL;
-    self->unk1C0 = ~0ULL;
-    self->unk1E8 = *dll_slot;
-    self->unk1E0 = ~0ULL;
-    self->unk1D8 = ~0ULL;
+    self->credFunctions = *dll_slot;
+    self->credHandleHigh = ~0ULL;
+    self->credHandleLow = ~0ULL;
+    self->contextFunctions = *dll_slot;
+    self->contextHandleHigh = ~0ULL;
+    self->contextHandleLow = ~0ULL;
 
-    Struct_1414812c0_buf_obj* buf_obj = (Struct_1414812c0_buf_obj*)&self->unk208;
+    Struct_1414812c0_buf_obj* buf_obj = (Struct_1414812c0_buf_obj*)&self->readBuffer;
     buf_obj->unk00 = 0;
     buf_obj->unk08 = 0;
     buf_obj->unk10 = 0;
@@ -242,14 +242,14 @@ char* SSPIChannelHandler::Construct_1414812c0(void* a2__p, void* provider /* src
     buf_obj->unk1028 = 0;
 
     self->unk1238 = options->unk00;
-    (*(void (**)(void*, void*))(*(char**)provider + 0x18))(provider, &self->unk1240);
+    (*(void (**)(void*, void*))(*(char**)provider + 0x18))(provider, &self->channelSlot);
 
     self->unk1250 = 0;
     self->unk1258 = 0;
     self->unk1260 = 0;
     self->unk1268 = 0;
 
-    self->unk1240->unk78 = self->unk180;
+    self->channelSlot->unk78 = self->unk180;
 
     if (*dll_slot == nullptr) {
         if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkInternal, 3)) {

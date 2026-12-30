@@ -13,7 +13,7 @@ namespace {
 // Struct_140c7c550_childShape: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c7c550_childShape {
     unsigned char _pad_0[0x18];
-    int unk18;  // 18
+    int shapeType;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c7c550_childShape) == 0x1C, "Struct_140c7c550_childShape layout");
 }
@@ -21,10 +21,10 @@ static_assert(sizeof(Struct_140c7c550_childShape) == 0x1C, "Struct_140c7c550_chi
 namespace {
 // Struct_140c7c550_cur2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c7c550_cur2 {
-    char* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    char* timerName;                        // 00  src: GUESS (medium)
+    unsigned int timestamp;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char nextRecord[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c7c550_cur2) == 0x18, "Struct_140c7c550_cur2 layout");
 }
@@ -32,10 +32,10 @@ static_assert(sizeof(Struct_140c7c550_cur2) == 0x18, "Struct_140c7c550_cur2 layo
 namespace {
 // Struct_140c7c550_cur3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c7c550_cur3 {
-    char* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    char* timerName;                        // 00  src: GUESS (medium)
+    unsigned int timestamp;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char nextRecord[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c7c550_cur3) == 0x18, "Struct_140c7c550_cur3 layout");
 }
@@ -43,11 +43,11 @@ static_assert(sizeof(Struct_140c7c550_cur3) == 0x18, "Struct_140c7c550_cur3 layo
 namespace {
 // Struct_140c7c550_cur1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c7c550_cur1 {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* timerName;                        // 00  src: GUESS (medium)
+    unsigned int timestamp;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    void* unk10;                        // 10
-    unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
+    void* sectionName;                        // 10  src: GUESS (medium)
+    unsigned char nextRecord[0x8];           // 18  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c7c550_cur1) == 0x20, "Struct_140c7c550_cur1 layout");
 }
@@ -56,9 +56,9 @@ namespace {
 // Struct_140c7c550_mon1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c7c550_mon1 {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* writeCursor;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    void* unk18;  // 18
+    void* bufferEnd;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c7c550_mon1) == 0x20, "Struct_140c7c550_mon1 layout");
 }
@@ -67,9 +67,9 @@ namespace {
 // Struct_140c7c550_mon2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c7c550_mon2 {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* writeCursor;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    void* unk18;  // 18
+    void* bufferEnd;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c7c550_mon2) == 0x20, "Struct_140c7c550_mon2 layout");
 }
@@ -78,9 +78,9 @@ namespace {
 // Struct_140c7c550_mon3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c7c550_mon3 {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* writeCursor;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    void* unk18;  // 18
+    void* bufferEnd;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c7c550_mon3) == 0x20, "Struct_140c7c550_mon3 layout");
 }
@@ -109,12 +109,12 @@ struct CdBodyPair {
 
 extern "C" void sub_140c7c550(hkpCdBody* bodyA /* src: GUESS (medium) */, Struct_140c7c550* bodyB /* src: GUESS (medium) */, void** input /* src: GUESS (medium) */, hkpCdPointCollector* collector /* src: GUESS (medium) */, void* outCollector /* src: GUESS (medium) */) {
     Struct_140c7c550_mon1* mon1 = (Struct_140c7c550_mon1*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140c7c550_cur1* cur1 = (Struct_140c7c550_cur1*)mon1->unk08;
-    if ((char*)cur1 < (char*)mon1->unk18) {
-        cur1->unk00 = "LtBvTree";
-        cur1->unk10 = "StQueryTree";
-        cur1->unk08 = __rdtsc();
-        mon1->unk08 = &cur1->unk18;
+    Struct_140c7c550_cur1* cur1 = (Struct_140c7c550_cur1*)mon1->writeCursor;
+    if ((char*)cur1 < (char*)mon1->bufferEnd) {
+        cur1->timerName = "LtBvTree";
+        cur1->sectionName = "StQueryTree";
+        cur1->timestamp = __rdtsc();
+        mon1->writeCursor = &cur1->nextRecord;
     }
 
     char queryOut[32];
@@ -129,11 +129,11 @@ extern "C" void sub_140c7c550(hkpCdBody* bodyA /* src: GUESS (medium) */, Struct
     (*(void(__fastcall**)(void*, char*, InplaceUIntArray128*))(*(char**)tree + 0x58))(tree, queryOut, &hits);
 
     Struct_140c7c550_mon2* mon2 = (Struct_140c7c550_mon2*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140c7c550_cur2* cur2 = (Struct_140c7c550_cur2*)mon2->unk08;
-    if ((char*)cur2 < (char*)mon2->unk18) {
-        cur2->unk00 = "StNarrowPhase";
-        cur2->unk08 = __rdtsc();
-        mon2->unk08 = &cur2->unk10;
+    Struct_140c7c550_cur2* cur2 = (Struct_140c7c550_cur2*)mon2->writeCursor;
+    if ((char*)cur2 < (char*)mon2->bufferEnd) {
+        cur2->timerName = "StNarrowPhase";
+        cur2->timestamp = __rdtsc();
+        mon2->writeCursor = &cur2->nextRecord;
     }
 
     unsigned int* p = hits.data;
@@ -164,7 +164,7 @@ extern "C" void sub_140c7c550(hkpCdBody* bodyA /* src: GUESS (medium) */, Struct
                 char* dispTable = (char*)input[0];
                 pair.key = *p;
                 pair.body = childShape;
-                uintptr_t slot = *(unsigned char*)((typeIdx << 5) + dispTable + childShape->unk18 + 0x2B0) + 0x45;
+                uintptr_t slot = *(unsigned char*)((typeIdx << 5) + dispTable + childShape->shapeType + 0x2B0) + 0x45;
                 (*(void(__fastcall**)(void*, CdBodyPair*, void**, void*, void*))(dispTable + slot * 0x28))(
                     bodyA, &pair, input, collector, outCollector);
             }
@@ -174,11 +174,11 @@ extern "C" void sub_140c7c550(hkpCdBody* bodyA /* src: GUESS (medium) */, Struct
     }
 
     Struct_140c7c550_mon3* mon3 = (Struct_140c7c550_mon3*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140c7c550_cur3* cur3 = (Struct_140c7c550_cur3*)mon3->unk08;
-    if ((char*)cur3 < (char*)mon3->unk18) {
-        cur3->unk00 = "lt";
-        cur3->unk08 = __rdtsc();
-        mon3->unk08 = &cur3->unk10;
+    Struct_140c7c550_cur3* cur3 = (Struct_140c7c550_cur3*)mon3->writeCursor;
+    if ((char*)cur3 < (char*)mon3->bufferEnd) {
+        cur3->timerName = "lt";
+        cur3->timestamp = __rdtsc();
+        mon3->writeCursor = &cur3->nextRecord;
     }
 
     hits.size = 0;

@@ -70,7 +70,7 @@ struct Struct_140244990_self {
     unsigned char unk3D0[0x10];  // +3D0
     unsigned char unk3E0[0x10];  // +3E0
     unsigned char unk3F0[0x10];  // +3F0
-    char* unk400;  // +400
+    char* freeSlots;  // +400  src: GUESS (low)
     char* unk408;  // +408
     char* unk410;  // +410
     char* unk418;  // +418
@@ -134,7 +134,7 @@ struct Struct_140244990_self {
     char* unk5E8;  // +5E8
     char* unk5F0;  // +5F0
     char* unk5F8;  // +5F8
-    unsigned int unk600;  // 600
+    unsigned int freeCount;  // 600  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140244990_self) == 0x608, "Struct_140244990_self layout");
 }
@@ -145,8 +145,8 @@ extern "C" void EmptyFunction_45480(void*);  // 140245480: element dtor
 
 extern "C" char* sub_140244990(char* self) {
     EHVectorConstructorIterator(self, 0x10, 0x40, sub_140244d40, EmptyFunction_45480);
-    ((Struct_140244990_self*)self)->unk600 = 0x40;
-    ((Struct_140244990_self*)self)->unk400 = self + (0x00) * 0x10;
+    ((Struct_140244990_self*)self)->freeCount = 0x40;
+    ((Struct_140244990_self*)self)->freeSlots = self + (0x00) * 0x10;
     ((Struct_140244990_self*)self)->unk408 = (char*)&((Struct_140244990_self*)self)->unk10[0];
     ((Struct_140244990_self*)self)->unk410 = (char*)&((Struct_140244990_self*)self)->unk20[0];
     ((Struct_140244990_self*)self)->unk418 = (char*)&((Struct_140244990_self*)self)->unk30[0];

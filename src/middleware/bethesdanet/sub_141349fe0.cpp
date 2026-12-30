@@ -4,11 +4,11 @@
 namespace {
 // Struct_141349fe0_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141349fe0_p {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
-    long long unk10;                    // 10
-    long long unk18;                    // 18
-    unsigned short unk20;               // 20
+    long long textBegin;                    // 00  src: GUESS (medium)
+    long long textEnd;                    // 08  src: GUESS (medium)
+    long long textLimit;                    // 10  src: GUESS (medium)
+    long long textLength;                    // 18  src: GUESS (medium)
+    unsigned short textChars;               // 20  src: GUESS (medium)
     unsigned char _pad_22[0x6];
 };
 static_assert(sizeof(Struct_141349fe0_p) == 0x28, "Struct_141349fe0_p layout");
@@ -17,11 +17,11 @@ static_assert(sizeof(Struct_141349fe0_p) == 0x28, "Struct_141349fe0_p layout");
 namespace {
 // Struct_141349fe0_q: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141349fe0_q {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
-    long long unk10;                    // 10
-    long long unk18;                    // 18
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
+    long long textBegin;                    // 00  src: GUESS (medium)
+    long long textEnd;                    // 08  src: GUESS (medium)
+    long long textLimit;                    // 10  src: GUESS (medium)
+    long long textLength;                    // 18  src: GUESS (medium)
+    unsigned char textChars[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141349fe0_q) == 0x28, "Struct_141349fe0_q layout");
 }
@@ -41,24 +41,24 @@ struct SrcReset {
 extern "C" void* sub_141349fe0(void* dest /* src: GUESS (medium) */, Struct_141349fe0_q* q) {
     Struct_141349fe0_p* p = (Struct_141349fe0_p*)dest;
     SrcReset g = {(char*)q};
-    p->unk00 = 0;
-    p->unk08 = 0;
-    p->unk10 = 0;
-    p->unk18 = 0;
-    p->unk20 = 0;
-    p->unk08 = p->unk00;
-    if ((q->unk10 - q->unk00) >> 1) {
+    p->textBegin = 0;
+    p->textEnd = 0;
+    p->textLimit = 0;
+    p->textLength = 0;
+    p->textChars = 0;
+    p->textEnd = p->textBegin;
+    if ((q->textLimit - q->textBegin) >> 1) {
         if ((char*)p != (char*)q) {
-            p->unk00 = q->unk00;
-            p->unk08 = q->unk08;
-            p->unk10 = q->unk10;
-            q->unk00 = 0;
-            q->unk08 = 0;
-            q->unk10 = 0;
+            p->textBegin = q->textBegin;
+            p->textEnd = q->textEnd;
+            p->textLimit = q->textLimit;
+            q->textBegin = 0;
+            q->textEnd = 0;
+            q->textLimit = 0;
         }
-        p->unk18 = q->unk18;
+        p->textLength = q->textLength;
     } else {
-        FixedStringW_Append(p, &q->unk20, q->unk18);
+        FixedStringW_Append(p, &q->textChars, q->textLength);
     }
     return dest;
 }

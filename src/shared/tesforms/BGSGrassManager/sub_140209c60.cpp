@@ -26,7 +26,7 @@ namespace {
 // Struct_140209c60_p_b: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140209c60_p_b {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10
+    unsigned char loadState[0x8];  // 10  src: GUESS (medium)
 };
 }
 
@@ -34,7 +34,7 @@ namespace {
 // Struct_140209c60_unk128: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140209c60_unk128 {
     unsigned char _pad_0[0x78];
-    char* unk78;  // 78
+    char* material;  // 78  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140209c60_unk128) == 0x80, "Struct_140209c60_unk128 layout");
 }
@@ -43,7 +43,7 @@ namespace {
 // Struct_140209c60_c: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140209c60_c {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140209c60_c) == 0xC, "Struct_140209c60_c layout");
 }
@@ -52,7 +52,7 @@ namespace {
 // Struct_140209c60_item: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140209c60_item {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140209c60_item) == 0xC, "Struct_140209c60_item layout");
 }
@@ -61,7 +61,7 @@ namespace {
 // Struct_140209c60_srcMat: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140209c60_srcMat {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140209c60_srcMat) == 0xC, "Struct_140209c60_srcMat layout");
 }
@@ -70,7 +70,7 @@ namespace {
 // Struct_140209c60_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140209c60_p {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char loadState[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140209c60_p) == 0x18, "Struct_140209c60_p layout");
 }
@@ -79,9 +79,9 @@ namespace {
 // Struct_140209c60_material: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140209c60_material {
     unsigned char _pad_0[0x48];
-    Struct_140209c60_srcMat* unk48;  // 48
+    Struct_140209c60_srcMat* texture;  // 48  src: GUESS (low)
     unsigned char _pad_50[0x20];
-    unsigned int unk70;  // 70
+    unsigned int clampMode;  // 70  src: GUESS (medium)
     unsigned char _pad_74[0x4];
 };
 static_assert(sizeof(Struct_140209c60_material) == 0x78, "Struct_140209c60_material layout");
@@ -109,7 +109,7 @@ namespace {
 // Struct_140209c60_geom: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140209c60_geom {
     unsigned char _pad_0[0x128];
-    char* unk128;  // 128
+    char* shaderProperty;  // 128  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140209c60_geom) == 0x130, "Struct_140209c60_geom layout");
 }
@@ -159,7 +159,7 @@ namespace {
 // Struct_140209c60_stream1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140209c60_stream1 {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int stateFlags;  // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140209c60_stream1) == 0x10, "Struct_140209c60_stream1 layout");
 }
@@ -171,7 +171,7 @@ namespace {
 // Struct_140209c60_s: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140209c60_s {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int stateFlags;  // 0C  src: GUESS (medium)
     unsigned char _pad_10[0x18];
     Struct_140209c60_rootNode* rootNode;  // 28  src: GUESS (low)
 };
@@ -181,8 +181,8 @@ static_assert(sizeof(Struct_140209c60_s) == 0x30, "Struct_140209c60_s layout");
 namespace {
 // Struct_140209c60_slot: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140209c60_slot {
-    unsigned long long unk00;           // 00
-    Struct_140209c60_outKey* unk08;     // 08
+    unsigned long long key;           // 00  src: GUESS (medium)
+    Struct_140209c60_outKey* entry;     // 08  src: GUESS (medium)
     Struct_140209c60_slot* next;       // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140209c60_slot) == 0x18, "Struct_140209c60_slot layout");
@@ -193,9 +193,9 @@ namespace {
 struct Struct_140209c60_rootNode {
     Struct_140209c60_unk00* unk00;  // 00
     unsigned char _pad_8[0x110];
-    void* unk118;  // 118
+    void* children;  // 118  src: GUESS (medium)
     unsigned char _pad_120[0x2];
-    unsigned short unk122;  // 122
+    unsigned short childCount;  // 122  src: GUESS (medium)
     unsigned char _pad_124[0x4];
 };
 static_assert(sizeof(Struct_140209c60_rootNode) == 0x128, "Struct_140209c60_rootNode layout");
@@ -205,7 +205,7 @@ namespace {
 // Struct_140209c60_srcDesc: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140209c60_srcDesc {
     void* pcGeomFilename;               // 00  // src: FO4_PDB (confidence: medium) (GrassParam::pcGeomFilename)
-    unsigned int unk08;                 // 08
+    unsigned int typeKey;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x10];
     float unk1C;                        // 1C
     unsigned char unk20;                // 20
@@ -400,7 +400,7 @@ extern "C" BSMultiStreamInstanceTriShape* sub_140209c60(Struct_140206b80* cache 
     LockScope lockScope((char*)&cache->unk38[0]);
 
     u64 key = 0;
-    *(unsigned int*)&key = srcDesc->unk08;
+    *(unsigned int*)&key = srcDesc->typeKey;
     *((unsigned short*)&key + 2) = gridX;
     *((unsigned short*)&key + 3) = gridY;
     *(unsigned long long*)&outKey->cloned = key;
@@ -426,8 +426,8 @@ extern "C" BSMultiStreamInstanceTriShape* sub_140209c60(Struct_140206b80* cache 
         if (slot->next != 0) {
             u64* endMarker = ((u64*)cache->unk20);
             do {
-                if (slot->unk00 == key) {
-                    entry = slot->unk08;
+                if (slot->key == key) {
+                    entry = slot->entry;
                     goto found_entry;
                 }
                 slot = slot->next;
@@ -451,9 +451,9 @@ extern "C" BSMultiStreamInstanceTriShape* sub_140209c60(Struct_140206b80* cache 
 found_entry:
     Struct_140209c60_outKey* curEntry = entry;
     Struct_140209c60_stream1* stream1 = (Struct_140209c60_stream1*)curEntry->entryStream;
-    if (!stream1 || (((stream1->unk0C & 0x70000000) + 0xD0000000) & 0xEFFFFFFF) != 0) {
+    if (!stream1 || (((stream1->stateFlags & 0x70000000) + 0xD0000000) & 0xEFFFFFFF) != 0) {
         Struct_140209c60_stream1* stream2 = (Struct_140209c60_stream1*)curEntry->entryStream;
-        if (!stream2 || ((stream2->unk0C & 0x70000000) != 0x50000000 && (stream2->unk0C & 0x70000000) != 0)) {
+        if (!stream2 || ((stream2->stateFlags & 0x70000000) != 0x50000000 && (stream2->stateFlags & 0x70000000) != 0)) {
             NiRefScope geomRef;
             StreamRefScope streamRef;
 
@@ -504,20 +504,20 @@ found_entry:
                 Struct_140209c60_rootNode* rootNode = s->rootNode;
                 if (rootNode) {
                     long state = 0;
-                    if ((((s->unk0C & 0x70000000) + 0xD0000000) & 0xEFFFFFFF) == 0) {
-                        state = *(volatile long*)((Struct_140209c60_p*)streamRef.p)->unk10;
+                    if ((((s->stateFlags & 0x70000000) + 0xD0000000) & 0xEFFFFFFF) == 0) {
+                        state = *(volatile long*)((Struct_140209c60_p*)streamRef.p)->loadState;
                     }
                     for (;;) {
                         if (state == 0) {
-                            if ((((s->unk0C & 0x70000000) + 0xD0000000) & 0xEFFFFFFF) == 0) {
-                                state = _InterlockedCompareExchange((volatile long*)&((Struct_140209c60_p_b*)streamRef.p)->unk10[0], 1, 0);
+                            if ((((s->stateFlags & 0x70000000) + 0xD0000000) & 0xEFFFFFFF) == 0) {
+                                state = _InterlockedCompareExchange((volatile long*)&((Struct_140209c60_p_b*)streamRef.p)->loadState[0], 1, 0);
                                 if (state != 0) {
                                     continue;
                                 }
                             }
                             BSTriShape* child = nullptr;
-                            if (rootNode->unk122 > 0) {
-                                child = (BSTriShape*)*(char**)rootNode->unk118;
+                            if (rootNode->childCount > 0) {
+                                child = (BSTriShape*)*(char**)rootNode->children;
                             }
                             BSShaderProperty* oldProp2 = child->shaderProperty;
                             NiAlphaProperty* prop1 = child->alphaProperty;
@@ -562,12 +562,12 @@ found_entry:
                                 newShader = newShaderMem->Construct();
                             }
 
-                            Struct_140209c60_srcMat* srcMat = ((Struct_140209c60_material*)oldProp2->material)->unk48;
+                            Struct_140209c60_srcMat* srcMat = ((Struct_140209c60_material*)oldProp2->material)->texture;
                             Struct_140209c60_dstShaderData* dstShaderData = (Struct_140209c60_dstShaderData*)newShader->material;
                             NiRefObject* oldMat = (NiRefObject*)dstShaderData->mat;
                             if (((char*)oldMat) != (char*)srcMat) {
                                 if (srcMat) {
-                                    _InterlockedIncrement((volatile long*)&srcMat->unk08);
+                                    _InterlockedIncrement((volatile long*)&srcMat->refCount);
                                     newGeom = (BSMultiStreamInstanceTriShape*)geomRef.p;
                                 }
                                 dstShaderData->mat = (char*)srcMat;
@@ -579,7 +579,7 @@ found_entry:
                                 }
                             }
 
-                            ((void (*)(void*, unsigned int))(*(const BSGrassShaderProperty_vtbl**)newShader)->SetClampMode)(newShader, ((Struct_140209c60_material*)oldProp2->material)->unk70);
+                            ((void (*)(void*, unsigned int))(*(const BSGrassShaderProperty_vtbl**)newShader)->SetClampMode)(newShader, ((Struct_140209c60_material*)oldProp2->material)->clampMode);
 
                             bool hasBit = (oldProp2->flags & 0x1000000000ULL) > 0;
                             newShader->SetFlags(0x24, hasBit);
@@ -600,8 +600,8 @@ found_entry:
                             newGeom->AttachProperty(prop1);
                             ((NiNode*)rootNode)->SetAt2(nullptr, newGeom);
 
-                            if ((((s->unk0C & 0x70000000) + 0xD0000000) & 0xEFFFFFFF) == 0) {
-                                _InterlockedCompareExchange((volatile long*)&((Struct_140209c60_p_b*)streamRef.p)->unk10[0], 2, 1);
+                            if ((((s->stateFlags & 0x70000000) + 0xD0000000) & 0xEFFFFFFF) == 0) {
+                                _InterlockedCompareExchange((volatile long*)&((Struct_140209c60_p_b*)streamRef.p)->loadState[0], 2, 1);
                             }
 
                             char* oldEntryStream = (char*)curEntry->entryStream;
@@ -613,10 +613,10 @@ found_entry:
                             }
                             break;
                         } else if (state == 2) {
-                            if (rootNode->unk122 > 0) {
-                                Struct_140209c60_c* c = (Struct_140209c60_c*)*(char**)rootNode->unk118;
+                            if (rootNode->childCount > 0) {
+                                Struct_140209c60_c* c = (Struct_140209c60_c*)*(char**)rootNode->children;
                                 if (c) {
-                                    _InterlockedIncrement((volatile long*)&c->unk08);
+                                    _InterlockedIncrement((volatile long*)&c->refCount);
                                     geomRef.p = (char*)c;
                                 }
                             }
@@ -637,7 +637,7 @@ found_entry:
                         Struct_140209c60_cloned* cloned = (Struct_140209c60_cloned*)((NiObject*)geom)->CreateClone(&cloneProc);
                         entry->cloned = cloned;
                         Struct_140209c60_clonedShader* clonedShader = cloned->clonedShader;
-                        BSShaderProperty_SetMaterial((char*)clonedShader, ((Struct_140209c60_unk128*)geom->unk128)->unk78, true);
+                        BSShaderProperty_SetMaterial((char*)clonedShader, ((Struct_140209c60_unk128*)geom->shaderProperty)->material, true);
                         clonedShader->unk184 = srcDesc->unk1C;
                         BSShaderProperty_SetFlags((char*)clonedShader, 0x2A, srcDesc->unk20);
                         BSShaderProperty_SetFlags((char*)clonedShader, 0x2B, srcDesc->unk21);
@@ -659,7 +659,7 @@ found_entry:
                             if (idx != 0xFFFFFFFF) {
                                 ((char**)cache->unk48)[idx] = (char*)item;
                                 if (item) {
-                                    _InterlockedIncrement((volatile long*)&item->unk08);
+                                    _InterlockedIncrement((volatile long*)&item->refCount);
                                 }
                             }
                         }

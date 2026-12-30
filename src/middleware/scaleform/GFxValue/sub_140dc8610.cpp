@@ -6,7 +6,7 @@ namespace {
 // Struct_140dc8610_stringContext: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140dc8610_stringContext {
     unsigned char _pad_0[0x520];
-    void* unk520;  // 520
+    void* heap;  // 520  src: GUESS (medium)
 };
 }
 
@@ -18,25 +18,25 @@ struct Struct_140dc8610_a1 {
     unsigned char _pad_8[0x18];
     void* objectInterfaceVtable;  // 20
     unsigned char _pad_28[0x40];
-    unsigned int unk68;  // 68
+    unsigned int TextFormat_RefCount;  // 68  src: GUESS (low) (field of GASTextFormatObject)
     unsigned char _pad_6C[0x4];
-    unsigned char unk70[0x10];          // 70  src: SHAPE (embedded object: address only)
-    unsigned char unk80[0x10];          // 80  src: SHAPE (embedded object: address only)
-    void* unk90;                        // 90
-    void* unk98;                        // 98
-    unsigned int unkA0;                 // A0
-    unsigned int unkA4;                 // A4
-    unsigned char unkA8;                // A8
+    unsigned char fontList[0x10];          // 70  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char TextFormat_Url_pData[0x10];          // 80  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of GASTextFormatObject)
+    void* TextFormat_pImageDesc;                        // 90  src: GUESS (low) (field of GASTextFormatObject)
+    void* TextFormat_pFontHandle;                        // 98  src: GUESS (low) (field of GASTextFormatObject)
+    unsigned int TextFormat_Color;                 // A0  src: GUESS (low) (field of GASTextFormatObject)
+    unsigned int TextFormat_LetterSpacing;                 // A4  src: GUESS (low) (field of GASTextFormatObject)
+    unsigned char TextFormat_FormatFlags;                // A8  src: GUESS (low) (field of GASTextFormatObject)
     unsigned char _pad_A9[0x1];
-    unsigned short unkAA;  // AA
+    unsigned short TextFormat_PresentMask;  // AA  src: GUESS (low) (field of GASTextFormatObject)
     unsigned char _pad_AC[0x4];
-    unsigned int unkB0;  // B0
+    unsigned int ParagraphFormat_RefCount;  // B0  src: GUESS (low) (field of GASTextFormatObject)
     unsigned char _pad_B4[0x4];
-    void* unkB8;                        // B8
-    void* unkC0;                        // C0
-    unsigned int unkC8;                 // C8
+    void* ParagraphFormat_pTabStops;                        // B8  src: GUESS (low) (field of GASTextFormatObject)
+    void* ParagraphFormat_BlockIndent;                        // C0  src: GUESS (low) (field of GASTextFormatObject)
+    unsigned int ParagraphFormat_RightMargin;                 // C8  src: GUESS (low) (field of GASTextFormatObject)
     unsigned char _pad_CC[0x4];
-    unsigned char unkD0[0x8];  // D0  src: SHAPE (embedded object: address only)
+    unsigned char prototypeBase[0x8];  // D0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dc8610_a1) == 0xD8, "Struct_140dc8610_a1 layout");
 }
@@ -81,22 +81,22 @@ extern "C" void* sub_140dc8610(Struct_140dc8610_a1* self, void** stringContext /
     GASObject_ctor_10ff0((Obj*)self, stringContext);
     self->__vftable = DAT_141a37198;
     self->objectInterfaceVtable = DAT_141a371e0;
-    heapOwner = ((Struct_140dc8610_stringContext*)(*stringContext))->unk520;
-    self->unk68 = 1;
-    GFxValue_ctor_fcc30(&self->unk70, heapOwner);
-    GFxValue_ctor_fcc30(&self->unk80, heapOwner);
-    self->unk90 = 0;
-    self->unk98 = 0;
-    self->unkA0 = 0xff000000u;
-    self->unkA4 = 0;
-    self->unkA8 = 0;
-    self->unkAA = 0;
-    self->unkB0 = 1;
-    self->unkB8 = 0;
-    self->unkC0 = 0;
-    self->unkC8 = 0;
+    heapOwner = ((Struct_140dc8610_stringContext*)(*stringContext))->heap;
+    self->TextFormat_RefCount = 1;
+    GFxValue_ctor_fcc30(&self->fontList, heapOwner);
+    GFxValue_ctor_fcc30(&self->TextFormat_Url_pData, heapOwner);
+    self->TextFormat_pImageDesc = 0;
+    self->TextFormat_pFontHandle = 0;
+    self->TextFormat_Color = 0xff000000u;
+    self->TextFormat_LetterSpacing = 0;
+    self->TextFormat_FormatFlags = 0;
+    self->TextFormat_PresentMask = 0;
+    self->ParagraphFormat_RefCount = 1;
+    self->ParagraphFormat_pTabStops = 0;
+    self->ParagraphFormat_BlockIndent = 0;
+    self->ParagraphFormat_RightMargin = 0;
     GASObject_Set_proto(&self->objectInterfaceVtable, (long long*)stringContext, pprototype);
-    rbx = (Struct_140dc8610_rbx*)&self->unkD0;
+    rbx = (Struct_140dc8610_rbx*)&self->prototypeBase;
     rbx->unk18 = 0;
     rbx->unk08 = 0;
     rbx->unk10 = 0;

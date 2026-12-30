@@ -33,7 +33,7 @@ namespace {
 // Struct_1415525b0_tex: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1415525b0_tex {
     unsigned char _pad_0[0x48];
-    void* unk48;  // 48
+    void* rendererTexture;  // 48  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415525b0_tex) == 0x50, "Struct_1415525b0_tex layout");
 }
@@ -51,7 +51,7 @@ namespace {
 // Struct_1415525b0_tex2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415525b0_tex2 {
     unsigned char _pad_0[0x48];
-    void* unk48;  // 48
+    void* rendererTexture;  // 48  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415525b0_tex2) == 0x50, "Struct_1415525b0_tex2 layout");
 }
@@ -70,9 +70,9 @@ namespace {
 // Struct_1415525b0_camNode: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415525b0_camNode {
     unsigned char _pad_0[0xA0];
-    float unkA0;                        // A0
-    float unkA4;                        // A4
-    float unkA8;                        // A8
+    float worldX;                        // A0  src: GUESS (medium)
+    float worldY;                        // A4  src: GUESS (medium)
+    float worldZ;                        // A8  src: GUESS (medium)
     unsigned char _pad_AC[0x4];
 };
 static_assert(sizeof(Struct_1415525b0_camNode) == 0xB0, "Struct_1415525b0_camNode layout");
@@ -81,8 +81,8 @@ static_assert(sizeof(Struct_1415525b0_camNode) == 0xB0, "Struct_1415525b0_camNod
 namespace {
 // Struct_1415525b0_psBufPair: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415525b0_psBufPair {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long buffer;           // 00  src: GUESS (medium)
+    unsigned long long mappedMemory;           // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415525b0_psBufPair) == 0x10, "Struct_1415525b0_psBufPair layout");
 }
@@ -91,15 +91,15 @@ namespace {
 // Struct_1415525b0_prop: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415525b0_prop {
     unsigned char _pad_0[0x88];
-    unsigned char unk88[0x10];  // +88
-    void* unk98;                        // 98
-    void* unkA0;                        // A0
+    unsigned char color[0x10];  // +88  src: GUESS (medium)
+    void* baseTexture;                        // 98  src: GUESS (medium)
+    void* blendTexture;                        // A0  src: GUESS (medium)
     unsigned char _pad_A8[0x10];
-    float unkB8;                        // B8
+    float blendWeight;                        // B8  src: GUESS (medium)
     unsigned short index;               // BC  src: GUESS (low)
-    unsigned char unkBE;                // BE
+    unsigned char useBlendTexture;                // BE  src: GUESS (low)
     unsigned char _pad_BF[0x1];
-    int unkC0;  // C0
+    int skyMode;  // C0  src: GUESS (medium)
     unsigned char _pad_C4[0x4];
 };
 static_assert(sizeof(Struct_1415525b0_prop) == 0xC8, "Struct_1415525b0_prop layout");
@@ -174,19 +174,19 @@ void BSSkyShader::SetupGeometry(BSRenderPass* a2__p) {
     uint64_t nullRes = 0;
 
     void* mapOut[2];
-    if (vsBufPair->unk00) {
+    if (vsBufPair->buffer) {
         void* ctx = BSGraphics_pContext;
         ((void(__fastcall*)(void*, uint64_t, uint32_t, uint32_t, uint32_t, void**))(*(const ID3D11DeviceContext_vtbl**)ctx)->Map)(  // class: GUESS (confidence: medium) (read, not recorded)
-            ctx, vsBufPair->unk00, 0, 4, 0, mapOut);
-        vsBufPair->unk08 = (uint64_t)mapOut[0];
+            ctx, vsBufPair->buffer, 0, 4, 0, mapOut);
+        vsBufPair->mappedMemory = (uint64_t)mapOut[0];
     }
 
     Struct_1415525b0_psBufPair* psBufPair = (Struct_1415525b0_psBufPair*)&psGroup->perGeometryBuffer;
-    if (psBufPair->unk00) {
+    if (psBufPair->buffer) {
         void* ctx = BSGraphics_pContext;
         ((void(__fastcall*)(void*, uint64_t, uint32_t, uint32_t, uint32_t, void**))(*(const ID3D11DeviceContext_vtbl**)ctx)->Map)(  // class: GUESS (confidence: medium) (read, not recorded)
-            ctx, psBufPair->unk00, 0, 4, 0, mapOut);
-        psBufPair->unk08 = (uint64_t)mapOut[0];
+            ctx, psBufPair->buffer, 0, 4, 0, mapOut);
+        psBufPair->mappedMemory = (uint64_t)mapOut[0];
     }
 
     BSGeometry* geom = renderPass->geometry;
@@ -206,9 +206,9 @@ void BSSkyShader::SetupGeometry(BSRenderPass* a2__p) {
     BSShaderAccumulator* state0 = (BSShaderAccumulator*)BSShaderManager_GetCurrentAccumulator();
     if ((uint8_t)state0->firstPerson != 0) {
         Struct_1415525b0_camNode* camNode = (Struct_1415525b0_camNode*)BSShaderManager_spMainCamera;
-        float px = localXf.pos_x - camNode->unkA0;
-        float py = localXf.pos_y - camNode->unkA4;
-        float pz = localXf.pos_z - camNode->unkA8;
+        float px = localXf.pos_x - camNode->worldX;
+        float py = localXf.pos_y - camNode->worldY;
+        float pz = localXf.pos_z - camNode->worldZ;
         NiBackToFrontAccumulator* state1 = (NiBackToFrontAccumulator*)BSShaderManager_GetCurrentAccumulator();
         NiCamera* refNode = state1->camera;
         if (refNode) {
@@ -223,8 +223,8 @@ void BSSkyShader::SetupGeometry(BSRenderPass* a2__p) {
 
     float matWorld[16];
     NiTransform_ToCameraRelativeMatrix(matWorld, &localXf);
-    D3DXMatrixMultiplyTranspose((float*)vsBufPair->unk08 + vsGroup->unk50, matWorld, g_BSGraphics_UpdatePerFrameConstants_vector_4);
-    D3DXMatrixTranspose_a9c78((float*)vsBufPair->unk08 + vsGroup->unk51, matWorld);
+    D3DXMatrixMultiplyTranspose((float*)vsBufPair->mappedMemory + vsGroup->unk50, matWorld, g_BSGraphics_UpdatePerFrameConstants_vector_4);
+    D3DXMatrixTranspose_a9c78((float*)vsBufPair->mappedMemory + vsGroup->unk51, matWorld);
 
     float savedX = g_BSGraphics_UpdateCameraState_float;
     float savedY = g_BSGraphics_UpdateCameraState_float_2;
@@ -245,7 +245,7 @@ void BSSkyShader::SetupGeometry(BSRenderPass* a2__p) {
 
     float matPrevWorld[16];
     NiTransform_ToCameraRelativeMatrix(matPrevWorld, &prevXf);
-    D3DXMatrixTranspose_a9c78((float*)vsBufPair->unk08 + vsGroup->unk52, matPrevWorld);
+    D3DXMatrixTranspose_a9c78((float*)vsBufPair->mappedMemory + vsGroup->unk52, matPrevWorld);
 
     g_BSGraphics_UpdateCameraState_float = savedX;
     g_BSGraphics_UpdateCameraState_float_2 = savedY;
@@ -254,10 +254,10 @@ void BSSkyShader::SetupGeometry(BSRenderPass* a2__p) {
     uint64_t off55 = vsGroup->unk55;
     uint64_t off54 = vsGroup->unk54;
     uint64_t off56 = vsGroup->unk56;
-    float* vsData = (float*)vsBufPair->unk08;
+    float* vsData = (float*)vsBufPair->mappedMemory;
     uint64_t off53 = vsGroup->unk53;
     uint64_t psOff40 = psGroup->unk40;
-    float* psData = (float*)psBufPair->unk08;
+    float* psData = (float*)psBufPair->mappedMemory;
 
     BSShaderAccumulator* state2 = (BSShaderAccumulator*)BSShaderManager_GetCurrentAccumulator();
     float dx = state2->eyePosition.x - g_BSGraphics_UpdateCameraState_float;
@@ -267,12 +267,12 @@ void BSSkyShader::SetupGeometry(BSRenderPass* a2__p) {
     vsData[off54 + 1] = dy;
     vsData[off54 + 2] = dz;
 
-    int32_t mode = prop->unkC0;
+    int32_t mode = prop->skyMode;
     float psVal;
     if (mode == 3) {
-        float val = prop->unkB8;
+        float val = prop->blendWeight;
         psData[psOff40] = val;
-        if (passMode == 6 && prop->unkBE == 0) {
+        if (passMode == 6 && prop->useBlendTexture == 0) {
             psData[psOff40] = kFloat_1_copy10 - val;
         }
         uint16_t idx = prop->index;
@@ -301,7 +301,7 @@ void BSSkyShader::SetupGeometry(BSRenderPass* a2__p) {
         ((Struct_1415525b0_vsSlot53*)vsSlot53)->unk18 = 0;
         ((Struct_1415525b0_vsSlot53*)vsSlot53)->unk20 = 0;
         ((Struct_1415525b0_vsSlot53*)vsSlot53)->unk28 = 0;
-        _mm_storeu_ps((float*)vsSlot53, _mm_loadu_ps((const float*)&prop->unk88[0]));
+        _mm_storeu_ps((float*)vsSlot53, _mm_loadu_ps((const float*)&prop->color[0]));
         break;
     case 2:
         _mm_storeu_ps((float*)vsSlot53, g_BSSkyShader_vector);
@@ -319,13 +319,13 @@ void BSSkyShader::SetupGeometry(BSRenderPass* a2__p) {
         break;
     }
 
-    if (vsBufPair->unk00) {
+    if (vsBufPair->buffer) {
         void* ctx = BSGraphics_pContext;
-        ((void(__fastcall*)(void*, uint64_t, uint32_t))(*(const ID3D11DeviceContext_vtbl**)ctx)->Unmap)(ctx, vsBufPair->unk00, 0);  // class: GUESS (confidence: medium) (read, not recorded)
+        ((void(__fastcall*)(void*, uint64_t, uint32_t))(*(const ID3D11DeviceContext_vtbl**)ctx)->Unmap)(ctx, vsBufPair->buffer, 0);  // class: GUESS (confidence: medium) (read, not recorded)
     }
-    if (psBufPair->unk00) {
+    if (psBufPair->buffer) {
         void* ctx = BSGraphics_pContext;
-        ((void(__fastcall*)(void*, uint64_t, uint32_t))(*(const ID3D11DeviceContext_vtbl**)ctx)->Unmap)(ctx, psBufPair->unk00, 0);  // class: GUESS (confidence: medium) (read, not recorded)
+        ((void(__fastcall*)(void*, uint64_t, uint32_t))(*(const ID3D11DeviceContext_vtbl**)ctx)->Unmap)(ctx, psBufPair->buffer, 0);  // class: GUESS (confidence: medium) (read, not recorded)
     }
     {
         void* ctx = BSGraphics_pContext;
@@ -339,14 +339,14 @@ void BSSkyShader::SetupGeometry(BSRenderPass* a2__p) {
     switch (passMode) {
     case 0:
     case 3: {
-        Struct_1415525b0_tex* tex = (Struct_1415525b0_tex*)prop->unk98;
+        Struct_1415525b0_tex* tex = (Struct_1415525b0_tex*)prop->baseTexture;
         if (!tex) {
             tex = (Struct_1415525b0_tex*)g_pNiSourceTexture_8;
-            Struct_1415525b0_sub* sub = (Struct_1415525b0_sub*)*(uint8_t**)&tex->unk48;
+            Struct_1415525b0_sub* sub = (Struct_1415525b0_sub*)*(uint8_t**)&tex->rendererTexture;
             if (sub)
                 nullRes = sub->nullRes;
         } else {
-            Struct_1415525b0_sub* sub = (Struct_1415525b0_sub*)*(uint8_t**)&tex->unk48;
+            Struct_1415525b0_sub* sub = (Struct_1415525b0_sub*)*(uint8_t**)&tex->rendererTexture;
             if (sub)
                 nullRes = sub->nullRes;
         }
@@ -372,7 +372,7 @@ void BSSkyShader::SetupGeometry(BSRenderPass* a2__p) {
     case 4:
     case 5:
     case 7: {
-        uint8_t* tex = (uint8_t*)prop->unk98;
+        uint8_t* tex = (uint8_t*)prop->baseTexture;
         if (!tex)
             tex = g_pNiSourceTexture_12;
         Struct_1415525b0_sub* sub = (Struct_1415525b0_sub*)*(uint8_t**)&((NiSourceTexture*)tex)->rendererTexture;
@@ -393,13 +393,13 @@ void BSSkyShader::SetupGeometry(BSRenderPass* a2__p) {
             g_BSGraphics_Renderer_Init_07b70_int = flags;
         }
         if (passMode == 5) {
-            Struct_1415525b0_tex2* tex2 = (Struct_1415525b0_tex2*)prop->unkA0;
+            Struct_1415525b0_tex2* tex2 = (Struct_1415525b0_tex2*)prop->blendTexture;
             if (!tex2) {
-                tex2 = (Struct_1415525b0_tex2*)prop->unk98;
+                tex2 = (Struct_1415525b0_tex2*)prop->baseTexture;
                 if (!tex2)
                     break;
             }
-            Struct_1415525b0_sub2* sub2 = (Struct_1415525b0_sub2*)tex2->unk48;
+            Struct_1415525b0_sub2* sub2 = (Struct_1415525b0_sub2*)tex2->rendererTexture;
             if (sub2)
                 nullRes = sub2->nullRes;
             if (g_BSGraphics_Renderer_Init_07b70_ptr_2 != nullRes) {
@@ -420,12 +420,12 @@ void BSSkyShader::SetupGeometry(BSRenderPass* a2__p) {
         break;
     }
     case 6: {
-        Struct_1415525b0_tex* tex = (Struct_1415525b0_tex*)prop->unk98;
-        if (prop->unkBE != 0)
-            tex = (Struct_1415525b0_tex*)prop->unkA0;
+        Struct_1415525b0_tex* tex = (Struct_1415525b0_tex*)prop->baseTexture;
+        if (prop->useBlendTexture != 0)
+            tex = (Struct_1415525b0_tex*)prop->blendTexture;
         if (!tex)
             tex = (Struct_1415525b0_tex*)g_pNiSourceTexture_12;
-        Struct_1415525b0_sub* sub = (Struct_1415525b0_sub*)*(uint8_t**)&tex->unk48;
+        Struct_1415525b0_sub* sub = (Struct_1415525b0_sub*)*(uint8_t**)&tex->rendererTexture;
         if (sub)
             nullRes = sub->nullRes;
         if (g_BSGraphics_Renderer_Init_07b70_ptr != nullRes) {

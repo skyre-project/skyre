@@ -82,8 +82,8 @@ struct Struct_TES_interiorCell_el_2 {
 namespace {
 // Struct_1403d5ef0_data_el: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_1403d5ef0_data_el {
-    unsigned char unk00[0x8];           // 00
-    int unk08;                          // 08
+    unsigned char refType[0x8];           // 00  src: GUESS (medium)
+    int refID;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0xC];          // 0C
 };
 }
@@ -99,7 +99,7 @@ namespace {
 // Struct_1403d5ef0_a4: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 1 accesses, class not known)
 struct Struct_1403d5ef0_a4 {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long timeBudget;  // 08  src: GUESS (medium)
 };
 }
 
@@ -118,15 +118,15 @@ namespace {
 // Struct_1403d5ef0_f_v: the fields this code uses; src: SHAPE (19 accesses, class not known)
 struct Struct_1403d5ef0_f_v {
     unsigned char _pad_0[0x64];
-    signed char unk64;  // 64
+    signed char isMatched;  // 64  src: GUESS (low)
     unsigned char _pad_65[0x3];
-    unsigned char unk68[0x18];  // +68
-    unsigned char unk80[0x10];  // +80
-    unsigned char unk90[0x10];  // +90
-    signed char unkA0;                  // A0
-    signed char unkA1;                  // A1
-    signed char unkA2;                  // A2
-    signed char unkA3;                  // A3
+    unsigned char refHandles[0x18];  // +68  src: GUESS (medium)
+    unsigned char unloadedRefs[0x10];  // +80  src: GUESS (medium)
+    unsigned char unloadedRefCount[0x10];  // +90  src: GUESS (medium)
+    signed char isSearchDone;                  // A0  src: GUESS (low)
+    signed char isUnloadedSearchDone;                  // A1  src: GUESS (medium)
+    signed char isWideSearch;                  // A2  src: GUESS (low)
+    signed char needsCaching;                  // A3  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403d5ef0_f_v) == 0xA4, "Struct_1403d5ef0_f_v layout");
 }
@@ -135,7 +135,7 @@ namespace {
 // Struct_1403d5ef0_base_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403d5ef0_base_2 {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+    unsigned char leveledList[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403d5ef0_base_2) == 0x38, "Struct_1403d5ef0_base_2 layout");
 }
@@ -144,8 +144,8 @@ namespace {
 // Struct_1403d5ef0_hit: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403d5ef0_hit {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x18];          // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
+    unsigned char refHandles[0x18];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char unloadedRefs[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403d5ef0_hit) == 0x28, "Struct_1403d5ef0_hit layout");
 }
@@ -154,12 +154,12 @@ namespace {
 // Struct_1403d5ef0_ref: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403d5ef0_ref {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;                 // 10
-    int unk14;                          // 14
+    unsigned int formFlags;                 // 10  src: GUESS (medium)
+    int formID;                          // 14  src: GUESS (medium)
     unsigned char _pad_18[0x2];
-    unsigned char unk1A;  // 1A
+    unsigned char formType;  // 1A  src: GUESS (medium)
     unsigned char _pad_1B[0x45];
-    char* unk60;  // 60
+    char* parentCell;  // 60  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403d5ef0_ref) == 0x68, "Struct_1403d5ef0_ref layout");
 }
@@ -168,7 +168,7 @@ namespace {
 // Struct_1403d5ef0_a3: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403d5ef0_a3 {
     unsigned char _pad_0[0x2C];
-    unsigned int unk2C;                 // 2C
+    unsigned int storyKey;                 // 2C  src: GUESS (low)
     unsigned int unk30;                 // 30
 };
 static_assert(sizeof(Struct_1403d5ef0_a3) == 0x34, "Struct_1403d5ef0_a3 layout");
@@ -178,10 +178,10 @@ namespace {
 // Struct_1403d5ef0_e: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403d5ef0_e {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;                 // 04
+    unsigned int refHandle;                 // 04  src: GUESS (low)
     char* unk08;                        // 08
     char* next;                        // 10  src: GUESS (medium)
-    char* unk18;                        // 18
+    char* editorLocation;                        // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403d5ef0_e) == 0x20, "Struct_1403d5ef0_e layout");
 }
@@ -200,7 +200,7 @@ namespace {
 // Struct_1403d5ef0_base: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403d5ef0_base {
     unsigned char _pad_0[0x1A];
-    unsigned char unk1A;  // 1A
+    unsigned char formType;  // 1A  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403d5ef0_base) == 0x1B, "Struct_1403d5ef0_base layout");
 }
@@ -208,8 +208,8 @@ static_assert(sizeof(Struct_1403d5ef0_base) == 0x1B, "Struct_1403d5ef0_base layo
 namespace {
 // Struct_1403d5ef0_src: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403d5ef0_src {
-    unsigned long long unk00;           // 00
-    unsigned int unk08;                 // 08
+    unsigned long long refType;           // 00  src: GUESS (medium)
+    unsigned int refID;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     unsigned long long unk10;  // 10
 };
@@ -224,15 +224,15 @@ namespace {
 // Struct_1403d5ef0_cand: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403d5ef0_cand {
     unsigned char _pad_0[0x14];
-    int unk14;  // 14
+    int formID;  // 14  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403d5ef0_cand) == 0x18, "Struct_1403d5ef0_cand layout");
 }
 namespace {
 // Struct_1403d5ef0_dst: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403d5ef0_dst {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long refType;           // 00  src: GUESS (medium)
+    unsigned long long refID;           // 08  src: GUESS (medium)
     unsigned long long unk10;           // 10
 };
 static_assert(sizeof(Struct_1403d5ef0_dst) == 0x18, "Struct_1403d5ef0_dst layout");
@@ -320,7 +320,7 @@ struct Struct_1403d5ef0_f_b {
     char unk63;                         // 63
     char unk64;                         // 64
     unsigned char _pad_65[0x3E];
-    char unkA3;  // A3
+    char needsCaching;  // A3  src: GUESS (low)
 };
 }
 extern "C" long long BSPrecisionTimer_GetTimer();  // 140ce43d0
@@ -1302,7 +1302,7 @@ unsigned* TESQuest::FillRefAlias(unsigned* outHandle /* src: GUESS (medium) */, 
             if (TESQuest_IsFormReserved(((TESForm*)ref)->formID)) {
                 bad = true;
             } else if (((TESForm*)ref)->formFlags & 0x20) {
-                char* actor = ((Struct_1403d5ef0_ref*)ref)->unk1A == 0x3e ? ref : 0;
+                char* actor = ((Struct_1403d5ef0_ref*)ref)->formType == 0x3e ? ref : 0;
                 if (!actor || !TESObjectREFR_GetRefRespawns(actor) ||
                     !Actor_ShouldReset(actor, Calendar_GetHoursPassed(*(char**)Calendar_pInstance), 0))
                     bad = true;
@@ -1372,8 +1372,8 @@ unsigned* TESQuest::FillRefAlias(unsigned* outHandle /* src: GUESS (medium) */, 
             u64 left = cnt;
             do {
                 Struct_1403d5ef0_src* src = (Struct_1403d5ef0_src*)((char*)loc->specialRefs.data + off);
-                if ((char*)src->unk00 == refType) {
-                    unsigned id = src->unk08;
+                if ((char*)src->refType == refType) {
+                    unsigned id = src->refID;
                     bool keep = true;
                     if (!allowReserved && TESQuest_IsFormReserved(id))
                         goto next;
@@ -1395,8 +1395,8 @@ unsigned* TESQuest::FillRefAlias(unsigned* outHandle /* src: GUESS (medium) */, 
                         fn.vtbl = vtbl_1417e1408;
                         if (idx != 0xffffffff) {
                             Struct_1403d5ef0_dst* dst = (Struct_1403d5ef0_dst*)&((Struct_1403d5ef0_data_el*)arr.data)[(unsigned long long)idx];
-                            dst->unk00 = src->unk00;
-                            dst->unk08 = *(unsigned long long*)&src->unk08;
+                            dst->refType = src->refType;
+                            dst->refID = *(unsigned long long*)&src->refID;
                             dst->unk10 = src->unk10;
                         }
                     }
@@ -1410,7 +1410,7 @@ unsigned* TESQuest::FillRefAlias(unsigned* outHandle /* src: GUESS (medium) */, 
             if (*outHandle != INVALID_HANDLE)
                 break;
             unsigned idx = BSRandom_UnsignedInt(GetSharedRandomGenerator(), n);
-            if (!(aliasDef->flags & 8) && this->HasAliasWithFormID(((Struct_1403d5ef0_data_el*)arr.data)[(unsigned long long)idx].unk08)) {
+            if (!(aliasDef->flags & 8) && this->HasAliasWithFormID(((Struct_1403d5ef0_data_el*)arr.data)[(unsigned long long)idx].refID)) {
                 unsigned rem = arr.size - idx - 1;
                 unsigned c = rem < 1 ? rem : 1;
                 BSTArrayBase_MoveItems(&arr.size, arr.data, idx, arr.size - c, c, 0x18);
@@ -1425,7 +1425,7 @@ unsigned* TESQuest::FillRefAlias(unsigned* outHandle /* src: GUESS (medium) */, 
                     _InterlockedIncrement((volatile long*)&((TESObjectREFR*)r)->_refCount);
                 TESForm_SetTemporary(r);
                 ((void (*)(char*, char*))(*(const TESObjectREFR_vtbl**)r)->SetObjectReference)(r, *(char**)pXMarker);  // class: GUESS (confidence: medium) (read, not recorded)
-                ((void (*)(char*, unsigned, bool))(*(const TESObjectREFR_vtbl**)r)->SetFormID)(r, *(unsigned*)&((Struct_1403d5ef0_data_el*)arr.data)[(unsigned long long)idx].unk08, true);  // class: GUESS (confidence: medium) (read, not recorded)
+                ((void (*)(char*, unsigned, bool))(*(const TESObjectREFR_vtbl**)r)->SetFormID)(r, *(unsigned*)&((Struct_1403d5ef0_data_el*)arr.data)[(unsigned long long)idx].refID, true);  // class: GUESS (confidence: medium) (read, not recorded)
                 ExtraDataList_SetLocation((char*)&((TESObjectREFR*)r)->extraList, loc);
                 ((void (*)(char*, char*))(*(const TESObjectREFR_vtbl**)r)->ForceEditorLocation)(r, (char*)loc);  // class: GUESS (confidence: medium) (read, not recorded)
                 ExtraDataList_SetLocationRefType((char*)&((TESObjectREFR*)r)->extraList, BGSRefAlias_QForcedRefType(aliasDef));
@@ -1450,7 +1450,7 @@ unsigned* TESQuest::FillRefAlias(unsigned* outHandle /* src: GUESS (medium) */, 
         unsigned k = type == 3 ? *(unsigned*)&aliasDef->fillData : 0xffffffff;
         if (createdRecord->unk04 != k)
             return outHandle;
-        unsigned storyKey = type == 3 ? ((Struct_1403d5ef0_a3*)aliasDef)->unk2C : 0xffffffff;
+        unsigned storyKey = type == 3 ? ((Struct_1403d5ef0_a3*)aliasDef)->storyKey : 0xffffffff;
         unsigned out;
         *outHandle = *BGSStoryEvent_QRef((char*)createdRecord, &out, storyKey);
         CheckCondsRef((char*)aliasDef, (char*)this, outHandle);
@@ -1458,7 +1458,7 @@ unsigned* TESQuest::FillRefAlias(unsigned* outHandle /* src: GUESS (medium) */, 
             return outHandle;
         char* ref = 0;
         BSPointerHandleManagerInterface_GetSmartPointer(outHandle, &ref);
-        if (ref && TESQuest_IsFormReserved(((Struct_1403d5ef0_ref*)ref)->unk14))
+        if (ref && TESQuest_IsFormReserved(((Struct_1403d5ef0_ref*)ref)->formID))
             *outHandle = INVALID_HANDLE;
         ReleaseRef(ref);
         return outHandle;
@@ -1474,7 +1474,7 @@ unsigned* TESQuest::FillRefAlias(unsigned* outHandle /* src: GUESS (medium) */, 
             if (e->unk08) {
                 for (;;) {
                     if (*(unsigned*)e == key) {
-                        handle = e->unk04;
+                        handle = e->refHandle;
                         break;
                     }
                     e = (Struct_1403d5ef0_e*)e->unk08;
@@ -1485,10 +1485,10 @@ unsigned* TESQuest::FillRefAlias(unsigned* outHandle /* src: GUESS (medium) */, 
         }
         char* ref = 0;
         BSPointerHandleManagerInterface_GetSmartPointer(&handle, &ref);
-        if (ref && !(((Struct_1403d5ef0_ref*)ref)->unk10 & 0x4000)) {
+        if (ref && !(((Struct_1403d5ef0_ref*)ref)->formFlags & 0x4000)) {
             bool search = false;
             if (aliasDef->fillType == 7)
-                search = ((Struct_1403d5ef0_a3*)aliasDef)->unk2C == 0;
+                search = ((Struct_1403d5ef0_a3*)aliasDef)->storyKey == 0;
             if (search) {
                 HeapArray arr;
                 BSTArrayHeapAllocator_ctor((char*)&arr.data);
@@ -1549,7 +1549,7 @@ unsigned* TESQuest::FillRefAlias(unsigned* outHandle /* src: GUESS (medium) */, 
                     *outHandle = ((unsigned*)arr.data)[(unsigned long long)idx];
                     Struct_1403d5ef0_cand* cand = 0;
                     BSPointerHandleManagerInterface_GetSmartPointer(outHandle, (char**)&cand);
-                    if ((aliasDef->flags & 8) || (cand && !this->HasAliasWithFormID(cand->unk14))) {
+                    if ((aliasDef->flags & 8) || (cand && !this->HasAliasWithFormID(cand->formID))) {
                         n = 0;
                     } else {
                         unsigned rem = arr.size - idx - 1;
@@ -1590,7 +1590,7 @@ unsigned* TESQuest::FillRefAlias(unsigned* outHandle /* src: GUESS (medium) */, 
             if (e->unk08) {
                 for (;;) {
                     if (*(unsigned*)e == key) {
-                        handle = e->unk04;
+                        handle = e->refHandle;
                         break;
                     }
                     e = (Struct_1403d5ef0_e*)e->unk08;
@@ -1603,7 +1603,7 @@ unsigned* TESQuest::FillRefAlias(unsigned* outHandle /* src: GUESS (medium) */, 
         BSPointerHandleManagerInterface_GetSmartPointer(&handle, &ref);
         if (ref && ok) {
             Struct_1403d5ef0_base* base = (Struct_1403d5ef0_base*)(aliasDef->fillType == 4 ? *(char**)&aliasDef->fillData : 0);
-            unsigned char ft = base->unk1A;
+            unsigned char ft = base->formType;
             if (ft == 0x35 || ft == 0x2c) {
                 ScrapArray sa;
                 sa.alloc = 0;
@@ -1614,7 +1614,7 @@ unsigned* TESQuest::FillRefAlias(unsigned* outHandle /* src: GUESS (medium) */, 
                 BSTArrayBase_InitialReserve(&sa.size, &fn, 0x10, 0x28);
                 fn.vtbl = vtbl_1417e1408;
                 unsigned short lvl = Actor_GetLevel((char*)g_pPlayer);
-                TESLeveledList_CalculateCurrentFormList((char*)((Struct_1403d5ef0_base_2*)base)->unk30, lvl, 1, &sa, 0, 1);
+                TESLeveledList_CalculateCurrentFormList((char*)((Struct_1403d5ef0_base_2*)base)->leveledList, lvl, 1, &sa, 0, 1);
                 char* data = sa.data;
                 base = (Struct_1403d5ef0_base*)(sa.size ? *(char**)data : 0);
                 if (data) {
@@ -1711,7 +1711,7 @@ unsigned* TESQuest::FillRefAlias(unsigned* outHandle /* src: GUESS (medium) */, 
 
     // ---- fill type 0: find matching reference (incremental, possibly time-sliced) ----
     char* f = timerPair ? g_ConditionCheckParams : g_ConditionCheckParams_2;
-    if ((this->data.flags & 0x1000) && aliasDef->conditions && timerPair && !((Struct_1403d5ef0_f_b*)f)->unkA3) {
+    if ((this->data.flags & 0x1000) && aliasDef->conditions && timerPair && !((Struct_1403d5ef0_f_b*)f)->needsCaching) {
         TESCondition* cond = (TESCondition*)(*(char**)&aliasDef->conditions);
         Struct_1403d5ef0_hit* hit = 0;
         unsigned cnt = *(unsigned*)g_ShutdownStaticEntryTable_BSTArrayBase;
@@ -1729,16 +1729,16 @@ unsigned* TESQuest::FillRefAlias(unsigned* outHandle /* src: GUESS (medium) */, 
             } while (i < cnt);
         }
         if (hit) {
-            BGSLocation_FinishLoadingLocation_9bd10((char*)&hit->unk08, (char*)&((Struct_1403d5ef0_f_v*)f)->unk68[0]);
-            BSTArray_QuestAliasRecord_Assign((char*)&hit->unk20, (char*)&((Struct_1403d5ef0_f_v*)f)->unk80[0]);
+            BGSLocation_FinishLoadingLocation_9bd10((char*)&hit->refHandles, (char*)&((Struct_1403d5ef0_f_v*)f)->refHandles[0]);
+            BSTArray_QuestAliasRecord_Assign((char*)&hit->unloadedRefs, (char*)&((Struct_1403d5ef0_f_v*)f)->unloadedRefs[0]);
             *(unsigned short*)&((ConditionCheckParams*)f)->unkA1 = 0x101;
-            ((Struct_1403d5ef0_f_v*)f)->unkA0 = 1;
+            ((Struct_1403d5ef0_f_v*)f)->isSearchDone = 1;
         } else {
-            ((Struct_1403d5ef0_f_v*)f)->unkA3 = 1;
+            ((Struct_1403d5ef0_f_v*)f)->needsCaching = 1;
         }
     }
 
-    while (!((Struct_1403d5ef0_f_v*)f)->unkA0 || !((Struct_1403d5ef0_f_v*)f)->unkA2) {
+    while (!((Struct_1403d5ef0_f_v*)f)->isSearchDone || !((Struct_1403d5ef0_f_v*)f)->isWideSearch) {
         bool got = false;
         char* cell = 0;
         TESWorldSpace* wi = 0;
@@ -1757,8 +1757,8 @@ unsigned* TESQuest::FillRefAlias(unsigned* outHandle /* src: GUESS (medium) */, 
             ((ConditionCheckParams*)f)->unk58 = ref;
             if (ref) {
                 got = true;
-                ((Struct_1403d5ef0_f_v*)f)->unk64 = 0;
-                cell = ((Struct_1403d5ef0_ref*)ref)->unk60;
+                ((Struct_1403d5ef0_f_v*)f)->isMatched = 0;
+                cell = ((Struct_1403d5ef0_ref*)ref)->parentCell;
                 wi = TESObjectREFR_GetWorldSpace(ref);
                 if (wi && TESWorldSpace_IsFixedRef(ref))
                     coords = TESWorldSpace_GetKeyForWorldCoord((float*)&((TESObjectREFR*)ref)->data.location);
@@ -1768,7 +1768,7 @@ unsigned* TESQuest::FillRefAlias(unsigned* outHandle /* src: GUESS (medium) */, 
         if (!got)
             ResetState((TESTopic*)f, (char*)aliasDef, (char*)this);
         ((ConditionCheckParams*)f)->unk40 = timerPair;
-        if (!((Struct_1403d5ef0_f_v*)f)->unkA2) {
+        if (!((Struct_1403d5ef0_f_v*)f)->isWideSearch) {
             TES* tes = g_tes;
             char* ctx = f;
             TESObjectCELL* interior = (TESObjectCELL*)(*(char**)&tes->interiorCell);
@@ -1783,7 +1783,7 @@ unsigned* TESQuest::FillRefAlias(unsigned* outHandle /* src: GUESS (medium) */, 
                 }
             }
         } else if (aliasDef->flags & 0x20) {
-            ((Struct_1403d5ef0_f_v*)f)->unkA0 = 1;
+            ((Struct_1403d5ef0_f_v*)f)->isSearchDone = 1;
         } else {
             unsigned rc = 1;
             if (!wi) {
@@ -1817,38 +1817,38 @@ unsigned* TESQuest::FillRefAlias(unsigned* outHandle /* src: GUESS (medium) */, 
                 TESDataHandler_ResumeWorldSpaceRefSearch((char*)g_pTESDataHandler, 0x47, (char*)&s);
             }
         }
-        if (got && !((Struct_1403d5ef0_f_v*)f)->unk64) {
+        if (got && !((Struct_1403d5ef0_f_v*)f)->isMatched) {
             ResetState((TESTopic*)f, (char*)aliasDef, (char*)this);
             continue;
         }
         if (((ConditionCheckParams*)f)->unk50)
             break;
-        if (!((Struct_1403d5ef0_f_v*)f)->unkA2) {
-            ((Struct_1403d5ef0_f_v*)f)->unkA2 = 1;
+        if (!((Struct_1403d5ef0_f_v*)f)->isWideSearch) {
+            ((Struct_1403d5ef0_f_v*)f)->isWideSearch = 1;
             if (!(aliasDef->flags & 0x20)) {
                 ResetState((TESTopic*)f, (char*)aliasDef, (char*)this);
                 continue;
             }
         }
-        ((Struct_1403d5ef0_f_v*)f)->unkA0 = 1;
+        ((Struct_1403d5ef0_f_v*)f)->isSearchDone = 1;
     }
 
-    if (!((Struct_1403d5ef0_f_v*)f)->unkA1 && (!timerPair || !(BSPrecisionTimer_GetTimer() - timerPair[0] > ((Struct_1403d5ef0_a4*)timerPair)->unk08))) {
+    if (!((Struct_1403d5ef0_f_v*)f)->isUnloadedSearchDone && (!timerPair || !(BSPrecisionTimer_GetTimer() - timerPair[0] > ((Struct_1403d5ef0_a4*)timerPair)->timeBudget))) {
         if (aliasDef->flags & 0x20) {
-            ((Struct_1403d5ef0_f_v*)f)->unkA1 = 1;
+            ((Struct_1403d5ef0_f_v*)f)->isUnloadedSearchDone = 1;
         } else {
             Dc300Args s = {f, (char*)aliasDef, (char*)this, timerPair};
             TESDataHandler_ProcessFormBucketWithTimeBudget((char*)g_pTESDataHandler, 0x68, (char**)&s);
             if (!((ConditionCheckParams*)f)->unk98)
-                ((Struct_1403d5ef0_f_v*)f)->unkA1 = 1;
+                ((Struct_1403d5ef0_f_v*)f)->isUnloadedSearchDone = 1;
         }
     }
-    if (!((Struct_1403d5ef0_f_v*)f)->unkA0 || !((Struct_1403d5ef0_f_v*)f)->unkA1 || !((Struct_1403d5ef0_f_v*)f)->unkA2) {
+    if (!((Struct_1403d5ef0_f_v*)f)->isSearchDone || !((Struct_1403d5ef0_f_v*)f)->isUnloadedSearchDone || !((Struct_1403d5ef0_f_v*)f)->isWideSearch) {
         *needsRetry = 1;
         return outHandle;
     }
 
-    if (((Struct_1403d5ef0_f_v*)f)->unkA3) {
+    if (((Struct_1403d5ef0_f_v*)f)->needsCaching) {
         char* cond = (char*)aliasDef->conditions;
         if (*(volatile int*)MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit((volatile int*)MemoryManager_Instance_uiinitFence);
@@ -1862,8 +1862,8 @@ unsigned* TESQuest::FillRefAlias(unsigned* outHandle /* src: GUESS (medium) */, 
             c = 0;
         }
         *(char**)c = cond;
-        BGSLocation_FinishLoadingLocation_9bd10((char*)&((Struct_1403d5ef0_f_v*)f)->unk68[0], c + 8);
-        BSTArray_QuestAliasRecord_Assign((char*)&((Struct_1403d5ef0_f_v*)f)->unk80[0], c + 0x20);
+        BGSLocation_FinishLoadingLocation_9bd10((char*)&((Struct_1403d5ef0_f_v*)f)->refHandles[0], c + 8);
+        BSTArray_QuestAliasRecord_Assign((char*)&((Struct_1403d5ef0_f_v*)f)->unloadedRefs[0], c + 0x20);
         Functor fn = {vtbl_1417e16e8, g_TESQuest_FillRefAlias_BSTArrayHeapAllocator};
         unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)g_ShutdownStaticEntryTable_BSTArrayBase, &fn, ((Struct_1403d5ef0_it*)g_TESQuest_FillRefAlias_BSTArrayHeapAllocator)->unk08, 8);
         if (idx != 0xffffffff)
@@ -1876,7 +1876,7 @@ unsigned* TESQuest::FillRefAlias(unsigned* outHandle /* src: GUESS (medium) */, 
         for (unsigned i = 0; i < ((ConditionCheckParams*)f)->unk78; ++i) {
             char* ref = 0;
             BSPointerHandleManagerInterface_GetSmartPointer((unsigned int*)((ConditionCheckParams*)f)->unk68 + i, &ref);
-            if (ref && ((aliasDef->flags & 8) || !this->HasAliasWithFormID(((Struct_1403d5ef0_ref*)ref)->unk14))) {
+            if (ref && ((aliasDef->flags & 8) || !this->HasAliasWithFormID(((Struct_1403d5ef0_ref*)ref)->formID))) {
                 float d = TESObjectREFR_GetDistanceSqFromReference(ref, (char*)g_pPlayer, false, false);
                 if (!(d >= best)) {
                     pick = ((unsigned int*)((ConditionCheckParams*)f)->unk68)[i];
@@ -1900,8 +1900,8 @@ unsigned* TESQuest::FillRefAlias(unsigned* outHandle /* src: GUESS (medium) */, 
             *outHandle = ((unsigned int*)((ConditionCheckParams*)f)->unk68)[idx];
             char* ref = 0;
             BSPointerHandleManagerInterface_GetSmartPointer(outHandle, &ref);
-            if (!(ref && ((aliasDef->flags & 8) || !this->HasAliasWithFormID(((Struct_1403d5ef0_ref*)ref)->unk14)))) {
-                sub_1403e0980((char*)&((Struct_1403d5ef0_f_v*)f)->unk68[0], idx, 1);
+            if (!(ref && ((aliasDef->flags & 8) || !this->HasAliasWithFormID(((Struct_1403d5ef0_ref*)ref)->formID)))) {
+                sub_1403e0980((char*)&((Struct_1403d5ef0_f_v*)f)->refHandles[0], idx, 1);
                 --n;
                 *outHandle = INVALID_HANDLE;
             }
@@ -1920,7 +1920,7 @@ unsigned* TESQuest::FillRefAlias(unsigned* outHandle /* src: GUESS (medium) */, 
                 ((void (*)(char*, char*))(*(const TESObjectREFR_vtbl**)r)->SetObjectReference)(r, e->unk08);  // class: GUESS (confidence: medium) (read, not recorded)
                 ((void (*)(char*, unsigned, bool))(*(const TESObjectREFR_vtbl**)r)->SetFormID)(r, *(unsigned*)e, true);  // class: GUESS (confidence: medium) (read, not recorded)
                 ExtraDataList_SetLocation((char*)&((TESObjectREFR*)r)->extraList, (BGSLocation*)(e->next));
-                ((void (*)(char*, char*))(*(const TESObjectREFR_vtbl**)r)->ForceEditorLocation)(r, e->unk18);  // class: GUESS (confidence: medium) (read, not recorded)
+                ((void (*)(char*, char*))(*(const TESObjectREFR_vtbl**)r)->ForceEditorLocation)(r, e->editorLocation);  // class: GUESS (confidence: medium) (read, not recorded)
                 unsigned h;
                 char* cell;
                 unsigned out;
@@ -1930,7 +1930,7 @@ unsigned* TESQuest::FillRefAlias(unsigned* outHandle /* src: GUESS (medium) */, 
                 unsigned size = ((ConditionCheckParams*)f)->unk90;
                 unsigned rem = size - j - 1;
                 unsigned c = rem < 1 ? rem : 1;
-                BSTArrayBase_MoveItems((char*)&((Struct_1403d5ef0_f_v*)f)->unk90[0], ((ConditionCheckParams*)f)->unk80, j, size - c, c, 0x20);
+                BSTArrayBase_MoveItems((char*)&((Struct_1403d5ef0_f_v*)f)->unloadedRefCount[0], ((ConditionCheckParams*)f)->unk80, j, size - c, c, 0x20);
                 --((ConditionCheckParams*)f)->unk90;
                 --n;
             }

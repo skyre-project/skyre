@@ -7,7 +7,7 @@ namespace {
 // Struct_140ddd9e0_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ddd9e0_p {
     unsigned char _pad_0[0x548];
-    char* unk548;  // 548
+    char* filtersPackage;  // 548  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ddd9e0_p) == 0x550, "Struct_140ddd9e0_p layout");
 }
@@ -15,23 +15,23 @@ static_assert(sizeof(Struct_140ddd9e0_p) == 0x550, "Struct_140ddd9e0_p layout");
 namespace {
 // Struct_140ddd9e0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ddd9e0_a2 {
-    unsigned char unk00;  // 00
+    unsigned char filterFlags;  // 00  src: GUESS (medium)
     unsigned char _pad_1[0x1];
-    unsigned short unk02;               // 02
-    unsigned short unk04;               // 04
+    unsigned short angle;               // 02  src: GUESS (low)
+    unsigned short distance;               // 04  src: GUESS (low)
     unsigned char _pad_6[0x2];
-    unsigned int unk08;                 // 08
-    unsigned int unk0C;                 // 0C
-    unsigned int unk10;                 // 10
-    unsigned int unk14;                 // 14
-    unsigned int unk18;                 // 18
-    unsigned int unk1C;                 // 1C
-    unsigned int unk20;                 // 20
-    unsigned int unk24;                 // 24
-    unsigned int unk28;                 // 28
-    unsigned char unk2C[0x10];          // 2C  src: SHAPE (embedded object: address only)
+    unsigned int modeFlags;                 // 08  src: GUESS (medium)
+    unsigned int blurX;                 // 0C  src: GUESS (low)
+    unsigned int blurY;                 // 10  src: GUESS (low)
+    unsigned int quality;                 // 14  src: GUESS (medium)
+    unsigned int offsetX;                 // 18  src: GUESS (medium)
+    unsigned int offsetY;                 // 1C  src: GUESS (medium)
+    unsigned int color;                 // 20  src: GUESS (medium)
+    unsigned int secondColor;                 // 24  src: GUESS (low)
+    unsigned int strength;                 // 28  src: GUESS (medium)
+    unsigned char colorTransform[0x10];          // 2C  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char unk3C[0x10];          // 3C  src: SHAPE (embedded object: address only)
-    unsigned int unk4C;                 // 4C
+    unsigned int colorMatrix;                 // 4C  src: GUESS (low)
     unsigned int unk50;                 // 50
     unsigned int unk54;                 // 54
     unsigned int unk58;                 // 58
@@ -47,10 +47,10 @@ struct Struct_140ddd9e0_a2 {
     unsigned int unk80;                 // 80
     unsigned int unk84;                 // 84
     unsigned int unk88;                 // 88
-    unsigned int unk8C;                 // 8C
-    unsigned int unk90;                 // 90
-    unsigned int unk94;                 // 94
-    unsigned int unk98;                 // 98
+    unsigned int redOffset;                 // 8C  src: GUESS (low)
+    unsigned int greenOffset;                 // 90  src: GUESS (low)
+    unsigned int blueOffset;                 // 94  src: GUESS (low)
+    unsigned int alphaOffset;                 // 98  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ddd9e0_a2) == 0x9C, "Struct_140ddd9e0_a2 layout");
 }
@@ -59,23 +59,23 @@ namespace {
 // Struct_140ddd9e0_v: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ddd9e0_v {
     unsigned char _pad_0[0x68];
-    unsigned char unk68;  // 68
+    unsigned char filterFlags;  // 68  src: GUESS (medium)
     unsigned char _pad_69[0x1];
-    unsigned short unk6A;               // 6A
-    unsigned short unk6C;               // 6C
+    unsigned short angle;               // 6A  src: GUESS (low)
+    unsigned short distance;               // 6C  src: GUESS (low)
     unsigned char _pad_6E[0x2];
-    unsigned int unk70;                 // 70
-    unsigned int unk74;                 // 74
-    unsigned int unk78;                 // 78
-    unsigned int unk7C;                 // 7C
-    unsigned int unk80;                 // 80
-    unsigned int unk84;                 // 84
-    unsigned int unk88;                 // 88
-    unsigned int unk8C;                 // 8C
-    unsigned int unk90;                 // 90
-    unsigned char unk94[0x10];          // 94  src: SHAPE (embedded object: address only)
+    unsigned int modeFlags;                 // 70  src: GUESS (medium)
+    unsigned int blurX;                 // 74  src: GUESS (low)
+    unsigned int blurY;                 // 78  src: GUESS (low)
+    unsigned int quality;                 // 7C  src: GUESS (medium)
+    unsigned int offsetX;                 // 80  src: GUESS (medium)
+    unsigned int offsetY;                 // 84  src: GUESS (medium)
+    unsigned int color;                 // 88  src: GUESS (medium)
+    unsigned int secondColor;                 // 8C  src: GUESS (low)
+    unsigned int strength;                 // 90  src: GUESS (medium)
+    unsigned char colorTransform[0x10];          // 94  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char unkA4[0x10];          // A4  src: SHAPE (embedded object: address only)
-    unsigned int unkB4;                 // B4
+    unsigned int colorMatrix;                 // B4  src: GUESS (low)
     unsigned int unkB8;                 // B8
     unsigned int unkBC;                 // BC
     unsigned int unkC0;                 // C0
@@ -91,10 +91,10 @@ struct Struct_140ddd9e0_v {
     unsigned int unkE8;                 // E8
     unsigned int unkEC;                 // EC
     unsigned int unkF0;                 // F0
-    unsigned int unkF4;                 // F4
-    unsigned int unkF8;                 // F8
-    unsigned int unkFC;                 // FC
-    unsigned int unk100;                // 100
+    unsigned int redOffset;                 // F4  src: GUESS (low)
+    unsigned int greenOffset;                 // F8  src: GUESS (low)
+    unsigned int blueOffset;                 // FC  src: GUESS (low)
+    unsigned int alphaOffset;                // 100  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ddd9e0_v) == 0x104, "Struct_140ddd9e0_v layout");
 }
@@ -103,7 +103,7 @@ namespace {
 // Struct_140ddd9e0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ddd9e0_a1 {
     unsigned char _pad_0[0xF0];
-    void* unkF0;  // F0
+    void* StringContext_pContext;  // F0  src: GUESS (low) (field of GASEnvironment)
 };
 static_assert(sizeof(Struct_140ddd9e0_a1) == 0xF8, "Struct_140ddd9e0_a1 layout");
 }
@@ -112,7 +112,7 @@ extern "C" GASObject* GASEnvironment_OperatorNew_2c5e0(void* ctx, char* prov, vo
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_140ddd9e0(Struct_140ddd9e0_a1* environment /* src: GUESS (medium) */, Struct_140ddd9e0_a2* sourceRecord /* src: GUESS (medium) */) {
-    unsigned char shapeKind = sourceRecord->unk00 & 0xF;
+    unsigned char shapeKind = sourceRecord->filterFlags & 0xF;
     unsigned long long off;
     if (shapeKind == 1) {
         off = 0x150;
@@ -133,25 +133,25 @@ extern "C" void* sub_140ddd9e0(Struct_140ddd9e0_a1* environment /* src: GUESS (m
     } else {
         off = 0x140;
     }
-    Struct_140ddd9e0_p* p = (Struct_140ddd9e0_p*)environment->unkF0;
-    Struct_140ddd9e0_v* v = (Struct_140ddd9e0_v*)GASEnvironment_OperatorNew_2c5e0(environment, p->unk548, (char*)p + off, 0, 0xFFFFFFFF);
+    Struct_140ddd9e0_p* p = (Struct_140ddd9e0_p*)environment->StringContext_pContext;
+    Struct_140ddd9e0_v* v = (Struct_140ddd9e0_v*)GASEnvironment_OperatorNew_2c5e0(environment, p->filtersPackage, (char*)p + off, 0, 0xFFFFFFFF);
     if (v) {
-        v->unk68 = sourceRecord->unk00;
-        v->unk6A = sourceRecord->unk02;
-        v->unk6C = sourceRecord->unk04;
-        v->unk70 = sourceRecord->unk08;
-        v->unk74 = sourceRecord->unk0C;
-        v->unk78 = sourceRecord->unk10;
-        v->unk7C = sourceRecord->unk14;
-        unsigned int t = sourceRecord->unk18;
-        v->unk84 = sourceRecord->unk1C;
-        v->unk80 = t;
-        v->unk88 = sourceRecord->unk20;
-        v->unk8C = sourceRecord->unk24;
-        v->unk90 = sourceRecord->unk28;
-        _mm_storeu_si128((__m128i*)&v->unk94, _mm_loadu_si128((const __m128i*)&sourceRecord->unk2C));
+        v->filterFlags = sourceRecord->filterFlags;
+        v->angle = sourceRecord->angle;
+        v->distance = sourceRecord->distance;
+        v->modeFlags = sourceRecord->modeFlags;
+        v->blurX = sourceRecord->blurX;
+        v->blurY = sourceRecord->blurY;
+        v->quality = sourceRecord->quality;
+        unsigned int t = sourceRecord->offsetX;
+        v->offsetY = sourceRecord->offsetY;
+        v->offsetX = t;
+        v->color = sourceRecord->color;
+        v->secondColor = sourceRecord->secondColor;
+        v->strength = sourceRecord->strength;
+        _mm_storeu_si128((__m128i*)&v->colorTransform, _mm_loadu_si128((const __m128i*)&sourceRecord->colorTransform));
         _mm_storeu_si128((__m128i*)&v->unkA4, _mm_loadu_si128((const __m128i*)&sourceRecord->unk3C));
-        v->unkB4 = sourceRecord->unk4C;
+        v->colorMatrix = sourceRecord->colorMatrix;
         v->unkB8 = sourceRecord->unk50;
         v->unkBC = sourceRecord->unk54;
         v->unkC0 = sourceRecord->unk58;
@@ -167,10 +167,10 @@ extern "C" void* sub_140ddd9e0(Struct_140ddd9e0_a1* environment /* src: GUESS (m
         v->unkE8 = sourceRecord->unk80;
         v->unkEC = sourceRecord->unk84;
         v->unkF0 = sourceRecord->unk88;
-        v->unkF4 = sourceRecord->unk8C;
-        v->unkF8 = sourceRecord->unk90;
-        v->unkFC = sourceRecord->unk94;
-        v->unk100 = sourceRecord->unk98;
+        v->redOffset = sourceRecord->redOffset;
+        v->greenOffset = sourceRecord->greenOffset;
+        v->blueOffset = sourceRecord->blueOffset;
+        v->alphaOffset = sourceRecord->alphaOffset;
     }
     return v;
 }

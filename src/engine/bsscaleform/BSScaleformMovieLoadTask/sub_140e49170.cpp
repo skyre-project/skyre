@@ -25,7 +25,7 @@ namespace {
 // Struct_140e49170_ptr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e49170_ptr {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int count;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e49170_ptr) == 0xC, "Struct_140e49170_ptr layout");
 }
@@ -36,7 +36,7 @@ struct Struct_140e49170_args {
     unsigned long long firstPos;           // 00  src: GUESS (low)
     unsigned long long secondPos;           // 08  src: GUESS (low)
     unsigned long long unk10;           // 10
-    unsigned long long unk18;           // 18
+    unsigned long long insertCount;           // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e49170_args) == 0x20, "Struct_140e49170_args layout");
 }
@@ -45,12 +45,12 @@ namespace {
 // Struct_140e49170_fmt: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e49170_fmt {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    unsigned short unk10;               // 10
-    unsigned short unk12;               // 12
-    unsigned short unk14;               // 14
-    unsigned short unk16;               // 16
-    unsigned short unk18;               // 18
+    void* tabStops;                        // 08  src: GUESS (medium)
+    unsigned short blockIndent;               // 10  src: GUESS (low)
+    unsigned short indent;               // 12  src: GUESS (low)
+    unsigned short leading;               // 14  src: GUESS (low)
+    unsigned short leftMargin;               // 16  src: GUESS (low)
+    unsigned short rightMargin;               // 18  src: GUESS (low)
     unsigned short flags;               // 1A  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
@@ -183,7 +183,7 @@ extern "C" uint64_t sub_140e49170(Struct_140e51400* self /* src: GUESS (medium) 
         uint64_t firstPos = args->firstPos;
         uint64_t lo = args->secondPos;
         uint64_t hi = firstPos;
-        uint64_t count = args->unk18;
+        uint64_t count = args->insertCount;
         if (firstPos <= lo) {
             hi = lo;
             lo = firstPos;
@@ -194,7 +194,7 @@ extern "C" uint64_t sub_140e49170(Struct_140e51400* self /* src: GUESS (medium) 
             uint64_t cLo = (lo < curLen) ? lo : curLen;
             uint64_t cHi = (hi < curLen) ? hi : curLen;
             uint64_t remLen = curLen + (cLo - cHi);
-            if (remLen + args->unk18 > maxChars)
+            if (remLen + args->insertCount > maxChars)
                 count = maxChars - remLen;
         }
         result = insertText(self->unk10, (const void*)args->unk10, lo, count, 0);
@@ -237,32 +237,32 @@ extern "C" uint64_t sub_140e49170(Struct_140e51400* self /* src: GUESS (medium) 
         result = 1;
         outOff = 0;
         GFxStyledText_GetParagraphByIndex(doc, &lookup.ptr, key, &outOff);
-        if (lookup.ptr != 0 && lookup.idx >= 0 && lookup.idx < ((Struct_140e49170_ptr*)lookup.ptr)->unk08 && outOff == 0) {
+        if (lookup.ptr != 0 && lookup.idx >= 0 && lookup.idx < ((Struct_140e49170_ptr*)lookup.ptr)->count && outOff == 0) {
             StyledTextBuffer* elem = (StyledTextBuffer*)((char**)(*(char**)lookup.ptr))[lookup.idx];
             Struct_140e49170_fmt* fmt = (Struct_140e49170_fmt*)*(char**)&(elem->textData);
             if (fmt != 0) {
                 uint16_t flags = fmt->flags;
                 if ((flags & 0x8080) == 0x8080) {
-                    style.f10 = fmt->unk10;
-                    style.f12 = fmt->unk12;
-                    style.f14 = fmt->unk14;
-                    style.f16 = fmt->unk16;
-                    style.f18 = fmt->unk18;
-                    unsigned int* srcPtr = (unsigned int*)fmt->unk08;
+                    style.f10 = fmt->blockIndent;
+                    style.f12 = fmt->indent;
+                    style.f14 = fmt->leading;
+                    style.f16 = fmt->leftMargin;
+                    style.f18 = fmt->rightMargin;
+                    unsigned int* srcPtr = (unsigned int*)fmt->tabStops;
                     style.f0 = 1;
                     style.f8 = 0;
                     style.f1a = flags;
                     GFxTextParagraphFormat_CopyTabStops(&style, srcPtr);
                     style.f1a = (style.f1a & 0x7f7f) | 0x80;
                 } else {
-                    uint16_t fmtW12 = fmt->unk12;  // src: GUESS (low)
-                    if (fmtW12 == 0 && fmt->unk10 == 0)
+                    uint16_t fmtW12 = fmt->indent;  // src: GUESS (low)
+                    if (fmtW12 == 0 && fmt->blockIndent == 0)
                         goto fallback_del;
-                    style.f10 = fmt->unk10;
-                    style.f14 = fmt->unk14;
-                    style.f16 = fmt->unk16;
-                    style.f18 = fmt->unk18;
-                    unsigned int* srcPtr = (unsigned int*)fmt->unk08;
+                    style.f10 = fmt->blockIndent;
+                    style.f14 = fmt->leading;
+                    style.f16 = fmt->leftMargin;
+                    style.f18 = fmt->rightMargin;
+                    unsigned int* srcPtr = (unsigned int*)fmt->tabStops;
                     style.f12 = fmtW12;
                     style.f0 = 1;
                     style.f8 = 0;

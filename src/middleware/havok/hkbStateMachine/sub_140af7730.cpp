@@ -13,14 +13,14 @@ namespace {
 // Struct_140af7730_unk00: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140af7730_unk00 {
     unsigned char _pad_0[0x58];
-    char* unk58;  // 58
+    char* behaviorGraph;  // 58  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_140af7730_data_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140af7730_data_el {
-    unsigned char unk00[0x48];  // 00
+    unsigned char transitionInfo[0x48];  // 00  src: GUESS (medium)
 };
 }
 
@@ -28,7 +28,7 @@ namespace {
 // Struct_140af7730_x50: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140af7730_x50 {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* transitions;  // 10  src: GUESS (medium)
 };
 }
 
@@ -51,7 +51,7 @@ struct Struct_Arr_data_el_3 {
 namespace {
 // Struct_140af7730_x10_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140af7730_x10_el {
-    unsigned char unk00[0x48];  // 00
+    unsigned char transitionInfo[0x48];  // 00  src: GUESS (medium)
 };
 }
 
@@ -59,7 +59,7 @@ namespace {
 // Struct_140af7730_id: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140af7730_id {
     unsigned char _pad_0[0x58];
-    void* unk58;  // 58
+    void* generator;  // 58  src: GUESS (medium)
 };
 }
 
@@ -67,7 +67,7 @@ namespace {
 // Struct_140af7730_data: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140af7730_data {
     unsigned char _pad_0[0x1C];
-    int unk1C;  // 1C
+    int fromStateId;  // 1C  src: GUESS (medium)
 };
 }
 
@@ -75,7 +75,7 @@ namespace {
 // Struct_140af7730_b: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_140af7730_b {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x10];          // 10
+    unsigned char transitionRefs[0x10];          // 10  src: GUESS (low)
     unsigned long long unk20;           // 20
 };
 }
@@ -84,7 +84,7 @@ namespace {
 // Struct_140af7730_b_b: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_140af7730_b_b {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x10];          // 10
+    unsigned char transitionRefs[0x10];          // 10  src: GUESS (low)
     unsigned long long unk20;           // 20
 };
 }
@@ -93,7 +93,7 @@ namespace {
 // Struct_140af7730_unkB0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140af7730_unkB0 {
     unsigned char _pad_0[0x50];
-    unsigned char unk50[0x8];  // 50  src: SHAPE (embedded object: address only)
+    unsigned char machineMap[0x8];  // 50  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140af7730_unkB0) == 0x58, "Struct_140af7730_unkB0 layout");
 }
@@ -102,13 +102,13 @@ namespace {
 // Struct_140af7730_slot: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_140af7730_slot {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;           // 08
-    unsigned short unk10;               // 10
-    unsigned short unk12;               // 12
-    unsigned short unk14;               // 14
-    unsigned short unk16;               // 16
-    unsigned short unk18;               // 18
-    unsigned short unk1A;               // 1A
+    unsigned long long internalState;           // 08  src: GUESS (medium)
+    unsigned short stateIndex;               // 10  src: GUESS (medium)
+    unsigned short transitionIndex;               // 12  src: GUESS (medium)
+    unsigned short machineIndex;               // 14  src: GUESS (medium)
+    unsigned short sourceStateIndex;               // 16  src: GUESS (low)
+    unsigned short sourceTransitionIndex;               // 18  src: GUESS (low)
+    unsigned short sourceMachineIndex;               // 1A  src: GUESS (low)
     unsigned char _pad_1C[0xC];
 };
 static_assert(sizeof(Struct_140af7730_slot) == 0x28, "Struct_140af7730_slot layout");
@@ -118,7 +118,7 @@ namespace {
 // Struct_140af7730_e: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140af7730_e {
     unsigned char _pad_0[0x42];
-    unsigned char unk42;  // 42
+    unsigned char transitionFlags;  // 42  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140af7730_e) == 0x43, "Struct_140af7730_e layout");
 }
@@ -127,9 +127,9 @@ namespace {
 // Struct_140af7730_ent: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140af7730_ent {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x10];          // 10  src: SHAPE (embedded object: address only)
-    int unk20;                          // 20
-    char unk24;                         // 24
+    unsigned char transitionRef[0x10];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    int toStateId;                          // 20  src: GUESS (medium)
+    char keepPreviousState;                         // 24  src: GUESS (low)
     unsigned char _pad_25[0x3];
 };
 static_assert(sizeof(Struct_140af7730_ent) == 0x28, "Struct_140af7730_ent layout");
@@ -154,7 +154,7 @@ extern "C" void sub_140af37a0(char* a);
 
 extern "C" void sub_140af7730(hkbStateMachine* self, int idx, Struct_140c40020* ctx) {
     if (idx < 0) return;
-    Struct_140af4600* graph = (Struct_140af4600*)((Struct_140af7730_unk00*)ctx->unk00)->unk58;
+    Struct_140af4600* graph = (Struct_140af4600*)((Struct_140af7730_unk00*)ctx->unk00)->behaviorGraph;
     Arr* arr = (Arr*)&self->activeTransitions;
     char* base = arr->data;
     long long k = idx;
@@ -178,25 +178,25 @@ extern "C" void sub_140af7730(hkbStateMachine* self, int idx, Struct_140c40020* 
     }
     Struct_140af7730_ent* ent = (Struct_140af7730_ent*)&((Struct_Arr_data_el_2*)base)[(long long)j];
     if (j == last) {
-        short* rec = (short*)&ent->unk10;
+        short* rec = (short*)&ent->transitionRef;
         Struct_140af7730_e* e;
         if (rec[0] == -1) {
             hkbStateMachine* o = self;
-            if (rec[2] != -1) o = (hkbStateMachine*)hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(((Struct_140af7730_unkB0*)graph->unkB0)->unk50, rec[2], 0);
+            if (rec[2] != -1) o = (hkbStateMachine*)hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(((Struct_140af7730_unkB0*)graph->unkB0)->machineMap, rec[2], 0);
             e = (Struct_140af7730_e*)&((Struct_140af7730_data_el*)o->wildcardTransitions->transitions.data)[(long long)rec[1]];
         } else {
-            e = (Struct_140af7730_e*)&((Struct_140af7730_x10_el*)(((Struct_140af7730_x50*)(*(char**)(*(char**)((char*)self->states.data + (long long)rec[0] * 8) + 0x50)))->unk10))[(long long)rec[1]];
+            e = (Struct_140af7730_e*)&((Struct_140af7730_x10_el*)(((Struct_140af7730_x50*)(*(char**)(*(char**)((char*)self->states.data + (long long)rec[0] * 8) + 0x50)))->transitions))[(long long)rec[1]];
         }
-        if ((e->unk42 & 0x10) != 0)
-            hkbStateMachine_setStateInternal((char*)self, ent->unk20, ent->unk24 != 0, (void**)ctx, false);
+        if ((e->transitionFlags & 0x10) != 0)
+            hkbStateMachine_setStateInternal((char*)self, ent->toStateId, ent->keepPreviousState != 0, (void**)ctx, false);
     }
     if (j < last) {
-        int id = hkbStateMachine_getStateIndex(self, ent->unk20, 0);
+        int id = hkbStateMachine_getStateIndex(self, ent->toStateId, 0);
         long long ofs = (long long)(j + 1) * 0x28;
         void** obj = *(void***)(ofs + arr->data);
         typedef void (*VFn)(void*, void*);
-        ((VFn)(*(void***)obj)[0xe8 / 8])(obj, ((Struct_140af7730_id*)(((char**)self->states.data)[(long long)id]))->unk58);
-        ((Struct_140af7730_data*)((char*)arr->data + ofs))->unk1C = ent->unk20;
+        ((VFn)(*(void***)obj)[0xe8 / 8])(obj, ((Struct_140af7730_id*)(((char**)self->states.data)[(long long)id]))->generator);
+        ((Struct_140af7730_data*)((char*)arr->data + ofs))->fromStateId = ent->toStateId;
     }
     long long o2 = 0;
     if (-1 < j) {
@@ -216,8 +216,8 @@ extern "C" void sub_140af7730(hkbStateMachine* self, int idx, Struct_140c40020* 
             long long dst = from * -0x28 + src;
             ((unsigned long long*)(b + dst))[0] = ((unsigned long long*)(b + src))[0];
             ((unsigned long long*)(b + dst))[1] = ((unsigned long long*)(b + src))[1];
-            ((unsigned long long*)&((Struct_140af7730_b*)((char*)b + dst))->unk10[0])[0] = ((unsigned long long*)&((Struct_140af7730_b_b*)((char*)b + src))->unk10[0])[0];
-            ((unsigned long long*)&((Struct_140af7730_b*)((char*)b + dst))->unk10[0])[1] = ((unsigned long long*)&((Struct_140af7730_b_b*)((char*)b + src))->unk10[0])[1];
+            ((unsigned long long*)&((Struct_140af7730_b*)((char*)b + dst))->transitionRefs[0])[0] = ((unsigned long long*)&((Struct_140af7730_b_b*)((char*)b + src))->transitionRefs[0])[0];
+            ((unsigned long long*)&((Struct_140af7730_b*)((char*)b + dst))->transitionRefs[0])[1] = ((unsigned long long*)&((Struct_140af7730_b_b*)((char*)b + src))->transitionRefs[0])[1];
             ((Struct_140af7730_b*)((char*)b + dst))->unk20 = ((Struct_140af7730_b_b*)((char*)b + src))->unk20;
             left--;
             src += 0x28;
@@ -246,13 +246,13 @@ extern "C" void sub_140af7730(hkbStateMachine* self, int idx, Struct_140c40020* 
         long long n = diff;
         do {
             if (slot != 0) {
-                slot->unk08 = 0;
-                slot->unk10 = 0xfffe;
-                slot->unk12 = 0xffff;
-                slot->unk14 = 0xffff;
-                slot->unk16 = 0xfffe;
-                slot->unk18 = 0xffff;
-                slot->unk1A = 0xffff;
+                slot->internalState = 0;
+                slot->stateIndex = 0xfffe;
+                slot->transitionIndex = 0xffff;
+                slot->machineIndex = 0xffff;
+                slot->sourceStateIndex = 0xfffe;
+                slot->sourceTransitionIndex = 0xffff;
+                slot->sourceMachineIndex = 0xffff;
             }
             ++slot;
             n--;

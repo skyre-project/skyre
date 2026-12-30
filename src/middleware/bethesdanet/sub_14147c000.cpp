@@ -17,21 +17,21 @@ static_assert(sizeof(Struct_14147c000_unk48) == 0x80, "Struct_14147c000_unk48 la
 namespace {
 // Struct_14147c000_v12: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14147c000_v12 {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     void* unk08;                        // 08
     unsigned short unk10;               // 10
     unsigned char _pad_12[0x6];
-    void* unk18;                        // 18
+    void* subscription;                        // 18  src: GUESS (medium)
     void* unk20;                        // 20
     unsigned char _pad_28[0x18];
-    void* unk40;                        // 40
+    void* socket;                        // 40  src: GUESS (medium)
     Struct_14147c000_unk48* unk48;      // 48
     unsigned char _pad_50[0x8];
-    void* unk58;                        // 58
+    void* callback;                        // 58  src: GUESS (low)
     unsigned char unk60;                // 60
     unsigned char _pad_61[0x7];
-    unsigned char unk68[0x10];          // 68  src: SHAPE (embedded object: address only)
-    unsigned int unk78;                 // 78
+    unsigned char buffer[0x10];          // 68  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned int sentCount;                 // 78  src: GUESS (low)
     unsigned char _pad_7C[0x4];
 };
 static_assert(sizeof(Struct_14147c000_v12) == 0x80, "Struct_14147c000_v12 layout");
@@ -41,9 +41,9 @@ namespace {
 // Struct_14147c000_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14147c000_v8 {
     unsigned char _pad_0[0x18];
-    char* unk18;  // 18
+    char* jobCollection;  // 18  src: GUESS (low)
     unsigned char _pad_20[0x180];
-    char* unk1A0;  // 1A0
+    char* socket;  // 1A0  src: GUESS (medium)
     unsigned char _pad_1A8[0x28];
     unsigned char unk1D0[0x1];          // 1D0  src: SHAPE (embedded object: address only)
     unsigned char unk1D1[0x7];          // 1D1  src: SHAPE (embedded object: address only)
@@ -78,28 +78,28 @@ extern "C" void** sub_14147c000(void*** state /* src: GUESS (low) */, void** obj
         }
         (void)*(volatile unsigned char*)&openSocket->unk1D1;
         Struct_14147c000_v12* ptr = (Struct_14147c000_v12*)g_bnet_ModDetails_dtor_pItem(0x80);
-        char* unk1A0 = openSocket->unk1A0;
-        ptr->unk00 = bnet_Job_vftable;
+        char* unk1A0 = openSocket->socket;
+        ptr->vtbl = bnet_Job_vftable;
         ptr->unk08 = 0;
         ptr->unk10 = 0;
-        bnet_Subscription_ctor(&ptr->unk18);
-        ptr->unk00 = bnet_Socket_SendOperation_vftable;
-        ptr->unk18 = bnet_Socket_SendOperation_vftable_for_Observable;
-        ptr->unk40 = unk1A0;
+        bnet_Subscription_ctor(&ptr->subscription);
+        ptr->vtbl = bnet_Socket_SendOperation_vftable;
+        ptr->subscription = bnet_Socket_SendOperation_vftable_for_Observable;
+        ptr->socket = unk1A0;
         (*(void (**)(void*, void*))(*(char**)factory + 0x20))(factory, &ptr->unk48);
-        ptr->unk58 = *callbackRef;
+        ptr->callback = *callbackRef;
         ptr->unk60 = 0;
-        _mm_storeu_ps((float*)&ptr->unk68, _mm_loadu_ps((float*)argument));
-        ptr->unk78 = 0;
+        _mm_storeu_ps((float*)&ptr->buffer, _mm_loadu_ps((float*)argument));
+        ptr->sentCount = 0;
         ptr->unk48->unk78 = ptr->unk20;
         Holder h1;
         h1.ptr = ptr;
         h1.fn = (void*)bnet_DeleteObject_79020;
-        bnet_AsyncOperationProxy_ctor_ed4b0(object, (Op*)&ptr->unk18);
+        bnet_AsyncOperationProxy_ctor_ed4b0(object, (Op*)&ptr->subscription);
         Holder holder = h1;
         h1.ptr = 0;
         h1.fn = 0;
-        (*(void (**)(void*, void*))(openSocket->unk18))(&openSocket->unk18, &holder);
+        (*(void (**)(void*, void*))(openSocket->jobCollection))(&openSocket->jobCollection, &holder);
         return object;
     } catch (...) { throw; }
 }

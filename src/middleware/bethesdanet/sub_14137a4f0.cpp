@@ -22,11 +22,11 @@ struct Struct_14137a4f0_self {
     unsigned char _pad_8[0x10];
     void* unk18;  // 18
     unsigned char _pad_20[0xC0];
-    void* unkE0;                        // E0
+    void* jobQueue;                        // E0  src: GUESS (medium)
     unsigned int unkE8;                 // E8
     unsigned char _pad_EC[0x4];
-    unsigned char unkF0[0x30];          // F0  src: SHAPE (embedded object: address only)
-    unsigned char unk120[0x8];          // 120  src: SHAPE (embedded object: address only)
+    unsigned char jobLists[0x30];          // F0  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char asyncOperation[0x8];          // 120  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     void* unk128;                       // 128
     unsigned char _pad_130[0x18];
     void* unk148;                       // 148
@@ -34,15 +34,15 @@ struct Struct_14137a4f0_self {
     void* unk158;                       // 158
     unsigned short unk160;              // 160
     unsigned char _pad_162[0x6];
-    void* unk168;                       // 168
-    void* unk170;                       // 170
+    void* callback;                       // 168  src: GUESS (medium)
+    void* callbackDeleter;                       // 170  src: GUESS (medium)
     unsigned char _pad_178[0x8];
     unsigned long long unk180;          // 180
     unsigned long long unk188;          // 188
     unsigned long long unk190;          // 190
     unsigned long long unk198;          // 198
     void* unk1A0;                       // 1A0
-    unsigned char unk1A8[0x60];         // 1A8  src: SHAPE (embedded object: address only)
+    unsigned char timings[0x60];         // 1A8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char unk208;               // 208
     unsigned char _pad_209[0x7];
 };
@@ -53,9 +53,9 @@ namespace {
 // Struct_14137a4f0_v11: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14137a4f0_v11 {
     void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int refCount;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char criticalSection[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14137a4f0_v11) == 0x18, "Struct_14137a4f0_v11 layout");
 }
@@ -84,19 +84,19 @@ extern "C" void* sub_14137a4f0(void* task /* src: GUESS (medium) */, void** call
     bnet_TaskList_ctor(task);
     self->unk00 = bnet_Composite_NonThreadSafe_vftable;
     self->unk18 = bnet_Composite_NonThreadSafe_vftable_for_IJobCollection;
-    self->unkE0 = bnet_ProducerConsumerQueue_Job_NonThreadSafe_vftable;
+    self->jobQueue = bnet_ProducerConsumerQueue_Job_NonThreadSafe_vftable;
     self->unkE8 = 0;
-    EHVectorConstructorIterator(&self->unkF0, 0x18, 2, std_vector_ctor_09fe0, std_vector_dtor_0a340);
+    EHVectorConstructorIterator(&self->jobLists, 0x18, 2, std_vector_ctor_09fe0, std_vector_dtor_0a340);
     self->unk00 = DAT_141afbfb0;
     self->unk18 = DAT_141afc000;
-    Struct_14137a4f0_d* d = (Struct_14137a4f0_d*)&self->unk120;
+    Struct_14137a4f0_d* d = (Struct_14137a4f0_d*)&self->asyncOperation;
     bnet_AsyncOperation_ctor(d);
     d->vtbl = bnet_impl_Observable_AsyncOperation_vftable;
     d->proxy = 0;
     Struct_14137a4f0_v11* unk18 = (Struct_14137a4f0_v11*)g_bnet_ModDetails_dtor_pItem(0x38);
-    unk18->unk08 = 1;
+    unk18->refCount = 1;
     unk18->unk00 = bnet_impl_SharedMutex_vftable;
-    bnet_CriticalSection_ctor(&unk18->unk10);
+    bnet_CriticalSection_ctor(&unk18->criticalSection);
     d->state = unk18;
     d->unk20 = 0;
     self->unk00 = DAT_141afc010;
@@ -106,8 +106,8 @@ extern "C" void* sub_14137a4f0(void* task /* src: GUESS (medium) */, void** call
     self->unk150 = 0;
     self->unk158 = 0;
     self->unk160 = 0;
-    self->unk168 = callbackRef[0];
-    self->unk170 = callbackRef[1];
+    self->callback = callbackRef[0];
+    self->callbackDeleter = callbackRef[1];
     callbackRef[0] = 0;
     callbackRef[1] = 0;
     self->unk180 = a3;
@@ -115,9 +115,9 @@ extern "C" void* sub_14137a4f0(void* task /* src: GUESS (medium) */, void** call
     self->unk190 = a5;
     self->unk198 = a5;
     self->unk1A0 = *a6;
-    bnet_HttpTimings_ctor(&self->unk1A8);
+    bnet_HttpTimings_ctor(&self->timings);
     self->unk208 = 0;
-    void* o = self->unk168;
+    void* o = self->callback;
     (*(void (**)(void*, void*))(*(char**)o + 0x40))(o, self->unk128);
     return task;
 }

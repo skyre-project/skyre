@@ -24,21 +24,21 @@ struct Struct_NiGeometryData_normal_el_2 {
 namespace {
 // Struct_141019c00_norms: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_141019c00_norms {
-    unsigned int unk00;  // 00
+    unsigned int packedNormal;  // 00  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_141019c00_norms_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_141019c00_norms_b {
-    unsigned int unk00;  // 00
+    unsigned int packedNormal;  // 00  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_141019c00_norms_c: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_141019c00_norms_c {
-    unsigned int unk00;  // 00
+    unsigned int packedNormal;  // 00  src: GUESS (medium)
 };
 }
 
@@ -47,8 +47,8 @@ namespace {
 struct Struct_141019c00_data {
     unsigned char _pad_0[0x20];
     char* verts;                        // 20  src: GUESS (low)
-    void* unk28;                        // 28
-    void* unk30;                        // 30
+    void* indices;                        // 28  src: GUESS (medium)
+    void* dynamicIndices;                        // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141019c00_data) == 0x38, "Struct_141019c00_data layout");
 }
@@ -57,25 +57,25 @@ namespace {
 // Struct_141019c00_geom: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141019c00_geom {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x74];          // 08  src: SHAPE (embedded object: address only)
-    float unk7C;                        // 7C
-    float unk80;                        // 80
-    float unk84;                        // 84
-    float unk88;                        // 88
-    float unk8C;                        // 8C
-    float unk90;                        // 90
-    float unk94;                        // 94
-    float unk98;                        // 98
-    float unk9C;                        // 9C
-    float unkA0;                        // A0
-    float unkA4;                        // A4
-    float unkA8;                        // A8
-    float unkAC;                        // AC
+    unsigned char refCount[0x74];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    float rotateXX;                        // 7C  src: GUESS (medium)
+    float rotateXY;                        // 80  src: GUESS (medium)
+    float rotateXZ;                        // 84  src: GUESS (medium)
+    float rotateYX;                        // 88  src: GUESS (medium)
+    float rotateYY;                        // 8C  src: GUESS (medium)
+    float rotateYZ;                        // 90  src: GUESS (medium)
+    float rotateZX;                        // 94  src: GUESS (medium)
+    float rotateZY;                        // 98  src: GUESS (medium)
+    float rotateZZ;                        // 9C  src: GUESS (medium)
+    float worldX;                        // A0  src: GUESS (medium)
+    float worldY;                        // A4  src: GUESS (medium)
+    float worldZ;                        // A8  src: GUESS (medium)
+    float worldScale;                        // AC  src: GUESS (medium)
     unsigned char _pad_B0[0x88];
-    char* unk138;  // 138
+    char* rendererData;  // 138  src: GUESS (medium)
     unsigned char _pad_140[0x8];
-    unsigned long long unk148;          // 148
-    unsigned char unk150;               // 150
+    unsigned long long vertexDesc;          // 148  src: GUESS (medium)
+    unsigned char geometryType;               // 150  src: GUESS (medium)
     unsigned char _pad_151[0x7];
     unsigned short triCount;  // 158  src: GUESS (low)
     unsigned char _pad_15A[0x6];
@@ -89,20 +89,20 @@ struct Opaque_141019c00_slot;
 namespace {
 // Struct_141019c00_pick: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141019c00_pick {
-    unsigned int unk00;                 // 00
-    unsigned int unk04;                 // 04
+    unsigned int pickMode;                 // 00  src: GUESS (low)
+    unsigned int sortMode;                 // 04  src: GUESS (low)
     unsigned char _pad_8[0x4];
-    unsigned int unk0C;                 // 0C
-    bool unk10;                         // 10
+    unsigned int coordinateMode;                 // 0C  src: GUESS (medium)
+    bool isCullingBackFaces;                         // 10  src: GUESS (low)
     unsigned char _pad_11[0xF];
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
-    void* unk28;                        // 28
+    unsigned char records[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    void* recordArray;                        // 28  src: GUESS (medium)
     unsigned char _pad_30[0x2];
-    unsigned short unk32;  // 32
+    unsigned short recordCount;  // 32  src: GUESS (medium)
     unsigned char _pad_34[0x4];
     unsigned int size;  // 38  src: GUESS (low)
     unsigned char _pad_3C[0xD];
-    unsigned char unk49;  // 49
+    unsigned char isNormalWanted;  // 49  src: GUESS (medium)
     unsigned char _pad_4A[0x6];
 };
 static_assert(sizeof(Struct_141019c00_pick) == 0x50, "Struct_141019c00_pick layout");
@@ -191,14 +191,14 @@ __forceinline __m128 Load3(const NiPoint3& p) {
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" bool sub_141019c00(const float* origin, const float* dir, Struct_141019c00_pick* pick, Struct_141019c00_geom* geom) {
-    const float dx = origin[0] - geom->unkA0;
-    const float dy = origin[1] - geom->unkA4;
-    const float dz = origin[2] - geom->unkA8;
-    const float invScale = 1.0f / geom->unkAC;
+    const float dx = origin[0] - geom->worldX;
+    const float dy = origin[1] - geom->worldY;
+    const float dz = origin[2] - geom->worldZ;
+    const float invScale = 1.0f / geom->worldScale;
 
-    const float m00 = geom->unk7C, m01 = geom->unk80, m02 = geom->unk84;
-    const float m10 = geom->unk88, m11 = geom->unk8C, m12 = geom->unk90;
-    const float m20 = geom->unk94, m21 = geom->unk98, m22 = geom->unk9C;
+    const float m00 = geom->rotateXX, m01 = geom->rotateXY, m02 = geom->rotateXZ;
+    const float m10 = geom->rotateYX, m11 = geom->rotateYY, m12 = geom->rotateYZ;
+    const float m20 = geom->rotateZX, m21 = geom->rotateZY, m22 = geom->rotateZZ;
 
     // model-space ray: R^T * (p - t) / s, R^T * d / s
     float lo[3];
@@ -219,12 +219,12 @@ extern "C" bool sub_141019c00(const float* origin, const float* dir, Struct_1410
     ld[2] = rz * invScale;
 
     bool hit = false;
-    const uint8_t type = geom->unk150;
+    const uint8_t type = geom->geometryType;
     if (((uint8_t)(type - 3) & 0xFA) != 0 || type == 8)
         return false;
 
     Struct_141019c00_pair* pair = nullptr;  // type 3/7: pool pair {vertices, indices}; type 4: the locked vertex block
-    const uint32_t normOff = (*(uint32_t*)&geom->unk148 >> 15) & 0x1E;
+    const uint32_t normOff = (*(uint32_t*)&geom->vertexDesc >> 15) & 0x1E;
     BSDynamicTriShape* dyn = nullptr;
     char* verts;
     uint16_t* tris;
@@ -232,7 +232,7 @@ extern "C" bool sub_141019c00(const float* origin, const float* dir, Struct_1410
     uint32_t stride;
 
     if (type == 7 || type == 3) {
-        Struct_141019c00_data* data = (Struct_141019c00_data*)geom->unk138;
+        Struct_141019c00_data* data = (Struct_141019c00_data*)geom->rendererData;
         if (!data)
             goto cleanup;
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -240,10 +240,10 @@ extern "C" bool sub_141019c00(const float* origin, const float* dir, Struct_1410
         pair = (Struct_141019c00_pair*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);
         verts = data->verts;
         pair->verts = (uint64_t)verts;
-        tris = (uint16_t*)data->unk28;
+        tris = (uint16_t*)data->indices;
         pair->tris = (uint64_t)tris;
         norms = normOff ? (char*)&((Struct_NiGeometryData_normal_el_2*)verts)[(uint64_t)normOff] : nullptr;
-        stride = (uint32_t)(geom->unk148 << 2) >> 2;
+        stride = (uint32_t)(geom->vertexDesc << 2) >> 2;
     } else {
         if (type != 4)
             goto cleanup;
@@ -252,8 +252,8 @@ extern "C" bool sub_141019c00(const float* origin, const float* dir, Struct_1410
         verts = BSDynamicTriShape_LockDynamicDataForRead((char*)dyn);
         pair = (Struct_141019c00_pair*)verts;
         norms = normOff ? (char*)&((Struct_NiGeometryData_normal_el_2*)verts)[(uint64_t)normOff] : nullptr;
-        tris = (uint16_t*)data->unk30;
-        stride = (uint32_t)(geom->unk148 >> 2) >> 2;
+        tris = (uint16_t*)data->dynamicIndices;
+        stride = (uint32_t)(geom->vertexDesc >> 2) >> 2;
     }
     stride &= 0xF;
     if (!verts || !tris)
@@ -289,55 +289,55 @@ extern "C" bool sub_141019c00(const float* origin, const float* dir, Struct_1410
 
             NiPoint3 hp = {0.0f, 0.0f, 0.0f};
             float t, u, v;
-            if (!NiCollision_RayTriangleIntersect(lo, ld, &triFirst.x, &triSecond.x, &triThird.x, pick->unk10, &hp.x, &t, &u, &v))
+            if (!NiCollision_RayTriangleIntersect(lo, ld, &triFirst.x, &triSecond.x, &triThird.x, pick->isCullingBackFaces, &hp.x, &t, &u, &v))
                 continue;
 
             hit = true;
             PickRecord* rec;
             const uint32_t size = pick->size;
-            if (size < pick->unk32) {
-                rec = ((PickRecord**)pick->unk28)[size];
+            if (size < pick->recordCount) {
+                rec = ((PickRecord**)pick->recordArray)[size];
                 NiRefObject* old = (NiRefObject*)rec->geom;
                 if ((char*)old != (char*)geom) {
-                    _InterlockedIncrement((volatile long*)&geom->unk08);
+                    _InterlockedIncrement((volatile long*)&geom->refCount);
                     rec->geom = (char*)geom;
                     if (old && _InterlockedExchangeAdd((volatile long*)&old->_refCount, -1) == 1)
                         old->DeleteThis();
                 }
             } else {
                 PickRecord* fresh = new PickRecord();
-                _InterlockedIncrement((volatile long*)&geom->unk08);
+                _InterlockedIncrement((volatile long*)&geom->refCount);
                 rec = fresh;
                 rec->geom = (char*)geom;
                 Opaque_141019c00_slot* slot = (Opaque_141019c00_slot*)fresh;
-                NiTArray_SetSize_230c0((char*)&pick->unk20, pick->unk32, (void**)&slot);
+                NiTArray_SetSize_230c0((char*)&pick->records, pick->recordCount, (void**)&slot);
             }
             ++pick->size;
 
-            if (pick->unk0C == 1) {
-                const float s = geom->unkAC;
+            if (pick->coordinateMode == 1) {
+                const float s = geom->worldScale;
                 const float px = hp.x, py = hp.y, pz = hp.z;
-                hp.x = ((py * geom->unk80 + px * geom->unk7C) + pz * geom->unk84) * s + geom->unkA0;
-                hp.y = ((py * geom->unk8C + px * geom->unk88) + pz * geom->unk90) * s + geom->unkA4;
-                hp.z = ((px * geom->unk94 + py * geom->unk98) + pz * geom->unk9C) * s + geom->unkA8;
+                hp.x = ((py * geom->rotateXY + px * geom->rotateXX) + pz * geom->rotateXZ) * s + geom->worldX;
+                hp.y = ((py * geom->rotateYY + px * geom->rotateYX) + pz * geom->rotateYZ) * s + geom->worldY;
+                hp.z = ((px * geom->rotateZX + py * geom->rotateZY) + pz * geom->rotateZZ) * s + geom->worldZ;
             }
             rec->pos.x = hp.x;
             rec->pos.y = hp.y;
             rec->pos.z = hp.z;
             rec->t = t;
 
-            if (pick->unk49) {
+            if (pick->isNormalWanted) {
                 float nx, ny, nz;
                 if (norms) {
                     const __m128 weightFirst = _mm_set_ps1(1.0f - (u + v));
                     const __m128 wu = _mm_set_ps1(u);
                     const __m128 wv = _mm_set_ps1(v);
 
-                    const uint32_t packedFirst = ((Struct_141019c00_norms*)(&((unsigned short*)norms)[off0]))->unk00;
+                    const uint32_t packedFirst = ((Struct_141019c00_norms*)(&((unsigned short*)norms)[off0]))->packedNormal;
                     const float firstNormalX = UnpackByte(packedFirst, 0), firstNormalY = UnpackByte(packedFirst, 8), firstNormalZ = UnpackByte(packedFirst, 16);
-                    const uint32_t packedSecond = ((Struct_141019c00_norms_b*)(&((unsigned short*)norms)[off1]))->unk00;
+                    const uint32_t packedSecond = ((Struct_141019c00_norms_b*)(&((unsigned short*)norms)[off1]))->packedNormal;
                     const float secondNormalX = UnpackByte(packedSecond, 0), b1 = UnpackByte(packedSecond, 8), b2 = UnpackByte(packedSecond, 16);
-                    const uint32_t packedThird = ((Struct_141019c00_norms_c*)(&((unsigned short*)norms)[off2]))->unk00;
+                    const uint32_t packedThird = ((Struct_141019c00_norms_c*)(&((unsigned short*)norms)[off2]))->packedNormal;
                     const float thirdNormalX = UnpackByte(packedThird, 0), c1 = UnpackByte(packedThird, 8), c2 = UnpackByte(packedThird, 16);
 
                     NiPoint3 firstNormal, n1, n2;
@@ -370,10 +370,10 @@ extern "C" bool sub_141019c00(const float* origin, const float* dir, Struct_1410
                     nz = 0.0f;
                 }
 
-                if (pick->unk0C == 1) {
-                    const float wx = (ny * geom->unk80 + nx * geom->unk7C) + nz * geom->unk84;
-                    const float wy = (ny * geom->unk8C + nx * geom->unk88) + nz * geom->unk90;
-                    const float wz = (ny * geom->unk98 + nx * geom->unk94) + nz * geom->unk9C;
+                if (pick->coordinateMode == 1) {
+                    const float wx = (ny * geom->rotateXY + nx * geom->rotateXX) + nz * geom->rotateXZ;
+                    const float wy = (ny * geom->rotateYY + nx * geom->rotateYX) + nz * geom->rotateYZ;
+                    const float wz = (ny * geom->rotateZY + nx * geom->rotateZX) + nz * geom->rotateZZ;
                     nx = wx;
                     ny = wy;
                     nz = wz;
@@ -387,8 +387,8 @@ extern "C" bool sub_141019c00(const float* origin, const float* dir, Struct_1410
                 rec->normal.z = g_HighProcessData_ctor_float_2;
             }
 
-            if (pick->unk00 == 1 && pick->unk04 == 1) {
-                if (geom->unk150 == 3)
+            if (pick->pickMode == 1 && pick->sortMode == 1) {
+                if (geom->geometryType == 3)
                     operator_delete_sized(pair, 0x10);
                 return true;
             }
@@ -396,7 +396,7 @@ extern "C" bool sub_141019c00(const float* origin, const float* dir, Struct_1410
     }
 
 cleanup: {
-    const uint8_t endType = geom->unk150;
+    const uint8_t endType = geom->geometryType;
     if (endType == 3)
         operator_delete_sized(pair, 0x10);
     else if (endType == 4)

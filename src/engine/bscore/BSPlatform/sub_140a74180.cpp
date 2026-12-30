@@ -11,7 +11,7 @@ namespace {
 // Struct_140a74180_unk00_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140a74180_unk00_b {
     unsigned char _pad_0[0x4];
-    int unk04;  // 04
+    int baseOffset;  // 04  src: GUESS (medium)
 };
 }
 
@@ -19,7 +19,7 @@ namespace {
 // Struct_140a74180_unk00: the fields this code uses; src: SHAPE (4 accesses, class not known)
 struct Struct_140a74180_unk00 {
     unsigned char _pad_0[0x4];
-    int unk04;  // 04
+    int baseOffset;  // 04  src: GUESS (medium)
 };
 }
 
@@ -27,7 +27,7 @@ namespace {
 // Struct_140a74180_stream_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140a74180_stream_b {
     unsigned char _pad_0[0x4];
-    int unk04;  // 04
+    int baseDisplacement;  // 04  src: GUESS (medium)
 };
 }
 
@@ -43,9 +43,9 @@ static_assert(sizeof(Struct_140a74180_stream_2) == 0x88, "Struct_140a74180_strea
 namespace {
 // Struct_140a74180_stream: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a74180_stream {
-    void* unk00;  // 00
+    void* vbtable;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    void* unk10;  // 10
+    void* fileBuffer;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x60];
     long long codecvtFacet;  // 78  src: GUESS (low)
     unsigned char _pad_80[0x1];
@@ -55,7 +55,7 @@ struct Struct_140a74180_stream {
     unsigned char _pad_8D[0x3];
     long long unk90;  // 90
     unsigned char _pad_98[0x18];
-    unsigned char unkB0[0x8];  // B0  src: SHAPE (embedded object: address only)
+    unsigned char iosBase[0x8];  // B0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a74180_stream) == 0xB8, "Struct_140a74180_stream layout");
 }
@@ -118,31 +118,31 @@ extern "C" __int64 sub_140a74180(Struct_140a74180_stream* stream /* src: GUESS (
     Locale locale;
     virtBaseFlag = 0;
     if (virtBase) {
-        stream->unk00 = str_Empty_9;
-        sub_10000000000000133(&stream->unkB0);
+        stream->vbtable = str_Empty_9;
+        sub_10000000000000133(&stream->iosBase);
         virtBaseFlag = 1;
     }
-    sub_1000000000000015c(stream, &stream->unk10, 0, 0, virtBaseFlag);
-    *(void**)(((Struct_140a74180_unk00*)stream->unk00)->unk04 + (char*)stream) = std_basic_ifstream_char_std_char_traits_char_vftable_at_b0;
-    ((Struct_140a74180_stream_b*)((char*)stream + ((Struct_140a74180_unk00_b*)stream->unk00)->unk04))[-1].unk04 = ((Struct_140a74180_unk00*)stream->unk00)->unk04 - 0xB0;
-    sub_10000000000000120(&stream->unk10);
-    stream->unk10 = std_basic_filebuf_char_std_char_traits_char_vftable;
+    sub_1000000000000015c(stream, &stream->fileBuffer, 0, 0, virtBaseFlag);
+    *(void**)(((Struct_140a74180_unk00*)stream->vbtable)->baseOffset + (char*)stream) = std_basic_ifstream_char_std_char_traits_char_vftable_at_b0;
+    ((Struct_140a74180_stream_b*)((char*)stream + ((Struct_140a74180_unk00_b*)stream->vbtable)->baseOffset))[-1].baseDisplacement = ((Struct_140a74180_unk00*)stream->vbtable)->baseOffset - 0xB0;
+    sub_10000000000000120(&stream->fileBuffer);
+    stream->fileBuffer = std_basic_filebuf_char_std_char_traits_char_vftable;
     stream->unk8C = 0;
     stream->unk81 = 0;
-    sub_10000000000000159(&stream->unk10);
+    sub_10000000000000159(&stream->fileBuffer);
     stream->unk90 = 0;
     *(long long*)((Struct_140a74180_stream_2*)stream)->unk84 = g_std_basic_ifstream_char_ctor_qword;
     stream->codecvtFacet = 0;
     void* fileHandle = std_Fiopen(name, mode | 1, prot);  // src: GUESS (medium) fopen-style open result
     if (fileHandle) {
-        basic_filebuf_ctor(&stream->unk10, fileHandle, 1);
-        Opaque_140a74180_loc* loc = (Opaque_140a74180_loc*)(sub_10000000000000153(&stream->unk10, &locale));  // src: GUESS (medium) locale from getloc
+        basic_filebuf_ctor(&stream->fileBuffer, fileHandle, 1);
+        Opaque_140a74180_loc* loc = (Opaque_140a74180_loc*)(sub_10000000000000153(&stream->fileBuffer, &locale));  // src: GUESS (medium) locale from getloc
         Opaque_140a74180_codecvtFacet* codecvtFacet = (Opaque_140a74180_codecvtFacet*)std_use_facet_std_codecvt_char_char_int(loc);  // src: GUESS (medium) codecvt facet from locale
         if (sub_1000000000000014e(codecvtFacet)) {
             stream->codecvtFacet = 0;
         } else {
             *(void**)&stream->codecvtFacet = codecvtFacet;
-            sub_10000000000000159(&stream->unk10);
+            sub_10000000000000159(&stream->fileBuffer);
         }
         if (locale.impl) {  // ~locale: releases its reference
             Struct_140a74180_facetRef* facetRef = (Struct_140a74180_facetRef*)((void* (*)(void*))((const StdLocaleFacet_vtbl*)(*(void***)locale.impl))->Decref)(locale.impl);  // src: GUESS (low); class: GUESS (confidence: medium) (read, not recorded)
@@ -150,7 +150,7 @@ extern "C" __int64 sub_140a74180(Struct_140a74180_stream* stream /* src: GUESS (
                 ((PolymorphicObject*)facetRef)->DeletingDtor(1);
         }
     } else {
-        sub_10000000000000130((char*)stream + ((Struct_140a74180_unk00*)stream->unk00)->unk04, 2, 0);
+        sub_10000000000000130((char*)stream + ((Struct_140a74180_unk00*)stream->vbtable)->baseOffset, 2, 0);
     }
     return (__int64)stream;
 }

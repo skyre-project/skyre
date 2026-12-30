@@ -12,7 +12,7 @@ namespace {
 // Struct_1411036d0_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411036d0_v6 {
     unsigned char _pad_0[0x768];
-    unsigned int unk768;  // 768
+    unsigned int allocationTag;  // 768  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1411036d0_v6) == 0x76C, "Struct_1411036d0_v6 layout");
 }
@@ -21,7 +21,7 @@ namespace {
 // Struct_1411036d0_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411036d0_a3 {
     unsigned char _pad_0[0x68];
-    float unk68;  // 68
+    float scale;  // 68  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411036d0_a3) == 0x6C, "Struct_1411036d0_a3 layout");
 }
@@ -30,7 +30,7 @@ namespace {
 // Struct_1411036d0_v10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411036d0_v10 {
     unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
+    unsigned short memorySize;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411036d0_v10) == 0xA, "Struct_1411036d0_v10 layout");
 }
@@ -45,11 +45,11 @@ struct Struct_1411036d0_v4 {
     unsigned char unk40[0x10];          // 40  src: SHAPE (embedded object: address only)
     unsigned char unk50[0x10];          // 50  src: SHAPE (embedded object: address only)
     unsigned char unk60[0x10];          // 60  src: SHAPE (embedded object: address only)
-    unsigned char unk70[0x10];          // 70  src: SHAPE (embedded object: address only)
+    unsigned char pivotA[0x10];          // 70  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char unk80[0x10];          // 80  src: SHAPE (embedded object: address only)
     unsigned char unk90[0x10];          // 90  src: SHAPE (embedded object: address only)
     unsigned char unkA0[0x10];          // A0  src: SHAPE (embedded object: address only)
-    unsigned char unkB0[0x8];           // B0  src: SHAPE (embedded object: address only)
+    unsigned char pivotB[0x8];           // B0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411036d0_v4) == 0xB8, "Struct_1411036d0_v4 layout");
 }
@@ -64,11 +64,11 @@ struct Struct_1411036d0_v8 {
     unsigned char unk40[0x10];          // 40  src: SHAPE (embedded object: address only)
     unsigned char unk50[0x10];          // 50  src: SHAPE (embedded object: address only)
     unsigned char unk60[0x10];          // 60  src: SHAPE (embedded object: address only)
-    unsigned char unk70[0x10];          // 70  src: SHAPE (embedded object: address only)
+    unsigned char pivotA[0x10];          // 70  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char unk80[0x10];          // 80  src: SHAPE (embedded object: address only)
     unsigned char unk90[0x10];          // 90  src: SHAPE (embedded object: address only)
     unsigned char unkA0[0x10];          // A0  src: SHAPE (embedded object: address only)
-    unsigned char unkB0[0x8];           // B0  src: SHAPE (embedded object: address only)
+    unsigned char pivotB[0x8];           // B0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411036d0_v8) == 0xB8, "Struct_1411036d0_v8 layout");
 }
@@ -90,13 +90,13 @@ struct TagScope {
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_1411036d0(hkPointToPathConstraintCinfo* self /* src: GUESS (medium) */, char* oldData /* src: GUESS (medium) */, Struct_1411036d0_a3* cloneOpts /* src: GUESS (medium) */) {
     Struct_1411036d0_v6* tlsBlock = (Struct_1411036d0_v6*)((void**)__readgsqword(0x58))[g_tls_index];
-    TagScope tag((unsigned*)&tlsBlock->unk768, 0x32);
+    TagScope tag((unsigned*)&tlsBlock->allocationTag, 0x32);
     Struct_1411036d0_v8* unk08 = (Struct_1411036d0_v8*)self->unk08;
     Struct_1411036d0_v4* pathConstraintData = (Struct_1411036d0_v4*)oldData;
     if (!oldData) {
         hkMemoryAllocator* allocator = (hkMemoryAllocator*)(*(void**)((char*)TlsGetValue(hkMemoryRouter_s_memoryRouter) + 0x58));
         Struct_1411036d0_v10* memory = (Struct_1411036d0_v10*)allocator->blockAlloc(0xC0);
-        memory->unk08 = 0xC0;
+        memory->memorySize = 0xC0;
         pathConstraintData = (Struct_1411036d0_v4*)hkpPointToPathConstraintData_ctor_73660(memory);
     }
     pathConstraintData->unk38 = unk08->unk38;
@@ -104,18 +104,18 @@ extern "C" void sub_1411036d0(hkPointToPathConstraintCinfo* self /* src: GUESS (
     _mm_storeu_ps((float*)&pathConstraintData->unk40, _mm_loadu_ps((float*)&unk08->unk40));
     _mm_storeu_ps((float*)&pathConstraintData->unk50, _mm_loadu_ps((float*)&unk08->unk50));
     _mm_storeu_ps((float*)&pathConstraintData->unk60, _mm_loadu_ps((float*)&unk08->unk60));
-    _mm_storeu_ps((float*)&pathConstraintData->unk70, _mm_loadu_ps((float*)&unk08->unk70));
+    _mm_storeu_ps((float*)&pathConstraintData->pivotA, _mm_loadu_ps((float*)&unk08->pivotA));
     _mm_storeu_ps((float*)&pathConstraintData->unk80, _mm_loadu_ps((float*)&unk08->unk80));
     _mm_storeu_ps((float*)&pathConstraintData->unk90, _mm_loadu_ps((float*)&unk08->unk90));
     _mm_storeu_ps((float*)&pathConstraintData->unkA0, _mm_loadu_ps((float*)&unk08->unkA0));
-    __m128 pivotVec = _mm_loadu_ps((float*)&unk08->unkB0);
-    _mm_storeu_ps((float*)&pathConstraintData->unkB0, pivotVec);
-    float f = cloneOpts->unk68;
+    __m128 pivotVec = _mm_loadu_ps((float*)&unk08->pivotB);
+    _mm_storeu_ps((float*)&pathConstraintData->pivotB, pivotVec);
+    float f = cloneOpts->scale;
     if (f != 1.0f) {
         __m128 x = _mm_set_ss(f);
         __m128 s = _mm_shuffle_ps(x, x, 0);
-        _mm_storeu_ps((float*)&pathConstraintData->unk70, _mm_mul_ps(_mm_loadu_ps((float*)&pathConstraintData->unk70), s));
-        _mm_storeu_ps((float*)&pathConstraintData->unkB0, _mm_mul_ps(pivotVec, s));
+        _mm_storeu_ps((float*)&pathConstraintData->pivotA, _mm_mul_ps(_mm_loadu_ps((float*)&pathConstraintData->pivotA), s));
+        _mm_storeu_ps((float*)&pathConstraintData->pivotB, _mm_mul_ps(pivotVec, s));
     }
     hkConstraintCinfo_CloneData(self, pathConstraintData, cloneOpts);
 }

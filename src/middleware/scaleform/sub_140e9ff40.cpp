@@ -10,7 +10,7 @@ namespace {
 // Struct_140e9ff40_page: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e9ff40_page {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char slotListHead[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e9ff40_page) == 0x10, "Struct_140e9ff40_page layout");
 }
@@ -21,9 +21,9 @@ struct Struct_140e9ff40_cur {
     unsigned char _pad_0[0x8];
     char* next;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x10];
-    char* unk20;  // 20
+    char* nextInBand;  // 20  src: GUESS (medium)
     unsigned char _pad_28[0x18];
-    short unk40;  // 40
+    short textureFlags;  // 40  src: GUESS (medium)
     unsigned char _pad_42[0x2];
     unsigned short blkSize;  // 44  src: GUESS (low)
     unsigned char _pad_46[0x2];
@@ -35,7 +35,7 @@ namespace {
 // Struct_140e9ff40_head: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e9ff40_head {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* firstSlot;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e9ff40_head) == 0x10, "Struct_140e9ff40_head layout");
 }
@@ -60,7 +60,7 @@ extern "C" long long sub_140e9ff40(GFxGlyphSlotQueue* self /* src: GUESS (medium
     unsigned int count = 0;
 
     while ((char*)cur != (char*)head) {
-        if ((int16_t)cur->unk40 >= 0) {
+        if ((int16_t)cur->textureFlags >= 0) {
             if (cur->blkSize >= glyphWidth) {
                 GFxGlyphSlotQueue_releaseSlot(self, (char*)cur);
                 return GFxGlyphSlotQueue_packGlyph_a0f60(self, glyphWidth, glyphHeight, (Struct_140ea0ae0*)cur);
@@ -82,9 +82,9 @@ extern "C" long long sub_140e9ff40(GFxGlyphSlotQueue* self /* src: GUESS (medium
             Struct_140e9ff40* page = (Struct_140e9ff40*)i->unk38;
             unsigned int acc = 0;
             cur = (Struct_140e9ff40_cur*)i;
-            char* pageEnd = (char*)((Struct_140e9ff40_page*)page)->unk08;
+            char* pageEnd = (char*)((Struct_140e9ff40_page*)page)->slotListHead;
             if ((char*)i != pageEnd) {
-                while ((int16_t)cur->unk40 >= 0) {
+                while ((int16_t)cur->textureFlags >= 0) {
                     if ((char*)cur != (char*)i) {
                         char* p = (char*)cur;
                         Struct_140e9ff40_n* n = (Struct_140e9ff40_n*)cur;
@@ -146,14 +146,14 @@ extern "C" long long sub_140e9ff40(GFxGlyphSlotQueue* self /* src: GUESS (medium
                         i->unk00->unk08 = i->unk08;
                         *(char**)i->unk08 = (char*)i->unk00;
 
-                        *(char**)&i->unk08 = head->unk08;
+                        *(char**)&i->unk08 = head->firstSlot;
                         *(char**)&i->unk00 = (char*)head;
-                        *(char**)head->unk08 = (char*)i;
-                        head->unk08 = (char*)i;
+                        *(char**)head->firstSlot = (char*)i;
+                        head->firstSlot = (char*)i;
 
                         return GFxGlyphSlotQueue_packGlyph_a0f60(self, glyphWidth, glyphHeight, i);
                     }
-                    cur = (Struct_140e9ff40_cur*)cur->unk20;
+                    cur = (Struct_140e9ff40_cur*)cur->nextInBand;
                     if ((char*)cur == pageEnd)
                         break;
                 }

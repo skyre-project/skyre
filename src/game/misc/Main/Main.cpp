@@ -73,7 +73,7 @@ namespace {
 // Struct_1406514e0_BSAudioManager_GetSingleton_ca610: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1406514e0_BSAudioManager_GetSingleton_ca610 {
     unsigned char _pad_0[0x174];
-    unsigned int unk174;  // 174
+    unsigned int asyncReadPriorityThreshold;  // 174  src: GUESS (low) (field of BSAudioManager)
 };
 }
 
@@ -142,7 +142,7 @@ namespace {
 // Struct_1406514e0_e: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406514e0_e {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1406514e0_e) == 0x18, "Struct_1406514e0_e layout");
 }
@@ -184,7 +184,7 @@ struct Struct_1406514e0_DAT_143436228 {
     char unk12C;                        // 12C
     char unk12D;                        // 12D
     unsigned char _pad_12E[0x22];
-    int unk150;  // 150
+    int renderMode;  // 150  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1406514e0_DAT_143436228) == 0x154, "Struct_1406514e0_DAT_143436228 layout");
 }
@@ -218,7 +218,7 @@ struct Struct_1406514e0_DAT_143436240 {
     unsigned char _pad_0[0xB9];
     char unkB9;  // B9
     unsigned char _pad_BA[0x96];
-    int unk150;  // 150
+    int renderMode;  // 150  src: GUESS (low)
     unsigned char _pad_154[0x24];
     char unk178;  // 178
     unsigned char _pad_179[0x3];
@@ -235,7 +235,7 @@ struct Struct_1406514e0_DAT_143436248 {
     char unk12C;                        // 12C
     char unk12D;                        // 12D
     unsigned char _pad_12E[0x22];
-    int unk150;  // 150
+    int renderMode;  // 150  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1406514e0_DAT_143436248) == 0x154, "Struct_1406514e0_DAT_143436248 layout");
 }
@@ -244,7 +244,7 @@ namespace {
 // Struct_1406514e0_DAT_143436250: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406514e0_DAT_143436250 {
     unsigned char _pad_0[0x150];
-    int unk150;  // 150
+    int renderMode;  // 150  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1406514e0_DAT_143436250) == 0x154, "Struct_1406514e0_DAT_143436250 layout");
 }
@@ -368,13 +368,13 @@ struct Struct_1406514e0_secondaryTaskQueue {
     void* unk00;                        // 00
     int unk08;                          // 08
     unsigned char _pad_C[0x4];
-    void* unk10;                        // 10
-    long long unk18;                    // 18
-    void* unk20;                        // 20
-    unsigned long long unk28;           // 28
-    int unk30;                          // 30
-    int unk34;                          // 34
-    void* unk38;                        // 38
+    void* heap;                        // 10  src: GUESS (medium)
+    long long head;                    // 18  src: GUESS (medium)
+    void* tail;                        // 20  src: GUESS (medium)
+    unsigned long long semaphore;           // 28  src: GUESS (medium)
+    int signalCount;                          // 30  src: GUESS (low)
+    int maxCount;                          // 34  src: GUESS (medium)
+    void* unpackFunc;                        // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406514e0_secondaryTaskQueue) == 0x40, "Struct_1406514e0_secondaryTaskQueue layout");
 }
@@ -1064,24 +1064,24 @@ Main* Main::Construct(long long hwnd /* src: GUESS (medium) */, long long hInsta
     ScrapHeap_ctor(&this->packedTaskHeap, Return0x4000000_3bce0(), 0x10000, "ScrapHeap PackedTask");
     taskQueue->unk08 = 0;
     taskQueue->unk00 = vtbl_141914118;
-    taskQueue->unk10 = &this->packedTaskHeap;
-    taskQueue->unk18 = 0;
-    taskQueue->unk20 = &taskQueue->unk18;
-    *(HANDLE*)&taskQueue->unk28 = CreateSemaphoreA(0, 0, 0x64, 0);
-    taskQueue->unk30 = 0;
-    taskQueue->unk34 = 0x64;
-    taskQueue->unk38 = (void*)TaskQueueInterface_TaskUnpackFunc;
+    taskQueue->heap = &this->packedTaskHeap;
+    taskQueue->head = 0;
+    taskQueue->tail = &taskQueue->head;
+    *(HANDLE*)&taskQueue->semaphore = CreateSemaphoreA(0, 0, 0x64, 0);
+    taskQueue->signalCount = 0;
+    taskQueue->maxCount = 0x64;
+    taskQueue->unpackFunc = (void*)TaskQueueInterface_TaskUnpackFunc;
     Struct_1406514e0_secondaryTaskQueue* secondaryTaskQueue = (Struct_1406514e0_secondaryTaskQueue*)&this->secondaryTaskQueue;  // src: GUESS (medium)
     ScrapHeap_ctor(&this->secondaryPackedTaskHeap, Return0x4000000_3bce0(), 0x10000, "ScrapHeap SecondaryPackedTask");
     secondaryTaskQueue->unk08 = 0;
     secondaryTaskQueue->unk00 = vtbl_141914118;
-    secondaryTaskQueue->unk10 = &this->secondaryPackedTaskHeap;
-    secondaryTaskQueue->unk18 = 0;
-    secondaryTaskQueue->unk20 = &secondaryTaskQueue->unk18;
-    *(HANDLE*)&secondaryTaskQueue->unk28 = CreateSemaphoreA(0, 0, 0x64, 0);
-    secondaryTaskQueue->unk30 = 0;
-    secondaryTaskQueue->unk34 = 0x64;
-    secondaryTaskQueue->unk38 = (void*)TaskQueueInterface_TaskUnpackFunc;
+    secondaryTaskQueue->heap = &this->secondaryPackedTaskHeap;
+    secondaryTaskQueue->head = 0;
+    secondaryTaskQueue->tail = &secondaryTaskQueue->head;
+    *(HANDLE*)&secondaryTaskQueue->semaphore = CreateSemaphoreA(0, 0, 0x64, 0);
+    secondaryTaskQueue->signalCount = 0;
+    secondaryTaskQueue->maxCount = 0x64;
+    secondaryTaskQueue->unpackFunc = (void*)TaskQueueInterface_TaskUnpackFunc;
     *(long long*)&this->saveDataBackgroundImages[0].size = 0;
     this->saveDataBackgroundImages[0].height = 0;
     this->saveDataBackgroundImages[0].buffer = nullptr;
@@ -1113,8 +1113,8 @@ Main* Main::Construct(long long hwnd /* src: GUESS (medium) */, long long hInsta
     ((Struct_1406514e0_DAT_143436260*)g_Main_ctor_pNiRefObject)->unk148 = 0;
     RefSwap(g_pRefObj_10, NewObj180(0x63));
     ((Struct_1406514e0_DAT_143436230*)g_pBSShaderAccumulator_3)->unk178 = 1;
-    ((Struct_1406514e0_DAT_143436228*)g_pBSShaderAccumulator_2)->unk150 = 0xC;
-    ((Struct_1406514e0_DAT_143436228*)g_pRefObj_10)->unk150 = 0x10;
+    ((Struct_1406514e0_DAT_143436228*)g_pBSShaderAccumulator_2)->renderMode = 0xC;
+    ((Struct_1406514e0_DAT_143436228*)g_pRefObj_10)->renderMode = 0x10;
     ((Struct_1406514e0_DAT_143436228*)g_pRefObj_10)->unk12C = 0;
     ((Struct_1406514e0_DAT_143436228*)g_pRefObj_10)->unk12D = 0;
     ((Struct_1406514e0_DAT_143436228*)g_pBSShaderAccumulator_2)->unk12C = 0;
@@ -1137,7 +1137,7 @@ Main* Main::Construct(long long hwnd /* src: GUESS (medium) */, long long hInsta
             if (idx != 0xFFFFFFFFu) {
                 Struct_1406514e0_e* e = &((Struct_1406514e0_e*)g_BSCullingProcess_GatherRenderableRoots_BSTArrayHeapAllocator)[idx];
                 BSTArrayHeapAllocator_ctor(e);
-                BSTArrayBase_ctor(&e->unk10);
+                BSTArrayBase_ctor(&e->count);
             }
         }
     }
@@ -1153,16 +1153,16 @@ Main* Main::Construct(long long hwnd /* src: GUESS (medium) */, long long hInsta
     ((Struct_1406514e0_DAT_143436230*)g_pBSShaderAccumulator_3)->unk160 = 0xFFFF;
 
     RefSwap(g_pBSShaderAccumulator_4, NewObj180(0x63));
-    ((Struct_1406514e0_DAT_143436240*)g_pBSShaderAccumulator_4)->unk150 = 0x16;
+    ((Struct_1406514e0_DAT_143436240*)g_pBSShaderAccumulator_4)->renderMode = 0x16;
     ((Struct_1406514e0_DAT_143436240*)g_pBSShaderAccumulator_4)->unkB9 = 1;
     ((Struct_1406514e0_DAT_143436240*)g_pBSShaderAccumulator_4)->unk178 = 1;
     RefSwap(g_pBSShaderAccumulator_5, NewObj180(0x63));
-    ((Struct_1406514e0_DAT_143436248*)g_pBSShaderAccumulator_5)->unk150 = 0xC;
+    ((Struct_1406514e0_DAT_143436248*)g_pBSShaderAccumulator_5)->renderMode = 0xC;
     ((Struct_1406514e0_DAT_143436248*)g_pBSShaderAccumulator_5)->unkB9 = 1;
     ((Struct_1406514e0_DAT_143436248*)g_pBSShaderAccumulator_5)->unk12C = 0;
     ((Struct_1406514e0_DAT_143436248*)g_pBSShaderAccumulator_5)->unk12D = 0;
     RefSwap(g_pBSShaderAccumulator_6, NewObj180(0x64));
-    ((Struct_1406514e0_DAT_143436250*)g_pBSShaderAccumulator_6)->unk150 = 0x17;
+    ((Struct_1406514e0_DAT_143436250*)g_pBSShaderAccumulator_6)->renderMode = 0x17;
     RefSwap(g_pBSShaderAccumulator_7, NewObj180(0x63));
     this->isDrawingFrozenWorld = 0;
     {
@@ -1301,7 +1301,7 @@ Main* Main::Construct(long long hwnd /* src: GUESS (medium) */, long long hInsta
         unsigned lim = uAsyncReadPriorityThreshold_Audio;
         unsigned v = 0xFF;
         if (lim < v) v = lim;
-        ((Struct_1406514e0_BSAudioManager_GetSingleton_ca610*)(BSAudioManager_GetSingleton_ca610()))->unk174 = v;
+        ((Struct_1406514e0_BSAudioManager_GetSingleton_ca610*)(BSAudioManager_GetSingleton_ca610()))->asyncReadPriorityThreshold = v;
         BSFixedString_Release((clib::BSFixedString*)&cfg.str103);
         BSFixedString_Release((clib::BSFixedString*)&cfg);
     }

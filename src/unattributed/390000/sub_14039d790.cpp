@@ -7,7 +7,7 @@ namespace {
 struct Struct_14039d790_rhs {
     unsigned char unk00;  // 00
     unsigned char _pad_1[0x7];
-    void* unk08;  // 08
+    void* name;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
     unsigned short unk18;               // 18
     unsigned short unk1A;               // 1A
@@ -26,15 +26,15 @@ extern "C" char DAT_141b58020[];
 extern "C" __declspec(dllimport) int __cdecl _stricmp(const char*, const char*);
 
 extern "C" bool sub_14039d790(Struct_14039d790_rhs* lhs /* src: GUESS (medium) */, Struct_14039d790_rhs* rhs /* src: GUESS (medium) */) {
-    const char* rhsName = (const char*)rhs->unk08;  // src: GUESS (medium)
+    const char* rhsName = (const char*)rhs->name;  // src: GUESS (medium)
     const char* lhsName = str_Empty_19;  // src: GUESS (medium)  // default name when lhs has none
     const char* rhsNameOrDefault = str_Empty_19;  // src: GUESS (medium)  // default name when rhs has none
     bool namesEqual;  // src: GUESS (high)
     if (rhsName)
         rhsNameOrDefault = rhsName;
-    long long lhsNameRaw = (long long)lhs->unk08;  // src: GUESS (low)
+    long long lhsNameRaw = (long long)lhs->name;  // src: GUESS (low)
     if (lhsNameRaw)
-        lhsName = (const char*)lhs->unk08;
+        lhsName = (const char*)lhs->name;
     if (rhsNameOrDefault)
         namesEqual = _stricmp(lhsName, rhsNameOrDefault) == 0;
     else

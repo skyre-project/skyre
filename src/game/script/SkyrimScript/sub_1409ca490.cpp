@@ -9,7 +9,7 @@ namespace {
 // Struct_1409ca490_candidate: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409ca490_candidate {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409ca490_candidate) == 0x18, "Struct_1409ca490_candidate layout");
 }
@@ -18,7 +18,7 @@ namespace {
 // Struct_1409ca490_it: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409ca490_it {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409ca490_it) == 0x18, "Struct_1409ca490_it layout");
 }
@@ -35,10 +35,10 @@ static_assert(sizeof(Struct_1409ca490_prev) == 0x18, "Struct_1409ca490_prev layo
 namespace {
 // Struct_1409ca490_bucket: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409ca490_bucket {
-    unsigned int unk00;  // 00
+    unsigned int key;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* mappedRef;                        // 08  src: GUESS (medium)
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409ca490_bucket) == 0x18, "Struct_1409ca490_bucket layout");
 }
@@ -46,9 +46,9 @@ static_assert(sizeof(Struct_1409ca490_bucket) == 0x18, "Struct_1409ca490_bucket 
 namespace {
 // Struct_1409ca490_oldVal: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409ca490_oldVal {
-    long unk00;  // 00
+    long refCount;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char events[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409ca490_oldVal) == 0x10, "Struct_1409ca490_oldVal layout");
 }
@@ -61,9 +61,9 @@ struct Struct_1409ca490_node;
 namespace {
 // Struct_1409ca490_freeNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409ca490_freeNode {
-    unsigned int unk00;  // 00
+    unsigned int key;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    void* unk08;                        // 08
+    void* mappedRef;                        // 08  src: GUESS (medium)
     Struct_1409ca490_freeNode* next;   // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409ca490_freeNode) == 0x18, "Struct_1409ca490_freeNode layout");
@@ -72,9 +72,9 @@ static_assert(sizeof(Struct_1409ca490_freeNode) == 0x18, "Struct_1409ca490_freeN
 namespace {
 // Struct_1409ca490_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409ca490_node {
-    unsigned int unk00;  // 00
+    unsigned int key;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    void* unk08;                        // 08
+    void* mappedRef;                        // 08  src: GUESS (medium)
     Struct_1409ca490_node* next;       // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409ca490_node) == 0x18, "Struct_1409ca490_node layout");
@@ -98,19 +98,19 @@ top:
     }
     int mask = table->capacity - 1;  // src: GUESS (medium)
     Struct_1409ca490_bucket* bucket = (Struct_1409ca490_bucket*)(buckets + 0x18ULL * (hash & (unsigned)mask));  // src: GUESS (medium)
-    if (bucket->unk10) {
+    if (bucket->next) {
         Struct_1409ca490_node* node = (Struct_1409ca490_node*)(buckets + 0x18ULL * (hash & (unsigned)(table->capacity - 1)));  // src: GUESS (medium)
         do {
-            if (node->unk00 == *keyPtr) {
+            if (node->key == *keyPtr) {
                 volatile long* newVal = *valuePtr;  // src: GUESS (medium)
-                volatile Struct_1409ca490_oldVal* oldVal = (Struct_1409ca490_oldVal*)node->unk08;  // src: GUESS (medium)
-                if (*valuePtr != &oldVal->unk00) {
+                volatile Struct_1409ca490_oldVal* oldVal = (Struct_1409ca490_oldVal*)node->mappedRef;  // src: GUESS (medium)
+                if (*valuePtr != &oldVal->refCount) {
                     if (newVal)
                         _InterlockedIncrement(newVal);
-                    *(volatile long**)&node->unk08 = newVal;
-                    if (oldVal && !_InterlockedDecrement(&oldVal->unk00)) {
-                        BSTArray_dtor_cac50((char*)&oldVal->unk08);
-                        operator_delete_sized((void*)&oldVal->unk00, 0x20);
+                    *(volatile long**)&node->mappedRef = newVal;
+                    if (oldVal && !_InterlockedDecrement(&oldVal->refCount)) {
+                        BSTArray_dtor_cac50((char*)&oldVal->events);
+                        operator_delete_sized((void*)&oldVal->refCount, 0x20);
                     }
                 }
                 return 1;
@@ -130,43 +130,43 @@ top:
             freeIdx = mask & (freeIdx - 1);
             table->good = freeIdx;
             candidate = (Struct_1409ca490_candidate*)(buckets + 0x18ULL * freeIdx);
-            if (candidate->unk10)
+            if (candidate->next)
                 candidate = (Struct_1409ca490_candidate*)freeNode;
             freeNode = (Struct_1409ca490_freeNode*)candidate;
         } while (!candidate);
         table->free = freeCount - 1;
         unsigned keyBuf[14];  // src: GUESS (low)
-        BSCRC32_CRC_4Bytes(keyBuf, bucket->unk00);
+        BSCRC32_CRC_4Bytes(keyBuf, bucket->key);
         Struct_1409ca490_prev* prev = (Struct_1409ca490_prev*)(buckets + 0x18ULL * (keyBuf[0] & (unsigned)(table->capacity - 1)));  // src: GUESS (medium)
         if ((char*)bucket == (char*)prev) {
-            Struct_1409ca490_freeNode* next = (Struct_1409ca490_freeNode*)bucket->unk10;  // src: GUESS (medium)
-            freeNode->unk00 = *keyPtr;
-            *(volatile long**)&freeNode->unk08 = *valuePtr;
+            Struct_1409ca490_freeNode* next = (Struct_1409ca490_freeNode*)bucket->next;  // src: GUESS (medium)
+            freeNode->key = *keyPtr;
+            *(volatile long**)&freeNode->mappedRef = *valuePtr;
             if (*valuePtr)
                 _InterlockedIncrement(*valuePtr);
             freeNode->next = next;
-            bucket->unk10 = freeNode;
+            bucket->next = freeNode;
         } else {
             Struct_1409ca490_it* it;  // src: GUESS (low)
-            for (it = (Struct_1409ca490_it*)prev->freeNode; (char*)it != (char*)bucket; it = (Struct_1409ca490_it*)it->unk10)
+            for (it = (Struct_1409ca490_it*)prev->freeNode; (char*)it != (char*)bucket; it = (Struct_1409ca490_it*)it->next)
                 prev = (Struct_1409ca490_prev*)it;
             *(__m128i*)freeNode = *(__m128i*)bucket;
-            *(void**)&freeNode->next = bucket->unk10;
+            *(void**)&freeNode->next = bucket->next;
             prev->freeNode = (char*)freeNode;
             char* head = (char*)table->sentinel;  // src: GUESS (medium)
-            bucket->unk00 = *keyPtr;
-            *(volatile long**)&bucket->unk08 = *valuePtr;
+            bucket->key = *keyPtr;
+            *(volatile long**)&bucket->mappedRef = *valuePtr;
             if (*valuePtr)
                 _InterlockedIncrement(*valuePtr);
-            bucket->unk10 = head;
+            bucket->next = head;
         }
     } else {
         char* head = (char*)table->sentinel;  // src: GUESS (medium)
-        bucket->unk00 = *keyPtr;
-        *(volatile long**)&bucket->unk08 = *valuePtr;
+        bucket->key = *keyPtr;
+        *(volatile long**)&bucket->mappedRef = *valuePtr;
         if (*valuePtr)
             _InterlockedIncrement(*valuePtr);
-        bucket->unk10 = head;
+        bucket->next = head;
         --*(int*)&table->free;
     }
     return 1;

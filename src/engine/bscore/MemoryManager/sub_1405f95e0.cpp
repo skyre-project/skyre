@@ -9,7 +9,7 @@ namespace {
 // Struct_1405f95e0_queue: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405f95e0_queue {
     unsigned char _pad_0[0x48];
-    unsigned char unk48[0x8];  // 48  src: SHAPE (embedded object: address only)
+    unsigned char responseQueue[0x8];  // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405f95e0_queue) == 0x50, "Struct_1405f95e0_queue layout");
 }
@@ -20,7 +20,7 @@ struct Opaque_1405f95e0_payload;
 namespace {
 // Struct_1405f95e0_request: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405f95e0_request {
-    int unk00;  // 00
+    int requestId;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];
     void* name;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
@@ -35,11 +35,11 @@ namespace {
 // Struct_1405f95e0_response: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405f95e0_response {
     void* unk00;                        // 00
-    int unk08;                          // 08
-    int unk0C;                          // 0C
-    int unk10;                          // 10
+    int useCount;                          // 08  src: GUESS (medium)
+    int weakCount;                          // 0C  src: GUESS (medium)
+    int requestId;                          // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
-    unsigned long long unk18;           // 18
+    unsigned long long name;           // 18  src: GUESS (medium)
     int unk20;                          // 20
     unsigned char _pad_24[0x4];
     int responseType;  // 28  src: GUESS (low)
@@ -49,7 +49,7 @@ struct Struct_1405f95e0_response {
     unsigned long long unk38;           // 38
     int unk40;                          // 40
     unsigned char _pad_44[0x4];
-    unsigned char unk48[0x1];  // 48 only its address is used: extent unknown
+    unsigned char userContent[0x1];  // 48 only its address is used: extent unknown  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405f95e0_response) == 0x50, "Struct_1405f95e0_response layout");
 }
@@ -100,22 +100,22 @@ extern "C" void sub_1405f95e0(Struct_1405f95e0_queue* queue /* src: GUESS (mediu
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     Struct_1405f95e0_response* response = (Struct_1405f95e0_response*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x2F0ULL, 0, false);  // src: GUESS (medium)
     if (response) {
-        response->unk08 = 1;
-        response->unk0C = 1;
+        response->useCount = 1;
+        response->weakCount = 1;
         response->unk00 = std_Ref_count_obj_BNETRequester_CreationRequestResponse_vftable;
-        response->unk10 = request->unk00;
-        response->unk18 = 0;
+        response->requestId = request->requestId;
+        response->name = 0;
         response->unk20 = 0;
-        BSString_Set_0d710(&response->unk18, name, 0);
+        BSString_Set_0d710(&response->name, name, 0);
         response->responseType = responseType;
         response->unk38 = 0;
         response->unk40 = 0;
-        BSPlatform_BSUserContent_ctor_84ba0(&response->unk48, payload);
+        BSPlatform_BSUserContent_ctor_84ba0(&response->userContent, payload);
     } else {
         response = 0;
     }
     Hold hold(((char*)response));  // src: GUESS (high) releases the reference on scope exit
-    char* responseBody = (char*)&response->unk10;  // src: GUESS (low)
+    char* responseBody = (char*)&response->requestId;  // src: GUESS (low)
     response->unk30 = request->unk18;
     response->unk34 = request->unk1C;
     if (request->defaultName)
@@ -125,10 +125,10 @@ extern "C" void sub_1405f95e0(Struct_1405f95e0_queue* queue /* src: GUESS (mediu
     pair.a = 0;
     pair.b = 0;
     if (response) {
-        _InterlockedIncrement((volatile long*)&response->unk08);
-        responseBody = (char*)&response->unk10;
+        _InterlockedIncrement((volatile long*)&response->useCount);
+        responseBody = (char*)&response->requestId;
     }
     pair.a = responseBody;
     pair.b = response;
-    BNETRequester_QueueResponse(&queue->unk48, &pair);
+    BNETRequester_QueueResponse(&queue->responseQueue, &pair);
 }

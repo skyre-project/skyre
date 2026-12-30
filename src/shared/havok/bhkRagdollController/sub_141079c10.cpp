@@ -14,9 +14,9 @@ struct Struct_141079c10_node;
 namespace {
 // Struct_141079c10_freeSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141079c10_freeSlot {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
-    Struct_141079c10_freeSlot* unk10;   // 10
+    void* key;                        // 00  src: GUESS (medium)
+    void* refObject;                        // 08  src: GUESS (medium)
+    Struct_141079c10_freeSlot* next;   // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141079c10_freeSlot) == 0x18, "Struct_141079c10_freeSlot layout");
 }
@@ -24,9 +24,9 @@ static_assert(sizeof(Struct_141079c10_freeSlot) == 0x18, "Struct_141079c10_freeS
 namespace {
 // Struct_141079c10_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141079c10_node {
-    void* unk00;                        // 00
+    void* key;                        // 00  src: GUESS (medium)
     void* ref;                        // 08  src: GUESS (low)
-    Struct_141079c10_node* unk10;       // 10
+    Struct_141079c10_node* next;       // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141079c10_node) == 0x18, "Struct_141079c10_node layout");
 }
@@ -66,10 +66,10 @@ top:
     mask = table->capacity - 1;
     bucketIdx = (size_t)mask & hash;
     head = (Struct_141079c10_freeSlot*)(buckets + bucketIdx);
-    if (head->unk10) {
+    if (head->next) {
         node = buckets + ((u64)mask & hash);
         do {
-            if ((char*)node->unk00 == *key) {
+            if ((char*)node->key == *key) {
                 // same key found: swap in the new refcounted value
                 oldRef = (NiRefObject*)node->ref;
                 newRef2 = *value;
@@ -82,7 +82,7 @@ top:
                 }
                 return 1;
             }
-            node = node->unk10;
+            node = node->next;
         } while (node != (Struct_141079c10_node*)table->sentinel);
         {
             // free-list bookkeeping: find a free bucket below the mask
@@ -95,51 +95,51 @@ top:
                 probe = (probe - 1) & mask;
                 table->good = probe;
                 cand = buckets + (u64)probe;
-                if (cand->unk10)
+                if (cand->next)
                     cand = (Struct_141079c10_node*)freeSlot;
                 freeSlot = (Struct_141079c10_freeSlot*)cand;
             } while (!cand);
             table->free = freeCount - 1;
         }
-        BSCRC32_GenerateCRC_e2240(&hashOld, (char*)head->unk00, 0);
+        BSCRC32_GenerateCRC_e2240(&hashOld, (char*)head->key, 0);
         homeChain = buckets + (u64)((u64)hashOld & (u64)(table->capacity - 1));
         if ((Struct_141079c10_node*)head == homeChain) {
             // home bucket is its own chain head: link the new node right after it
-            nextNode = (Struct_141079c10_node*)head->unk10;
-            freeSlot->unk00 = *key;
-            freeSlot->unk08 = *value;
+            nextNode = (Struct_141079c10_node*)head->next;
+            freeSlot->key = *key;
+            freeSlot->refObject = *value;
             newRef = *value;
             if (newRef)
                 _InterlockedIncrement((volatile long*)&newRef->_refCount);
-            freeSlot->unk08 = newRef;
-            *(Struct_141079c10_node**)&freeSlot->unk10 = nextNode;
-            head->unk10 = freeSlot;
+            freeSlot->refObject = newRef;
+            *(Struct_141079c10_node**)&freeSlot->next = nextNode;
+            head->next = freeSlot;
         } else {
             // home bucket is occupied by a foreign chain: move the occupant to the free slot
-            for (prev = homeChain->unk10; prev != (Struct_141079c10_node*)head; prev = prev->unk10)
+            for (prev = homeChain->next; prev != (Struct_141079c10_node*)head; prev = prev->next)
                 homeChain = prev;
             *(__m128i*)freeSlot = *(__m128i*)head;
-            freeSlot->unk10 = head->unk10;
-            homeChain->unk10 = (Struct_141079c10_node*)freeSlot;
+            freeSlot->next = head->next;
+            homeChain->next = (Struct_141079c10_node*)freeSlot;
             sentinel = (Struct_141079c10_node*)table->sentinel;
-            head->unk00 = *key;
-            head->unk08 = *value;
+            head->key = *key;
+            head->refObject = *value;
             ref = *value;
             if (ref)
                 _InterlockedIncrement((volatile long*)&ref->_refCount);
-            head->unk08 = ref;
-            *(Struct_141079c10_node**)&head->unk10 = sentinel;
+            head->refObject = ref;
+            *(Struct_141079c10_node**)&head->next = sentinel;
         }
     } else {
         // empty home bucket: fill it directly
         nextHead = (Struct_141079c10_node*)table->sentinel;
-        head->unk00 = *key;
-        head->unk08 = *value;
+        head->key = *key;
+        head->refObject = *value;
         refB = *value;
         if (refB)
             _InterlockedIncrement((volatile long*)&refB->_refCount);
-        head->unk08 = refB;
-        *(Struct_141079c10_node**)&head->unk10 = nextHead;
+        head->refObject = refB;
+        *(Struct_141079c10_node**)&head->next = nextHead;
         --*(int*)&table->free;
     }
     return 1;

@@ -28,10 +28,10 @@ struct Struct_140604de0_self {
     int unk54;                          // 54
     unsigned char unk58[0x10];          // 58
     unsigned char unk68[0x10];          // 68
-    unsigned long long unk78;           // 78
+    unsigned long long firstName;           // 78  src: GUESS (medium)
     unsigned int unk80;                 // 80
     unsigned char _pad_84[0x4];
-    unsigned long long unk88;           // 88
+    unsigned long long secondName;           // 88  src: GUESS (medium)
     unsigned int unk90;                 // 90
     unsigned char _pad_94[0x4];
 };
@@ -65,12 +65,12 @@ extern "C" char* sub_140604de0(Struct_140604de0_self* self /* src: GUESS (medium
     BSPlatform_ContentId_ctor_5ac80(self);
     BSPlatform_ContentId_ctor_5ac80(&self->unk28);
     BSPlatform_ContentId_ctor_5ac80(&self->unk50);
-    self->unk78 = 0;
+    self->firstName = 0;
     self->unk80 = 0;
-    BSString_Set_0d710(&self->unk78, nameA, 0);
-    self->unk88 = 0;
+    BSString_Set_0d710(&self->firstName, nameA, 0);
+    self->secondName = 0;
     self->unk90 = 0;
-    BSString_Set_0d710(&self->unk88, nameB, 0);
+    BSString_Set_0d710(&self->secondName, nameB, 0);
     BSPlatform_ContentId_ContentId_FromPath(&tmp, objA);
     self->unk00 = tmp.x;
     self->unk04 = tmp.y;

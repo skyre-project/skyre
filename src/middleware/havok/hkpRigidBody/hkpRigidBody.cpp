@@ -18,37 +18,37 @@ namespace {
 // Struct_140b4c880_a1: the fields this code uses; src: SHAPE (25 accesses, class not known)
 struct Struct_140b4c880_a1 {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    void* unk10;                        // 10
-    signed char unk18;                  // 18
+    void* shape;                        // 08  src: GUESS (medium)
+    void* localFrame;                        // 10  src: GUESS (medium)
+    signed char collisionResponse;                  // 18  src: GUESS (medium)
     unsigned char _pad_19[0x1];
-    short unk1A;  // 1A
+    short contactPointCallbackDelay;  // 1A  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
-    unsigned char unk20[0x10];  // +20
-    unsigned char unk30[0x10];  // +30
-    unsigned char unk40[0x10];  // +40
-    unsigned char unk50[0x10];  // +50
-    unsigned char unk60[0x30];  // +60
-    unsigned char unk90[0x10];  // +90
-    float unkA0;                        // A0
+    unsigned char position[0x10];  // +20  src: GUESS (medium)
+    unsigned char rotation[0x10];  // +30  src: GUESS (medium)
+    unsigned char linearVelocity[0x10];  // +40  src: GUESS (medium)
+    unsigned char angularVelocity[0x10];  // +50  src: GUESS (medium)
+    unsigned char inertiaTensor[0x30];  // +60  src: GUESS (medium)
+    unsigned char centerOfMass[0x10];  // +90  src: GUESS (low)
+    float mass;                        // A0  src: GUESS (medium)
     float unkA4;                        // A4
     float unkA8;                        // A8
     float unkAC;                        // AC
     unsigned char _pad_B0[0x2];
     short unkB2;                        // B2
-    unsigned int unkB4;                 // B4
-    float unkB8;                        // B8
-    unsigned int unkBC;                 // BC
-    float unkC0;                        // C0
-    float unkC4;                        // C4
-    float unkC8;                        // C8
-    signed char unkCC;                  // CC
-    signed char unkCD;                  // CD
-    signed char unkCE;                  // CE
-    signed char unkCF;                  // CF
-    signed char unkD0;                  // D0
-    signed char unkD1;                  // D1
-    signed char unkD2;                  // D2
+    unsigned int friction;                 // B4  src: GUESS (medium)
+    float rollingFriction;                        // B8  src: GUESS (medium)
+    unsigned int restitution;                 // BC  src: GUESS (medium)
+    float linearDamping;                        // C0  src: GUESS (low)
+    float angularDamping;                        // C4  src: GUESS (low)
+    float allowedPenetrationDepth;                        // C8  src: GUESS (medium)
+    signed char motionType;                  // CC  src: GUESS (medium)
+    signed char enableDeactivation;                  // CD  src: GUESS (medium)
+    signed char solverDeactivation;                  // CE  src: GUESS (low)
+    signed char qualityType;                  // CF  src: GUESS (medium)
+    signed char autoRemoveLevel;                  // D0  src: GUESS (medium)
+    signed char responseModifierFlags;                  // D1  src: GUESS (medium)
+    signed char numShapeKeys;                  // D2  src: GUESS (medium)
 };
 }
 
@@ -64,8 +64,8 @@ namespace {
 // Struct_140b4c880_m: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b4c880_m {
     unsigned char _pad_0[0xCA];
-    unsigned char unkCA[0x1];           // CA  src: SHAPE (embedded object: address only)
-    unsigned char unkCB[0x5];           // CB  src: SHAPE (embedded object: address only)
+    unsigned char linearDamping[0x1];           // CA  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char angularDamping[0x5];           // CB  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140b4c880_m) == 0xD0, "Struct_140b4c880_m layout");
 }
@@ -186,41 +186,41 @@ static_assert(sizeof(Struct_140b4d460_a1) == 0x280, "Struct_140b4d460_a1 layout"
 // remaining cinfo fields.
 char* hkpRigidBody::ctor(char* info) {
     SKD_FN(140b4c880);
-    hkpEntity_ctor_4b7c0((char*)this, ((Struct_140b4c880_a1*)info)->unk08);
+    hkpEntity_ctor_4b7c0((char*)this, ((Struct_140b4c880_a1*)info)->shape);
     F_(void*, (char*)this, 0) = vtbl_1419ebbe8;
-    (*(char*)&(*(clib::hkpMaterial*)&this->material).responseType) = *(char*)&((Struct_140b4c880_a1*)info)->unk18;
-    (*(short*)&this->contactPointCallbackDelay) = ((Struct_140b4c880_a1*)info)->unk1A;
+    (*(char*)&(*(clib::hkpMaterial*)&this->material).responseType) = *(char*)&((Struct_140b4c880_a1*)info)->collisionResponse;
+    (*(short*)&this->contactPointCallbackDelay) = ((Struct_140b4c880_a1*)info)->contactPointCallbackDelay;
     (*(unsigned*)&this->collidable.broadPhaseHandle.collisionFilterInfo) = F_(unsigned, info, 0);
-    void* lf = ((Struct_140b4c880_a1*)info)->unk10;
+    void* lf = ((Struct_140b4c880_a1*)info)->localFrame;
     if (lf) hkReferencedObject_AddReference(lf);
     if (this->localFrame) hkReferencedObject_RemoveReference(this->localFrame);
     this->localFrame = (hkLocalFrame*)lf;
-    char mt = *(char*)&((Struct_140b4c880_a1*)info)->unkCC;
+    char mt = *(char*)&((Struct_140b4c880_a1*)info)->motionType;
     if (mt == 5) {
         hkpMaxSizeMotion* p = &this->motion;
-        Struct_140b4c880_m* m = (Struct_140b4c880_m*)(p ? (char*)hkpFixedRigidMotion_ctor_68f30(p, (char*)&((Struct_140b4c880_a1*)info)->unk20[0], (char*)&((Struct_140b4c880_a1*)info)->unk30[0]) : 0);
-        QuantizeFloatToByte((char*)&m->unkCA, (char*)&((Struct_140b4c880_a1*)info)->unkC0);
-        QuantizeFloatToByte((char*)&m->unkCB, (char*)&((Struct_140b4c880_a1*)info)->unkC4);
+        Struct_140b4c880_m* m = (Struct_140b4c880_m*)(p ? (char*)hkpFixedRigidMotion_ctor_68f30(p, (char*)&((Struct_140b4c880_a1*)info)->position[0], (char*)&((Struct_140b4c880_a1*)info)->rotation[0]) : 0);
+        QuantizeFloatToByte((char*)&m->linearDamping, (char*)&((Struct_140b4c880_a1*)info)->linearDamping);
+        QuantizeFloatToByte((char*)&m->angularDamping, (char*)&((Struct_140b4c880_a1*)info)->angularDamping);
         sub_140b4f640(m, 1);
         (this->collidable.motion) = (char*)&this->motion.motionState.transform.rotation.col0.x;
-        float mv = ((Struct_140b4c880_a1*)info)->unkC8;
+        float mv = ((Struct_140b4c880_a1*)info)->allowedPenetrationDepth;
         if (mv > 0.0f)
             (this->collidable.allowedPenetrationDepth) = mv;
         else
             (*(unsigned*)&this->collidable.allowedPenetrationDepth) = 0x7f7fffee;
     } else {
         void** motion = (void**)&this->motion;
-        hkpRigidBody_createDynamicRigidMotion(mt, (char*)&((Struct_140b4c880_a1*)info)->unk20[0], (char*)&((Struct_140b4c880_a1*)info)->unk30[0], ((Struct_140b4c880_a1*)info)->unkA0, (char*)&((Struct_140b4c880_a1*)info)->unk60[0], (char*)&((Struct_140b4c880_a1*)info)->unk90[0],
-                                              ((Struct_140b4c880_a1*)info)->unkC0, ((Struct_140b4c880_a1*)info)->unkC4, motion);
-        sub_140b4f640(motion, ((Struct_140b4c880_a1*)info)->unkCE);
+        hkpRigidBody_createDynamicRigidMotion(mt, (char*)&((Struct_140b4c880_a1*)info)->position[0], (char*)&((Struct_140b4c880_a1*)info)->rotation[0], ((Struct_140b4c880_a1*)info)->mass, (char*)&((Struct_140b4c880_a1*)info)->inertiaTensor[0], (char*)&((Struct_140b4c880_a1*)info)->centerOfMass[0],
+                                              ((Struct_140b4c880_a1*)info)->linearDamping, ((Struct_140b4c880_a1*)info)->angularDamping, motion);
+        sub_140b4f640(motion, ((Struct_140b4c880_a1*)info)->solverDeactivation);
         this->Activate();
-        ((void (*)(void*, void*))(*(void***)motion)[0x80 / 8])(motion, (char*)&((Struct_140b4c880_a1*)info)->unk40[0]);
+        ((void (*)(void*, void*))(*(void***)motion)[0x80 / 8])(motion, (char*)&((Struct_140b4c880_a1*)info)->linearVelocity[0]);
         this->Activate();
-        ((void (*)(void*, void*))(*(void***)motion)[0x88 / 8])(motion, (char*)&((Struct_140b4c880_a1*)info)->unk50[0]);
+        ((void (*)(void*, void*))(*(void***)motion)[0x88 / 8])(motion, (char*)&((Struct_140b4c880_a1*)info)->angularVelocity[0]);
         (this->collidable.motion) = (char*)&this->motion.motionState.transform.rotation.col0.x;
-        (*(unsigned*)&this->collidable.allowedPenetrationDepth) = *(unsigned*)&((Struct_140b4c880_a1*)info)->unkC8;
+        (*(unsigned*)&this->collidable.allowedPenetrationDepth) = *(unsigned*)&((Struct_140b4c880_a1*)info)->allowedPenetrationDepth;
     }
-    hkpRigidBody_enableDeactivation((char*)this, *(char*)&((Struct_140b4c880_a1*)info)->unkCD != 0);
+    hkpRigidBody_enableDeactivation((char*)this, *(char*)&((Struct_140b4c880_a1*)info)->enableDeactivation != 0);
     F_(short, (char*)this, 0x214) = Half(((Struct_140b4c880_a1*)info)->unkA4);
     F_(short, (char*)this, 0x216) = Half(((Struct_140b4c880_a1*)info)->unkA8);
     F_(short, (char*)this, 0x218) = Half(((Struct_140b4c880_a1*)info)->unkAC);
@@ -229,26 +229,26 @@ char* hkpRigidBody::ctor(char* info) {
         hkpRigidBody_updateCachedShapeInfo((char*)this, (*(void**)&this->collidable.shape), tmp);
         if (!((this->collidable.allowedPenetrationDepth) > 0.0f)) sub_140b4df70((char*)&this->collidable, (this->collidable.allowedPenetrationDepth), tmp);
     }
-    char q = *(char*)&((Struct_140b4c880_a1*)info)->unkCF;
+    char q = *(char*)&((Struct_140b4c880_a1*)info)->qualityType;
     if (q == -1) {
         if ((*(char*)&this->motion.type) == 5) {
             (*(char*)&this->collidable.broadPhaseHandle.objectQualityType) = 0;
             goto done;
         }
-        q = (*(char*)&((Struct_140b4c880_a1*)info)->unkCC != 4) + 1;
+        q = (*(char*)&((Struct_140b4c880_a1*)info)->motionType != 4) + 1;
     }
     (*(char*)&this->collidable.broadPhaseHandle.objectQualityType) = q;
 done:
-    (*(char*)&this->autoRemoveLevel) = *(char*)&((Struct_140b4c880_a1*)info)->unkD0;
+    (*(char*)&this->autoRemoveLevel) = *(char*)&((Struct_140b4c880_a1*)info)->autoRemoveLevel;
     if (F_(char, info, 0xd3)) (*(unsigned char*)&this->collidable.forceCollideOntoPpu) |= 1;
-    (*(unsigned*)&this->material.friction) = *(unsigned*)&((Struct_140b4c880_a1*)info)->unkB4;
-    (*(short*)&(*(clib::hkpMaterial*)&this->material).rollingFrictionMultiplier._value) = Half(((Struct_140b4c880_a1*)info)->unkB8);
-    (*(unsigned*)&this->material.restitution) = *(unsigned*)&((Struct_140b4c880_a1*)info)->unkBC;
+    (*(unsigned*)&this->material.friction) = *(unsigned*)&((Struct_140b4c880_a1*)info)->friction;
+    (*(short*)&(*(clib::hkpMaterial*)&this->material).rollingFrictionMultiplier._value) = Half(((Struct_140b4c880_a1*)info)->rollingFriction);
+    (*(unsigned*)&this->material.restitution) = *(unsigned*)&((Struct_140b4c880_a1*)info)->restitution;
     ((Struct_hkLiquidAction_entity*)this)->unk282 = ((Struct_140b4c880_a1*)info)->unkB2;
-    char ag = *(char*)&((Struct_140b4c880_a1*)info)->unkD2;
-    if (ag < 0) ag = hkpShape_CalcContainerDepth(((Struct_140b4c880_a1*)info)->unk08);
+    char ag = *(char*)&((Struct_140b4c880_a1*)info)->numShapeKeys;
+    if (ag < 0) ag = hkpShape_CalcContainerDepth(((Struct_140b4c880_a1*)info)->shape);
     (*(char*)&this->numShapeKeysInContactPointProperties) = ag;
-    (*(char*)&this->responseModifierFlags) = *(char*)&((Struct_140b4c880_a1*)info)->unkD1;
+    (*(char*)&this->responseModifierFlags) = *(char*)&((Struct_140b4c880_a1*)info)->responseModifierFlags;
     return ((char*)this);
 }
 

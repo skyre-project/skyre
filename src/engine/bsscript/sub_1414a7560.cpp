@@ -16,7 +16,7 @@ namespace {
 // Struct_1414a7560_candidate: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 1 accesses, class not known)
 struct Struct_1414a7560_candidate {
     unsigned char _pad_0[0x18];
-    unsigned long long unk18;  // 18
+    unsigned long long next;  // 18  src: GUESS (medium)
 };
 }
 
@@ -24,7 +24,7 @@ namespace {
 // Struct_1414a7560_prevSlot: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 2 accesses, class not known)
 struct Struct_1414a7560_prevSlot {
     unsigned char _pad_0[0x18];
-    unsigned long long unk18;  // 18
+    unsigned long long next;  // 18  src: GUESS (medium)
 };
 }
 
@@ -32,7 +32,7 @@ namespace {
 // Struct_1414a7560_walk: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 1 accesses, class not known)
 struct Struct_1414a7560_walk {
     unsigned char _pad_0[0x18];
-    unsigned long long unk18;  // 18
+    unsigned long long next;  // 18  src: GUESS (medium)
 };
 }
 
@@ -50,11 +50,11 @@ static_assert(sizeof(Struct_1414a7560_freeSlot) == 0x20, "Struct_1414a7560_freeS
 namespace {
 // Struct_1414a7560_homeSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414a7560_homeSlot {
-    unsigned long long unk00;  // 00
+    unsigned long long key;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned int unk10;  // 10
     unsigned char _pad_14[0x4];
-    unsigned long long unk18;  // 18
+    unsigned long long next;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414a7560_homeSlot) == 0x20, "Struct_1414a7560_homeSlot layout");
 }
@@ -62,9 +62,9 @@ static_assert(sizeof(Struct_1414a7560_homeSlot) == 0x20, "Struct_1414a7560_homeS
 namespace {
 // Struct_1414a7560_probe: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414a7560_probe {
-    unsigned long long unk00;  // 00
+    unsigned long long key;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];
-    unsigned long long unk18;  // 18
+    unsigned long long next;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414a7560_probe) == 0x20, "Struct_1414a7560_probe layout");
 }
@@ -92,12 +92,12 @@ retry:
     if (!entries) goto grow;
     bucketMask = tbl->capacity - 1;
     homeSlot = (Struct_1414a7560_homeSlot*)&((Struct_Holder_cap_el*)entries)[(hashValue & bucketMask)];
-    if (homeSlot->unk18) {
+    if (homeSlot->next) {
         // occupied home slot: walk the chain looking for an existing key
         Struct_1414a7560_probe* probe = (Struct_1414a7560_probe*)&((Struct_Holder_cap_el*)entries)[(hashValue & (tbl->capacity - 1))];  // src: GUESS (medium)
         do {
-            if (probe->unk00 == *key) return false;
-            probe = (Struct_1414a7560_probe*)probe->unk18;
+            if (probe->key == *key) return false;
+            probe = (Struct_1414a7560_probe*)probe->next;
         } while ((unsigned long long*)probe != (unsigned long long*)tbl->sentinel);
         int freeCount = tbl->free;  // src: GUESS (medium) free-slot counter
         Struct_1414a7560_freeSlot* freeSlot = 0;  // src: GUESS (medium)
@@ -107,35 +107,35 @@ retry:
                 freeIdx = bucketMask & (freeIdx - 1);
                 tbl->good = freeIdx;
                 unsigned long long* candidate = (unsigned long long*)&((Struct_Holder_cap_el*)entries)[freeIdx];  // src: GUESS (low)
-                if (((Struct_1414a7560_candidate*)candidate)->unk18) candidate = (unsigned long long*)freeSlot;
+                if (((Struct_1414a7560_candidate*)candidate)->next) candidate = (unsigned long long*)freeSlot;
                 freeSlot = (Struct_1414a7560_freeSlot*)candidate;
             } while (!freeSlot);
             tbl->free = freeCount - 1;
         }
         if (!freeSlot) goto grow;
         unsigned homeHash;  // src: GUESS (medium) hash of the entry currently in the home slot
-        BSCRC32_CRC_8Bytes(&homeHash, homeSlot->unk00);
+        BSCRC32_CRC_8Bytes(&homeHash, homeSlot->key);
         unsigned long long* prevSlot = (unsigned long long*)&((Struct_Holder_cap_el*)entries)[(homeHash & (tbl->capacity - 1))];  // src: GUESS (medium)
         if ((unsigned long long*)homeSlot == prevSlot) {
-            unsigned long long nextLink = homeSlot->unk18;  // src: GUESS (medium)
+            unsigned long long nextLink = homeSlot->next;  // src: GUESS (medium)
             BSFixedString_ctor_b1040(freeSlot, key);
             BSFixedString_ctor_b1040((unsigned long long*)freeSlot + 1, val);
             freeSlot->unk10 = val->unk08;
             freeSlot->nextLink = nextLink;
-            homeSlot->unk18 = (unsigned long long)freeSlot;
+            homeSlot->next = (unsigned long long)freeSlot;
         } else {
             // home slot holds a foreign entry: move it to the free slot and relink its predecessor
-            for (unsigned long long* walk = (unsigned long long*)((Struct_1414a7560_prevSlot*)prevSlot)->unk18; walk != (unsigned long long*)homeSlot; walk = (unsigned long long*)((Struct_1414a7560_walk*)walk)->unk18) prevSlot = walk;  // src: GUESS (medium)
+            for (unsigned long long* walk = (unsigned long long*)((Struct_1414a7560_prevSlot*)prevSlot)->next; walk != (unsigned long long*)homeSlot; walk = (unsigned long long*)((Struct_1414a7560_walk*)walk)->next) prevSlot = walk;  // src: GUESS (medium)
             __m128i homeCopy = _mm_loadu_si128((const __m128i*)homeSlot);
             _mm_storeu_si128((__m128i*)freeSlot, homeCopy);
             __m128i homeCopyTail = _mm_loadu_si128((const __m128i*)&homeSlot->unk10);
             _mm_storeu_si128((__m128i*)&freeSlot->unk10, homeCopyTail);
-            ((Struct_1414a7560_prevSlot*)prevSlot)->unk18 = (unsigned long long)freeSlot;
+            ((Struct_1414a7560_prevSlot*)prevSlot)->next = (unsigned long long)freeSlot;
             unsigned long long nextLink = (unsigned long long)tbl->sentinel;  // src: GUESS (medium)
             BSFixedString_ctor_b1040(homeSlot, key);
             BSFixedString_ctor_b1040((unsigned long long*)homeSlot + 1, val);
             homeSlot->unk10 = val->unk08;
-            homeSlot->unk18 = nextLink;
+            homeSlot->next = nextLink;
         }
     } else {
         // empty home slot: write the new entry directly
@@ -143,7 +143,7 @@ retry:
         BSFixedString_ctor_b1040(homeSlot, key);
         BSFixedString_ctor_b1040((unsigned long long*)homeSlot + 1, val);
         homeSlot->unk10 = val->unk08;
-        homeSlot->unk18 = nextLink;
+        homeSlot->next = nextLink;
         --*(int*)&tbl->free;
     }
     return true;

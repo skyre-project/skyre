@@ -18,7 +18,7 @@ namespace {
 // Struct_140d43d60_movieDefinition: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140d43d60_movieDefinition {
     unsigned char _pad_0[0x38];
-    char* unk38;  // 38
+    char* movieData;  // 38  src: GUESS (low)
 };
 }
 
@@ -34,7 +34,7 @@ namespace {
 // Struct_140d43d60_v18: the fields this code uses; src: SHAPE (5 accesses, class not known)
 struct Struct_140d43d60_v18 {
     unsigned char _pad_0[0x18];
-    unsigned int unk18;  // 18
+    unsigned int actionFlags;  // 18  src: GUESS (medium)
 };
 }
 
@@ -65,17 +65,17 @@ namespace {
 // Struct_140d43d60_a0: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140d43d60_a0 {
     unsigned char _pad_0[0x50];
-    unsigned long long unk50;  // 50
+    unsigned long long nextInvokeTime;  // 50  src: GUESS (medium)
     unsigned char _pad_58[0x10];
-    unsigned char unk68;  // 68
+    unsigned char isActive;  // 68  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_140d43d60_intervalTimers: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_140d43d60_intervalTimers {
-    char* unk00;                        // 00
-    unsigned char unk08[0x8];           // 08
+    char* timer;                        // 00  src: GUESS (medium)
+    unsigned char followingTimers[0x8];           // 08  src: GUESS (low)
 };
 }
 
@@ -83,7 +83,7 @@ namespace {
 // Struct_140d43d60_unk40_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d43d60_unk40_el {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* sprite;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d43d60_unk40_el) == 0x10, "Struct_140d43d60_unk40_el layout");
 }
@@ -92,7 +92,7 @@ namespace {
 // Struct_140d43d60_unk40: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d43d60_unk40 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char sprite[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d43d60_unk40) == 0x10, "Struct_140d43d60_unk40 layout");
 }
@@ -101,7 +101,7 @@ namespace {
 // Struct_140d43d60_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d43d60_a1 {
     unsigned char _pad_0[0x34];
-    unsigned char unk34[0x4];  // 34  src: SHAPE (embedded object: address only)
+    unsigned char lastCollectionFrame[0x4];  // 34  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d43d60_a1) == 0x38, "Struct_140d43d60_a1 layout");
 }
@@ -110,7 +110,7 @@ namespace {
 // Struct_140d43d60_v69: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d43d60_v69 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d43d60_v69) == 0x14, "Struct_140d43d60_v69 layout");
 }
@@ -120,11 +120,11 @@ namespace {
 struct Struct_140d43d60_v100 {
     void* unk00;  // 00
     unsigned char _pad_8[0x8E];
-    unsigned char unk96;  // 96
+    unsigned char displayFlags;  // 96  src: GUESS (low)
     unsigned char _pad_97[0x29];
-    void* unkC0;  // C0
+    void* nextOptimized;  // C0  src: GUESS (medium)
     unsigned char _pad_C8[0x20];
-    unsigned int unkE8;  // E8
+    unsigned int stateFlags;  // E8  src: GUESS (low)
     unsigned char _pad_EC[0x4];
 };
 static_assert(sizeof(Struct_140d43d60_v100) == 0xF0, "Struct_140d43d60_v100 layout");
@@ -133,16 +133,16 @@ static_assert(sizeof(Struct_140d43d60_v100) == 0xF0, "Struct_140d43d60_v100 layo
 namespace {
 // Struct_140d43d60_v67: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d43d60_v67 {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* function;                        // 00  src: GUESS (medium)
+    void* localFrame;                        // 08  src: GUESS (medium)
     unsigned char functionFlags;                // 10  src: GUESS (low)
     unsigned char _pad_11[0x7];
-    void* unk18;                        // 18
+    void* targetObject;                        // 18  src: GUESS (low)
     void* unk20;                        // 20
-    Struct_140d43d60_v69* unk28;        // 28
-    unsigned char unk30[0x30];          // 30  src: SHAPE (embedded object: address only)
-    void* unk60;                        // 60
-    unsigned char unk68;                // 68
+    Struct_140d43d60_v69* methodName;        // 28  src: GUESS (medium)
+    unsigned char arguments[0x30];          // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    void* characterHandle;                        // 60  src: GUESS (medium)
+    unsigned char isActive;                // 68  src: GUESS (medium)
     unsigned char _pad_69[0x7];
 };
 static_assert(sizeof(Struct_140d43d60_v67) == 0x70, "Struct_140d43d60_v67 layout");
@@ -153,13 +153,13 @@ namespace {
 struct Struct_140d43d60_v88 {
     void* unk00;  // 00
     unsigned char _pad_8[0x8E];
-    unsigned char unk96;  // 96
+    unsigned char displayFlags;  // 96  src: GUESS (low)
     unsigned char _pad_97[0x19];
-    void* unkB0;  // B0
+    void* nextInPlayList;  // B0  src: GUESS (medium)
     unsigned char _pad_B8[0x8];
-    unsigned long long unkC0;  // C0
+    unsigned long long nextOptimized;  // C0  src: GUESS (medium)
     unsigned char _pad_C8[0x20];
-    unsigned int unkE8;  // E8
+    unsigned int stateFlags;  // E8  src: GUESS (low)
     unsigned char _pad_EC[0x4];
 };
 static_assert(sizeof(Struct_140d43d60_v88) == 0xF0, "Struct_140d43d60_v88 layout");
@@ -170,9 +170,9 @@ namespace {
 struct Struct_140d43d60_v92 {
     void* unk00;  // 00
     unsigned char _pad_8[0x8E];
-    unsigned char unk96;  // 96
+    unsigned char displayFlags;  // 96  src: GUESS (low)
     unsigned char _pad_97[0x29];
-    void* unkC0;  // C0
+    void* nextOptimized;  // C0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d43d60_v92) == 0xC8, "Struct_140d43d60_v92 layout");
 }
@@ -264,7 +264,7 @@ extern "C" float sub_140d43d60(GFxMovieRoot* self, float deltaT, int frameCatchU
         if (self->MovieLevels_Size) {
             unsigned long long idx = 0;
             do {
-                char* unk08 = ((Struct_140d43d60_unk40_el*)self->MovieLevels)[idx].unk08;
+                char* unk08 = ((Struct_140d43d60_unk40_el*)self->MovieLevels)[idx].sprite;
                 ((void (*)(void*))VT(unk08, 0x180))(unk08);
                 idx = ++index;
             } while ((unsigned long long)index < self->MovieLevels_Size);
@@ -287,15 +287,15 @@ extern "C" float sub_140d43d60(GFxMovieRoot* self, float deltaT, int frameCatchU
     *flagsRef = dirtyFlags;
     unsigned finalFlags;
     if (stateRec) {
-        unsigned verboseFlags = (*(unsigned char*)&((Struct_140d43d60_v18*)stateRec)->unk18 & 1) ? (dirtyFlags | 4) : (dirtyFlags & 0xFFFFFFFB);
+        unsigned verboseFlags = (*(unsigned char*)&((Struct_140d43d60_v18*)stateRec)->actionFlags & 1) ? (dirtyFlags | 4) : (dirtyFlags & 0xFFFFFFFB);
         self->Flags = verboseFlags;
-        unsigned actionFlags = ((*(unsigned*)&((Struct_140d43d60_v18*)stateRec)->unk18 >> 1) & 1) ? (verboseFlags | 0x40) : (verboseFlags & 0xFFFFFFBF);
+        unsigned actionFlags = ((*(unsigned*)&((Struct_140d43d60_v18*)stateRec)->actionFlags >> 1) & 1) ? (verboseFlags | 0x40) : (verboseFlags & 0xFFFFFFBF);
         *flagsRef = actionFlags;
-        unsigned errorFlags = ((*(unsigned*)&((Struct_140d43d60_v18*)stateRec)->unk18 >> 2) & 1) ? (actionFlags | 8) : (actionFlags & 0xFFFFFFF7);
+        unsigned errorFlags = ((*(unsigned*)&((Struct_140d43d60_v18*)stateRec)->actionFlags >> 2) & 1) ? (actionFlags | 8) : (actionFlags & 0xFFFFFFF7);
         *flagsRef = errorFlags;
-        unsigned fileNameFlags = ((*(unsigned*)&((Struct_140d43d60_v18*)stateRec)->unk18 >> 4) & 1) ? (errorFlags | 0x20) : (errorFlags & 0xFFFFFFDF);
+        unsigned fileNameFlags = ((*(unsigned*)&((Struct_140d43d60_v18*)stateRec)->actionFlags >> 4) & 1) ? (errorFlags | 0x20) : (errorFlags & 0xFFFFFFDF);
         *flagsRef = fileNameFlags;
-        finalFlags = ((*(unsigned*)&((Struct_140d43d60_v18*)stateRec)->unk18 >> 3) & 1) ? (fileNameFlags | 0x10) : (fileNameFlags & 0xFFFFFFEF);
+        finalFlags = ((*(unsigned*)&((Struct_140d43d60_v18*)stateRec)->actionFlags >> 3) & 1) ? (fileNameFlags | 0x10) : (fileNameFlags & 0xFFFFFFEF);
     } else {
         finalFlags = dirtyFlags & 0xFFFFFF83;
     }
@@ -303,7 +303,7 @@ extern "C" float sub_140d43d60(GFxMovieRoot* self, float deltaT, int frameCatchU
     for (char* i = (char*)self->unk70; i != (char*)&self->RootMovieDefNodes; i = ((Struct_GFxMovieRoot_unk70*)i)->unk08) {
         if (!((Struct_GFxMovieRoot_unk70*)i)->unk28) {
             char* movieDefinition = ((Struct_GFxMovieRoot_unk70*)i)->unk18;
-            *(unsigned*)&((Struct_GFxMovieRoot_unk70*)i)->unk24 = *(unsigned*)&((Struct_140d43d60_x38*)(((Struct_140d43d60_movieDefinition*)movieDefinition)->unk38))->unkEC;
+            *(unsigned*)&((Struct_GFxMovieRoot_unk70*)i)->unk24 = *(unsigned*)&((Struct_140d43d60_x38*)(((Struct_140d43d60_movieDefinition*)movieDefinition)->movieData))->unkEC;
             *(unsigned*)&((Struct_GFxMovieRoot_unk70*)i)->unk20 = ((unsigned (*)(void*))VT(movieDefinition, 0x28))(movieDefinition);
         }
         if (changedProviders) Scaleform_GFx_FontManager_CleanCache(((Struct_GFxMovieRoot_unk70*)i)->unk30);
@@ -313,7 +313,7 @@ extern "C" float sub_140d43d60(GFxMovieRoot* self, float deltaT, int frameCatchU
         if (self->MovieLevels_Size) {
             unsigned long long idx = 0;
             do {
-                char* unk08 = ((Struct_140d43d60_unk40_el*)self->MovieLevels)[idx].unk08;
+                char* unk08 = ((Struct_140d43d60_unk40_el*)self->MovieLevels)[idx].sprite;
                 ((void (*)(void*, unsigned))VT(unk08, 0x170))(unk08, changedProviders);
                 idx = ++index;
             } while ((unsigned long long)index < self->MovieLevels_Size);
@@ -330,7 +330,7 @@ extern "C" float sub_140d43d60(GFxMovieRoot* self, float deltaT, int frameCatchU
             if (remaining > 0) {
                 long long position = 0x10 * remaining - 0x10;
                 do {
-                    GFxSprite_ExecuteFrame0Events(*(char**)(position + (char*)((Struct_140d43d60_unk40*)self->MovieLevels)->unk08));
+                    GFxSprite_ExecuteFrame0Events(*(char**)(position + (char*)((Struct_140d43d60_unk40*)self->MovieLevels)->sprite));
                     --remaining;
                     position -= 0x10;
                 } while (remaining > 0);
@@ -352,9 +352,9 @@ extern "C" float sub_140d43d60(GFxMovieRoot* self, float deltaT, int frameCatchU
             int innerIndex = 0;
             for (unsigned long long j = 0; j < unk2630; ++j) {
                 char* timerRec = ((char**)(*intervalTimers))[j];
-                if (timerRec && ((Struct_140d43d60_a0*)timerRec)->unk68) {
+                if (timerRec && ((Struct_140d43d60_a0*)timerRec)->isActive) {
                     GASIntervalTimer_Invoke(timerRec, self, self->FrameTime);
-                    unsigned long long timeLeft = ((Struct_140d43d60_a0*)(((char**)(*intervalTimers))[j]))->unk50 - self->TimeElapsed;
+                    unsigned long long timeLeft = ((Struct_140d43d60_a0*)(((char**)(*intervalTimers))[j]))->nextInvokeTime - self->TimeElapsed;
                     float timeLeftF = timeLeft;
                     float q = timeLeftF / 1000.0f;
                     frameTime = (q < frameTime) ? q : frameTime;
@@ -369,36 +369,36 @@ extern "C" float sub_140d43d60(GFxMovieRoot* self, float deltaT, int frameCatchU
             unsigned long long remaining = self->IntervalTimers_Size;
             if (remaining) {
                 for (;;) {
-                    Struct_140d43d60_v67* expiredTimer = (Struct_140d43d60_v67*)((Struct_140d43d60_intervalTimers*)(&((unsigned long long*)(*intervalTimers))[index]))->unk00;
+                    Struct_140d43d60_v67* expiredTimer = (Struct_140d43d60_v67*)((Struct_140d43d60_intervalTimers*)(&((unsigned long long*)(*intervalTimers))[index]))->timer;
                     bool destroy = false;
                     if (expiredTimer) {
-                        if (!expiredTimer->unk68)
+                        if (!expiredTimer->isActive)
                             destroy = true;
                         else
                             ++index;
                     }
                     if (!expiredTimer || destroy) {
                         if (destroy) {
-                            int* unk60 = (int*)expiredTimer->unk60;
+                            int* unk60 = (int*)expiredTimer->characterHandle;
                             if (unk60) {
                                 if (--*unk60 <= 0) {
                                     GFxCharacterHandle_dtor((char*)unk60);
                                     freeBlock(unk60);
                                 }
                             }
-                            GArray_GASValue_2_GArrayDefaultPolicy_dtor((char*)&expiredTimer->unk30);
-                            Struct_140d43d60_v69* unk28 = expiredTimer->unk28;
-                            if (--unk28->unk10 == 0) GASStringNode_ReleaseNode(unk28);
+                            GArray_GASValue_2_GArrayDefaultPolicy_dtor((char*)&expiredTimer->arguments);
+                            Struct_140d43d60_v69* unk28 = expiredTimer->methodName;
+                            if (--unk28->refCount == 0) GASStringNode_ReleaseNode(unk28);
                             int* unk20 = (int*)expiredTimer->unk20;
                             if (unk20) {
                                 if ((*unk20)-- == 1) freeBlock(unk20);
                             }
-                            dropRef((char*)expiredTimer->unk18);
+                            dropRef((char*)expiredTimer->targetObject);
                             unsigned char functionFlags = expiredTimer->functionFlags;
-                            if (!(functionFlags & 2)) dropRef((char*)expiredTimer->unk00);
-                            expiredTimer->unk00 = 0;
-                            if (!(expiredTimer->functionFlags & 1)) dropRef((char*)expiredTimer->unk08);
-                            expiredTimer->unk08 = 0;
+                            if (!(functionFlags & 2)) dropRef((char*)expiredTimer->function);
+                            expiredTimer->function = 0;
+                            if (!(expiredTimer->functionFlags & 1)) dropRef((char*)expiredTimer->localFrame);
+                            expiredTimer->localFrame = 0;
                             freeBlock(expiredTimer);
                         }
                         // LABEL_98
@@ -406,7 +406,7 @@ extern "C" float sub_140d43d60(GFxMovieRoot* self, float deltaT, int frameCatchU
                         if (timerCount == 1) {
                             GArrayBase_GArrayData_GFxASCharacter_Clear(intervalTimers);
                         } else {
-                            memmove((void*)&((Struct_140d43d60_intervalTimers*)(&((unsigned long long*)(*intervalTimers))[index]))->unk00, (const void*)&((Struct_140d43d60_intervalTimers*)(&((unsigned long long*)(*intervalTimers))[index]))->unk08[0], 8 * (timerCount - index) - 8);
+                            memmove((void*)&((Struct_140d43d60_intervalTimers*)(&((unsigned long long*)(*intervalTimers))[index]))->timer, (const void*)&((Struct_140d43d60_intervalTimers*)(&((unsigned long long*)(*intervalTimers))[index]))->followingTimers[0], 8 * (timerCount - index) - 8);
                             --self->IntervalTimers_Size;
                         }
                     }
@@ -430,21 +430,21 @@ extern "C" float sub_140d43d60(GFxMovieRoot* self, float deltaT, int frameCatchU
                 self->pPlayListOptHead = 0;
                 *flagsRef = currentFlags & 0xFFF7FFFF;
                 while (playListHead) {
-                    unsigned char unk96 = playListHead->unk96;
-                    playListHead->unkE8 &= ~0x80000u;
-                    char* unkB0 = (char*)playListHead->unkB0;
-                    playListHead->unkC0 = 0;
+                    unsigned char unk96 = playListHead->displayFlags;
+                    playListHead->stateFlags &= ~0x80000u;
+                    char* unkB0 = (char*)playListHead->nextInPlayList;
+                    playListHead->nextOptimized = 0;
                     if (((unk96 >> 6) & 1) == 0) {
                         if (((unsigned (*)(void*, int))VT(playListHead, 0x248))(playListHead, 0) == 1) GFxASCharacter_AddToOptimizedPlayList(playListHead, self);
-                        if ((playListHead->unkE8 >> 18) & 1) ((void (*)(void*, int, float))VT(playListHead, 0xF8))(playListHead, 0, frac);
+                        if ((playListHead->stateFlags >> 18) & 1) ((void (*)(void*, int, float))VT(playListHead, 0xF8))(playListHead, 0, frac);
                     }
                     playListHead = (Struct_140d43d60_v88*)unkB0;
                 }
             } else {
                 Struct_140d43d60_v100* playListOptHead = (Struct_140d43d60_v100*)self->pPlayListOptHead;
                 while (playListOptHead) {
-                    char* unkC0 = (char*)playListOptHead->unkC0;
-                    if (((playListOptHead->unk96 >> 6) & 1) == 0 && ((playListOptHead->unkE8 >> 18) & 1))
+                    char* unkC0 = (char*)playListOptHead->nextOptimized;
+                    if (((playListOptHead->displayFlags >> 6) & 1) == 0 && ((playListOptHead->stateFlags >> 18) & 1))
                         ((void (*)(void*, int, float))VT(playListOptHead, 0xF8))(playListOptHead, 0, frac);
                     playListOptHead = (Struct_140d43d60_v100*)unkC0;
                 }
@@ -469,10 +469,10 @@ extern "C" float sub_140d43d60(GFxMovieRoot* self, float deltaT, int frameCatchU
                     self->pPlayListOptHead = 0;
                     *flagsRef = currentFlags & 0xFFF7FFFF;
                     while (playListHead) {
-                        unsigned char unk96 = playListHead->unk96;
-                        playListHead->unkE8 &= ~0x80000u;
-                        char* unkB0 = (char*)playListHead->unkB0;
-                        playListHead->unkC0 = 0;
+                        unsigned char unk96 = playListHead->displayFlags;
+                        playListHead->stateFlags &= ~0x80000u;
+                        char* unkB0 = (char*)playListHead->nextInPlayList;
+                        playListHead->nextOptimized = 0;
                         if (((unk96 >> 6) & 1) == 0) {
                             if (((unsigned (*)(void*, int))VT(playListHead, 0x248))(playListHead, 0) == 1) GFxASCharacter_AddToOptimizedPlayList(playListHead, self);
                             ((void (*)(void*, int, float))VT(playListHead, 0xF8))(playListHead, 1, frac);
@@ -482,8 +482,8 @@ extern "C" float sub_140d43d60(GFxMovieRoot* self, float deltaT, int frameCatchU
                 } else {
                     Struct_140d43d60_v92* playListOptHead = (Struct_140d43d60_v92*)self->pPlayListOptHead;
                     while (playListOptHead) {
-                        char* unkC0 = (char*)playListOptHead->unkC0;
-                        if (((playListOptHead->unk96 >> 6) & 1) == 0) ((void (*)(void*, int, float))VT(playListOptHead, 0xF8))(playListOptHead, 1, frac);
+                        char* unkC0 = (char*)playListOptHead->nextOptimized;
+                        if (((playListOptHead->displayFlags >> 6) & 1) == 0) ((void (*)(void*, int, float))VT(playListOptHead, 0xF8))(playListOptHead, 1, frac);
                         playListOptHead = (Struct_140d43d60_v92*)unkC0;
                     }
                 }
@@ -495,7 +495,7 @@ extern "C" float sub_140d43d60(GFxMovieRoot* self, float deltaT, int frameCatchU
                 int framesLeft = frameCatchUpCount--;
                 if ((!framesLeft || self->TimeRemainder < self->FrameTime) && !forceFrameCatchUp) {
                     *flagsRef |= 0x80;
-                    GASRefCountCollector_AdvanceFrame((unsigned int*)self->MemContext->ASGC, (unsigned*)&self->NumAdvancesSinceCollection, (unsigned*)((Struct_140d43d60_a1*)self)->unk34);
+                    GASRefCountCollector_AdvanceFrame((unsigned int*)self->MemContext->ASGC, (unsigned*)&self->NumAdvancesSinceCollection, (unsigned*)((Struct_140d43d60_a1*)self)->lastCollectionFrame);
                     goto146 = true;
                     break;
                 }

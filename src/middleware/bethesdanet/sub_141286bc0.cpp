@@ -8,7 +8,7 @@ namespace {
 // Struct_141286bc0_v9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141286bc0_v9 {
     unsigned char _pad_0[0x108];
-    unsigned char unk108[0x8];  // 108  src: SHAPE (embedded object: address only)
+    unsigned char altTextBuffer[0x8];  // 108  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141286bc0_v9) == 0x110, "Struct_141286bc0_v9 layout");
 }
@@ -19,15 +19,15 @@ struct Struct_141286bc0_a1 {
     void* unk00;                        // 00
     void* unk08;                        // 08
     void* unk10;                        // 10
-    void* unk18;                        // 18
-    unsigned int unk20;                 // 20
+    void* firstText;                        // 18  src: GUESS (medium)
+    unsigned int firstTextLength;                 // 20  src: GUESS (low)
     unsigned char _pad_24[0x4];
-    void* unk28;                        // 28
-    unsigned int unk30;                 // 30
+    void* secondText;                        // 28  src: GUESS (medium)
+    unsigned int secondTextLength;                 // 30  src: GUESS (low)
     unsigned char _pad_34[0x4];
-    void* unk38;                        // 38
-    char* unk40;                        // 40
-    void* unk48;                        // 48
+    void* itemsBegin;                        // 38  src: GUESS (medium)
+    char* itemsEnd;                        // 40  src: GUESS (medium)
+    void* itemsLimit;                        // 48  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141286bc0_a1) == 0x50, "Struct_141286bc0_a1 layout");
 }
@@ -38,21 +38,21 @@ struct Struct_141286bc0_a2 {
     void* unk00;                        // 00
     void* unk08;                        // 08
     void* unk10;                        // 10
-    char* unk18;                        // 18
+    char* firstTextBegin;                        // 18  src: GUESS (medium)
     unsigned char _pad_20[0x8];
-    char* unk28;  // 28
+    char* firstTextLimit;  // 28  src: GUESS (medium)
     unsigned char _pad_30[0x8];
-    unsigned char unk38[0x50];          // 38  src: SHAPE (embedded object: address only)
-    char* unk88;                        // 88
+    unsigned char firstTextBuffer[0x50];          // 38  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    char* secondTextBegin;                        // 88  src: GUESS (medium)
     unsigned char _pad_90[0x8];
-    char* unk98;  // 98
+    char* secondTextLimit;  // 98  src: GUESS (medium)
     unsigned char _pad_A0[0x8];
-    unsigned char unkA8[0xA0];          // A8  src: SHAPE (embedded object: address only)
-    char* unk148;                       // 148
-    char* unk150;                       // 150
+    unsigned char secondTextBuffer[0xA0];          // A8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    char* itemsBegin;                       // 148  src: GUESS (medium)
+    char* itemsLimit;                       // 150  src: GUESS (medium)
     unsigned char _pad_158[0x8];
-    unsigned long long unk160;          // 160
-    unsigned char unk168[0x8];          // 168  src: SHAPE (embedded object: address only)
+    unsigned long long itemCount;          // 160  src: GUESS (medium)
+    unsigned char itemsBuffer[0x8];          // 168  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141286bc0_a2) == 0x170, "Struct_141286bc0_a2 layout");
 }
@@ -87,33 +87,33 @@ extern "C" char* sub_141286bc0(Struct_141286bc0_a1* self, Struct_141286bc0_a2* o
     self->unk00 = object->unk10;
     self->unk08 = object->unk00;
     self->unk10 = object->unk08;
-    char* unk18 = object->unk18;
-    if (object->unk28 == unk18)
-        unk18 = (char*)&object->unk38;
-    self->unk18 = 0;
-    self->unk20 = 0;
-    BSString_Set_0d710((BSStr*)&self->unk18, unk18, 0);
-    char* unk88 = object->unk88;
-    if (object->unk98 == unk88)
-        unk88 = (char*)&object->unkA8;
-    self->unk28 = 0;
-    self->unk30 = 0;
-    BSString_Set_0d710((BSStr*)&self->unk28, unk88, 0);
-    self->unk38 = 0;
-    self->unk40 = 0;
-    self->unk48 = 0;
-    unsigned long long unk160 = object->unk160;
-    Struct_141286bc0_v9* unk148 = (Struct_141286bc0_v9*)object->unk148;
-    if ((char*)unk148 == object->unk150)
-        unk148 = (Struct_141286bc0_v9*)&object->unk168;
+    char* unk18 = object->firstTextBegin;
+    if (object->firstTextLimit == unk18)
+        unk18 = (char*)&object->firstTextBuffer;
+    self->firstText = 0;
+    self->firstTextLength = 0;
+    BSString_Set_0d710((BSStr*)&self->firstText, unk18, 0);
+    char* unk88 = object->secondTextBegin;
+    if (object->secondTextLimit == unk88)
+        unk88 = (char*)&object->secondTextBuffer;
+    self->secondText = 0;
+    self->secondTextLength = 0;
+    BSString_Set_0d710((BSStr*)&self->secondText, unk88, 0);
+    self->itemsBegin = 0;
+    self->itemsEnd = 0;
+    self->itemsLimit = 0;
+    unsigned long long unk160 = object->itemCount;
+    Struct_141286bc0_v9* unk148 = (Struct_141286bc0_v9*)object->itemsBegin;
+    if ((char*)unk148 == object->itemsLimit)
+        unk148 = (Struct_141286bc0_v9*)&object->itemsBuffer;
     if (unk160) {
         if (unk160 > 0x555555555555555ULL)
             std_vector_Xlen_8a770();
-        std_vector_Reallocate_89e40(&self->unk38, unk160);
+        std_vector_Reallocate_89e40(&self->itemsBegin, unk160);
     }
     char* chars = (char*)unk148 + 0x168 * unk160;
     if ((char*)unk148 != chars) {
-        char* unk108 = (char*)&unk148->unk108;
+        char* unk108 = (char*)&unk148->altTextBuffer;
         do {
             Rec r;
             r.key = *(long long*)(unk108 - 0x90);
@@ -135,12 +135,12 @@ extern "C" char* sub_141286bc0(Struct_141286bc0_a1* self, Struct_141286bc0_a2* o
             r.c = *(unsigned char*)(unk108 - 0x28);
             r.d = *(unsigned char*)(unk108 - 0x27);
             r.e = *(long long*)(unk108 - 0x30);
-            char* unk40 = self->unk40;
-            if ((char*)self->unk48 == unk40) {
-                std_vector_Emplace_reallocate_87f40(&self->unk38, unk40, &r);
+            char* unk40 = self->itemsEnd;
+            if ((char*)self->itemsLimit == unk40) {
+                std_vector_Emplace_reallocate_87f40(&self->itemsBegin, unk40, &r);
             } else {
-                sub_141288360(&self->unk38, unk40, &r);
-                self->unk40 += 0x30;
+                sub_141288360(&self->itemsBegin, unk40, &r);
+                self->itemsEnd += 0x30;
             }
             unk108 += 0x168;
         } while (unk108 - 0x108 != chars);

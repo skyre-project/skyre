@@ -18,10 +18,10 @@ namespace {
 // Struct_14112ee80_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14112ee80_a3 {
     unsigned char _pad_0[0x10];
-    int unk10;                          // 10
-    int unk14;                          // 14
-    char* unk18;                        // 18
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
+    int capacity;                          // 10  src: GUESS (medium)
+    int size;                          // 14  src: GUESS (medium)
+    char* buffer;                        // 18  src: GUESS (medium)
+    unsigned char jumpCommands[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_14112ee80_a3) == 0x28, "Struct_14112ee80_a3 layout");
 }
@@ -74,7 +74,7 @@ extern "C" unsigned int DAT_14325a844;
 // Pads/copies a byte-buffer block from src into dst using TLS-backed scratch allocation.
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned int sub_14112ee80(Struct_14112ee80_a1* object /* src: GUESS (low) */, hkpMoppCodeGenerator* code /* src: GUESS (medium) */, Struct_14112ee80_a3* chunkCode /* src: GUESS (medium) */, Struct_14112ee80_a4* offsets /* src: GUESS (medium) */) {
-    int padding = -chunkCode->unk14 & 3;
+    int padding = -chunkCode->size & 3;
     if (!object->unk28)
         offsets->unk08 = 0;
     if (offsets->unk08) {
@@ -109,7 +109,7 @@ extern "C" unsigned int sub_14112ee80(Struct_14112ee80_a1* object /* src: GUESS 
             memoryRouter->stack.cur = current;
     }
     int unk14 = code->unk14;
-    int paddedSize = padding + chunkCode->unk14;
+    int paddedSize = padding + chunkCode->size;
     if (paddedSize > 0) {
         int n = paddedSize;
         do {
@@ -121,10 +121,10 @@ extern "C" unsigned int sub_14112ee80(Struct_14112ee80_a1* object /* src: GUESS 
         } while (n);
     }
     hkString_memCpy((char*)code->unk18 + (code->unk10 - code->unk14),
-                    chunkCode->unk18 + (chunkCode->unk10 - chunkCode->unk14),
-                    (char*)(long long)chunkCode->unk14);
+                    chunkCode->buffer + (chunkCode->capacity - chunkCode->size),
+                    (char*)(long long)chunkCode->size);
     EmptyFunction_2b210();
-    copyJumpCommandInfo((char*)&code->unk20, (char*)&chunkCode->unk20, code->unk14 - chunkCode->unk14);
+    copyJumpCommandInfo((char*)&code->unk20, (char*)&chunkCode->jumpCommands, code->unk14 - chunkCode->size);
     EmptyFunction_2b210();
     return code->unk14 - unk14;
 }

@@ -28,7 +28,7 @@ namespace {
 // Struct_140de5d80_v12_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140de5d80_v12_2 {
     unsigned char _pad_0[0x7C];
-    unsigned char unk7C[0x4];  // 7C  src: SHAPE (embedded object: address only)
+    unsigned char quality[0x4];  // 7C  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140de5d80_v12_2) == 0x80, "Struct_140de5d80_v12_2 layout");
 }
@@ -37,7 +37,7 @@ namespace {
 // Struct_140de5d80_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140de5d80_p {
     unsigned char _pad_0[0x280];
-    unsigned char unk280[0x8];  // 280  src: SHAPE (embedded object: address only)
+    unsigned char constructorName[0x8];  // 280  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140de5d80_p) == 0x288, "Struct_140de5d80_p layout");
 }
@@ -46,7 +46,7 @@ namespace {
 // Struct_140de5d80_v29: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140de5d80_v29 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140de5d80_v29) == 0x14, "Struct_140de5d80_v29 layout");
 }
@@ -61,15 +61,15 @@ struct Struct_140de5d80_v12 {
     unsigned char _pad_28[0x8];
     void* pProto;  // 30
     unsigned char _pad_38[0x38];
-    unsigned int unk70;                 // 70
-    unsigned int unk74;                 // 74
-    unsigned int unk78;                 // 78
+    unsigned int Filter_Blur_Mode;                 // 70  src: GUESS (low) (field of GASBitmapFilterObject)
+    unsigned int Filter_Blur_BlurX;                 // 74  src: GUESS (low) (field of GASBitmapFilterObject)
+    unsigned int Filter_Blur_BlurY;                 // 78  src: GUESS (low) (field of GASBitmapFilterObject)
     unsigned char _pad_7C[0x8];
-    unsigned int unk84;  // 84
+    unsigned int Filter_Blur_Offset_y;  // 84  src: GUESS (low) (field of GASBitmapFilterObject)
     unsigned char _pad_88[0x8];
-    unsigned int unk90;                 // 90
-    unsigned char unk94[0x74];          // 94  src: SHAPE (embedded object: address only)
-    void* unk108;                       // 108
+    unsigned int Filter_Blur_Strength;                 // 90  src: GUESS (low) (field of GASBitmapFilterObject)
+    unsigned char Filter_Blur_cxform[0x74];          // 94  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of GASBitmapFilterObject)
+    void* prototypeBase;                       // 108  src: GUESS (medium)
     long long unk110;                   // 110
     long long unk118;                   // 118
     unsigned char unk120;               // 120
@@ -134,7 +134,7 @@ inline void addref(char* p) {
 
 extern "C" GASFunctionRef* sub_140de5d80(GASFunctionRef* functionRef, Struct_140dddd70* object /* src: GUESS (low) */) {
     Struct_140de5d80_v29* className = (Struct_140de5d80_v29*)object->unk138;
-    ++className->unk10;
+    ++className->refCount;
     union {
         Pair pr;
         char pr_room[0x20];
@@ -171,19 +171,19 @@ extern "C" GASFunctionRef* sub_140de5d80(GASFunctionRef* functionRef, Struct_140
         GASObject_ctor_10ff0((Obj*)pthis, (void**)&ctx);
         pthis->__vftable = GASBitmapFilterObject_vftable;
         pthis->objectInterfaceVtable = GASBitmapFilterObject_vftable_GASObjectInterface;
-        pthis->unk70 = 0;
-        pthis->unk74 = 0x40a00000u;
-        pthis->unk78 = 0x40a00000u;
-        *(unsigned long long*)((Struct_140de5d80_v12_2*)pthis)->unk7C = 1;
-        pthis->unk84 = 0;
-        pthis->unk90 = 0x3f800000u;
-        GRenderer_Cxform_ctor((char*)&pthis->unk94);
+        pthis->Filter_Blur_Mode = 0;
+        pthis->Filter_Blur_BlurX = 0x40a00000u;
+        pthis->Filter_Blur_BlurY = 0x40a00000u;
+        *(unsigned long long*)((Struct_140de5d80_v12_2*)pthis)->quality = 1;
+        pthis->Filter_Blur_Offset_y = 0;
+        pthis->Filter_Blur_Strength = 0x3f800000u;
+        GRenderer_Cxform_ctor((char*)&pthis->Filter_Blur_cxform);
         if (pthis->pProto == nullptr) {
             char* o3 = (char*)&pthis->objectInterfaceVtable;
             *(unsigned char*)&className = 3;
             *(unsigned char*)&pr.a = 0xA;
             (*(void (**)(void*, void*, void*, void*, void*))(*(char**)o3 + 0x50))(
-                o3, &ctx, ((Struct_140de5d80_p*)ctx.p)->unk280, &pr, &className);
+                o3, &ctx, ((Struct_140de5d80_p*)ctx.p)->constructorName, &pr, &className);
             GASValue_dtor((char*)&pr);
         }
         if (prototype)
@@ -199,13 +199,13 @@ extern "C" GASFunctionRef* sub_140de5d80(GASFunctionRef* functionRef, Struct_140
         pthis->unk140 = 0;
         pthis->__vftable = GASPrototype_GASColorMatrixFilterObject_vftable;
         pthis->objectInterfaceVtable = GASPrototype_GASColorMatrixFilterObject_vftable_20;
-        pthis->unk108 = GASPrototype_GASColorMatrixFilterObject_vftable_108;
-        GASObject_SetConstMemberRaw((char*)&pthis->unk108, (char*)pthis, (long long**)&ctx, functionRef);
+        pthis->prototypeBase = GASPrototype_GASColorMatrixFilterObject_vftable_108;
+        GASObject_SetConstMemberRaw((char*)&pthis->prototypeBase, (char*)pthis, (long long**)&ctx, functionRef);
         *(unsigned char*)&flags = 0;
         pthis->__vftable = DAT_141a3b0e8;
         pthis->objectInterfaceVtable = DAT_141a3b130;
-        pthis->unk108 = DAT_141a3b1d8;
-        GASPrototypeBase_InitFunctionMembers((unsigned long long)&pthis->unk108, (long long)pthis, (long long*)&ctx,
+        pthis->prototypeBase = DAT_141a3b1d8;
+        GASPrototypeBase_InitFunctionMembers((unsigned long long)&pthis->prototypeBase, (long long)pthis, (long long*)&ctx,
                                              (long long*)DAT_141a3aee0, (unsigned long long)&flags);
         addref((char*)pthis);
     } else {

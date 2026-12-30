@@ -161,7 +161,7 @@ struct Struct_1411cf430_self_b {
 namespace {
 // Struct_1411cf510_follower_b: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_1411cf510_follower_b {
-    char* unk00;                        // 00
+    char* owner;                        // 00  src: GUESS (medium)
     unsigned char _pad_8[0x18];         // 08
 };
 }
@@ -170,7 +170,7 @@ namespace {
 // Struct_1411cf510_unkF0: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1411cf510_unkF0 {
     unsigned char _pad_0[0x88];
-    float unk88;  // 88
+    float heightTolerance;  // 88  src: GUESS (medium)
 };
 }
 
@@ -254,7 +254,7 @@ namespace {
 // Struct_1411cf510_ownedRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411cf510_ownedRef {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1411cf510_ownedRef) == 0x10, "Struct_1411cf510_ownedRef layout");
@@ -329,14 +329,14 @@ namespace {
 // Struct_1411cf510_follower: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1411cf510_follower {
     unsigned char _pad_0[0xD0];
-    float unkD0;  // D0
+    float goalReachedFunctor;  // D0  src: GUESS (low) (field of MovementAgentPathFollowerStandard)
     unsigned char _pad_D4[0x4];
     void* unkD8;  // D8
     unsigned char _pad_E0[0x8];
-    unsigned int unkE8;  // E8
+    unsigned int state;  // E8  src: GUESS (medium)
     unsigned char _pad_EC[0x4];
-    char* unkF0;                        // F0
-    char* unkF8;                        // F8
+    char* followerSettings;                        // F0  src: GUESS (low)
+    char* pathSolution;                        // F8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411cf510_follower) == 0x100, "Struct_1411cf510_follower layout");
 }
@@ -345,9 +345,9 @@ namespace {
 // Struct_1411cf510_navPoint: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1411cf510_navPoint {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long navMesh;  // 10  src: GUESS (low)
     unsigned char _pad_18[0x10];
-    unsigned short unk28;  // 28
+    unsigned short triangleIndex;  // 28  src: GUESS (medium)
     unsigned char _pad_2A[0x6];
 };
 static_assert(sizeof(Struct_1411cf510_navPoint) == 0x30, "Struct_1411cf510_navPoint layout");
@@ -504,9 +504,9 @@ namespace {
 // Struct_1411cf510_pathEntry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411cf510_pathEntry {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long navMesh;  // 10  src: GUESS (low)
     unsigned char _pad_18[0x10];
-    unsigned short unk28;  // 28
+    unsigned short triangleIndex;  // 28  src: GUESS (medium)
     unsigned char _pad_2A[0x6];
 };
 static_assert(sizeof(Struct_1411cf510_pathEntry) == 0x30, "Struct_1411cf510_pathEntry layout");
@@ -1943,10 +1943,10 @@ unsigned int MovementAgentPathFollowerStandard::StopMoving(int checkOnly /* src:
     MovementAgentPathFollowerStandard* agent = (MovementAgentPathFollowerStandard*)((char*)follower - 0x30);
     unsigned int state = *(unsigned int*)&follower->unkE8;
     if ((state - 1) <= 7 || state == 0xd) {
-        Struct_1411ce850_target* path = (Struct_1411ce850_target*)((Struct_1411cf510_follower*)follower)->unkF8;
+        Struct_1411ce850_target* path = (Struct_1411ce850_target*)((Struct_1411cf510_follower*)follower)->pathSolution;
         if (path && path->unkA0 != 0) {
             float actorPos[3] = {0.0f, 0.0f, 0.0f};  // src: GUESS (medium)
-            IMovementState* owner = (IMovementState*)((Struct_1411cf510_follower_b*)follower)[-1].unk00;  // src: GUESS (low)
+            IMovementState* owner = (IMovementState*)((Struct_1411cf510_follower_b*)follower)[-1].owner;  // src: GUESS (low)
             owner->DoGetLocation((clib::NiPoint3*)actorPos);
             float tolerance = 0.0f;  // src: GUESS (medium)
             float targetPos[3] = {0.0f, 0.0f, 0.0f};  // src: GUESS (medium)
@@ -1967,38 +1967,38 @@ unsigned int MovementAgentPathFollowerStandard::StopMoving(int checkOnly /* src:
             }
             float dz = ptZ - actorPos[2];
             float dist = sqrtf((ptY - actorPos[1]) * (ptY - actorPos[1]) + (ptX - actorPos[0]) * (ptX - actorPos[0]));
-            if (dist >= tolerance || fabsf(dz) >= ((Struct_1411cf510_unkF0*)(((Struct_1411cf510_follower*)follower)->unkF0))->unk88) {
+            if (dist >= tolerance || fabsf(dz) >= ((Struct_1411cf510_unkF0*)(((Struct_1411cf510_follower*)follower)->followerSettings))->heightTolerance) {
                 alignas(16) char navPoint[0x30];  // src: GUESS (medium)
                 BSPathingLocation_ctor_b65c0(navPoint);
-                owner = (IMovementState*)((Struct_1411cf510_follower_b*)follower)[-1].unk00;
+                owner = (IMovementState*)((Struct_1411cf510_follower_b*)follower)[-1].owner;
                 ((void (*)(char*, void*))(*(const IMovementState_vtbl**)owner)->DoGetPathingLocation)((char*)owner, navPoint);
-                char* pathPoints = *(char**)&((MovementControllerAI*)(((Struct_1411cf510_follower*)follower)->unkF8))->actor;  // src: GUESS (medium)
-                unsigned long long entryIdx = (unsigned int)(long long)((Struct_1411cf510_follower*)follower)->unkD0;  // src: GUESS (medium)
+                char* pathPoints = *(char**)&((MovementControllerAI*)(((Struct_1411cf510_follower*)follower)->pathSolution))->actor;  // src: GUESS (medium)
+                unsigned long long entryIdx = (unsigned int)(long long)((Struct_1411cf510_follower*)follower)->goalReachedFunctor;  // src: GUESS (medium)
                 Struct_1411cf510_pathEntry* pathEntry = (Struct_1411cf510_pathEntry*)&((Struct_1411cf510_pathPoints_el*)pathPoints)[entryIdx];  // src: GUESS (medium)
                 bool same;
-                if (pathEntry->unk10 == ((Struct_1411cf510_navPoint*)navPoint)->unk10)
+                if (pathEntry->navMesh == ((Struct_1411cf510_navPoint*)navPoint)->navMesh)
                     same = true;
-                else if (pathEntry->unk28 == 0xffff)
-                    same = (((Struct_1411cf510_navPoint*)navPoint)->unk28 == 0xffff);
+                else if (pathEntry->triangleIndex == 0xffff)
+                    same = (((Struct_1411cf510_navPoint*)navPoint)->triangleIndex == 0xffff);
                 else
                     same = false;
                 if (!checkOnly || !same) {
                     *(unsigned int*)&follower->unkE8 = 9;
-                    Struct_1411cf510_ownedRef* ownedRef = (Struct_1411cf510_ownedRef*)((Struct_1411cf510_follower*)follower)->unkF0;  // src: GUESS (low)
+                    Struct_1411cf510_ownedRef* ownedRef = (Struct_1411cf510_ownedRef*)((Struct_1411cf510_follower*)follower)->followerSettings;  // src: GUESS (low)
                     if (ownedRef) {
-                        ((Struct_1411cf510_follower*)follower)->unkF0 = 0;
-                        if (_InterlockedExchangeAdd((volatile long*)&ownedRef->unk08, -1) == 1)
+                        ((Struct_1411cf510_follower*)follower)->followerSettings = 0;
+                        if (_InterlockedExchangeAdd((volatile long*)&ownedRef->refCount, -1) == 1)
                             ((PolymorphicObject*)ownedRef)->DeletingDtor(1);
                     }
-                    MovementControllerAI* pathRef = (MovementControllerAI*)((Struct_1411cf510_follower*)follower)->unkF8;  // src: GUESS (low)
+                    MovementControllerAI* pathRef = (MovementControllerAI*)((Struct_1411cf510_follower*)follower)->pathSolution;  // src: GUESS (low)
                     if (pathRef) {
-                        ((Struct_1411cf510_follower*)follower)->unkF8 = 0;
+                        ((Struct_1411cf510_follower*)follower)->pathSolution = 0;
                         if (_InterlockedExchangeAdd((volatile long*)pathRef, -1) == 1) {
                             BSPathingSolution_dtor((char*)pathRef);
                             operator_delete_sized(pathRef, 0xb0);
                         }
                     }
-                    *(unsigned int*)&((Struct_1411cf510_follower*)follower)->unkD0 = 0;
+                    *(unsigned int*)&((Struct_1411cf510_follower*)follower)->goalReachedFunctor = 0;
                     MovementAgentPathFollowerStandard_FlushStoredIdle(agent);
                     result = 2;
                 }
@@ -2009,8 +2009,8 @@ unsigned int MovementAgentPathFollowerStandard::StopMoving(int checkOnly /* src:
                     MovementAgentPathFollowerStandard_FlushStoredIdle(agent);
                 } else {
                     alignas(16) char request[0x60];  // src: GUESS (medium)
-                    PathFollowerStateUpdateData_ctor(request, &follower->unkF0, &follower->unkF8, *(void**)&((Struct_1411cf510_follower_b*)follower)[-1].unk00, ((Struct_1411cf510_follower*)follower)->unkD8,
-                                                     ((Struct_1411cf510_follower_2*)follower)->unkC4, ((Struct_1411cf510_follower*)follower)->unkD0, 0.0f);
+                    PathFollowerStateUpdateData_ctor(request, &follower->unkF0, &follower->unkF8, *(void**)&((Struct_1411cf510_follower_b*)follower)[-1].owner, ((Struct_1411cf510_follower*)follower)->unkD8,
+                                                     ((Struct_1411cf510_follower_2*)follower)->unkC4, ((Struct_1411cf510_follower*)follower)->goalReachedFunctor, 0.0f);
                     float speed = MovementAgentPathFollowerStandard_GetCurrentNormalizedSpeedAtGoal(agent);  // src: GUESS (low)
                     PathFollower_SetTargetLocation((char*)&agent->unkA0, request, (char*)&agent->unkE8, speed, (unsigned long long)&agent->stoppedMovingFunctor);
                     agent->state = 0xa;

@@ -30,16 +30,16 @@ struct Struct_14130c810_self {
     unsigned char _pad_8[0x10];
     void* unk18;  // 18
     unsigned char _pad_20[0xC0];
-    void* unkE0;                        // E0
+    void* jobQueue;                        // E0  src: GUESS (medium)
     unsigned int unkE8;                 // E8
     unsigned char _pad_EC[0x4];
-    unsigned char unkF0[0x30];          // F0  src: SHAPE (embedded object: address only)
-    unsigned char unk120[0x8];          // 120  src: SHAPE (embedded object: address only)
+    unsigned char jobLists[0x30];          // F0  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char asyncOperation[0x8];          // 120  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     void* unk128;                       // 128
     unsigned char _pad_130[0x18];
-    Struct_14130c810_unk148* unk148;  // 148
+    Struct_14130c810_unk148* callback;  // 148  src: GUESS (medium)
     unsigned char _pad_150[0x8];
-    void* unk158;                       // 158
+    void* event;                       // 158  src: GUESS (medium)
     void* unk160;                       // 160
     unsigned int unk168;                // 168
     unsigned char _pad_16C[0x4];
@@ -51,9 +51,9 @@ namespace {
 // Struct_14130c810_v: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14130c810_v {
     void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int refCount;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char criticalSection[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14130c810_v) == 0x18, "Struct_14130c810_v layout");
 }
@@ -81,29 +81,29 @@ extern "C" void* sub_14130c810(void* object /* src: GUESS (low) */, void* eventP
     bnet_TaskList_ctor(object);
     self->unk00 = bnet_Composite_NonThreadSafe_vftable;
     self->unk18 = bnet_Composite_NonThreadSafe_vftable_for_IJobCollection;
-    self->unkE0 = bnet_ProducerConsumerQueue_Job_NonThreadSafe_vftable;
+    self->jobQueue = bnet_ProducerConsumerQueue_Job_NonThreadSafe_vftable;
     self->unkE8 = 0;
-    EHVectorConstructorIterator(&self->unkF0, 0x18, 2, std_vector_ctor_09fe0, std_vector_dtor_0a340);
+    EHVectorConstructorIterator(&self->jobLists, 0x18, 2, std_vector_ctor_09fe0, std_vector_dtor_0a340);
     self->unk00 = bnet_Sequence_NonThreadSafe_vftable;
     self->unk18 = bnet_Sequence_NonThreadSafe_vftable_for_IJobCollection;
-    Struct_14130c810_rdi* rdi = (Struct_14130c810_rdi*)&self->unk120;
+    Struct_14130c810_rdi* rdi = (Struct_14130c810_rdi*)&self->asyncOperation;
     bnet_AsyncOperation_ctor(rdi);
     rdi->vtbl = bnet_impl_Observable_AsyncOperation_vftable;
     rdi->proxy = 0;
     Struct_14130c810_v* v = (Struct_14130c810_v*)g_bnet_ModDetails_dtor_pItem(0x38);
-    v->unk08 = 1;
+    v->refCount = 1;
     v->unk00 = bnet_impl_SharedMutex_vftable;
-    bnet_CriticalSection_ctor(&v->unk10);
+    bnet_CriticalSection_ctor(&v->criticalSection);
     rdi->state = v;
     rdi->unk20 = 0;
     self->unk00 = bnet_Telemetry_EventOperation_vftable;
     self->unk18 = bnet_Telemetry_EventOperation_vftable_for_IJobCollection;
     rdi->vtbl = bnet_Telemetry_EventOperation_vftable_for_Observable;
-    (*(void (**)(void*, void*))(*(char**)callback + 0x18))(callback, &self->unk148);
-    self->unk158 = *(void**)eventPtr;
+    (*(void (**)(void*, void*))(*(char**)callback + 0x18))(callback, &self->callback);
+    self->event = *(void**)eventPtr;
     self->unk160 = 0;
     self->unk168 = 0;
-    self->unk148->unk78 = self->unk128;
+    self->callback->unk78 = self->unk128;
     sub_14130f150(object);
     return object;
 }

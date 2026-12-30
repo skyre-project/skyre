@@ -19,32 +19,32 @@ namespace {
 // Struct_140a99330_s: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a99330_s {
     void* strm;                        // 00  src: GUESS (low)
-    int unk08;                          // 08
+    int status;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    void* unk10;                        // 10
-    unsigned int unk18;                 // 18
+    void* pendingBuffer;                        // 10  src: GUESS (medium)
+    unsigned int pendingBufferSize;                 // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
-    void* unk20;                        // 20
-    int unk28;                          // 28
+    void* pendingOutput;                        // 20  src: GUESS (medium)
+    int pendingCount;                          // 28  src: GUESS (medium)
     int wrap;                          // 2C  src: GUESS (low)
-    long long unk30;                    // 30
+    long long gzipHeader;                    // 30  src: GUESS (medium)
     unsigned char _pad_38[0x4];
-    char unk3C;  // 3C
+    char method;  // 3C  src: GUESS (low)
     unsigned char _pad_3D[0x3];
-    int unk40;                          // 40
+    int lastFlush;                          // 40  src: GUESS (medium)
     int wsize;                          // 44  src: GUESS (low)
     int windowBits;                          // 48  src: GUESS (low)
-    int unk4C;                          // 4C
-    void* unk50;                        // 50
-    int unk58;                          // 58
+    int windowMask;                          // 4C  src: GUESS (medium)
+    void* window;                        // 50  src: GUESS (medium)
+    int windowSize;                          // 58  src: GUESS (medium)
     unsigned char _pad_5C[0x4];
-    void* unk60;                        // 60
-    void* unk68;                        // 68
+    void* prevLinks;                        // 60  src: GUESS (medium)
+    void* hashTable;                        // 68  src: GUESS (medium)
     int unk70;                          // 70
     int hbits;                          // 74  src: GUESS (low)
-    int unk78;                          // 78
-    int unk7C;                          // 7C
-    unsigned int unk80;                 // 80
+    int hashBits;                          // 78  src: GUESS (medium)
+    int hashMask;                          // 7C  src: GUESS (medium)
+    unsigned int hashShift;                 // 80  src: GUESS (medium)
     int unk84;                          // 84
     int unk88;                          // 88
     unsigned char _pad_8C[0x4];
@@ -54,15 +54,15 @@ struct Struct_140a99330_s {
     int unkA0;                          // A0
     unsigned int unkA4;                 // A4
     unsigned int unkA8;                 // A8
-    int unkAC;                          // AC
+    int level;                          // AC  src: GUESS (medium)
     unsigned int strategy;                 // B0  src: GUESS (low)
     unsigned int unkB4;                 // B4
     unsigned int unkB8;                 // B8
     unsigned char _pad_BC[0x162C];
-    void* unk16E8;                      // 16E8
-    unsigned int unk16F0;               // 16F0
+    void* literalBuffer;                      // 16E8  src: GUESS (low)
+    unsigned int literalBufferSize;               // 16F0  src: GUESS (medium)
     unsigned char _pad_16F4[0x4];
-    void* unk16F8;  // 16F8
+    void* distanceBuffer;  // 16F8  src: GUESS (low)
     unsigned char _pad_1700[0xC];
     int unk170C;  // 170C
     unsigned char _pad_1710[0x8];
@@ -79,11 +79,11 @@ struct Struct_140a99330_strm {
     int unk0C;  // 0C
     unsigned char _pad_10[0xC];
     int unk1C;                          // 1C
-    void* unk20;                        // 20
-    void* unk28;                        // 28
-    void* unk30;                        // 30
-    void* unk38;                        // 38
-    void* unk40;                        // 40
+    void* message;                        // 20  src: GUESS (medium)
+    void* state;                        // 28  src: GUESS (medium)
+    void* zalloc;                        // 30  src: GUESS (medium)
+    void* zfree;                        // 38  src: GUESS (medium)
+    void* allocOpaque;                        // 40  src: GUESS (medium)
     int unk48;                          // 48
     unsigned int adler;                 // 4C  src: GUESS (low)
 };
@@ -104,12 +104,12 @@ extern "C" int sub_140a99330(Struct_140a99330_strm* strm, unsigned level, int me
     unsigned wrap = 1;
     if (version == 0 || *version != '1' || streamSize != 0x58) return -6;
     if (strm == 0) return -2;
-    strm->unk20 = 0;
-    if (strm->unk30 == 0) {
-        strm->unk40 = 0;
-        strm->unk30 = (void*)zlib_default_zalloc;
+    strm->message = 0;
+    if (strm->zalloc == 0) {
+        strm->allocOpaque = 0;
+        strm->zalloc = (void*)zlib_default_zalloc;
     }
-    if (strm->unk38 == 0) strm->unk38 = (void*)sub_140a9b490;
+    if (strm->zfree == 0) strm->zfree = (void*)sub_140a9b490;
     unsigned lvl = 6;
     if (level != 0xffffffffu) lvl = level;
     if (windowBits < 0) {
@@ -121,67 +121,67 @@ extern "C" int sub_140a99330(Struct_140a99330_strm* strm, unsigned level, int me
     }
     if (!((unsigned)(memLevel - 1) < 9 && method == 8 && (unsigned)(windowBits - 8) < 8 && lvl < 10 && strategy < 5)) return -2;
     if (windowBits == 8) windowBits = 9;
-    Struct_140a99330_s* s = (Struct_140a99330_s*)((ZAlloc)strm->unk30)(strm->unk40, 1, 0x1720);
+    Struct_140a99330_s* s = (Struct_140a99330_s*)((ZAlloc)strm->zalloc)(strm->allocOpaque, 1, 0x1720);
     if (s == 0) return -4;
-    strm->unk28 = s;
+    strm->state = s;
     s->windowBits = windowBits;
     int wsize = 1 << (windowBits & 31);
     s->strm = strm;
     s->wrap = wrap;
-    s->unk30 = 0;
+    s->gzipHeader = 0;
     s->wsize = wsize;
-    s->unk4C = wsize - 1;
+    s->windowMask = wsize - 1;
     int hbits = 1 << ((memLevel + 7) & 31);
     s->hbits = hbits;
-    s->unk7C = hbits - 1;
-    s->unk78 = memLevel + 7;
-    s->unk80 = (unsigned)(memLevel + 9) / 3;
-    Opaque_140a99330_w* w = (Opaque_140a99330_w*)((ZAlloc)strm->unk30)(strm->unk40, wsize, 2);
-    s->unk50 = w;
-    Opaque_140a99330_pv* pv = (Opaque_140a99330_pv*)((ZAlloc)strm->unk30)(strm->unk40, s->wsize, 2);
-    s->unk60 = pv;
-    Opaque_140a99330_hd* hd = (Opaque_140a99330_hd*)((ZAlloc)strm->unk30)(strm->unk40, s->hbits, 2);
+    s->hashMask = hbits - 1;
+    s->hashBits = memLevel + 7;
+    s->hashShift = (unsigned)(memLevel + 9) / 3;
+    Opaque_140a99330_w* w = (Opaque_140a99330_w*)((ZAlloc)strm->zalloc)(strm->allocOpaque, wsize, 2);
+    s->window = w;
+    Opaque_140a99330_pv* pv = (Opaque_140a99330_pv*)((ZAlloc)strm->zalloc)(strm->allocOpaque, s->wsize, 2);
+    s->prevLinks = pv;
+    Opaque_140a99330_hd* hd = (Opaque_140a99330_hd*)((ZAlloc)strm->zalloc)(strm->allocOpaque, s->hbits, 2);
     s->unk1718 = 0;
     unsigned lit = 1u << ((memLevel + 6) & 31);
-    s->unk16F0 = lit;
-    s->unk68 = hd;
-    char* ov = (char*)((ZAlloc)strm->unk30)(strm->unk40, lit, 4);
-    unsigned litb = s->unk16F0;
-    s->unk10 = ov;
-    s->unk18 = litb * 4;
-    if (s->unk50 != 0 && s->unk60 != 0 && s->unk68 != 0 && ov != 0) {
-        s->unkAC = lvl;
+    s->literalBufferSize = lit;
+    s->hashTable = hd;
+    char* ov = (char*)((ZAlloc)strm->zalloc)(strm->allocOpaque, lit, 4);
+    unsigned litb = s->literalBufferSize;
+    s->pendingBuffer = ov;
+    s->pendingBufferSize = litb * 4;
+    if (s->window != 0 && s->prevLinks != 0 && s->hashTable != 0 && ov != 0) {
+        s->level = lvl;
         s->strategy = strategy;
-        s->unk3C = 8;
-        s->unk16F8 = ov + ((unsigned long long)litb & ~1ull);
-        s->unk16E8 = ov + (unsigned long long)litb * 3;
-        Struct_140a99330_s* st = (Struct_140a99330_s*)strm->unk28;
-        if (st != 0 && strm->unk30 != 0 && strm->unk38 != 0) {
+        s->method = 8;
+        s->distanceBuffer = ov + ((unsigned long long)litb & ~1ull);
+        s->literalBuffer = ov + (unsigned long long)litb * 3;
+        Struct_140a99330_s* st = (Struct_140a99330_s*)strm->state;
+        if (st != 0 && strm->zalloc != 0 && strm->zfree != 0) {
             strm->unk1C = 0;
             strm->unk0C = 0;
-            strm->unk20 = 0;
+            strm->message = 0;
             strm->unk48 = 2;
             int wr = st->wrap;
-            st->unk20 = st->unk10;
-            st->unk28 = 0;
+            st->pendingOutput = st->pendingBuffer;
+            st->pendingCount = 0;
             if (wr < 0) {
                 wr = -wr;
                 st->wrap = wr;
             }
-            st->unk08 = wr != 0 ? 0x2a : 0x71;
+            st->status = wr != 0 ? 0x2a : 0x71;
             unsigned adler;
             if (wr == 2)
                 adler = crc32(0, 0, 0);
             else
                 adler = adler32(0, 0, 0);
             strm->adler = adler;
-            st->unk40 = 0;
+            st->lastFlush = 0;
             sub_140a9c300(st);
-            st = (Struct_140a99330_s*)strm->unk28;
-            st->unk58 = st->wsize * 2;
+            st = (Struct_140a99330_s*)strm->state;
+            st->windowSize = st->wsize * 2;
             F_(unsigned short, F_(char*, st, 0x68), (unsigned long long)(F_(int, st, 0x74) - 1) * 2) = 0;
-            crt_memset(st->unk68, 0, (unsigned long long)(st->hbits - 1) * 2);
-            long long cfg = st->unkAC;
+            crt_memset(st->hashTable, 0, (unsigned long long)(st->hbits - 1) * 2);
+            long long cfg = st->level;
             st->unkA8 = F_(unsigned short, str_Empty_10, cfg * 0x10 + 2);
             st->unkB4 = F_(unsigned short, str_Empty_10, cfg * 0x10 + 0);
             st->unkB8 = F_(unsigned short, str_Empty_10, cfg * 0x10 + 4);
@@ -197,8 +197,8 @@ extern "C" int sub_140a99330(Struct_140a99330_strm* strm, unsigned level, int me
         }
         return -2;
     }
-    s->unk08 = 0x29a;
-    strm->unk20 = Pointer_InsufficientMemory;
+    s->status = 0x29a;
+    strm->message = Pointer_InsufficientMemory;
     deflateEnd(strm);
     return -4;
 }

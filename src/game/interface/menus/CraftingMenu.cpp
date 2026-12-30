@@ -46,7 +46,7 @@ namespace {
 // Struct_1409161c0_furnitureRef: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1409161c0_furnitureRef {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];  // 28
+    unsigned char refCount[0x8];  // 28  src: GUESS (medium)
 };
 }
 
@@ -54,7 +54,7 @@ namespace {
 // Struct_1409161c0_v8: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409161c0_v8 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int actorHandle;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
     long long unk18;  // 18
 };
@@ -65,7 +65,7 @@ namespace {
 // Struct_1409161c0_v9: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409161c0_v9 {
     unsigned char _pad_0[0x18];
-    long long unk18;  // 18
+    long long userEvent;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409161c0_v9) == 0x20, "Struct_1409161c0_v9 layout");
 }
@@ -86,7 +86,7 @@ namespace {
 // Struct_1409161c0_subMenu: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409161c0_subMenu {
     unsigned char _pad_0[0x1A0];
-    Struct_1409161c0_q* unk1A0;  // 1A0
+    Struct_1409161c0_q* selectedEntry;  // 1A0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409161c0_subMenu) == 0x1A8, "Struct_1409161c0_subMenu layout");
 }
@@ -96,8 +96,8 @@ namespace {
 struct Struct_1409161c0_refObj {
     unsigned char _pad_0[0x20];
     char* unk20;                        // 20
-    unsigned char unk28[0x18];          // 28  src: SHAPE (embedded object: address only)
-    unsigned char unk40[0x8];           // 40  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x18];          // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char data[0x8];           // 40  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESObjectREFR)
 };
 static_assert(sizeof(Struct_1409161c0_refObj) == 0x48, "Struct_1409161c0_refObj layout");
 }
@@ -111,7 +111,7 @@ namespace {
 // Struct_1409161c0_handler: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409161c0_handler {
     unsigned char _pad_0[0xE0];
-    unsigned char unkE0;  // E0
+    unsigned char workBenchData;  // E0  src: GUESS (low) (field of TESFurniture)
     unsigned char _pad_E1[0x7];
 };
 static_assert(sizeof(Struct_1409161c0_handler) == 0xE8, "Struct_1409161c0_handler layout");
@@ -129,7 +129,7 @@ static_assert(sizeof(Struct_1409161c0_heldRef) == 0x28, "Struct_1409161c0_heldRe
 namespace {
 // Struct_1409161c0_q: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409161c0_q {
-    void* unk00;  // 00
+    void* nameSource;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409161c0_q) == 0x8, "Struct_1409161c0_q layout");
 }
@@ -138,7 +138,7 @@ namespace {
 // Struct_1409161c0_msgData: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1409161c0_msgData {
     unsigned char _pad_0[0x10];
-    Struct_1409161c0_q* unk10;          // 10
+    Struct_1409161c0_q* enteredText;          // 10  src: GUESS (low)
     long long formType;                    // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409161c0_msgData) == 0x20, "Struct_1409161c0_msgData layout");
@@ -148,9 +148,9 @@ namespace {
 // Struct_1409161c0_v21: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1409161c0_v21 {
     unsigned char _pad_0[0x768];
-    long long unk768;  // 768
+    long long firstTutorialKeyword;  // 768  src: GUESS (medium)
     unsigned char _pad_770[0x539];
-    unsigned char unkCA9;  // CA9
+    unsigned char isFirstKeywordSet;  // CA9  src: GUESS (medium)
     unsigned char _pad_CAA[0x6];
 };
 static_assert(sizeof(Struct_1409161c0_v21) == 0xCB0, "Struct_1409161c0_v21 layout");
@@ -160,9 +160,9 @@ namespace {
 // Struct_1409161c0_v25: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1409161c0_v25 {
     unsigned char _pad_0[0x770];
-    long long unk770;  // 770
+    long long secondTutorialKeyword;  // 770  src: GUESS (medium)
     unsigned char _pad_778[0x532];
-    unsigned char unkCAA;  // CAA
+    unsigned char isSecondKeywordSet;  // CAA  src: GUESS (medium)
     unsigned char _pad_CAB[0x5];
 };
 static_assert(sizeof(Struct_1409161c0_v25) == 0xCB0, "Struct_1409161c0_v25 layout");
@@ -172,9 +172,9 @@ namespace {
 // Struct_1409161c0_v27: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1409161c0_v27 {
     unsigned char _pad_0[0x778];
-    long long unk778;  // 778
+    long long thirdTutorialKeyword;  // 778  src: GUESS (medium)
     unsigned char _pad_780[0x52B];
-    unsigned char unkCAB;  // CAB
+    unsigned char isThirdKeywordSet;  // CAB  src: GUESS (medium)
     unsigned char _pad_CAC[0x4];
 };
 static_assert(sizeof(Struct_1409161c0_v27) == 0xCB0, "Struct_1409161c0_v27 layout");
@@ -186,7 +186,7 @@ struct Struct_1409161c0_v29 {
     unsigned char _pad_0[0x780];
     long long unk780;  // 780
     unsigned char _pad_788[0x524];
-    unsigned char unkCAC;  // CAC
+    unsigned char isFourthKeywordSet;  // CAC  src: GUESS (medium)
     unsigned char _pad_CAD[0x3];
 };
 static_assert(sizeof(Struct_1409161c0_v29) == 0xCB0, "Struct_1409161c0_v29 layout");
@@ -327,7 +327,7 @@ __int64 CraftingMenu::ProcessMessage(UIMessage* msg /* src: GUESS (medium) */) {
             if (fromSeventhType) {
                 if (fromSeventhType == 1) {
                     Struct_1409161c0_v8* scaleformData = (Struct_1409161c0_v8*)*(char**)&msg->data;
-                    if (scaleformData && scaleformData->unk10 == hPlayer && !scaleformData->unk18) {
+                    if (scaleformData && scaleformData->actorHandle == hPlayer && !scaleformData->unk18) {
                         IMenu* o = this->subMenu;
                         o->PostDisplay();
                     }
@@ -338,13 +338,13 @@ __int64 CraftingMenu::ProcessMessage(UIMessage* msg /* src: GUESS (medium) */) {
                 Struct_1409161c0_v9* eventData = (Struct_1409161c0_v9*)*(char**)&msg->data;
                 if (eventData) {
                     IMenu* o = this->subMenu;
-                    if (eventData->unk18 == ((long long)g_pUserEvents->cancel.data)) {
-                        if (!((CraftingSubMenus__CraftingSubMenu*)o)->ProcessUserEvent(&eventData->unk18)) {
+                    if (eventData->userEvent == ((long long)g_pUserEvents->cancel.data)) {
+                        if (!((CraftingSubMenus__CraftingSubMenu*)o)->ProcessUserEvent(&eventData->userEvent)) {
                             g_CraftingMenu_ProcessMessage_flag = 1;
                             CraftingMenu_QuitMenu(this->subMenu);
                         }
                     } else if (o) {
-                        ((CraftingSubMenus__CraftingSubMenu*)o)->ProcessUserEvent(&eventData->unk18);
+                        ((CraftingSubMenus__CraftingSubMenu*)o)->ProcessUserEvent(&eventData->userEvent);
                     }
                 }
             }
@@ -362,11 +362,11 @@ __int64 CraftingMenu::ProcessMessage(UIMessage* msg /* src: GUESS (medium) */) {
                 Struct_1409161c0_refObj* refObj = (Struct_1409161c0_refObj*)furnitureRef;  // src: GUESS (medium)
                 if (refObj) {
                     if (TESObjectREFR_IsFurniture_ffa40((char*)refObj)) {
-                        char** handlerSlot = (char**)&refObj->unk40;  // src: GUESS (medium)
+                        char** handlerSlot = (char**)&refObj->data;  // src: GUESS (medium)
                         Struct_1409161c0_handler* handler = (Struct_1409161c0_handler*)*handlerSlot;  // src: GUESS (medium)
                         if (handler) {
-                            if (handler->unkE0) {
-                                _InterlockedIncrement((volatile long*)&refObj->unk28);
+                            if (handler->workBenchData) {
+                                _InterlockedIncrement((volatile long*)&refObj->refCount);
                                 refObj = (Struct_1409161c0_refObj*)furnitureRef;
                                 heldRef = furnitureRef;
                                 savedRef = furnitureRef;
@@ -385,8 +385,8 @@ __int64 CraftingMenu::ProcessMessage(UIMessage* msg /* src: GUESS (medium) */) {
                                         *(char**)&this->subMenu = constructibleObjectMenu;
                                         Struct_1409161c0_v21* defaultObjects = (Struct_1409161c0_v21*)BGSDefaultObjectManager_func();
                                         long long unk768;
-                                        if (defaultObjects->unkCA9)
-                                            unk768 = defaultObjects->unk768;
+                                        if (defaultObjects->isFirstKeywordSet)
+                                            unk768 = defaultObjects->firstTutorialKeyword;
                                         else
                                             unk768 = 0;
                                         BGSKeywordForm* keywordForm = &static_cast<BGSKeywordForm&>(*handlerCopy);
@@ -396,19 +396,19 @@ __int64 CraftingMenu::ProcessMessage(UIMessage* msg /* src: GUESS (medium) */) {
                                         } else {
                                             Struct_1409161c0_v25* defaultObjectsAgain = (Struct_1409161c0_v25*)BGSDefaultObjectManager_func();
                                             long long unk770 = 0;
-                                            if (defaultObjectsAgain->unkCAA) unk770 = defaultObjectsAgain->unk770;
+                                            if (defaultObjectsAgain->isSecondKeywordSet) unk770 = defaultObjectsAgain->secondTutorialKeyword;
                                             if (keywordForm->HasKeyword((BGSKeyword*)unk770)) {
                                                 tutorialId = 0xF0;
                                             } else {
                                                 Struct_1409161c0_v27* defaultObjectsThen = (Struct_1409161c0_v27*)BGSDefaultObjectManager_func();
                                                 long long unk778 = 0;
-                                                if (defaultObjectsThen->unkCAB) unk778 = defaultObjectsThen->unk778;
+                                                if (defaultObjectsThen->isThirdKeywordSet) unk778 = defaultObjectsThen->thirdTutorialKeyword;
                                                 if (keywordForm->HasKeyword((BGSKeyword*)unk778)) {
                                                     tutorialId = 0xF1;
                                                 } else {
                                                     Struct_1409161c0_v29* defaultObjectsLast = (Struct_1409161c0_v29*)BGSDefaultObjectManager_func();
                                                     long long unk780 = 0;
-                                                    if (defaultObjectsLast->unkCAC) unk780 = defaultObjectsLast->unk780;
+                                                    if (defaultObjectsLast->isFourthKeywordSet) unk780 = defaultObjectsLast->unk780;
                                                     if (keywordForm->HasKeyword((BGSKeyword*)unk780)) {
                                                         g_CraftingMenu_ProcessMessage_flag = 0;
                                                         tutorialId = 0xF2;
@@ -489,12 +489,12 @@ __int64 CraftingMenu::ProcessMessage(UIMessage* msg /* src: GUESS (medium) */) {
                     }
                 }
                 if (refObj) {
-                    if ((_InterlockedDecrement((volatile long*)&refObj->unk28) & 0x3ff) == 0)
+                    if ((_InterlockedDecrement((volatile long*)&refObj->refCount) & 0x3ff) == 0)
                         ((NiRefObject*)&refObj->unk20)->DeleteThis();
                     heldRef = savedRef;
                 }
             }
-            if (heldRef && (_InterlockedDecrement((volatile long*)&((Struct_1409161c0_furnitureRef*)heldRef)->unk28[0]) & 0x3ff) == 0)
+            if (heldRef && (_InterlockedDecrement((volatile long*)&((Struct_1409161c0_furnitureRef*)heldRef)->refCount[0]) & 0x3ff) == 0)
                 ((NiRefObject*)&heldRef->unk20)->DeleteThis();
         }
     } else {
@@ -502,11 +502,11 @@ __int64 CraftingMenu::ProcessMessage(UIMessage* msg /* src: GUESS (medium) */) {
         if (msgData) {
             long long formType = msgData->formType;  // src: GUESS (medium)
             if (formType == g_strVirtualKeyboardCancelled || formType == g_strVirtualKeyboardDone) {
-                Struct_1409161c0_q* unk10 = msgData->unk10;
+                Struct_1409161c0_q* unk10 = msgData->enteredText;
                 const char* itemName = nullptr;
                 bool isValid = false;
                 if (unk10) {
-                    const char* unk00 = (char*)unk10->unk00;
+                    const char* unk00 = (char*)unk10->nameSource;
                     itemName = unk00 ? unk00 : str_Empty_19;
                     isValid = BSScaleformManager_pInstance->IsValidName((char*)itemName) != 0;
                 }
@@ -527,8 +527,8 @@ __int64 CraftingMenu::ProcessMessage(UIMessage* msg /* src: GUESS (medium) */) {
                         pk.c = 0;
                         pk.e = 0x14;
                         pk.f = 0;
-                        Struct_1409161c0_q* q = subMenu->unk1A0;
-                        pk.a = (void*)TESForm_GetFullName(q->unk00);
+                        Struct_1409161c0_q* q = subMenu->selectedEntry;
+                        pk.a = (void*)TESForm_GetFullName(q->nameSource);
                         pk.b = (void*)sub_140916890;
                         pk.c = (void*)sub_140916970;
                         char* o = (char*)BSInputDeviceManager_QVkeyboard(g_Main_ctor_ptr);

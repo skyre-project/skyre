@@ -6,9 +6,9 @@ namespace {
 // Struct_140a9d080_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a9d080_self {
     unsigned char _pad_0[0xBC];
-    unsigned char unkBC[0x400];         // BC  src: SHAPE (embedded object: address only)
-    unsigned char unk4BC[0x4F4];        // 4BC  src: SHAPE (embedded object: address only)
-    unsigned char unk9B0[0x4];          // 9B0  src: SHAPE (embedded object: address only)
+    unsigned char literalCounts[0x400];         // BC  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char endBlockCount[0x4F4];        // 4BC  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char distanceCounts[0x4];          // 9B0  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char unk9B4[0x4];          // 9B4  src: SHAPE (embedded object: address only)
     unsigned char unk9B8[0x4];          // 9B8  src: SHAPE (embedded object: address only)
     unsigned char unk9BC[0x4];          // 9BC  src: SHAPE (embedded object: address only)
@@ -38,7 +38,7 @@ struct Struct_140a9d080_self {
     unsigned char unkA1C[0x4];          // A1C  src: SHAPE (embedded object: address only)
     unsigned char unkA20[0x4];          // A20  src: SHAPE (embedded object: address only)
     unsigned char unkA24[0x80];         // A24  src: SHAPE (embedded object: address only)
-    unsigned char unkAA4[0x4];          // AA4  src: SHAPE (embedded object: address only)
+    unsigned char bitLengthCounts[0x4];          // AA4  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char unkAA8[0x4];          // AA8  src: SHAPE (embedded object: address only)
     unsigned char unkAAC[0x4];          // AAC  src: SHAPE (embedded object: address only)
     unsigned char unkAB0[0x4];          // AB0  src: SHAPE (embedded object: address only)
@@ -65,7 +65,7 @@ static_assert(sizeof(Struct_140a9d080_self) == 0x1710, "Struct_140a9d080_self la
 }
 
 extern "C" void sub_140a9d080(Struct_140a9d080_self* self) {
-    uint16_t* p = reinterpret_cast<uint16_t*>((char*)&self->unkBC);
+    uint16_t* p = reinterpret_cast<uint16_t*>((char*)&self->literalCounts);
     size_t count = 0x11E;
     do {
         *p = 0;
@@ -73,7 +73,7 @@ extern "C" void sub_140a9d080(Struct_140a9d080_self* self) {
         --count;
     } while (count);
 
-    *(uint16_t*)&self->unk9B0 = 0;
+    *(uint16_t*)&self->distanceCounts = 0;
     *(uint16_t*)&self->unk9B4 = 0;
     *(uint16_t*)&self->unk9B8 = 0;
     *(uint16_t*)&self->unk9BC = 0;
@@ -103,7 +103,7 @@ extern "C" void sub_140a9d080(Struct_140a9d080_self* self) {
     *(uint16_t*)&self->unkA1C = 0;
     *(uint16_t*)&self->unkA20 = 0;
     *(uint16_t*)&self->unkA24 = 0;
-    *(uint16_t*)&self->unkAA4 = 0;
+    *(uint16_t*)&self->bitLengthCounts = 0;
     *(uint16_t*)&self->unkAA8 = 0;
     *(uint16_t*)&self->unkAAC = 0;
     *(uint16_t*)&self->unkAB0 = 0;
@@ -122,7 +122,7 @@ extern "C" void sub_140a9d080(Struct_140a9d080_self* self) {
     *(uint16_t*)&self->unkAE4 = 0;
     *(uint16_t*)&self->unkAE8 = 0;
     *(uint16_t*)&self->unkAEC = 0;
-    *(uint16_t*)&self->unk4BC = 1;
+    *(uint16_t*)&self->endBlockCount = 1;
     *(uint64_t*)&self->unk1700 = 0;
     *(uint32_t*)&self->unk1708 = 0;
     *(uint32_t*)&self->unk16F4 = 0;

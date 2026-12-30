@@ -37,7 +37,7 @@ namespace {
 // Struct_1410f9eb0_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410f9eb0_v6 {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* prev;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410f9eb0_v6) == 0x10, "Struct_1410f9eb0_v6 layout");
 }
@@ -45,9 +45,9 @@ static_assert(sizeof(Struct_1410f9eb0_v6) == 0x10, "Struct_1410f9eb0_v6 layout")
 namespace {
 // Struct_1410f9eb0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410f9eb0_a1 {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
-    int unk10;                          // 10
+    void* pools;                        // 00  src: GUESS (medium)
+    void* head;                        // 08  src: GUESS (medium)
+    int count;                          // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1410f9eb0_a1) == 0x18, "Struct_1410f9eb0_a1 layout");
@@ -56,7 +56,7 @@ static_assert(sizeof(Struct_1410f9eb0_a1) == 0x18, "Struct_1410f9eb0_a1 layout")
 extern "C" Struct_1410f9eb0* hkgpPooledList_allocPool_f9f70(char*);  // 1410f9f70
 
 extern "C" Struct_1410f9f70* sub_1410f9eb0(Struct_1410f9eb0_a1* self /* src: GUESS (medium) */, Struct_1410f9eb0_a2* object /* src: GUESS (low) */) {
-    Struct_1410f9eb0* unk00 = (Struct_1410f9eb0*)self->unk00;
+    Struct_1410f9eb0* unk00 = (Struct_1410f9eb0*)self->pools;
     if (!unk00 || unk00->unk1000 == 0)
         unk00 = hkgpPooledList_allocPool_f9f70((char*)self);
     Struct_1410f9f70* unk1000 = (Struct_1410f9f70*)unk00->unk1000;
@@ -72,11 +72,11 @@ extern "C" Struct_1410f9f70* sub_1410f9eb0(Struct_1410f9eb0_a1* self /* src: GUE
     unk1000->unk60 = object->unk60;
     unk1000->unk64 = object->unk64;
     unk1000->unk08 = 0;
-    *(void**)&unk1000->unk00 = self->unk08;
-    Struct_1410f9eb0_v6* unk08 = (Struct_1410f9eb0_v6*)self->unk08;
+    *(void**)&unk1000->unk00 = self->head;
+    Struct_1410f9eb0_v6* unk08 = (Struct_1410f9eb0_v6*)self->head;
     if (unk08)
-        unk08->unk08 = unk1000;
-    ++self->unk10;
-    self->unk08 = unk1000;
+        unk08->prev = unk1000;
+    ++self->count;
+    self->head = unk1000;
     return unk1000;
 }

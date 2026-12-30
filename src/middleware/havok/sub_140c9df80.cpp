@@ -17,7 +17,7 @@
 namespace {
 // Struct_140c9df80_disp_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140c9df80_disp_el {
-    int unk00;                          // 00
+    int symmetryType;                          // 00  src: GUESS (low)
     unsigned char _pad_4[0x8C];         // 04
 };
 }
@@ -52,10 +52,10 @@ namespace {
 // Struct_140c9df80_b_d: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_140c9df80_b_d {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int shapeKeyA;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x14];
-    void* unk20;                        // 20
-    unsigned int unk28;                 // 28
+    void* shapeB;                        // 20  src: GUESS (medium)
+    unsigned int shapeKeyB;                 // 28  src: GUESS (medium)
 };
 }
 
@@ -63,8 +63,8 @@ namespace {
 // Struct_140c9df80_old: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c9df80_old {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x10];          // 10  src: SHAPE (embedded object: address only)
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
+    unsigned char agentData[0x10];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char offsetAgentData[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c9df80_old) == 0x28, "Struct_140c9df80_old layout");
 }
@@ -72,9 +72,9 @@ static_assert(sizeof(Struct_140c9df80_old) == 0x28, "Struct_140c9df80_old layout
 namespace {
 // Struct_140c9df80_srcSector: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c9df80_srcSector {
-    unsigned int unk00;  // 00
+    unsigned int bytesAllocated;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0xC];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char entries[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c9df80_srcSector) == 0x18, "Struct_140c9df80_srcSector layout");
 }
@@ -86,17 +86,17 @@ namespace {
 // Struct_140c9df80_input: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c9df80_input {
     unsigned char _pad_0[0x10];
-    float unk10;  // 10
+    float tolerance;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    char* unk18;  // 18
+    char* filter;  // 18  src: GUESS (low)
     unsigned char _pad_20[0x8];
     int unk28;  // 28
     unsigned char _pad_2C[0x34];
-    float unk60;                        // 60
-    float unk64;                        // 64
+    float startTime;                        // 60  src: GUESS (low)
+    float endTime;                        // 64  src: GUESS (low)
     unsigned char _pad_68[0x8];
-    Struct_140c9df80_lt* unk70;         // 70
-    void* unk78;                        // 78
+    Struct_140c9df80_lt* qualityInfo;         // 70  src: GUESS (low)
+    void* spareSector;                        // 78  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c9df80_input) == 0x80, "Struct_140c9df80_input layout");
 }
@@ -105,7 +105,7 @@ namespace {
 // Struct_140c9df80_src: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c9df80_src {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int shapeKey;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c9df80_src) == 0xC, "Struct_140c9df80_src layout");
 }
@@ -114,12 +114,12 @@ namespace {
 // Struct_140c9df80_out: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c9df80_out {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;                 // 04
-    unsigned int unk08;                 // 08
-    unsigned int unk0C;                 // 0C
-    void* unk10;                        // 10
+    unsigned int shapeKeyA;                 // 04  src: GUESS (medium)
+    unsigned int shapeKeyB;                 // 08  src: GUESS (medium)
+    unsigned int separationTime;                 // 0C  src: GUESS (low)
+    void* separatingNormal;                        // 10  src: GUESS (medium)
     unsigned char _pad_18[0x4];
-    float unk1C;  // 1C
+    float separatingDistance;  // 1C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c9df80_out) == 0x20, "Struct_140c9df80_out layout");
 }
@@ -130,7 +130,7 @@ struct Struct_140c9df80_lt {
     unsigned char _pad_0[0x10];
     int unk10;  // 10
     unsigned char _pad_14[0x4];
-    float unk18;  // 18
+    float minSeparation;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c9df80_lt) == 0x1C, "Struct_140c9df80_lt layout");
 }
@@ -139,8 +139,8 @@ namespace {
 // Struct_140c9df80_ma: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c9df80_ma {
     unsigned char _pad_0[0x40];
-    unsigned char unk40[0x10];          // 40  src: SHAPE (embedded object: address only)
-    unsigned char unk50[0x8];           // 50  src: SHAPE (embedded object: address only)
+    unsigned char centerStart[0x10];          // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char centerEnd[0x8];           // 50  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c9df80_ma) == 0x58, "Struct_140c9df80_ma layout");
 }
@@ -149,12 +149,12 @@ namespace {
 // Struct_140c9df80_input_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c9df80_input_2 {
     unsigned char _pad_0[0x10];
-    float unk10;  // 10
+    float tolerance;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4C];
-    float unk60;                        // 60
-    unsigned int unk64;                 // 64
+    float startTime;                        // 60  src: GUESS (low)
+    unsigned int endTime;                 // 64  src: GUESS (low)
     unsigned char _pad_68[0x8];
-    Struct_140c9df80_lt* unk70;  // 70
+    Struct_140c9df80_lt* qualityInfo;  // 70  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c9df80_input_2) == 0x78, "Struct_140c9df80_input_2 layout");
 }
@@ -163,7 +163,7 @@ namespace {
 // Struct_140c9df80_a5: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c9df80_a5 {
     unsigned char _pad_0[0x3010];
-    unsigned char unk3010[0x8];  // 3010  src: SHAPE (embedded object: address only)
+    unsigned char gskCache[0x8];  // 3010  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c9df80_a5) == 0x3018, "Struct_140c9df80_a5 layout");
 }
@@ -172,8 +172,8 @@ namespace {
 // Struct_140c9df80_e: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c9df80_e {
     unsigned char _pad_0[0x8];
-    char* unk08;                        // 08
-    long long unk10;                    // 10
+    char* point;                        // 08  src: GUESS (low)
+    long long agentData;                    // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c9df80_e) == 0x18, "Struct_140c9df80_e layout");
 }
@@ -183,7 +183,7 @@ namespace {
 struct Struct_140c9df80_sector {
     int used;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x1FC];
-    unsigned char unk200[0x8];  // 200  src: SHAPE (embedded object: address only)
+    unsigned char endMarker[0x8];  // 200  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c9df80_sector) == 0x208, "Struct_140c9df80_sector layout");
 }
@@ -191,10 +191,10 @@ static_assert(sizeof(Struct_140c9df80_sector) == 0x208, "Struct_140c9df80_sector
 namespace {
 // Struct_140c9df80_mc: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c9df80_mc {
-    char* unk00;                        // 00
+    char* name;                        // 00  src: GUESS (medium)
     float unk08;                        // 08
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char next[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c9df80_mc) == 0x18, "Struct_140c9df80_mc layout");
 }
@@ -203,7 +203,7 @@ namespace {
 // Struct_140c9df80_shapeA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c9df80_shapeA {
     unsigned char _pad_0[0x18];
-    int unk18;  // 18
+    int shapeType;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c9df80_shapeA) == 0x1C, "Struct_140c9df80_shapeA layout");
 }
@@ -212,7 +212,7 @@ namespace {
 // Struct_140c9df80_shapeB: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c9df80_shapeB {
     unsigned char _pad_0[0x18];
-    int unk18;  // 18
+    int shapeType;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c9df80_shapeB) == 0x1C, "Struct_140c9df80_shapeB layout");
 }
@@ -221,7 +221,7 @@ namespace {
 // Struct_140c9df80_ent: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c9df80_ent {
     unsigned char _pad_0[0x3];
-    unsigned char unk03;  // 03
+    unsigned char size;  // 03  src: GUESS (medium)
     unsigned char _pad_4[0x4];
 };
 static_assert(sizeof(Struct_140c9df80_ent) == 0x8, "Struct_140c9df80_ent layout");
@@ -231,9 +231,9 @@ namespace {
 // Struct_140c9df80_fe: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c9df80_fe {
     unsigned char _pad_0[0x1CC0];
-    unsigned long long unk1CC0;  // 1CC0
+    unsigned long long createFunc;  // 1CC0  src: GUESS (medium)
     unsigned char _pad_1CC8[0x48];
-    void* unk1D10;  // 1D10
+    void* separatingNormalFunc;  // 1D10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c9df80_fe) == 0x1D18, "Struct_140c9df80_fe layout");
 }
@@ -242,9 +242,9 @@ namespace {
 // Struct_140c9df80_mon: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c9df80_mon {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* current;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    void* unk18;  // 18
+    void* end;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c9df80_mon) == 0x20, "Struct_140c9df80_mon layout");
 }
@@ -339,10 +339,10 @@ inline void copy16(unsigned char* dst, const unsigned char* src, int n) {
 
 inline void fixRelocs(Relocs* r, unsigned char* tmp, unsigned char* dst, long long n) {
     for (char* e = r->entries; e < r->end; e += 0x18) {
-        long long d = (unsigned char*)((Struct_140c9df80_e*)e)->unk08 - tmp;
+        long long d = (unsigned char*)((Struct_140c9df80_e*)e)->point - tmp;
         if (d >= 0 && d < n) {
-            *(unsigned char**)&((Struct_140c9df80_e*)e)->unk08 = dst + d;
-            ((Struct_140c9df80_e*)e)->unk10 += dst - tmp;
+            *(unsigned char**)&((Struct_140c9df80_e*)e)->point = dst + d;
+            ((Struct_140c9df80_e*)e)->agentData += dst - tmp;
         }
     }
 }
@@ -422,10 +422,10 @@ extern "C" void* sub_140c9df80(ArrData* a1, AgentInput* a2, void* a3, unsigned* 
     _mm_prefetch((char*)&((Struct_140c9df80_data*)srcSector)->unk80[0], _MM_HINT_NTA);
     _mm_prefetch((char*)&((Struct_140c9df80_data*)srcSector)->unkC0[0], _MM_HINT_NTA);
 
-    Struct_140c9df80_sector* sector = (Struct_140c9df80_sector*)*(int**)&((Struct_140c9df80_input*)in.input)->unk78;
+    Struct_140c9df80_sector* sector = (Struct_140c9df80_sector*)*(int**)&((Struct_140c9df80_input*)in.input)->spareSector;
     if (!sector)
         sector = (Struct_140c9df80_sector*)allocSector();
-    ((Struct_140c9df80_input*)in.input)->unk78 = nullptr;
+    ((Struct_140c9df80_input*)in.input)->spareSector = nullptr;
 
     Temp t;
     Blob70 cast195, cast196;
@@ -441,14 +441,14 @@ extern "C" void* sub_140c9df80(ArrData* a1, AgentInput* a2, void* a3, unsigned* 
     bool inTemp = false;  // [rbp+0x2ae0]
     ((Struct_140c9df80_b*)cast196.b)->unk10 = nullptr;
     ((Struct_140c9df80_b_b*)cast195.b)->unk10 = nullptr;
-    Struct_140c9df80_src* src = (Struct_140c9df80_src*)&srcSector->unk10;
-    unsigned char* srcEnd = (unsigned char*)&srcSector->unk10 + srcSector->unk00;
+    Struct_140c9df80_src* src = (Struct_140c9df80_src*)&srcSector->entries;
+    unsigned char* srcEnd = (unsigned char*)&srcSector->entries + srcSector->bytesAllocated;
     int outCount = 0;  // [rsp+0x64]
     int tmpUsed = 0;  // [rsp+0x58]
     long long writeIdx = 0;  // [rbp-0x68]
     unsigned char* out = (unsigned char*)((int*)sector + 4);
     int readIdx = 1;  // [rsp+0x54]
-    unsigned char* limit = (unsigned char*)&sector->unk200;
+    unsigned char* limit = (unsigned char*)&sector->endMarker;
     long long readIdx64 = 1;  // [rsp+0x68]
 
     unsigned type;
@@ -481,28 +481,28 @@ top:
         goto dispatch;
     }
     key = *keys;
-    if (key == src->unk08) {
+    if (key == src->shapeKey) {
         unsigned sz = ((unsigned char*)src)[3];
         copy16(out, (unsigned char*)src, (int)sz >> 4);
         src = (Struct_140c9df80_src*)((unsigned char*)src + sz);
         goto nextKey;
     }
-    if (key > src->unk08) {
+    if (key > src->shapeKey) {
         Struct_140c9df80_old* old = (Struct_140c9df80_old*)src;
-        unsigned char* data = ((((unsigned char*)old)[0] & 6) == 4) ? (unsigned char*)&old->unk20 : (unsigned char*)&old->unk10;
+        unsigned char* data = ((((unsigned char*)old)[0] & 6) == 4) ? (unsigned char*)&old->offsetAgentData : (unsigned char*)&old->agentData;
         src = (Struct_140c9df80_src*)((unsigned char*)src + ((unsigned char*)old)[3]);
         (*(DestroyFn*)(fnEntry(disp, ((unsigned char*)old)[1]) + 0x1CC8))((unsigned char*)old, data, in.m20, a5->unk08, disp);
         goto check;
     }
     {
-        char* obj = ((Struct_140c9df80_input*)in.input)->unk18 + 0x18;
+        char* obj = ((Struct_140c9df80_input*)in.input)->filter + 0x18;
         (*(void (**)(void*, unsigned char*, char*, CdBody*, CdBody*, void*, unsigned))(*(char**)obj + 8))(
             obj, &ok, in.input, a2->bodyA, a2->bodyB, cont, key);
     }
     if (!ok) {
         *(unsigned*)out = 0;
-        ((Struct_140c9df80_out*)out)->unk04 = 0xFFFFFFFF;
-        ((Struct_140c9df80_out*)out)->unk08 = key;
+        ((Struct_140c9df80_out*)out)->shapeKeyA = 0xFFFFFFFF;
+        ((Struct_140c9df80_out*)out)->shapeKeyB = key;
         out[3] = 0x10;
         goto nextKey;
     }
@@ -518,10 +518,10 @@ top:
         in.bodyB = (CdBody*)hkAgentMachine_processTransformedShapes((__m128**)in.bodyB, buf204.b, (__m128*)buf208.b, 4, (char*)&flagA);
         Struct_140c9df80_shapeB* shapeB = (Struct_140c9df80_shapeB*)*(char**)in.bodyB;
         hkTransform_setMulInverseMul_a4460(in.aTb, (const __m128*)in.bodyA->motion, (const __m128*)in.bodyB->motion);
-        ((Struct_140c9df80_out*)out)->unk04 = 0xFFFFFFFF;
-        ((Struct_140c9df80_out*)out)->unk08 = key;
-        long long ta = shapeA->unk18;
-        long long tb = shapeB->unk18;
+        ((Struct_140c9df80_out*)out)->shapeKeyA = 0xFFFFFFFF;
+        ((Struct_140c9df80_out*)out)->shapeKeyB = key;
+        long long ta = shapeA->shapeType;
+        long long tb = shapeB->shapeType;
         long long row = ((Struct_140c9df80_input*)in.input)->unk28 ? ta + 0xC6 : ta + 0xA6;
         AgentInput* pin = &in;
         flip200.m10 = nullptr;
@@ -529,21 +529,21 @@ top:
         unsigned char at = *(unsigned char*)(disp + row * 32 + tb);
         out[1] = at;
         out[2] = 0;
-        if (((Struct_140c9df80_disp_el*)disp)[(at + 0x34ull)].unk00 == 2) {
+        if (((Struct_140c9df80_disp_el*)disp)[(at + 0x34ull)].symmetryType == 2) {
             flip = 1;
             pin = &flip200;
             ContactPair_CopyFlipped(&in, &flip200);
         }
         Struct_140c9df80_fe* fe = (Struct_140c9df80_fe*)fnEntry(disp, out[1]);
         unsigned char* e;
-        if (fe->unk1D10) {
-            ((Struct_140c9df80_out*)out)->unk0C = 0xBF800000;
-            *(__m128*)&((Struct_140c9df80_out*)out)->unk10 = _mm_setzero_ps();
+        if (fe->separatingNormalFunc) {
+            ((Struct_140c9df80_out*)out)->separationTime = 0xBF800000;
+            *(__m128*)&((Struct_140c9df80_out*)out)->separatingNormal = _mm_setzero_ps();
             out[0] = (unsigned char)(flip + 4) | flagA;
-            e = (((CreateFn)fe->unk1CC0))(pin, out, out + 0x20);
+            e = (((CreateFn)fe->createFunc))(pin, out, out + 0x20);
         } else {
             out[0] = (unsigned char)(flip + 2) | flagA;
-            e = (((CreateFn)fe->unk1CC0))(pin, out, out + 0x10);
+            e = (((CreateFn)fe->createFunc))(pin, out, out + 0x10);
         }
         out[3] = (unsigned char)(unsigned long long)e - (unsigned char)(unsigned long long)out;
     }
@@ -564,7 +564,7 @@ redispatch:
         cd.shape = getChild(cont, key, t.shapeBuf);
         cd.key = key;
         out = (*(ProcessFn*)(fnEntry(disp, out[1]) + 0x1D18))(&in, out, out + 0x10, nullptr, (char*)a5);
-        ent->unk03 = (unsigned char)(unsigned long long)out - (unsigned char)(unsigned long long)ent;
+        ent->size = (unsigned char)(unsigned long long)out - (unsigned char)(unsigned long long)ent;
         break;
 
     case 3:
@@ -576,24 +576,24 @@ redispatch:
         p0 = (char*)a5->unk00;
         cd.key = key;
         out = (*(ProcessFn*)(fnEntry(disp, out[1]) + 0x1D18))(&flip202, out, out + 0x10, nullptr, (char*)a5);
-        ent->unk03 = (unsigned char)(unsigned long long)out - (unsigned char)(unsigned long long)ent;
+        ent->size = (unsigned char)(unsigned long long)out - (unsigned char)(unsigned long long)ent;
         flipPoints((char*)a5, p0);
         goto timCheck;
 
     case 4:
         ent = (Struct_140c9df80_ent*)out;
-        xs = *(float*)&((Struct_140c9df80_out*)out)->unk0C;
-        if (eqOrUnordered(xs, ((Struct_140c9df80_input*)in.input)->unk60))
+        xs = *(float*)&((Struct_140c9df80_out*)out)->separationTime;
+        if (eqOrUnordered(xs, ((Struct_140c9df80_input*)in.input)->startTime))
             goto c4common;
-        f = ((Struct_140c9df80_input*)in.input)->unk64;
+        f = ((Struct_140c9df80_input*)in.input)->endTime;
         if (!(xs >= f)) {
-            Struct_140c9df80_lt* lt = ((Struct_140c9df80_input*)in.input)->unk70;
+            Struct_140c9df80_lt* lt = ((Struct_140c9df80_input*)in.input)->qualityInfo;
             if (lt->unk10 == 0) {
-                *(float*)&((Struct_140c9df80_out*)out)->unk0C = f;
+                *(float*)&((Struct_140c9df80_out*)out)->separationTime = f;
                 r9v = out + 0x10;
-                f = lt->unk18 * 0.1f;
+                f = lt->minSeparation * 0.1f;
                 *(__m128*)r9v = _mm_setzero_ps();
-                ((Struct_140c9df80_out*)out)->unk1C = f;
+                ((Struct_140c9df80_out*)out)->separatingDistance = f;
                 goto c4process;
             }
             if (!castB) {
@@ -612,24 +612,24 @@ redispatch:
             const float* ma = (const float*)in.bodyA->motion;
             float sb = d * mb[0x5C / 4];
             float sa = d * ma[0x5C / 4];
-            __m128 va = _mm_mul_ps(_mm_sub_ps(*(const __m128*)((Struct_140c9df80_ma*)ma)->unk40, *(const __m128*)((Struct_140c9df80_ma*)ma)->unk50), _mm_set1_ps(sa));
-            __m128 vb = _mm_mul_ps(_mm_sub_ps(*(const __m128*)((Struct_140c9df80_ma*)mb)->unk50, *(const __m128*)((Struct_140c9df80_ma*)mb)->unk40), _mm_set1_ps(sb));
+            __m128 va = _mm_mul_ps(_mm_sub_ps(*(const __m128*)((Struct_140c9df80_ma*)ma)->centerStart, *(const __m128*)((Struct_140c9df80_ma*)ma)->centerEnd), _mm_set1_ps(sa));
+            __m128 vb = _mm_mul_ps(_mm_sub_ps(*(const __m128*)((Struct_140c9df80_ma*)mb)->centerEnd, *(const __m128*)((Struct_140c9df80_ma*)mb)->centerStart), _mm_set1_ps(sb));
             float w = sa * ma[0x9C / 4] * ma[0xA0 / 4] + sb * mb[0x9C / 4] * mb[0xA0 / 4];
             v182 = _mm_add_ps(va, vb);
             v182.m128_f32[3] = w;
-            __m128 pr = _mm_mul_ps(*(const __m128*)&((Struct_140c9df80_out*)out)->unk10, v182);
+            __m128 pr = _mm_mul_ps(*(const __m128*)&((Struct_140c9df80_out*)out)->separatingNormal, v182);
             v169 = _mm_cvtss_f32(_mm_shuffle_ps(pr, pr, 0xAA)) +
                    (_mm_cvtss_f32(_mm_shuffle_ps(pr, pr, 0x55)) + _mm_cvtss_f32(pr));
             (void)v169;
         }
     c4common:
-        ((Struct_140c9df80_out*)out)->unk0C = *(unsigned*)&((Struct_140c9df80_input*)in.input)->unk64;
+        ((Struct_140c9df80_out*)out)->separationTime = *(unsigned*)&((Struct_140c9df80_input*)in.input)->endTime;
         r9v = out + 0x10;
         v169 = dotW(in.m80, r9v);
-        f = ((Struct_140c9df80_out*)out)->unk1C - v169;
-        if (!(f >= ((Struct_140c9df80_input*)in.input)->unk10))
+        f = ((Struct_140c9df80_out*)out)->separatingDistance - v169;
+        if (!(f >= ((Struct_140c9df80_input*)in.input)->tolerance))
             goto c4process;
-        ((Struct_140c9df80_out*)out)->unk1C = f;
+        ((Struct_140c9df80_out*)out)->separatingDistance = f;
         if (!out[2]) {
             out += out[3];
             ++numTim;
@@ -642,42 +642,42 @@ redispatch:
         cd.shape = getChild(cont, key, t.shapeBuf);
         cd.key = key;
         out = (*(ProcessFn*)(fnEntry(disp, out[1]) + 0x1D18))(&in, out, out + 0x20, r9v, (char*)a5);
-        ent->unk03 = (unsigned char)(unsigned long long)out - (unsigned char)(unsigned long long)ent;
+        ent->size = (unsigned char)(unsigned long long)out - (unsigned char)(unsigned long long)ent;
         break;
 
     case 5:
         flip189.m10 = nullptr;
         ContactPair_CopyFlipped(&in, &flip189);
         ent = (Struct_140c9df80_ent*)out;
-        if (!eqOrUnordered(((Struct_140c9df80_input_2*)flip189.input)->unk60, *(float*)&((Struct_140c9df80_out*)out)->unk0C)) {
-            Struct_140c9df80_lt* lt = ((Struct_140c9df80_input_2*)flip189.input)->unk70;
+        if (!eqOrUnordered(((Struct_140c9df80_input_2*)flip189.input)->startTime, *(float*)&((Struct_140c9df80_out*)out)->separationTime)) {
+            Struct_140c9df80_lt* lt = ((Struct_140c9df80_input_2*)flip189.input)->qualityInfo;
             if (lt->unk10 == 0) {
-                ((Struct_140c9df80_out*)out)->unk0C = ((Struct_140c9df80_input_2*)flip189.input)->unk64;
+                ((Struct_140c9df80_out*)out)->separationTime = ((Struct_140c9df80_input_2*)flip189.input)->endTime;
                 r9v = out + 0x10;
-                f = lt->unk18 * 0.5f;
+                f = lt->minSeparation * 0.5f;
                 *(__m128*)r9v = _mm_setzero_ps();
-                ((Struct_140c9df80_out*)out)->unk1C = f;
+                ((Struct_140c9df80_out*)out)->separatingDistance = f;
                 goto c5process;
             }
             if (!castA) {
                 castA = !child;
                 hkAgent1nMachine_CalcTransformsAtTime((void**)&flip189, (__m128*)bodies197.b, (void**)cast195.b);
-                ((Struct_140c9df80_b_d*)bodies197.b)->unk20 = flip189.bodyB->shape;
-                *(unsigned*)&((Struct_140c9df80_b_d*)bodies197.b)->unk28 = flip189.bodyB->key;
+                ((Struct_140c9df80_b_d*)bodies197.b)->shapeB = flip189.bodyB->shape;
+                *(unsigned*)&((Struct_140c9df80_b_d*)bodies197.b)->shapeKeyB = flip189.bodyB->key;
             }
             cd.shape = getChild(cont, key, t.shapeBuf);
             cd.key = key;
             *(void**)(bodies197.b + 0x00) = in.bodyB->shape;
-            *(unsigned*)&((Struct_140c9df80_b_d*)bodies197.b)->unk08 = in.bodyB->key;
+            *(unsigned*)&((Struct_140c9df80_b_d*)bodies197.b)->shapeKeyA = in.bodyB->key;
             (*(CastFn*)(fnEntry(disp, out[1]) + 0x1D10))(cast195.b, out, out + 0x20, out + 0x10);
         }
-        ((Struct_140c9df80_out*)out)->unk0C = ((Struct_140c9df80_input_2*)flip189.input)->unk64;
+        ((Struct_140c9df80_out*)out)->separationTime = ((Struct_140c9df80_input_2*)flip189.input)->endTime;
         r9v = out + 0x10;
         v169 = dotW(flip189.m80, r9v);
-        f = ((Struct_140c9df80_out*)out)->unk1C - v169;
-        if (!(f >= ((Struct_140c9df80_input_2*)flip189.input)->unk10))
+        f = ((Struct_140c9df80_out*)out)->separatingDistance - v169;
+        if (!(f >= ((Struct_140c9df80_input_2*)flip189.input)->tolerance))
             goto c5process;
-        ((Struct_140c9df80_out*)out)->unk1C = f;
+        ((Struct_140c9df80_out*)out)->separatingDistance = f;
         if (!out[2]) {
             out += out[3];
             ++numTim;
@@ -687,7 +687,7 @@ redispatch:
     cleanup:
         out = (*(CleanupFn*)(fnEntry(disp, out[1]) + 0x1CD0))(out, out + 0x20, cm, a5->unk08);
         ++numTim;
-        ent->unk03 = (unsigned char)(unsigned long long)out - (unsigned char)(unsigned long long)ent;
+        ent->size = (unsigned char)(unsigned long long)out - (unsigned char)(unsigned long long)ent;
         break;
     c5process:
         flip189.m70.m128_f32[0] = f;
@@ -696,17 +696,17 @@ redispatch:
         tim = a5->unk3030;
         cd.key = key;
         out = (*(ProcessFn*)(fnEntry(disp, out[1]) + 0x1D18))(&flip189, out, out + 0x20, r9v, (char*)a5);
-        ent->unk03 = (unsigned char)(unsigned long long)out - (unsigned char)(unsigned long long)ent;
+        ent->size = (unsigned char)(unsigned long long)out - (unsigned char)(unsigned long long)ent;
         flipPoints((char*)a5, p0);
     timCheck:
         if (!eqOrUnordered(tim, a5->unk3030))
-            hkGskCache_FlipBodies(((Struct_140c9df80_a5*)a5)->unk3010);
+            hkGskCache_FlipBodies(((Struct_140c9df80_a5*)a5)->gskCache);
         break;
 
     case 6: {
         cd.shape = getChild(cont, key, t.shapeBuf);
         cd.key = key;
-        void* obj = ((Struct_140c9df80_out*)out)->unk10;
+        void* obj = ((Struct_140c9df80_out*)out)->separatingNormal;
         (*(void (**)(void*, CdBody*, CdBody*, char*, char*))(*(char**)obj + 0x30))(obj, in.bodyA, in.bodyB, in.input, (char*)a5);
         out += 0x20;
         break;
@@ -737,19 +737,19 @@ redispatch:
 check:
     if ((unsigned char*)src == srcEnd) {
         // finished one old sector: recycle it
-        if (((Struct_140c9df80_input*)in.input)->unk78) {
+        if (((Struct_140c9df80_input*)in.input)->spareSector) {
             hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
             hkMemoryAllocator* a = tls->heap;
             a->blockFree(srcSector, 0x200);
         } else {
-            ((Struct_140c9df80_input*)in.input)->unk78 = srcSector;
+            ((Struct_140c9df80_input*)in.input)->spareSector = srcSector;
         }
         if (readIdx >= a1->size)
             goto finish;
         ++readIdx;
         srcSector = (Struct_140c9df80_srcSector*)a1->data[readIdx64];
-        src = (Struct_140c9df80_src*)&srcSector->unk10;
-        srcEnd = (unsigned char*)&srcSector->unk10 + srcSector->unk00;
+        src = (Struct_140c9df80_src*)&srcSector->entries;
+        srcEnd = (unsigned char*)&srcSector->entries + srcSector->bytesAllocated;
         ++readIdx64;
     }
     if (out + 0x80 <= limit)
@@ -800,12 +800,12 @@ check:
     ++outCount;
     a1->data[writeIdx] = sector;
     ++writeIdx;
-    sector = (Struct_140c9df80_sector*)*(int**)&((Struct_140c9df80_input*)in.input)->unk78;
+    sector = (Struct_140c9df80_sector*)*(int**)&((Struct_140c9df80_input*)in.input)->spareSector;
     if (!sector)
         sector = (Struct_140c9df80_sector*)allocSector();
     out = (unsigned char*)((int*)sector + 4);
-    ((Struct_140c9df80_input*)in.input)->unk78 = nullptr;
-    limit = (unsigned char*)&sector->unk200;
+    ((Struct_140c9df80_input*)in.input)->spareSector = nullptr;
+    limit = (unsigned char*)&sector->endMarker;
     if (inTemp) {
         copy16(out, t.tmp, n >> 4);
         if (Relocs* r = (Relocs*)a5->unk3090)
@@ -825,10 +825,10 @@ finish: {
         Relocs* r = (Relocs*)a5->unk3090;
         if (r && r->end > r->entries) {
             Struct_140c9df80_e* e = (Struct_140c9df80_e*)(r->end - 0x18);
-            long long off = (unsigned char*)e->unk08 - t.tmp;
+            long long off = (unsigned char*)e->point - t.tmp;
             if (off >= 0 && off < (long long)m) {
-                *(unsigned char**)&e->unk08 = d + off;
-                e->unk10 += d - t.tmp;
+                *(unsigned char**)&e->point = d + off;
+                e->agentData += d - t.tmp;
             }
         }
         total = u + m;
@@ -851,11 +851,11 @@ finish: {
     a1->data[idx] = sector;
 
     Struct_140c9df80_mon* mon = (Struct_140c9df80_mon*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140c9df80_mc* mc = (Struct_140c9df80_mc*)mon->unk08;
-    if ((char*)mc < (char*)mon->unk18) {
-        mc->unk00 = "MinumTim";
+    Struct_140c9df80_mc* mc = (Struct_140c9df80_mc*)mon->current;
+    if ((char*)mc < (char*)mon->end) {
+        mc->name = "MinumTim";
         mc->unk08 = numTim;
-        mon->unk08 = &mc->unk10;
+        mon->current = &mc->next;
     }
 
     Relocs* r = (Relocs*)a5->unk3090;

@@ -24,13 +24,13 @@ struct Struct_140f2a720_self {
     float unk1CC;                       // 1CC
     float extB;                       // 1D0  src: GUESS (low)
     unsigned char _pad_1D4[0x44];
-    unsigned int unk218;                // 218
-    unsigned char unk21C[0xC];          // 21C  src: SHAPE (embedded object: address only)
-    unsigned char unk228[0xC];          // 228  src: SHAPE (embedded object: address only)
-    unsigned char unk234[0xC];          // 234  src: SHAPE (embedded object: address only)
-    unsigned char unk240[0xC];          // 240  src: SHAPE (embedded object: address only)
-    float unk24C;                       // 24C
-    float unk250;                       // 250
+    unsigned int contactFeature;                // 218  src: GUESS (medium)
+    unsigned char intervalA[0xC];          // 21C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char intervalB[0xC];          // 228  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char orderA[0xC];          // 234  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char orderB[0xC];          // 240  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    float sweepTime;                       // 24C  src: GUESS (medium)
+    float hitTime;                       // 250  src: GUESS (medium)
     unsigned char _pad_254[0x4];
 };
 static_assert(sizeof(Struct_140f2a720_self) == 0x258, "Struct_140f2a720_self layout");
@@ -107,28 +107,28 @@ extern "C" bool sub_140f2a720(Struct_140f2a720_self* self /* src: GUESS (medium)
 
     // Intervals are separated along this axis: check the swept gap and keep the earliest contact.
     if (minB > maxA) {
-        if ((projVel * self->unk24C) + minB > maxA)
+        if ((projVel * self->sweepTime) + minB > maxA)
             return false;
         float t = (maxA - minB) / projVel;  // src: GUESS (low)
-        if (t > self->unk250) {
-            self->unk250 = t;
-            self->unk218 = 0x100;
-            (*(Float3*)&self->unk21C) = valA;
-            (*(Int3*)&self->unk234) = ordA;
-            (*(Float3*)&self->unk228) = valB;
-            (*(Int3*)&self->unk240) = ordB;
+        if (t > self->hitTime) {
+            self->hitTime = t;
+            self->contactFeature = 0x100;
+            (*(Float3*)&self->intervalA) = valA;
+            (*(Int3*)&self->orderA) = ordA;
+            (*(Float3*)&self->intervalB) = valB;
+            (*(Int3*)&self->orderB) = ordB;
         }
     } else if (maxB < minA) {
-        if ((projVel * self->unk24C) + maxB < minA)
+        if ((projVel * self->sweepTime) + maxB < minA)
             return false;
         float t = (minA - maxB) / projVel;  // src: GUESS (low)
-        if (t > self->unk250) {
-            self->unk250 = t;
-            self->unk218 = 0x100;
-            (*(Float3*)&self->unk21C) = valA;
-            (*(Int3*)&self->unk234) = ordA;
-            (*(Float3*)&self->unk228) = valB;
-            (*(Int3*)&self->unk240) = ordB;
+        if (t > self->hitTime) {
+            self->hitTime = t;
+            self->contactFeature = 0x100;
+            (*(Float3*)&self->intervalA) = valA;
+            (*(Int3*)&self->orderA) = ordA;
+            (*(Float3*)&self->intervalB) = valB;
+            (*(Int3*)&self->orderB) = ordB;
         }
     }
 

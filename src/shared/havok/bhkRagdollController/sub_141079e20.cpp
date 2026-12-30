@@ -10,7 +10,7 @@ namespace {
 // Struct_141079e20_cand: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141079e20_cand {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141079e20_cand) == 0x18, "Struct_141079e20_cand layout");
 }
@@ -19,7 +19,7 @@ namespace {
 // Struct_141079e20_it: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141079e20_it {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141079e20_it) == 0x18, "Struct_141079e20_it layout");
 }
@@ -41,9 +41,9 @@ struct Struct_141079e20_node;
 namespace {
 // Struct_141079e20_freeSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141079e20_freeSlot {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
-    Struct_141079e20_freeSlot* unk10;   // 10
+    void* key;                        // 00  src: GUESS (medium)
+    void* refObject;                        // 08  src: GUESS (medium)
+    Struct_141079e20_freeSlot* next;   // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141079e20_freeSlot) == 0x18, "Struct_141079e20_freeSlot layout");
 }
@@ -51,8 +51,8 @@ static_assert(sizeof(Struct_141079e20_freeSlot) == 0x18, "Struct_141079e20_freeS
 namespace {
 // Struct_141079e20_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141079e20_node {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* key;                        // 00  src: GUESS (medium)
+    void* refObject;                        // 08  src: GUESS (medium)
     Struct_141079e20_node* next;       // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141079e20_node) == 0x18, "Struct_141079e20_node layout");
@@ -93,16 +93,16 @@ top:
     mask = self->capacity - 1;
     bucket = (size_t)mask & hashVal;
     head = (Struct_141079e20_freeSlot*)(buckets + 0x18 * bucket);
-    if (head->unk10) {
+    if (head->next) {
         node = (Struct_141079e20_node*)(buckets + 0x18 * ((size_t)mask & hashVal));
         do {
-            if ((char*)node->unk00 == *keyRef) {
-                refOld = (NiRefObject*)node->unk08;
+            if ((char*)node->key == *keyRef) {
+                refOld = (NiRefObject*)node->refObject;
                 refNew = *valueRef;
                 if ((volatile long*)refOld != refNew) {
                     if (refNew)
                         _InterlockedIncrement(refNew + 2);
-                    *(volatile long**)&node->unk08 = refNew;
+                    *(volatile long**)&node->refObject = refNew;
                     if (refOld && !_InterlockedDecrement((volatile long*)&refOld->_refCount))
                         refOld->DeleteThis();
                 }
@@ -120,48 +120,48 @@ top:
                 probe = (probe - 1) & mask;
                 self->good = probe;
                 cand = (Struct_141079e20_cand*)(buckets + 0x18 * (size_t)probe);
-                if (cand->unk10)
+                if (cand->next)
                     cand = (Struct_141079e20_cand*)freeSlot;
                 freeSlot = (Struct_141079e20_freeSlot*)cand;
             } while (!cand);
             self->free = count - 1;
         }
-        BSCRC32_GenerateCRC_e2240(&hashOut2, (char*)head->unk00, 0);
+        BSCRC32_GenerateCRC_e2240(&hashOut2, (char*)head->key, 0);
         prev = (Struct_141079e20_prev*)(buckets + 0x18 * (size_t)((size_t)hashOut2 & (size_t)(self->capacity - 1)));
         if ((char*)head == (char*)prev) {
-            nextOfHead = (char*)head->unk10;
-            freeSlot->unk00 = *keyRef;
-            *(volatile long**)&freeSlot->unk08 = *valueRef;
+            nextOfHead = (char*)head->next;
+            freeSlot->key = *keyRef;
+            *(volatile long**)&freeSlot->refObject = *valueRef;
             refCur = *valueRef;
             if (refCur)
                 _InterlockedIncrement(refCur + 2);
-            *(volatile long**)&freeSlot->unk08 = refCur;
-            *(char**)&freeSlot->unk10 = nextOfHead;
-            head->unk10 = freeSlot;
+            *(volatile long**)&freeSlot->refObject = refCur;
+            *(char**)&freeSlot->next = nextOfHead;
+            head->next = freeSlot;
         } else {
-            for (it = (Struct_141079e20_it*)prev->freeSlot; (char*)it != (char*)head; it = (Struct_141079e20_it*)it->unk10)
+            for (it = (Struct_141079e20_it*)prev->freeSlot; (char*)it != (char*)head; it = (Struct_141079e20_it*)it->next)
                 prev = (Struct_141079e20_prev*)it;
             *(__m128i*)freeSlot = *(__m128i*)head;
-            freeSlot->unk10 = head->unk10;
+            freeSlot->next = head->next;
             prev->freeSlot = (char*)freeSlot;
             oldTail = (char*)self->sentinel;
-            head->unk00 = *keyRef;
-            *(volatile long**)&head->unk08 = *valueRef;
+            head->key = *keyRef;
+            *(volatile long**)&head->refObject = *valueRef;
             refHome = *valueRef;
             if (refHome)
                 _InterlockedIncrement(refHome + 2);
-            *(volatile long**)&head->unk08 = refHome;
-            *(char**)&head->unk10 = oldTail;
+            *(volatile long**)&head->refObject = refHome;
+            *(char**)&head->next = oldTail;
         }
     } else {
         tailOld = (char*)self->sentinel;
-        head->unk00 = *keyRef;
-        *(volatile long**)&head->unk08 = *valueRef;
+        head->key = *keyRef;
+        *(volatile long**)&head->refObject = *valueRef;
         refInsert = *valueRef;
         if (refInsert)
             _InterlockedIncrement(refInsert + 2);
-        *(volatile long**)&head->unk08 = refInsert;
-        *(char**)&head->unk10 = tailOld;
+        *(volatile long**)&head->refObject = refInsert;
+        *(char**)&head->next = tailOld;
         --*(int*)&self->free;
     }
     return 1;

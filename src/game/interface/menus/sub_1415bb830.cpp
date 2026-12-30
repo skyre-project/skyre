@@ -17,9 +17,9 @@ namespace {
 // Struct_1415bb830_mgr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415bb830_mgr {
     unsigned char _pad_0[0x30];
-    Struct_1415bb830_unk30* unk30;  // 30
+    Struct_1415bb830_unk30* descriptionOwner;  // 30  src: GUESS (low)
     unsigned char _pad_38[0x10];
-    void* unk48;  // 48
+    void* offlineLoadOrder;  // 48  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415bb830_mgr) == 0x50, "Struct_1415bb830_mgr layout");
 }
@@ -53,7 +53,7 @@ extern "C" void sub_1415bb830(Struct_1415bb830_rec* rec /* src: GUESS (medium) *
     Struct_1415bb830_mgr* mgr = (Struct_1415bb830_mgr*)g_MemoryManager_Shutdown_bb9b0_pGlobalMgr;  // src: GUESS (medium)
     // First handler: manager sub-object at +0x30 (its +0x100 field is passed on).
     if (mgr != nullptr) {
-        if (mgr->unk30 != nullptr) {
+        if (mgr->descriptionOwner != nullptr) {
             dst->unk00 = rec->unk00;
             dst->unk04 = rec->unk04;
             dst->unk08 = rec->unk08;
@@ -67,13 +67,13 @@ extern "C" void sub_1415bb830(Struct_1415bb830_rec* rec /* src: GUESS (medium) *
             dst->unk30 = rec->unk30;
             dst->unk28 = rec->unk28;
             dst->unk2C = rec->unk2C;
-            DescriptionBox_UpdateStyle(mgr->unk30->unk100);
+            DescriptionBox_UpdateStyle(mgr->descriptionOwner->unk100);
         }
     }
     // Second handler: manager sub-object at +0x48, dispatched to MenuList::ShowNoContentPlaceholder.
     mgr = (Struct_1415bb830_mgr*)g_MemoryManager_Shutdown_bb9b0_pGlobalMgr;
     if (mgr != nullptr) {
-        if (mgr->unk48 != nullptr) {
+        if (mgr->offlineLoadOrder != nullptr) {
             dst->unk00 = rec->unk00;
             dst->unk04 = rec->unk04;
             dst->unk08 = rec->unk08;
@@ -87,7 +87,7 @@ extern "C" void sub_1415bb830(Struct_1415bb830_rec* rec /* src: GUESS (medium) *
             dst->unk30 = rec->unk30;
             dst->unk28 = rec->unk28;
             dst->unk2C = rec->unk2C;
-            MenuList_ShowNoContentPlaceholder((OfflineLoadOrder*)mgr->unk48);
+            MenuList_ShowNoContentPlaceholder((OfflineLoadOrder*)mgr->offlineLoadOrder);
         }
     }
 }

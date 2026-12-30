@@ -69,7 +69,7 @@ namespace {
 // Struct_140ccdc90_ents: the fields this code uses; src: SHAPE (28 accesses, class not known)
 struct Struct_140ccdc90_ents {
     unsigned char _pad_0[0x8];
-    char* unk08;                        // 08
+    char* sound;                        // 08  src: GUESS (medium)
     char* unk10;                        // 10
 };
 }
@@ -85,7 +85,7 @@ namespace {
 // Struct_140ccdc90_msg: the fields this code uses; src: SHAPE (6 accesses, class not known)
 struct Struct_140ccdc90_msg {
     unsigned char _pad_0[0x22];
-    unsigned short unk22;  // 22
+    unsigned short fadeEndLevel;  // 22  src: GUESS (medium)
     unsigned char _pad_24[0x2];
     unsigned short unk26;  // 26
 };
@@ -103,8 +103,8 @@ namespace {
 // Struct_140ccdc90_thr_v: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_140ccdc90_thr_v {
     unsigned char _pad_0[0x60];
-    signed char unk60;                  // 60
-    signed char unk61;                  // 61
+    signed char isShuttingDown;                  // 60  src: GUESS (low)
+    signed char isPaused;                  // 61  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ccdc90_thr_v) == 0x62, "Struct_140ccdc90_thr_v layout");
 }
@@ -113,7 +113,7 @@ namespace {
 // Struct_140ccdc90_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ccdc90_ref {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ccdc90_ref) == 0xC, "Struct_140ccdc90_ref layout");
 }
@@ -131,8 +131,8 @@ namespace {
 // Struct_140ccdc90_thr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ccdc90_thr {
     unsigned char _pad_0[0x50];
-    unsigned char unk50[0x8];           // 50  src: SHAPE (embedded object: address only)
-    unsigned char unk58[0x8];           // 58  src: SHAPE (embedded object: address only)
+    unsigned char resumeSemaphore[0x8];           // 50  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char pausedSemaphore[0x8];           // 58  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ccdc90_thr) == 0x60, "Struct_140ccdc90_thr layout");
 }
@@ -167,9 +167,9 @@ namespace {
 // Struct_140ccdc90_head: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ccdc90_head {
     unsigned char _pad_0[0x20];
-    float unk20;                        // 20
-    float unk24;                        // 24
-    float unk28;                        // 28
+    float x;                        // 20  src: GUESS (medium)
+    float y;                        // 24  src: GUESS (medium)
+    float z;                        // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x4];
 };
 static_assert(sizeof(Struct_140ccdc90_head) == 0x30, "Struct_140ccdc90_head layout");
@@ -501,7 +501,7 @@ unsigned BSAudioManager::ProcessMessage(Struct_140ccdc90* msg) {
                     *(unsigned*)&this->flags &= ~2u;
                     thr = *(char**)&this->ownerThread;
                 }
-                ((Struct_140ccdc90_thr_v*)thr)->unk60 = 1;
+                ((Struct_140ccdc90_thr_v*)thr)->isShuttingDown = 1;
             }
         }
         break;
@@ -509,7 +509,7 @@ unsigned BSAudioManager::ProcessMessage(Struct_140ccdc90* msg) {
     case 4:  // re-apply level + restart
         if (!(e = Find((char*)this, *(unsigned*)&msg->unk04)))
             break;
-        s = (BSXAudio2GameSound*)((Struct_140ccdc90_ents*)e)->unk08;
+        s = (BSXAudio2GameSound*)((Struct_140ccdc90_ents*)e)->sound;
         if (!Ready((char*)s)) {
             rc = 1;
             AppendNodeToList_d4e30((char**)&s->soundMessageList, (char*)msg);
@@ -536,7 +536,7 @@ unsigned BSAudioManager::ProcessMessage(Struct_140ccdc90* msg) {
     case 5:
         if (!(e = Find((char*)this, *(unsigned*)&msg->unk04)))
             break;
-        s = (BSXAudio2GameSound*)((Struct_140ccdc90_ents*)e)->unk08;
+        s = (BSXAudio2GameSound*)((Struct_140ccdc90_ents*)e)->sound;
         if (!Ready((char*)s)) {
             rc = 1;
             AppendNodeToList_d4e30((char**)&s->soundMessageList, (char*)msg);
@@ -548,7 +548,7 @@ unsigned BSAudioManager::ProcessMessage(Struct_140ccdc90* msg) {
     case 6:
         if (!(e = Find((char*)this, *(unsigned*)&msg->unk04)))
             break;
-        s = (BSXAudio2GameSound*)((Struct_140ccdc90_ents*)e)->unk08;
+        s = (BSXAudio2GameSound*)((Struct_140ccdc90_ents*)e)->sound;
         if (!Ready((char*)s)) {
             rc = 1;
             AppendNodeToList_d4e30((char**)&s->soundMessageList, (char*)msg);
@@ -560,7 +560,7 @@ unsigned BSAudioManager::ProcessMessage(Struct_140ccdc90* msg) {
     case 7:
         if (!(e = Find((char*)this, *(unsigned*)&msg->unk04)))
             break;
-        s = (BSXAudio2GameSound*)((Struct_140ccdc90_ents*)e)->unk08;
+        s = (BSXAudio2GameSound*)((Struct_140ccdc90_ents*)e)->sound;
         if (!Ready((char*)s)) {
             rc = 1;
             AppendNodeToList_d4e30((char**)&s->soundMessageList, (char*)msg);
@@ -583,7 +583,7 @@ unsigned BSAudioManager::ProcessMessage(Struct_140ccdc90* msg) {
     case 0xB:
         if (!(e = Find((char*)this, *(unsigned*)&msg->unk04)))
             break;
-        s = (BSXAudio2GameSound*)((Struct_140ccdc90_ents*)e)->unk08;
+        s = (BSXAudio2GameSound*)((Struct_140ccdc90_ents*)e)->sound;
         if (!Ready((char*)s)) {
             rc = 1;
             AppendNodeToList_d4e30((char**)&s->soundMessageList, (char*)msg);
@@ -596,7 +596,7 @@ unsigned BSAudioManager::ProcessMessage(Struct_140ccdc90* msg) {
     case 0xC:
         if (!(e = Find((char*)this, *(unsigned*)&msg->unk04)))
             break;
-        s = (BSXAudio2GameSound*)((Struct_140ccdc90_ents*)e)->unk08;
+        s = (BSXAudio2GameSound*)((Struct_140ccdc90_ents*)e)->sound;
         if (char* src = *(char**)&s->category) {
             if (Ready((char*)s)) {
                 unsigned v = (unsigned)(long long)msg->unk20;
@@ -614,7 +614,7 @@ unsigned BSAudioManager::ProcessMessage(Struct_140ccdc90* msg) {
     case 0xD:  // volume in 1/1000
         if (!(e = Find((char*)this, *(unsigned*)&msg->unk04)))
             break;
-        s = (BSXAudio2GameSound*)((Struct_140ccdc90_ents*)e)->unk08;
+        s = (BSXAudio2GameSound*)((Struct_140ccdc90_ents*)e)->sound;
         if (Ready((char*)s))
             BSGameSound_SetVolume((char*)s, (float)(int)*(unsigned*)&msg->tickCount * 0.001f);
         else if (!((BoolFn)((const BSXAudio2GameSound_vtbl*)(VT(s)))->IsSoundFinished)(s)) {  // class: GUESS (confidence: medium) (read, not recorded)
@@ -626,7 +626,7 @@ unsigned BSAudioManager::ProcessMessage(Struct_140ccdc90* msg) {
     case 0xE:  // frequency in 1/1000, clamped to 0.1..2.0, stored as percent
         if (!(e = Find((char*)this, *(unsigned*)&msg->unk04)))
             break;
-        s = (BSXAudio2GameSound*)((Struct_140ccdc90_ents*)e)->unk08;
+        s = (BSXAudio2GameSound*)((Struct_140ccdc90_ents*)e)->sound;
         if (Ready((char*)s)) {
             float f = (float)(int)*(unsigned*)&msg->tickCount * 0.001f;
             f = f > 0.1f ? f : 0.1f;
@@ -640,7 +640,7 @@ unsigned BSAudioManager::ProcessMessage(Struct_140ccdc90* msg) {
 
     case 0xF:
         if ((e = Find((char*)this, *(unsigned*)&msg->unk04)))
-            (((Struct_140ccdc90_ents*)e)->unk08)[0xC1] = *(unsigned*)&msg->tickCount;
+            (((Struct_140ccdc90_ents*)e)->sound)[0xC1] = *(unsigned*)&msg->tickCount;
         break;
 
     case 0x10: {  // refresh every sound
@@ -648,7 +648,7 @@ unsigned BSAudioManager::ProcessMessage(Struct_140ccdc90* msg) {
         e = First((char*)this, &limit);
         char* end = End((char*)this);
         while (e != end) {
-            Refresh((BSGameSound*)((Struct_140ccdc90_ents*)e)->unk08);
+            Refresh((BSGameSound*)((Struct_140ccdc90_ents*)e)->sound);
             e = Next(e, limit);
         }
         break;
@@ -657,7 +657,7 @@ unsigned BSAudioManager::ProcessMessage(Struct_140ccdc90* msg) {
     case 0x12:  // timed fade of the level at +0x68
         if (!(e = Find((char*)this, *(unsigned*)&msg->unk04)))
             break;
-        s = (BSXAudio2GameSound*)((Struct_140ccdc90_ents*)e)->unk08;
+        s = (BSXAudio2GameSound*)((Struct_140ccdc90_ents*)e)->sound;
         if (!Ready((char*)s)) {
             rc = 1;
             BSAudioManager_QueueMessage((char*)msg);
@@ -667,7 +667,7 @@ unsigned BSAudioManager::ProcessMessage(Struct_140ccdc90* msg) {
             unsigned chain = (unsigned)(long long)msg->unk20;
             unsigned a = *(unsigned*)&msg->tickCount;
             *(unsigned short*)&msg->unk20 = *(unsigned short*)&s->systemAttenuation;
-            ((Struct_140ccdc90_msg*)msg)->unk22 = a >> 16;
+            ((Struct_140ccdc90_msg*)msg)->fadeEndLevel = a >> 16;
             *(unsigned short*)&msg->unk24 = chain;
             unsigned short dur = a;
             if (dur < 100)
@@ -682,10 +682,10 @@ unsigned BSAudioManager::ProcessMessage(Struct_140ccdc90* msg) {
                 float fadeStart = (float)(unsigned long long)*(unsigned*)&msg->tickCount;
                 float fadeEnd = (float)(unsigned long long)endTick;
                 if (fadeEnd == fadeStart)
-                    *(unsigned short*)&s->systemAttenuation = ((Struct_140ccdc90_msg*)msg)->unk22;
+                    *(unsigned short*)&s->systemAttenuation = ((Struct_140ccdc90_msg*)msg)->fadeEndLevel;
                 else {
                     float from = (float)(int)*(unsigned short*)&msg->unk20;
-                    float to = (float)(int)((Struct_140ccdc90_msg*)msg)->unk22;
+                    float to = (float)(int)((Struct_140ccdc90_msg*)msg)->fadeEndLevel;
                     *(unsigned short*)&s->systemAttenuation = (unsigned short)(int)(((float)(unsigned long long)tick - fadeStart) / (fadeEnd - fadeStart) *
                                                                                         (to - from) +
                                                                                     from);
@@ -693,7 +693,7 @@ unsigned BSAudioManager::ProcessMessage(Struct_140ccdc90* msg) {
                 Refresh((BSGameSound*)s);
                 rc = 1;
             } else {
-                *(unsigned short*)&s->systemAttenuation = ((Struct_140ccdc90_msg*)msg)->unk22;
+                *(unsigned short*)&s->systemAttenuation = ((Struct_140ccdc90_msg*)msg)->fadeEndLevel;
                 Refresh((BSGameSound*)s);
                 *(unsigned*)&s->flags &= ~0x200u;
                 if (unsigned next = *(unsigned short*)&msg->unk24) {
@@ -712,16 +712,16 @@ unsigned BSAudioManager::ProcessMessage(Struct_140ccdc90* msg) {
     case 0x13: {  // position
         if (!(e = Find((char*)this, *(unsigned*)&msg->unk04)))
             break;
-        s = (BSXAudio2GameSound*)((Struct_140ccdc90_ents*)e)->unk08;
+        s = (BSXAudio2GameSound*)((Struct_140ccdc90_ents*)e)->sound;
         float v[3] = {msg->unk20, msg->unk24, msg->unk28};
         if (Ready((char*)s))
             ((Fn1)((const BSXAudio2GameSound_vtbl*)(VT(s)))->SetEmitterPositionImpl)(s, v);  // class: GUESS (confidence: medium) (read, not recorded)
         else {
             Struct_140ccdc90_head* head = (Struct_140ccdc90_head*)*(char**)&s->soundMessageList.head;
             if (head && U32((char*)head, 0) == 0x13) {  // coalesce with a parked position message
-                head->unk20 = msg->unk20;
-                head->unk24 = msg->unk24;
-                head->unk28 = msg->unk28;
+                head->x = msg->unk20;
+                head->y = msg->unk24;
+                head->z = msg->unk28;
             } else {
                 rc = 1;
                 AppendNodeToTailList((char**)&s->soundMessageList, (char*)msg);
@@ -732,7 +732,7 @@ unsigned BSAudioManager::ProcessMessage(Struct_140ccdc90* msg) {
 
     case 0x14:
         if ((e = Find((char*)this, *(unsigned*)&msg->unk04))) {
-            s = (BSXAudio2GameSound*)((Struct_140ccdc90_ents*)e)->unk08;
+            s = (BSXAudio2GameSound*)((Struct_140ccdc90_ents*)e)->sound;
             s->beamEnd.x = msg->unk20;
             s->beamEnd.y = msg->unk24;
             s->beamEnd.z = msg->unk28;
@@ -742,7 +742,7 @@ unsigned BSAudioManager::ProcessMessage(Struct_140ccdc90* msg) {
 
     case 0x15:
         if ((e = Find((char*)this, *(unsigned*)&msg->unk04))) {
-            s = (BSXAudio2GameSound*)((Struct_140ccdc90_ents*)e)->unk08;
+            s = (BSXAudio2GameSound*)((Struct_140ccdc90_ents*)e)->sound;
             *(unsigned short*)&s->staticAttenuation = *(unsigned*)&msg->tickCount;
             Refresh((BSGameSound*)s);
         }
@@ -750,7 +750,7 @@ unsigned BSAudioManager::ProcessMessage(Struct_140ccdc90* msg) {
 
     case 0x16:
         if ((e = Find((char*)this, *(unsigned*)&msg->unk04))) {
-            s = (BSXAudio2GameSound*)((Struct_140ccdc90_ents*)e)->unk08;
+            s = (BSXAudio2GameSound*)((Struct_140ccdc90_ents*)e)->sound;
             *(unsigned short*)&s->reverbAttenuation = *(unsigned*)&msg->tickCount;
             Refresh((BSGameSound*)s);
         }
@@ -759,7 +759,7 @@ unsigned BSAudioManager::ProcessMessage(Struct_140ccdc90* msg) {
     case 0x17: {
         if (!(e = Find((char*)this, *(unsigned*)&msg->unk04)))
             break;
-        s = (BSXAudio2GameSound*)((Struct_140ccdc90_ents*)e)->unk08;
+        s = (BSXAudio2GameSound*)((Struct_140ccdc90_ents*)e)->sound;
         unsigned long long q = (unsigned long long)msg->unk10;
         float b = (float)q * 0.001f;
         if (Ready((char*)s)) {
@@ -774,9 +774,9 @@ unsigned BSAudioManager::ProcessMessage(Struct_140ccdc90* msg) {
 
     case 0x18:
         if ((e = Find((char*)this, *(unsigned*)&msg->unk04))) {
-            s = (BSXAudio2GameSound*)((Struct_140ccdc90_ents*)e)->unk08;
+            s = (BSXAudio2GameSound*)((Struct_140ccdc90_ents*)e)->sound;
             ((void (*)(void*, unsigned, unsigned, unsigned, unsigned short, unsigned short))((const BSXAudio2GameSound_vtbl*)(VT(s)))->SetAttenuationCurve)(  // class: GUESS (confidence: medium) (read, not recorded)
-                s, *(unsigned short*)&msg->unk20, ((Struct_140ccdc90_msg*)msg)->unk22, *(unsigned short*)&msg->unk24, ((Struct_140ccdc90_msg*)msg)->unk26, *(unsigned short*)&msg->unk28);
+                s, *(unsigned short*)&msg->unk20, ((Struct_140ccdc90_msg*)msg)->fadeEndLevel, *(unsigned short*)&msg->unk24, ((Struct_140ccdc90_msg*)msg)->unk26, *(unsigned short*)&msg->unk28);
         }
         break;
 
@@ -799,7 +799,7 @@ unsigned BSAudioManager::ProcessMessage(Struct_140ccdc90* msg) {
             char* end = End((char*)this);
             bool searching = true;
             while (it != end && searching) {
-                char* o = ((Struct_140ccdc90_ents*)it)->unk08;
+                char* o = ((Struct_140ccdc90_ents*)it)->sound;
                 if (Key64(o) == Key64(snd) && !(*(unsigned*)&((BSGameSound*)o)->flags & 0x1000) && !((unsigned char)o[0x50] & 0x80))
                     found = (Opaque_140ccdc90_found*)o;
                 searching = found == 0;
@@ -858,7 +858,7 @@ unsigned BSAudioManager::ProcessMessage(Struct_140ccdc90* msg) {
     case 0x1A:  // stop
         if (!(e = Find((char*)this, *(unsigned*)&msg->unk04)))
             break;
-        s = (BSXAudio2GameSound*)((Struct_140ccdc90_ents*)e)->unk08;
+        s = (BSXAudio2GameSound*)((Struct_140ccdc90_ents*)e)->sound;
         if (Ready((char*)s)) {
             unsigned f = *(unsigned*)&s->flags;
             if ((f & 0x20) || (f & 0x40))
@@ -896,10 +896,10 @@ unsigned BSAudioManager::ProcessMessage(Struct_140ccdc90* msg) {
         if (*(char**)&msg->unk10) {
             Struct_140ccdc90_ref* ref = (Struct_140ccdc90_ref*)*(char**)&msg->unk18;
             if (ref)
-                _InterlockedIncrement((volatile long*)&ref->unk08);
+                _InterlockedIncrement((volatile long*)&ref->refCount);
             void* pair[2] = {*(char**)&msg->unk10, (char**)&ref};
             sub_140cd1570((char*)SCATTER_BODY(&this->movingSounds), pair);
-            if (ref && _InterlockedExchangeAdd((volatile long*)&ref->unk08, -1) == 1)
+            if (ref && _InterlockedExchangeAdd((volatile long*)&ref->refCount, -1) == 1)
                 ((Fn0)((const TESObjectREFR_vtbl*)(VT(ref)))->InitializeDataComponent)(ref);  // class: GUESS (confidence: medium) (read, not recorded)
         }
         break;
@@ -914,10 +914,10 @@ unsigned BSAudioManager::ProcessMessage(Struct_140ccdc90* msg) {
     case 0x27: {  // pause the audio thread until resumed
         SoundMessageStack_Push(*(char**)&this->processedMessages, &((char*)msg));
         Struct_140ccdc90_thr* thr = (Struct_140ccdc90_thr*)*(char**)&this->ownerThread;
-        ((Struct_140ccdc90_thr_v*)thr)->unk61 = 1;
-        ReleaseSemaphore(*(HANDLE*)thr->unk58, 1, 0);
-        WaitForSingleObject(*(HANDLE*)thr->unk50, INFINITE);
-        ((Struct_140ccdc90_thr_v*)thr)->unk61 = 0;
+        ((Struct_140ccdc90_thr_v*)thr)->isPaused = 1;
+        ReleaseSemaphore(*(HANDLE*)thr->pausedSemaphore, 1, 0);
+        WaitForSingleObject(*(HANDLE*)thr->resumeSemaphore, INFINITE);
+        ((Struct_140ccdc90_thr_v*)thr)->isPaused = 0;
         rc = 2;
         break;
     }
@@ -944,7 +944,7 @@ unsigned BSAudioManager::ProcessMessage(Struct_140ccdc90* msg) {
     case 0x2B:
     set_callback:
         if ((e = Find((char*)this, *(unsigned*)&msg->unk04))) {
-            s = (BSXAudio2GameSound*)((Struct_140ccdc90_ents*)e)->unk08;
+            s = (BSXAudio2GameSound*)((Struct_140ccdc90_ents*)e)->sound;
             long long arg = (int)*(unsigned*)&msg->tickCount;
             *(char**)&s->destroyCallback = *(char**)&msg->unk10;
             s->unk98 = arg;
@@ -953,7 +953,7 @@ unsigned BSAudioManager::ProcessMessage(Struct_140ccdc90* msg) {
 
     case 0x2C:
         if ((e = Find((char*)this, *(unsigned*)&msg->unk04))) {
-            s = (BSXAudio2GameSound*)((Struct_140ccdc90_ents*)e)->unk08;
+            s = (BSXAudio2GameSound*)((Struct_140ccdc90_ents*)e)->sound;
             long long arg = (int)*(unsigned*)&msg->tickCount;
             *(char**)&s->unk90 = *(char**)&msg->unk10;
             *(long long*)&s->unkA0 = arg;
@@ -963,7 +963,7 @@ unsigned BSAudioManager::ProcessMessage(Struct_140ccdc90* msg) {
     case 0x2D:
         if (!(e = Find((char*)this, *(unsigned*)&msg->unk04)))
             break;
-        s = (BSXAudio2GameSound*)((Struct_140ccdc90_ents*)e)->unk08;
+        s = (BSXAudio2GameSound*)((Struct_140ccdc90_ents*)e)->sound;
         if (Ready((char*)s))
             ((Fn1u)((const BSXAudio2GameSound_vtbl*)(VT(s)))->Seek)(s, *(unsigned*)&msg->tickCount);  // class: GUESS (confidence: medium) (read, not recorded)
         else {
@@ -974,7 +974,7 @@ unsigned BSAudioManager::ProcessMessage(Struct_140ccdc90* msg) {
 
     case 0x2E:
         if ((e = Find((char*)this, *(unsigned*)&msg->unk04))) {
-            s = (BSXAudio2GameSound*)((Struct_140ccdc90_ents*)e)->unk08;
+            s = (BSXAudio2GameSound*)((Struct_140ccdc90_ents*)e)->sound;
             if (*(unsigned*)&msg->tickCount)
                 *(unsigned*)&s->soundType |= 0x400;
             else
@@ -1008,7 +1008,7 @@ unsigned BSAudioManager::ProcessMessage(Struct_140ccdc90* msg) {
             char* end = End((char*)this);
             if (it != end) {
                 do {
-                    char* o = ((Struct_140ccdc90_ents*)it)->unk08;
+                    char* o = ((Struct_140ccdc90_ents*)it)->sound;
                     if (o && *(unsigned*)&((BSGameSound*)o)->sourceID == cat) {
                         if (reload) {
                             ApplyResolutionToGameSound(o, desc);
@@ -1065,7 +1065,7 @@ unsigned BSAudioManager::ProcessMessage(Struct_140ccdc90* msg) {
             char* it = First((char*)this, &limit);
             char* end = End((char*)this);
             while (it != end) {
-                if (tManagerInstanceS && arg && msg && BSGameSound_IsInCategory(((Struct_140ccdc90_ents*)it)->unk08, arg)) {
+                if (tManagerInstanceS && arg && msg && BSGameSound_IsInCategory(((Struct_140ccdc90_ents*)it)->sound, arg)) {
                     Struct_140ccdc90* m = (Struct_140ccdc90*)BSAudioManager_AllocMessage(tManagerInstanceS, (char*)msg);
                     *(unsigned*)&m->unk04 = U32(it, 0);
                     if (((BSAudioManager*)tManagerInstanceS)->ProcessMessage(m) != 1)

@@ -8,7 +8,7 @@ namespace {
 // Struct_140dced00_tableData_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140dced00_tableData_b {
     unsigned char _pad_0[0x18];
-    char* unk18;  // 18
+    char* key;  // 18  src: GUESS (medium)
 };
 }
 
@@ -16,10 +16,10 @@ namespace {
 // Struct_140dced00_oldTable: the fields this code uses; src: SHAPE (5 accesses, class not known)
 struct Struct_140dced00_oldTable {
     unsigned char _pad_0[0x10];
-    long long unk10;                    // 10
-    char* unk18;                        // 18
+    long long nextInChain;                    // 10  src: GUESS (medium)
+    char* key;                        // 18  src: GUESS (medium)
     void* unk20;                        // 20
-    char* unk28;                        // 28
+    char* sharedObject;                        // 28  src: GUESS (medium)
 };
 }
 
@@ -27,7 +27,7 @@ namespace {
 // Struct_140dced00_object: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140dced00_object {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long sizeMask;  // 08  src: GUESS (medium)
 };
 }
 
@@ -35,10 +35,10 @@ namespace {
 // Struct_140dced00_tableData: the fields this code uses; src: SHAPE (6 accesses, class not known)
 struct Struct_140dced00_tableData {
     unsigned char _pad_0[0x10];
-    long long unk10;                    // 10
-    char* unk18;                        // 18
+    long long nextInChain;                    // 10  src: GUESS (medium)
+    char* key;                        // 18  src: GUESS (medium)
     void* unk20;                        // 20
-    char* unk28;                        // 28
+    char* sharedObject;                        // 28  src: GUESS (medium)
 };
 }
 
@@ -46,7 +46,7 @@ namespace {
 // Struct_140dced00_x18: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140dced00_x18 {
     unsigned char _pad_0[0x14];
-    unsigned int unk14;  // 14
+    unsigned int HashFlags;  // 14  src: GUESS (low) (field of GASStringNode)
 };
 }
 
@@ -54,7 +54,7 @@ namespace {
 // Struct_140dced00_o: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140dced00_o {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dced00_o) == 0x14, "Struct_140dced00_o layout");
 }
@@ -63,7 +63,7 @@ namespace {
 // Struct_140dced00_result: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dced00_result {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long sizeMask;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dced00_result) == 0x10, "Struct_140dced00_result layout");
 }
@@ -71,8 +71,8 @@ static_assert(sizeof(Struct_140dced00_result) == 0x10, "Struct_140dced00_result 
 namespace {
 // Struct_140dced00_v23: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dced00_v23 {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long entryCount;           // 00  src: GUESS (medium)
+    unsigned long long sizeMask;           // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dced00_v23) == 0x10, "Struct_140dced00_v23 layout");
 }
@@ -95,22 +95,22 @@ extern "C" void* sub_140dced00(void** tableHandle /* src: GUESS (low) */, long l
         result = (Struct_140dced00_result*)*tableHandle;
         if (*tableHandle) {
             long long offset = 0;
-            unsigned long long remaining = result->unk08 + 1;
+            unsigned long long remaining = result->sizeMask + 1;
             do {
                 char* oldTable = (char*)*tableHandle;
-                if (((Struct_140dced00_oldTable*)((char*)oldTable + offset))->unk10 != -2) {
+                if (((Struct_140dced00_oldTable*)((char*)oldTable + offset))->nextInChain != -2) {
                     ((Struct_140dced00_oldTable*)((char*)oldTable + offset))->unk20 = GASSharedObjectPtr_vftable;
-                    Struct_140dced00_o* o = (Struct_140dced00_o*)((Struct_140dced00_oldTable*)((char*)oldTable + offset))->unk28;
+                    Struct_140dced00_o* o = (Struct_140dced00_o*)((Struct_140dced00_oldTable*)((char*)oldTable + offset))->sharedObject;
                     if (o) {
-                        int eax = o->unk10;
+                        int eax = o->refCount;
                         if (eax & 0x3ffffff) {
-                            o->unk10 = eax - 1;
+                            o->refCount = eax - 1;
                             GRefCountBaseGC_323_ReleaseInternal((char*)o);
                         }
                     }
-                    Struct_140dced00_o* e = (Struct_140dced00_o*)((Struct_140dced00_oldTable*)((char*)oldTable + offset))->unk18;
-                    if (--e->unk10 == 0) GASStringNode_ReleaseNode((Obj*)e);
-                    ((Struct_140dced00_oldTable*)((char*)oldTable + offset))->unk10 = -2;
+                    Struct_140dced00_o* e = (Struct_140dced00_o*)((Struct_140dced00_oldTable*)((char*)oldTable + offset))->key;
+                    if (--e->refCount == 0) GASStringNode_ReleaseNode((Obj*)e);
+                    ((Struct_140dced00_oldTable*)((char*)oldTable + offset))->nextInChain = -2;
                 }
                 offset += 0x20;
             } while (--remaining);
@@ -129,8 +129,8 @@ extern "C" void* sub_140dced00(void** tableHandle /* src: GUESS (low) */, long l
         }
         int statId = 0x143;
         Struct_140dced00_v23* object = (Struct_140dced00_v23*)GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, (const void*)heapOwner, (roundedSize << 5) + 0x10, &statId);
-        object->unk00 = 0;
-        object->unk08 = roundedSize - 1;
+        object->entryCount = 0;
+        object->sizeMask = roundedSize - 1;
         if (roundedSize) {
             unsigned long long n = roundedSize;
             long long i = 0;
@@ -141,23 +141,23 @@ extern "C" void* sub_140dced00(void** tableHandle /* src: GUESS (low) */, long l
         }
         if (*tableHandle) {
             long long tableOffset = 0;
-            unsigned long long remaining = ((Struct_140dced00_object*)(*tableHandle))->unk08 + 1;
+            unsigned long long remaining = ((Struct_140dced00_object*)(*tableHandle))->sizeMask + 1;
             do {
                 char* tableData = (char*)*tableHandle;
-                if (((Struct_140dced00_tableData*)((char*)tableData + tableOffset))->unk10 != -2) {
-                    GHashSetBase_add_cc410(&object, heapOwner, tableData + tableOffset + 0x18, ((Struct_140dced00_x18*)(((Struct_140dced00_tableData_b*)((char*)tableData + tableOffset))->unk18))->unk14);
+                if (((Struct_140dced00_tableData*)((char*)tableData + tableOffset))->nextInChain != -2) {
+                    GHashSetBase_add_cc410(&object, heapOwner, tableData + tableOffset + 0x18, ((Struct_140dced00_x18*)(((Struct_140dced00_tableData_b*)((char*)tableData + tableOffset))->key))->HashFlags);
                     ((Struct_140dced00_tableData*)((char*)tableData + tableOffset))->unk20 = GASSharedObjectPtr_vftable;
-                    Struct_140dced00_o* o = (Struct_140dced00_o*)((Struct_140dced00_tableData*)((char*)tableData + tableOffset))->unk28;
+                    Struct_140dced00_o* o = (Struct_140dced00_o*)((Struct_140dced00_tableData*)((char*)tableData + tableOffset))->sharedObject;
                     if (o) {
-                        int eax = o->unk10;
+                        int eax = o->refCount;
                         if (eax & 0x3ffffff) {
-                            o->unk10 = eax - 1;
+                            o->refCount = eax - 1;
                             GRefCountBaseGC_323_ReleaseInternal((char*)o);
                         }
                     }
-                    Struct_140dced00_o* e = (Struct_140dced00_o*)((Struct_140dced00_tableData*)((char*)tableData + tableOffset))->unk18;
-                    if (--e->unk10 == 0) GASStringNode_ReleaseNode((Obj*)e);
-                    ((Struct_140dced00_tableData*)((char*)tableData + tableOffset))->unk10 = -2;
+                    Struct_140dced00_o* e = (Struct_140dced00_o*)((Struct_140dced00_tableData*)((char*)tableData + tableOffset))->key;
+                    if (--e->refCount == 0) GASStringNode_ReleaseNode((Obj*)e);
+                    ((Struct_140dced00_tableData*)((char*)tableData + tableOffset))->nextInChain = -2;
                 }
                 tableOffset += 0x20;
             } while (--remaining);

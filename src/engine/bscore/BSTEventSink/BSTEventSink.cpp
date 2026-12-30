@@ -15,7 +15,7 @@
 namespace {
 // Struct_1401f4500_entry: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1401f4500_entry {
-    char* unk00;  // 00
+    char* soundMap;  // 00  src: GUESS (low)
 };
 }
 
@@ -30,7 +30,7 @@ namespace {
 // Struct_1401f4500_entries2_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401f4500_entries2_2 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char soundMap[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1401f4500_entries2_2) == 0x10, "Struct_1401f4500_entries2_2 layout");
 }
@@ -57,12 +57,12 @@ namespace {
 // Struct_1401f4500_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401f4500_this {
     unsigned char _pad_0[0x1C];
-    int unk1C;                          // 1C
-    int unk20;                          // 20
-    int unk24;                          // 24
+    int capacity;                          // 1C  src: GUESS (medium)
+    int freeCount;                          // 20  src: GUESS (medium)
+    int freeIndex;                          // 24  src: GUESS (low)
     unsigned char _pad_28[0x10];
-    char* unk38;                        // 38
-    unsigned char unk40[0x8];           // 40  src: SHAPE (embedded object: address only)
+    char* entries;                        // 38  src: GUESS (medium)
+    unsigned char lock[0x8];           // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401f4500_this) == 0x48, "Struct_1401f4500_this layout");
 }
@@ -71,8 +71,8 @@ namespace {
 // Struct_1401f4500_slot: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401f4500_slot {
     unsigned char _pad_0[0x8];
-    char* unk08;                        // 08
-    void* unk10;                        // 10
+    char* soundHandle;                        // 08  src: GUESS (medium)
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401f4500_slot) == 0x18, "Struct_1401f4500_slot layout");
 }
@@ -81,7 +81,7 @@ namespace {
 // Struct_1401f4500_entries2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401f4500_entries2 {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401f4500_entries2) == 0x18, "Struct_1401f4500_entries2 layout");
 }
@@ -91,30 +91,30 @@ namespace {
 struct Struct_1404c8fd0_this {
     unsigned char _pad_0[0x18];
     unsigned char unk18[0x28];          // 18  src: SHAPE (embedded object: address only)
-    unsigned char unk40[0x18];          // 40  src: SHAPE (embedded object: address only)
-    unsigned char unk58[0x18];          // 58  src: SHAPE (embedded object: address only)
-    void* unk70;                        // 70
+    unsigned char queuedRefsToAdds[0x18];          // 40  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of NavMeshObstacleManager)
+    unsigned char queuedRefsToRemoves[0x18];          // 58  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of NavMeshObstacleManager)
+    void* obstaclesUpdates;                        // 70  src: GUESS (low) (field of NavMeshObstacleManager)
     unsigned char _pad_78[0x10];
-    unsigned char unk88[0x18];          // 88  src: SHAPE (embedded object: address only)
-    unsigned char unkA0[0x20];          // A0  src: SHAPE (embedded object: address only)
+    unsigned char obstaclesToAddToUpdates[0x18];          // 88  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of NavMeshObstacleManager)
+    unsigned char obstaclesToRemoveFromUpdates[0x20];          // A0  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of NavMeshObstacleManager)
     unsigned char unkC0[0x4];           // C0  src: SHAPE (embedded object: address only)
-    unsigned int unkC4;                 // C4
+    unsigned int capacity;                 // C4  src: GUESS (medium)
     unsigned char _pad_C8[0x18];
-    char* unkE0;                        // E0
-    unsigned char unkE8[0x18];          // E8  src: SHAPE (embedded object: address only)
-    unsigned char unk100[0x18];         // 100  src: SHAPE (embedded object: address only)
-    unsigned char unk118[0x20];         // 118  src: SHAPE (embedded object: address only)
-    unsigned char unk138[0x30];         // 138  src: SHAPE (embedded object: address only)
-    unsigned char unk168[0x28];         // 168  src: SHAPE (embedded object: address only)
-    void* unk190;                       // 190
-    void* unk198;                       // 198
-    void* unk1A0;                       // 1A0
+    char* entries;                        // E0  src: GUESS (medium)
+    unsigned char queuedClosedDoors[0x18];          // E8  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of NavMeshObstacleManager)
+    unsigned char queuedOpenDoors[0x18];         // 100  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of NavMeshObstacleManager)
+    unsigned char queuedRemovedDoors[0x20];         // 118  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of NavMeshObstacleManager)
+    unsigned char openDoorObstacles[0x30];         // 138  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of NavMeshObstacleManager)
+    unsigned char closedDoorObstacles[0x28];         // 168  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of NavMeshObstacleManager)
+    void* deactivationListener;                       // 190  src: GUESS (low) (field of NavMeshObstacleManager)
+    void* removalListener;                       // 198  src: GUESS (low) (field of NavMeshObstacleManager)
+    void* obstacleTaskletJobber;                       // 1A0  src: GUESS (low) (field of NavMeshObstacleManager)
     unsigned char _pad_1A8[0x8];
     unsigned char unk1B0[0x28];         // 1B0  src: SHAPE (embedded object: address only)
-    unsigned char unk1D8[0x18];         // 1D8  src: SHAPE (embedded object: address only)
-    unsigned char unk1F0[0x20];         // 1F0  src: SHAPE (embedded object: address only)
-    unsigned char unk210[0x18];         // 210  src: SHAPE (embedded object: address only)
-    unsigned char unk228[0x8];          // 228  src: SHAPE (embedded object: address only)
+    unsigned char backgroundTasks[0x18];         // 1D8  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of NavMeshObstacleManager)
+    unsigned char processedTasks[0x20];         // 1F0  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of NavMeshObstacleManager)
+    unsigned char pendingEdgeUpdates[0x18];         // 210  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of NavMeshObstacleManager)
+    unsigned char pendingLinks[0x8];          // 228  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of NavMeshObstacleManager)
 };
 static_assert(sizeof(Struct_1404c8fd0_this) == 0x230, "Struct_1404c8fd0_this layout");
 }
@@ -123,7 +123,7 @@ namespace {
 // Struct_1404c8fd0_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404c8fd0_entry {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404c8fd0_entry) == 0x18, "Struct_1404c8fd0_entry layout");
 }
@@ -179,21 +179,21 @@ struct Struct_14095ee10_this {
     unsigned char _pad_0[0x8];
     void* unk08;  // 08
     unsigned char _pad_10[0x8];
-    void* unk18;  // 18
+    void* handlers;  // 18  src: GUESS (low) (field of MenuControls)
     unsigned char _pad_20[0x8];
     int unk28;  // 28
     unsigned char _pad_2C[0x4];
-    void* unk30;  // 30
+    void* regBuffer;  // 30  src: GUESS (low) (field of MenuControls)
     unsigned char _pad_38[0x8];
     int unk40;  // 40
     unsigned char _pad_44[0x4];
-    void* unk48;                        // 48
-    void* unk50;                        // 50
-    void* unk58;                        // 58
-    void* unk60;                        // 60
-    void* unk68;                        // 68
-    void* unk70;                        // 70
-    void* unk78;                        // 78
+    void* clickHandler;                        // 48  src: GUESS (low) (field of MenuControls)
+    void* directionHandler;                        // 50  src: GUESS (low) (field of MenuControls)
+    void* consoleOpenHandler;                        // 58  src: GUESS (low) (field of MenuControls)
+    void* quickSaveLoadHandler;                        // 60  src: GUESS (low) (field of MenuControls)
+    void* menuOpenHandler;                        // 68  src: GUESS (low) (field of MenuControls)
+    void* favoritesHandler;                        // 70  src: GUESS (low) (field of MenuControls)
+    void* screenshotHandler;                        // 78  src: GUESS (low) (field of MenuControls)
 };
 static_assert(sizeof(Struct_14095ee10_this) == 0x80, "Struct_14095ee10_this layout");
 }
@@ -202,7 +202,7 @@ namespace {
 // Struct_14095ee10_DAT_14219e5c0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14095ee10_DAT_14219e5c0 {
     unsigned char _pad_0[0x60];
-    unsigned char unk60[0x8];  // 60  src: SHAPE (embedded object: address only)
+    unsigned char __vftable_BSTEventSource_[0x8];  // 60  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of UI)
 };
 static_assert(sizeof(Struct_14095ee10_DAT_14219e5c0) == 0x68, "Struct_14095ee10_DAT_14219e5c0 layout");
 }
@@ -256,7 +256,7 @@ namespace {
 // Struct_1401f4500_entries: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401f4500_entries {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401f4500_entries) == 0x18, "Struct_1401f4500_entries layout");
 }
@@ -264,8 +264,8 @@ static_assert(sizeof(Struct_1401f4500_entries) == 0x18, "Struct_1401f4500_entrie
 namespace {
 // Struct_1401f4500_guardRecord: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401f4500_guardRecord {
-    unsigned int unk00;                 // 00
-    int unk04;                          // 04
+    unsigned int ownerThreadId;                 // 00  src: GUESS (medium)
+    int lockCount;                          // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401f4500_guardRecord) == 0x8, "Struct_1401f4500_guardRecord layout");
 }
@@ -275,11 +275,11 @@ namespace {
 struct Struct_1401f4500_subBlock {
     unsigned char _pad_0[0x8];
     unsigned char unk08[0x4];           // 08
-    int unk0C;                          // 0C
-    int unk10;                          // 10
-    int unk14;                          // 14
+    int capacity;                          // 0C  src: GUESS (medium)
+    int freeCount;                          // 10  src: GUESS (medium)
+    int freeIndex;                          // 14  src: GUESS (low)
     unsigned char _pad_18[0x10];
-    void* unk28;  // 28
+    void* entries;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401f4500_subBlock) == 0x30, "Struct_1401f4500_subBlock layout");
 }
@@ -723,94 +723,94 @@ void** BSTEventSink::Destruct_1401f4500() {
     SKD_FN(1401f4500);
     Struct_1401f4500_guardRecord* lockGuard;  // src: GUESS (medium) lock-guard record filled by sub_140199fa0
     *(char**)this = BGSAnimSoundStateManager_vftable;
-    BSAutoLock_BSSpinLock_ctor((void**)&lockGuard, (volatile unsigned long*)((Struct_1401f4500_this*)this)->unk40);
-    Struct_1401f4500_entries* entries = (Struct_1401f4500_entries*)((Struct_1401f4500_this*)this)->unk38;  // src: GUESS (medium) entry array at this+0x38
+    BSAutoLock_BSSpinLock_ctor((void**)&lockGuard, (volatile unsigned long*)((Struct_1401f4500_this*)this)->lock);
+    Struct_1401f4500_entries* entries = (Struct_1401f4500_entries*)((Struct_1401f4500_this*)this)->entries;  // src: GUESS (medium) entry array at this+0x38
     int entryCount;  // src: GUESS (medium) count at this+0x1c
     if (entries) {
-        entryCount = ((Struct_1401f4500_this*)this)->unk1C;
+        entryCount = ((Struct_1401f4500_this*)this)->capacity;
         if (entryCount) {
-            char* entry = (char*)&entries->unk10;  // src: GUESS (medium) current entry, stride 0x18
+            char* entry = (char*)&entries->next;  // src: GUESS (medium) current entry, stride 0x18
             do {
                 --entryCount;
                 if (*(void**)entry) {
-                    Struct_1401f4500_subBlock* subBlock = (Struct_1401f4500_subBlock*)((Struct_1401f4500_entry*)entry)[-1].unk00;  // src: GUESS (medium) per-entry sub-block
+                    Struct_1401f4500_subBlock* subBlock = (Struct_1401f4500_subBlock*)((Struct_1401f4500_entry*)entry)[-1].soundMap;  // src: GUESS (medium) per-entry sub-block
                     clib::BSTScatterTableBody* subHeader = (clib::BSTScatterTableBody*)&subBlock->unk08;  // src: GUESS (low) header inside sub-block [retyped subHeader -> clib::BSTScatterTableBody: GUESS (confidence: medium), read off the code]
-                    Struct_1401f4500_slot* slot = (Struct_1401f4500_slot*)subBlock->unk28;  // src: GUESS (medium) slot array
+                    Struct_1401f4500_slot* slot = (Struct_1401f4500_slot*)subBlock->entries;  // src: GUESS (medium) slot array
                     int slotCount;  // src: GUESS (medium) count at subBlock+0xc
                     if (slot) {
-                        slotCount = subBlock->unk0C;
+                        slotCount = subBlock->capacity;
                         if (slotCount) {
                             do {
                                 --slotCount;
-                                if (slot->unk10) {
-                                    Opaque_1401f4500_obj* obj = (Opaque_1401f4500_obj*)slot->unk08;  // src: GUESS (medium) owned object
+                                if (slot->next) {
+                                    Opaque_1401f4500_obj* obj = (Opaque_1401f4500_obj*)slot->soundHandle;  // src: GUESS (medium) owned object
                                     BSSoundHandle_NonForwardingRelease((int*)obj);
                                     if (obj)
                                         operator_delete_sized(obj, 0xc);
-                                    slot->unk10 = 0;
+                                    slot->next = 0;
                                     BSFixedString_Release((clib::BSFixedString*)slot);
                                 }
                                 ++slot;
                             } while (slotCount);
                             subHeader = (clib::BSTScatterTableBody*)&subBlock->unk08;
-                            slotCount = subBlock->unk0C;
+                            slotCount = subBlock->capacity;
                         }
                     } else {
-                        subBlock->unk0C = 0;
+                        subBlock->capacity = 0;
                         slotCount = 0;
                     }
-                    subBlock->unk10 = slotCount;
-                    subBlock->unk14 = slotCount;
+                    subBlock->freeCount = slotCount;
+                    subBlock->freeIndex = slotCount;
                     BSTArray_Destroy_f5680(subHeader);
                     operator_delete_sized(subBlock, 0x30);
                     *(void**)entry = 0;
                 }
                 entry += 0x18;
             } while (entryCount);
-            entryCount = ((Struct_1401f4500_this*)this)->unk1C;
+            entryCount = ((Struct_1401f4500_this*)this)->capacity;
         }
     } else {
-        ((Struct_1401f4500_this*)this)->unk1C = 0;
+        ((Struct_1401f4500_this*)this)->capacity = 0;
         entryCount = 0;
     }
-    ((Struct_1401f4500_this*)this)->unk20 = entryCount;
-    ((Struct_1401f4500_this*)this)->unk24 = entryCount;
+    ((Struct_1401f4500_this*)this)->freeCount = entryCount;
+    ((Struct_1401f4500_this*)this)->freeIndex = entryCount;
 
     Struct_1401f4500_guardRecord* guardRecord = lockGuard;  // src: GUESS (medium) lock record from sub_140199fa0
     if (guardRecord) {
         _mm_lfence();
-        if (guardRecord->unk00 == GetCurrentThreadId()) {
-            if (guardRecord->unk04 == 1) {
-                guardRecord->unk00 = 0;
+        if (guardRecord->ownerThreadId == GetCurrentThreadId()) {
+            if (guardRecord->lockCount == 1) {
+                guardRecord->ownerThreadId = 0;
                 _mm_mfence();
-                _InterlockedCompareExchange((volatile long*)&guardRecord->unk04, 0, 1);
+                _InterlockedCompareExchange((volatile long*)&guardRecord->lockCount, 0, 1);
             } else {
-                _InterlockedDecrement((volatile long*)&guardRecord->unk04);
+                _InterlockedDecrement((volatile long*)&guardRecord->lockCount);
             }
         }
     }
 
-    Struct_1401f4500_entries2* entries2 = (Struct_1401f4500_entries2*)((Struct_1401f4500_this*)this)->unk38;  // src: GUESS (medium) entry array, re-read for final pass
+    Struct_1401f4500_entries2* entries2 = (Struct_1401f4500_entries2*)((Struct_1401f4500_this*)this)->entries;  // src: GUESS (medium) entry array, re-read for final pass
     if (entries2) {
-        int count2 = ((Struct_1401f4500_this*)this)->unk1C;  // src: GUESS (medium) entry count, final pass
+        int count2 = ((Struct_1401f4500_this*)this)->capacity;  // src: GUESS (medium) entry count, final pass
         if (count2) {
             do {
                 --count2;
-                if (entries2->unk10) {
-                    ((void (*)(void*, void*))EmptyFunction_f58d0)(entries2, ((Struct_1401f4500_entries2_2*)entries2)->unk08);
-                    entries2->unk10 = 0;
+                if (entries2->next) {
+                    ((void (*)(void*, void*))EmptyFunction_f58d0)(entries2, ((Struct_1401f4500_entries2_2*)entries2)->soundMap);
+                    entries2->next = 0;
                 }
                 ++entries2;
             } while (count2);
-            entries2 = (Struct_1401f4500_entries2*)((Struct_1401f4500_this*)this)->unk38;
+            entries2 = (Struct_1401f4500_entries2*)((Struct_1401f4500_this*)this)->entries;
         }
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         MemoryManager_Instance_cbuffer.Deallocate(entries2, false);
-        ((Struct_1401f4500_this*)this)->unk38 = nullptr;
+        ((Struct_1401f4500_this*)this)->entries = nullptr;
     }
-    ((Struct_1401f4500_this*)this)->unk1C = 0;
-    *(void**)&((Struct_1401f4500_this*)this)->unk20 = 0;
+    ((Struct_1401f4500_this*)this)->capacity = 0;
+    *(void**)&((Struct_1401f4500_this*)this)->freeCount = 0;
     g_pBGSAnimSoundStateManager = 0;
     *(char**)this = BSTEventSink_BGSAnimSoundEvent_vftable;
     return (void**)BSTEventSink_BGSAnimSoundEvent_vftable;
@@ -879,20 +879,20 @@ void** BSTEventSink::Destruct_1404c8fd0() {
     Struct_1404c8fd0_entry* entry = 0;  // src: GUESS (low)
     char* entryLimit = 0;  // src: GUESS (low)
     char* entryEnd = 0;  // src: GUESS (low)
-    char* entryTable = ((Struct_1404c8fd0_this*)this)->unkE0;  // src: GUESS (medium)
+    char* entryTable = ((Struct_1404c8fd0_this*)this)->entries;  // src: GUESS (medium)
     if (entryTable) {
-        entryLimit = (char*)&((Struct_1404c8fd0_entryTable_el*)entryTable)[((Struct_1404c8fd0_this*)this)->unkC4];
+        entryLimit = (char*)&((Struct_1404c8fd0_entryTable_el*)entryTable)[((Struct_1404c8fd0_this*)this)->capacity];
         unsigned char foundEntry = 0;  // src: GUESS (low)
         entry = (Struct_1404c8fd0_entry*)entryTable;
         do {
             if ((char*)entry >= entryLimit)
                 break;
-            if (entry->unk10)
+            if (entry->next)
                 foundEntry = 1;
             else
                 ++entry;
         } while (!foundEntry);
-        entryEnd = (char*)&((Struct_1404c8fd0_entryTable_el*)entryTable)[((Struct_1404c8fd0_this*)this)->unkC4];
+        entryEnd = (char*)&((Struct_1404c8fd0_entryTable_el*)entryTable)[((Struct_1404c8fd0_this*)this)->capacity];
     }
     int rc = 1;  // src: GUESS (low)
     while ((char*)entry != entryEnd) {
@@ -901,42 +901,42 @@ void** BSTEventSink::Destruct_1404c8fd0() {
         rc = NavMeshObstacleManager_RemoveColObjHelper(*(void***)entry);
         do
             ++entry;
-        while ((char*)entry < entryLimit && !entry->unk10);
+        while ((char*)entry < entryLimit && !entry->next);
     }
     NavMeshObstacleManager_ClearAllObstacles((char*)this);
 
     unsigned prevTag = core1_tlsAllocTag;  // src: GUESS (medium)
     core1_tlsAllocTag = 0x38;
-    void** holder = (void**)((Struct_1404c8fd0_this*)this)->unk190;  // src: GUESS (low)
+    void** holder = (void**)((Struct_1404c8fd0_this*)this)->deactivationListener;  // src: GUESS (low)
     if (holder)
         ((PolymorphicObject*)holder)->DeletingDtor(1);
-    holder = (void**)((Struct_1404c8fd0_this*)this)->unk198;
+    holder = (void**)((Struct_1404c8fd0_this*)this)->removalListener;
     if (holder)
         ((PolymorphicObject*)holder)->DeletingDtor(1);
     core1_tlsAllocTag = prevTag;
 
     BSWin32TaskletManager* obj = (BSWin32TaskletManager*)BSTaskletManager_QInstance();  // src: GUESS (low)
-    BSTaskletManager_CloseTaskGroup((char*)obj, (char*)&((Struct_1404c8fd0_this*)this)->unk1A0);
+    BSTaskletManager_CloseTaskGroup((char*)obj, (char*)&((Struct_1404c8fd0_this*)this)->obstacleTaskletJobber);
     obj = (BSWin32TaskletManager*)BSTaskletManager_QInstance();
-    BSTaskletManager_DestroyTaskGroup(obj, &((Struct_1404c8fd0_this*)this)->unk1A0, 0);
+    BSTaskletManager_DestroyTaskGroup(obj, &((Struct_1404c8fd0_this*)this)->obstacleTaskletJobber, 0);
     core1_tlsAllocTag = savedTag;
 
-    arrDtor((char*)((Struct_1404c8fd0_this*)this)->unk228);
-    arrDtor((char*)((Struct_1404c8fd0_this*)this)->unk210);
-    arrDtor((char*)((Struct_1404c8fd0_this*)this)->unk1F0);
-    arrDtor((char*)((Struct_1404c8fd0_this*)this)->unk1D8);
+    arrDtor((char*)((Struct_1404c8fd0_this*)this)->pendingLinks);
+    arrDtor((char*)((Struct_1404c8fd0_this*)this)->pendingEdgeUpdates);
+    arrDtor((char*)((Struct_1404c8fd0_this*)this)->processedTasks);
+    arrDtor((char*)((Struct_1404c8fd0_this*)this)->backgroundTasks);
     ClearCountedElementArray((char*)((Struct_1404c8fd0_this*)this)->unk1B0);
-    BSTScatterTableBase_KillTable_d1b00((char*)((Struct_1404c8fd0_this*)this)->unk168, (void*)EmptyFunction_d45a0, 1);
-    BSTScatterTableBase_KillTable_d1b00((char*)((Struct_1404c8fd0_this*)this)->unk138, (void*)EmptyFunction_d45a0, 1);
-    arrDtor((char*)((Struct_1404c8fd0_this*)this)->unk118);
-    arrDtor((char*)((Struct_1404c8fd0_this*)this)->unk100);
-    arrDtor((char*)((Struct_1404c8fd0_this*)this)->unkE8);
+    BSTScatterTableBase_KillTable_d1b00((char*)((Struct_1404c8fd0_this*)this)->closedDoorObstacles, (void*)EmptyFunction_d45a0, 1);
+    BSTScatterTableBase_KillTable_d1b00((char*)((Struct_1404c8fd0_this*)this)->openDoorObstacles, (void*)EmptyFunction_d45a0, 1);
+    arrDtor((char*)((Struct_1404c8fd0_this*)this)->queuedRemovedDoors);
+    arrDtor((char*)((Struct_1404c8fd0_this*)this)->queuedOpenDoors);
+    arrDtor((char*)((Struct_1404c8fd0_this*)this)->queuedClosedDoors);
     BSTScatterTableBase_KillTable_d1bf0((char*)((Struct_1404c8fd0_this*)this)->unkC0, (void*)EmptyFunction_d45b0, 1);
-    arrDtor((char*)((Struct_1404c8fd0_this*)this)->unkA0);
-    arrDtor((char*)((Struct_1404c8fd0_this*)this)->unk88);
-    ReleaseRefCountedArrayEntries_d2d60(&((Struct_1404c8fd0_this*)this)->unk70);
-    arrDtor((char*)((Struct_1404c8fd0_this*)this)->unk58);
-    arrDtor((char*)((Struct_1404c8fd0_this*)this)->unk40);
+    arrDtor((char*)((Struct_1404c8fd0_this*)this)->obstaclesToRemoveFromUpdates);
+    arrDtor((char*)((Struct_1404c8fd0_this*)this)->obstaclesToAddToUpdates);
+    ReleaseRefCountedArrayEntries_d2d60(&((Struct_1404c8fd0_this*)this)->obstaclesUpdates);
+    arrDtor((char*)((Struct_1404c8fd0_this*)this)->queuedRefsToRemoves);
+    arrDtor((char*)((Struct_1404c8fd0_this*)this)->queuedRefsToAdds);
     BSTScatterTableBase_KillTable_d1b00((char*)((Struct_1404c8fd0_this*)this)->unk18, (void*)EmptyFunction_d45a0, 1);
     *(void**)this = vtbl_1418dbc10;
     NavMeshObstacleManager_pInstance = 0;
@@ -1876,35 +1876,35 @@ void** BSTEventSink::Destruct_14095ee10() {
     SKD_FN(14095ee10);
     *(void**)this = MenuControls_vftable;
     ((Struct_14095ee10_this*)this)->unk08 = MenuControls_vftable_BSTEventSink;
-    MenuControls_UnregisterHandler(this, ((Struct_14095ee10_this*)this)->unk48);
-    MenuControls_UnregisterHandler(this, ((Struct_14095ee10_this*)this)->unk50);
-    MenuControls_UnregisterHandler(this, ((Struct_14095ee10_this*)this)->unk58);
-    MenuControls_UnregisterHandler(this, ((Struct_14095ee10_this*)this)->unk60);
-    MenuControls_UnregisterHandler(this, ((Struct_14095ee10_this*)this)->unk68);
-    MenuControls_UnregisterHandler(this, ((Struct_14095ee10_this*)this)->unk70);
-    MenuControls_UnregisterHandler(this, ((Struct_14095ee10_this*)this)->unk78);
-    release_slot(&((Struct_14095ee10_this*)this)->unk48);
-    release_slot(&((Struct_14095ee10_this*)this)->unk50);
-    release_slot(&((Struct_14095ee10_this*)this)->unk58);
-    release_slot(&((Struct_14095ee10_this*)this)->unk60);
-    release_slot(&((Struct_14095ee10_this*)this)->unk68);
-    release_slot(&((Struct_14095ee10_this*)this)->unk70);
-    release_slot(&((Struct_14095ee10_this*)this)->unk78);
-    if (((Struct_14095ee10_this*)this)->unk30) {
-        BSTArrayHeapAllocator_Deallocate((clib::BSTArray<void>*)(&((Struct_14095ee10_this*)this)->unk30));
+    MenuControls_UnregisterHandler(this, ((Struct_14095ee10_this*)this)->clickHandler);
+    MenuControls_UnregisterHandler(this, ((Struct_14095ee10_this*)this)->directionHandler);
+    MenuControls_UnregisterHandler(this, ((Struct_14095ee10_this*)this)->consoleOpenHandler);
+    MenuControls_UnregisterHandler(this, ((Struct_14095ee10_this*)this)->quickSaveLoadHandler);
+    MenuControls_UnregisterHandler(this, ((Struct_14095ee10_this*)this)->menuOpenHandler);
+    MenuControls_UnregisterHandler(this, ((Struct_14095ee10_this*)this)->favoritesHandler);
+    MenuControls_UnregisterHandler(this, ((Struct_14095ee10_this*)this)->screenshotHandler);
+    release_slot(&((Struct_14095ee10_this*)this)->clickHandler);
+    release_slot(&((Struct_14095ee10_this*)this)->directionHandler);
+    release_slot(&((Struct_14095ee10_this*)this)->consoleOpenHandler);
+    release_slot(&((Struct_14095ee10_this*)this)->quickSaveLoadHandler);
+    release_slot(&((Struct_14095ee10_this*)this)->menuOpenHandler);
+    release_slot(&((Struct_14095ee10_this*)this)->favoritesHandler);
+    release_slot(&((Struct_14095ee10_this*)this)->screenshotHandler);
+    if (((Struct_14095ee10_this*)this)->regBuffer) {
+        BSTArrayHeapAllocator_Deallocate((clib::BSTArray<void>*)(&((Struct_14095ee10_this*)this)->regBuffer));
         ((Struct_14095ee10_this*)this)->unk40 = 0;
     }
     if (UI_pInstance)
-        BSTEventSource_MenuModeChangeEvent_UnregisterSink(((Struct_14095ee10_DAT_14219e5c0*)UI_pInstance)->unk60, &((Struct_14095ee10_this*)this)->unk08);
+        BSTEventSource_MenuModeChangeEvent_UnregisterSink(((Struct_14095ee10_DAT_14219e5c0*)UI_pInstance)->__vftable_BSTEventSource_, &((Struct_14095ee10_this*)this)->unk08);
     BSTEventSource_UnregisterSink_45140(g_Main_ctor_ptr, this);
-    if (((Struct_14095ee10_this*)this)->unk30) {
-        BSTArrayHeapAllocator_Deallocate((clib::BSTArray<void>*)(&((Struct_14095ee10_this*)this)->unk30));
+    if (((Struct_14095ee10_this*)this)->regBuffer) {
+        BSTArrayHeapAllocator_Deallocate((clib::BSTArray<void>*)(&((Struct_14095ee10_this*)this)->regBuffer));
         ((Struct_14095ee10_this*)this)->unk40 = 0;
     }
     ((void (*)())BSTArrayBase_dtor_e0ca0)();
     ((void (*)())BSTArrayHeapAllocator_dtor)();
-    if (((Struct_14095ee10_this*)this)->unk18) {
-        BSTArrayHeapAllocator_Deallocate((clib::BSTArray<void>*)(&((Struct_14095ee10_this*)this)->unk18));
+    if (((Struct_14095ee10_this*)this)->handlers) {
+        BSTArrayHeapAllocator_Deallocate((clib::BSTArray<void>*)(&((Struct_14095ee10_this*)this)->handlers));
         ((Struct_14095ee10_this*)this)->unk28 = 0;
     }
     ((void (*)())BSTArrayBase_dtor_e0ca0)();

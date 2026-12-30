@@ -35,7 +35,7 @@ namespace {
 // Struct_140274390_puVar9: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 1 accesses, class not known)
 struct Struct_140274390_puVar9 {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long baseRtti;  // 08  src: GUESS (medium)
 };
 }
 
@@ -43,7 +43,7 @@ namespace {
 // Struct_140274390_ref_v: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140274390_ref_v {
     unsigned char _pad_0[0x60];
-    long long unk60;  // 60
+    long long parentCell;  // 60  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140274390_ref_v) == 0x68, "Struct_140274390_ref_v layout");
 }
@@ -61,13 +61,13 @@ namespace {
 // Struct_140274390_ref: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140274390_ref {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int formFlags;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x6];
-    char unk1A;  // 1A
+    char formType;  // 1A  src: GUESS (medium)
     unsigned char _pad_1B[0x25];
-    long long unk40;  // +40
+    long long baseObject;  // +40  src: GUESS (medium)
     unsigned char _pad_48[0x14];
-    float unk5C;  // 5C
+    float positionZ;  // 5C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140274390_ref) == 0x60, "Struct_140274390_ref layout");
 }
@@ -86,7 +86,7 @@ namespace {
 // Struct_140274390_lVar5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140274390_lVar5 {
     unsigned char _pad_0[0x1A];
-    char unk1A;  // 1A
+    char formType;  // 1A  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140274390_lVar5) == 0x1B, "Struct_140274390_lVar5 layout");
 }
@@ -95,14 +95,14 @@ namespace {
 // Struct_140274390_light: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140274390_light {
     unsigned char _pad_0[0x110];
-    long long unk110;  // +110
+    long long ambientColor;  // +110  src: GUESS (low)
     unsigned int unk118;                // 118
-    float unk11C;                       // 11C
-    float unk120;                       // 120
-    float unk124;                       // 124
+    float diffuseRed;                       // 11C  src: GUESS (medium)
+    float diffuseGreen;                       // 120  src: GUESS (medium)
+    float diffuseBlue;                       // 124  src: GUESS (medium)
     long long unk128;  // +128
     unsigned int unk130;                // 130
-    float unk134;                       // 134
+    float fade;                       // 134  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140274390_light) == 0x138, "Struct_140274390_light layout");
 }
@@ -111,9 +111,9 @@ namespace {
 // Struct_140274390_t: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140274390_t {
     unsigned char _pad_0[0xF4];
-    unsigned int unkF4;  // F4
+    unsigned int flags;  // F4  src: GUESS (medium)
     unsigned char _pad_F8[0x120];
-    unsigned char unk218[0x8];  // 218  src: SHAPE (embedded object: address only)
+    unsigned char nodeName[0x8];  // 218  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140274390_t) == 0x220, "Struct_140274390_t layout");
 }
@@ -156,14 +156,14 @@ static_assert(sizeof(Struct_140274090_processMap) == 0x40, "Struct_140274090_pro
 namespace {
 // Struct_140274390_plVar7: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140274390_plVar7 {
-    Struct_140274390_unk00* unk00;      // 00
-    long long unk08;                    // 08
+    Struct_140274390_unk00* item;      // 00  src: GUESS (low)
+    long long next;                    // 08  src: GUESS (medium)
     unsigned char _pad_10[0x30];
-    Struct_140274390_plVar7* unk40;  // 40
+    Struct_140274390_plVar7* nextController;  // 40  src: GUESS (medium)
     unsigned char _pad_48[0xF8];
-    unsigned int unk140;                // 140
-    float unk144;                       // 144
-    float unk148;                       // 148
+    unsigned int constantAttenuation;                // 140  src: GUESS (medium)
+    float linearAttenuation;                       // 144  src: GUESS (medium)
+    float quadraticAttenuation;                       // 148  src: GUESS (medium)
     unsigned char _pad_14C[0x4];
 };
 static_assert(sizeof(Struct_140274390_plVar7) == 0x150, "Struct_140274390_plVar7 layout");
@@ -653,24 +653,24 @@ long long* TESObjectLIGH::GenDynamic(long long* ref /* src: GUESS (medium) */, l
     }
 
     if (ref != 0 &&
-        ((extraDataPayload = (Struct_140274390_lVar5*)((Struct_140274390_ref*)ref)->unk40, (((Struct_140274390_ref*)ref)->unk10 >> 7 & 1) != 0 ||
+        ((extraDataPayload = (Struct_140274390_lVar5*)((Struct_140274390_ref*)ref)->baseObject, (((Struct_140274390_ref*)ref)->formFlags >> 7 & 1) != 0 ||
                                                                                                (*(unsigned char*)&this->data_E0.flags & 0x20) != 0) ||
-         (*(long long*)&((Struct_140274390_ref_v*)ref)->unk60 != 0 &&
+         (*(long long*)&((Struct_140274390_ref_v*)ref)->parentCell != 0 &&
           (radius = TESObjectREFR_GetRelevantWaterHeight(ref),
-           ((Struct_140274390_ref*)ref)->unk5C <= radius && radius != ((Struct_140274390_ref*)ref)->unk5C)))) {
-        if (extraDataPayload->unk1A == '\x1f' && (hasAddonNodes = TESObjectREFR::HasAddonNodes((BSFadeNode*)parentNode), hasAddonNodes != '\0'))
+           ((Struct_140274390_ref*)ref)->positionZ <= radius && radius != ((Struct_140274390_ref*)ref)->positionZ)))) {
+        if (extraDataPayload->formType == '\x1f' && (hasAddonNodes = TESObjectREFR::HasAddonNodes((BSFadeNode*)parentNode), hasAddonNodes != '\0'))
             TESForm_SetFireOff(ref, 1);
-        if ((((Struct_140274390_ref*)ref)->unk10 >> 7 & 1) != 0) {
+        if ((((Struct_140274390_ref*)ref)->formFlags >> 7 & 1) != 0) {
             Struct_140274390_t* t = (Struct_140274390_t*)FixedStrings_GetSingleton();
-            t = (Struct_140274390_t*)BSUtilities_GetObjectByName(parentNode, (long long)&t->unk218, 1);
+            t = (Struct_140274390_t*)BSUtilities_GetObjectByName(parentNode, (long long)&t->nodeName, 1);
             if (t != 0)
-                t->unkF4 |= 1;
+                t->flags |= 1;
             TESObjectLIGH_StopParticlesRecursive(parentNode);
             TESObjectREFR_RemoveMasterParticleAddonNodes(parentNode);
         }
-        light = (Struct_140274390_light*)((((Struct_140274390_ref*)ref)->unk1A == '>') ? ref : 0);
+        light = (Struct_140274390_light*)((((Struct_140274390_ref*)ref)->formType == '>') ? ref : 0);
         if (light == 0 && ((*(unsigned char*)&this->data_E0.flags & 0x20) != 0 ||
-                           (((Struct_140274390_ref*)ref)->unk10 >> 7 & 1) != 0)) {
+                           (((Struct_140274390_ref*)ref)->formFlags >> 7 & 1) != 0)) {
             light = 0;
             goto LAB_a90;
         }
@@ -711,7 +711,7 @@ long long* TESObjectLIGH::GenDynamic(long long* ref /* src: GUESS (medium) */, l
     if (ref != 0 && refreshOnly == '\0')
         TESObjectREFR_SetLight(ref, (long long*)light);  // src: GUESS (low)
 
-    light->unk110 = NiColor_BLACK;
+    light->ambientColor = NiColor_BLACK;
     light->unk118 = g_TESObjectLIGH_GenDynamic_float;
     light->unk128 = NiColor_BLACK;
     light->unk130 = g_TESObjectLIGH_GenDynamic_float;
@@ -724,11 +724,11 @@ long long* TESObjectLIGH::GenDynamic(long long* ref /* src: GUESS (medium) */, l
     ((NiLight*)light)->radius.x = radius;
     ((NiLight*)light)->radius.y = radius;
     ((NiLight*)light)->radius.z = radius;
-    light->unk11C = unk11C;
-    light->unk120 = unk120;
-    light->unk124 = unk124;
+    light->diffuseRed = unk11C;
+    light->diffuseGreen = unk120;
+    light->diffuseBlue = unk124;
 
-    for (node = (Struct_140274390_plVar7*)((LightAttachParentNode*)parentNode)->controllers; node != 0; node = node->unk40) {
+    for (node = (Struct_140274390_plVar7*)((LightAttachParentNode*)parentNode)->controllers; node != 0; node = node->nextController) {
         hasAddonNodes = ((VF)(*(const NiTimeController_vtbl**)((long long*)node))->IsTransformController)((long long*)node);  // class: RECORDED (receiver seen in the original game)
         if (hasAddonNodes != '\0') {
             this->data_E0.flags |= 1;
@@ -738,7 +738,7 @@ long long* TESObjectLIGH::GenDynamic(long long* ref /* src: GUESS (medium) */, l
 
     if (ref == 0 || (extraDataPayload = (Struct_140274390_lVar5*)ExtraDataList_GetWaterLightRefs_6cfd0(ref + 0xe), extraDataPayload == 0) ||
         (extraDataPayload = (Struct_140274390_lVar5*)ExtraDataList_GetWaterLightRefs_6cfd0(ref + 0xe), extraDataPayload != 0 &&
-                                                                                                           (node = (Struct_140274390_plVar7*)ExtraDataList_GetWaterLightRefs_6cfd0(ref + 0xe), node->unk08 == 0 && node->unk00 == 0))) {
+                                                                                                           (node = (Struct_140274390_plVar7*)ExtraDataList_GetWaterLightRefs_6cfd0(ref + 0xe), node->next == 0 && node->item == 0))) {
         LP lp;
         lp.a7 = 0;
         lp.a0 = 1.0f;
@@ -747,8 +747,8 @@ long long* TESObjectLIGH::GenDynamic(long long* ref /* src: GUESS (medium) */, l
         lp._90 = 0;
         lp._88 = 0;
         lp.a6 = (unsigned char)(this->data_E0.flags >> 0xd) & 1;
-        lp.a5 = ~(unsigned char)(((Struct_140274390_ref*)ref)->unk10 >> 0x11) & 1;
-        lp.a4 = ~(unsigned char)(((Struct_140274390_ref*)ref)->unk10 >> 8) & 1;
+        lp.a5 = ~(unsigned char)(((Struct_140274390_ref*)ref)->formFlags >> 0x11) & 1;
+        lp.a4 = ~(unsigned char)(((Struct_140274390_ref*)ref)->formFlags >> 8) & 1;
         lp.a8 = castShadows;
         hasAddonNodes = ((VF)(*(const TESObjectREFR_vtbl**)ref)->IsHeadingMarker)(ref);  // class: RECORDED (receiver seen in the original game)
         lp.a3 = (hasAddonNodes == '\0');
@@ -774,7 +774,7 @@ long long* TESObjectLIGH::GenDynamic(long long* ref /* src: GUESS (medium) */, l
 
     bool isPointLight = false;
     for (long long* rttiCursor = (long long*)((VF)(*(const NiObject_vtbl**)((long long*)light))->GetRTTI)((long long*)light); rttiCursor != 0;  // class: RECORDED (receiver seen in the original game)
-         rttiCursor = (long long*)((Struct_140274390_puVar9*)rttiCursor)->unk08) {
+         rttiCursor = (long long*)((Struct_140274390_puVar9*)rttiCursor)->baseRtti) {
         if (rttiCursor == (long long*)NiPointLight_ms_RTTI) {
             isPointLight = true;
             break;
@@ -783,38 +783,38 @@ long long* TESObjectLIGH::GenDynamic(long long* ref /* src: GUESS (medium) */, l
     node = (Struct_140274390_plVar7*)(isPointLight ? (long long*)light : 0);
     if (node != 0) {
         unsigned unk140 = ((g_TESObjectLIGH_GenDynamic_flag & 1) == 0) ? 0 : fConstantValue_bLightAttenuation;
-        node->unk140 = unk140;
-        *(long long*)&node->unk144 = 0;
+        node->constantAttenuation = unk140;
+        *(long long*)&node->linearAttenuation = 0;
         float unk148 = 0.01f;
         if ((g_TESObjectLIGH_GenDynamic_flag & 2) != 0 ||
             (g_tes->interiorCell != nullptr && bOutQuadInLin_bLightAttenuation == '\x01')) {
             float scaledRadius = (float)(unsigned int)radius * fLinearRadiusMult_bLightAttenuation;
             if (uLinearMethod_bLightAttenuation == 0)
-                node->unk144 = fLinearValue_bLightAttenuation;
+                node->linearAttenuation = fLinearValue_bLightAttenuation;
             else if (uLinearMethod_bLightAttenuation == 2) {
                 if (scaledRadius == 0.0f)
-                    *(unsigned int*)&node->unk144 = 0x3c23d70a;
+                    *(unsigned int*)&node->linearAttenuation = 0x3c23d70a;
                 else
-                    node->unk144 = fLinearValue_bLightAttenuation / (scaledRadius * scaledRadius);
+                    node->linearAttenuation = fLinearValue_bLightAttenuation / (scaledRadius * scaledRadius);
             } else if (scaledRadius == 0.0f)
-                node->unk144 = 0.01f;
+                node->linearAttenuation = 0.01f;
             else
-                node->unk144 = fLinearValue_bLightAttenuation / scaledRadius;
+                node->linearAttenuation = fLinearValue_bLightAttenuation / scaledRadius;
         }
         if ((g_TESObjectLIGH_GenDynamic_flag & 4) != 0 ||
             (g_tes->interiorCell == nullptr && bOutQuadInLin_bLightAttenuation == '\x01')) {
             float savedRadius = (float)(unsigned int)radius;
             float fv = savedRadius * fQuadraticRadiusMult_bLightAttenuation;
             if (uQuadraticMethod_bLightAttenuation == 0)
-                node->unk148 = fQuadraticValue_bLightAttenuation;
+                node->quadraticAttenuation = fQuadraticValue_bLightAttenuation;
             else if (uQuadraticMethod_bLightAttenuation == 1) {
                 if (fv != 0.0f)
                     unk148 = fQuadraticValue_bLightAttenuation / savedRadius;
-                node->unk148 = unk148;
+                node->quadraticAttenuation = unk148;
             } else {
                 if (fv != 0.0f)
                     unk148 = fQuadraticValue_bLightAttenuation / (fv * fv);
-                node->unk148 = unk148;
+                node->quadraticAttenuation = unk148;
             }
         }
     }
@@ -822,7 +822,7 @@ long long* TESObjectLIGH::GenDynamic(long long* ref /* src: GUESS (medium) */, l
     hasAddonNodes = TESObjectREFR_IsLightActive(ref);
     if (hasAddonNodes == '\0')
         unk134 = TESObjectREFR_GetFade(ref, this->fade);
-    light->unk134 = unk134;
+    light->fade = unk134;
 
 LAB_a90:
     tlsBlock->allocTag = savedTag;

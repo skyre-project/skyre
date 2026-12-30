@@ -20,8 +20,8 @@
 namespace {
 // Struct_1410dc390_a3_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1410dc390_a3_el {
-    unsigned char unk00[0x8];           // 00
-    char* unk08;                        // 08
+    unsigned char key[0x8];           // 00  src: GUESS (medium)
+    char* entity;                        // 08  src: GUESS (medium)
 };
 }
 
@@ -29,8 +29,8 @@ namespace {
 // Struct_1410dc390_disp: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1410dc390_disp {
     unsigned char _pad_0[0x2760];
-    int unk2760;                        // 2760
-    unsigned char unk2764;              // 2764
+    int createPredictiveAgents;                        // 2760  src: GUESS (medium)
+    unsigned char useSimpleToi;              // 2764  src: GUESS (medium)
 };
 }
 
@@ -38,8 +38,8 @@ namespace {
 // Struct_1410dc390_itemBase: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1410dc390_itemBase {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;           // 08
-    int unk10;                          // 10
+    unsigned long long island;           // 08  src: GUESS (medium)
+    int categoryIndex;                          // 10  src: GUESS (medium)
 };
 }
 
@@ -63,7 +63,7 @@ namespace {
 // Struct_1410dc390_a3: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410dc390_a3 {
     unsigned char _pad_0[0xC];
-    int unk0C;  // 0C
+    int hashModulus;  // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410dc390_a3) == 0x10, "Struct_1410dc390_a3 layout");
 }
@@ -72,12 +72,12 @@ namespace {
 // Struct_1410dc390_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410dc390_entry {
     unsigned char _pad_0[0x10];
-    signed char unk10;  // 10
+    signed char collisionQuality;  // 10  src: GUESS (medium)
     unsigned char _pad_11[0x1];
-    unsigned char unk12;  // 12
+    unsigned char category;  // 12  src: GUESS (low)
     unsigned char _pad_13[0x5];
-    unsigned long long unk18;           // 18
-    unsigned long long unk20;           // 20
+    unsigned long long collidableA;           // 18  src: GUESS (medium)
+    unsigned long long collidableB;           // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410dc390_entry) == 0x28, "Struct_1410dc390_entry layout");
 }
@@ -95,7 +95,7 @@ namespace {
 // Struct_1410dc390_b0: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410dc390_b0 {
     unsigned char _pad_0[0x20];
-    signed char unk20;  // 20
+    signed char ownerOffset;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410dc390_b0) == 0x21, "Struct_1410dc390_b0 layout");
 }
@@ -104,7 +104,7 @@ namespace {
 // Struct_1410dc390_b1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410dc390_b1 {
     unsigned char _pad_0[0x20];
-    signed char unk20;  // 20
+    signed char ownerOffset;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410dc390_b1) == 0x21, "Struct_1410dc390_b1 layout");
 }
@@ -191,12 +191,12 @@ namespace {
 // Struct_1410dc390_entity: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410dc390_entity {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x110];         // 20  src: SHAPE (embedded object: address only)
+    unsigned char collidable[0x110];         // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned long long group;          // 130  src: GUESS (low)
     unsigned char _pad_138[0x28];
-    unsigned char unk160;  // 160
+    unsigned char motionType;  // 160  src: GUESS (medium)
     unsigned char _pad_161[0x6B];
-    float unk1CC;  // 1CC
+    float inverseMass;  // 1CC  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410dc390_entity) == 0x1D0, "Struct_1410dc390_entity layout");
 }
@@ -213,10 +213,10 @@ static_assert(sizeof(Struct_1410dc390_other) == 0x138, "Struct_1410dc390_other l
 namespace {
 // Struct_1410dc390_tCur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410dc390_tCur {
-    void* unk00;                        // 00
+    void* timerName;                        // 00  src: GUESS (medium)
     unsigned int tsc;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char nextRecord[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410dc390_tCur) == 0x18, "Struct_1410dc390_tCur layout");
 }
@@ -224,10 +224,10 @@ static_assert(sizeof(Struct_1410dc390_tCur) == 0x18, "Struct_1410dc390_tCur layo
 namespace {
 // Struct_1410dc390_tCurEnd: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410dc390_tCurEnd {
-    void* unk00;                        // 00
+    void* timerName;                        // 00  src: GUESS (medium)
     unsigned int tsc;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char nextRecord[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410dc390_tCurEnd) == 0x18, "Struct_1410dc390_tCurEnd layout");
 }
@@ -256,9 +256,9 @@ namespace {
 // Struct_1410dc390_tlsTimer: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410dc390_tlsTimer {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long writeCursor;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long bufferEnd;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410dc390_tlsTimer) == 0x20, "Struct_1410dc390_tlsTimer layout");
 }
@@ -484,7 +484,7 @@ namespace {
 // Struct_1410da2e0_w0_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410da2e0_w0_2 {
     unsigned char _pad_0[0x2B0];
-    unsigned char unk2B0[0x8];  // 2B0  src: SHAPE (embedded object: address only)
+    unsigned char stepInfo[0x8];  // 2B0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410da2e0_w0_2) == 0x2B8, "Struct_1410da2e0_w0_2 layout");
 }
@@ -492,7 +492,7 @@ namespace {
 // Struct_1410da2e0_unkC8: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410da2e0_unkC8 {
     unsigned char _pad_0[0x60];
-    unsigned char unk60[0x8];  // 60  src: SHAPE (embedded object: address only)
+    unsigned char stepInfo[0x8];  // 60  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410da2e0_unkC8) == 0x68, "Struct_1410da2e0_unkC8 layout");
 }
@@ -508,7 +508,7 @@ namespace {
 // Struct_1410da2e0_w8_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410da2e0_w8_2 {
     unsigned char _pad_0[0x2C0];
-    unsigned char unk2C0[0x8];  // 2C0  src: SHAPE (embedded object: address only)
+    unsigned char solverInfo[0x8];  // 2C0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410da2e0_w8_2) == 0x2C8, "Struct_1410da2e0_w8_2 layout");
 }
@@ -516,7 +516,7 @@ namespace {
 // Struct_1410da2e0_cur2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410da2e0_cur2 {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int timestamp;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410da2e0_cur2) == 0xC, "Struct_1410da2e0_cur2 layout");
 }
@@ -524,7 +524,7 @@ namespace {
 // Struct_1410da2e0_cur3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410da2e0_cur3 {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int timestamp;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410da2e0_cur3) == 0xC, "Struct_1410da2e0_cur3 layout");
 }
@@ -535,7 +535,7 @@ namespace {
 // Struct_1410da2e0_w4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410da2e0_w4 {
     unsigned char _pad_0[0xC0];
-    Struct_1410da2e0_dst* unkC0;  // C0
+    Struct_1410da2e0_dst* stepData;  // C0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410da2e0_w4) == 0xC8, "Struct_1410da2e0_w4 layout");
 }
@@ -543,7 +543,7 @@ namespace {
 // Struct_1410da2e0_w8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410da2e0_w8 {
     unsigned char _pad_0[0x3E7];
-    unsigned char unk3E7;  // 3E7
+    unsigned char stepCounter;  // 3E7  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410da2e0_w8) == 0x3E8, "Struct_1410da2e0_w8 layout");
 }
@@ -554,10 +554,10 @@ struct Opaque_1410da2e0_p288;
 namespace {
 // Struct_1410da2e0_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410da2e0_cur {
-    void* unk00;                        // 00
+    void* timerName;                        // 00  src: GUESS (medium)
     unsigned int tsc;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    void* unk10;  // 10
+    void* sectionName;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410da2e0_cur) == 0x18, "Struct_1410da2e0_cur layout");
 }
@@ -565,13 +565,13 @@ namespace {
 // Struct_1410da2e0_solver: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410da2e0_solver {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x10];          // 10  src: SHAPE (embedded object: address only)
-    unsigned char unk20[0xEC];          // 20  src: SHAPE (embedded object: address only)
+    unsigned char substepGravity[0x10];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char stepGravity[0xEC];          // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
     float scaledDt;                       // 10C  src: GUESS (low)
-    float unk110;                       // 110
+    float invSubstepDeltaTime;                       // 110  src: GUESS (medium)
     int substeps;                         // 114  src: GUESS (low)
     unsigned char _pad_118[0x8];
-    float unk120;  // 120
+    float invSubsteps;  // 120  src: GUESS (medium)
     unsigned char _pad_124[0x4];
 };
 static_assert(sizeof(Struct_1410da2e0_solver) == 0x128, "Struct_1410da2e0_solver layout");
@@ -594,18 +594,18 @@ struct Struct_1410da2e0_w0 {
     unsigned char _pad_5C[0x14];
     void* listener;  // 70  src: GUESS (low)
     unsigned char _pad_78[0x48];
-    void* unkC0;                        // C0
-    Struct_1410da2e0_w0_unkC8* unkC8;   // C8
+    void* stepData;                        // C0  src: GUESS (low)
+    Struct_1410da2e0_w0_unkC8* collisionInput;   // C8  src: GUESS (low)
     unsigned char _pad_D0[0x20];
-    unsigned int unkF0;                 // F0
-    unsigned int unkF4;                 // F4
-    unsigned int unkF8;                 // F8
+    unsigned int pendingOperationCount;                 // F0  src: GUESS (medium)
+    unsigned int pendingBodyOperationCount;                 // F4  src: GUESS (medium)
+    unsigned int lockCount;                 // F8  src: GUESS (medium)
     unsigned char _pad_FC[0x4];
-    unsigned char unk100;  // 100
+    unsigned char blockPendingOperations;  // 100  src: GUESS (low)
     unsigned char _pad_101[0xF];
-    unsigned int unk110;  // 110
+    unsigned int bodyOperationsState;  // 110  src: GUESS (low)
     unsigned char _pad_114[0xC];
-    unsigned char unk120;  // 120
+    unsigned char hasActions;  // 120  src: GUESS (low)
     unsigned char _pad_121[0x167];
     void* sharedCfg;  // 288  src: GUESS (low)
     unsigned char _pad_290[0x28];
@@ -635,9 +635,9 @@ namespace {
 // Struct_1410da2e0_tls: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410da2e0_tls {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long writeCursor;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long bufferEnd;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410da2e0_tls) == 0x20, "Struct_1410da2e0_tls layout");
 }
@@ -664,14 +664,14 @@ namespace {
 // Struct_1410da2e0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410da2e0_a1 {
     unsigned char _pad_0[0x18];
-    Struct_1410da2e0_a1_unk18* unk18;  // 18
+    Struct_1410da2e0_a1_unk18* world;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x8];
     float startTime;                        // 28  src: GUESS (low)
     float stepLength;                        // 2C  src: GUESS (low)
     unsigned char _pad_30[0x8];
-    unsigned int unk38;  // 38
+    unsigned int lastStepResult;  // 38  src: GUESS (low)
     unsigned char _pad_3C[0x64];
-    unsigned char unkA0;  // A0
+    unsigned char isStepping;  // A0  src: GUESS (low)
     unsigned char _pad_A1[0x7B];
     unsigned int numIslands;                // 11C  src: GUESS (medium)
     unsigned int unk120;                // 120
@@ -682,7 +682,7 @@ static_assert(sizeof(Struct_1410da2e0_a1) == 0x128, "Struct_1410da2e0_a1 layout"
 namespace {
 // Struct_1410da2e0_dst: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410da2e0_dst {
-    void* unk00;  // 00
+    void* world;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned int unk10;                 // 10
     float unk14;                        // 14
@@ -723,11 +723,11 @@ struct Struct_1410da2e0_dst {
     unsigned char _pad_13A[0x6];
     unsigned long long unk140;  // 140
     unsigned char _pad_148[0x8];
-    void* unk150;                       // 150
-    void* unk158;                       // 158
+    void* simulation;                       // 150  src: GUESS (medium)
+    void* stepInfo;                       // 158  src: GUESS (medium)
     unsigned int unk160;                // 160
     unsigned char _pad_164[0x4];
-    void* unk168;  // 168
+    void* sinCosTable;  // 168  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410da2e0_dst) == 0x170, "Struct_1410da2e0_dst layout");
 }
@@ -792,12 +792,12 @@ void hkpMultiThreadedSimulation::sub_1410dc390(void* a2, char* map /* src: GUESS
     SKD_FN(1410dc390);
     (void)a2;
     Struct_1410dc390_tlsTimer* tlsTimer = (Struct_1410dc390_tlsTimer*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_1410dc390_tCur* tCur = (Struct_1410dc390_tCur*)tlsTimer->unk08;
-    if ((uint64_t)tCur < tlsTimer->unk18) {
-        tCur->unk00 = str_TtRecollidePSI;
+    Struct_1410dc390_tCur* tCur = (Struct_1410dc390_tCur*)tlsTimer->writeCursor;
+    if ((uint64_t)tCur < tlsTimer->bufferEnd) {
+        tCur->timerName = str_TtRecollidePSI;
         uint64_t tsc = __rdtsc();
         tCur->tsc = tsc;
-        tlsTimer->unk08 = (uint64_t)&tCur->unk10;
+        tlsTimer->writeCursor = (uint64_t)&tCur->nextRecord;
     }
 
     hkpWorld* world = this->world;
@@ -805,7 +805,7 @@ void hkpMultiThreadedSimulation::sub_1410dc390(void* a2, char* map /* src: GUESS
     int32_t idx = 0;
     ++world->criticalOperationsLockCount;
 
-    int64_t hashMod = ((Struct_1410dc390_a3*)map)->unk0C;
+    int64_t hashMod = ((Struct_1410dc390_a3*)map)->hashModulus;
     Map visited;
     visited.elem = nullptr;
     visited.numElem = 0;
@@ -834,12 +834,12 @@ void hkpMultiThreadedSimulation::sub_1410dc390(void* a2, char* map /* src: GUESS
     int32_t curIdx = idx;
     if (idx <= (int32_t)hashMod) {
         do {
-            Struct_1410dc390_entity* entity = (Struct_1410dc390_entity*)((Struct_1410dc390_a3_el*)(*(uint64_t*)map))[curIdx].unk08;
+            Struct_1410dc390_entity* entity = (Struct_1410dc390_entity*)((Struct_1410dc390_a3_el*)(*(uint64_t*)map))[curIdx].entity;
             Arr16 tmpArr;
             tmpArr.data = nullptr;
             tmpArr.size = 0;
             tmpArr.capAndFlags = 0x80000000;
-            hkpLinkedCollidable_getCollisionEntriesSorted((char*)&entity->unk20, &tmpArr);
+            hkpLinkedCollidable_getCollisionEntriesSorted((char*)&entity->collidable, &tmpArr);
 
             int64_t count = tmpArr.size;
             if (count > 0) {
@@ -847,17 +847,17 @@ void hkpMultiThreadedSimulation::sub_1410dc390(void* a2, char* map /* src: GUESS
                 do {
                     Struct_1410dc390_entry* entry = (Struct_1410dc390_entry*)*(uint64_t*)((char*)tmpArr.data + offset);
                     if (!hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(&visited, (uint64_t)entry, 0)) {
-                        int64_t cType = (int64_t)entry->unk10 << 6;
+                        int64_t cType = (int64_t)entry->collisionQuality << 6;
                         char* disp = (char*)this->world->collisionDispatcher;
-                        bool isZeroMass = (entity->unk1CC == 0.0f);
-                        if (*(int32_t*)&((Struct_1410dc390_disp*)((char*)disp + cType))->unk2760 == 0 ||
-                            (*(uint8_t*)&((Struct_1410dc390_disp*)((char*)disp + cType))->unk2764 != 0 && isZeroMass)) {
+                        bool isZeroMass = (entity->inverseMass == 0.0f);
+                        if (*(int32_t*)&((Struct_1410dc390_disp*)((char*)disp + cType))->createPredictiveAgents == 0 ||
+                            (*(uint8_t*)&((Struct_1410dc390_disp*)((char*)disp + cType))->useSimpleToi != 0 && isZeroMass)) {
                             uint64_t group = entity->group;
-                            if (entity->unk160 == 5) {
-                                Struct_1410dc390_b0* b0 = (Struct_1410dc390_b0*)entry->unk18;
-                                Struct_1410dc390_b1* b1 = (Struct_1410dc390_b1*)entry->unk20;
-                                uint64_t e0 = (uint64_t)b0 + (int8_t)b0->unk20;
-                                uint64_t e1 = (uint64_t)b1 + (int8_t)b1->unk20;
+                            if (entity->motionType == 5) {
+                                Struct_1410dc390_b0* b0 = (Struct_1410dc390_b0*)entry->collidableA;
+                                Struct_1410dc390_b1* b1 = (Struct_1410dc390_b1*)entry->collidableB;
+                                uint64_t e0 = (uint64_t)b0 + (int8_t)b0->ownerOffset;
+                                uint64_t e1 = (uint64_t)b1 + (int8_t)b1->ownerOffset;
                                 Struct_1410dc390_other* other = (Struct_1410dc390_other*)((e1 ^ e0) ^ (uint64_t)entity);
                                 group = other->group;
                             }
@@ -873,7 +873,7 @@ void hkpMultiThreadedSimulation::sub_1410dc390(void* a2, char* map /* src: GUESS
                             EventItem* ev = &evBase[itemIdx];
                             ev->entry = (uint64_t)entry;
                             ev->group = group;
-                            ev->type = (int32_t)entry->unk12 - 1;
+                            ev->type = (int32_t)entry->category - 1;
 
                             GroupEntry* grp = findOrAddGroup(groups, group);
                             ++grp->counts[ev->type];
@@ -888,7 +888,7 @@ void hkpMultiThreadedSimulation::sub_1410dc390(void* a2, char* map /* src: GUESS
             hkReferencedObject_RemoveReference((RefObj*)entity);
 
             int32_t nextIdx = curIdx + 1;
-            int64_t modNow = ((Struct_1410dc390_a3*)map)->unk0C;
+            int64_t modNow = ((Struct_1410dc390_a3*)map)->hashModulus;
             if (nextIdx <= (int32_t)modNow) {
                 int64_t c = nextIdx;
                 uint64_t* p = (uint64_t*)&((Struct_1410dc390_a3_el*)(*(uint64_t*)map))[c];
@@ -910,7 +910,7 @@ void hkpMultiThreadedSimulation::sub_1410dc390(void* a2, char* map /* src: GUESS
             }
             tmpArr.data = nullptr;
             tmpArr.capAndFlags = 0x80000000;
-        } while (curIdx <= ((Struct_1410dc390_a3*)map)->unk0C);
+        } while (curIdx <= ((Struct_1410dc390_a3*)map)->hashModulus);
     }
 
     hkMapBase_unsigned_long_long_unsigned_long_long_clear(map);
@@ -948,8 +948,8 @@ void hkpMultiThreadedSimulation::sub_1410dc390(void* a2, char* map /* src: GUESS
         do {
             char* itemBase = (char*)items.data;
             uint64_t entry = *(uint64_t*)(itemBase + itemOff);
-            uint64_t group = *(uint64_t*)&((Struct_1410dc390_itemBase*)((char*)itemBase + itemOff))->unk08;
-            int64_t type = *(int32_t*)&((Struct_1410dc390_itemBase*)((char*)itemBase + itemOff))->unk10;
+            uint64_t group = *(uint64_t*)&((Struct_1410dc390_itemBase*)((char*)itemBase + itemOff))->island;
+            int64_t type = *(int32_t*)&((Struct_1410dc390_itemBase*)((char*)itemBase + itemOff))->categoryIndex;
 
             GroupEntry* grp = findOrAddGroup(groups, group);
             int64_t dstIdx = grp->offsets2[type];
@@ -978,12 +978,12 @@ void hkpMultiThreadedSimulation::sub_1410dc390(void* a2, char* map /* src: GUESS
     }
 
     Struct_1410dc390_tlsTimer* tlsTimerEnd = (Struct_1410dc390_tlsTimer*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_1410dc390_tCurEnd* tCurEnd = (Struct_1410dc390_tCurEnd*)tlsTimerEnd->unk08;
-    if ((uint64_t)tCurEnd < tlsTimerEnd->unk18) {
-        tCurEnd->unk00 = str_Et;
+    Struct_1410dc390_tCurEnd* tCurEnd = (Struct_1410dc390_tCurEnd*)tlsTimerEnd->writeCursor;
+    if ((uint64_t)tCurEnd < tlsTimerEnd->bufferEnd) {
+        tCurEnd->timerName = str_Et;
         uint64_t tsc = __rdtsc();
         tCurEnd->tsc = tsc;
-        tlsTimerEnd->unk08 = (uint64_t)&tCurEnd->unk10;
+        tlsTimerEnd->writeCursor = (uint64_t)&tCurEnd->nextRecord;
     }
 
     hkMemoryRouter* lifoEnd = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
@@ -1228,17 +1228,17 @@ __int64 hkpMultiThreadedSimulation::stepBeginSt_1410da2e0(void* a2__p, float ste
     Struct_1410da2e0_a1* self = (Struct_1410da2e0_a1*)this;
     Opaque_1410da2e0_a2* rcx = (Opaque_1410da2e0_a2*)a2__p;
     Struct_1410da2e0_tls* tls = (Struct_1410da2e0_tls*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_1410da2e0_cur* cur = (Struct_1410da2e0_cur*)tls->unk08;
-    if ((uint64_t)cur < tls->unk18) {
-        cur->unk00 = "LtPhysics";
-        cur->unk10 = "StInit";
+    Struct_1410da2e0_cur* cur = (Struct_1410da2e0_cur*)tls->writeCursor;
+    if ((uint64_t)cur < tls->bufferEnd) {
+        cur->timerName = "LtPhysics";
+        cur->sectionName = "StInit";
         u64 tsc = __rdtsc();
         cur->tsc = tsc;
-        tls->unk08 = (uint64_t)cur + 0x18;
+        tls->writeCursor = (uint64_t)cur + 0x18;
     }
 
-    self->unkA0 = 1;
-    ++self->unk18->unkF8;
+    self->isStepping = 1;
+    ++self->world->unkF8;
 
     __declspec(align(16)) float stepInfo[4];
     float startTime = self->startTime;
@@ -1251,62 +1251,62 @@ __int64 hkpMultiThreadedSimulation::stepBeginSt_1410da2e0(void* a2__p, float ste
     stepInfo[2] = deltaTime;
     if (deltaTime != 0.0f)
         invDeltaTime = 1.0f / deltaTime;
-    Struct_1410da2e0_w0_2* w0 = (Struct_1410da2e0_w0_2*)self->unk18;
+    Struct_1410da2e0_w0_2* w0 = (Struct_1410da2e0_w0_2*)self->world;
     stepInfo[3] = invDeltaTime;
-    *(__m128*)w0->unk2B0 = *(__m128*)stepInfo;
+    *(__m128*)w0->stepInfo = *(__m128*)stepInfo;
 
-    Struct_1410da2e0_w0* w1 = (Struct_1410da2e0_w0*)self->unk18;
-    *(__m128*)((Struct_1410da2e0_unkC8*)w1->unkC8)->unk60 = *(__m128*)stepInfo;
+    Struct_1410da2e0_w0* w1 = (Struct_1410da2e0_w0*)self->world;
+    *(__m128*)((Struct_1410da2e0_unkC8*)w1->collisionInput)->stepInfo = *(__m128*)stepInfo;
 
-    Struct_1410da2e0_w0* w2 = (Struct_1410da2e0_w0*)self->unk18;
+    Struct_1410da2e0_w0* w2 = (Struct_1410da2e0_w0*)self->world;
     char* listener = (char*)w2->listener;
     (*(void(__fastcall**)(char*, char*, float*))(*(void***)listener + 5))(listener, (char*)w2, stepInfo);
 
     uint32_t outVal[4];
-    hkpWorld_calcRequiredSolverBufferSize((char*)self->unk18, (char*)outVal, 0, 0);
+    hkpWorld_calcRequiredSolverBufferSize((char*)self->world, (char*)outVal, 0, 0);
     char* mgr = (char*)hkMemorySystem_getInstance();
     if (!(*(uint8_t(__fastcall**)(char*, uint32_t))(*(void***)mgr + 7))(mgr, outVal[0])) {
-        if (!hkpWorld_GetMemoryWatchDog((char*)self->unk18)) {
-            if (self->unk18->unk80)
+        if (!hkpWorld_GetMemoryWatchDog((char*)self->world)) {
+            if (self->world->unk80)
                 __debugbreak();
-            self->unk38 = 1;
+            self->lastStepResult = 1;
             return 1;
         }
-        Struct_1410da2e0_w0* w3 = (Struct_1410da2e0_w0*)self->unk18;
-        if (--w3->unkF8 == 0 && !w3->unk100) {
-            if (w3->unkF0)
+        Struct_1410da2e0_w0* w3 = (Struct_1410da2e0_w0*)self->world;
+        if (--w3->lockCount == 0 && !w3->blockPendingOperations) {
+            if (w3->pendingOperationCount)
                 hkpWorld_executePendingOperations((char*)w3);
-            if (w3->unk110 == 1 && w3->unkF4)
+            if (w3->bodyOperationsState == 1 && w3->pendingBodyOperationCount)
                 hkpWorld_executePendingBodyOperations((char*)w3);
         }
-        hkpWorldMemoryUtil_checkMemoryForIntegration((char*)self->unk18);
-        ++self->unk18->unkF8;
+        hkpWorldMemoryUtil_checkMemoryForIntegration((char*)self->world);
+        ++self->world->unkF8;
     }
 
     EmptyFunction_1ab50();
-    (*(__m128*)&self->unk18->unk2B0) = *(__m128*)stepInfo;
+    (*(__m128*)&self->world->unk2B0) = *(__m128*)stepInfo;
 
-    Struct_1410da2e0_solver* solver = (Struct_1410da2e0_solver*)&self->unk18->unk2C0;
-    float scaledDt = stepInfo[2] * solver->unk120;
+    Struct_1410da2e0_solver* solver = (Struct_1410da2e0_solver*)&self->world->unk2C0;
+    float scaledDt = stepInfo[2] * solver->invSubsteps;
     float substeps = solver->substeps;
     solver->scaledDt = scaledDt;
-    solver->unk110 = substeps * stepInfo[3];
+    solver->invSubstepDeltaTime = substeps * stepInfo[3];
 
     __m128 vScaled = _mm_set_ss(scaledDt);
     vScaled = _mm_shuffle_ps(vScaled, vScaled, 0);
-    (*(__m128*)&solver->unk10) = _mm_mul_ps(vScaled, *(__m128*)((char*)self->unk18 + 0x20));
+    (*(__m128*)&solver->substepGravity) = _mm_mul_ps(vScaled, *(__m128*)((char*)self->world + 0x20));
 
     __m128 vDt = _mm_set_ss(stepInfo[2]);
     vDt = _mm_shuffle_ps(vDt, vDt, 0);
-    *(__m128*)&solver->unk20 = _mm_mul_ps(vDt, *(__m128*)((char*)self->unk18 + 0x20));
+    *(__m128*)&solver->stepGravity = _mm_mul_ps(vDt, *(__m128*)((char*)self->world + 0x20));
 
-    *(uint32_t*)self->unk18->unk288 = 0;
+    *(uint32_t*)self->world->unk288 = 0;
 
-    Struct_1410da2e0_w4* w4 = (Struct_1410da2e0_w4*)self->unk18;
-    Struct_1410da2e0_dst* dst = w4->unkC0;
-    dst->unk158 = ((Struct_1410da2e0_w0_2*)w4)->unk2B0;
+    Struct_1410da2e0_w4* w4 = (Struct_1410da2e0_w4*)self->world;
+    Struct_1410da2e0_dst* dst = w4->stepData;
+    dst->stepInfo = ((Struct_1410da2e0_w0_2*)w4)->stepInfo;
 
-    Struct_1410da2e0_src* src = (Struct_1410da2e0_src*)*(char**)((char*)self->unk18 + 0xC8);
+    Struct_1410da2e0_src* src = (Struct_1410da2e0_src*)*(char**)((char*)self->world + 0xC8);
     dst->unkB0 = src->unk00;
     dst->unkB8 = src->unk08;
     dst->unkBC = src->unk0C;
@@ -1324,7 +1324,7 @@ __int64 hkpMultiThreadedSimulation::stepBeginSt_1410da2e0(void* a2__p, float ste
     dst->unk139 = src->unk89;
     dst->unk140 = src->unk90;
 
-    Struct_1410da2e0_w0* w5 = (Struct_1410da2e0_w0*)self->unk18;
+    Struct_1410da2e0_w0* w5 = (Struct_1410da2e0_w0*)self->world;
     Opaque_1410da2e0_p288* sharedCfg = (Opaque_1410da2e0_p288*)w5->sharedCfg;
     dst->unk10 = *(uint32_t*)&w5->unk3CC;
     dst->unk14 = w5->unk3DC * w5->unk3CC;
@@ -1341,26 +1341,26 @@ __int64 hkpMultiThreadedSimulation::stepBeginSt_1410da2e0(void* a2__p, float ste
     dst->unk20 = w5->unk2BC;
     __m128 v3e8 = _mm_set_ss(w5->unk3E8);
     *(__m128*)&dst->unk70 = _mm_shuffle_ps(v3e8, v3e8, 0);
-    dst->unk150 = self;
-    dst->unk160 = self->unk18->unkC8->unk10;
-    dst->unk168 = hkpWeldingUtility_m_sinCosTable;
-    dst->unk00 = self->unk18;
+    dst->simulation = self;
+    dst->unk160 = self->world->unkC8->unk10;
+    dst->sinCosTable = hkpWeldingUtility_m_sinCosTable;
+    dst->world = self->world;
 
-    Struct_1410da2e0_w0* w6 = (Struct_1410da2e0_w0*)self->unk18;
+    Struct_1410da2e0_w0* w6 = (Struct_1410da2e0_w0*)self->world;
     int32_t numIslands = w6->numIslands;
     if (numIslands > 0) {
-        if (w6->unk120) {
+        if (w6->hasActions) {
             Struct_1410da2e0_tls* tls2 = (Struct_1410da2e0_tls*)TlsGetValue(hkMonitorStream_m_instance);
-            Struct_1410da2e0_cur2* cur2 = (Struct_1410da2e0_cur2*)tls2->unk08;
-            if ((uint64_t)cur2 < tls2->unk18) {
+            Struct_1410da2e0_cur2* cur2 = (Struct_1410da2e0_cur2*)tls2->writeCursor;
+            if ((uint64_t)cur2 < tls2->bufferEnd) {
                 *(const char**)cur2 = "StActions";
                 uint64_t tsc2 = __rdtsc();
-                cur2->unk08 = tsc2;
-                tls2->unk08 = (uint64_t)cur2 + 0x10;
+                cur2->timestamp = tsc2;
+                tls2->writeCursor = (uint64_t)cur2 + 0x10;
             }
-            --self->unk18->unkFC;
+            --self->world->unkFC;
             hkpSimulation_applyActions((char*)self);
-            ++self->unk18->unkFC;
+            ++self->world->unkFC;
         }
 
         StepJob job;
@@ -1368,20 +1368,20 @@ __int64 hkpMultiThreadedSimulation::stepBeginSt_1410da2e0(void* a2__p, float ste
         job.f04 = 0x40;
         job.f02 = 2;
         job.f06 = -1;
-        Struct_1410da2e0_w0* w7 = (Struct_1410da2e0_w0*)self->unk18;
+        Struct_1410da2e0_w0* w7 = (Struct_1410da2e0_w0*)self->world;
         job.f18 = 0;
         job.f20 = 0;
         job.f10 = 0;
         job.f30 = numIslands;
-        job.f28 = (uint64_t)w7->unkC0;
+        job.f28 = (uint64_t)w7->stepData;
         hkJobQueue_setQueueCapacityForJobType(rcx, 0, numIslands);
         hkJobQueue_setQueueCapacityForJobType(rcx, 1, numIslands);
         hkJobQueue_addJob_f96b0(rcx, &job.f00, 1);
     }
 
-    Struct_1410da2e0_w8* w8 = (Struct_1410da2e0_w8*)self->unk18;
-    ++w8->unk3E7;
-    uint8_t* pSolver = ((Struct_1410da2e0_w8_2*)w8)->unk2C0;
+    Struct_1410da2e0_w8* w8 = (Struct_1410da2e0_w8*)self->world;
+    ++w8->stepCounter;
+    uint8_t* pSolver = ((Struct_1410da2e0_w8_2*)w8)->solverInfo;
     if (((pSolver[0x127] - 4) & 7) == 0)
         pSolver[0x125] ^= 1;
     if ((pSolver[0x127] & 7) == 0)
@@ -1391,18 +1391,18 @@ __int64 hkpMultiThreadedSimulation::stepBeginSt_1410da2e0(void* a2__p, float ste
         pSolver[0x127] = 0;
     }
 
-    Struct_1410da2e0_w0* w9 = (Struct_1410da2e0_w0*)self->unk18;
+    Struct_1410da2e0_w0* w9 = (Struct_1410da2e0_w0*)self->world;
     self->numIslands = w9->numIslands;
     self->unk120 = w9->unk58;
     EmptyFunction_58ae0();
 
     Struct_1410da2e0_tls* tls3 = (Struct_1410da2e0_tls*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_1410da2e0_cur3* cur3 = (Struct_1410da2e0_cur3*)tls3->unk08;
-    if ((uint64_t)cur3 < tls3->unk18) {
+    Struct_1410da2e0_cur3* cur3 = (Struct_1410da2e0_cur3*)tls3->writeCursor;
+    if ((uint64_t)cur3 < tls3->bufferEnd) {
         *(const char**)cur3 = "lt";
         uint64_t tsc3 = __rdtsc();
-        cur3->unk08 = tsc3;
-        tls3->unk08 = (uint64_t)cur3 + 0x10;
+        cur3->timestamp = tsc3;
+        tls3->writeCursor = (uint64_t)cur3 + 0x10;
     }
     return 0;
 }

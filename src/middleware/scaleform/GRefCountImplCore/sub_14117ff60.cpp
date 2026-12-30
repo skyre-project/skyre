@@ -14,7 +14,7 @@ namespace {
 // Struct_14117ff60_v28: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14117ff60_v28 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char stateInterface[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14117ff60_v28) == 0x18, "Struct_14117ff60_v28 layout");
 }
@@ -32,10 +32,10 @@ namespace {
 // Struct_14117ff60_pImpl: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14117ff60_pImpl {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* movieDef;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x10];
-    void* unk20;                        // 20
-    void* unk28;                        // 28
+    void* fontManagerStates;                        // 20  src: GUESS (medium)
+    void* weakLib;                        // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14117ff60_pImpl) == 0x30, "Struct_14117ff60_pImpl layout");
 }
@@ -44,14 +44,14 @@ namespace {
 // Struct_14117ff60_v16: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14117ff60_v16 {
     void* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     void* unk10;  // 10
     unsigned char _pad_18[0x8];
     void* unk20;                        // 20
-    long long unk28;                    // 28
+    long long delegateState;                    // 28  src: GUESS (medium)
     long long unk30;                    // 30
-    unsigned char unk38[0x8];           // 38  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x8];           // 38  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14117ff60_v16) == 0x40, "Struct_14117ff60_v16 layout");
 }
@@ -60,7 +60,7 @@ namespace {
 // Struct_14117ff60_v27: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14117ff60_v27 {
     void* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     void* unk10;                        // 10
     long long unk18;                    // 18
@@ -76,7 +76,7 @@ namespace {
 // Struct_14117ff60_v36: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14117ff60_v36 {
     unsigned char _pad_0[0x30];
-    void* unk30;  // 30
+    void* weakLib;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14117ff60_v36) == 0x38, "Struct_14117ff60_v36 layout");
 }
@@ -87,9 +87,9 @@ namespace {
 struct Struct_14117ff60_a2 {
     Struct_14117ff60_unk00* __vftable;  // 00
     unsigned char _pad_8[0x10];
-    unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
-    void* unk20;                        // 20
-    Struct_14117ff60_v36* unk28;        // 28
+    unsigned char stateInterface[0x8];           // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    void* stateBag;                        // 20  src: GUESS (medium)
+    Struct_14117ff60_v36* libOwner;        // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14117ff60_a2) == 0x30, "Struct_14117ff60_a2 layout");
 }
@@ -98,9 +98,9 @@ namespace {
 // Struct_14117ff60_v20: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14117ff60_v20 {
     void* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    int unk10;  // 10
+    int stateType;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
     void* unk18;  // 18
 };
@@ -181,7 +181,7 @@ extern "C" GFxDrawTextManager* sub_14117ff60(GFxDrawTextManager* self, Struct_14
     if (object) {
         (*(void (**)(void*, int))(object->__vftable)->unk68)(object, 0);
         void* stateBagMem = GAlloc(0x60);
-        void* delegateStateBag = stateBagMem ? GFxStateBagImpl_ctor(stateBagMem, object->unk20) : 0;
+        void* delegateStateBag = stateBagMem ? GFxStateBagImpl_ctor(stateBagMem, object->stateBag) : 0;
         void** impl = (void**)self->pImpl;
         if (*impl) RefCountImpl_Release(*impl);
         *impl = delegateStateBag;
@@ -189,16 +189,16 @@ extern "C" GFxDrawTextManager* sub_14117ff60(GFxDrawTextManager* self, Struct_14
         Struct_14117ff60_v16* newStateBag = (Struct_14117ff60_v16*)GAlloc(0x60);
         if (newStateBag) {
             newStateBag->unk00 = vtbl_1418ef390;
-            newStateBag->unk08 = 1;
+            newStateBag->refCount = 1;
             newStateBag->unk00 = vtbl_141a2aa70;
             newStateBag->unk10 = vtbl_141a2aa78;
             newStateBag->unk20 = vtbl_141a2aaa0;
-            newStateBag->unk28 = 0;
+            newStateBag->delegateState = 0;
             newStateBag->unk30 = 0;
-            GLock_ctor(&newStateBag->unk38, 0);
-            void* unk28 = (void*)newStateBag->unk28;
+            GLock_ctor(&newStateBag->lock, 0);
+            void* unk28 = (void*)newStateBag->delegateState;
             if (unk28) RefCountImpl_Release(unk28);
-            newStateBag->unk28 = 0;
+            newStateBag->delegateState = 0;
         }
         void** impl = (void**)self->pImpl;
         if (*impl) RefCountImpl_Release(*impl);
@@ -206,8 +206,8 @@ extern "C" GFxDrawTextManager* sub_14117ff60(GFxDrawTextManager* self, Struct_14
         Struct_14117ff60_v20* parseControl = (Struct_14117ff60_v20*)GAlloc(0x20);
         if (parseControl) {
             parseControl->unk00 = vtbl_1418ef390;
-            parseControl->unk08 = 1;
-            parseControl->unk10 = 4;
+            parseControl->refCount = 1;
+            parseControl->stateType = 4;
             parseControl->unk00 = vtbl_141a9aa50;
             parseControl->unk18 = vtbl_141a9aa68;
         }
@@ -229,10 +229,10 @@ extern "C" GFxDrawTextManager* sub_14117ff60(GFxDrawTextManager* self, Struct_14
         if (newFontManager) {
             Struct_14117ff60_v28* stateBagOwner = (Struct_14117ff60_v28*)*(char**)self->pImpl;
             newFontManager->unk00 = vtbl_1418ef390;
-            newFontManager->unk08 = 1;
+            newFontManager->refCount = 1;
             newFontManager->unk00 = vtbl_141a2ac20;
             newFontManager->unk10 = vtbl_141a2ac28;
-            char* ownerSlotPtr = (char*)&stateBagOwner->unk10;
+            char* ownerSlotPtr = (char*)&stateBagOwner->stateInterface;
             newFontManager->unk18 = 0;
             if (!stateBagOwner) ownerSlotPtr = 0;
             newFontManager->unk20 = 0;
@@ -244,20 +244,20 @@ extern "C" GFxDrawTextManager* sub_14117ff60(GFxDrawTextManager* self, Struct_14
         void* unk20 = reloadedImpl->unk20;
         if (unk20) GRefCountNTSImpl_Release(unk20);
         reloadedImpl->unk20 = newFontManager;
-        if (((Struct_14117ff60_pImpl*)self->pImpl)->unk08) {
+        if (((Struct_14117ff60_pImpl*)self->pImpl)->movieDef) {
             void* fontMgrMem = HeapAlloc_((char*)self->pHeap, 0x58);
-            void* fontManagerRef = fontMgrMem ? GFxFontManager_ctor(fontMgrMem, object, ((Struct_14117ff60_pImpl*)self->pImpl)->unk20) : 0;
+            void* fontManagerRef = fontMgrMem ? GFxFontManager_ctor(fontMgrMem, object, ((Struct_14117ff60_pImpl*)self->pImpl)->fontManagerStates) : 0;
             Struct_14117f8a0* reloadedManager = (Struct_14117f8a0*)self->pImpl;
             GFxFontManager* fontManager = reloadedManager->unk18;
             if (fontManager) GRefCountNTSImpl_Release(fontManager);
             reloadedManager->unk18 = (GFxFontManager*)fontManagerRef;
-            Struct_14117ff60_v36* unk28 = object->unk28;
+            Struct_14117ff60_v36* unk28 = object->libOwner;
             Struct_14117f8a0* resourceOwner = (Struct_14117f8a0*)self->pImpl;
-            void* unk30 = unk28->unk30;
-            if (unk30) RefCountImpl_AddRef(unk28->unk30);
+            void* unk30 = unk28->weakLib;
+            if (unk30) RefCountImpl_AddRef(unk28->weakLib);
             void* glyphManager = resourceOwner->unk28;
             if (glyphManager) RefCountImpl_Release(glyphManager);
-            char* oldGlyphManager = (char*)&object->unk18;
+            char* oldGlyphManager = (char*)&object->stateInterface;
             resourceOwner->unk28 = unk30;
             static const int kSlots[4] = {1, 0xC, 5, 0x1D};
             for (int k = 0; k < 4; ++k) {
@@ -282,7 +282,7 @@ extern "C" GFxDrawTextManager* sub_14117ff60(GFxDrawTextManager* self, Struct_14
             if (unk28) RefCountImpl_Release(unk28);
             libraryOwner->unk28 = newWeakLib;
             void* fontManagerMemory = HeapAlloc_((char*)self->pHeap, 0x58);
-            void* fontManagerObj = fontManagerMemory ? GRefCountImplCore_derived_ctor2(fontManagerMemory, ((Struct_14117ff60_pImpl*)self->pImpl)->unk28, ((Struct_14117ff60_pImpl*)self->pImpl)->unk20) : 0;
+            void* fontManagerObj = fontManagerMemory ? GRefCountImplCore_derived_ctor2(fontManagerMemory, ((Struct_14117ff60_pImpl*)self->pImpl)->weakLib, ((Struct_14117ff60_pImpl*)self->pImpl)->fontManagerStates) : 0;
             Struct_14117f8a0* fontManagerOwner = (Struct_14117f8a0*)self->pImpl;
             GFxFontManager* fontManager = fontManagerOwner->unk18;
             if (fontManager) GRefCountNTSImpl_Release(fontManager);

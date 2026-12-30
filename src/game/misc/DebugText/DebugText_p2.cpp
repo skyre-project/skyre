@@ -21,7 +21,7 @@ namespace {
 // Struct_1411782c0_next_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1411782c0_next_2 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long prev;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411782c0_next_2) == 0x10, "Struct_1411782c0_next_2 layout");
 }
@@ -42,8 +42,8 @@ namespace {
 // Struct_1411782c0_child: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411782c0_child {
     unsigned char _pad_0[0x10];
-    Struct_1411782c0_inner* unk10;      // 10
-    unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
+    Struct_1411782c0_inner* textNode;      // 10  src: GUESS (medium)
+    unsigned char text[0x8];           // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411782c0_child) == 0x20, "Struct_1411782c0_child layout");
 }
@@ -73,9 +73,9 @@ namespace {
 // Struct_1411782c0_inner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411782c0_inner {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int refCount;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x24];
-    unsigned long long unk30;  // 30
+    unsigned long long parent;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411782c0_inner) == 0x38, "Struct_1411782c0_inner layout");
 }
@@ -85,7 +85,7 @@ namespace {
 struct Struct_1411782c0_next {
     unsigned long long next;           // 00  src: GUESS (medium)
     unsigned long long prev;           // 08  src: GUESS (medium)
-    Struct_1411782c0_child* unk10;      // 10
+    Struct_1411782c0_child* floatingText;      // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411782c0_next) == 0x18, "Struct_1411782c0_next layout");
 }
@@ -102,7 +102,7 @@ namespace {
 struct Struct_1411782c0_removed {
     unsigned char _pad_0[0x8];
     void* succ;                        // 08  src: GUESS (low)
-    Struct_1411782c0_child* unk10;      // 10
+    Struct_1411782c0_child* floatingText;      // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411782c0_removed) == 0x18, "Struct_1411782c0_removed layout");
 }
@@ -612,16 +612,16 @@ void** DebugText::Destruct() {
     // this+8 is the head of a singly linked list of entries
     Struct_1411782c0_next* node = (Struct_1411782c0_next*)*(uint64_t**)&this->floatingTextList;  // src: GUESS (medium)
     while (node) {
-        uint64_t* entry = (uint64_t*)&node->unk10;  // src: GUESS (low)
+        uint64_t* entry = (uint64_t*)&node->floatingText;  // src: GUESS (low)
         node = (Struct_1411782c0_next*)node->next;
         Struct_1411782c0_child* child = (Struct_1411782c0_child*)*entry;  // src: GUESS (medium)
-        Struct_1411782c0_inner* inner = child->unk10;  // src: GUESS (low)
-        if (inner->unk08 > 2u) {
-            uint64_t parent = inner->unk30;  // src: GUESS (low)
+        Struct_1411782c0_inner* inner = child->textNode;  // src: GUESS (low)
+        if (inner->refCount > 2u) {
+            uint64_t parent = inner->parent;  // src: GUESS (low)
             (*(void (**)(uint64_t, uint64_t))(*(uint64_t*)parent + 0x1C0))(parent, (uint64_t)inner);  // retail rdx = the child (DetachChild)
-            volatile long* refcount = (volatile long*)child->unk10;  // src: GUESS (low)
+            volatile long* refcount = (volatile long*)child->textNode;  // src: GUESS (low)
             if (refcount) {
-                child->unk10 = 0;
+                child->textNode = 0;
                 if (_InterlockedExchangeAdd(refcount + 2, -1) == 1) {
                     ((NiRefObject*)refcount)->DeleteThis();
                 }
@@ -634,7 +634,7 @@ void** DebugText::Destruct() {
             Struct_1411782c0_next* found;  // src: GUESS (low)
             while (true) {
                 found = cur;
-                uint64_t* key = (uint64_t*)&cur->unk10;  // src: GUESS (low)
+                uint64_t* key = (uint64_t*)&cur->floatingText;  // src: GUESS (low)
                 cur = (Struct_1411782c0_next*)cur->next;
                 if ((uint64_t)child == *key)
                     break;
@@ -647,11 +647,11 @@ void** DebugText::Destruct() {
                     Struct_1411782c0_next_2* next = (Struct_1411782c0_next_2*)head->next;  // src: GUESS (low)
                     this->floatingTextList = (uint64_t)next;
                     if (next)
-                        next->unk08 = 0;
+                        next->prev = 0;
                     else
                         this->nodeTextTail = 0;
-                    child = head->unk10;
-                    head->unk10 = 0;
+                    child = head->floatingText;
+                    head->floatingText = 0;
                     removed = (Struct_1411782c0_removed*)head;
                 } else {
                     removed = (Struct_1411782c0_removed*)this->nodeTextTail;
@@ -662,16 +662,16 @@ void** DebugText::Destruct() {
                             *succ = 0;
                         else
                             this->floatingTextList = 0;
-                        child = removed->unk10;
-                        removed->unk10 = 0;
+                        child = removed->floatingText;
+                        removed->floatingText = 0;
                     } else {
                         u64* prev = (u64*)found->prev;  // src: GUESS (low)
                         if (prev)
                             *prev = (uint64_t)cur;
                         if (cur)
                             cur->prev = (uint64_t)prev;
-                        child = found->unk10;
-                        found->unk10 = 0;
+                        child = found->floatingText;
+                        found->floatingText = 0;
                         removed = (Struct_1411782c0_removed*)found;
                     }
                 }
@@ -681,9 +681,9 @@ void** DebugText::Destruct() {
         }
     LABEL_27:
         if (child) {
-            BSString_Set_0d710((BSStr*)&child->unk18, nullptr, 0);
-            FreeBlockAndNull((void**)&child->unk18);
-            volatile long* refcount2 = (volatile long*)child->unk10;  // src: GUESS (low)
+            BSString_Set_0d710((BSStr*)&child->text, nullptr, 0);
+            FreeBlockAndNull((void**)&child->text);
+            volatile long* refcount2 = (volatile long*)child->textNode;  // src: GUESS (low)
             if (refcount2 && _InterlockedExchangeAdd(refcount2 + 2, -1) == 1) {
                 ((NiRefObject*)refcount2)->DeleteThis();
             }
@@ -703,7 +703,7 @@ void** DebugText::Destruct() {
     while (rest) {
         Struct_1411782c0_next* dead = rest;  // src: GUESS (low)
         rest = (Struct_1411782c0_next*)rest->next;
-        dead->unk10 = 0;
+        dead->floatingText = 0;
         reinterpret_cast<void (*)(__int64, uint32_t)>(operator_delete_sized)((__int64)dead, 0x18);
     }
 

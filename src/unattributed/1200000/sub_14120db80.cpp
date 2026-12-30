@@ -16,7 +16,7 @@ namespace {
 // Struct_14120db80_cand: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14120db80_cand {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14120db80_cand) == 0x18, "Struct_14120db80_cand layout");
 }
@@ -25,7 +25,7 @@ namespace {
 // Struct_14120db80_prev: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14120db80_prev {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14120db80_prev) == 0x18, "Struct_14120db80_prev layout");
 }
@@ -34,7 +34,7 @@ namespace {
 // Struct_14120db80_scan: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14120db80_scan {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14120db80_scan) == 0x18, "Struct_14120db80_scan layout");
 }
@@ -50,10 +50,10 @@ struct Opaque_14120db80_map;
 namespace {
 // Struct_14120db80_bucket: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14120db80_bucket {
-    unsigned long long unk00;           // 00
+    unsigned long long key;           // 00  src: GUESS (medium)
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
-    Struct_14120db80_bucket* unk10;  // 10
+    Struct_14120db80_bucket* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14120db80_bucket) == 0x18, "Struct_14120db80_bucket layout");
 }
@@ -61,7 +61,7 @@ static_assert(sizeof(Struct_14120db80_bucket) == 0x18, "Struct_14120db80_bucket 
 namespace {
 // Struct_14120db80_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14120db80_cur {
-    unsigned long long unk00;           // 00
+    unsigned long long key;           // 00  src: GUESS (medium)
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
     Struct_14120db80_cur* next;  // 10  src: GUESS (medium)
@@ -102,11 +102,11 @@ retry:
     }
     mask = (int)self->capacity - 1;
     bucket = (Struct_14120db80_bucket*)&((Struct_Holder_cap_el*)entries)[(hash & (unsigned)mask)];
-    if (bucket->unk10) {
+    if (bucket->next) {
         // Bucket occupied: look for an existing key first (update in place)
         cur = (Struct_14120db80_cur*)&((Struct_Holder_cap_el*)entries)[(hash & (unsigned)((int)self->capacity - 1))];
         do {
-            if (cur->unk00 == *key) {
+            if (cur->key == *key) {
                 cur->unk08 = *value;
                 return 1;
             }
@@ -124,38 +124,38 @@ retry:
             freeIdx = (unsigned)mask & (freeIdx - 1);
             self->good = freeIdx;
             cand = (Struct_14120db80_cand*)&((Struct_Holder_cap_el*)entries)[freeIdx];
-            if (cand->unk10)
+            if (cand->next)
                 cand = (Struct_14120db80_cand*)freeSlot;
             freeSlot = (Struct_14120db80_bucket*)cand;
         } while (!cand);
         self->free = freeCount - 1;
-        BSCRC32_CRC_8Bytes(hashOut, bucket->unk00);
+        BSCRC32_CRC_8Bytes(hashOut, bucket->key);
         prev = (Struct_14120db80_prev*)&((Struct_Holder_cap_el*)entries)[(hashOut[0] & (unsigned)((int)self->capacity - 1))];
         if ((char*)bucket == (char*)prev) {
             // Occupant sits in its home bucket: chain the new node behind it
-            savedNext = (unsigned long long)bucket->unk10;
-            freeSlot->unk00 = *key;
+            savedNext = (unsigned long long)bucket->next;
+            freeSlot->key = *key;
             freeSlot->unk08 = *value;
-            *(unsigned long long*)&freeSlot->unk10 = savedNext;
-            bucket->unk10 = freeSlot;
+            *(unsigned long long*)&freeSlot->next = savedNext;
+            bucket->next = freeSlot;
         } else {
             // Occupant is displaced: move it to the free slot and take its bucket
-            for (scan = (Struct_14120db80_scan*)prev->unk10; (char*)scan != (char*)bucket; scan = (Struct_14120db80_scan*)scan->unk10)
+            for (scan = (Struct_14120db80_scan*)prev->next; (char*)scan != (char*)bucket; scan = (Struct_14120db80_scan*)scan->next)
                 prev = (Struct_14120db80_prev*)scan;
             _mm_storeu_si128((__m128i*)freeSlot, _mm_loadu_si128((const __m128i*)bucket));
-            freeSlot->unk10 = bucket->unk10;
-            prev->unk10 = (char*)freeSlot;
+            freeSlot->next = bucket->next;
+            prev->next = (char*)freeSlot;
             head = (char*)self->sentinel;
-            bucket->unk00 = *key;
+            bucket->key = *key;
             bucket->unk08 = *value;
-            *(char**)&bucket->unk10 = head;
+            *(char**)&bucket->next = head;
         }
     } else {
         // Bucket empty: write the entry directly
         headNext = (char*)self->sentinel;
-        bucket->unk00 = *key;
+        bucket->key = *key;
         bucket->unk08 = *value;
-        *(char**)&bucket->unk10 = headNext;
+        *(char**)&bucket->next = headNext;
         --*(int*)&self->free;
     }
     return 1;

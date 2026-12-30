@@ -22,9 +22,9 @@ namespace {
 // Struct_1413a3c30_dest: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413a3c30_dest {
     unsigned char _pad_0[0x80];
-    void* unk80;                        // 80
-    unsigned char unk88[0x440];         // 88  src: SHAPE (embedded object: address only)
-    unsigned char unk4C8;               // 4C8
+    void* result;                        // 80  src: GUESS (medium)
+    unsigned char resultDeleter[0x440];         // 88  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char isDone;               // 4C8  src: GUESS (medium)
     unsigned char _pad_4C9[0x7];
 };
 static_assert(sizeof(Struct_1413a3c30_dest) == 0x4D0, "Struct_1413a3c30_dest layout");
@@ -33,14 +33,14 @@ static_assert(sizeof(Struct_1413a3c30_dest) == 0x4D0, "Struct_1413a3c30_dest lay
 namespace {
 // Struct_1413a3c30_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413a3c30_obj {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long firstBegin;           // 00  src: GUESS (low)
+    unsigned long long firstEnd;           // 08  src: GUESS (low)
     unsigned long long unk10;           // 10
     unsigned long long unk18;           // 18
     unsigned char unk20;                // 20
     unsigned char unk21[0x2F];          // 21  src: SHAPE (embedded object: address only)
-    unsigned long long unk50;           // 50
-    unsigned long long unk58;           // 58
+    unsigned long long secondBegin;           // 50  src: GUESS (low)
+    unsigned long long secondEnd;           // 58  src: GUESS (low)
     unsigned long long unk60;           // 60
     unsigned long long unk68;           // 68
     unsigned char unk70;                // 70
@@ -55,7 +55,7 @@ namespace {
 // Struct_1413a3c30_subObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413a3c30_subObj {
     unsigned char _pad_0[0x90];
-    long long unk90;  // 90
+    long long status;  // 90  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413a3c30_subObj) == 0x98, "Struct_1413a3c30_subObj layout");
 }
@@ -125,20 +125,20 @@ extern "C" void** sub_1413a3c30(void** client /* src: GUESS (medium) */, void** 
             Struct_1413a3c30_obj* obj = (Struct_1413a3c30_obj*)g_bnet_ModDetails_dtor_pItem(0xD0);
             memset(&obj->unk21, 0, 0xAF);
             _ReadWriteBarrier();
-            obj->unk00 = 0;
-            obj->unk08 = 0;
+            obj->firstBegin = 0;
+            obj->firstEnd = 0;
             obj->unk10 = 0;
             obj->unk18 = 0;
             obj->unk20 = 0;
             _ReadWriteBarrier();
-            obj->unk08 = obj->unk00;
-            obj->unk50 = 0;
-            obj->unk58 = 0;
+            obj->firstEnd = obj->firstBegin;
+            obj->secondBegin = 0;
+            obj->secondEnd = 0;
             obj->unk60 = 0;
             obj->unk68 = 0;
             obj->unk70 = 0;
             _ReadWriteBarrier();
-            obj->unk58 = obj->unk50;
+            obj->secondEnd = obj->secondBegin;
             obj->unkC0 = 0;
             obj->unkC8 = 0;
 
@@ -156,18 +156,18 @@ extern "C" void** sub_1413a3c30(void** client /* src: GUESS (medium) */, void** 
                 Delete_a25b0((void**)obj);
             } else {
                 Struct_1413a3c30_subObj* subObj = (Struct_1413a3c30_subObj*)client[0x4605];
-                subObj->unk90 = status;
+                subObj->status = status;
                 Struct_1413a3c30_dest* dest = (Struct_1413a3c30_dest*)client[0x4605];
-                DeleterFn oldDel = *(DeleterFn*)&dest->unk88;
-                *(DeleterFn*)&dest->unk88 = &Delete_a25b0;
+                DeleterFn oldDel = *(DeleterFn*)&dest->resultDeleter;
+                *(DeleterFn*)&dest->resultDeleter = &Delete_a25b0;
                 guard.del = oldDel;
-                void* oldPtr = dest->unk80;
-                dest->unk80 = obj;
+                void* oldPtr = dest->result;
+                dest->result = obj;
                 guard.ptr = oldPtr;
                 if (oldDel) {
                     oldDel((void**)oldPtr);
                 }
-                dest->unk4C8 = 1;
+                dest->isDone = 1;
                 void* finalPtr = client[0x4605];
                 client[0x4605] = 0;
                 out[0] = finalPtr;

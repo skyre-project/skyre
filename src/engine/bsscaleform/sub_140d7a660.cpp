@@ -7,7 +7,7 @@ namespace {
 // Struct_140d7a660_map: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140d7a660_map {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long sizeMask;  // 08  src: GUESS (medium)
 };
 }
 
@@ -15,7 +15,7 @@ namespace {
 // Struct_140d7a660_buckets_el: the fields this code uses; src: SHAPE (5 accesses, class not known)
 struct Struct_140d7a660_buckets_el {
     unsigned char unk00[0x10];          // 00
-    unsigned long long unk10;           // 10
+    unsigned long long chainNext;           // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];         // 18
 };
 }
@@ -24,7 +24,7 @@ namespace {
 // Struct_140d7a660_buckets_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d7a660_buckets_2 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long sizeMask;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d7a660_buckets_2) == 0x10, "Struct_140d7a660_buckets_2 layout");
 }
@@ -32,7 +32,7 @@ static_assert(sizeof(Struct_140d7a660_buckets_2) == 0x10, "Struct_140d7a660_buck
 namespace {
 // Struct_140d7a660_buckets: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d7a660_buckets {
-    unsigned long long unk00;           // 00
+    unsigned long long count;           // 00  src: GUESS (medium)
     unsigned long long bucketMask;           // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d7a660_buckets) == 0x10, "Struct_140d7a660_buckets layout");
@@ -42,11 +42,11 @@ namespace {
 // Struct_140d7a660_freeSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d7a660_freeSlot {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;           // 10
-    unsigned long long unk18;           // 18
+    unsigned long long chainNext;           // 10  src: GUESS (medium)
+    unsigned long long homeBucket;           // 18  src: GUESS (medium)
     unsigned int unk20;                 // 20
     unsigned char _pad_24[0x4];
-    unsigned long long unk28;  // 28
+    unsigned long long key;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d7a660_freeSlot) == 0x30, "Struct_140d7a660_freeSlot layout");
 }
@@ -66,7 +66,7 @@ extern "C" void sub_140d7a660(u64* map /* src: GUESS (medium) */, unsigned long 
     if (table) {
         unsigned long long bucketMask = table->bucketMask;  // src: GUESS (medium)
         // grow only when the load factor check fails
-        if (5ULL * table->unk00 <= 4 * bucketMask + 4)
+        if (5ULL * table->count <= 4 * bucketMask + 4)
             goto L6;
         newCapacity = 2 * bucketMask + 2;
     } else {
@@ -74,47 +74,47 @@ extern "C" void sub_140d7a660(u64* map /* src: GUESS (medium) */, unsigned long 
     }
     HashSetBase_Resize(map, key, newCapacity, key);
 L6:
-    unsigned long long bucket = (((Struct_140d7a660_map*)(*map))->unk08) & hash;  // src: GUESS (medium)
+    unsigned long long bucket = (((Struct_140d7a660_map*)(*map))->sizeMask) & hash;  // src: GUESS (medium)
     ++*(unsigned long long*)(*map);
     char* buckets = (char*)(*map);  // src: GUESS (medium)
     Struct_140d7a660_freeSlot* slot = (Struct_140d7a660_freeSlot*)&((Struct_140d7a660_buckets_el*)buckets)[bucket];  // src: GUESS (medium)
-    unsigned long long slotChain = slot->unk10;  // src: GUESS (medium)
+    unsigned long long slotChain = slot->chainNext;  // src: GUESS (medium)
     if (slotChain == 0xFFFFFFFFFFFFFFFEULL) {
         // bucket is free: place the entry directly
-        slot->unk10 = 0xFFFFFFFFFFFFFFFFULL;
+        slot->chainNext = 0xFFFFFFFFFFFFFFFFULL;
         slot->unk20 = *entry->val;
-        GStringLH_CopyConstructHelper(&slot->unk28, entry->obj);
-        slot->unk18 = bucket;
+        GStringLH_CopyConstructHelper(&slot->key, entry->obj);
+        slot->homeBucket = bucket;
     } else {
         unsigned long long probe = bucket;  // src: GUESS (medium)
         do {
-            probe = ((Struct_140d7a660_buckets_2*)buckets)->unk08 & (probe + 1);
-        } while (((Struct_140d7a660_buckets_el*)buckets)[probe].unk10 != 0xFFFFFFFFFFFFFFFEULL);
-        unsigned long long slotHome = slot->unk18;  // src: GUESS (medium)
+            probe = ((Struct_140d7a660_buckets_2*)buckets)->sizeMask & (probe + 1);
+        } while (((Struct_140d7a660_buckets_el*)buckets)[probe].chainNext != 0xFFFFFFFFFFFFFFFEULL);
+        unsigned long long slotHome = slot->homeBucket;  // src: GUESS (medium)
         Struct_140d7a660_freeSlot* freeSlot = (Struct_140d7a660_freeSlot*)&((Struct_140d7a660_buckets_el*)buckets)[probe];  // src: GUESS (medium)
         if (slotHome == bucket) {
             // occupant belongs here: move it to the free slot and take over this one
-            freeSlot->unk10 = slotChain;
-            freeSlot->unk18 = slot->unk18;
+            freeSlot->chainNext = slotChain;
+            freeSlot->homeBucket = slot->homeBucket;
             freeSlot->unk20 = slot->unk20;
-            GStringLH_CopyConstructHelper(&freeSlot->unk28, &slot->unk28);
+            GStringLH_CopyConstructHelper(&freeSlot->key, &slot->key);
             slot->unk20 = *entry->val;
-            GString_assign_fd1f0(&slot->unk28, entry->obj);
-            slot->unk10 = probe;
+            GString_assign_fd1f0(&slot->key, entry->obj);
+            slot->chainNext = probe;
         } else {
             // occupant is foreign: unlink it from its home chain, then move it
-            u64* link = (u64*)&((Struct_140d7a660_buckets_el*)buckets)[slotHome].unk10;  // src: GUESS (medium)
+            u64* link = (u64*)&((Struct_140d7a660_buckets_el*)buckets)[slotHome].chainNext;  // src: GUESS (medium)
             while (*link != bucket)
-                link = (u64*)&((Struct_140d7a660_buckets_el*)buckets)[(*link)].unk10;
-            freeSlot->unk10 = slotChain;
-            freeSlot->unk18 = slot->unk18;
+                link = (u64*)&((Struct_140d7a660_buckets_el*)buckets)[(*link)].chainNext;
+            freeSlot->chainNext = slotChain;
+            freeSlot->homeBucket = slot->homeBucket;
             freeSlot->unk20 = slot->unk20;
-            GStringLH_CopyConstructHelper(&freeSlot->unk28, &slot->unk28);
+            GStringLH_CopyConstructHelper(&freeSlot->key, &slot->key);
             *link = probe;
             slot->unk20 = *entry->val;
-            GString_assign_fd1f0(&slot->unk28, entry->obj);
-            slot->unk10 = 0xFFFFFFFFFFFFFFFFULL;
+            GString_assign_fd1f0(&slot->key, entry->obj);
+            slot->chainNext = 0xFFFFFFFFFFFFFFFFULL;
         }
-        slot->unk18 = bucket;
+        slot->homeBucket = bucket;
     }
 }

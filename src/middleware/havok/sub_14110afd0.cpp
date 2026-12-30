@@ -14,10 +14,10 @@ struct Struct_14110afd0_p_3 {
     unsigned char _pad_0[0x10];
     unsigned long long unk10;  // 10
     unsigned char _pad_18[0x10];
-    unsigned short unk28;  // 28
+    unsigned short size;  // 28  src: GUESS (low)
     unsigned char _pad_2A[0x2];
-    unsigned short unk2C;               // 2C
-    unsigned short unk2E;               // 2E
+    unsigned short bodyIndexA;               // 2C  src: GUESS (medium)
+    unsigned short bodyIndexB;               // 2E  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14110afd0_p_3) == 0x30, "Struct_14110afd0_p_3 layout");
 }
@@ -26,7 +26,7 @@ namespace {
 // Struct_14110afd0_rec: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14110afd0_rec {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+    unsigned char constraints[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14110afd0_rec) == 0x38, "Struct_14110afd0_rec layout");
 }
@@ -45,7 +45,7 @@ namespace {
 // Struct_14110afd0_v21: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14110afd0_v21 {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long writtenBytes;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14110afd0_v21) == 0x10, "Struct_14110afd0_v21 layout");
 }
@@ -53,10 +53,10 @@ static_assert(sizeof(Struct_14110afd0_v21) == 0x10, "Struct_14110afd0_v21 layout
 namespace {
 // Struct_14110afd0_v31: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14110afd0_v31 {
-    char* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    char* name;                        // 00  src: GUESS (medium)
+    unsigned int timestamp;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char next[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14110afd0_v31) == 0x18, "Struct_14110afd0_v31 layout");
 }
@@ -64,11 +64,11 @@ static_assert(sizeof(Struct_14110afd0_v31) == 0x18, "Struct_14110afd0_v31 layout
 namespace {
 // Struct_14110afd0_v7: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14110afd0_v7 {
-    char* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    char* name;                        // 00  src: GUESS (medium)
+    unsigned int timestamp;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    char* unk10;                        // 10
-    unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
+    char* sectionName;                        // 10  src: GUESS (medium)
+    unsigned char next[0x8];           // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14110afd0_v7) == 0x20, "Struct_14110afd0_v7 layout");
 }
@@ -77,9 +77,9 @@ namespace {
 // Struct_14110afd0_Value: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14110afd0_Value {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long current;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long end;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14110afd0_Value) == 0x20, "Struct_14110afd0_Value layout");
 }
@@ -105,7 +105,7 @@ struct Struct_14110afd0_v30 {
     unsigned char _pad_0[0x8];
     unsigned long long timerCommand;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long end;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14110afd0_v30) == 0x20, "Struct_14110afd0_v30 layout");
 }
@@ -120,12 +120,12 @@ struct Opaque_14110afd0_a2;  // src: SHAPE (opaque placeholder: the pointer is o
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_14110afd0(__m128i* solverIn /* src: GUESS (low) */, Opaque_14110afd0_a2* object /* src: GUESS (low) */, Struct_1410db0c0* oldJob) {
     Struct_14110afd0_Value* Value = (Struct_14110afd0_Value*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_14110afd0_v7* unk08 = (Struct_14110afd0_v7*)Value->unk08;
-    if ((unsigned long long)unk08 < Value->unk18) {
-        unk08->unk00 = "LtIntegrate";
-        unk08->unk10 = "StBuildJacobians";
-        unk08->unk08 = __rdtsc();
-        Value->unk08 = (unsigned long long)&unk08->unk18;
+    Struct_14110afd0_v7* unk08 = (Struct_14110afd0_v7*)Value->current;
+    if ((unsigned long long)unk08 < Value->end) {
+        unk08->name = "LtIntegrate";
+        unk08->sectionName = "StBuildJacobians";
+        unk08->timestamp = __rdtsc();
+        Value->current = (unsigned long long)&unk08->next;
     }
     bool writesEndMark = oldJob->unk40 != 0;
     // splitlocal_fix: retail stack record rsp+0x20..0xc0 {v34 +0x0, seedVec +0x30, v36 +0x40, v37 +0x50, v38 +0x60, v39 +0x70, v40 +0x80, v41 +0x90} as ONE object (were separate locals)
@@ -166,7 +166,7 @@ extern "C" long long sub_14110afd0(__m128i* solverIn /* src: GUESS (low) */, Opa
     instanceInput = solverIn[10];
     Struct_14110afd0* rec = (Struct_14110afd0*)oldJob->unk30;
     unsigned long long unk10 = (unsigned long long)rec->unk10;
-    char* unk30 = (char*)((Struct_14110afd0_rec*)rec)->unk30;
+    char* unk30 = (char*)((Struct_14110afd0_rec*)rec)->constraints;
     void* unk18 = rec->unk18;
     unsigned long long unk20 = (unsigned long long)rec->unk20;
     writesEndMark = writesEndMark && rec->unk00 != 0;
@@ -176,13 +176,13 @@ extern "C" long long sub_14110afd0(__m128i* solverIn /* src: GUESS (low) */, Opa
             Struct_14110afd0_p_2* p = (Struct_14110afd0_p_2*)unk30;
             unk30 += 0x30;
             transformA = *(__m128i*)p->unk18;
-            ((unsigned long long*)&seedVec)[0] = unk10 + ((unsigned long long)(((Struct_14110afd0_p_3*)p)->unk2C) << 7);
-            ((unsigned long long*)&seedVec)[1] = unk10 + ((unsigned long long)(((Struct_14110afd0_p_3*)p)->unk2E) << 7);
-            ((unsigned int*)&writeInput)[2] = (((Struct_14110afd0_p_3*)p)->unk2C);
-            ((unsigned int*)&writeInput)[3] = (((Struct_14110afd0_p_3*)p)->unk2E);
+            ((unsigned long long*)&seedVec)[0] = unk10 + ((unsigned long long)(((Struct_14110afd0_p_3*)p)->bodyIndexA) << 7);
+            ((unsigned long long*)&seedVec)[1] = unk10 + ((unsigned long long)(((Struct_14110afd0_p_3*)p)->bodyIndexB) << 7);
+            ((unsigned int*)&writeInput)[2] = (((Struct_14110afd0_p_3*)p)->bodyIndexA);
+            ((unsigned int*)&writeInput)[3] = (((Struct_14110afd0_p_3*)p)->bodyIndexB);
             solverInput = *(__m128i*)p->unk08;
             ((unsigned long long*)&instanceInput)[0] = (((Struct_14110afd0_p_3*)p)->unk10);
-            unsigned short size = (((Struct_14110afd0_p_3*)p)->unk28);
+            unsigned short size = (((Struct_14110afd0_p_3*)p)->size);
             void* shapeRec = (*(void**)p);
             if (*(unsigned short*)shapeRec == 0x19)
                 hkSimpleContactConstraintDataBuildJacobian(shapeRec, &jacobianInput[0], true, &unk18);
@@ -196,7 +196,7 @@ extern "C" long long sub_14110afd0(__m128i* solverIn /* src: GUESS (low) */, Opa
         long long writtenBytes = (long long)unk20 - (long long)savedUnk18;
         if (writtenBytes > 0) {
             float schemaMarker = *savedUnk18 + 1.1920929e-7f;
-            ((Struct_14110afd0_v21*)savedUnk18)->unk08 = writtenBytes;
+            ((Struct_14110afd0_v21*)savedUnk18)->writtenBytes = writtenBytes;
             *savedUnk18 = schemaMarker;
             *(char*)savedUnk18 = 2;
         }
@@ -205,10 +205,10 @@ extern "C" long long sub_14110afd0(__m128i* solverIn /* src: GUESS (low) */, Opa
     }
     Struct_14110afd0_v30* monitorStream = (Struct_14110afd0_v30*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_14110afd0_v31* timerCommand = (Struct_14110afd0_v31*)monitorStream->timerCommand;
-    if ((unsigned long long)timerCommand < monitorStream->unk18) {
-        timerCommand->unk00 = "lt";
-        timerCommand->unk08 = __rdtsc();
-        monitorStream->timerCommand = (unsigned long long)&timerCommand->unk10;
+    if ((unsigned long long)timerCommand < monitorStream->end) {
+        timerCommand->name = "lt";
+        timerCommand->timestamp = __rdtsc();
+        monitorStream->timerCommand = (unsigned long long)&timerCommand->next;
     }
     return hkJobQueue_finishJobAndGetNextJob(object, oldJob, oldJob, nullptr);
 }

@@ -7,7 +7,7 @@ namespace {
 // Struct_140df1020_p_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140df1020_p_2 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x2C];
     unsigned char unk38[0x8];           // 38  src: SHAPE (embedded object: address only)
     void* unk40;                        // 40
@@ -21,7 +21,7 @@ struct Struct_140df1020_p_2 {
     unsigned char _pad_98[0x8];
     void* unkA0;                        // A0
     unsigned char unkA8[0x10];          // A8  src: SHAPE (embedded object: address only)
-    unsigned char unkB8[0x8];           // B8  src: SHAPE (embedded object: address only)
+    unsigned char cacheLock[0x8];           // B8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140df1020_p_2) == 0xC0, "Struct_140df1020_p_2 layout");
 }
@@ -64,12 +64,12 @@ static_assert(sizeof(Struct_140df1020_p) == 0xF8, "Struct_140df1020_p layout");
 namespace {
 // Struct_140df1020_r: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140df1020_r {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
-    int unk10;                          // 10
+    void* prev;                        // 00  src: GUESS (low)
+    void* next;                        // 08  src: GUESS (low)
+    int pageUsed;                          // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
     void* unk18;                        // 18
-    void* unk20;                        // 20
+    void* owner;                        // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140df1020_r) == 0x28, "Struct_140df1020_r layout");
 }
@@ -83,7 +83,7 @@ extern "C" void* sub_140df1020(GFxMeshCache* self, void* heapArg /* src: GUESS (
     GFxMeshCache* p = self;
     *(void**)&p->pHeap = heapArg;
     (*(void**)p) = GRefCountImplCore_vftable;
-    (((Struct_140df1020_p_2*)p)->unk08) = 1;
+    (((Struct_140df1020_p_2*)p)->refCount) = 1;
     (*(void**)p) = GFxMeshCache_vftable;
     *(unsigned long long*)&p->MemLimit = 0x800000;
     p->LimHandler = DAT_141a3bc88;
@@ -94,30 +94,30 @@ extern "C" void* sub_140df1020(GFxMeshCache* self, void* heapArg /* src: GUESS (
     p->unk50 = 0;
     (p->unk58) = 0;
     Struct_140df1020_r* r = (Struct_140df1020_r*)&(*(unsigned char(*)[8]) & p->unk38);
-    r->unk00 = 0;
-    r->unk08 = 0;
-    r->unk10 = 0x7f;
+    r->prev = 0;
+    r->next = 0;
+    r->pageUsed = 0x7f;
     r->unk18 = 0;
-    r->unk20 = r;
+    r->owner = r;
     r = (Struct_140df1020_r*)&(*(unsigned char(*)[16])(&p->FrameQueue));
-    r->unk00 = r;
-    r->unk08 = r;
+    r->prev = r;
+    r->next = r;
     r = (Struct_140df1020_r*)&(*(unsigned char(*)[16])(&p->CacheQueue));
-    r->unk00 = r;
-    r->unk08 = r;
+    r->prev = r;
+    r->next = r;
     r = (Struct_140df1020_r*)&(*(unsigned char(*)[8]) & p->unk80);
     (p->unk88) = 0;
     (*(void**)&p->unk90) = 0;
     p->unk98 = 0;
     (p->unkA0) = 0;
-    r->unk00 = 0;
-    r->unk08 = 0;
-    r->unk10 = 0x7f;
+    r->prev = 0;
+    r->next = 0;
+    r->pageUsed = 0x7f;
     r->unk18 = 0;
-    r->unk20 = r;
+    r->owner = r;
     r = (Struct_140df1020_r*)&(*(unsigned char(*)[16]) & p->unkA8);
-    r->unk00 = r;
-    r->unk08 = r;
+    r->prev = r;
+    r->next = r;
     GLock_ctor(&(*(unsigned char(*)[40]) & p->unkB8), 0);
     GMemoryHeap* memoryHeap = (GMemoryHeap*)p->pHeap;
     p->NumLockedFrames = 1;

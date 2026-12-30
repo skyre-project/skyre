@@ -16,7 +16,7 @@ namespace {
 // Struct_1414a7760_prev: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 2 accesses, class not known)
 struct Struct_1414a7760_prev {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long next;  // 10  src: GUESS (medium)
 };
 }
 
@@ -24,14 +24,14 @@ namespace {
 // Struct_1414a7760_walk: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 1 accesses, class not known)
 struct Struct_1414a7760_walk {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long next;  // 10  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_1414a7760_value: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414a7760_value {
-    unsigned char unk00;  // 00
+    unsigned char flagIndex;  // 00  src: GUESS (medium)
     unsigned char _pad_1[0x7];
 };
 static_assert(sizeof(Struct_1414a7760_value) == 0x8, "Struct_1414a7760_value layout");
@@ -41,7 +41,7 @@ namespace {
 // Struct_1414a7760_freeSlot: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1414a7760_freeSlot {
     unsigned char _pad_0[0x8];
-    unsigned char unk08;  // 08
+    unsigned char flagIndex;  // 08  src: GUESS (medium)
     unsigned char _pad_9[0x7];
     unsigned long long nextLink;  // 10  src: GUESS (low)
 };
@@ -51,10 +51,10 @@ static_assert(sizeof(Struct_1414a7760_freeSlot) == 0x18, "Struct_1414a7760_freeS
 namespace {
 // Struct_1414a7760_probe: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1414a7760_probe {
-    unsigned long long unk00;           // 00
-    unsigned char unk08;                // 08
+    unsigned long long key;           // 00  src: GUESS (medium)
+    unsigned char flagIndex;                // 08  src: GUESS (medium)
     unsigned char _pad_9[0x7];
-    unsigned long long unk10;  // 10
+    unsigned long long next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414a7760_probe) == 0x18, "Struct_1414a7760_probe layout");
 }
@@ -71,14 +71,14 @@ retry:
     if (!entries) goto grow;
     mask = table->capacity - 1;
     homeEntry = (Struct_1414a7760_probe*)&((Struct_Holder_cap_el*)entries)[(hashVal & mask)];
-    if (homeEntry->unk10) {
+    if (homeEntry->next) {
         Struct_1414a7760_probe* probe = (Struct_1414a7760_probe*)&((Struct_Holder_cap_el*)entries)[(hashVal & (table->capacity - 1))];  // src: GUESS (medium)
         do {
-            if (probe->unk00 == *key) {
-                probe->unk08 = value->unk00;
+            if (probe->key == *key) {
+                probe->flagIndex = value->flagIndex;
                 return 1;
             }
-            probe = (Struct_1414a7760_probe*)probe->unk10;
+            probe = (Struct_1414a7760_probe*)probe->next;
         } while ((unsigned long long*)probe != (unsigned long long*)table->sentinel);
         int freeCnt = table->free;  // src: GUESS (medium)
         Struct_1414a7760_freeSlot* freeSlot = 0;  // src: GUESS (medium)
@@ -95,30 +95,30 @@ retry:
         }
         if (!freeSlot) goto grow;
         unsigned prevHash;  // src: GUESS (medium)
-        BSCRC32_CRC_8Bytes(&prevHash, homeEntry->unk00);
+        BSCRC32_CRC_8Bytes(&prevHash, homeEntry->key);
         unsigned long long* prev = (unsigned long long*)&((Struct_Holder_cap_el*)entries)[(prevHash & (table->capacity - 1))];  // src: GUESS (medium)
         if ((unsigned long long*)homeEntry == prev) {
-            unsigned long long nextLink = homeEntry->unk10;  // src: GUESS (medium)
+            unsigned long long nextLink = homeEntry->next;  // src: GUESS (medium)
             BSFixedString_ctor_b1040(freeSlot, key);
-            freeSlot->unk08 = value->unk00;
+            freeSlot->flagIndex = value->flagIndex;
             freeSlot->nextLink = nextLink;
-            homeEntry->unk10 = (unsigned long long)freeSlot;
+            homeEntry->next = (unsigned long long)freeSlot;
         } else {
-            for (unsigned long long* walk = (unsigned long long*)((Struct_1414a7760_prev*)prev)->unk10; walk != (unsigned long long*)homeEntry; walk = (unsigned long long*)((Struct_1414a7760_walk*)walk)->unk10) prev = walk;  // src: GUESS (low)
+            for (unsigned long long* walk = (unsigned long long*)((Struct_1414a7760_prev*)prev)->next; walk != (unsigned long long*)homeEntry; walk = (unsigned long long*)((Struct_1414a7760_walk*)walk)->next) prev = walk;  // src: GUESS (low)
             __m128i moved = _mm_loadu_si128((const __m128i*)homeEntry);  // src: GUESS (low)
             _mm_storeu_si128((__m128i*)freeSlot, moved);
-            freeSlot->nextLink = homeEntry->unk10;
-            ((Struct_1414a7760_prev*)prev)->unk10 = (unsigned long long)freeSlot;
+            freeSlot->nextLink = homeEntry->next;
+            ((Struct_1414a7760_prev*)prev)->next = (unsigned long long)freeSlot;
             unsigned long long nextLink = (unsigned long long)table->sentinel;  // src: GUESS (medium)
             BSFixedString_ctor_b1040(homeEntry, key);
-            homeEntry->unk08 = value->unk00;
-            homeEntry->unk10 = nextLink;
+            homeEntry->flagIndex = value->flagIndex;
+            homeEntry->next = nextLink;
         }
     } else {
         unsigned long long nextLink = (unsigned long long)table->sentinel;  // src: GUESS (medium)
         BSFixedString_ctor_b1040(homeEntry, key);
-        homeEntry->unk08 = value->unk00;
-        homeEntry->unk10 = nextLink;
+        homeEntry->flagIndex = value->flagIndex;
+        homeEntry->next = nextLink;
         --*(int*)&table->free;
     }
     return 1;

@@ -81,7 +81,7 @@ namespace {
 // Struct_1414b7160_arr_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1414b7160_arr_2 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414b7160_arr_2) == 0x14, "Struct_1414b7160_arr_2 layout");
 }
@@ -116,8 +116,8 @@ static_assert(sizeof(Struct_1414b5820_self) == 0x9394, "Struct_1414b5820_self la
 namespace {
 // Struct_1414b7160_elem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414b7160_elem {
-    void* unk00;                        // 00
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
+    void* stack;                        // 00  src: GUESS (medium)
+    unsigned char queryHolder[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414b7160_elem) == 0x10, "Struct_1414b7160_elem layout");
 }
@@ -191,26 +191,26 @@ namespace {
 // Struct_1414b7160_vm_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1414b7160_vm_2 {
     unsigned char _pad_0[0x92D8];
-    unsigned int unk92D8;  // 92D8
+    unsigned int suspendQueueLock;  // 92D8  src: GUESS (medium)
     unsigned char _pad_92DC[0x24];
-    unsigned int unk9300;  // 9300
+    unsigned int stacksLock;  // 9300  src: GUESS (low)
     unsigned char _pad_9304[0x68];
-    unsigned int unk936C;  // 936C
+    unsigned int stackIdLock;  // 936C  src: GUESS (low)
     unsigned char _pad_9370[0x8];
     unsigned char unk9378[0x10];        // 9378  src: SHAPE (embedded object: address only)
     unsigned int unk9388;               // 9388
     unsigned char _pad_938C[0x54];
-    unsigned int unk93E0;  // 93E0
+    unsigned int arraysLock;  // 93E0  src: GUESS (low)
     unsigned char _pad_93E4[0x24];
-    unsigned int unk9408;  // 9408
+    unsigned int resetLock;  // 9408  src: GUESS (medium)
     unsigned char _pad_940C[0x14];
     unsigned int unk9420;  // 9420
     unsigned char _pad_9424[0x6C];
-    unsigned int unk9490;  // 9490
+    unsigned int unbindQueueLock;  // 9490  src: GUESS (medium)
     unsigned char _pad_9494[0x44];
-    char* unk94D8;  // 94D8
+    char* stringTable;  // 94D8  src: GUESS (medium)
     unsigned char _pad_94E0[0x18];
-    void* unk94F8;  // 94F8
+    void* typeTable;  // 94F8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414b7160_vm_2) == 0x9500, "Struct_1414b7160_vm_2 layout");
 }
@@ -219,7 +219,7 @@ namespace {
 // Struct_1414b7160_arr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1414b7160_arr {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int capacity;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414b7160_arr) == 0xC, "Struct_1414b7160_arr layout");
 }
@@ -255,10 +255,10 @@ namespace {
 // Struct_1414b8fa0_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1414b8fa0_self_2 {
     unsigned char _pad_0[0x8208];
-    unsigned char unk8208[0x10C8];      // 8208  src: SHAPE (embedded object: address only)
-    unsigned int unk92D0;               // 92D0
+    unsigned char queueSpinLock[0x10C8];      // 8208  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned int suspendQueueLock;               // 92D0  src: GUESS (low)
     unsigned char _pad_92D4[0x24];
-    unsigned int unk92F8;  // 92F8
+    unsigned int stacksLock;  // 92F8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414b8fa0_self_2) == 0x92FC, "Struct_1414b8fa0_self_2 layout");
 }
@@ -510,9 +510,9 @@ namespace {
 // Struct_1414b8fa0_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414b8fa0_p {
     unsigned char _pad_0[0x58];
-    unsigned int unk58;  // 58
+    unsigned int stackState;  // 58  src: GUESS (low)
     unsigned char _pad_5C[0x24];
-    unsigned int unk80;  // 80
+    unsigned int stackId;  // 80  src: GUESS (medium)
     unsigned char _pad_84[0x4];
 };
 static_assert(sizeof(Struct_1414b8fa0_p) == 0x88, "Struct_1414b8fa0_p layout");
@@ -614,19 +614,19 @@ struct Struct_1414b8fa0_self {
     unsigned char _pad_0[0x60];
     void* context;  // 60  src: GUESS (low)
     unsigned char _pad_68[0x178];
-    unsigned char unk1E0[0x8038];       // 1E0  src: SHAPE (embedded object: address only)
-    void* unk8218;                      // 8218
+    unsigned char funcQueueLock[0x8038];       // 1E0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    void* queueHead;                      // 8218  src: GUESS (medium)
     unsigned char _pad_8220[0x8];
-    void* unk8228;  // 8228
+    void* overflowQueue;  // 8228  src: GUESS (medium)
     unsigned char _pad_8230[0x8];
     unsigned int count;  // 8238  src: GUESS (low)
     unsigned char _pad_823C[0x109C];
-    void* unk92D8;                      // 92D8
-    void* unk92E0;                      // 92E0
-    void* unk92E8;                      // 92E8
-    void* unk92F0;                      // 92F0
+    void* stacksToResume;                      // 92D8  src: GUESS (low)
+    void* resumeOverflow;                      // 92E0  src: GUESS (low)
+    void* stacksToSuspend;                      // 92E8  src: GUESS (low)
+    void* suspendOverflow;                      // 92F0  src: GUESS (low)
     unsigned char _pad_92F8[0x14];
-    unsigned int unk930C;  // 930C
+    unsigned int stackCapacity;  // 930C  src: GUESS (medium)
     unsigned char _pad_9310[0x18];
     void* table;  // 9328  src: GUESS (low)
 };
@@ -3991,14 +3991,14 @@ unsigned int BSScript__Internal__VirtualMachine::Load(BSMemStorage* reader /* sr
             BSScript_ErrorLogger_PostError_99d90((BSScript__ErrorLogger*)(*(void**)&vm->pendingUnregisters.size), buf, 2u);
             loadOk = false;
         } else if (loadOk) {
-            bool strTableOk = CompiledScriptLoader_ReadStringTable(&((Struct_1414b7160_vm_2*)vm)->unk94D8, (Store*)reader, (*(unsigned short*)&vm->queuedUnbinds.data) >= 6u);  // src: GUESS (medium) (string table load result)
+            bool strTableOk = CompiledScriptLoader_ReadStringTable(&((Struct_1414b7160_vm_2*)vm)->stringTable, (Store*)reader, (*(unsigned short*)&vm->queuedUnbinds.data) >= 6u);  // src: GUESS (medium) (string table load result)
             char* vmbase;
             if (!strTableOk) {
                 BSScript_ErrorLogger_PostError_99d90((BSScript__ErrorLogger*)(*(void**)&vm->pendingUnregisters.size), "Failed to load string table for internal VM save data", 2u);
                 vmbase = (char*)vm - 0x18;
             } else {
                 vmbase = (char*)vm - 0x18;
-                if (!BSScript_Internal_ReadableTypeTable_Init(&((Struct_1414b7160_vm_2*)vm)->unk94F8, reader, (char*)vm, vmbase)) {
+                if (!BSScript_Internal_ReadableTypeTable_Init(&((Struct_1414b7160_vm_2*)vm)->typeTable, reader, (char*)vm, vmbase)) {
                     strTableOk = false;
                     BSScript_ErrorLogger_PostError_99d90((BSScript__ErrorLogger*)(*(void**)&vm->pendingUnregisters.size), "Failed to load type table for internal VM save data", 2u);
                 }
@@ -4007,8 +4007,8 @@ unsigned int BSScript__Internal__VirtualMachine::Load(BSMemStorage* reader /* sr
             Table68 tbl;
             {
                 SpinLockGuard_1414b7160 g1((unsigned*)&vm->frozenStacksLock.lockCount);
-                SpinLockGuard_1414b7160 g2((unsigned*)&((Struct_1414b7160_vm_2*)vm)->unk9300);
-                SpinLockGuard_1414b7160 g3((unsigned*)&((Struct_1414b7160_vm_2*)vm)->unk93E0);
+                SpinLockGuard_1414b7160 g2((unsigned*)&((Struct_1414b7160_vm_2*)vm)->stacksLock);
+                SpinLockGuard_1414b7160 g3((unsigned*)&((Struct_1414b7160_vm_2*)vm)->arraysLock);
 
                 int sizeA = 0;  // src: GUESS (low) (first saved count)
                 unsigned int sizeB = 0;  // src: GUESS (low) (second saved count)
@@ -4032,13 +4032,13 @@ unsigned int BSScript__Internal__VirtualMachine::Load(BSMemStorage* reader /* sr
 
             bool step4;
             {
-                SpinLockGuard_1414b7160 g5((unsigned*)&((Struct_1414b7160_vm_2*)vm)->unk92D8);
+                SpinLockGuard_1414b7160 g5((unsigned*)&((Struct_1414b7160_vm_2*)vm)->suspendQueueLock);
                 step4 = step3 && BSScript_Internal_VirtualMachine_LoadSuspendQueue(vmbase, reader, (*(void**)&vm->suspendQueueLock.owningThread), (char*)vm->stacksToResume, dataOk) && BSScript_Internal_VirtualMachine_LoadSuspendQueue(vmbase, reader, (*(void**)&vm->overflowSuspendArray2.capacity), (char*)(*(void**)&vm->overflowSuspendArray2.size), dataOk);
             }
 
             bool step5;
             {
-                SpinLockGuard_1414b7160 g6((unsigned*)&((Struct_1414b7160_vm_2*)vm)->unk936C);
+                SpinLockGuard_1414b7160 g6((unsigned*)&((Struct_1414b7160_vm_2*)vm)->stackIdLock);
                 if (step4 && ReadUInt32Endian_c50d0(reader, &vm->nextStackID) == 0) {
                     step5 = true;
                     if (vm->nextStackID > 0) {
@@ -4063,7 +4063,7 @@ unsigned int BSScript__Internal__VirtualMachine::Load(BSMemStorage* reader /* sr
 
             bool step6;
             {
-                SpinLockGuard_1414b7160 g7((unsigned*)&((Struct_1414b7160_vm_2*)vm)->unk9408);
+                SpinLockGuard_1414b7160 g7((unsigned*)&((Struct_1414b7160_vm_2*)vm)->resetLock);
                 uint32_t count = 0;
                 uint32_t tmp = 0;
                 if (step5 && reader->Read(4, (void*)&tmp) == 0) {
@@ -4113,14 +4113,14 @@ unsigned int BSScript__Internal__VirtualMachine::Load(BSMemStorage* reader /* sr
             }
 
             if ((*(unsigned short*)&vm->queuedUnbinds.data) >= 4u) {
-                SpinLockGuard_1414b7160 g8((unsigned*)&((Struct_1414b7160_vm_2*)vm)->unk9490);
+                SpinLockGuard_1414b7160 g8((unsigned*)&((Struct_1414b7160_vm_2*)vm)->unbindQueueLock);
                 loadOk = step6 && BSScript_Internal_VirtualMachine_LoadQueuedUnbindArray(vmbase, reader, dataOk);
             } else {
                 loadOk = step6;
             }
 
             if (tbl.count > 0) {
-                SpinLockGuard_1414b7160 g9((unsigned*)&((Struct_1414b7160_vm_2*)vm)->unk92D8);
+                SpinLockGuard_1414b7160 g9((unsigned*)&((Struct_1414b7160_vm_2*)vm)->suspendQueueLock);
                 Visitor48 vis(&tbl, vmbase);
                 sub_1414c2a20(vm->stacksToResume, &vis, true);
                 sub_1414c2a20((*(void**)&vm->overflowSuspendArray2.size), &vis, true);
@@ -4141,7 +4141,7 @@ unsigned int BSScript__Internal__VirtualMachine::Load(BSMemStorage* reader /* sr
                                 void* func[2];
                                 func[0] = vtbl_1417e16e8;
                                 func[1] = arr;
-                                unsigned idx = BSTArrayBase_AddUninitialized(&((Struct_1414b7160_arr_2*)arr)->unk10, (IAllocatorFunctor*)func, arr->unk08, 0x10u);
+                                unsigned idx = BSTArrayBase_AddUninitialized(&((Struct_1414b7160_arr_2*)arr)->count, (IAllocatorFunctor*)func, arr->capacity, 0x10u);
                                 func[0] = vtbl_1417e1408;
                                 if (idx != 0xFFFFFFFFu) {
                                     StackPair* dst = (StackPair*)(*(char**)arr + 0x10ULL * idx);
@@ -4168,7 +4168,7 @@ unsigned int BSScript__Internal__VirtualMachine::Load(BSMemStorage* reader /* sr
                                 void* func[2];
                                 func[0] = vtbl_1417e16e8;
                                 func[1] = arr;
-                                unsigned idx = BSTArrayBase_AddUninitialized(&((Struct_1414b7160_arr_2*)arr)->unk10, (IAllocatorFunctor*)func, arr->unk08, 0x10u);
+                                unsigned idx = BSTArrayBase_AddUninitialized(&((Struct_1414b7160_arr_2*)arr)->count, (IAllocatorFunctor*)func, arr->capacity, 0x10u);
                                 func[0] = vtbl_1417e1408;
                                 if (idx != 0xFFFFFFFFu) {
                                     StackPair* dst = (StackPair*)(*(char**)arr + 0x10ULL * idx);
@@ -4204,7 +4204,7 @@ unsigned int BSScript__Internal__VirtualMachine::Load(BSMemStorage* reader /* sr
 
                 for (uint32_t i = 0; i < vis.arr.size; ++i) {
                     Struct_1414b7160_elem* elem = (Struct_1414b7160_elem*)(vis.arr.data + 0x10ULL * i);
-                    BSScript_Internal_VirtualMachine_SuspendStack(vmbase, (volatile long*)elem->unk00, (void**)&elem->unk08);
+                    BSScript_Internal_VirtualMachine_SuspendStack(vmbase, (volatile long*)elem->stack, (void**)&elem->queryHolder);
                     Opaque_1414b7160_t0* suspendQueue = (Opaque_1414b7160_t0*)(*(void**)&vm->suspendQueueLock.owningThread);
                     (*(void**)&vm->suspendQueueLock.owningThread) = (*(void**)&vm->overflowSuspendArray2.capacity);
                     (*(void**)&vm->overflowSuspendArray2.capacity) = suspendQueue;
@@ -4216,8 +4216,8 @@ unsigned int BSScript__Internal__VirtualMachine::Load(BSMemStorage* reader /* sr
         }
     }
 
-    BSScript_CompiledScriptLoader_FreeStringTable(&((Struct_1414b7160_vm_2*)vm)->unk94D8);
-    sub_1414ac200(&((Struct_1414b7160_vm_2*)vm)->unk94F8);
+    BSScript_CompiledScriptLoader_FreeStringTable(&((Struct_1414b7160_vm_2*)vm)->stringTable);
+    sub_1414ac200(&((Struct_1414b7160_vm_2*)vm)->typeTable);
     return (unsigned int)(bool)(loadOk);
 }
 
@@ -4468,26 +4468,26 @@ void BSScript__Internal__VirtualMachine::PurgeUnreferencedHandles() {
     pair[1] = (__int64)ctx;
 
     {
-        SpinLockGuard_1414b8fa0 lock1((unsigned int*)&self->unk1E0);  // src: GUESS (medium) lock for list A
-        while (_InterlockedCompareExchange((volatile long*)((Struct_1414b8fa0_self_2*)self)->unk8208, 1, 0) != 0) {
+        SpinLockGuard_1414b8fa0 lock1((unsigned int*)&self->funcQueueLock);  // src: GUESS (medium) lock for list A
+        while (_InterlockedCompareExchange((volatile long*)((Struct_1414b8fa0_self_2*)self)->queueSpinLock, 1, 0) != 0) {
         }
         _mm_mfence();
-        for (Node1* i = (Node1*)self->unk8218; i; i = i->next) {  // src: GUESS (medium) list A node
+        for (Node1* i = (Node1*)self->queueHead; i; i = i->next) {  // src: GUESS (medium) list A node
             if (i->state == 1) {
                 Struct_1414b8fa0_p* p = i->ptr;  // src: GUESS (medium) referenced object
-                if (p->unk58 == 0) {
-                    unsigned int id = p->unk80;  // src: GUESS (medium) object ID
+                if (p->stackState == 0) {
+                    unsigned int id = p->stackId;  // src: GUESS (medium) object ID
                     BSTBTree_Insert((char*)&setObj, &id);
                     BSScript_Stack_DumpDebugInfo_a0170(i->ptr, &i->val, ctx);
                 }
             }
         }
         _mm_mfence();
-        _InterlockedCompareExchange((volatile long*)((Struct_1414b8fa0_self_2*)self)->unk8208, 0, 1);
+        _InterlockedCompareExchange((volatile long*)((Struct_1414b8fa0_self_2*)self)->queueSpinLock, 0, 1);
 
         unsigned int count = self->count;  // src: GUESS (medium) element count of table B
         if (count) {
-            Elem24* cur = (Elem24*)self->unk8228;  // src: GUESS (medium) table B cursor
+            Elem24* cur = (Elem24*)self->overflowQueue;  // src: GUESS (medium) table B cursor
             Elem24* end = cur + count;  // src: GUESS (medium) table B end
             for (; cur != end; ++cur) {
                 if (cur->state == 1 && cur->ptr->unk58 == 0) {
@@ -4500,9 +4500,9 @@ void BSScript__Internal__VirtualMachine::PurgeUnreferencedHandles() {
     }
 
     {
-        SpinLockGuard_1414b8fa0 lock2((unsigned int*)&((Struct_1414b8fa0_self_2*)self)->unk92D0);  // src: GUESS (medium) lock for queue pair
-        sub_1414c3070(self->unk92D8, pair);
-        Array16* arr1 = (Array16*)self->unk92E0;  // src: GUESS (medium) first queue array
+        SpinLockGuard_1414b8fa0 lock2((unsigned int*)&((Struct_1414b8fa0_self_2*)self)->suspendQueueLock);  // src: GUESS (medium) lock for queue pair
+        sub_1414c3070(self->stacksToResume, pair);
+        Array16* arr1 = (Array16*)self->resumeOverflow;  // src: GUESS (medium) first queue array
         unsigned int firstCount = arr1->size;  // src: GUESS (medium) first queue size
         if (firstCount) {
             Elem16* cur = arr1->data;  // src: GUESS (medium) first queue cursor
@@ -4516,8 +4516,8 @@ void BSScript__Internal__VirtualMachine::PurgeUnreferencedHandles() {
             }
         }
 
-        sub_1414c3070(self->unk92E8, pair);
-        Array16* arr2 = (Array16*)self->unk92F0;  // src: GUESS (medium) second queue array
+        sub_1414c3070(self->stacksToSuspend, pair);
+        Array16* arr2 = (Array16*)self->suspendOverflow;  // src: GUESS (medium) second queue array
         unsigned int secondCount = arr2->size;  // src: GUESS (medium) second queue size
         if (secondCount) {
             Elem16* cur = arr2->data;  // src: GUESS (medium) second queue cursor
@@ -4533,14 +4533,14 @@ void BSScript__Internal__VirtualMachine::PurgeUnreferencedHandles() {
     }
 
     {
-        SpinLockGuard_1414b8fa0 lock3((unsigned int*)&((Struct_1414b8fa0_self_2*)self)->unk92F8);  // src: GUESS (medium) lock for scatter table
+        SpinLockGuard_1414b8fa0 lock3((unsigned int*)&((Struct_1414b8fa0_self_2*)self)->stacksLock);  // src: GUESS (medium) lock for scatter table
         BSScript__ErrorLogger* ctx2 = (BSScript__ErrorLogger*)self->context;  // src: GUESS (medium) context for release callback
         ScatterEntry_1414b8fa0* cur = nullptr;  // src: GUESS (medium) scatter table cursor
         ScatterEntry_1414b8fa0* end1 = nullptr;  // src: GUESS (medium) scatter table end
         ScatterEntry_1414b8fa0* table = (ScatterEntry_1414b8fa0*)self->table;  // src: GUESS (medium) scatter table base
         ScatterEntry_1414b8fa0* end2;  // src: GUESS (medium) scatter table bound
         if (table) {
-            end1 = table + self->unk930C;
+            end1 = table + self->stackCapacity;
             bool found = false;  // src: GUESS (medium) first occupied slot found
             cur = table;
             do {
@@ -4551,7 +4551,7 @@ void BSScript__Internal__VirtualMachine::PurgeUnreferencedHandles() {
                 else
                     ++cur;
             } while (!found);
-            end2 = table ? (table + self->unk930C) : nullptr;
+            end2 = table ? (table + self->stackCapacity) : nullptr;
         } else {
             end2 = nullptr;
         }

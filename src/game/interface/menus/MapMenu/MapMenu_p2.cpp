@@ -154,7 +154,7 @@ namespace {
 // Struct_14099b4e0_unk48: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14099b4e0_unk48 {
     unsigned char _pad_0[0x18];
-    unsigned char unk18;  // 18
+    unsigned char isEnabled;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14099b4e0_unk48) == 0x19, "Struct_14099b4e0_unk48 layout");
 }
@@ -162,7 +162,7 @@ namespace {
 // Struct_14099b4e0_refPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14099b4e0_refPtr {
     unsigned char _pad_0[0x54];
-    float unk54;  // 54
+    float position;  // 54  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14099b4e0_refPtr) == 0x58, "Struct_14099b4e0_refPtr layout");
 }
@@ -170,10 +170,10 @@ namespace {
 // Struct_14099b4e0_mapMenu: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14099b4e0_mapMenu {
     unsigned char _pad_0[0x40];
-    char* unk40;                        // 40
-    char* unk48;                        // 48
-    char* unk50;                        // 50
-    unsigned int unk58;                 // 58
+    char* moveHandler;                        // 40  src: GUESS (low) (field of MapMenu)
+    char* lookHandler;                        // 48  src: GUESS (low) (field of MapMenu)
+    char* zoomHandler;                        // 50  src: GUESS (low) (field of MapMenu)
+    unsigned int mapMarker;                 // 58  src: GUESS (low) (field of MapMenu)
     unsigned char _pad_5C[0x30414];
     char* unk30470;  // 30470
     unsigned char _pad_30478[0x8];
@@ -187,8 +187,8 @@ static_assert(sizeof(Struct_14099b4e0_mapMenu) == 0x30590, "Struct_14099b4e0_map
 namespace {
 // Struct_14099b4e0_marker: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14099b4e0_marker {
-    char* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    char* markerData;                        // 00  src: GUESS (medium)
+    unsigned int refHandle;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0xC];
     unsigned int markerKind;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
@@ -199,9 +199,9 @@ namespace {
 // Struct_14099b4e0_candidate: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14099b4e0_candidate {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int refHandle;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0xC];
-    unsigned int unk18;  // 18
+    unsigned int markerKind;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_14099b4e0_candidate) == 0x20, "Struct_14099b4e0_candidate layout");
@@ -516,31 +516,31 @@ void MapMenu::MarkerClick(FxDelegateArgs* self /* src: GUESS (low) */) {
 
     uint32_t markerIndex = (uint32_t)(int64_t)*(double*)((char*)self->_args + 0x10);  // src: GUESS (medium)
     Struct_14099b4e0_marker* marker = (Struct_14099b4e0_marker*)(mapMenu->unk30470 + 0x38ULL * markerIndex);  // src: GUESS (medium)
-    mapMenu->unk58 = BSUntypedPointerHandle_16_10_hNull;
+    mapMenu->mapMarker = BSUntypedPointerHandle_16_10_hNull;
     uint32_t target = 0;  // src: GUESS (medium)
 
     bool canFastTravel = Actor_IsOnFlyingMount((*(char**)&g_pPlayer), nullptr) && (uint8_t)GetSetting_bFlyingMountFastTravelCruiseEnabled_GENERAL((*(char**)&g_pPlayer));  // src: GUESS (medium)
 
     uint32_t markerKind = marker->markerKind;  // src: GUESS (medium)
     if (markerKind == 0) {
-        target = marker->unk08;
+        target = marker->refHandle;
     } else if (markerKind == 1) {
         for (uint32_t i = 0; i < mapMenu->unk30480; ++i) {
-            if (mapMenu->unk58 != BSUntypedPointerHandle_16_10_hNull)
+            if (mapMenu->mapMarker != BSUntypedPointerHandle_16_10_hNull)
                 break;
             Struct_14099b4e0_candidate* candidate = (Struct_14099b4e0_candidate*)(mapMenu->unk30470 + 0x38ULL * i);  // src: GUESS (medium)
-            if (candidate->unk18 == 0 && candidate->unk08 == marker->unk08) {
-                target = marker->unk08;
+            if (candidate->markerKind == 0 && candidate->refHandle == marker->refHandle) {
+                target = marker->refHandle;
                 marker = (Struct_14099b4e0_marker*)candidate;
             }
         }
     } else if (markerKind == 2 && canFastTravel) {
-        uint32_t handle = marker->unk08;
+        uint32_t handle = marker->refHandle;
         RefGuard ref;
         BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&handle, &ref.p);
         Struct_14099b4e0_refPtr* refPtr = (Struct_14099b4e0_refPtr*)ref.p;  // src: GUESS (medium)
-        if (refPtr && TESWorldSpace_IsPointInBorderRegion((char*)TESObjectREFR_GetWorldSpace((void**)(*(char**)&g_pPlayer)), &refPtr->unk54)) {
-            target = marker->unk08;
+        if (refPtr && TESWorldSpace_IsPointInBorderRegion((char*)TESObjectREFR_GetWorldSpace((void**)(*(char**)&g_pPlayer)), &refPtr->position)) {
+            target = marker->refHandle;
         } else {
             target = BSUntypedPointerHandle_16_10_hNull;
         }
@@ -549,9 +549,9 @@ void MapMenu::MarkerClick(FxDelegateArgs* self /* src: GUESS (low) */) {
     if (target == BSUntypedPointerHandle_16_10_hNull)
         return;
 
-    if ((marker->unk00 && MapMarkerData_GetTravelLoc(marker->unk00)) || canFastTravel) {
+    if ((marker->markerData && MapMarkerData_GetTravelLoc(marker->markerData)) || canFastTravel) {
         if (PlayerCharacter_CanFastTravel((*(char**)&g_pPlayer), false)) {
-            mapMenu->unk58 = target;
+            mapMenu->mapMarker = target;
             BSStringHolder str;
             StrArr arr;
             BSTArray_AppendStringSlot((long long*)arr.s1.data, sYes);
@@ -565,9 +565,9 @@ void MapMenu::MarkerClick(FxDelegateArgs* self /* src: GUESS (low) */) {
                 MessageBoxMenu_Create_62940(&str.str.data, (char**)&cb.p, true, 0x19, 4, arr.s1.data);
             }
             char* ptrs[3];
-            ptrs[0] = mapMenu->unk50;
-            ptrs[1] = mapMenu->unk48;
-            ptrs[2] = mapMenu->unk40;
+            ptrs[0] = mapMenu->zoomHandler;
+            ptrs[1] = mapMenu->lookHandler;
+            ptrs[2] = mapMenu->moveHandler;
             uint32_t mask = 1;
             for (size_t k = 0; k < 3; ++k) {
                 if ((mask & 7) != 0) {
@@ -577,7 +577,7 @@ void MapMenu::MarkerClick(FxDelegateArgs* self /* src: GUESS (low) */) {
                 }
                 mask = _rotl(mask, 1);
             }
-            ((Struct_14099b4e0_unk48*)mapMenu->unk48)->unk18 = 0;
+            ((Struct_14099b4e0_unk48*)mapMenu->lookHandler)->isEnabled = 0;
             mapMenu->unk3058C = 0;
         }
     } else {
@@ -600,9 +600,9 @@ void MapMenu::MarkerClick(FxDelegateArgs* self /* src: GUESS (low) */) {
         *(uint32_t*)&msgBox->unk48 = 4;
         MessageBoxMenu_QueueMessage((long long)msgBox);
         char* ptrs[3];
-        ptrs[0] = mapMenu->unk50;
-        ptrs[1] = mapMenu->unk48;
-        ptrs[2] = mapMenu->unk40;
+        ptrs[0] = mapMenu->zoomHandler;
+        ptrs[1] = mapMenu->lookHandler;
+        ptrs[2] = mapMenu->moveHandler;
         for (size_t k = 0; k < 3; ++k) {
             if ((mask & 7) != 0) {
                 MenuEventHandler* item = (MenuEventHandler*)ptrs[k];
@@ -611,7 +611,7 @@ void MapMenu::MarkerClick(FxDelegateArgs* self /* src: GUESS (low) */) {
             }
             mask = _rotl(mask, 1);
         }
-        ((Struct_14099b4e0_unk48*)mapMenu->unk48)->unk18 = 0;
+        ((Struct_14099b4e0_unk48*)mapMenu->lookHandler)->isEnabled = 0;
         mapMenu->unk3058C = 0;
     }
 }

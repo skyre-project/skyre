@@ -41,7 +41,7 @@ namespace {
 // Struct_14104ac30_violatedConstraintArray: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14104ac30_violatedConstraintArray {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* constraints;  // 08  src: GUESS (low)
 };
 }
 
@@ -58,7 +58,7 @@ namespace {
 // Struct_14104ac30_p10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14104ac30_p10 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char collidable[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_14104ac30_p10) == 0x28, "Struct_14104ac30_p10 layout");
 }
@@ -67,15 +67,15 @@ namespace {
 // Struct_14104ac30_rb: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14104ac30_rb {
     unsigned char _pad_0[0x18];
-    char* unk18;  // 18
+    char* userData;  // 18  src: GUESS (low)
     unsigned char _pad_20[0x130];
-    unsigned char unk150[0x10];  // +150
-    unsigned char unk160;  // 160
+    unsigned char motion[0x10];  // +150  src: GUESS (medium)
+    unsigned char motionType;  // 160  src: GUESS (medium)
     unsigned char _pad_161[0x7];
     unsigned char _pad_168[0xC8];
-    unsigned char unk230[0x8];  // 230
+    unsigned char linearVelocity[0x8];  // 230  src: GUESS (medium)
     unsigned char _pad_238[0x8];
-    unsigned char unk240[0x8];  // 240
+    unsigned char angularVelocity[0x8];  // 240  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14104ac30_rb) == 0x248, "Struct_14104ac30_rb layout");
 }
@@ -84,7 +84,7 @@ namespace {
 // Struct_14104ac30_p20: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14104ac30_p20 {
     unsigned char _pad_0[0x2C];
-    unsigned int unk2C;  // 2C
+    unsigned int collisionFilterInfo;  // 2C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14104ac30_p20) == 0x30, "Struct_14104ac30_p20 layout");
 }
@@ -96,8 +96,8 @@ namespace {
 // Struct_14104ac30_isl: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14104ac30_isl {
     unsigned char _pad_0[0x60];
-    void* unk60;                        // 60
-    int unk68;                          // 68
+    void* entities;                        // 60  src: GUESS (medium)
+    int entityCount;                          // 68  src: GUESS (medium)
     unsigned char _pad_6C[0x4];
 };
 static_assert(sizeof(Struct_14104ac30_isl) == 0x70, "Struct_14104ac30_isl layout");
@@ -116,7 +116,7 @@ namespace {
 // Struct_14104ac30_v54: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14104ac30_v54 {
     unsigned char _pad_0[0x430];
-    void* unk430;  // 430
+    void* ownerWorld;  // 430  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14104ac30_v54) == 0x438, "Struct_14104ac30_v54 layout");
 }
@@ -124,9 +124,9 @@ static_assert(sizeof(Struct_14104ac30_v54) == 0x438, "Struct_14104ac30_v54 layou
 namespace {
 // Struct_14104ac30_arr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14104ac30_arr {
-    void* unk00;  // 00
+    void* actions;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int actionCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_14104ac30_arr) == 0x18, "Struct_14104ac30_arr layout");
@@ -139,12 +139,12 @@ struct Struct_14104ac30_v18 {
     float adaptBlend;                       // 2C4  src: GUESS (low)
     float adaptBase;                       // 2C8  src: GUESS (low)
     unsigned char _pad_2CC[0x44];
-    float unk310;                       // 310
-    float unk314;                       // 314
+    float deltaTimeRatio;                       // 310  src: GUESS (low)
+    float inverseDeltaTimeRatio;                       // 314  src: GUESS (low)
     unsigned char _pad_318[0xBC];
     int sliceSteps;  // 3D4  src: GUESS (low)
     unsigned char _pad_3D8[0x8];
-    float unk3E0;  // 3E0
+    float inverseSliceSteps;  // 3E0  src: GUESS (medium)
     unsigned char _pad_3E4[0x4];
 };
 static_assert(sizeof(Struct_14104ac30_v18) == 0x3E8, "Struct_14104ac30_v18 layout");
@@ -314,7 +314,7 @@ unsigned int bhkWorld::Update(char flags /* src: GUESS (medium) */) {
     if (*(unsigned char*)&this->toggleCollision && g_UpdateSimulationTimeStep_float > 0.0f && g_bhkWorld_float > 0.0f) {
         Struct_14104ac30_v54* worldLockOwner = (Struct_14104ac30_v54*)vslot<char* (*)(char*)>(this, SlotOf(bhkWorld, GetWorld2))((char*)this);
         if (worldLockOwner) {
-            char* c = (char*)worldLockOwner->unk430;
+            char* c = (char*)worldLockOwner->ownerWorld;
             if (c && bUseWorldLock_HAVOK)
                 BSReadWriteLock_LockForWrite(c + 0xC598);
         }
@@ -328,23 +328,23 @@ unsigned int bhkWorld::Update(char flags /* src: GUESS (medium) */) {
         float dt = g_UpdateSimulationTimeStep_float;
         {
             Struct_14104ac30_arr* arr = (Struct_14104ac30_arr*)&this->updatingActions;
-            unsigned n = arr->unk10;
-            char** it = n ? (char**)arr->unk00 : 0;
+            unsigned n = arr->actionCount;
+            char** it = n ? (char**)arr->actions : 0;
             for (;;) {
-                char** end = n ? (char**)(arr->unk00) + n : 0;
+                char** end = n ? (char**)(arr->actions) + n : 0;
                 if (it == end)
                     break;
                 Opaque_14104ac30_obj* obj = (Opaque_14104ac30_obj*)*it;
                 if (vslot<long long (*)(char*)>(obj, SlotOf(bhkWorldObject, GetWorld1))((char*)obj)) {  // class: GUESS (confidence: medium) (read, not recorded)
                     vslot<void (*)(char*, float)>(obj, SlotOf(bhkAction, Update))((char*)obj, dt);  // class: GUESS (confidence: medium) (read, not recorded)
                     ++it;
-                    n = arr->unk10;
+                    n = arr->actionCount;
                 } else {
-                    unsigned idx = it - (char**)arr->unk00;
+                    unsigned idx = it - (char**)arr->actions;
                     hkRefCountedArray_RemoveRange((char*)arr, idx, 1);
-                    n = arr->unk10;
+                    n = arr->actionCount;
                     if (n)
-                        it = (char**)arr->unk00 + idx;
+                        it = (char**)arr->actions + idx;
                     else
                         it = 0;
                 }
@@ -371,14 +371,14 @@ unsigned int bhkWorld::Update(char flags /* src: GUESS (medium) */) {
             t = 2.0f;
         int sliceSteps = t;
         timingRec->sliceSteps = sliceSteps;
-        timingRec->unk3E0 = 1.0f / (float)sliceSteps;
+        timingRec->inverseSliceSteps = 1.0f / (float)sliceSteps;
         float f1770 = g_Main_OnIdle_UpdateTimer_float;
         g_bhkWorld_Update_float = f1770;
         float adaptBlend = ((stepFraction * f1770) + (1.0f - f1770)) * 0.60000002f;
         timingRec->adaptBlend = adaptBlend;
         float adaptBase = timingRec->adaptBase;
-        timingRec->unk310 = adaptBase / adaptBlend;
-        timingRec->unk314 = adaptBlend / adaptBase;
+        timingRec->deltaTimeRatio = adaptBase / adaptBlend;
+        timingRec->inverseDeltaTimeRatio = adaptBlend / adaptBase;
         if (!wrapper->criticalOperationsLockCount && !wrapper->blockExecutingPendingOperations) {
             if (wrapper->pendingOperationsCount)
                 hkpWorld_executePendingOperations((char*)wrapper);
@@ -430,7 +430,7 @@ unsigned int bhkWorld::Update(char flags /* src: GUESS (medium) */) {
                         long long off = 0;
                         u64 left = lim;
                         do {
-                            hkpWorldCallbackUtil_fireConstraintViolated(wrapper, ((Struct_14104ac30_violatedConstraintArray*)((char*)wrapper->violatedConstraintArray + off))->unk08);
+                            hkpWorldCallbackUtil_fireConstraintViolated(wrapper, ((Struct_14104ac30_violatedConstraintArray*)((char*)wrapper->violatedConstraintArray + off))->constraints);
                             off += 8;
                             --left;
                         } while (left);
@@ -449,30 +449,30 @@ unsigned int bhkWorld::Update(char flags /* src: GUESS (medium) */) {
         int nIsl = wrapper->activeSimulationIslands.size;
         for (int i = 0; i < nIsl; ++i) {
             Struct_14104ac30_isl* isl = (Struct_14104ac30_isl*)((char**)wrapper->activeSimulationIslands.data)[i];
-            for (int j = 0; j < isl->unk68; ++j) {
-                char* rb = ((char**)isl->unk60)[j];
-                if (!rb || ((Struct_14104ac30_rb*)rb)->unk160 != 4)
+            for (int j = 0; j < isl->entityCount; ++j) {
+                char* rb = ((char**)isl->entities)[j];
+                if (!rb || ((Struct_14104ac30_rb*)rb)->motionType != 4)
                     continue;
-                Struct_14104ac30_p18* rbExtra = (Struct_14104ac30_p18*)((Struct_14104ac30_rb*)rb)->unk18;
+                Struct_14104ac30_p18* rbExtra = (Struct_14104ac30_p18*)((Struct_14104ac30_rb*)rb)->userData;
                 if (rbExtra) {
                     Struct_14104ac30_p10* rbInfo = (Struct_14104ac30_p10*)rbExtra->rbInfo;
-                    Struct_14104ac30_p20* rbFlags = (Struct_14104ac30_p20*)(rbInfo ? (char*)&rbInfo->unk20 : 0);
+                    Struct_14104ac30_p20* rbFlags = (Struct_14104ac30_p20*)(rbInfo ? (char*)&rbInfo->collidable : 0);
                     unsigned e = 0;
                     if (rbInfo && rbFlags)
-                        e = rbFlags->unk2C;
+                        e = rbFlags->collisionFilterInfo;
                     e &= 0x7F;
                     if (e == 8)
                         continue;
                     if ((unsigned)(e - 0x20) <= 1)
                         continue;
                 }
-                if (!nearZeroXYZ((char*)&((Struct_14104ac30_rb*)rb)->unk230[0])) {
+                if (!nearZeroXYZ((char*)&((Struct_14104ac30_rb*)rb)->linearVelocity[0])) {
                     hkpEntity_Activate(rb);
-                    vslot<void (*)(char*, char*)>((char*)&((Struct_14104ac30_rb*)rb)->unk150[0], SlotOf(hkpMotion, setLinearVelocity))((char*)&((Struct_14104ac30_rb*)rb)->unk150[0], kVec4_Zero_copy2);  // class: GUESS (confidence: medium) (read, not recorded)
+                    vslot<void (*)(char*, char*)>((char*)&((Struct_14104ac30_rb*)rb)->motion[0], SlotOf(hkpMotion, setLinearVelocity))((char*)&((Struct_14104ac30_rb*)rb)->motion[0], kVec4_Zero_copy2);  // class: GUESS (confidence: medium) (read, not recorded)
                 }
-                if (!nearZeroXYZ((char*)&((Struct_14104ac30_rb*)rb)->unk240[0])) {
+                if (!nearZeroXYZ((char*)&((Struct_14104ac30_rb*)rb)->angularVelocity[0])) {
                     hkpEntity_Activate(rb);
-                    vslot<void (*)(char*, char*)>((char*)&((Struct_14104ac30_rb*)rb)->unk150[0], SlotOf(hkpMotion, setAngularVelocity))((char*)&((Struct_14104ac30_rb*)rb)->unk150[0], kVec4_Zero_copy2);  // class: GUESS (confidence: medium) (read, not recorded)
+                    vslot<void (*)(char*, char*)>((char*)&((Struct_14104ac30_rb*)rb)->motion[0], SlotOf(hkpMotion, setAngularVelocity))((char*)&((Struct_14104ac30_rb*)rb)->motion[0], kVec4_Zero_copy2);  // class: GUESS (confidence: medium) (read, not recorded)
                 }
             }
         }
@@ -496,7 +496,7 @@ unsigned int bhkWorld::Update(char flags /* src: GUESS (medium) */) {
         }
         stepped = 1;
         if (worldLockOwner) {
-            char* c = (char*)worldLockOwner->unk430;
+            char* c = (char*)worldLockOwner->ownerWorld;
             if (c && bUseWorldLock_HAVOK)
                 BSReadWriteLock_UnlockForWrite(c + 0xC598);
         }

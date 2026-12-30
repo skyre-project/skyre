@@ -22,7 +22,7 @@ struct Struct_MonitorPush1_cur {
 namespace {
 // Struct_140c41900_unk98_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140c41900_unk98_el {
-    unsigned char unk00[0x90];  // 00
+    unsigned char nodeInfo[0x90];  // 00  src: GUESS (low)
 };
 }
 
@@ -30,7 +30,7 @@ namespace {
 // Struct_140c41900_nodes_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140c41900_nodes_el {
     unsigned char _pad_0[0x85];
-    unsigned char unk85;                // 85
+    unsigned char isGenerator;                // 85  src: GUESS (medium)
     unsigned char _pad_86[0xA];         // 86
 };
 }
@@ -38,7 +38,7 @@ struct Struct_140c41900_nodes_el {
 namespace {
 // Struct_140c41900_unk58_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140c41900_unk58_el {
-    unsigned char unk00[0x10];  // 00
+    unsigned char outputBuffer[0x10];  // 00  src: GUESS (low)
 };
 }
 
@@ -46,10 +46,10 @@ namespace {
 // Struct_140c41900_trk_b: the fields this code uses; src: SHAPE (4 accesses, class not known)
 struct Struct_140c41900_trk_b {
     unsigned char _pad_0[0x12];
-    unsigned short unk12;  // 12
+    unsigned short elementCount;  // 12  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    int unk18;                          // 18
-    unsigned char unk1C;                // 1C
+    int weight;                          // 18  src: GUESS (medium)
+    unsigned char trackFlags;                // 1C  src: GUESS (medium)
 };
 }
 
@@ -73,7 +73,7 @@ namespace {
 // Struct_140c41900_trk: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c41900_trk {
     unsigned char _pad_0[0x4];
-    int unk04;  // 04
+    int trackCount;  // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c41900_trk) == 0x8, "Struct_140c41900_trk layout");
 }
@@ -82,7 +82,7 @@ namespace {
 // Struct_140c41900_graphData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c41900_graphData {
     unsigned char _pad_0[0x98];
-    void* unk98;  // 98
+    void* activeNodes;  // 98  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c41900_graphData) == 0xA0, "Struct_140c41900_graphData layout");
 }
@@ -102,10 +102,10 @@ namespace {
 // Struct_140c41900_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c41900_a1 {
     unsigned char _pad_0[0x40];
-    void* unk40;                        // 40
-    Struct_140c41900_a1_unk48* unk48;   // 48
+    void* behaviorGraph;                        // 40  src: GUESS (medium)
+    Struct_140c41900_a1_unk48* context;   // 48  src: GUESS (medium)
     void* chosen;                        // 50  src: GUESS (low)
-    void* unk58;                        // 58
+    void* outputBuffer;                        // 58  src: GUESS (low)
     void* unk60;                        // 60
     unsigned char _pad_68[0xC];
     int index;  // 74  src: GUESS (low)
@@ -117,7 +117,7 @@ namespace {
 // Struct_140c41900_v1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c41900_v1 {
     unsigned char _pad_0[0x98];
-    void* unk98;  // 98
+    void* activeNodes;  // 98  src: GUESS (medium)
     unsigned char _pad_A0[0x8];
     void* childTable;  // A8  src: GUESS (low)
     unsigned char _pad_B0[0x48];
@@ -130,14 +130,14 @@ namespace {
 // Struct_140c41900_v6: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c41900_v6 {
     unsigned char _pad_0[0x50];
-    void* unk50;                        // 50
+    void* nodeTemplate;                        // 50  src: GUESS (medium)
     void* nodeClone;                        // 58  src: GUESS (low)
-    void* unk60;                        // 60
+    void* behaviorGraph;                        // 60  src: GUESS (medium)
     unsigned char _pad_68[0x8];
     int numChildren;                          // 70  src: GUESS (low)
-    int unk74;                          // 74
+    int firstChildIndex;                          // 74  src: GUESS (medium)
     unsigned char _pad_78[0xD];
-    unsigned char unk85;  // 85
+    unsigned char isGenerator;  // 85  src: GUESS (medium)
     unsigned char _pad_86[0x2];
 };
 static_assert(sizeof(Struct_140c41900_v6) == 0x88, "Struct_140c41900_v6 layout");
@@ -211,13 +211,13 @@ __forceinline void MonitorPush1(const char* s1) {
 
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_140c41900(Struct_140c41900_a1* data /* name src: FO4_PDB */) {
-    Struct_140c41900_v1* graph = (Struct_140c41900_v1*)data->unk40;
+    Struct_140c41900_v1* graph = (Struct_140c41900_v1*)data->behaviorGraph;
     int64_t idx = data->index;
     int32_t* outIdxTable = (int32_t*)graph->outIdxTable;
     int32_t** childTable = (int32_t**)graph->childTable;
-    Struct_140c41900_v6* nodeRec = (Struct_140c41900_v6*)&((Struct_140c41900_unk98_el*)(*(char**)graph->unk98))[idx];
+    Struct_140c41900_v6* nodeRec = (Struct_140c41900_v6*)&((Struct_140c41900_unk98_el*)(*(char**)graph->activeNodes))[idx];
 
-    if (nodeRec->unk85 == 0) {
+    if (nodeRec->isGenerator == 0) {
         data->index += 1;
         return;
     }
@@ -252,10 +252,10 @@ extern "C" void sub_140c41900(Struct_140c41900_a1* data /* name src: FO4_PDB */)
         OutputSlot** outPtr = childrenOutputs;
         OutputSlot* slotPtr = slots;
         do {
-            int64_t childIdx = (*childTable)[nodeRec->unk74 + i];
-            Struct_140c41900_graphData* graphData = (Struct_140c41900_graphData*)data->unk40;
-            char* nodes = *(char**)graphData->unk98;
-            if (*(uint8_t*)&((Struct_140c41900_nodes_el*)nodes)[childIdx].unk85 != 0) {
+            int64_t childIdx = (*childTable)[nodeRec->firstChildIndex + i];
+            Struct_140c41900_graphData* graphData = (Struct_140c41900_graphData*)data->behaviorGraph;
+            char* nodes = *(char**)graphData->activeNodes;
+            if (*(uint8_t*)&((Struct_140c41900_nodes_el*)nodes)[childIdx].isGenerator != 0) {
                 int32_t outIdx = outIdxTable[childIdx * 3];
                 OutputSlot* chosen;
                 if (outIdx == -1) {
@@ -263,7 +263,7 @@ extern "C" void sub_140c41900(Struct_140c41900_a1* data /* name src: FO4_PDB */)
                 } else {
                     if (slotPtr != nullptr) {
                         int32_t stride = (**(int32_t**)data->chosen) >> 4;
-                        slotPtr->tracks = (char*)&((Struct_140c41900_unk58_el*)data->unk58)[(int64_t)(stride * outIdx)];
+                        slotPtr->tracks = (char*)&((Struct_140c41900_unk58_el*)data->outputBuffer)[(int64_t)(stride * outIdx)];
                         slotPtr->allocated = 0;
                     }
                     chosen = &slots[activeCount];
@@ -283,7 +283,7 @@ extern "C" void sub_140c41900(Struct_140c41900_a1* data /* name src: FO4_PDB */)
     char* mainTracks = *(char**)data->chosen;
     if (mainOutIdx != -1) {
         int32_t stride = (*(int32_t*)mainTracks) >> 4;
-        mainTracks = (char*)&((Struct_140c41900_unk58_el*)data->unk58)[(int64_t)(stride * mainOutIdx)];
+        mainTracks = (char*)&((Struct_140c41900_unk58_el*)data->outputBuffer)[(int64_t)(stride * mainOutIdx)];
     }
 
     OutputSlot mainOut;
@@ -295,53 +295,53 @@ extern "C" void sub_140c41900(Struct_140c41900_a1* data /* name src: FO4_PDB */)
 
         Struct_140c41900_trk* trk = (Struct_140c41900_trk*)mainOut.tracks;
         int32_t tIdx = 0;
-        if (trk->unk04 > 0) {
+        if (trk->trackCount > 0) {
             int64_t offset = 0;
             do {
-                *(int32_t*)&((Struct_140c41900_trk_b*)((char*)trk + offset))->unk18 = 0;
+                *(int32_t*)&((Struct_140c41900_trk_b*)((char*)trk + offset))->weight = 0;
                 trk = (Struct_140c41900_trk*)mainOut.tracks;
-                *(uint8_t*)&((Struct_140c41900_trk_b*)((char*)trk + offset))->unk1C &= 0xFE;
+                *(uint8_t*)&((Struct_140c41900_trk_b*)((char*)trk + offset))->trackFlags &= 0xFE;
                 trk = (Struct_140c41900_trk*)mainOut.tracks;
-                if ((*(uint8_t*)&((Struct_140c41900_trk_b*)((char*)trk + offset))->unk1C & 6) != 0) {
-                    *(uint16_t*)&((Struct_140c41900_trk_b*)((char*)trk + offset))->unk12 = 0;
+                if ((*(uint8_t*)&((Struct_140c41900_trk_b*)((char*)trk + offset))->trackFlags & 6) != 0) {
+                    *(uint16_t*)&((Struct_140c41900_trk_b*)((char*)trk + offset))->elementCount = 0;
                     trk = (Struct_140c41900_trk*)mainOut.tracks;
                 }
                 ++tIdx;
                 offset += 0x10;
-            } while (tIdx < trk->unk04);
+            } while (tIdx < trk->trackCount);
         }
     }
 
-    data->unk48->unk08 = nodeRec->unk60;
+    data->context->unk08 = nodeRec->behaviorGraph;
     char* nodeClone = (char*)nodeRec->nodeClone;
 
     MonitorPush1(str_StsyncVariables);
 
-    bool synced = hkbBindable_copyVariablesToMembers(nodeClone, data->unk48, false);
+    bool synced = hkbBindable_copyVariablesToMembers(nodeClone, data->context, false);
 
     MonitorPush1(str_StcallGenerate);
 
     OutputSlot* outArg = (mainOutIdx == -1) ? (OutputSlot*)data->chosen : &mainOut;
     typedef void(__fastcall * GenerateFn)(char*, void*, OutputSlot**, OutputSlot*, float);
     GenerateFn genFn = *(GenerateFn*)&((Struct_140c41900_nodeClone*)(*(char**)nodeClone))->unkB8[0];
-    genFn(nodeClone, data->unk48, childrenOutputs, outArg, 0.0f);
+    genFn(nodeClone, data->context, childrenOutputs, outArg, 0.0f);
 
     MonitorPush1(str_StreverseSyncVariables);
 
     if (synced) {
-        hkbBindable_copyVariablesToMembers(nodeClone, data->unk48, true);
+        hkbBindable_copyVariablesToMembers(nodeClone, data->context, true);
     }
 
     if (data->unk60 == nullptr) {
-        char* listener = data->unk48->unk28;
+        char* listener = data->context->unk28;
         if (listener != nullptr) {
             typedef void(__fastcall * ListenerFn)(char*, void*, OutputSlot*);
             ListenerFn lFn = *(ListenerFn*)&((Struct_140c41900_listener*)(*(char**)listener))->unk18[0];
-            lFn(listener, nodeRec->unk50, &mainOut);
+            lFn(listener, nodeRec->nodeTemplate, &mainOut);
         }
     }
 
-    data->unk48->unk08 = nullptr;
+    data->context->unk08 = nullptr;
 
     MonitorPush1(str_lt);
 

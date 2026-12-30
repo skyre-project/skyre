@@ -6,9 +6,9 @@ namespace {
 // Struct_14101c190_sampleArr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14101c190_sampleArr {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int capacity;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14101c190_sampleArr) == 0x18, "Struct_14101c190_sampleArr layout");
 }
@@ -40,19 +40,19 @@ struct Struct_14101c190_self {
     unsigned long long unkA0;           // A0
     unsigned long long unkA8;           // A8
     unsigned long long unkB0;           // B0
-    unsigned char unkB8[0x18];          // B8
+    unsigned char samples[0x18];          // B8  src: GUESS (medium)
     unsigned int unkD0;                 // D0
-    float unkD4;                        // D4
-    float unkD8;                        // D8
-    float unkDC;                        // DC
+    float firstHaltonX;                        // D4  src: GUESS (medium)
+    float secondHaltonX;                        // D8  src: GUESS (medium)
+    float thirdHaltonX;                        // DC  src: GUESS (medium)
     float unkE0;                        // E0
     float unkE4;                        // E4
     float unkE8;                        // E8
     float unkEC;                        // EC
     float unkF0;                        // F0
-    float unkF4;                        // F4
-    float unkF8;                        // F8
-    float unkFC;                        // FC
+    float firstHaltonY;                        // F4  src: GUESS (medium)
+    float secondHaltonY;                        // F8  src: GUESS (medium)
+    float thirdHaltonY;                        // FC  src: GUESS (medium)
     float unk100;                       // 100
     float unk104;                       // 104
     float unk108;                       // 108
@@ -114,9 +114,9 @@ extern "C" char* sub_14101c190(Struct_14101c190_self* self /* src: GUESS (high) 
     self->unkA0 = 0;
     self->unkA8 = 0;
     self->unkB0 = 0;
-    Struct_14101c190_sampleArr* sampleArr = (Struct_14101c190_sampleArr*)&self->unkB8;  // src: GUESS (medium) BSTArray-style member at +0xB8
+    Struct_14101c190_sampleArr* sampleArr = (Struct_14101c190_sampleArr*)&self->samples;  // src: GUESS (medium) BSTArray-style member at +0xB8
     BSTArrayHeapAllocator_ctor(sampleArr);
-    BSTArrayBase_ctor(&sampleArr->unk10);
+    BSTArrayBase_ctor(&sampleArr->count);
     self->unkD0 = 0;
     self->unk114 = 0x3F800000;
     self->unk118 = 0x3F800000;
@@ -129,17 +129,17 @@ extern "C" char* sub_14101c190(Struct_14101c190_self* self /* src: GUESS (high) 
     Functor functor;  // src: GUESS (medium) allocator functor passed to sub_140ce0c10
     functor.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     functor.arr = (char*)sampleArr;
-    BSTArrayBase_SetAllocSize(&sampleArr->unk10, &functor, sampleArr->unk08, 4, 0x290);
+    BSTArrayBase_SetAllocSize(&sampleArr->count, &functor, sampleArr->capacity, 4, 0x290);
 
     float unit = kFloat_1_copy10;  // src: GUESS (low) sample coordinate constant
     float baseTwo = kFloat_2_copy2;  // src: GUESS (low) sample coordinate constant
-    self->unkD4 = HaltonSequence(baseTwo, unit);  // src: GUESS (low)
+    self->firstHaltonX = HaltonSequence(baseTwo, unit);  // src: GUESS (low)
     float baseThree = kFloat_3_copy2;  // src: GUESS (low) sample coordinate constant
-    self->unkF4 = HaltonSequence(baseThree, unit);  // src: GUESS (low)
-    self->unkD8 = HaltonSequence(baseTwo, baseTwo);  // src: GUESS (low)
-    self->unkF8 = HaltonSequence(baseThree, baseTwo);  // src: GUESS (low)
-    self->unkDC = HaltonSequence(baseTwo, baseThree);  // src: GUESS (low)
-    self->unkFC = HaltonSequence(baseThree, baseThree);  // src: GUESS (low)
+    self->firstHaltonY = HaltonSequence(baseThree, unit);  // src: GUESS (low)
+    self->secondHaltonX = HaltonSequence(baseTwo, baseTwo);  // src: GUESS (low)
+    self->secondHaltonY = HaltonSequence(baseThree, baseTwo);  // src: GUESS (low)
+    self->thirdHaltonX = HaltonSequence(baseTwo, baseThree);  // src: GUESS (low)
+    self->thirdHaltonY = HaltonSequence(baseThree, baseThree);  // src: GUESS (low)
     float c = kFloat_4;  // src: GUESS (low) sample coordinate constant
     self->unkE0 = HaltonSequence(baseTwo, c);  // src: GUESS (low)
     self->unk100 = HaltonSequence(baseThree, c);  // src: GUESS (low)

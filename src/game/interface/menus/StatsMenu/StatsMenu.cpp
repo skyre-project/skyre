@@ -164,7 +164,7 @@ namespace {
 // Struct_140978580_this: the fields this code uses; src: SHAPE (12 accesses, class not known)
 struct Struct_140978580_this {
     unsigned char unk00[0x10];          // 00
-    unsigned long long unk10;           // 10
+    unsigned long long uiMovie;           // 10  src: GUESS (low) (field of StatsMenu)
     unsigned char _pad_18[0x18];        // 18
 };
 }
@@ -173,10 +173,10 @@ namespace {
 // Struct_140978580_a0: the fields this code uses; src: SHAPE (9 accesses, class not known)
 struct Struct_140978580_a0 {
     unsigned char _pad_0[0x2E4];
-    float unk2E4;  // 2E4
+    float screenHeight;  // 2E4  src: GUESS (medium)
     unsigned char _pad_2E8[0x4];
     unsigned char unk2EC;               // 2EC
-    unsigned char unk2ED;               // 2ED
+    unsigned char isCursorMoving;               // 2ED  src: GUESS (low)
 };
 }
 
@@ -228,7 +228,7 @@ namespace {
 // Struct_140978580_v48: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140978580_v48 {
     unsigned char _pad_0[0x20];
-    int unk20;  // 20
+    int refCount;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140978580_v48) == 0x24, "Struct_140978580_v48 layout");
 }
@@ -265,7 +265,7 @@ namespace {
 // Struct_140978580_DAT_143210e38: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140978580_DAT_143210e38 {
     unsigned char _pad_0[0x4];
-    float unk04;  // 04
+    float cursorX;  // 04  src: GUESS (low) (field of MenuCursorState)
 };
 static_assert(sizeof(Struct_140978580_DAT_143210e38) == 0x8, "Struct_140978580_DAT_143210e38 layout");
 }
@@ -292,7 +292,7 @@ namespace {
 // Struct_140978580_v35: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140978580_v35 {
     unsigned char _pad_0[0x50];
-    void* unk50;  // 50
+    void* starNode;  // 50  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140978580_v35) == 0x58, "Struct_140978580_v35 layout");
 }
@@ -301,9 +301,9 @@ namespace {
 // Struct_140978580_v85: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140978580_v85 {
     unsigned char _pad_0[0xA0];
-    float unkA0;                        // A0
-    float unkA4;                        // A4
-    float unkA8;                        // A8
+    float x;                        // A0  src: GUESS (medium)
+    float y;                        // A4  src: GUESS (medium)
+    float z;                        // A8  src: GUESS (medium)
     unsigned char _pad_AC[0x4];
 };
 static_assert(sizeof(Struct_140978580_v85) == 0xB0, "Struct_140978580_v85 layout");
@@ -313,9 +313,9 @@ namespace {
 // Struct_140978580_v45: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140978580_v45 {
     void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int refCount;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    void* unk10;  // 10
+    void* menu;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140978580_v45) == 0x18, "Struct_140978580_v45 layout");
 }
@@ -336,12 +336,12 @@ namespace {
 // Struct_140978580_v12: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140978580_v12 {
     void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int refCount;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    void* unk10;                        // 10
+    void* menu;                        // 10  src: GUESS (medium)
     char unk18;                         // 18
     unsigned char _pad_19[0x3];
-    unsigned int unk1C;  // 1C
+    unsigned int actorValue;  // 1C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140978580_v12) == 0x20, "Struct_140978580_v12 layout");
 }
@@ -2005,7 +2005,7 @@ char StatsMenu::ProcessButton(float* inputEvent /* src: GUESS (medium) */) {
             match = (*yButtonId == (const void*)v8_ptr->yButton.data);
         }
         if (match) {
-            if (*(unsigned int*)&this->unk098[15].unk00 == 0 && *(uint64_t*)&((Struct_140978580_this*)this)[-1].unk10 != 0) {
+            if (*(unsigned int*)&this->unk098[15].unk00 == 0 && *(uint64_t*)&((Struct_140978580_this*)this)[-1].uiMovie != 0) {
                 PlayerCharacter* playerCharacter = (PlayerCharacter*)(*(char**)&g_pPlayer);
                 char* menuBase = (char*)&((Struct_140978580_this*)this)[-1].unk00[0];  // src: GUESS (medium) (object at ((char*)this)-0x30 passed to helpers)
                 uintptr_t avVtable = *(uintptr_t*)&static_cast<ActorValueOwner&>(*playerCharacter);
@@ -2032,23 +2032,23 @@ char StatsMenu::ProcessButton(float* inputEvent /* src: GUESS (medium) */) {
                     Struct_140978580_v12* memory = (Struct_140978580_v12*)MemoryManager_Allocate_0b9f0(0x20);
                     if (memory) {
                         unsigned int unk1C = StatsMenu_GetTreeActorValue(menuBase, *(unsigned int*)&this->unk098[15].state);
-                        memory->unk08 = 0;
+                        memory->refCount = 0;
                         memory->unk00 = vtbl_1419803d8;
-                        memory->unk10 = menuBase;
+                        memory->menu = menuBase;
                         memory->unk18 = 1;
-                        memory->unk1C = unk1C;
+                        memory->actorValue = unk1C;
                     } else {
                         memory = nullptr;
                     }
 
                     Struct_140978580_v12* savedMemory = memory;
                     if (savedMemory) {
-                        _InterlockedIncrement((volatile long*)&savedMemory->unk08);
+                        _InterlockedIncrement((volatile long*)&savedMemory->refCount);
                     }
 
                     MessageBoxMenu_Create_62940((const char**)&resetText, (char**)&savedMemory, false, 0x19, 0xA, arr1.alloc);
 
-                    if (savedMemory && _InterlockedExchangeAdd((volatile long*)&savedMemory->unk08, -1) == 1) {
+                    if (savedMemory && _InterlockedExchangeAdd((volatile long*)&savedMemory->refCount, -1) == 1) {
                         ((PolymorphicObject*)savedMemory)->DeletingDtor(1);
                     }
 
@@ -2105,8 +2105,8 @@ char StatsMenu::ProcessButton(float* inputEvent /* src: GUESS (medium) */) {
         MenuCursorState* rax_ptr = (MenuCursorState*)g_UIManager_ctor_pMenuCursorState;
         float xmm4 = rax_ptr->cursorY;
         float xmm3 = rax_ptr->cursorX;
-        ((Struct_140978580_a0*)this)->unk2ED = 1;
-        float xmm2 = ((Struct_140978580_a0*)this)->unk2E4;
+        ((Struct_140978580_a0*)this)->isCursorMoving = 1;
+        float xmm2 = ((Struct_140978580_a0*)this)->screenHeight;
         if ((double)xmm4 < (double)xmm2 * kDouble_0p6 &&
             inputEvent[10] != 0.0f &&
             inputEvent[11] == 0.0f &&
@@ -2124,7 +2124,7 @@ char StatsMenu::ProcessButton(float* inputEvent /* src: GUESS (medium) */) {
             return 1;
         }
         float v_cmp = *(float*)&this->unk2D8.size * kFloat_0p5_copy3;
-        if (v_cmp >= ((Struct_140978580_DAT_143210e38*)g_UIManager_ctor_pMenuCursorState)->unk04) {
+        if (v_cmp >= ((Struct_140978580_DAT_143210e38*)g_UIManager_ctor_pMenuCursorState)->cursorX) {
             StatsMenu_HandleMovement((StatsMenu*)&((Struct_140978580_this*)this)[-1].unk00[0], kFloat_Neg0p9, 0.0f);
             return 1;
         }
@@ -2158,7 +2158,7 @@ char StatsMenu::ProcessButton(float* inputEvent /* src: GUESS (medium) */) {
         int nextTab = StatsMenu_GetTreeActorValue(menuBase, innerIndex);
         int currentTab = StatsMenu_GetTreeActorValue(menuBase, curIdx);
 
-        float cursorRatioY = (((Struct_140978580_a0*)this)->unk2E4 - menuCursorState->cursorY) / ((Struct_140978580_a0*)this)->unk2E4;
+        float cursorRatioY = (((Struct_140978580_a0*)this)->screenHeight - menuCursorState->cursorY) / ((Struct_140978580_a0*)this)->screenHeight;
         float cursorRatioX = menuCursorState->cursorX / *(float*)&this->unk2D8.size;
 
         StatsStarSelectorPC sel;
@@ -2213,10 +2213,10 @@ char StatsMenu::ProcessButton(float* inputEvent /* src: GUESS (medium) */) {
             if (nodeInfo != 0) {
                 Struct_140978580_v35* selectedStar = (Struct_140978580_v35*)*(char**)&this->unk098[16].unk00;
                 if (selectedStar != nullptr) {
-                    vec.x = nodeInfo->unkA0;
-                    vec.y = nodeInfo->unkA4;
-                    vec.z = nodeInfo->unkA8;
-                    float* unk50 = (float*)selectedStar->unk50;
+                    vec.x = nodeInfo->x;
+                    vec.y = nodeInfo->y;
+                    vec.z = nodeInfo->z;
+                    float* unk50 = (float*)selectedStar->starNode;
                     float offsetZ = vec.z - (this->unk1D4.z + unk50[0x2a]);
                     float offsetY = vec.y - (this->unk1D4.y + unk50[0x29]);
                     vector.x = vec.x - (this->unk1D4.x + unk50[0x28]);
@@ -2255,9 +2255,9 @@ char StatsMenu::ProcessButton(float* inputEvent /* src: GUESS (medium) */) {
             StatsMenu_StartCameraAnimating((StatsMenu*)menuBase, (Opaque_140980280_a2*)cameraMatrix, (unsigned int*)&vec.x, kFloat_1000);
         } else {
             float cursorTop = menuCursorState->cursorY;
-            float cursorOffsetY = ((Struct_140978580_a0*)this)->unk2E4;
+            float cursorOffsetY = ((Struct_140978580_a0*)this)->screenHeight;
             if ((double)cursorTop > (double)cursorOffsetY * kDouble_0p85) {
-                ((Struct_140978580_a0*)this)->unk2ED = 1;
+                ((Struct_140978580_a0*)this)->isCursorMoving = 1;
                 StatsMenu_HandleMovement((StatsMenu*)menuBase, moveX, kFloat_Neg0p9);
             } else if (bestDist > kFloat_0p075) {
                 float cursorOffsetX = menuCursorState->cursorX;
@@ -2271,7 +2271,7 @@ char StatsMenu::ProcessButton(float* inputEvent /* src: GUESS (medium) */) {
                     moveX = inv * cursorOffsetX;
                     cursorOffsetY = cursorOffsetY * inv;
                 }
-                ((Struct_140978580_a0*)this)->unk2ED = 1;
+                ((Struct_140978580_a0*)this)->isCursorMoving = 1;
                 StatsMenu_HandleMovement((StatsMenu*)menuBase, moveX, cursorOffsetY);
             } else if (StatsMenu_GetAvailablePerkCount((StatsMenu*)menuBase) && sub_14097f8b0(menuBase)) {
                 BSStr_140978580 perkPromptText;
@@ -2293,21 +2293,21 @@ char StatsMenu::ProcessButton(float* inputEvent /* src: GUESS (medium) */) {
 
                 Struct_140978580_v45* memory = (Struct_140978580_v45*)MemoryManager_Allocate_0b9f0(0x18);
                 if (memory) {
-                    memory->unk08 = 0;
+                    memory->refCount = 0;
                     memory->unk00 = vtbl_1419803c0;
-                    memory->unk10 = menuBase;
+                    memory->menu = menuBase;
                 } else {
                     memory = nullptr;
                 }
 
                 Struct_140978580_v45* savedMemory = memory;
                 if (savedMemory) {
-                    _InterlockedIncrement((volatile long*)&savedMemory->unk08);
+                    _InterlockedIncrement((volatile long*)&savedMemory->refCount);
                 }
 
                 MessageBoxMenu_Create_62940((const char**)&perkPromptText, (char**)&savedMemory, false, 0x19, 0xA, arr2.alloc);
 
-                if (savedMemory && _InterlockedExchangeAdd((volatile long*)&savedMemory->unk08, -1) == 1) {
+                if (savedMemory && _InterlockedExchangeAdd((volatile long*)&savedMemory->refCount, -1) == 1) {
                     ((PolymorphicObject*)savedMemory)->DeletingDtor(1);
                 }
 
@@ -2324,7 +2324,7 @@ char StatsMenu::ProcessButton(float* inputEvent /* src: GUESS (medium) */) {
         }
 
         Struct_140978580_v48* selected = (Struct_140978580_v48*)sel.selected;
-        if (selected && _InterlockedExchangeAdd((volatile long*)&selected->unk20, -1) == 1) {
+        if (selected && _InterlockedExchangeAdd((volatile long*)&selected->refCount, -1) == 1) {
             ((PolymorphicObject*)selected)->DeletingDtor(1);
         }
     }

@@ -20,7 +20,7 @@ static_assert(sizeof(Struct_1410085a0_window) == 0x50, "Struct_1410085a0_window 
 namespace {
 // Struct_1410085a0_cube: the fields this code uses; src: SHAPE (class not known)
 struct Struct_1410085a0_cube {
-    void* unk00;                        // 00
+    void* texture;                        // 00  src: GUESS (low)
     void* unk08;                        // 08
     void* unk10;                        // 10
     unsigned int unk18;                 // 18
@@ -99,16 +99,16 @@ struct Struct_1410085a0_renderer {
     void* device;                        // 48
     void* context;                        // 50
     unsigned char _pad_58[0x18];
-    unsigned char unk70[0xA00];         // 70
-    unsigned char unkA70[0x1638];       // A70
-    unsigned char unk20A8[0x690];       // 20A8
+    unsigned char windows[0xA00];         // 70  src: GUESS (medium)
+    unsigned char renderTargets[0x1638];       // A70  src: GUESS (medium)
+    unsigned char depthStencils[0x690];       // 20A8  src: GUESS (medium)
     void* unk2738;                      // 2738
     unsigned char unk2740[0x30];        // 2740
     void* unk2770;                      // 2770
     unsigned char _pad_2778[0x8];
-    unsigned char unk2780[0x98];        // 2780
-    unsigned long long unk2818;         // 2818
-    unsigned long long unk2820;         // 2820
+    unsigned char cubeTargets[0x98];        // 2780  src: GUESS (low)
+    unsigned long long className;         // 2818  src: GUESS (medium)
+    unsigned long long instance;         // 2820  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410085a0_renderer) == 0x2828, "Struct_1410085a0_renderer layout");
 }
@@ -244,7 +244,7 @@ extern "C" BOOL __fastcall sub_1410085a0(Struct_1410085a0_renderer* renderer /* 
 
     // Per-slot release loop over 0x74 six-pointer records in the renderer.
     {
-        void** unkA70 = (void**)&renderer->unkA70;
+        void** unkA70 = (void**)&renderer->renderTargets;
         size_t remaining = 0x74;
         do {
             Opaque_1410085a0_v25* firstView = (Opaque_1410085a0_v25*)RECORD_OF(Struct_1410085a0_target, unk18, unkA70)->unk10;
@@ -273,7 +273,7 @@ extern "C" BOOL __fastcall sub_1410085a0(Struct_1410085a0_renderer* renderer /* 
 
     // Nested release over 0xC blocks of 0x13 pointers (8 sub-entries each).
     {
-        void** unk20A8 = (void**)&renderer->unk20A8;
+        void** unk20A8 = (void**)&renderer->depthStencils;
         size_t remaining = 0xC;
         do {
             Opaque_1410085a0_v32* depthTexture = (Opaque_1410085a0_v32*)RECORD_OF(Struct_1410085a0_depth, unk90, unk20A8)->unk00;
@@ -312,20 +312,20 @@ extern "C" BOOL __fastcall sub_1410085a0(Struct_1410085a0_renderer* renderer /* 
 
     // Three 4-pointer records; each is released and its fields zeroed.
     {
-        void** unk2780 = (void**)&renderer->unk2780;
+        void** unk2780 = (void**)&renderer->cubeTargets;
         size_t remaining = 3;
         do {
-            if (RECORD_OF(Struct_1410085a0_cube, unk08, unk2780)->unk00) {
+            if (RECORD_OF(Struct_1410085a0_cube, unk08, unk2780)->texture) {
                 Opaque_1410085a0_v38* lastView = (Opaque_1410085a0_v38*)RECORD_OF(Struct_1410085a0_cube, unk08, unk2780)->unk10;
                 if (lastView)
                     ReleaseObj(lastView);
                 if (*unk2780)
                     ReleaseObj(*unk2780);
-                ReleaseObj(RECORD_OF(Struct_1410085a0_cube, unk08, unk2780)->unk00);
+                ReleaseObj(RECORD_OF(Struct_1410085a0_cube, unk08, unk2780)->texture);
             }
             RECORD_OF(Struct_1410085a0_cube, unk08, unk2780)->unk10 = nullptr;
             *unk2780 = nullptr;
-            RECORD_OF(Struct_1410085a0_cube, unk08, unk2780)->unk00 = nullptr;
+            RECORD_OF(Struct_1410085a0_cube, unk08, unk2780)->texture = nullptr;
             ((Struct_1410085a0_v37*)unk2780)->unk10 = 0;
             unk2780 += 4;
             --remaining;
@@ -357,7 +357,7 @@ extern "C" BOOL __fastcall sub_1410085a0(Struct_1410085a0_renderer* renderer /* 
 
     // Eight-entry window table: release each object and destroy its HWND.
     {
-        void** unk70 = (void**)&renderer->unk70;
+        void** unk70 = (void**)&renderer->windows;
         size_t remaining = 0x20;
         do {
             if (*unk70) {
@@ -384,5 +384,5 @@ extern "C" BOOL __fastcall sub_1410085a0(Struct_1410085a0_renderer* renderer /* 
     }
     ReleaseObj(renderer->device);
 
-    return UnregisterClassA((LPCSTR)renderer->unk2818, (HINSTANCE)renderer->unk2820);
+    return UnregisterClassA((LPCSTR)renderer->className, (HINSTANCE)renderer->instance);
 }

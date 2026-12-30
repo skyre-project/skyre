@@ -91,7 +91,7 @@ namespace {
 // Struct_1407ea750_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407ea750_p {
     unsigned char _pad_0[0x1A];
-    unsigned char unk1A;  // 1A
+    unsigned char formType;  // 1A  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407ea750_p) == 0x1B, "Struct_1407ea750_p layout");
 }
@@ -100,7 +100,7 @@ namespace {
 // Struct_1407ea750_c40: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407ea750_c40 {
     unsigned char _pad_0[0x8C];
-    float unk8C;  // 8C
+    float coneSpread;  // 8C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1407ea750_c40) == 0x90, "Struct_1407ea750_c40 layout");
 }
@@ -112,10 +112,10 @@ namespace {
 // Struct_1407ea750_out: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1407ea750_out {
     unsigned char _pad_0[0x10];
-    float unk10;                        // 10
-    unsigned char unk14[0x8];           // 14
+    float hitFraction;                        // 10  src: GUESS (medium)
+    unsigned char shapeKeys[0x8];           // 14  src: GUESS (low)
     unsigned char _pad_1C[0x4];
-    unsigned int unk20;  // 20
+    unsigned int rootShapeKey;  // 20  src: GUESS (low)
     unsigned char _pad_24[0x1C];
     unsigned int unk40;  // 40
     unsigned char _pad_44[0xC];
@@ -127,19 +127,19 @@ static_assert(sizeof(Struct_1407ea750_out) == 0x58, "Struct_1407ea750_out layout
 namespace {
 // Struct_1407ea750_pick: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1407ea750_pick {
-    float unk00;                        // 00
-    float unk04;                        // 04
-    float unk08;                        // 08
-    unsigned int unk0C;                 // 0C
+    float fromX;                        // 00  src: GUESS (medium)
+    float fromY;                        // 04  src: GUESS (medium)
+    float fromZ;                        // 08  src: GUESS (medium)
+    unsigned int fromW;                 // 0C  src: GUESS (medium)
     unsigned char _pad_10[0x10];
     char unk20;  // 20
     unsigned char _pad_21[0x3];
     unsigned int filter;  // 24  src: GUESS (low)
     unsigned char _pad_28[0x78];
-    void* unkA0;                        // A0
+    void* startCollector;                        // A0  src: GUESS (low)
     void* unkA8;                        // A8
     void* unkB0;                        // B0
-    void* unkB8;                        // B8
+    void* collector;                        // B8  src: GUESS (medium)
     char unkC0;                         // C0
     unsigned char _pad_C1[0x7];
 };
@@ -416,12 +416,12 @@ char FlameProjectile::RunTargetPick() {
     Struct_1407ea750_out* out = (Struct_1407ea750_out*)(frame + kOut);  // src: GUESS (medium) hkpWorldRayCastOutput of the pick data
 
     pick->unk20 = 0;
-    *(unsigned int*)&out->unk10 = 0x3f800000u;
-    (*(uint64_t*)&out->unk14) = 0xFFFFFFFFFFFFFFFFULL;
+    *(unsigned int*)&out->hitFraction = 0x3f800000u;
+    (*(uint64_t*)&out->shapeKeys) = 0xFFFFFFFFFFFFFFFFULL;
     out->unk40 = 0;
-    out->unk20 = 0xFFFFFFFFu;
+    out->rootShapeKey = 0xFFFFFFFFu;
     out->unk50 = 0;
-    pick->unkA0 = nullptr;
+    pick->startCollector = nullptr;
     pick->unkC0 = 0;
 
     float dir[3] = {0.0f, 0.0f, 0.0f};  // src: GUESS (medium) view/aim direction
@@ -434,7 +434,7 @@ char FlameProjectile::RunTargetPick() {
     unsigned handle = this->shooter;  // src: GUESS (medium) handle into the pointer manager
     BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&handle, &refGuard.p);
     Actor* actor = nullptr;  // src: GUESS (medium) hit actor, only when refGuard.p is an actor
-    if (refGuard.p && ((Struct_1407ea750_p*)refGuard.p)->unk1A == 0x3E)
+    if (refGuard.p && ((Struct_1407ea750_p*)refGuard.p)->formType == 0x3E)
         actor = (Actor*)refGuard.p;
 
     MovementUtils_ComputeDirectionFromEulerAngles((long long)(&this->data.angle), dir, 0.0f);
@@ -467,10 +467,10 @@ char FlameProjectile::RunTargetPick() {
     Struct_1407ea750* targetHolder = this->unk118;
     if (targetHolder) {
         Opaque_1407ea750_p10* targetPick = (Opaque_1407ea750_p10*)targetHolder->unk10;
-        void* cur = pick->unkA0;  // src: GUESS (low)
+        void* cur = pick->startCollector;  // src: GUESS (low)
         if (targetPick)
             cur = targetPick;
-        pick->unkA0 = cur;
+        pick->startCollector = cur;
     }
 
     float targets[12];  // src: GUESS (medium) 3 spread targets + end point
@@ -486,7 +486,7 @@ char FlameProjectile::RunTargetPick() {
     }
     unsigned rnd = BSRandom_UnsignedInt(g_MersenneTwister, 0xFFFFFFFFu);  // src: GUESS (medium) random value
     Struct_1407ea750_c40* projectileData = (Struct_1407ea750_c40*)this->data.objectReference;
-    float f8c = projectileData->unk8C;  // src: GUESS (low)
+    float f8c = projectileData->coneSpread;  // src: GUESS (low)
     float f1e4 = this->coneAngle;  // src: GUESS (low)
     float pitchAngle = this->data.angle.x;  // src: GUESS (low)
     float rndScaled = (float)(unsigned long long)rnd * kFloat_1p462918em9;  // mov eax,eax; cvtsi2ss xmm0,rax
@@ -500,10 +500,10 @@ char FlameProjectile::RunTargetPick() {
 
     pick->filter = filter;
     float scale = kFloat_0p0142875;  // src: GUESS (low) havok unit scale
-    pick->unk00 = origin[0] * scale;
-    pick->unk04 = origin[1] * scale;
-    pick->unk08 = origin[2] * scale;
-    pick->unk0C = 0;
+    pick->fromX = origin[0] * scale;
+    pick->fromY = origin[1] * scale;
+    pick->fromZ = origin[2] * scale;
+    pick->fromW = 0;
 
     float minDist = maxRange;  // src: GUESS (medium) shortest hit distance so far
     float maxDistArg = kFloat_Max;  // src: GUESS (low)
@@ -517,7 +517,7 @@ char FlameProjectile::RunTargetPick() {
         ray[3] = 0.0f;
 
         CollectorScope collector(frame + kColl);
-        pick->unkB8 = frame + kColl;
+        pick->collector = frame + kColl;
         pick->unkB0 = nullptr;
         pick->unkA8 = nullptr;
 
@@ -528,7 +528,7 @@ char FlameProjectile::RunTargetPick() {
             float vy = ray[1] * invScale;
             float vz = ray[2] * invScale;
             float lenSq = vy * vy + vx * vx + vz * vz;
-            float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(lenSq))) * out->unk10;
+            float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(lenSq))) * out->hitFraction;
             minDist = _mm_cvtss_f32(_mm_min_ss(_mm_set_ss(dist), _mm_set_ss(minDist)));
         }
     }

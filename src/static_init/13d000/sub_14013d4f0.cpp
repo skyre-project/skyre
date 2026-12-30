@@ -5,7 +5,7 @@ namespace {
 // Struct_14013d4f0_p_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14013d4f0_p_2 {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
+    unsigned char items[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_14013d4f0_p_2) == 0x30, "Struct_14013d4f0_p_2 layout");
 }
@@ -46,7 +46,7 @@ struct Struct_14013d4f0_dst {
     float unk1C;                        // 1C
     float unk20;                        // 20
     int unk24;                          // 24
-    unsigned char unk28[0x18];          // 28  src: SHAPE (embedded object: address only)
+    unsigned char items[0x18];          // 28  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char unk40;                // 40
     unsigned char _pad_41[0x7];
     unsigned long long unk48;           // 48
@@ -88,7 +88,7 @@ extern "C" void sub_14013d4f0(void* ctxRoot /* src: GUESS (medium) */, char* fir
                 dst->unk1C = p->unk1C;
                 dst->unk20 = p->unk20;
                 dst->unk24 = p->unk24;
-                std_vector_T8_ctor((Vec8*)&dst->unk28, (Vec8*)((Struct_14013d4f0_p_2*)p)->unk28);
+                std_vector_T8_ctor((Vec8*)&dst->items, (Vec8*)((Struct_14013d4f0_p_2*)p)->items);
                 dst->unk40 = p->unk40;
                 dst->unk48 = p->unk48;
                 dst->unk50 = p->unk50;

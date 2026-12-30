@@ -51,7 +51,7 @@ namespace {
 // Struct_141612560_contentBase: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141612560_contentBase {
     Struct_141612560_unk00_2* unk00;    // 00
-    char unk08;                         // 08
+    char visible;                         // 08  src: GUESS (low) (field of MissingContent)
     unsigned char _pad_9[0x7];
 };
 static_assert(sizeof(Struct_141612560_contentBase) == 0x10, "Struct_141612560_contentBase layout");
@@ -62,7 +62,7 @@ namespace {
 struct Struct_141612560_widget {
     Struct_141612560_unk00_3* unk00;  // 00
     unsigned char _pad_8[0xA8];
-    void* unkB0;  // B0
+    void* imageSlot;  // B0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141612560_widget) == 0xB8, "Struct_141612560_widget layout");
 }
@@ -72,8 +72,8 @@ namespace {
 struct Struct_141612560_self {
     Struct_141612560_unk00* unk00;  // 00
     unsigned char _pad_8[0x4];
-    unsigned char unk0C[0x8];           // 0C
-    unsigned int unk14;                 // 14
+    unsigned char origin[0x8];           // 0C  src: GUESS (low)
+    unsigned int right;                 // 14  src: GUESS (low)
     float scale;                        // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
     void* unk20;  // 20
@@ -81,7 +81,7 @@ struct Struct_141612560_self {
     unsigned int unk50;  // 50
     unsigned char _pad_54[0x4];
     void* panel;                        // 58  src: GUESS (low)
-    void* unk60;                        // 60
+    void* parent;                        // 60  src: GUESS (medium)
     unsigned char _pad_68[0x30];
     unsigned int unk98;  // 98
     unsigned char _pad_9C[0x4];
@@ -213,10 +213,10 @@ struct MissingContent : Base110 {
 
 extern "C" void sub_141612560(Struct_141612560_self* self /* src: GUESS (medium) */, MenuPageHost* parent /* src: GUESS (medium) */) {
     self->unk20 = g_MenuManager_UpdateViewportLayout_vector_4;
-    self->unk60 = parent;
+    self->parent = parent;
     float scale = (g_MenuManager_UpdateViewportLayout_float + kFloat_1_copy10) * kFloat_2160;  // src: GUESS (medium)
-    (*(uint64_t*)&self->unk0C) = 0;
-    self->unk14 = 0x45700000;
+    (*(uint64_t*)&self->origin) = 0;
+    self->right = 0x45700000;
     self->scale = scale;
     self->unk50 = 0xA;
 
@@ -231,7 +231,7 @@ extern "C" void sub_141612560(Struct_141612560_self* self /* src: GUESS (medium)
 
     Struct_141612560_contentBase* contentBase = (Struct_141612560_contentBase*)self->contentBase;  // src: GUESS (medium)
     if ((void**)contentBase->unk00 == vtbl_141b5ba50) {
-        contentBase->unk08 = 0;
+        contentBase->visible = 0;
     } else {
         (*(void (**)(char*, unsigned))(contentBase->unk00)->unk28)((char*)contentBase, 0);
     }
@@ -255,7 +255,7 @@ extern "C" void sub_141612560(Struct_141612560_self* self /* src: GUESS (medium)
         found = cursor->data;
     }
 found_done:
-    widget->unkB0 = found;
+    widget->imageSlot = found;
     float w = kFloat_50;  // src: GUESS (low)
     float h = w;
     if (found) {

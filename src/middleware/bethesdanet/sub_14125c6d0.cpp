@@ -9,14 +9,14 @@ namespace {
 struct Struct_14125c6d0_d {
     unsigned int unk00;                 // 00
     unsigned int unk04;                 // 04
-    unsigned char unk08[0x10];          // 08  src: SHAPE (embedded object: address only)
-    void* unk18;                        // 18
-    unsigned int unk20;                 // 20
+    unsigned char firstText[0x10];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    void* secondText;                        // 18  src: GUESS (low)
+    unsigned int secondLength;                 // 20  src: GUESS (low)
     unsigned char _pad_24[0x4];
-    void* unk28;                        // 28
-    unsigned int unk30;                 // 30
+    void* thirdText;                        // 28  src: GUESS (low)
+    unsigned int thirdLength;                 // 30  src: GUESS (low)
     unsigned char _pad_34[0x4];
-    void* unk38;  // 38
+    void* ownedResource;  // 38  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14125c6d0_d) == 0x40, "Struct_14125c6d0_d layout");
 }
@@ -24,8 +24,8 @@ static_assert(sizeof(Struct_14125c6d0_d) == 0x40, "Struct_14125c6d0_d layout");
 namespace {
 // Struct_14125c6d0_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14125c6d0_p {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* buffer;                        // 00  src: GUESS (medium)
+    unsigned int length;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_14125c6d0_p) == 0x10, "Struct_14125c6d0_p layout");
@@ -36,13 +36,13 @@ namespace {
 struct Struct_14125c6d0_s {
     unsigned int unk00;                 // 00
     unsigned int unk04;                 // 04
-    char* unk08;                        // 08
+    char* firstText;                        // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    void* unk18;  // 18
+    void* secondText;  // 18  src: GUESS (low)
     unsigned char _pad_20[0x8];
-    void* unk28;  // 28
+    void* thirdText;  // 28  src: GUESS (low)
     unsigned char _pad_30[0x8];
-    void* unk38;  // 38
+    void* ownedResource;  // 38  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14125c6d0_s) == 0x40, "Struct_14125c6d0_s layout");
 }
@@ -55,28 +55,28 @@ extern "C" void* sub_14125c6d0(void* self, Struct_14125c6d0_s* s) {
     Struct_14125c6d0_d* d = (Struct_14125c6d0_d*)self;
     d->unk00 = s->unk00;
     d->unk04 = s->unk04;
-    Struct_14125c6d0_p* p = (Struct_14125c6d0_p*)&d->unk08;
-    p->unk00 = 0;
-    p->unk08 = 0;
-    char* v = s->unk08;
+    Struct_14125c6d0_p* p = (Struct_14125c6d0_p*)&d->firstText;
+    p->buffer = 0;
+    p->length = 0;
+    char* v = s->firstText;
     char* r = str_Empty_19;
     if (v)
         r = v;
     BSString_Set_0d710((BSStr*)p, r, 0);
-    d->unk18 = 0;
-    d->unk20 = 0;
+    d->secondText = 0;
+    d->secondLength = 0;
     char* unk18 = str_Empty_19;
-    if (s->unk18)
-        unk18 = (char*)s->unk18;
-    BSString_Set_0d710((BSStr*)&d->unk18, unk18, 0);
-    d->unk28 = 0;
-    d->unk30 = 0;
+    if (s->secondText)
+        unk18 = (char*)s->secondText;
+    BSString_Set_0d710((BSStr*)&d->secondText, unk18, 0);
+    d->thirdText = 0;
+    d->thirdLength = 0;
     char* unk28 = str_Empty_19;
-    if (s->unk28)
-        unk28 = (char*)s->unk28;
-    BSString_Set_0d710((BSStr*)&d->unk28, unk28, 0);
-    void* unk38 = s->unk38;
-    s->unk38 = 0;
-    d->unk38 = unk38;
+    if (s->thirdText)
+        unk28 = (char*)s->thirdText;
+    BSString_Set_0d710((BSStr*)&d->thirdText, unk28, 0);
+    void* unk38 = s->ownedResource;
+    s->ownedResource = 0;
+    d->ownedResource = unk38;
     return self;
 }

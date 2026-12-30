@@ -91,16 +91,16 @@ namespace {
 // Struct_140d388f0_a1: the fields this code uses; src: SHAPE (30 accesses, class not known)
 struct Struct_140d388f0_a1 {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x38];  // +18
-    float unk50;  // 50
+    unsigned char logBase[0x38];  // +18  src: GUESS (low)
+    float alpha;  // 50  src: GUESS (medium)
     unsigned char _pad_54[0x7C];
-    char* unkD0;                        // D0
-    char* unkD8;                        // D8
+    char* nameHandle;                        // D0  src: GUESS (medium)
+    char* geomData;                        // D8  src: GUESS (medium)
     unsigned char _pad_E0[0x8];
-    unsigned int unkE8;                 // E8
+    unsigned int stateFlags;                 // E8  src: GUESS (low)
     unsigned short unkEC;               // EC
     unsigned char _pad_EE[0xA];
-    char* unkF8;  // F8
+    char* filters;  // F8  src: GUESS (medium)
 };
 }
 
@@ -108,9 +108,9 @@ namespace {
 // Struct_140d388f0_xD8: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_140d388f0_xD8 {
     unsigned char _pad_0[0x8];
-    double unk08;                       // 08
-    double unk10;                       // 10
-    double unk18;                       // 18
+    double xScale;                       // 08  src: GUESS (medium)
+    double yScale;                       // 10  src: GUESS (medium)
+    double rotation;                       // 18  src: GUESS (medium)
 };
 }
 
@@ -118,9 +118,9 @@ namespace {
 // Struct_140d388f0_140d388f0: the fields this code uses; src: SHAPE (4 accesses, class not known)
 struct Struct_140d388f0_140d388f0 {
     unsigned char _pad_0[0x8];
-    double unk08;                       // 08
-    double unk10;                       // 10
-    double unk18;                       // 18
+    double xScale;                       // 08  src: GUESS (medium)
+    double yScale;                       // 10  src: GUESS (medium)
+    double rotation;                       // 18  src: GUESS (medium)
 };
 }
 
@@ -128,7 +128,7 @@ namespace {
 // Struct_140d388f0_a1_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140d388f0_a1_b {
     unsigned char _pad_0[0xF0];
-    char* unkF0;  // F0
+    char* globalContext;  // F0  src: GUESS (medium)
 };
 }
 
@@ -136,7 +136,7 @@ namespace {
 // Struct_140d388f0_g2: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140d388f0_g2 {
     unsigned char _pad_0[0x8];
-    double unk08;  // 08
+    double xScale;  // 08  src: GUESS (medium)
 };
 }
 
@@ -144,7 +144,7 @@ namespace {
 // Struct_140d388f0_140d388f0_3: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140d388f0_140d388f0_3 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 }
 
@@ -152,7 +152,7 @@ namespace {
 // Struct_140d388f0_ret: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140d388f0_ret {
     unsigned char _pad_0[0x25E0];
-    unsigned int unk25E0;  // 25E0
+    unsigned int movieFlags;  // 25E0  src: GUESS (low)
 };
 }
 
@@ -160,7 +160,7 @@ namespace {
 // Struct_140d388f0_a2: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140d388f0_a2 {
     unsigned char _pad_0[0xF0];
-    char* unkF0;  // F0
+    char* globalContext;  // F0  src: GUESS (medium)
 };
 }
 
@@ -168,8 +168,8 @@ namespace {
 // Struct_140d388f0_f: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d388f0_f {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x48];          // 20  src: SHAPE (embedded object: address only)
-    unsigned char unk68[0x8];           // 68  src: SHAPE (embedded object: address only)
+    unsigned char objectInterface[0x48];          // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char filterDesc[0x8];           // 68  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d388f0_f) == 0x70, "Struct_140d388f0_f layout");
 }
@@ -179,10 +179,10 @@ namespace {
 struct Struct_140d388f0_o {
     void* unk00;  // 00
     unsigned char _pad_8[0x18];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char objectInterface[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_28[0x48];
-    char* unk70;                        // 70
-    int unk78;                          // 78
+    char* elements;                        // 70  src: GUESS (medium)
+    int elementCount;                          // 78  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d388f0_o) == 0x80, "Struct_140d388f0_o layout");
 }
@@ -191,7 +191,7 @@ namespace {
 // Struct_140d388f0_nm: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d388f0_nm {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* name;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d388f0_nm) == 0x18, "Struct_140d388f0_nm layout");
 }
@@ -335,7 +335,7 @@ char setSize(char* a1, char* a3, char* env, bool height) {
 extern "C" char sub_140d388f0(char* character /* src: GUESS (medium) */, int propNum /* src: GUESS (medium) */, char* val /* src: GUESS (low) */, char flag /* src: GUESS (low) */) {
     i64 idx = propNum;
     if (flag && (u32)propNum > 0x15) {
-        GFxLogBase_GFxCharacter_LogScriptError((char*)&((Struct_140d388f0_a1*)character)->unk18[0], "Invalid SetProperty request, property number %d\n", propNum);
+        GFxLogBase_GFxCharacter_LogScriptError((char*)&((Struct_140d388f0_a1*)character)->logBase[0], "Invalid SetProperty request, property number %d\n", propNum);
         return 0;
     }
     if (propNum == -1 || propNum > 0x1F) return 0;
@@ -351,7 +351,7 @@ extern "C" char sub_140d388f0(char* character /* src: GUESS (medium) */, int pro
         vcall40(character);
         alignas(16) float m[6];
         thisMatrix(character, m);
-        int* pos = *(int**)&((Struct_140d388f0_a1*)character)->unkD8;
+        int* pos = *(int**)&((Struct_140d388f0_a1*)character)->geomData;
         pos[idx] = crt_floor(d * 20.0);
         m[idx == 0 ? 2 : 5] = F<int*>(character, 0xD8)[idx];
         if (!GMatrix2D_IsValid(m)) return 1;
@@ -368,28 +368,28 @@ extern "C" char sub_140d388f0(char* character /* src: GUESS (medium) */, int pro
         cacheMatrix(character, m);
         if (idx == 2) {
             double sx = GMatrix2D_GetXScale(m);
-            ((Struct_140d388f0_xD8*)(((Struct_140d388f0_a1*)character)->unkD8))->unk08 = d;
+            ((Struct_140d388f0_xD8*)(((Struct_140d388f0_a1*)character)->geomData))->xScale = d;
             if (sx == 0.0 || d > 1.0e16) {
                 sx = 1.0;
                 d = 0.0;
             }
-            char* g = ((Struct_140d388f0_a1*)character)->unkD8;
-            double rr = ((Struct_140d388f0_140d388f0*)g)->unk18 * kPi / 180.0;
+            char* g = ((Struct_140d388f0_a1*)character)->geomData;
+            double rr = ((Struct_140d388f0_140d388f0*)g)->rotation * kPi / 180.0;
             double syv = GMatrix2D_GetYScale(m) * 100.0;
             double rt = GMatrix2D_GetRotation(m);
-            GFxASCharacter_MatrixScaleAndRotate2x2(m, d / (sx * 100.0), ((Struct_140d388f0_140d388f0*)g)->unk10 / syv, rr - rt);
+            GFxASCharacter_MatrixScaleAndRotate2x2(m, d / (sx * 100.0), ((Struct_140d388f0_140d388f0*)g)->yScale / syv, rr - rt);
         } else {
             double sy = GMatrix2D_GetYScale(m);
-            ((Struct_140d388f0_xD8*)(((Struct_140d388f0_a1*)character)->unkD8))->unk10 = d;
+            ((Struct_140d388f0_xD8*)(((Struct_140d388f0_a1*)character)->geomData))->yScale = d;
             if (sy == 0.0 || d > 1.0e16) {
                 sy = 1.0;
                 d = 0.0;
             }
-            char* g = ((Struct_140d388f0_a1*)character)->unkD8;
-            double rr = ((Struct_140d388f0_140d388f0*)g)->unk18 * kPi / 180.0;
+            char* g = ((Struct_140d388f0_a1*)character)->geomData;
+            double rr = ((Struct_140d388f0_140d388f0*)g)->rotation * kPi / 180.0;
             double sxv = GMatrix2D_GetXScale(m) * 100.0;
             double rt = GMatrix2D_GetRotation(m);
-            GFxASCharacter_MatrixScaleAndRotate2x2(m, (float)(((Struct_140d388f0_140d388f0*)g)->unk08 / sxv), (float)(d / (sy * 100.0)), (float)(rr - rt));
+            GFxASCharacter_MatrixScaleAndRotate2x2(m, (float)(((Struct_140d388f0_140d388f0*)g)->xScale / sxv), (float)(d / (sy * 100.0)), (float)(rr - rt));
         }
         if (!GMatrix2D_IsValid(m)) return 1;
         commitMatrix(character, m);
@@ -404,19 +404,19 @@ extern "C" char sub_140d388f0(char* character /* src: GUESS (medium) */, int pro
     case 0x14:
     case 0x15:
     case 0x16: {  // read-only
-        Struct_140d388f0_nm* nm = (Struct_140d388f0_nm*)((Struct_140d388f0_a1*)character)->unkD0;
+        Struct_140d388f0_nm* nm = (Struct_140d388f0_nm*)((Struct_140d388f0_a1*)character)->nameHandle;
         if (!nm) {
             nm = (Struct_140d388f0_nm*)GFxASCharacter_CreateCharacterHandle(character);
-            if (!nm) nm = (Struct_140d388f0_nm*)((Struct_140d388f0_a1_b*)(((char* (*)(char*))vfn(character, 0xD8))(character)))->unkF0;
+            if (!nm) nm = (Struct_140d388f0_nm*)((Struct_140d388f0_a1_b*)(((char* (*)(char*))vfn(character, 0xD8))(character)))->globalContext;
         }
-        GASEnvironment_LogScriptWarning(env, "Attempt to write read-only property %s.%s, ignored\n", *(const char**)nm->unk10,
+        GASEnvironment_LogScriptWarning(env, "Attempt to write read-only property %s.%s, ignored\n", *(const char**)nm->name,
                                         F<const char*>(GFxASCharacter_MemberTable, 0x10 * idx));
         return 1;
     }
     case 6: {  // _alpha
         double d = GASValue_ToNumber(val, env);
         if (unsetOrNan(val, d)) return 1;
-        ((Struct_140d388f0_a1*)character)->unk50 = d / 100.0;
+        ((Struct_140d388f0_a1*)character)->alpha = d / 100.0;
         ((void (*)(char*))vfn(character, 8))(character);
         vcall40(character);
         return 1;
@@ -440,15 +440,15 @@ extern "C" char sub_140d388f0(char* character /* src: GUESS (medium) */, int pro
             rv = r + -360.0;
         else if (-180.0 > r)
             rv = r + 360.0;
-        ((Struct_140d388f0_xD8*)(((Struct_140d388f0_a1*)character)->unkD8))->unk18 = rv;
+        ((Struct_140d388f0_xD8*)(((Struct_140d388f0_a1*)character)->geomData))->rotation = rv;
         alignas(16) float m[6];
         cacheMatrix(character, m);
         double rt = GMatrix2D_GetRotation(m);
-        char* g1 = ((Struct_140d388f0_a1*)character)->unkD8;
+        char* g1 = ((Struct_140d388f0_a1*)character)->geomData;
         double syv = GMatrix2D_GetYScale(m) * 100.0;
-        char* g2 = ((Struct_140d388f0_a1*)character)->unkD8;
+        char* g2 = ((Struct_140d388f0_a1*)character)->geomData;
         double sx = GMatrix2D_GetXScale(m);
-        GFxASCharacter_MatrixScaleAndRotate2x2(m, ((Struct_140d388f0_g2*)g2)->unk08 / (sx * 100.0), F<double>(g1, 0x10) / syv,
+        GFxASCharacter_MatrixScaleAndRotate2x2(m, ((Struct_140d388f0_g2*)g2)->xScale / (sx * 100.0), F<double>(g1, 0x10) / syv,
                                                rv * kPi / 180.0 - rt);
         if (!GMatrix2D_IsValid(m)) return 1;
         commitMatrix(character, m);
@@ -458,7 +458,7 @@ extern "C" char sub_140d388f0(char* character /* src: GUESS (medium) */, int pro
         char* s;
         GASValue_ToStringImpl(val, &s, env, -1, 0);
         ((void (*)(char*, char**))vfn(character, 0x50))(character, &s);
-        if (--((Struct_140d388f0_140d388f0_3*)s)->unk10 == 0) GASStringNode_ReleaseNode(s);
+        if (--((Struct_140d388f0_140d388f0_3*)s)->refCount == 0) GASStringNode_ReleaseNode(s);
         return 1;
     }
     case 0x10:
@@ -467,15 +467,15 @@ extern "C" char sub_140d388f0(char* character /* src: GUESS (medium) */, int pro
         return 1;
     case 0x11: {  // _focusrect
         if (!*val || *val == 0xA) {
-            *(u32*)&((Struct_140d388f0_a1*)character)->unkE8 &= 0xFFFFFE7Fu;
+            *(u32*)&((Struct_140d388f0_a1*)character)->stateFlags &= 0xFFFFFE7Fu;
         } else {
             char* e2 = vcallE0(character);
             bool b = GASValue_ToBool(val, e2);
-            u32 v = (*(u32*)&((Struct_140d388f0_a1*)character)->unkE8 & 0xFFFFFE7Fu) | 0x100;
-            if (b) v = *(u32*)&((Struct_140d388f0_a1*)character)->unkE8 | 0x180;
-            *(u32*)&((Struct_140d388f0_a1*)character)->unkE8 = v;
+            u32 v = (*(u32*)&((Struct_140d388f0_a1*)character)->stateFlags & 0xFFFFFE7Fu) | 0x100;
+            if (b) v = *(u32*)&((Struct_140d388f0_a1*)character)->stateFlags | 0x180;
+            *(u32*)&((Struct_140d388f0_a1*)character)->stateFlags = v;
         }
-        *(u32*)&((Struct_140d388f0_ret*)(vcallA8(character)))->unk25E0 |= 0x400u;
+        *(u32*)&((Struct_140d388f0_ret*)(vcallA8(character)))->movieFlags |= 0x400u;
         return 1;
     }
     case 0x17: {  // _quality
@@ -519,31 +519,31 @@ extern "C" char sub_140d388f0(char* character /* src: GUESS (medium) */, int pro
             void* h = *(void**)GMemory_pGlobalHeap;
             ((void (*)(void*, void*))vfn(h, 0x60))(h, (void*)node);
         }
-        if (--((Struct_140d388f0_140d388f0_3*)s)->unk10 == 0) GASStringNode_ReleaseNode(s);
+        if (--((Struct_140d388f0_140d388f0_3*)s)->refCount == 0) GASStringNode_ReleaseNode(s);
         return 1;
     }
     case 0x19: {  // filters
         Struct_140d388f0_o* o = (Struct_140d388f0_o*)GASValue_ToObject(val, env);
         if (!o) return 1;
-        u64 key = GASGlobalContext_GetPrototype(((Struct_140d388f0_a2*)env)->unkF0, 2);
-        if (!((u8(*)(char*, char*, u64, u8))vfn(&o->unk20, 0x90))((char*)&o->unk20, env, key, 1)) return 1;
-        char* fs = ((Struct_140d388f0_a1*)character)->unkF8;
+        u64 key = GASGlobalContext_GetPrototype(((Struct_140d388f0_a2*)env)->globalContext, 2);
+        if (!((u8(*)(char*, char*, u64, u8))vfn(&o->objectInterface, 0x90))((char*)&o->objectInterface, env, key, 1)) return 1;
+        char* fs = ((Struct_140d388f0_a1*)character)->filters;
         u64 arr[3];  // rbp-0xb8: data, size, cap
         arr[0] = 0;
         arr[1] = 0;
         arr[2] = 0;
         bool had = fs && F<u8>(fs, 0x18);
-        if (o->unk78 > 0) {
+        if (o->elementCount > 0) {
             i64 off = 0;
             int i = 0;
             do {
-                char* e = F<char*>(o->unk70, off);
+                char* e = F<char*>(o->elements, off);
                 if (e) {
                     Struct_140d388f0_f* f = (Struct_140d388f0_f*)GASValue_ToObject(e, env);
                     if (f) {
-                        u64 k2 = GASGlobalContext_GetPrototype(((Struct_140d388f0_a2*)env)->unkF0, 0x25);
-                        if (((u8(*)(char*, char*, u64, u8))vfn(&f->unk20, 0x90))((char*)&f->unk20, env, k2, 1))
-                            GArray_GFxFilterDesc_PushBack(arr, (char*)&f->unk68);
+                        u64 k2 = GASGlobalContext_GetPrototype(((Struct_140d388f0_a2*)env)->globalContext, 0x25);
+                        if (((u8(*)(char*, char*, u64, u8))vfn(&f->objectInterface, 0x90))((char*)&f->objectInterface, env, k2, 1))
+                            GArray_GFxFilterDesc_PushBack(arr, (char*)&f->filterDesc);
                     }
                 }
                 ++i;
@@ -554,7 +554,7 @@ extern "C" char sub_140d388f0(char* character /* src: GUESS (medium) */, int pro
         u64* p = GArray_GFxFilterDesc_ctor(tmp, arr);
         ((void (*)(char*, u64*))vfn(character, 0x60))(character, p);
         if (arr[1] || had) {
-            *(u32*)&((Struct_140d388f0_ret*)(vcallA8(character)))->unk25E0 |= 0x400u;
+            *(u32*)&((Struct_140d388f0_ret*)(vcallA8(character)))->movieFlags |= 0x400u;
             vcall40(character);
         }
         void* h = *(void**)GMemory_pGlobalHeap;
@@ -563,27 +563,27 @@ extern "C" char sub_140d388f0(char* character /* src: GUESS (medium) */, int pro
     }
     case 0x1A: {
         bool b = GASValue_ToBool(val, env);
-        u32 v = *(u32*)&((Struct_140d388f0_a1*)character)->unkE8 & 0xFFFFFFEFu;
-        if (b) v = *(u32*)&((Struct_140d388f0_a1*)character)->unkE8 | 0x10;
-        *(u32*)&((Struct_140d388f0_a1*)character)->unkE8 = v;
+        u32 v = *(u32*)&((Struct_140d388f0_a1*)character)->stateFlags & 0xFFFFFFEFu;
+        if (b) v = *(u32*)&((Struct_140d388f0_a1*)character)->stateFlags | 0x10;
+        *(u32*)&((Struct_140d388f0_a1*)character)->stateFlags = v;
         return 1;
     }
     case 0x1B: {
         bool b = GASValue_ToBool(val, env);
-        u32 v = *(u32*)&((Struct_140d388f0_a1*)character)->unkE8 & 0xFFFFDFFFu;
-        if (b) v = *(u32*)&((Struct_140d388f0_a1*)character)->unkE8 | 0x2000;
-        *(u32*)&((Struct_140d388f0_a1*)character)->unkE8 = v;
+        u32 v = *(u32*)&((Struct_140d388f0_a1*)character)->stateFlags & 0xFFFFDFFFu;
+        if (b) v = *(u32*)&((Struct_140d388f0_a1*)character)->stateFlags | 0x2000;
+        *(u32*)&((Struct_140d388f0_a1*)character)->stateFlags = v;
         return 1;
     }
     case 0x1D: {
         if (!*val || *val == 0xA) {
-            *(u32*)&((Struct_140d388f0_a1*)character)->unkE8 &= 0xFFFFFF9Fu;
+            *(u32*)&((Struct_140d388f0_a1*)character)->stateFlags &= 0xFFFFFF9Fu;
             return 1;
         }
         char* e2 = vcallE0(character);
         bool b = GASValue_ToBool(val, e2);
-        u32 v = *(u32*)&((Struct_140d388f0_a1*)character)->unkE8;
-        *(u32*)&((Struct_140d388f0_a1*)character)->unkE8 = b ? (v | 0x60) : ((v & 0xFFFFFFDFu) | 0x40);
+        u32 v = *(u32*)&((Struct_140d388f0_a1*)character)->stateFlags;
+        *(u32*)&((Struct_140d388f0_a1*)character)->stateFlags = b ? (v | 0x60) : ((v & 0xFFFFFFDFu) | 0x40);
         return 1;
     }
     case 0x1E: {
@@ -593,13 +593,13 @@ extern "C" char sub_140d388f0(char* character /* src: GUESS (medium) */, int pro
     }
     case 0x1F: {
         if (!*val || *val == 0xA) {
-            *(u32*)&((Struct_140d388f0_a1*)character)->unkE8 &= 0xFFFFF9FFu;
+            *(u32*)&((Struct_140d388f0_a1*)character)->stateFlags &= 0xFFFFF9FFu;
             return 1;
         }
         char* e2 = vcallE0(character);
         bool b = GASValue_ToBool(val, e2);
-        u32 v = (*(u32*)&((Struct_140d388f0_a1*)character)->unkE8 & 0xFFFFF9FFu) | 0x400;
-        if (b) v = *(u32*)&((Struct_140d388f0_a1*)character)->unkE8 | 0x600;
+        u32 v = (*(u32*)&((Struct_140d388f0_a1*)character)->stateFlags & 0xFFFFF9FFu) | 0x400;
+        if (b) v = *(u32*)&((Struct_140d388f0_a1*)character)->stateFlags | 0x600;
         F<u32>(character, 0xE8) = v;
         return 1;
     }

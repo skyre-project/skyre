@@ -11,8 +11,8 @@ namespace {
 // Struct_1408176a0_base: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408176a0_base {
     unsigned int resolved;                 // 00  src: GUESS (low)
-    int unk04;                          // 04
-    float unk08;                        // 08
+    int detectionLevel;                          // 04  src: GUESS (low)
+    float stealthPoints;                        // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     float unk10;                        // 10
     float unk14;                        // 14
@@ -114,8 +114,8 @@ unsigned* CombatTarget::Construct_1408176a0(TESObjectREFR* ref /* src: GUESS (me
     unsigned* out /* src: GUESS (medium) */ = (unsigned*)this;
     Struct_1408176a0_base* base = (Struct_1408176a0_base*)out;  // src: GUESS (medium)
     base->resolved = 0;
-    base->unk04 = 0xFFFFFC18;
-    base->unk08 = fCombatStealthPointMax - kFloat_1_copy10;
+    base->detectionLevel = 0xFFFFFC18;
+    base->stealthPoints = fCombatStealthPointMax - kFloat_1_copy10;
     base->unk10 = NiPoint3_ZERO;
     base->unk14 = g_HighProcessData_ctor_float;
     base->unk18 = g_HighProcessData_ctor_float_2;

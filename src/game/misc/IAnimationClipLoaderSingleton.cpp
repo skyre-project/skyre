@@ -11,7 +11,7 @@ namespace {
 // Struct_140be7170_members: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140be7170_members {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char entryCount[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140be7170_members) == 0x18, "Struct_140be7170_members layout");
 }
@@ -20,20 +20,20 @@ namespace {
 // Struct_140be7170_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140be7170_this {
     unsigned char _pad_0[0xC];
-    unsigned char unk0C[0x8];           // 0C  src: SHAPE (embedded object: address only)
-    unsigned char unk14[0xC];           // 14  src: SHAPE (embedded object: address only)
-    unsigned long long unk20;           // 20
+    unsigned char lockA[0x8];           // 0C  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of AnimationFileManagerSingleton)
+    unsigned char lockB[0xC];           // 14  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of AnimationFileManagerSingleton)
+    unsigned long long currentAnimation;           // 20  src: GUESS (low) (field of AnimationFileManagerSingleton)
     unsigned long long unk28;           // 28
     unsigned int unk30;                 // 30
     unsigned short unk34;               // 34
     unsigned char _pad_36[0x2];
-    unsigned char unk38[0x18];          // 38  src: SHAPE (embedded object: address only)
-    unsigned char unk50[0x10];          // 50  src: SHAPE (embedded object: address only)
+    unsigned char queuedAnimations[0x18];          // 38  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of AnimationFileManagerSingleton)
+    unsigned char loadedAnimations[0x10];          // 50  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of AnimationFileManagerSingleton)
     unsigned char unk60[0x8];           // 60  src: SHAPE (embedded object: address only)
-    unsigned char unk68[0x10];          // 68  src: SHAPE (embedded object: address only)
+    unsigned char requestQueue[0x10];          // 68  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of AnimationFileManagerSingleton)
     unsigned char unk78[0x8];           // 78  src: SHAPE (embedded object: address only)
-    unsigned long long unk80;           // 80
-    unsigned char unk88[0x10];          // 88  src: SHAPE (embedded object: address only)
+    unsigned long long activeRequest;           // 80  src: GUESS (low) (field of AnimationFileManagerSingleton)
+    unsigned char completedRequests[0x10];          // 88  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of AnimationFileManagerSingleton)
     unsigned char unk98[0x8];           // 98  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140be7170_this) == 0xA0, "Struct_140be7170_this layout");
@@ -184,52 +184,52 @@ char* IAnimationClipLoaderSingleton::Construct_140be7170() {
     else
         g_pAnimationFileManagerSingleton = this;
     *(char**)this = AnimationFileManagerSingleton_vftable;
-    *(uint64_t*)((Struct_140be7170_this*)this)->unk0C = 0;
-    *(uint64_t*)((Struct_140be7170_this*)this)->unk14 = 0;
-    ((Struct_140be7170_this*)this)->unk20 = 0;
+    *(uint64_t*)((Struct_140be7170_this*)this)->lockA = 0;
+    *(uint64_t*)((Struct_140be7170_this*)this)->lockB = 0;
+    ((Struct_140be7170_this*)this)->currentAnimation = 0;
     ((Struct_140be7170_this*)this)->unk28 = 0;
     ((Struct_140be7170_this*)this)->unk30 = 0;
     ((Struct_140be7170_this*)this)->unk34 = 0;
-    Struct_140be7170_members* members = (Struct_140be7170_members*)((Struct_140be7170_this*)this)->unk38;  // src: GUESS (medium)
+    Struct_140be7170_members* members = (Struct_140be7170_members*)((Struct_140be7170_this*)this)->queuedAnimations;  // src: GUESS (medium)
     try {
         BSTArrayHeapAllocator_ctor((char*)members);
     } catch (...) { throw; }
     try {
-        BSTArrayBase_ctor((char*)&members->unk10);
+        BSTArrayBase_ctor((char*)&members->entryCount);
     } catch (...) { throw; }
     Fn f;  // src: GUESS (medium)
     f.vt = (void**)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     f.data = members;
     try {
-        BSTArrayBase_InitialReserve(&members->unk10, &f.vt, 0, 0x10);
+        BSTArrayBase_InitialReserve(&members->entryCount, &f.vt, 0, 0x10);
     } catch (...) { throw; }
     f.vt = (void**)BSTArrayBase_IAllocatorFunctor_vftable;
     try {
-        BSTArrayHeapAllocator_ctor((char*)((Struct_140be7170_this*)this)->unk50);
+        BSTArrayHeapAllocator_ctor((char*)((Struct_140be7170_this*)this)->loadedAnimations);
     } catch (...) { throw; }
     try {
         BSTArrayBase_ctor((char*)((Struct_140be7170_this*)this)->unk60);
     } catch (...) { throw; }
     try {
-        BSTArrayHeapAllocator_ctor((char*)((Struct_140be7170_this*)this)->unk68);
+        BSTArrayHeapAllocator_ctor((char*)((Struct_140be7170_this*)this)->requestQueue);
     } catch (...) { throw; }
     try {
         BSTArrayBase_ctor((char*)((Struct_140be7170_this*)this)->unk78);
     } catch (...) { throw; }
     f.vt = (void**)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-    f.data = ((Struct_140be7170_this*)this)->unk68;
+    f.data = ((Struct_140be7170_this*)this)->requestQueue;
     try {
         BSTArrayBase_InitialReserve(((Struct_140be7170_this*)this)->unk78, &f.vt, 0, 0x10);
     } catch (...) { throw; }
-    ((Struct_140be7170_this*)this)->unk80 = 0;
+    ((Struct_140be7170_this*)this)->activeRequest = 0;
     try {
-        BSTArrayHeapAllocator_ctor((char*)((Struct_140be7170_this*)this)->unk88);
+        BSTArrayHeapAllocator_ctor((char*)((Struct_140be7170_this*)this)->completedRequests);
     } catch (...) { throw; }
     try {
         BSTArrayBase_ctor((char*)((Struct_140be7170_this*)this)->unk98);
     } catch (...) { throw; }
     f.vt = (void**)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-    f.data = ((Struct_140be7170_this*)this)->unk88;
+    f.data = ((Struct_140be7170_this*)this)->completedRequests;
     try {
         BSTArrayBase_InitialReserve(((Struct_140be7170_this*)this)->unk98, &f.vt, 0x78, 8);
     } catch (...) { throw; }

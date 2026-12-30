@@ -24,7 +24,7 @@ namespace {
 // Struct_1411c9c90_x118: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1411c9c90_x118 {
     unsigned char _pad_0[0x4];
-    float unk04;  // 04
+    float heuristic;  // 04  src: GUESS (medium)
 };
 }
 
@@ -32,16 +32,16 @@ namespace {
 // Struct_1411c9c90_bucket: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1411c9c90_bucket {
     unsigned char _pad_0[0x30];
-    char* unk30;  // 30
+    char* next;  // 30  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_1411c9c90_cand_arr: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_1411c9c90_cand_arr {
-    int unk00;  // 00
+    int capacity;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0xB4];
-    unsigned int unkB8;  // B8
+    unsigned int count;  // B8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411c9c90_cand_arr) == 0xBC, "Struct_1411c9c90_cand_arr layout");
 }
@@ -50,7 +50,7 @@ namespace {
 // Struct_1411c9c90_found: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1411c9c90_found {
     unsigned char _pad_0[0x28];
-    void* unk28;  // 28
+    void* prevLink;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411c9c90_found) == 0x30, "Struct_1411c9c90_found layout");
 }
@@ -59,8 +59,8 @@ namespace {
 // Struct_1411c9c90_head: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_1411c9c90_head {
     unsigned char _pad_0[0x28];
-    void* unk28;                        // 28
-    char* unk30;                        // 30
+    void* prevLink;                        // 28  src: GUESS (medium)
+    char* next;                        // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411c9c90_head) == 0x38, "Struct_1411c9c90_head layout");
 }
@@ -90,12 +90,12 @@ static_assert(sizeof(Struct_1411c8700_node) == 0x18, "Struct_1411c8700_node layo
 namespace {
 // Struct_1411c9c90_link: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411c9c90_link {
-    float unk00;                        // 00
-    float unk04;                        // 04
+    float pathCost;                        // 00  src: GUESS (medium)
+    float heuristic;                        // 04  src: GUESS (medium)
     unsigned char _pad_8[0x18];
-    void* unk20;                        // 20
-    void* unk28;                        // 28
-    Struct_1411c9c90_link* unk30;       // 30
+    void* parent;                        // 20  src: GUESS (medium)
+    void* prevLink;                        // 28  src: GUESS (medium)
+    Struct_1411c9c90_link* next;       // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411c9c90_link) == 0x38, "Struct_1411c9c90_link layout");
 }
@@ -103,10 +103,10 @@ static_assert(sizeof(Struct_1411c9c90_link) == 0x38, "Struct_1411c9c90_link layo
 namespace {
 // Struct_1411c9c90_c: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411c9c90_c {
-    float unk00;                        // 00
-    float unk04;                        // 04
+    float pathCost;                        // 00  src: GUESS (medium)
+    float heuristic;                        // 04  src: GUESS (medium)
     unsigned char _pad_8[0x28];
-    void* unk30;  // 30
+    void* next;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411c9c90_c) == 0x38, "Struct_1411c9c90_c layout");
 }
@@ -114,9 +114,9 @@ static_assert(sizeof(Struct_1411c9c90_c) == 0x38, "Struct_1411c9c90_c layout");
 namespace {
 // Struct_1411c9c90_cur_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411c9c90_cur_node {
-    float unk00;  // 00
+    float pathCost;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x1C];
-    void* unk20;  // 20
+    void* parent;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411c9c90_cur_node) == 0x28, "Struct_1411c9c90_cur_node layout");
 }
@@ -157,12 +157,12 @@ static_assert(sizeof(Struct_1411c8700_entry) == 0x38, "Struct_1411c8700_entry la
 namespace {
 // Struct_1411c9c90_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411c9c90_node {
-    float unk00;                        // 00
+    float pathCost;                        // 00  src: GUESS (medium)
     float dur;                        // 04  src: GUESS (low)
     unsigned char _pad_8[0x18];
-    void* unk20;                        // 20
-    void* unk28;                        // 28
-    void* unk30;                        // 30
+    void* parent;                        // 20  src: GUESS (medium)
+    void* prevLink;                        // 28  src: GUESS (medium)
+    void* next;                        // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411c9c90_node) == 0x38, "Struct_1411c9c90_node layout");
 }
@@ -532,33 +532,33 @@ bool BSNavmeshInfoSearch::BuildPathStep() {
     char* cand_arr = (char*)&this->connectedNodesCapacity;  // src: GUESS (medium) candidate array header at +0x130
     char** cand_inline = (char**)&this->connectedNodesData;  // src: GUESS (medium) inline storage at +0x138
     char** cand_data = cand_inline;  // src: GUESS (medium) active candidate storage
-    if (*(int*)&((Struct_1411c9c90_cand_arr*)cand_arr)->unk00 >= 0) cand_data = *(char***)cand_inline;
-    if (cand_data) ((Struct_1411c9c90_cand_arr*)cand_arr)->unkB8 = 0;
+    if (*(int*)&((Struct_1411c9c90_cand_arr*)cand_arr)->capacity >= 0) cand_data = *(char***)cand_inline;
+    if (cand_data) ((Struct_1411c9c90_cand_arr*)cand_arr)->count = 0;
     this->GetNodeConnections(*(void**)&this->lastSearchedNode, (void*)cand_arr);
     unsigned cand_i = 0;  // src: GUESS (low) loop index over candidates
     if (this->connectionCount != 0) {
         do {
             char** cand_base = cand_inline;  // src: GUESS (low) storage base for indexing
-            if (*(int*)&((Struct_1411c9c90_cand_arr*)cand_arr)->unk00 >= 0) cand_base = *(char***)cand_inline;
+            if (*(int*)&((Struct_1411c9c90_cand_arr*)cand_arr)->capacity >= 0) cand_base = *(char***)cand_inline;
             Struct_1411c9c90_node* node = (Struct_1411c9c90_node*)cand_base[cand_i];  // src: GUESS (medium) candidate node being relinked
-            float start = node->unk00;  // src: GUESS (medium) start time
+            float start = node->pathCost;  // src: GUESS (medium) start time
             float dur = node->dur;  // src: GUESS (medium) duration
-            if (node->unk28) *(void**)node->unk28 = node->unk30;
-            char** next_link = (char**)&node->unk30;  // src: GUESS (medium) next pointer slot
-            if (*next_link) *(void**)((char*)(*next_link) + 0x28) = node->unk28;
-            node->unk28 = 0;
+            if (node->prevLink) *(void**)node->prevLink = node->next;
+            char** next_link = (char**)&node->next;  // src: GUESS (medium) next pointer slot
+            if (*next_link) *(void**)((char*)(*next_link) + 0x28) = node->prevLink;
+            node->prevLink = 0;
             *next_link = 0;
             Struct_1411c9c90_cur_node* cur_node = (Struct_1411c9c90_cur_node*)(*(char**)&this->lastSearchedNode);  // src: GUESS (medium) current node
-            if (cur_node->unk00 > start) {
-                node->unk00 = cur_node->unk00;
+            if (cur_node->pathCost > start) {
+                node->pathCost = cur_node->pathCost;
                 cur_node = (Struct_1411c9c90_cur_node*)(*(char**)&this->lastSearchedNode);
             }
-            if ((char*)cur_node->unk20 == (char*)node) {
+            if ((char*)cur_node->parent == (char*)node) {
                 *(void**)&this->lastSearchedNode = 0;
                 break;
             }
-            float end_time = node->dur + node->unk00;  // src: GUESS (medium) end of candidate
-            node->unk20 = cur_node;
+            float end_time = node->dur + node->pathCost;  // src: GUESS (medium) end of candidate
+            node->parent = cur_node;
             float period = *(float*)&this->searchQueueMaxFitness;  // src: GUESS (medium) bucket period
             unsigned idx;  // src: GUESS (medium) bucket index
             if (end_time < period)
@@ -573,22 +573,22 @@ bool BSNavmeshInfoSearch::BuildPathStep() {
                 char* found;  // src: GUESS (low) last node visited
                 for (;;) {
                     found = (char*)c;
-                    if (c->unk04 + c->unk00 >= end_time) break;
-                    found = (char*)c->unk30;
-                    slot = &c->unk30;
+                    if (c->heuristic + c->pathCost >= end_time) break;
+                    found = (char*)c->next;
+                    slot = &c->next;
                     c = (Struct_1411c9c90_c*)found;
                     if (!c) break;
                 }
                 link = 0;
                 if (found) {
-                    *(void**)&((Struct_1411c9c90_found*)found)->unk28 = next_link;
+                    *(void**)&((Struct_1411c9c90_found*)found)->prevLink = next_link;
                     link = (char*)*slot;
                 }
             }
             *next_link = link;
-            node->unk28 = slot;
+            node->prevLink = slot;
             *slot = node;
-            if (dur < ((Struct_1411c9c90_x118*)(*(char**)&this->bestNodeSoFar))->unk04) *(char**)&this->bestNodeSoFar = (char*)node;
+            if (dur < ((Struct_1411c9c90_x118*)(*(char**)&this->bestNodeSoFar))->heuristic) *(char**)&this->bestNodeSoFar = (char*)node;
             ++cand_i;
         } while (cand_i < this->connectionCount);
     }
@@ -597,15 +597,15 @@ bool BSNavmeshInfoSearch::BuildPathStep() {
     for (unsigned bi = 0; bi < 0x14; ++bi, ++bucket) {
         char* head = *bucket;  // src: GUESS (medium) head of this bucket
         if (head) {
-            char* head_next = *(char**)&((Struct_1411c9c90_head*)head)->unk30;  // src: GUESS (low) next after head
+            char* head_next = *(char**)&((Struct_1411c9c90_head*)head)->next;  // src: GUESS (low) next after head
             char* new_head = 0;  // src: GUESS (low) replacement bucket head
             if (head_next) {
-                *(void**)&((Struct_1411c9c90_found*)head_next)->unk28 = bucket;
-                new_head = ((Struct_1411c9c90_bucket*)(*bucket))->unk30;
+                *(void**)&((Struct_1411c9c90_found*)head_next)->prevLink = bucket;
+                new_head = ((Struct_1411c9c90_bucket*)(*bucket))->next;
             }
             *bucket = new_head;
-            ((Struct_1411c9c90_head*)head)->unk28 = 0;
-            ((Struct_1411c9c90_head*)head)->unk30 = 0;
+            ((Struct_1411c9c90_head*)head)->prevLink = 0;
+            ((Struct_1411c9c90_head*)head)->next = 0;
             result = head;
             break;
         }

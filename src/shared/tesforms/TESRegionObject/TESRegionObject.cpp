@@ -140,7 +140,7 @@ namespace {
 struct Struct_1402573b0_node {
     unsigned char _pad_0[0x8];
     void* info;                        // 08  src: GUESS (low)
-    unsigned int unk10;                 // 10
+    unsigned int data;                 // 10  src: GUESS (low) (field of TESRegionObject)
     char unk14;                         // 14
     char unk15;                         // 15
     char unk16;                         // 16
@@ -158,17 +158,17 @@ struct Struct_1402573b0_node {
     unsigned char _pad_36[0x2];
     unsigned int unk38;  // 38
     unsigned char _pad_3C[0x4];
-    TESRegionObjectList* unk40;  // 40
+    TESRegionObjectList* children;  // 40  src: GUESS (low) (field of TESRegionObject)
 };
 static_assert(sizeof(Struct_1402573b0_node) == 0x48, "Struct_1402573b0_node layout");
 }
 namespace {
 // Struct_1402573b0_table: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402573b0_table {
-    void* unk00;                        // 00
+    void* records;                        // 00  src: GUESS (medium)
     int capacity;                          // 08  src: GUESS (low)
     int recordIndex;                          // 0C  src: GUESS (low)
-    int unk10;                          // 10
+    int blockCount;                          // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1402573b0_table) == 0x18, "Struct_1402573b0_table layout");
@@ -176,8 +176,8 @@ static_assert(sizeof(Struct_1402573b0_table) == 0x18, "Struct_1402573b0_table la
 namespace {
 // Struct_1402573b0_child: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402573b0_child {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* regionObject;                        // 00  src: GUESS (medium)
+    void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402573b0_child) == 0x10, "Struct_1402573b0_child layout");
 }
@@ -616,9 +616,9 @@ void TESRegionObject::AddToSaveArray(void* apData__p, unsigned short aiParentInd
     }
     // Table is full: grow it and move the existing records.
     if (apData->capacity == apData->recordIndex) {
-        apData->unk10 = apData->unk10 + 1;
-        void* oldData = apData->unk00;  // src: GUESS (medium) (previous record array)
-        unsigned int newCapacity = (unsigned int)(apData->unk10 + 1) * 0x100u;  // src: GUESS (medium) (new capacity in records)
+        apData->blockCount = apData->blockCount + 1;
+        void* oldData = apData->records;  // src: GUESS (medium) (previous record array)
+        unsigned int newCapacity = (unsigned int)(apData->blockCount + 1) * 0x100u;  // src: GUESS (medium) (new capacity in records)
         apData->capacity = newCapacity;
         unsigned long long hi = 0;  // src: GUESS (medium) (high half of the 128-bit product)
         unsigned long long lo = _umul128(0x34, newCapacity, &hi);  // src: GUESS (medium) (low half of the 128-bit product)
@@ -627,17 +627,17 @@ void TESRegionObject::AddToSaveArray(void* apData__p, unsigned short aiParentInd
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         }
         void* newData = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, allocSize, 0, 0);  // src: GUESS (medium) (new record array)
-        apData->unk00 = newData;
+        apData->records = newData;
         memcpy(newData, oldData, (unsigned long long)(unsigned int)apData->recordIndex * 0x34);
         operator_delete_sized(oldData, 0x34);
     }
     int recordIndex = apData->recordIndex;  // src: GUESS (medium) (index of the new record)
     long long byteOffset = (long long)recordIndex * 0x34;  // src: GUESS (medium) (byte offset of the new record)
-    Struct_1402573b0_rec* rec = (Struct_1402573b0_rec*)((char*)apData->unk00 + byteOffset);  // src: GUESS (medium) (new record)
+    Struct_1402573b0_rec* rec = (Struct_1402573b0_rec*)((char*)apData->records + byteOffset);  // src: GUESS (medium) (new record)
     TESForm* sourceInfo = (TESForm*)node->info;  // src: GUESS (low) (source info block)
     rec->aiParentIndex = aiParentIndex;
     rec->formID = sourceInfo->formID;
-    rec->unk08 = node->unk10;
+    rec->unk08 = node->data;
     rec->unk0C = node->unk14;
     rec->unk0D = node->unk15;
     rec->unk0E = node->unk16;
@@ -655,13 +655,13 @@ void TESRegionObject::AddToSaveArray(void* apData__p, unsigned short aiParentInd
     rec->unk2C = node->unk34;
     apData->recordIndex = apData->recordIndex + 1;
     // Recurse over the child list (singly linked, first link at +8 of the head node).
-    Struct_1402573b0_child* child = (Struct_1402573b0_child*)&node->unk40->item;  // src: GUESS (medium) (current child link)
-    if (node->unk40 == nullptr) {
+    Struct_1402573b0_child* child = (Struct_1402573b0_child*)&node->children->item;  // src: GUESS (medium) (current child link)
+    if (node->children == nullptr) {
         child = nullptr;
     }
-    for (; child != nullptr; child = (Struct_1402573b0_child*)child->unk08) {
-        if (child->unk00 != nullptr) {
-            TESRegionObject_AddToSaveArray((Struct_1402573b0_node*)child->unk00, apData, recordIndex);
+    for (; child != nullptr; child = (Struct_1402573b0_child*)child->next) {
+        if (child->regionObject != nullptr) {
+            TESRegionObject_AddToSaveArray((Struct_1402573b0_node*)child->regionObject, apData, recordIndex);
         }
     }
 }

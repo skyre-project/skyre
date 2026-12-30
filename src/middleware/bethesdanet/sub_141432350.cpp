@@ -5,10 +5,10 @@
 namespace {
 // Struct_141432350_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141432350_self {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
-    void* unk10;                        // 10
-    void* unk18;                        // 18
+    void* heapBegin;                        // 00  src: GUESS (low)
+    void* heapEnd;                        // 08  src: GUESS (low)
+    void* heapCapacity;                        // 10  src: GUESS (low)
+    void* count;                        // 18  src: GUESS (low)
     unsigned char _pad_20[0x50];
     void* unk70;                        // 70
     void* unk78;                        // 78
@@ -22,10 +22,10 @@ struct Struct_141432350_self {
     void* unk8D8;                       // 8D8
     void* unk8E0;                       // 8E0
     unsigned char _pad_8E8[0x30];
-    void* unk918;                       // 918
-    unsigned char unk920[0x10];         // 920  src: SHAPE (embedded object: address only)
-    void* unk930;                       // 930
-    unsigned char unk938[0x8];          // 938  src: SHAPE (embedded object: address only)
+    void* firstResource;                       // 918  src: GUESS (low)
+    unsigned char firstDeleter[0x10];         // 920  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    void* secondResource;                       // 930  src: GUESS (low)
+    unsigned char secondDeleter[0x8];          // 938  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_141432350_self) == 0x940, "Struct_141432350_self layout");
 }
@@ -42,15 +42,15 @@ __forceinline void guarded_release(void* x) {
 extern "C" void sub_141432350(Struct_141432350_self* self) {
     void (*f)(void*);
 
-    f = *(void (**)(void*))(&self->unk938);
+    f = *(void (**)(void*))(&self->secondDeleter);
     if (f)
-        f(self->unk930);
-    self->unk930 = nullptr;
+        f(self->secondResource);
+    self->secondResource = nullptr;
 
-    f = *(void (**)(void*))(&self->unk920);
+    f = *(void (**)(void*))(&self->firstDeleter);
     if (f)
-        f(self->unk918);
-    self->unk918 = nullptr;
+        f(self->firstResource);
+    self->firstResource = nullptr;
 
     void* v = self->unk8D0;
     if (v) {
@@ -76,14 +76,14 @@ extern "C" void sub_141432350(Struct_141432350_self* self) {
         self->unk80 = nullptr;
     }
 
-    v = self->unk00;
-    if (v != self->unk08)
-        self->unk08 = v;
-    self->unk18 = nullptr;
+    v = self->heapBegin;
+    if (v != self->heapEnd)
+        self->heapEnd = v;
+    self->count = nullptr;
     if (v) {
         guarded_release(v);
-        self->unk00 = nullptr;
-        self->unk08 = nullptr;
-        self->unk10 = nullptr;
+        self->heapBegin = nullptr;
+        self->heapEnd = nullptr;
+        self->heapCapacity = nullptr;
     }
 }

@@ -34,13 +34,13 @@ namespace {
 // Struct_140e6f580_t2_b: the fields this code uses; src: SHAPE (9 accesses, class not known)
 struct Struct_140e6f580_t2_b {
     unsigned char _pad_0[0x10];
-    long long unk10;                    // 10
-    unsigned long long unk18;           // 18
-    unsigned long long unk20;           // 20
-    unsigned short unk28;               // 28
-    unsigned char unk2A;                // 2A
-    unsigned char unk2B;                // 2B
-    unsigned char unk2C;                // 2C
+    long long nextInChain;                    // 10  src: GUESS (medium)
+    unsigned long long hashValue;           // 18  src: GUESS (medium)
+    unsigned long long fontResource;           // 20  src: GUESS (medium)
+    unsigned short glyphIndex;               // 28  src: GUESS (medium)
+    unsigned char glyphVariant;                // 2A  src: GUESS (medium)
+    unsigned char styleBits;                // 2B  src: GUESS (medium)
+    unsigned char outline;                // 2C  src: GUESS (medium)
 };
 }
 
@@ -48,7 +48,7 @@ namespace {
 // Struct_140e6f580_a10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e6f580_a10 {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char log[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e6f580_a10) == 0x20, "Struct_140e6f580_a10 layout");
 }
@@ -57,7 +57,7 @@ namespace {
 // Struct_140e6f580_v27: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e6f580_v27 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char shapeNode[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e6f580_v27) == 0x18, "Struct_140e6f580_v27 layout");
 }
@@ -65,7 +65,7 @@ static_assert(sizeof(Struct_140e6f580_v27) == 0x18, "Struct_140e6f580_v27 layout
 namespace {
 // Struct_140e6f580_unkD30_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e6f580_unkD30_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char shapeNode[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_8[0x20];
 };
 static_assert(sizeof(Struct_140e6f580_unkD30_el) == 0x28, "Struct_140e6f580_unkD30_el layout");
@@ -75,7 +75,7 @@ namespace {
 // Struct_140e6f580_node: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e6f580_node {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;           // 10
+    unsigned long long fontResource;           // 10  src: GUESS (medium)
     unsigned short glyphIndex;               // 18  src: GUESS (low)
     unsigned char glyphVariant;                // 1A  src: GUESS (low)
     unsigned char styleBits;                // 1B  src: GUESS (low)
@@ -90,7 +90,7 @@ namespace {
 // Struct_140e6f580_v49: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e6f580_v49 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long boundsMax;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e6f580_v49) == 0x10, "Struct_140e6f580_v49 layout");
 }
@@ -103,7 +103,7 @@ namespace {
 // Struct_140e6f580_t2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e6f580_t2 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long sizeMask;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e6f580_t2) == 0x10, "Struct_140e6f580_t2 layout");
 }
@@ -112,7 +112,7 @@ namespace {
 // Struct_140e6f580_t1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e6f580_t1 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long sizeMask;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e6f580_t1) == 0x10, "Struct_140e6f580_t1 layout");
 }
@@ -121,8 +121,8 @@ namespace {
 // Struct_140e6f580_e: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e6f580_e {
     long long index;                    // 00  src: GUESS (low)
-    long long unk08;                    // 08
-    unsigned long long unk10;           // 10
+    long long hashValue;                    // 08  src: GUESS (medium)
+    unsigned long long fontResource;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e6f580_e) == 0x18, "Struct_140e6f580_e layout");
 }
@@ -132,7 +132,7 @@ namespace {
 struct Struct_140e6f580_font {
     void* unk00;  // 00
     unsigned char _pad_8[0x14];
-    unsigned int unk1C;  // 1C
+    unsigned int fontFlags;  // 1C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e6f580_font) == 0x20, "Struct_140e6f580_font layout");
 }
@@ -140,11 +140,11 @@ static_assert(sizeof(Struct_140e6f580_font) == 0x20, "Struct_140e6f580_font layo
 namespace {
 // Struct_140e6f580_fresh: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e6f580_fresh {
-    long long unk00;  // 00
+    long long nextFree;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     long long fontResource;  // 10  src: GUESS (low)
     unsigned char _pad_18[0x8];
-    long long unk20;  // 20
+    long long shape;  // 20  src: GUESS (medium)
     unsigned char _pad_28[0x13B0];
     long long fresh;  // 13D8  src: GUESS (low)
 };
@@ -155,10 +155,10 @@ namespace {
 // Struct_140e6f580_payload: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e6f580_payload {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long boundsMin;           // 08  src: GUESS (medium)
+    unsigned long long boundsMax;           // 10  src: GUESS (medium)
     unsigned char _pad_18[0x20];
-    unsigned char unk38;                // 38
+    unsigned char shapeFlags;                // 38  src: GUESS (medium)
     unsigned char unk39;                // 39
     unsigned char _pad_3A[0x6];
 };
@@ -222,12 +222,12 @@ extern "C" GFxShapeBase* sub_140e6f580(GFxFontCacheManagerImpl* cache /* src: GU
     bool found1 = false;
     Struct_140e6f580_t1* t1 = (Struct_140e6f580_t1*)cache->KnownFonts;
     if (t1) {
-        unsigned long long i = t1->unk08 & ((unsigned long long)fontResource ^ ((unsigned long long)fontResource >> 6));
+        unsigned long long i = t1->sizeMask & ((unsigned long long)fontResource ^ ((unsigned long long)fontResource >> 6));
         long long idx = i;
         Struct_140e6f580_e* e = (Struct_140e6f580_e*)(&((unsigned long long*)t1)[(i + 2 * (i + 1))]);
-        if (e->index != -2 && e->unk08 == (long long)i) {
+        if (e->index != -2 && e->hashValue == (long long)i) {
             bool miss = false;
-            while (e->unk08 != (long long)i || e->unk10 != (unsigned long long)fontResource) {
+            while (e->hashValue != (long long)i || e->fontResource != (unsigned long long)fontResource) {
                 idx = e->index;
                 if (idx == -1) {
                     miss = true;
@@ -245,22 +245,22 @@ extern "C" GFxShapeBase* sub_140e6f580(GFxFontCacheManagerImpl* cache /* src: GU
 
     Struct_140e6f580_font* font = (Struct_140e6f580_font*)fontResource->pFont;
     char* newShape = 0;
-    if (!(font->unk1C & 0x20) || !((Fn20)((void**)font->unk00)[0x20 / 8])(font, glyphIndex, glyphVariant)) glyphVariant = 0;
+    if (!(font->fontFlags & 0x20) || !((Fn20)((void**)font->unk00)[0x20 / 8])(font, glyphIndex, glyphVariant)) glyphVariant = 0;
 
     unsigned int styleBits = (unsigned char)(fauxItalic | (2 * fauxBold));
     unsigned long long hash = ((unsigned long long)fontResource >> 6) ^ (unsigned char)outline ^ (unsigned char)glyphVariant ^ (unsigned char)styleBits ^ (unsigned short)glyphIndex ^ (unsigned long long)fontResource;
     Struct_140e6f580_v27* cachedGlyph = 0;
     Struct_140e6f580_t2* t2 = (Struct_140e6f580_t2*)cache->VectorGlyphCache;
     if (t2) {
-        unsigned long long i = t2->unk08 & hash;
+        unsigned long long i = t2->sizeMask & hash;
         long long idx = i;
         long long off = 0x28 * i;
-        if (((Struct_140e6f580_t2_b*)((char*)t2 + off))->unk10 != -2 && ((Struct_140e6f580_t2_b*)((char*)t2 + off))->unk18 == i) {
+        if (((Struct_140e6f580_t2_b*)((char*)t2 + off))->nextInChain != -2 && ((Struct_140e6f580_t2_b*)((char*)t2 + off))->hashValue == i) {
             bool miss = false;
-            while (((Struct_140e6f580_t2_b*)((char*)t2 + off))->unk18 != i || ((Struct_140e6f580_t2_b*)((char*)t2 + off))->unk20 != (unsigned long long)fontResource ||
-                   ((Struct_140e6f580_t2_b*)((char*)t2 + off))->unk28 != (unsigned short)glyphIndex || ((Struct_140e6f580_t2_b*)((char*)t2 + off))->unk2A != (unsigned char)glyphVariant ||
-                   ((Struct_140e6f580_t2_b*)((char*)t2 + off))->unk2B != (unsigned char)styleBits || ((Struct_140e6f580_t2_b*)((char*)t2 + off))->unk2C != (unsigned char)outline) {
-                idx = ((Struct_140e6f580_t2_b*)((char*)t2 + off))->unk10;
+            while (((Struct_140e6f580_t2_b*)((char*)t2 + off))->hashValue != i || ((Struct_140e6f580_t2_b*)((char*)t2 + off))->fontResource != (unsigned long long)fontResource ||
+                   ((Struct_140e6f580_t2_b*)((char*)t2 + off))->glyphIndex != (unsigned short)glyphIndex || ((Struct_140e6f580_t2_b*)((char*)t2 + off))->glyphVariant != (unsigned char)glyphVariant ||
+                   ((Struct_140e6f580_t2_b*)((char*)t2 + off))->styleBits != (unsigned char)styleBits || ((Struct_140e6f580_t2_b*)((char*)t2 + off))->outline != (unsigned char)outline) {
+                idx = ((Struct_140e6f580_t2_b*)((char*)t2 + off))->nextInChain;
                 if (idx == -1) {
                     miss = true;
                     break;
@@ -270,7 +270,7 @@ extern "C" GFxShapeBase* sub_140e6f580(GFxFontCacheManagerImpl* cache /* src: GU
             if (!miss && idx >= 0) cachedGlyph = (Struct_140e6f580_v27*)((char*)t2 + off + 0x20);
         }
     }
-    void** cachedSlot = (void**)(cachedGlyph ? (char**)&cachedGlyph->unk10 : 0);
+    void** cachedSlot = (void**)(cachedGlyph ? (char**)&cachedGlyph->shapeNode : 0);
     if (cachedSlot) {
         char* node = (char*)*cachedSlot;
         ListUnlink(node);
@@ -290,12 +290,12 @@ extern "C" GFxShapeBase* sub_140e6f580(GFxFontCacheManagerImpl* cache /* src: GU
             node = (Struct_140e6f580_node*)cache->unkD58;
             if ((char)node->styleBits < 0) {
                 if (logSink && cache->VectorCacheWarning)
-                    GFxLogBase_GFxLog_LogWarning((long long)&logSink->unk18, "Warning: Increase vector glyph cache capacity - SetMaxVectorCacheSize().\n");
+                    GFxLogBase_GFxLog_LogWarning((long long)&logSink->log, "Warning: Increase vector glyph cache capacity - SetMaxVectorCacheSize().\n");
                 cache->VectorCacheWarning = 0;
                 bail = true;
             } else {
                 Key k;
-                k.a2 = node->unk10;
+                k.a2 = node->fontResource;
                 k.a3 = node->glyphIndex;
                 k.a4 = node->glyphVariant;
                 k.fl = (char)node->styleBits & 3;
@@ -308,7 +308,7 @@ extern "C" GFxShapeBase* sub_140e6f580(GFxFontCacheManagerImpl* cache /* src: GU
         if (!bail) {
             Struct_140e6f580_fresh* fresh = (Struct_140e6f580_fresh*)cache->unkD40;
             if (fresh) {
-                *(long long*)&cache->unkD40 = fresh->unk00;
+                *(long long*)&cache->unkD40 = fresh->nextFree;
             } else {
                 unsigned int pgUsed = cache->unkD38;
                 if (pgUsed >= 0x7F) {
@@ -324,11 +324,11 @@ extern "C" GFxShapeBase* sub_140e6f580(GFxFontCacheManagerImpl* cache /* src: GU
                     cache->unkD30 = fresh;
                     cache->unkD38 = 1;
                 } else {
-                    fresh = (Struct_140e6f580_fresh*)((Struct_140e6f580_unkD30_el*)cache->unkD30)[(unsigned long long)pgUsed].unk00;
+                    fresh = (Struct_140e6f580_fresh*)((Struct_140e6f580_unkD30_el*)cache->unkD30)[(unsigned long long)pgUsed].shapeNode;
                     cache->unkD38 = pgUsed + 1;
                 }
             }
-            fresh->unk20 = 0;
+            fresh->shape = 0;
             node = (Struct_140e6f580_node*)fresh;
             fresh->fontResource = (long long)fontResource;
             node->glyphIndex = glyphIndex;
@@ -358,10 +358,10 @@ extern "C" GFxShapeBase* sub_140e6f580(GFxFontCacheManagerImpl* cache /* src: GU
             k2.fl = styleBits;
             k2.a9 = outlineMode;
             Struct_140e6f580_payload* payload = (Struct_140e6f580_payload*)node->shape;
-            payload->unk08 = *(unsigned long long*)bbox;
-            payload->unk10 = ((Struct_140e6f580_v49*)bbox)->unk08;
-            payload->unk38 |= 0x10;
-            payload->unk38 |= 0x08;
+            payload->boundsMin = *(unsigned long long*)bbox;
+            payload->boundsMax = ((Struct_140e6f580_v49*)bbox)->boundsMax;
+            payload->shapeFlags |= 0x10;
+            payload->shapeFlags |= 0x08;
             payload->unk39 = shape->unk39;
             ListPushFront((long long*)&cache->VectorGlyphShapeList, (long long*)node);
             Pair pr;

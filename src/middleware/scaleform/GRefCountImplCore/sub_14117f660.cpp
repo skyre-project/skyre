@@ -16,7 +16,7 @@ namespace {
 // Struct_14117f660_xFFFFFFFFFFFFFFFCULL: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14117f660_xFFFFFFFFFFFFFFFCULL {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08
+    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
 };
 }
 
@@ -24,7 +24,7 @@ namespace {
 // Struct_14117f660_xFFFFFFFFFFFFFFFCULL_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14117f660_xFFFFFFFFFFFFFFFCULL_b {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08
+    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
 };
 }
 
@@ -32,15 +32,15 @@ namespace {
 // Struct_14117f660_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14117f660_a1 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x14];
-    unsigned char unk20[0x20];          // 20  src: SHAPE (embedded object: address only)
-    unsigned char unk40[0x30];          // 40  src: SHAPE (embedded object: address only)
+    unsigned char matrix[0x20];          // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char colorTransform[0x30];          // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char unk70;                // 70
     unsigned char _pad_71[0xA];
-    unsigned char unk7B;  // 7B
+    unsigned char backgroundAlpha;  // 7B  src: GUESS (low)
     unsigned char _pad_7C[0x3];
-    unsigned char unk7F;  // 7F
+    unsigned char borderAlpha;  // 7F  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14117f660_a1) == 0x80, "Struct_14117f660_a1 layout");
 }
@@ -49,8 +49,8 @@ namespace {
 // Struct_14117f660_unk10: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14117f660_unk10 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
-    char* unk18;                        // 18
+    unsigned char stateBag[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    char* managerImpl;                        // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14117f660_unk10) == 0x20, "Struct_14117f660_unk10 layout");
 }
@@ -59,7 +59,7 @@ namespace {
 // Struct_14117f660_unk18: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14117f660_unk18 {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* pDocument;  // 10  src: GUESS (low) (field of GFxTextDocView)
 };
 static_assert(sizeof(Struct_14117f660_unk18) == 0x18, "Struct_14117f660_unk18 layout");
 }
@@ -68,7 +68,7 @@ namespace {
 // Struct_14117f660_v10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14117f660_v10 {
     unsigned char _pad_0[0x1C6];
-    unsigned char unk1C6;  // 1C6
+    unsigned char Flags;  // 1C6  src: GUESS (low) (field of GFxTextDocView)
 };
 static_assert(sizeof(Struct_14117f660_v10) == 0x1C7, "Struct_14117f660_v10 layout");
 }
@@ -145,16 +145,16 @@ extern "C" GFxDrawTextImpl* sub_14117f660(GFxDrawTextImpl* self, BSTask* task) {
     self->unk18 = 0;
     GFxMatrix2D_SetIdentity((char*)&self->unk20);
     self->unk38 = 0;
-    GRenderer_Cxform_ctor((char*)((Struct_14117f660_a1*)self)->unk40);
+    GRenderer_Cxform_ctor((char*)((Struct_14117f660_a1*)self)->colorTransform);
     self->unk68 = 0;
     self->unk70 = 1;
     allocHeap = (char*)GMemory_pGlobalHeap->vtbl->GetAllocHeap(GMemory_pGlobalHeap, self);
     self->unk60 = allocHeap;
     viewMemory = (*(void* (**)(void*, int, int))(*(char**)allocHeap + 0x50))(allocHeap, 0x1D0, 0);
     if (viewMemory) {
-        char* th = (char*)((Struct_14117f660_unk10*)self->unk10)->unk10;
+        char* th = (char*)((Struct_14117f660_unk10*)self->unk10)->stateBag;
         plog = (char*)(*(void* (**)(void*, int))(*(char**)th + 0x18))(th, 4);
-        Struct_14117f660* p = (Struct_14117f660*)((Struct_14117f660_unk10*)self->unk10)->unk18;
+        Struct_14117f660* p = (Struct_14117f660*)((Struct_14117f660_unk10*)self->unk10)->managerImpl;
         textDocView = GFxTextDocView_ctor((char*)viewMemory, p->unk10, (char*)p->unk18, plog);
         cleanupFlags = 1;
     } else {
@@ -181,19 +181,19 @@ extern "C" GFxDrawTextImpl* sub_14117f660(GFxDrawTextImpl* self, BSTask* task) {
     o.v23 = 0;
     o.v24 = 0;
     GFxTextFormat_InitByDefaultValues((char*)&o);
-    GFxStyledText_SetDefaultTextFormat_45180(((Struct_14117f660_unk18*)self->unk18)->unk10, &o);
+    GFxStyledText_SetDefaultTextFormat_45180(((Struct_14117f660_unk18*)self->unk18)->pDocument, &o);
 
     o2.v12 = 1;
     o2.v13 = 0;
     o2.v14 = 0;
     o2.v15 = 0;
     GFxTextParagraphFormat_InitByDefaultValues((char*)&o2);
-    GFxStyledText_SetDefaultParagraphFormat_450a0((char*)((Struct_14117f660_unk18*)self->unk18)->unk10, &o2);
+    GFxStyledText_SetDefaultParagraphFormat_450a0((char*)((Struct_14117f660_unk18*)self->unk18)->pDocument, &o2);
 
     Struct_14117f660_v10* unk18 = (Struct_14117f660_v10*)self->unk18;
-    ((Struct_14117f660_a1*)self)->unk7B = 0;
-    ((Struct_14117f660_a1*)self)->unk7F = 0;
-    unk18->unk1C6 &= 0xBF;
+    ((Struct_14117f660_a1*)self)->backgroundAlpha = 0;
+    ((Struct_14117f660_a1*)self)->borderAlpha = 0;
+    unk18->Flags &= 0xBF;
     GFxTextParagraphFormat_FreeTabStops((char*)&o2);
 
     if (o.v20)
@@ -201,9 +201,9 @@ extern "C" GFxDrawTextImpl* sub_14117f660(GFxDrawTextImpl* self, BSTask* task) {
     if (o.v19)
         GRefCountNTSImpl_Release((void*)o.v19);
 
-    if (_InterlockedExchangeAdd((volatile long*)&((Struct_14117f660_xFFFFFFFFFFFFFFFCULL*)(o.v18 & 0xFFFFFFFFFFFFFFFCULL))->unk08[0], -1) == 1)
+    if (_InterlockedExchangeAdd((volatile long*)&((Struct_14117f660_xFFFFFFFFFFFFFFFCULL*)(o.v18 & 0xFFFFFFFFFFFFFFFCULL))->refCount[0], -1) == 1)
         GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)(o.v18 & 0xFFFFFFFFFFFFFFFCULL));
-    if (_InterlockedExchangeAdd((volatile long*)&((Struct_14117f660_xFFFFFFFFFFFFFFFCULL_b*)(o.v17 & 0xFFFFFFFFFFFFFFFCULL))->unk08[0], -1) == 1)
+    if (_InterlockedExchangeAdd((volatile long*)&((Struct_14117f660_xFFFFFFFFFFFFFFFCULL_b*)(o.v17 & 0xFFFFFFFFFFFFFFFCULL))->refCount[0], -1) == 1)
         GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)(o.v17 & 0xFFFFFFFFFFFFFFFCULL));
     return self;
 }

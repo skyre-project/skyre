@@ -12,12 +12,12 @@ namespace {
 // Struct_14109e250_entry_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14109e250_entry_2 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
-    char* unk10;                        // 10
+    unsigned char refCount[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    char* name;                        // 10  src: GUESS (medium)
     unsigned char _pad_18[0x10];
-    unsigned int unk28;  // 28
+    unsigned int shapeCount;  // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x14];
-    unsigned int unk40;  // 40
+    unsigned int keyCount;  // 40  src: GUESS (low)
     unsigned char _pad_44[0x4];
 };
 static_assert(sizeof(Struct_14109e250_entry_2) == 0x48, "Struct_14109e250_entry_2 layout");
@@ -27,7 +27,7 @@ namespace {
 // Struct_14109e250_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14109e250_refObj {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char collidable[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_14109e250_refObj) == 0x28, "Struct_14109e250_refObj layout");
 }
@@ -36,16 +36,16 @@ namespace {
 // Struct_14109e250_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14109e250_entry {
     unsigned char _pad_0[0x18];
-    char* unk18;                        // 18
-    unsigned int unk20;                 // 20
+    char* shapes;                        // 18  src: GUESS (medium)
+    unsigned int shapeCapacity;                 // 20  src: GUESS (medium)
     unsigned char _pad_24[0xC];
-    char* unk30;                        // 30
-    unsigned int unk38;                 // 38
+    char* shapeKeys;                        // 30  src: GUESS (low)
+    unsigned int shapeKeyCapacity;                 // 38  src: GUESS (low)
     unsigned char _pad_3C[0xC];
     float unk48;                        // 48
     float unk4C;                        // 4C
     float unk50;                        // 50
-    float unk54;                        // 54
+    float radius;                        // 54  src: GUESS (low)
     unsigned int unk58;                 // 58
     unsigned char _pad_5C[0x4];
 };
@@ -78,7 +78,7 @@ namespace {
 // Struct_14109e250_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14109e250_a2 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x30];          // 10  src: SHAPE (embedded object: address only)
+    unsigned char name[0x30];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     char* sceneNode;                        // 40  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14109e250_a2) == 0x48, "Struct_14109e250_a2 layout");
@@ -88,7 +88,7 @@ namespace {
 // Struct_14109e250_shape: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14109e250_shape {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* wrappedShape;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14109e250_shape) == 0x10, "Struct_14109e250_shape layout");
 }
@@ -100,10 +100,10 @@ struct Struct_14109e250_matchData;
 namespace {
 // Struct_14109e250_manager: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14109e250_manager {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* entries;                        // 00  src: GUESS (medium)
+    unsigned int capacity;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14109e250_manager) == 0x18, "Struct_14109e250_manager layout");
 }
@@ -112,7 +112,7 @@ namespace {
 // Struct_14109e250_matchData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14109e250_matchData {
     unsigned char _pad_0[0x20];
-    float unk20;  // 20
+    float radius;  // 20  src: GUESS (low)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_14109e250_matchData) == 0x28, "Struct_14109e250_matchData layout");
@@ -134,7 +134,7 @@ namespace {
 // Struct_14109e250_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14109e250_a1 {
     void* manager;                        // 00  src: GUESS (low)
-    char unk08;                         // 08
+    char hasEntries;                         // 08  src: GUESS (low)
     unsigned char _pad_9[0x7];
 };
 static_assert(sizeof(Struct_14109e250_a1) == 0x10, "Struct_14109e250_a1 layout");
@@ -237,7 +237,7 @@ extern "C" intptr_t sub_14109e250(Struct_14109e250_a1* collector /* src: GUESS (
     Struct_14109e250_xform* xform = (Struct_14109e250_xform*)rigidBody->CreateCinfo((bool*)&xformOut);  // src: GUESS (medium) (transform from rigid body)
 
     Struct_14109e250_refObj* refObj = (Struct_14109e250_refObj*)*(char**)&rigidBody->referencedObject;  // src: GUESS (medium) (referenced object)
-    char* refInfo = refObj ? (char*)&refObj->unk20 : nullptr;  // src: GUESS (medium) (ref info block)
+    char* refInfo = refObj ? (char*)&refObj->collidable : nullptr;  // src: GUESS (medium) (ref info block)
     Struct_14109e250_refChild_2* refChild = nullptr;  // src: GUESS (medium) (child of ref info)
     Struct_14109e250_refChild* refMatch = nullptr;  // src: GUESS (medium) (RTTI-matched child)
     if (refInfo && *(char**)refInfo) {
@@ -250,11 +250,11 @@ extern "C" intptr_t sub_14109e250(Struct_14109e250_a1* collector /* src: GUESS (
     Struct_14109e250_matchData* matchData = refMatch->matchData;  // src: GUESS (low) (data of matched child)
     entry = (Struct_14109e250_entry*)new Obj60();
 
-    BSFixedString_assign_b11e0(&((Struct_14109e250_entry_2*)entry)->unk10, (char**)&nodeInfo->unk10);
+    BSFixedString_assign_b11e0(&((Struct_14109e250_entry_2*)entry)->name, (char**)&nodeInfo->name);
     entry->unk48 = xform->unkD0;
     entry->unk4C = xform->unkEC;
     entry->unk50 = xform->unkE4;
-    entry->unk54 = matchData->unk20;
+    entry->radius = matchData->radius;
     entry->unk58 = refChild->unk20;
 
     Struct_14109e250_shape* shape = nullptr;  // src: GUESS (medium) (shape being processed)
@@ -275,23 +275,23 @@ extern "C" intptr_t sub_14109e250(Struct_14109e250_a1* collector /* src: GUESS (
                     {
                         TagScope tag1(0x36);
                         {
-                            AllocFunctor shapeAlloc(((char*)&entry->unk18));
-                            unsigned idx1 = BSTArrayBase_AddUninitialized(&((Struct_14109e250_entry_2*)entry)->unk28, (IAllocatorFunctor*)&shapeAlloc, entry->unk20, 8u);
+                            AllocFunctor shapeAlloc(((char*)&entry->shapes));
+                            unsigned idx1 = BSTArrayBase_AddUninitialized(&((Struct_14109e250_entry_2*)entry)->shapeCount, (IAllocatorFunctor*)&shapeAlloc, entry->shapeCapacity, 8u);
                             if (idx1 != 0xFFFFFFFF)
-                                *(char**)(entry->unk18 + 8ULL * idx1) = (char*)shape;
+                                *(char**)(entry->shapes + 8ULL * idx1) = (char*)shape;
                         }
                     }
 
-                    char* subObj = shape->unk08;  // src: GUESS (medium) (sub object of shape)
+                    char* subObj = shape->wrappedShape;  // src: GUESS (medium) (sub object of shape)
                     uint32_t shapeValue = (*(uint32_t(__fastcall**)(char*))(*(uintptr_t*)subObj + 0x58))(subObj);  // src: GUESS (low) (value from sub object)
 
                     {
                         TagScope tag2(0x36);
                         {
-                            AllocFunctor keyAlloc(((char*)&entry->unk30));
-                            unsigned idx2 = BSTArrayBase_AddUninitialized(&((Struct_14109e250_entry_2*)entry)->unk40, (IAllocatorFunctor*)&keyAlloc, entry->unk38, 4u);
+                            AllocFunctor keyAlloc(((char*)&entry->shapeKeys));
+                            unsigned idx2 = BSTArrayBase_AddUninitialized(&((Struct_14109e250_entry_2*)entry)->keyCount, (IAllocatorFunctor*)&keyAlloc, entry->shapeKeyCapacity, 4u);
                             if (idx2 != 0xFFFFFFFF)
-                                *(uint32_t*)(entry->unk30 + 4ULL * idx2) = shapeValue;
+                                *(uint32_t*)(entry->shapeKeys + 4ULL * idx2) = shapeValue;
                         }
                     }
 
@@ -306,11 +306,11 @@ extern "C" intptr_t sub_14109e250(Struct_14109e250_a1* collector /* src: GUESS (
     AllocFunctorNoDtor listAlloc;
     listAlloc.vt = &vtbl_1417e16e8;
     listAlloc.alloc = manager;
-    unsigned idx3 = BSTArrayBase_AddUninitialized((unsigned*)&manager->unk10, (IAllocatorFunctor*)&listAlloc, manager->unk08, 8u);
+    unsigned idx3 = BSTArrayBase_AddUninitialized((unsigned*)&manager->count, (IAllocatorFunctor*)&listAlloc, manager->capacity, 8u);
     if (idx3 != 0xFFFFFFFF) {
-        ((char**)manager->unk00)[idx3] = (char*)entry;
-        _InterlockedIncrement((volatile long*)((Struct_14109e250_entry_2*)entry)->unk08);
+        ((char**)manager->entries)[idx3] = (char*)entry;
+        _InterlockedIncrement((volatile long*)((Struct_14109e250_entry_2*)entry)->refCount);
     }
-    collector->unk08 = 1;
+    collector->hasEntries = 1;
     return 0;
 }

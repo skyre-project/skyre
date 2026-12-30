@@ -42,7 +42,7 @@ namespace {
 // Struct_1404dbef0_ent: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1404dbef0_ent {
     unsigned char _pad_0[0x22];
-    unsigned short unk22;  // 22
+    unsigned short adjacentMeshCount;  // 22  src: GUESS (low) (field of BSNavmeshInfo)
 };
 }
 
@@ -51,8 +51,8 @@ namespace {
 struct Struct_1404dbef0_cp {
     char* unk00;  // 00
     unsigned char _pad_8[0x20];
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
-    int unk30;                          // 30
+    unsigned char navmesh[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    int refCount;                          // 30  src: GUESS (medium)
     unsigned char _pad_34[0x4];
 };
 static_assert(sizeof(Struct_1404dbef0_cp) == 0x38, "Struct_1404dbef0_cp layout");
@@ -62,7 +62,7 @@ namespace {
 // Struct_1404dbef0_v71: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404dbef0_v71 {
     unsigned char _pad_0[0x30];
-    int unk30;  // 30
+    int refCount;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404dbef0_v71) == 0x34, "Struct_1404dbef0_v71 layout");
 }
@@ -81,7 +81,7 @@ namespace {
 // Struct_1404dbef0_n: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404dbef0_n {
     unsigned char _pad_0[0x8];
-    char* unk08;                        // 08
+    char* cell;                        // 08  src: GUESS (medium)
     char* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404dbef0_n) == 0x18, "Struct_1404dbef0_n layout");
@@ -91,7 +91,7 @@ namespace {
 // Struct_1404dbef0_val: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404dbef0_val {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int formFlags;  // 10  src: GUESS (low) (field of TESObjectCELL)
 };
 static_assert(sizeof(Struct_1404dbef0_val) == 0x14, "Struct_1404dbef0_val layout");
 }
@@ -109,7 +109,7 @@ namespace {
 // Struct_1404dbef0_item: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404dbef0_item {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int formFlags;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1404dbef0_item) == 0x18, "Struct_1404dbef0_item layout");
@@ -127,9 +127,9 @@ namespace {
 // Struct_1404dbef0_d: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404dbef0_d {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* adjacentMeshes;  // 18  src: GUESS (low) (field of BSNavmeshInfo)
     unsigned char _pad_20[0x2];
-    unsigned short unk22;  // 22
+    unsigned short adjacentMeshCount;  // 22  src: GUESS (low) (field of BSNavmeshInfo)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_1404dbef0_d) == 0x28, "Struct_1404dbef0_d layout");
@@ -139,8 +139,8 @@ namespace {
 // Struct_1404dbef0_scrap: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404dbef0_scrap {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    unsigned int unk10;                 // 10
+    void* entries;                        // 08  src: GUESS (medium)
+    unsigned int capacity;                 // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
     unsigned int count;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
@@ -277,7 +277,7 @@ extern "C" bool sub_1404dbef0(float* pos /* src: GUESS (medium) */, float halfEx
                                 bool end = n->next == 0;
                                 while (!end) {
                                     if (*(unsigned*)n == key) {
-                                        val = (Struct_1404dbef0_val*)n->unk08;
+                                        val = (Struct_1404dbef0_val*)n->cell;
                                         break;
                                     }
                                     n = (Struct_1404dbef0_n*)n->next;
@@ -285,7 +285,7 @@ extern "C" bool sub_1404dbef0(float* pos /* src: GUESS (medium) */, float halfEx
                                 }
                             }
                         }
-                        if (val && !((val->unk10 >> 3) & 1) && boot_tls5d8 == 0)
+                        if (val && !((val->formFlags >> 3) & 1) && boot_tls5d8 == 0)
                             val = 0;
                         AllocFunctor f;
                         f.vtbl = vtbl_1417efb40;
@@ -312,29 +312,29 @@ extern "C" bool sub_1404dbef0(float* pos /* src: GUESS (medium) */, float halfEx
                 do {
                     Opaque_1404dbef0_tmp1* tmp1;
                     Struct_1404dbef0_item* item = (Struct_1404dbef0_item*)*(char**)NavMeshArray_GetNavMeshByIndex((char*)TESObjectCELL_GetNavMeshArray(ent), (void**)&tmp1, j);
-                    bool keep = !((item->unk10 >> 5) & 1);
+                    bool keep = !((item->formFlags >> 5) & 1);
                     relRef30((char*)tmp1);
                     if (keep) {
                         Opaque_1404dbef0_tmp2* tmp2;
                         Struct_1404dbef0_slot* slot = (Struct_1404dbef0_slot*)NavMeshArray_GetNavMeshByIndex((char*)TESObjectCELL_GetNavMeshArray(ent), (void**)&tmp2, j);
                         Struct_1404dbef0_v71* slotObject = (Struct_1404dbef0_v71*)slot->slotObject;
                         if (slotObject)
-                            _InterlockedIncrement((volatile long*)&slotObject->unk30);
+                            _InterlockedIncrement((volatile long*)&slotObject->refCount);
                         AllocFunctor f;
                         f.vtbl = vtbl_1417efb40;
                         f.arr = scrap;
                         unsigned at = BSTArrayBase_AddUninitialized(&scrap->count, (IAllocatorFunctor*)&f,
-                                                                    scrap->unk10, 8);
+                                                                    scrap->capacity, 8);
                         f.vtbl = vtbl_1417e1408;
                         if (at != 0xFFFFFFFFu) {
                             Struct_1404dbef0_cp* cp = (Struct_1404dbef0_cp*)slotObject;
                             if (cp)
-                                _InterlockedIncrement((volatile long*)&cp->unk30);
-                            char* stored = cp ? (char*)&cp->unk28 : 0;
-                            ((char**)scrap->unk08)[at] = stored;
+                                _InterlockedIncrement((volatile long*)&cp->refCount);
+                            char* stored = cp ? (char*)&cp->navmesh : 0;
+                            ((char**)scrap->entries)[at] = stored;
                             if (cp) {
-                                _InterlockedIncrement((volatile long*)&cp->unk30);
-                                if (_InterlockedExchangeAdd((volatile long*)&cp->unk30, -1) == 1)
+                                _InterlockedIncrement((volatile long*)&cp->refCount);
+                                if (_InterlockedExchangeAdd((volatile long*)&cp->refCount, -1) == 1)
                                     ((PolymorphicObject*)((char*)cp))->DeletingDtor(1);
                             }
                         }
@@ -357,16 +357,16 @@ extern "C" bool sub_1404dbef0(float* pos /* src: GUESS (medium) */, float halfEx
 
     unsigned idx = 0;
     do {
-        char* ent = ((char**)scrap->unk08)[idx];
+        char* ent = ((char**)scrap->entries)[idx];
         if (ent)
             _InterlockedIncrement((volatile long*)&((TESForm*)ent)->sourceFiles.array);
-        unsigned short n = ((Struct_1404dbef0_ent*)(BSNavmesh_QNavmeshInfo(ent)))->unk22;
+        unsigned short n = ((Struct_1404dbef0_ent*)(BSNavmesh_QNavmeshInfo(ent)))->adjacentMeshCount;
         for (unsigned short k = 0; k < n; ++k) {
             char* mgr = BSNavmeshInfoMap_pInstance;
             Struct_1404dbef0_d* d = (Struct_1404dbef0_d*)BSNavmesh_QNavmeshInfo(ent);
             unsigned id = 0;
-            if (d->unk18 && k < d->unk22)
-                id = ((unsigned int*)d->unk18)[k];
+            if (d->adjacentMeshes && k < d->adjacentMeshCount)
+                id = ((unsigned int*)d->adjacentMeshes)[k];
             Opaque_1404dbef0_r* r = (Opaque_1404dbef0_r*)((char*(__fastcall*)(char*, unsigned))(*(const NavMeshFinder_vtbl**)mgr)->FindById)(mgr, id);  // class: GUESS (confidence: low) (placeholder: class not known)
             if (!r)
                 continue;
@@ -379,7 +379,7 @@ extern "C" bool sub_1404dbef0(float* pos /* src: GUESS (medium) */, float halfEx
                     unsigned m = 0;
                     unsigned long long off = 0;
                     while (at == 0xFFFFFFFFu) {
-                        if (*(char**)((char*)scrap->unk08 + off) == navMeshObject)
+                        if (*(char**)((char*)scrap->entries + off) == navMeshObject)
                             at = m;
                         ++m;
                         off += 8;
@@ -409,10 +409,10 @@ extern "C" bool sub_1404dbef0(float* pos /* src: GUESS (medium) */, float halfEx
                                     f.vtbl = vtbl_1417efb40;
                                     f.arr = scrap;
                                     unsigned at = BSTArrayBase_AddUninitialized(&scrap->count, (IAllocatorFunctor*)&f,
-                                                                                scrap->unk10, 8);
+                                                                                scrap->capacity, 8);
                                     f.vtbl = vtbl_1417e1408;
                                     if (at != 0xFFFFFFFFu) {
-                                        ((char**)scrap->unk08)[at] = navMeshObject;
+                                        ((char**)scrap->entries)[at] = navMeshObject;
                                         if (navMeshObject)
                                             _InterlockedIncrement((volatile long*)&((BSNavmesh*)navMeshObject)->_refCount);
                                     }

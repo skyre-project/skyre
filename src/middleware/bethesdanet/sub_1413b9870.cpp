@@ -44,9 +44,9 @@ namespace {
 // Struct_1413b9870_state: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413b9870_state {
     unsigned char _pad_0[0x80];
-    void* unk80;                        // 80
-    unsigned char unk88[0x440];         // 88  src: SHAPE (embedded object: address only)
-    unsigned char unk4C8;               // 4C8
+    void* result;                        // 80  src: GUESS (medium)
+    unsigned char resultDeleter[0x440];         // 88  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char isDone;               // 4C8  src: GUESS (medium)
     unsigned char _pad_4C9[0x7];
 };
 static_assert(sizeof(Struct_1413b9870_state) == 0x4D0, "Struct_1413b9870_state layout");
@@ -173,14 +173,14 @@ extern "C" uint64_t* sub_1413b9870(uint64_t* client /* src: GUESS (medium) */, u
         bnet_Account_DeleteDeviceAuthResponse_b9230(obj);
     } else {
         Struct_1413b9870_state* state = (Struct_1413b9870_state*)client[0x4605];
-        void (*oldDeleter)(void*) = *(void (**)(void*))(&state->unk88);
-        *(void (**)(void*))(&state->unk88) = &bnet_Account_DeleteDeviceAuthResponse_b9230;
-        void* oldObj = state->unk80;
-        state->unk80 = obj;
+        void (*oldDeleter)(void*) = *(void (**)(void*))(&state->resultDeleter);
+        *(void (**)(void*))(&state->resultDeleter) = &bnet_Account_DeleteDeviceAuthResponse_b9230;
+        void* oldObj = state->result;
+        state->result = obj;
         if (oldDeleter) {
             oldDeleter(oldObj);
         }
-        state->unk4C8 = 1;
+        state->isDone = 1;
         *(long long*)(client[0x4605] + 0x90) = status;
         out[0] = client[0x4605];
         out[1] = client[0x4606];

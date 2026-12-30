@@ -38,8 +38,8 @@ struct Struct_bhkCompressedMeshShapeData_materials_data_el {
 namespace {
 // Struct_1410a6150_arr_el: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_1410a6150_arr_el {
-    unsigned char unk00[0x8];           // 00
-    unsigned char unk08[0x8];           // 08
+    unsigned char materialId[0x8];           // 00  src: GUESS (medium)
+    unsigned char materialName[0x8];           // 08  src: GUESS (medium)
 };
 }
 
@@ -47,8 +47,8 @@ namespace {
 // Struct_1410a6150_data_b: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1410a6150_data_b {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x10];          // 10
-    unsigned char unk20[0x8];           // 20
+    unsigned char rotation[0x10];          // 10  src: GUESS (medium)
+    unsigned char scale[0x8];           // 20  src: GUESS (medium)
 };
 }
 
@@ -146,7 +146,7 @@ namespace {
 // Struct_1410a6150_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410a6150_this {
     unsigned char _pad_0[0x40];
-    unsigned char unk40[0x8];  // 40  src: SHAPE (embedded object: address only)
+    unsigned char boundsMax[0x8];  // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410a6150_this) == 0x48, "Struct_1410a6150_this layout");
 }
@@ -164,7 +164,7 @@ namespace {
 // Struct_1410a6150_arr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410a6150_arr {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int count;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410a6150_arr) == 0xC, "Struct_1410a6150_arr layout");
 }
@@ -173,7 +173,7 @@ namespace {
 // Struct_1410a6150_data_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410a6150_data_2 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char materialName[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410a6150_data_2) == 0x10, "Struct_1410a6150_data_2 layout");
 }
@@ -200,7 +200,7 @@ struct Struct_1410a6150_data_3 {
     unsigned char unk02[0x2];           // 02  src: SHAPE (embedded object: address only)
     unsigned char unk04[0x4];           // 04  src: SHAPE (embedded object: address only)
     unsigned char unk08[0x4];           // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk0C[0x4];           // 0C  src: SHAPE (embedded object: address only)
+    unsigned char weldingInfo[0x4];           // 0C  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410a6150_data_3) == 0x10, "Struct_1410a6150_data_3 layout");
 }
@@ -605,7 +605,7 @@ void bhkCompressedMeshShapeData::LoadBinary(NiStream* stream /* src: GUESS (high
     rd((char*)stream, &this->indexMask, 4);
     rd((char*)stream, &this->error, 4);
     rd((char*)stream, &this->bounds, 0x10);
-    rd((char*)stream, ((Struct_1410a6150_this*)this)->unk40, 0x10);
+    rd((char*)stream, ((Struct_1410a6150_this*)this)->boundsMax, 0x10);
     rd((char*)stream, &this->weldingType, 1);
     rd((char*)stream, &this->materialType, 1);
 
@@ -650,10 +650,10 @@ void bhkCompressedMeshShapeData::LoadBinary(NiStream* stream /* src: GUESS (high
     {
         Struct_1410a6150_arr* arr = (Struct_1410a6150_arr*)&this->namedMaterials;
         reserveFor((char*)arr, namedCount, 0x10);
-        int size = arr->unk08;
+        int size = arr->count;
         for (int i = size - namedCount - 1; i >= 0; --i)
-            hkStringPtr_dtor((unsigned long long*)&((Struct_1410a6150_arr_el*)(*(char**)arr))[(long long)(namedCount + i)].unk08[0], 0, 0);
-        size = arr->unk08;
+            hkStringPtr_dtor((unsigned long long*)&((Struct_1410a6150_arr_el*)(*(char**)arr))[(long long)(namedCount + i)].materialName[0], 0, 0);
+        size = arr->count;
         Struct_1410a6150_e* e = (Struct_1410a6150_e*)&((Struct_1410a6150_arr_el*)(*(char**)arr))[(long long)size];
         for (long long k = namedCount - size; k > 0; --k, (e = (Struct_1410a6150_e*)((Struct_1410a6150_e_2*)e)->unk10)) {
             if (e) {
@@ -661,7 +661,7 @@ void bhkCompressedMeshShapeData::LoadBinary(NiStream* stream /* src: GUESS (high
                 *(int*)e = 0;
             }
         }
-        arr->unk08 = namedCount;
+        arr->count = namedCount;
     }
     long long nameId = 0;  // src: GUESS (low) scratch id read per named element
     for (int i = 0; i < this->namedMaterials.size; ++i) {
@@ -669,7 +669,7 @@ void bhkCompressedMeshShapeData::LoadBinary(NiStream* stream /* src: GUESS (high
         stream->LoadCString(&nameId);
         hkStringPtr_ctor_a76e0(&tmp, nameId);
         long long off = (long long)i << 4;
-        hkStringPtr_assign_a7820((unsigned long long*)((char*)((Struct_1410a6150_data_2*)this->namedMaterials.data)->unk08 + off), &tmp, 0);
+        hkStringPtr_assign_a7820((unsigned long long*)((char*)((Struct_1410a6150_data_2*)this->namedMaterials.data)->materialName + off), &tmp, 0);
         hkStringPtr_dtor(&tmp, 0, 0);
         rd((char*)stream, (char*)this->namedMaterials.data + off, 4);
     }
@@ -687,8 +687,8 @@ void bhkCompressedMeshShapeData::LoadBinary(NiStream* stream /* src: GUESS (high
             rd((char*)stream, rawVecA, 0x10);
             *(__m128*)((char*)this->transforms.data + off) = *(__m128*)rawVecA;
             rd((char*)stream, rawVecB, 0x10);
-            *(__m128*)&((Struct_1410a6150_data_b*)((char*)this->transforms.data + off))->unk10[0] = *(__m128*)rawVecB;
-            *(__m128*)&((Struct_1410a6150_data_b*)((char*)this->transforms.data + off))->unk20[0] = *(const __m128*)kVec4_1_1_1_0;
+            *(__m128*)&((Struct_1410a6150_data_b*)((char*)this->transforms.data + off))->rotation[0] = *(__m128*)rawVecB;
+            *(__m128*)&((Struct_1410a6150_data_b*)((char*)this->transforms.data + off))->scale[0] = *(const __m128*)kVec4_1_1_1_0;
         }
     } else {
         // pre-0x4a: 3x3 matrix rows are gathered and converted to a quaternion
@@ -730,7 +730,7 @@ void bhkCompressedMeshShapeData::LoadBinary(NiStream* stream /* src: GUESS (high
     {
         Struct_1410a6150_arr* arr = (Struct_1410a6150_arr*)&this->bigTriangles;
         reserveFor((char*)arr, bigTriangleCount, 0x10);
-        int size = arr->unk08;
+        int size = arr->count;
         Struct_1410a6150_e* e = (Struct_1410a6150_e*)&((Struct_1410a6150_arr_el*)(*(char**)arr))[(long long)size];
         for (long long k = bigTriangleCount - size; k > 0; --k, (e = (Struct_1410a6150_e*)((Struct_1410a6150_e_2*)e)->unk10)) {
             if (e) {
@@ -738,7 +738,7 @@ void bhkCompressedMeshShapeData::LoadBinary(NiStream* stream /* src: GUESS (high
                 e->unk0C = 0xffff0000u;
             }
         }
-        arr->unk08 = bigTriangleCount;
+        arr->count = bigTriangleCount;
     }
     for (int i = 0; i < this->bigTriangles.size; ++i) {
         long long off = (long long)i << 4;
@@ -747,7 +747,7 @@ void bhkCompressedMeshShapeData::LoadBinary(NiStream* stream /* src: GUESS (high
         rd((char*)stream, (char*)((Struct_1410a6150_data_3*)this->bigTriangles.data)->unk02 + off, 2);
         rd((char*)stream, (char*)((Struct_1410a6150_data_3*)this->bigTriangles.data)->unk04 + off, 2);
         rd((char*)stream, (char*)((Struct_1410a6150_data_3*)this->bigTriangles.data)->unk08 + off, 4);
-        rd((char*)stream, (char*)((Struct_1410a6150_data_3*)this->bigTriangles.data)->unk0C + off, 2);
+        rd((char*)stream, (char*)((Struct_1410a6150_data_3*)this->bigTriangles.data)->weldingInfo + off, 2);
     }
 
     // ---- 0x60-byte elements at +0xd0 ----
@@ -756,7 +756,7 @@ void bhkCompressedMeshShapeData::LoadBinary(NiStream* stream /* src: GUESS (high
     {
         Struct_1410a6150_arr* arr = (Struct_1410a6150_arr*)&this->chunks;
         reserveFor((char*)arr, chunkCount, 0x60);
-        int size = arr->unk08;
+        int size = arr->count;
         for (int i = size - chunkCount - 1; i >= 0; --i) {
             Struct_1410a6150_e* e = (Struct_1410a6150_e*)&((Struct_1410a6150_arr_el_b*)(*(char**)arr))[(long long)(chunkCount + i)];
             hkArrFree<2>((char*)&e->unk40);
@@ -764,7 +764,7 @@ void bhkCompressedMeshShapeData::LoadBinary(NiStream* stream /* src: GUESS (high
             hkArrFree<2>((char*)((Struct_1410a6150_e_2*)e)->unk20);
             hkArrFree<2>((char*)((Struct_1410a6150_e_2*)e)->unk10);
         }
-        size = arr->unk08;
+        size = arr->count;
         Struct_1410a6150_e* e = (Struct_1410a6150_e*)&((Struct_1410a6150_arr_el_b*)(*(char**)arr))[(long long)size];
         for (long long k = chunkCount - size; k > 0; --k, (e = (Struct_1410a6150_e*)((Struct_1410a6150_e_2*)e)->unk60)) {
             if (e) {
@@ -778,7 +778,7 @@ void bhkCompressedMeshShapeData::LoadBinary(NiStream* stream /* src: GUESS (high
                 e->unk50 = 0;
             }
         }
-        arr->unk08 = chunkCount;
+        arr->count = chunkCount;
     }
     for (int i = 0; i < this->chunks.size; ++i) {
         long long off = (long long)i * 0x60;
@@ -798,14 +798,14 @@ void bhkCompressedMeshShapeData::LoadBinary(NiStream* stream /* src: GUESS (high
     {
         Struct_1410a6150_arr* arr = (Struct_1410a6150_arr*)&this->convexPieces;
         reserveFor((char*)arr, convexPieceCount, 0x50);
-        int size = arr->unk08;
+        int size = arr->count;
         for (int i = size - convexPieceCount - 1; i >= 0; --i) {
             char* e = (char*)&((Struct_1410a6150_arr_el_c*)(*(char**)arr))[(long long)(convexPieceCount + i)];
             hkArrFree<2>((char*)&((Struct_1410a6150_e_2*)e)->unk30[0]);
             hkArrFree<1>((char*)&((Struct_1410a6150_e_2*)e)->unk20[0]);
             hkArrFree<2>((char*)&((Struct_1410a6150_e_2*)e)->unk10[0]);
         }
-        size = arr->unk08;
+        size = arr->count;
         Struct_1410a6150_e* e = (Struct_1410a6150_e*)&((Struct_1410a6150_arr_el_c*)(*(char**)arr))[(long long)size];
         for (long long k = convexPieceCount - size; k > 0; --k, (e = (Struct_1410a6150_e*)&e->unk50)) {
             if (e) {
@@ -817,7 +817,7 @@ void bhkCompressedMeshShapeData::LoadBinary(NiStream* stream /* src: GUESS (high
                 *(unsigned long long*)&e->unk08 = 0;
             }
         }
-        arr->unk08 = convexPieceCount;
+        arr->count = convexPieceCount;
     }
     for (int i = 0; i < this->convexPieces.size; ++i) {
         long long off = (long long)i * 0x50;
@@ -842,7 +842,7 @@ void bhkCompressedMeshShapeData::SaveBinary(NiStream* stream /* src: GUESS (high
     WriteBytes((char*)stream, &this->indexMask, 4, 4);
     WriteBytes((char*)stream, &this->error, 4, 4);
     WriteBytes((char*)stream, &this->bounds, 0x10, 0x10);
-    WriteBytes((char*)stream, ((Struct_1410a6150_this*)this)->unk40, 0x10, 0x10);
+    WriteBytes((char*)stream, ((Struct_1410a6150_this*)this)->boundsMax, 0x10, 0x10);
     WriteBytes((char*)stream, &this->weldingType, 1, 1);
     WriteBytes((char*)stream, &this->materialType, 1, 1);
 
@@ -890,7 +890,7 @@ void bhkCompressedMeshShapeData::SaveBinary(NiStream* stream /* src: GUESS (high
         WriteBytes((char*)stream, (char*)((Struct_1410a6150_data_3*)this->bigTriangles.data)->unk02 + off, 2, 2);
         WriteBytes((char*)stream, (char*)((Struct_1410a6150_data_3*)this->bigTriangles.data)->unk04 + off, 2, 2);
         WriteBytes((char*)stream, (char*)((Struct_1410a6150_data_3*)this->bigTriangles.data)->unk08 + off, 4, 4);
-        WriteBytes((char*)stream, (char*)((Struct_1410a6150_data_3*)this->bigTriangles.data)->unk0C + off, 2, 2);
+        WriteBytes((char*)stream, (char*)((Struct_1410a6150_data_3*)this->bigTriangles.data)->weldingInfo + off, 2, 2);
     }
 
     int countD8 = this->chunks.size;  // src: GUESS (low)

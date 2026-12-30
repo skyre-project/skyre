@@ -140,12 +140,12 @@ namespace {
 // Struct_1415fdb30_bottomBar: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415fdb30_bottomBar {
     Struct_1415fdb30_s1Vtbl* unk00;     // 00
-    unsigned char unk08;                // 08
+    unsigned char isVisible;                // 08  src: GUESS (medium)
     unsigned char _pad_9[0x2F];
-    unsigned long long unk38;           // 38
-    unsigned long long unk40;           // 40
+    unsigned long long childrenBegin;           // 38  src: GUESS (medium)
+    unsigned long long childrenEnd;           // 40  src: GUESS (medium)
     unsigned char _pad_48[0x20];
-    unsigned char unk68;  // 68
+    unsigned char isLaidOut;  // 68  src: GUESS (medium)
     unsigned char _pad_69[0x7];
 };
 static_assert(sizeof(Struct_1415fdb30_bottomBar) == 0x70, "Struct_1415fdb30_bottomBar layout");
@@ -158,8 +158,8 @@ struct Struct_1415fdb30_listItem {
     unsigned char _pad_8[0x8C];
     float itemWidth;  // 94  src: GUESS (low)
     unsigned char _pad_98[0x8];
-    unsigned long long unkA0;           // A0
-    unsigned long long unkA8;           // A8
+    unsigned long long itemsBegin;           // A0  src: GUESS (medium)
+    unsigned long long itemsEnd;           // A8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415fdb30_listItem) == 0xB0, "Struct_1415fdb30_listItem layout");
 }
@@ -180,7 +180,7 @@ namespace {
 // Struct_1415fdfb0_btnB0: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415fdfb0_btnB0 {
     unsigned char _pad_0[0x70];
-    Struct_1415fdfb0_imgC0* unk70;  // 70
+    Struct_1415fdfb0_imgC0* icon;  // 70  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415fdfb0_btnB0) == 0x78, "Struct_1415fdfb0_btnB0 layout");
 }
@@ -189,7 +189,7 @@ namespace {
 // Struct_1415fdfb0_btnC0: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415fdfb0_btnC0 {
     unsigned char _pad_0[0x70];
-    Struct_1415fdfb0_imgC0* unk70;  // 70
+    Struct_1415fdfb0_imgC0* icon;  // 70  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415fdfb0_btnC0) == 0x78, "Struct_1415fdfb0_btnC0 layout");
 }
@@ -199,7 +199,7 @@ namespace {
 struct Struct_1415fdfb0_cur {
     Struct_1415fdfb0_unk00_3* unk00;  // 00
     unsigned char _pad_8[0x8C];
-    float unk94;  // 94
+    float extraHeight;  // 94  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415fdfb0_cur) == 0x98, "Struct_1415fdfb0_cur layout");
 }
@@ -209,7 +209,7 @@ namespace {
 struct Struct_1415fdfb0_cur2 {
     Struct_1415fdfb0_unk00_3* unk00;  // 00
     unsigned char _pad_8[0x8C];
-    float unk94;  // 94
+    float extraHeight;  // 94  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415fdfb0_cur2) == 0x98, "Struct_1415fdfb0_cur2 layout");
 }
@@ -219,17 +219,17 @@ namespace {
 struct Struct_1415fdfb0_item {
     Struct_1415fdfb0_unk00_2* unk00;  // 00
     unsigned char _pad_8[0x4];
-    unsigned int unk0C;                 // 0C
-    float unk10;                        // 10
-    float unk14;                        // 14
-    float unk18;                        // 18
+    unsigned int left;                 // 0C  src: GUESS (medium)
+    float top;                        // 10  src: GUESS (medium)
+    float right;                        // 14  src: GUESS (medium)
+    float bottom;                        // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x6C];
-    float unk88;  // 88
+    float positionY;  // 88  src: GUESS (medium)
     unsigned char _pad_8C[0xC];
-    unsigned char unk98;  // 98
+    unsigned char isActive;  // 98  src: GUESS (low)
     unsigned char _pad_99[0x7];
-    char* unkA0;                        // A0
-    char* unkA8;                        // A8
+    char* itemsBegin;                        // A0  src: GUESS (medium)
+    char* itemsEnd;                        // A8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415fdfb0_item) == 0xB0, "Struct_1415fdfb0_item layout");
 }
@@ -276,12 +276,12 @@ namespace {
 // Struct_1415fdb30_scroller2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415fdb30_scroller2 {
     Struct_1415fdb30_s1Vtbl* unk00;     // 00
-    unsigned char unk08;                // 08
+    unsigned char isLowerVisible;                // 08  src: GUESS (medium)
     unsigned char _pad_9[0x57];
     void* lowerChild;                        // 60  src: GUESS (low)
     void* upperChild;                        // 68  src: GUESS (low)
     unsigned char _pad_70[0x1C];
-    unsigned char unk8C;  // 8C
+    unsigned char isUpperVisible;  // 8C  src: GUESS (medium)
     unsigned char _pad_8D[0x3];
 };
 static_assert(sizeof(Struct_1415fdb30_scroller2) == 0x90, "Struct_1415fdb30_scroller2 layout");
@@ -292,10 +292,10 @@ namespace {
 struct Struct_1415fdfb0_imgC0 {
     Struct_1415fdfb0_unk00* unk00;  // 00
     unsigned char _pad_8[0x4];
-    float unk0C;                        // 0C
-    float unk10;                        // 10
-    float unk14;                        // 14
-    float unk18;                        // 18
+    float left;                        // 0C  src: GUESS (medium)
+    float top;                        // 10  src: GUESS (medium)
+    float right;                        // 14  src: GUESS (medium)
+    float bottom;                        // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1415fdfb0_imgC0) == 0x20, "Struct_1415fdfb0_imgC0 layout");
@@ -304,9 +304,9 @@ static_assert(sizeof(Struct_1415fdfb0_imgC0) == 0x20, "Struct_1415fdfb0_imgC0 la
 namespace {
 // Struct_1415fdfb0_visibleIdx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415fdfb0_visibleIdx {
-    void* unk00;                        // 00
+    void* emptyBegin;                        // 00  src: GUESS (medium)
     void* endPtr;                        // 08  src: GUESS (low)
-    void* unk10;                        // 10
+    void* emptyCapacityEnd;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415fdfb0_visibleIdx) == 0x18, "Struct_1415fdfb0_visibleIdx layout");
 }
@@ -318,14 +318,14 @@ struct Struct_1415fdb30_elem {
     int elemSubIndex;  // 80  src: GUESS (low)
     unsigned char _pad_84[0x14];
     unsigned char flagA;                // 98  src: GUESS (low)
-    unsigned char unk99;                // 99
+    unsigned char isHighlighted;                // 99  src: GUESS (low)
     unsigned char _pad_9A[0x6];
     void* subArr;                        // A0  src: GUESS (low)
-    unsigned long long unkA8;           // A8
+    unsigned long long itemsEnd;           // A8  src: GUESS (medium)
     unsigned char _pad_B0[0x20];
     void* sizer;                        // D0  src: GUESS (low)
-    float unkD8;                        // D8
-    float unkDC;                        // DC
+    float markerSpacing;                        // D8  src: GUESS (low)
+    float markerHeight;                        // DC  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415fdb30_elem) == 0xE0, "Struct_1415fdb30_elem layout");
 }
@@ -334,15 +334,15 @@ namespace {
 // Struct_1415fdb30_elem2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415fdb30_elem2 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08;  // 08
+    unsigned char isVisible;  // 08  src: GUESS (medium)
     unsigned char _pad_9[0x8F];
-    unsigned char unk98;  // 98
+    unsigned char isActive;  // 98  src: GUESS (low)
     unsigned char _pad_99[0x7];
-    unsigned long long unkA0;           // A0
-    unsigned long long unkA8;           // A8
+    unsigned long long itemsBegin;           // A0  src: GUESS (medium)
+    unsigned long long itemsEnd;           // A8  src: GUESS (medium)
     unsigned char _pad_B0[0x40];
-    void* unkF0;                        // F0
-    void* unkF8;                        // F8
+    void* prevArrow;                        // F0  src: GUESS (low)
+    void* nextArrow;                        // F8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415fdb30_elem2) == 0x100, "Struct_1415fdb30_elem2 layout");
 }
@@ -352,16 +352,16 @@ namespace {
 struct Struct_1415fdb30_sizer {
     void* unk00;  // 00
     unsigned char _pad_8[0x4];
-    float unk0C;                        // 0C
-    float unk10;                        // 10
-    float unk14;                        // 14
-    float unk18;                        // 18
+    float left;                        // 0C  src: GUESS (medium)
+    float top;                        // 10  src: GUESS (medium)
+    float right;                        // 14  src: GUESS (medium)
+    float bottom;                        // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x1C];
-    void* unk38;                        // 38
-    unsigned long long unk40;           // 40
+    void* childrenBegin;                        // 38  src: GUESS (medium)
+    unsigned long long childrenEnd;           // 40  src: GUESS (medium)
     unsigned char _pad_48[0x10];
-    unsigned long long unk58;           // 58
-    unsigned long long unk60;           // 60
+    unsigned long long itemsBegin;           // 58  src: GUESS (low)
+    unsigned long long itemsEnd;           // 60  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415fdb30_sizer) == 0x68, "Struct_1415fdb30_sizer layout");
 }
@@ -688,7 +688,7 @@ void UI_homePage::Render() {
         do {
             char** itemList = (char**)this->scrollingLists.data;  // src: GUESS (medium) array of list items
             Struct_1415fdb30_listItem* listItem = (Struct_1415fdb30_listItem*)itemList[index];  // src: GUESS (medium) current list item
-            int entryCount = (listItem->unkA8 - listItem->unkA0) >> 3;  // src: GUESS (medium) entries in item sub-array
+            int entryCount = (listItem->itemsEnd - listItem->itemsBegin) >> 3;  // src: GUESS (medium) entries in item sub-array
             if (entryCount > 0 && index != this->unk68) {
                 float itemWidth;  // src: GUESS (low) width of item
                 if (listItem->unk00 == (void*)vtbl_141b5b570) {
@@ -730,24 +730,24 @@ void UI_homePage::Render() {
             if ((int32_t)elemSubIndex != -1) {
                 char** subArr = (char**)elem->subArr;  // src: GUESS (medium) sub-entry array
                 u64 subIndexU = elemSubIndex;  // src: GUESS (medium) unsigned index
-                uint64_t subCount = (elem->unkA8 - (uint64_t)subArr) >> 3;  // src: GUESS (medium) sub-entry count
+                uint64_t subCount = (elem->itemsEnd - (uint64_t)subArr) >> 3;  // src: GUESS (medium) sub-entry count
                 if (subIndexU < subCount) {
                     uint8_t flagA = elem->flagA;  // src: GUESS (low) element flag
                     if (flagA) {
-                        if (elem->unk99) {
+                        if (elem->isHighlighted) {
                             char* subElem = subArr[subIndexU];  // src: GUESS (medium) selected sub-entry
                             (*(void(__fastcall**)(char*))(*(uint64_t*)subElem + 0x10))(subElem);
                             flagA = elem->flagA;
                         }
                     }
                     if (!flagA) {
-                        float step = elem->unkD8;  // src: GUESS (low) step size
+                        float step = elem->markerSpacing;  // src: GUESS (low) step size
                         int64_t idx2 = elem->elemSubIndex;  // src: GUESS (medium) selected sub-entry index
                         float* target = ((float**)elem->subArr)[idx2];  // src: GUESS (medium) target rectangle
                         Struct_1415fdb30_sizer* sizer = (Struct_1415fdb30_sizer*)elem->sizer;  // src: GUESS (medium) box sizer
 
                         float right = (target[5] - target[3]) - step;  // src: GUESS (low) right edge
-                        uint32_t sizerItems = (sizer->unk60 - sizer->unk58) >> 3;  // src: GUESS (medium) sizer item count
+                        uint32_t sizerItems = (sizer->itemsEnd - sizer->itemsBegin) >> 3;  // src: GUESS (medium) sizer item count
                         float countF = (float)(int64_t)sizerItems;  // src: GUESS (low) count as float
 
                         float rect[4];
@@ -755,17 +755,17 @@ void UI_homePage::Render() {
                         float left = right - (countF * step);  // src: GUESS (low) left edge
                         float dy = target[6] - target[4];  // src: GUESS (low) target height
                         float bottom = dy + offY2;  // src: GUESS (low) bottom edge
-                        float top = (dy - elem->unkDC) + offY1;  // src: GUESS (low) top edge
+                        float top = (dy - elem->markerHeight) + offY1;  // src: GUESS (low) top edge
                         rect[0] = left;
                         rect[3] = bottom;
                         rect[1] = top;
 
                         Struct_1415fdb30_sizerVtbl* sizerVtbl = (Struct_1415fdb30_sizerVtbl*)sizer->unk00;  // src: GUESS (medium) sizer vtable
                         if (sizerVtbl == (void*)vtbl_141b5a398) {
-                            sizer->unk0C = left;
-                            sizer->unk10 = top;
-                            sizer->unk14 = right;
-                            sizer->unk18 = bottom;
+                            sizer->left = left;
+                            sizer->top = top;
+                            sizer->right = right;
+                            sizer->bottom = bottom;
                             (*(void(__fastcall**)(char*))sizerVtbl->unkB0)((char*)sizer);
                         } else {
                             (*(void(__fastcall**)(char*, float*))sizerVtbl->unk40)((char*)sizer, rect);
@@ -775,10 +775,10 @@ void UI_homePage::Render() {
                         Struct_1415fdb30_sizer2Vtbl* sizer2Vtbl = (Struct_1415fdb30_sizer2Vtbl*)sizer2->unk00;  // src: GUESS (medium) sizer vtable
                         void(__fastcall * fn18)(char*, float) = *(void(__fastcall**)(char*, float))sizer2Vtbl->unk18;
                         if (sizer2Vtbl == (void*)vtbl_141b5a398) {
-                            uint64_t childCount = (sizer2->unk40 - (uint64_t)sizer2->unk38) >> 3;  // src: GUESS (medium) child count
+                            uint64_t childCount = (sizer2->childrenEnd - (uint64_t)sizer2->childrenBegin) >> 3;  // src: GUESS (medium) child count
                             for (u64 j = 0; j < childCount; ++j)  // src: GUESS (medium) child loop index
                             {
-                                char* child = ((char**)sizer2->unk38)[j];  // src: GUESS (medium) child object
+                                char* child = ((char**)sizer2->childrenBegin)[j];  // src: GUESS (medium) child object
                                 (*(void(__fastcall**)(char*, float))(*(uint64_t*)child + 0x18))(child, scaleArg);
                             }
                         } else {
@@ -792,18 +792,18 @@ void UI_homePage::Render() {
             }
 
             Struct_1415fdb30_elem2* elem2 = (Struct_1415fdb30_elem2*)((char**)this->scrollingLists.data)[elemIndex];  // src: GUESS (medium) element re-read
-            if (elem2->unk08 && elem2->unk98) {
-                int count2 = (elem2->unkA8 - elem2->unkA0) >> 3;  // src: GUESS (medium) sub-entry count
+            if (elem2->isVisible && elem2->isActive) {
+                int count2 = (elem2->itemsEnd - elem2->itemsBegin) >> 3;  // src: GUESS (medium) sub-entry count
                 if (count2 > 5) {
-                    Struct_1415fdb30_scroller2* scroller1 = (Struct_1415fdb30_scroller2*)elem2->unkF0;  // src: GUESS (medium) arrow scroller
+                    Struct_1415fdb30_scroller2* scroller1 = (Struct_1415fdb30_scroller2*)elem2->prevArrow;  // src: GUESS (medium) arrow scroller
                     Struct_1415fdb30_s1Vtbl* s1Vtbl = scroller1->unk00;  // src: GUESS (medium) scroller vtable
                     void(__fastcall * s1Fn)(char*) = *(void(__fastcall**)(char*))s1Vtbl->unk10;
                     if (s1Vtbl == (void*)vtbl_141b59b80) {
-                        if (scroller1->unk8C) {
+                        if (scroller1->isUpperVisible) {
                             char* upperChild = (char*)scroller1->upperChild;  // src: GUESS (low) scroller child
                             (*(void(__fastcall**)(char*))(*(uint64_t*)upperChild + 0x10))(upperChild);
                         }
-                        if (scroller1->unk08) {
+                        if (scroller1->isLowerVisible) {
                             char* lowerChild = (char*)scroller1->lowerChild;  // src: GUESS (low) scroller child
                             (*(void(__fastcall**)(char*))(*(uint64_t*)lowerChild + 0x10))(lowerChild);
                         }
@@ -811,15 +811,15 @@ void UI_homePage::Render() {
                         s1Fn((char*)scroller1);
                     }
 
-                    Struct_1415fdb30_scroller2* scroller2 = (Struct_1415fdb30_scroller2*)elem2->unkF8;  // src: GUESS (medium) arrow scroller
+                    Struct_1415fdb30_scroller2* scroller2 = (Struct_1415fdb30_scroller2*)elem2->nextArrow;  // src: GUESS (medium) arrow scroller
                     Struct_1415fdb30_s1Vtbl* s2Vtbl = scroller2->unk00;  // src: GUESS (medium) scroller vtable
                     void(__fastcall * s2Fn)(char*) = *(void(__fastcall**)(char*))s2Vtbl->unk10;
                     if (s2Vtbl == (void*)vtbl_141b59b80) {
-                        if (scroller2->unk8C) {
+                        if (scroller2->isUpperVisible) {
                             char* upperChild = (char*)scroller2->upperChild;  // src: GUESS (low) scroller child
                             (*(void(__fastcall**)(char*))(*(uint64_t*)upperChild + 0x10))(upperChild);
                         }
-                        if (scroller2->unk08) {
+                        if (scroller2->isLowerVisible) {
                             char* lowerChild = (char*)scroller2->lowerChild;  // src: GUESS (low) scroller child
                             (*(void(__fastcall**)(char*))(*(uint64_t*)lowerChild + 0x10))(lowerChild);
                         }
@@ -836,17 +836,17 @@ void UI_homePage::Render() {
     Struct_1415fdb30_s1Vtbl* bbVtbl = bottomBar->unk00;  // src: GUESS (medium) bottom bar vtable
     void(__fastcall * bbFn)(char*) = *(void(__fastcall**)(char*))bbVtbl->unk10;
     if (bbVtbl == (void*)vtbl_141b59790) {
-        if (!bottomBar->unk68) {
+        if (!bottomBar->isLaidOut) {
             I_bottomBar_UpdateLayout((char*)bottomBar);
-            bottomBar->unk68 = 1;
+            bottomBar->isLaidOut = 1;
         }
-        if (bottomBar->unk08) {
-            uint64_t bbCount = (bottomBar->unk40 - bottomBar->unk38) >> 3;  // src: GUESS (medium) child count
+        if (bottomBar->isVisible) {
+            uint64_t bbCount = (bottomBar->childrenEnd - bottomBar->childrenBegin) >> 3;  // src: GUESS (medium) child count
             for (uint64_t k = 0; k < bbCount; ++k)  // src: GUESS (medium) child loop index
             {
-                char* bbChild = ((char**)bottomBar->unk38)[k];  // src: GUESS (medium) child object
+                char* bbChild = ((char**)bottomBar->childrenBegin)[k];  // src: GUESS (medium) child object
                 (*(void(__fastcall**)(char*))(*(uint64_t*)bbChild + 0x10))(bbChild);
-                bbCount = (bottomBar->unk40 - bottomBar->unk38) >> 3;
+                bbCount = (bottomBar->childrenEnd - bottomBar->childrenBegin) >> 3;
             }
         }
     } else {
@@ -882,7 +882,7 @@ void UI_homePage::UpdateLayout(float deltaTime /* src: GUESS (low) */) {
     }
 
     Struct_1415fdfb0_btnB0* btnB0 = (Struct_1415fdfb0_btnB0*)this->unkB0;
-    Struct_1415fdfb0_imgC0* imgB0 = btnB0->unk70;
+    Struct_1415fdfb0_imgC0* imgB0 = btnB0->icon;
     float iconTop = (y1_b - y1_a) * 0.5f - 35.0f;
     float iconLeft = (x1_b - x1_a) * 0.5f - 80.0f;
     float iconBottom = iconTop + 70.0f;
@@ -894,10 +894,10 @@ void UI_homePage::UpdateLayout(float deltaTime /* src: GUESS (low) */) {
     rect.y2 = iconBottom;
     rect.x2 = iconRight;
     if ((void**)imgB0->unk00 == vtbl_141b59880) {
-        imgB0->unk0C = iconLeft;
-        imgB0->unk10 = iconTop;
-        imgB0->unk14 = iconRight;
-        imgB0->unk18 = iconBottom;
+        imgB0->left = iconLeft;
+        imgB0->top = iconTop;
+        imgB0->right = iconRight;
+        imgB0->bottom = iconBottom;
     } else {
         (*(void(__fastcall**)(void*, Rect4*))(imgB0->unk00)->unk40)(imgB0, &rect);
     }
@@ -920,7 +920,7 @@ void UI_homePage::UpdateLayout(float deltaTime /* src: GUESS (low) */) {
     }
 
     Struct_1415fdfb0_btnC0* btnC0 = (Struct_1415fdfb0_btnC0*)this->unkC0;
-    Struct_1415fdfb0_imgC0* imgC0 = btnC0->unk70;
+    Struct_1415fdfb0_imgC0* imgC0 = btnC0->icon;
     float altIconTop = (y2_b - y2_a) * 0.5f - 35.0f;
     float altIconLeft = (x2_b - x2_a) * 0.5f - 80.0f;
     float altIconBottom = altIconTop + 70.0f;
@@ -931,10 +931,10 @@ void UI_homePage::UpdateLayout(float deltaTime /* src: GUESS (low) */) {
     rect.y1 = altIconBottom;
     rect.x2 = altIconRight;
     if ((void**)imgC0->unk00 == vtbl_141b59880) {
-        imgC0->unk0C = altIconLeft;
-        imgC0->unk10 = altIconBottom;
-        imgC0->unk14 = altIconRight;
-        imgC0->unk18 = altIconTop;
+        imgC0->left = altIconLeft;
+        imgC0->top = altIconBottom;
+        imgC0->right = altIconRight;
+        imgC0->bottom = altIconTop;
     } else {
         (*(void(__fastcall**)(void*, Rect4*))(imgC0->unk00)->unk40)(imgC0, &rect);
     }
@@ -954,40 +954,40 @@ void UI_homePage::UpdateLayout(float deltaTime /* src: GUESS (low) */) {
 
     Struct_1415fdfb0_visibleIdx* visibleIdx = (Struct_1415fdfb0_visibleIdx*)&this->unk98;  // src: GUESS (low) (int vector of visible item indices)
     uint32_t listIdx = 0;  // src: GUESS (medium) (loop index over child lists)
-    visibleIdx->endPtr = visibleIdx->unk00;
+    visibleIdx->endPtr = visibleIdx->emptyBegin;
 
     if (this->scrollingLists.size > 0) {
         do {
             char** listArr = (char**)this->scrollingLists.data;
             Struct_1415fdfb0_item* item = (Struct_1415fdfb0_item*)listArr[listIdx];
-            ptrdiff_t count = (item->unkA8 - item->unkA0) >> 3;
+            ptrdiff_t count = (item->itemsEnd - item->itemsBegin) >> 3;
             if ((int)count > 0) {
-                size_t skipped = ((char*)visibleIdx->endPtr - (char*)visibleIdx->unk00) >> 2;
+                size_t skipped = ((char*)visibleIdx->endPtr - (char*)visibleIdx->emptyBegin) >> 2;
                 size_t idx = (size_t)listIdx - skipped;
                 float pos = (float)idx * this->unk88 + this->unk6C + *(float*)&this->unk90 + this->unk8C;
                 if ((void**)item->unk00 == ((void**)vtbl_141b5b570)) {
-                    item->unk88 = pos;
+                    item->positionY = pos;
                     float bottom;
-                    if (item->unk98) {
-                        bottom = (item->unk18 - item->unk10) + pos;
+                    if (item->isActive) {
+                        bottom = (item->bottom - item->top) + pos;
                     } else {
                         pos += 400.0f;
-                        item->unk88 = pos;
-                        bottom = (item->unk18 - item->unk10) + pos;
+                        item->positionY = pos;
+                        bottom = (item->bottom - item->top) + pos;
                         pos -= 600.0f;
                         bottom -= 600.0f;
                     }
-                    item->unk0C = 0;
-                    item->unk10 = pos;
-                    item->unk14 = 3840.0f;
-                    item->unk18 = bottom;
+                    item->left = 0;
+                    item->top = pos;
+                    item->right = 3840.0f;
+                    item->bottom = bottom;
                 } else {
                     (*(void(__fastcall**)(void*, float))(item->unk00)->unkA8)(item, pos);
                 }
             } else {
                 char* endPtr = (char*)visibleIdx->endPtr;
                 int idxVal = listIdx;
-                if ((char*)visibleIdx->unk10 == endPtr) {
+                if ((char*)visibleIdx->emptyCapacityEnd == endPtr) {
                     std_vector_int_Emplace_reallocate_361d0((long long*)visibleIdx, endPtr, &idxVal);
                 } else {
                     *(int*)endPtr = idxVal;
@@ -999,7 +999,7 @@ void UI_homePage::UpdateLayout(float deltaTime /* src: GUESS (low) */) {
             Struct_1415fdfb0_cur* cur = (Struct_1415fdfb0_cur*)listArr[listIdx];
             float extra;
             if ((void**)cur->unk00 == ((void**)vtbl_141b5b570)) {
-                extra = cur->unk94;
+                extra = cur->extraHeight;
             } else {
                 extra = (*(float(__fastcall**)(void*))(cur->unk00)->unk98)(cur);
                 listArr = (char**)this->scrollingLists.data;
@@ -1009,7 +1009,7 @@ void UI_homePage::UpdateLayout(float deltaTime /* src: GUESS (low) */) {
                 Struct_1415fdfb0_cur2* cur2 = (Struct_1415fdfb0_cur2*)listArr[listIdx];
                 float extra2;
                 if ((void**)cur2->unk00 == ((void**)vtbl_141b5b570)) {
-                    extra2 = cur2->unk94;
+                    extra2 = cur2->extraHeight;
                 } else {
                     extra2 = (*(float(__fastcall**)(void*))(cur2->unk00)->unk98)(cur2);
                     listArr = (char**)this->scrollingLists.data;

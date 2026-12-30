@@ -9,8 +9,8 @@ namespace {
 // Struct_141261810_cur_end: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141261810_cur_end {
     unsigned char _pad_0[0x8];
-    long long unk08;                    // 08
-    char unk10;                         // 10
+    long long length;                    // 08  src: GUESS (medium)
+    char buffer;                         // 10  src: GUESS (medium)
     unsigned char _pad_11[0x7];
 };
 static_assert(sizeof(Struct_141261810_cur_end) == 0x18, "Struct_141261810_cur_end layout");
@@ -25,11 +25,11 @@ struct Struct_141261810_a1 {
     unsigned int viewKind;                 // 14  src: GUESS (low)
     unsigned int searchKind;                 // 18  src: GUESS (low)
     unsigned char _pad_1C[0xC];
-    char* unk28;  // 28
+    char* searchText;  // 28  src: GUESS (low)
     unsigned char _pad_30[0x8];
-    char* unk38;  // 38
+    char* categoryText;  // 38  src: GUESS (low)
     unsigned char _pad_40[0x8];
-    void* unk48;  // 48
+    void* tags;  // 48  src: GUESS (low)
     unsigned char _pad_50[0x8];
     unsigned int count;  // 58  src: GUESS (low)
     unsigned char _pad_5C[0x4];
@@ -40,31 +40,31 @@ static_assert(sizeof(Struct_141261810_a1) == 0x60, "Struct_141261810_a1 layout")
 namespace {
 // Struct_141261810_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141261810_a2 {
-    unsigned int unk00;                 // 00
-    char unk04;                         // 04
+    unsigned int sortOrder;                 // 00  src: GUESS (medium)
+    char hasSortOrder;                         // 04  src: GUESS (medium)
     unsigned char _pad_5[0x3];
-    unsigned int unk08;                 // 08
-    char unk0C;                         // 0C
+    unsigned int viewKind;                 // 08  src: GUESS (medium)
+    char hasViewKind;                         // 0C  src: GUESS (medium)
     unsigned char _pad_D[0x3];
-    unsigned long long unk10;           // 10
-    char unk18;                         // 18
+    unsigned long long searchKind;           // 10  src: GUESS (medium)
+    char hasSearchKind;                         // 18  src: GUESS (medium)
     unsigned char _pad_19[0x7];
     long long queryFirst;                    // 20  src: GUESS (low)
-    char unk28;                         // 28
+    char hasQueryFirst;                         // 28  src: GUESS (medium)
     unsigned char _pad_29[0x7];
     long long querySecond;                    // 30  src: GUESS (low)
-    char unk38;                         // 38
+    char hasQuerySecond;                         // 38  src: GUESS (medium)
     unsigned char _pad_39[0x7];
-    unsigned char unk40[0x8];           // 40  src: SHAPE (embedded object: address only)
-    long long unk48;                    // 48
-    char unk50;                         // 50
+    unsigned char sourceText[0x8];           // 40  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    long long sourceLength;                    // 48  src: GUESS (low)
+    char sourceBuffer;                         // 50  src: GUESS (low)
     unsigned char _pad_51[0xFF];
-    char unk150;  // 150
+    char hasSourceText;  // 150  src: GUESS (medium)
     unsigned char _pad_151[0x77];
-    unsigned char unk1C8[0xE8];         // 1C8  src: SHAPE (embedded object: address only)
-    unsigned char unk2B0[0xE8];         // 2B0  src: SHAPE (embedded object: address only)
-    unsigned char unk398[0xB8];         // 398  src: SHAPE (embedded object: address only)
-    unsigned char unk450[0x8];          // 450  src: SHAPE (embedded object: address only)
+    unsigned char searchText[0xE8];         // 1C8  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char idList[0xE8];         // 2B0  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char categoryText[0xB8];         // 398  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char tags[0x8];          // 450  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_141261810_a2) == 0x458, "Struct_141261810_a2 layout");
 }
@@ -73,8 +73,8 @@ namespace {
 // Struct_141261810_dst: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141261810_dst {
     unsigned char _pad_0[0x8];
-    long long unk08;                    // 08
-    char unk10;                         // 10
+    long long length;                    // 08  src: GUESS (medium)
+    char buffer;                         // 10  src: GUESS (medium)
     unsigned char _pad_11[0x7];
 };
 static_assert(sizeof(Struct_141261810_dst) == 0x18, "Struct_141261810_dst layout");
@@ -84,10 +84,10 @@ namespace {
 // Struct_141261810_f1c8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141261810_f1c8 {
     unsigned char _pad_0[0x8];
-    long long unk08;                    // 08
-    char unk10;                         // 10
+    long long length;                    // 08  src: GUESS (medium)
+    char buffer;                         // 10  src: GUESS (medium)
     unsigned char _pad_11[0xC7];
-    char unkD8;  // D8
+    char isSet;  // D8  src: GUESS (medium)
     unsigned char _pad_D9[0x7];
 };
 static_assert(sizeof(Struct_141261810_f1c8) == 0xE0, "Struct_141261810_f1c8 layout");
@@ -96,13 +96,13 @@ static_assert(sizeof(Struct_141261810_f1c8) == 0xE0, "Struct_141261810_f1c8 layo
 namespace {
 // Struct_141261810_f398: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141261810_f398 {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
-    long long unk10;                    // 10
-    long long unk18;                    // 18
-    char unk20;                         // 20
+    long long begin;                    // 00  src: GUESS (low)
+    long long end;                    // 08  src: GUESS (low)
+    long long limit;                    // 10  src: GUESS (low)
+    long long length;                    // 18  src: GUESS (low)
+    char buffer;                         // 20  src: GUESS (low)
     unsigned char _pad_21[0x3F];
-    char unk60;  // 60
+    char isSet;  // 60  src: GUESS (medium)
     unsigned char _pad_61[0x7];
 };
 static_assert(sizeof(Struct_141261810_f398) == 0x68, "Struct_141261810_f398 layout");
@@ -168,52 +168,52 @@ extern "C" long long sub_141261810(Struct_141261810_a1* query /* src: GUESS (low
     unsigned int idx2 = 0;
     unsigned long long text = sub_1412b4b20();
 
-    char* f40 = (char*)&output->unk40;
-    bool z = output->unk150 == 0;
-    output->unk48 = 0;
-    output->unk50 = 0;
+    char* f40 = (char*)&output->sourceText;
+    bool z = output->hasSourceText == 0;
+    output->sourceLength = 0;
+    output->sourceBuffer = 0;
     if (z) {
         FixedString_Assign_OrWarn_70690(f40, (char*)text);
-        output->unk150 = 1;
+        output->hasSourceText = 1;
     } else {
         FixedString_Assign_OrWarn_70690(f40, (char*)text);
     }
 
     long long tmp = sub_1412e28b0();
-    bnet_FixedVector_push_back_74a60((long long*)&output->unk2B0, &tmp);
+    bnet_FixedVector_push_back_74a60((long long*)&output->idList, &tmp);
 
-    const char* s28 = query->unk28;
+    const char* s28 = query->searchText;
     if (s28 && *s28) {
-        Struct_141261810_f1c8* f1c8 = (Struct_141261810_f1c8*)&output->unk1C8;
-        bool z2 = f1c8->unkD8 == 0;
-        f1c8->unk08 = 0;
-        f1c8->unk10 = 0;
+        Struct_141261810_f1c8* f1c8 = (Struct_141261810_f1c8*)&output->searchText;
+        bool z2 = f1c8->isSet == 0;
+        f1c8->length = 0;
+        f1c8->buffer = 0;
         if (z2) {
             FixedString_Append_71ac0((char*)f1c8, s28);
-            f1c8->unkD8 = 1;
+            f1c8->isSet = 1;
         } else {
             FixedString_Append_71ac0((char*)f1c8, s28);
         }
     }
 
-    const char* s38 = query->unk38;
+    const char* s38 = query->categoryText;
     if (s38 && *s38) {
-        Struct_141261810_f398* f398 = (Struct_141261810_f398*)&output->unk398;
-        if (f398->unk60) {
-            f398->unk18 = 0;
-            f398->unk20 = 0;
-            f398->unk08 = f398->unk00;
+        Struct_141261810_f398* f398 = (Struct_141261810_f398*)&output->categoryText;
+        if (f398->isSet) {
+            f398->length = 0;
+            f398->buffer = 0;
+            f398->end = f398->begin;
             FixedString_Assign_OrWarn_70950((long long)f398, (long long)s38);
         } else {
             tmp = (long long)f398;
-            f398->unk00 = 0;
-            f398->unk08 = 0;
-            f398->unk10 = 0;
-            f398->unk18 = 0;
-            f398->unk20 = 0;
-            f398->unk08 = f398->unk00;
+            f398->begin = 0;
+            f398->end = 0;
+            f398->limit = 0;
+            f398->length = 0;
+            f398->buffer = 0;
+            f398->end = f398->begin;
             FixedString_Assign_OrWarn_70950((long long)f398, (long long)s38);
-            f398->unk60 = 1;
+            f398->isSet = 1;
         }
     }
 
@@ -224,10 +224,10 @@ extern "C" long long sub_141261810(Struct_141261810_a1* query /* src: GUESS (low
         vec.cap = 0;
         vec.size = 0;
 
-        const char** it = (const char**)query->unk48;
+        const char** it = (const char**)query->tags;
         while (true) {
             unsigned int cnt = query->count;
-            const char** end_it = cnt ? (const char**)((long long)query->unk48 + ((unsigned long long)cnt << 4)) : nullptr;
+            const char** end_it = cnt ? (const char**)((long long)query->tags + ((unsigned long long)cnt << 4)) : nullptr;
             if (it == end_it)
                 break;
 
@@ -262,8 +262,8 @@ extern "C" long long sub_141261810(Struct_141261810_a1* query /* src: GUESS (low
             if (vec.begin != (long long)cur_end) {
                 long long new_end;
                 if (vec.cap != (long long)cur_end) {
-                    cur_end->unk08 = 0;
-                    cur_end->unk10 = 0;
+                    cur_end->length = 0;
+                    cur_end->buffer = 0;
                     FixedString_Append_71270((char*)cur_end, tempStr.buf, slen);
                     new_end = vec.end + 0x60;
                     vec.end = new_end;
@@ -300,8 +300,8 @@ extern "C" long long sub_141261810(Struct_141261810_a1* query /* src: GUESS (low
                         char* src_buf = vec.inline_buf[0].buf;
                         do {
                             if (vec.cap != (long long)dst) {
-                                dst->unk08 = 0;
-                                dst->unk10 = 0;
+                                dst->length = 0;
+                                dst->buffer = 0;
                                 FixedString_Append_71270((char*)dst, src_buf, *(unsigned long long*)(src_buf - 8));
                                 *(unsigned long long*)(src_buf - 8) = 0;
                                 *src_buf = 0;
@@ -317,8 +317,8 @@ extern "C" long long sub_141261810(Struct_141261810_a1* query /* src: GUESS (low
                     }
                     long long new_end;
                     if (vec.cap != (long long)dst) {
-                        dst->unk08 = 0;
-                        dst->unk10 = 0;
+                        dst->length = 0;
+                        dst->buffer = 0;
                         FixedString_Append_71270((char*)dst, tempStr.buf, slen);
                         new_end = vec.end + 0x60;
                         vec.end = new_end;
@@ -338,7 +338,7 @@ extern "C" long long sub_141261810(Struct_141261810_a1* query /* src: GUESS (low
             it += 2;
         }
 
-        bnet_FixedVector_assign_6f200((long long*)&output->unk450, &vec.begin);
+        bnet_FixedVector_assign_6f200((long long*)&output->tags, &vec.begin);
     }
 
     unsigned int sortKey = query->sortKey;
@@ -353,18 +353,18 @@ extern "C" long long sub_141261810(Struct_141261810_a1* query /* src: GUESS (low
     }
     mapped10 = g_SearchSortToBNetSortMap[idx1 * 2 + 1];
 after_loop1:
-    bool z0 = output->unk04 == 0;
-    output->unk00 = mapped10;
+    bool z0 = output->hasSortOrder == 0;
+    output->sortOrder = mapped10;
     if (z0)
-        output->unk04 = 1;
+        output->hasSortOrder = 1;
 
     unsigned int viewKind = query->viewKind;
     unsigned int mapped14 = (viewKind == 1) ? 2 : 1;
-    if (output->unk0C) {
-        output->unk08 = mapped14;
+    if (output->hasViewKind) {
+        output->viewKind = mapped14;
     } else {
-        output->unk08 = mapped14;
-        output->unk0C = 1;
+        output->viewKind = mapped14;
+        output->hasViewKind = 1;
     }
 
     unsigned int searchKind = query->searchKind;
@@ -378,22 +378,22 @@ after_loop1:
     }
     mapped18 = g_SearchKindToBNetKindMap[idx2 * 2 + 1];
 after_loop2:
-    bool z18 = output->unk18 == 0;
-    output->unk10 = mapped18;
+    bool z18 = output->hasSearchKind == 0;
+    output->searchKind = mapped18;
     if (z18)
-        output->unk18 = 1;
+        output->hasSearchKind = 1;
 
     long long queryFirst = query->queryFirst;
-    bool z28 = output->unk28 == 0;
+    bool z28 = output->hasQueryFirst == 0;
     output->queryFirst = queryFirst;
     if (z28)
-        output->unk28 = 1;
+        output->hasQueryFirst = 1;
 
     long long querySecond = query->querySecond;
-    bool z38 = output->unk38 == 0;
+    bool z38 = output->hasQuerySecond == 0;
     output->querySecond = querySecond;
     if (z38)
-        output->unk38 = 1;
+        output->hasQuerySecond = 1;
 
     return querySecond;
 }

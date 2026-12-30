@@ -12,15 +12,15 @@ namespace {
 // Struct_14129af40_copy: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14129af40_copy {
     void* unk00;                        // 00
-    unsigned char unk08[0x10];          // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk18[0x60];          // 18  src: SHAPE (embedded object: address only)
+    unsigned char callable[0x10];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char callableStorage[0x60];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned long long unk78;           // 78
     unsigned char _pad_80[0x8];
     unsigned long long unk88;           // 88
     unsigned int unk90;                 // 90
     unsigned int unk94;                 // 94
-    unsigned char unk98[0x210];         // 98  src: SHAPE (embedded object: address only)
-    unsigned char unk2A8[0x210];        // 2A8  src: SHAPE (embedded object: address only)
+    unsigned char firstText[0x210];         // 98  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char secondText[0x210];        // 2A8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned long long unk4B8;          // 4B8
     unsigned char unk4C0;               // 4C0
     unsigned char _pad_4C1[0x7];
@@ -32,14 +32,14 @@ namespace {
 // Struct_14129af40_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14129af40_self {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x70];          // 08  src: SHAPE (embedded object: address only)
+    unsigned char callable[0x70];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned long long unk78;           // 78
     unsigned char _pad_80[0x8];
     unsigned long long unk88;           // 88
     unsigned int unk90;                 // 90
     unsigned int unk94;                 // 94
-    unsigned char unk98[0x210];         // 98  src: SHAPE (embedded object: address only)
-    unsigned char unk2A8[0x210];        // 2A8  src: SHAPE (embedded object: address only)
+    unsigned char firstText[0x210];         // 98  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char secondText[0x210];        // 2A8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned long long unk4B8;          // 4B8
     unsigned char unk4C0;               // 4C0
     unsigned char _pad_4C1[0x7];
@@ -64,16 +64,16 @@ struct FnPair {
 extern "C" void** sub_14129af40(Struct_14129af40_self* self, void** out) {
     Struct_14129af40_copy* copy = (Struct_14129af40_copy*)g_bnet_ModDetails_dtor_pItem(0x4c8);
     copy->unk00 = vtbl_141ad4908;
-    long long* dstFn = (long long*)&copy->unk08;
+    long long* dstFn = (long long*)&copy->callable;
     dstFn[0] = 0;
     dstFn[1] = 0;
-    long long* srcFn = (long long*)&self->unk08;
+    long long* srcFn = (long long*)&self->callable;
     if (dstFn != srcFn) {
         char* impl = (char*)srcFn[0];
         if (impl && impl == (char*)(srcFn + 2)) {
             FnPair tmp;
             long long* moved = (*(long long* (**)(void*, FnPair*, void*, unsigned int))(*(char**)impl + 0x18))(
-                impl, &tmp, &copy->unk18, 0x60);
+                impl, &tmp, &copy->callableStorage, 0x60);
             bnet_std_Functional_assign_99fa0(dstFn, moved);
             if (tmp.fn)
                 tmp.fn(tmp.p);
@@ -94,8 +94,8 @@ extern "C" void** sub_14129af40(Struct_14129af40_self* self, void** out) {
     copy->unk88 = self->unk88;
     copy->unk90 = self->unk90;
     copy->unk94 = self->unk94;
-    FixedString_511_FixedString_Move((char*)&copy->unk98, (char*)&self->unk98);
-    FixedString_511_FixedString_Move((char*)&copy->unk2A8, (char*)&self->unk2A8);
+    FixedString_511_FixedString_Move((char*)&copy->firstText, (char*)&self->firstText);
+    FixedString_511_FixedString_Move((char*)&copy->secondText, (char*)&self->secondText);
     copy->unk4B8 = self->unk4B8;
     copy->unk4C0 = self->unk4C0;
     copy->unk00 = vtbl_141ad4928;

@@ -36,7 +36,7 @@ namespace {
 // Struct_14093f1c0_topForm: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14093f1c0_topForm {
     unsigned char _pad_0[0x1A];
-    unsigned char unk1A;  // 1A
+    unsigned char formType;  // 1A  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14093f1c0_topForm) == 0x1B, "Struct_14093f1c0_topForm layout");
 }
@@ -45,7 +45,7 @@ namespace {
 // Struct_14093f1c0_r3: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14093f1c0_r3 {
     unsigned char _pad_0[0x20];
-    unsigned int unk20;  // 20
+    unsigned int rotationZZ;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14093f1c0_r3) == 0x24, "Struct_14093f1c0_r3 layout");
 }
@@ -66,17 +66,17 @@ namespace {
 // Struct_14093f1c0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14093f1c0_node {
     unsigned char _pad_0[0x48];
-    unsigned char unk48[0x10];          // 48  src: SHAPE (embedded object: address only)
-    float unk58;                        // 58
+    unsigned char rotation[0x10];          // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    float rotationRowB;                        // 58  src: GUESS (medium)
     unsigned char _pad_5C[0xC];
-    unsigned int unk68;                 // 68
-    float unk6C;                        // 6C
-    float unk70;                        // 70
-    float unk74;                        // 74
+    unsigned int rotationZZ;                 // 68  src: GUESS (medium)
+    float translateX;                        // 6C  src: GUESS (medium)
+    float translateY;                        // 70  src: GUESS (medium)
+    float translateZ;                        // 74  src: GUESS (medium)
     unsigned char _pad_78[0x6C];
-    float unkE4;                        // E4
-    float unkE8;                        // E8
-    float unkEC;                        // EC
+    float centerX;                        // E4  src: GUESS (medium)
+    float centerY;                        // E8  src: GUESS (medium)
+    float centerZ;                        // EC  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14093f1c0_node) == 0xF0, "Struct_14093f1c0_node layout");
 }
@@ -85,7 +85,7 @@ namespace {
 // Struct_14093f1c0_topNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14093f1c0_topNode {
     unsigned char _pad_0[0xF4];
-    unsigned char unkF4;  // F4
+    unsigned char nodeFlags;  // F4  src: GUESS (medium)
     unsigned char _pad_F5[0x3];
 };
 static_assert(sizeof(Struct_14093f1c0_topNode) == 0xF8, "Struct_14093f1c0_topNode layout");
@@ -500,12 +500,12 @@ void Inventory3DManager::RotateModel(float* angles /* src: GUESS (medium) */) {
     uint64_t entryOff = (uint64_t)(this->loadedModelCount - 1) << 5;  // src: GUESS (medium) last entry index * 32
 
     Struct_14093f1c0_topNode* topNode = (Struct_14093f1c0_topNode*)*(char**)(entries + entryOff + 0x10);  // src: GUESS (medium)
-    if ((topNode->unkF4 & 1) != 0)
+    if ((topNode->nodeFlags & 1) != 0)
         return;
 
     char* entries2 = (capacity < 0) ? inlineBuf : *(char**)&this->loadedModels.unk08;  // src: GUESS (low)
     Struct_14093f1c0_topForm* topForm = (Struct_14093f1c0_topForm*)*(char**)(entries2 + entryOff);  // src: GUESS (medium)
-    if (topForm->unk1A == 0x1f)
+    if (topForm->formType == 0x1f)
         return;
 
     char* entries3 = (capacity < 0) ? inlineBuf : *(char**)&this->loadedModels.unk08;  // src: GUESS (low)
@@ -513,9 +513,9 @@ void Inventory3DManager::RotateModel(float* angles /* src: GUESS (medium) */) {
 
     PtrGuard guard(((char*)node));  // src: GUESS (medium) keeps node alive for this scope
 
-    float dz = node->unkEC - node->unk74;  // src: GUESS (medium)
-    float dy = node->unkE8 - node->unk70;  // src: GUESS (medium)
-    float dx = node->unkE4 - node->unk6C;  // src: GUESS (medium)
+    float dz = node->centerZ - node->translateZ;  // src: GUESS (medium)
+    float dy = node->centerY - node->translateY;  // src: GUESS (medium)
+    float dx = node->centerX - node->translateX;  // src: GUESS (medium)
 
     NiTransform tNeg;  // src: GUESS (medium) pivot offset (negative)
     NiTransform tPos;  // src: GUESS (medium) pivot offset (positive)
@@ -547,9 +547,9 @@ void Inventory3DManager::RotateModel(float* angles /* src: GUESS (medium) */) {
     tCur.y = g_HighProcessData_ctor_float;
     tCur.z = g_HighProcessData_ctor_float_2;
     tCur.scale = 1.0f;
-    _mm_storeu_ps(&tCur.rot[0], _mm_loadu_ps((const float*)&node->unk48));
-    _mm_storeu_ps(&tCur.rot[4], _mm_loadu_ps(&node->unk58));
-    *(uint32_t*)&tCur.rot[8] = node->unk68;
+    _mm_storeu_ps(&tCur.rot[0], _mm_loadu_ps((const float*)&node->rotation));
+    _mm_storeu_ps(&tCur.rot[4], _mm_loadu_ps(&node->rotationRowB));
+    *(uint32_t*)&tCur.rot[8] = node->rotationZZ;
 
     NiTransform out1;  // src: GUESS (low) scratch output of matrix multiply
     NiTransform out2;  // src: GUESS (low) scratch output of matrix multiply
@@ -562,18 +562,18 @@ void Inventory3DManager::RotateModel(float* angles /* src: GUESS (medium) */) {
     _mm_storeu_ps(&tCur.rot[0], row0);
     __m128 row1 = _mm_loadu_ps(composedXform + 4);  // src: GUESS (low)
     _mm_storeu_ps(&tCur.rot[4], row1);
-    uint32_t row2 = ((Struct_14093f1c0_r3*)composedXform)->unk20;  // src: GUESS (low)
+    uint32_t row2 = ((Struct_14093f1c0_r3*)composedXform)->rotationZZ;  // src: GUESS (low)
     *(uint32_t*)&tCur.rot[8] = row2;
 
-    float nz = node->unk74 + composedXform[11];  // src: GUESS (medium)
-    float ny = node->unk70 + composedXform[10];  // src: GUESS (medium)
-    float nx = node->unk6C + composedXform[9];  // src: GUESS (medium)
-    node->unk6C = nx;
-    node->unk70 = ny;
-    node->unk74 = nz;
-    _mm_storeu_ps((float*)&node->unk48, row0);
-    _mm_storeu_ps(&node->unk58, row1);
-    node->unk68 = row2;
+    float nz = node->translateZ + composedXform[11];  // src: GUESS (medium)
+    float ny = node->translateY + composedXform[10];  // src: GUESS (medium)
+    float nx = node->translateX + composedXform[9];  // src: GUESS (medium)
+    node->translateX = nx;
+    node->translateY = ny;
+    node->translateZ = nz;
+    _mm_storeu_ps((float*)&node->rotation, row0);
+    _mm_storeu_ps(&node->rotationRowB, row1);
+    node->rotationZZ = row2;
 
     SendUIMessage_6eb60((char*)&g_pInterfaceStrings->inventoryMenu, 0, 1);
 }

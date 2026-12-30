@@ -11,10 +11,10 @@ namespace {
 // Struct_140e2d540_pImg: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e2d540_pImg {
     unsigned char _pad_0[0x14];
-    int unk14;                          // 14
-    int unk18;                          // 18
-    unsigned int unk1C;                 // 1C
-    void* unk20;                        // 20
+    int width;                          // 14  src: GUESS (medium)
+    int height;                          // 18  src: GUESS (medium)
+    unsigned int pitch;                 // 1C  src: GUESS (medium)
+    void* pixels;                        // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e2d540_pImg) == 0x28, "Struct_140e2d540_pImg layout");
 }
@@ -23,7 +23,7 @@ namespace {
 // Struct_140e2d540_pFont_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e2d540_pFont_2 {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* fontProvider;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e2d540_pFont_2) == 0x20, "Struct_140e2d540_pFont_2 layout");
 }
@@ -32,7 +32,7 @@ namespace {
 // Struct_140e2d540_pTexInfo: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e2d540_pTexInfo {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e2d540_pTexInfo) == 0xC, "Struct_140e2d540_pTexInfo layout");
 }
@@ -41,10 +41,10 @@ namespace {
 // Struct_140e2d540_pTexGlyph_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e2d540_pTexGlyph_2 {
     unsigned char _pad_0[0x20];
-    float unk20;                        // 20
-    float unk24;                        // 24
-    float unk28;                        // 28
-    float unk2C;                        // 2C
+    float uvLeft;                        // 20  src: GUESS (medium)
+    float uvTop;                        // 24  src: GUESS (medium)
+    float uvRight;                        // 28  src: GUESS (medium)
+    float uvBottom;                        // 2C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e2d540_pTexGlyph_2) == 0x30, "Struct_140e2d540_pTexGlyph_2 layout");
 }
@@ -62,15 +62,15 @@ namespace {
 // Struct_140e2d540_pTexGlyph: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e2d540_pTexGlyph {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int refCount;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     unsigned int unk10;  // 10
     unsigned char _pad_14[0x4];
     void* pImgRes;                        // 18  src: GUESS (low)
     unsigned long long unk20;           // 20
     unsigned long long unk28;           // 28
-    float unk30;                        // 30
-    float unk34;                        // 34
+    float originU;                        // 30  src: GUESS (medium)
+    float originV;                        // 34  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e2d540_pTexGlyph) == 0x38, "Struct_140e2d540_pTexGlyph layout");
 }
@@ -86,8 +86,8 @@ struct Struct_140e2d540_pImgRes {
     unsigned int RefCount;                 // 08
     unsigned char _pad_C[0x4];
     unsigned long long pLib;           // 10
-    void* unk18;                        // 18
-    unsigned char unk20[0x10];          // 20
+    void* texture;                        // 18  src: GUESS (medium)
+    unsigned char key[0x10];          // 20  src: GUESS (medium)
     unsigned int unk30;                 // 30
     unsigned char _pad_34[0x4];
 };
@@ -246,7 +246,7 @@ extern "C" void sub_140e2d540(GlyphTextureCache* cache /* src: GUESS (medium) */
             pImg = nullptr;
         }
 
-        memset(((Struct_140e2d540_pImg*)pImg)->unk20, 0, (unsigned int)(w * h));
+        memset(((Struct_140e2d540_pImg*)pImg)->pixels, 0, (unsigned int)(w * h));
 
         arr = glyphs;
         unsigned int k = 0;
@@ -255,7 +255,7 @@ extern "C" void sub_140e2d540(GlyphTextureCache* cache /* src: GUESS (medium) */
             do {
                 GlyphNode* node = &arr->data[idx2];
                 if (node->pageIndex == curPage) {
-                    void* fontProvider = ((Struct_140e2d540_pFont_2*)node->pFont)->unk18;
+                    void* fontProvider = ((Struct_140e2d540_pFont_2*)node->pFont)->fontProvider;
                     void* shape = (*(void* (**)(void*, unsigned int, uint64_t))(*(char**)fontProvider + 0x30))(
                         fontProvider, node->glyphIndex, 0);
                     if (shape) {
@@ -275,7 +275,7 @@ extern "C" void sub_140e2d540(GlyphTextureCache* cache /* src: GUESS (medium) */
                             if (numRows) {
                                 intptr_t sx = startX;
                                 do {
-                                    char* dst = (char*)((Struct_140e2d540_pImg*)pImg)->unk20 + (unsigned int)((row + startY) * ((Struct_140e2d540_pImg*)pImg)->unk1C) + sx;
+                                    char* dst = (char*)((Struct_140e2d540_pImg*)pImg)->pixels + (unsigned int)((row + startY) * ((Struct_140e2d540_pImg*)pImg)->pitch) + sx;
                                     GRasterizer_SweepScanline(rast, row, dst, 1);
                                     ++row;
                                 } while (row < numRows);
@@ -293,8 +293,8 @@ extern "C" void sub_140e2d540(GlyphTextureCache* cache /* src: GUESS (medium) */
 
         uint32_t* pIdGen = (uint32_t*)pSelf->textureIdCounter;
         uint32_t texId = *pIdGen;
-        float invW = 1.0f / (float)((Struct_140e2d540_pImg*)pImg)->unk14;
-        float imgH = ((Struct_140e2d540_pImg*)pImg)->unk18;
+        float invW = 1.0f / (float)((Struct_140e2d540_pImg*)pImg)->width;
+        float imgH = ((Struct_140e2d540_pImg*)pImg)->height;
         *pIdGen = texId + 1;
 
         ImageCreateInfoRaw info;
@@ -322,14 +322,14 @@ extern "C" void sub_140e2d540(GlyphTextureCache* cache /* src: GUESS (medium) */
             pImgRes->__vftable = vtbl_141a2b938;
             pImgRes->RefCount = 1;
             pImgRes->__vftable = vtbl_141a3be78;
-            pImgRes->unk18 = 0;
-            GFxResourceKey_ctor_06980((char*)&pImgRes->unk20);
+            pImgRes->texture = 0;
+            GFxResourceKey_ctor_06980((char*)&pImgRes->key);
             if (pTexInfo)
-                ++((Struct_140e2d540_pTexInfo*)pTexInfo)->unk08;
-            RefCountObj* oldTex = (RefCountObj*)pImgRes->unk18;
+                ++((Struct_140e2d540_pTexInfo*)pTexInfo)->refCount;
+            RefCountObj* oldTex = (RefCountObj*)pImgRes->texture;
             if (oldTex)
                 GRefCountNTSImpl_Release(oldTex);
-            pImgRes->unk18 = pTexInfo;
+            pImgRes->texture = pTexInfo;
             pImgRes->unk30 = 3;
         } else {
             pImgRes = nullptr;
@@ -388,7 +388,7 @@ extern "C" void sub_140e2d540(GlyphTextureCache* cache /* src: GUESS (medium) */
                     if (pTexGlyph) {
                         *(void**)pTexGlyph = vtbl_1418ef390;
                         *(void**)pTexGlyph = vtbl_141a3cca8;
-                        pTexGlyph->unk08 = 1;
+                        pTexGlyph->refCount = 1;
                         pTexGlyph->unk10 = 0;
                         pTexGlyph->pImgRes = 0;
                         pTexGlyph->unk20 = 0;
@@ -407,12 +407,12 @@ extern "C" void sub_140e2d540(GlyphTextureCache* cache /* src: GUESS (medium) */
                     pTexGlyph->unk10 = 0;
                     pTexGlyph->pImgRes = pImgRes;
 
-                    ((Struct_140e2d540_pTexGlyph_2*)pTexGlyph)->unk20 = left * invW;
-                    ((Struct_140e2d540_pTexGlyph_2*)pTexGlyph)->unk24 = top * invH;
-                    ((Struct_140e2d540_pTexGlyph_2*)pTexGlyph)->unk28 = right * invW;
-                    ((Struct_140e2d540_pTexGlyph_2*)pTexGlyph)->unk2C = bottom * invH;
-                    pTexGlyph->unk30 = ox * invW;
-                    pTexGlyph->unk34 = oy * invH;
+                    ((Struct_140e2d540_pTexGlyph_2*)pTexGlyph)->uvLeft = left * invW;
+                    ((Struct_140e2d540_pTexGlyph_2*)pTexGlyph)->uvTop = top * invH;
+                    ((Struct_140e2d540_pTexGlyph_2*)pTexGlyph)->uvRight = right * invW;
+                    ((Struct_140e2d540_pTexGlyph_2*)pTexGlyph)->uvBottom = bottom * invH;
+                    pTexGlyph->originU = ox * invW;
+                    pTexGlyph->originV = oy * invH;
 
                     Opaque_140e2d540_pPackData* pPackData = (Opaque_140e2d540_pPackData*)pFont->pPackData;
                     if (pImgRes)

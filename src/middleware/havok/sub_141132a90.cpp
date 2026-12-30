@@ -8,11 +8,11 @@ namespace {
 // Struct_141132a90_dstBase: the fields this code uses; src: SHAPE (5 accesses, class not known)
 struct Struct_141132a90_dstBase {
     unsigned char _pad_0[0x2];
-    unsigned short unk02;               // 02
-    unsigned short unk04;               // 04
-    unsigned short unk06;               // 06
-    unsigned short unk08;               // 08
-    unsigned short unk0A;               // 0A
+    unsigned short maxY;               // 02  src: GUESS (medium)
+    unsigned short maxZ;               // 04  src: GUESS (medium)
+    unsigned short minX;               // 06  src: GUESS (medium)
+    unsigned short minY;               // 08  src: GUESS (medium)
+    unsigned short minZ;               // 0A  src: GUESS (medium)
 };
 }
 
@@ -29,7 +29,7 @@ namespace {
 // Struct_141132a90_nodeAddr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141132a90_nodeAddr {
     unsigned char _pad_0[0x18];
-    unsigned short unk18;  // 18
+    unsigned short parentAndLeafFlag;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141132a90_nodeAddr) == 0x1A, "Struct_141132a90_nodeAddr layout");
 }
@@ -47,14 +47,14 @@ namespace {
 // Struct_141132a90_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141132a90_a1 {
     unsigned char _pad_0[0x10];
-    Struct_141132a90_a1_unk10* unk10;   // 10
-    unsigned short unk18;               // 18
+    Struct_141132a90_a1_unk10* root;   // 10  src: GUESS (medium)
+    unsigned short rootIndex;               // 18  src: GUESS (medium)
     unsigned char _pad_1A[0x2];
     int leafCount;                          // 1C  src: GUESS (low)
-    unsigned char unk20[0x20];          // 20  src: SHAPE (embedded object: address only)
-    unsigned char unk40[0x10];          // 40  src: SHAPE (embedded object: address only)
-    unsigned char unk50[0x10];          // 50  src: SHAPE (embedded object: address only)
-    unsigned char unk60[0x8];           // 60  src: SHAPE (embedded object: address only)
+    unsigned char nodeManager[0x20];          // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char minOffset[0x10];          // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char maxOffset[0x10];          // 50  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char scale[0x8];           // 60  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141132a90_a1) == 0x68, "Struct_141132a90_a1 layout");
 }
@@ -63,8 +63,8 @@ namespace {
 // Struct_141132a90_root: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141132a90_root {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;           // 10
-    unsigned short unk18;               // 18
+    unsigned long long userData;           // 10  src: GUESS (medium)
+    unsigned short parentAndLeafFlag;               // 18  src: GUESS (low)
     unsigned char _pad_1A[0x6];
 };
 static_assert(sizeof(Struct_141132a90_root) == 0x20, "Struct_141132a90_root layout");
@@ -109,10 +109,10 @@ extern "C" void sub_141132a90(Struct_141132a90_a1* tree /* src: GUESS (medium) *
     }
     leaves->size = leafCount;
 
-    hkAabbTreeNodeManager_reserve_37d80(&tree->unk20, 2 * leafCount - 1, &tree->unk10, &tree->unk18);
-    Struct_141132a90_nodeAddr* nodeAddr = (Struct_141132a90_nodeAddr*)hkAabbTreeNodeManager_allocNode_36120(&tree->unk20, (long long)&tree->unk10, (long long)&tree->unk18, &tree->unk18);
-    *(long long*)&tree->unk10 = (long long)nodeAddr;
-    nodeAddr->unk18 |= 0x7FFFu;
+    hkAabbTreeNodeManager_reserve_37d80(&tree->nodeManager, 2 * leafCount - 1, &tree->root, &tree->rootIndex);
+    Struct_141132a90_nodeAddr* nodeAddr = (Struct_141132a90_nodeAddr*)hkAabbTreeNodeManager_allocNode_36120(&tree->nodeManager, (long long)&tree->root, (long long)&tree->rootIndex, &tree->rootIndex);
+    *(long long*)&tree->root = (long long)nodeAddr;
+    nodeAddr->parentAndLeafFlag |= 0x7FFFu;
 
     ArrData tempArr;
     tempArr.data = nullptr;
@@ -129,12 +129,12 @@ extern "C" void sub_141132a90(Struct_141132a90_a1* tree /* src: GUESS (medium) *
         int64_t count = leafCount;
         const __m128* src = boxIn;
         do {
-            __m128 vMin = _mm_add_ps(src[1], *(__m128*)&tree->unk50);
-            __m128 vMax = _mm_add_ps(*(__m128*)&tree->unk40, src[0]);
+            __m128 vMin = _mm_add_ps(src[1], *(__m128*)&tree->maxOffset);
+            __m128 vMax = _mm_add_ps(*(__m128*)&tree->minOffset, src[0]);
             char* dstBase = (char*)tempArr.data;
             src += 2;
-            vMin = _mm_mul_ps(vMin, *(__m128*)&tree->unk60);
-            vMax = _mm_mul_ps(vMax, *(__m128*)&tree->unk60);
+            vMin = _mm_mul_ps(vMin, *(__m128*)&tree->scale);
+            vMax = _mm_mul_ps(vMax, *(__m128*)&tree->scale);
             vMin = _mm_min_ps(vMin, hkVector4Util_hkAabbUint32MaxVal);
             vMax = _mm_min_ps(vMax, hkVector4Util_hkAabbUint32MaxVal);
             vMin = _mm_max_ps(vMin, kVec4_Zero_copy2);
@@ -148,21 +148,21 @@ extern "C" void sub_141132a90(Struct_141132a90_a1* tree /* src: GUESS (medium) *
             *(uint16_t*)(dstBase + offset + 0x0) = min0 >> 15;
 
             uint32_t max0 = _mm_cvtsi128_si32(iMax);
-            *(uint16_t*)&((Struct_141132a90_dstBase*)((char*)dstBase + offset))->unk06 = max0 >> 15;
+            *(uint16_t*)&((Struct_141132a90_dstBase*)((char*)dstBase + offset))->minX = max0 >> 15;
 
             uint32_t min1 = _mm_cvtsi128_si32(iMin1);
             __m128i iMax1 = _mm_srli_si128(iMax, 4);
             __m128i iMax2 = _mm_srli_si128(iMax, 8);
-            *(uint16_t*)&((Struct_141132a90_dstBase*)((char*)dstBase + offset))->unk02 = min1 >> 15;
+            *(uint16_t*)&((Struct_141132a90_dstBase*)((char*)dstBase + offset))->maxY = min1 >> 15;
 
             uint32_t max1 = _mm_cvtsi128_si32(iMax1);
-            *(uint16_t*)&((Struct_141132a90_dstBase*)((char*)dstBase + offset))->unk08 = max1 >> 15;
+            *(uint16_t*)&((Struct_141132a90_dstBase*)((char*)dstBase + offset))->minY = max1 >> 15;
 
             uint32_t min2 = _mm_cvtsi128_si32(iMin2);
-            *(uint16_t*)&((Struct_141132a90_dstBase*)((char*)dstBase + offset))->unk04 = min2 >> 15;
+            *(uint16_t*)&((Struct_141132a90_dstBase*)((char*)dstBase + offset))->maxZ = min2 >> 15;
 
             uint32_t max2 = _mm_cvtsi128_si32(iMax2);
-            *(uint16_t*)&((Struct_141132a90_dstBase*)((char*)dstBase + offset))->unk0A = max2 >> 15;
+            *(uint16_t*)&((Struct_141132a90_dstBase*)((char*)dstBase + offset))->minZ = max2 >> 15;
 
             offset += 12;
             --count;
@@ -171,20 +171,20 @@ extern "C" void sub_141132a90(Struct_141132a90_a1* tree /* src: GUESS (medium) *
 
     if (leafCount == 1) {
         uint64_t val = *userData;
-        Struct_141132a90_root* root = (Struct_141132a90_root*)tree->unk10;
-        root->unk10 = val;
-        root->unk18 |= 0x8000u;
-        tree->unk10->unk1A = 0x7FFFu;
+        Struct_141132a90_root* root = (Struct_141132a90_root*)tree->root;
+        root->userData = val;
+        root->parentAndLeafFlag |= 0x8000u;
+        tree->root->unk1A = 0x7FFFu;
         QuantizedAABB* srcBox = (QuantizedAABB*)tempArr.data;
-        QuantizedAABB* dstBox = (QuantizedAABB*)tree->unk10;
+        QuantizedAABB* dstBox = (QuantizedAABB*)tree->root;
         *dstBox = *srcBox;
-        *(uint16_t*)leaves->data = tree->unk18;
+        *(uint16_t*)leaves->data = tree->rootIndex;
     } else {
-        hkAabbTree_buildBranch_333d0(tree, tempArr.data, userData, leafCount, tree->unk10, leaves, false);
+        hkAabbTree_buildBranch_333d0(tree, tempArr.data, userData, leafCount, tree->root, leaves, false);
     }
 
-    hkAabbTree_hkAabbTreeData_hkAabbTreeAabb16_u16_refitNode(tree, tree->unk10, tree->unk18, 0x7FFFu);
-    hkAabbTree_hkAabbTreeData_hkAabbTreeAabb16_u16_visitNodes(tree, tree->unk10, 0);
+    hkAabbTree_hkAabbTreeData_hkAabbTreeAabb16_u16_refitNode(tree, tree->root, tree->rootIndex, 0x7FFFu);
+    hkAabbTree_hkAabbTreeData_hkAabbTreeAabb16_u16_visitNodes(tree, tree->root, 0);
 
     int capFlags = tempArr.capacityAndFlags;
     tempArr.size = 0;

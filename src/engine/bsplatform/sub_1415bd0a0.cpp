@@ -26,10 +26,10 @@ static_assert(sizeof(Struct_1415bd0a0_self) == 0x160, "Struct_1415bd0a0_self lay
 namespace {
 // Struct_1415bd0a0_src: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415bd0a0_src {
-    void* unk00;  // 00
+    void* textBuffer;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    unsigned long long unk10;           // 10
-    unsigned long long unk18;           // 18
+    unsigned long long textLength;           // 10  src: GUESS (medium)
+    unsigned long long textCapacity;           // 18  src: GUESS (medium)
     unsigned char unk20[0x20];          // 20
     unsigned char unk40[0x20];          // 40
     unsigned char unk60[0x20];          // 60
@@ -62,7 +62,7 @@ struct Struct_1415bd0a0_src {
     unsigned char unkE1;                // E1
     unsigned char unkE2;                // E2
     unsigned char unkE3;                // E3
-    unsigned char unkE4;                // E4
+    unsigned char isAchievement;                // E4  src: GUESS (medium)
     unsigned char unkE5;                // E5
     unsigned char unkE6;                // E6
     unsigned char unkE7;                // E7
@@ -72,11 +72,11 @@ struct Struct_1415bd0a0_src {
     unsigned long long unkF8;           // F8
     unsigned long long unk100;          // 100
     unsigned long long unk108;          // 108
-    unsigned long long unk110;          // 110
-    unsigned long long unk118;          // 118
+    unsigned long long itemsBegin;          // 110  src: GUESS (medium)
+    unsigned long long itemsEnd;          // 118  src: GUESS (medium)
     unsigned char _pad_120[0x8];
-    unsigned long long unk128;          // 128
-    unsigned long long unk130;          // 130
+    unsigned long long tagsBegin;          // 128  src: GUESS (low)
+    unsigned long long tagsEnd;          // 130  src: GUESS (low)
     unsigned char _pad_138[0x8];
     unsigned char unk140[0x18];         // 140
     unsigned char unk158[0x1];          // 158 only its address is used: extent unknown
@@ -114,7 +114,7 @@ extern "C" MarketplaceContentEntry* sub_1415bd0a0(MarketplaceContentEntry* self 
         // string data is inline below 0x10 capacity, otherwise heap pointer
         if (U64(source, 0x18) >= 0x10)
             source = *(char**)source;
-        std_string_assign_0d1b0(self, source, src->unk10);
+        std_string_assign_0d1b0(self, source, src->textLength);
     }
     assignStr((char*)((Struct_1415bd0a0_self*)self)->unk20, (char*)&src->unk20);
     assignStr((char*)((Struct_1415bd0a0_self*)self)->unk40, (char*)&src->unk40);
@@ -160,8 +160,8 @@ extern "C" MarketplaceContentEntry* sub_1415bd0a0(MarketplaceContentEntry* self 
     *(unsigned long long*)&self->unk108 = src->unk108;
     self->unkE8 = src->unkE8;
     self->unk118 = self->unk110;
-    long long srcBegin = src->unk110;  // src: GUESS (medium) source vector begin
-    if (((long long)src->unk118 - srcBegin) >> 3) {
+    long long srcBegin = src->itemsBegin;  // src: GUESS (medium) source vector begin
+    if (((long long)src->itemsEnd - srcBegin) >> 3) {
         long long byteOff = 0;  // src: GUESS (medium) byte offset into source vector
         do {
             u64* srcElem = (u64*)(byteOff + srcBegin);  // src: GUESS (medium) current source element
@@ -172,15 +172,15 @@ extern "C" MarketplaceContentEntry* sub_1415bd0a0(MarketplaceContentEntry* self 
                 *dstEnd = *srcElem;
                 self->unk118 += 8;
             }
-            srcBegin = src->unk110;
+            srcBegin = src->itemsBegin;
             ++copied;
             byteOff += 8;
-        } while ((unsigned long long)copied < (unsigned long long)(((long long)src->unk118 - srcBegin) >> 3));
+        } while ((unsigned long long)copied < (unsigned long long)(((long long)src->itemsEnd - srcBegin) >> 3));
     }
     // reset destination string vector, then copy-construct elements from source
     DestroyStringRange((void*)self->unk128, self->unk130);
     *(unsigned long long*)&self->unk130 = self->unk128;
-    for (long long i = src->unk128; i != (long long)src->unk130; i += 0x20) {
+    for (long long i = src->tagsBegin; i != (long long)src->tagsEnd; i += 0x20) {
         if (self->unk138 == (unsigned long long)self->unk130) {
             std_vector_std_string_Emplace_reallocate_0e7e0(&self->unk128, self->unk130, (void*)i);
         } else {
@@ -192,7 +192,7 @@ extern "C" MarketplaceContentEntry* sub_1415bd0a0(MarketplaceContentEntry* self 
     BSTArray_BSString_Assign(&src->unk140, ((Struct_1415bd0a0_self*)self)->unk140);
     ClearRecordPool(((Struct_1415bd0a0_self*)self)->unk158, true);
     BSTArray_BSString_Assign(&src->unk158, ((Struct_1415bd0a0_self*)self)->unk158);
-    unsigned char flag = src->unkE4;  // src: GUESS (medium) source flag byte
+    unsigned char flag = src->isAchievement;  // src: GUESS (medium) source flag byte
     if (flag) {
         const char* achName = (const char*)StringInternMap_GetOrInsert("Achievement_Tag");  // src: GUESS (medium) registered tag name
         if (!achName || !*achName)

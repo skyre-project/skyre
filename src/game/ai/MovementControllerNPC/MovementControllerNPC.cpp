@@ -78,7 +78,7 @@ namespace {
 // Struct_140795350_nodeElem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140795350_nodeElem {
     unsigned char _pad_0[0x50];
-    unsigned char unk50[0x8];  // 50  src: SHAPE (embedded object: address only)
+    unsigned char animEvent[0x8];  // 50  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140795350_nodeElem) == 0x58, "Struct_140795350_nodeElem layout");
 }
@@ -339,13 +339,13 @@ namespace {
 struct Struct_140795350_self {
     unsigned long long unk00;  // 00
     unsigned char _pad_8[0x10];
-    unsigned char unk18[0x50];          // 18  src: SHAPE (embedded object: address only)
+    unsigned char movementArbiters[0x50];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of MovementControllerNPC)
     unsigned int unk68;                 // 68
     unsigned char _pad_6C[0x4];
-    unsigned char unk70[0x8];           // 70  src: SHAPE (embedded object: address only)
-    void* unk78;                        // 78
+    unsigned char lock[0x8];           // 70  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    void* animationRequest;                        // 78  src: GUESS (medium)
     unsigned char _pad_80[0x8];
-    void* unk88;  // 88
+    void* actor;  // 88  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140795350_self) == 0x90, "Struct_140795350_self layout");
 }
@@ -1216,17 +1216,17 @@ unsigned int MovementControllerNPC::SelectIdle(unsigned int* selector /* src: GU
     SKD_FN(140795350);
     Struct_140795350_self* self /* src: GUESS (medium) */ = (Struct_140795350_self*)this;
     bool success = false;  // src: GUESS (medium)
-    if (self->unk78 || self->unk68) {
+    if (self->animationRequest || self->unk68) {
         ((IMovementSelectIdle*)self)->FlushIdle();  // class: GUESS (confidence: medium) (read, not recorded)
     }
-    if (!self->unk88)
+    if (!self->actor)
         return (unsigned int)(bool)(success);
 
     IMovementControllerRegisterInterface* baseObj = (IMovementControllerRegisterInterface*)((char*)self - 0x130);  // src: GUESS (medium)
     if (!baseObj->GetInterface_3(IMovementMessageInterface_TypeString))
         return (unsigned int)(bool)(success);
 
-    Actor* obj88 = (Actor*)self->unk88;
+    Actor* obj88 = (Actor*)self->actor;
     AIProcess* objF8 = obj88->currentProcess;
     if (Actor_GetProcessLevel_af250(obj88))
         return (unsigned int)(bool)(success);
@@ -1247,7 +1247,7 @@ unsigned int MovementControllerNPC::SelectIdle(unsigned int* selector /* src: GU
         TESForm* nodeName = BGSDefaultObjectManager_GetDefaultObject(nodeNameId);
         if (nodeName) {
             PodScrapArray arrNodes;
-            TESIdleManager_CollectActionIdles(TESIdleManager_pInstance, (char*)self->unk88, (char*)nodeName, (char*)&arrNodes, 0);
+            TESIdleManager_CollectActionIdles(TESIdleManager_pInstance, (char*)self->actor, (char*)nodeName, (char*)&arrNodes, 0);
             unsigned int count = arrNodes.base.size;
             if (count) {
                 Arr68 entries;
@@ -1301,11 +1301,11 @@ unsigned int MovementControllerNPC::SelectIdle(unsigned int* selector /* src: GU
                     if (subIdx != 0xFFFFFFFF) {
                         ((char**)subArr.alloc.data)[subIdx] = nodesData[i];
                     }
-                    bool ok = sub_1403b9a20((char*)self->unk88, &subArr, &arr20, 0xFFFFFFFF);
+                    bool ok = sub_1403b9a20((char*)self->actor, &subArr, &arr20, 0xFFFFFFFF);
                     if (*selector == 1) {
                         if (!ok) {
                             BGSKeyword* fallbackKeyword = (BGSKeyword*)BGSDefaultObjectManager_GetDefaultObject(0x62);
-                            char* fallbackIdle = TESIdleManager_GetIdleToPlay_b91d0(TESIdleManager_pInstance, (char*)self->unk88, 0, fallbackKeyword);
+                            char* fallbackIdle = TESIdleManager_GetIdleToPlay_b91d0(TESIdleManager_pInstance, (char*)self->actor, 0, fallbackKeyword);
                             if (!fallbackIdle)
                                 goto pop_entry;
                             bool insOk;
@@ -1315,13 +1315,13 @@ unsigned int MovementControllerNPC::SelectIdle(unsigned int* selector /* src: GU
                             }
                             if (insOk)
                                 *(char**)subArr.alloc.data = fallbackIdle;
-                            ok = sub_1403b9a20((char*)self->unk88, &subArr, &arr20, 0xFFFFFFFF);
+                            ok = sub_1403b9a20((char*)self->actor, &subArr, &arr20, 0xFFFFFFFF);
                             if (!ok)
                                 goto pop_entry;
                             cur->flag60 = 1;
                         } else {
                             BGSKeyword* primaryKeyword = (BGSKeyword*)BGSDefaultObjectManager_GetDefaultObject(0x61);
-                            char* primaryIdle = TESIdleManager_GetIdleToPlay_b91d0(TESIdleManager_pInstance, (char*)self->unk88, 0, primaryKeyword);
+                            char* primaryIdle = TESIdleManager_GetIdleToPlay_b91d0(TESIdleManager_pInstance, (char*)self->actor, 0, primaryKeyword);
                             if (primaryIdle) {
                                 bool insOk;
                                 {
@@ -1330,7 +1330,7 @@ unsigned int MovementControllerNPC::SelectIdle(unsigned int* selector /* src: GU
                                 }
                                 if (insOk)
                                     *(char**)subArr.alloc.data = primaryIdle;
-                                if (!sub_1403b9a20((char*)self->unk88, &subArr, &arr20, 0xFFFFFFFF))
+                                if (!sub_1403b9a20((char*)self->actor, &subArr, &arr20, 0xFFFFFFFF))
                                     cur->flag60 = 1;
                             }
                         }
@@ -1338,7 +1338,7 @@ unsigned int MovementControllerNPC::SelectIdle(unsigned int* selector /* src: GU
                     if (ok) {
                         Struct_140795350_nodeElem* nodeElem = (Struct_140795350_nodeElem*)((char**)arrNodes.alloc.data)[i];
                         bool ecOk = AnimationSystemUtils_GetAnimationEndpoint(
-                            self->unk88,
+                            self->actor,
                             &arr20,
                             &cur->f[0],
                             &cur->f[3],
@@ -1347,7 +1347,7 @@ unsigned int MovementControllerNPC::SelectIdle(unsigned int* selector /* src: GU
                             &cur->f[9],
                             &cur->f[12],
                             &cur->f[15]);
-                        BSFixedString_assign_b11e0(&cur->str, (char**)&nodeElem->unk50);
+                        BSFixedString_assign_b11e0(&cur->str, (char**)&nodeElem->animEvent);
                         if (ecOk) {
                             float baseAngle = cur->f[18];  // src: GUESS (low)
                             FixedStrings* startNames = FixedStrings_GetSingleton();
@@ -1380,16 +1380,16 @@ unsigned int MovementControllerNPC::SelectIdle(unsigned int* selector /* src: GU
                     if (chosen != 0xFFFFFFFF) {
                         Entry68* picked = (Entry68*)(entries.alloc.data)[(uintptr_t)chosen].unk00;
                         {
-                            SpinLockGuard lockGuard((volatile unsigned long*)&self->unk70);
+                            SpinLockGuard lockGuard((volatile unsigned long*)&self->lock);
                             Opaque_140795350_res78* res78 = (Opaque_140795350_res78*)BGSAnimationSystemUtils_RequestAnimationSet(
                                 (long long)&picked->str,
-                                (char*)self->unk88,
+                                (char*)self->actor,
                                 0x2F,
-                                ((char*)self->unk88 == TESObjectREFR_pPlayerRefr) ? 2 : 1,
-                                (long long)&self->unk18,
-                                (long long)&self->unk70,
+                                ((char*)self->actor == TESObjectREFR_pPlayerRefr) ? 2 : 1,
+                                (long long)&self->movementArbiters,
+                                (long long)&self->lock,
                                 1);
-                            self->unk78 = res78;
+                            self->animationRequest = res78;
                             success = res78 != 0;
                         }
                         if (!g_pAnimationFileManagerSingleton || success) {

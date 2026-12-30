@@ -11,16 +11,16 @@
 namespace {
 // Struct_1411ed090_src: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411ed090_src {
-    unsigned int unk00;                 // 00
-    unsigned int unk04;                 // 04
-    unsigned int unk08;                 // 08
-    unsigned int unk0C;                 // 0C
-    unsigned int unk10;                 // 10
-    unsigned int unk14;                 // 14
-    void* unk18;                        // 18
-    void* unk20;                        // 20
-    unsigned char unk28;                // 28
-    unsigned char unk29;                // 29
+    unsigned int boundingBoxMin;                 // 00  src: GUESS (low) (field of BSCompressedNavmeshBounds)
+    unsigned int minY;                 // 04  src: GUESS (medium)
+    unsigned int minZ;                 // 08  src: GUESS (medium)
+    unsigned int max;                 // 0C  src: GUESS (low) (field of BSCompressedNavmeshBounds)
+    unsigned int maxY;                 // 10  src: GUESS (medium)
+    unsigned int maxZ;                 // 14  src: GUESS (medium)
+    void* triangles;                        // 18  src: GUESS (low) (field of BSCompressedNavmeshBounds)
+    void* vertices;                        // 20  src: GUESS (low) (field of BSCompressedNavmeshBounds)
+    unsigned char numTriangles;                // 28  src: GUESS (low) (field of BSCompressedNavmeshBounds)
+    unsigned char numVertices;                // 29  src: GUESS (low) (field of BSCompressedNavmeshBounds)
     unsigned char _pad_2A[0x6];
 };
 static_assert(sizeof(Struct_1411ed090_src) == 0x30, "Struct_1411ed090_src layout");
@@ -52,24 +52,24 @@ void BSCompressedNavmeshBounds::CopyTo(void* dstRec__p) {
     SKD_FN(1411ed090);
     Struct_1411ed090_src* src = (Struct_1411ed090_src*)this;      // src: GUESS (medium)
     Struct_1411ed090_src* dst = (Struct_1411ed090_src*)dstRec__p;  // src: GUESS (medium)
-    dst->unk00 = src->unk00;
-    dst->unk04 = src->unk04;
-    dst->unk08 = src->unk08;
-    dst->unk0C = src->unk0C;
-    dst->unk10 = src->unk10;
-    dst->unk14 = src->unk14;
-    dst->unk28 = src->unk28;
-    if (src->unk28 != 0) {
-        Triple_1411ed090* const first = new Triple_1411ed090[src->unk28];  // src: GUESS (medium)
-        dst->unk18 = first;
-        crt_memcpy_s_0c240(first, sizeof(Triple_1411ed090) * src->unk28, src->unk18,
-                           sizeof(Triple_1411ed090) * src->unk28);
+    dst->boundingBoxMin = src->boundingBoxMin;
+    dst->minY = src->minY;
+    dst->minZ = src->minZ;
+    dst->max = src->max;
+    dst->maxY = src->maxY;
+    dst->maxZ = src->maxZ;
+    dst->numTriangles = src->numTriangles;
+    if (src->numTriangles != 0) {
+        Triple_1411ed090* const first = new Triple_1411ed090[src->numTriangles];  // src: GUESS (medium)
+        dst->triangles = first;
+        crt_memcpy_s_0c240(first, sizeof(Triple_1411ed090) * src->numTriangles, src->triangles,
+                           sizeof(Triple_1411ed090) * src->numTriangles);
     }
-    dst->unk29 = src->unk29;
-    if (src->unk29 != 0) {
-        Triple_1411ed090* const second = new Triple_1411ed090[src->unk29];  // src: GUESS (medium)
-        dst->unk20 = second;
-        crt_memcpy_s_0c240(second, sizeof(Triple_1411ed090) * src->unk29, src->unk20,
-                           sizeof(Triple_1411ed090) * src->unk29);
+    dst->numVertices = src->numVertices;
+    if (src->numVertices != 0) {
+        Triple_1411ed090* const second = new Triple_1411ed090[src->numVertices];  // src: GUESS (medium)
+        dst->vertices = second;
+        crt_memcpy_s_0c240(second, sizeof(Triple_1411ed090) * src->numVertices, src->vertices,
+                           sizeof(Triple_1411ed090) * src->numVertices);
     }
 }

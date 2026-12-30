@@ -16,16 +16,16 @@ namespace {
 // Struct_14161f3b0_child: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14161f3b0_child {
     unsigned char _pad_0[0xC];
-    float unk0C;  // 0C
+    float left;  // 0C  src: GUESS (medium)
     unsigned char _pad_10[0x4];
-    float unk14;  // 14
+    float right;  // 14  src: GUESS (medium)
     unsigned char _pad_18[0x40];
-    unsigned char unk58[0x18];          // 58  src: SHAPE (embedded object: address only)
-    unsigned long long unk70;           // 70
-    unsigned char unk78[0x18];          // 78  src: SHAPE (embedded object: address only)
-    unsigned long long unk90;           // 90
-    unsigned char unk98[0x48];          // 98  src: SHAPE (embedded object: address only)
-    unsigned char unkE0;                // E0
+    unsigned char text[0x18];          // 58  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned long long textCapacity;           // 70  src: GUESS (medium)
+    unsigned char upperText[0x18];          // 78  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned long long upperTextCapacity;           // 90  src: GUESS (medium)
+    unsigned char textStyle[0x48];          // 98  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char isUpperCase;                // E0  src: GUESS (medium)
     unsigned char _pad_E1[0x7];
 };
 static_assert(sizeof(Struct_14161f3b0_child) == 0xE8, "Struct_14161f3b0_child layout");
@@ -38,11 +38,11 @@ namespace {
 // Struct_14161f3b0_owner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14161f3b0_owner {
     unsigned char _pad_0[0xC];
-    float unk0C;  // 0C
+    float left;  // 0C  src: GUESS (low) (field of UI_Button3)
     unsigned char _pad_10[0x4];
-    float unk14;  // 14
+    float right;  // 14  src: GUESS (low) (field of UI_Button3)
     unsigned char _pad_18[0x58];
-    Struct_14161f3b0_target* unk70;  // 70
+    Struct_14161f3b0_target* image;  // 70  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14161f3b0_owner) == 0x78, "Struct_14161f3b0_owner layout");
 }
@@ -60,9 +60,9 @@ namespace {
 // Struct_14161f3b0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14161f3b0_self {
     unsigned char _pad_0[0x68];
-    float unk68;  // 68
+    float textWidth;  // 68  src: GUESS (medium)
     unsigned char _pad_6C[0x4];
-    Struct_14161f3b0_self_unk70* unk70;  // 70
+    Struct_14161f3b0_self_unk70* button;  // 70  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14161f3b0_self) == 0x78, "Struct_14161f3b0_self layout");
 }
@@ -73,9 +73,9 @@ struct Struct_14161f3b0_target {
     Struct_14161f3b0_unk00* unk00;  // 00
     unsigned char _pad_8[0x4];
     float sliderMin;                        // 0C  src: GUESS (low)
-    unsigned int unk10;                 // 10
-    float unk14;                        // 14
-    unsigned int unk18;                 // 18
+    unsigned int top;                 // 10  src: GUESS (medium)
+    float right;                        // 14  src: GUESS (medium)
+    unsigned int bottom;                 // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_14161f3b0_target) == 0x20, "Struct_14161f3b0_target layout");
@@ -96,28 +96,28 @@ extern "C" void** sub_14161f3b0(Struct_14161f3b0_self* self /* src: GUESS (high)
     float& outB = outB_s[0];  // src: GUESS (low) second output value
     float value;  // src: GUESS (medium) value stored into self+0x68
     crt_sprintf_s_18990(text, 0x80, "%lld", id);
-    UI_Button3_SetText((UI_Button3*)self->unk70, text);
-    Struct_14161f3b0_child* child = self->unk70->unk68;  // src: GUESS (medium) child object
-    float range = child->unk14 - child->unk0C;  // src: GUESS (medium) range span
-    if (child->unkE0) {
+    UI_Button3_SetText((UI_Button3*)self->button, text);
+    Struct_14161f3b0_child* child = self->button->unk68;  // src: GUESS (medium) child object
+    float range = child->right - child->left;  // src: GUESS (medium) range span
+    if (child->isUpperCase) {
         // Inline-or-heap string: a capacity of 0x10 or more means the pointer is heap-allocated.
-        char* name = (char*)&child->unk78;  // src: GUESS (low) inline-or-heap string
-        if (child->unk90 >= 0x10)
+        char* name = (char*)&child->upperText;  // src: GUESS (low) inline-or-heap string
+        if (child->upperTextCapacity >= 0x10)
             name = *(char**)name;
-        MeasureTextExtent(g_pGFxDrawTextManager, outA_s, name, range, &child->unk98);  // src: GUESS (low)
+        MeasureTextExtent(g_pGFxDrawTextManager, outA_s, name, range, &child->textStyle);  // src: GUESS (low)
         value = outA;
     } else {
         // Same inline-or-heap string check, using the alternate layout offsets.
-        char* name = (char*)&child->unk58;  // src: GUESS (low) inline-or-heap string
-        if (child->unk70 >= 0x10)
+        char* name = (char*)&child->text;  // src: GUESS (low) inline-or-heap string
+        if (child->textCapacity >= 0x10)
             name = *(char**)name;
-        MeasureTextExtent(g_pGFxDrawTextManager, outB_s, name, range, &child->unk98);  // src: GUESS (low)
+        MeasureTextExtent(g_pGFxDrawTextManager, outB_s, name, range, &child->textStyle);  // src: GUESS (low)
         value = outB;
     }
-    Struct_14161f3b0_owner* owner = (Struct_14161f3b0_owner*)self->unk70;  // src: GUESS (medium) owner of the child
-    self->unk68 = value;
-    Struct_14161f3b0_target* target = owner->unk70;  // src: GUESS (medium) slider target
-    float rest = (owner->unk14 - owner->unk0C) - value;  // src: GUESS (medium) remaining span
+    Struct_14161f3b0_owner* owner = (Struct_14161f3b0_owner*)self->button;  // src: GUESS (medium) owner of the child
+    self->textWidth = value;
+    Struct_14161f3b0_target* target = owner->image;  // src: GUESS (medium) slider target
+    float rest = (owner->right - owner->left) - value;  // src: GUESS (medium) remaining span
     sliders[1] = 5.0f;
     sliders[3] = 75.0f;
     float sliderMin = rest - 95.0f;  // src: GUESS (medium) slider lower bound
@@ -129,8 +129,8 @@ extern "C" void** sub_14161f3b0(Struct_14161f3b0_self* self /* src: GUESS (high)
         return (*(void** (**)(void*, void*))(target->unk00)->unk40)(target, sliders);
     // Default vtable: write the slider range fields directly.
     target->sliderMin = sliderMin;
-    target->unk14 = sliderMin + 70.0f;
-    target->unk10 = 0x40A00000u;
-    target->unk18 = 0x42960000u;
+    target->right = sliderMin + 70.0f;
+    target->top = 0x40A00000u;
+    target->bottom = 0x42960000u;
     return vtbl;  // src: GUESS (low)
 }

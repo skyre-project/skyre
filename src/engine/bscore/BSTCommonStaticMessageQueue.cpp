@@ -65,7 +65,7 @@ struct Struct_1411f5390_this {
     unsigned long long unk1080;         // 1080
     unsigned int unk1088;               // 1088
     unsigned char _pad_108C[0x4];
-    unsigned int unk1090;  // 1090
+    unsigned int readWriteLock;  // 1090  src: GUESS (medium)
     unsigned char _pad_1094[0x10];
     unsigned char unk10A4[0x8];         // 10A4  src: SHAPE (embedded object: address only)
     unsigned int unk10AC;               // 10AC
@@ -192,7 +192,7 @@ BSTCommonStaticMessageQueue* BSTCommonStaticMessageQueue::BSTaskQueue() {
     ((Struct_1411f5390_this*)this)->unk870 = BSTCommonStaticMessageQueue_NiPointer_NiAVObject_256_vftable;
     ((Struct_1411f5390_this*)this)->unk1080 = 0;
     ((Struct_1411f5390_this*)this)->unk1088 = 0;
-    BSReadWriteLock_ctor(&((Struct_1411f5390_this*)this)->unk1090);  // src: GUESS (low)
+    BSReadWriteLock_ctor(&((Struct_1411f5390_this*)this)->readWriteLock);  // src: GUESS (low)
     *(unsigned long long*)((Struct_1411f5390_this*)this)->unk10A4 = 0;
     ((Struct_1411f5390_this*)this)->unk10AC = 0;
     ((Struct_1411f5390_this*)this)->unk10B0 = g_CreateMessageQueue_data;

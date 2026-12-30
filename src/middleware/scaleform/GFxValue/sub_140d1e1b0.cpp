@@ -15,14 +15,14 @@
 namespace {
 // Struct_140d1e1b0_LocalFrames_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140d1e1b0_LocalFrames_el {
-    unsigned char unk00[0x8];  // 00
+    unsigned char localFrame[0x8];  // 00  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_140d1e1b0_unkD0_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140d1e1b0_unkD0_el {
-    unsigned char unk00[0x20];  // 00
+    unsigned char registerValue[0x20];  // 00  src: GUESS (medium)
 };
 }
 
@@ -39,7 +39,7 @@ namespace {
 // Struct_140d1e1b0_v53: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d1e1b0_v53 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d1e1b0_v53) == 0x14, "Struct_140d1e1b0_v53 layout");
 }
@@ -48,7 +48,7 @@ namespace {
 // Struct_140d1e1b0_oldSub: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d1e1b0_oldSub {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d1e1b0_oldSub) == 0x14, "Struct_140d1e1b0_oldSub layout");
 }
@@ -57,7 +57,7 @@ namespace {
 // Struct_140d1e1b0_r: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d1e1b0_r {
     unsigned char _pad_0[0x28];
-    Struct_140d1e1b0_unk28* unk28;  // 28
+    Struct_140d1e1b0_unk28* nameHandle;  // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d1e1b0_r) == 0x30, "Struct_140d1e1b0_r layout");
 }
@@ -66,7 +66,7 @@ namespace {
 // Struct_140d1e1b0_v30: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d1e1b0_v30 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d1e1b0_v30) == 0x14, "Struct_140d1e1b0_v30 layout");
 }
@@ -74,13 +74,13 @@ static_assert(sizeof(Struct_140d1e1b0_v30) == 0x14, "Struct_140d1e1b0_v30 layout
 namespace {
 // Struct_140d1e1b0_v16: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d1e1b0_v16 {
-    unsigned char unk00;                // 00
-    unsigned char unk01;                // 01
-    unsigned char unk02;                // 02
-    unsigned char unk03;                // 03
-    unsigned char unk04;                // 04
-    unsigned char unk05;                // 05
-    unsigned char unk06;                // 06
+    unsigned char blockFlags;                // 00  src: GUESS (medium)
+    unsigned char trySizeLow;                // 01  src: GUESS (medium)
+    unsigned char trySizeHigh;                // 02  src: GUESS (medium)
+    unsigned char catchSizeLow;                // 03  src: GUESS (medium)
+    unsigned char catchSizeHigh;                // 04  src: GUESS (medium)
+    unsigned char finallySizeLow;                // 05  src: GUESS (medium)
+    unsigned char finallySizeHigh;                // 06  src: GUESS (medium)
     unsigned char regIndex;                // 07  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d1e1b0_v16) == 0x8, "Struct_140d1e1b0_v16 layout");
@@ -90,7 +90,7 @@ namespace {
 // Struct_140d1e1b0_v22: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d1e1b0_v22 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140d1e1b0_v22) == 0x18, "Struct_140d1e1b0_v22 layout");
@@ -101,7 +101,7 @@ namespace {
 struct Struct_140d1e1b0_v23 {
     void* unk00;                        // 00
     unsigned long long targetBits;           // 08  src: GUESS (low)
-    unsigned int unk10;                 // 10
+    unsigned int refCount;                 // 10  src: GUESS (medium)
     unsigned char _pad_14[0xC];
     unsigned long long unk20;           // 20
     void* entryFromEnd;                        // 28  src: GUESS (low)
@@ -198,7 +198,7 @@ LABEL_3:
             }
 
             const Struct_140d1e1b0_v16* blockInfo = tryEntry.info;
-            unsigned char flags = blockInfo->unk00;
+            unsigned char flags = blockInfo->blockFlags;
             if ((flags & 1) == 0)
                 goto LABEL_66;
 
@@ -219,7 +219,7 @@ LABEL_3:
                 savedFrames = *(unsigned int*)&env->LocalFrames_Size;
                 Struct_140d1e1b0_v22* entryFromEnd = (Struct_140d1e1b0_v22*)GetEntryFromEnd(env, 0);
                 if (entryFromEnd)
-                    entryFromEnd->unk10 = (entryFromEnd->unk10 + 1) & 0x8FFFFFFF;
+                    entryFromEnd->refCount = (entryFromEnd->refCount + 1) & 0x8FFFFFFF;
 
                 GMemoryHeap* allocObj = (GMemoryHeap*)(((GASGlobalContext*)((void*)env->StringContext_pContext))->pHeap);
                 Struct_140d1e1b0_v23* frameObj = (Struct_140d1e1b0_v23*)(char*)allocObj->vtbl->Alloc_A(allocObj, 0x88, 0);
@@ -228,13 +228,13 @@ LABEL_3:
                     uint64_t targetBits;
                     if (target) {
                         Struct_140d1e1b0_r* r = (Struct_140d1e1b0_r*)((uint64_t (*)(GFxASCharacter*))(*(const GFxASCharacter_vtbl**)target)->vf15)(target);
-                        targetBits = r->unk28->unk18;
+                        targetBits = r->nameHandle->unk18;
                     } else {
                         targetBits = 0;
                     }
                     frameObj->targetBits = targetBits;
                     frameObj->unk00 = vtbl_141a28cd0;
-                    frameObj->unk10 = 1;
+                    frameObj->refCount = 1;
                     frameObj->unk20 = 0;
                     frameObj->entryFromEnd = 0;
                     frameObj->unk30 = 0;
@@ -250,39 +250,39 @@ LABEL_3:
                 GArrayData_GPtr_Resize_177d0(arr, (long long)arr, arr->unk08 + 1);
                 char** slot = &((char**)arr->unk00)[arr->unk08];
                 if (frameObj)
-                    frameObj->unk10 = (frameObj->unk10 + 1) & 0x8FFFFFFF;
+                    frameObj->refCount = (frameObj->refCount + 1) & 0x8FFFFFFF;
                 slot[-1] = (char*)frameObj;
                 if (frameObj) {
-                    unsigned int rc = frameObj->unk10;
+                    unsigned int rc = frameObj->refCount;
                     if ((rc & 0x3FFFFFF) != 0) {
-                        frameObj->unk10 = rc - 1;
+                        frameObj->refCount = rc - 1;
                         GRefCountBaseGC_323_ReleaseInternal((char*)frameObj);
-                        rc = frameObj->unk10;
+                        rc = frameObj->refCount;
                     }
-                    frameObj->unk10 = (rc + 1) & 0x8FFFFFFF;
+                    frameObj->refCount = (rc + 1) & 0x8FFFFFFF;
                 }
                 if (entryFromEnd)
-                    entryFromEnd->unk10 = (entryFromEnd->unk10 + 1) & 0x8FFFFFFF;
+                    entryFromEnd->refCount = (entryFromEnd->refCount + 1) & 0x8FFFFFFF;
                 Struct_140d1e1b0_oldSub* oldSub = (Struct_140d1e1b0_oldSub*)frameObj->entryFromEnd;
                 if (oldSub) {
-                    unsigned int rc = oldSub->unk10;
+                    unsigned int rc = oldSub->refCount;
                     if ((rc & 0x3FFFFFF) != 0) {
-                        oldSub->unk10 = rc - 1;
+                        oldSub->refCount = rc - 1;
                         GRefCountBaseGC_323_ReleaseInternal((char*)oldSub);
                     }
                 }
                 frameObj->entryFromEnd = entryFromEnd;
 
                 u64 nameStr = *(u64*)(unsigned long long*)&((GASGlobalContext*)((void*)env->StringContext_pContext))->Builtins;
-                ++((Struct_140d1e1b0_v53*)nameStr)->unk10;
-                if (((const unsigned char)blockInfo->unk00 & 1) != 0 && ((const unsigned char)blockInfo->unk00 & 4) == 0) {
+                ++((Struct_140d1e1b0_v53*)nameStr)->refCount;
+                if (((const unsigned char)blockInfo->blockFlags & 1) != 0 && ((const unsigned char)blockInfo->blockFlags & 4) == 0) {
                     Struct_140d1e1b0_v30* catchName = (Struct_140d1e1b0_v30*)GASStringManager_CreateStringNode_09c80((void*)((GASGlobalContext*)((void*)env->StringContext_pContext))->StringManager, &blockInfo->regIndex);
-                    catchName->unk10 += 2;
+                    catchName->refCount += 2;
                     u64 prev = nameStr;
-                    if (--((Struct_140d1e1b0_v53*)prev)->unk10 == 0)
+                    if (--((Struct_140d1e1b0_v53*)prev)->refCount == 0)
                         GASStringNode_ReleaseNode((Obj*)prev);
                     nameStr = (u64)catchName;
-                    if (--catchName->unk10 == 0)
+                    if (--catchName->refCount == 0)
                         GASStringNode_ReleaseNode((Obj*)catchName);
                 }
 
@@ -299,19 +299,19 @@ LABEL_3:
                 }
 
                 u64 finStr = nameStr;
-                if (--((Struct_140d1e1b0_v53*)finStr)->unk10 == 0)
+                if (--((Struct_140d1e1b0_v53*)finStr)->refCount == 0)
                     GASStringNode_ReleaseNode((Obj*)finStr);
                 if (frameObj) {
-                    unsigned int rc = frameObj->unk10;
+                    unsigned int rc = frameObj->refCount;
                     if ((rc & 0x3FFFFFF) != 0) {
-                        frameObj->unk10 = rc - 1;
+                        frameObj->refCount = rc - 1;
                         GRefCountBaseGC_323_ReleaseInternal((char*)frameObj);
                     }
                 }
                 if (entryFromEnd) {
-                    unsigned int rc = entryFromEnd->unk10;
+                    unsigned int rc = entryFromEnd->refCount;
                     if ((rc & 0x3FFFFFF) != 0) {
-                        entryFromEnd->unk10 = rc - 1;
+                        entryFromEnd->refCount = rc - 1;
                         GRefCountBaseGC_323_ReleaseInternal((char*)entryFromEnd);
                     }
                 }
@@ -323,14 +323,14 @@ LABEL_3:
             unsigned int tryStart = tryEntry.basePos;
             env->ThrowingValue_T = 0xA;
             env->unk186 &= ~1u;
-            unsigned int trySize = ((unsigned int)(const unsigned char)blockInfo->unk02 << 8) | (const unsigned char)blockInfo->unk01;
-            unsigned int catchSize = ((unsigned int)(const unsigned char)blockInfo->unk04 << 8) | (const unsigned char)blockInfo->unk03;
+            unsigned int trySize = ((unsigned int)(const unsigned char)blockInfo->trySizeHigh << 8) | (const unsigned char)blockInfo->trySizeLow;
+            unsigned int catchSize = ((unsigned int)(const unsigned char)blockInfo->catchSizeHigh << 8) | (const unsigned char)blockInfo->catchSizeLow;
             GASActionBuffer_Execute_1f460(bufferRef, (long long)env, tryStart + trySize, catchSize, (long long)returnValue, withStack, execCopy);
             handled = 1;
-            unsigned int finallySize = ((unsigned int)(const unsigned char)blockInfo->unk06 << 8) | (const unsigned char)blockInfo->unk05;
-            unsigned int catchSize2 = ((unsigned int)(const unsigned char)blockInfo->unk04 << 8) | (const unsigned char)blockInfo->unk03;
-            unsigned int trySize2 = ((unsigned int)(const unsigned char)blockInfo->unk02 << 8) | (const unsigned char)blockInfo->unk01;
-            unsigned char blockFlags = blockInfo->unk00;
+            unsigned int finallySize = ((unsigned int)(const unsigned char)blockInfo->finallySizeHigh << 8) | (const unsigned char)blockInfo->finallySizeLow;
+            unsigned int catchSize2 = ((unsigned int)(const unsigned char)blockInfo->catchSizeHigh << 8) | (const unsigned char)blockInfo->catchSizeLow;
+            unsigned int trySize2 = ((unsigned int)(const unsigned char)blockInfo->trySizeHigh << 8) | (const unsigned char)blockInfo->trySizeLow;
+            unsigned char blockFlags = blockInfo->blockFlags;
             startPc = trySize2 + tryStart + catchSize2 + finallySize;
 
             if ((blockFlags & 4) != 0) {
@@ -368,10 +368,10 @@ LABEL_3:
                 }
             }
 
-            if (((const unsigned char)blockInfo->unk00 & 2) != 0) {
-                unsigned int cSz = ((unsigned int)(const unsigned char)blockInfo->unk04 << 8) | (const unsigned char)blockInfo->unk03;
-                unsigned int tSz = ((unsigned int)(const unsigned char)blockInfo->unk02 << 8) | (const unsigned char)blockInfo->unk01;
-                unsigned int fSz = ((unsigned int)(const unsigned char)blockInfo->unk06 << 8) | (const unsigned char)blockInfo->unk05;
+            if (((const unsigned char)blockInfo->blockFlags & 2) != 0) {
+                unsigned int cSz = ((unsigned int)(const unsigned char)blockInfo->catchSizeHigh << 8) | (const unsigned char)blockInfo->catchSizeLow;
+                unsigned int tSz = ((unsigned int)(const unsigned char)blockInfo->trySizeHigh << 8) | (const unsigned char)blockInfo->trySizeLow;
+                unsigned int fSz = ((unsigned int)(const unsigned char)blockInfo->finallySizeHigh << 8) | (const unsigned char)blockInfo->finallySizeLow;
                 env->unk186 |= 1u;
                 GASActionBuffer_Execute_1f460(bufferRef, (long long)env, tryStart + cSz + tSz, fSz, (long long)returnValue, withStack, execCopy);
                 env->unk186 &= ~1u;

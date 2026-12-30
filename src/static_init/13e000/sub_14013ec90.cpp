@@ -13,7 +13,7 @@ struct Struct_14013ec90_d {
     float unk1C;                        // 1C
     float unk20;                        // 20
     unsigned int unk24;                 // 24
-    unsigned char unk28[0x18];          // 28  src: SHAPE (embedded object: address only)
+    unsigned char items[0x18];          // 28  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char unk40;                // 40
     unsigned char _pad_41[0x7];
     unsigned long long unk48;           // 48
@@ -36,7 +36,7 @@ struct Struct_14013ec90_s {
     float unk1C;                        // 1C
     float unk20;                        // 20
     unsigned int unk24;                 // 24
-    unsigned char unk28[0x18];          // 28  src: SHAPE (embedded object: address only)
+    unsigned char items[0x18];          // 28  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char unk40;                // 40
     unsigned char _pad_41[0x7];
     unsigned long long unk48;           // 48
@@ -69,7 +69,7 @@ extern "C" long long sub_14013ec90(void* a1, void* dest /* src: GUESS (medium) *
     d->unk20 = g2;
     d->entryFlags = entryFlags;
     d->unk24 = s->unk24;
-    std_vector_T8_ctor((Vec8*)&d->unk28, (Vec8*)&s->unk28);
+    std_vector_T8_ctor((Vec8*)&d->items, (Vec8*)&s->items);
     d->unk40 = s->unk40;
     d->unk48 = s->unk48;
     unsigned int r = s->unk50;

@@ -9,8 +9,8 @@
 namespace {
 // Struct_140d105d0_v8_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d105d0_v8_el {
-    unsigned char unk00[0x10];          // 00  src: SHAPE (embedded object: address only)
-    long long unk10;                    // 10
+    unsigned char entry[0x10];          // 00  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    long long nextInChain;                    // 10  src: GUESS (medium)
     unsigned char _pad_18[0x18];
 };
 static_assert(sizeof(Struct_140d105d0_v8_el) == 0x30, "Struct_140d105d0_v8_el layout");
@@ -20,7 +20,7 @@ namespace {
 // Struct_140d105d0_v9_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d105d0_v9_2 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char memberValue[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d105d0_v9_2) == 0x28, "Struct_140d105d0_v9_2 layout");
 }
@@ -29,7 +29,7 @@ namespace {
 // Struct_140d105d0_unk18: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d105d0_unk18 {
     unsigned char _pad_0[0x14];
-    unsigned int unk14;  // 14
+    unsigned int hashValue;  // 14  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d105d0_unk18) == 0x18, "Struct_140d105d0_unk18 layout");
 }
@@ -38,7 +38,7 @@ namespace {
 // Struct_140d105d0_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d105d0_v8 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long sizeMask;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d105d0_v8) == 0x10, "Struct_140d105d0_v8 layout");
 }
@@ -47,10 +47,10 @@ namespace {
 // Struct_140d105d0_v15: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d105d0_v15 {
     unsigned char _pad_0[0x10];
-    long long unk10;                    // 10
-    void* unk18;                        // 18
+    long long nextInChain;                    // 10  src: GUESS (medium)
+    void* name;                        // 18  src: GUESS (medium)
     unsigned char _pad_20[0x1];
-    unsigned char unk21;  // 21
+    unsigned char memberFlags;  // 21  src: GUESS (medium)
     unsigned char _pad_22[0x6];
 };
 static_assert(sizeof(Struct_140d105d0_v15) == 0x28, "Struct_140d105d0_v15 layout");
@@ -61,9 +61,9 @@ namespace {
 struct Struct_140d105d0_v9 {
     unsigned char _pad_0[0x10];
     long long freeIndex;                    // 10  src: GUESS (low)
-    void* unk18;                        // 18
+    void* name;                        // 18  src: GUESS (medium)
     unsigned char _pad_20[0x1];
-    unsigned char unk21;  // 21
+    unsigned char memberFlags;  // 21  src: GUESS (medium)
     unsigned char _pad_22[0x6];
 };
 static_assert(sizeof(Struct_140d105d0_v9) == 0x28, "Struct_140d105d0_v9 layout");
@@ -81,56 +81,56 @@ extern "C" long long sub_140d105d0(void** self, long long pmemAddr /* src: GUESS
     unsigned long long slotIndex = *(unsigned long long*)((long long*)*self + 1) & hashValue;
     ++*(long long*)*self;
     Struct_140d105d0_v8* tableData = (Struct_140d105d0_v8*)*self;
-    Struct_140d105d0_v9* unk00 = (Struct_140d105d0_v9*)((Struct_140d105d0_v8_el*)tableData)[slotIndex].unk00;
+    Struct_140d105d0_v9* unk00 = (Struct_140d105d0_v9*)((Struct_140d105d0_v8_el*)tableData)[slotIndex].entry;
     long long unk10 = unk00->freeIndex;
     if (unk10 == -2) {
         unk00->freeIndex = -1;
         Struct_140d105d0* keyString = key->unk00;
-        unk00->unk18 = keyString;
+        unk00->name = keyString;
         ++keyString->unk10;
-        GASValue_ctor_0b700((char*)((Struct_140d105d0_v9_2*)unk00)->unk20, (char*)&key->unk08);
+        GASValue_ctor_0b700((char*)((Struct_140d105d0_v9_2*)unk00)->memberValue, (char*)&key->unk08);
         result = key->unk09;
-        unk00->unk21 = result;
+        unk00->memberFlags = result;
     } else {
-        unsigned long long unk08 = tableData->unk08;
+        unsigned long long unk08 = tableData->sizeMask;
         unsigned long long freeIndex = slotIndex;
         do {
             freeIndex = unk08 & (freeIndex + 1);
-        } while (((Struct_140d105d0_v8_el*)tableData)[freeIndex].unk10 != -2);
-        Struct_140d105d0_v15* freeEntry = (Struct_140d105d0_v15*)((Struct_140d105d0_v8_el*)tableData)[freeIndex].unk00;
-        unsigned long long naturalIndex = (unsigned long long)((Struct_140d105d0_unk18*)unk00->unk18)->unk14 & unk08;
+        } while (((Struct_140d105d0_v8_el*)tableData)[freeIndex].nextInChain != -2);
+        Struct_140d105d0_v15* freeEntry = (Struct_140d105d0_v15*)((Struct_140d105d0_v8_el*)tableData)[freeIndex].entry;
+        unsigned long long naturalIndex = (unsigned long long)((Struct_140d105d0_unk18*)unk00->name)->hashValue & unk08;
         if (naturalIndex == slotIndex) {
-            freeEntry->unk10 = unk10;
-            Struct_140d105d0* unk18 = (Struct_140d105d0*)unk00->unk18;
-            freeEntry->unk18 = unk18;
+            freeEntry->nextInChain = unk10;
+            Struct_140d105d0* unk18 = (Struct_140d105d0*)unk00->name;
+            freeEntry->name = unk18;
             ++unk18->unk10;
-            GASValue_ctor_0b700((char*)((Struct_140d105d0_v9_2*)freeEntry)->unk20, (char*)((Struct_140d105d0_v9_2*)unk00)->unk20);
-            freeEntry->unk21 = unk00->unk21;
-            result = GHashNode_GASString_GASMember_assign((char*)&unk00->unk18, key);
+            GASValue_ctor_0b700((char*)((Struct_140d105d0_v9_2*)freeEntry)->memberValue, (char*)((Struct_140d105d0_v9_2*)unk00)->memberValue);
+            freeEntry->memberFlags = unk00->memberFlags;
+            result = GHashNode_GASString_GASMember_assign((char*)&unk00->name, key);
             unk00->freeIndex = freeIndex;
         } else {
-            long long* chainLink = &((Struct_140d105d0_v8_el*)tableData)[naturalIndex].unk10;
+            long long* chainLink = &((Struct_140d105d0_v8_el*)tableData)[naturalIndex].nextInChain;
             long long i = *chainLink;
             while ((unsigned long long)*chainLink != slotIndex) {
-                chainLink = &((Struct_140d105d0_v8_el*)tableData)[i].unk10;
+                chainLink = &((Struct_140d105d0_v8_el*)tableData)[i].nextInChain;
                 i = *chainLink;
             }
-            freeEntry->unk10 = unk10;
-            Struct_140d105d0* unk18 = (Struct_140d105d0*)unk00->unk18;
-            freeEntry->unk18 = unk18;
+            freeEntry->nextInChain = unk10;
+            Struct_140d105d0* unk18 = (Struct_140d105d0*)unk00->name;
+            freeEntry->name = unk18;
             ++unk18->unk10;
-            GASValue_ctor_0b700((char*)((Struct_140d105d0_v9_2*)freeEntry)->unk20, (char*)((Struct_140d105d0_v9_2*)unk00)->unk20);
-            freeEntry->unk21 = unk00->unk21;
+            GASValue_ctor_0b700((char*)((Struct_140d105d0_v9_2*)freeEntry)->memberValue, (char*)((Struct_140d105d0_v9_2*)unk00)->memberValue);
+            freeEntry->memberFlags = unk00->memberFlags;
             *chainLink = freeIndex;
             Struct_140d105d0* keyNode = key->unk00;
             ++keyNode->unk10;
-            Struct_140d105d0* oldString = (Struct_140d105d0*)unk00->unk18;
+            Struct_140d105d0* oldString = (Struct_140d105d0*)unk00->name;
             if ((oldString->unk10)-- == 1)
                 GASStringNode_ReleaseNode(oldString);
-            unk00->unk18 = keyNode;
-            GASValue_assign((char*)((Struct_140d105d0_v9_2*)unk00)->unk20, (char*)&key->unk08);
+            unk00->name = keyNode;
+            GASValue_assign((char*)((Struct_140d105d0_v9_2*)unk00)->memberValue, (char*)&key->unk08);
             result = key->unk09;
-            unk00->unk21 = result;
+            unk00->memberFlags = result;
             unk00->freeIndex = -1;
         }
     }

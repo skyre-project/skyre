@@ -83,7 +83,7 @@ struct Struct_1403f7290_v30 {
     unsigned char _pad_0[0x18];
     Struct_1403f7290_v32* unk18;  // 18
     unsigned char _pad_20[0x210];
-    unsigned char unk230[0x8];  // 230  src: SHAPE (embedded object: address only)
+    unsigned char centerOffset[0x8];  // 230  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403f7290_v30) == 0x238, "Struct_1403f7290_v30 layout");
 }
@@ -91,7 +91,7 @@ namespace {
 // Struct_1403f7290_v35: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403f7290_v35 {
     unsigned char _pad_0[0x20];
-    unsigned int unk20;  // 20
+    unsigned int materialId;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403f7290_v35) == 0x24, "Struct_1403f7290_v35 layout");
 }
@@ -107,9 +107,9 @@ namespace {
 // Struct_1403f7290_obj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403f7290_obj {
     unsigned char _pad_0[0x20];
-    signed char unk20;  // 20
+    signed char ownerOffset;  // 20  src: GUESS (medium)
     unsigned char _pad_21[0x7];
-    unsigned char unk28;  // 28
+    unsigned char broadPhaseType;  // 28  src: GUESS (low)
     unsigned char _pad_29[0x7];
 };
 static_assert(sizeof(Struct_1403f7290_obj) == 0x30, "Struct_1403f7290_obj layout");
@@ -118,17 +118,17 @@ namespace {
 // Struct_1403f7290_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403f7290_entry {
     Struct_1403f7290_unk00* unk00;      // 00
-    unsigned int unk08;                 // 08
+    unsigned int flags;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     void* next;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
-    unsigned int unk20;  // 20
+    unsigned int targetHandle;  // 20  src: GUESS (medium)
     unsigned char _pad_24[0xC];
-    float unk30;  // 30
+    float contactPoint;  // 30  src: GUESS (medium)
     unsigned char _pad_34[0xC];
-    float unk40;  // 40
+    float centerOffset;  // 40  src: GUESS (low)
     unsigned char _pad_44[0xC];
-    unsigned int unk50;  // 50
+    unsigned int materialId;  // 50  src: GUESS (low)
     unsigned char _pad_54[0x4];
 };
 static_assert(sizeof(Struct_1403f7290_entry) == 0x58, "Struct_1403f7290_entry layout");
@@ -139,7 +139,7 @@ struct Struct_1403f7290_v23 {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
     void* unk10;                        // 10
-    Struct_1403f7290_obj* unk18;        // 18
+    Struct_1403f7290_obj* collidable;        // 18  src: GUESS (medium)
     unsigned char _pad_20[0x8];
     Struct_1403f7290_entry* next;  // 28  src: GUESS (medium)
 };
@@ -417,7 +417,7 @@ void* BGSZoneTargetListener::AddZoneTargetPair(Struct_1403f7290* collisionPoint 
     Struct_1403f7290_v23* zoneEntry = (Struct_1403f7290_v23*)listener->zones;
     if (zoneEntry) {
         do {
-            if ((char*)zoneEntry->unk18 == col1)
+            if ((char*)zoneEntry->collidable == col1)
                 break;
             zoneEntry = (Struct_1403f7290_v23*)zoneEntry->unk10;
         } while (zoneEntry);
@@ -441,7 +441,7 @@ void* BGSZoneTargetListener::AddZoneTargetPair(Struct_1403f7290* collisionPoint 
         entry = zoneEntry->next;
         if (entry) {
             do {
-                if (entry->unk20 == target_h)
+                if (entry->targetHandle == target_h)
                     break;
                 entry = (Struct_1403f7290_entry*)entry->next;
             } while (entry);
@@ -452,7 +452,7 @@ void* BGSZoneTargetListener::AddZoneTargetPair(Struct_1403f7290* collisionPoint 
         is_new = (entry == nullptr);
         if (!entry) {
             entry = (Struct_1403f7290_entry*)new TrapTargetEntry(target_h, col2);
-            entry->unk08 |= flags;
+            entry->flags |= flags;
             entry->next = zoneEntry->next;
             zoneEntry->next = entry;
         }
@@ -464,13 +464,13 @@ void* BGSZoneTargetListener::AddZoneTargetPair(Struct_1403f7290* collisionPoint 
             return zoneEntry;
     }
 
-    _mm_storeu_ps(&entry->unk30, _mm_loadu_ps((const float*)collisionPoint));
+    _mm_storeu_ps(&entry->contactPoint, _mm_loadu_ps((const float*)collisionPoint));
 
-    Struct_1403f7290_obj* obj = zoneEntry->unk18;
+    Struct_1403f7290_obj* obj = zoneEntry->collidable;
     __m128 offset;
     Struct_1403f7290_v30* objectData;
-    if (obj->unk28 == 1 && (objectData = (Struct_1403f7290_v30*)((char*)obj + obj->unk20)) != nullptr) {
-        offset = _mm_loadu_ps((const float*)&objectData->unk230);
+    if (obj->broadPhaseType == 1 && (objectData = (Struct_1403f7290_v30*)((char*)obj + obj->ownerOffset)) != nullptr) {
+        offset = _mm_loadu_ps((const float*)&objectData->centerOffset);
         Struct_1403f7290_v32* v32 = objectData->unk18;
         if (v32) {
             Struct_1403f7290_v33* v33 = (Struct_1403f7290_v33*)v32->unk10;
@@ -483,10 +483,10 @@ void* BGSZoneTargetListener::AddZoneTargetPair(Struct_1403f7290* collisionPoint 
                         char* v36 = (*(char* (**)(char*))(*(char**)v35 + 0x1A0))((char*)v35);
                         unsigned int idx;
                         if (v36 && (idx = collisionPoint->unk38) != 0xFFFFFFFF) {
-                            entry->unk50 =
+                            entry->materialId =
                                 (*(unsigned int (**)(char*, unsigned int))(*(char**)v36 + 0x1B0))(v36, idx);
                         } else {
-                            entry->unk50 = v35->unk20;
+                            entry->materialId = v35->materialId;
                         }
                     }
                 }
@@ -496,7 +496,7 @@ void* BGSZoneTargetListener::AddZoneTargetPair(Struct_1403f7290* collisionPoint 
         offset = _mm_setzero_ps();
     }
 
-    _mm_storeu_ps(&entry->unk40, offset);
+    _mm_storeu_ps(&entry->centerOffset, offset);
     (*(void (**)(char*, char*, unsigned int))(entry->unk00)->unk10)((char*)entry, (char*)zoneEntry, is_new);
 
     return zoneEntry;

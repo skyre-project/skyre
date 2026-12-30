@@ -5,11 +5,11 @@
 namespace {
 // Struct_1413f97b0_d: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413f97b0_d {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
-    void* unk10;                        // 10
-    long long unk18;                    // 18
-    unsigned char unk20;                // 20
+    void* heapBegin;                        // 00  src: GUESS (low)
+    void* heapEnd;                        // 08  src: GUESS (low)
+    void* heapCapacity;                        // 10  src: GUESS (low)
+    long long length;                    // 18  src: GUESS (medium)
+    unsigned char inlineChars;                // 20  src: GUESS (medium)
     unsigned char _pad_21[0x7];
 };
 static_assert(sizeof(Struct_1413f97b0_d) == 0x28, "Struct_1413f97b0_d layout");
@@ -18,11 +18,11 @@ static_assert(sizeof(Struct_1413f97b0_d) == 0x28, "Struct_1413f97b0_d layout");
 namespace {
 // Struct_1413f97b0_s: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413f97b0_s {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
-    void* unk10;                        // 10
-    long long unk18;                    // 18
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
+    void* heapBegin;                        // 00  src: GUESS (low)
+    void* heapEnd;                        // 08  src: GUESS (low)
+    void* heapCapacity;                        // 10  src: GUESS (low)
+    long long length;                    // 18  src: GUESS (medium)
+    unsigned char inlineChars[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413f97b0_s) == 0x28, "Struct_1413f97b0_s layout");
 }
@@ -43,25 +43,25 @@ struct MoveFin {
 extern "C" void* sub_1413f97b0(void* self, void* other /* src: GUESS (medium) */) {
     Struct_1413f97b0_d* d = (Struct_1413f97b0_d*)self;
     Struct_1413f97b0_s* s = (Struct_1413f97b0_s*)other;
-    d->unk00 = 0;
-    d->unk08 = 0;
-    d->unk10 = 0;
-    d->unk18 = 0;
-    d->unk20 = 0;
-    d->unk08 = d->unk00;
+    d->heapBegin = 0;
+    d->heapEnd = 0;
+    d->heapCapacity = 0;
+    d->length = 0;
+    d->inlineChars = 0;
+    d->heapEnd = d->heapBegin;
     MoveFin g(((char*)s));
-    if (s->unk10 != s->unk00) {
+    if (s->heapCapacity != s->heapBegin) {
         if (self != other) {
-            d->unk00 = s->unk00;
-            d->unk08 = s->unk08;
-            d->unk10 = s->unk10;
-            s->unk00 = 0;
-            s->unk08 = 0;
-            s->unk10 = 0;
+            d->heapBegin = s->heapBegin;
+            d->heapEnd = s->heapEnd;
+            d->heapCapacity = s->heapCapacity;
+            s->heapBegin = 0;
+            s->heapEnd = 0;
+            s->heapCapacity = 0;
         }
-        d->unk18 = s->unk18;
+        d->length = s->length;
     } else {
-        FixedString_Append_fc280(self, (char*)&s->unk20, s->unk18);
+        FixedString_Append_fc280(self, (char*)&s->inlineChars, s->length);
     }
     return self;
 }

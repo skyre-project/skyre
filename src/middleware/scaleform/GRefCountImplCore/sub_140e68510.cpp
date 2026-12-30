@@ -6,10 +6,10 @@ namespace {
 // Struct_140e68510_a1_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e68510_a1_2 {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int RefCount;  // 08  src: GUESS (low) (field of GFxRenderGen)
     unsigned char _pad_C[0x4];
     unsigned int unk10;                 // 10
-    unsigned int unk14;                 // 14
+    unsigned int curveTolerance;                 // 14  src: GUESS (low)
     unsigned long long unk18;           // 18
     unsigned long long unk20;           // 20
     unsigned long long unk28;           // 28
@@ -19,9 +19,9 @@ struct Struct_140e68510_a1_2 {
     unsigned long long unk48;           // 48
     unsigned long long unk50;           // 50
     unsigned long long unk58;           // 58
-    unsigned int unk60;                 // 60
-    unsigned int unk64;                 // 64
-    unsigned int unk68;                 // 68
+    unsigned int minY;                 // 60  src: GUESS (low)
+    unsigned int maxY;                 // 64  src: GUESS (low)
+    unsigned int gamma;                 // 68  src: GUESS (low)
     unsigned char unk6C[0x8];           // 6C  src: SHAPE (embedded object: address only)
     unsigned int unk74;                 // 74
     unsigned char unk78;                // 78
@@ -44,12 +44,12 @@ struct Struct_140e68510_a1_2 {
     unsigned int unkE4;                 // E4
     unsigned char unkE8;                // E8
     unsigned char _pad_E9[0x7];
-    unsigned int unkF0;                 // F0
-    unsigned int unkF4;                 // F4
-    unsigned int unkF8;                 // F8
-    unsigned int unkFC;                 // FC
-    unsigned int unk100;                // 100
-    unsigned int unk104;                // 104
+    unsigned int Stroker;                 // F0  src: GUESS (low) (field of GFxRenderGen)
+    unsigned int strokeRightWidth;                 // F4  src: GUESS (low)
+    unsigned int strokeLineJoin;                 // F8  src: GUESS (medium)
+    unsigned int strokeStartCap;                 // FC  src: GUESS (medium)
+    unsigned int strokeEndCap;                // 100  src: GUESS (medium)
+    unsigned int strokeMiterLimit;                // 104  src: GUESS (medium)
     unsigned long long unk108;          // 108
     unsigned long long unk110;          // 110
     unsigned long long unk118;          // 118
@@ -81,9 +81,9 @@ struct Struct_140e68510_a1_2 {
     unsigned long long unk520;          // 520
     unsigned long long unk528;          // 528
     unsigned char _pad_530[0x140];
-    unsigned int unk670;  // 670
+    unsigned int NumTessellatedShapes;  // 670  src: GUESS (low) (field of GFxRenderGen)
     unsigned char _pad_674[0x4];
-    unsigned long long unk678;  // 678
+    unsigned long long MemLimit;  // 678  src: GUESS (low) (field of GFxRenderGen)
 };
 static_assert(sizeof(Struct_140e68510_a1_2) == 0x680, "Struct_140e68510_a1_2 layout");
 }
@@ -92,7 +92,7 @@ namespace {
 // Struct_140e68510_a1: a record only this function uses, as far as it is known; src: SHAPE (the class is GFxRenderGen, field names from there)
 struct Struct_140e68510_a1 {
     unsigned char _pad_0[0x130];
-    unsigned char unk130[0x410];        // 130  src: SHAPE (embedded object: address only)
+    unsigned char Tessellator[0x410];        // 130  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of GFxRenderGen)
     unsigned char EdgeAA_Gen[0x110];        // 540  src: SHAPE (embedded object: address only)
     unsigned char VertexArray[0x8];          // 650  src: SHAPE (embedded object: address only)
 };
@@ -110,10 +110,10 @@ extern "C" void GFxVertexArray_ctor_86aa0(void* p, void* a, int b, int c);  // 1
 
 extern "C" void* sub_140e68510(Struct_140e68510_a1* renderGen, void* pheap /* src: GUESS (medium) */) {
     *(void* volatile*)renderGen = vtbl_1418ef390;
-    (((Struct_140e68510_a1_2*)renderGen)->unk08) = 1;
+    (((Struct_140e68510_a1_2*)renderGen)->RefCount) = 1;
     *(void* volatile*)renderGen = vtbl_141a3fbd0;
     (((Struct_140e68510_a1_2*)renderGen)->unk10) = 0x3F800000;
-    (((Struct_140e68510_a1_2*)renderGen)->unk14) = 0x3D800000;
+    (((Struct_140e68510_a1_2*)renderGen)->curveTolerance) = 0x3D800000;
     (((Struct_140e68510_a1_2*)renderGen)->unk18) = 0;
     (((Struct_140e68510_a1_2*)renderGen)->unk20) = 0;
     (((Struct_140e68510_a1_2*)renderGen)->unk28) = 0;
@@ -123,9 +123,9 @@ extern "C" void* sub_140e68510(Struct_140e68510_a1* renderGen, void* pheap /* sr
     (((Struct_140e68510_a1_2*)renderGen)->unk48) = 0;
     (((Struct_140e68510_a1_2*)renderGen)->unk50) = 0;
     (((Struct_140e68510_a1_2*)renderGen)->unk58) = 0;
-    (((Struct_140e68510_a1_2*)renderGen)->unk60) = 0x7FFFFFFF;
-    (((Struct_140e68510_a1_2*)renderGen)->unk64) = 0x80000001;
-    (((Struct_140e68510_a1_2*)renderGen)->unk68) = 0x3F800000;
+    (((Struct_140e68510_a1_2*)renderGen)->minY) = 0x7FFFFFFF;
+    (((Struct_140e68510_a1_2*)renderGen)->maxY) = 0x80000001;
+    (((Struct_140e68510_a1_2*)renderGen)->gamma) = 0x3F800000;
     (*(unsigned long long*)((Struct_140e68510_a1_2*)renderGen)->unk6C) = 0x3F800000;
     (((Struct_140e68510_a1_2*)renderGen)->unk74) = 0;
     (((Struct_140e68510_a1_2*)renderGen)->unk78) = 0;
@@ -146,18 +146,18 @@ extern "C" void* sub_140e68510(Struct_140e68510_a1* renderGen, void* pheap /* sr
     (*(unsigned long long*)((Struct_140e68510_a1_2*)renderGen)->unkDC) = 0x3F800000;
     (((Struct_140e68510_a1_2*)renderGen)->unkE4) = 0;
     (((Struct_140e68510_a1_2*)renderGen)->unkE8) = 0;
-    (((Struct_140e68510_a1_2*)renderGen)->unkF0) = 0x3F800000;
-    (((Struct_140e68510_a1_2*)renderGen)->unkF4) = 0x3F800000;
-    (((Struct_140e68510_a1_2*)renderGen)->unkF8) = 3;
-    (((Struct_140e68510_a1_2*)renderGen)->unkFC) = 2;
-    (((Struct_140e68510_a1_2*)renderGen)->unk100) = 2;
-    (((Struct_140e68510_a1_2*)renderGen)->unk104) = 0x40800000;
+    (((Struct_140e68510_a1_2*)renderGen)->Stroker) = 0x3F800000;
+    (((Struct_140e68510_a1_2*)renderGen)->strokeRightWidth) = 0x3F800000;
+    (((Struct_140e68510_a1_2*)renderGen)->strokeLineJoin) = 3;
+    (((Struct_140e68510_a1_2*)renderGen)->strokeStartCap) = 2;
+    (((Struct_140e68510_a1_2*)renderGen)->strokeEndCap) = 2;
+    (((Struct_140e68510_a1_2*)renderGen)->strokeMiterLimit) = 0x40800000;
     (((Struct_140e68510_a1_2*)renderGen)->unk108) = 0;
     (((Struct_140e68510_a1_2*)renderGen)->unk110) = 0;
     (((Struct_140e68510_a1_2*)renderGen)->unk118) = 0;
     (((Struct_140e68510_a1_2*)renderGen)->unk120) = 0;
     (((Struct_140e68510_a1_2*)renderGen)->unk128) = 0;
-    sub_140e68780(&renderGen->unk130);
+    sub_140e68780(&renderGen->Tessellator);
     (((Struct_140e68510_a1_2*)renderGen)->unk498) = 3;
     (((Struct_140e68510_a1_2*)renderGen)->unk49C) = 2;
     (((Struct_140e68510_a1_2*)renderGen)->unk4A0) = 2;
@@ -182,7 +182,7 @@ extern "C" void* sub_140e68510(Struct_140e68510_a1* renderGen, void* pheap /* sr
     (((Struct_140e68510_a1_2*)renderGen)->unk528) = 0;
     sub_140e963c0(&renderGen->EdgeAA_Gen);
     GFxVertexArray_ctor_86aa0(&renderGen->VertexArray, pheap, 0, 0);
-    (((Struct_140e68510_a1_2*)renderGen)->unk670) = 0;
-    (((Struct_140e68510_a1_2*)renderGen)->unk678) = 0x40000;
+    (((Struct_140e68510_a1_2*)renderGen)->NumTessellatedShapes) = 0;
+    (((Struct_140e68510_a1_2*)renderGen)->MemLimit) = 0x40000;
     return renderGen;
 }

@@ -29,7 +29,7 @@ namespace {
 // Struct_140bcfdb0_unk10: the fields this code uses; src: SHAPE (4 accesses, class not known)
 struct Struct_140bcfdb0_unk10 {
     unsigned char _pad_0[0x4C];
-    unsigned short unk4C;               // 4C
+    unsigned short lodLevel;               // 4C  src: GUESS (low)
     short unk4E;                        // 4E
     short unk50;                        // 50
 };
@@ -38,7 +38,7 @@ struct Struct_140bcfdb0_unk10 {
 namespace {
 // Struct_140bcfdb0_a0_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140bcfdb0_a0_el {
-    unsigned char unk00[0x8];  // 00
+    unsigned char rigName[0x8];  // 00  src: GUESS (low)
 };
 }
 
@@ -46,9 +46,9 @@ namespace {
 // Struct_140bcfdb0_firstHeader: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140bcfdb0_firstHeader {
     unsigned char _pad_0[0x12];
-    unsigned short unk12;  // 12
+    unsigned short dataCount;  // 12  src: GUESS (low)
     unsigned char _pad_14[0x4];
-    unsigned int unk18;  // 18
+    unsigned int weight;  // 18  src: GUESS (low)
 };
 }
 
@@ -56,7 +56,7 @@ namespace {
 // Struct_140bcfdb0_firstOutput: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140bcfdb0_firstOutput {
     unsigned char _pad_0[0x1C];
-    signed char unk1C;  // 1C
+    signed char trackFlags;  // 1C  src: GUESS (low)
 };
 }
 
@@ -64,9 +64,9 @@ namespace {
 // Struct_140bcfdb0_secondHeader: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140bcfdb0_secondHeader {
     unsigned char _pad_0[0x12];
-    unsigned short unk12;  // 12
+    unsigned short dataCount;  // 12  src: GUESS (low)
     unsigned char _pad_14[0x4];
-    unsigned int unk18;  // 18
+    unsigned int weight;  // 18  src: GUESS (low)
 };
 }
 
@@ -74,17 +74,17 @@ namespace {
 // Struct_140bcfdb0_secondOutput: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140bcfdb0_secondOutput {
     unsigned char _pad_0[0x1C];
-    signed char unk1C;  // 1C
+    signed char trackFlags;  // 1C  src: GUESS (low)
 };
 }
 
 namespace {
 // Struct_140bcfdb0_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bcfdb0_arr {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* entries;                        // 00  src: GUESS (medium)
+    unsigned int capacity;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140bcfdb0_arr) == 0x18, "Struct_140bcfdb0_arr layout");
@@ -94,11 +94,11 @@ namespace {
 // Struct_140bcfdb0_v12: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bcfdb0_v12 {
     unsigned char _pad_0[0x10];
-    unsigned short unk10;  // 10
+    unsigned short controllerFlags;  // 10  src: GUESS (low)
     unsigned char _pad_12[0x4E];
-    char* unk60;  // 60
+    char* sequences;  // 60  src: GUESS (low)
     unsigned char _pad_68[0x4];
-    unsigned int unk6C;  // 6C
+    unsigned int sequenceCount;  // 6C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140bcfdb0_v12) == 0x70, "Struct_140bcfdb0_v12 layout");
 }
@@ -107,8 +107,8 @@ namespace {
 // Struct_140bcfdb0_v34: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bcfdb0_v34 {
     unsigned char _pad_0[0x58];
-    char* unk58;                        // 58
-    unsigned int unk60;                 // 60
+    char* rigNames;                        // 58  src: GUESS (low)
+    unsigned int rigCount;                 // 60  src: GUESS (low)
     unsigned char _pad_64[0x4];
 };
 static_assert(sizeof(Struct_140bcfdb0_v34) == 0x68, "Struct_140bcfdb0_v34 layout");
@@ -118,9 +118,9 @@ namespace {
 // Struct_140bcfdb0_v42: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bcfdb0_v42 {
     unsigned char _pad_0[0x4];
-    int unk04;  // 04
+    int trackCount;  // 04  src: GUESS (medium)
     unsigned char _pad_8[0x2A];
-    unsigned short unk32;  // 32
+    unsigned short boneCount;  // 32  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bcfdb0_v42) == 0x34, "Struct_140bcfdb0_v42 layout");
 }
@@ -129,9 +129,9 @@ namespace {
 // Struct_140bcfdb0_v46: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bcfdb0_v46 {
     unsigned char _pad_0[0x4];
-    int unk04;  // 04
+    int trackCount;  // 04  src: GUESS (medium)
     unsigned char _pad_8[0x2A];
-    unsigned short unk32;  // 32
+    unsigned short boneCount;  // 32  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bcfdb0_v46) == 0x34, "Struct_140bcfdb0_v46 layout");
 }
@@ -167,9 +167,9 @@ namespace {
 // Struct_140bcfdb0_v21: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bcfdb0_v21 {
     unsigned char _pad_0[0x20];
-    void* unk20;  // 20
+    void* skeleton;  // 20  src: GUESS (low)
     unsigned char _pad_28[0x18];
-    void* unk40;  // 40
+    void* characterData;  // 40  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140bcfdb0_v21) == 0x48, "Struct_140bcfdb0_v21 layout");
 }
@@ -178,8 +178,8 @@ namespace {
 // Struct_140bcfdb0_v25: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bcfdb0_v25 {
     unsigned char _pad_0[0x10];
-    void* unk10;                        // 10
-    int unk18;                          // 18
+    void* bones;                        // 10  src: GUESS (low)
+    int boneCount;                          // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_140bcfdb0_v25) == 0x20, "Struct_140bcfdb0_v25 layout");
@@ -299,14 +299,14 @@ extern "C" void sub_140bcfdb0(BShkbAnimationGraph* self, volatile long* rootObje
 
     Struct_140bcfdb0_v12* controller = (Struct_140bcfdb0_v12*)self->rootNode->GetController(NiControllerManager_ms_RTTI);
     if (controller) {
-        controller->unk10 &= 0xfff7;
-        if (controller->unk6C > 0) {
+        controller->controllerFlags &= 0xfff7;
+        if (controller->sequenceCount > 0) {
             uint32_t idx = 0;
             do {
-                void* controllerItem = ((void**)controller->unk60)[idx];
+                void* controllerItem = ((void**)controller->sequences)[idx];
                 (*(void (**)(void*, float, void*))(*(uintptr_t*)controllerItem + 0x128))(controllerItem, 0.0f, nullptr);
                 ++idx;
-            } while (idx < controller->unk6C);
+            } while (idx < controller->sequenceCount);
         }
     }
 
@@ -319,7 +319,7 @@ extern "C" void sub_140bcfdb0(BShkbAnimationGraph* self, volatile long* rootObje
             uint16_t highestLevel = 0;
             Struct_140bcfdb0_v21* skeletonSetup = (Struct_140bcfdb0_v21*)self->characterInstance.unk50;
             char* unk40;
-            Struct_140bcfdb0_v25* boneArray = (Struct_140bcfdb0_v25*)((skeletonSetup && skeletonSetup->unk20 && (unk40 = (char*)skeletonSetup->unk40) != nullptr)
+            Struct_140bcfdb0_v25* boneArray = (Struct_140bcfdb0_v25*)((skeletonSetup && skeletonSetup->skeleton && (unk40 = (char*)skeletonSetup->characterData) != nullptr)
                                                                           ? GetSub88(unk40)
                                                                           : RefGuard(nullptr))
                                                   .p;
@@ -327,10 +327,10 @@ extern "C" void sub_140bcfdb0(BShkbAnimationGraph* self, volatile long* rootObje
             int32_t index = 0;
             if (boneArray) {
                 uintptr_t offset = 0;
-                while (index < boneArray->unk18) {
-                    char* unk10 = (char*)boneArray->unk10;
+                while (index < boneArray->boneCount) {
+                    char* unk10 = (char*)boneArray->bones;
                     int16_t signedLevel = *(int16_t*)&((Struct_140bcfdb0_unk10*)((char*)unk10 + offset))->unk4E;
-                    uint16_t boneLevel = *(uint16_t*)&((Struct_140bcfdb0_unk10*)((char*)unk10 + offset))->unk4C;
+                    uint16_t boneLevel = *(uint16_t*)&((Struct_140bcfdb0_unk10*)((char*)unk10 + offset))->lodLevel;
                     if (*(int16_t*)&((Struct_140bcfdb0_unk10*)((char*)unk10 + offset))->unk50 > signedLevel)
                         signedLevel = *(int16_t*)&((Struct_140bcfdb0_unk10*)((char*)unk10 + offset))->unk50;
                     if (signedLevel > (int16_t)boneLevel)
@@ -353,9 +353,9 @@ extern "C" void sub_140bcfdb0(BShkbAnimationGraph* self, volatile long* rootObje
         }
 
         Struct_140bcfdb0_arr* arr = (Struct_140bcfdb0_arr*)&self->fadeControllers.data;
-        if (arr->unk00) {
+        if (arr->entries) {
             BSTArrayHeapAllocator_Deallocate((void**)arr);
-            arr->unk10 = 0;
+            arr->count = 0;
         }
 
         {
@@ -363,26 +363,26 @@ extern "C" void sub_140bcfdb0(BShkbAnimationGraph* self, volatile long* rootObje
             RefGuard g34 = GetSub20(reloadedSetup);
             Struct_140bcfdb0_v34* ragdollSetup = (Struct_140bcfdb0_v34*)g34.p;
             if (ragdollSetup) {
-                uint32_t unk60 = ragdollSetup->unk60;
+                uint32_t unk60 = ragdollSetup->rigCount;
                 {
                     void* arFunctor[2];
                     arFunctor[0] = &vtbl_1417e16e8;
                     arFunctor[1] = arr;
-                    BSTArrayBase_SetAllocSize(&arr->unk10, (void***)arFunctor, arr->unk08, unk60, 8);
+                    BSTArrayBase_SetAllocSize(&arr->count, (void***)arFunctor, arr->capacity, unk60, 8);
                 }
                 uint32_t index = 0;
                 if (unk60) {
                     do {
-                        void* byRigName = sub_140bdcdb0((char*)&((Struct_140bcfdb0_a0_el*)ragdollSetup->unk58)[(int32_t)index], index, self->rootNode);
+                        void* byRigName = sub_140bdcdb0((char*)&((Struct_140bcfdb0_a0_el*)ragdollSetup->rigNames)[(int32_t)index], index, self->rootNode);
                         if (byRigName) {
                             IAllocatorFunctor allocatorFunctor;
                             allocatorFunctor.vftable = &vtbl_1417e16e8;
                             allocatorFunctor.data = arr;
-                            unsigned slotIndex = BSTArrayBase_AddUninitialized(&arr->unk10, &allocatorFunctor, arr->unk08, 8);
+                            unsigned slotIndex = BSTArrayBase_AddUninitialized(&arr->count, &allocatorFunctor, arr->capacity, 8);
                             allocatorFunctor.vftable = &vtbl_1417e1408;
                             _ReadWriteBarrier();
                             if (slotIndex != 0xffffffff) {
-                                ((void**)arr->unk00)[slotIndex] = byRigName;
+                                ((void**)arr->entries)[slotIndex] = byRigName;
                             }
                         }
                         ++index;
@@ -397,43 +397,43 @@ extern "C" void sub_140bcfdb0(BShkbAnimationGraph* self, volatile long* rootObje
             if (firstOutput) {
                 int32_t index = 0;
                 Struct_140bcfdb0_v42* firstHeader = (Struct_140bcfdb0_v42*)*firstOutput;
-                if (firstHeader->unk04 > 0) {
+                if (firstHeader->trackCount > 0) {
                     uintptr_t firstOffset = 0;
                     do {
-                        *(uint32_t*)&((Struct_140bcfdb0_firstHeader*)((char*)firstHeader + firstOffset))->unk18 = 0;
-                        *(char*)&((Struct_140bcfdb0_firstOutput*)((char*)(*firstOutput) + firstOffset))->unk1C &= ~1;
+                        *(uint32_t*)&((Struct_140bcfdb0_firstHeader*)((char*)firstHeader + firstOffset))->weight = 0;
+                        *(char*)&((Struct_140bcfdb0_firstOutput*)((char*)(*firstOutput) + firstOffset))->trackFlags &= ~1;
                         firstHeader = (Struct_140bcfdb0_v42*)*firstOutput;
-                        if ((*(char*)&((Struct_140bcfdb0_firstOutput*)((char*)(*firstOutput) + firstOffset))->unk1C & 6) != 0) {
-                            *(uint16_t*)&((Struct_140bcfdb0_firstHeader*)((char*)firstHeader + firstOffset))->unk12 = 0;
+                        if ((*(char*)&((Struct_140bcfdb0_firstOutput*)((char*)(*firstOutput) + firstOffset))->trackFlags & 6) != 0) {
+                            *(uint16_t*)&((Struct_140bcfdb0_firstHeader*)((char*)firstHeader + firstOffset))->dataCount = 0;
                             firstHeader = (Struct_140bcfdb0_v42*)*firstOutput;
                         }
                         ++index;
                         firstOffset += 0x10;
-                    } while (index < firstHeader->unk04);
+                    } while (index < firstHeader->trackCount);
                     firstHeader = (Struct_140bcfdb0_v42*)*(char**)self->generatorOutputs[0];
                 }
-                firstHeader->unk32 = 0;
+                firstHeader->boneCount = 0;
             }
             void** secondOutput = (void**)self->generatorOutputs[1];
             if (secondOutput) {
                 int32_t index = 0;
                 Struct_140bcfdb0_v46* secondHeader = (Struct_140bcfdb0_v46*)*secondOutput;
-                if (secondHeader->unk04 > 0) {
+                if (secondHeader->trackCount > 0) {
                     uintptr_t secondOffset = 0;
                     do {
-                        *(uint32_t*)&((Struct_140bcfdb0_secondHeader*)((char*)secondHeader + secondOffset))->unk18 = 0;
-                        *(char*)&((Struct_140bcfdb0_secondOutput*)((char*)(*secondOutput) + secondOffset))->unk1C &= ~1;
+                        *(uint32_t*)&((Struct_140bcfdb0_secondHeader*)((char*)secondHeader + secondOffset))->weight = 0;
+                        *(char*)&((Struct_140bcfdb0_secondOutput*)((char*)(*secondOutput) + secondOffset))->trackFlags &= ~1;
                         secondHeader = (Struct_140bcfdb0_v46*)*secondOutput;
-                        if ((*(char*)&((Struct_140bcfdb0_secondOutput*)((char*)(*secondOutput) + secondOffset))->unk1C & 6) != 0) {
-                            *(uint16_t*)&((Struct_140bcfdb0_secondHeader*)((char*)secondHeader + secondOffset))->unk12 = 0;
+                        if ((*(char*)&((Struct_140bcfdb0_secondOutput*)((char*)(*secondOutput) + secondOffset))->trackFlags & 6) != 0) {
+                            *(uint16_t*)&((Struct_140bcfdb0_secondHeader*)((char*)secondHeader + secondOffset))->dataCount = 0;
                             secondHeader = (Struct_140bcfdb0_v46*)*secondOutput;
                         }
                         ++index;
                         secondOffset += 0x10;
-                    } while (index < secondHeader->unk04);
+                    } while (index < secondHeader->trackCount);
                     secondHeader = (Struct_140bcfdb0_v46*)*(char**)self->generatorOutputs[1];
                 }
-                secondHeader->unk32 = 0;
+                secondHeader->boneCount = 0;
             }
         } else {
             BShkbAnimationGraph_DestroyGeneratorOutputs((long long*)self);

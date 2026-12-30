@@ -78,16 +78,16 @@ namespace {
 // Struct_140725400_x1b8: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140725400_x1b8 {
     unsigned char _pad_0[0x80];
-    long long unk80;  // 80
+    long long animationRequest;  // 80  src: GUESS (low)
 };
 }
 
 namespace {
 // Struct_140725400_lVar4b_el: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_140725400_lVar4b_el {
-    unsigned int unk00;                 // 00
-    unsigned int unk04;                 // 04
-    unsigned int unk08;                 // 08
+    unsigned int x;                 // 00  src: GUESS (medium)
+    unsigned int y;                 // 04  src: GUESS (medium)
+    unsigned int z;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0xC];          // 0C
 };
 }
@@ -263,9 +263,9 @@ namespace {
 // Struct_140725400_lVar4: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140725400_lVar4 {
     unsigned char _pad_0[0xD4];
-    unsigned int unkD4;                 // D4
-    unsigned int unkD8;                 // D8
-    unsigned int unkDC;                 // DC
+    unsigned int furniturePointX;                 // D4  src: GUESS (low)
+    unsigned int furniturePointY;                 // D8  src: GUESS (low)
+    unsigned int furniturePointZ;                 // DC  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140725400_lVar4) == 0xE0, "Struct_140725400_lVar4 layout");
 }
@@ -274,8 +274,8 @@ namespace {
 struct Struct_140725400_lv1 {
     unsigned char _pad_0[0x80];
     long long marker;  // 80  src: GUESS (low)
-    unsigned char unk88[0x10];  // +88
-    int unk98;  // 98
+    unsigned char pooledObjects[0x10];  // +88  src: GUESS (low)
+    int pooledCount;  // 98  src: GUESS (low)
     unsigned char _pad_9C[0x4];
 };
 static_assert(sizeof(Struct_140725400_lv1) == 0xA0, "Struct_140725400_lv1 layout");
@@ -284,7 +284,7 @@ namespace {
 // Struct_140725400_lVar5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140725400_lVar5 {
     unsigned char _pad_0[0x28];
-    unsigned int unk28;  // 28
+    unsigned int markerCount;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140725400_lVar5) == 0x2C, "Struct_140725400_lVar5 layout");
 }
@@ -419,9 +419,9 @@ unsigned char AIProcess::CalculateFurnitureEntryPointandAnimation(long long* tar
         this->middleHigh->currentFurnitureMarkerID = 0;
         *(long long*)&this->middleHigh->furnitureIdle = 0;
         Struct_140725400_lVar4* furnitureBase = (Struct_140725400_lVar4*)*(long long*)&this->middleHigh;
-        furnitureBase->unkD4 = NiPoint3_ZERO;
-        furnitureBase->unkD8 = g_HighProcessData_ctor_float;
-        furnitureBase->unkDC = g_HighProcessData_ctor_float_2;
+        furnitureBase->furniturePointX = NiPoint3_ZERO;
+        furnitureBase->furniturePointY = g_HighProcessData_ctor_float;
+        furnitureBase->furniturePointZ = g_HighProcessData_ctor_float_2;
         this->middleHigh->currentFurnitureSubgraphID = 0;
         handled = 1;
         goto rel;
@@ -478,7 +478,7 @@ unsigned char AIProcess::CalculateFurnitureEntryPointandAnimation(long long* tar
             int isLooping = 1;
             unsigned markerIndex = 0;
             do {
-                if (markerNode->unk28 <= markerIndex) break;
+                if (markerNode->markerCount <= markerIndex) break;
                 if (TESFurniture_GetMarkerEnabled(furnitureBase, markerIndex) != 0) {
                     long long marker = BSFurnitureMarkerNode_GetMarker((long long)markerNode, markerIndex);
                     isLooping = sub_140735350(&ctx, markerIndex, marker);
@@ -574,12 +574,12 @@ unsigned char AIProcess::CalculateFurnitureEntryPointandAnimation(long long* tar
                         unsigned long* pDVar12 = (unsigned long*)&lVar5t->lock;
                         BSRecursiveLock_Lock(pDVar12, 0);
                         Struct_140725400_lv1* subGraphs = (Struct_140725400_lv1*)*(long long*)&this->middleHigh->subGraphHandles.data;
-                        if (subGraphs->unk98 == 0) {
+                        if (subGraphs->pooledCount == 0) {
                             if (subGraphs->marker != 0) AnimationFileManagerSingleton_CancelRequest(g_pAnimationFileManagerSingleton, 0);
                         } else {
-                            ReturnObjectArrayToPool((unsigned long long)&subGraphs->unk88[0], 1);
+                            ReturnObjectArrayToPool((unsigned long long)&subGraphs->pooledObjects[0], 1);
                         }
-                        ((Struct_140725400_x1b8*)(*(long long*)&this->middleHigh->subGraphHandles.data))->unk80 = 0;
+                        ((Struct_140725400_x1b8*)(*(long long*)&this->middleHigh->subGraphHandles.data))->animationRequest = 0;
                         subGraphs = (Struct_140725400_lv1*)*(long long*)&this->middleHigh->subGraphHandles.data;
                         long long marker = sub_1407da2b0(lVar4t + 0x50, targetRef, 4, (char)((targetRef == (long long*)TESObjectREFR_pPlayerRefr) + 1), (void*)sub_14072bae0, this, (long long)this->middleHigh + 0x1e8, 1);
                         subGraphs->marker = marker;
@@ -597,9 +597,9 @@ unsigned char AIProcess::CalculateFurnitureEntryPointandAnimation(long long* tar
                         ((Struct_140725400_x28_el*)(((Struct_140725400_lStack_f0_el_b*)lStack_f0)[groupIndex].unk10))[pointIndex].unk10;
                     long long lVar4b = ((Struct_140725400_lStack_f0_el*)lStack_f0)[groupIndex].unk10;
                     MiddleHighProcessData* lVar5b = this->middleHigh;
-                    *(unsigned int*)&lVar5b->furniturePathPoint.x = *(unsigned*)&((Struct_140725400_lVar4b_el*)lVar4b)[pointIndex].unk00;
-                    *(unsigned int*)&lVar5b->furniturePathPoint.y = *(unsigned*)&((Struct_140725400_lVar4b_el*)lVar4b)[pointIndex].unk04;
-                    *(unsigned int*)&lVar5b->furniturePathPoint.z = *(unsigned*)&((Struct_140725400_lVar4b_el*)lVar4b)[pointIndex].unk08;
+                    *(unsigned int*)&lVar5b->furniturePathPoint.x = *(unsigned*)&((Struct_140725400_lVar4b_el*)lVar4b)[pointIndex].x;
+                    *(unsigned int*)&lVar5b->furniturePathPoint.y = *(unsigned*)&((Struct_140725400_lVar4b_el*)lVar4b)[pointIndex].y;
+                    *(unsigned int*)&lVar5b->furniturePathPoint.z = *(unsigned*)&((Struct_140725400_lVar4b_el*)lVar4b)[pointIndex].z;
                     this->middleHigh->currentFurnitureSubgraphID =
                         *(unsigned*)&((Struct_140725400_x28_el*)(((Struct_140725400_lStack_f0_el_b*)lStack_f0)[groupIndex].unk10))[pointIndex].unk0C;
                     local_res18 = 1;

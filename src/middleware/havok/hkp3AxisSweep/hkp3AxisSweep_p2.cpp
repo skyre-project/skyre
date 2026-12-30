@@ -10,50 +10,50 @@ namespace {
 // Struct_140c0e710_marker: the fields this code uses; src: SHAPE (class not known)
 struct Struct_140c0e710_marker {
     unsigned char _pad_0[0x8];
-    unsigned short* unk08;              // 08
-    int unk10;                          // 10
+    unsigned short* nodeIds;              // 08  src: GUESS (medium)
+    int nodeIdCount;                          // 10  src: GUESS (medium)
 };
 }
 namespace {
 // Struct_140c0e710_m128_u64_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140c0e710_m128_u64_el {
-    unsigned char unk00[0x18];  // 00
+    unsigned char marker[0x18];  // 00  src: GUESS (medium)
 };
 }
 namespace {
 // Struct_140c0e710_m128_u64_el_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140c0e710_m128_u64_el_b {
-    unsigned char unk00[0x18];  // 00
+    unsigned char node[0x18];  // 00  src: GUESS (medium)
 };
 }
 namespace {
 // Struct_140c0e710_m128_u64_el_c: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140c0e710_m128_u64_el_c {
-    unsigned char unk00[0x4];  // 00
+    unsigned char endPoint[0x4];  // 00  src: GUESS (medium)
 };
 }
 namespace {
 // Struct_140c0e710_pNode_b: the fields this code uses; src: SHAPE (7 accesses, class not known)
 struct Struct_140c0e710_pNode_b {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;                 // 04
-    unsigned int unk08;                 // 08
+    unsigned int firstMinYz;                 // 04  src: GUESS (medium)
+    unsigned int firstMaxYz;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x8];
-    signed char unk14;  // 14
+    signed char firstHandleFlags;  // 14  src: GUESS (low)
     unsigned char _pad_15[0x7];
-    unsigned int unk1C;                 // 1C
-    unsigned int unk20;                 // 20
+    unsigned int secondMinYz;                 // 1C  src: GUESS (medium)
+    unsigned int secondMaxYz;                 // 20  src: GUESS (medium)
     unsigned char _pad_24[0x8];
-    signed char unk2C;  // 2C
+    signed char secondHandleFlags;  // 2C  src: GUESS (low)
     unsigned char _pad_2D[0x7];
-    unsigned int unk34;  // 34
+    unsigned int thirdMinYz;  // 34  src: GUESS (medium)
 };
 }
 namespace {
 // Struct_140c0e710_endpoint: the fields this code uses; src: SHAPE (class not known)
 struct Struct_140c0e710_endpoint {
-    unsigned short unk00;               // 00
-    unsigned short unk02;               // 02
+    unsigned short position;               // 00  src: GUESS (medium)
+    unsigned short nodeIndex;               // 02  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c0e710_endpoint) == 0x4, "Struct_140c0e710_endpoint layout");
 }
@@ -61,7 +61,7 @@ namespace {
 // Struct_140c0e710_nodes: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c0e710_nodes {
     unsigned char _pad_0[0x34];
-    unsigned char unk34[0x4];  // 34  src: SHAPE (embedded object: address only)
+    unsigned char groupAnchor[0x4];  // 34  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c0e710_nodes) == 0x38, "Struct_140c0e710_nodes layout");
 }
@@ -69,7 +69,7 @@ namespace {
 // Struct_140c0e710_yBase: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c0e710_yBase {
     unsigned char _pad_0[0x4];
-    unsigned char unk04[0x4];  // 04  src: SHAPE (embedded object: address only)
+    unsigned char firstEndPoint[0x4];  // 04  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c0e710_yBase) == 0x8, "Struct_140c0e710_yBase layout");
 }
@@ -77,7 +77,7 @@ namespace {
 // Struct_140c0e710_zBase: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c0e710_zBase {
     unsigned char _pad_0[0x4];
-    unsigned char unk04[0x4];  // 04  src: SHAPE (embedded object: address only)
+    unsigned char firstEndPoint[0x4];  // 04  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c0e710_zBase) == 0x8, "Struct_140c0e710_zBase layout");
 }
@@ -85,7 +85,7 @@ namespace {
 // Struct_140c0e710_pZero: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c0e710_pZero {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char nextQuad[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c0e710_pZero) == 0x18, "Struct_140c0e710_pZero layout");
 }
@@ -93,7 +93,7 @@ namespace {
 // Struct_140c0e710_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c0e710_p {
     unsigned char _pad_0[0x2];
-    unsigned short unk02;  // 02
+    unsigned short nodeIndex;  // 02  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c0e710_p) == 0x4, "Struct_140c0e710_p layout");
 }
@@ -101,7 +101,7 @@ namespace {
 // Struct_140c0e710_pNode: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c0e710_pNode {
     unsigned char _pad_0[0xC];
-    signed char unk0C;  // +0C
+    signed char thirdHandleFlags;  // +0C  src: GUESS (low)
     unsigned char _pad_D[0x7];
     unsigned int unk14;                 // 14
     unsigned int unk18;                 // 18
@@ -116,8 +116,8 @@ namespace {
 // Struct_140c0e710_nodeBase: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c0e710_nodeBase {
     unsigned char _pad_0[0x8];
-    unsigned short unk08;               // 08
-    unsigned short unk0A;               // 0A
+    unsigned short minXIndex;               // 08  src: GUESS (medium)
+    unsigned short maxXIndex;               // 0A  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140c0e710_nodeBase) == 0x10, "Struct_140c0e710_nodeBase layout");
@@ -179,7 +179,7 @@ void hkp3AxisSweep::calcAabbCache_140c0e710(void* a2__p, long long collector /* 
     if (numQwords >= 0) {
         do {
             __m128* cur = pZero;
-            pZero = (__m128*)((Struct_140c0e710_pZero*)pZero)->unk10;
+            pZero = (__m128*)((Struct_140c0e710_pZero*)pZero)->nextQuad;
             --numQwords;
             *cur = zero;
         } while (numQwords >= 0);
@@ -224,8 +224,8 @@ void hkp3AxisSweep::calcAabbCache_140c0e710(void* a2__p, long long collector /* 
             unsigned short* marker = (unsigned short*)&((Struct_140c0e710_m128_u64_el*)self[15].m128_u64[1])[(idx - 1)];
             int m0 = *marker;
             bitfield[m0 >> 5] ^= 1 << (m0 & 0x1F);
-            int mCount = ((Struct_140c0e710_marker*)marker)->unk10 - 1;
-            unsigned short* mList = ((Struct_140c0e710_marker*)marker)->unk08;
+            int mCount = ((Struct_140c0e710_marker*)marker)->nodeIdCount - 1;
+            unsigned short* mList = ((Struct_140c0e710_marker*)marker)->nodeIds;
             if (mCount >= 0) {
                 do {
                     int mVal = *mList++;
@@ -235,15 +235,15 @@ void hkp3AxisSweep::calcAabbCache_140c0e710(void* a2__p, long long collector /* 
             }
             Struct_140c0e710_nodeBase* nodeBase = (Struct_140c0e710_nodeBase*)&((Struct_140c0e710_m128_u64_el_b*)self[11].m128_u64[0])[(*marker)];
             unsigned char* xBase = (unsigned char*)self[12].m128_u64[0];
-            unsigned char* xEnd = (unsigned char*)&((unsigned(*))xBase)[nodeBase->unk0A];
-            for (Struct_140c0e710_p* p = (Struct_140c0e710_p*)&((unsigned*)xBase)[(nodeBase->unk08 + 1)]; (unsigned char*)p < xEnd; ++p) {
+            unsigned char* xEnd = (unsigned char*)&((unsigned(*))xBase)[nodeBase->maxXIndex];
+            for (Struct_140c0e710_p* p = (Struct_140c0e710_p*)&((unsigned*)xBase)[(nodeBase->minXIndex + 1)]; (unsigned char*)p < xEnd; ++p) {
                 if ((*(unsigned char*)p & 1) == 0) {
-                    int b = p->unk02;
+                    int b = p->nodeIndex;
                     bitfield[b >> 5] &= ~(1 << (b & 0x1F));
                 }
             }
             sz = arr.size;
-            pAxisX = (unsigned short*)&((Struct_140c0e710_m128_u64_el_c*)self[12].m128_u64[0])[(nodeBase->unk08 + 1)];
+            pAxisX = (unsigned short*)&((Struct_140c0e710_m128_u64_el_c*)self[12].m128_u64[0])[(nodeBase->minXIndex + 1)];
         }
     }
 
@@ -271,13 +271,13 @@ void hkp3AxisSweep::calcAabbCache_140c0e710(void* a2__p, long long collector /* 
 
     Struct_140c0e710_yBase* yBase = (Struct_140c0e710_yBase*)self[13].m128_u64[0];
     unsigned char* yEnd = (unsigned char*)((Struct_140c0e710_endpoint*)yBase + self[13].m128_i32[2]);
-    unsigned short yMinIdx = (hkp3AxisSweep_LowerBoundEndpoint(&self[13], &yBase->unk04, yEnd - 8, (unsigned short)minY) - (unsigned char*)yBase) >> 2;
-    unsigned short yMaxIdx = ((hkp3AxisSweep_LowerBoundEndpoint(&self[13], &yBase->unk04, yEnd - 8, (unsigned short)maxY) - 4) - (unsigned char*)yBase) >> 2;
+    unsigned short yMinIdx = (hkp3AxisSweep_LowerBoundEndpoint(&self[13], &yBase->firstEndPoint, yEnd - 8, (unsigned short)minY) - (unsigned char*)yBase) >> 2;
+    unsigned short yMaxIdx = ((hkp3AxisSweep_LowerBoundEndpoint(&self[13], &yBase->firstEndPoint, yEnd - 8, (unsigned short)maxY) - 4) - (unsigned char*)yBase) >> 2;
 
     Struct_140c0e710_zBase* zBase = (Struct_140c0e710_zBase*)self[14].m128_u64[0];
     unsigned char* zEnd = (unsigned char*)((Struct_140c0e710_endpoint*)zBase + self[14].m128_i32[2]);
-    unsigned short zMinIdx = (hkp3AxisSweep_LowerBoundEndpoint(&self[14], &zBase->unk04, zEnd - 8, (unsigned short)minZ) - (unsigned char*)zBase) >> 2;
-    unsigned short zMaxIdx = ((hkp3AxisSweep_LowerBoundEndpoint(&self[14], &zBase->unk04, zEnd - 8, (unsigned short)maxZ) - 4) - (unsigned char*)zBase) >> 2;
+    unsigned short zMinIdx = (hkp3AxisSweep_LowerBoundEndpoint(&self[14], &zBase->firstEndPoint, zEnd - 8, (unsigned short)minZ) - (unsigned char*)zBase) >> 2;
+    unsigned short zMaxIdx = ((hkp3AxisSweep_LowerBoundEndpoint(&self[14], &zBase->firstEndPoint, zEnd - 8, (unsigned short)maxZ) - 4) - (unsigned char*)zBase) >> 2;
 
     packedLo = yMinIdx | ((unsigned int)zMinIdx << 16);
     packedHi = yMaxIdx | ((unsigned int)zMaxIdx << 16);
@@ -288,7 +288,7 @@ void hkp3AxisSweep::calcAabbCache_140c0e710(void* a2__p, long long collector /* 
 
     if (pWord < pWordEnd) {
         unsigned int maxYZ = packedHi;
-        unsigned char* pNodeGroup = (unsigned char*)&nodes->unk34;
+        unsigned char* pNodeGroup = (unsigned char*)&nodes->groupAnchor;
         unsigned int minYZ = packedLo;
         do {
             unsigned int w = *pWord;
@@ -296,17 +296,17 @@ void hkp3AxisSweep::calcAabbCache_140c0e710(void* a2__p, long long collector /* 
                 unsigned char* pNode = pNodeGroup;
                 do {
                     if ((w & 0xF) != 0) {
-                        if ((w & 1) != 0 && (((maxYZ - ((Struct_140c0e710_pNode_b*)pNode)[-1].unk04) | (((Struct_140c0e710_pNode_b*)pNode)[-1].unk08 - minYZ)) & 0x80008000) == 0 && (*(char*)&((Struct_140c0e710_pNode_b*)pNode)[-1].unk14 & 1) == 0) {
+                        if ((w & 1) != 0 && (((maxYZ - ((Struct_140c0e710_pNode_b*)pNode)[-1].firstMinYz) | (((Struct_140c0e710_pNode_b*)pNode)[-1].firstMaxYz - minYZ)) & 0x80008000) == 0 && (*(char*)&((Struct_140c0e710_pNode_b*)pNode)[-1].firstHandleFlags & 1) == 0) {
                             *((void**)arr.data + sz) = pNode - 0x34;
                             sz = arr.size + 1;
                             arr.size = sz;
                         }
-                        if ((w & 2) != 0 && (((maxYZ - ((Struct_140c0e710_pNode_b*)pNode)[-1].unk1C) | (((Struct_140c0e710_pNode_b*)pNode)[-1].unk20 - minYZ)) & 0x80008000) == 0 && (*(char*)&((Struct_140c0e710_pNode_b*)pNode)[-1].unk2C & 1) == 0) {
+                        if ((w & 2) != 0 && (((maxYZ - ((Struct_140c0e710_pNode_b*)pNode)[-1].secondMinYz) | (((Struct_140c0e710_pNode_b*)pNode)[-1].secondMaxYz - minYZ)) & 0x80008000) == 0 && (*(char*)&((Struct_140c0e710_pNode_b*)pNode)[-1].secondHandleFlags & 1) == 0) {
                             *((void**)arr.data + sz) = pNode - 0x1C;
                             sz = arr.size + 1;
                             arr.size = sz;
                         }
-                        if ((w & 4) != 0 && (((maxYZ - ((Struct_140c0e710_pNode_b*)pNode)[-1].unk34) | (*(unsigned int*)(pNode)-minYZ)) & 0x80008000) == 0 && (((Struct_140c0e710_pNode*)pNode)->unk0C & 1) == 0) {
+                        if ((w & 4) != 0 && (((maxYZ - ((Struct_140c0e710_pNode_b*)pNode)[-1].thirdMinYz) | (*(unsigned int*)(pNode)-minYZ)) & 0x80008000) == 0 && (((Struct_140c0e710_pNode*)pNode)->thirdHandleFlags & 1) == 0) {
                             *((void**)arr.data + sz) = pNode - 0x04;
                             sz = arr.size + 1;
                             arr.size = sz;

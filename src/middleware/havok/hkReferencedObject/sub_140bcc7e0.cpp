@@ -28,8 +28,8 @@ namespace {
 // Struct_140bcc7e0_trackHeader: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140bcc7e0_trackHeader {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x10];          // 10
-    unsigned char unk20[0x8];           // 20
+    unsigned char rotation[0x10];          // 10  src: GUESS (low)
+    unsigned char scale[0x8];           // 20  src: GUESS (low)
 };
 }
 
@@ -37,8 +37,8 @@ namespace {
 // Struct_140bcc7e0_ptr: the fields this code uses; src: SHAPE (4 accesses, class not known)
 struct Struct_140bcc7e0_ptr {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x10];          // 10
-    unsigned char unk20[0x8];           // 20
+    unsigned char rotation[0x10];          // 10  src: GUESS (low)
+    unsigned char scale[0x8];           // 20  src: GUESS (low)
 };
 }
 
@@ -48,7 +48,7 @@ struct Struct_140bcc7e0_a1_2 {
     unsigned char _pad_0[0x158];
     int unk158;  // 158
     unsigned char _pad_15C[0xED];
-    unsigned char unk249;  // 249
+    unsigned char isFootIkEnabled;  // 249  src: GUESS (low)
     unsigned char _pad_24A[0x2];
 };
 static_assert(sizeof(Struct_140bcc7e0_a1_2) == 0x24C, "Struct_140bcc7e0_a1_2 layout");
@@ -60,7 +60,7 @@ struct Struct_140bcc7e0_v21 {
     unsigned char _pad_0[0x14];
     short transformOffset;  // 14  src: GUESS (low)
     unsigned char _pad_16[0x1E];
-    short unk34;  // 34
+    short poseOffset;  // 34  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bcc7e0_v21) == 0x36, "Struct_140bcc7e0_v21 layout");
 }
@@ -69,7 +69,7 @@ namespace {
 // Struct_140bcc7e0_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bcc7e0_v6 {
     unsigned char _pad_0[0x14];
-    short unk14;  // 14
+    short transformOffset;  // 14  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bcc7e0_v6) == 0x16, "Struct_140bcc7e0_v6 layout");
 }
@@ -78,10 +78,10 @@ namespace {
 // Struct_140bcc7e0_p51: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bcc7e0_p51 {
     unsigned char _pad_0[0x4];
-    int unk04;  // 04
+    int trackCount;  // 04  src: GUESS (medium)
     unsigned char _pad_8[0x2A];
-    unsigned short unk32;               // 32
-    short unk34;                        // 34
+    unsigned short boneCount;               // 32  src: GUESS (medium)
+    short poseOffset;                        // 34  src: GUESS (medium)
     unsigned char _pad_36[0x2];
 };
 static_assert(sizeof(Struct_140bcc7e0_p51) == 0x38, "Struct_140bcc7e0_p51 layout");
@@ -91,7 +91,7 @@ namespace {
 // Struct_140bcc7e0_v23: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bcc7e0_v23 {
     unsigned char _pad_0[0x88];
-    void* unk88;  // 88
+    void* footIkInfo;  // 88  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140bcc7e0_v23) == 0x90, "Struct_140bcc7e0_v23 layout");
 }
@@ -100,7 +100,7 @@ namespace {
 // Struct_140bcc7e0_v23_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bcc7e0_v23_base {
     unsigned char _pad_0[0x40];
-    char* unk40;  // 40
+    char* characterData;  // 40  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140bcc7e0_v23_base) == 0x48, "Struct_140bcc7e0_v23_base layout");
 }
@@ -109,7 +109,7 @@ namespace {
 // Struct_140bcc7e0_v35: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bcc7e0_v35 {
     unsigned char _pad_0[0x88];
-    void* unk88;  // 88
+    void* footIkInfo;  // 88  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140bcc7e0_v35) == 0x90, "Struct_140bcc7e0_v35 layout");
 }
@@ -158,11 +158,11 @@ namespace {
 // Struct_140bcc7e0_v15: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bcc7e0_v15 {
     unsigned char _pad_0[0x4];
-    int unk04;  // 04
+    int trackCount;  // 04  src: GUESS (medium)
     unsigned char _pad_8[0x2A];
-    unsigned short unk32;  // 32
+    unsigned short boneCount;  // 32  src: GUESS (medium)
     unsigned char _pad_34[0x4];
-    float unk38;  // 38
+    float poseWeight;  // 38  src: GUESS (low)
     unsigned char _pad_3C[0x4];
 };
 static_assert(sizeof(Struct_140bcc7e0_v15) == 0x40, "Struct_140bcc7e0_v15 layout");
@@ -172,14 +172,14 @@ namespace {
 // Struct_140bcc7e0_v47: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bcc7e0_v47 {
     unsigned char _pad_0[0x4];
-    int unk04;  // 04
+    int trackCount;  // 04  src: GUESS (medium)
     unsigned char _pad_8[0xC];
-    short unk14;  // 14
+    short transformOffset;  // 14  src: GUESS (medium)
     unsigned char _pad_16[0x1C];
-    unsigned short unk32;               // 32
-    short unk34;                        // 34
+    unsigned short boneCount;               // 32  src: GUESS (medium)
+    short poseOffset;                        // 34  src: GUESS (medium)
     unsigned char _pad_36[0x2];
-    float unk38;  // 38
+    float poseWeight;  // 38  src: GUESS (low)
     unsigned char _pad_3C[0x4];
 };
 static_assert(sizeof(Struct_140bcc7e0_v47) == 0x40, "Struct_140bcc7e0_v47 layout");
@@ -265,11 +265,11 @@ struct LockGuard {
 extern "C" void sub_140bcc7e0(BShkbAnimationGraph* self, unsigned short interpolates /* src: GUESS (medium) */) {
     bool isRagdollInWorld = BShkbAnimationGraph_IsRagdollInWorld((char*)self);
     Struct_140bcc7e0_v6* trackHeader = (Struct_140bcc7e0_v6*)*(char**)self->generatorOutputs[0];
-    intptr_t unk14 = trackHeader->unk14;
+    intptr_t unk14 = trackHeader->transformOffset;
     Transform48 transform;
     transform.r0 = _mm_loadu_ps((const float*)((char*)trackHeader + unk14));
-    transform.r1 = _mm_loadu_ps((const float*)&((Struct_140bcc7e0_trackHeader*)((char*)trackHeader + unk14))->unk10[0]);
-    transform.r2 = _mm_loadu_ps((const float*)&((Struct_140bcc7e0_trackHeader*)((char*)trackHeader + unk14))->unk20[0]);
+    transform.r1 = _mm_loadu_ps((const float*)&((Struct_140bcc7e0_trackHeader*)((char*)trackHeader + unk14))->rotation[0]);
+    transform.r2 = _mm_loadu_ps((const float*)&((Struct_140bcc7e0_trackHeader*)((char*)trackHeader + unk14))->scale[0]);
 
     if (interpolates) {
         float secondOffset = self->interpolationTimeOffsets[1];
@@ -286,22 +286,22 @@ extern "C" void sub_140bcc7e0(BShkbAnimationGraph* self, unsigned short interpol
         hkbContext_ctor(context, (char*)&self->characterInstance, worldPtr, 0, 0);
 
         Struct_140bcc7e0_v47* reloadedHeader = (Struct_140bcc7e0_v47*)*(char**)self->generatorOutputs[0];
-        if (reloadedHeader->unk04 > 2 && !(reloadedHeader->unk38 <= 0.0f)) {
+        if (reloadedHeader->trackCount > 2 && !(reloadedHeader->poseWeight <= 0.0f)) {
             __int64* secondOutput = (long long*)self->generatorOutputs[1];
             Struct_140bcc7e0_v15* secondHeader = (Struct_140bcc7e0_v15*)*secondOutput;
-            int v15_count = secondHeader->unk04;
-            if (v15_count > 2 && !(secondHeader->unk38 <= 0.0f)) {
+            int v15_count = secondHeader->trackCount;
+            if (v15_count > 2 && !(secondHeader->poseWeight <= 0.0f)) {
                 intptr_t laterOffsetField = (secondOffset > firstOffset) ? 0x1EC : 0x1E8;
                 if (*(float*)((char*)self + laterOffsetField) >= 0.0f) {
                     intptr_t earlierOffsetField = (secondOffset > firstOffset) ? 0x1E8 : 0x1EC;
                     if (*(float*)((char*)self + earlierOffsetField) < 0.0f) {
                         if ((((Struct_140bcc7e0_a1_2*)self)->unk158) > 0) {
-                            if (v15_count <= 2 || secondHeader->unk32 == 0) {
+                            if (v15_count <= 2 || secondHeader->boneCount == 0) {
                                 hkbGeneratorOutput_CopyPoseFromCharacter(secondOutput, (char*)&self->characterInstance);
                             }
                             __int64* firstOutput = (long long*)self->generatorOutputs[0];
                             Struct_140bcc7e0_v47* v18_deref = (Struct_140bcc7e0_v47*)*firstOutput;
-                            if (v18_deref->unk04 <= 2 || v18_deref->unk32 == 0) {
+                            if (v18_deref->trackCount <= 2 || v18_deref->boneCount == 0) {
                                 hkbGeneratorOutput_CopyPoseFromCharacter(firstOutput, (char*)&self->characterInstance);
                             }
                         }
@@ -320,21 +320,21 @@ extern "C" void sub_140bcc7e0(BShkbAnimationGraph* self, unsigned short interpol
                                 Struct_140bcc7e0_v21* ptr = (Struct_140bcc7e0_v21*)output.ptr;
                                 intptr_t transformOffset = ptr->transformOffset;
                                 transform.r0 = _mm_loadu_ps((const float*)((char*)ptr + transformOffset));
-                                transform.r1 = _mm_loadu_ps((const float*)&((Struct_140bcc7e0_ptr*)((char*)ptr + transformOffset))->unk10[0]);
-                                transform.r2 = _mm_loadu_ps((const float*)&((Struct_140bcc7e0_ptr*)((char*)ptr + transformOffset))->unk20[0]);
+                                transform.r1 = _mm_loadu_ps((const float*)&((Struct_140bcc7e0_ptr*)((char*)ptr + transformOffset))->rotation[0]);
+                                transform.r2 = _mm_loadu_ps((const float*)&((Struct_140bcc7e0_ptr*)((char*)ptr + transformOffset))->scale[0]);
 
                                 Struct_140bcc7e0_v23_base* v23_base = (Struct_140bcc7e0_v23_base*)self->characterInstance.unk50;
-                                Struct_140bcc7e0_v23* unk40 = (Struct_140bcc7e0_v23*)v23_base->unk40;
-                                if (unk40 && unk40->unk88 && (void*)self->characterInstance.unk40) {
+                                Struct_140bcc7e0_v23* unk40 = (Struct_140bcc7e0_v23*)v23_base->characterData;
+                                if (unk40 && unk40->footIkInfo && (void*)self->characterInstance.unk40) {
                                     const float* unk88 = (const float*)self->characterInstance.unk88;
                                     _mm_storeu_ps((float*)((char*)ptr + transformOffset), _mm_loadu_ps(unk88));
-                                    _mm_storeu_ps((float*)&((Struct_140bcc7e0_ptr*)((char*)ptr + transformOffset))->unk10[0], _mm_loadu_ps(unk88 + 4));
-                                    _mm_storeu_ps((float*)&((Struct_140bcc7e0_ptr*)((char*)ptr + transformOffset))->unk20[0], _mm_loadu_ps(unk88 + 8));
+                                    _mm_storeu_ps((float*)&((Struct_140bcc7e0_ptr*)((char*)ptr + transformOffset))->rotation[0], _mm_loadu_ps(unk88 + 4));
+                                    _mm_storeu_ps((float*)&((Struct_140bcc7e0_ptr*)((char*)ptr + transformOffset))->scale[0], _mm_loadu_ps(unk88 + 8));
 
                                     char* ikWorld = hkbContext_getWorld(context);
                                     {
                                         LockGuard lg(ikWorld);
-                                        if (*(unsigned short*)&self->unk240 > 0 && (((Struct_140bcc7e0_a1_2*)self)->unk249) != 0 && bFootIK_Animation != 0 && (void*)self->rootNode != 0) {
+                                        if (*(unsigned short*)&self->unk240 > 0 && (((Struct_140bcc7e0_a1_2*)self)->isFootIkEnabled) != 0 && bFootIK_Animation != 0 && (void*)self->rootNode != 0) {
                                             hkbFootIkDriver_doFootIk((char*)(void*)self->characterInstance.unk40, context, &output);
                                         } else {
                                             hkbFootIkDriver_reset((char*)(void*)self->characterInstance.unk40);
@@ -342,7 +342,7 @@ extern "C" void sub_140bcc7e0(BShkbAnimationGraph* self, unsigned short interpol
                                     }
                                     ptr = (Struct_140bcc7e0_v21*)output.ptr;
                                 }
-                                char* poseData = (char*)ptr + ptr->unk34;
+                                char* poseData = (char*)ptr + ptr->poseOffset;
                                 unsigned int poseBytes = 0x30 * *(unsigned short*)&self->unk240;
                                 char* localPose = (char*)hkbCharacter_accessPoseLocal((char*)&self->characterInstance);
                                 hkString_memCpy(localPose, poseData, (char*)(uintptr_t)poseBytes);
@@ -359,19 +359,19 @@ extern "C" void sub_140bcc7e0(BShkbAnimationGraph* self, unsigned short interpol
         bool isSet = false;
         Struct_140bcc7e0_v35_base* v35_base = (Struct_140bcc7e0_v35_base*)self->characterInstance.unk50;
         Struct_140bcc7e0_v35* mirroredPoseData = (Struct_140bcc7e0_v35*)v35_base->mirroredPoseData;
-        if (mirroredPoseData && mirroredPoseData->unk88 && (void*)self->characterInstance.unk40) {
+        if (mirroredPoseData && mirroredPoseData->footIkInfo && (void*)self->characterInstance.unk40) {
             char* lockWorld = hkbContext_getWorld(context);
             {
                 LockGuard lg(lockWorld);
-                if ((((Struct_140bcc7e0_a1_2*)self)->unk249) != 0 && bFootIK_Animation != 0 && (void*)self->rootNode != 0) {
+                if ((((Struct_140bcc7e0_a1_2*)self)->isFootIkEnabled) != 0 && bFootIK_Animation != 0 && (void*)self->rootNode != 0) {
                     Obj53 poseOutput((char*)&self->characterInstance, (unsigned long long)self->behaviorGraph);
                     {
                         Obj51 output(poseOutput.p0, 0);
                         reinterpret_cast<void (*)(void*, void*)>(&CopyRecordDataPlanes_Thunk)(self->generatorOutputs[0], &output);
                         hkbFootIkDriver_doFootIk((char*)(void*)self->characterInstance.unk40, context, &output);
                         Struct_140bcc7e0_p51* outPose = (Struct_140bcc7e0_p51*)output.ptr;
-                        unsigned short poseCount = (outPose->unk04 > 2) ? outPose->unk32 : 0;
-                        char* srcPoseData = (char*)outPose + outPose->unk34;
+                        unsigned short poseCount = (outPose->trackCount > 2) ? outPose->boneCount : 0;
+                        char* srcPoseData = (char*)outPose + outPose->poseOffset;
                         unsigned int srcBytes = 0x30 * poseCount;
                         char* dstLocalPose = (char*)hkbCharacter_accessPoseLocal((char*)&self->characterInstance);
                         hkString_memCpy(dstLocalPose, srcPoseData, (char*)(uintptr_t)srcBytes);
@@ -387,10 +387,10 @@ extern "C" void sub_140bcc7e0(BShkbAnimationGraph* self, unsigned short interpol
         }
         if (!isSet) {
             Struct_140bcc7e0_v47* checkedHeader = (Struct_140bcc7e0_v47*)*(char**)self->generatorOutputs[0];
-            if (checkedHeader->unk04 > 2) {
-                unk32 = checkedHeader->unk32;
+            if (checkedHeader->trackCount > 2) {
+                unk32 = checkedHeader->boneCount;
             }
-            char* srcPose = (char*)checkedHeader + checkedHeader->unk34;
+            char* srcPose = (char*)checkedHeader + checkedHeader->poseOffset;
             unsigned int v48_len = 0x30 * unk32;
             char* dstPose = (char*)hkbCharacter_accessPoseLocal((char*)&self->characterInstance);
             hkString_memCpy(dstPose, srcPose, (char*)(uintptr_t)v48_len);

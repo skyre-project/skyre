@@ -20,15 +20,15 @@ struct Struct_141366280_holder {
     unsigned char _pad_0[0x80];
     void* unk80;                        // 80  content
     void (*unk88)(void* content);       // 88  deleter of the content
-    long long unk90;                    // 90  status
+    long long status;                    // 90  status  src: GUESS (medium)
     unsigned char _pad_98[0x430];
-    unsigned char unk4c8;  // 4C8 done flag
+    unsigned char isDone;  // 4C8 done flag  src: GUESS (medium)
     unsigned char _pad_4c9[0x7];
 };
 static_assert(offsetof(Struct_141366280_holder, unk80) == 0x80, "holder layout");
 static_assert(offsetof(Struct_141366280_holder, unk88) == 0x88, "holder layout");
-static_assert(offsetof(Struct_141366280_holder, unk90) == 0x90, "holder layout");
-static_assert(offsetof(Struct_141366280_holder, unk4c8) == 0x4C8, "holder layout");
+static_assert(offsetof(Struct_141366280_holder, status) == 0x90, "holder layout");
+static_assert(offsetof(Struct_141366280_holder, isDone) == 0x4C8, "holder layout");
 static_assert(sizeof(Struct_141366280_holder) == 0x4D0, "holder layout");
 
 // Struct_141366280_response: the HTTP answer; src: SHAPE (unk<offset>)
@@ -48,7 +48,7 @@ static_assert(sizeof(Struct_141366280_response) == 0x1E38, "response layout");
 // Struct_141366280_content: the parsed content object (0xAB58 bytes); src: SHAPE (unk<offset>)
 struct Struct_141366280_content {
     unsigned char unk0[0x5750];         // 0000 details, built by sub_14134f4e0
-    unsigned char unk5750[0x5A8];       // 5750 second part, built by sub_14134ddb0
+    unsigned char mediaInfo[0x5A8];       // 5750 second part, built by sub_14134ddb0  src: GUESS (medium)
     void* unk5cf8;                      // 5CF8
     void* unk5d00;                      // 5D00
     void* unk5d08;                      // 5D08
@@ -59,16 +59,16 @@ struct Struct_141366280_content {
     void* unka108;                      // A108
     void* unka110;                      // A110
     unsigned char _pad_a118[0x900];
-    unsigned char unkaa18[0xC * 0x18];  // AA18 twelve lists
+    unsigned char lists[0xC * 0x18];  // AA18 twelve lists  src: GUESS (medium)
     void* unkab38;                      // AB38
     void* unkab40;                      // AB40
     void* unkab48;                      // AB48
     void* unkab50;                      // AB50
 };
-static_assert(offsetof(Struct_141366280_content, unk5750) == 0x5750, "content layout");
+static_assert(offsetof(Struct_141366280_content, mediaInfo) == 0x5750, "content layout");
 static_assert(offsetof(Struct_141366280_content, unk5cf8) == 0x5CF8, "content layout");
 static_assert(offsetof(Struct_141366280_content, unka0f8) == 0xA0F8, "content layout");
-static_assert(offsetof(Struct_141366280_content, unkaa18) == 0xAA18, "content layout");
+static_assert(offsetof(Struct_141366280_content, lists) == 0xAA18, "content layout");
 static_assert(offsetof(Struct_141366280_content, unkab38) == 0xAB38, "content layout");
 static_assert(sizeof(Struct_141366280_content) == 0xAB58, "content layout");
 
@@ -138,8 +138,8 @@ extern "C" Struct_141366280_result* sub_141366280(Struct_141366280_request* self
     Struct_141366280_content* content = (Struct_141366280_content*)g_bnet_ModDetails_dtor_pItem(sizeof(Struct_141366280_content));
     crt_memset(content, 0, sizeof(Struct_141366280_content));
     bnet_Mods_ContentBase_ctor(content);
-    crt_memset(content->unk5750, 0, sizeof(content->unk5750));
-    bnet_Mods_MediaInfo_ctor(content->unk5750);
+    crt_memset(content->mediaInfo, 0, sizeof(content->mediaInfo));
+    bnet_Mods_MediaInfo_ctor(content->mediaInfo);
     content->unk5cf8 = nullptr;
     content->unk5d00 = nullptr;
     content->unk5d08 = nullptr;
@@ -148,7 +148,7 @@ extern "C" Struct_141366280_result* sub_141366280(Struct_141366280_request* self
     content->unka100 = nullptr;
     content->unka108 = nullptr;
     content->unka110 = nullptr;
-    EHVectorConstructorIterator(content->unkaa18, 0x18, 0xC, std_vector_ctor_4f4c0, std_vector_dtor_6e7a0);
+    EHVectorConstructorIterator(content->lists, 0x18, 0xC, std_vector_ctor_4f4c0, std_vector_dtor_6e7a0);
     content->unkab38 = nullptr;
     content->unkab40 = nullptr;
     content->unkab48 = nullptr;
@@ -188,8 +188,8 @@ extern "C" Struct_141366280_result* sub_141366280(Struct_141366280_request* self
     holder->unk80 = content;
     if (oldDeleter)
         oldDeleter(oldContent);
-    holder->unk4c8 = 1;
-    self->unk23028->unk90 = status;
+    holder->isDone = 1;
+    self->unk23028->status = status;
     Struct_141366280_holder* handed = self->unk23028;
     self->unk23028 = nullptr;
     out->unk0 = handed;
