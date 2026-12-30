@@ -13,19 +13,23 @@ struct Struct_140404350_layerTable_h {
 }
 extern "C" char* DAT_1421a3e00;
 
+namespace {
+__forceinline void SetLayerMask_140404350(int layer, unsigned int filterInfo) {
+    if (layer >= 0x27)
+        ((unsigned long long*)((Struct_140404350_layerTable_h*)bhkCollisionFilter_pInstance)->unk1D0)[layer] = 0x22757ULL | (1ULL << (filterInfo & 0x7f));
+}
+}
+
 // sub_140404350  name: SpecificItemCollector::Init  // src: LE_MAP (?Init@SpecificItemCollector@@IAEXW4COL_LAYER@@AAVCFilter@@@Z, best candidate within its source file (tools: small pool), confidence: medium: score 8.8, 2.0 above the next one)
 // sub_140404350: SpecificItemCollector setup -- a1+0x74 = 0, a1+0x70 = *a3 (collision filter info), then store the
 // layer mask (1 << (filter & 0x7f)) | 0x22757 into the collision filter table DAT_1421a3e00 + 0x1d0 + 8 * layer,
 // layer = a2 when a2 >= 0x27 else 0x2b. Retail: `mov edx,0x22757; bts rdx,r8` (bit index taken mod 64).
 // A leaf without unwind data (not in layout.csv).
-char* SpecificItemCollector::Init(int layer /* src: GUESS (medium) */, const unsigned int* filterInfoPtr /* src: GUESS (medium) */) {
+// body: MUDCRAB (skyrim_shared/inventory/SpecificItemCollector_404350.cpp)
+void SpecificItemCollector::Init(int layer /* src: GUESS (medium) */, const unsigned int* filterInfoPtr /* src: GUESS (medium) */) {
     SKD_FN(140404350);
-    *(unsigned int*)&this->minHitFraction = 0;
-    unsigned int filterInfo = *filterInfoPtr;  // src: GUESS (medium)
-    this->filter.filter = filterInfo;
-    int layerIdx = (layer >= 0x27) ? layer : 0x2b;  // src: GUESS (medium)
-    char* layerTable = bhkCollisionFilter_pInstance;  // src: GUESS (medium)
-    if (layerIdx >= 0x27)
-        ((uint64_t*)((Struct_140404350_layerTable_h*)layerTable)->unk1D0)[(int64_t)layerIdx] = 0x22757ULL | (1ULL << ((filterInfo & 0x7f) & 63));
-    return layerTable;  // src: GUESS (low)
+    this->minHitFraction = 0.0f;
+    this->filter.filter = *filterInfoPtr;  // src: GUESS (medium)
+    const int layerIdx = (layer >= 0x27) ? layer : 0x2b;  // src: GUESS (medium)
+    SetLayerMask_140404350(layerIdx, this->filter.filter);
 }

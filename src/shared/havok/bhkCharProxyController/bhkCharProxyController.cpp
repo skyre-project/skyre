@@ -543,31 +543,38 @@ bhkCharProxyController* bhkCharProxyController::Construct_141097260(bhkCharProxy
     return thisObj;  // src: GUESS (low)
 }
 
+namespace {
+struct FilterInfo_1410980a0 {
+    unsigned int filterInfo;
+    unsigned int GetLayer() const { return filterInfo & 0x7f; }
+    unsigned int GetGroup() const { return filterInfo >> 16; }
+};
+struct Velocity_1410980a0 {
+    Velocity_1410980a0(float x, float y, float z, float w) { v[0] = x; v[2] = z; v[1] = y; v[3] = w; }
+    float v[4];
+};
+}
+
 // sub_1410980a0  name: bhkCharProxyController::contactPointAddedCallback  // src: HAVOK_SDK (by vtable slot, confidence: high: slot 0x2 of hkpCharacterProxyListener; Havok's name for it; CommonLib: ContactPointAddedCallback)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1410980a0: tag-matched counter update, then vcall(+0x38) with scaled float[4] vector.
-long long bhkCharProxyController::contactPointAddedCallback(hkpCharacterProxy* proxy /* src: GUESS (high) */, char* eventData /* src: GUESS (low) */) {
+// body: MUDCRAB (bshavok/bhkCharProxyController_10980a0.cpp)
+void bhkCharProxyController::contactPointAddedCallback(hkpCharacterProxy* proxy /* src: GUESS (high) */, char* eventData /* src: GUESS (low) */) {
     SKD_FN(1410980a0);
     (void)((void*)proxy);
-    unsigned int eventCode = ((Struct_1410980a0_unk30*)(((Struct_1410980a0_eventData*)eventData)->unk30))->unk2C;  // src: GUESS (low): event type word from nested record
-    u64 result = eventCode;  // src: GUESS (low): default return, raw event code
-    if ((eventCode & 0x7f) == 0x1e) {
-        unsigned int tag = this->contactFilterGroup;  // src: GUESS (low): stored tag, 0 = any
-        if (!tag || (result = (eventCode >> 16), (unsigned int)result == tag)) {
-            ++this->charContactCount;  // matched-event counter
-            if (this->stopsOnContact) {
-                char* obj = (char*)((Struct_1410980a0_this*)this)->__vftable_bhkCharacterController_;  // src: GUESS (medium): embedded listener interface
-                char* vt = *(char**)obj;  // src: GUESS (medium): vtable of embedded interface
-                float scaledVel[4];  // src: GUESS (medium): scaled direction vector passed to slot +0x38
-                scaledVel[0] = NiPoint3_ZERO * kFloat_0p0142875;
-                scaledVel[2] = g_HighProcessData_ctor_float_2 * kFloat_0p0142875;
-                scaledVel[1] = g_HighProcessData_ctor_float * kFloat_0p0142875;
-                scaledVel[3] = 0.0f;
-                return ((long long (*)(void*, float*))(*(const bhkCharacterController_vtbl**)obj)->SetLinearVelocityImpl)(obj, scaledVel);  // class: GUESS (confidence: medium) (read, not recorded)
-            }
+    FilterInfo_1410980a0 filter = { ((Struct_1410980a0_unk30*)(((Struct_1410980a0_eventData*)eventData)->unk30))->unk2C };  // src: GUESS (low): collision filter word of the other body
+    if (filter.GetLayer() == 0x1e && (!this->contactFilterGroup || filter.GetGroup() == this->contactFilterGroup)) {  // 0 = any group
+        ++this->charContactCount;  // matched-event counter
+        if (this->stopsOnContact) {
+            char* obj = (char*)((Struct_1410980a0_this*)this)->__vftable_bhkCharacterController_;  // src: GUESS (medium): embedded listener interface
+            float scale = kFloat_0p0142875;
+            float vx = NiPoint3_ZERO * scale;
+            float vz = g_HighProcessData_ctor_float_2 * scale;
+            float vy = g_HighProcessData_ctor_float * scale;
+            Velocity_1410980a0 scaledVel(vx, vy, vz, 0.0f);
+            ((void (*)(void*, float*))(*(const bhkCharacterController_vtbl**)obj)->SetLinearVelocityImpl)(obj, scaledVel.v);  // class: GUESS (confidence: medium) (read, not recorded)
         }
     }
-    return result;
 }
 
 // sub_1410981a0  name: bhkCharProxyController::characterInteractionCallback  // src: HAVOK_SDK (by vtable slot, confidence: high: slot 0x4 of hkpCharacterProxyListener; Havok's name for it; CommonLib: CharacterInteractionCallback)

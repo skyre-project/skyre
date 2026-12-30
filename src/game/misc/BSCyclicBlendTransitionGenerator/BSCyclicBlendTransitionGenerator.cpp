@@ -635,14 +635,13 @@ void* BSCyclicBlendTransitionGenerator::UpdateSync(char* context /* src: GUESS (
 
 // sub_140bb4540  name: BSCyclicBlendTransitionGenerator::GetCurrentNumberOfChildren  // src: FO4_PDB (BSCyclicBlendTransitionGenerator::GetCurrentNumberOfChildren, confidence: medium; stands at the same place in 2 paired functions; 5 neighbours of the same source file paired; size 2.25; callees same 0, other 0)
 // sub_140bb4540: count of populated slots: (+0x50 != 0) + (type byte +0xa8 == 2 && +0x90 != 0).
-long long BSCyclicBlendTransitionGenerator::GetNumActiveGenerators() {
+// body: MUDCRAB (leaves/FieldQueries.cpp)
+unsigned int BSCyclicBlendTransitionGenerator::GetNumActiveGenerators() {
     SKD_FN(140bb4540);
-    s64 count = this->blenderGenerator != nullptr;  // src: GUESS (medium) populated-slot count [retyped count -> s64: GUESS (confidence: low), read off the code]
-    if (this->currentMode == 2) {
-        if (this->transitionBlenderGenerator)
-            return count + 1;
-    }
-    return count;  // src: GUESS (low)
+    unsigned int count /* src: GUESS (low) */ = this->blenderGenerator != nullptr;
+    if (this->currentMode == 2 && this->transitionBlenderGenerator)
+        ++count;
+    return count;
 }
 
 // sub_140bb4570  name: BSCyclicBlendTransitionGenerator::BSCyclicBlendTransitionGenerator  // src: LE_MAP (??0BSCyclicBlendTransitionGenerator@@AAE@ABV0@@Z, LE matcher vtref pair, its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 3)

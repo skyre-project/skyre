@@ -29,12 +29,12 @@ struct LightingGuard {
     ~LightingGuard() {}
 };
 }
-extern "C" void TESForm_LoadForm(char* a, char* b);  // 1401e6900
-extern "C" void* SwapLightingDataByteOrder(char* p);  // 140295c30
-extern "C" unsigned long long* MemoryManager_AutoScrapBuffer_ctor(unsigned long long* out, unsigned long long size, unsigned long long align);  // 140cddf40
-extern "C" void MemoryManager_AutoScrapBuffer_dtor(unsigned long long* pp);  // 140cddfd0
-extern "C" void TESForm_LoadData(char* self, TESFile* form, char* p, unsigned n);  // 1401e37d0
-extern "C" void TESFile_ReadEndianSwappedBlock32(char* self, TESFile* form);  // 140203ed0
+extern "C" void TESForm_LoadForm(char* a, char* b) throw(...);  // 1401e6900
+extern "C" void* SwapLightingDataByteOrder(char* p) throw(...);  // 140295c30
+extern "C" unsigned long long* MemoryManager_AutoScrapBuffer_ctor(unsigned long long* out, unsigned long long size, unsigned long long align) throw(...);  // 140cddf40
+extern "C" void MemoryManager_AutoScrapBuffer_dtor(unsigned long long* pp) throw(...);  // 140cddfd0
+extern "C" void TESForm_LoadData(char* self, TESFile* form, char* p, unsigned n) throw(...);  // 1401e37d0
+extern "C" void TESFile_ReadEndianSwappedBlock32(char* self, TESFile* form) throw(...);  // 140203ed0
 extern "C" unsigned int DAT_14369a278;
 namespace {
 struct TagRestore {
@@ -105,55 +105,65 @@ void BGSLightingTemplate::InitializeData() {
     (this->data).fogClamp = 1.0f;
 }
 
+extern "C" __declspec(thread) unsigned core1_tlsAllocTag;  // TLS +0x768
+namespace {
+// sets the memory context of this thread and puts the old one back; src: SHAPE (AutoMemContext)
+struct AutoMemContext_140295990 {
+    explicit AutoMemContext_140295990(unsigned context) : old(core1_tlsAllocTag) { core1_tlsAllocTag = context; }
+    ~AutoMemContext_140295990() { core1_tlsAllocTag = old; }
+    unsigned old;
+};
+// a buffer from the scrap heap for the scope
+struct ScrapBuffer_140295990 {
+    ScrapBuffer_140295990(unsigned long long size, unsigned long long align) {
+        MemoryManager_AutoScrapBuffer_ctor((unsigned long long*)&data, size, align);
+    }
+    ~ScrapBuffer_140295990() { MemoryManager_AutoScrapBuffer_dtor((unsigned long long*)&data); }
+    char* data;
+};
+}
+
 // sub_140295990  name: BGSLightingTemplate::Load  // src: COMMONLIB (vtable slot 0x6: bool Load(TESFile* a_mod) override)
 // sub_140295990: dispatch loop over record codes on a2 (type-check 0x6C, handle each code, return 1 on success).
-bool BGSLightingTemplate::Load(TESFile* mod) {
+// body: MUDCRAB (unmapped/support/BGSLightingTemplate_295990.cpp)
+bool BGSLightingTemplate::Load(TESFile* mod) throw(...) {
     SKD_FN(140295990);
     if ((unsigned)mod->GetTESForm() != 0x6c)
-        return 0;
+        return false;
     TESForm_LoadForm((char*)this, (char*)mod);
     if (mod->isBigEndian)
         SwapLightingDataByteOrder((char*)&this->data);
-    unsigned chunkCode = mod->GetCurrentSubRecordType();  // src: GUESS (medium) current record/subrecord code
-    if (chunkCode) {
-        u64* tlsBlock = (u64*)((char*)__readgsqword(0x58) + 8ull * g_tls_index);  // src: GUESS (low) thread-local block
-        do {
-            switch (chunkCode) {
-            case 0x41544144:
-                TESForm_LoadData((char*)this, mod, (char*)&this->data, 0x60);
-                break;
-            case 0x434C4144:
-                TESFile_ReadEndianSwappedBlock32((char*)&this->directionalAmbientLightingColors, mod);
-                break;
-            case 0x44414D56:
-                this->LoadVMData(mod);
-                break;
-            case 0x44494445: {
-                int* flagSlot = (int*)((char*)(*tlsBlock) + 0x768);  // src: GUESS (low) thread-local flag
-                TagRestore g = {flagSlot, *flagSlot};  // src: GUESS (low) restores flag on scope exit
-                *flagSlot = 0x65;
-                char* chunkBuf;  // src: GUESS (low) temp buffer for editor ID
-                MemoryManager_AutoScrapBuffer_ctor((unsigned long long*)&chunkBuf, mod->actualChunkSize, 8);
-                char* buf = chunkBuf;  // src: GUESS (low) working copy of buffer
-                mod->ReadData(buf, 0x200);
-                this->SetFormEditorID(buf);
-                MemoryManager_AutoScrapBuffer_dtor((unsigned long long*)&chunkBuf);
-                break;
-            }
-            case 0x444E424F:
-                this->LoadObjectBound(mod);
-                break;
-            }
-            if (!mod->NextChunk())
-                break;
-            chunkCode = mod->GetCurrentSubRecordType();
-        } while (chunkCode);
+    while (const unsigned chunkCode = mod->GetCurrentSubRecordType()) {  // src: GUESS (medium) current record/subrecord code
+        switch (chunkCode) {
+        case 0x444E424F:
+            this->LoadObjectBound(mod);
+            break;
+        case 0x44494445: {
+            AutoMemContext_140295990 context(0x65);
+            ScrapBuffer_140295990 buffer(mod->actualChunkSize, 8);  // temp buffer for editor ID
+            char* name = buffer.data;
+            mod->ReadData(name, 0x200);
+            this->SetFormEditorID(name);
+            break;
+        }
+        case 0x44414D56:
+            this->LoadVMData(mod);
+            break;
+        case 0x434C4144:
+            TESFile_ReadEndianSwappedBlock32((char*)&this->directionalAmbientLightingColors, mod);
+            break;
+        case 0x41544144:
+            TESForm_LoadData((char*)this, mod, (char*)&this->data, 0x60);
+            break;
+        }
+        if (!mod->NextChunk())
+            break;
     }
     if (mod->isBigEndian)
         SwapLightingDataByteOrder((char*)&this->data);
     if (*(int*)&(this->data).fogColorFar.red == 0)
         *(int*)&(this->data).fogColorFar.red = *(int*)&(this->data).fogColorNear.red;
-    return 1;
+    return true;
 }
 
 // sub_140295b60  name: BGSLightingTemplate::InitItemImpl  // src: COMMONLIB (vtable slot 0x13: void InitItemImpl() override)

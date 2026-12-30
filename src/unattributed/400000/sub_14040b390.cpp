@@ -16,15 +16,35 @@ static_assert(sizeof(Struct_14040b390_self) == 0x20, "Struct_14040b390_self layo
 extern "C" char vtbl_1418683e8[];
 extern "C" char vtbl_141867170[];
 extern "C" char DAT_1420bce00[];
-extern "C" void sub_14040b390(Struct_14040b390_self* self) {
-    self->unk00 = vtbl_1418683e8;
-    self->unk18 = 0;
-    int cap = self->unk1C;  // src: GUESS (medium) capacity word; low 30 bits hold the count
-    if (cap >= 0) {
-        void** vt = *(void***)hkContainerTempAllocator_s_alloc;  // src: GUESS (medium) allocator vtable; slot 4 is free
-        ((void (*)(void*, void*, int))vt[4])(hkContainerTempAllocator_s_alloc, self->unk10, (cap & 0x3fffffff) << 6);
+
+namespace {
+struct ArrayOwnerBase_14040b390 {
+    ~ArrayOwnerBase_14040b390() { vtbl = vtbl_141867170; }
+    void* vtbl;   // 00
+    void* unk08;  // 08
+};
+// the collector's hkArray of 0x40-byte hits goes back to the container allocator
+inline void ReleaseArray_14040b390(void* data, int capacityAndFlags) noexcept {
+    if (capacityAndFlags >= 0) {
+        void** vt = *(void***)hkContainerTempAllocator_s_alloc;  // slot 4 is free
+        ((void (*)(void*, void*, int))vt[4])(hkContainerTempAllocator_s_alloc, data, (capacityAndFlags & 0x3fffffff) * 64);
     }
-    self->unk10 = 0;
-    self->unk1C = 0x80000000;
-    self->unk00 = vtbl_141867170;
+}
+struct ArrayOwner_14040b390 : ArrayOwnerBase_14040b390 {
+    ~ArrayOwner_14040b390() {
+        vtbl = vtbl_1418683e8;
+        size = 0;
+        ReleaseArray_14040b390(data, capacityAndFlags);
+        data = nullptr;
+        capacityAndFlags = 0x80000000;
+    }
+    void* data;            // 10
+    int size;              // 18
+    int capacityAndFlags;  // 1C
+};
+}
+
+// body: MUDCRAB (unmapped/support/ArrayOwner40b390_40b390.cpp)
+extern "C" void sub_14040b390(Struct_14040b390_self* self) {
+    ((ArrayOwner_14040b390*)self)->~ArrayOwner_14040b390();
 }

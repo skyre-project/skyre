@@ -52,7 +52,7 @@ struct BShkbUtils__SaveDataRestoreFunctor : public BShkbUtils__GraphInspectionFu
     SKD_METHOD char sub_140c40660(char* ctx /* src: GUESS (low) */, char* unusedArg /* src: GUESS (low) */, char* record /* src: GUESS (low) */); // sub_140c40660
     SKD_METHOD bool sub_140c3f5e0(void* context__p, BSSynchronizedClipGenerator* generator /* src: GUESS (high) */); // sub_140c3f5e0
     SKD_METHOD bool sub_140c40020(hkbContext* context, hkbStateMachine* machine); // sub_140c40020
-    SKD_METHOD long long SetMachineState(Struct_140c40020* state /* src: GUESS (medium) */, char* key /* src: GUESS (low) */, int flags /* src: GUESS (low) */); // sub_140c40d00
+    SKD_METHOD void SetMachineState(Struct_140c40020* state /* src: GUESS (medium) */, char* key /* src: GUESS (low) */, int flags /* src: GUESS (low) */); // sub_140c40d00
 };
 
 static_assert(sizeof(BShkbUtils__SaveDataRestoreFunctor) == 0x10, "BShkbUtils__SaveDataRestoreFunctor layout");

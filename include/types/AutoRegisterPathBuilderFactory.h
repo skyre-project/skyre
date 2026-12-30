@@ -11,6 +11,8 @@
 #include "types/_nested.h"
 #include "skd.h"
 
+struct FactoryRequestRef;
+struct FactorySolutionPtr;
 struct AutoRegisterPathBuilderFactory;
 
 struct AutoRegisterPathBuilderFactory_vtbl {
@@ -27,28 +29,28 @@ struct AutoRegisterPathBuilderFactory {
     // flat union member was: const AutoRegisterPathBuilderFactory_vtbl* vtbl; // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD unsigned int BuildPath_CombatPathingGoalPolicyFindTargetLocation(void** aspRequest /* name src: FO4_PDB */, volatile long** aspRetSolution /* name src: FO4_PDB */); // sub_14085e2d0
+    __declspec(noinline) bool BuildPath_CombatPathingGoalPolicyFindTargetLocation(const FactoryRequestRef& request, FactorySolutionPtr solution) throw(...); // sub_14085e2d0
     SKD_METHOD AutoRegisterPathBuilderFactory* DeletingDtor_CombatPathingGoalPolicyFindTargetLocation(unsigned int flags /* src: GUESS (medium) */); // sub_14085e3c0
-    SKD_METHOD unsigned int BuildPath_14088f5a0(char** aspRequest /* name src: FO4_PDB */, void** aspRetSolution /* name src: FO4_PDB */);               // sub_14088f5a0
+    __declspec(noinline) bool BuildPath_14088f5a0(const FactoryRequestRef& request, FactorySolutionPtr solution) throw(...);               // sub_14088f5a0
     SKD_METHOD AutoRegisterPathBuilderFactory* DeletingDtor_CombatPathingGoalPolicyFindAttackLocation(unsigned int flags /* src: GUESS (medium) */); // sub_14088f690
-    SKD_METHOD long long BuildPath_CombatPathingGoalPolicyFlank(void** aspRequest /* name src: FO4_PDB */, volatile long** aspRetSolution /* name src: FO4_PDB */); // sub_140893630
+    __declspec(noinline) bool BuildPath_CombatPathingGoalPolicyFlank(const FactoryRequestRef& request, FactorySolutionPtr solution) throw(...); // sub_140893630
     SKD_METHOD AutoRegisterPathBuilderFactory* DeletingDtor_CombatPathingGoalPolicyFlank(unsigned int flags /* src: GUESS (high) */); // sub_140893720
-    SKD_METHOD __int64 BuildPath_CombatPathingGoalPolicyFlankDistant(void** aspRequest /* name src: FO4_PDB */, volatile long** aspRetSolution /* name src: FO4_PDB */); // sub_140893b40
+    __declspec(noinline) bool BuildPath_CombatPathingGoalPolicyFlankDistant(const FactoryRequestRef& request, FactorySolutionPtr solution) throw(...); // sub_140893b40
     SKD_METHOD AutoRegisterPathBuilderFactory* DeletingDtor_CombatPathingGoalPolicyFlankDistant(unsigned int deleteFlag /* src: GUESS (medium) */); // sub_140893c30
-    SKD_METHOD __int64 BuildPath_CombatPathingGoalPolicyFindHideCover(void** refSlot /* src: GUESS (medium) */, volatile long** outRef /* src: GUESS (medium) */); // sub_1408a2360
+    __declspec(noinline) bool BuildPath_CombatPathingGoalPolicyFindHideCover(const FactoryRequestRef& request, FactorySolutionPtr solution) throw(...); // sub_1408a2360
     SKD_METHOD AutoRegisterPathBuilderFactory* DeletingDtor_CombatPathingGoalPolicyFindHideCover(unsigned int flags); // sub_1408a2450
     SKD_METHOD AutoRegisterPathBuilderFactory* DeletingDtor_CombatPathingGoalPolicyFlee(unsigned int deleteFlags /* src: GUESS (medium) */); // sub_1408a4070
-    SKD_METHOD unsigned int BuildPath_CombatPathingGoalPolicyReturnToCombatArea(void** aspRequest /* name src: FO4_PDB */, volatile long** aspRetSolution /* name src: FO4_PDB */); // sub_1408bd7f0
+    __declspec(noinline) bool BuildPath_CombatPathingGoalPolicyReturnToCombatArea(const FactoryRequestRef& request, FactorySolutionPtr solution) throw(...); // sub_1408bd7f0
     SKD_METHOD AutoRegisterPathBuilderFactory* DeletingDtor_CombatPathingGoalPolicyReturnToCombatArea(unsigned int flags /* src: GUESS (medium) */); // sub_1408bd8e0
-    SKD_METHOD unsigned int BuildPath_CombatPathingGoalPolicyExitWater(void** handleSlot /* src: GUESS (medium) */, volatile long** outRef /* src: GUESS (medium) */); // sub_1408bdcf0
+    __declspec(noinline) bool BuildPath_CombatPathingGoalPolicyExitWater(const FactoryRequestRef& request, FactorySolutionPtr solution) throw(...); // sub_1408bdcf0
     SKD_METHOD AutoRegisterPathBuilderFactory* DeletingDtor_CombatPathingGoalPolicyExitWater(unsigned int flags); // sub_1408bdde0
-    SKD_METHOD unsigned int BuildPathRequestForReference(__int64* aspRequest /* name src: FO4_PDB */, volatile int** aspRetSolution /* name src: FO4_PDB */);                              // sub_1408cbc20
+    __declspec(noinline) bool BuildPathRequestForReference(const FactoryRequestRef& request, FactorySolutionPtr solution) throw(...);                              // sub_1408cbc20
     SKD_METHOD AutoRegisterPathBuilderFactory* DeletingDtor_CombatPathingGoalPolicySearch(unsigned int deleteFlags /* src: GUESS (medium) */); // sub_1408cbd10
-    SKD_METHOD unsigned int BuildPath_CombatPathingGoalPolicySearchWander(void** aspRequest /* name src: FO4_PDB */, volatile long** aspRetSolution /* name src: FO4_PDB */); // sub_1408cc260
+    __declspec(noinline) bool BuildPath_CombatPathingGoalPolicySearchWander(const FactoryRequestRef& request, FactorySolutionPtr solution) throw(...); // sub_1408cc260
     SKD_METHOD AutoRegisterPathBuilderFactory* DeletingDtor_CombatPathingGoalPolicySearchWander(unsigned int flags /* src: GUESS (medium) */); // sub_1408cc350
-    SKD_METHOD unsigned int BuildRequest(long long* aspRequest /* name src: FO4_PDB */, volatile long** aspRetSolution /* name src: FO4_PDB */);              // sub_1408d50f0
+    __declspec(noinline) bool BuildRequest(const FactoryRequestRef& request, FactorySolutionPtr solution) throw(...);              // sub_1408d50f0
     SKD_METHOD AutoRegisterPathBuilderFactory* DeletingDtor_CombatPathingGoalPolicyFindCover(unsigned int flags /* src: GUESS (high) */); // sub_1408d51e0
-    SKD_METHOD unsigned int BuildPath_CombatPathingGoalPolicyRetreat(void** aspRequest /* name src: FO4_PDB */, volatile long** aspRetSolution /* name src: FO4_PDB */); // sub_1408ec740
+    __declspec(noinline) bool BuildPath_CombatPathingGoalPolicyRetreat(const FactoryRequestRef& request, FactorySolutionPtr solution) throw(...); // sub_1408ec740
     SKD_METHOD AutoRegisterPathBuilderFactory* DeletingDtor_CombatPathingGoalPolicyRetreat(unsigned int freeFlag /* src: GUESS (medium) */); // sub_1408ec830
     SKD_METHOD unsigned int BuildPath_PathingRequestFly(char** refHolder /* src: GUESS (low) */, volatile long** outRef /* src: GUESS (low) */); // sub_1404faf20
     SKD_METHOD AutoRegisterPathBuilderFactory* DeletingDtor_PathingRequestFly(unsigned int flags /* src: GUESS (high) */); // sub_1404fafe0

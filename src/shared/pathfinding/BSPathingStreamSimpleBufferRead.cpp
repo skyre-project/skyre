@@ -172,19 +172,28 @@ unsigned int BSPathingStreamSimpleBufferRead::DoRead_1411eb5f0(void* out__p) {
     return (unsigned int)(bool)(ok);
 }
 
+namespace {
+struct StreamView_1411eb650 {
+    void* vftable;          // 00
+    char* start;            // 08
+    char* cursor;           // 10
+    unsigned int capacity;  // 18
+    bool HasRoom(unsigned long long bytes) const { return cursor <= start + capacity - bytes; }
+};
+}
+
 // sub_1411eb650  name: BSPathingStreamSimpleBufferRead::DoRead  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x7 of BSPathingStreamRead; Fallout 4's class has the same number of slots and this function there, and LE's vtable has it too)
 // sub_1411eb650: reads a 16-bit value from a memory stream if at least 2 bytes remain.
-unsigned int BSPathingStreamSimpleBufferRead::DoRead_1411eb650(uint16_t* out) {
+// body: MUDCRAB (leaves/RecordUpdates.cpp)
+bool BSPathingStreamSimpleBufferRead::DoRead_1411eb650(uint16_t* out) {
     SKD_FN(1411eb650);
-    Stream* s = (Stream*)this;
-    uint8_t* cur = s->cur;
-    uint8_t* limit = s->base + (uint64_t)s->size - 2;
-    bool ok = cur <= limit;
-    if (ok) {
-        *out = *(uint16_t*)cur;
-        s->cur += 2;
+    StreamView_1411eb650* view = (StreamView_1411eb650*)this;
+    const bool fits = view->HasRoom(sizeof(unsigned short));
+    if (fits) {
+        *out = *(unsigned short*)view->cursor;
+        view->cursor += sizeof(unsigned short);
     }
-    return (unsigned int)(bool)(ok);
+    return fits;
 }
 
 // sub_1411eb6b0  name: BSPathingStreamSimpleBufferRead::DoRead  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x5 of BSPathingStreamRead; 1 of 1 other sourced functions in this slot have the name)
@@ -202,18 +211,28 @@ unsigned int BSPathingStreamSimpleBufferRead::DoRead_1411eb6b0(uint32_t* out) {
     return (unsigned int)(bool)(ok);
 }
 
+namespace {
+struct StreamView_1411eb740 {
+    void* vftable;          // 00
+    char* start;            // 08
+    char* cursor;           // 10
+    unsigned int capacity;  // 18
+    bool HasRoom(unsigned long long bytes) const { return cursor <= start + capacity - bytes; }
+};
+}
+
 // sub_1411eb740  name: BSPathingStreamSimpleBufferRead::DoRead  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x2 of BSPathingStreamRead; 1 of 1 other sourced functions in this slot have the name)
 // Reads an 8-byte value from a bounded buffer stream and advances the cursor.
-unsigned int BSPathingStreamSimpleBufferRead::DoRead_1411eb740(u64* dest /* src: GUESS (medium) */) {
+// body: MUDCRAB (leaves/Owner11eb740.cpp)
+bool BSPathingStreamSimpleBufferRead::DoRead_1411eb740(u64* dest /* src: GUESS (medium) */) {
     SKD_FN(1411eb740);
-    u64* cur = (u64*)this->pointer;
-    uintptr_t limit = (uintptr_t)this->buffer + (this->bufferSize - 8ULL);
-    bool ok = (uintptr_t)cur <= limit;
-    if (ok) {
-        *dest = *cur;
-        *(uintptr_t*)&this->pointer += 8;
+    StreamView_1411eb740* view = (StreamView_1411eb740*)this;
+    const bool fits = view->HasRoom(sizeof(u64));
+    if (fits) {
+        *dest = *(u64*)view->cursor;
+        view->cursor += sizeof(u64);
     }
-    return (unsigned int)(bool)(ok);
+    return fits;
 }
 
 // sub_1411eb7a0  name: BSPathingStreamSimpleBufferRead::DoReadNumericID  // src: FO4_PDB (?DoReadNumericID@BSPathingStreamSimpleBufferRead@@EEAA_NAEAI@Z, matching code)

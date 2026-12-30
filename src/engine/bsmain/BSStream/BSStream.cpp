@@ -244,7 +244,8 @@ static_assert(sizeof(Struct_140fd1a80_bucketNode) == 0x18, "Struct_140fd1a80_buc
 }
 extern "C" __declspec(dllimport) int strcat_s(char* dst, size_t n, const char* src);
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
-extern "C" int NiStream_RegisterLoader(const char* name, void* createFn);
+extern "C" int NiStream_RegisterLoader(const char* name, void* createFn) throw(...);
+extern "C" __declspec(thread) unsigned int tls_alloc_tag;  // which part of the game allocates memory on this thread
 extern "C" void* DAT_14331c500;
 extern "C" char DAT_1418245e0[];
 extern "C" char str_141a6a540[];
@@ -699,12 +700,21 @@ long long BSStream::GetCreatorFunction(long long apObjectName /* name src: FO4_P
     return 0;
 }
 
+namespace {
+struct LoaderTag {
+    unsigned int saved;
+    LoaderTag(unsigned int tag) : saved(tls_alloc_tag) { tls_alloc_tag = tag; }
+    ~LoaderTag() { tls_alloc_tag = saved; }
+};
+}
+
 // sub_140fd1d50  name: BSStream::InitLoaders  // src: FO4_PDB (BSStream::InitLoaders, obj order: same position between paired neighbours, sim 0.93)
 // sub_140fd1d50: registers ~36 Bethesda node/extra-data/particle factory names under a TLS tag guard (set 8, restore on exit).
 // static
-int BSStream::InitLoaders() {
+// body: MUDCRAB (gamebryo/nimain/FreeFunction_fd1d50.cpp)
+void BSStream::InitLoaders() throw(...) {
     SKD_FN(140fd1d50);
-    TlsTag tag;
+    LoaderTag tag(8);  // the allocation tag, restored on exit
     NiStream_RegisterLoader("BSReference", (void*)BSReference_Create);
     NiStream_RegisterLoader("BSNodeReferences", (void*)BSNodeReferences_Create);  // BSNodeReferences::Create
     NiStream_RegisterLoader("NiBSBoneLODController", (void*)NiBSBoneLODController_CreateObject);
@@ -740,8 +750,7 @@ int BSStream::InitLoaders() {
     NiStream_RegisterLoader("BSNonUniformScaleExtraData", (void*)BSNonUniformScaleExtraData_Create_04e60);
     NiStream_RegisterLoader("BSSubIndexTriShape", (void*)BSSubIndexTriShape_Create);
     NiStream_RegisterLoader("BSDistantObjectLargeRefExtraData", (void*)BSDistantObjectLargeRefExtraData_Create_f6e20);
-    int lastResult = NiStream_RegisterLoader("BSMeshLODTriShape", (void*)BSMeshLODTriShape_Create);  // src: GUESS (medium) (result of final registration)
-    return lastResult;  // src: GUESS (low)
+    NiStream_RegisterLoader("BSMeshLODTriShape", (void*)BSMeshLODTriShape_Create);
 }
 
 // sub_140fd2630  name: BSStream::GetModifiedTextureFilename  // src: FO4_PDB (BSStream::GetModifiedTextureFilename, Diaphora partial match (Same rare MD Index, ratio 0.869), agrees with candidate rank 1)

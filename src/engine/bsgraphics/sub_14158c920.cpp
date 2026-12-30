@@ -22,33 +22,17 @@ struct Pair16 {
 };
 }
 
+// body: MUDCRAB (bsshader/Rendering_158c920.cpp)
 extern "C" void sub_14158c920(BSImagespaceShader* self /* src: GUESS (high) */, void* src /* src: GUESS (medium) */) {
-    long long* slotData;  // src: GUESS (medium)
-    long long* slot;  // src: GUESS (medium)
-    // flag at +0x1a1 marks the object as unusable; bail out early
     if (self->isComputeShader)
         return;
-    // pre-step on the object; the call's result is not used here
     self->FindShaderPair(0, 0, 0);
-    // acquire a pooled slot; slotData receives the allocated block
-    slot = sub_1410104f0(BSGraphics_gRenderer, (void*)4, &slotData, 2);
-    if (!slotData)
-        goto L6;
-    if (src) {
-        *(Pair16*)slotData = *(Pair16*)src;
-        goto L7;
-    }
-    slotData[0] = 0;
-    slotData[1] = 0;
-L6:
-    // allocation failed: set errno and report invalid parameter
-    *_errno() = 0x16;
-    _invalid_parameter_noinfo();
-L7:
-    // release the previous binding in the slot, if any, before re-binding
-    if (*slot)
-        ((void (*)(void*, long long, int))(*(ID3D11DeviceContext_vtbl**)BSGraphics_pContext)->Unmap)(BSGraphics_pContext, *slot, 0);
-    // bind the slot on the renderer service object (two registration calls)
-    ((void (*)(void*, int, int, long long*))(*(ID3D11DeviceContext_vtbl**)BSGraphics_pContext)->VSSetConstantBuffers)(BSGraphics_pContext, 2, 1, slot);
-    ((void (*)(void*, int, int, long long*))(*(ID3D11DeviceContext_vtbl**)BSGraphics_pContext)->PSSetConstantBuffers)(BSGraphics_pContext, 2, 1, slot);
+    void* slot;
+    long long* buffer = sub_1410104f0(BSGraphics_gRenderer, (void*)4, &slot, 2);
+    // a null source zeroes the slot and reports an invalid argument
+    memcpy_s(slot, 0x10, src, 0x10);
+    if (*buffer)
+        ((void (*)(void*, long long, int))(*(ID3D11DeviceContext_vtbl**)BSGraphics_pContext)->Unmap)(BSGraphics_pContext, *buffer, 0);
+    ((void (*)(void*, int, int, long long*))(*(ID3D11DeviceContext_vtbl**)BSGraphics_pContext)->VSSetConstantBuffers)(BSGraphics_pContext, 2, 1, buffer);
+    ((void (*)(void*, int, int, long long*))(*(ID3D11DeviceContext_vtbl**)BSGraphics_pContext)->PSSetConstantBuffers)(BSGraphics_pContext, 2, 1, buffer);
 }

@@ -100,7 +100,7 @@ struct BSCyclicBlendTransitionGenerator : public hkbGenerator {
     SKD_METHOD __int64 getChildren(unsigned char aFlags /* name src: FO4_PDB */, Struct_140bb40f0* arChildrenInfo /* name src: FO4_PDB */);      // sub_140bb40f0
     SKD_METHOD unsigned long long* Generate(Opaque_140bb42e0_context* context /* src: GUESS (low) */, void** slot /* src: GUESS (low) */, void* target /* src: GUESS (low) */, float timestep /* src: GUESS (low) */); // sub_140bb42e0
     SKD_METHOD void* UpdateSync(char* context /* src: GUESS (low) */, char* outBuffer /* src: GUESS (medium) */);         // sub_140bb4400
-    SKD_METHOD long long GetNumActiveGenerators();      // sub_140bb4540
+    SKD_METHOD unsigned int GetNumActiveGenerators();      // sub_140bb4540
     SKD_METHOD BSCyclicBlendTransitionGenerator* Construct_140bb4570(char* a2__p); // sub_140bb4570
     SKD_METHOD BSCyclicBlendTransitionGenerator* DeletingDtor(unsigned int flags /* src: GUESS (medium) */, long long extra0 /* src: GUESS (low) */, long long extra1 /* src: GUESS (low) */);       // sub_140bb4650
     SKD_METHOD hkbBlenderGenerator* GetActiveBlenderFromTemplate(Struct_140b1bff0* owner /* src: GUESS (low) */, BGSGamebryoSequenceGenerator* other /* src: GUESS (medium) */); // sub_140bb44d0

@@ -54,9 +54,16 @@ char BSNavmeshTriangleDoorPortal::Read(PathingStreamMasterFileRead* arStream /* 
 
 // sub_1411ebc10  name: BSNavmeshTriangleDoorPortal::IsValid  // src: FO4_PDB (?IsValid@BSNavmeshTriangleDoorPortal@@QEBA_NXZ, best candidate within its source file (tools: small pool), confidence: low: score 7.4, 2.5 above the next one)
 // sub_1411ebc10 -- navmesh triangle/edge reference is valid: u32 @+0 nonzero and u16 @+4 != 0xFFFF.
+// body: MUDCRAB (skyrim_shared/pathfinding/NavmeshPortal11ebc10.cpp)
 bool BSNavmeshTriangleDoorPortal::IsValid() {
     SKD_FN(1411ebc10);
     const Struct_1411ebc10_ref* ref /* src: GUESS (medium) */ = (const Struct_1411ebc10_ref*)this;
     // @+0 holds a nonzero id, @+4 a u16 index where 0xFFFF means unset
-    return (const unsigned int)ref->unk00 && (const unsigned short)ref->unk04 != 0xffff;
+    bool valid = true;
+    if (ref->unk00 == 0) {
+        valid = false;
+    } else if ((unsigned short)ref->unk04 == 0xffff) {
+        valid = false;
+    }
+    return valid;
 }

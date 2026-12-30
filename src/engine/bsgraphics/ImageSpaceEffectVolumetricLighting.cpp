@@ -397,22 +397,33 @@ char ImageSpaceEffectVolumetricLighting::SetupConstantBuffer() {
     return 1;
 }
 
+namespace {
+// NiTPrimitiveArray<ImageSpaceEffectParam*>::SetAt, inlined by the effects' destructors
+inline void SetEffectParam(clib::NiTArray<ImageSpaceEffectParam*>& params, unsigned int index, ImageSpaceEffectParam* param) {
+    if (index >= params.freeIdx) {
+        params.freeIdx = (unsigned short)(index + 1);
+        if (param)
+            ++params.size;
+    } else if (params.data[index]) {
+        if (!param)
+            --params.size;
+    } else if (param) {
+        ++params.size;
+    }
+    params.data[index] = param;
+}
 // sub_141550420  name: ImageSpaceEffectVolumetricLighting::~ImageSpaceEffectVolumetricLighting  // src: GUESS (confidence: high) (sets vtable, releases +0x30 slot, calls ImageSpaceEffect::Teardown, optional sized free deleting dto)
 // ImageSpaceEffectVolumetricLighting dtor body: vtbl set, slot release, base teardown, optional sized free.
+}
+
+// body: MUDCRAB (bsshader/ImageSpaceEffectVolumetricLighting_1550420.cpp)
 ImageSpaceEffectVolumetricLighting* ImageSpaceEffectVolumetricLighting::DeletingDtor(unsigned int flag /* src: GUESS (medium) (bit 0 selects sized delete) */) {
     SKD_FN(141550420);
-    (*(void**)this) = ImageSpaceEffectVolumetricLighting_vftable;
-    ImageSpaceEffectParam* obj = (ImageSpaceEffectParam*)*(void***)this->effectParams.data;  // src: GUESS (medium) (slot at +0x30 holds a pointer-to-slot)
-    if (obj) {
-        ((PolymorphicObject*)obj)->DeletingDtor(1);
-        Struct_14153d860* slot = (Struct_14153d860*)this->effectParams.data;  // src: GUESS (medium) (re-read of the same +0x30 slot after the call)
-        if (this->effectParams.freeIdx) {
-            if (slot->unk00)
-                this->effectParams.size += 0xFFFF;
-        } else {
-            this->effectParams.freeIdx = 1;
-        }
-        slot->unk00 = 0;
+    *(void**)this = ImageSpaceEffectVolumetricLighting_vftable;
+    ImageSpaceEffectParam* first = this->effectParams.data[0];
+    if (first) {
+        ((PolymorphicObject*)first)->DeletingDtor(1);
+        SetEffectParam(this->effectParams, 0, nullptr);
     }
     this->ImageSpaceEffect::Destruct();
     if (flag & 1)

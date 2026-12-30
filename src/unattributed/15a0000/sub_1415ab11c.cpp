@@ -6,14 +6,22 @@
 // Opaque_1415ab11c_Locale: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1415ab11c_Locale;
 
-extern "C" void* crt_local_stdio_printf_options();  // 1401188a0
+extern "C" unsigned __int64* crt_local_stdio_printf_options();  // 1401188a0
 extern "C" int crt_stdio_common_vswprintf_s(unsigned long long options /* src: GUESS (medium) printf option flags */, wchar_t* buffer /* src: GUESS (medium) output buffer */, size_t bufferCount /* src: GUESS (medium) buffer capacity */, const wchar_t* format /* src: GUESS (medium) format string */, void* locale /* src: GUESS (medium) locale pointer */, char* arglist /* src: GUESS (medium) va_list start */);  // 1415b9d4e
 
+#pragma optimize("s", on)  // the original built this one for size
+
+// The inline list version the wrappers sit on: the options word, then the CRT core.
+static inline int vswprintf_s_options_list(wchar_t* buffer, size_t count, const wchar_t* format, void* locale, char* list) {
+    const int result = crt_stdio_common_vswprintf_s(*crt_local_stdio_printf_options(), buffer, count, format, locale, list);
+    return result < 0 ? -1 : result;
+}
+
+// body: MUDCRAB (unmapped/support/StdioFormatWide_15aa8d8.cpp)
 extern "C" int sub_1415ab11c(wchar_t* Buffer /* src: GUESS (medium) output buffer */, size_t BufferCount /* src: GUESS (medium) buffer capacity */, wchar_t* Format /* src: GUESS (medium) format string */, Opaque_1415ab11c_Locale* Locale /* src: GUESS (medium) locale pointer */, ...) {
-    va_list arglist = (va_list)&Locale + sizeof(void*);  // src: GUESS (high) va_list start after Locale
-    u64* optionsPtr = (u64*)crt_local_stdio_printf_options();  // src: GUESS (medium) holds the printf option flags
-    int ret = crt_stdio_common_vswprintf_s(*optionsPtr, Buffer, BufferCount, Format, Locale, arglist);  // src: GUESS (medium) status returned by the vswprintf helper
-    if (ret < 0)
-        return -1;
-    return ret;  // src: GUESS (low)
+    va_list args;
+    va_start(args, Locale);
+    const int result = vswprintf_s_options_list(Buffer, BufferCount, Format, Locale, args);
+    va_end(args);
+    return result;
 }

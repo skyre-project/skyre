@@ -125,8 +125,8 @@ typedef long (*CreateBlendStateFn)(void* device, const BlendDesc* desc, void** o
 __forceinline void ResetRT(RTDesc& r) {
     r.blendEnable = 0;
     r.srcBlend = 2;  // D3D11_BLEND_ONE
-    r.destBlend = 1;  // D3D11_BLEND_ZERO
     r.srcBlendAlpha = 2;
+    r.destBlend = 1;  // D3D11_BLEND_ZERO
     r.destBlendAlpha = 1;
 }
 
@@ -289,6 +289,7 @@ void BSGraphics__State::SetShaderResourceSlot(unsigned idx /* src: GUESS (medium
 // 0..8, again with RenderTarget[1] and [2] copied from RenderTarget[0] into slot [1]. Out-of-range switch values
 // hit the engine assert (IsDebuggerPresent -> DebugBreak).
 // static
+// body: MUDCRAB (unmapped/support/FreeFunction_102abd0.cpp)
 void BSGraphics__State::CreateBlendStates() {
     SKD_FN(14102abd0);
     BlendDesc desc;
@@ -376,38 +377,38 @@ void BSGraphics__State::CreateBlendStates() {
                 switch (writeMaskIdx) {
                 case 0: desc.rt[0].writeMask = 0; break;
                 case 1: desc.rt[0].writeMask = 7; break;
-                case 2: break;
                 case 3: desc.rt[0].writeMask = 3; break;
                 case 4: desc.rt[0].writeMask = 0xc; break;
                 case 5: desc.rt[0].writeMask = 1; break;
                 case 6: desc.rt[0].writeMask = 2; break;
                 case 7: desc.rt[0].writeMask = 4; break;
                 case 8: desc.rt[0].writeMask = 8; break;
-                case 9:
-                    desc.rt[0].writeMask = 4;
-                    desc.rt[1].writeMask = 7;
-                    break;
                 case 10: desc.rt[1].writeMask = 0; break;
                 case 11:
-                    desc.rt[1].writeMask = 0;
-                    // fall through
+                    for (int k = 1; k < 8; ++k)
+                        desc.rt[k].writeMask = 0;
+                    break;
                 case 12:
                     for (int k = 2; k < 8; ++k)
                         desc.rt[k].writeMask = 0;
                     break;
+                case 9:
+                    desc.rt[0].writeMask = 4;
+                    desc.rt[1].writeMask = 7;
+                    break;
+                case 2: break;
                 default:
                     if (IsDebuggerPresent() == 1)
                         DebugBreak();
                     break;
                 }
 
-                StatePair& out = g_BSGraphics_ReleaseStateObjects_data_3[blendMode][alphaToCoverageIdx][writeMaskIdx];
-                CreateBlendState(&desc, &out.state[0]);
+                CreateBlendState(&desc, &g_BSGraphics_ReleaseStateObjects_data_3[blendMode][alphaToCoverageIdx][writeMaskIdx].state[0]);
                 if (writeMaskIdx - 9 > 3) {
                     desc.rt[1] = desc.rt[0];
                     desc.rt[2] = desc.rt[0];
                 }
-                CreateBlendState(&desc, &out.state[1]);
+                CreateBlendState(&desc, &g_BSGraphics_ReleaseStateObjects_data_3[blendMode][alphaToCoverageIdx][writeMaskIdx].state[1]);
             }
         }
     }

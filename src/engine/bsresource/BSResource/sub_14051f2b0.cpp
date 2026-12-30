@@ -26,6 +26,69 @@ static_assert(sizeof(Struct_14051f2b0_self) == 0x1F8, "Struct_14051f2b0_self lay
 
 namespace {
 // Struct_14051f2b0_slot: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
+namespace {
+// a queue of load requests of an EntryDB: a list with a spin lock and its end at hand
+struct MergeQueueList {
+    volatile long lock;  // 00
+    void* head;          // 08
+    void** tail;         // 10
+
+    void Acquire() {
+        while (_InterlockedCompareExchange(&lock, 1, 0) != 0)
+            Sleep(0);
+        _mm_mfence();
+    }
+    void Release() {
+        lock = 0;
+        _mm_mfence();
+    }
+    bool TakeAll(void*& first, void**& end) {
+        bool taken = false;
+        Acquire();
+        if (head) {
+            first = head;
+            end = tail;
+            tail = &head;
+            taken = true;
+            head = nullptr;
+        }
+        Release();
+        return taken;
+    }
+    void Append(void* first, void** end) {
+        if (first) {
+            Acquire();
+            *tail = first;
+            tail = end;
+            Release();
+        }
+    }
+};
+
+struct MergeQueueRing {  // EntryQueue: eight lists used in turn
+    MergeQueueList buckets[8];  // 00
+    volatile long current;      // C0
+
+    // moves the lists of the buckets after the current one to its end
+    void Merge(unsigned int oldCount, unsigned int newCount) {
+        if (oldCount > newCount) {
+            unsigned int left = oldCount - newCount;
+            unsigned int index = current;
+            MergeQueueList& target = buckets[index];
+            while (left) {
+                --left;
+                index = (index + 1) & 7;
+                void* first = nullptr;
+                void** end = nullptr;
+                if (buckets[index].TakeAll(first, end))
+                    target.Append(first, end);
+            }
+        }
+    }
+};
+}
+
 struct Struct_14051f2b0_slot {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
@@ -36,53 +99,9 @@ static_assert(sizeof(Struct_14051f2b0_slot) == 0x18, "Struct_14051f2b0_slot layo
 }
 
 // Spin-locked slot handoff loop over a 3-qword-stride table at a1+0x130 (endIndex > startIndex path).
+// body: MUDCRAB (bssystem/EntryDB_246130.cpp)
 extern "C" void sub_14051f2b0(Struct_14051f2b0_self* self /* src: GUESS (medium) */,
                               unsigned int endIndex /* src: GUESS (medium) */,
                               unsigned int startIndex /* src: GUESS (medium) */) {
-    if (endIndex > startIndex) {
-        char* slotTable = (char*)&self->unk130;  // src: GUESS (medium)
-        unsigned int slotIndex = self->unk1F0;  // src: GUESS (medium)
-        u64 initialOffset = 3ULL * slotIndex;  // src: GUESS (low)
-        unsigned int remaining = endIndex - startIndex;  // src: GUESS (medium)
-        if (endIndex != startIndex) {
-            do {
-                --remaining;
-                unsigned char haveNode = 0;  // src: GUESS (medium)
-                unsigned long long detachedHead = 0;  // src: GUESS (medium)
-                unsigned long long detachedNext = 0;  // src: GUESS (low)
-                slotIndex = (slotIndex + 1) & 7;
-                Struct_14051f2b0_slot* slot = ARRAY_ELEMENT(Struct_14051f2b0_slot, slotTable, slotIndex);  // src: GUESS (medium)
-                // Take the per-slot spin lock.
-                if (_InterlockedCompareExchange((volatile long*)slot, 1, 0)) {
-                    do
-                        Sleep(0);
-                    while (_InterlockedCompareExchange((volatile long*)slot, 1, 0));
-                }
-                u64 offset = initialOffset;  // src: GUESS (low)
-                _mm_mfence();
-                unsigned long long* slotListHead = &slot->unk08;  // src: GUESS (medium)
-                // Detach the list head from this slot when it is non-empty.
-                if (slot->unk08) {
-                    detachedNext = (unsigned long long)slot->unk10;
-                    detachedHead = slot->unk08;
-                    slot->unk10 = slotListHead;
-                    haveNode = 1;
-                    *slotListHead = 0;
-                }
-                // Release the slot lock.
-                *(volatile unsigned int*)&slot->unk00 = 0;
-                _mm_mfence();
-                // Hand the detached node to the slot at the saved offset.
-                if (haveNode && detachedHead) {
-                    while (_InterlockedCompareExchange((volatile long*)&((Struct_14051f2b0_slotTable*)(&((unsigned long long*)slotTable)[offset]))->unk00, 1, 0))
-                        Sleep(0);
-                    _mm_mfence();
-                    **(unsigned long long**)&((Struct_14051f2b0_slotTable*)(&((unsigned long long*)slotTable)[offset]))->unk10 = detachedHead;
-                    *(unsigned long long*)&((Struct_14051f2b0_slotTable*)(&((unsigned long long*)slotTable)[offset]))->unk10 = detachedNext;
-                    *(volatile unsigned int*)&((Struct_14051f2b0_slotTable*)(&((unsigned long long*)slotTable)[offset]))->unk00 = 0;
-                    _mm_mfence();
-                }
-            } while (remaining);
-        }
-    }
+    ((MergeQueueRing*)((char*)self + 0x130))->Merge(endIndex, startIndex);
 }

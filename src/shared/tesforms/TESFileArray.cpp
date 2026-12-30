@@ -415,19 +415,14 @@ unsigned char TESFileArray::GetIndexOf(s64 needle /* src: GUESS (medium) */) {
 // sub_1401e2690  name: TESFileArray::IndexInArray  // src: GUESS (confidence: medium) (linear search of a form's source file array for a file; callers compare result with count)
 // sub_1401e2690 -- linear search of a pointer array {data (+0), count u32 (+8)} for `key`; returns the index of
 // the first match, or the count when absent (0 for an empty array).
+// body: MUDCRAB (leaves/FieldQueries.cpp)
 unsigned TESFileArray::IndexInArray_e2690(TESFile* key /* src: GUESS (medium) */) {
     SKD_FN(1401e2690);
     Struct_1401e2690_arr* arr /* src: GUESS (medium) */ = (Struct_1401e2690_arr*)this;
-    unsigned count = arr->numElements;  // src: GUESS (high) element count at +8
     unsigned i = 0;  // src: GUESS (high) loop index
-    if (count == 0)
-        return 0;
-    void** data = (void**)arr->unk00;  // src: GUESS (high) element array at +0
-    do {
-        if (data[i] == key)
-            return i;
+    while (i < arr->numElements && ((void**)arr->unk00)[i] != key) {
         ++i;
-    } while (i < count);
+    }
     return i;
 }
 

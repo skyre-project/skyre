@@ -180,27 +180,36 @@ char ImageSpaceEffectMap::UpdateParams() {
     return 1;
 }
 
+namespace {
+// NiTPrimitiveArray<ImageSpaceEffectParam*>::SetAt, inlined by the effects' destructors
+inline void SetEffectParam(clib::NiTArray<ImageSpaceEffectParam*>& params, unsigned int index, ImageSpaceEffectParam* param) {
+    if (index >= params.freeIdx) {
+        params.freeIdx = (unsigned short)(index + 1);
+        if (param)
+            ++params.size;
+    } else if (params.data[index]) {
+        if (!param)
+            --params.size;
+    } else if (param) {
+        ++params.size;
+    }
+    params.data[index] = param;
+}
 // sub_141585150  name: ImageSpaceEffectMap::~ImageSpaceEffectMap  // src: FNV_XBOX_PDB (vtable slot 0x0 of ImageSpaceEffectMap, by order between named slots)
 // ImageSpaceEffectMap teardown: reset vptr, release owned object, optional delete (size 0x90) when a2&1.
+}
+
+// body: MUDCRAB (bsshader/ImageSpaceEffectMap_1585150.cpp)
 ImageSpaceEffectMap* ImageSpaceEffectMap::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(141585150);
-    ImageSpaceEffectMap* base = this;  // src: GUESS (high) byte-offset view of the object
-    *(void**)base = ImageSpaceEffectMap_vftable;  // reset vptr to this class's vtable
-    Struct_14153d860* holder = (Struct_14153d860*)this->effectParams.data;  // src: GUESS (low) holder of an owned pointer
-    void** owned = (void**)holder->unk00;  // src: GUESS (low) owned object
-    if (owned) {
-        ((PolymorphicObject*)owned)->DeletingDtor(1);
-        Struct_14153d860* holderNow = (Struct_14153d860*)this->effectParams.data;  // src: GUESS (low) same holder, re-read after the call
-        if (this->effectParams.freeIdx) {
-            if (holderNow->unk00)
-                --*(short*)&this->effectParams.size;
-        } else {
-            this->effectParams.freeIdx = 1;
-        }
-        holderNow->unk00 = 0;
+    *(void**)this = ImageSpaceEffectMap_vftable;
+    ImageSpaceEffectParam* first = this->effectParams.data[0];
+    if (first) {
+        ((PolymorphicObject*)first)->DeletingDtor(1);
+        SetEffectParam(this->effectParams, 0, nullptr);
     }
-    base->ImageSpaceEffect::Destruct();  // src: GUESS (low) ImageSpaceEffect teardown of the base part
+    this->ImageSpaceEffect::Destruct();
     if (flags & 1)
-        operator_delete_sized(base, 0x90);  // deleting dtor path, size 0x90
-    return base;  // src: GUESS (low)
+        operator_delete_sized(this, 0x90);
+    return this;
 }

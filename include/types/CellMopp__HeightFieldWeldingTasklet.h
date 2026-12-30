@@ -34,7 +34,7 @@ struct CellMopp__HeightFieldWeldingTasklet : public BSWin32TaskletData {
     void* moppShape;                          // 28  // src: GUESS (confidence: medium) (welding info is computed for its child shape, then it is released)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void ReleaseRef();                       // sub_1403fb2f0
+    __declspec(noinline) void ReleaseRef() throw(...);                       // sub_1403fb2f0
     SKD_METHOD void Destruct();                         // sub_1403fb420
     SKD_METHOD CellMopp__HeightFieldWeldingTasklet* Destruct_1403fb730(char deleteFlags /* src: GUESS (medium) */); // sub_1403fb730
 };

@@ -7,6 +7,7 @@ extern "C" void NiPointer_Release_9adc0(void* p);  // 14019adc0
 extern "C" long long sub_1406c29a0(void* listHead, char a2);
 extern "C" void Free_e3eb0(void* unused, void* p);  // 140ce3eb0
 
+// body: MUDCRAB (bscore/BSTObjectArena_6bd7e0.cpp)
 extern "C" void sub_1406bd7e0(Struct_1406c29a0* self, unsigned char freeNodes /* src: GUESS (medium) */) {
     if (self->unk30) {
         do {
@@ -15,7 +16,8 @@ extern "C" void sub_1406bd7e0(Struct_1406c29a0* self, unsigned char freeNodes /*
             self->unk28 += 8;
             if ((unsigned long long)self->unk28 >= (unsigned long long)(head + 0x80))
                 sub_1406c29a0(self, freeNodes);
-        } while ((self->unk30)-- != 1);
+            --*(unsigned int*)&self->unk30;
+        } while (self->unk30 != 0);
     }
     Struct_140218000* node = (Struct_140218000*)self->unk00;  // src: GUESS (low)
     if (node) {

@@ -33,7 +33,7 @@ struct bhkCharProxyController {
     // virtual functions in retail slot order (implicit vtable pointer at 00)
     virtual ~bhkCharProxyController();           // slot 000
     virtual SKD_METHOD void processConstraintsCallback(void* /*proxy*/, void* manifold, char* solverInput); // slot 001  sub_1410976a0
-    virtual SKD_METHOD long long contactPointAddedCallback(hkpCharacterProxy* proxy /* src: GUESS (high) */, char* eventData /* src: GUESS (low) */); // slot 002  sub_1410980a0
+    virtual SKD_METHOD void contactPointAddedCallback(hkpCharacterProxy* proxy /* src: GUESS (high) */, char* eventData /* src: GUESS (low) */); // slot 002  sub_1410980a0
     virtual void contactPointRemovedCallback(hkpCharacterProxy* proxy, void* point); // slot 003
     virtual SKD_METHOD unsigned long long characterInteractionCallback(hkpCharacterProxy* proxy, hkpCharacterProxy* otherProxy, void* contact /* src: GUESS (high) */); // slot 004  sub_1410981a0
     virtual void objectInteractionCallback(hkpCharacterProxy* proxy, void* input, void* output); // slot 005

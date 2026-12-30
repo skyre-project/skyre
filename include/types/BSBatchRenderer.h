@@ -47,7 +47,7 @@ struct BSBatchRenderer {
     void* unk100;                             // 100
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSBatchRenderer* Construct(int passType /* src: GUESS (medium) */);           // sub_14155e1c0
+    __declspec(noinline) BSBatchRenderer* Construct(int passType /* src: GUESS (medium) */) throw(...);           // sub_14155e1c0
     SKD_METHOD void Destruct();                         // sub_14155eaf0
     SKD_METHOD void ClearCache();                       // sub_14155ec70
     SKD_METHOD char TryLookupRenderPass(uint32_t* keyPtr /* src: GUESS (medium) */, void* ctx /* src: GUESS (low) */, void* extra /* src: GUESS (low) */); // sub_14155fc90

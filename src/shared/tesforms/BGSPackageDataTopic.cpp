@@ -95,12 +95,11 @@ bool BGSPackageDataTopic::Compare(BGSPackageDataTopic* apCompare /* name src: FO
 // sub_140454500: validity test on a (kind, value) pair: kind 0 -> value non-null, kind 1 -> value < 0x67.
 // retwiden.py: returns a zero-extended 32-bit value like retail (it sets the whole eax on every return path and this is a
 // virtual: its callers may test eax). The value in al is unchanged.
-unsigned int BGSPackageDataTopic::Validate() {
+// body: MUDCRAB (leaves/EntryChecks.cpp)
+bool BGSPackageDataTopic::Validate() {
     SKD_FN(140454500);
     int kind = *(int*)&this->data;  // src: GUESS (medium)
-    if (kind == 0) return (unsigned int)(unsigned char)(*(long long*)&this->data[8] != 0);
-    if (kind != 1 || *(int*)&this->data[8] >= 0x67) return 0;
-    return 1;
+    return (kind == 0 && *(long long*)&this->data[8] != 0) || (kind == 1 && *(int*)&this->data[8] < 0x67);
 }
 
 // sub_140454550  name: BGSPackageDataTopic::LoadPackage  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x2 of IPackageData; the name our header has for it from CommonLib; LE: Load)

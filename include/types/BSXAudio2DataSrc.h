@@ -66,7 +66,7 @@ struct BSXAudio2DataSrc : public BSAudioDataSrc {
     SKD_METHOD void GetLoopRange(unsigned* outLoopStart /* src: GUESS (medium) */, unsigned* outLoopEnd /* src: GUESS (medium) */); // sub_140cdc0f0
     SKD_METHOD uint32_t GetTotalSamples();              // sub_140cdc1b0
     SKD_METHOD uint32_t GetPlayBegin();                 // sub_140cdc210
-    SKD_METHOD bool StartReadFromStream(uint32_t* outInfo /* src: GUESS (low) */); // sub_140cdc2e0
+    __declspec(noinline) bool StartReadFromStream(uint32_t* outInfo /* src: GUESS (low) */) throw(...); // sub_140cdc2e0
     SKD_METHOD bool DoFinishAsyncOpen();                // sub_140cdbd80
     SKD_METHOD uint32_t SamplesToMilliseconds(uint32_t value /* src: GUESS (low) */); // sub_140cdc240
     SKD_METHOD uint32_t MillisecondsToSamples(uint32_t sampleRate /* src: GUESS (medium) */); // sub_140cdc280

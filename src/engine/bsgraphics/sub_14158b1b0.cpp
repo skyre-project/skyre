@@ -31,27 +31,17 @@ struct Pair16 {
 };
 }
 
+// body: MUDCRAB (bsshader/Rendering_158b1b0.cpp)
 extern "C" void sub_14158b1b0(BSImagespaceShaderISCompositeLensFlare* self /* src: GUESS (medium) */, void* src /* src: GUESS (high) */) {
-    long long* slot;  // src: GUESS (medium)
-    long long* slotHandle;  // src: GUESS (low)
     if (self->isComputeShader)
         return;
     self->FindShaderPair(0, 0, 0);
-    slotHandle = sub_1410104f0(BSGraphics_gRenderer, (void*)4, &slot, 2);
-    if (!slot)
-        goto fail;  // src: GUESS (low)
-    if (src) {
-        *(Pair16*)slot = *(Pair16*)src;
-        goto done;  // src: GUESS (low)
-    }
-    slot[0] = 0;
-    ((Struct_14158b1b0_slot*)slot)->unk08 = 0;
-fail:
-    *_errno() = 0x16;
-    _invalid_parameter_noinfo();
-done:
-    if (*slotHandle)
-        ((void (*)(void*, long long, int))(*(ID3D11DeviceContext_vtbl**)BSGraphics_pContext)->Unmap)(BSGraphics_pContext, *slotHandle, 0);
-    ((void (*)(void*, int, int, long long*))(*(ID3D11DeviceContext_vtbl**)BSGraphics_pContext)->VSSetConstantBuffers)(BSGraphics_pContext, 2, 1, slotHandle);
-    ((void (*)(void*, int, int, long long*))(*(ID3D11DeviceContext_vtbl**)BSGraphics_pContext)->PSSetConstantBuffers)(BSGraphics_pContext, 2, 1, slotHandle);
+    void* slot;
+    long long* buffer = sub_1410104f0(BSGraphics_gRenderer, (void*)4, &slot, 2);
+    // a null source zeroes the slot and reports an invalid argument
+    memcpy_s(slot, 0x10, src, 0x10);
+    if (*buffer)
+        ((void (*)(void*, long long, int))(*(ID3D11DeviceContext_vtbl**)BSGraphics_pContext)->Unmap)(BSGraphics_pContext, *buffer, 0);
+    ((void (*)(void*, int, int, long long*))(*(ID3D11DeviceContext_vtbl**)BSGraphics_pContext)->VSSetConstantBuffers)(BSGraphics_pContext, 2, 1, buffer);
+    ((void (*)(void*, int, int, long long*))(*(ID3D11DeviceContext_vtbl**)BSGraphics_pContext)->PSSetConstantBuffers)(BSGraphics_pContext, 2, 1, buffer);
 }

@@ -642,32 +642,26 @@ char BSShaderProperty::ProcessFadingLODFeature(float value /* src: GUESS (medium
 // sub_1414e8480  name: BSShaderProperty::ProcessFadingLODFeature  // src: FO4_PDB (?ProcessFadingLODFeature@BSShaderProperty@@KA_NMMMMAEAMAEAH@Z, matched within its source file (tools: small pool), confidence: medium: score 14.3, gap 4.5)
 // sub_1414e8480: range-clamped interpolation factor and boundary crossing check
 // static
+// body: MUDCRAB (bsshader/BSShaderProperty_14e8480.cpp)
 bool BSShaderProperty::ProcessFadingLODFeature_1414e8480(float value /* src: GUESS (low) */, float previousValue /* src: GUESS (low) */, float rangeStart /* src: GUESS (low) */, float rangeEnd /* src: GUESS (low) */, float* outFactor /* src: GUESS (medium) */, uint32_t* outFlag /* src: GUESS (low) */) {
     SKD_FN(1414e8480);
+    bool visible = true;
     if (value > rangeEnd) {
-        if (previousValue <= rangeEnd) {
+        if (!(previousValue > rangeEnd)) {
             *outFlag = 0x7FFFFFFFu;
         }
-        return false;
-    }
-
-    if (value > rangeStart) {
-        float factor = (value - rangeEnd) / (rangeStart - rangeEnd);  // src: GUESS (low)
-        if (factor <= 0.0f) {
-            factor = 0.0f;
-        }
-        if (factor >= 1.0f) {
-            factor = 1.0f;
-        }
-        *outFactor = factor;
+        visible = false;
+    } else if (value > rangeStart) {
+        const float factor = (value - rangeEnd) / (rangeStart - rangeEnd);  // src: GUESS (low)
+        const float low = factor > 0.0f ? factor : 0.0f;
+        *outFactor = low < 1.0f ? low : 1.0f;
         if (previousValue > rangeEnd) {
             *outFlag = 0x7FFFFFFFu;
         }
-        return true;
+    } else {
+        *outFactor = 1.0f;
     }
-
-    *outFactor = 1.0f;
-    return true;
+    return visible;
 }
 
 // sub_1414e77b0  name: BSShaderProperty::SetLightState  // src: COMMONLIB (vtable slot 0x29: void SetLightState(std::int32_t lightIndex) override)

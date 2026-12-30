@@ -704,6 +704,12 @@ void BSGraphics::CreateRasterStateObjects() {
             }
             for (unsigned c = 0; c < 12; ++c) {  // src: GUESS (low) (index of the third table dimension)
                 switch (c) {
+                case 6:
+                case 8:
+                case 10:
+                    d.bias = -1;
+                    d.fbias = -0.65f;
+                    break;
                 case 0:
                 case 7:
                 case 9:
@@ -711,14 +717,14 @@ void BSGraphics::CreateRasterStateObjects() {
                     d.bias = 0;
                     d.fbias = 0.0f;
                     break;
+                case 2:
+                    d.bias = -9;
+                    d.fbias = -1.2f;
+                    break;
                 case 1:
                 case 3:
                     d.bias = -3;
                     d.fbias = -0.4f;
-                    break;
-                case 2:
-                    d.bias = -9;
-                    d.fbias = -1.2f;
                     break;
                 case 4:
                     d.bias = 3;
@@ -727,12 +733,6 @@ void BSGraphics::CreateRasterStateObjects() {
                 case 5:
                     d.bias = 6;
                     d.fbias = 0.8f;
-                    break;
-                case 6:
-                case 8:
-                case 10:
-                    d.bias = -1;
-                    d.fbias = -0.65f;
                     break;
                 default:
                     BOOTH_ASSERT_FAIL();

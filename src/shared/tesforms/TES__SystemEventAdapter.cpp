@@ -28,13 +28,16 @@ void** TES__SystemEventAdapter::Destruct_1401abba0() {
 // sub_1401abbf0  name: TES::SystemEventAdapter::ProcessEvent  // src: COMMONLIB (slot 1 of BSTEventSink<BSSystemEvent>; class name from RTTI)
 // sub_1401abbf0: system event 7 sets the adapter's flag, event 8 clears it; other events are ignored. Always "continue".
 // Virtual (slot 1 of TES::SystemEventAdapter, vtable 1417f3e88); runs when the platform layer sends a system event to the TES sink.
+// body: MUDCRAB (leaves/ValueChecks.cpp)
 int TES__SystemEventAdapter::ProcessEvent_1401abbf0(const BSSystemEvent* event, void* source) {
     SKD_FN(1401abbf0);
-    if (event->unk10 == kSystemEventSetFlag) {
+    switch (event->unk10) {
+    case kSystemEventSetFlag:
         this->unk08 = 1;
-        return kContinue;
-    }
-    if (event->unk10 == kSystemEventClearFlag)
+        break;
+    case kSystemEventClearFlag:
         this->unk08 = 0;
+        break;
+    }
     return kContinue;
 }

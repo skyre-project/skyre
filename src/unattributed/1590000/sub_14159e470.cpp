@@ -19,9 +19,12 @@ struct Struct_14159e470_self {
 static_assert(sizeof(Struct_14159e470_self) == 0xF8, "Struct_14159e470_self layout");
 }
 typedef void (*Cb_14159e470)(int);
+// body: MUDCRAB (bsinput/BSWin32SystemUtility_159e470.cpp)
 extern "C" void sub_14159e470(Struct_14159e470_self* self, const Struct_14159e470_flag* flag /* src: GUESS (medium) */) {
-    unsigned char flagValue = (const unsigned char)flag->unk00;  // src: GUESS (medium)
+    int state = 3;
+    if ((const unsigned char)flag->unk00)
+        state = 2;
     Cb_14159e470 cb = (Cb_14159e470)self->unkF0;  // src: GUESS (medium)
     if (cb)
-        cb(flagValue ? 2 : 3);
+        cb(state);
 }

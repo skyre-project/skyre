@@ -1,6 +1,7 @@
 // name: BSGraphics::Renderer::UpdateStateBlock  // src: GUESS (confidence: low) (guarded by a flag byte, copies a 0x110-byte record into a fresh allocation, then dispatches vtable c)
 // sub_14158aa70: cloned from sub_14158aea0 (same instruction shape; address references re-pointed by shapeclone.py)
 // Copies a 0x110-byte record into a fresh allocation, then dispatches two vtable calls on the global object.
+#include <string.h>  // memcpy_s
 #include "d3d11_slots.h"
 #include "types/BSShader.h"
 #include "types/BSImagespaceShaderISDownsampleIgnoreBrightest.h"
@@ -22,45 +23,17 @@ struct Oword {
 };
 }
 
+// body: MUDCRAB (bsshader/ImagespaceShader158aa70.cpp)
 extern "C" void sub_14158aa70(BSImagespaceShaderISDownsampleIgnoreBrightest* self /* src: GUESS (medium) */, Oword* src /* src: GUESS (medium) */) {
-    if (self->isComputeShader)  // early out when isComputeShader (0x1A1) is set
+    if (self->isComputeShader)
         return;
     self->FindShaderPair(0, 0, 0);
-    Opaque_14158aa70_block* block;  // src: GUESS (low)
-    long long* slot = sub_1410104f0(BSGraphics_gRenderer, (void*)0x44, &block, 2);  // src: GUESS (low)
-    Oword* dst = (Oword*)block;  // src: GUESS (medium)
-    if (!block)
-        goto L8;
-    if (!src) {
-        crt_memset(block, 0, 0x110);
-        goto L8;
-    }
-    {
-        s64 remaining = 2;  // src: GUESS (medium)
-        Oword chunk;  // src: GUESS (medium)
-        do {
-            dst += 8;
-            chunk = *src;
-            src += 8;
-            dst[-8] = chunk;
-            dst[-7] = src[-7];
-            dst[-6] = src[-6];
-            dst[-5] = src[-5];
-            dst[-4] = src[-4];
-            dst[-3] = src[-3];
-            dst[-2] = src[-2];
-            dst[-1] = src[-1];
-            --remaining;
-        } while (remaining);
-        *dst = *src;
-        goto L9;
-    }
-L8:
-    *_errno() = 0x16;
-    _invalid_parameter_noinfo();
-L9:
-    if (*slot)
-        ((void (*)(void*, long long, int))(*(ID3D11DeviceContext_vtbl**)BSGraphics_pContext)->Unmap)(BSGraphics_pContext, *slot, 0);
-    ((void (*)(void*, unsigned, unsigned, long long*))(*(ID3D11DeviceContext_vtbl**)BSGraphics_pContext)->VSSetConstantBuffers)(BSGraphics_pContext, 2, 1, slot);
-    ((void (*)(void*, unsigned, unsigned, long long*))(*(ID3D11DeviceContext_vtbl**)BSGraphics_pContext)->PSSetConstantBuffers)(BSGraphics_pContext, 2, 1, slot);
+    void* slot;
+    long long* buffer = sub_1410104f0(BSGraphics_gRenderer, (void*)0x44, &slot, 2);
+    // a null source zeroes the slot and reports an invalid argument
+    memcpy_s(slot, 0x110, src, 0x110);
+    if (*buffer)
+        ((void (*)(void*, long long, int))(*(ID3D11DeviceContext_vtbl**)BSGraphics_pContext)->Unmap)(BSGraphics_pContext, *buffer, 0);
+    ((void (*)(void*, int, int, long long*))(*(ID3D11DeviceContext_vtbl**)BSGraphics_pContext)->VSSetConstantBuffers)(BSGraphics_pContext, 2, 1, buffer);
+    ((void (*)(void*, int, int, long long*))(*(ID3D11DeviceContext_vtbl**)BSGraphics_pContext)->PSSetConstantBuffers)(BSGraphics_pContext, 2, 1, buffer);
 }

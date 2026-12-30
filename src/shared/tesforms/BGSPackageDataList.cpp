@@ -809,24 +809,17 @@ char BGSPackageDataList::GetUIDForData(__int64 needle /* src: GUESS (low) */) {
 
 // sub_14044c460  name: BGSPackageDataList::QUsesCurrLoc  // src: FO4_PDB (order: between 14044bcd0 and 14044ce20; same size, bytes alike, no other candidate close, 1 direct neighbour paired; FO4 size 91, here 91)
 // sub_14044c460 -- call virtual (vtbl+0x60) on every non-null element of a u16-counted pointer array; return true if any returned true.
+// body: MUDCRAB (skyrim/ai/BGSPackageDataList_44c460.cpp)
 bool BGSPackageDataList::QUsesCurrLoc() {
     SKD_FN(14044c460);
     Struct_14044c460_self* self = (Struct_14044c460_self*)this;
     bool anyTrue = false;  // src: GUESS (medium) set when any element's vtbl+0x60 call returns true
-    unsigned long long index = 0;  // src: GUESS (medium) loop index over the element array
-    if ((unsigned short)0 < self->dataSize) {
-        do {
-            IPackageData* element = (IPackageData*)((((char**)self->data))[index]);  // src: GUESS (medium) array element at current index [retyped element -> BGSPackageDataTargetSelector: GUESS (confidence: medium), read off the code]
-            if (element) {
-                if (element->QIsCurrLoc()) {
-                    // Returning true early-exits the loop by pushing the index to the count.
-                    index = self->dataSize;
-                    anyTrue = true;
-                }
-            }
-            unsigned nextIndex = (unsigned)index + 1;  // src: GUESS (low) advanced index
-            index = nextIndex;
-        } while (index < self->dataSize);
+    for (unsigned int index = 0; index < self->dataSize; ++index) {
+        IPackageData* element = (IPackageData*)((((char**)self->data))[index]);  // src: GUESS (medium) array element at current index [retyped element -> BGSPackageDataTargetSelector: GUESS (confidence: medium), read off the code]
+        if (element && element->QIsCurrLoc()) {
+            index = self->dataSize;
+            anyTrue = true;
+        }
     }
     return anyTrue;  // src: GUESS (low)
 }

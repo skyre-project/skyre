@@ -8,7 +8,7 @@
 #include "mem_tag_ref_rwlock_guards.h"
 #include "global_names.h"  // global names
 struct BGSMoviePlayer;
-extern "C" long long MoviePlayer_Stop(BGSMoviePlayer*);  // 1411b3e80
+extern "C" void MoviePlayer_Stop(BGSMoviePlayer*);  // 1411b3e80
 extern "C" char DAT_141abb2d8[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 struct MoviePlaybackEntry;

@@ -18,36 +18,39 @@ static_assert(sizeof(Struct_140522720_self) == 0x810, "Struct_140522720_self lay
 // Opaque_140522720_item: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140522720_item;
 
-extern "C" int sub_140522720(Struct_140522720_self* self /* src: GUESS (medium) */, Opaque_140522720_item* item /* src: GUESS (medium) */) {
-    volatile long* pWrite = (volatile long*)&self->unk80C;
-    volatile long* pRead = (volatile long*)&self->unk804;
-    volatile long* pCommit = (volatile long*)&self->unk808;
-    void** slots = (void**)self;
-
-    long i = *pWrite;
-    long res;
-    for (;;) {
-        while ((uint8_t)((uint8_t)*pRead ^ (uint8_t)(i + 1)) == 0) {
-            Sleep(0);
-            i = *pWrite;
+namespace {
+// Ring_140522720: a lock-free ring of 256 entries; the counters are moved by other threads
+struct Ring_140522720 {
+    // adds an entry; waits while the ring is full
+    void Push(Opaque_140522720_item* entry) {
+        long write = writeClaim;
+        for (;;) {
+            if (((write + 1) & 0xff) == (readComplete & 0xff)) {
+                Sleep(0);
+                write = writeClaim;
+            } else if (_InterlockedCompareExchange(&writeClaim, write + 1, write) == write) {  // claims the slot against other writers
+                break;
+            } else {
+                write = writeClaim;
+            }
         }
-        res = _InterlockedCompareExchange(pWrite, i + 1, i);
-        if (res == i)
-            break;
-        i = *pWrite;
+        slots[write & 0xff] = entry;
+        long complete = writeComplete;
+        while (slots[complete & 0xff] && writeComplete != writeClaim) {
+            if (_InterlockedCompareExchange(&writeComplete, complete + 1, complete) != complete)  // only one thread passes each slot
+                break;
+            complete = writeComplete;
+        }
     }
+    Opaque_140522720_item* slots[256];  // 000
+    volatile long readClaim;            // 800
+    volatile long readComplete;         // 804
+    volatile long writeComplete;        // 808
+    volatile long writeClaim;           // 80C
+};
+}
 
-    slots[(uint8_t)i] = item;
-
-    long j = *pCommit;
-    while (slots[(uint8_t)j] != nullptr) {
-        if (*pCommit == *pWrite)
-            break;
-        res = _InterlockedCompareExchange(pCommit, j + 1, j);
-        if (res != j)
-            break;
-        j = *pCommit;
-    }
-
-    return res;
+// body: MUDCRAB (bscore/LockFreeRing_522720.cpp)
+extern "C" void sub_140522720(Struct_140522720_self* self /* src: GUESS (medium) */, Opaque_140522720_item* item /* src: GUESS (medium) */) {
+    ((Ring_140522720*)self)->Push(item);
 }

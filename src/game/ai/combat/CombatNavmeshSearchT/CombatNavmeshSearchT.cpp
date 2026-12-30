@@ -1912,6 +1912,29 @@ float* CombatNavmeshSearchT::AddNode(char* target /* src: GUESS (medium) */, Str
     return result;
 }
 
+namespace {
+// one step of a search: searches unless an earlier step failed; true while there is a path that is still of use; __forceinline: a template in the original, one copy for each policy
+static __forceinline bool CombatNavmeshSearch_Advance(CombatNavmeshSearchT* search) {
+    if (search->state != 2) {
+        unsigned char found = 0;
+        search->RebuildPathSegments();
+        if (((CombatPathingRequest*)search->request)->StartSearch((CombatNavmeshSearch*)search)) {
+            found = AStarSearch_BuildPath((CombatNavmeshSearch*)search, (NavmeshPathResult*)&search->nodeArray, (Struct_1404f01e0*)&search->linkArray,
+                                          ((BSPathingRequest*)search->request)->searchParameters.flags & 1);
+            // the goal is out of reach: take the path that comes nearest
+            if (!found && search->alternateGoalNode) {
+                CombatNavmeshSearchT_FlattenHitList((long long)search, (long long)search->alternateGoalNode, (long long)&search->nodeArray, (long long)&search->linkArray);
+                found = 1;
+            }
+        }
+        search->state = (found ^ 1) + 1;
+    }
+    if (!((CombatPathingRequest*)search->request)->FinishSearch((CombatNavmeshSearch*)search))
+        search->state = 2;
+    return search->state != 2;
+}
+}
+
 // sub_14085d610  name: CombatNavmeshSearchT<CombatPathingGoalPolicyFindTargetLocation,CombatPathingSearchPolicyStandard>::Search  // src: LE_MAP (?Search@?$CombatNavmeshSearchT@VCombatPathingGoalPolicyFindTargetLocation@@VCombatPathingSearchPolicyStandard@@@@UAE_NXZ, matched by vtable slot 0x5 of ?$CombatNavmeshSearchT@VCombatPathingGoalPolicyFindTargetLocation@@VCombatPathingSearchPolicyStandard@@)
 // sub_14085d610: per-frame update of a(n) actor/object state machine (state at +0x1e0), returns state != 2
 unsigned int CombatNavmeshSearchT::Search_CombatPathingGoalPolicyFindTargetLocation() {
@@ -2512,34 +2535,10 @@ char* CombatNavmeshSearchT::GetSearchPolicy_CombatPathingGoalPolicyStandard(int 
 
 // sub_14088c2d0  name: CombatNavmeshSearchT<CombatPathingGoalPolicyRetreat,CombatPathingSearchPolicyStandard>::Search  // src: LE_MAP (?Search@?$CombatNavmeshSearchT@VCombatPathingGoalPolicyRetreat@@VCombatPathingSearchPolicyStandard@@@@UAE_NXZ, matched by vtable slot 0x5 of ?$CombatNavmeshSearchT@VCombatPathingGoalPolicyRetreat@@VCombatPathingSearchPolicyStandard@@)
 // sub_14088c2d0: state-machine update on this+0x1e0 driven by vtable calls on this+0x168; returns bool.
-unsigned int CombatNavmeshSearchT::Search_CombatPathingGoalPolicyRetreat() {
+// body: MUDCRAB (skyrim/ai/combat/CombatNavmeshSearchT_88c2d0.cpp)
+bool CombatNavmeshSearchT::Search_CombatPathingGoalPolicyRetreat() {
     SKD_FN(14088c2d0);
-    CombatNavmeshSearchT* self = this;
-    // state +0x1e0: 2 = search finished; other values = search running/pending.
-    char* searchDriver;  // src: GUESS (low)
-    unsigned char handled;  // src: GUESS (medium)
-    if ((int)self->state != 2) {
-        handled = 0;
-        this->RebuildPathSegments();
-        searchDriver = (char*)self->request;
-        if ((*(unsigned char (**)(void*, long long))(*(char**)searchDriver + 0x40))(searchDriver, (long long)this)) {
-            handled = AStarSearch_BuildPath((CombatNavmeshSearch*)this, (NavmeshPathResult*)((long long)this + 0x170), (Struct_1404f01e0*)((long long)this + 0x190),
-                                    ((Struct_14088c2d0_unk168*)self->request)->unkBA & 1);
-            if (!handled) {
-                CombatNavmeshSearchCandidate* pending = (CombatNavmeshSearchCandidate*)self->alternateGoalNode;  // src: GUESS (low)
-                if (pending) {
-                    CombatNavmeshSearchT_FlattenHitList((long long)this, (long long)pending, (long long)this + 0x170, (long long)this + 0x190);
-                    handled = 1;
-                }
-            }
-        }
-        self->state = (handled ^ 1) + 1;
-    }
-    searchDriver = (char*)self->request;
-    if ((*(unsigned char (**)(void*, long long))(*(char**)searchDriver + 0x48))(searchDriver, (long long)this))
-        return (unsigned int)(bool)((int)self->state != 2);
-    self->state = 2;
-    return (unsigned int)(bool)(false);
+    return CombatNavmeshSearch_Advance(this);
 }
 
 // sub_14088c3c0  name: CombatNavmeshSearchT<CombatPathingGoalPolicyStandard,CombatPathingSearchPolicyStandard>::Search  // src: LE_MAP (by vtable slot, confidence: high: slot 0x5 of CombatNavmeshSearch; the LE vtable of the class has the same number of slots and this function there; 10 of 10 other sourced functions in this slot have the name)
@@ -2668,30 +2667,10 @@ char* CombatNavmeshSearchT::AddNode(char* target /* src: GUESS (medium) */, Stru
 
 // sub_14088fa70  name: CombatNavmeshSearchT<CombatPathingGoalPolicyFindAttackLocation,CombatPathingSearchPolicyStandard>::Search  // src: LE_MAP (?Search@?$CombatNavmeshSearchT@VCombatPathingGoalPolicyFindAttackLocation@@VCombatPathingSearchPolicyStandard@@@@UAE_NXZ, matched by vtable slot 0x5 of ?$CombatNavmeshSearchT@VCombatPathingGoalPolicyFindAttackLocation@@VCombatPathingSearchPolicyStandard@@)
 // sub_14088fa70: state-machine update on object (+0x1e0 state word); returns bool.
-unsigned int CombatNavmeshSearchT::Search_CombatPathingGoalPolicyFindAttackLocation() {
+// body: MUDCRAB (skyrim/ai/combat/CombatNavmeshSearchT_88c2d0.cpp)
+bool CombatNavmeshSearchT::Search_CombatPathingGoalPolicyFindAttackLocation() {
     SKD_FN(14088fa70);
-    unsigned char handled;  // src: GUESS (medium) (set by sub_1404e8bd0 result, then state derived from it)
-    if ((int)this->state != 2) {
-        handled = 0;
-        this->RebuildPathSegments();
-        if (((CombatPathingRequest*)this->request)->StartSearch((CombatNavmeshSearch*)this)) {  // class: GUESS (confidence: medium) (read, not recorded)
-            handled = AStarSearch_BuildPath((CombatNavmeshSearch*)this, (NavmeshPathResult*)&this->nodeArray, (Struct_1404f01e0*)&this->linkArray, (unsigned char)(*(char*)&((BSPathingRequest*)this->request)->searchParameters.flags & 1));
-            if (!handled) {
-                CombatNavmeshSearchCandidate* target = (CombatNavmeshSearchCandidate*)this->alternateGoalNode;  // src: GUESS (low) (pointer read at +0x1d0, then passed on)
-                if (target) {
-                    CombatNavmeshSearchT_FlattenHitList((long long)this, (long long)target, (long long)(&this->nodeArray), (long long)(&this->linkArray));
-                    handled = 1;
-                }
-            }
-        }
-        // state 2 = step did not handle the search (done); 1 = handled, still searching
-        this->state = (handled ^ 1) + 1;
-    }
-    if (((CombatPathingRequest*)this->request)->FinishSearch((CombatNavmeshSearch*)this)) {  // class: GUESS (confidence: medium) (read, not recorded)
-        return (unsigned int)(bool)((int)this->state != 2);
-    }
-    this->state = 2;
-    return (unsigned int)(bool)(false);
+    return CombatNavmeshSearch_Advance(this);
 }
 
 // sub_14088fb60  name: CombatNavmeshSearchT<CombatPathingGoalPolicyFindAttackLocation,CombatPathingSearchPolicyStandard>::GetGoalPolicy  // src: LE_MAP (?GetGoalPolicy@?$CombatNavmeshSearchT@VCombatPathingGoalPolicyFindAttackLocation@@VCombatPathingSearchPolicyStandard@@@@UAEPAVCombatPathingGoalPolicy@@I@Z, matched by vtable slot 0x6 of ?$CombatNavmeshSearchT@VCombatPathingGoalPolicyFindAttackLocation@@VCombatPathingSearchPolicyStandard@@)
@@ -3096,32 +3075,10 @@ void* CombatNavmeshSearchT::AddNode(unsigned short* srcRef /* src: GUESS (medium
 
 // sub_140895550  name: CombatNavmeshSearchT<CombatPathingGoalPolicyFlankDistant,CombatPathingSearchPolicyStandard>::Search  // src: LE_MAP (?Search@?$CombatNavmeshSearchT@VCombatPathingGoalPolicyFlankDistant@@VCombatPathingSearchPolicyStandard@@@@UAE_NXZ, matched by vtable slot 0x5 of ?$CombatNavmeshSearchT@VCombatPathingGoalPolicyFlankDistant@@VCombatPathingSearchPolicyStandard@@)
 // sub_140895550: state-machine step on this+0x1e0 (2 = done) driven by vtable checks at this+0x168.
-unsigned int CombatNavmeshSearchT::Search_CombatPathingGoalPolicyFlankDistant() {
+// body: MUDCRAB (skyrim/ai/combat/CombatNavmeshSearchT_88c2d0.cpp)
+bool CombatNavmeshSearchT::Search_CombatPathingGoalPolicyFlankDistant() {
     SKD_FN(140895550);
-    unsigned char stepFailed;  // src: GUESS (medium) (set to 0 then 1 on failure paths)
-    if ((int)this->state != 2) {
-        stepFailed = 0;
-        this->RebuildPathSegments();
-        void* stateObj = (void*)this->request;  // src: GUESS (low) (object at this+0x168, vtable-checked)
-        if (((CombatPathingRequest*)stateObj)->StartSearch((CombatNavmeshSearch*)this)) {
-            stepFailed = AStarSearch_BuildPath((CombatNavmeshSearch*)this, (NavmeshPathResult*)&this->nodeArray, (Struct_1404f01e0*)&this->linkArray,
-                                       (unsigned char)(*(unsigned char*)((char*)this->request + 0xBA) & 1));
-            if (!stepFailed) {
-                CombatNavmeshSearchCandidate* handler = (CombatNavmeshSearchCandidate*)this->alternateGoalNode;  // src: GUESS (low) (pointer at this+0x1D0, non-null check)
-                if (handler) {
-                    CombatNavmeshSearchT_FlattenHitList((long long)this, (long long)handler, (long long)(&this->nodeArray), (long long)(&this->linkArray));
-                    stepFailed = 1;
-                }
-            }
-        }
-        this->state = (stepFailed ^ 1) + 1;
-    }
-    CombatPathingRequestGeneric* stateObj2 = (CombatPathingRequestGeneric*)*(void**)&this->request;  // src: GUESS (low) (same object as above, re-read) [retyped stateObj2 -> CombatPathingRequestGeneric: GUESS (confidence: medium), read off the code]
-    if (stateObj2->FinishSearch((CombatNavmeshSearch*)this)) {
-        return (unsigned int)(bool)((int)this->state != 2);
-    }
-    this->state = 2;
-    return (unsigned int)(bool)(false);
+    return CombatNavmeshSearch_Advance(this);
 }
 
 // sub_140895640  name: CombatNavmeshSearchT<CombatPathingGoalPolicyFlankDistant,CombatPathingSearchPolicyStandard>::GetGoalPolicy  // src: LE_MAP (?GetGoalPolicy@?$CombatNavmeshSearchT@VCombatPathingGoalPolicyFlankDistant@@VCombatPathingSearchPolicyStandard@@@@UAEPAVCombatPathingGoalPolicy@@I@Z, matched by vtable slot 0x6 of ?$CombatNavmeshSearchT@VCombatPathingGoalPolicyFlankDistant@@VCombatPathingSearchPolicyStandard@@)
@@ -3720,33 +3677,10 @@ float* CombatNavmeshSearchT::AddNode(unsigned short* srcRecord /* src: GUESS (me
 
 // sub_1408a27a0  name: CombatNavmeshSearchT<CombatPathingGoalPolicyFlee,CombatPathingSearchPolicyStandard>::Search  // src: LE_MAP (?Search@?$CombatNavmeshSearchT@VCombatPathingGoalPolicyFlee@@VCombatPathingSearchPolicyStandard@@@@UAE_NXZ, matched by vtable slot 0x5 of ?$CombatNavmeshSearchT@VCombatPathingGoalPolicyFlee@@VCombatPathingSearchPolicyStandard@@)
 // sub_1408a27a0: state update at this+0x1e0 via vtable calls on this+0x168; returns whether state != 2.
-unsigned int CombatNavmeshSearchT::Search_CombatPathingGoalPolicyFlee() {
+// body: MUDCRAB (skyrim/ai/combat/CombatNavmeshSearchT_88c2d0.cpp)
+bool CombatNavmeshSearchT::Search_CombatPathingGoalPolicyFlee() {
     SKD_FN(1408a27a0);
-    CombatNavmeshSearchT* self = this;  // src: GUESS (medium)
-    unsigned char result;  // src: GUESS (medium)
-    if ((int)self->state != 2) {
-        result = 0;
-        this->RebuildPathSegments();  // RebuildPathSegments
-        void* searchHelper = (void*)self->request;  // src: GUESS (low)
-        if ((*(unsigned char (**)(void*, void*))(*(char**)searchHelper + 0x40))(searchHelper, self)) {
-            result = AStarSearch_BuildPath((CombatNavmeshSearch*)this, (NavmeshPathResult*)((long long)this + 0x170), (Struct_1404f01e0*)((long long)this + 0x190),
-                                   (unsigned char)(((Struct_14088c2d0_unk168*)self->request)->unkBA & 1));  // ProcessNextSearch
-            if (!result) {
-                CombatNavmeshSearchCandidate* pending = (CombatNavmeshSearchCandidate*)self->alternateGoalNode;  // src: GUESS (low)
-                if (pending) {
-                    CombatNavmeshSearchT_FlattenHitList((long long)this, (long long)pending, (long long)this + 0x170, (long long)this + 0x190);  // FlattenHitList
-                    result = 1;
-                }
-            }
-        }
-        self->state = (result ^ 1) + 1;
-    }
-    void* activeHelper = (void*)self->request;  // src: GUESS (low)
-    if ((*(unsigned char (**)(void*, void*))(*(char**)activeHelper + 0x48))(activeHelper, self)) {
-        return (unsigned int)(bool)((int)self->state != 2);
-    }
-    self->state = 2;
-    return 0;
+    return CombatNavmeshSearch_Advance(this);
 }
 
 // sub_1408a2890  name: CombatNavmeshSearchT<CombatPathingGoalPolicyFlee,CombatPathingSearchPolicyStandard>::GetGoalPolicy  // src: LE_MAP (?GetGoalPolicy@?$CombatNavmeshSearchT@VCombatPathingGoalPolicyFlee@@VCombatPathingSearchPolicyStandard@@@@UAEPAVCombatPathingGoalPolicy@@I@Z, matched by vtable slot 0x6 of ?$CombatNavmeshSearchT@VCombatPathingGoalPolicyFlee@@VCombatPathingSearchPolicyStandard@@)
@@ -5083,31 +5017,10 @@ char* CombatNavmeshSearchT::AddNode(Struct_1408ca200* src /* src: GUESS (medium)
 
 // sub_1408ca300  name: CombatNavmeshSearchT<CombatPathingGoalPolicySearchWander,CombatPathingSearchPolicyStandard>::Search  // src: LE_MAP (?Search@?$CombatNavmeshSearchT@VCombatPathingGoalPolicySearchWander@@VCombatPathingSearchPolicyStandard@@@@UAE_NXZ, matched by vtable slot 0x5 of ?$CombatNavmeshSearchT@VCombatPathingGoalPolicySearchWander@@VCombatPathingSearchPolicyStandard@@)
 // sub_1408ca300: state-machine step on object at +0x1e0 state word; returns bool (AL)
-unsigned int CombatNavmeshSearchT::Search_CombatPathingGoalPolicySearchWander() {
+// body: MUDCRAB (skyrim/ai/combat/CombatNavmeshSearchT_88c2d0.cpp)
+bool CombatNavmeshSearchT::Search_CombatPathingGoalPolicySearchWander() {
     SKD_FN(1408ca300);
-    // state word at +0x1e0: 2 = finished; anything else = still running
-    if ((int)this->state != 2) {
-        unsigned char handled = 0;  // src: GUESS (medium) set when the sub-step consumed the update
-        this->RebuildPathSegments();
-        if (((CombatPathingRequest*)(*(void**)&this->request))->StartSearch((CombatNavmeshSearch*)this)) {
-            handled = AStarSearch_BuildPath((CombatNavmeshSearch*)this, (NavmeshPathResult*)&this->nodeArray, (Struct_1404f01e0*)&this->linkArray,
-                                    (unsigned char)(*(unsigned char*)((char*)this->request + 0xba) & 1));
-            if (!handled) {
-                CombatNavmeshSearchCandidate* handler = (CombatNavmeshSearchCandidate*)this->alternateGoalNode;  // src: GUESS (medium) follow-up handler object
-                if (handler) {
-                    CombatNavmeshSearchT_FlattenHitList((long long)this, (long long)handler, (long long)(&this->nodeArray), (long long)(&this->linkArray));
-                    handled = 1;
-                }
-            }
-        }
-        this->state = (int)((handled ^ 1) + 1);
-    }
-    // virtual status check: while it holds, report whether the state is still not terminal
-    if (((CombatPathingRequest*)(*(void**)&this->request))->FinishSearch((CombatNavmeshSearch*)this)) {
-        return (unsigned int)(bool)((int)this->state != 2);
-    }
-    this->state = 2;
-    return (unsigned int)(bool)(false);
+    return CombatNavmeshSearch_Advance(this);
 }
 
 // sub_1408ca3f0  name: CombatNavmeshSearchT<CombatPathingGoalPolicySearchWander,CombatPathingSearchPolicyStandard>::GetGoalPolicy  // src: LE_MAP (?GetGoalPolicy@?$CombatNavmeshSearchT@VCombatPathingGoalPolicySearchWander@@VCombatPathingSearchPolicyStandard@@@@UAEPAVCombatPathingGoalPolicy@@I@Z, matched by vtable slot 0x6 of ?$CombatNavmeshSearchT@VCombatPathingGoalPolicySearchWander@@VCombatPathingSearchPolicyStandard@@)
@@ -5260,30 +5173,10 @@ void* CombatNavmeshSearchT::AddNode(Struct_1408cae80* record /* src: GUESS (medi
 
 // sub_1408cafa0  name: CombatNavmeshSearchT<CombatPathingGoalPolicySearch,CombatPathingSearchPolicyStandard>::Search  // src: LE_MAP (?Search@?$CombatNavmeshSearchT@VCombatPathingGoalPolicySearch@@VCombatPathingSearchPolicyStandard@@@@UAE_NXZ, matched by vtable slot 0x5 of ?$CombatNavmeshSearchT@VCombatPathingGoalPolicySearch@@VCombatPathingSearchPolicyStandard@@)
 // sub_1408cafa0: state update on self (+0x1e0) driven by vtable probes at +0x168
-unsigned int CombatNavmeshSearchT::Search_CombatPathingGoalPolicySearch() {
+// body: MUDCRAB (skyrim/ai/combat/CombatNavmeshSearchT_88c2d0.cpp)
+bool CombatNavmeshSearchT::Search_CombatPathingGoalPolicySearch() {
     SKD_FN(1408cafa0);
-    unsigned char updated;  // src: GUESS (medium) (set from sub_1404e8bd0 result, then reused as flag)
-    if ((int)this->state != 2) {
-        updated = 0;
-        this->RebuildPathSegments();
-        if (((CombatPathingRequest*)(*(void**)&this->request))->StartSearch((CombatNavmeshSearch*)this)) {
-            updated = AStarSearch_BuildPath((CombatNavmeshSearch*)this, (NavmeshPathResult*)(&this->nodeArray), (Struct_1404f01e0*)(&this->linkArray),
-                                    (unsigned char)(*(unsigned char*)&((BSPathingRequest*)this->request)->searchParameters.flags & 1));
-            if (!updated) {
-                CombatNavmeshSearchCandidate* pending = (CombatNavmeshSearchCandidate*)this->alternateGoalNode;  // src: GUESS (medium) (pending work pointer, non-null means work to do)
-                if (pending) {
-                    CombatNavmeshSearchT_FlattenHitList((long long)this, (long long)pending, (long long)(&this->nodeArray), (long long)(&this->linkArray));
-                    updated = 1;
-                }
-            }
-        }
-        this->state = (updated ^ 1) + 1;
-    }
-    if (((CombatPathingRequest*)(*(void**)&this->request))->FinishSearch((CombatNavmeshSearch*)this)) {
-        return (unsigned int)(bool)((int)this->state != 2);
-    }
-    this->state = 2;
-    return 0;
+    return CombatNavmeshSearch_Advance(this);
 }
 
 // sub_1408cb090  name: CombatNavmeshSearchT<CombatPathingGoalPolicySearch,CombatPathingSearchPolicyStandard>::GetGoalPolicy  // src: LE_MAP (?GetGoalPolicy@?$CombatNavmeshSearchT@VCombatPathingGoalPolicySearch@@VCombatPathingSearchPolicyStandard@@@@UAEPAVCombatPathingGoalPolicy@@I@Z, matched by vtable slot 0x6 of ?$CombatNavmeshSearchT@VCombatPathingGoalPolicySearch@@VCombatPathingSearchPolicyStandard@@)

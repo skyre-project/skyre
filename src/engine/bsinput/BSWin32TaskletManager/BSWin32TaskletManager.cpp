@@ -364,17 +364,14 @@ unlock:
 // Task manager: true if value is present in the six-entry int array at +0x60.
 // retwiden.py: returns a zero-extended 32-bit value like retail (it sets the whole eax on every return path and this is a
 // virtual: its callers may test eax). The value in al is unchanged.
-unsigned int BSWin32TaskletManager::IsTaskletThread_140ec54c0(int value /* src: GUESS (high) */) {
+// body: MUDCRAB (leaves/TableQueries.cpp)
+bool BSWin32TaskletManager::IsTaskletThread_140ec54c0(int value /* src: GUESS (high) */) {
     SKD_FN(140ec54c0);
-    unsigned int n = 0;  // src: GUESS (medium)
-    int* p = (int*)&this->threadIDs;  // src: GUESS (medium)
-    do {
-        if (*p == value)
-            return 1;
-        ++n;
-        ++p;
-    } while (n < 6);
-    return 0;
+    for (unsigned int i = 0; i < 6; ++i) {
+        if (((const int*)&this->threadIDs)[i] == value)
+            return true;
+    }
+    return false;
 }
 
 // sub_140ec56e0  name: BSWin32TaskletManager::DestroyTaskGroupData  // src: LE_MAP (by vtable slot, confidence: high: slot 0x8 of BSTaskletManager; the LE vtable of the class has the same number of slots and this function there)

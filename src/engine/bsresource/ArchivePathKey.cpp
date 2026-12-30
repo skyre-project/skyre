@@ -21,75 +21,55 @@ extern "C" void sub_140ce2220(void*);
 // sub_140ed3eb0 -- archive path key ctor: { u32 nameHash; u32 extWord; dirHash... } from a directory string (dirPath, trailing
 // slash stripped, hashed into resultKey+8 via sub_140ce2480 with the lower-case table) and a file-name string (fileName): CRC32 over the
 // stem (up to the final '.') and a packed 4-char little-endian extension word (lower-cased). Returns resultKey.
+// body: MUDCRAB (bssystem/PathID_ed3eb0.cpp)
 char* ArchivePathKey::Construct_140ed3eb0(const char* dirPath /* src: GUESS (high) */, const char* fileName /* src: GUESS (high) */) {
     SKD_FN(140ed3eb0);
     Struct_140ed3eb0_a1* resultKey = (Struct_140ed3eb0_a1*)this;
-    int extWord = 0;  // src: GUESS (high) packed 4-char extension, stored at +4
     *(unsigned long long*)&resultKey->unk00 = 0;
     *(int*)&resultKey->unk08 = 0;
     if (dirPath) {
-        int curCh = *dirPath;  // src: GUESS (low)
-        const char* strEnd = dirPath;  // src: GUESS (low)
-        int prevCh;  // src: GUESS (low)
-        const char* dirEnd;  // src: GUESS (medium) end of directory part
-        if (!*dirPath) {
-            dirEnd = strEnd;
-        } else {
-            do {
-                ++strEnd;
-                prevCh = curCh;
-                curCh = *strEnd;
-            } while (*strEnd);
-            if (prevCh == 0x5c || prevCh == 0x2f) {  // strip one trailing '\' or '/'
-                dirEnd = strEnd - 1;
-                if (strEnd - 1 == dirPath) dirEnd = strEnd;
-            } else {
-                dirEnd = strEnd;
-            }
+        const char* current = dirPath;  // src: GUESS (low)
+        int last = 0;  // src: GUESS (low)
+        for (int character = *current; character; character = *++current) {
+            last = character;
         }
-        void* dirLowerTbl = BSResource_EntryDB_GetSingleton();  // src: GUESS (low) lower-case table
-        BSResource_ComputeMappedCRC32(&resultKey->unk08, dirPath, dirEnd - dirPath, (const char*)dirLowerTbl);
+        const char* dirEnd;  // src: GUESS (medium) end of directory part
+        if (last == 0x5c || last == 0x2f) {  // strip one trailing '\' or '/'
+            dirEnd = current - 1;
+            if (dirEnd == dirPath) dirEnd = current;
+        } else {
+            dirEnd = current;
+        }
+        BSResource_ComputeMappedCRC32(&resultKey->unk08, dirPath, dirEnd - dirPath, BSResource_EntryDB_GetSingleton());
     }
     if (fileName) {
-        char* lowerTbl = BSResource_EntryDB_GetSingleton();  // src: GUESS (medium) lower-case table
-        unsigned* crcTable = 0;  // src: GUESS (medium) CRC32 table
+        const char* const lowerTbl = BSResource_EntryDB_GetSingleton();  // src: GUESS (medium) lower-case table
+        unsigned int* crcTable = 0;  // src: GUESS (medium) CRC32 table
+        const char* current = fileName;
         const char* stemStart = fileName;  // src: GUESS (medium) scan position within stem
-        unsigned crc = 0;  // src: GUESS (high) running CRC32
+        unsigned int crc = 0;  // src: GUESS (high) running CRC32
+        unsigned int extWord = 0;  // src: GUESS (high) packed 4-char extension, stored at +4
         sub_140ce2220(&crcTable);
-        int ch = *fileName;  // src: GUESS (low)
-        if (ch) {
-            do {
-                if (ch == 0x2e) {  // on each '.', restart CRC over the span since the last dot
-                    u64 i = 0;  // src: GUESS (low) loop counter
-                    unsigned long long len = fileName - stemStart;  // src: GUESS (low) span length
-                    if (stemStart > fileName) len = 0;
-                    if (len) {
-                        do {
-                            long long c = *stemStart;  // src: GUESS (low) current stem char
-                            ++i;
-                            ++stemStart;
-                            crc = (crc >> 8) ^ crcTable[(unsigned char)((unsigned long long)crc ^ (unsigned long long)(long long)lowerTbl[c])];
-                        } while (i < len);
-                    }
+        for (int character = *current; character; character = *++current) {
+            if (character == '.') {  // on each '.', add the span since the last dot to the CRC
+                while (stemStart < current) {
+                    const int index = lowerTbl[*stemStart++];
+                    crc = (crc >> 8) ^ crcTable[(index ^ crc) & 0xFF];
                 }
-                ch = *++fileName;
-            } while (ch);
-            if (stemStart < fileName) {
-                char firstCh = *stemStart;  // src: GUESS (low)
-                const char* extP = stemStart + 1;  // src: GUESS (medium) first char after the dot
-                if (firstCh == 0x2e && extP < fileName) {
-                    long long extFirstChar = *extP;  // src: GUESS (low) extension char 0
-                    const char* e1P = extP + 1;  // src: GUESS (low)
-                    extWord = (char)lowerTbl[extFirstChar];
-                    if (e1P < fileName) {
-                        long long extSecondChar = *e1P;  // src: GUESS (low) extension char 1
-                        const char* e2P = e1P + 1;  // src: GUESS (low)
-                        extWord |= (int)(char)lowerTbl[extSecondChar] << 8;
-                        if (e2P < fileName) {
-                            long long extThirdChar = *e2P;  // src: GUESS (low) extension char 2
-                            const char* e3P = e2P + 1;  // src: GUESS (low)
-                            extWord |= (int)(char)lowerTbl[extThirdChar] << 0x10;
-                            if (e3P < fileName) extWord |= (int)(char)lowerTbl[*e3P] << 0x18;
+            }
+        }
+        if (stemStart < current) {
+            const int dot = *stemStart++;
+            if (dot == '.') {
+                if (stemStart < current) {
+                    extWord = lowerTbl[*stemStart++];
+                    if (stemStart < current) {
+                        extWord |= lowerTbl[*stemStart++] << 8;
+                        if (stemStart < current) {
+                            extWord |= lowerTbl[*stemStart++] << 16;
+                            if (stemStart < current) {
+                                extWord |= lowerTbl[*stemStart] << 24;
+                            }
                         }
                     }
                 }

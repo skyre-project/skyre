@@ -403,15 +403,15 @@ char* BSGameSound::Destruct_140cd5300(char flags /* src: GUESS (medium) */) {
 // sub_140cd53d0  name: BSGameSound::OpenResult  // src: FO4_PDB (BSGameSound::OpenResult, confidence: medium; stands at the same place in 5 paired functions; 3 neighbours of the same source file paired; size 0.93; callees same 0, other 0)
 // sub_140cd53d0 -- flag-word setter (+0x5c): a != 0 sets the "on" bits, a == 0 clears them and stores 1 into +0x60.
 // Returns the argument (zero-extended byte).
-unsigned long long BSGameSound::OpenResult(unsigned char on) {
+// body: MUDCRAB (bsaudio/BSXAudio2GameSound_cd53d0.cpp)
+unsigned int BSGameSound::OpenResult(bool on) {
     SKD_FN(140cd53d0);
-    unsigned flags = this->flags;
     if (on) {
-        this->flags = (flags & ~0x1000u) | 0x101;
-        return on;
+        flags = (flags & ~0x1000u) | 0x101;
+    } else {
+        durationMilliseconds = 1;
+        flags = (flags & 0xffffeeffu) | 0x11;
     }
-    this->durationMilliseconds = 1;
-    this->flags = (flags & 0xffffeeffu) | 0x11;
     return on;
 }
 

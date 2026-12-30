@@ -94,7 +94,7 @@ void BGSFootstep::InitializeData() {
     ((TESForm*)footstep)->Construct();
     formType = 0x6e;
     footstep[0] = (long long)BGSFootstep_vftable;
-    tagBlock = _mm_setzero_si128();
+    _mm_storeu_si128(&tagBlock, _mm_setzero_si128());
     BSFixedString_Release((clib::BSFixedString*)&tagBlock);
     ((TESForm*)footstep)->Destruct();
 }

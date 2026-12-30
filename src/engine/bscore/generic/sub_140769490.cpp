@@ -6,9 +6,9 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 extern "C" char DAT_1418eec28[];
 
 // Sets the vftable, then frees the 0x18-byte object only when the delete flag is set.
-extern "C" ActivateChoiceMenuCallbackFunctor* sub_140769490(ActivateChoiceMenuCallbackFunctor* self /* src: GUESS (medium) */, bool shouldFree /* src: GUESS (high) */) {
+extern "C" ActivateChoiceMenuCallbackFunctor* sub_140769490(ActivateChoiceMenuCallbackFunctor* self /* src: GUESS (medium) */, unsigned int flags /* src: GUESS (high) */) {
     *((void**)self) = IMessageBoxCallback_vftable;
-    if (shouldFree) {
+    if (flags & 1) {
         operator_delete_sized(self, 0x18);
     }
     return self;  // src: GUESS (low)

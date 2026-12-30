@@ -1,5 +1,6 @@
 // NiPath: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiPath.h
+#include <string.h>
 #include "types/NiPath.h"
 #include "types/Struct_1401f2c80.h"
 #include <stdint.h>
@@ -14,7 +15,7 @@ extern "C" char DAT_141905aa4[];
 extern "C" __declspec(dllimport) int strcpy_s(char* dst, unsigned long long n, const char* src);
 extern "C" __declspec(dllimport) int strcat_s(char*, unsigned long long, const char*);
 extern "C" void NiStrnicmp(const void*, const void*, unsigned int);
-extern "C" unsigned long long NiPath_RemoveDotDots(void* path);
+extern "C" void NiPath_RemoveDotDots(void* path);
 extern "C" void* crt_strrchr_a97fe(const char* s, int c);
 extern "C" char DAT_1418245e0[];
 extern "C" char DAT_14190f8a8[];
@@ -135,7 +136,7 @@ unsigned long long NiPath::ConvertToAbsolute(char* Destination /* src: GUESS (me
         if (lastChar != 0x5C)
             ((int (*)(char* d, unsigned long long n, const char* s))strcat_s)(buf, 0x20A, "\\");
         ((int (*)(char* d, unsigned long long n, const char* s))strcat_s)(buf, 0x20A, Destination);
-        ((unsigned long long (*)(char* path))NiPath_RemoveDotDots)(buf);
+        ((void (*)(char* path))NiPath_RemoveDotDots)(buf);
         resultLen = 0xFFFFFFFFFFFFFFFFULL;
         do
             ++resultLen;
@@ -173,7 +174,7 @@ unsigned long long NiPath::ConvertToAbsolute_140ead4c0(char* outBuf /* src: GUES
         if (lastChar != 0x5C)
             ((int (*)(char* dst, unsigned long long size, const char* src))strcat_s)(outBuf, bufSize, str_Backslash);  // separator string, 0x5C is '\'
         ((int (*)(char* dst, unsigned long long size, const char* src))strcat_s)(outBuf, bufSize, fileName);
-        ((unsigned long long (*)(char* path))NiPath_RemoveDotDots)(outBuf);
+        ((void (*)(char* path))NiPath_RemoveDotDots)(outBuf);
         do
             ++length;
         while (outBuf[length]);
@@ -206,61 +207,47 @@ char* NiPath::RemoveSlashDotSlash(char* Str) {
 
 // sub_140ead600  name: NiPath::RemoveDotDots  // src: FO4_PDB (?RemoveDotDots@NiPath@@SAXPEAD@Z, matched within its source file (tools: small pool), confidence: medium: score 14.4, gap 7.2)
 // static
-unsigned long long NiPath::RemoveDotDots(char* path /* src: GUESS (high) */) {
+// body: MUDCRAB (gamebryo/nimain/NiPath_ead600.cpp)
+void NiPath::RemoveDotDots(char* path /* src: GUESS (high) */) {
     SKD_FN(140ead600);
-    int dotslash = 0x5C2E5C;  // "\.\" (src: GUESS (medium))
-    char* cur = path;  // src: GUESS (medium)
-    char* match = ((char* (*)(const char*, const char*))crt_strstr_a97e6)(cur, (const char*)&dotslash);  // src: GUESS (medium)
-    u64 lastIndex = -1;  // src: GUESS (medium)
-    while (match) {
-        u64 nlen = -1;  // src: GUESS (medium)
-        do { ++nlen; } while (match[nlen]);
-        strcpy_s(match, nlen, match + 2);
-        match = ((char* (*)(const char*, const char*))crt_strstr_a97e6)(cur, (const char*)&dotslash);
+    const char dotSlash[] = "\\.\\";
+    char* next = (char*)crt_strstr_a97e6(path, dotSlash);
+    while (next) {
+        size_t length = strlen(next);
+        const char* afterDotSlash = next + 2;
+        strcpy_s(next, length, afterDotSlash);
+        next = (char*)crt_strstr_a97e6(path, dotSlash);
     }
-    unsigned long long ret = ((unsigned char (*)(const char*))NiPath_IsRelative)(cur);  // src: GUESS (low)
-    if ((unsigned char)ret) {
-        if (!cur) return ret;
-        for (;;) {
-            ret = (unsigned char)*cur;
-            if ((unsigned char)ret != 0x2E && (unsigned char)ret != 0x5C) break;
-            if (!++cur) return ret;
-        }
+    char* cur /* src: GUESS (medium) */;
+    if (NiPath_IsRelative(path)) {
+        cur = path;
+        while (cur && (*cur == '.' || *cur == '\\'))
+            cur++;
     } else {
-        ret = (unsigned long long)((char* (*)(const char*))NiPath_StripAbsoluteBase)(cur);  // src: GUESS (low)
-        cur = (char*)ret;
+        cur = NiPath_StripAbsoluteBase(path);
     }
-    if (cur) {
-        while (cur[++lastIndex] != 0) {}
-        int dotdotSlash = 0x2E2E5C;  // "\..\" (src: GUESS (low))
-        unsigned long long pathLen = lastIndex + 1;  // src: GUESS (medium)
-        char* dotdotPos = ((char* (*)(const char*, const char*))crt_strstr_a97e6)(cur, (const char*)&dotdotSlash);  // src: GUESS (medium)
-        ret = (unsigned long long)dotdotPos;
-        while (ret) {
-            *dotdotPos = 0;
-            char* dst = (char*)crt_strrchr_a97fe(cur, 0x5C);  // src: GUESS (medium)
-            char* src;  // src: GUESS (medium)
-            if (dst) {
-                src = dotdotPos + 3;
-            } else {
-                dst = cur;
-                src = &dotdotPos[(dotdotPos + 3 != 0) + 3];
-            }
-            int k = 0;  // src: GUESS (medium)
-            long long cnt = &cur[pathLen] - src;  // src: GUESS (medium)
-            if (cnt > 0) {
-                long long delta = src - dst;  // src: GUESS (medium)
-                do {
-                    ++k;
-                    *dst = dst[delta];
-                    ++dst;
-                } while (k < cnt);
-            }
-            dotdotPos = ((char* (*)(const char*, const char*))crt_strstr_a97e6)(cur, (const char*)&dotdotSlash);  // src: GUESS (low)
-            ret = (unsigned long long)dotdotPos;
+    if (!cur)
+        return;
+    size_t length = strlen(cur);
+    char* endPlusOne = cur + (length + 1);
+    const char slashDotDot[] = "\\..";
+    char* nextDir = (char*)crt_strstr_a97e6(cur, slashDotDot);
+    while (nextDir) {
+        *nextDir = 0;
+        char* lastDir = (char*)crt_strrchr_a97fe(cur, '\\');
+        if (lastDir) {
+            nextDir += 3;
+        } else {
+            if (nextDir + 3)
+                nextDir += 4;
+            else
+                nextDir += 3;
+            lastDir = cur;
         }
+        for (int i = 0; i < endPlusOne - nextDir; i++)
+            lastDir[i] = nextDir[i];
+        nextDir = (char*)crt_strstr_a97e6(cur, slashDotDot);
     }
-    return ret;  // src: GUESS (low)
 }
 
 // sub_140ead840  name: NiPath::IsRelative  // src: FO4_PDB (?IsRelative@NiPath@@SA_NPEBD@Z, best candidate within its source file (tools: small pool), confidence: medium: score 13.4, 2.3 above the next one)

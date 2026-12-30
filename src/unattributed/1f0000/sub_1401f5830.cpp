@@ -5,36 +5,36 @@
 
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out, unsigned long long key);  // 140ce25f0
 
-namespace {
-struct MapNode {
-    unsigned long long key;
-    unsigned long long value;
-    MapNode* next;
-};
-}
-
-// Hash-map lookup: returns true and stores the value to *out if key is found.
-extern "C" bool sub_1401f5830(clib::BSTScatterTable* self, u64* key, u64* out) {
-    // CRC32Calculator::SizeOf64 (known name) produces the 32-bit hash of the key.
-    unsigned hash;  // src: GUESS (medium)
+// the lookup of an integer key: a slot is free while next is null, a chain ends at the sentinel
+static inline bool FindValue_1401f5830(const clib::BSTScatterTable* table, const u64* key, u64* out) {
+    struct Entry {
+        u64 key;      // 00
+        u64 value;    // 08
+        Entry* next;  // 10
+    };
+    unsigned hash;
     BSCRC32_CRC_8Bytes(&hash, *key);
-    unsigned long long lookupKey = *key;  // src: GUESS (high)
     bool found = false;
-    char* buckets = (char*)self->entries;  // src: GUESS (medium)
-    if (buckets) {
-        // Bucket index is hash masked by (bucketCount - 1); bucketCount is a power of two.
-        unsigned long long bucketIdx = (unsigned long long)(self->capacity - 1) & (unsigned long long)hash;  // src: GUESS (medium)
-        MapNode* node = &((MapNode*)buckets)[bucketIdx];  // src: GUESS (medium)
-        if (node->next) {
-            while (node->key != lookupKey) {
-                node = node->next;
-                // Reaching the sentinel tail means the key is absent.
-                if (node == (MapNode*)self->sentinel)
-                    return false;
-            }
-            found = true;
-            *out = node->value;
+    const Entry* entries = (const Entry*)table->entries;
+    if (entries) {
+        const Entry* entry = &entries[hash & (table->capacity - 1)];
+        if (entry->next) {
+            const u64 wanted = *key;
+            do {
+                if (entry->key == wanted) {
+                    *out = entry->value;
+                    found = true;
+                } else {
+                    entry = entry->next;
+                }
+            } while (!found && entry != (const Entry*)table->sentinel);
         }
     }
     return found;
+}
+
+// Hash-map lookup: returns true and stores the value to *out if key is found.
+// body: MUDCRAB (bssystem/UIntMap1f5830.cpp)
+extern "C" bool sub_1401f5830(clib::BSTScatterTable* self, u64* key, u64* out) {
+    return FindValue_1401f5830(self, key, out);
 }

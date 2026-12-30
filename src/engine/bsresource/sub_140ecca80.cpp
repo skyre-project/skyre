@@ -1,3 +1,4 @@
+#include <string.h>
 #include "array_element.h"
 #include "skd_ints.h"
 
@@ -23,33 +24,15 @@ extern "C" __declspec(dllimport) void __cdecl _invalid_parameter_noinfo(void);
 extern "C" void* crt_memmove(void* dst, const void* src, unsigned int n);  // 1415a97f2: memmove
 
 // sub_140ecca80  name: BSResource::BPlusTree::ShiftEntriesUp  // src: GUESS (confidence: medium) (moves the 12-byte keys and 8-byte values one place up; callers then insert a key there)
+// body: MUDCRAB (bssystem/PageBasics_ecca80.cpp)
 extern "C" void sub_140ecca80(long long base /* src: GUESS (medium) */, unsigned int start /* src: GUESS (medium) */, int end /* src: GUESS (medium) */) {
-    end = end - (int)start;  // end now holds the element count
-    if (end == 0)
-        return;
-
-    u64 index = start;  // src: GUESS (medium)
-    Struct_140ecca80_entry12* entry12 = (Struct_140ecca80_entry12*)&((unsigned(*)[3])base)[index];  // src: GUESS (medium) 12-byte element at start
-    if ((unsigned int)(end * 12) != 0) {
-        if ((&entry12->unk0C) == nullptr || entry12 == 0) {
-            int* errnoPtr = _errno();  // src: GUESS (low)
-            *errnoPtr = 0x16;
-            _invalid_parameter_noinfo();
-        } else {
-            crt_memmove(&entry12->unk0C, entry12, end * 12);
-        }
-    }
-
-    // 8-byte array sits at element offset 0x4c; shift it by one slot as well
-    Opaque_140ecca80_src8* src8 = (Opaque_140ecca80_src8*)(base + (long long)((index + 0x4c) * 8));  // src: GUESS (medium)
-    Opaque_140ecca80_dst8* dst8 = (Opaque_140ecca80_dst8*)(base + (long long)((index + 0x4d) * 8));  // src: GUESS (medium)
-    if ((unsigned int)(end * 8) != 0) {
-        if (dst8 == 0 || src8 == 0) {
-            int* errnoPtr = _errno();  // src: GUESS (low)
-            *errnoPtr = 0x16;
-            _invalid_parameter_noinfo();
-            return;
-        }
-        crt_memmove(dst8, src8, end * 8);
+    unsigned int count = end - (int)start;  // src: GUESS (medium) elements to move up by one
+    if (count) {
+        const unsigned int keyBytes = count * 12;  // src: GUESS (medium)
+        const unsigned int childBytes = count * 8;  // src: GUESS (medium)
+        char (*keys)[12] = (char(*)[12])base;
+        unsigned long long* children = (unsigned long long*)(base + 0x258);
+        memmove_s(keys + start + 1, keyBytes, keys + start, keyBytes);
+        memmove_s(children + start + 2, childBytes, children + start + 1, childBytes);
     }
 }

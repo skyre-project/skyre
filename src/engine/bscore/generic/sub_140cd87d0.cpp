@@ -33,13 +33,12 @@ struct Opaque_140cd87d0_dstArr;
 // Opaque_140cd87d0_unused: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140cd87d0_unused;
 struct MixOwner;
-extern "C" int CXAPOBase_LockForProcess(void* self /* src: GUESS (medium) */, unsigned int count /* src: GUESS (medium) */, void* srcArr /* src: GUESS (medium) */, void* unused /* src: GUESS (low) */, void* dstArr /* src: GUESS (medium) */);  // 140002cf0
-extern "C" int sub_140cd87d0(MixOwner* self /* src: GUESS (medium) */, unsigned count /* src: GUESS (medium) */, Struct_140cd87d0_srcArr* srcArr /* src: GUESS (medium) */, Opaque_140cd87d0_unused* unused /* src: GUESS (low) */, Opaque_140cd87d0_dstArr* dstArr /* src: GUESS (medium) */) {
-    int value;  // src: GUESS (medium) (word read from first source element)
+extern "C" int CXAPOBase_LockForProcess(void* self /* src: GUESS (medium) */, unsigned int count /* src: GUESS (medium) */, void* srcArr /* src: GUESS (medium) */, unsigned int numOutputs, void* dstArr /* src: GUESS (medium) */) throw(...);  // 140002cf0
+// body: MUDCRAB (bsaudio/MonitorAPO_cd87d0.cpp)
+extern "C" int sub_140cd87d0(MixOwner* self /* src: GUESS (medium) */, unsigned count /* src: GUESS (medium) */, Struct_140cd87d0_srcArr* srcArr /* src: GUESS (medium) */, unsigned int numOutputs, Opaque_140cd87d0_dstArr* dstArr /* src: GUESS (medium) */) {
     if (count)
-        value = srcArr->unk00->unk02;
+        ((Struct_140cd87d0_self*)self)->unk30 = srcArr->unk00->unk02;
     else
-        value = 0;
-    ((Struct_140cd87d0_self*)self)->unk30 = value;
-    return CXAPOBase_LockForProcess(self, count, srcArr, unused, dstArr);
+        ((Struct_140cd87d0_self*)self)->unk30 = 0;
+    return CXAPOBase_LockForProcess(self, count, srcArr, numOutputs, dstArr);
 }

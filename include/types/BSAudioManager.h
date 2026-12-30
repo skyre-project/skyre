@@ -88,7 +88,7 @@ struct BSAudioManager {
     SKD_METHOD void SetCacheEnabled(bool enable /* src: GUESS (high) */); // sub_140cccfc0
     __declspec(noinline) void Precache(void* sourceObject /* src: GUESS (low) */, unsigned mask /* src: GUESS (low) */);                   // sub_140ccd2c0
     __declspec(noinline) void PrecacheSoundById(unsigned soundId /* src: GUESS (high) */, unsigned mask); // sub_140ccd360
-    SKD_METHOD char IsInCache(unsigned long long key /* src: GUESS (high) */);       // sub_140ccd550
+    __declspec(noinline) char IsInCache(unsigned long long key /* src: GUESS (high) */) throw(...); // sub_140ccd550
     SKD_METHOD BSAudioManager* Construct();             // sub_140ccd660
     SKD_METHOD unsigned int ProcessMessages();          // sub_140ccdab0
     SKD_METHOD __int64 HandleUnRegisterMovingSound(unsigned long long key /* src: GUESS (medium) */); // sub_140ccfb00
@@ -105,7 +105,7 @@ struct BSAudioManager {
     SKD_METHOD long long Shutdown();                    // sub_140ccae20
     SKD_METHOD int SuspendAudioThread();                // sub_140ccafe0
     SKD_METHOD void GetSoundHandleByNumericID(unsigned* out /* src: GUESS (medium) */, unsigned soundId /* src: GUESS (medium) */, unsigned extra /* src: GUESS (low) */); // sub_140ccb0e0
-    SKD_METHOD unsigned char Precache(BSXAudio2GameSound* sound /* src: GUESS (medium) */);               // sub_140cd0c40
+    __declspec(noinline) unsigned char Precache(BSXAudio2GameSound* sound /* src: GUESS (medium) */) throw(...); // sub_140cd0c40
     SKD_METHOD char* GetFromCache(unsigned long long soundKey /* src: GUESS (medium) */, int catA /* src: GUESS (low) */, int catB /* src: GUESS (low) */, int wrapperTag /* src: GUESS (medium) */);      // sub_140cd0640
     SKD_METHOD int DeleteSound(unsigned int key /* src: GUESS (low) */); // sub_140cca2f0
     SKD_METHOD void SetFrequency(int channel /* src: GUESS (low) */, float durationSec /* src: GUESS (medium) */); // sub_140ccbf20

@@ -132,7 +132,7 @@ extern "C" bool BSSoundHandle_FadeOutAndRelease(int* p, unsigned short v);  // 1
 extern "C" unsigned short BSAudioUtil_ClampFadeTimeMS(char* a);  // 140cd4840
 extern "C" unsigned int DAT_1420a86f0;
 extern "C" char DAT_1420b4bd0[];
-extern "C" TESForm* BGSDefaultObjectManager_GetDefaultObject(int index);  // 140154440
+extern "C" TESForm* BGSDefaultObjectManager_GetDefaultObject(int index) throw(...);  // 140154440
 extern "C" int MiscStatManager_ModVal(void* self, int n);  // 14024a230
 extern "C" void ScriptEventSourceHolder_DispatchNamedEvent(void* self);  // 14024a380
 extern "C" char DAT_1431a5048[];
@@ -434,8 +434,8 @@ struct Obj;
 extern "C" unsigned int DAT_1420b3a80;
 extern "C" unsigned* CreateRefHandle(unsigned* outHandle, TESObjectREFR* refr);  // 14017e640
 extern "C" void TESForm_SetFireOff(TESObjectREFR* self, bool isDynamic);  // 1401e6230
-extern "C" unsigned int InventoryEntryData_GetCountDelta(char* a);  // 140228e80
-extern "C" void InventoryEntryData_SetCountDelta(char* a, unsigned int b);  // 14022a560
+extern "C" unsigned int InventoryEntryData_GetCountDelta(char* a) throw(...);  // 140228e80
+extern "C" void InventoryEntryData_SetCountDelta(char* a, unsigned int b) throw(...);  // 14022a560
 extern "C" void* TESObjectCELL_GetOwner(char* self);  // 1402be530
 extern "C" long long TESObjectCELL_GetLootBag(TESObjectCELL* self);  // 1402c4f50
 extern "C" void* TESObjectCELL_CreateLootBagAtRef(TESObjectCELL* self, TESObjectREFR* ref);  // 1402c4fe0
@@ -1357,16 +1357,16 @@ static_assert(sizeof(Struct_14076f420_statics) == 0x58, "Struct_14076f420_static
 extern "C" void sub_14179ba20();
 extern "C" char DAT_143245010[];
 extern "C" int DAT_143245068;
-extern "C" long long Actor_GetCurrentWeapon(long long, int);  // 1406ca140
-extern "C" long long TESObjectREFR_GetInventoryChanges(long long);  // 14022b2c0
-extern "C" long long InventoryChanges_GetWeakestAmmo(InventoryChanges*, bool);  // 1402351b0
-extern "C" void ActorEquipManager_EquipObject_dc310(Struct_1406de5c0*, long long, TESBoundObject*, BaseExtraList*, int, long long, char, char, char, char);  // 1406dc310
-extern "C" void ActorEquipManager_UnequipObject(long long, long long, TESBoundObject*, long long, int, long long, char, char, char, char, long long);  // 1406dcb00
-extern "C" void HUDMenu_ShowArrowCount(const char*, int, int);  // 140935800
+extern "C" long long Actor_GetCurrentWeapon(long long, int) throw(...);  // 1406ca140
+extern "C" long long TESObjectREFR_GetInventoryChanges(long long) throw(...);  // 14022b2c0
+extern "C" long long InventoryChanges_GetWeakestAmmo(InventoryChanges*, bool) throw(...);  // 1402351b0
+extern "C" void ActorEquipManager_EquipObject_dc310(Struct_1406de5c0*, long long, TESBoundObject*, BaseExtraList*, int, long long, char, char, char, char) throw(...);  // 1406dc310
+extern "C" void ActorEquipManager_UnequipObject(long long, long long, TESBoundObject*, long long, int, long long, char, char, char, char, long long) throw(...);  // 1406dcb00
+extern "C" void HUDMenu_ShowArrowCount(const char*, int, int) throw(...);  // 140935800
 extern "C" void InventoryEntryData_dtor(long long*);  // 140228110
-extern "C" void ActionInput_ctor(void*, int, long long, long long, long long);  // 1401f3a20
-extern "C" void ActionOutput_ctor(void*);  // 14023fea0
-extern "C" void TESActionData_Process(void*);  // 14078db80
+extern "C" void ActionInput_ctor(void*, int, long long, long long, long long) throw(...);  // 1401f3a20
+extern "C" void ActionOutput_ctor(void*) throw(...);  // 14023fea0
+extern "C" void TESActionData_Process(void*) throw(...);  // 14078db80
 extern "C" void BSFixedString_Release(void*);  // 140eb1100
 extern "C" void ActionInput_dtor_f3900(void*);  // 1401f3900
 extern "C" long long DAT_1431a42f8;
@@ -3680,6 +3680,40 @@ void* PlayerCharacter::GetEventSource() {
     return PlayerCharacter_GetSwingTrackerStatics_static_data;
 }
 
+namespace {
+// the flag bit is clear on a bolt
+inline bool IsBolt(const TESAmmo* ammo) { return ((ammo->data_110.flags >> 2) & 1) == 0; }
+// the request to reload a crossbow: what goes into it and what comes back
+struct ReloadInput {
+    void* vt;
+    char unk08[0x20];
+    ReloadInput(long long owner) { Start(owner, (long long)BGSDefaultObjectManager_GetDefaultObject(0x70)); }
+    void Start(long long owner, long long action) { ActionInput_ctor(this, 2, owner, action, 0); }
+    ~ReloadInput() { ActionInput_dtor_f3900(this); }
+};
+struct ReloadData : ReloadInput {
+    char event[8];
+    char target[0x28];
+    char unk58_status[8];
+    ReloadData(long long owner) : ReloadInput(owner) {
+        ActionOutput_ctor(event);
+        *(unsigned int*)unk58_status = 0;
+        vt = vtbl_1418058f8;
+    }
+    ~ReloadData() {
+        vt = vtbl_1418058c0;
+        BSFixedString_Release(target);
+        BSFixedString_Release(event);
+    }
+};
+// an inventory entry the caller owns
+struct OwnedEntry {
+    ~OwnedEntry() { InventoryEntryData_dtor((long long*)this); }
+    static void operator delete(void* block) { operator_delete_sized(block, 0x18); }
+    char unk00[0x18];
+};
+}
+
 // sub_140776d10  name: PlayerCharacter::AutoAmmo  // src: LE_MAP (?AutoAmmo@PlayerCharacter@@QAEXXZ, matched within its source file (tools: small pool), confidence: medium: score 14.0, gap 9.4)
 // sub_140776d10 - run the queued action for an actor-like object (self).
 // Looks up the ref's current process (sub_1406ca140) and checks whether its state byte (+0x19d) is
@@ -3687,53 +3721,37 @@ void* PlayerCharacter::GetEventSource() {
 // (sub_14022b2c0 / sub_1402351b0), dispatches it through the manager (sub_1406dc310) and frees it,
 // and for state 9 additionally builds+destroys a TESActionData. If nothing was queued it issues the
 // fallback dispatch (sub_1406dcb00).
-void PlayerCharacter::AutoAmmo() {
+// body: MUDCRAB (unmapped/support/Actor_776d10.cpp)
+void PlayerCharacter::AutoAmmo() throw(...) {
     SKD_FN(140776d10);
     TESObjectREFR* self = this;
-    TESObjectWEAP* process = (TESObjectWEAP*)Actor_GetCurrentWeapon((long long)self, 0);  // src: GUESS (medium)
-    bool stateIs7 = process && process->weaponData.animationType == 7;  // src: GUESS (high)
-    bool stateIs9 = process && process->weaponData.animationType == 9;  // src: GUESS (high)
+    TESObjectWEAP* weapon = (TESObjectWEAP*)Actor_GetCurrentWeapon((long long)self, 0);  // src: GUESS (medium)
+    const bool bow = weapon && weapon->weaponData.animationType == 7;  // src: GUESS (high)
+    const bool crossbow = weapon && weapon->weaponData.animationType == 9;  // src: GUESS (high)
     TESAmmo* ammo = self->GetCurrentAmmo();  // src: GUESS (medium)
-    if (!stateIs7 && !stateIs9)
-        return;
-    if (ammo) {
-        if (ammo->data_110.flags & 4) {
-            if (!stateIs9)
-                return;
-        } else if (stateIs9) {
-            return;
+    if ((bow || crossbow) && (!ammo || (IsBolt(ammo) && !crossbow) || (!IsBolt(ammo) && crossbow))) {
+        InventoryChanges* inventory = (InventoryChanges*)TESObjectREFR_GetInventoryChanges((long long)self);  // src: GUESS (low)
+        InventoryEntryData* entry = inventory ? (InventoryEntryData*)InventoryChanges_GetWeakestAmmo(inventory, crossbow) : nullptr;  // src: GUESS (medium)
+        if (entry && (int)InventoryEntryData_GetCountDelta((char*)entry) <= 0) {
+            InventoryEntryData_SetCountDelta((char*)entry, inventory->GetObjectCount(entry->object));
+        }
+        if (entry && (int)InventoryEntryData_GetCountDelta((char*)entry) > 0) {
+            Struct_140231280* firstItem = (Struct_140231280*)entry->extraLists;  // src: GUESS (low)
+            BaseExtraList* extra = (BaseExtraList*)(firstItem ? (long long)firstItem->unk00 : 0);  // src: GUESS (low)
+            TESBoundObject* object = entry->object;  // src: GUESS (low)
+            Struct_1406de5c0* manager = (Struct_1406de5c0*)ActorEquipManager_pInstance;  // src: GUESS (medium)
+            ActorEquipManager_EquipObject_dc310(manager, (long long)self, object, extra, (int)InventoryEntryData_GetCountDelta((char*)entry), 0, 0, 0, 1, 0);
+            const int count = (int)InventoryEntryData_GetCountDelta((char*)entry);  // src: GUESS (medium)
+            HUDMenu_ShowArrowCount(((ItemChange*)entry)->GetDisplayFullName(), count, 0);
+            delete (OwnedEntry*)entry;
+            if (crossbow) {
+                ReloadData reload((long long)self);
+                TESActionData_Process(&reload);
+            }
+        } else if (ammo && !entry) {
+            ActorEquipManager_UnequipObject(ActorEquipManager_pInstance, (long long)self, ammo, 0, 1, 0, 0, 0, 1, 0, 0);
         }
     }
-    InventoryEntryData* actionList = 0;  // src: GUESS (medium)
-    InventoryChanges* queue = (InventoryChanges*)TESObjectREFR_GetInventoryChanges((long long)self);  // src: GUESS (low)
-    if (queue) {
-        actionList = (InventoryEntryData*)InventoryChanges_GetWeakestAmmo(queue, stateIs9);
-        if (actionList) {
-            if (((int (*)(long long*))InventoryEntryData_GetCountDelta)((long long*)actionList) <= 0) {
-                unsigned resolved = queue->GetObjectCount(actionList->object);  // src: GUESS (low)
-                ((void (*)(long long*, unsigned))InventoryEntryData_SetCountDelta)((long long*)actionList, resolved);
-            }
-            if (((int (*)(long long*))InventoryEntryData_GetCountDelta)((long long*)actionList) > 0) {
-                Struct_140231280* firstItem = (Struct_140231280*)actionList->extraLists;  // src: GUESS (low)
-                BaseExtraList* firstArg = (BaseExtraList*)(firstItem ? (long long)firstItem->unk00 : 0);  // src: GUESS (low)
-                TESBoundObject* entry = actionList->object;  // src: GUESS (low)
-                Struct_1406de5c0* manager = (Struct_1406de5c0*)ActorEquipManager_pInstance;  // src: GUESS (medium)
-                int cnt = ((int (*)(long long*))InventoryEntryData_GetCountDelta)((long long*)actionList);  // src: GUESS (medium)
-                ActorEquipManager_EquipObject_dc310(manager, (long long)self, entry, firstArg, cnt, 0, 0, 0, 1, 0);
-                int n = ((int (*)(long long*))InventoryEntryData_GetCountDelta)((long long*)actionList);  // src: GUESS (medium)
-                const char* s = ((ItemChange*)actionList)->GetDisplayFullName();  // src: GUESS (medium)
-                HUDMenu_ShowArrowCount(s, n, 0);
-                InventoryEntryData_dtor((long long*)actionList);
-                ((void (*)(void*, int))operator_delete_sized)(actionList, 0x18);
-                if (stateIs9) {
-                    ActionData act((long long)self);
-                }
-                return;
-            }
-        }
-    }
-    if (ammo && !actionList)
-        ActorEquipManager_UnequipObject(ActorEquipManager_pInstance, (long long)self, ammo, 0, 1, 0, 0, 0, 1, 0, 0);
 }
 
 // sub_140778b30  name: PlayerCharacter::ReleaseIronsightsDOFInstance  // src: GUESS (confidence: low) (self is PlayerCharacter; the slot is released via callee and nulled; member name comes only from source guess)

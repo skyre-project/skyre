@@ -76,9 +76,9 @@ BSTArrayAllocatorFunctor* BSTArrayAllocatorFunctor::Destruct_1401de360(char flag
 
 // sub_1401de660  name: BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<1024> >::Reallocate  // src: LE_MAP (?Reallocate@?$BSTArrayAllocatorFunctor@V?$BSTSmallArrayHeapAllocator@$0EAA@@@@@UBE_NIIIII@Z, matched by vtable slot 0x1 of ?$BSTArrayAllocatorFunctor@V?$BSTSmallArrayHeapAllocator@$0EAA@@@)
 // sub_1401de660: forwards to sub_140ce2780 with arr = this->arr (+0x8) and inlineBytes = 0x400.
-bool BSTArrayAllocatorFunctor::Reallocate_1401de660(unsigned newCount /* src: GUESS (medium) */, unsigned nFront /* src: GUESS (medium) */, unsigned gap /* src: GUESS (medium) */, unsigned elemSize /* src: GUESS (medium) */, unsigned unusedArg /* src: GUESS (low) */) {
+bool BSTArrayAllocatorFunctor::Reallocate_1401de660(unsigned newCount /* src: GUESS (medium) */, unsigned nFront /* src: GUESS (medium) */, unsigned gap /* src: GUESS (medium) */, unsigned nBack /* src: GUESS (medium) */, unsigned elemSize /* src: GUESS (medium) */) {
     SKD_FN(1401de660);
-    return BSTSmallArrayHeapAllocatorCore_Reallocate((unsigned*)this->allocator, newCount, nFront, gap, gap, elemSize, 0x400);
+    return BSTSmallArrayHeapAllocatorCore_Reallocate((unsigned*)this->allocator, newCount, nFront, gap, nBack, elemSize, 0x400);
 }
 
 // sub_14020b280  name: BSTArrayBase::IAllocatorFunctor::~IAllocatorFunctor  // src: EXE (RTTI BSTArrayBase::IAllocatorFunctor; scalar deleting destructor stores vtbl_1417e1408)
@@ -282,10 +282,9 @@ BSTArrayAllocatorFunctor* BSTArrayAllocatorFunctor::Destruct_1407a1f80(char flag
 
 // sub_1407a25e0  name: BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<256> >::Reallocate  // src: FO4_PDB (BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<256> >::Reallocate, vtable sim 1.00)
 // Thunk: forwards (this->arr, newCount, nFront, gap, nBack, elemSize, 0x100) to sub_140ce2780.
-bool BSTArrayAllocatorFunctor::Reallocate_1407a25e0(unsigned newCount /* src: GUESS (medium) */, unsigned nFront /* src: GUESS (low) */, unsigned gap /* src: GUESS (low) */, unsigned inlineBytes /* src: GUESS (low) */, unsigned nBack /* src: GUESS (low) */) {
+bool BSTArrayAllocatorFunctor::Reallocate_1407a25e0(unsigned newCount /* src: GUESS (medium) */, unsigned nFront /* src: GUESS (low) */, unsigned gap /* src: GUESS (low) */, unsigned nBack /* src: GUESS (low) */, unsigned elemSize /* src: GUESS (low) */) {
     SKD_FN(1407a25e0);
-    // Callee is BSTSmallArrayBase::ReallocateWithGap; elemSize is the fixed constant 0x100.
-    return BSTSmallArrayHeapAllocatorCore_Reallocate((unsigned*)this->allocator, newCount, nFront, gap, nBack, 0x100u, inlineBytes);
+    return BSTSmallArrayHeapAllocatorCore_Reallocate((unsigned*)this->allocator, newCount, nFront, gap, nBack, elemSize, 0x100u);
 }
 
 // sub_1407a2610  name: BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<40> >::Reallocate  // src: LE_MAP (?Reallocate@?$BSTArrayAllocatorFunctor@V?$BSTSmallArrayHeapAllocator@$0CI@@@@@UBE_NIIIII@Z, matched by vtable slot 0x1 of ?$BSTArrayAllocatorFunctor@V?$BSTSmallArrayHeapAllocator@$0CI@@@)

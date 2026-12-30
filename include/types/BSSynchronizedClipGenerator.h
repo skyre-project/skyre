@@ -116,7 +116,7 @@ struct BSSynchronizedClipGenerator : public hkbGenerator {
     SKD_METHOD int generateEventMap(hkbBehaviorGraphStringData* list /* src: GUESS (low) (array of name entries at +0x10, count at +0x18) */); // sub_140bb15e0
     SKD_METHOD void remapEvents(int keep_count /* src: GUESS (medium) */, Opaque_140bb1750_ring__p* ring__p);    // sub_140bb1750
     SKD_METHOD uint64_t UpdateSync_140bb12e0(void* masterClip__p, void* out__p); // sub_140bb12e0
-    SKD_METHOD long long activateClipGenerator(BSSynchronizedClipGeneratorContext* context /* src: GUESS (medium) */, hkbClipGenerator* clip /* src: GUESS (medium) */); // sub_140bb1980
+    SKD_METHOD void activateClipGenerator(BSSynchronizedClipGeneratorContext* context /* src: GUESS (medium) */, hkbClipGenerator* clip /* src: GUESS (medium) */); // sub_140bb1980
 };
 
 static_assert(sizeof(BSSynchronizedClipGenerator) == 0x130, "BSSynchronizedClipGenerator layout");

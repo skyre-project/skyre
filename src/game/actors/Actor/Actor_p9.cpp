@@ -869,48 +869,30 @@ void Actor::MultiplyValue_8d3a0(int flag /* src: GUESS (low) */, unsigned char c
 
 // sub_14041d230  name: Actor::CalculateWeaponDamageBonus  // src: GUESS (confidence: low) (calls entry point 0x39 with a mutable value, then applies level and threshold falloff and clamps to )
 // Computes a clamped integer result from actor/weapon stats and a power-curve falloff (sub_14041d230).
+// body: MUDCRAB (skyrim_shared/actors/FreeFunction_41d230.cpp)
 int Actor::CalculateWeaponDamageBonus(Actor* ctx /* src: GUESS (low) */, float baseValue /* src: GUESS (low) */, int scaleFlag /* src: GUESS (low) */, float threshold /* src: GUESS (low) */, int pct /* src: GUESS (low) */, int mult /* src: GUESS (low) */, char skipFalloff /* src: GUESS (low) */, int unk9 /* src: GUESS (low) */, int unk10 /* src: GUESS (low) */, int level /* src: GUESS (low) */, int count /* src: GUESS (low) */, char isHeavy /* src: GUESS (low) */) {
     SKD_FN(14041d230);
-    float baseAdd = *(float*)fSneakBaseValue;  // src: GUESS (low)
-    float adjustedValue = baseValue;  // src: GUESS (low)
+    const float baseAdd = *(float*)fSneakBaseValue;  // src: GUESS (low)
     if (this && ((void*)this) == TESObjectREFR_pPlayerRefr)
-        adjustedValue = *(float*)fPlayerDetectionSneakMult * baseValue + *(float*)fPlayerDetectionSneakBase;
-    BGSEntryPoint_HandleEntryPoint(0x39, (Obj*)this, (void*)ctx, &adjustedValue);
-    int levelCopy = level;  // src: GUESS (low)
-    float curveBase;  // src: GUESS (low)
-    if (level < *(int*)iSoundLevelVeryLoud)
-        curveBase = *(float*)fSneakMaxDistance;
-    else
-        curveBase = *(float*)fDetectEventSneakDistanceVeryLoud;
-    float curve;  // src: GUESS (low)
-    if (isHeavy)
-        curve = *(float*)fSneakExteriorDistanceMult * curveBase;
-    else
-        curve = curveBase;
-    float falloff = crt_powf(fmax0((curve - threshold) / curve), *(float*)fSneakDistanceAttenuationExponent);  // src: GUESS (low)
-    float falloffRaw = falloff;  // src: GUESS (low)
+        baseValue = *(float*)fPlayerDetectionSneakMult * baseValue + *(float*)fPlayerDetectionSneakBase;
+    BGSEntryPoint_HandleEntryPoint(0x39, (Obj*)this, (void*)ctx, &baseValue);
+    const float curveBase = level >= *(int*)iSoundLevelVeryLoud ? *(float*)fDetectEventSneakDistanceVeryLoud : *(float*)fSneakMaxDistance;  // src: GUESS (low)
+    const float curve = isHeavy ? *(float*)fSneakExteriorDistanceMult * curveBase : curveBase;  // src: GUESS (low)
+    const float falloff = crt_powf(fmax0((curve - threshold) / curve), *(float*)fSneakDistanceAttenuationExponent);  // src: GUESS (low)
     float falloffScaled = falloff;  // src: GUESS (low)
     if (scaleFlag <= 0)
-        falloffScaled = *(float*)fSneakSoundLosMult * falloff;
-    float levelTerm = fmax0((float)(levelCopy * (int)*(float*)fSneakActionMult) * (*(float*)fSneakSoundsMult * falloffScaled));  // src: GUESS (low)
-    float scaleA;  // src: GUESS (low)
-    if (isHeavy)
-        scaleA = *(float*)fSneakLightExteriorMult;
-    else
-        scaleA = *(float*)fSneakLightMult;
-    float pctTerm;  // src: GUESS (low)
-    if (skipFalloff)
-        pctTerm = 0.0f;
-    else
-        pctTerm = (100.0f - (float)pct) * 0.0099999998f;
-    float total = fmax0((float)((float)count * falloffRaw) * ((float)mult * scaleA + *(float*)fDetectionSneakLightMod) * pctTerm)  // src: GUESS (low)
-                  + (levelTerm + baseAdd);
-    if (total >= 1.0f)
-        return total;
-    int result = 1;
-    if (total <= 0.0f)
-        return total;
-    return result;
+        falloffScaled *= *(float*)fSneakSoundLosMult;
+    const float action = (float)((int)*(float*)fSneakActionMult * level);  // src: GUESS (low)
+    const float levelTerm = fmax0(action * (*(float*)fSneakSoundsMult * falloffScaled));  // src: GUESS (low)
+    const float scaleA = isHeavy ? *(float*)fSneakLightExteriorMult : *(float*)fSneakLightMult;  // src: GUESS (low)
+    const float light = (float)mult * scaleA + *(float*)fDetectionSneakLightMod;  // src: GUESS (low)
+    const float pctTerm = skipFalloff ? 0.0f : (100.0f - (float)pct) / 100.0f;  // src: GUESS (low)
+    const float sight = fmax0((float)count * falloff * light * pctTerm);  // src: GUESS (low)
+    const float total = sight + (levelTerm + baseAdd);  // src: GUESS (low)
+    if (total < 1.0f && total > 0.0f) {
+        return 1;
+    }
+    return (int)total;
 }
 
 // sub_140420900  name: Actor::ComputeClampedActorValueCurve  // src: GUESS (confidence: low) (clamps x to a range, applies linear curve, scales by vtable call with actor value 0x1e, floors at ze)

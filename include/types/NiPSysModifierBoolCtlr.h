@@ -122,7 +122,7 @@ struct NiPSysModifierBoolCtlr : public NiPSysModifierCtlr {
     virtual void Update(void* data) override;           // slot 027  retail: sub_140fc1790
     virtual NiInterpolator* CreatePoseInterpolator(uint16_t index) override; // slot 037  retail: sub_140fc1870
     virtual SKD_METHOD void SynchronizePoseInterpolator(NiInterpolator* obj /* src: GUESS (low) */, uint16_t index) override; // slot 038  sub_140fc18f0
-    virtual SKD_METHOD NiBlendInterpolator* CreateBlendInterpolator(uint16_t index /* src: GUESS (low) */, bool managerControlled /* src: GUESS (medium) */, bool accumulateAnimations /* src: GUESS (low) */, float weightThreshold /* src: GUESS (medium) */, unsigned char arraySize /* src: GUESS (medium) */) override; // slot 039  sub_140fc1980
+    virtual __declspec(noinline) NiBlendInterpolator* CreateBlendInterpolator(uint16_t index /* src: GUESS (low) */, bool managerControlled /* src: GUESS (medium) */, bool accumulateAnimations /* src: GUESS (low) */, float weightThreshold /* src: GUESS (medium) */, unsigned char arraySize /* src: GUESS (medium) */) throw(...) override; // slot 039  sub_140fc1980
     virtual bool InterpolatorIsCorrectType(NiInterpolator* interpolator, uint16_t index) override; // slot 03B  retail: sub_140fc1a80
     virtual void GetTargetBoolValue();                  // slot 03E  signature unknown
     virtual void SetTargetBoolValue();                  // slot 03F  signature unknown

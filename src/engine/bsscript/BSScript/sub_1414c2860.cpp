@@ -18,10 +18,11 @@ static_assert(sizeof(Struct_1414c2860_node) == 0x70, "Struct_1414c2860_node layo
 }
 extern "C" void DeallocateFromScrapHeap(void*, void*);  // 140ce3f90
 
-extern "C" long long sub_1414c2860(Struct_141498fc0* self /* src: GUESS (medium) */, Struct_1414c2860_node** nodeSlot /* src: GUESS (medium) */, Opaque_1414c2860_extra* extra /* src: GUESS (low) */, bool releaseViaCallback /* src: GUESS (medium) */) {
+// body: MUDCRAB (unmapped/support/PageTree61a820.cpp)
+extern "C" void sub_1414c2860(Struct_141498fc0* self /* src: GUESS (medium) */, Struct_1414c2860_node** nodeSlot /* src: GUESS (medium) */, Opaque_1414c2860_extra* extra /* src: GUESS (low) */, bool releaseViaCallback /* src: GUESS (medium) */) {
     Struct_1414c2860_node* node = *nodeSlot;  // src: GUESS (medium)
     if (node) {
-        int childCount = node->unk68;  // src: GUESS (medium)
+        unsigned int childCount = node->unk68;  // src: GUESS (medium)
         if (childCount) {
             Struct_1414c2860_node** childSlot = node->unk20;  // src: GUESS (medium)
             do {
@@ -32,20 +33,13 @@ extern "C" long long sub_1414c2860(Struct_141498fc0* self /* src: GUESS (medium)
             sub_1414c2860(self, childSlot, extra, releaseViaCallback);
         }
         if (releaseViaCallback) {
-            typedef void (*F2)(char*, char*);
             DeallocateFromScrapHeap(self, node);
             *(int*)&self->unk0C -= 8;
         } else {
-            // push node onto the free list head at ctx+0x18
-            Struct_1414c2860_node* head = (Struct_1414c2860_node*)self->unk18;  // src: GUESS (medium) current free-list head
+            node->unk20[0] = (Struct_1414c2860_node*)self->unk18;  // push onto the free list
             node->unk68 = 0;
-            node->unk20[0] = head;
             self->unk18 = node;
         }
-        *nodeSlot = 0;
-    } else {
-        *nodeSlot = 0;
-        return 0;
     }
-    return 0;
+    *nodeSlot = 0;
 }

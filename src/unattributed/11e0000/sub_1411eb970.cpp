@@ -17,13 +17,22 @@ static_assert(offsetof(Struct_1411eb970_buffer, cursor) == 0x10, "Struct_1411eb9
 static_assert(offsetof(Struct_1411eb970_buffer, size) == 0x18, "Struct_1411eb970_buffer::size");
 }  // namespace
 
+namespace {
+struct StreamView_1411eb970 {
+    void* vftable;          // 00
+    char* start;            // 08
+    char* cursor;           // 10
+    unsigned int capacity;  // 18
+    bool HasRoom(unsigned long long bytes) const { return cursor <= start + capacity - bytes; }
+};
+}
+// body: MUDCRAB (skyrim_shared/pathfinding/BSPathingStreamSimpleBufferWrite_11eb910.cpp)
 extern "C" bool sub_1411eb970(Struct_1411eb970_buffer* self /* src: GUESS (high) */, std::uint16_t value /* src: GUESS (high) */) {
-    // The last slot that starts at or before base + size - 2.
-    const unsigned long long lastSlot = self->base + static_cast<unsigned long long>(self->size) - 2;
-    const unsigned long long cursor = reinterpret_cast<unsigned long long>(self->cursor);
-    if (cursor > lastSlot)
-        return false;
-    *self->cursor = value;
-    self->cursor += 1;
-    return true;
+    StreamView_1411eb970* view = (StreamView_1411eb970*)self;
+    const bool fits = view->HasRoom(sizeof(value));
+    if (fits) {
+        *(std::uint16_t*)view->cursor = value;
+        view->cursor += sizeof(value);
+    }
+    return fits;
 }

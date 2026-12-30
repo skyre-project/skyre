@@ -255,23 +255,33 @@ char ImageSpaceEffectWorldMap::UpdateParams() {
     return 1;
 }
 
+namespace {
+// NiTPrimitiveArray<ImageSpaceEffectParam*>::SetAt, inlined by the effects' destructors
+inline void SetEffectParam(clib::NiTArray<ImageSpaceEffectParam*>& params, unsigned int index, ImageSpaceEffectParam* param) {
+    if (index >= params.freeIdx) {
+        params.freeIdx = (unsigned short)(index + 1);
+        if (param)
+            ++params.size;
+    } else if (params.data[index]) {
+        if (!param)
+            --params.size;
+    } else if (param) {
+        ++params.size;
+    }
+    params.data[index] = param;
+}
 // sub_14156a660  name: ImageSpaceEffectWorldMap::~ImageSpaceEffectWorldMap  // src: GUESS (confidence: high) (scalar deleting dtor, frees 0x90 bytes when flags bit 0 is set)
 // ImageSpaceEffectWorldMap scalar deleting dtor: reset vptr, release held object, base teardown, optional free(0x90).
+}
+
+// body: MUDCRAB (bsshader/ImageSpaceEffectWorldMap_156a660.cpp)
 ImageSpaceEffectWorldMap* ImageSpaceEffectWorldMap::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14156a660);
-    (*(void**)this) = ImageSpaceEffectWorldMap_vftable;
-    Struct_14153d860* holder = (Struct_14153d860*)this->effectParams.data;  // src: GUESS (low)
-    char* obj = (char*)holder->unk00;
-    if (obj) {
-        ((PolymorphicObject*)obj)->DeletingDtor(1);
-        Struct_14153d860* slot = (Struct_14153d860*)this->effectParams.data;  // src: GUESS (low)
-        if (this->effectParams.freeIdx) {
-            if (slot->unk00)
-                this->effectParams.size += 0xffff;
-        } else {
-            this->effectParams.freeIdx = 1;
-        }
-        slot->unk00 = 0;
+    *(void**)this = ImageSpaceEffectWorldMap_vftable;
+    ImageSpaceEffectParam* first = this->effectParams.data[0];
+    if (first) {
+        ((PolymorphicObject*)first)->DeletingDtor(1);
+        SetEffectParam(this->effectParams, 0, nullptr);
     }
     this->ImageSpaceEffect::Destruct();
     if (flags & 1)

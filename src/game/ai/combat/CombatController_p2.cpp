@@ -2539,19 +2539,37 @@ bool CombatController::CheckStraightPath(float* pos, float f2, float r) {
     return hit;  // src: GUESS (low)
 }
 
+namespace {
+// the combat area, as far as a pathing request calls it
+struct CombatAreaCalls {
+    virtual void Slot00();
+    virtual void Slot01();
+    virtual void Slot02();
+    virtual void Slot03();
+    virtual void Slot04();
+    virtual void Slot05();
+    virtual bool CheckLocation(const void* location, float radius);
+    virtual void Slot07();
+    virtual void Slot08();
+    virtual void Slot09();
+    virtual void SetupPathingRequest(BSPathingRequest* request);
+};
+}
+
 // sub_140563690  name: CombatController::SetupPathingRequest  // src: LE_MAP (?SetupPathingRequest@CombatController@@QBE_NPAVCombatPathingRequest@@@Z, best candidate within its source file (tools: small pool), confidence: medium: score 9.7, 6.7 above the next one)
 // Conditional dispatch: if this->[0x98] exists and a2 is eligible, call vtbl+0x30; else vtbl+0x50 then return 1.
+// body: MUDCRAB (skyrim/ai/combat/CombatController_563690.cpp)
 char CombatController::SetupPathingRequest(BSPathingRequest* request /* src: GUESS (low) */) {
     SKD_FN(140563690);
-    CombatArea* controller = (CombatArea*)this->targetSelectors.data;  // src: GUESS (medium) (object at this+0x98, used as vtbl receiver)
-    char dispatchResult;  // src: GUESS (medium) (return value of vtbl+0x30 call)
-    if (!controller)
-        return 1;
-    if ((request->goal.location.flags & 2) != 0 || (*(unsigned char*)&request->searchParameters.flags & 1) != 0 || (dispatchResult = ((char (*)(void*, void*, float))(*(const CombatArea_vtbl**)controller)->CheckLocation_6)(controller, &request->goal.location, request->goal.goalRadius)) != 0) {
-        ((void (*)(void*, void*))(*(const CombatArea_vtbl**)(this->targetSelectors.data))->SetupPathingRequest)(this->targetSelectors.data, request);
-        return 1;
+    CombatAreaCalls* area = (CombatAreaCalls*)this->targetSelectors.data;  // src: GUESS (medium) (object at this+0x98, used as vtbl receiver)
+    bool accepted = true;
+    if (area) {
+        accepted = (request->goal.location.flags & 2) > 0 || (*(unsigned char*)&request->searchParameters.flags & 1) != 0 ||
+                   area->CheckLocation(&request->goal.location, request->goal.goalRadius);
+        if (accepted)
+            ((CombatAreaCalls*)this->targetSelectors.data)->SetupPathingRequest(request);
     }
-    return dispatchResult;  // src: GUESS (low)
+    return accepted;
 }
 
 // sub_140563850  name: CombatController::StartBehaviorController  // src: FO4_PDB (CombatController::StartBehaviorController, Diaphora partial match (Same constants, ratio 0.561) below 0.7, agrees with candidate rank 1+Haiku, and the LE name triangle closes (SE -> LE -> FO4 by Bethesda name))

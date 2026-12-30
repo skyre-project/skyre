@@ -134,7 +134,7 @@ static_assert(sizeof(Struct_1404c3380_cur) == 0x10, "Struct_1404c3380_cur layout
 }
 extern "C" __declspec(dllimport) int* _errno(void);
 extern "C" __declspec(dllimport) void _invalid_parameter_noinfo(void);
-extern "C" int BSNavmeshInfo_PrintDebugText(int* self, char* dst, unsigned int cap);  // 1411eacf0
+extern "C" int BSNavmeshInfo_PrintDebugText(int* self, char* dst, unsigned int cap) throw(...);  // 1411eacf0
 namespace {
 struct RefObj_1404c3380 {
     void** vt;
@@ -256,109 +256,112 @@ void NavMeshInfo::CopyTo(void* dst__p) {
     }
 }
 
+namespace {
+// a door joined to a navmesh, as far as this function uses it: counted by reference
+struct PathingDoorView {
+    mutable volatile long refCount;
+    virtual ~PathingDoorView();
+    virtual void Unk01(); virtual void Unk02(); virtual void Unk03(); virtual void Unk04();
+    virtual void Unk05(); virtual void Unk06(); virtual void Unk07(); virtual void Unk08();
+    virtual void Unk09(); virtual void Unk0A(); virtual void Unk0B(); virtual void Unk0C();
+    virtual void Unk0D(); virtual void Unk0E(); virtual void Unk0F();
+    virtual bool IsEqual(const struct DoorConstRef& door) const;
+};
+struct DoorRef {
+    PathingDoorView* ptr;
+    static void Acquire(PathingDoorView* object) {
+        if (object) _InterlockedIncrement(&object->refCount);
+    }
+    static void Release(PathingDoorView* object) {
+        if (object && _InterlockedDecrement(&object->refCount) == 0) delete object;
+    }
+    DoorRef(const DoorRef& source) : ptr(source.ptr) { Acquire(source.ptr); }
+    ~DoorRef() { Release(ptr); }
+    DoorRef& operator=(PathingDoorView* source) {
+        PathingDoorView* const old = ptr;
+        if (source != old) {
+            Acquire(source);
+            ptr = source;
+            Release(old);
+        }
+        return *this;
+    }
+};
+// the same reference as the door test takes it
+struct DoorConstRef {
+    const PathingDoorView* ptr;
+    DoorConstRef(const DoorRef& source) : ptr(source.ptr) { DoorRef::Acquire(source.ptr); }
+    ~DoorConstRef() { DoorRef::Release((PathingDoorView*)ptr); }
+};
+struct NavMeshInfoView {
+    char unk00[0x10];
+    DoorRef* connectedDoors;             // 10
+    unsigned int* adjacentMeshes;        // 18
+    unsigned short connectedDoorCount;   // 20
+    unsigned short adjacentMeshCount;    // 22
+    char unk24[0x1C];
+    unsigned short preferredStartIndex;  // 40
+};
+template <class T>
+__forceinline void FillFreed(T* slot) {
+    memset(slot, 0xCE, sizeof(T));
+}
 // sub_1404c3380  name: NavMeshInfo::RemoveDuplicateConnections  // src: LE_MAP (?RemoveDuplicateConnections@NavMeshInfo@@QAE_NXZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // Removed slots are closed with memmove_s (inlined: errno 0x16 + _invalid_parameter_noinfo on a null pointer) and
 // the freed tail slot is filled with 0xCE. +0x40 is an index into the id array kept in step. Returns whether
 // anything was removed. The two smart-pointer temporaries are written out by hand (retail has 2 EH states).
-bool NavMeshInfo::RemoveDuplicateConnections() {
+}
+
+// body: MUDCRAB (skyrim_shared/pathfinding/NavMeshInfo_4c3380.cpp)
+bool NavMeshInfo::RemoveDuplicateConnections() throw(...) {
     SKD_FN(1404c3380);
-    Struct_1404c4160* self = (Struct_1404c4160*)this;
-    bool removedId = false;  // src: GUESS (medium)
-    unsigned short i = 0;  // src: GUESS (medium)
-    if (self->unk22 != 0) {
-        do {
-            unsigned* ids = (unsigned int*)self->unk18;  // src: GUESS (medium)
-            unsigned* slot = ids + i;  // src: GUESS (medium)
-            unsigned id = *slot;  // src: GUESS (medium)
-            bool hit = false;  // src: GUESS (medium)
-            unsigned short j = 0;  // src: GUESS (medium)
-            if (i != 0) {
-                bool found = false;  // src: GUESS (medium)
-                for (;;) {
-                    if (hit) {
-                        found = true;
-                        break;
-                    }
-                    unsigned other = ids[j];  // src: GUESS (medium)
-                    hit = other == id;
-                    ++j;
-                    if (j >= i) {
-                        found = other == id;
-                        break;
-                    }
-                }
-                if (found) {
-                    removedId = true;
-                    unsigned short cnt = self->unk22;  // src: GUESS (medium)
-                    if ((int)i < (int)cnt - 1) {
-                        unsigned short bytes = (unsigned short)((unsigned short)(cnt - i) << 2) - 4;  // src: GUESS (medium)
-                        MoveDown(slot, slot + 1, bytes);
-                    }
-                    ((unsigned int*)self->unk18)[(unsigned long long)self->unk22 - 1] = 0xCECECECEu;
-                    unsigned short cur = self->unk40;  // src: GUESS (medium)
-                    if (i < cur) self->unk40 = cur - 1;
-                    self->unk22 += 0xffff;
-                    i += 0xffff;
-                }
+    NavMeshInfoView* self = (NavMeshInfoView*)this;
+    bool meshesChanged = false;
+    for (unsigned short i /* src: GUESS (medium) */ = 0; i < self->adjacentMeshCount; ++i) {
+        const unsigned int meshID = self->adjacentMeshes[i];
+        bool found /* src: GUESS (medium) */ = false;
+        for (unsigned short j /* src: GUESS (medium) */ = 0; j < i && !found; ++j) {
+            found = self->adjacentMeshes[j] == meshID;
+        }
+        if (found) {
+            meshesChanged = true;
+            if (i < self->adjacentMeshCount - 1) {
+                const unsigned short size = (self->adjacentMeshCount - i - 1) * sizeof(unsigned int);
+                memmove_s(self->adjacentMeshes + i, size, self->adjacentMeshes + i + 1, size);
             }
-            ++i;
-        } while (i < self->unk22);
-    }
-
-    bool removedObj = false;  // src: GUESS (medium)
-    unsigned short k = 0;  // src: GUESS (medium)
-    if (self->unk20 != 0) {
-        do {
-            unsigned long long off = (unsigned long long)k * 8;  // src: GUESS (medium)
-            RefObj_1404c3380* cur = *(RefObj_1404c3380**)((char*)self->unk10 + off);  // src: GUESS (medium)
-            volatile long* curRc = (volatile long*)((Struct_1404c3380_cur*)cur)->unk08;  // src: GUESS (medium)
-            if (cur) _InterlockedIncrement(curRc);
-
-            bool same = false;  // src: GUESS (medium)
-            unsigned short j = 0;  // src: GUESS (medium)
-            if (k != 0) {
-                for (;;) {
-                    if (same) break;
-                    RefObj_1404c3380* tmp = cur;  // src: GUESS (medium)
-                    if (tmp) _InterlockedIncrement(&tmp->rc);
-                    char* other = ((char**)self->unk10)[j];  // src: GUESS (medium)
-                    same = (*(bool (**)(char*, RefObj_1404c3380**))(*(char**)other + 0x80))(other, &tmp);
-                    if (tmp && _InterlockedExchangeAdd(&tmp->rc, -1) == 1)
-                        ((PolymorphicObject*)tmp)->DeletingDtor(1);
-                    ++j;
-                    if (j >= k) break;
-                }
-                if (same) {
-                    removedObj = true;
-                    char* arr = (char*)self->unk10;  // src: GUESS (medium)
-                    RefObj_1404c3380* p = *(RefObj_1404c3380**)(arr + off);  // src: GUESS (medium)
-                    if (p) {
-                        *(RefObj_1404c3380**)(arr + off) = nullptr;
-                        if (_InterlockedExchangeAdd(&p->rc, -1) == 1)
-                            ((PolymorphicObject*)p)->DeletingDtor(1);
-                    }
-                    unsigned short cnt = self->unk20;  // src: GUESS (medium)
-                    if ((int)k < (int)cnt - 1) {
-                        unsigned short bytes = (unsigned short)((unsigned short)(cnt - k) << 3) - 8;  // src: GUESS (medium)
-                        char* dst = (char*)self->unk10 + off;  // src: GUESS (medium)
-                        MoveDown(dst, dst + 8, bytes);
-                    }
-                    ((unsigned long long*)self->unk10)[(unsigned long long)self->unk20 - 1] =
-                        0xCECECECECECECECEull;
-                    self->unk20 += 0xffff;
-                    k += 0xffff;
-                }
+            FillFreed(&self->adjacentMeshes[self->adjacentMeshCount - 1]);
+            if (i < self->preferredStartIndex) {
+                --self->preferredStartIndex;
             }
-            if (cur && _InterlockedExchangeAdd(curRc, -1) - 1 == 0)
-                ((PolymorphicObject*)cur)->DeletingDtor(1);
-            ++k;
-        } while (k < self->unk20);
+            --self->adjacentMeshCount;
+            --i;
+        }
     }
-
-    if (!removedId && !removedObj) return false;
-    char buf[0x104];  // src: GUESS (medium)
-    BSNavmeshInfo_PrintDebugText((int*)self, buf, 0x104);
-    return true;
+    bool doorsChanged = false;
+    for (unsigned short i = 0; i < self->connectedDoorCount; ++i) {
+        DoorRef door(self->connectedDoors[i]);
+        bool found = false;
+        for (unsigned short j = 0; j < i && !found; ++j) {
+            found = self->connectedDoors[j].ptr->IsEqual(door);
+        }
+        if (found) {
+            doorsChanged = true;
+            self->connectedDoors[i] = nullptr;
+            if (i < self->connectedDoorCount - 1) {
+                const unsigned short size = (self->connectedDoorCount - i - 1) * sizeof(DoorRef);
+                memmove_s(self->connectedDoors + i, size, self->connectedDoors + i + 1, size);
+            }
+            FillFreed(&self->connectedDoors[self->connectedDoorCount - 1]);
+            --self->connectedDoorCount;
+            --i;
+        }
+    }
+    if (meshesChanged || doorsChanged) {
+        char text[260];  // src: GUESS (medium)
+        BSNavmeshInfo_PrintDebugText((int*)self, text, sizeof(text));
+        return true;
+    }
+    return false;
 }
 
 namespace {

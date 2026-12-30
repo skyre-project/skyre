@@ -145,7 +145,7 @@ struct BSWin32TaskletManager : public BSTaskletManager {
     SKD_METHOD void StartupThreadProc();                // sub_140ec5980
     SKD_METHOD void ThreadProc();                       // sub_140ec59b0
     SKD_METHOD void ProcessTasklet(char* ownerFilter /* src: GUESS (medium) */, char block /* src: GUESS (medium) */); // sub_140ec5340
-    SKD_METHOD unsigned int IsTaskletThread_140ec54c0(int value /* src: GUESS (high) */); // sub_140ec54c0
+    SKD_METHOD bool IsTaskletThread_140ec54c0(int value /* src: GUESS (high) */); // sub_140ec54c0
     SKD_METHOD void DestroyTaskGroupData_140ec56e0(void*** a); // sub_140ec56e0
 };
 

@@ -53,7 +53,7 @@ __forceinline unsigned long long ArrSize(int n) {
 }
 }
 extern "C" ImageSpaceManager* DAT_1433d40a0;  // class: ImageSpaceManager (te: EVID1: alloc 0x220 + ctor 0x1414ed370 stored here; COMMONLIB ImageSpaceManager::GetSingleton, sizeof 0x220)
-extern "C" void operator_delete_sized(char*);  // 1415a743c
+extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 
 // sub_141565b40  name: ImageSpaceEffect::ImageSpaceEffect  // src: GUESS (confidence: medium) (sets vtable after base ctor call, then shrinks and reallocates a slot array to capacity 2)
 // sub_141565b40 -- image-space effect ctor: base ctor, then shrink the 8-byte slot array (+0x48, cap +0x50,
@@ -198,25 +198,35 @@ char ImageSpaceEffectRadialBlur::UpdateParams() {
     return 1;
 }
 
+namespace {
+// NiTPrimitiveArray<ImageSpaceEffectParam*>::SetAt, inlined by the effects' destructors
+inline void SetEffectParam(clib::NiTArray<ImageSpaceEffectParam*>& params, unsigned int index, ImageSpaceEffectParam* param) {
+    if (index >= params.freeIdx) {
+        params.freeIdx = (unsigned short)(index + 1);
+        if (param)
+            ++params.size;
+    } else if (params.data[index]) {
+        if (!param)
+            --params.size;
+    } else if (param) {
+        ++params.size;
+    }
+    params.data[index] = param;
+}
 // sub_1415663d0  name: ImageSpaceEffectRadialBlur::~ImageSpaceEffectRadialBlur  // src: FNV_XBOX_PDB (vtable slot 0x0 of ImageSpaceEffectRadialBlur, by order between named slots)
+}
+
+// body: MUDCRAB (bsshader/ImageSpaceEffectRadialBlur_15663d0.cpp)
 ImageSpaceEffectRadialBlur* ImageSpaceEffectRadialBlur::DeletingDtor(unsigned int freeFlag /* src: GUESS (medium) */) {
     SKD_FN(1415663d0);
-    *(char**)this = ImageSpaceEffectRadialBlur_vftable;
-    Struct_14153d860* refHolder = (Struct_14153d860*)this->effectParams.data;  // src: GUESS (medium) field at +0x30 holds a pointer to a ref slot
-    void** refObj = (void**)refHolder->unk00;  // src: GUESS (medium) object whose slot 0 is released
-    if (refObj) {
-        ((PolymorphicObject*)refObj)->DeletingDtor(1);
-        Struct_14153d860* slotRef = (Struct_14153d860*)this->effectParams.data;  // src: GUESS (low) reloaded after the virtual call
-        if (this->effectParams.freeIdx) {
-            if (slotRef->unk00)
-                this->effectParams.size += 0xffff;
-        } else {
-            this->effectParams.freeIdx = 1;
-        }
-        slotRef->unk00 = 0;
+    *(void**)this = ImageSpaceEffectRadialBlur_vftable;
+    ImageSpaceEffectParam* first = this->effectParams.data[0];
+    if (first) {
+        ((PolymorphicObject*)first)->DeletingDtor(1);
+        SetEffectParam(this->effectParams, 0, nullptr);
     }
-    this->ImageSpaceEffect::Destruct();  // src: GUESS (low) base dtor: ImageSpaceEffect::Destruct
-    if ((freeFlag & 1) != 0)
-        operator_delete_sized((char*)this);  // src: GUESS (low)
-    return this;  // src: GUESS (low)
+    this->ImageSpaceEffect::Destruct();
+    if (freeFlag & 1)
+        operator_delete_sized(this, 0x90);
+    return this;
 }

@@ -25,49 +25,74 @@ struct Queue {
 };
 }
 
+namespace {
+// a queue of load requests of an EntryDB: a list with a spin lock and its end at hand
+struct MergeQueueList {
+    volatile long lock;  // 00
+    void* head;          // 08
+    void** tail;         // 10
+
+    void Acquire() {
+        while (_InterlockedCompareExchange(&lock, 1, 0) != 0)
+            Sleep(0);
+        _mm_mfence();
+    }
+    void Release() {
+        lock = 0;
+        _mm_mfence();
+    }
+    bool TakeAll(void*& first, void**& end) {
+        bool taken = false;
+        Acquire();
+        if (head) {
+            first = head;
+            end = tail;
+            tail = &head;
+            taken = true;
+            head = nullptr;
+        }
+        Release();
+        return taken;
+    }
+    void Append(void* first, void** end) {
+        if (first) {
+            Acquire();
+            *tail = first;
+            tail = end;
+            Release();
+        }
+    }
+};
+
+struct MergeQueueRing {  // EntryQueue: eight lists used in turn
+    MergeQueueList buckets[8];  // 00
+    volatile long current;      // C0
+
+    // moves the lists of the buckets after the current one to its end
+    void Merge(unsigned int oldCount, unsigned int newCount) {
+        if (oldCount > newCount) {
+            unsigned int left = oldCount - newCount;
+            unsigned int index = current;
+            MergeQueueList& target = buckets[index];
+            while (left) {
+                --left;
+                index = (index + 1) & 7;
+                void* first = nullptr;
+                void** end = nullptr;
+                if (buckets[index].TakeAll(first, end))
+                    target.Append(first, end);
+            }
+        }
+    }
+};
+}
+
 // sub_14042d0c0  name: BSResource::EntryDB<BSFaceGenDB::FG::DBTraits>::DoMergeLoadsFromTo  // src: LE_MAP (by vtable slot, confidence: high: slot 0x4 of BSResource::IEntryDB; 9 of 9 other sourced functions in this slot have the name)
 // When target > current, (target - current) times: take the next of the 8 bucket queues at +0x130 (0x18 bytes each: spin lock,
 // head, tail; current index at +0x1f0), detach its whole list under its lock and append it to the queue the
 // current index points at. Spin locks are 0 -> 1 compare-exchanges with Sleep(0) and mfence fences.
+// body: MUDCRAB (bssystem/EntryDB_246130.cpp)
 void EntryDB::DoMergeLoadsFromTo(unsigned targetCount /* src: GUESS (low) */, unsigned currentCount /* src: GUESS (low) */) {
     SKD_FN(14042d0c0);
-    Struct_14042d0c0_self* self = (Struct_14042d0c0_self*)this;
-    if (targetCount <= currentCount)
-        return;
-    Queue* queues = (Queue*)&self->unk130;  // src: GUESS (medium)
-    unsigned idx = this->loadQueueCursor;  // src: GUESS (medium)
-    Queue* dst = &queues[idx];  // src: GUESS (medium)
-
-    for (unsigned n = targetCount - currentCount; n != 0;) {  // src: GUESS (medium)
-        --n;
-        bool took = false;  // src: GUESS (medium)
-        idx = (idx + 1) & 7;
-        Opaque_14042d0c0_head* list = nullptr;  // src: GUESS (medium)
-        void** listTail = nullptr;  // src: GUESS (medium)
-        Queue* q = &queues[idx];  // src: GUESS (medium)
-
-        while (_InterlockedCompareExchange(&q->lock, 1, 0) != 0)
-            Sleep(0);
-        _mm_mfence();
-        Opaque_14042d0c0_head* head = (Opaque_14042d0c0_head*)q->head;  // src: GUESS (medium)
-        if (head) {
-            listTail = q->tail;
-            list = head;
-            q->tail = &q->head;
-            took = true;
-            q->head = nullptr;
-        }
-        q->lock = 0;
-        _mm_mfence();
-
-        if (took && list) {
-            while (_InterlockedCompareExchange(&dst->lock, 1, 0) != 0)
-                Sleep(0);
-            _mm_mfence();
-            *dst->tail = list;
-            dst->tail = listTail;
-            dst->lock = 0;
-            _mm_mfence();
-        }
-    }
+    ((MergeQueueRing*)((char*)this + 0x130))->Merge(targetCount, currentCount);
 }

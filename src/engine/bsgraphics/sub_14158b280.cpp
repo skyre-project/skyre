@@ -31,28 +31,17 @@ struct Pair16 {
 };
 }
 
+// body: MUDCRAB (bsshader/Rendering_158b280.cpp)
 extern "C" void sub_14158b280(BSImagespaceShaderISCompositeLensFlareVolumetricLighting* self /* src: GUESS (medium) */, void* src /* src: GUESS (medium) */) {
-    long long* slot;  // src: GUESS (medium)
-    long long* slotFlag;  // src: GUESS (medium)
     if (self->isComputeShader)
         return;
     self->FindShaderPair(0, 0, 0);
-    slotFlag = sub_1410104f0(BSGraphics_gRenderer, (void*)4, &slot, 2);
-    if (!slot)
-        goto L6;
-    if (src) {
-        *(Pair16*)slot = *(Pair16*)src;
-        goto L7;
-    }
-    slot[0] = 0;
-    ((Struct_14158b280_slot*)slot)->unk08 = 0;
-L6:
-    // allocation failed: report EINVAL and invoke the invalid-parameter handler
-    *_errno() = 0x16;
-    _invalid_parameter_noinfo();
-L7:
-    if (*slotFlag)
-        ((void (*)(void*, long long, int))(*(ID3D11DeviceContext_vtbl**)BSGraphics_pContext)->Unmap)(BSGraphics_pContext, *slotFlag, 0);
-    ((void (*)(void*, int, int, long long*))(*(ID3D11DeviceContext_vtbl**)BSGraphics_pContext)->VSSetConstantBuffers)(BSGraphics_pContext, 2, 1, slotFlag);
-    ((void (*)(void*, int, int, long long*))(*(ID3D11DeviceContext_vtbl**)BSGraphics_pContext)->PSSetConstantBuffers)(BSGraphics_pContext, 2, 1, slotFlag);
+    void* slot;
+    long long* buffer = sub_1410104f0(BSGraphics_gRenderer, (void*)4, &slot, 2);
+    // a null source zeroes the slot and reports an invalid argument
+    memcpy_s(slot, 0x10, src, 0x10);
+    if (*buffer)
+        ((void (*)(void*, long long, int))(*(ID3D11DeviceContext_vtbl**)BSGraphics_pContext)->Unmap)(BSGraphics_pContext, *buffer, 0);
+    ((void (*)(void*, int, int, long long*))(*(ID3D11DeviceContext_vtbl**)BSGraphics_pContext)->VSSetConstantBuffers)(BSGraphics_pContext, 2, 1, buffer);
+    ((void (*)(void*, int, int, long long*))(*(ID3D11DeviceContext_vtbl**)BSGraphics_pContext)->PSSetConstantBuffers)(BSGraphics_pContext, 2, 1, buffer);
 }

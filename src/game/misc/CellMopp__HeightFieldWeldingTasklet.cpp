@@ -12,8 +12,8 @@ struct Struct_1403fb2f0_unk28 {
 static_assert(sizeof(Struct_1403fb2f0_unk28) == 0x38, "Struct_1403fb2f0_unk28 layout");
 }
 struct RefObj;
-extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
-extern "C" void hkpMeshWeldingUtility_computeWeldingInfo(void* recordKey /* src: GUESS (low) */, void* obj /* src: GUESS (low) */, int kind /* src: GUESS (low) */, bool keepAlive /* src: GUESS (low) */, char flags /* src: GUESS (low) */);  // 140b37940
+extern "C" void hkReferencedObject_RemoveReference(RefObj* obj) throw(...);  // 140aa2770
+extern "C" void hkpMeshWeldingUtility_computeWeldingInfo(void* recordKey /* src: GUESS (low) */, void* obj /* src: GUESS (low) */, int kind /* src: GUESS (low) */, bool keepAlive /* src: GUESS (low) */, char flags /* src: GUESS (low) */) throw(...);  // 140b37940
 namespace {
 extern "C" __declspec(thread) unsigned g_tlsTag_768;
 struct TagScope {
@@ -26,16 +26,20 @@ struct TagScope {
 };
 }
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
+namespace {
+inline void WeldShape(void* recordKey, void* shape) { hkpMeshWeldingUtility_computeWeldingInfo(recordKey, shape, 0, true, 0); }
+}
 
 // sub_1403fb2f0  name: CellMopp::HeightFieldWeldingTasklet::Process  // src: LE_MAP (?Process@HeightFieldWeldingTasklet@CellMopp@@MAEXXZ, matched by vtable slot 0x2 of CellMopp::HeightFieldWeldingTasklet)
 // sub_1403fb2f0: TLS-tagged release of ref at +0x28 (calls sub_140b37940, then sub_140aa2770 if non-null).
-void CellMopp__HeightFieldWeldingTasklet::ReleaseRef() {
+// body: MUDCRAB (bshavok/HeightFieldWeldingTasklet_3fb2f0.cpp)
+void CellMopp__HeightFieldWeldingTasklet::ReleaseRef() throw(...) {
     SKD_FN(1403fb2f0);
     TagScope tag(0x30);  // src: GUESS (low) (RAII TLS tag for the release)
-    hkpMeshWeldingUtility_computeWeldingInfo(((Struct_1403fb2f0_unk28*)this->moppShape)->unk30, this->moppShape, 0, true, 0);
-    RefObj* ref = (RefObj*)this->moppShape;  // src: GUESS (medium) (the object released at +0x28)
-    if (ref)
-        hkReferencedObject_RemoveReference(ref);
+    Struct_1403fb2f0_unk28* welded = (Struct_1403fb2f0_unk28*)this->moppShape;
+    WeldShape(welded->unk30, welded);
+    if (this->moppShape)
+        hkReferencedObject_RemoveReference((RefObj*)this->moppShape);
     this->moppShape = 0;
 }
 

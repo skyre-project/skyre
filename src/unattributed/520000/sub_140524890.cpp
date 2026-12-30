@@ -1,3 +1,4 @@
+#include <new>
 #include "array_element.h"
 // name: BSTArray<NiPoint3,BSTSmallArrayHeapAllocator<108> >::RemoveFast  // src: LE_MAP (?RemoveFast@?$BSTArray@VNiPoint3@@V?$BSTSmallArrayHeapAllocator@$0GM@@@@@QAE?AV?$BSTArrayIterator@VNiPoint3@@@@V2@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // Erase element from 12-byte stride small-buffer array
@@ -35,35 +36,56 @@ static_assert(sizeof(Struct_140524890_self) == 0x80, "Struct_140524890_self layo
 
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 
-extern "C" char** sub_140524890(Struct_140524890_self* self, Struct_140524890_elemPtr* outIter /* src: GUESS (high) out iterator */, Struct_140524890_elemPtr* elemPtr /* src: GUESS (high) pointer to element being erased */) {
-    int flags = self->unk00;  // src: GUESS (medium) sign bit selects heap vs inline buffer
-    char* target = (char*)elemPtr->unk00;
-    char* bufSlot = (char*)&self->unk08;  // src: GUESS (medium) inline buffer slot / heap pointer slot
-    char* base = bufSlot;  // src: GUESS (medium) array base
-    if (flags >= 0) {
-        base = *(char**)bufSlot;  // heap storage
-    }
+namespace {
+struct Point_140524890 {
+    float x, y, z;
+};
+struct Iterator_140524890;
+// Array_140524890: an array of points with 0x6C bytes of inline storage
+struct Array_140524890 {
+    Point_140524890* GetData() { return (Point_140524890*)(capacity < 0 ? (void*)local : heap); }
+    int capacity;  // 00: the sign bit marks the points as kept in place
+    union {
+        void* heap;                // 08
+        unsigned char local[0x70];  // 08
+    };
+    unsigned size;  // 78
+    unsigned IndexOf(Iterator_140524890 item);
+    Iterator_140524890 RemoveFast(Iterator_140524890 where);
+};
+struct Iterator_140524890 {
+    // an empty array gives an iterator to nothing
+    Iterator_140524890(Array_140524890& array, unsigned index);
+    Iterator_140524890(const Iterator_140524890& other) : current(other.current) {}
+    ~Iterator_140524890() {}
+    Point_140524890* current;
+};
+inline Iterator_140524890::Iterator_140524890(Array_140524890& array, unsigned index) {
+    if (array.size == 0)
+        current = nullptr;
+    else
+        current = array.GetData() + index;
+}
+}
 
-    uint32_t size = self->unk78;  // src: GUESS (medium) element count
-    intptr_t idx = (target - base) / 12;  // src: GUESS (medium) index of element in array
+namespace {
+inline unsigned Array_140524890::IndexOf(Iterator_140524890 item) {
+    return (unsigned)(item.current - GetData());
+}
+inline Iterator_140524890 Array_140524890::RemoveFast(Iterator_140524890 where) {
+    const unsigned index = IndexOf(where);
+    const unsigned remaining = size - index - 1;
+    const unsigned moved = remaining < 1 ? remaining : 1;
+    const unsigned source = size - moved;
+    BSTArrayBase_MoveItems(&size, GetData(), index, source, moved, sizeof(Point_140524890));
+    --size;
+    return Iterator_140524890(*this, index);
+}
 
-    uint32_t moveCount = 1;  // src: GUESS (medium) elements to shift down
-    uint32_t rem = size - (uint32_t)idx - 1;  // src: GUESS (medium) elements after the erased one
-    if (rem < moveCount) {
-        moveCount = rem;
-    }
-
-    uint32_t srcIdx = size - moveCount;  // src: GUESS (medium) first source index for the shift
-    Opaque_140524890_dstBase* dstBase = (Opaque_140524890_dstBase*)((flags >= 0) ? *(char**)bufSlot : bufSlot);  // src: GUESS (medium) destination base
-
-    // ArrayBase::MoveElements (name from the known-names list): shifts the tail down over the erased slot
-    BSTArrayBase_MoveItems(&self->unk78, dstBase, idx, srcIdx, moveCount, 0xC);
-
-    if (--(self->unk78) == 0) {
-        outIter->unk00 = nullptr;  // array now empty
-    } else {
-        char* finalBase = (self->unk00 >= 0) ? *(char**)bufSlot : bufSlot;  // src: GUESS (medium) base after shrink
-        outIter->unk00 = (char*)ARRAY_ELEMENT(Struct_140524890_finalBase_el, finalBase, (uint32_t)idx);  // element now at the erased index
-    }
+// removes one point; the last one takes its place
+// body: MUDCRAB (bscore/BSTArray_524890.cpp)
+extern "C" char** sub_140524890(Struct_140524890_self* self, Struct_140524890_elemPtr* outIter /* src: GUESS (high) out iterator */, Struct_140524890_elemPtr* elemPtr /* src: GUESS (high) pointer to element being erased */) throw(...) {
+    new (outIter) Iterator_140524890(((Array_140524890*)self)->RemoveFast(*(Iterator_140524890*)elemPtr));
     return (char**)outIter;
+}
 }

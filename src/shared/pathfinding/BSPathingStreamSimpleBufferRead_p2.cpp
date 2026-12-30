@@ -68,32 +68,51 @@ unsigned int BSPathingStreamSimpleBufferRead::DoRead_1411eb620(void* out__p) {
     return (unsigned int)(bool)(ok);
 }
 
+namespace {
+struct StreamView_1411eb680 {
+    void* vftable;          // 00
+    char* start;            // 08
+    char* cursor;           // 10
+    unsigned int capacity;  // 18
+    bool HasRoom(unsigned long long bytes) const { return cursor <= start + capacity - bytes; }
+};
+}
+
 // sub_1411eb680  name: BSPathingStreamSimpleBufferRead::DoRead  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x6 of BSPathingStreamRead; 1 of 1 other sourced functions in this slot have the name)
 // sub_1411eb680: reads a 16-bit word from a stream buffer if within bounds
-unsigned int BSPathingStreamSimpleBufferRead::DoRead_1411eb680(uint16_t* out) {
+// body: MUDCRAB (leaves/Owner11eb680.cpp)
+bool BSPathingStreamSimpleBufferRead::DoRead_1411eb680(uint16_t* out) {
     SKD_FN(1411eb680);
-    StreamBuf* self = (StreamBuf*)this;
-    uint16_t* cur = self->cur;
-    bool ok = (uintptr_t)cur <= (uintptr_t)(self->base + (uintptr_t)self->size - 2);
-    if (ok) {
-        *out = *cur;
-        self->cur = &((Struct_1411eb680_cur*)self->cur)->unk02;
+    StreamView_1411eb680* view = (StreamView_1411eb680*)this;
+    const bool fits = view->HasRoom(sizeof(unsigned short));
+    if (fits) {
+        *out = *(unsigned short*)view->cursor;
+        view->cursor += sizeof(unsigned short);
     }
-    return (unsigned int)(bool)(ok);
+    return fits;
+}
+
+namespace {
+struct StreamView_1411eb710 {
+    void* vftable;          // 00
+    char* start;            // 08
+    char* cursor;           // 10
+    unsigned int capacity;  // 18
+    bool HasRoom(unsigned long long bytes) const { return cursor <= start + capacity - bytes; }
+};
 }
 
 // sub_1411eb710  name: BSPathingStreamSimpleBufferRead::DoRead  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x3 of BSPathingStreamRead; 1 of 1 other sourced functions in this slot have the name)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1411eb710: reads a 64-bit value from a buffer cursor if within bounds
-unsigned int BSPathingStreamSimpleBufferRead::DoRead_1411eb710(u64* dest /* src: GUESS (medium) */) {
+// body: MUDCRAB (leaves/TableQueries.cpp)
+bool BSPathingStreamSimpleBufferRead::DoRead_1411eb710(u64* dest /* src: GUESS (medium) */) {
     SKD_FN(1411eb710);
-    BufferCursor* cursor = (BufferCursor*)this;
-    u64* cur = cursor->cur;
-    uintptr_t limit = cursor->base + (uintptr_t)cursor->size - 8;
-    bool ok = (uintptr_t)cur <= limit;
-    if (ok) {
-        *dest = *cur;
-        cursor->cur = &((Struct_1411eb710_cur*)cursor->cur)->unk08;
+    StreamView_1411eb710* view = (StreamView_1411eb710*)this;
+    const bool fits = view->HasRoom(sizeof(u64));
+    if (fits) {
+        *dest = *(u64*)view->cursor;
+        view->cursor += sizeof(u64);
     }
-    return (unsigned int)(bool)(ok);
+    return fits;
 }

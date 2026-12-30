@@ -925,17 +925,26 @@ bool BShkbUtils__SaveDataRestoreFunctor::sub_140c40020(hkbContext* context, hkbS
     return false;
 }
 
+namespace {
+// the behavior graph calls a state switch uses
+struct StateSwitchGraph {
+    hkbNode* getNodeClone(hkbNode* node) const { return hkbBehaviorGraph_getNodeClone_ce660((hkbBehaviorGraph*)this, node); }
+    void setStateOfStateMachine(hkbBehaviorGraph* owner, hkbNode* machine, int stateId, Struct_140c40020* context, bool a, bool b, bool c) {
+        hkbBehaviorGraph_setStateOfStateMachine((char*)this, owner, (char*)machine, stateId, context, a, b, c);
+    }
+};
+}
+
 // sub_140c40d00  name: BShkbUtils::SaveDataRestoreFunctor::SetMachineState  // src: GUESS (confidence: medium) (gets the state machine's clone and calls hkbBehaviorGraph::setStateOfStateMachine; RestoreTransition passes the machine and fromStateId)
-long long BShkbUtils__SaveDataRestoreFunctor::SetMachineState(Struct_140c40020* state /* src: GUESS (medium) */, char* key /* src: GUESS (low) */, int flags /* src: GUESS (low) */) {
+// body: MUDCRAB (gamebryo/nianimation/BShkbUtils__SaveDataRestoreFunctor_c40d00.cpp)
+void BShkbUtils__SaveDataRestoreFunctor::SetMachineState(Struct_140c40020* state /* src: GUESS (medium) */, char* key /* src: GUESS (low) */, int flags /* src: GUESS (low) */) {
     SKD_FN(140c40d00);
-    (void)((char*)this);
-    // Save the pointer at state+0x8 and clear it around the call.
-    hkbBehaviorGraph* savedPtr = (hkbBehaviorGraph*)*(char**)&state->unk08;  // src: GUESS (medium) [retyped savedPtr -> hkbBehaviorGraph: GUESS (confidence: medium), read off the code]
-    Struct_140c40d00_target* target = ((Struct_140c40d00_unk00*)state->unk00)->unk58;  // src: GUESS (medium)
+    StateSwitchGraph* graph = (StateSwitchGraph*)((Struct_140c40d00_unk00*)state->unk00)->unk58;
+    hkbBehaviorGraph* behavior = (hkbBehaviorGraph*)*(char**)&state->unk08;
+    // the switch runs without a current behavior in the context
     *(char**)&state->unk08 = 0;
-    Opaque_140c40d00_resolved* resolved = (Opaque_140c40d00_resolved*)hkbBehaviorGraph_getNodeClone_ce660((hkbBehaviorGraph*)target, (hkbNode*)key);  // src: GUESS (medium)
-    long long callResult = hkbBehaviorGraph_setStateOfStateMachine((char*)target, savedPtr, (char*)resolved, flags, state, true, true, true);  // src: GUESS (medium)
-    *(char**)&state->unk08 = (char*)savedPtr;
+    hkbNode* clone = graph->getNodeClone((hkbNode*)key);
+    graph->setStateOfStateMachine(behavior, clone, flags, state, true, true, true);
+    *(char**)&state->unk08 = (char*)behavior;
     state->unk30 = 0;
-    return callResult;  // src: GUESS (low)
 }

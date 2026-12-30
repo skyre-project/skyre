@@ -119,7 +119,7 @@ static_assert(sizeof(Struct_1406801d0_objectReference) == 0xB8, "Struct_1406801d
 extern "C" float DAT_1417e2820;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(unsigned* handle, char** out);  // 14018ff80
 extern "C" unsigned int TESAIForm_GetAggroRadius(char* a, char* b);  // 1401dee20
-extern "C" unsigned long long* TESPackage_CreatePackage(unsigned param_1, void* param_2, void* param_3, void* param_4);  // 140496a80
+extern "C" unsigned long long* TESPackage_CreatePackage(unsigned param_1, void* param_2, void* param_3, void* param_4) throw(...);  // 140496a80
 extern "C" char* PackageLocation_ctor_a3370(char* a);  // 1404a3370
 extern "C" char* PackageLocation_dtor_a3460(char* a);  // 1404a3460
 extern "C" void PackageLocation_SetLocReference(char* self, TESObjectREFR* owner);  // 1404a36b0
@@ -132,7 +132,7 @@ extern "C" bool Actor_RequestRotate_a5bf0(Actor* self, float* v, float t);  // 1
 extern "C" bool Actor_ShouldRotateToTrack(Actor* self);  // 1406b4a30
 extern "C" unsigned int AIProcess_ComputeLastTimeProcessed(char* a);  // 1406e8370
 extern "C" void AIProcess_SetHigh_AggroRadiusStarted(char* a, char* b);  // 1406f63c0
-extern "C" void AIProcess_SetActionHeadtrackTarget(char* a, char* b);  // 1406fe6b0
+extern "C" void AIProcess_SetActionHeadtrackTarget(char* a, char* b) throw(...);  // 1406fe6b0
 extern "C" void GuardActorPackageData_SetWarnedActor(char* self, unsigned* id);  // 1407bbf00
 namespace {
 
@@ -251,10 +251,10 @@ struct TagScope_1406812a0 {
     }
 };
 }
-extern "C" void TESPackage_SetOwnerQuest(char* a, unsigned long long b);  // 140498830
-extern "C" void TESCustomPackageData_BuildWarnToLeaveProcedureTree(TESCustomPackageData* self);  // 14049f570
-extern "C" void TESCustomPackageData_InitWarnToLeavePackageData(TESCustomPackageData* self, TESObjectREFR* src, BGSPackageDataLocation* other);  // 14049f640
-extern "C" void Actor_StopMoving(long long self, float delta, void* p3, void* p4);  // 1406a6050
+extern "C" void TESPackage_SetOwnerQuest(char* a, unsigned long long b) throw(...);  // 140498830
+extern "C" void TESCustomPackageData_BuildWarnToLeaveProcedureTree(TESCustomPackageData* self) throw(...);  // 14049f570
+extern "C" void TESCustomPackageData_InitWarnToLeavePackageData(TESCustomPackageData* self, TESObjectREFR* src, BGSPackageDataLocation* other) throw(...);  // 14049f640
+extern "C" void Actor_StopMoving(long long self, float delta, void* p3, void* p4) throw(...);  // 1406a6050
 namespace {
 struct TagScope_140681420 {
     unsigned old;
@@ -266,8 +266,15 @@ struct TagScope_140681420 {
     }
 };
 
-__forceinline bool test_bit23(unsigned v) {
-    return (unsigned char)(v >> 23) & 1;
+__forceinline void SetPackFlag(TESPackage* package, unsigned int bit, bool enabled) {
+    unsigned int mask = 1u << bit;
+    if (enabled)
+        package->packData.packFlags |= mask;
+    else
+        package->packData.packFlags &= ~mask;
+}
+__forceinline bool GetPackFlag(const TESPackage* package, unsigned int bit) {
+    return (package->packData.packFlags & (1u << bit)) != 0;
 }
 }
 extern "C" void Actor_WarpActorAndFollowers_845f0(Actor*, void*, float, float, void*, void*, unsigned char, unsigned char, unsigned char);  // 1406845f0
@@ -746,7 +753,11 @@ void Actor::InitiateWaitForDialoguePackage() {
 
 // sub_140681420  name: Actor::InitiateWarnToLeavePackage  // src: FO4_PDB (order: between 1406812a0 and 140681560; bytes partly alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 324, here 314)
 // sub_140681420: allocates and configures packet type 0x12 with subtype 0x31
-void Actor::InitiateWarnToLeavePackage(TESObjectREFR* locData /* src: GUESS (low) */, BGSPackageDataLocation* locExtra /* src: GUESS (low) */) {
+namespace {
+}
+
+// body: MUDCRAB (skyrim_shared/actors/Actor_681420.cpp)
+void Actor::InitiateWarnToLeavePackage(TESObjectREFR* locData /* src: GUESS (low) */, BGSPackageDataLocation* locExtra /* src: GUESS (low) */) throw(...) {
     SKD_FN(140681420);
     TagScope_140681420 tagScope(0x70);  // src: GUESS (medium) (RAII scope restoring the TLS alloc tag on exit)
     AIProcess* aiProcess = this->currentProcess;  // src: GUESS (medium)
@@ -754,25 +765,19 @@ void Actor::InitiateWarnToLeavePackage(TESObjectREFR* locData /* src: GUESS (low
 
     TESPackage* newPackage = (TESPackage*)(((void* (*)(unsigned))TESPackage_CreatePackage)(0x12));  // src: GUESS (medium)
     newPackage->SetPackType(0x12);
-    unsigned packFlags = newPackage->packData.packFlags | 6u;  // src: GUESS (medium)
-    newPackage->packData.packFlags = packFlags;
+    SetPackFlag(newPackage, 1, true);
+    SetPackFlag(newPackage, 2, true);
 
     if (oldPackage) {
         // copy the inherited combat style block from the previous package
         newPackage->combatStyle = oldPackage->combatStyle;
-        if (test_bit23(oldPackage->packData.packFlags)) {
-            packFlags |= 0x800000u;
-        } else {
-            packFlags &= ~0x800000u;
-        }
-        newPackage->packData.packFlags = packFlags;
+        SetPackFlag(newPackage, 23, GetPackFlag(oldPackage, 23));
         TESPackage_SetOwnerQuest((char*)newPackage, (unsigned long long)oldPackage->ownerQuest);
     }
 
     TESCustomPackageData* pkgDataA = newPackage->GetCustomPackageData();  // src: GUESS (low)
     TESCustomPackageData_BuildWarnToLeaveProcedureTree(pkgDataA);
-    TESCustomPackageData* pkgDataB = newPackage->GetCustomPackageData();  // src: GUESS (low)
-    TESCustomPackageData_InitWarnToLeavePackageData(pkgDataB, locData, locExtra);
+    newPackage->GetCustomPackageData()->InitWarnToLeavePackageData(locData, locExtra);
     newPackage->procedureType = 0x31;
     this->PutCreatedPackage(newPackage, true, true);
     AIProcess_SetActionHeadtrackTarget((char*)aiProcess, (char*)locData);
@@ -864,15 +869,28 @@ void Actor::AlertAccompanyToPackageChange(void*, void*, void*) {
     }
 }
 
+namespace {
+// the cached values of an actor's process, as far as the damage figure goes
+struct CachedDPSView {
+    char unk00[0x10];
+    float dps;
+    char unk14[0x18];
+    unsigned int low : 3;
+    unsigned int dpsValid : 1;
+    bool IsDPSStale() const { return !dpsValid; }
+};
+}
+
 // sub_14068c020  name: Actor::GetCachedDPS  // src: GUESS (confidence: medium) (returns the process's cached damage per second when valid, else CalculateCachedDPS)
 // sub_14068c020: float getter: if self+0xF8 -> +0x50 object exists and its flags (+0x2C) bit 3 is set, returns
 // the float at +0x10 of it, else falls back to sub_1406cc570(self).
+// body: MUDCRAB (skyrim_shared/actors/Character_68c020.cpp)
 float Actor::GetCachedDPS() {
     SKD_FN(14068c020);
     Struct_14068c020_process* process = (Struct_14068c020_process*)this->currentProcess;  // src: GUESS (medium)
     if (process) {
-        process = (Struct_14068c020_process*)process->unk50;
-        if (process && ((process->unk2C >> 3) & 1)) return process->unk10;
+        CachedDPSView* cached = (CachedDPSView*)process->unk50;
+        if (cached && !cached->IsDPSStale()) return cached->dps;
     }
     return Actor_CalculateCachedDPS(this);
 }

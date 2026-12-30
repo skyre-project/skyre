@@ -40,12 +40,12 @@ BSPathing__EdgeFoundVisitor* BSPathing__EdgeFoundVisitor::Destruct_1411c5360(cha
 
 // sub_1411c5390  name: BSPathing::EdgeFoundVisitor::~EdgeFoundVisitor  // src: EXE (RTTI BSPathing::EdgeFoundVisitor; scalar deleting destructor stores vtbl_141abc988)
 // BSPathing::EdgeFoundVisitor scalar deleting dtor: set vptr, optionally sized-free this (0x48).
-_A0x6854232c__FindClosestOpenEdgeFunctor* BSPathing__EdgeFoundVisitor::Destruct_1411c5390(bool freeSelf /* src: GUESS (medium) */) {
+_A0x6854232c__FindClosestOpenEdgeFunctor* BSPathing__EdgeFoundVisitor::Destruct_1411c5390(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1411c5390);
     _A0x6854232c__FindClosestOpenEdgeFunctor* self /* src: GUESS (high) */ = (_A0x6854232c__FindClosestOpenEdgeFunctor*)this;
     // Vptr is reset to the EdgeFoundVisitor vtable before any free.
     *((void**)self) = BSPathing_EdgeFoundVisitor_vftable;
-    if (freeSelf) {
+    if (flags & 1) {
         operator_delete_sized(self, 0x48);
     }
     return self;  // src: GUESS (low)

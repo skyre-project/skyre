@@ -121,7 +121,7 @@ struct BSGameSound {
     SKD_METHOD char Copy_140cd5910(const BSXAudio2GameSound* src /* src: GUESS (high) */); // sub_140cd5910
     SKD_METHOD long long SetVolume(float value /* src: GUESS (medium) */); // sub_140cd5ab0
     SKD_METHOD char* Destruct_140cd5300(char flags /* src: GUESS (medium) */); // sub_140cd5300
-    SKD_METHOD unsigned long long OpenResult(unsigned char on); // sub_140cd53d0
+    SKD_METHOD unsigned int OpenResult(bool on); // sub_140cd53d0
     SKD_METHOD long long Unattributed_InvokeCallbackThenVirtualUpdate(); // sub_140cd5a40
     SKD_METHOD float GetVolume();                       // sub_140cd5c20
     SKD_METHOD float GetVolume_140cd5c70();             // sub_140cd5c70

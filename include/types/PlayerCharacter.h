@@ -917,7 +917,7 @@ struct PlayerCharacter : public Character {
     SKD_METHOD void SetPlayerRefPosition();             // sub_140762ac0
     SKD_METHOD long long SetFlyingMountPatrolLocation(char flag /* src: GUESS (low) */); // sub_140762b20
     static SKD_METHOD void* GetEventSource();   // sub_14076f420
-    SKD_METHOD void AutoAmmo();                         // sub_140776d10
+    __declspec(noinline) void AutoAmmo() throw(...);                         // sub_140776d10
     SKD_METHOD void ReleaseIronsightsDOFInstance();     // sub_140778b30
     SKD_METHOD void ReleaseCachedRef();                 // sub_140778b70
     SKD_METHOD void UpdateMovementHeading();            // sub_1407b07f0

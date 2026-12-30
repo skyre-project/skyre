@@ -37,7 +37,7 @@ extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memory
 extern "C" unsigned int sub_1411b2460(char* a);
 struct BGSMoviePlayer;
 extern "C" __int64 Movie_OpenBink(void* self, const char* filename, char suppressError, char useStat, char forceBuffer);  // 1411b1dc0
-extern "C" long long MoviePlayer_Stop(BGSMoviePlayer* self);  // 1411b3e80
+extern "C" void MoviePlayer_Stop(BGSMoviePlayer* self);  // 1411b3e80
 extern "C" unsigned int DAT_14369a278;
 extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
@@ -49,7 +49,7 @@ struct TagScope {
     ~TagScope() { *slot = old; }
 };
 }
-extern "C" __declspec(dllimport) void BinkPause(void* p, int v);
+extern "C" __declspec(dllimport) void BinkPause(void* p, int v) throw(...);
 namespace {
 struct TagScope_1411b3cd0 {
     int* p;
@@ -76,7 +76,7 @@ struct TagScope_1411b2560 {
     ~TagScope_1411b2560() { *p = old; }
 };
 }
-extern "C" void MoviePlaybackEntry_Shutdown(MoviePlaybackEntry* p);  // 1411b22e0
+extern "C" void MoviePlaybackEntry_Shutdown(MoviePlaybackEntry* p) throw(...);  // 1411b22e0
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 // sub_1411b3ef0: if obj->+0x18 is non-null, BinkPause(*(obj->+0x18), 1), move +0x18 to +0x20, clear +0x18.
 // MoviePlaybackEntry in sub_1411b3ef0: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
@@ -287,25 +287,30 @@ unsigned long MoviePlayer::StartSequence(void* threadParam__p, char letterBoxed 
     return WaitForSingleObject(*(HANDLE*)&this->openBinkSemaphore, 0xFFFFFFFF);
 }
 
+namespace {
+// a Bink movie being played: shut down by its destructor
+struct MovieEntryOwner {
+    ~MovieEntryOwner() { MoviePlaybackEntry_Shutdown((MoviePlaybackEntry*)this); }
+    static void operator delete(void* block, size_t size) { operator_delete_sized(block, (unsigned int)size); }
+    char unk00[0x30];
+};
+}
+
 // sub_1411b3e80  name: MoviePlayer::Stop  // src: LE_MAP (?Stop@MoviePlayer@@QAEXXZ, matched within its source file (tools: small pool), confidence: medium: score 10.2, gap 5.8)
 // sub_1411b3e80: release held handle at +0x18 (free via sub_1415a743c), then pop pending handle from +0x20 and BinkPause it.
-long long MoviePlayer::Stop() {
+// body: MUDCRAB (skyrim_shared/quest/MoviePlayer_11b3e80.cpp)
+void MoviePlayer::Stop() throw(...) {
     SKD_FN(1411b3e80);
     BGSMoviePlayer* self = (BGSMoviePlayer*)this;
-    MoviePlaybackEntry* movie = self->currentMovie;  // src: GUESS (medium) held Movie handle from +0x18
-    s64 pauseResult = 0;  // src: GUESS (medium) returned as 0 when no paused movie
-    if (movie) {
-        MoviePlaybackEntry_Shutdown(movie);
-        operator_delete_sized(movie, 0x30);
+    if (self->currentMovie) {
+        delete (MovieEntryOwner*)self->currentMovie;
         self->currentMovie = 0;
     }
-    MoviePlaybackEntry* pausedHandle = self->pausedMovie;  // src: GUESS (medium) pending handle from +0x20
-    if (pausedHandle) {
-        self->currentMovie = pausedHandle;
+    if (self->pausedMovie) {
+        self->currentMovie = self->pausedMovie;
         self->pausedMovie = 0;
-        return ((long long (*)(long long h, int v))BinkPause)((long long)pausedHandle->binkHandle, 0);
+        BinkPause(self->currentMovie->binkHandle, 0);
     }
-    return pauseResult;  // src: GUESS (low)
 }
 
 // sub_1411b3ef0  name: MoviePlayer::Pause  // src: FO4_PDB (MoviePlayer::Pause, Diaphora partial match (Mnemonics and names, ratio 0.944), agrees with candidate rank 1)

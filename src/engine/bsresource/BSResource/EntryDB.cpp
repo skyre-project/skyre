@@ -762,43 +762,76 @@ unsigned int EntryDB::GetEntryCount(void* arg /* src: GUESS (medium) */) {
     return request.count;
 }
 
+namespace {
+// a queue of load requests of an EntryDB: a list with a spin lock and its end at hand; __forceinline: the original has a copy for each database class
+struct MergeQueueList {
+    volatile long lock;  // 00
+    void* head;          // 08
+    void** tail;         // 10
+
+    __forceinline void Acquire() {
+        while (_InterlockedCompareExchange(&lock, 1, 0) != 0)
+            Sleep(0);
+        _mm_mfence();
+    }
+    __forceinline void Release() {
+        lock = 0;
+        _mm_mfence();
+    }
+    __forceinline bool TakeAll(void*& first, void**& end) {
+        bool taken = false;
+        Acquire();
+        if (head) {
+            first = head;
+            end = tail;
+            tail = &head;
+            taken = true;
+            head = nullptr;
+        }
+        Release();
+        return taken;
+    }
+    __forceinline void Append(void* first, void** end) {
+        if (first) {
+            Acquire();
+            *tail = first;
+            tail = end;
+            Release();
+        }
+    }
+};
+
+struct MergeQueueRing {  // EntryQueue: eight lists used in turn
+    MergeQueueList buckets[8];  // 00
+    volatile long current;      // C0
+
+    // moves the lists of the buckets after the current one to its end
+    __forceinline void Merge(unsigned int oldCount, unsigned int newCount) {
+        if (oldCount > newCount) {
+            unsigned int left = oldCount - newCount;
+            unsigned int index = current;
+            MergeQueueList& target = buckets[index];
+            while (left) {
+                --left;
+                index = (index + 1) & 7;
+                void* first = nullptr;
+                void** end = nullptr;
+                if (buckets[index].TakeAll(first, end))
+                    target.Append(first, end);
+            }
+        }
+    }
+};
+}
+
 // sub_140246130  name: BSResource::EntryDB<LipSynchAnimDB::DBTraits>::DoMergeLoadsFromTo  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x4 of BSResource::IEntryDB; 1 of 1 other functions with a known name in this slot have it)
 // sub_140246130 -- move nodes between two spin-locked per-slot free lists (8 slots, stride 0x18 at p1+0x130):
 // acquire slot via cmpxchg(int, 0->1) with Sleep(0) backoff, detach its head, release, and splice the detached
 // chain onto the destination slot (head pointer at p1+0x140 + idx*0x18). Repeats p2-p3 times.
+// body: MUDCRAB (bssystem/EntryDB_246130.cpp)
 void EntryDB::RebalanceFreeLists(unsigned int endIdx /* src: GUESS (low) */, unsigned int startIdx /* src: GUESS (low) */) {
     SKD_FN(140246130);
-    if (startIdx < endIdx) {
-        char* slotBase = (char*)((Struct_140246130_this*)this)->unk130;  // src: GUESS (medium) free-list slot array
-        unsigned long long dstSlot = this->loadQueueCursor;  // src: GUESS (low) destination slot index
-        unsigned long long srcSlot = dstSlot;  // src: GUESS (low) rotating source slot index
-        int remaining = endIdx - startIdx;  // src: GUESS (medium) iteration count
-        while (remaining != 0) {
-            Opaque_140246130_detachedTail* detachedTail = nullptr;  // src: GUESS (low) tail of chain taken from source slot
-            remaining = remaining - 1;
-            srcSlot = (unsigned int)srcSlot + 1U & 7;
-            Struct_140246130_slotLock* slotLock = (Struct_140246130_slotLock*)&((Struct_140246130_slotBase_el*)slotBase)[srcSlot];  // src: GUESS (medium) lock dword of slot
-            e29b_acquire(&slotLock->unk00);
-            Opaque_140246130_detachedHead* detachedHead = (Opaque_140246130_detachedHead*)slotLock->unk08;  // src: GUESS (medium) head of source list
-            int* headField = (int*)&slotLock->unk08;  // src: GUESS (low) address of head pointer
-            void* chainHead = detachedTail;  // src: GUESS (low) chain to splice
-            if (detachedHead != nullptr) {
-                detachedTail = (Opaque_140246130_detachedTail*)slotLock->unk10;
-                slotLock->unk10 = headField;
-                headField[0] = 0;
-                headField[1] = 0;
-                chainHead = detachedHead;
-            }
-            slotLock->unk00 = 0;  // release source slot
-            if (detachedHead != nullptr && chainHead != nullptr) {
-                slotLock = (Struct_140246130_slotLock*)&((Struct_140246130_slotBase_el*)slotBase)[dstSlot];
-                e29b_acquire(&slotLock->unk00);
-                *((Struct_140246130_unk140_el*)(((Struct_140246130_this*)this)->unk140))[dstSlot].unk00 = chainHead;
-                *(void**)&((Struct_140246130_unk140_el*)(((Struct_140246130_this*)this)->unk140))[dstSlot].unk00 = detachedTail;
-                ((Struct_140246130_slotBase_el*)slotBase)[dstSlot].unk00 = 0;  // release destination slot
-            }
-        }
-    }
+    ((MergeQueueRing*)((char*)this + 0x130))->Merge(endIdx, startIdx);
 }
 
 // sub_14042b4e0  name: BSResource::EntryDB<BSFaceGenDB::FG::DBTraits>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of BSResource::IEntryDB; 4 of 4 other sourced functions in this slot have the name)
@@ -1819,54 +1852,11 @@ unsigned int EntryDB::DoFlushLoads_140bc7ca0(void* ctx /* src: GUESS (low) */) {
 
 // sub_140bc7ce0  name: BSResource::EntryDB<BShkbHkxDB::DBTraits>::DoMergeLoadsFromTo  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x4 of BSResource::IEntryDB; 1 of 1 other functions with a known name in this slot have it)
 // Lock-protected ring-buffer slot hand-off loop (self+0x130 slot array, 0x18-byte slots, index at self+0x1F0).
+
+// body: MUDCRAB (bssystem/EntryDB_246130.cpp)
 void EntryDB::TransferSlotNodes(unsigned int endIndex /* src: GUESS (low) */, unsigned int startIndex /* src: GUESS (low) */) {
     SKD_FN(140bc7ce0);
-    if (endIndex > startIndex) {
-        char* slots = (char*)&this->loadQueues;  // src: GUESS (medium)
-        unsigned __int64 slotIndex = this->loadQueueCursor;  // src: GUESS (medium)
-        __int64 targetSlot3 = 3 * slotIndex;  // src: GUESS (low)
-        s64 savedTargetSlot3 = 3 * slotIndex;  // src: GUESS (low)
-        unsigned int remaining = endIndex - startIndex;  // src: GUESS (medium)
-        if (endIndex != startIndex) {
-            do {
-                --remaining;
-                char hadNode = 0;  // src: GUESS (low)
-                __int64 node = 0;  // src: GUESS (low)
-                slotIndex = ((unsigned char)slotIndex + 1) & 7;
-                __int64 next = 0;  // src: GUESS (low)
-                Struct_140bc7ce0_slot* slot = &((Struct_140bc7ce0_slot*)slots)[slotIndex];  // src: GUESS (medium)
-                // spin-lock acquire on the slot
-                if (_InterlockedCompareExchange((volatile long*)slot, 1, 0)) {
-                    do
-                        Sleep(0);
-                    while (_InterlockedCompareExchange((volatile long*)slot, 1, 0));
-                    targetSlot3 = savedTargetSlot3;
-                }
-                _mm_mfence();
-                __int64* sentinel = &slot->unk08;  // src: GUESS (low)
-                if (slot->unk08) {
-                    next = (long long)slot->unk10;
-                    node = slot->unk08;
-                    slot->unk10 = sentinel;
-                    hadNode = 1;
-                    *sentinel = 0;
-                }
-                // release the slot
-                slot->unk00 = 0;
-                _mm_mfence();
-                if (hadNode && node) {
-                    // spin-lock acquire on the target slot
-                    while (_InterlockedCompareExchange((volatile long*)&((Struct_140bc7ce0_slots*)(&((unsigned long long*)slots)[targetSlot3]))->unk00, 1, 0))
-                        Sleep(0);
-                    _mm_mfence();
-                    **(__int64**)&((Struct_140bc7ce0_slots*)(&((unsigned long long*)slots)[targetSlot3]))->unk10 = node;
-                    *(__int64*)&((Struct_140bc7ce0_slots*)(&((unsigned long long*)slots)[targetSlot3]))->unk10 = next;
-                    ((Struct_140bc7ce0_slots*)(&((unsigned long long*)slots)[targetSlot3]))->unk00 = 0;
-                    _mm_mfence();
-                }
-            } while (remaining);
-        }
-    }
+    ((MergeQueueRing*)((char*)this + 0x130))->Merge(endIndex, startIndex);
 }
 
 // a node of one of the eight locked lists of loads
@@ -1951,51 +1941,11 @@ unsigned int EntryDB::DoFlushLoads_140fcaf60(void* arg /* src: GUESS (low) */) {
 
 // sub_140fcafa0  name: BSResource::EntryDB<BSModelDB::DBTraits>::DoMergeLoadsFromTo  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x4 of BSResource::IEntryDB; 1 of 1 other functions with a known name in this slot have it)
 // Lock-protected ring-buffer slot hand-off loop (a1+0x130 slot array, 0x18-byte slots, index at a1+0x1F0).
+
+// body: MUDCRAB (bssystem/EntryDB_246130.cpp)
 void EntryDB::DrainSlots(unsigned int first /* src: GUESS (low) */, unsigned int last /* src: GUESS (low) */) {
     SKD_FN(140fcafa0);
-    if (first > last) {
-        char* slotArray = (char*)&this->loadQueues;  // src: GUESS (medium) slot array base
-        unsigned __int64 ringIndex = this->loadQueueCursor;  // src: GUESS (medium) ring index at +0x1F0
-        __int64 targetSlot = 3 * ringIndex;  // src: GUESS (low) slot offset used for the second lock
-        s64 initialSlot = 3 * ringIndex;  // src: GUESS (low) saved copy of the starting slot offset
-        unsigned int remaining = first - last;  // src: GUESS (medium) iterations left
-        if (first != last) {
-            do {
-                --remaining;
-                char popped = 0;  // src: GUESS (low) set when a node was taken from the slot
-                __int64 node = 0;  // src: GUESS (low) node detached from the slot
-                ringIndex = ((unsigned char)ringIndex + 1) & 7;
-                __int64 nextValue = 0;  // src: GUESS (low) link value read from the node
-                Struct_140bc7ce0_slot* slot = &((Struct_140bc7ce0_slot*)slotArray)[ringIndex];  // src: GUESS (medium) current 0x18-byte slot
-                if (_InterlockedCompareExchange((volatile long*)slot, 1, 0)) {
-                    do
-                        Sleep(0);
-                    while (_InterlockedCompareExchange((volatile long*)slot, 1, 0));
-                    targetSlot = initialSlot;
-                }
-                _mm_mfence();
-                __int64* sentinel = &slot->unk08;  // src: GUESS (medium) list sentinel inside the slot
-                if (slot->unk08) {
-                    nextValue = (long long)slot->unk10;
-                    node = slot->unk08;
-                    slot->unk10 = sentinel;
-                    popped = 1;
-                    *sentinel = 0;
-                }
-                slot->unk00 = 0;
-                _mm_mfence();
-                if (popped && node) {
-                    while (_InterlockedCompareExchange((volatile long*)&((Struct_140fcafa0_slotArray*)(&((unsigned long long*)slotArray)[targetSlot]))->unk00, 1, 0))
-                        Sleep(0);
-                    _mm_mfence();
-                    **(__int64**)&((Struct_140fcafa0_slotArray*)(&((unsigned long long*)slotArray)[targetSlot]))->unk10 = node;
-                    *(__int64*)&((Struct_140fcafa0_slotArray*)(&((unsigned long long*)slotArray)[targetSlot]))->unk10 = nextValue;
-                    ((Struct_140fcafa0_slotArray*)(&((unsigned long long*)slotArray)[targetSlot]))->unk00 = 0;
-                    _mm_mfence();
-                }
-            } while (remaining);
-        }
-    }
+    ((MergeQueueRing*)((char*)this + 0x130))->Merge(first, last);
 }
 
 // sub_140fd76f0  name: BSResource::EntryDB<BSTextureDB::DBTraits>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x0 of BSResource::IEntryDB; 1 of 1 other functions with a known name in this slot have it)
@@ -2174,51 +2124,11 @@ unsigned int EntryDB::DoFlushLoads_140fd7ea0(void* value /* src: GUESS (low) */)
 
 // sub_140fd7f40  name: BSResource::EntryDB<BSTextureDB::DBTraits>::DoMergeLoadsFromTo  // src: LE_MAP (by vtable slot, confidence: high: slot 0x4 of BSResource::IEntryDB; 9 of 9 other sourced functions in this slot have the name)
 // Lock-protected ring-buffer slot hand-off loop (a1+0x130 slot array, 0x18-byte slots, index at a1+0x1F0).
+
+// body: MUDCRAB (bssystem/EntryDB_246130.cpp)
 void EntryDB::DoMergeLoadsFromTo_140fd7f40(unsigned int endIndex /* src: GUESS (low) */, unsigned int startIndex /* src: GUESS (low) */) {
     SKD_FN(140fd7f40);
-    if (endIndex > startIndex) {
-        char* slots = (char*)&this->loadQueues;  // src: GUESS (medium) slot array base
-        unsigned __int64 slotIndex = this->loadQueueCursor;  // src: GUESS (medium) current ring index
-        __int64 ringIndex = 3 * slotIndex;  // src: GUESS (low) cached index used for the hand-off target
-        s64 ringIndexSaved = 3 * slotIndex;  // src: GUESS (low) copy restored after contention
-        unsigned int remaining = endIndex - startIndex;  // src: GUESS (medium) loop iteration count
-        if (endIndex != startIndex) {
-            do {
-                --remaining;
-                char handedOff = 0;  // src: GUESS (medium) set when a node was detached
-                __int64 taken = 0;  // src: GUESS (medium) detached list head
-                slotIndex = ((unsigned char)slotIndex + 1) & 7;
-                __int64 prevNext = 0;  // src: GUESS (low) previous tail of the detached list
-                Struct_140bc7ce0_slot* slot = &((Struct_140bc7ce0_slot*)slots)[slotIndex];  // src: GUESS (medium) lock word + list head/tail
-                if (_InterlockedCompareExchange((volatile long*)slot, 1, 0)) {
-                    do
-                        Sleep(0);
-                    while (_InterlockedCompareExchange((volatile long*)slot, 1, 0));
-                    ringIndex = ringIndexSaved;
-                }
-                _mm_mfence();
-                __int64* headLink = &slot->unk08;  // src: GUESS (medium) list sentinel
-                if (slot->unk08) {
-                    prevNext = (long long)slot->unk10;
-                    taken = slot->unk08;
-                    slot->unk10 = headLink;
-                    handedOff = 1;
-                    *headLink = 0;
-                }
-                slot->unk00 = 0;
-                _mm_mfence();
-                if (handedOff && taken) {
-                    while (_InterlockedCompareExchange((volatile long*)&((Struct_140fd7f40_slots*)(&((unsigned long long*)slots)[ringIndex]))->unk00, 1, 0))
-                        Sleep(0);
-                    _mm_mfence();
-                    **(__int64**)&((Struct_140fd7f40_slots*)(&((unsigned long long*)slots)[ringIndex]))->unk10 = taken;
-                    *(__int64*)&((Struct_140fd7f40_slots*)(&((unsigned long long*)slots)[ringIndex]))->unk10 = prevNext;
-                    ((Struct_140fd7f40_slots*)(&((unsigned long long*)slots)[ringIndex]))->unk00 = 0;
-                    _mm_mfence();
-                }
-            } while (remaining);
-        }
-    }
+    ((MergeQueueRing*)((char*)this + 0x130))->Merge(endIndex, startIndex);
 }
 
 // the way from the resource tree's root down to one record

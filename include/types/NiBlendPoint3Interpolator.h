@@ -137,7 +137,7 @@ struct NiBlendPoint3Interpolator : public NiBlendInterpolator {
     SKD_METHOD void* CreateClone(char* cloningProcess /* src: GUESS (medium) */);           // sub_140f73a00
     SKD_METHOD void LoadBinary(BSStream* ctx /* src: GUESS (low) */);           // sub_140f73b50
     SKD_METHOD bool IsEqual(NiBlendPoint3Interpolator* pkObject /* name src: FO4_PDB */);           // sub_140f73c20
-    SKD_METHOD NiBlendPoint3Interpolator* Construct_140f73d60(char bManagerControlled /* name src: FO4_PDB */, float fWeightThreshold /* name src: FO4_PDB */, unsigned char ucArraySize /* name src: FO4_PDB */); // sub_140f73d60
+    __declspec(noinline) NiBlendPoint3Interpolator* Construct_140f73d60(char bManagerControlled /* name src: FO4_PDB */, float fWeightThreshold /* name src: FO4_PDB */, unsigned char ucArraySize /* name src: FO4_PDB */) throw(...); // sub_140f73d60
     SKD_METHOD bool Update3(float time /* src: GUESS (medium) */, BSEffectShaderProperty* evalArg /* src: GUESS (low) */, void* out__p); // sub_140f73dc0
     SKD_METHOD NiBlendPoint3Interpolator* Construct_140f74090(); // sub_140f74090
     SKD_METHOD NiBlendPoint3Interpolator* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_140f744b0

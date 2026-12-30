@@ -3,13 +3,18 @@
 #include <stdarg.h>
 // _vswprintf(buffer, format, arglist): wide vsprintf via __stdio_common_vswprintf, count=-1, locale=NULL
 
-extern "C" void* crt_local_stdio_printf_options();  // 1401188a0
+extern "C" unsigned __int64* crt_local_stdio_printf_options();  // 1401188a0
 extern "C" int crt_stdio_common_vswprintf(unsigned long long options, wchar_t* buffer, unsigned long long count, const wchar_t* format, void* locale, void* arglist);  // 1415a9ba0
 
+#pragma optimize("s", on)  // the original built this one for size
+
+// The inline list version the wrappers sit on: the options word, then the CRT core.
+static inline int vswprintf_options_list(wchar_t* buffer, unsigned long long count, const wchar_t* format, void* locale, void* list) {
+    const int result = crt_stdio_common_vswprintf(*crt_local_stdio_printf_options(), buffer, count, format, locale, list);
+    return result < 0 ? -1 : result;
+}
+
+// body: MUDCRAB (unmapped/support/StdioFormatWide_15aa8d8.cpp)
 extern "C" int sub_1415aac58(wchar_t* buffer /* src: GUESS (high) */, const wchar_t* format /* src: GUESS (high) */, va_list arglist /* src: GUESS (high) */) {
-    u64* optionsPtr = (u64*)crt_local_stdio_printf_options();  // src: GUESS (medium) (returns the options word used by the stdio printf core)
-    int charsWritten = crt_stdio_common_vswprintf(*optionsPtr, buffer, 0xFFFFFFFFFFFFFFFFull, format, nullptr, arglist);  // src: GUESS (medium) (return value is the character count)
-    if (charsWritten < 0)
-        return -1;
-    return charsWritten;  // src: GUESS (low)
+    return vswprintf_options_list(buffer, -1, format, nullptr, arglist);
 }

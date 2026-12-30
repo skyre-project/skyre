@@ -16,21 +16,19 @@ extern "C" int DAT_1420bac44;
 extern "C" int DAT_1420bac48;
 extern "C" int DAT_1420bac4c;
 
+extern "C" __declspec(thread) unsigned int tls_alloc_tag;  // which part of the game allocates memory on this thread
+
 namespace {
 struct TagScope {
-    int* tagWord;  // src: GUESS (medium)
-    int savedTag;  // src: GUESS (medium)
-    TagScope() {
-        tagWord = (int*)(*((char**)__readgsqword(0x58) + (unsigned)g_tls_index) + 0x768);
-        savedTag = *tagWord;
-        *tagWord = 0x46;
-    }
-    ~TagScope() { *tagWord = savedTag; }
+    unsigned int saved;
+    TagScope(unsigned int tag) : saved(tls_alloc_tag) { tls_alloc_tag = tag; }
+    ~TagScope() { tls_alloc_tag = saved; }
 };
 }
 
-extern "C" void sub_140935660() {
-    TagScope tagGuard;  // src: GUESS (medium) RAII restore of the TLS tag word
+// body: MUDCRAB (skyrim/interface/FreeFunction_935660.cpp)
+extern "C" void sub_140935660() throw(...) {
+    TagScope tagGuard(0x46);  // the allocation tag, restored on exit
     g_pUIMessageQueue->AddMessage(&g_pInterfaceStrings->hudMenu, 3, 0);
     g_HUDMenu_int = -1;
     g_HUDMenu_int_2 = -1;

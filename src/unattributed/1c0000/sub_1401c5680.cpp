@@ -4,18 +4,23 @@
 #include "types/TESWorldSpace.h"
 #include "global_names.h"  // global names
 extern "C" char DAT_1417e16e8[];
-extern "C" bool BSTArrayBase_InsertUninitialized(void* count, void* alloc, void* data, unsigned int cap, unsigned int index, int elem);  // 140ce0ab0
 
-extern "C" bool sub_1401c5680(clib::BSTArray<void>* self /* src: GUESS (high) */, unsigned idx /* src: GUESS (medium) */, TESWorldSpace* val /* src: GUESS (medium) */) {
-    void* allocInfo[4];  // src: GUESS (low) (passed as alloc to sub_140ce0ab0)
-    try {
-        allocInfo[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-        allocInfo[1] = self;
-        bool ok = BSTArrayBase_InsertUninitialized(&self->size, allocInfo, self->data, self->capacity, idx, 8);  // src: GUESS (high) (result of grow call, gates the store)
-        if (ok)
-            ((void**)self->data)[idx] = val;
-        return ok;
-    } catch (...) {
-        throw;
-    }
+namespace {
+// AllocatorFunctor_1401c5680: the game's array allocator functor on the stack
+struct AllocatorFunctor_1401c5680 {
+    AllocatorFunctor_1401c5680(void* a_owner) : vtbl(BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable), owner(a_owner) {}
+    ~AllocatorFunctor_1401c5680() { vtbl = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable; }
+    void* vtbl;   // 00
+    void* owner;  // 08
+};
+}
+
+extern "C" bool BSTArrayBase_InsertUninitialized(void* count, const AllocatorFunctor_1401c5680& alloc, void* data, unsigned int cap, unsigned int index, int elem) throw(...);  // 140ce0ab0
+
+// body: MUDCRAB (bscore/PointerArray_1c5680.cpp)
+extern "C" bool sub_1401c5680(clib::BSTArray<void>* self /* src: GUESS (high) */, unsigned idx /* src: GUESS (medium) */, TESWorldSpace* val /* src: GUESS (medium) */) throw(...) {
+    const bool ok = BSTArrayBase_InsertUninitialized(&self->size, AllocatorFunctor_1401c5680(self), self->data, self->capacity, idx, 8);
+    if (ok)
+        ((void**)self->data)[idx] = val;
+    return ok;
 }

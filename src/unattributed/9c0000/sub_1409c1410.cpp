@@ -24,94 +24,104 @@ extern "C" __declspec(dllimport) int* __cdecl _errno(void);
 extern "C" __declspec(dllimport) void __cdecl _invalid_parameter_noinfo(void);
 
 #include <intrin.h>
+#include <string.h>
 namespace {
-struct Pay {
-    unsigned long long q[4];
+// Crc_1409c1410: the hash of one 8-byte key
+struct Crc_1409c1410 {
+    explicit Crc_1409c1410(unsigned long long key) { BSCRC32_CRC_8Bytes(&hashValue, key); }
+    unsigned hashValue;
 };
-struct Node;
-__forceinline void CopyPayload(void* dst /* src: GUESS (medium) */, const void* src /* src: GUESS (medium) */) { *(Pay*)dst = *(const Pay*)src; }
-__forceinline Node*& Link(void* n /* src: GUESS (medium) */) { return *(Node**)((char*)n + 0x18); }
-}
-
-// locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void sub_1409c1410(clib::BSTScatterTableBody* tbl /* src: GUESS (medium) */) {
-    int oldCap = tbl->capacity;  // src: GUESS (high) (capacity at +4)
-    char* oldNodes = (char*)tbl->entries;  // src: GUESS (high) (node array at +0x20)
-    unsigned newCap = oldCap * 2;  // src: GUESS (high) (doubled capacity)
-    _ReadWriteBarrier();
-    if (!oldCap) newCap = 8;
-    Struct_1409c1410_nodes* nodes = (Struct_1409c1410_nodes*)ScrapHeap_Allocate((void*)tbl->allocPad, (unsigned long long)newCap << 5, 8);  // src: GUESS (high) (new node array)
-    tbl->entries = nodes;
-    tbl->capacity = newCap;
-    tbl->free = newCap;
-    tbl->good = newCap;
-    if (nodes && newCap) {
-        unsigned long long* p = &nodes->unk18;  // src: GUESS (medium) (cursor over link fields)
-        do {
-            *p = 0;
-            p += 4;
-            --newCap;
-        } while (newCap);
+struct Entry_1409c1410 {
+    unsigned long long key;       // 00
+    unsigned long long value0;    // 08
+    unsigned long long value1;    // 10
+    const Entry_1409c1410* next;  // 18
+};
+struct Table_1409c1410 {
+    // a free entry, scanning down from the last one handed out
+    Entry_1409c1410* GetNewEntry(Entry_1409c1410* table) {
+        Entry_1409c1410* result = nullptr;
+        const unsigned available = freeCount;
+        if (available != 0) {
+            const unsigned mask = capacity - 1;
+            do {
+                lastFree = (lastFree - 1) & mask;
+                Entry_1409c1410* candidate = &table[lastFree];
+                if (candidate->next == nullptr)
+                    result = candidate;
+            } while (result == nullptr);
+            freeCount = available - 1;
+        }
+        return result;
     }
-    if (!oldNodes) return;
-    char* src = oldNodes;  // src: GUESS (high) (walks old node array)
-    while (oldCap) {
-        --oldCap;
-        if (Link(src)) {
-            unsigned entryHash;  // src: GUESS (medium) (hash of old node key)
-            BSCRC32_CRC_8Bytes(&entryHash, *(unsigned long long*)src);
-            char* base = (char*)tbl->entries;  // src: GUESS (medium) (current node array)
-            if (base) {
-                int mask = tbl->capacity - 1;  // src: GUESS (high) (capacity - 1)
-                char* home = base + ((unsigned long long)(entryHash & (unsigned)mask) << 5);  // src: GUESS (medium) (hashed home slot)
-                if (!Link(home)) {
-                    CopyPayload(home, src);
-                    Link(home) = (Node*)tbl->sentinel;
-                    --*(int*)&tbl->free;
-                } else {
-                    int freeCnt = tbl->free;  // src: GUESS (high) (free count)
-                    char* slot = 0;  // src: GUESS (medium) (free slot found by scan)
-                    if (freeCnt) {
-                        int idx = tbl->good;  // src: GUESS (high) (free-scan index)
-                        char* cand;  // src: GUESS (medium) (scan candidate)
-                        do {
-                            cand = base + ((unsigned long long)((unsigned)mask & (unsigned)(idx - 1)) << 5);
-                            idx = mask & (idx - 1);
-                            tbl->good = idx;
-                            if (Link(cand)) cand = slot;
-                            slot = cand;
-                        } while (!cand);
-                        tbl->free = freeCnt - 1;
-                    }
-                    unsigned occupantHash;  // src: GUESS (medium) (hash of colliding occupant)
-                    BSCRC32_CRC_8Bytes(&occupantHash, *(unsigned long long*)home);
-                    char* other = base + ((unsigned long long)(occupantHash & (unsigned)(tbl->capacity - 1)) << 5);  // src: GUESS (medium) (occupant's home slot)
-                    if (home == other) {
-                        if (slot) {
-                            CopyPayload(slot, src);
+    void Grow();
+    unsigned unk00;                   // 00
+    unsigned capacity;                // 04
+    unsigned freeCount;               // 08
+    unsigned lastFree;                // 0C
+    const Entry_1409c1410* sentinel;  // 10
+    void* allocator;                  // 18
+    Entry_1409c1410* entries;         // 20
+};
+__forceinline void Table_1409c1410::Grow() {
+    const unsigned oldCap = capacity;
+    Entry_1409c1410* oldEntries = entries;
+    const unsigned newCap = oldCap != 0 ? (oldCap * 2) : 8u;
+
+    Entry_1409c1410* newEntries = (Entry_1409c1410*)ScrapHeap_Allocate(allocator, (unsigned long long)newCap * sizeof(Entry_1409c1410), 8);
+    entries = newEntries;
+    capacity = newCap;
+    freeCount = newCap;
+    lastFree = newCap;
+    if (newEntries != nullptr) {
+        Entry_1409c1410* p = newEntries;
+        for (unsigned i = newCap; i != 0; --i, ++p)
+            p->next = nullptr;
+    }
+
+    if (oldEntries != nullptr) {
+        Entry_1409c1410* cur = oldEntries;
+        if (oldCap != 0) {
+            unsigned count = oldCap;
+            do {
+                --count;
+                if (cur->next != nullptr) {
+                    const Crc_1409c1410 keyHash(cur->key);
+                    Entry_1409c1410* table = entries;
+                    if (table != nullptr) {
+                        Entry_1409c1410* slot = &table[keyHash.hashValue & (capacity - 1)];
+                        if (slot->next == nullptr) {
+                            *slot = *cur;
+                            slot->next = sentinel;
+                            --freeCount;
                         } else {
-                            *_errno() = 0x16;
-                            _invalid_parameter_noinfo();
+                            Entry_1409c1410* freeSlot = GetNewEntry(table);
+                            const Crc_1409c1410 slotHash(slot->key);
+                            Entry_1409c1410* other = &table[slotHash.hashValue & (capacity - 1)];
+                            if (slot == other) {
+                                memcpy_s(freeSlot, sizeof(Entry_1409c1410), cur, sizeof(Entry_1409c1410));
+                                freeSlot->next = slot->next;
+                                slot->next = freeSlot;
+                            } else {
+                                while (other->next != slot)
+                                    other = const_cast<Entry_1409c1410*>(other->next);
+                                memcpy_s(freeSlot, sizeof(Entry_1409c1410), slot, sizeof(Entry_1409c1410));
+                                other->next = freeSlot;
+                                *slot = *cur;
+                                slot->next = sentinel;
+                            }
                         }
-                        Link(slot) = Link(home);
-                        Link(home) = (Node*)slot;
-                    } else {
-                        char* prev = other;  // src: GUESS (medium) (predecessor in chain)
-                        for (char* j = (char*)Link(other); j != home; j = (char*)Link(j)) prev = j;  // src: GUESS (low) (chain walk cursor)
-                        if (slot) {
-                            CopyPayload(slot, home);
-                        } else {
-                            *_errno() = 0x16;
-                            _invalid_parameter_noinfo();
-                        }
-                        Link(prev) = (Node*)slot;
-                        CopyPayload(home, src);
-                        Link(home) = (Node*)tbl->sentinel;
                     }
                 }
-            }
+                ++cur;
+            } while (count != 0);
         }
-        src += 0x20;
+        ScrapHeap_Deallocate(allocator, oldEntries);
     }
-    ScrapHeap_Deallocate((void*)tbl->allocPad, oldNodes);
+}
+}
+
+// body: MUDCRAB (bsscript/Function_9c1410.cpp)
+extern "C" void sub_1409c1410(clib::BSTScatterTableBody* tbl /* src: GUESS (medium) */) {
+    ((Table_1409c1410*)tbl)->Grow();
 }

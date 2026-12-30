@@ -80,70 +80,69 @@ long long NiParticleSDM::Construct_140f9eb80() {
 
 // sub_140f9ebc0  name: NiParticleSDM::Init  // src: FO4_PDB (NiParticleSDM::Init, string sim 0.99)
 // static
-long long NiParticleSDM::Init() {
+// body: MUDCRAB (gamebryo/niparticle/FreeFunction_f9ebc0.cpp)
+void NiParticleSDM::Init() {
     SKD_FN(140f9ebc0);
-    // Only the first call registers; the result is returned from the last registration, and is uninitialised on later calls.
-    s64 registrationResult;  // src: GUESS (low)
-    if (!NiParticleSDM_ms_bInitialized) {
-        NiParticleSDM_ms_bInitialized = 1;
-        NiStream_RegisterLoader("NiMeshParticleSystem", (void*)NiMeshParticleSystem_Create);
-        NiStream_RegisterLoader("NiMeshPSysData", (void*)NiMeshPSysData_CreateObject);
-        NiStream_RegisterLoader("NiParticleSystem", (void*)NiParticleSystem_Create);
-        NiStream_RegisterLoader("NiPSysAirFieldAirFrictionCtlr", (void*)NiPSysAirFieldAirFrictionCtlr_Create);
-        NiStream_RegisterLoader("NiPSysAirFieldInheritVelocityCtlr", (void*)NiPSysAirFieldInheritVelocityCtlr_Create);
-        NiStream_RegisterLoader("NiPSysAirFieldModifier", (void*)NiPSysAirFieldModifier_Create);
-        NiStream_RegisterLoader("NiPSysAirFieldSpreadCtlr", (void*)NiPSysAirFieldSpreadCtlr_CreateObject_a62e0);
-        NiStream_RegisterLoader("NiPSysAgeDeathModifier", (void*)NiPSysAgeDeathModifier_Create);
-        NiStream_RegisterLoader("NiPSysBombModifier", (void*)NiPSysBombModifier_Create);
-        NiStream_RegisterLoader("NiPSysBoundUpdateModifier", (void*)NiPSysBoundUpdateModifier_Create);
-        NiStream_RegisterLoader("NiPSysBoxEmitter", (void*)NiPSysBoxEmitter_Create);
-        NiStream_RegisterLoader("NiPSysColliderManager", (void*)NiPSysColliderManager_Create);
-        NiStream_RegisterLoader("NiPSysColorModifier", (void*)NiPSysColorModifier_Create);
-        NiStream_RegisterLoader("NiPSysCylinderEmitter", (void*)NiPSysCylinderEmitter_Create);
-        NiStream_RegisterLoader("NiPSysData", (void*)NiPSysData_CreateObject_ab570);
-        NiStream_RegisterLoader("NiPSysDragFieldModifier", (void*)NiPSysDragFieldModifier_Create);
-        NiStream_RegisterLoader("NiPSysDragModifier", (void*)NiPSysDragModifier_Create);
-        NiStream_RegisterLoader("NiPSysEmitterCtlr", (void*)NiPSysEmitterCtlr_Create);
-        NiStream_RegisterLoader("NiPSysEmitterCtlrData", (void*)NiPSysEmitterCtlrData_Create);
-        NiStream_RegisterLoader("NiPSysEmitterDeclinationCtlr", (void*)NiPSysEmitterDeclinationCtlr_Create);
-        NiStream_RegisterLoader("NiPSysEmitterDeclinationVarCtlr", (void*)NiParticle_Create_ae2e0);
-        NiStream_RegisterLoader("NiPSysEmitterInitialRadiusCtlr", (void*)NiPSysEmitterInitialRadiusCtlr_Create);
-        NiStream_RegisterLoader("NiPSysEmitterLifeSpanCtlr", (void*)NiPSysEmitterLifeSpanCtlr_Create);
-        NiStream_RegisterLoader("NiPSysEmitterPlanarAngleCtlr", (void*)sub_140faeee0);
-        NiStream_RegisterLoader("NiPSysEmitterPlanarAngleVarCtlr", (void*)NiParticle_Create_af2e0);
-        NiStream_RegisterLoader("NiPSysEmitterSpeedCtlr", (void*)NiPSysEmitterSpeedCtlr_CreateObject_af6e0);
-        NiStream_RegisterLoader("NiPSysFieldAttenuationCtlr", (void*)NiPSysFieldAttenuationCtlr_Create);
-        NiStream_RegisterLoader("NiPSysFieldMagnitudeCtlr", (void*)NiPSysFieldMagnitudeCtlr_CreateInstance);
-        NiStream_RegisterLoader("NiPSysFieldMaxDistanceCtlr", (void*)NiPSysFieldMaxDistanceCtlr_Create);
-        NiStream_RegisterLoader("NiPSysGravityModifier", (void*)sub_140f9d5c0);
-        NiStream_RegisterLoader("NiPSysGravityFieldModifier", (void*)NiPSysGravityFieldModifier_Create);
-        NiStream_RegisterLoader("NiPSysGravityStrengthCtlr", (void*)NiPSysGravityStrengthCtlr_Create);
-        NiStream_RegisterLoader("NiPSysGrowFadeModifier", (void*)NiPSysGrowFadeModifier_Create);
-        NiStream_RegisterLoader("NiPSysInitialRotAngleCtlr", (void*)sub_140fb1ee0);
-        NiStream_RegisterLoader("NiPSysInitialRotAngleVarCtlr", (void*)NiPSysInitialRotAngleVarCtlr_Create);
-        NiStream_RegisterLoader("NiPSysInitialRotSpeedCtlr", (void*)NiPSysInitialRotSpeedCtlr_Create);
-        NiStream_RegisterLoader("NiPSysInitialRotSpeedVarCtlr", (void*)NiPSysInitialRotSpeedVarCtlr_Create);
-        NiStream_RegisterLoader("NiPSysMeshEmitter", (void*)sub_140fb4430);
-        NiStream_RegisterLoader("NiPSysMeshUpdateModifier", (void*)NiPSysMeshUpdateModifier_Create);
-        NiStream_RegisterLoader("NiPSysModifierActiveCtlr", (void*)NiPSysModifierActiveCtlr_Create);
-        NiStream_RegisterLoader("NiPSysPlanarCollider", (void*)sub_140fb7070);
-        NiStream_RegisterLoader("NiPSysPositionModifier", (void*)NiParticle_Create_b75b0);
-        NiStream_RegisterLoader("NiPSysRadialFieldModifier", (void*)NiPSysRadialFieldModifier_Create);
-        NiStream_RegisterLoader("NiPSysResetOnLoopCtlr", (void*)NiParticle_Create_b8510);
-        NiStream_RegisterLoader("NiPSysRotationModifier", (void*)NiPSysRotationModifier_Create);
-        NiStream_RegisterLoader("NiPSysSpawnModifier", (void*)NiPSysSpawnModifier_Create);
-        NiStream_RegisterLoader("NiPSysSphereEmitter", (void*)NiPSysSphereEmitter_Create);
-        NiStream_RegisterLoader("NiPSysSphericalCollider", (void*)NiPSysSphericalCollider_Create);
-        NiStream_RegisterLoader("NiPSysTurbulenceFieldModifier", (void*)NiPSysTurbulenceFieldModifier_Create);
-        NiStream_RegisterLoader("NiPSysUpdateCtlr", (void*)NiPSysUpdateCtlr_Create);
-        NiStream_RegisterLoader("NiPSysVortexFieldModifier", (void*)NiPSysVortexFieldModifier_Create);
-        NiStream_RegisterLoader("BSStripParticleSystem", (void*)BSStripParticleSystem_Create);
-        NiStream_RegisterLoader("BSStripPSysData", (void*)BSStripPSysData_Create);
-        NiStream_RegisterLoader("BSPSysHavokUpdateModifier", (void*)BSPSysHavokUpdateModifier_Create);
-        NiStream_RegisterLoader("BSPSysRecycleBoundModifier", (void*)BSPSysRecycleBoundModifier_Create);
-        return NiStream_RegisterLoader("BSPSysInheritVelocityModifier", (void*)BSPSysInheritVelocityModifier_Create);
-    }
-    return registrationResult;  // src: GUESS (low)
+    // Only the first call registers.
+    if (NiParticleSDM_ms_bInitialized)
+        return;
+    NiParticleSDM_ms_bInitialized = 1;
+    NiStream_RegisterLoader("NiMeshParticleSystem", (void*)NiMeshParticleSystem_Create);
+    NiStream_RegisterLoader("NiMeshPSysData", (void*)NiMeshPSysData_CreateObject);
+    NiStream_RegisterLoader("NiParticleSystem", (void*)NiParticleSystem_Create);
+    NiStream_RegisterLoader("NiPSysAirFieldAirFrictionCtlr", (void*)NiPSysAirFieldAirFrictionCtlr_Create);
+    NiStream_RegisterLoader("NiPSysAirFieldInheritVelocityCtlr", (void*)NiPSysAirFieldInheritVelocityCtlr_Create);
+    NiStream_RegisterLoader("NiPSysAirFieldModifier", (void*)NiPSysAirFieldModifier_Create);
+    NiStream_RegisterLoader("NiPSysAirFieldSpreadCtlr", (void*)NiPSysAirFieldSpreadCtlr_CreateObject_a62e0);
+    NiStream_RegisterLoader("NiPSysAgeDeathModifier", (void*)NiPSysAgeDeathModifier_Create);
+    NiStream_RegisterLoader("NiPSysBombModifier", (void*)NiPSysBombModifier_Create);
+    NiStream_RegisterLoader("NiPSysBoundUpdateModifier", (void*)NiPSysBoundUpdateModifier_Create);
+    NiStream_RegisterLoader("NiPSysBoxEmitter", (void*)NiPSysBoxEmitter_Create);
+    NiStream_RegisterLoader("NiPSysColliderManager", (void*)NiPSysColliderManager_Create);
+    NiStream_RegisterLoader("NiPSysColorModifier", (void*)NiPSysColorModifier_Create);
+    NiStream_RegisterLoader("NiPSysCylinderEmitter", (void*)NiPSysCylinderEmitter_Create);
+    NiStream_RegisterLoader("NiPSysData", (void*)NiPSysData_CreateObject_ab570);
+    NiStream_RegisterLoader("NiPSysDragFieldModifier", (void*)NiPSysDragFieldModifier_Create);
+    NiStream_RegisterLoader("NiPSysDragModifier", (void*)NiPSysDragModifier_Create);
+    NiStream_RegisterLoader("NiPSysEmitterCtlr", (void*)NiPSysEmitterCtlr_Create);
+    NiStream_RegisterLoader("NiPSysEmitterCtlrData", (void*)NiPSysEmitterCtlrData_Create);
+    NiStream_RegisterLoader("NiPSysEmitterDeclinationCtlr", (void*)NiPSysEmitterDeclinationCtlr_Create);
+    NiStream_RegisterLoader("NiPSysEmitterDeclinationVarCtlr", (void*)NiParticle_Create_ae2e0);
+    NiStream_RegisterLoader("NiPSysEmitterInitialRadiusCtlr", (void*)NiPSysEmitterInitialRadiusCtlr_Create);
+    NiStream_RegisterLoader("NiPSysEmitterLifeSpanCtlr", (void*)NiPSysEmitterLifeSpanCtlr_Create);
+    NiStream_RegisterLoader("NiPSysEmitterPlanarAngleCtlr", (void*)sub_140faeee0);
+    NiStream_RegisterLoader("NiPSysEmitterPlanarAngleVarCtlr", (void*)NiParticle_Create_af2e0);
+    NiStream_RegisterLoader("NiPSysEmitterSpeedCtlr", (void*)NiPSysEmitterSpeedCtlr_CreateObject_af6e0);
+    NiStream_RegisterLoader("NiPSysFieldAttenuationCtlr", (void*)NiPSysFieldAttenuationCtlr_Create);
+    NiStream_RegisterLoader("NiPSysFieldMagnitudeCtlr", (void*)NiPSysFieldMagnitudeCtlr_CreateInstance);
+    NiStream_RegisterLoader("NiPSysFieldMaxDistanceCtlr", (void*)NiPSysFieldMaxDistanceCtlr_Create);
+    NiStream_RegisterLoader("NiPSysGravityModifier", (void*)sub_140f9d5c0);
+    NiStream_RegisterLoader("NiPSysGravityFieldModifier", (void*)NiPSysGravityFieldModifier_Create);
+    NiStream_RegisterLoader("NiPSysGravityStrengthCtlr", (void*)NiPSysGravityStrengthCtlr_Create);
+    NiStream_RegisterLoader("NiPSysGrowFadeModifier", (void*)NiPSysGrowFadeModifier_Create);
+    NiStream_RegisterLoader("NiPSysInitialRotAngleCtlr", (void*)sub_140fb1ee0);
+    NiStream_RegisterLoader("NiPSysInitialRotAngleVarCtlr", (void*)NiPSysInitialRotAngleVarCtlr_Create);
+    NiStream_RegisterLoader("NiPSysInitialRotSpeedCtlr", (void*)NiPSysInitialRotSpeedCtlr_Create);
+    NiStream_RegisterLoader("NiPSysInitialRotSpeedVarCtlr", (void*)NiPSysInitialRotSpeedVarCtlr_Create);
+    NiStream_RegisterLoader("NiPSysMeshEmitter", (void*)sub_140fb4430);
+    NiStream_RegisterLoader("NiPSysMeshUpdateModifier", (void*)NiPSysMeshUpdateModifier_Create);
+    NiStream_RegisterLoader("NiPSysModifierActiveCtlr", (void*)NiPSysModifierActiveCtlr_Create);
+    NiStream_RegisterLoader("NiPSysPlanarCollider", (void*)sub_140fb7070);
+    NiStream_RegisterLoader("NiPSysPositionModifier", (void*)NiParticle_Create_b75b0);
+    NiStream_RegisterLoader("NiPSysRadialFieldModifier", (void*)NiPSysRadialFieldModifier_Create);
+    NiStream_RegisterLoader("NiPSysResetOnLoopCtlr", (void*)NiParticle_Create_b8510);
+    NiStream_RegisterLoader("NiPSysRotationModifier", (void*)NiPSysRotationModifier_Create);
+    NiStream_RegisterLoader("NiPSysSpawnModifier", (void*)NiPSysSpawnModifier_Create);
+    NiStream_RegisterLoader("NiPSysSphereEmitter", (void*)NiPSysSphereEmitter_Create);
+    NiStream_RegisterLoader("NiPSysSphericalCollider", (void*)NiPSysSphericalCollider_Create);
+    NiStream_RegisterLoader("NiPSysTurbulenceFieldModifier", (void*)NiPSysTurbulenceFieldModifier_Create);
+    NiStream_RegisterLoader("NiPSysUpdateCtlr", (void*)NiPSysUpdateCtlr_Create);
+    NiStream_RegisterLoader("NiPSysVortexFieldModifier", (void*)NiPSysVortexFieldModifier_Create);
+    NiStream_RegisterLoader("BSStripParticleSystem", (void*)BSStripParticleSystem_Create);
+    NiStream_RegisterLoader("BSStripPSysData", (void*)BSStripPSysData_Create);
+    NiStream_RegisterLoader("BSPSysHavokUpdateModifier", (void*)BSPSysHavokUpdateModifier_Create);
+    NiStream_RegisterLoader("BSPSysRecycleBoundModifier", (void*)BSPSysRecycleBoundModifier_Create);
+    NiStream_RegisterLoader("BSPSysInheritVelocityModifier", (void*)BSPSysInheritVelocityModifier_Create);
 }
 
 // sub_140f9f010  name: NiParticleSDM::Shutdown  // src: LE_MAP (?Shutdown@NiParticleSDM@@SAXXZ, Diaphora SE-LE pick (sharded run), its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 1)

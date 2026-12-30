@@ -2095,6 +2095,7 @@ bool TESNPC::HasFamilyRelationship() {
 
 // sub_1403beed0  name: TESNPC::ProcessEvent  // src: COMMONLIB (vtable slot 0x1: BSEventNotifyControl ProcessEvent(const MenuOpenCloseEvent* a_event, BSTEventSource<MenuOpenCloseEvent>* a_eventSource) override)
 // sub_1403beed0: guarded dispatch on (a1,a2); calls sub_1405598c0 then sub_1403cd9e0, returns 0.
+// body: MUDCRAB (skyrim_shared/actors/TESNPC_3beed0.cpp)
 BSEventNotifyControl TESNPC::ProcessEvent_1403beed0(MenuOpenCloseEvent* a_event /* src: GUESS (medium) */) {
     SKD_FN(1403beed0);
     long long self /* src: GUESS (medium) */ = (long long)this;
@@ -2106,9 +2107,10 @@ BSEventNotifyControl TESNPC::ProcessEvent_1403beed0(MenuOpenCloseEvent* a_event 
             if (ownerSub)
                 BGSAudio_PlayOneShot_598c0(ownerSub, 0, (void*)&((TESObjectREFR*)(*(long long*)&g_pPlayer))->data.location.x, 0);  // BSAudioManager::PlayObjectSound
         }
-        if (dispatchArg == 0x188)
-            dispatchArg = 0;
-        BSTEventSource_UnregisterSink((char*)&((UI*)UI_pInstance)->sinks.data, (void*)dispatchArg);  // BSTEventSource::RemoveSink
+        void* sink = nullptr;
+        if ((char*)self - 0x188)
+            sink = (void*)dispatchArg;
+        BSTEventSource_UnregisterSink((char*)&((UI*)UI_pInstance)->sinks.data, sink);  // BSTEventSource::RemoveSink
     }
     return BSEventNotifyControl::kContinue;
 }

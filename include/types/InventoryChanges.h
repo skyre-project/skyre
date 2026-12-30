@@ -84,7 +84,7 @@ struct InventoryChanges {
     SKD_METHOD void Redress(Actor* owner /* src: GUESS (medium) */);               // sub_140238290
     SKD_METHOD unsigned int GetCount(unsigned char includeAll /* src: GUESS (medium) */, unsigned char flag /* src: GUESS (low) */); // sub_1402383b0
     SKD_METHOD void GetEntriesForObject(long long targetKey /* src: GUESS (medium) */, clib::BSTArray<void>* matches /* src: GUESS (medium) */); // sub_1402394c0
-    SKD_METHOD unsigned int GetObjectCount(TESForm* b /* src: GUESS (low) (forwarded as first arg to the counting helper) */);       // sub_1402395c0
+    __declspec(noinline) unsigned int GetObjectCount(TESForm* b /* src: GUESS (low) (forwarded as first arg to the counting helper) */) throw(...); // sub_1402395c0
     SKD_METHOD unsigned int CountItemsByFormType(int typeFilter /* src: GUESS (medium) */); // sub_140239620
     SKD_METHOD unsigned CountItemsWithKeyword(TESForm* keyword /* src: GUESS (medium) */); // sub_140239750
     SKD_METHOD unsigned int GetWornApparelCountWithKeyword(BGSKeyword* target /* src: GUESS (medium) */); // sub_1402397c0
